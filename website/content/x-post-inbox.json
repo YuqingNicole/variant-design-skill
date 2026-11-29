@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T01:01:58.418Z",
+  "updatedAt": "2026-11-29T02:41:29.737Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -66,42 +66,9 @@
       "views": 26959,
       "capturedAt": "2026-11-29T01:00:22.111Z",
       "query": "(from:waltinjapan00 OR from:sol_hana1 OR from:cotterzz OR from:simonxxoo OR from:machinima_jp OR from:chev3d OR from:_cgman_ OR from:picassotrigger8 OR from:rocketboiART OR from:beigesthetic_ OR from:tsumiki_room) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-22",
-      "status": "review",
+      "status": "published",
       "watched": true,
       "group": "authors",
-      "reason": "Score 27/40 → review. Weakest: idea 3 (A scowling blue-haired girl is offered a lollipop and ends up dancing joyfully with a pink-haired girl, which is a simple, sweet mood shift but has no strong twist.); completeness 3 (The frames suggest a small arc from grumpy to happy that ends on a shared close-up, but I can't confirm the pacing or ending from six stills.)",
-      "draft": {
-        "id": "x-picassotrigger8-728741",
-        "name": "Lollipop dance: scribbly hand-drawn girls",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/picassotrigger8/status/2125080482035728741",
-        "source": "link-only",
-        "focus": {
-          "zh": "手绘粗线条动画：板着脸的蓝发女孩被递上一根棒棒糖，随后与粉发女孩在迷幻渐变背景中欢快共舞，鲜艳撞色与潦草笔触让情绪转变格外有感染力。",
-          "en": "A scratchy hand-drawn animation where a scowling blue-haired girl is offered a lollipop, then dances happily with a pink-haired girl against psychedelic gradients; the clashing colours and loose linework make the mood shift infectious."
-        },
-        "application": {
-          "zh": "用粗糙笔触和饱和撞色放大情绪转折",
-          "en": "Rough linework and clashing saturated colour to amplify a mood shift"
-        },
-        "publisher": "✨内田清輝・グ弍✨ (@picassotrigger8)",
-        "kind": "social-post",
-        "designer": "✨内田清輝・グ弍✨",
-        "checkedAt": "2026-11-29",
-        "addedAt": "2026-11-29T01:01:58.418Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2125080482035728741",
-          "author": "✨内田清輝・グ弍✨",
-          "handle": "picassotrigger8",
-          "date": "2026-11-24",
-          "lang": "zxx",
-          "text": "",
-          "hasMedia": true
-        }
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -135,7 +102,9 @@
         },
         "at": "2026-11-29T01:01:58.418Z"
       },
-      "reviewedAt": "2026-11-29"
+      "reviewedAt": "2026-11-29",
+      "entry": "x-picassotrigger8-728741",
+      "decidedBy": "owner"
     },
     {
       "id": "2125710264347549988",
@@ -173,42 +142,9 @@
       "views": 62632,
       "capturedAt": "2026-11-29T01:00:22.111Z",
       "query": "(from:waltinjapan00 OR from:sol_hana1 OR from:cotterzz OR from:simonxxoo OR from:machinima_jp OR from:chev3d OR from:_cgman_ OR from:picassotrigger8 OR from:rocketboiART OR from:beigesthetic_ OR from:tsumiki_room) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-22",
-      "status": "review",
+      "status": "published",
       "watched": true,
       "group": "authors",
-      "reason": "Score 25/40 → review. Weakest: shareability 2 (The atmosphere is pretty, but there is no hook that would make someone outside anime-style 3D fans laugh or be amazed.); idea 3 (A wordless mood piece: a white-haired girl and a dark armed soldier move through a misty city, and by the end she has wings. It hints at a story, but no twist or payoff can be seen.)",
-      "draft": {
-        "id": "x-beigesthetic_-342738",
-        "name": "Winged girl and soldier in a misty city",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/beigesthetic_/status/2125722454723342738",
-        "source": "link-only",
-        "focus": {
-          "zh": "一位白发白裙少女与一名持枪士兵的剪影，穿行在飘雪、雾气弥漫的混凝土城市和霓虹夜景中，最后她展开了翅膀。动人之处在于逆光剪影、柔和光晕和胶片颗粒营造的电影感氛围。",
-          "en": "A white-haired girl in a white dress and a dark armed soldier move through a snowy, foggy concrete city and a neon night until she spreads wings. The appeal is the filmic mood built from backlit silhouettes, soft bloom and film grain."
-        },
-        "application": {
-          "zh": "用明暗剪影的对比讲述两个角色的关系",
-          "en": "Light-versus-dark silhouettes to tell a two-character story"
-        },
-        "publisher": "Beige (@beigesthetic_)",
-        "kind": "social-post",
-        "designer": "Beige",
-        "checkedAt": "2026-11-29",
-        "addedAt": "2026-11-29T01:01:58.418Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2125722454723342738",
-          "author": "Beige",
-          "handle": "beigesthetic_",
-          "date": "2026-11-25",
-          "lang": "ja",
-          "text": "動画の画質を最高に設定してみて〜",
-          "hasMedia": true
-        }
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -242,7 +178,9 @@
         },
         "at": "2026-11-29T01:01:58.418Z"
       },
-      "reviewedAt": "2026-11-29"
+      "reviewedAt": "2026-11-29",
+      "entry": "x-beigesthetic_-342738",
+      "decidedBy": "owner"
     },
     {
       "id": "2126024709339066469",
