@@ -920,6 +920,30 @@ test('the footer is one ink slab in both colour schemes, with five equal columns
   }
 });
 
+// The brand column after the owner's reference of 2026-11-29: one line on who we are, then a quiet © row with Sponsor and
+// Privacy. This build has no accounts, so there is no sign-up pill and no member line (accounts.spec.mjs covers both).
+test('the footer brand column says who we are and ends on a © row, with no invented member numbers', async ({ browser }) => {
+  for (const [route, pitch, sponsor, privacy] of [['/zh/guides', '为用 AI 和 Claude Code 做设计的人，挑选网站、设计和创意视频灵感。', '/zh/sponsor', '/zh/privacy'], ['/docs', 'Hand-picked websites, design and creative video for people who design with AI and Claude Code.', '/sponsor', '/privacy']]) for (const width of [1440, 390]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 } }), page = await context.newPage();
+    await page.goto(route); await hydrated(page);
+    const about = page.locator('.site-footer-about');
+    await expect(about.locator('.site-footer-pitch')).toHaveText(pitch);
+    expect(await about.locator('.site-footer-pitch').evaluate(p => [getComputedStyle(p).fontSize, getComputedStyle(p).color])).toEqual(['16px', 'rgb(236, 233, 225)']);
+    const legal = about.locator('.site-footer-legal');
+    await expect(legal).toContainText(`© ${new Date().getUTCFullYear()}`);
+    expect(await legal.evaluate(n => getComputedStyle(n).fontSize)).toBe('13px');
+    // Sponsor and Privacy moved here from the This site group: each appears once in the footer.
+    await expect(page.locator(`.site-footer a[href="${sponsor}"]`)).toHaveCount(1); await expect(legal.locator(`a[href="${sponsor}"]`)).toHaveCount(1);
+    await expect(page.locator(`.site-footer a[href="${privacy}"]`)).toHaveCount(1); await expect(legal.locator(`a[href="${privacy}"]`)).toHaveCount(1);
+    // The © row stays on one line at desktop width.
+    if (width === 1440) expect(await legal.evaluate(n => n.getBoundingClientRect().height)).toBeLessThan(30);
+    await expect(page.locator('.site-footer-join')).toHaveCount(0);
+    await expect(page.locator('.site-footer')).not.toContainText(/\d[\d,]* (members|位成员)/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await context.close();
+  }
+});
+
 test('headings, primary buttons and filters share one scale and one look across pages', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const brand = 'rgb(29, 31, 35)';

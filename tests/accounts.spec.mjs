@@ -38,7 +38,7 @@ test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,forc
  fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');
  fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{p.route==='/sponsor'?<SponsorPage/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>}</LocaleProvider>);`);
  server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin()],esbuild:{jsx:'automatic'},resolve:{alias:{'@supabase/supabase-js':path.join(dir,'fake-supabase.js')}},
-  define:{__SHOW_TRANSLATION_DRAFTS__:'true',__SHOW_CASES__:'true',__SUPABASE__:JSON.stringify({url:'https://fake.supabase.test',key:'public-anon-key'})},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});
+  define:{__SHOW_TRANSLATION_DRAFTS__:'true',__SHOW_CASES__:'true',__BUILD_YEAR__:String(new Date().getUTCFullYear()),__SUPABASE__:JSON.stringify({url:'https://fake.supabase.test',key:'public-anon-key'})},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});
  await server.listen();base=`http://127.0.0.1:${server.httpServer.address().port}`;
 });
 test.afterAll(async()=>{await server?.close();fs.rmSync(fixtureDir,{recursive:true,force:true})});
@@ -145,6 +145,34 @@ test('an import whose first write failed is cleared after the next write succeed
 // The sponsor form (src/SponsorInquiry.tsx) posts to the project's RPC with the public key; no account needed.
 const rpc=/fake\.supabase\.test\/rest\/v1\/rpc\/submit_sponsor_inquiry$/;
 const fillInquiry=async page=>{await page.getByLabel('品牌').fill('Acme');await page.getByLabel('回复邮箱').fill('team@acme.test');await page.getByLabel('想介绍的产品网址').fill('https://acme.test');await page.getByLabel('想怎么合作、希望的时间').fill('下个月，案例页');};
+// The footer's join block (owner request 2026-11-29): a sign-up pill that opens the lazy sign-in dialog, and a member line
+// that shows only what member_stats() returns (supabase/migrations/20261129000000_member_stats.sql), cached for 12 hours.
+test('the footer join block signs up through the same dialog and shows only real member totals', async ({page})=>{
+ let calls=0,reply=[{members:null,yesterday:null}];
+ await page.route('https://fake.supabase.test/rest/v1/rpc/member_stats',r=>{calls++;return r.fulfill({json:reply})});
+ await page.goto(base+'/zh');const join=page.locator('.site-footer-join');
+ await join.scrollIntoViewIfNeeded();await expect.poll(()=>calls,'asked once the footer is near').toBe(1);
+ // Below the database's threshold: no number, the line says what an account is for, and no member pictures anywhere.
+ await expect(join.locator('.site-footer-note')).toHaveText('收藏的参考换设备也在，还能一键生成参考指令。');
+ await expect(page.locator('.site-footer-about img:not(.site-brandmark)')).toHaveCount(0);
+ await expect(page.locator('.site-footer-pitch')).toHaveText('为用 AI 和 Claude Code 做设计的人，挑选网站、设计和创意视频灵感。');
+ await expect(page.locator('.site-footer-legal')).toContainText(`© ${new Date().getUTCFullYear()}`);
+ await join.getByRole('button',{name:'注册'}).click();
+ const dialog=page.getByRole('dialog',{name:'登录 Variant Design'});await expect(dialog).toContainText('注册和登录是同一步');
+ await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
+ // The empty answer is kept for 12 hours: a reload does not ask again.
+ await page.reload();await page.locator('.site-footer-join').scrollIntoViewIfNeeded();await page.waitForTimeout(300);expect(calls).toBe(1);
+ // A real total (and yesterday's sign-ups) replaces the line once the cache is gone.
+ reply=[{members:1234,yesterday:12}];await page.evaluate(()=>localStorage.removeItem('variant-member-stats'));await page.reload();
+ await page.locator('.site-footer-join').scrollIntoViewIfNeeded();
+ await expect(page.locator('.site-footer-note')).toHaveText('加入 1,234 位成员，其中 12 位昨天刚注册。');
+ reply=[{members:1234,yesterday:null}];await page.evaluate(()=>localStorage.removeItem('variant-member-stats'));await page.goto(base+'/en');
+ await page.locator('.site-footer-join').scrollIntoViewIfNeeded();await expect(page.locator('.site-footer-note')).toHaveText('Join 1,234 members.');
+ // Signed in, the block goes.
+ await page.evaluate(()=>localStorage.setItem('sb-fake-auth-token','1'));await page.reload();
+ await expect(page.locator('.site-footer-join')).toHaveCount(0);
+});
+
 test('the sponsor page sends an inquiry from its own form, without an account', async ({page})=>{
  const bodies=[];await page.route(rpc,async r=>{bodies.push({body:r.request().postDataJSON(),key:r.request().headers().apikey});await r.fulfill({status:204,body:''})});
  await page.goto(base+'/zh/sponsor');await page.locator('.home-action-primary[href="#inquiry"]').first().click();await expect(page.locator('#inquiry')).toBeInViewport();

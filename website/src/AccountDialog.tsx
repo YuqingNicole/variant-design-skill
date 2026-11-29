@@ -10,6 +10,7 @@ const m = {
   save: { zh: '登录后就能收藏这条参考。收藏和你写的笔记保存在账号里，换一台设备也在。', en: 'Sign in to save this reference. Your saves and notes stay with your account, on any device.' },
   brief: { zh: '登录后就能生成参考指令。', en: 'Sign in to generate a brief.' },
   header: { zh: '收藏参考、写笔记和生成参考指令都需要登录。浏览和搜索不用。', en: 'Saving references, writing notes and generating briefs need an account. Browsing and search do not.' },
+  join: { zh: '注册和登录是同一步：用 Google 或邮箱继续，第一次就会建好账号。收藏的参考、笔记和参考指令都存在账号里。', en: 'Signing up and signing in are one step: continue with Google or your email, and the first time creates your account. Your saved references, notes and briefs live in it.' },
   google: { zh: '使用 Google 登录', en: 'Continue with Google' },
   or: { zh: '或者用邮箱', en: 'or use your email' },
   email: { zh: '邮箱', en: 'Email' },
