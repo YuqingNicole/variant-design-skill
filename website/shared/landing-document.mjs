@@ -49,6 +49,12 @@ export function applyCommands(document, commands) {
     if (!node) throw new Error('Node not found.');
     let parent; walk(doc.root, (n,p) => { if (n.id === node.id) parent = p; });
     switch (cmd.type) {
+      case 'replace-node': {
+        if(!cmd.node||cmd.node.id!==node.id||cmd.node.type!==node.type)throw new Error('Replacement must preserve the selected element identity.');
+        const replacement=structuredClone(cmd.node);
+        if(parent)parent.children[parent.children.indexOf(node)]=replacement;else doc.root=replacement;
+        break;
+      }
       case 'meta': if(node.id!==doc.root.id)throw new Error('Select the page root to edit metadata.'); if(cmd.title!==undefined)doc.title=cmd.title;if(cmd.description!==undefined)doc.description=cmd.description;break;
       case 'text': if (!textTags.has(node.type) || typeof cmd.text !== 'string') throw new Error('Select a text node.'); node.text = cmd.text; break;
       case 'style': if (!cmd.styles || typeof cmd.styles !== 'object' || Array.isArray(cmd.styles)) throw new Error('Invalid styles.'); node.styles = { ...node.styles, ...cmd.styles }; for (const [key,value] of Object.entries(node.styles)) if (value === '') delete node.styles[key]; break;
@@ -141,12 +147,16 @@ export function renderLanding(doc, options = {}) {
     if(n.type==='img') return `<img ${attrs}${props}>`;
     return `<${n.type} ${attrs}${props}>${escape(n.text)}${n.children.map(render).join('')}</${n.type}>`;
   }
-  const editorScript = options.editor ? `<style>[data-node-id]:hover{outline:1px dashed #29966e;outline-offset:2px}[data-node-id][data-selected]{outline:2px solid #16845e;outline-offset:3px}[contenteditable=true]{cursor:text;outline:2px solid #16845e}img:not([src]){width:100%;min-height:180px;background:#00000008;outline:1px dashed #88888880;font-size:13px;color:#777}</style><script>
+  const editorScript = options.editor ? `<style>html[data-live-pick] [data-hovered]:not([data-selected]){outline:1px dashed #9b741d;outline-offset:2px}[data-node-id][data-selected]{outline:2px solid #b58420;outline-offset:3px}[contenteditable=true]{cursor:text;outline:2px solid #b58420}img:not([src]){width:100%;min-height:180px;background:#00000008;outline:1px dashed #88888880;font-size:13px;color:#777}</style><script>
 const revision=${JSON.stringify(options.revision ?? 0)};
+let mode='pick',selectedId=null;document.documentElement.setAttribute('data-live-pick','');
 const send=(type,data)=>parent.postMessage({source:'variant-canvas',type,revision,...data},'*');
-new ResizeObserver(()=>send('height',{height:document.documentElement.scrollHeight})).observe(document.body);
-document.addEventListener('click',e=>{const n=e.target.closest('[data-node-id]');if(!n)return;if(!e.target.isContentEditable)e.preventDefault();e.stopPropagation();document.querySelectorAll('[data-selected]').forEach(n=>n.removeAttribute('data-selected'));n.setAttribute('data-selected','');send('select',{nodeId:n.dataset.nodeId});},true);
-document.addEventListener('dblclick',e=>{const n=e.target.closest('[data-node-id]');if(!n||!['H1','H2','H3','P','SPAN','A','SUMMARY'].includes(n.tagName))return;e.preventDefault();n.dataset.original=n.textContent;n.contentEditable='plaintext-only';n.focus();send('editing',{});});
+const selectionRect=()=>{const n=document.getElementById(selectedId);if(!n)return;const r=n.getBoundingClientRect(),path=[];let p=n;while(p?.dataset.nodeId){path.unshift(p.dataset.nodeId);p=p.parentElement;}send('rect',{nodeId:selectedId,rect:{x:r.x,y:r.y,width:r.width,height:r.height},path});};
+new ResizeObserver(()=>{send('height',{height:document.documentElement.scrollHeight});selectionRect();}).observe(document.body);
+addEventListener('resize',selectionRect);
+document.addEventListener('pointermove',e=>{if(mode!=='pick')return;const n=e.target.closest('[data-node-id]');if(n?.hasAttribute('data-hovered'))return;document.querySelectorAll('[data-hovered]').forEach(n=>n.removeAttribute('data-hovered'));n?.setAttribute('data-hovered','');});
+document.addEventListener('click',e=>{if(mode!=='pick')return;const n=e.target.closest('[data-node-id]');if(!n)return;if(!e.target.isContentEditable)e.preventDefault();e.stopPropagation();document.querySelectorAll('[data-selected]').forEach(n=>n.removeAttribute('data-selected'));n.setAttribute('data-selected','');selectedId=n.dataset.nodeId;send('select',{nodeId:selectedId});selectionRect();},true);
+document.addEventListener('dblclick',e=>{if(mode!=='pick')return;const n=e.target.closest('[data-node-id]');if(!n||!['H1','H2','H3','P','SPAN','A','SUMMARY'].includes(n.tagName))return;e.preventDefault();n.dataset.original=n.textContent;n.contentEditable='plaintext-only';n.focus();send('editing',{});});
 document.addEventListener('focusout',e=>{const n=e.target;if(!n.isContentEditable)return;n.contentEditable='false';const original=n.dataset.original;delete n.dataset.original;
  if(n.dataset.cancel){delete n.dataset.cancel;n.textContent=original;send('cancel',{});return;}
  // Only paragraphs keep line breaks; headings, links and labels are single-line.
@@ -154,7 +164,7 @@ document.addEventListener('focusout',e=>{const n=e.target;if(!n.isContentEditabl
 document.addEventListener('keydown',e=>{const n=e.target;if(!n.isContentEditable)return;
  if(e.key==='Escape'){e.preventDefault();n.dataset.cancel='1';n.blur();}
  else if(e.key==='Enter'&&!e.isComposing&&!(e.shiftKey&&n.tagName==='P')){e.preventDefault();n.blur();}});
-addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='highlight')return;document.querySelectorAll('[data-selected]').forEach(n=>n.removeAttribute('data-selected'));const n=document.getElementById(e.data.nodeId);if(n)n.setAttribute('data-selected','');});
+addEventListener('message',e=>{if(e.source!==parent)return;if(e.data?.type==='live-mode'){mode=e.data.mode;document.documentElement.toggleAttribute('data-live-pick',mode==='pick');document.querySelectorAll('[data-selected]').forEach(n=>n.removeAttribute('data-selected'));if(mode==='pick'&&selectedId)document.getElementById(selectedId)?.setAttribute('data-selected','');return;}if(e.data?.type!=='highlight')return;document.querySelectorAll('[data-selected]').forEach(n=>n.removeAttribute('data-selected'));selectedId=e.data.nodeId;const n=document.getElementById(selectedId);if(n&&mode!=='browse')n.setAttribute('data-selected','');selectionRect();});
 <\/script>` : '';
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(doc.description || doc.title)}"><title>${escape(doc.title)}</title><style>${css}</style></head><body>${render(doc.root)}${editorScript}</body></html>`;
 }
