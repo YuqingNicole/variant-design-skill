@@ -8,10 +8,10 @@ import { VETOES } from './screening-rubric.mjs';
 
 const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/benchmark.json');
 
-test('the benchmark set is about 40 labelled items, half design and half video, with draft labels the owner can correct', async () => {
+test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [20, 20]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [20, 27]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -26,6 +26,10 @@ test('the benchmark set is about 40 labelled items, half design and half video, 
   const by = id => items.find(i => i.id === id);
   assert.equal(by('site-csswinner-snapa-sites-uprock-pro').label, 'reject'); assert.equal(by('x-2125370608468775114').label, 'reject');
   assert.equal(by('x-2126107363191234774').label, 'accept');
+  // The 2026-11-29 takedowns (tests, demos, showcases, a tool promo) are confirmed rejects, the Beethoven test among them.
+  const owner = items.filter(i => i.labelSource === 'owner 2026-11-29');
+  assert.equal(owner.length, 11); assert.ok(owner.every(i => i.rubric === 'video' && i.label === 'reject' && i.labelStatus === 'confirmed'));
+  assert.ok(owner.some(i => i.id === 'x-2124524949427958240' && i.calibration));
 });
 
 const item = (id, rubric, label, extra = {}) => ({ id, rubric, label, source: 'x', ...extra });

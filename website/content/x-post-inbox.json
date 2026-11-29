@@ -1231,9 +1231,8 @@
       "likes": 59619,
       "capturedAt": "2026-11-28T15:00:00.000Z",
       "query": "hand-curated from the x-discovery author list (2026-11-28)",
-      "status": "published",
-      "entry": "x-yokohara_h-342816",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
       "scores": {
         "idea": 4,
         "completeness": 3,
@@ -1242,7 +1241,8 @@
         "shareability": 5,
         "total": 31,
         "notes": "idea: a walking swarm of worms is a fresh monster; completeness: a test, but a full approach-and-lunge beat; craft: convincing worm motion and lighting; shareability: 59K likes"
-      }
+      },
+      "reason": "Taken down 2026-11-29 (owner): tech demo, not a short (a UE5 creature test that follows the cursor)."
     },
     {
       "id": "2116462570509160801",
@@ -1970,10 +1970,10 @@
       "views": 3242,
       "capturedAt": "2026-11-25T09:54:16.863Z",
       "query": "(miniature OR diorama OR puppet OR \"lego animation\" OR brickfilm OR handmade) (\"i made\" OR \"made this\" OR \"we made\" OR wip OR \"took me\" OR finished OR \"my first\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui filter:videos min_faves:300 since:2026-11-18",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-zhuwei030430-156163",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): a costume debut clip, not a short (no idea or arc beyond showing the fursuit)."
     },
     {
       "id": "2125402094173827214",
@@ -2012,9 +2012,9 @@
       "likes": 3206,
       "capturedAt": "2026-11-25T01:39:19.239Z",
       "query": "maintainer link (2026-11-25)",
-      "status": "published",
-      "entry": "x-chetaslua-275008",
-      "reviewedAt": "2026-11-25"
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): tool showcase, not a short (a three.js flythrough demo)."
     },
     {
       "id": "2122344775747530912",
@@ -2041,10 +2041,10 @@
       "views": 44742,
       "capturedAt": "2026-11-24T08:45:38.745Z",
       "query": "(\"i made\" OR \"i animated\" OR \"made this\" OR \"made a little\" OR \"my animation\" OR \"my new short\" OR \"finally finished\" OR \"took me\" OR \"animation test\" OR wip) (animation OR animated OR animatic OR \"short film\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui filter:videos min_faves:500 since:2026-11-17",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-jvl3djp-980695",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): tech demo, not a short (a walk-cycle test with no idea)."
     },
     {
       "id": "2122619651603444016",
@@ -2131,10 +2131,10 @@
       "views": 7298,
       "capturedAt": "2026-11-24T08:45:38.745Z",
       "query": "(vfx OR \"visual effects\" OR \"forced perspective\" OR \"practical effects\" OR \"in-camera\" OR \"camera trick\" OR compositing) (\"i made\" OR \"made this\" OR \"we made\" OR \"we shot\" OR \"i shot\" OR \"took me\" OR wip OR \"my first\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui filter:videos min_faves:300 since:2026-11-17",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-gen_xcx-902642",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): tech demo, not a short (a real-time VFX test in Roblox)."
     },
     {
       "id": "2123632457882702052",
@@ -2176,10 +2176,10 @@
       "views": 8213,
       "capturedAt": "2026-11-24T08:45:38.745Z",
       "query": "(\"i made\" OR \"i animated\" OR \"made this\" OR \"made a little\" OR \"my animation\" OR \"my new short\" OR \"finally finished\" OR \"took me\" OR \"animation test\" OR wip) (animation OR animated OR animatic OR \"short film\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui filter:videos min_faves:500 since:2026-11-17",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-rivka_huehhh-958240",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): a test, not a short (a rough line animation test)."
     },
     {
       "id": "2124526033479045426",
@@ -2235,9 +2235,9 @@
       "likes": 5082,
       "capturedAt": "2026-11-24T02:15:37.803Z",
       "query": "maintainer pick (2026-11-24)",
-      "status": "published",
-      "entry": "x-xikhar-353617",
-      "reviewedAt": "2026-11-24"
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): tool showcase, not a short (an AI-assisted Unreal build demo)."
     },
     {
       "id": "2117776295534997818",
@@ -2248,9 +2248,9 @@
       "likes": 15704,
       "capturedAt": "2026-11-24T02:15:37.803Z",
       "query": "maintainer pick (2026-11-24)",
-      "status": "published",
-      "entry": "x-xikhar-997818",
-      "reviewedAt": "2026-11-24"
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): game showcase, not a short (a game-jam platformer)."
     },
     {
       "id": "2122682962647122403",
@@ -2261,9 +2261,9 @@
       "likes": 2310,
       "capturedAt": "2026-11-24T02:15:37.803Z",
       "query": "maintainer pick (2026-11-24)",
-      "status": "published",
-      "entry": "x-xikhar-122403",
-      "reviewedAt": "2026-11-24"
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): game or tool showcase, not a short (an endless procedural world demo)."
     },
     {
       "id": "2124821277563351374",
@@ -2274,9 +2274,9 @@
       "likes": 162,
       "capturedAt": "2026-11-24T02:15:37.803Z",
       "query": "maintainer pick (2026-11-24)",
-      "status": "published",
-      "entry": "x-crazykaomei-351374",
-      "reviewedAt": "2026-11-24"
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): tool promo, not a short (the account only posts tool promos)."
     },
     {
       "id": "2124169434998939918",
@@ -2691,10 +2691,10 @@
       "views": 122090,
       "capturedAt": "2026-11-20T03:44:44.076Z",
       "query": "(vfx OR \"visual effects\" OR \"forced perspective\" OR \"camera trick\" OR \"in-camera\") -tutorial -course -giveaway -breakdown filter:videos min_faves:1000 since:2026-10-21",
-      "status": "published",
+      "status": "rejected",
       "group": "vfx",
-      "entry": "x-r4nm4_64-527084",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29",
+      "reason": "Taken down 2026-11-29 (owner): tech demo, not a short (an interactive shader test)."
     },
     {
       "id": "2120068254794236023",

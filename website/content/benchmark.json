@@ -1,6 +1,6 @@
 {
-  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject, the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-11-28",
+  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Run: node website/scripts/benchmark.mjs",
+  "updatedAt": "2026-11-29",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -417,15 +417,16 @@
       "id": "x-2119862967441527084",
       "rubric": "video",
       "source": "x",
-      "label": "accept",
-      "labelStatus": "draft",
-      "basis": "published (Videos tab)",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-11-29: tech demo, not a short (an interactive shader test)",
       "candidate": {
         "id": "2119862967441527084",
         "url": "https://x.com/r4nM4_64/status/2119862967441527084",
         "handle": "r4nM4_64",
         "likes": 2431
-      }
+      },
+      "labelSource": "owner 2026-11-29"
     },
     {
       "id": "x-2123139134134829114",
@@ -445,15 +446,16 @@
       "id": "x-2125384575950156163",
       "rubric": "video",
       "source": "x",
-      "label": "accept",
-      "labelStatus": "draft",
-      "basis": "published (Videos tab)",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-11-29: a costume debut clip, not a short (no idea or arc beyond showing the fursuit)",
       "candidate": {
         "id": "2125384575950156163",
         "url": "https://x.com/zhuwei030430/status/2125384575950156163",
         "handle": "zhuwei030430",
         "likes": 400
-      }
+      },
+      "labelSource": "owner 2026-11-29"
     },
     {
       "id": "x-2123513509455478917",
@@ -473,27 +475,28 @@
       "id": "x-2124524949427958240",
       "rubric": "video",
       "source": "x",
-      "label": "review",
-      "labelStatus": "draft",
-      "basis": "published now; the standard's calibration table puts it in review (27/40)",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-11-29: a test, not a short (a rough line animation test)",
       "calibration": true,
       "expected": {
-        "total": 27
+        "total": 23
       },
       "candidate": {
         "id": "2124524949427958240",
         "url": "https://x.com/rivka_huehhh/status/2124524949427958240",
         "handle": "rivka_huehhh",
         "likes": 943
-      }
+      },
+      "labelSource": "owner 2026-11-29"
     },
     {
       "id": "x-2122526144125980695",
       "rubric": "video",
       "source": "x",
       "label": "reject",
-      "labelStatus": "draft",
-      "basis": "published now; the standard's calibration table rejects it (22/40)",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-11-29: tech demo, not a short (a walk-cycle test with no idea)",
       "calibration": true,
       "expected": {
         "total": 22
@@ -503,7 +506,8 @@
         "url": "https://x.com/jvl3djp/status/2122526144125980695",
         "handle": "jvl3djp",
         "likes": 2527
-      }
+      },
+      "labelSource": "owner 2026-11-29"
     },
     {
       "id": "x-2125370608468775114",
@@ -675,6 +679,111 @@
         "url": "https://x.com/MichaelRusakov/status/2123017165771043327",
         "handle": "MichaelRusakov",
         "likes": 814
+      }
+    },
+    {
+      "id": "x-2116401242591342816",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "labelSource": "owner 2026-11-29",
+      "basis": "owner takedown 2026-11-29: tech demo, not a short (a UE5 creature test that follows the cursor)",
+      "candidate": {
+        "id": "2116401242591342816",
+        "url": "https://x.com/Yokohara_h/status/2116401242591342816",
+        "handle": "Yokohara_h",
+        "likes": 59619
+      }
+    },
+    {
+      "id": "x-2125253343480275008",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "labelSource": "owner 2026-11-29",
+      "basis": "owner takedown 2026-11-29: tool showcase, not a short (a three.js flythrough demo)",
+      "candidate": {
+        "id": "2125253343480275008",
+        "url": "https://x.com/chetaslua/status/2125253343480275008",
+        "handle": "chetaslua",
+        "likes": 3206
+      }
+    },
+    {
+      "id": "x-2123249742519902642",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "labelSource": "owner 2026-11-29",
+      "basis": "owner takedown 2026-11-29: tech demo, not a short (a real-time VFX test in Roblox)",
+      "candidate": {
+        "id": "2123249742519902642",
+        "url": "https://x.com/gen_xcx/status/2123249742519902642",
+        "handle": "gen_xcx",
+        "likes": 330
+      }
+    },
+    {
+      "id": "x-2114567234857353617",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "labelSource": "owner 2026-11-29",
+      "basis": "owner takedown 2026-11-29: tool showcase, not a short (an AI-assisted Unreal build demo)",
+      "candidate": {
+        "id": "2114567234857353617",
+        "url": "https://x.com/xikhar/status/2114567234857353617",
+        "handle": "xikhar",
+        "likes": 5082
+      }
+    },
+    {
+      "id": "x-2117776295534997818",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "labelSource": "owner 2026-11-29",
+      "basis": "owner takedown 2026-11-29: game showcase, not a short (a game-jam platformer)",
+      "candidate": {
+        "id": "2117776295534997818",
+        "url": "https://x.com/xikhar/status/2117776295534997818",
+        "handle": "xikhar",
+        "likes": 15704
+      }
+    },
+    {
+      "id": "x-2122682962647122403",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "labelSource": "owner 2026-11-29",
+      "basis": "owner takedown 2026-11-29: game or tool showcase, not a short (an endless procedural world demo)",
+      "candidate": {
+        "id": "2122682962647122403",
+        "url": "https://x.com/xikhar/status/2122682962647122403",
+        "handle": "xikhar",
+        "likes": 2310
+      }
+    },
+    {
+      "id": "x-2124821277563351374",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "labelSource": "owner 2026-11-29",
+      "basis": "owner takedown 2026-11-29: tool promo, not a short (the account only posts tool promos)",
+      "candidate": {
+        "id": "2124821277563351374",
+        "url": "https://x.com/CrazyKaomei/status/2124821277563351374",
+        "handle": "CrazyKaomei",
+        "likes": 162
       }
     }
   ]
