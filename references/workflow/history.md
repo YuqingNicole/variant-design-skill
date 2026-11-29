@@ -34,6 +34,10 @@ For configuration-driven React pages, `/* zone:hero:start */` / `/* zone:hero:en
 
 The helper checks token metadata under a DS lock; it cannot prove that arbitrary CSS/JS obeys those tokens. Also compare the rendered fonts and token usage against `design-system.css`. Undo first checks that files and variant metadata still match the recorded post-edit state. If the user has edited them since, it refuses without changing live files. Undo restores files, tokens, and comparison together; version numbers advance to record the undo event. It does not change A/C or the selected winner. Saved snapshots are retained even after undo. Do not claim history exists until it has been written.
 
+## Live candidates
+
+[Live Mode](live-mode.md) prepares three ordinary candidates for one browser request. Publication validates them without applying. Only the browser's explicit Accept commits one candidate with the request id; discard writes no variant source. Accept is not select, and one Undo restores the accepted change. A published candidate is byte-sealed; later source, tracked dependency or candidate changes require reconciliation. Keep all prepared baselines and interrupted accept intents.
+
 ## Conflicts, legacy history, and recovery
 
 History mutations use an exclusive `.variant-lock` directory. If another operation is active, wait for that operation to finish. After a crash, inspect the live files, context and snapshots before removing a stale lock; do not automatically steal locks.

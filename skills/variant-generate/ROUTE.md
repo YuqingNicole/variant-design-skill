@@ -26,6 +26,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | Zone edit | `B vary subtle — hero`, `zones A` | `skills/variant-generate/zones.md`, then `references/workflow/history.md` |
 | Undo, recover | `undo B`, `recover` | `references/workflow/history.md` |
 | Pick | `pick B` | `references/workflow/history.md` (select), then `skills/variant-design-system/ROUTE.md` → Design system from a picked direction |
+| Live Mode or browser region picking | `live mode` | `references/workflow/live-mode.md` |
 | Reopen, compare or clean previews | `open B`, `compare`, `clean previews` | `references/workflow/preview.md` |
 | Export, integrate or recover (prepare target baseline before staging; preserve interrupted backups; seal actual handoff before rollback) | `react B`, `export to next`, `integrate B`, interrupted integration/rollback, `copy` | `skills/shared/export.md`; at integration handoff, `references/workflow/delivery-receipt.md` |
 | Context | `show context`, `reset context` | `references/workflow/project-context.md` |
