@@ -152,6 +152,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .x-post blockquote p{margin:0 0 var(--space-3);font-size:18px;line-height:1.5;white-space:pre-line}
 .x-post blockquote footer{font-size:14px;color:var(--site-muted)}.x-post blockquote b{font-weight:500;color:var(--site-ink)}
 .x-post-embed{display:flex;justify-content:center;min-height:0}.x-post-embed[hidden]{display:none}
+.threads-post iframe{display:block;width:100%;max-width:550px;border:0;margin-inline:auto;border-radius:var(--radius-panel)}
 .x-post figcaption{min-height:32px;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);font-size:12px;color:var(--site-muted)}
 .x-post figcaption button{height:32px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px}
 .x-post figcaption a{color:var(--site-brand);text-underline-offset:3px}

@@ -9674,6 +9674,79 @@ export const inspirationItems = [
       "seconds": 193
     },
     "via": "https://www.threads.com/@thezoeteo/post/DgNmatZkkQ3"
+  },
+  {
+    "id": "threads-Dd_6-p_GLtF",
+    "translations": { "en": { "status": "draft" } },
+    "name": "Brainrot went intergalactic: an alien pickup",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.threads.com/@ota.visual/post/Dd_6-p_GLtF",
+    "source": "link-only",
+    "focus": {
+      "zh": "银色羽绒服的外星人来到普通民宅，把星际接人拍成一次尴尬串门。少年上了飞船，仍继续玩手里的木球。",
+      "en": "An alien in a silver puffer jacket arrives at an ordinary house, turning an interstellar pickup into an awkward doorstep visit. Aboard the spaceship, the boy keeps playing with his wooden ball."
+    },
+    "application": {
+      "zh": "把宏大题材落到日常细节上：一件羽绒服、一扇家门和一只玩具，就能制造反差。",
+      "en": "Let an enormous premise play out through ordinary details: a puffer jacket, a front door and a toy."
+    },
+    "publisher": "Katsumi Ota (@ota.visual)",
+    "kind": "threads-post",
+    "designer": "Katsumi Ota",
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T15:07:06.871Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "thread": {
+      "id": "Dd_6-p_GLtF",
+      "author": "Katsumi Ota",
+      "handle": "ota.visual",
+      "date": "2026-10-02",
+      "lang": "en",
+      "text": "Brainrot went intergalactic. Ep.2. Made with AI.",
+      "seconds": 52,
+      "embedHeight": 798
+    }
+  },
+  {
+    "id": "yt--87zR06PkOc",
+    "name": "JAILBIRD: prison through a chicken’s eyes",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.youtube.com/watch?v=-87zR06PkOc",
+    "source": "link-only",
+    "focus": {
+      "zh": "一只鸡被送进人类监狱，鸡眼特写、低机位和铁窗先带来荒诞感，结尾却转向照顾与新的生活。片尾把手绘分镜和 AI 镜头并排展示。",
+      "en": "A chicken enters a human prison. Eye close-ups, low viewpoints and barred windows make the premise strange before it turns toward care and a new life. The ending places drawn storyboards beside the AI shots."
+    },
+    "application": {
+      "zh": "换一个主角，就能改变同一场景的含义：对人是禁闭的地方，对从笼养农场转移来的鸡却可能是新的开始。",
+      "en": "Change the protagonist to change what a place means: a prison can become a fresh start for a chicken rescued from a battery farm."
+    },
+    "publisher": "Andrew Salter",
+    "kind": "youtube-video",
+    "designer": "Andrew Salter",
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T15:16:41.213Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "youtube",
+      "id": "-87zR06PkOc",
+      "channel": "Andrew Salter",
+      "channelUrl": "https://www.youtube.com/@andrewsalter7932",
+      "date": "2025-06-09",
+      "seconds": 219
+    },
+    "via": "https://www.threads.com/@aiposthub/post/DLG9ka9h6Jx",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 

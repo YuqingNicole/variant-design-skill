@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T12:19:43.802Z",
+  "updatedAt": "2026-11-29T15:16:41.213Z",
   "source": "YouTube Data API v3 search",
   "reviewPolicy": "Candidates reach the library only through youtube-publish.mjs, which reads YouTube's own thumbnails and writes bilingual notes into a pull request that merges itself once CI passes. Nothing from a video is downloaded or kept.",
   "candidates": [
@@ -68,6 +68,59 @@
         },
         "below": [],
         "at": "2026-11-29T12:19:43.802Z"
+      }
+    },
+    {
+      "id": "-87zR06PkOc",
+      "url": "https://www.youtube.com/watch?v=-87zR06PkOc",
+      "title": "JAILBIRD",
+      "channel": "Andrew Salter",
+      "channelUrl": "https://www.youtube.com/@andrewsalter7932",
+      "text": "",
+      "capturedAt": "2026-11-29T15:16:41.215Z",
+      "query": "Ego Lite: Threads AIFF selection → filmmaker’s portfolio → original YouTube release",
+      "group": "manual",
+      "status": "published",
+      "seconds": 219,
+      "publishedAt": "2025-06-09",
+      "via": "https://www.threads.com/@aiposthub/post/DLG9ka9h6Jx",
+      "entry": "yt--87zR06PkOc",
+      "watched": true,
+      "reviewedAt": "2026-11-29",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "A chicken entering a human prison reverses what captivity and a fresh start mean."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The arrival and care story resolves in an explanatory end card, followed by storyboard comparisons."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Low viewpoints, feather close-ups and prison interiors retain a coherent visual treatment; the ending shows the drawn shot plans."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The filmmaker documents his own illustrated storyboards and AI refinement, with the chicken as the central viewpoint."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The unusual protagonist is an immediate hook, though the reflective documentary treatment and long illustrated ending are slower than a visual gag."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-29T15:16:41.213Z"
       }
     }
   ]

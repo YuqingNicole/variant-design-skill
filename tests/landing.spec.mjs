@@ -1629,6 +1629,25 @@ test('a YouTube video shows its thumbnail, loads nothing from YouTube but that p
  await page.goto('/privacy');await expect(page.getByText('Public videos on YouTube')).toBeVisible();
 });
 
+test('a Threads original loads its official player only on request and keeps its source on a narrow page',async({page})=>{
+ const entry=readLibrary().items.find(i=>i.kind==='threads-post');expect(entry,'the library has an original Threads video').toBeTruthy();
+ const requests=[];page.on('request',r=>{if(new URL(r.url()).hostname==='www.threads.com')requests.push(r.url())});
+ await page.route('https://www.threads.com/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Threads official post</title>'}));
+ await page.goto(`/zh/inspiration/${entry.id}`);await hydrated(page);
+ await expect(page.locator('.threads-post blockquote')).toContainText(entry.thread.author);
+ await expect(page.locator('.insp-detail-ai')).toHaveText('AI 参与制作');
+ await expect(page.locator('.threads-post iframe')).toHaveCount(0);expect(requests).toEqual([]);
+ await page.getByRole('button',{name:'加载 Threads 原帖视频'}).click();
+ const frame=page.locator('.threads-post iframe');await expect(frame).toHaveAttribute('src',`${entry.url}/embed`);
+ await expect(frame).toHaveAttribute('referrerpolicy','strict-origin-when-cross-origin');
+ await expect(page.getByRole('link',{name:'在 Threads 上打开'})).toHaveAttribute('href',entry.url);
+ await page.setViewportSize({width:390,height:844});
+ expect(await frame.evaluate(el=>el.getBoundingClientRect().width<=el.parentElement.getBoundingClientRect().width+1)).toBe(true);
+ expect(await frame.evaluate(el=>el.getBoundingClientRect().top<document.querySelector('h1').getBoundingClientRect().top)).toBe(true);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.goto('/privacy');await expect(page.getByText('Public posts on Threads')).toBeVisible();
+});
+
 test('every indexable page names our share image', () => {
  const dist=new URL('../website/dist/',import.meta.url);
  for(const p of ['index.html','zh/index.html','docs/index.html','browse/design-motion/index.html']){
