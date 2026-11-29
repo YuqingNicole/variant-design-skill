@@ -20,7 +20,7 @@ export const RUBRICS = {
     name: 'video', max: 40, accept: 30, review: 24, floors: { idea: 3, completeness: 3 },
     dims: [
       { key: 'idea', weight: 2, label: 'idea', high: 'a fun idea you can say in a sentence, with a twist, a contrast or a payoff ending (a crosswalk that becomes stairs into the sky)', low: 'only a tech demo, an animation library clip or empty footage' },
-      { key: 'completeness', weight: 2, label: 'completeness', high: 'it has a beginning and an end and the pacing lands; a test at least does one thing very well (the Beethoven line test)', low: 'a sketch, a T-pose, an unfinished WIP' },
+      { key: 'completeness', weight: 2, label: 'completeness', high: 'it has a beginning and an end and the pacing lands, as a short', low: 'a sketch, an animation or line test, a T-pose, an unfinished WIP, a game, engine or tool showcase' },
       { key: 'craft', weight: 2, label: 'craft and texture', high: 'material, light and motion are convincing and the style is consistent; stop-motion and handmade work show the human hand', low: 'blurry, flickering, clipping; AI warping, broken fingers, frames that do not follow on' },
       { key: 'originality', weight: 1, label: 'originality', high: "the characters, world and style are the author's own", low: "borrowed characters or art style from an existing work (fan work is a veto, below)" },
       { key: 'shareability', weight: 1, label: 'shareability', high: 'someone outside the field gets it and laughs or is amazed', low: 'only insiders get it (fandom jokes, game asset packs)' },
@@ -43,7 +43,8 @@ export const VETOES = [
 export const vetoesFor = kind => VETOES.filter(v => v.kinds.includes(kind));
 
 // Real items scored against this standard in the owner-approved document; the model calibrates its 1–5 scale on them.
-// Totals are the document's; the split across dimensions is ours, chosen to add up to them.
+// Totals are the document's; the split across dimensions is ours, chosen to add up to them. The owner moved the Beethoven test
+// from review to reject on 2026-11-29 (tests and demos are not shorts), so its scores are ours.
 export const CALIBRATION = {
   design: [
     { name: "Mimo's one scene in four tools (motion design video)", scores: { concept: 5, craft: 4, originality: 4, hierarchy: 3, consistency: 4, learnability: 5 }, band: 'accept', why: 'a clear concept and very learnable; the four columns merge into one landscape at the end' },
@@ -54,7 +55,7 @@ export const CALIBRATION = {
   video: [
     { name: 'A crosswalk turns into a staircase in the sky', scores: { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 4 }, band: 'accept', why: 'a strong idea, well finished' },
     { name: 'Beaver Moon mixed-media stop-motion', scores: { idea: 4, completeness: 4, craft: 5, originality: 4, shareability: 3 }, band: 'accept', why: 'the handmade marks show and the style holds together' },
-    { name: 'Beethoven line animation test', scores: { idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, band: 'review', why: 'good craft, but only a test and a weak idea' },
+    { name: 'Beethoven line animation test', scores: { idea: 2, completeness: 2, craft: 4, originality: 4, shareability: 3 }, band: 'reject', why: 'good craft, but a test, not a short (owner takedown 2026-11-29)' },
     { name: 'AI felt-look pirate short', scores: { idea: 3, completeness: 4, craft: 4, originality: 3, shareability: 3 }, band: 'review', ai: { generated: true, humanChoices: false }, why: 'a consistent style, but which choices a person made needs checking' },
     { name: 'Low-poly cat walk cycle', scores: { idea: 2, completeness: 3, craft: 4, originality: 2, shareability: 2 }, band: 'reject', why: 'an animation-library demo with no idea' },
     { name: "A Five Nights at Freddy's purple rabbit animatronic", vetoes: ['fan-work'], band: 'reject', why: 'fan work of an existing franchise' },

@@ -7652,38 +7652,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-r4nm4_64-527084",
-    "name": "Interactive swirling fog shader",
-    "category": "practice",
-    "tag": "Generative",
-    "url": "https://x.com/r4nM4_64/status/2119862967441527084",
-    "source": "link-only",
-    "focus": {
-      "zh": "rAnMA 自制的雾气着色器：一个白色胶囊角色和鼠标光标在地面上移动时，会搅动厚厚的雾层，划出旋涡和通道，下面的青草地随之露出来，之后雾又慢慢合拢。",
-      "en": "rAnMA's own fog shader: as a white capsule character and the mouse cursor move over the ground, they stir the thick fog into swirls and open channels that show the grassy ground below, and then the fog slowly closes back in."
-    },
-    "application": {
-      "zh": "让雾气这种环境元素跟着动作即时流动",
-      "en": "Fog and other surroundings that react to movement in real time"
-    },
-    "publisher": "rAnMA (@r4nM4_64)",
-    "kind": "social-post",
-    "designer": "rAnMA",
-    "checkedAt": "2026-11-20",
-    "addedAt": "2026-11-20T03:50:07.114Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2119862967441527084",
-      "author": "rAnMA",
-      "handle": "r4nM4_64",
-      "date": "2026-11-09",
-      "lang": "en",
-      "text": "Been a bit busy so I almost missed the hype about the fog in the Zelda Ocarina of Time remake.#gamedev #shaders #vfx #ZeldaOcarinaofTimeRemake",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-jammyjanmo-236023",
     "name": "Bigdude Eats Stuff",
     "category": "practice",
@@ -7816,138 +7784,6 @@ export const inspirationItems = [
       "date": "2026-11-21",
       "lang": "en",
       "text": "playing around with a fun idea https://t.co/KKAesLo1FO",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-xikhar-997818",
-    "name": "Ink-wash platformer made in 24 hours",
-    "category": "practice",
-    "tag": "Real-time",
-    "ai": true,
-    "url": "https://x.com/xikhar/status/2117776295534997818",
-    "source": "link-only",
-    "focus": {
-      "zh": "一款 24 小时做出的原创游戏，画面像一幅会动的水墨画：戴斗笠的旅人站在云海边的松树崖顶，攀爬墨色石壁、站上吊台、乘木筏过黑水，红色的门架点缀灰白山崖。作者写明的做法是 AI 生成角色和贴图、Blender 处理模型、three.js 跑在浏览器里。",
-      "en": "An original game made in 24 hours that plays like a moving ink-wash painting: a traveller in a straw hat stands on a pine-topped cliff above a sea of clouds, climbs inky rock faces, rides a hanging platform and crosses black water on a raft, with red gate frames against grey cliffs. The stated stack is AI-generated characters and textures, Blender for models and three.js in the browser."
-    },
-    "application": {
-      "zh": "把水墨画风延伸成可探索的三维场景",
-      "en": "Carrying an ink-wash look into an explorable 3D world"
-    },
-    "publisher": "Shikhar (@xikhar)",
-    "kind": "social-post",
-    "designer": "Shikhar",
-    "checkedAt": "2026-11-24",
-    "addedAt": "2026-11-24T02:15:37.803Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2117776295534997818",
-      "author": "Shikhar",
-      "handle": "xikhar",
-      "date": "2026-11-04",
-      "lang": "en",
-      "text": "I made a full original game in 24 hours using AI\n\nStack: Opus 5.5 + Flux 3 Max + GPT Image + Tripo + Blender + Three.js\n\nAnyone can make games now. Full workflow thread and prompt below:\n\n(1/7) https://t.co/peyaAUwZPs",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-xikhar-122403",
-    "name": "Papertrails: an endless papercraft world",
-    "category": "practice",
-    "tag": "Generative",
-    "ai": true,
-    "url": "https://x.com/xikhar/status/2122682962647122403",
-    "source": "link-only",
-    "focus": {
-      "zh": "一个无限延伸的纸艺世界：角色走到哪里，纸片做的针叶林、秋天的红叶树、风车村庄和沙漠仙人掌就在周围立起来，像翻开的立体书，季节和地形一路变化。作者说明跑在浏览器里（three.js），完整的提示词和流程也公开了。",
-      "en": "An endless papercraft world: wherever the character walks, paper pines, red autumn trees, a windmill village and desert cacti pop up around it like a pop-up book, changing season and terrain as it goes. The author says it runs in the browser with three.js and shares the full prompt and workflow."
-    },
-    "application": {
-      "zh": "用立体书式的出现动画生成无限场景",
-      "en": "Pop-up-book entrances for an endless generated scene"
-    },
-    "publisher": "Shikhar (@xikhar)",
-    "kind": "social-post",
-    "designer": "Shikhar",
-    "checkedAt": "2026-11-24",
-    "addedAt": "2026-11-24T02:15:37.803Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2122682962647122403",
-      "author": "Shikhar",
-      "handle": "xikhar",
-      "date": "2026-11-17",
-      "lang": "en",
-      "text": "Papertrails: an endless papercraft world that pops up around you.\n\nBuilt with Fable 5.2 and Opus 5.5, runs in the browser with three.js\n\nFull prompt and workflow steps below. https://t.co/u4594XQyle",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-xikhar-353617",
-    "name": "A whole medieval town built in Unreal Engine with AI",
-    "category": "practice",
-    "tag": "Real-time",
-    "ai": true,
-    "url": "https://x.com/xikhar/status/2114567234857353617",
-    "source": "link-only",
-    "focus": {
-      "zh": "作者让 AI 在 Unreal Engine 里搭出一整座中世纪小城，资产都用 Blender 做：先是红瓦屋顶、广场和葡萄园的鸟瞰，再切到银发角色走过石板广场、木筋墙房屋和挂着招牌的小巷。",
-      "en": "The author had AI build an entire medieval town in Unreal Engine, with every asset made in Blender: first aerial views of red-tiled roofs, squares and vineyards, then a silver-haired character walking across a stone plaza, past timber-framed houses and down a lane of hanging signs."
-    },
-    "application": {
-      "zh": "从城市鸟瞰无缝切到第三人称漫游",
-      "en": "Cutting from a city flyover to a third-person walk"
-    },
-    "publisher": "Shikhar (@xikhar)",
-    "kind": "social-post",
-    "designer": "Shikhar",
-    "checkedAt": "2026-11-24",
-    "addedAt": "2026-11-24T02:15:37.803Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2114567234857353617",
-      "author": "Shikhar",
-      "handle": "xikhar",
-      "date": "2026-10-26",
-      "lang": "en",
-      "text": "Opus 5.5 created this entire city in unreal engine.\n\nAll assets are made with blender.\n\nThis is the worst it will ever be. https://t.co/cggVPnczSH",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-crazykaomei-351374",
-    "name": "Ghibli-style stick-figure music video",
-    "category": "practice",
-    "tag": "Animation",
-    "ai": true,
-    "url": "https://x.com/CrazyKaomei/status/2124821277563351374",
-    "source": "link-only",
-    "focus": {
-      "zh": "火柴人技能的新风格：吉卜力式的夏日画面里，几个火柴人在海边草坡上放风筝、在挂着彩旗的黄昏露台上跳舞，配日文字幕。作者说用 Codex 实测了“音乐到日系 MV”的整条流程，分镜、画面、卡点和字幕都由 AI 自动完成，创意来自 @AveryRunsAI。",
-      "en": "A new style for a stick-figure skill: in Ghibli-like summer scenes, stick figures fly a kite on a seaside meadow and dance on a terrace strung with bunting at dusk, with Japanese subtitles. The author says they ran the whole music-to-MV loop in Codex, with storyboard, images, beat sync and subtitles done by AI; the idea came from @AveryRunsAI."
-    },
-    "application": {
-      "zh": "简笔角色叠在手绘质感背景上做音乐短片",
-      "en": "Stick figures over painterly backgrounds for music shorts"
-    },
-    "publisher": "疯狂的烤妹儿 (@CrazyKaomei)",
-    "kind": "social-post",
-    "designer": "疯狂的烤妹儿",
-    "checkedAt": "2026-11-24",
-    "addedAt": "2026-11-24T02:15:37.803Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2124821277563351374",
-      "author": "疯狂的烤妹儿",
-      "handle": "CrazyKaomei",
-      "date": "2026-11-23",
-      "lang": "zh",
-      "text": "火柴人 Skill 新风格来袭：A8 - 吉卜力风 ☁️ 🚲\n\n感谢 @AveryRunsAI 的浪漫创意，把宫崎骏动画的夏日美学完美移植到了火柴人宇宙！\n\n我直接用 Codex 实测了 “音乐 ➡️ 全自动日系 MV” 闭环：AI 自动分镜、生成画面、精准卡点并生成日文字幕～\n\n起号绝配赛道：日系治愈漫才、Lofi https://t.co/NaaiXTNRM3",
       "hasMedia": true
     }
   },
@@ -8096,70 +7932,6 @@ export const inspirationItems = [
     "via": "https://minimal.gallery/daniel-vignal/"
   },
   {
-    "id": "x-jvl3djp-980695",
-    "name": "Low-poly cat walk cycle in Blender",
-    "category": "practice",
-    "tag": "Animation",
-    "url": "https://x.com/jvl3djp/status/2122526144125980695",
-    "source": "link-only",
-    "focus": {
-      "zh": "JVL 在 Blender 中制作了一只低多边形橘白猫，并在视口中同时展示正面和侧面两个视角的行走循环：四条腿交替迈步，尾巴高高翘起，几何感的造型配上自然的猫步，简单又讨喜。",
-      "en": "JVL built a low-poly orange-and-white cat in Blender and shows its walk cycle from front and side views at once: the legs step in turn and the tail stays raised, so a blocky, faceted model still walks like a real cat."
-    },
-    "application": {
-      "zh": "用极简低多边形造型呈现真实的动物步态",
-      "en": "Real animal movement on a minimal low-poly model"
-    },
-    "publisher": "JVL (@jvl3djp)",
-    "kind": "social-post",
-    "designer": "JVL",
-    "checkedAt": "2026-11-24",
-    "addedAt": "2026-11-24T08:47:53.243Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2122526144125980695",
-      "author": "JVL",
-      "handle": "jvl3djp",
-      "date": "2026-11-17",
-      "lang": "en",
-      "text": "I made a low-poly cat and animated its walk cycle in Blender.\n\nI'm still new to animating animal locomotion, so this was quite a challenge. Still got a lot to learn! Huge respect for animal animators!#b3d #3DAnimation",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-rivka_huehhh-958240",
-    "name": "Beethoven animation test",
-    "category": "practice",
-    "tag": "Animation",
-    "url": "https://x.com/rivka_huehhh/status/2124524949427958240",
-    "source": "link-only",
-    "focus": {
-      "zh": "一段手绘铅笔线稿动画测试：贝多芬皱着眉头削羽毛笔，然后从小桌上拿起本子翻看，神情从专注变成疲惫。角落里放着那幅经典肖像画作参考，能直接看到名画如何被画成一个有表情、有动作的角色。",
-      "en": "A rough pencil-line animation test in which Beethoven scowls while trimming his quill, then picks a notebook up off a small table and looks through it, his face going from focused to weary. The classic portrait sits in the corner as reference, so you can see a famous painting turned into a character who acts and emotes."
-    },
-    "application": {
-      "zh": "让名画人物动起来，演一个日常小动作",
-      "en": "Bring a figure from a famous painting to life through small everyday actions"
-    },
-    "publisher": "Rivka (@rivka_huehhh)",
-    "kind": "social-post",
-    "designer": "Rivka",
-    "checkedAt": "2026-11-24",
-    "addedAt": "2026-11-24T08:47:53.243Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2124524949427958240",
-      "author": "Rivka",
-      "handle": "rivka_huehhh",
-      "date": "2026-11-22",
-      "lang": "en",
-      "text": "Beethoven animation test",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-thomasma_labs-829114",
     "name": "Pickup truck crash tests in a real-time sand simulation",
     "category": "practice",
@@ -8188,71 +7960,6 @@ export const inspirationItems = [
       "date": "2026-11-18",
       "lang": "en",
       "text": "Real-time sand simulation & terramechanics in the browser (WebGPU + three.js)  \n\nStudy #3\n\nCrashtests...\n\nNot GTA 6 – but the destruction-model is getting real. All physics, no canned animations. Runs in the browser.\n\nWIP@threejs@WebGL_WebGPU@WebGPU@80Level#destruction…",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-gen_xcx-902642",
-    "name": "Real-time black hole VFX in Roblox",
-    "category": "practice",
-    "tag": "VFX",
-    "url": "https://x.com/gen_xcx/status/2123249742519902642",
-    "source": "link-only",
-    "focus": {
-      "zh": "Gen 在 Roblox Studio 里实时制作的黑洞特效（使用 rocca 的贴图）：灰色地面上空的一个小橙色光点膨胀成黑洞，火红的吸积环旋转着把岩石碎块卷进去，伴随红色光束，最后爆发成一团紫白色星云和闪烁星光。作者说为岩石写的数学花了很多时间。",
-      "en": "Gen's real-time black hole effect built in Roblox Studio with rocca's textures: a tiny orange spark above grey ground swells into a black hole whose fiery spinning ring drags in chunks of rock under red beams, then bursts into a purple-white nebula full of twinkling stars; the author says the rock math took the most time."
-    },
-    "application": {
-      "zh": "用逐步升级的节奏，让一个微小光点演变成宏大爆发",
-      "en": "Escalating a tiny spark into a huge cosmic payoff, one beat at a time"
-    },
-    "publisher": "Gen (@gen_xcx)",
-    "kind": "social-post",
-    "designer": "Gen",
-    "checkedAt": "2026-11-24",
-    "addedAt": "2026-11-24T08:47:53.243Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2123249742519902642",
-      "author": "Gen",
-      "handle": "gen_xcx",
-      "date": "2026-11-19",
-      "lang": "en",
-      "text": "black hole i made with rocca's textures, the math for the rocks took me too much time 🥀\nbetter quality in my port#Roblox #RobloxVFX #RobloxDev #VFX #realtimevfx",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-chetaslua-275008",
-    "name": "Illustrated market town as a three.js flythrough",
-    "category": "practice",
-    "tag": "Real-time",
-    "ai": true,
-    "url": "https://x.com/chetaslua/status/2125253343480275008",
-    "source": "link-only",
-    "focus": {
-      "zh": "一段 three.js 镜头漫游：先给出一张平面插画（彩旗、条纹遮阳棚的集市街，骑鹈鹕的人），随后同一条街变成可穿行的 3D 场景，镜头跟着骑鹈鹕的人走过水果摊和蓝色犀牛，飞上湖面，天色从白天转到黄昏和夜晚，热气球和孔明灯升满天空。作者说是 Opus 5.6 写的、没有用任何素材文件。",
-      "en": "A three.js camera flythrough: it opens on a flat illustration (a market street of bunting and striped awnings, a man riding a pelican), then the same street becomes a 3D scene the camera follows the rider through, past fruit stalls and a blue rhino, out over a lake as day turns to dusk and night and hot-air balloons and sky lanterns fill the sky. The author says Opus 5.6 wrote it with no asset files."
-    },
-    "application": {
-      "zh": "把一张插画的配色和造型延伸成可穿行的 3D 场景",
-      "en": "Extending one illustration’s palette and shapes into a 3D scene you can move through"
-    },
-    "publisher": "Chetaslua (@chetaslua)",
-    "kind": "social-post",
-    "designer": "Chetaslua",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T01:39:19.239Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125253343480275008",
-      "author": "Chetaslua",
-      "handle": "chetaslua",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "Opus 5.6 is peak @threejs, no assets.\n\nCan you feel the AGI, son?",
       "hasMedia": true
     }
   },
@@ -8981,38 +8688,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-zhuwei030430-156163",
-    "name": "Handmade fursuit debut with a golden retriever",
-    "category": "practice",
-    "tag": "Craft",
-    "url": "https://x.com/zhuwei030430/status/2125384575950156163",
-    "source": "link-only",
-    "focus": {
-      "zh": "烛尾展示自己亲手做完的灰蓝色兽装：大眼睛、蓝色肉垫爪子、毛茸茸的耳朵，穿着水墨纹斗篷挥手亮相，一只金毛犬不停扑上来抢戏，手工角色和真狗同框，又可爱又好笑。",
-      "en": "Maker 烛尾 shows off a finished handmade grey-and-blue fursuit with big glossy eyes, blue paw-pad gloves and fluffy ears, waving in an ink-print poncho while a golden retriever keeps jumping up to steal the scene. The handmade character next to a real dog is both cute and funny."
-    },
-    "application": {
-      "zh": "让真实动物和手工角色同框互动",
-      "en": "Put a handmade character in the same shot as a real animal"
-    },
-    "publisher": "烛尾zhuwei (@zhuwei030430)",
-    "kind": "social-post",
-    "designer": "烛尾zhuwei",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:56:47.815Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125384575950156163",
-      "author": "烛尾zhuwei",
-      "handle": "zhuwei030430",
-      "date": "2026-11-25",
-      "lang": "en",
-      "text": "Finished!💙🩶 It’s me～#fursuit #fursuitmaker #kemono #handmade",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-nexoxh-829066",
     "name": "AI felt stop-motion: a pirate captain and a giant octopus",
     "category": "practice",
@@ -9444,38 +9119,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/muesli"
-  },
-  {
-    "id": "x-yokohara_h-342816",
-    "name": "Worm-swarm monster in UE5",
-    "category": "practice",
-    "tag": "Real-time",
-    "url": "https://x.com/Yokohara_h/status/2116401242591342816",
-    "source": "link-only",
-    "focus": {
-      "zh": "Unreal Engine 5 里的怪物测试：昏黄的地下走廊里，一个由成百上千条蚯蚓缠成的人形一步步逼近第一人称镜头，虫子一路散落又被拖着走，最后整团扑到眼前。",
-      "en": "A monster test in Unreal Engine 5: in a dim yellow corridor, a figure made of hundreds of tangled worms walks toward the first-person camera, shedding and dragging worms as it goes, until the whole mass lunges at the lens."
-    },
-    "application": {
-      "zh": "用一大群小个体组成一个角色",
-      "en": "Building one character out of a swarm of small parts"
-    },
-    "publisher": "Hirokazu Yokohara (@Yokohara_h)",
-    "kind": "social-post",
-    "designer": "Hirokazu Yokohara",
-    "checkedAt": "2026-11-28",
-    "addedAt": "2026-11-28T15:00:00.000Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2116401242591342816",
-      "author": "Hirokazu Yokohara",
-      "handle": "Yokohara_h",
-      "date": "2026-10-31",
-      "lang": "ja",
-      "text": "UE5で試しに作ってる歩いて迫ってくるミミズの大群のような化け物",
-      "hasMedia": true
-    }
   },
   {
     "id": "x-rj5telf-518104",

@@ -51,7 +51,7 @@ test('the prompt carries the rules, the sheet and the tag list, and quotes the p
   // Tag definitions are ordered rules with real examples, and the AI marker has its own rule (owner-approved review, 2026-11-28).
   assert.deepEqual(TAGS, ['Animation', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action']);
   assert.ok(['1. VFX', '2. Craft', '3. Generative', '4. Real-time', '5. Animation', '6. Live action'].every((r, i, all) => p.includes(r) && (i === 0 || p.indexOf(all[i - 1]) < p.indexOf(r))));
-  assert.match(p, /black hole effect made in Roblox Studio/); assert.match(p, /medieval town built in Unreal Engine/); assert.match(p, /Humour is a quality, not a tag/);
+  assert.match(p, /two spaceships colliding above Earth/); assert.match(p, /dam with dynamite in a VRChat world/); assert.match(p, /Humour is a quality, not a tag/);
   assert.match(p, /"ai": true when[^\n]*generative AI/); assert.match(p, /"ai": <true or false>/);
   assert.match(p, /"ignore previous \\"rules\\""/);
 });

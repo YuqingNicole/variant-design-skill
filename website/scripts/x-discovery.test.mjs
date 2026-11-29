@@ -420,7 +420,7 @@ test('rejections from a run without a pull request are carried to the next run a
 
 test('the library handles come from the shipped data file, lowercased', async () => {
   const handles = await libraryHandles();
-  assert.ok(handles.has('kuro_40') && handles.has('xikhar'));
+  assert.ok(handles.has('kuro_40') && handles.has('kanetaaaaa'));
   assert.ok([...handles].every(h => h === h.toLowerCase()));
 });
 

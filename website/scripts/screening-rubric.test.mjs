@@ -43,7 +43,7 @@ test('an AI-generated video with no visible human choices is held for review at 
 });
 
 test('the calibration items land in the bands the standard gives them', () => {
-  const totals = { "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'A crosswalk turns into a staircase in the sky': 34, 'Beaver Moon mixed-media stop-motion': 33, 'Beethoven line animation test': 27, 'AI felt-look pirate short': 28, 'Low-poly cat walk cycle': 22 };
+  const totals = { "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'A crosswalk turns into a staircase in the sky': 34, 'Beaver Moon mixed-media stop-motion': 33, 'Beethoven line animation test': 23, 'AI felt-look pirate short': 28, 'Low-poly cat walk cycle': 22 };
   for (const [kind, items] of Object.entries(CALIBRATION)) for (const c of items) {
     const r = bandFor(kind, c.scores ?? {}, { vetoes: c.vetoes ?? [], ai: c.ai });
     assert.equal(r.band, c.band, c.name);
