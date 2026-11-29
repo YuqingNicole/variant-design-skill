@@ -9828,6 +9828,70 @@ export const inspirationItems = [
       "text": "ワールド「パッラパラのチャーハンが作れるワールド」を公開しました！\n\nパッラパラのチャーハンを作りましょう。出来具合で点数が付きますよ！\n\n#VRChat\n#VRChatワールド紹介\n\n👇ワールドリンク👇\nhttps://t.co/wrlTPhDYlE",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-beigesthetic_-342738",
+    "name": "FAITH: winged girl and soldier in a misty city",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/beigesthetic_/status/2125722454723342738",
+    "source": "link-only",
+    "focus": {
+      "zh": "动漫风三维短片《FAITH》：赤脚的白发白裙少女与戴头盔、持枪的黑色剪影士兵，穿过雾气弥漫、飘着细雪的混凝土城市，她最后长出翅膀，镜头转入霓虹夜城。柔光、胶片颗粒和逆光剪影让它像一段电影预告。",
+      "en": "FAITH, an anime-style 3D short: a barefoot white-haired girl in a white dress and a helmeted, armed soldier seen in dark silhouette cross a foggy concrete city in light snow; she grows wings and the film cuts to a neon city at night. Soft bloom, film grain and backlit silhouettes make it feel like a film trailer."
+    },
+    "application": {
+      "zh": "用一明一暗两个剪影讲两个角色的关系",
+      "en": "One light and one dark silhouette to tell a two-character story"
+    },
+    "publisher": "Beige (@beigesthetic_)",
+    "kind": "social-post",
+    "designer": "Beige",
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T02:41:29.623Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125722454723342738",
+      "author": "Beige",
+      "handle": "beigesthetic_",
+      "date": "2026-11-25",
+      "lang": "ja",
+      "text": "動画の画質を最高に設定してみて〜",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-picassotrigger8-728741",
+    "name": "Lollipop dance: scribbly hand-drawn girls",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/picassotrigger8/status/2125080482035728741",
+    "source": "link-only",
+    "focus": {
+      "zh": "潦草手绘的动画：板着脸的蓝发女孩被粉发女孩递上一根棒棒糖，一舔之后眼睛发亮，两人在迷幻渐变背景前手舞足蹈，最后贴脸大笑。荧光撞色和抖动的线条让情绪转折很有感染力。",
+      "en": "A scribbly hand-drawn animation: a scowling blue-haired girl is handed a lollipop by a pink-haired girl, lights up after one lick, and the two dance against psychedelic gradients before ending cheek to cheek, laughing. Neon clashing colour and jittery lines make the mood swing infectious."
+    },
+    "application": {
+      "zh": "用粗糙笔触和饱和撞色放大情绪转折",
+      "en": "Rough linework and clashing saturated colour to amplify a mood shift"
+    },
+    "publisher": "✨内田清輝・グ弍✨ (@picassotrigger8)",
+    "kind": "social-post",
+    "designer": "✨内田清輝・グ弍✨",
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T02:41:29.737Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125080482035728741",
+      "author": "✨内田清輝・グ弍✨",
+      "handle": "picassotrigger8",
+      "date": "2026-11-24",
+      "lang": "zxx",
+      "text": "",
+      "hasMedia": true
+    }
   }
 ];
 
