@@ -89,3 +89,9 @@ test('three variations save as a draft, survive reload and accept as one undoabl
   assert.equal((await invoke('/api/canvas/projects',null,'GET')).payload.length,2);
  }finally{global.fetch=oldFetch;for(const [name,value] of [['CANVAS_DATA_DIR',oldDir],['ANTHROPIC_API_KEY',oldKey]]){if(value===undefined)delete process.env[name];else process.env[name]=value;}fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('invalid generated CSS gets one repair and every direction still validates before save',async()=>{
+ const oldFetch=global.fetch,oldKey=process.env.ANTHROPIC_API_KEY,calls=[];process.env.ANTHROPIC_API_KEY='test-only';
+ global.fetch=async(_url,init)=>{const input=JSON.parse(init.body),prompt=input.messages[0].content,direction=prompt.match(/Direction ([ABC]):/)?.[1],repair=prompt.includes('REPAIR VALIDATION FAILURE');calls.push({direction,repair});const doc=createLanding(direction);if(direction==='A'&&!repair)doc.root.styles.padding='20px 20px 20px 20px';if(repair){assert(prompt.includes('Unsupported style: padding'));assert(prompt.includes('20px 20px 20px 20px'));}return new Response(JSON.stringify({content:[{type:'text',text:JSON.stringify(doc)}]}));};
+ try{const result=await invoke('/api/canvas/documents',{brief:'Repair CSS'},'POST',{host:'variant.example',origin:'https://variant.example'});assert.equal(result.status,200);assert.equal(calls.length,4);assert.deepEqual(calls.filter(c=>c.repair),[{direction:'A',repair:true}]);assert.equal(result.payload.documents.A.root.styles.padding,createLanding('A').root.styles.padding);}finally{global.fetch=oldFetch;if(oldKey===undefined)delete process.env.ANTHROPIC_API_KEY;else process.env.ANTHROPIC_API_KEY=oldKey;}
+});

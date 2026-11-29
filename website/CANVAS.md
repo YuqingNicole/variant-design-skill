@@ -9,7 +9,7 @@ npm ci --prefix website
 npm run dev --prefix website -- --port 4188
 ```
 
-Open `http://127.0.0.1:4188/lab/canvas`. The default create action starts with three explicitly labeled built-in layouts. With a provider configured, the separate AI generation action requests three structured documents and saves them only after all pass validation. The brief becomes editable introductory copy. Use the layer list or double-click canvas text to edit. Images are PNG/JPEG/WebP up to 2 MB and are embedded in the document/export.
+Open `http://127.0.0.1:4188/lab/canvas`. The default create action starts with three explicitly labeled built-in layouts. With a provider configured, the separate AI generation action requests three structured documents and saves them only after all pass validation. A document that fails validation receives one model repair pass, then runs through the same validator again; an unsuccessful repair fails the request without saving any direction. The brief becomes editable introductory copy. Use the layer list or double-click canvas text to edit. Images are PNG/JPEG/WebP up to 2 MB and are embedded in the document/export.
 
 Projects persist to `website/.canvas-data/<uuid>.json`. Embedded images are stored once per file, however many undo snapshots reference them; set `CANVAS_DATA_DIR` to use another local directory. The browser remembers the last project ID, not the document itself. Keep this directory backed up. Project links work on the same server; they are not public sharing links. New projects retain old project files.
 
