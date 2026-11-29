@@ -7,7 +7,7 @@ import './home.css';
 import { useLocale } from './i18n/LocaleProvider';
 // What the site keeps and requests, checked against the code (docs/drafts/measurement-method.md §5, docs/accounts.md).
 // When accounts, storage keys, analytics or third-party requests change, change this page in the same commit.
-const updated = '2026-11-23';
+const updated = '2026-11-29';
 const issues = 'https://github.com/YuqingNicole/variant-design-skill/issues/new';
 const m={
  title:{zh:'隐私说明',en:'Privacy'},
@@ -24,7 +24,7 @@ const m={
 type Row={title:Localized;text:Localized};
 const account:Row[]=[
  {title:{zh:'保存什么',en:'What we keep'},text:{zh:'你的邮箱；用 Google 登录时，还有 Google 提供的名字和头像；你收藏的参考和写的笔记。为了登录安全，Supabase 还会记录登录时间和 IP 地址等日志。',en:'Your email; with Google sign-in, the name and picture Google provides; the references you save and the notes you write. For sign-in security, Supabase also logs details such as sign-in times and IP addresses.'}},
- {title:{zh:'用来做什么',en:'What it is for'},text:{zh:'让你登录，并在不同设备上同步收藏。我们可能看不对应到个人的汇总数字（比如一条参考被收藏了多少次）来改进灵感库。不用你的邮箱发营销邮件，不出售，也不交给赞助方。',en:'Signing you in and syncing your saves across devices. We may look at totals that do not identify anyone (such as how many times a reference was saved) to improve the library. Your email is not used for marketing, not sold and not given to sponsors.'}},
+ {title:{zh:'用来做什么',en:'What it is for'},text:{zh:'让你登录，并在不同设备上同步收藏。我们可能看不对应到个人的汇总数字（比如一条参考被收藏了多少次）来改进灵感库。页脚可能显示账号总数和昨天新注册的人数（账号满 100 个才显示，不显示任何人的名字或头像）。不用你的邮箱发营销邮件，不出售，也不交给赞助方。',en:'Signing you in and syncing your saves across devices. We may look at totals that do not identify anyone (such as how many times a reference was saved) to improve the library. The footer may show how many accounts there are and how many were created yesterday (only once there are at least 100, and never anyone’s name or picture). Your email is not used for marketing, not sold and not given to sponsors.'}},
  {title:{zh:'存在哪里',en:'Where it is kept'},text:{zh:'维护者的 Supabase 项目。数据库按账号隔离：每个账号只能读写自己的收藏。',en:'In the maintainer’s Supabase project. The database separates accounts: each account can read and write only its own saves.'}},
  {title:{zh:'删除',en:'Deleting it'},text:{zh:'在页头的账号菜单里选“删除账号”，账号和全部收藏会立即删除，无法恢复。',en:'Choose “Delete account” in the account menu in the header. The account and all its saves are deleted at once and cannot be restored.'}},
 ];

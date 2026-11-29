@@ -10,7 +10,7 @@ export const accountsEnabled = Boolean(config?.url && config?.key);
 
 export type User = { id: string; email: string; name?: string; avatar?: string };
 export type Account = { status: 'off' | 'loading' | 'signed-out' | 'signed-in'; user: User | null; error: string };
-type Reason = 'save' | 'brief' | 'header';
+type Reason = 'save' | 'brief' | 'header' | 'join';
 type State = { account: Account; dialog: Reason | null };
 
 let state: State = { account: { status: accountsEnabled ? 'loading' : 'off', user: null, error: '' }, dialog: null };

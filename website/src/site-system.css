@@ -37,29 +37,40 @@ a.site-language{display:inline-flex;align-items:center;justify-content:center;te
 .site-footer-cta-inner{display:flex;flex-direction:column;align-items:flex-start;gap:32px;padding-block:96px 0}
 .site-footer-cta h2{max-width:none;margin:0;text-wrap:balance;font-feature-settings:'halt';font-synthesis:none;color:var(--site-ink);font-family:var(--font-display);font-size:48px;font-weight:200;line-height:1.1;letter-spacing:-.015em}
 .site-footer-copy{max-width:56ch;margin:16px 0 0;color:var(--site-muted);font-size:16px;line-height:1.6}
-.site-footer-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;color:var(--site-ink)!important;font-size:16px;font-weight:500}
+:is(.site-footer-action,.site-footer-signup){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;color:var(--site-ink)!important;font-size:16px;font-weight:500}
 .site-footer>.site-footer-bottom{display:block;padding-block:96px}
 .site-footer-cta+.site-footer-bottom{padding-top:80px}
 .site-footer-main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:24px}
 .site-footer-groups{display:contents}
 .site-footer-groups nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
 .site-footer-groups b{margin-bottom:8px;color:var(--site-ink);font-weight:500}
+/* The brand column (owner request 2026-11-29, after a curation site's sidebar): who we are in one line, the sign-up pill with
+   the member line under it (src/AccountSlot.tsx JoinBlock), and a quiet © row with Sponsor and Privacy. 16px and 13px only. */
+.site-footer-about{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.site-footer-pitch{max-width:30ch;margin:24px 0 0;color:var(--site-ink);font-size:16px;line-height:1.5;text-wrap:pretty}
+.site-footer-join{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
+.site-footer-signup{background:transparent;font-family:inherit;cursor:pointer}
+.site-footer-note{max-width:32ch;margin:0;color:var(--site-muted);font-size:13px;line-height:1.5;text-wrap:pretty}
+.site-footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:32px;font-size:13px;color:var(--site-muted)}
+.site-footer-legal a{transition:color var(--dur-fast) var(--ease-out)}
+@media(hover:hover){.site-footer-legal a:hover{color:var(--site-ink)}}
 .site-footer-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:16px;color:var(--site-ink)!important}
 .site-footer-brand .site-brandmark{width:28px;height:28px}
 .site-footer-name{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
 .site-footer-brand .site-credit{display:block;margin-top:4px;font-family:var(--font-serif);font-size:13px;letter-spacing:0;color:var(--site-muted)}
 .site-footer-groups a{transition:color var(--dur-fast) var(--ease-out)}
 @media(hover:hover){.site-footer-groups a:hover{color:var(--site-ink)}}
-@media(max-width:1000px){.site-footer-main{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:48px}.site-footer-brand{grid-column:1/-1}}
+@media(max-width:1000px){.site-footer-main{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:48px}.site-footer-about{grid-column:1/-1}}
 @media(max-width:650px){
  .site-footer-cta-inner{gap:24px;padding-top:64px}.site-footer-cta h2{font-size:32px}
  .site-footer>.site-footer-bottom{padding-block:64px}.site-footer-cta+.site-footer-bottom{padding-top:56px}
  .site-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
  .site-footer-groups nav{gap:0}.site-footer-groups b{margin-bottom:4px}
  .site-footer-groups a{display:inline-flex;align-items:center;min-height:44px}
+ .site-footer-legal{margin-top:24px}.site-footer-legal a{display:inline-flex;align-items:center;min-height:44px}
 }
 /* Primary buttons share one finish: an outlined pill that fills with ink on hover (atmosphere.css carries the rule for every page
    on paper). No shadow and no glow; the colour change is the only transition. */
-body :is(.content-button,.paper-button,.site-footer-action,.home-action-primary,.pricing-card.is-accent .pricing-button){box-shadow:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-card.is-accent .pricing-button){box-shadow:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 /* Installed as an app (or on a phone in landscape) the page runs under the notch and home bar: keep content inside the safe area. */
 @supports (padding: max(0px)) { body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); } }
