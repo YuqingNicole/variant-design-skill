@@ -9,7 +9,7 @@ import { readLibrary, splitReferences } from '../website/scripts/inspiration-spl
 // The sections the home has to fetch once a reader reaches past its first page (a section whose references are all on that page is never fetched).
 const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
-const libraryCounts=await (async()=>{const {sectionOf,videoTypeOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),items=readLibrary().items;const by=key=>items.filter(i=>sectionOf(i)===key).length;const type=key=>items.filter(i=>sectionOf(i)==='design-motion'&&videoTypeOf(i)===key).length;const typeIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key).length;return{total:items.length,home:items.length-by('videos'),web:by('web'),by,type,typeIn};})();
+const libraryCounts=await (async()=>{const {sectionOf,videoTypeOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),items=readLibrary().items;const by=key=>items.filter(i=>sectionOf(i)===key).length;const type=key=>items.filter(i=>sectionOf(i)==='design-motion'&&videoTypeOf(i)===key).length;const typeIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key).length;const aiIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key&&i.ai===true).length;return{total:items.length,home:items.length-by('videos'),web:by('web'),by,type,typeIn,aiIn};})();
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 // The homepage includes X motion now; regressions isolate its media in every scenario.
 // Individual media tests override these routes with their own playback/failure fixture.
@@ -884,6 +884,42 @@ test('the footer heading never leaves a lone character on its last line', async 
   }
 });
 
+// The footer after epochal.com's (owner request, 2026-11-28): one solid ink slab, the same in light and dark, with a thin-serif
+// sign-off and the brand plus four link groups as five equal columns. Its tokens flip, so the shared outlined button reads paper on ink.
+test('the footer is one ink slab in both colour schemes, with five equal columns on desktop and two on phones', async ({ browser }) => {
+  const ink = 'rgb(29, 31, 35)', paper = 'rgb(236, 233, 225)';
+  for (const colorScheme of ['light', 'dark']) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme }), page = await context.newPage();
+    await page.goto('/zh/guides'); await hydrated(page);
+    const footer = page.locator('.site-footer');
+    const slab = await footer.evaluate(f => { const s = getComputedStyle(f); return [s.backgroundColor, s.borderTopWidth, getComputedStyle(document.querySelector('main')).backgroundColor]; });
+    expect(slab[0], colorScheme).toBe(ink); expect(slab[1]).toBe('0px'); expect(slab[2], `${colorScheme} page`).not.toBe(ink);
+    const h2 = await footer.locator('h2').evaluate(h => { const s = getComputedStyle(h); return [s.color, s.fontWeight, s.fontSize, s.fontFamily.startsWith('"Newsreader')]; });
+    expect(h2).toEqual([paper, '200', '48px', true]);
+    // The outlined pill keeps its shape and swaps to paper on ink.
+    const action = await footer.locator('.site-footer-action').evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderRadius, s.borderTopColor, s.color, s.fontSize, e.getBoundingClientRect().height >= 44]; });
+    expect(action).toEqual(['rgba(0, 0, 0, 0)', '999px', paper, paper, '16px', true]);
+    // Brand and four groups: five columns of one width, tops aligned, headings and links on the 16px step.
+    const cols = await page.locator('.site-footer-brand, .site-footer-groups nav').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(e.parentElement.closest('.site-footer-main').getBoundingClientRect().width)]; }));
+    expect(cols).toHaveLength(5);
+    const pitch = cols[1][0] - cols[0][0];
+    for (let i = 1; i < 5; i++) { expect(Math.abs(cols[i][0] - cols[i - 1][0] - pitch), `column ${i}`).toBeLessThanOrEqual(1); expect(Math.abs(cols[i][1] - cols[0][1])).toBeLessThanOrEqual(1); }
+    const link = footer.locator('.site-footer-groups a').first();
+    const [size, rest] = await link.evaluate(a => [getComputedStyle(a).fontSize, getComputedStyle(a).color]);
+    expect(size).toBe('16px'); expect(rest).toBe('rgb(164, 162, 155)');
+    // Hover brightens the link to paper, colour only: no underline (docs/design-system.md §6).
+    await link.hover(); await expect.poll(() => link.evaluate(a => getComputedStyle(a).color)).toBe(paper);
+    expect(await link.evaluate(a => getComputedStyle(a).textDecorationLine)).toBe('none');
+    // The focus ring flips with the tokens: paper on ink, well over 3:1.
+    await link.focus(); expect(await link.evaluate(a => getComputedStyle(a).outlineColor)).toBe(paper);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const lefts = await page.locator('.site-footer-groups nav').evaluateAll(es => [...new Set(es.map(e => Math.round(e.getBoundingClientRect().left)))]);
+    expect(lefts, `${colorScheme} phone columns`).toHaveLength(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await context.close();
+  }
+});
+
 test('headings, primary buttons and filters share one scale and one look across pages', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const brand = 'rgb(29, 31, 35)';
@@ -899,7 +935,7 @@ test('headings, primary buttons and filters share one scale and one look across 
     const sections = await page.locator('main h2').evaluateAll(hs => hs.map(h => parseFloat(getComputedStyle(h).fontSize)));
     expect(Math.max(...sections), `${route} section headings`).toBeLessThanOrEqual(h1);
   }
-  for (const [route, selector] of [['/zh/pricing', '.pricing-card.is-accent .pricing-button'], ['/zh/about', '.paper-button'], ['/zh/guides', '.site-footer-action']]) {
+  for (const [route, selector] of [['/zh/pricing', '.pricing-card.is-accent .pricing-button'], ['/zh/about', '.paper-button']]) {
     await page.goto(route); await hydrated(page);
     // Primary actions are outlined pills since the paper pass (2026-11-25): transparent, a 1.5px ink outline, ink text.
     const style = await page.locator(selector).first().evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderRadius, parseFloat(s.borderTopWidth) >= 1, s.borderTopColor, s.color]; });
@@ -1329,8 +1365,11 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
   // The rest of the library arrives per section when the reader scrolls, sorts, searches or opens one, and counts in `kbAfter`,
   // not here. The cap followed the library while the whole of it shipped in the script (145 → 160 → 180 KB, measured 173 at 209
   // entries); with the split (2026-11-13) the home measured 113.8 KB, so the line is back under the first one, and a batch of
-  // references should not move it: if it does, the split leaks.
-  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(130);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(95)}
+  // references should not move it: if it does, the split leaks. It still crept to 129.9 by 323 entries (full first-page notes
+  // in both languages, the account dialog, the detail's media); since 2026-11-28 the first page ships as cards in one language
+  // and those load on demand, measured 112.9 (en) and 113.5 (zh) at 323, so the line came down to 125. Each new reference adds
+  // about 25 B of index row; its notes do not count (inspiration-split.test.mjs).
+  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(125);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(95)}
  }
 });
 
@@ -1354,6 +1393,18 @@ test('the home fetches the rest of the library per section, once, only when scro
  // A sort in the address reaches past the first page, so its records are fetched before the first render.
  chunks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(30);
  await expect(cards.first().locator('.insp-card-meta b')).not.toHaveText('');expect(new Set(chunks)).toEqual(beyondFirstPage);
+});
+
+// The first page arrives as cards in the page's language: the card draws the focus line, and the notes (`application`) come
+// with the full record, from the first page's own chunk, when the card is opened (2026-11-28). The section chunks stay unfetched.
+test('the home draws its first page from cards and fetches a card\'s notes only when it is opened',async({page})=>{
+ const first=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)}).first.items[0]})();
+ const chunks=[];page.on('request',r=>{const m=new URL(r.url()).pathname.match(/\/assets\/((?:section|cards)-[a-z-]+?|first)-[\w-]{8}\.js$/);if(m)chunks.push(m[1])});
+ await page.goto('/zh');await hydrated(page);
+ const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.insp-card-open')).toHaveAttribute('aria-label',new RegExp(first.focus.zh.slice(0,12).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+ expect(chunks).toEqual(['cards-zh']);
+ await card.locator('.insp-card-open').click();const dialog=page.locator('.insp-detail');await expect(dialog.locator('h2')).toHaveText(first.name);
+ await expect(dialog.locator('dl')).toContainText(first.application.zh);expect(chunks).toEqual(['cards-zh','first']);
 });
 
 test('every page sits on one sheet of paper: no sky, no frosted panel, no pointer light, one outlined header button', async ({browser})=>{
@@ -1436,7 +1487,7 @@ test('an X post embed arriving does not move the link out or the notice, on a de
  await context.close();
 });
 
-// One focus ring across the site (the brand green, 2px) that stands out from what is behind it. This checks the ring's colour
+// One focus ring across the site (ink, 2px; paper inside the ink footer slab) that stands out from what is behind it. This checks the ring's colour
 // and its contrast against the background, with the WCAG 2.2 3:1 line; it is not a claim of WCAG conformance.
 test('every public page shows the same ink focus ring, at 3:1 or better against its background', async ({browser})=>{
  // A fresh context per page: a stored language preference makes the language notice appear, and that dark bar rightly uses a light ring.
@@ -1446,7 +1497,7 @@ test('every public page shows the same ink focus ring, at 3:1 or better against 
   // A live preview iframe (the about page's) is a real tab stop whose ring comes from the page inside it, not from this site.
   const rows=(await probeFocus(page,{tabs:16})).filter(r=>r.tag!=='iframe');
   expect(rows.length,`${path} focusable elements`).toBeGreaterThan(5);
-  for(const r of rows){expect(r.ring,`${path} ${r.tag} "${r.label}" has no focus ring`).not.toBeNull();expect(r.ring,`${path} ${r.tag} "${r.label}"`).toEqual([29,31,35]);expect(r.width,`${path} ${r.label}`).toBe('2px');expect(r.ratio,`${path} ${r.label} contrast`).toBeGreaterThanOrEqual(3)}
+  for(const r of rows){expect(r.ring,`${path} ${r.tag} "${r.label}" has no focus ring`).not.toBeNull();expect(r.ring,`${path} ${r.tag} "${r.label}"`).toEqual(r.background.join()==='29,31,35'?[236,233,225]:[29,31,35]);expect(r.width,`${path} ${r.label}`).toBe('2px');expect(r.ratio,`${path} ${r.label} contrast`).toBeGreaterThanOrEqual(3)}
   await context.close();
  }
 });
@@ -1476,13 +1527,17 @@ test('the videos tab filters creative videos by how they were made, with the dat
  await expect(page.locator('h1')).toHaveText('创意视频');
  // Videos is its own page: Inspiration's tabs are not on it, and it is not one of theirs.
  await expect(page.locator('.insp-pills')).toHaveCount(0);await expect(page.locator('.insp-bar .insp-types')).toHaveCount(1);
- const types=page.locator('.insp-types button'),creative=[['动画短片','animation'],['特效合成','vfx'],['定格与手作','craft'],['代码与生成','generative'],['实拍脑洞','live-action'],['幽默','humor']];
+ const types=page.locator('.insp-types button'),creative=[['动画短片','animation'],['特效合成','vfx'],['定格与手作','craft'],['代码与生成','generative'],['游戏与实时','real-time'],['实拍脑洞','live-action']];
  const shown=creative.filter(([,key])=>libraryCounts.typeIn('videos',key));
  await expect(types).toHaveText([new RegExp(`^全部\\s*${libraryCounts.by('videos')}$`),...shown.map(([name,key])=>new RegExp(`^${name}\\s*${libraryCounts.typeIn('videos',key)}$`))]);
  for(const name of ['交互','动效','品牌'])await expect(types.filter({hasText:name})).toHaveCount(0);
  const [name,key]=shown[0];await types.filter({hasText:name}).click();
  await expect(page).toHaveURL(new RegExp(`/browse/videos\\?type=${key}$`));
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.typeIn('videos',key)} 个参考`);
+ // Made with AI (2026-11-28): each AI-made card carries the corner label, and its detail says so in words.
+ const aiType=shown.find(([,k])=>libraryCounts.aiIn('videos',k));
+ if(aiType){await types.filter({hasText:aiType[0]}).click();await expect(page.locator('.insp-card-ai')).toHaveCount(libraryCounts.aiIn('videos',aiType[1]));
+  await expect(page.locator('.insp-card-ai').first()).toBeVisible();await page.locator('.insp-card:has(.insp-card-ai) .insp-card-open').first().click();await expect(page.locator('.insp-detail-ai')).toHaveText('AI 参与制作');await page.keyboard.press('Escape');}
  // A creative video opened by its address belongs to Videos, not Inspiration.
  const id=await page.locator('.insp-card-open').first().getAttribute('href');
  await page.goto(id);await hydrated(page);await expect(page.locator('.site-nav-links a[aria-current=page]')).toHaveText('视频');
@@ -1504,7 +1559,7 @@ test('a creative video reads as a video, not as a design reference', async ({pag
  // The detail: the type by its Chinese name, notes on what is fun and what to borrow, the creator, and no design-brief tools.
  await feed.locator('.insp-card-open').first().click();
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
- await expect(dialog.locator('.insp-detail-label')).toContainText(/动画短片|特效合成|定格与手作|代码与生成|实拍脑洞|幽默/);
+ await expect(dialog.locator('.insp-detail-label')).toContainText(/动画短片|特效合成|定格与手作|代码与生成|游戏与实时|实拍脑洞/);
  await expect(dialog.locator('dt')).toHaveText(['看点','可以借的点子','出处','作者']);
  await expect(dialog.getByRole('button',{name:'生成参考指令'})).toHaveCount(0);await expect(dialog.getByRole('button',{name:'加入参考包'})).toHaveCount(0);
  // Design references keep their tools.

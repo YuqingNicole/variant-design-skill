@@ -7556,38 +7556,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-sicknire-355249",
-    "name": "Paper stop-motion remake of Charlie and Lola",
-    "category": "practice",
-    "tag": "Craft",
-    "url": "https://x.com/sicknire/status/2115560598616355249",
-    "source": "link-only",
-    "focus": {
-      "zh": "为定格动画课用纸重做《查理与劳拉》的一段动画：一个手绘剪纸女孩趴在橙色桌沿后，眼睛跟着一排彩色纸甲虫左右转动，甲虫爬过桌面，又沿着上方的紫色纸条走回去，用简单的纸片还原了原作的绘本质感。",
-      "en": "Remaking a Charlie and Lola scene in paper for a stop-motion class: a hand-drawn cut-out girl peeks over an orange paper table, her eyes following a parade of colourful paper beetles that crawl across it and then march back along a purple strip above, capturing the show's picture-book look with simple paper pieces."
-    },
-    "application": {
-      "zh": "用剪纸和眼神转动重现一部动画的质感",
-      "en": "Recreating a cartoon's look with paper cut-outs and eye movement"
-    },
-    "publisher": "ninis ⋆𐙚₊ (@sicknire)",
-    "kind": "social-post",
-    "designer": "ninis ⋆𐙚₊",
-    "checkedAt": "2026-11-20",
-    "addedAt": "2026-11-20T03:50:07.114Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2115560598616355249",
-      "author": "ninis ⋆𐙚₊",
-      "handle": "sicknire",
-      "date": "2026-10-28",
-      "lang": "pt",
-      "text": "pós-graduação em animação é tipo  refazer a animação de charlie e lola com papel pra aula de stop motion",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-kuro_40-017411",
     "name": "Crosswalk Turns Into a Staircase in the Sky",
     "category": "practice",
@@ -7723,8 +7691,8 @@ export const inspirationItems = [
     "url": "https://x.com/jammyjanmo/status/2120068254794236023",
     "source": "link-only",
     "focus": {
-      "zh": "用积木拍的定格动画：一块曲奇在绿色积木底板上被一点点啃光，只剩碎屑；随后一个由积木搭成、笑眯眯的大块头站在小人仔旁边，最后嘴边挂着红色黏糊糊的东西，用最简单的玩具拍出贪吃的喜感。",
-      "en": "A brick-built stop-motion: a cookie on a green baseplate gets nibbled away until only crumbs remain, then a grinning chunky brick character, Bigdude, stands beside a minifigure and ends up with red goo dripping from its mouth. Simple toys turned into a funny gluttony gag."
+      "zh": "用积木拍的定格动画：笑眯眯的大块头积木人 Bigdude 在绿色底板上一口吞下真的曲奇，接着是一个糖霜甜甜圈，最后连旁边的小人仔也吃了，只剩一地红色碎块，用最简单的玩具拍出贪吃的喜感。",
+      "en": "A brick-built stop-motion: Bigdude, a grinning chunky brick figure on a green baseplate, gulps down a real cookie, then a powdered doughnut, and finally the minifigure standing next to him, leaving red bits behind. Simple toys turned into a funny gluttony gag."
     },
     "application": {
       "zh": "用真实食物配合玩具定格，制造“被吃掉”的错觉",
@@ -7744,38 +7712,6 @@ export const inspirationItems = [
       "date": "2026-11-10",
       "lang": "en",
       "text": "Bigdude eats stuff♥️#stopmotion #animation",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-magalyn07-643821",
-    "name": "The Binding of Isaac: claymation school short",
-    "category": "practice",
-    "tag": "Craft",
-    "url": "https://x.com/Magalyn07/status/2113105764344643821",
-    "source": "link-only",
-    "focus": {
-      "zh": "一部学校作业的粘土定格短片，重现《以撒的结合》：粘土做的以撒在凹凸的粘土墙前哭泣，背景里有手绘纸板做的巨手和铅笔画的场景，结尾是作者手绘的演职员表（Thiago Caballero、Leandro Coro、Agustin Melgarejo），手工的粗糙质感满是热爱。",
-      "en": "A school-project claymation retelling of The Binding of Isaac: a clay Isaac cries against a bumpy clay wall, with a cut-out painted giant hand and pencil-drawn sets, ending on hand-drawn credits (Thiago Caballero, Leandro Coro, Agustin Melgarejo); the rough handmade look shows real love for the game."
-    },
-    "application": {
-      "zh": "粘土角色搭配手绘纸板布景",
-      "en": "Clay characters mixed with hand-drawn paper sets"
-    },
-    "publisher": "Magalyn (@Magalyn07)",
-    "kind": "social-post",
-    "designer": "Magalyn",
-    "checkedAt": "2026-11-20",
-    "addedAt": "2026-11-20T03:50:07.114Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2113105764344643821",
-      "author": "Magalyn",
-      "handle": "Magalyn07",
-      "date": "2026-10-22",
-      "lang": "es",
-      "text": "The binding of Isaac: stop motion un proyecto de la escuela que hicimos por capricho mio\nMi amigo y yo amamos tboi por eso salio con tanto esfuerzo esta animacion xd\nGracias edmund por divertirnos por años con tu juego#tboi #art @edmundmcmillen",
       "hasMedia": true
     }
   },
@@ -7887,7 +7823,8 @@ export const inspirationItems = [
     "id": "x-xikhar-997818",
     "name": "Ink-wash platformer made in 24 hours",
     "category": "practice",
-    "tag": "Generative",
+    "tag": "Real-time",
+    "ai": true,
     "url": "https://x.com/xikhar/status/2117776295534997818",
     "source": "link-only",
     "focus": {
@@ -7920,6 +7857,7 @@ export const inspirationItems = [
     "name": "Papertrails: an endless papercraft world",
     "category": "practice",
     "tag": "Generative",
+    "ai": true,
     "url": "https://x.com/xikhar/status/2122682962647122403",
     "source": "link-only",
     "focus": {
@@ -7951,7 +7889,8 @@ export const inspirationItems = [
     "id": "x-xikhar-353617",
     "name": "A whole medieval town built in Unreal Engine with AI",
     "category": "practice",
-    "tag": "Generative",
+    "tag": "Real-time",
+    "ai": true,
     "url": "https://x.com/xikhar/status/2114567234857353617",
     "source": "link-only",
     "focus": {
@@ -7984,6 +7923,7 @@ export const inspirationItems = [
     "name": "Ghibli-style stick-figure music video",
     "category": "practice",
     "tag": "Animation",
+    "ai": true,
     "url": "https://x.com/CrazyKaomei/status/2124821277563351374",
     "source": "link-only",
     "focus": {
@@ -8255,7 +8195,7 @@ export const inspirationItems = [
     "id": "x-gen_xcx-902642",
     "name": "Real-time black hole VFX in Roblox",
     "category": "practice",
-    "tag": "Animation",
+    "tag": "VFX",
     "url": "https://x.com/gen_xcx/status/2123249742519902642",
     "source": "link-only",
     "focus": {
@@ -8287,7 +8227,8 @@ export const inspirationItems = [
     "id": "x-chetaslua-275008",
     "name": "Illustrated market town as a three.js flythrough",
     "category": "practice",
-    "tag": "Generative",
+    "tag": "Real-time",
+    "ai": true,
     "url": "https://x.com/chetaslua/status/2125253343480275008",
     "source": "link-only",
     "focus": {
@@ -9076,6 +9017,7 @@ export const inspirationItems = [
     "name": "AI felt stop-motion: a pirate captain and a giant octopus",
     "category": "practice",
     "tag": "Animation",
+    "ai": true,
     "url": "https://x.com/Nexoxh/status/2125528315041829066",
     "source": "link-only",
     "focus": {
@@ -9300,6 +9242,590 @@ export const inspirationItems = [
       "date": "2026-11-27",
       "lang": "zh",
       "text": "同样是用 Claude 做视频，为什么有人做出来像动画电影，有人做出来却像 PPT？🥹\n\n下面用同一个场景展示四种常见的制作方案，从左到右，效果差异一目了然👻\n\n1. Python：风格自由，可实现手绘质感，适合艺术动画、数学演示和数据可视化\n\n2. Motion Canvas：画面干净、动画流畅，适合知识科普和技术教程；同类的Remotion 基于 React，更适合批量生成模板化视频\n\n3. Three.js：网页实时渲染，擅长交互式 3D 场景和沉浸式视觉效果\n\n4. Blender：完整的 3D 建模与渲染能力，擅长电影级光影、运镜和产品展示，但渲染时间最长\n\n想让 Claude 做出真正惊艳的视频，除了提示词，选对工具也很重要！！\n\n你们最喜欢哪种风格呀？",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-jaimintf-959134",
+    "name": "Ten Claude-made designs for one diary app, shown in one artifact",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/jaimintf/status/2126326014271959134",
+    "source": "link-only",
+    "focus": {
+      "zh": "给 Claude 参考，让它出 10 个设计放进一个 artifact，再挑最好的。录屏里是同一个记日子 App 的十个方案，如一笔画、一窗一天的楼。提示词见后续帖子。",
+      "en": "Give Claude references, ask for ten designs in an artifact, pick the winner. The recording shows ten takes on one day-logging app, such as a day in one line or a window per day. The prompt is in the follow-up post."
+    },
+    "application": {
+      "zh": "十个方向并排挑，比反复改一个快",
+      "en": "Ten directions side by side beat revising one"
+    },
+    "publisher": "jaimin (@jaimintf)",
+    "kind": "social-post",
+    "designer": "jaimin",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T01:15:49.289Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126326014271959134",
+      "author": "jaimin",
+      "handle": "jaimintf",
+      "date": "2026-11-27",
+      "lang": "en",
+      "text": "people overcomplicate designing apps.\n\n> give claude references\n> ask it for 10 inspired designs\n> tell it to present it in an artifact\n> choose the winner\n\nprompt & artifact example ↓ https://t.co/5XKCc5pWok",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "uxcrunch-co",
+    "name": "UX Crunch",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://uxcrunch.co.uk/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏为橙红满版，左上角是品牌标志，右侧是巨大的黑色“100%”加载数字 → 黑底中央是胶囊式导航（Event、Idea、Values、Archive、About、Contact），当前项以橙色高亮；“(IDEA)”标签下是一段低对比度的大字宣言，其中“thinkers”“speakers”“leaders”分别着蓝、黄、红色 → 滚动后宣言转为高亮，字母围绕中心标志呈旋涡状散开、旋转，属于滚动驱动的动态排版。",
+      "en": "Full-bleed orange-red opener with the logo top left and a giant black \"100%\" loading counter → black section with a centred pill nav (Event, Idea, Values, Archive, About, Contact), the active item in orange; a dim oversized statement sits under an \"(IDEA)\" label, with \"thinkers\", \"speakers\" and \"leaders\" in blue, yellow and red → on scroll the statement lights up and its letters swirl around the central logo mark as scroll-driven kinetic type."
+    },
+    "application": {
+      "zh": "活动或品牌官网的宣言区与滚动动态排版",
+      "en": "Manifesto sections and scroll-driven kinetic type for event or brand sites"
+    },
+    "publisher": "UX Crunch",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T07:00:33.455Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/ux-crunch/19581/"
+  },
+  {
+    "id": "dontmatter",
+    "name": "DontMatter",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://dontmatter.eu/",
+    "source": "link-only",
+    "focus": {
+      "zh": "顶部：Logo“//Don't Matter//”后半段倒置，旁边是实时时钟“(GMT+9)”和“ENGLISH / GREEK”语言切换 → 全屏黑红宇航员星球主视觉，底部一排项目缩略图，下方是悬浮胶囊导航“About Services Work Clients Blog Jobs Archive Contact”，角落有“click me!”圆形按钮 → 米白底“About Us”大字宣言，“matters”“development”“direction”三个词加下划线 → 底部“Works View All”胶囊按钮 → 第三屏几乎留空，只有一个黑色小方块，底部是“Our Clients View All”。",
+      "en": "Top: logo \"//Don't Matter//\" with the second word flipped, a live \"(GMT+9)\" clock and an \"ENGLISH / GREEK\" switch → full-screen black-and-red astronaut-on-planet hero, a strip of project thumbnails along the bottom, a floating pill nav \"About Services Work Clients Blog Jobs Archive Contact\" and a round \"click me!\" orb → off-white \"About Us\" statement with \"matters\", \"development\" and \"direction\" underlined → \"Works View All\" pill → near-empty screen with one black square and \"Our Clients View All\"."
+    },
+    "application": {
+      "zh": "设计工作室官网首页与品牌宣言区",
+      "en": "Agency homepages and studio manifesto sections"
+    },
+    "publisher": "DontMatter",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T07:00:33.455Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/dontmatter/"
+  },
+  {
+    "id": "farmminerals",
+    "name": "Farm Minerals",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://www.farmminerals.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏：深绿光影中的3D基座上悬浮着压印叶形标志的黑色肥料片，左上大标题\"Fertilizer, Reinvented.\"，右下\"For Your Crops. For the Planet.\"与描边按钮\"EXPLORE PRODUCTS\" → 深色条带陈列媒体与投资方标志 → 左右分屏：左侧玉米特写，右侧米色底上的绿色大字数据\"67% of nitrogen applied to cereals never reaches the crop.\"，附文献出处和线描作物插画 → 浅绿渐变屏提问\"How much could you grow — if nothing was wasted?\"，产品片居中，右下\"We found a better way\"引出CROPTAB™。",
+      "en": "Hero: a dark tablet embossed with the leaf logo floats over 3D plinths in moody green light, with \"Fertilizer, Reinvented.\" top left and \"For Your Crops. For the Planet.\" plus an outlined \"EXPLORE PRODUCTS\" button bottom right → dark strip of press and investor logos → split screen: macro corn photo beside a cream panel with \"67% of nitrogen applied to cereals never reaches the crop.\", a cited source and line-art plant → soft green screen asks \"How much could you grow — if nothing was wasted?\", tablet centred, \"We found a better way\" introduces CROPTAB™."
+    },
+    "application": {
+      "zh": "实体产品发布页、农业与气候科技品牌的产品叙事",
+      "en": "Physical product launches and agri or climate-tech brand storytelling"
+    },
+    "publisher": "Farm Minerals",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T07:00:33.455Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/farm-minerals"
+  },
+  {
+    "id": "psychoactive-co",
+    "name": "Psychoactive Studios",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://www.psychoactive.co.nz/",
+    "source": "link-only",
+    "focus": {
+      "zh": "近黑色首屏：左上 \"PSYCHOACTIVE®\"，右侧等宽小字 \"CREATIVE WEB AGENCY FOR AMBITIOUS BRANDS\"，配大字 \"redefine\" 和描边胶囊按钮 \"START A PROJECT\"；中间横线标出坐标 \"-41.2925°\" / \"174.7783°\"，线上嵌一个带角点的小视频窗，标着 \"PLAY REEL\" 和秒数；左下是轮换的大字组合 \"Imagine scale\"、\"Venture shape\"，文字带乱码切换效果 → 继续滚动，小视频窗放大成圆角的全宽彩色流体视频，中间是 \"PLAY REEL\" 播放控件和 \"01:07 SEC\"",
+      "en": "Near-black hero: \"PSYCHOACTIVE®\" top left; on the right, small mono text \"CREATIVE WEB AGENCY FOR AMBITIOUS BRANDS\" over a big word, \"redefine\", and an outlined pill button, \"START A PROJECT\". A thin line across the middle shows the coordinates \"-41.2925°\" / \"174.7783°\" and holds a small video window with corner marks, \"PLAY REEL\" and a seconds count. Bottom left, big word pairs rotate (\"Imagine scale\", \"Venture shape\") with a scrambled-text swap → on scroll, the video grows into a wide, rounded fluid-colour reel with \"PLAY REEL\" and \"01:07 SEC\""
+    },
+    "application": {
+      "zh": "工作室或代理公司首屏：滚动时展开作品视频",
+      "en": "Studio or agency hero that expands a showreel on scroll"
+    },
+    "publisher": "Psychoactive Studios",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T07:00:33.455Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/psychoactive-studios/19580/"
+  },
+  {
+    "id": "mannadesign",
+    "name": "Manna",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://www.mannadesign.net/",
+    "source": "link-only",
+    "focus": {
+      "zh": "米灰底上的超大无衬线标题\"Be seen for the business you have become.\"，末词\"become\"用灰色，右侧短介绍配黑色\"Book an Intro Call\"箭头按钮 → 灰度客户Logo条 → 带暂停键的横向项目图片带 → 深色区块：等宽小标签\"WHERE YOU ARE NOW\"，大段陈述由白渐变为灰；右栏\"ABOUT MANNA\"，含\"20+ Years of expertise\"和创始人卡片 → 浅色底大字客户引言。",
+      "en": "Oversized sans headline \"Be seen for the business you have become.\" on warm off-white, last word \"become\" in grey, short intro and black \"Book an Intro Call\" arrow button → greyscale client logo strip → sliding project image band with a pause control → dark section: mono labels \"WHERE YOU ARE NOW\", statement text fading from white to grey, \"ABOUT MANNA\" column with \"20+ Years of expertise\" and a founder card → large client quote on a light background."
+    },
+    "application": {
+      "zh": "品牌与网站设计工作室官网首页",
+      "en": "Branding and web design studio homepages"
+    },
+    "publisher": "Manna",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T07:00:33.455Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/manna"
+  },
+  {
+    "id": "slowrat",
+    "name": "SLOWRAT",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://slowrat.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏左侧衬线体问句“Your company has evolved, but your brand hasn't?”，搭配下划线链接“We should talk.”，右侧是粗黑无衬线大标题，下方有 ENG/POL/CZE 胶囊标签和 Red Dot、Awwwards 奖项 → “Selected work”板块，每个项目先写一行成果说明，再接三联图片 → NETCRAFT SOLUTIONS 用条纹标志、FAQ 屏幕样机和团队合影 → OH MY BEAN 用云朵插画包装，图上悬浮“CASE STUDY”贴纸 → FOXDELI 是紫色品牌板，配“92% OF CUSTOMERS WON'T SHOP”海报。",
+      "en": "Hero pairs a serif question, \"Your company has evolved, but your brand hasn't?\", and the underlined link \"We should talk.\" with a heavy sans headline, ENG/POL/CZE pill tags and Red Dot and Awwwards credits → \"Selected work\": each project gets a one-line result blurb above a three-image row → NETCRAFT SOLUTIONS: striped mark, FAQ screen mockup, team photo → OH MY BEAN: cloud-illustration packaging with a floating \"CASE STUDY\" sticker → FOXDELI: purple brand board and a \"92% OF CUSTOMERS WON'T SHOP\" poster."
+    },
+    "application": {
+      "zh": "设计工作室作品集首页，以成果说明配三联图展示项目",
+      "en": "Studio portfolio homepage: results blurb over a three-image case grid"
+    },
+    "publisher": "SLOWRAT",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T07:00:33.455Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/slowrat/"
+  },
+  {
+    "id": "muesli",
+    "name": "Muesli",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://www.muesli.ing/",
+    "source": "link-only",
+    "focus": {
+      "zh": "居中大标题“Talk to your books. Keep what you learn.”配黑色“Start reading”按钮 → “At your desk / On the bus / In bed”分段切换，下方是浏览器框产品演示，带橙色引文竖线、录音条“…um”和“Esc to cancel”，背景有渐变橙色圆点 → 月桂叶装饰的“#3 Project of the Week”徽章 → “Turn reading into doing.”便当格卡片，每张上半是界面片段、下半是标题加说明，如“The point, before you start”",
+      "en": "Large centered headline \"Talk to your books. Keep what you learn.\" with a black \"Start reading\" button → \"At your desk / On the bus / In bed\" segmented toggle above a browser-frame demo: orange quote rule, \"…um\" recording bar with \"Esc to cancel\", and a fading orange dot pattern behind → laurel-framed \"#3 Project of the Week\" badge → \"Turn reading into doing.\" bento cards, each with a UI snippet on top and a title plus caption below, e.g. \"The point, before you start\""
+    },
+    "application": {
+      "zh": "AI 阅读或消费类应用落地页，用界面片段展示功能",
+      "en": "Landing pages for AI reading or consumer apps that show features as UI snippets"
+    },
+    "publisher": "Muesli",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T07:00:33.455Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/muesli"
+  },
+  {
+    "id": "x-yokohara_h-342816",
+    "name": "Worm-swarm monster in UE5",
+    "category": "practice",
+    "tag": "Real-time",
+    "url": "https://x.com/Yokohara_h/status/2116401242591342816",
+    "source": "link-only",
+    "focus": {
+      "zh": "Unreal Engine 5 里的怪物测试：昏黄的地下走廊里，一个由成百上千条蚯蚓缠成的人形一步步逼近第一人称镜头，虫子一路散落又被拖着走，最后整团扑到眼前。",
+      "en": "A monster test in Unreal Engine 5: in a dim yellow corridor, a figure made of hundreds of tangled worms walks toward the first-person camera, shedding and dragging worms as it goes, until the whole mass lunges at the lens."
+    },
+    "application": {
+      "zh": "用一大群小个体组成一个角色",
+      "en": "Building one character out of a swarm of small parts"
+    },
+    "publisher": "Hirokazu Yokohara (@Yokohara_h)",
+    "kind": "social-post",
+    "designer": "Hirokazu Yokohara",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2116401242591342816",
+      "author": "Hirokazu Yokohara",
+      "handle": "Yokohara_h",
+      "date": "2026-10-31",
+      "lang": "ja",
+      "text": "UE5で試しに作ってる歩いて迫ってくるミミズの大群のような化け物",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-rj5telf-518104",
+    "name": "The mall after closing",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/rj5telf/status/2098354362443518104",
+    "source": "link-only",
+    "focus": {
+      "zh": "Blender 做的 3DCG 短片：闭店后昏暗的商场里，一块紫色兔子立牌每次镜头转开再转回来都离得更近，最后贴到镜头前，再一看只剩它平摊在纸箱上。",
+      "en": "A Blender 3DCG short: in a dark mall after closing, a purple bunny standee is a little closer each time the camera looks away and back, ends up filling the lens, then is found lying flat on a cardboard box."
+    },
+    "application": {
+      "zh": "用镜头移开再移回制造“它动了”的惊吓",
+      "en": "Look-away-and-back framing that makes a still object seem to move"
+    },
+    "publisher": "Natsuki (@rj5telf)",
+    "kind": "social-post",
+    "designer": "Natsuki",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2098354362443518104",
+      "author": "Natsuki",
+      "handle": "rj5telf",
+      "date": "2026-09-11",
+      "lang": "ja",
+      "text": "閉店後のショッピングモールに何かいた\n\n3DCGで作りました。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-lucknknock-498686",
+    "name": "Cubic Living Things",
+    "category": "practice",
+    "tag": "Generative",
+    "url": "https://x.com/lucknknock/status/2108513110445498686",
+    "source": "link-only",
+    "focus": {
+      "zh": "平井龍之介的人工生态系统：立方体的各个面上，绿色群落和黑白小生物实时成群、繁殖、死亡，画面一直在变；最后一幕是它在玉川高岛屋 S.C. 的 LED 立方屏上展出。",
+      "en": "Ryunosuke Hirai's artificial ecosystem: across the faces of a cube, green colonies and small black-and-white creatures flock, breed and die in a real-time simulation, and the last shot shows it running on the LED cube at Tamagawa Takashimaya S.C."
+    },
+    "application": {
+      "zh": "让一套生命规则在实体屏幕上一直演下去",
+      "en": "Letting a set of life rules play out on a physical screen"
+    },
+    "publisher": "避雷/ 平井龍之介 (@lucknknock)",
+    "kind": "social-post",
+    "designer": "避雷/ 平井龍之介",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2108513110445498686",
+      "author": "避雷/ 平井龍之介",
+      "handle": "lucknknock",
+      "date": "2026-10-09",
+      "lang": "ja",
+      "text": "立方体の中で生きる人工生態系を作りました。\n\n人工生命が群れを作り、子孫を残し、死んでいく様子がリアルタイムでシミュレートされ、絶え間なく生態系が変化していきます。\n\n玉川髙島屋S.C.にて展示中です。ぜひ！\nミニ生態系を持ち帰り、その変化を眺めることもできます。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kanetaaaaa-263840",
+    "name": "Dynamiting a dam in VRChat",
+    "category": "practice",
+    "tag": "Real-time",
+    "url": "https://x.com/kanetaaaaa/status/2114677419525263840",
+    "source": "link-only",
+    "focus": {
+      "zh": "在自己做的 VRChat 森林河流世界里：第一人称拿起一根红色炸药，点燃后放到土坝上，爆炸把坝炸开，蓄着的水冲出来顺着河道穿过蕨类和树林。",
+      "en": "In their own VRChat forest-and-river world: in first person you pick up a red stick of dynamite, light it and set it on an earth dam; the blast breaks it open and the held-back water rushes down the riverbed through ferns and trees."
+    },
+    "application": {
+      "zh": "让玩家亲手改变水流",
+      "en": "Letting the player change how the water flows"
+    },
+    "publisher": "かねた (@kanetaaaaa)",
+    "kind": "social-post",
+    "designer": "かねた",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2114677419525263840",
+      "author": "かねた",
+      "handle": "kanetaaaaa",
+      "date": "2026-10-26",
+      "lang": "ja",
+      "text": "せき止めた水をダイナマイトで爆破できるようにした💥#VRChat",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kanizo_cg_vfx-634349",
+    "name": "Spaceships collide above Earth",
+    "category": "practice",
+    "tag": "VFX",
+    "url": "https://x.com/Kanizo_CG_VFX/status/2099061764197634349",
+    "source": "link-only",
+    "focus": {
+      "zh": "カニ蔵用 Houdini 做的特效镜头：两艘灰色战舰在地球轨道上缓缓相向靠近，船头撞在一起，船体一节节压碎，碎片和烟雾散开，最后远处炸成一团火球。",
+      "en": "Kanizo's Houdini shot: two grey battleships drift toward each other in orbit above Earth, their bows meet and the hulls crumple section by section in debris and smoke, ending in a distant fireball."
+    },
+    "application": {
+      "zh": "用慢速碰撞表现巨大的体量",
+      "en": "Showing huge scale through a slow collision"
+    },
+    "publisher": "カニ蔵 (@Kanizo_CG_VFX)",
+    "kind": "social-post",
+    "designer": "カニ蔵",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2099061764197634349",
+      "author": "カニ蔵",
+      "handle": "Kanizo_CG_VFX",
+      "date": "2026-09-13",
+      "lang": "ja",
+      "text": "衝突する宇宙船#Houdini #3DCG",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-treasurebooru-241147",
+    "name": "Gaming Stick Arts",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/TreasureBooru/status/2116528228496241147",
+    "source": "link-only",
+    "focus": {
+      "zh": "宝丼自己导演的动画《NinjaSkooler》里的一段：夜晚城市前，忍者少年把棍子转得飞快，棍子像电竞外设一样不停变换黄、青、粉色的光，夹着夸张的大头表情，标题“游戏棒术”就是笑点。",
+      "en": "A clip from NinjaSkooler, the animated pilot TreasureBooru directed: against a night city, a ninja kid twirls a staff that keeps cycling yellow, cyan and pink like RGB gaming gear, cut with big-faced close-ups; the title, \"Gaming Stick Arts\", is the joke."
+    },
+    "application": {
+      "zh": "把一个网络梗做成动作招式",
+      "en": "Turning an internet joke into a fighting move"
+    },
+    "publisher": "宝丼 (@TreasureBooru)",
+    "kind": "social-post",
+    "designer": "宝丼",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2116528228496241147",
+      "author": "宝丼",
+      "handle": "TreasureBooru",
+      "date": "2026-10-31",
+      "lang": "ja",
+      "text": "ゲーミング棒術",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kevinbparry-506120",
+    "name": "A ball that grows as it changes hands",
+    "category": "practice",
+    "tag": "Live action",
+    "url": "https://x.com/kevinbparry/status/2087142461835506120",
+    "source": "link-only",
+    "focus": {
+      "zh": "Kevin Parry 对着镜头把一颗小白球在两只手之间来回传，每传一次球就大一圈，最后捧着一个和脑袋差不多大的球；镜头内完成的把戏，他说这条 2018 年的视频是他做网络视频的起点。",
+      "en": "Kevin Parry passes a small white ball from hand to hand toward the camera, and with every pass it is a size bigger, until he holds one about as big as his head. A trick done in camera; he says this 2018 clip started his video career."
+    },
+    "application": {
+      "zh": "借手挡住的一瞬换道具，假装是连续的变化",
+      "en": "Swapping props behind a passing hand to fake one continuous change"
+    },
+    "publisher": "Kevin Parry (@kevinbparry)",
+    "kind": "social-post",
+    "designer": "Kevin Parry",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2087142461835506120",
+      "author": "Kevin Parry",
+      "handle": "kevinbparry",
+      "date": "2026-08-11",
+      "lang": "en",
+      "text": "The trick that kicked off my internet video-making career back in 2018",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-seevua-590484",
+    "name": "The T-Shirt Flapper",
+    "category": "practice",
+    "tag": "Craft",
+    "url": "https://x.com/seevua/status/2078349268394590484",
+    "source": "link-only",
+    "focus": {
+      "zh": "发明家柴田和也的“T恤啪嗒啪嗒”：夹在裤腰上的白色小盒子伸出一根橙色摆臂，一下下替你掀动 T 恤下摆扇风，他站在绿篱前笑得很满足，最后在假人身上展示机关。",
+      "en": "Inventor Kazuya Shibata's T-Shirt Flapper: a small white box clipped to the waistband swings an orange arm that keeps flapping his T-shirt hem to cool him, while he grins in front of a hedge; the end shows the mechanism on a mannequin."
+    },
+    "application": {
+      "zh": "把夏天的一个小动作做成一台机器",
+      "en": "Turning a small summer habit into a machine"
+    },
+    "publisher": "カズヤシバタ(KAZUYA SHIBATA) (@seevua)",
+    "kind": "social-post",
+    "designer": "Kazuya Shibata",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2078349268394590484",
+      "author": "カズヤシバタ(KAZUYA SHIBATA)",
+      "handle": "seevua",
+      "date": "2026-07-18",
+      "lang": "ja",
+      "text": "Tシャツパタパタの季節がやってきましたね！",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-measure_plan-374257",
+    "name": "Trance music written on a graphing calculator",
+    "category": "practice",
+    "tag": "Generative",
+    "url": "https://x.com/measure_plan/status/2107497388919374257",
+    "source": "link-only",
+    "focus": {
+      "zh": "在图形计算器里用一长串分段函数写出一首 trance：红底上的曲线就是音符，播放点沿着 x 轴走，公式一行行变长，鼓点和旋律也一层层叠上去。",
+      "en": "A trance track written as piecewise functions in a graphing calculator: the curves on the red background are the notes, a playhead runs along the x-axis, and as the formula grows line by line the beat and melody stack up."
+    },
+    "application": {
+      "zh": "让一条公式变成能听的音乐",
+      "en": "Making an equation something you can hear"
+    },
+    "publisher": "AA (@measure_plan)",
+    "kind": "social-post",
+    "designer": "AA",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2107497388919374257",
+      "author": "AA",
+      "handle": "measure_plan",
+      "date": "2026-10-06",
+      "lang": "en",
+      "text": "attempting to write trance music on my graphing calculator",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-dustman_tips-355354",
+    "name": "An AR rescue for a boar stuck in a ditch",
+    "category": "practice",
+    "tag": "VFX",
+    "url": "https://x.com/dustman_tips/status/2112447070502355354",
+    "source": "link-only",
+    "focus": {
+      "zh": "一头真野猪卡在路边水沟里，联系业者之后，ダストマン 觉得它可怜，把它做成 3DCG 放进 AR：手机镜头里，野猪从同一条水沟走上来，站在人行道上看着你。",
+      "en": "A real wild boar got stuck in a roadside gutter; after calling a contractor, Dustman felt sorry for it and made it a 3DCG boar in AR. Through the phone camera it climbs out of the same ditch and stands on the pavement looking at you."
+    },
+    "application": {
+      "zh": "用 AR 给真实发生的事补一个好结局",
+      "en": "Giving a real incident a happy ending in AR"
+    },
+    "publisher": "ダストマン (@dustman_tips)",
+    "kind": "social-post",
+    "designer": "Dustman",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2112447070502355354",
+      "author": "ダストマン",
+      "handle": "dustman_tips",
+      "date": "2026-10-20",
+      "lang": "ja",
+      "text": "業者には連絡しましたが、かわいそうだったので3DCG化して溝から救出できるARを作りました…ごめんな。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-jdge180112-218571",
+    "name": "Cold hands and dragon breath",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/JDGE180112/status/2126262732727218571",
+    "source": "link-only",
+    "focus": {
+      "zh": "雪中神社前，长着龙角的少女往手里哈气，身边的龙也跟着学着吹，最后她一口气吹出来的却是一团火，烧得自己灰头土脸，画面停在“谨贺新年”的贺卡上。",
+      "en": "At a snowy shrine a girl with dragon horns blows into her cold hands and the dragon beside her copies her; then her own breath comes out as a blast of fire that singes her, and it ends on a New Year card."
+    },
+    "application": {
+      "zh": "用一个误会式的小笑点做贺卡",
+      "en": "A New Year card built on one small gag"
+    },
+    "publisher": "ＪＤＧＥ (@JDGE180112)",
+    "kind": "social-post",
+    "designer": "JDGE",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126262732727218571",
+      "author": "ＪＤＧＥ",
+      "handle": "JDGE180112",
+      "date": "2026-11-27",
+      "lang": "ja",
+      "text": "なぜか消えてたので再掲…",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-studiony3-289494",
+    "name": "A VRChat world for perfectly loose fried rice",
+    "category": "practice",
+    "tag": "Real-time",
+    "url": "https://x.com/studioNY3/status/2115451938691289494",
+    "source": "link-only",
+    "focus": {
+      "zh": "VRChat 世界“能做出粒粒分明炒饭的世界”：第一人称站在中华炒锅前，下蛋、下饭、颠锅，米粒在火焰里翻飞，连击数一路往上涨，炒得越散分数越高。",
+      "en": "A VRChat world for making perfectly loose fried rice: in first person at a wok stove you add egg and rice and toss, the grains fly through the flames, a combo counter climbs, and the looser the rice the higher your score."
+    },
+    "application": {
+      "zh": "把一道菜的手感做成能打分的游戏",
+      "en": "Turning the feel of cooking one dish into a scored game"
+    },
+    "publisher": "NY studio（ゆうじろー） (@studioNY3)",
+    "kind": "social-post",
+    "designer": "NY studio",
+    "checkedAt": "2026-11-28",
+    "addedAt": "2026-11-28T15:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2115451938691289494",
+      "author": "NY studio（ゆうじろー）",
+      "handle": "studioNY3",
+      "date": "2026-10-28",
+      "lang": "ja",
+      "text": "ワールド「パッラパラのチャーハンが作れるワールド」を公開しました！\n\nパッラパラのチャーハンを作りましょう。出来具合で点数が付きますよ！\n\n#VRChat\n#VRChatワールド紹介\n\n👇ワールドリンク👇\nhttps://t.co/wrlTPhDYlE",
       "hasMedia": true
     }
   }

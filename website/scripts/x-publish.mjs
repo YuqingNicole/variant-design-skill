@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Closes the loop after weekly discovery: every `pending` candidate in the X inbox gets its video frames read by a model,
-// which accepts it with bilingual notes or rejects it with a reason; the result is written to the inbox and the library.
+// which scores it against the material benchmark (screening-rubric.mjs) and writes bilingual notes; the code turns the scores into
+// accept (into the library), review (held in the inbox for the owner) or reject. Every decision is written to the inbox.
 // Nothing here publishes by itself: run-x-weekly.sh puts the change in a pull request that merges once CI passes, with no person reviewing it.
 // Usage: node website/scripts/x-publish.mjs [--limit n] [--dry-run]
 import fs from 'node:fs/promises';
@@ -10,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parsePostUrl, fromOembed, draftEntry } from './x-post.mjs';
 import { pickMedia, syndicationToken } from './x-media.mjs';
+import { rubricBlock, answerBlock, screen, record, reviewLines } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/x-post-inbox.json');
@@ -17,14 +19,30 @@ const dataPath = path.resolve(here, '../src/inspiration-data.ts');
 
 // The Videos tab collects fun, creative videos that are not design work (maintainer, 2026-11-20); the tag is how a video was made,
 // and inspiration-sections.ts files a video under `videos` by it. Design videos already in the library stay under `design-motion`.
-export const TAGS = ['Animation', 'VFX', 'Craft', 'Generative', 'Live action', 'Humor'];
+// 2026-11-28 (owner-approved tag review): Humor never fit, because it is a tone and every other tag is a medium, so it went and a
+// filmed joke is Live action; Real-time came in for games and engine or browser worlds, which had been split across Generative and Animation.
+export const TAGS = ['Animation', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action'];
 // Shared with youtube-publish.mjs, so both sources apply one definition of what belongs in the tab.
-export const SCOPE = `The Videos tab holds fun, creative short videos that have nothing to do with design: animation, visual effects, stop-motion and handmade craft, generative or code-made visuals, clever live-action ideas, and humour. A viewer should enjoy it or want to share it.`;
-export const TAG_GUIDE = `Pick the tag by how the video is made: Animation (2D, 3D or hand-drawn animated films), VFX (effects composited into real footage), Craft (stop-motion, claymation, paper, physical making), Generative (code, simulation or procedural visuals), Live action (filmed ideas such as forced perspective, in-camera tricks or performance), Humor (when the joke is the point and no technique stands out).`;
+export const SCOPE = `The Videos tab holds fun, creative short videos that have nothing to do with design: animation, visual effects, stop-motion and handmade craft, generative or code-made visuals, games and real-time worlds, and clever or funny live-action ideas. A viewer should enjoy it or want to share it.`;
+// One tag per video, by how it was made. The rules are checked in order and the first that fits wins, so a borderline video has one answer.
+// The examples are real library entries as tagged on 2026-11-28.
+export const TAG_GUIDE = `Pick exactly one tag by how the video was made. Go through these in order and take the first that fits:
+1. VFX: the point is an effect (an explosion, a portal, a black hole, a world cracking apart), either composited into real footage or built as an effect in an engine. Examples: a filmed crosswalk whose stripes rise into steps above the clouds; a black hole effect made in Roblox Studio.
+2. Craft: what you see was physically made by hand: stop-motion with clay, paper, felt or toys, collage, puppets, costumes, models. Examples: brick figures eating a real cookie frame by frame; a stack of printed moon photos shot as stop-motion; a handmade fursuit shown off next to a dog. A video that only looks handmade but was rendered or AI-generated is not Craft.
+3. Generative: the picture is computed by rules the author wrote or prompted into code (a shader, a physics or fluid simulation, a procedural or endless world), and that system is the subject. Examples: a fog shader that swirls when a character walks through; a pickup truck crash test in a real-time sand simulation; an endless papercraft world that grows around the walker.
+4. Real-time: a game, or a world built in a game engine or the browser (Unreal, Unity, Godot, Roblox, three.js), shown as a place someone plays, walks or flies through, rather than as an effect or a simulation. Examples: a 24-hour ink-wash platformer; a medieval town built in Unreal Engine; a three.js flythrough of an illustrated market town.
+5. Animation: an animated film or test made frame by frame or keyframed, 2D, 3D or hand-drawn, including AI-generated animated shorts. Examples: a hand-drawn D&D comedy short; a low-poly cat walk cycle in Blender; a pencil animation test of Beethoven; an AI felt-look pirate short.
+6. Live action: filmed people, animals or places where the idea happens in front of the camera (forced perspective, in-camera tricks, performance, a filmed sketch or joke) with no effect, animation or handmade object as the point.
+Humour is a quality, not a tag: a funny video takes the tag of how it was made.`;
+// The AI marker (2026-11-28) is a separate yes/no, so a reader can tell AI-made work at a glance without a tag of its own.
+export const AI_RULE = `Also set "ai": true when the post text or the frames say generative AI made a substantial part of what you see: the frames or footage, the characters, textures or models, or the code that renders the scene (for example "made with AI", "prompt below", a named image or video model, or "Opus wrote this"). Otherwise set "ai": false. Using AI is not a reason to reject; the other rules still apply.`;
 export const SCOPE_REJECTS = `design work of any kind (interfaces, apps, websites, logos, brand identities, posters, print, typography, product or UI animation); ads, trailers and official music videos; pranks or stunts that hurt or humiliate someone; sexual, violent or shock content`;
 // Fan work of someone else's characters is out even when the craft is good (owner, 2026-11-26): the model accepted a Bonnie-like
 // animatronic and Sega's Whisper the Wolf while rejecting Looney Tunes and TUGS fan work in the same batches, so the rule is spelled out.
 export const IP_RULE = `Reject fan work: a video whose main characters are existing characters from someone else's franchise or IP, however good the craft. That covers games, anime, cartoons, comics, films, TV, toys and mascots, for example Five Nights at Freddy's animatronics (Freddy, Bonnie, Chica, Foxy), Sonic characters (Sonic, Tails, Shadow, Whisper the Wolf), Pokémon, Mario, Looney Tunes, Disney or Pixar characters, TUGS, Hazbin Hotel, anime heroes and Minecraft mobs. Fan art, fan animation, fan remakes, "my version of", redesigns, crossovers, cosplay, and an "OC" that is plainly a known character in another name all count. If a character looks like it might come from an existing franchise and you cannot tell it is the author's own, reject. Original characters in a familiar style or medium (a voxel world, a cartoon look, a furry or mascot suit) are fine when nothing ties them to an existing franchise. Also reject shots made for someone else's video, a commission or a client excerpt ("for @someone's video", "commissioned by", "my part in"): the finished work belongs to someone else.`;
+// The source's own `out-of-scope` veto and card fields for the material benchmark (screening-rubric.mjs); youtube-publish.mjs shares both.
+export const VIDEO_OUT_OF_SCOPE = `${SCOPE_REJECTS}; a montage of clips; a tutorial or "how to"; frames too unclear to describe`;
+export const VIDEO_CARD = `"name": "<short title, at most 60 characters>", "tag": "<one of ${TAGS.join(', ')}>", "focus": {"zh": "<what happens and what makes it fun or clever, one sentence, at most 300 characters>", "en": "<same, in English>"}, "application": {"zh": "<the idea worth borrowing, a short phrase>", "en": "<same, in English>"}`;
 const cjk = /[㐀-鿿]/, latin = /[A-Za-z]{3}/;
 
 // The library is a TS module of JSON literals: `export const inspirationItems = [ ... ];`.
@@ -49,20 +67,22 @@ export function authorInLibrary(items, handle) {
 }
 
 export function buildPrompt(candidate, meta, sheet) {
-  return `You are screening one X video post for the Videos tab of Variant Design's inspiration library. Entries you accept go live without a person reviewing them, so reject when unsure.
+  return `You are screening one X video post for the Videos tab of Variant Design's inspiration library. Entries that score in the collect band go live without a person reviewing them.
 ${SCOPE}
 Read the image at ${sheet}: six frames from the post's video, left to right, top to bottom. You cannot play the video, so describe only what the frames show.
 
 Post: https://x.com/${candidate.handle}/status/${candidate.id} by ${meta.author} (@${meta.handle}), ${meta.date}, ${candidate.likes} likes.
 Post text: ${JSON.stringify(meta.text)}
 
-Reject (accept=false) when any applies: ${SCOPE_REJECTS}; a resource list or "bookmark these" thread; a tool, product, course or sponsor promotion; a repost of someone else's work or an unclear original author; merchandise or pre-sale; a montage of clips; tutorials and news; frames too unclear to describe.
 ${IP_RULE}
-Otherwise accept, and write notes on what makes it fun or clever. ${TAG_GUIDE} Do not invent: no names, claims or tools the frames and the text do not show. Keep the author's own credit if the text gives one.
+${AI_RULE}
+${rubricBlock('video', { outOfScope: VIDEO_OUT_OF_SCOPE })}
 
-Answer with one JSON object and nothing else:
-{"accept": true, "name": "<short title, at most 60 characters>", "tag": "<one of ${TAGS.join(', ')}>", "focus": {"zh": "<what happens and what makes it fun or clever, one sentence, at most 300 characters>", "en": "<same, in English>"}, "application": {"zh": "<the idea worth borrowing, a short phrase>", "en": "<same, in English>"}}
-or {"accept": false, "reason": "<one sentence in English>"}`;
+Card fields: write notes on what makes it fun or clever.
+${TAG_GUIDE}
+Do not invent: no names, claims or tools the frames and the text do not show. Keep the author's own credit if the text gives one.
+
+${answerBlock('video', VIDEO_CARD)}`;
 }
 
 const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/TODO/i.test(value);
@@ -79,19 +99,12 @@ export function parseVerdict(output) {
   if (v.accept !== true) throw new Error('"accept" must be true or false');
   if (!text(v.name, 60)) throw new Error('"name" must be 1–60 characters');
   if (!TAGS.includes(v.tag)) throw new Error(`"tag" must be one of ${TAGS.join(', ')}`);
+  if (typeof v.ai !== 'boolean') throw new Error('"ai" must be true or false');
   for (const [key, max] of [['focus', 400], ['application', 160]]) {
     if (!text(v[key]?.zh, max) || !text(v[key]?.en, max)) throw new Error(`"${key}" needs zh and en text of at most ${max} characters`);
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
   }
-  return { accept: true, name: v.name.trim(), tag: v.tag, focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };
-}
-
-// An answer that fails validation is sent back once with the reason, because a note that runs long is the usual miss.
-export async function judged(ask, prompt, dir) {
-  const first = await ask(prompt, dir);
-  try { return parseVerdict(first); } catch (error) {
-    return parseVerdict(await ask(`${prompt}\n\nYour previous answer was rejected: ${error.message}. Answer again with the corrected JSON object only.`, dir));
-  }
+  return { accept: true, name: v.name.trim(), tag: v.tag, ai: v.ai, focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };
 }
 
 export function entryFor(candidate, meta, verdict, at) {
@@ -99,11 +112,12 @@ export function entryFor(candidate, meta, verdict, at) {
   const entry = draftEntry(post, meta, verdict.tag, at);
   // X labels Indonesian `in`; the library writes the standard code, as the earlier batches did.
   const lang = { in: 'id' }[entry.post.lang] ?? entry.post.lang;
-  return { ...entry, name: verdict.name, focus: verdict.focus, application: verdict.application, post: { ...entry.post, lang } };
+  return { ...entry, name: verdict.name, ...(verdict.ai ? { ai: true } : {}), focus: verdict.focus, application: verdict.application, post: { ...entry.post, lang } };
 }
 
+// `draft` is the card a review-band row would publish (review-queue.mjs); a new decision replaces it.
 export function review(candidate, patch, today) {
-  const { reason, entry, ...rest } = candidate;
+  const { reason, entry, draft, ...rest } = candidate;
   return { ...rest, ...patch, reviewedAt: today };
 }
 
@@ -137,14 +151,20 @@ const defaults = {
   ask: askClaude,
 };
 
+// Pending candidates in the order they are screened: posts from listed authors and watched accounts (`watched`, set by
+// x-discovery.mjs) first, then the rest; most likes first within each.
+export function screeningOrder(candidates) {
+  return candidates.filter(c => c.status === 'pending' || !c.status).sort((a, b) => Number(Boolean(b.watched)) - Number(Boolean(a.watched)) || b.likes - a.likes);
+}
+
 // A candidate that cannot be read this time (network, X, the model) stays `pending` for the next run; only a decision changes it.
 export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
   const dep = { ...defaults, ...io };
   const inbox = JSON.parse(await fs.readFile(inboxFile, 'utf8'));
   let source = await fs.readFile(dataFile, 'utf8');
   const items = readItems(source), today = now.toISOString().slice(0, 10);
-  const added = [], summary = { accepted: [], rejected: [], kept: [] };
-  const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).sort((a, b) => b.likes - a.likes).slice(0, limit);
+  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [] };
+  const queue = screeningOrder(inbox.candidates).slice(0, limit);
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'x-publish-'));
   const decide = (candidate, patch) => { inbox.candidates[inbox.candidates.indexOf(candidate)] = review(candidate, patch, today); };
   try {
@@ -158,17 +178,18 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         if (!media) { decide(candidate, { status: 'rejected', reason: 'The post has no video the embed endpoint serves' }); summary.rejected.push([label, 'no video']); continue; }
         const meta = fromOembed(await dep.oembed(post), post);
         const prompt = buildPrompt(candidate, meta, await dep.sheet(media.video, dir));
-        const verdict = await judged(dep.ask, prompt, dir);
-        if (!verdict.accept) { decide(candidate, { status: 'rejected', reason: verdict.reason }); summary.rejected.push([label, verdict.reason]); continue; }
-        const entry = entryFor(candidate, meta, verdict, now.toISOString());
+        const scored = await screen(dep.ask, prompt, dir, 'video', parseVerdict), screening = record('video', scored, now.toISOString());
+        if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
+        const entry = entryFor(candidate, meta, scored.notes, now.toISOString());
         if (items.some(i => i.id === entry.id) || added.some(i => i.id === entry.id)) throw new Error(`entry id ${entry.id} already exists`);
+        if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
         added.push(entry);
-        decide(candidate, { status: 'published', entry: entry.id });
-        summary.accepted.push([label, entry.id, entry.tag, entry.name]);
+        decide(candidate, { status: 'published', entry: entry.id, screening });
+        summary.accepted.push([label, entry.id, entry.tag, entry.name, scored]);
       } catch (error) { summary.kept.push([label, error.message]); }
     }
   } finally { await fs.rm(dir, { recursive: true, force: true }); }
-  if (!dryRun && (added.length || summary.rejected.length)) {
+  if (!dryRun && (added.length || summary.rejected.length || summary.review.length)) {
     source = appendItems(source, added);
     await fs.writeFile(dataFile, source);
     inbox.updatedAt = now.toISOString();
@@ -179,12 +200,14 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
   return { ...summary, entries: added };
 }
 
+// The first line is what weekly-guard.mjs reads; the review band gets its own section, one line per candidate.
 export function report(summary) {
-  const lines = [`Accepted ${summary.accepted.length}, rejected ${summary.rejected.length}, left pending ${summary.kept.length}.`];
-  for (const [label, id, tag, name] of summary.accepted) lines.push(`+ ${label} → ${id} (${tag}) ${name}`);
+  const review = summary.review ?? [];
+  const lines = [`Accepted ${summary.accepted.length}, rejected ${summary.rejected.length}, left pending ${summary.kept.length}, held for review ${review.length}.`];
+  for (const [label, id, tag, name, s] of summary.accepted) lines.push(`+ ${label} → ${id} (${tag}) ${name}${s ? ` [${s.total}/${s.max}]` : ''}`);
   for (const [label, reason] of summary.rejected) lines.push(`- ${label}: ${reason}`);
   for (const [label, reason] of summary.kept) lines.push(`? ${label}: ${reason}`);
-  return lines.join('\n');
+  return [...lines, ...reviewLines(review)].join('\n');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

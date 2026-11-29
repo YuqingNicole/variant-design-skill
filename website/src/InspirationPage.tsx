@@ -2,14 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { createPortal } from 'react-dom';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { transition } from './view-transition';
-import { YouTubeEmbed, YouTubeThumb, isYouTube, type YouTubeVideo } from './YouTubeEmbed';
-import { XPost, type Post } from './XPost';
+import { YouTubeThumb, isYouTube, type YouTubeVideo } from './YouTubeEmbed';
+import type { Post } from './XPost';
+import { detailMedia, loadDetailMedia } from './detail-media';
 import { XVideo } from './XVideo';
 import { sized, proxied } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sectionOf, sectionPath, sectionById, activeSections, detailTitle, videoTypeOf, pageOf, relatedReferences } from './inspiration-sections';
-import { references, referencesFor, withdrawnReferences, permissionOf, referenceOf, previewOf, mediaOf, ensure, ensureAll, loaded, subscribe, snapshot, inspirationTopics, type Reference, type Row, type Preview } from './reference-library';
+import { references, referencesFor, withdrawnReferences, permissionOf, referenceOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureAll, loaded, subscribe, snapshot, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
 import { AuthorizationDetails, AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
 import './content-pages.css';
 import './inspiration.css';
@@ -19,16 +20,21 @@ import { showCases } from './case-visibility';
 import { packKey, parsePack, mergePacks, createPackWriter, type Intent, type Pack } from './pack';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
 type Item=Reference;
+// A video whose author says generative AI made a substantial part of it (frames, assets or the code that renders it) carries `ai: true`
+// (x-publish.mjs AI_RULE, 2026-11-28); the card and the detail say so in a small label.
+const aiMade=(item:object)=>(item as {ai?:boolean}).ai===true;
+// A grid card draws from the full record or, on the home's first page before that is here, from its card (reference-library.ts).
+type Drawn=Reference|Card;
 // Media close to the 16:10 cell fills it (a small crop); a tall or very wide capture stays whole on a surface mat. The grid keeps its row order, which the first screen and scroll restoration rely on.
 const fills=(media?:{width?:number;height?:number})=>Boolean(media?.width&&media.height&&media.width/media.height>=.85&&media.width/media.height<=2);
-const mediaFor=(item:Item)=>{const r=permissionOf(item);return r?(r.media.kind==='video'?authorizedVideo(r):undefined):mediaOf(item.id)};
+const mediaFor=(item:Drawn)=>{const r=permissionOf(item);return r?(r.media.kind==='video'?authorizedVideo(r):undefined):mediaOf(item.id)};
 // Thumbnails map the link itself: an X post shows its own text and embed; a site shows the preview it publishes
 // for shared links (og:image, title, description; scripts/link-preview.mjs), loaded from its own server. A link
 // without a preview, or whose image fails to load, falls back to our analysis card.
 const labels:Record<string,Localized>={landing:{zh:'Landing',en:'Landing'},product:{zh:'产品界面',en:'Product'},flow:{zh:'关键流程',en:'Flow'},motion:{zh:'动效',en:'Motion'},practice:{zh:'Best practice',en:'Best practice'}};
-const postOf=(item:Item)=>(item as Item&{post?:Post}).post;
+const postOf=(item:Drawn)=>(item as Drawn&{post?:Post}).post;
 // A YouTube entry carries `video` (channel, length); it has no stored text, so its card is the thumbnail and its detail the click-to-play embed.
-const youtubeOf=(item:Item):YouTubeVideo|undefined=>{const v=(item as Item&{video?:unknown}).video;return isYouTube(v)?v:undefined};
+const youtubeOf=(item:Drawn):YouTubeVideo|undefined=>{const v=(item as Drawn&{video?:unknown}).video;return isYouTube(v)?v:undefined};
 // Where we found the work, when another curator surfaced it first; credited beside the source.
 const viaOf=(item:Item)=>(item as Item&{via?:string}).via;
 // Three structural sketches per category, picked by id, so neighbouring cards do not repeat.
@@ -39,7 +45,7 @@ const variantOf=(id:string)=>[...id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)
 // The home claim emphasises one word (docs/design-system.md §3): italic in English, the regular weight among thin Chinese.
 const marked=(text:string,word:string,language:Locale)=>{const i=text.indexOf(word);return i<0?text:<>{text.slice(0,i)}<em data-lang={language}>{word}</em>{text.slice(i+word.length)}</>};
 const m={withdrawnPack:{zh:'已撤下的参考',en:'Removed references'},withdrawnNote:{zh:'这件作品已撤下，不会进入参考指令；你的笔记仍保留在本地。',en:'This work was removed and is excluded from briefs. Your notes remain in this browser.'},authorized:{zh:'作者授权',en:'Author permission'},unknownReuse:{zh:'本站展示以外的使用权限',en:'rights beyond display on this site'},linkOnly:{zh:'仅链接',en:'Link only'},title:{zh:'AI 时代最好的设计灵感。',en:'The best design inspiration in the AI era.'},titleMark:{zh:'最好',en:'best'},motionNote:{zh:'动效是 Inspiration 里 Best practice 的一个筛选项。',en:'Motion is a filter within Best practice in Inspiration.'},refNav:{zh:'参考导航',en:'Reference navigation'},crumbs:{zh:'路径',en:'Breadcrumb'},breakdown:{zh:'拆解',en:'Breakdown'},bdChecked:{zh:'核对于',en:'Checked'},bdStructure:{zh:'页面怎么搭',en:'How the page is built'},bdMeasured:{zh:'实测',en:'Measured'},bdLearn:{zh:'最值得学的一个细节',en:'The detail most worth learning'},bdAvoid:{zh:'不建议照搬的一点',en:'What not to copy'},bdUnchecked:{zh:'只在桌面宽屏上看了页面结构和样式，没有在手机上看，也没有测交互、速度和无障碍。网站随时会改，以上是核对当天的样子；「我们的判断」没有经过实测。',en:'We looked at the page structure and styles on a wide desktop window only, not on a phone, and did not test interaction, speed or accessibility. Sites change; this is how it looked on the day checked, and anything marked as our reading was not tested.'},crumbHome:{zh:'灵感',en:'Inspiration'},related:{zh:'同类参考',en:'More like this'},seeAll:{zh:'浏览这一类的所有条目',en:'Browse this whole section'},yours:{zh:'做出你的版本',en:'Make your version'},yoursNote:{zh:'把这条参考写进指令，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。',en:'Put this reference into a brief and let the variant-design skill generate three A/B/C directions in your own project.'},installSkill:{zh:'安装技能',en:'Install the skill'},allRefs:{zh:'全部参考',en:'All references'},close:{zh:'关闭',en:'Close'},
- addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},prev:{zh:'上一个',en:'Previous'},next:{zh:'下一个',en:'Next'},study:{zh:'研究什么',en:'Study'},fun:{zh:'看点',en:'What makes it fun'},borrow:{zh:'可以借的点子',en:'Idea to borrow'},creator:{zh:'作者',en:'Creator'},apply:{zh:'用在哪里',en:'Apply'},
+ addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},prev:{zh:'上一个',en:'Previous'},next:{zh:'下一个',en:'Next'},study:{zh:'研究什么',en:'Study'},fun:{zh:'看点',en:'What makes it fun'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},borrow:{zh:'可以借的点子',en:'Idea to borrow'},creator:{zh:'作者',en:'Creator'},apply:{zh:'用在哪里',en:'Apply'},
  source:{zh:'出处',en:'Source'},designer:{zh:'设计者',en:'Designer'},unknownDesigner:{zh:'未知',en:'Unknown'},stillUnknown:{zh:'还不知道',en:'Unknown'},createBrief:{zh:'生成参考指令',en:'Create brief'},visit:{zh:'访问原站',en:'Visit source'},
  storageError:{zh:'无法读取或保存本地参考包。本次修改仅在当前页面有效，请复制指令保存。',en:'Unable to read or save the local pack. Changes remain on this page only; copy the brief to keep them.'},
  pack:{zh:'你的参考包',en:'Your reference pack'},packNote:{zh:'保存在当前浏览器；清除浏览器数据后会丢失，不会跨设备同步。',en:'Saved in this browser; clearing browser data removes it. It does not sync across devices.'},packNoteAccount:{zh:'保存在你的账号里，换一台设备登录也在。',en:'Saved to your account, on any device you sign in on.'},syncError:{zh:'没能把收藏保存到账号。请检查网络，之后的修改会再试一次。',en:'Could not save to your account. Check your connection; the next change tries again.'},
@@ -70,17 +76,17 @@ const f={
  via:{zh:(host:string)=>`经 ${host} 发现`,en:(host:string)=>`found via ${host}`},
  loadMore:{zh:(n:number)=>`加载更多（还有 ${n} 个）`,en:(n:number)=>`Load more (${n} left)`},
  pageN:{zh:(n:number)=>`第 ${n} 页`,en:(n:number)=>`Page ${n}`}};
-const rightsLabel=(item:Item,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
-const rights=(item:Item,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
-function Thumb({item,locale}:{item:Item;locale:Locale}){const preview=previewOf(item.id);const post=postOf(item);const [tries,setTries]=useState(0),[loaded,setLoaded]=useState(false),[ratio,setRatio]=useState('');
+const rightsLabel=(item:Drawn,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
+const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
+function Thumb({item,locale}:{item:Drawn;locale:Locale}){const preview=previewOf(item.id);const post=postOf(item);const [tries,setTries]=useState(0),[loaded,setLoaded]=useState(false),[ratio,setRatio]=useState('');
  const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale}/>}/>;
  if(post)return <div className="insp-thumb insp-thumb-post" aria-hidden="true"><small className="insp-thumb-tag">{post.author} @{post.handle} · {post.date}</small><b lang={post.lang}>{post.text}</b></div>;
  if(preview&&tries<2)return <div className="insp-thumb insp-thumb-media" data-loaded={loaded} aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} embedded/><img src={tries?preview.image:sized(preview.image,640)} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`);setLoaded(true)}} onError={()=>setTries(t=>t+1)}/></div>;
  return <AnalysisCard item={item} locale={locale} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
 // A reference's picture in a grid: its video, its YouTube thumbnail, or its link preview, falling back to the analysis card. Collection pages reuse it.
-export function ReferenceCover({item,locale}:{item:Item;locale:Locale}){const media=mediaFor(item),yt=youtubeOf(item);return media?<XVideo media={media} fallback={<AnalysisCard item={item} locale={locale}/>}/>:yt?<YouTubeThumb video={yt} fallback={<AnalysisCard item={item} locale={locale}/>}/>:<Thumb item={item} locale={locale}/>}
+export function ReferenceCover({item,locale}:{item:Drawn;locale:Locale}){const media=mediaFor(item),yt=youtubeOf(item);return media?<XVideo media={media} fallback={<AnalysisCard item={item} locale={locale}/>}/>:yt?<YouTubeThumb video={yt} fallback={<AnalysisCard item={item} locale={locale}/>}/>:<Thumb item={item} locale={locale}/>}
 // `ratio`: the card stands in for a preview image that failed, so it keeps that image's proportions and the feed does not jump.
-function AnalysisCard({item,locale,embedded=false,ratio}:{item:Item;locale:Locale;embedded?:boolean;ratio?:string}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small><b>{item.name}</b><span>{t(item.focus,locale)}</span><div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
+function AnalysisCard({item,locale,embedded=false,ratio}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small><b>{item.name}</b><span>{t(item.focus,locale)}</span><div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
 function LinkPreview({item,preview,locale}:{item:Item;preview:Preview;locale:Locale}){const [tries,setTries]=useState(0);const failed=tries>1;const host=new URL(item.url).hostname;
  const lang=preview.lang||undefined;
  return <figure className="inspiration-demo insp-shot">{failed?<AnalysisCard item={item} locale={locale}/>:<img src={tries?preview.image:sized(preview.image,1280)} alt={preview.title} lang={lang} referrerPolicy="no-referrer" style={preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined} onError={()=>setTries(t=>t+1)}/>}<figcaption><span lang={lang}><b>{preview.title}</b>{preview.description&&<> — {preview.description}</>}</span><br/>{t(f.caption,locale)(host,preview.fetchedAt,failed)}</figcaption></figure>}
@@ -97,10 +103,10 @@ const known=(id:string)=>references.some(item=>item.id===id)||withdrawnReference
 function loadPack():{selection:Pack;error:boolean}{try{const raw=localStorage.getItem(packKey);if(!raw)return {selection:{},error:false};return {selection:parsePack(JSON.parse(raw),known),error:false}}catch{return {selection:{},error:true}}}
 // An account's pack may name a reference since taken off the site; those entries are dropped, not the whole pack.
 const knownOnly=(raw:unknown)=>raw&&typeof raw==='object'&&!Array.isArray(raw)?Object.fromEntries(Object.entries(raw).filter(([id])=>known(id))):{};
-// Before the first render: the records that render shows (main.tsx waits for it). The home's first page is in the script; a
+// Before the first render: the records that render shows (main.tsx waits for it). The home's first page needs its cards; a
 // section page, a reference opened by address, and a sort, topic or query in the address load their records first.
-export function prepare(route:string){const p=new URLSearchParams(location.search);if(p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1)return ensureAll();
- if(route.startsWith('/browse/'))return ensure(references.filter(r=>sectionOf(r)===route.slice(8)).map(r=>r.id));if(route.startsWith('/inspiration/'))return ensure([route.slice(13)]);return Promise.resolve()}
+export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search);if(p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1)return ensureAll();
+ if(route.startsWith('/browse/'))return ensure(references.filter(r=>sectionOf(r)===route.slice(8)).map(r=>r.id));if(route.startsWith('/inspiration/'))return Promise.all([ensure([route.slice(13)]),loadDetailMedia()]).then(()=>{});return useCards(locale)}
 export function InspirationPage({detail='',section:sectionProp=''}:{detail?:string;section?:string}){
  const language = useLocale();useSyncExternalStore(subscribe,snapshot,snapshot);// re-renders as section chunks arrive
  // Videos is a page of its own (pageOf): on it only creative videos count; everywhere else (Inspiration) they are left out.
@@ -149,10 +155,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const matches=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(!q||text(r).includes(q)));
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
  const results=sort==='checked'?[...matches].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)):sort==='name'?[...matches].sort((a,b)=>a.name.localeCompare(b.name)):sort==='curated'?matches:[...matches].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt));
- // Cards render from records; the rows on screen whose section has not been fetched ask for it, and the store re-renders the page when it lands.
+ // Cards render from records or first-page cards; the rows on screen with neither ask for their section, and the store re-renders the page when it lands.
  const pages=Math.max(1,Math.ceil(results.length/perPage)),pageAt=Math.min(pageNo,pages),pageResults=results.slice((pageAt-1)*perPage,pageAt*perPage);
- const shown=pageResults.slice(0,visible),cards=shown.flatMap(r=>referenceOf(r.id)??[]),missing=shown.filter(r=>!referenceOf(r.id)).map(r=>r.id).join(' ');
- useEffect(()=>{if(missing)ensure(missing.split(' '))},[missing]);
+ const shown=pageResults.slice(0,visible),cards=shown.flatMap(r=>cardOf(r.id)??[]),missing=shown.filter(r=>!cardOf(r.id)).map(r=>r.id).join(' ');
+ // A detail on its own page draws no grid, so it asks for nothing more than its own record.
+ useEffect(()=>{if(missing&&open?.mode!=='page')ensure(missing.split(' '))},[missing,open?.mode]);
  useEffect(()=>{if(q)ensureAll()},[q]);
  function useReference(item:Item){setNotice('');setPrompt(fl('useReference')(item))}
  async function copy(){try{await navigator.clipboard.writeText(prompt);setNotice(l('copied'))}catch{setNotice(l('copyManually'))}}
@@ -167,15 +174,17 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   const next=valid?{id,mode:fromGrid.current?'modal' as const:'page' as const}:null;requestedOpen.current=next;
   const apply=()=>transition(()=>{setOpen(next);
    const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setSort(s==='name'||s==='checked'||s==='curated'?s:'default');setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
-  if(next&&!loaded([next.id]))ensure([next.id]).then(()=>{if(requestedOpen.current===next)apply()});else apply();
+  if(next&&!(loaded([next.id])&&detailMedia()))Promise.all([ensure([next.id]),loadDetailMedia()]).then(()=>{if(requestedOpen.current===next)apply()});else apply();
  };addEventListener('popstate',onPop);return()=>removeEventListener('popstate',onPop)},[]);
  useEffect(()=>{const url=new URL(location.href);for(const [key,value] of Object.entries({topic,type:sectionInfo?.types?type:'',q:query,sort:sort==='default'?'':sort,page:pageAt>1?String(pageAt):''})){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(history.state,'',url.pathname+url.search+url.hash)},[topic,type,query,sort,pageAt]);
  const inQuery=(drop=false)=>{const p=new URLSearchParams(location.search);if(drop||!section)p.delete('in');else p.set('in',section);const q=p.toString();return q?'?'+q:''};
- // A reference outside the fetched sections is shown once its record is here; a newer request in the meantime wins.
+ // A pointer over a card or focus on it starts fetching what its detail needs, so opening it seldom waits.
+ const prefetchDetail=(id:string)=>{void ensure([id]);void loadDetailMedia()};
+// A reference outside the fetched sections is shown once its record is here; a newer request in the meantime wins.
  function show(id:string,mode:'page'|'modal'){if(!requestedOpen.current&&mode==='modal')remember();const request={id,mode};requestedOpen.current=request;const go=()=>transition(()=>{
   if(parseLocale(location.pathname).route!==`/inspiration/${id}`){if(open)history.replaceState(null,'',localePath(`/inspiration/${id}`,language)+inQuery());else{history.pushState(null,'',localePath(`/inspiration/${id}`,language)+inQuery());pushed.current=true}}
   setOpen({id,mode});if(dialogRef.current)dialogRef.current.scrollTop=0;
- });if(loaded([id]))go();else ensure([id]).then(()=>{if(requestedOpen.current===request)go()})}
+ });if(loaded([id])&&detailMedia())go();else Promise.all([ensure([id]),loadDetailMedia()]).then(()=>{if(requestedOpen.current===request)go()})}
  function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back()}else transition(()=>{history.replaceState(null,'',localePath(sectionPath(section),language)+inQuery(true));setOpen(null)})}
  // Track requested navigation immediately: transition callbacks may lag behind several key presses.
  function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?results:rows;const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
@@ -230,7 +239,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  function brief(item:Item){if(needAccount('brief'))return;if(open?.mode==='modal'){afterClose.current=()=>useReference(item);close()}else useReference(item)}
  const analysisOf=(item:Item)=>(item as {analysis?:{checkedAt:string;structure:Localized<string>;measured:Localized<string[]>;learn:Localized<string>;avoid:Localized<string>}}).analysis;
  const related=(item:Item)=>relatedReferences(item,rows);
- const detailView=(item:Item,asPage:boolean)=>{const H=asPage?'h1':'h2';const post=postOf(item),yt=youtubeOf(item);const preview=previewOf(item.id);
+ const detailView=(item:Item,asPage:boolean)=>{const H=asPage?'h1':'h2';const post=postOf(item),yt=youtubeOf(item);const preview=previewOf(item.id),parts=detailMedia();
   // A creative video (Videos, its own page) is not design work: its notes say what is fun and what to borrow, and the design-brief tools stay off.
   const own=sectionById(pageOf(item)),typeName=own?.types?.find(v=>v.id===videoTypeOf(item))?.name;
   return <article className="insp-detail" aria-labelledby={`detail-${item.id}`}>
@@ -239,7 +248,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     <nav className="insp-detail-tools" aria-label={l('refNav')}>{asPage?<a href={localePath('/',language)} onClick={e=>{e.preventDefault();close()}}><Icon d={icons.prev}/>{l('allRefs')}</a>:<button type="button" onClick={close} aria-label={l('close')}><Icon d={icons.close}/></button>}
      {!own&&<button type="button" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])}><Icon d={icons.save}/>{l(selection[item.id]?'removePack':'addPack')}</button>}
      <span><button type="button" onClick={()=>step(-1)} aria-label={l('prev')}><Icon d={icons.prev}/></button><button type="button" onClick={()=>step(1)} aria-label={l('next')}><Icon d={icons.next}/></button></span></nav>
-    <p className="insp-detail-label"><span>{t(sectionById(sectionOf(item))!.name,language)}</span> <span>{typeName?t(typeName,language):item.tag}</span> {rights(item,language)}</p>
+    <p className="insp-detail-label"><span>{t(sectionById(sectionOf(item))!.name,language)}</span> <span>{typeName?t(typeName,language):item.tag}</span> {aiMade(item)&&<><span className="insp-detail-ai">{l('aiMade')}</span> </>}{rights(item,language)}</p>
     <H id={`detail-${item.id}`}>{item.name}</H><p className="inspiration-host">{new URL(item.url).hostname}</p>
     <dl><dt>{l(own?'fun':'study')}</dt><dd>{t(item.focus,language)}</dd><dt>{l(own?'borrow':'apply')}</dt><dd>{t(item.application,language)}</dd><dt>{l('source')}</dt><dd><a href={item.url} target="_blank" rel="noreferrer">{item.publisher}</a> · {t(kinds[item.kind],language)} · {item.checkedAt}{viaOf(item)&&<> · <a href={viaOf(item)} target="_blank" rel="noreferrer">{fl('via')(new URL(viaOf(item)!).hostname)}</a></>}</dd><dt>{l(own?'creator':'designer')}</dt><dd>{item.designer ?? l('unknownDesigner')}</dd>{!own&&<><dt>{l('stillUnknown')}</dt><dd>{unknowns(item,language)}</dd></>}</dl>
     {!own&&<button type="button" className="insp-detail-brief" onClick={()=>brief(item)}>{l('createBrief')}</button>}
@@ -249,7 +258,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
      {list.length>0&&<section className="insp-related" aria-labelledby={`related-${item.id}`}><h2 id={`related-${item.id}`}>{l('related')}</h2><ul>{list.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,language)}>{r.name}</a> <small>{r.tag}</small></li>)}</ul><a href={localePath(sectionPath(sectionOf(item)),language)}>{l('seeAll')} ({total})</a></section>}
      <section className="insp-yours" aria-labelledby={`yours-${item.id}`}><h2 id={`yours-${item.id}`}>{l('yours')}</h2><p>{l('yoursNote')}</p><a href={localePath('/docs/install',language)}>{l('installSkill')}</a></section></>})()}
    </div>
-   <div className={`insp-detail-visual${post&&!permissionOf(item)?' insp-detail-visual-post':''}`}><div className="insp-detail-media" style={{viewTransitionName:`ref-${item.id}`}}>{permissionOf(item)?<AuthorizedMedia key={item.id} record={permissionOf(item)!}/>:yt?<YouTubeEmbed key={item.id} video={yt} title={item.name} url={item.url} locale={language}/>:post?<XPost key={item.id} post={post} url={item.url} locale={language} media={mediaFor(item)??undefined}/>:preview?<LinkPreview key={item.id} item={item} preview={preview} locale={language}/>:<Thumb key={item.id} item={item} locale={language}/>}</div>
+   <div className={`insp-detail-visual${post&&!permissionOf(item)?' insp-detail-visual-post':''}`}><div className="insp-detail-media" style={{viewTransitionName:`ref-${item.id}`}}>{permissionOf(item)?<AuthorizedMedia key={item.id} record={permissionOf(item)!}/>:yt&&parts?<parts.YouTubeEmbed key={item.id} video={yt} title={item.name} url={item.url} locale={language}/>:post&&parts?<parts.XPost key={item.id} post={post} url={item.url} locale={language} media={mediaFor(item)??undefined}/>:(yt||post)?<Thumb key={item.id} item={item} locale={language}/>:preview?<LinkPreview key={item.id} item={item} preview={preview} locale={language}/>:<Thumb key={item.id} item={item} locale={language}/>}</div>
     <a className="content-button insp-visit" href={item.url} target="_blank" rel="noreferrer">{l('visit')}<Icon d={icons.out}/></a></div>
   </article>};
  const tail=<>
@@ -287,8 +296,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    <p className="inspiration-count" role="status">{results.length} {l('references')}</p>
    <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':''}`}>{cards.map(item=>{const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),authorized=permissionOf(item);return <li key={item.id} className={`insp-card${media?' insp-vcard':''}`} data-added-at={item.addedAt}>
-    <a className={`insp-card-open${media||yt?' insp-vcard-open':''}${fills(media)||yt?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} style={{viewTransitionName:open?.mode==='modal'&&open.id===item.id?'none':`ref-${item.id}`}} aria-label={`${item.name}：${t(item.focus,language)}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}）`} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
-     <ReferenceCover item={item} locale={language}/>
+    <a className={`insp-card-open${media||yt?' insp-vcard-open':''}${fills(media)||yt?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} style={{viewTransitionName:open?.mode==='modal'&&open.id===item.id?'none':`ref-${item.id}`}} aria-label={`${item.name}：${t(item.focus,language)}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+     <ReferenceCover item={item} locale={language}/>{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
      <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={proxied(media.avatar,640)} width="28" height="28" loading="lazy" decoding="async" alt={post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{const i=e.currentTarget;if(media.avatar&&i.dataset.direct!==''&&i.getAttribute('src')!==media.avatar){i.dataset.direct='';i.src=media.avatar}else i.style.display='none'}}/>}<span><b>{item.name}</b><small>{authorized?authorized.credit.name:post?`@${post.handle}`:yt?yt.channel:new URL(item.url).hostname.replace(/^www\./,'')}{authorized&&` · ${rightsLabel(item,language)}`}</small></span></span>
     </a>
     {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${item.name}`}><Icon d={icons.save}/></button>}
