@@ -9607,6 +9607,73 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/anekdote-studio/"
+  },
+  {
+    "id": "x-niceaunties-685124",
+    "name": "Nice Shower: a jelly-faced bathroom",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/niceaunties/status/2121622857008685124",
+    "source": "link-only",
+    "focus": {
+      "zh": "玻璃糖果般的浴室里，香蕉有笑脸，洗护瓶长着鱼嘴，透明的脸像软膜一样被拉开。日常洗澡变成了一段有触感的怪趣味。",
+      "en": "In a glassy bathroom, a banana smiles, a wash bottle has fish lips, and a translucent face stretches like a soft membrane. An everyday shower turns into a strange, tactile little scene."
+    },
+    "application": {
+      "zh": "先让材质可信，再用一个小动作打破物体的常识；结尾回到同一张脸，让短片收束。",
+      "en": "Make the material convincing before one action breaks the object’s logic; return to the same face for a finish."
+    },
+    "publisher": "niceaunties (@niceaunties)",
+    "kind": "social-post",
+    "designer": "niceaunties",
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T12:08:32.296Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121622857008685124",
+      "author": "niceaunties",
+      "handle": "niceaunties",
+      "date": "2026-11-14",
+      "lang": "en",
+      "text": "“Nice shower” 🚿",
+      "hasMedia": true
+    },
+    "ai": true,
+    "via": "https://www.threads.com/@niceaunties/post/DfugEc0jLH1"
+  },
+  {
+    "id": "yt-IvUHYgDjSl4",
+    "name": "Come Find Me: across a glass bridge",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.youtube.com/watch?v=IvUHYgDjSl4",
+    "source": "link-only",
+    "focus": {
+      "zh": "母亲寻找女儿的路变成熔岩峡谷间的玻璃桥。脚下蔓延的裂纹、俯视脚步与眼神近景，把焦虑变成一段能看见的旅程，最后落回新生与重逢。",
+      "en": "A mother’s search for her daughter becomes a glass bridge over a lava-filled chasm. Cracking glass, footstep POV shots and close-ups turn anxiety into a physical journey that returns to birth and reunion."
+    },
+    "application": {
+      "zh": "把情绪变成地形：脚下一步就裂的玻璃，比解释危险更直观。",
+      "en": "Turn emotion into terrain: glass cracking underfoot makes fear visible without an explanation."
+    },
+    "publisher": "Zoe Teo",
+    "kind": "youtube-video",
+    "designer": "Zoe Teo",
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T12:19:43.802Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "youtube",
+      "id": "IvUHYgDjSl4",
+      "channel": "Zoe Teo",
+      "channelUrl": "https://www.youtube.com/@thezoeteo",
+      "date": "2026-11-27",
+      "seconds": 193
+    },
+    "via": "https://www.threads.com/@thezoeteo/post/DgNmatZkkQ3"
   }
 ];
 

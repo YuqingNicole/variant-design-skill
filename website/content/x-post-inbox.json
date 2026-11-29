@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T02:41:29.737Z",
+  "updatedAt": "2026-11-29T12:17:41.469Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -4919,6 +4919,85 @@
       "status": "rejected",
       "reviewedAt": "2026-11-12",
       "reason": "Reposted video; the original author could not be confirmed"
+    },
+    {
+      "id": "2121622857008685124",
+      "url": "https://x.com/niceaunties/status/2121622857008685124",
+      "handle": "niceaunties",
+      "author": "niceaunties",
+      "publishedAt": "2026-11-14",
+      "capturedAt": "2026-11-29T12:08:32.296Z",
+      "group": "manual-threads",
+      "via": "https://www.threads.com/@niceaunties/post/DfugEc0jLH1",
+      "status": "published",
+      "watched": true,
+      "reviewedAt": "2026-11-29",
+      "entry": "x-niceaunties-685124",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "Every bathroom object becomes a soft, living character; the stretched face completes the tactile joke."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "A compact sequence with a return to the same face, rather than a developed narrative."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Coherent jelly and glass surfaces, deliberate cuts, and readable facial distortions."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The artist’s Auntieverse has its own older-woman protagonist and playful material language."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The smiling banana and fish-lipped bottle are understandable without specialist context."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-29T12:08:32.296Z"
+      }
+    },
+    {
+      "id": "2125261471915385272",
+      "url": "https://x.com/Gossip_Goblin/status/2125261471915385272",
+      "handle": "Gossip_Goblin",
+      "author": "Gossip Goblin",
+      "publishedAt": "2026-11-24",
+      "capturedAt": "2026-11-29T12:17:41.469Z",
+      "group": "manual-threads",
+      "via": "https://www.threads.com/@gossipgoblin/post/DgIcJq5Ejzu",
+      "status": "rejected",
+      "watched": true,
+      "reviewedAt": "2026-11-29",
+      "reason": "The ending sends a courtier toward a shredding machine and threatens to put another person in. This violent ending falls outside the Videos brief.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-29T12:17:41.469Z"
+      }
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-19T07:57:29.703Z",
+  "updatedAt": "2026-11-29T12:19:43.802Z",
   "source": "YouTube Data API v3 search",
   "reviewPolicy": "Candidates reach the library only through youtube-publish.mjs, which reads YouTube's own thumbnails and writes bilingual notes into a pull request that merges itself once CI passes. Nothing from a video is downloaded or kept.",
   "candidates": [
@@ -16,6 +16,59 @@
       "status": "published",
       "entry": "yt-v3tbi0I9xrc",
       "reviewedAt": "2026-11-19"
+    },
+    {
+      "id": "IvUHYgDjSl4",
+      "url": "https://www.youtube.com/watch?v=IvUHYgDjSl4",
+      "title": "COME FIND ME | An Original Cinematic AI Short Film by Zoe Teo | Higgsfield Talent Contest",
+      "channel": "Zoe Teo",
+      "channelUrl": "https://www.youtube.com/@thezoeteo",
+      "text": "An original AI-assisted dark-fantasy short about a mother searching for her daughter across a glass bridge. The author describes storyboarding, scene generation, music and editing; the video credits Higgsfield, Suno and CapCut.",
+      "capturedAt": "2026-11-29T12:15:35.851Z",
+      "query": "AI film on Threads; original author links to YouTube",
+      "group": "manual-threads",
+      "status": "published",
+      "publishedAt": "2026-11-27",
+      "seconds": 193,
+      "via": "https://www.threads.com/@thezoeteo/post/DgNmatZkkQ3",
+      "watched": true,
+      "entry": "yt-IvUHYgDjSl4",
+      "reviewedAt": "2026-11-29",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The search for a child becomes a fragile bridge and a passage to birth; an emotional problem becomes physical terrain."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A real-world opening, a sustained crossing and a hospital reunion form a complete short rather than a model test."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Wardrobe, character close-ups, glass and lava remain readable across deliberately varied shots; some faces retain a synthetic finish."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The family and afterlife premise is familiar, while the characters and particular journey are presented as the author’s own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The emotional premise is legible to a general viewer, though the slower drama is less immediately playful than a visual gag."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-29T12:19:43.802Z"
+      }
     }
   ]
 }
