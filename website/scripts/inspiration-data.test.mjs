@@ -13,7 +13,7 @@ test('every external reference records provenance; unknown designers stay null',
     assert.equal(new URL(i.url).protocol, 'https:', i.id);
     assert.equal(i.source, 'link-only', i.id);
     assert.ok(i.publisher?.trim(), i.id);
-    assert.ok(['official-site', 'product-page', 'documentation', 'social-post', 'youtube-video'].includes(i.kind), i.id);
+    assert.ok(['official-site', 'product-page', 'documentation', 'social-post', 'youtube-video', 'threads-post'].includes(i.kind), i.id);
     assert.ok(i.designer === null || i.designer.trim(), i.id);
     assert.match(i.checkedAt, date, i.id);
     assert.ok(Number.isFinite(Date.parse(i.addedAt)), `${i.id}: first collection timestamp`);
@@ -21,7 +21,7 @@ test('every external reference records provenance; unknown designers stay null',
 });
 
 test('best-practice entries and other X links carry the oEmbed fields their card renders', () => {
-  for (const i of items.filter(i => (i.category === 'practice' && i.kind !== 'youtube-video') || i.post || i.kind === 'social-post')) {
+  for (const i of items.filter(i => (i.category === 'practice' && !['youtube-video','threads-post'].includes(i.kind)) || i.post || i.kind === 'social-post')) {
     assert.ok(i.post, i.id); assert.equal(i.kind, 'social-post', i.id); assert.equal(i.source, 'link-only', i.id);
     const m = /^https:\/\/x\.com\/([A-Za-z0-9_]+)\/status\/(\d+)(?:\/photo\/(\d+))?$/.exec(i.url); assert.ok(m, i.id);
     assert.equal(i.post.handle, m[1], i.id); assert.equal(i.post.id, m[2], i.id);
@@ -47,6 +47,16 @@ test('YouTube entries name their video and have no X post fields', () => {
     assert.ok(i.video.channel?.trim(), i.id); if (i.video.date) assert.match(i.video.date, date, i.id); if ('seconds' in i.video) assert.ok(i.video.seconds > 0, i.id);
     assert.doesNotMatch(i.focus.zh + i.application.zh + i.name, /TODO/, i.id);
   }
+});
+
+test('Threads video entries retain an original public post identity and no X or YouTube fields',()=>{
+ for(const i of items.filter(i=>i.kind==='threads-post'||i.thread)){
+  assert.equal(i.kind,'threads-post',i.id);assert.equal(i.category,'practice',i.id);assert.ok(!i.post&&!i.video,i.id);
+  const p=i.thread;assert.match(p.id,/^[A-Za-z0-9_-]{11}$/,i.id);assert.match(p.handle,/^[A-Za-z0-9_][A-Za-z0-9._]{0,29}$/,i.id);
+  assert.equal(i.id,`threads-${p.id}`);assert.equal(i.url,`https://www.threads.com/@${p.handle}/post/${p.id}`,i.id);
+  assert.ok(p.author.trim()&&typeof p.text==='string'&&p.lang,i.id);assert.match(p.date,date,i.id);
+  if(p.seconds)assert.ok(p.seconds>0,i.id);if(p.embedHeight)assert.ok(Number.isInteger(p.embedHeight)&&p.embedHeight>=400&&p.embedHeight<=1600,i.id);
+ }
 });
 
 test('topics stay small, dated and point at existing references', () => {

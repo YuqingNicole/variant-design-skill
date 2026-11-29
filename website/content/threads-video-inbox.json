@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-11-29T15:18:31.933Z",
+  "source": "Manual Ego Lite curation of original public Threads videos",
+  "reviewPolicy": "The video rubric in docs/benchmark.md applies. Original-author public posts only; accept-band work reaches the library after CI. The site uses Threads’ official embed, loaded on request; no video or screenshots are copied or hosted.",
+  "candidates": [
+    {
+      "id": "Dd_6-p_GLtF",
+      "url": "https://www.threads.com/@ota.visual/post/Dd_6-p_GLtF",
+      "handle": "ota.visual",
+      "author": "Katsumi Ota",
+      "capturedAt": "2026-11-29T15:07:06.871Z",
+      "query": "aicomedy",
+      "status": "published",
+      "entry": "threads-Dd_6-p_GLtF",
+      "watched": true,
+      "reviewedAt": "2026-11-29",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "An alien pickup is reduced to an awkward suburban doorstep visit and a boy who keeps playing with a toy."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Arrival, doorstep encounter and the boy aboard the ship form a complete short scene."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Deliberate shot changes retain the silver jacket, grey alien and everyday house before returning to the ship."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The grey alien is a familiar archetype; the puffer-jacket staging and mundane encounter supply the particular treatment."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The visual contrast between a spaceship and an ordinary house reads without specialist knowledge."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-29T15:07:06.871Z"
+      },
+      "watchEvidence": "Ego Lite playback through 49 of 52.366 seconds, with opening, middle and ending frames inspected. Visual samples only; no audio-quality claim."
+    }
+  ]
+}

@@ -31,7 +31,7 @@ export const sections: Section[] = [
     intro: { zh: '来自 X 和 YouTube 的设计短视频：交互、动效、品牌、插画、海报和印刷作品，每条都能直接看它怎么动、怎么响应。', en: 'Short design videos from X and YouTube: interaction, motion, brand, illustration, poster and print work, each one showing how it moves and responds.' } },
   { id: 'videos', name: { zh: '视频', en: 'Videos' }, work: { zh: '创意视频', en: 'Creative video' }, videoGrid: true, types: creativeTypes, ownPage: true,
     title: { zh: '创意视频', en: 'Creative videos' },
-    intro: { zh: '来自 X 和 YouTube 的有趣创意短视频，和设计无关：动画、特效、定格和手作、代码生成、游戏和实时场景，还有实拍的脑洞。', en: 'Fun, creative short videos from X and YouTube that have nothing to do with design: animation, effects, stop-motion and craft, generative work, games and real-time worlds, and live-action ideas.' } },
+    intro: { zh: '来自 X、YouTube 和 Threads 的有趣创意短视频，和设计无关：动画、特效、定格和手作、代码生成、游戏和实时场景，还有实拍的脑洞。', en: 'Fun, creative short videos from X, YouTube and Threads that have nothing to do with design: animation, effects, stop-motion and craft, generative work, games and real-time worlds, and live-action ideas.' } },
 ];
 
 // `landing` is a website; `product` and `flow` are interface work; a social post or a YouTube video is a video, creative when
@@ -41,7 +41,7 @@ const designByTag: Record<string, string> = { motion: 'motion', interaction: 'in
 // Humor was a tag until 2026-11-28 (a tone, not a medium); a record still carrying it is filed with filmed ideas, never lost to design.
 const creativeByTag: Record<string, string> = { animation: 'animation', vfx: 'vfx', craft: 'craft', generative: 'generative', 'real-time': 'real-time', 'live action': 'live-action', humor: 'live-action' };
 export function sectionOf(item: { category: string; tag: string; kind?: string }): string {
-  if ((item.kind === 'social-post' && item.category === 'practice') || item.kind === 'youtube-video') return creativeByTag[item.tag.toLowerCase()] ? 'videos' : 'design-motion';
+  if (((item.kind === 'social-post' || item.kind === 'threads-post') && item.category === 'practice') || item.kind === 'youtube-video') return creativeByTag[item.tag.toLowerCase()] ? 'videos' : 'design-motion';
   if (item.category === 'product' || item.category === 'flow') return 'interface';
   return 'web';
 }

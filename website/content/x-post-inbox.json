@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T12:17:41.469Z",
+  "updatedAt": "2026-11-29T15:18:53.870Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -4997,6 +4997,29 @@
         },
         "below": [],
         "at": "2026-11-29T12:17:41.469Z"
+      }
+    },
+    {
+      "id": "2116098132698382423",
+      "url": "https://x.com/RizwanAly07/status/2116098132698382423",
+      "handle": "RizwanAly07",
+      "capturedAt": "2026-11-29T15:18:53.870Z",
+      "via": "https://www.threads.com/@vyzual.ai/post/DfKaQqeHynG",
+      "query": "Ego Lite: Threads magical-caterpillar credit → original X post",
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
+      "reason": "The original X post visibly carries a Paid partnership label. Sponsor promotion is vetoed; the Threads discovery post is a repost. No full-watch claim.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "below": [],
+        "at": "2026-11-29T15:18:53.870Z"
       }
     }
   ]
