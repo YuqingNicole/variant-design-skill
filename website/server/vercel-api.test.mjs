@@ -20,3 +20,14 @@ test('model routes stay off on the published site unless explicitly enabled', as
     for (const [name, value] of [['PUBLIC_MODEL_ROUTES', old.routes], ['ANTHROPIC_API_KEY', old.key]]) if (value === undefined) delete process.env[name]; else process.env[name] = value;
   }
 });
+
+test('canvas-only flag enables canvas status while legacy model routes remain disabled',async()=>{
+ const old={...process.env};try{
+  delete process.env.PUBLIC_MODEL_ROUTES;process.env.PUBLIC_CANVAS_MODEL_ROUTES='1';process.env.ANTHROPIC_API_KEY='test-only';
+  assert.equal((await call('/api/status?scope=canvas','GET')).payload.configured,true);
+  assert.equal((await call('/api/status','GET')).payload.configured,false);
+  assert.equal((await call('/api/generate')).status,404);
+  assert.equal((await call('/api/canvas/projects')).status,404);
+  assert.equal((await call('/api/canvas/variations', 'POST', {})).status,400);
+ }finally{for(const name of ['PUBLIC_MODEL_ROUTES','PUBLIC_CANVAS_MODEL_ROUTES','ANTHROPIC_API_KEY'])if(old[name]===undefined)delete process.env[name];else process.env[name]=old[name];}
+});

@@ -42,6 +42,16 @@ function providerConfig() {
       reviewerModel: process.env.OPENAI_REVIEWER_MODEL,
     };
   }
+  if (process.env.DEEPSEEK_API_KEY) {
+    return {
+      provider: "deepseek", key: process.env.DEEPSEEK_API_KEY,
+      apiUrl: "https://api.deepseek.com/anthropic/v1/messages",
+      model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
+      plannerModel: process.env.DEEPSEEK_PLANNER_MODEL,
+      builderModel: process.env.DEEPSEEK_BUILDER_MODEL,
+      reviewerModel: process.env.DEEPSEEK_REVIEWER_MODEL,
+    };
+  }
   return null;
 }
 
@@ -229,7 +239,8 @@ async function callAnthropic(config, prompt, model, maxTokens, schema) {
       model,
       max_tokens: maxTokens,
       messages: [{ role: "user", content: prompt }],
-      ...(schema ? { output_config: { format: { type: "json_schema", schema } } } : {}),
+      // DeepSeek's Messages API supports this protocol, but not Anthropic's output_config.format.
+      ...(config.provider === "deepseek" ? { thinking: { type: "disabled" } } : schema ? { output_config: { format: { type: "json_schema", schema } } } : {}),
     }),
   });
   const payload = await response.json();
@@ -275,7 +286,7 @@ async function callModel(prompt, role, maxTokens, schema) {
   }
   const model = modelFor(config, role);
   const startedAt = Date.now();
-  const result = await (config.provider === "anthropic"
+  const result = await (config.provider === "anthropic" || config.provider === "deepseek"
     ? callAnthropic(config, prompt, model, maxTokens, schema)
     : callOpenAI(config, prompt, model, maxTokens));
   console.info(`[variant-ai] ${role} ${model} ${Date.now() - startedAt}ms`);

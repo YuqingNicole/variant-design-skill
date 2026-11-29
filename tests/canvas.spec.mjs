@@ -56,7 +56,7 @@ test('style inputs accept everyday values, restore rejected ones, and shortcuts 
 });
 test('web mode keeps projects in this browser without calling the canvas API, and a backup moves them to the local canvas',async({page,context,browser})=>{
  const errors=[],apiCalls=[];page.on('pageerror',e=>errors.push(e.message));context.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/api/canvas'))apiCalls.push(r.url());});
- await page.goto('/canvas?new=1&storage=browser');await expect(page.getByText('想让 Agent 一起改？在本地运行画布')).toBeVisible();
+ await page.goto('/canvas?new=1&storage=browser');await expect(page.getByText('修改自动保存在此浏览器。下载备份后，可在其他浏览器导入继续编辑。')).toBeVisible();
  await page.getByRole('button',{name:'创建三个可编辑起点'}).click();await page.getByRole('button',{name:'编辑 A'}).click();
  await expect(page.locator('.lc-project-title')).toContainText('保存在此浏览器');
  await page.getByLabel('画布缩放').selectOption('100');const canvas=page.frameLocator('iframe[title="可编辑 Landing 画布"]');
@@ -90,20 +90,68 @@ test('web mode keeps projects in this browser without calling the canvas API, an
  const id=new URL(local.url()).searchParams.get('project');const saved=await(await local.request.get('/api/canvas/projects/'+id)).json();expect(saved.origin).toBe('import');expect(saved.documents.A.root.children.find(n=>n.id==='hero')).toBeTruthy();
  expect(errors).toEqual([]);
 });
-test('web mode uses the site model routes and keeps the generated project in this browser',async({page})=>{
+test('online canvas saves three alternatives, restores projects and accepts one with undo',async({page,context})=>{
  const errors=[],calls=[];page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/api/status',route=>route.fulfill({json:{configured:true,provider:'anthropic',model:'test'}}));
- await page.route('**/api/canvas/**',async route=>{const url=new URL(route.request().url());calls.push(url.pathname);const body=route.request().postDataJSON();
+ await context.route('**/api/status**',route=>route.fulfill({json:{configured:true}}));
+ await context.route('**/api/canvas/**',async route=>{const url=new URL(route.request().url());calls.push(url.pathname);const body=route.request().postDataJSON();
   if(url.pathname==='/api/canvas/documents'){const documents=Object.fromEntries(['A','B','C'].map(d=>{const doc=createLanding(d,body.brief);doc.root.children.find(n=>n.id==='hero').children.find(n=>n.id==='headline').text='模型方向 '+d;return [d,doc];}));return route.fulfill({json:{documents}});}
-  if(url.pathname==='/api/canvas/suggest'){expect(body.node.id).toBe('headline');return route.fulfill({json:{summary:'标题更短',commands:[{type:'text',nodeId:'headline',text:'模型建议的标题'}]}});}
+  if(url.pathname==='/api/canvas/variations'){expect(body.node.id).toBe('headline');return route.fulfill({json:{alternatives:['typography','layout','emphasis'].map((axis,i)=>({axis,summary:'备选说明 '+i,commands:[{type:'text',nodeId:'headline',text:'模型备选 '+i}]}))}});}
   return route.fulfill({status:500,json:{error:'unexpected '+url.pathname}});});
- await page.goto('/canvas?new=1&storage=browser');await page.getByRole('button',{name:'用 AI 生成三个定制方向'}).click();
+ await page.goto('/canvas?new=1&storage=browser');await page.getByLabel('描述你的产品').fill('在线项目一');await page.getByRole('button',{name:'用 AI 生成三个定制方向'}).click();
  await expect(page.locator('.lc-comparison')).toContainText('AI 生成方向');await page.getByRole('button',{name:'编辑 B'}).click();
- await page.getByLabel('画布缩放').selectOption('100');const canvas=page.frameLocator('iframe[title="可编辑 Landing 画布"]');await expect(canvas.locator('#headline')).toHaveText('模型方向 B');
- // Retried because Playwright can drop a click into the out-of-process editor frame (see top of file).
- await expect(async()=>{await canvas.locator('#headline').click();await expect(page.locator('.lc-selected-name')).toContainText('headline',{timeout:1000});}).toPass();await page.getByLabel('选区修改要求').fill('更短一些');await page.getByRole('button',{name:'生成修改建议'}).click();
- await expect(page.getByRole('dialog')).toContainText('标题更短');await expect(canvas.locator('#headline')).toHaveText('模型方向 B');
- await page.getByRole('button',{name:'应用这些修改'}).click();await expect(canvas.locator('#headline')).toHaveText('模型建议的标题');
- await page.reload();await expect(canvas.locator('#headline')).toHaveText('模型建议的标题');await expect(page.locator('.lc-project-title')).toContainText('保存在此浏览器');
- expect(calls).toEqual(['/api/canvas/documents','/api/canvas/suggest']);expect(errors).toEqual([]);
+ const canvas=page.frameLocator('iframe[title="可编辑 Landing 画布"]');await expect(canvas.locator('#headline')).toHaveText('模型方向 B');
+ await page.getByRole('button',{name:'选择 B 为交付方向'}).click();
+ await page.locator('[data-layer-id="headline"]').click();await page.getByLabel('选区修改要求').fill('更短一些');await page.getByRole('button',{name:'生成三个备选',exact:true}).click();
+ await expect(page.locator('.lc-variation-cards article')).toHaveCount(3);await expect(canvas.locator('#headline')).toHaveText('模型方向 B');
+ await expect(page.locator('.lc-project-title')).toContainText('版本 2');
+ await page.reload();await expect(page.locator('.lc-variation-cards article')).toHaveCount(3);
+ await page.getByRole('button',{name:'色彩与重点',exact:true}).click();await expect(page.frameLocator('iframe[title="备选完整预览"]').locator('#headline')).toHaveText('模型备选 2');
+ await page.keyboard.press('Escape');const backupPromise=page.waitForEvent('download');await page.getByRole('button',{name:'下载备份',exact:true}).click();const backup=await backupPromise;
+ const saved=JSON.parse(await(await import('node:fs/promises')).readFile(await backup.path(),'utf8'));expect(saved.variations.alternatives).toHaveLength(3);expect(saved.selected).toBe('B');
+ await page.getByRole('link',{name:'新建',exact:true}).click();await page.getByLabel('描述你的产品').fill('在线项目二');await page.getByRole('button',{name:'创建三个可编辑起点'}).click();
+ await page.getByRole('button',{name:'我的项目',exact:true}).click();await expect(page.locator('.lc-project-list button')).toHaveCount(2);await page.locator('.lc-project-list button').filter({hasText:'在线项目一'}).click();
+ await expect(page.locator('.lc-variation-cards article')).toHaveCount(3);await page.getByRole('button',{name:'接受这个备选',exact:true}).nth(2).click();
+ await expect(canvas.locator('#headline')).toHaveText('模型备选 2');await expect(page.locator('.lc-project-title')).toContainText('版本 3');await expect(page.getByRole('button',{name:'✓ 已选为交付方向'})).toBeVisible();
+ await page.getByRole('button',{name:'↺ 撤销'}).click();await expect(canvas.locator('#headline')).toHaveText('模型方向 B');await expect(page.getByRole('button',{name:'✓ 已选为交付方向'})).toBeVisible();
+ await page.getByRole('button',{name:'↻ 重做'}).click();await expect(canvas.locator('#headline')).toHaveText('模型备选 2');
+ await page.getByRole('button',{name:'我的项目',exact:true}).click();await page.getByLabel('导入项目备份').setInputFiles(await backup.path());await page.getByRole('button',{name:'待审备选'}).click();
+ await expect(page.locator('.lc-variation-cards article')).toHaveCount(3);await page.getByRole('button',{name:'放弃这组备选'}).click();await expect(page.getByRole('button',{name:'待审备选'})).toHaveCount(0);
+ await page.reload();await expect(canvas.locator('#headline')).toHaveText('模型方向 B');
+ expect(calls).toEqual(['/api/canvas/documents','/api/canvas/variations']);expect(errors).toEqual([]);
+});
+
+test('a late model response cannot overwrite edits from a second tab',async({page,context})=>{
+ await context.route('**/api/status**',route=>route.fulfill({json:{configured:true}}));let release,requested;const pending=new Promise(resolve=>requested=resolve);
+ await context.route('**/api/canvas/variations',async route=>{requested();await new Promise(resolve=>release=resolve);await route.fulfill({json:{alternatives:['typography','layout','emphasis'].map((axis,i)=>({axis,summary:axis,commands:[{type:'text',nodeId:'headline',text:'Late '+i}]}))}});});
+ await page.goto('/canvas?new=1&storage=browser');await page.getByRole('button',{name:'创建三个可编辑起点'}).click();await page.getByRole('button',{name:'编辑 B'}).click();
+ const other=await context.newPage();await other.goto(page.url());await expect(other.locator('.lc-layout')).toBeVisible();
+ await page.locator('[data-layer-id="headline"]').click();await page.getByLabel('选区修改要求').fill('Make alternatives');await page.getByRole('button',{name:'生成三个备选',exact:true}).click();await pending;
+ await other.locator('[data-layer-id="headline"]').click();await other.getByLabel('文字内容').fill('另一标签页的人工修改');await other.getByLabel('文字内容').press('Tab');await expect(other.locator('.lc-project-title')).toContainText('版本 2');release();
+ await expect(page.getByRole('alert')).toContainText('页面已有新修改');await expect(page.frameLocator('iframe[title="可编辑 Landing 画布"]').locator('#headline')).toHaveText('另一标签页的人工修改');await expect(page.getByRole('dialog')).toHaveCount(0);await other.close();
+});
+
+test('online model requests omit embedded images and reject invalid drafts without changing the project',async({page})=>{
+ await page.route('**/api/status**',route=>route.fulfill({json:{configured:true}}));let requested=false;
+ await page.route('**/api/canvas/variations',async route=>{requested=true;const raw=route.request().postData(),body=JSON.parse(raw);expect(raw.length).toBeLessThan(300_000);expect(body.node.children.find(n=>n.type==='img').props.src).toBe('(embedded image)');await route.fulfill({json:{alternatives:['typography','layout','emphasis'].map(axis=>({axis,summary:axis,commands:[{type:'text',nodeId:'footer',text:'Outside selection'}]}))}});});
+ await page.goto('/canvas?new=1&storage=browser');await page.getByRole('button',{name:'创建三个可编辑起点'}).click();await page.getByRole('button',{name:'编辑 B'}).click();await page.locator('[data-layer-id="hero"]').click();await page.getByRole('button',{name:'＋ 添加图片'}).click();
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jN1sAAAAASUVORK5CYII=','base64');await page.locator('input[type=file]').setInputFiles({name:'large.png',mimeType:'image/png',buffer:Buffer.concat([png,Buffer.alloc(400_000)])});
+ await expect(page.locator('.lc-project-title')).toContainText('版本 3');await page.locator('[data-layer-id="hero"]').click();await page.getByLabel('选区修改要求').fill('Change spacing');await page.getByRole('button',{name:'生成三个备选',exact:true}).click();
+ await expect(page.getByRole('alert')).toContainText('模型修改超出选区');expect(requested).toBe(true);await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.locator('.lc-project-title')).toContainText('版本 3');await expect(page.getByRole('button',{name:'待审备选'})).toHaveCount(0);
+});
+
+test('canvas shares the site palette and typography in light and dark, including mobile dialogs',async({page})=>{
+ for(const scheme of ['light','dark']){
+  await page.emulateMedia({colorScheme:scheme});await page.setViewportSize({width:1440,height:900});await page.goto('/docs');
+  const site=await page.locator('.content-page').first().evaluate(el=>{const s=getComputedStyle(el);return {paper:s.getPropertyValue('--site-paper').trim(),ink:s.getPropertyValue('--site-ink').trim(),surface:s.getPropertyValue('--site-surface').trim(),font:s.fontFamily,background:s.backgroundColor,color:s.color};});
+  const display=await page.locator('.content-page h1').first().evaluate(el=>getComputedStyle(el).fontFamily),siteBrand=await page.locator('.site-wordmark').boundingBox();
+  await page.goto('/lab/canvas?new=1&storage=browser');await expect(page.locator('.lc-onboarding')).toBeVisible();
+  const canvas=await page.locator('.lc-app').evaluate(el=>{const s=getComputedStyle(el);return {paper:s.getPropertyValue('--site-paper').trim(),ink:s.getPropertyValue('--site-ink').trim(),surface:s.getPropertyValue('--site-surface').trim(),font:s.fontFamily,background:s.backgroundColor,color:s.color};});expect(canvas).toEqual(site);expect((await page.locator('.lc-brand').boundingBox()).x).toBe(siteBrand.x);
+  await expect(page.locator('.lc-onboarding h1')).toHaveCSS('font-family',display);await expect(page.locator('.lc-header-actions button').first()).toHaveCSS('color',site.color);await expect(page.locator('.lc-fan figure').first()).toHaveCSS('box-shadow','none');
+  await page.getByRole('button',{name:'创建三个可编辑起点'}).click();await expect(page.locator('.lc-directions article').first()).toHaveCSS('box-shadow','none');await page.getByRole('button',{name:'编辑 B'}).click();
+  await expect(page.locator('.lc-layers')).toHaveCSS('background-color',site.background);await expect(page.locator('.lc-properties')).toHaveCSS('background-color',site.background);await expect(page.locator('.lc-canvas-scroll')).toHaveCSS('background-image','none');
+  await page.getByRole('button',{name:'我的项目',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCSS('background-color',site.background);await expect(page.getByRole('dialog')).toHaveCSS('box-shadow','none');
+  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const dialog=await page.getByRole('dialog').boundingBox();expect(dialog.x).toBeGreaterThanOrEqual(0);expect(dialog.x+dialog.width).toBeLessThanOrEqual(390);
+  await page.keyboard.press('Escape');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
 });

@@ -151,3 +151,14 @@ test('online document requirements stay separate from passing shared static rule
  const thin='<!doctype html><html lang="en"><main><h1>Review</h1></main></html>',audit=auditGeneratedHtml(thin);
  assert.equal(audit.staticChecks.passed,true);assert.equal(audit.passed,false);assert(audit.issues.includes('viewport metadata'));assert.equal(audit.runtime.status,'unverified');
 });
+
+test('DeepSeek uses the official Messages endpoint with role routing and no client-visible secret',async t=>{
+ const {callJson,getProviderStatus}=await import('./ai.mjs'),previousFetch=globalThis.fetch,previous={...process.env};
+ for(const name of ['ANTHROPIC_API_KEY','OPENAI_API_KEY','DEEPSEEK_MODEL'])delete process.env[name];
+ process.env.DEEPSEEK_API_KEY='deepseek-test-key';process.env.DEEPSEEK_BUILDER_MODEL='deepseek-v4-pro';
+ t.after(()=>{globalThis.fetch=previousFetch;for(const name of ['ANTHROPIC_API_KEY','OPENAI_API_KEY','DEEPSEEK_API_KEY','DEEPSEEK_MODEL','DEEPSEEK_BUILDER_MODEL'])if(previous[name]===undefined)delete process.env[name];else process.env[name]=previous[name];});
+ const status=getProviderStatus();assert.equal(status.provider,'deepseek');assert.equal(status.model,'deepseek-flash');assert.equal(status.workflow.builder,'deepseek-v4-pro');assert(!JSON.stringify(status).includes('deepseek-test-key'));
+ globalThis.fetch=async(url,init)=>{assert.equal(url,'https://api.deepseek.com/anthropic/v1/messages');assert.equal(init.headers['x-api-key'],'deepseek-test-key');const body=JSON.parse(init.body);assert.equal(body.model,'deepseek-v4-pro');assert.deepEqual(body.thinking,{type:'disabled'});assert.equal(body.output_config,undefined);assert.equal(body.max_tokens,6000);return new Response(JSON.stringify({content:[{type:'thinking',thinking:'internal'},{type:'text',text:'{"summary":"Ready","commands":[]}'}]}));};
+ assert.deepEqual(await callJson('Return JSON only.',{type:'object'},'builder'),{summary:'Ready',commands:[]});
+ globalThis.fetch=async()=>new Response(JSON.stringify({error:{message:'Insufficient Balance'}}),{status:402});await assert.rejects(callJson('JSON'),/Insufficient Balance/);
+});
