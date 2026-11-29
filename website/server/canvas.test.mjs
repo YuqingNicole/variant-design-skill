@@ -55,11 +55,13 @@ test('a lock left by a crashed writer expires; a fresh lock still blocks',()=>{
   assert.equal(store.mutate(s.id,1,{type:'edit',direction:'B',commands:[{type:'text',nodeId:'headline',text:'Recovered'}]}).revision,2);assert.equal(fs.existsSync(lock),false);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
-test('starters differ in type, order and hero treatment; padding accepts two values',()=>{
+test('starters differ in type, order and hero treatment; padding accepts one to four safe values',()=>{
  const [a,b,c]=['A','B','C'].map(d=>createLanding(d));
  assert.deepEqual([a,b,c].map(d=>d.root.styles.fontFamily),['serif','sans-serif','sans-serif']);
  assert.notDeepEqual(a.root.children.map(n=>n.id),b.root.children.map(n=>n.id));assert.ok(findNode(c,'hero').styles.backgroundColor);
  assert.equal(findNode(applyCommands(b,[{type:'style',nodeId:'hero',styles:{padding:'40px 0'}}]),'hero').styles.padding,'40px 0');
+ assert.equal(findNode(applyCommands(b,[{type:'style',nodeId:'hero',styles:{padding:'32px 24px 16px 0'}}]),'hero').styles.padding,'32px 24px 16px 0');
+ assert.throws(()=>applyCommands(b,[{type:'style',nodeId:'hero',styles:{padding:'1px 2px 3px 4px 5px'}}]),/Unsupported style/);
  assert.throws(()=>applyCommands(b,[{type:'style',nodeId:'hero',styles:{fontFamily:'Comic Sans'}}]),/fontFamily/);
 });
 test('moves keep a leading nav first and a closing footer last',()=>{
@@ -80,4 +82,26 @@ test('variation drafts reject duplicate, no-op, unsafe and out-of-scope candidat
  const stamp=stateStamp(state);transition(state,1,{type:'stage',batch});assert.notEqual(stateStamp(state),stamp);assert.equal(state.revision,1);assert.equal(state.undo.length,0);
  const backup=projectBackup(state),restored=projectFromBackup('restored',JSON.parse(JSON.stringify(backup)));assert.equal(restored.variations.alternatives.length,3);
  const before=JSON.stringify(state.documents);transition(state,1,{type:'discard',batchId:batch.id});assert.equal(JSON.stringify(state.documents),before);assert.equal(state.revision,1);
+});
+
+test('live replacements stay inside the selection, preserve images, and tuning accepts as one undo',async()=>{
+ const {newProject,transition,projectBackup,projectFromBackup}=await import('../shared/canvas-state.mjs');
+ const state=newProject('live-test','Live replacement'),original=structuredClone(state.documents);
+ const hero=findNode(state.documents.B,'hero');hero.children.push({id:'uploaded',type:'img',name:'Image',text:'',children:[],styles:{},props:{src:'data:image/png;base64,AAAA',alt:'Original image'}});
+ const baseline=structuredClone(state.documents);
+ const alternatives=['typography','layout','emphasis'].map((axis,i)=>{const replacement=structuredClone(hero);replacement.styles.padding=`${40+i*10}px`;replacement.children.at(-1).props.src='(embedded image)';return {axis,summary:axis,commands:[{type:'replace-node',nodeId:'hero',node:replacement}]};});
+ transition(state,1,{type:'stage',batch:{id:'live-batch',direction:'B',nodeId:'hero',instruction:'Reorganize',alternatives}});
+ assert.deepEqual(state.documents,baseline);assert.equal(state.undo.length,0);
+ const tune={type:'tune',batchId:'live-batch',index:1,commands:[{type:'style',nodeId:'headline',styles:{fontSize:'64px'}}]};
+ transition(state,1,tune);transition(state,1,{...tune,commands:[{type:'style',nodeId:'headline',styles:{fontSize:'66px'}}]});
+ assert.equal(state.revision,1);assert.equal(state.undo.length,0);assert.equal(state.variations.version,2);assert.equal(state.variations.alternatives[1].commands.length,2);
+ assert.throws(()=>transition(state,1,{...tune,expectedBatchVersion:0}),/其他标签页/);
+ const imported=projectFromBackup('copy',projectBackup(state));assert.equal(imported.variations.alternatives[1].commands[1].styles.fontSize,'66px');
+ transition(state,1,{type:'accept',batchId:'live-batch',index:1,expectedBatchVersion:2});
+ assert.equal(state.revision,2);assert.equal(state.undo.length,1);assert.equal(findNode(state.documents.B,'headline').styles.fontSize,'66px');assert.equal(findNode(state.documents.B,'uploaded').props.src,'data:image/png;base64,AAAA');assert.deepEqual(state.documents.A,original.A);assert.deepEqual(state.documents.C,original.C);
+ transition(state,2,{type:'undo'});assert.deepEqual(state.documents,baseline);
+ const broken=structuredClone(alternatives);broken[0].commands[0].node.children=[];
+ assert.throws(()=>transition(state,3,{type:'stage',batch:{id:'bad',direction:'B',nodeId:'hero',instruction:'No',alternatives:broken}}),/保留选区/);assert.deepEqual(state.documents,baseline);
+ const outside=structuredClone(alternatives);outside[0].commands[0].node.children.push({id:'footer',type:'p',name:'Bad collision',text:'Outside',children:[],styles:{},props:{}});
+ assert.throws(()=>transition(state,3,{type:'stage',batch:{id:'collision',direction:'B',nodeId:'hero',instruction:'No',alternatives:outside}}),/duplicate/);
 });

@@ -1,5 +1,5 @@
 import type { LandingDocument, EditCommand } from './landing-document.mjs';
-export type VariationBatch = {id:string;direction:'A'|'B'|'C';nodeId:string;instruction:string;expectedRevision:number;alternatives:{axis:'typography'|'layout'|'emphasis';summary:string;commands:EditCommand[]}[]};
+export type VariationBatch = {version?:number;id:string;direction:'A'|'B'|'C';nodeId:string;instruction:string;expectedRevision:number;alternatives:{axis:'typography'|'layout'|'emphasis';summary:string;commands:EditCommand[]}[]};
 export type CanvasState = { id:string; revision:number; brief:string; origin:'template'|'model'|'import'; active:'A'|'B'|'C'; selected:'A'|'B'|'C'|null; selection:string|null; documents:Record<'A'|'B'|'C',LandingDocument>; undo:unknown[]; redo:unknown[]; log:{revision:number;action:string;summary:string;at:string}[]; createdAt:string;updatedAt?:string;variations?:VariationBatch };
 export type CanvasAction = { type:string; [key:string]:unknown };
 export function stateStamp(state:Pick<CanvasState,'revision'|'active'|'selection'|'selected'|'variations'>):string;
@@ -8,9 +8,9 @@ export function newProject(id:string,brief:string,documents?:Record<'A'|'B'|'C',
 export type ProjectSummary = Pick<CanvasState,'id'|'brief'|'revision'|'active'|'selected'>&{updatedAt:string};
 export function projectSummary(state:CanvasState):ProjectSummary;
 export function validateVariations(state:CanvasState,batch:unknown):VariationBatch;
-export type ProjectBackup = {format:'variant-canvas-project';version:1;brief:string;selected:CanvasState['selected'];documents:CanvasState['documents'];exportedAt:string;variations?:VariationBatch};
+export type ProjectBackup = {format:'variant-canvas-project';version:1;brief:string;active?:CanvasState['active'];selected:CanvasState['selected'];documents:CanvasState['documents'];exportedAt:string;variations?:VariationBatch};
 export const backupFormat:'variant-canvas-project';
-export function projectBackup(state:Pick<CanvasState,'brief'|'selected'|'documents'|'revision'|'variations'>):ProjectBackup;
+export function projectBackup(state:Pick<CanvasState,'brief'|'selected'|'documents'|'revision'|'variations'>&{active?:CanvasState['active']}):ProjectBackup;
 export function projectFromBackup(id:string,backup:unknown):CanvasState;
 export function transition(state:CanvasState,expectedRevision:number,action:CanvasAction,now?:string):CanvasState;
 export function packAssets<T>(state:T,key:(value:string,index:number)=>string):T;

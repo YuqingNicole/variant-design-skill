@@ -92,6 +92,19 @@ test('three variations save as a draft, survive reload and accept as one undoabl
 
 test('invalid generated CSS gets one repair and every direction still validates before save',async()=>{
  const oldFetch=global.fetch,oldKey=process.env.ANTHROPIC_API_KEY,calls=[];process.env.ANTHROPIC_API_KEY='test-only';
- global.fetch=async(_url,init)=>{const input=JSON.parse(init.body),prompt=input.messages[0].content,direction=prompt.match(/Direction ([ABC]):/)?.[1],repair=prompt.includes('REPAIR VALIDATION FAILURE');calls.push({direction,repair});const doc=createLanding(direction);if(direction==='A'&&!repair)doc.root.styles.padding='20px 20px 20px 20px';if(repair){assert(prompt.includes('Unsupported style: padding'));assert(prompt.includes('20px 20px 20px 20px'));}return new Response(JSON.stringify({content:[{type:'text',text:JSON.stringify(doc)}]}));};
+ global.fetch=async(_url,init)=>{const input=JSON.parse(init.body),prompt=input.messages[0].content,direction=prompt.match(/Direction ([ABC]):/)?.[1],repair=prompt.includes('REPAIR VALIDATION FAILURE');calls.push({direction,repair});const doc=createLanding(direction);if(direction==='A'&&!repair)doc.root.styles.padding='calc(20px)';if(repair){assert(prompt.includes('Unsupported style: padding'));assert(prompt.includes('calc(20px)'));}return new Response(JSON.stringify({content:[{type:'text',text:JSON.stringify(doc)}]}));};
  try{const result=await invoke('/api/canvas/documents',{brief:'Repair CSS'},'POST',{host:'variant.example',origin:'https://variant.example'});assert.equal(result.status,200);assert.equal(calls.length,4);assert.deepEqual(calls.filter(c=>c.repair),[{direction:'A',repair:true}]);assert.equal(result.payload.documents.A.root.styles.padding,createLanding('A').root.styles.padding);}finally{global.fetch=oldFetch;if(oldKey===undefined)delete process.env.ANTHROPIC_API_KEY;else process.env.ANTHROPIC_API_KEY=oldKey;}
+});
+
+test('live generation repairs one invalid set, supports structural replacements and leaves embedded image bytes with the browser',async()=>{
+ const oldFetch=global.fetch,oldKey=process.env.ANTHROPIC_API_KEY;process.env.ANTHROPIC_API_KEY='test-only';const prompts=[];
+ const hero=createLanding('B').root.children.find(n=>n.id==='hero');hero.children.push({id:'uploaded',type:'img',name:'Shot',text:'',children:[],styles:{},props:{src:'(embedded image)',alt:'Existing shot'}});
+ const candidate=(axis,i,valid=true)=>{const node=structuredClone(hero);node.styles.padding=valid?`${40+i*10}px`:'calc(20px)';node.children=[{id:'new-group-'+i,type:'div',name:'Content group',text:'',styles:{display:'grid',gap:'24px'},props:{},children:node.children}];return {axis,summary:'Reorganized '+axis,commands:[{type:'replace-node',nodeId:'hero',node}]};};
+ global.fetch=async(_url,init)=>{const prompt=JSON.parse(init.body).messages[0].content;prompts.push(prompt);const repair=prompt.includes('first set failed validation'),i=prompt.includes('Explore typography')?0:prompt.includes('Explore composition')?1:2;
+  const value=repair?{alternatives:['typography','layout','emphasis'].map((axis,i)=>candidate(axis,i))}:candidate(['typography','layout','emphasis'][i],i,i!==0);
+  return new Response(JSON.stringify({content:[{type:'text',text:JSON.stringify(value)}]}));};
+ try{const result=await invoke('/api/canvas/variations',{node:hero,instruction:'Rearrange the information',action:'layout',context:{tokens:{accent:'#185c45'}}},'POST',{host:'variant.example',origin:'https://variant.example'});
+  assert.equal(result.status,200);assert.equal(prompts.length,4);assert.ok(prompts[0].includes('distinct layout topology'));assert.ok(prompts[0].includes('#185c45'));assert.ok(prompts.at(-1).includes('Unsupported style: padding'));
+  assert.equal(result.payload.alternatives.length,3);assert.equal(result.payload.alternatives[0].commands[0].node.children[0].children.at(-1).props.src,undefined);
+ }finally{global.fetch=oldFetch;if(oldKey===undefined)delete process.env.ANTHROPIC_API_KEY;else process.env.ANTHROPIC_API_KEY=oldKey;}
 });

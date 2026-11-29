@@ -63,7 +63,7 @@ export async function browserFetch(input:string,init?:RequestInit):Promise<Respo
     if(operation==='variations'){
       const state=await read(id);if(state.revision!==body.expectedRevision)throw fail('页面已更新，请重新发起修改。',409);
       const doc=state.documents[body.direction as 'A'|'B'|'C'],node=doc&&findNode(doc,body.nodeId);if(!node)throw fail('请选择元素并输入修改要求。');
-      const result=await remote('/api/canvas/variations',{node,instruction:body.instruction});
+      const result=await remote('/api/canvas/variations',{node,instruction:body.instruction,action:body.action,context:{tokens:doc.tokens,styles:doc.root.styles}});
       const batch={id:crypto.randomUUID(),direction:body.direction,nodeId:body.nodeId,instruction:body.instruction,alternatives:result.alternatives};
       return json(publicState(await update(id,current=>{if(!current)throw fail('Project not found.',404);return transition(current,body.expectedRevision,{type:'stage',batch});})));
     }
@@ -75,7 +75,7 @@ export async function browserFetch(input:string,init?:RequestInit):Promise<Respo
       // Like the local server, a proposal is only shown; applying it is a normal revision-checked edit.
       return json({...result,expectedRevision:state.revision,direction:body.direction});
     }
-    if(!['edit','selection','undo','redo','select','accept','discard'].includes(operation))throw fail('Not found.',404);
+    if(!['edit','selection','undo','redo','select','accept','discard','tune'].includes(operation))throw fail('Not found.',404);
     return json(publicState(await update(id,state=>{if(!state)throw fail('Project not found.',404);return transition(state,body.expectedRevision,{...body,type:operation});})));
   }catch(error){const e=error as {message?:string;statusCode?:number};return json({error:e.message||'Canvas request failed.'},e.statusCode||400);}
 }
