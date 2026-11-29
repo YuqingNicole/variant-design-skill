@@ -48,7 +48,7 @@ Each generation uses three parallel model calls. A failed live variant set gets 
 - Select elements; double-click text; edit text, link destination, styles and image description.
 - While editing on the canvas, Enter saves and Esc discards. Headings, links and labels are single-line; in a paragraph, Shift+Enter adds a line break.
 - Style fields accept everyday input: `48` becomes `48px`, and color names or `rgb()` become hex values. Text color and background color also have a color picker. A rejected value shows a message and the field returns to its previous value.
-- Each starter has its own type family, section order and hero treatment. `fontFamily` accepts the generic `serif`, `sans-serif` or `monospace`; `padding` accepts one or two values, such as `40px 0`.
+- Each starter has its own type family, section order and hero treatment. `fontFamily` accepts the generic `serif`, `sans-serif` or `monospace`; `padding` accepts one to four safe pixel values, such as `40px 0` or `32px 24px 16px 24px`.
 - Pan and zoom; switch between 1120px desktop and 390px mobile frames.
 - Reorder top-level sections using drag handles or accessible up/down buttons. A navigation that leads the page stays first and a closing footer stays last; the document rules reject any move that breaks this, including moves sent through MCP or the API.
 - Duplicate, hide, delete and insert images. Generic node insertion is available through MCP.

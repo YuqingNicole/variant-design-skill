@@ -20,8 +20,18 @@ The defining interaction is selection on the page, a nearby request field, three
 
 ## Verification
 
-- Local website unit suite passed before release metadata edits; targeted state, API and changelog tests passed afterward.
+- Website unit suite: 232 passed. Targeted state, API and changelog tests: 21 passed after the final behavior changes.
 - Seven browser regressions pass: in-context picking and direct edits; optional properties and undo; browser persistence, image deduplication, stale-tab refusal and backup import; in-place structural previews, tuning, reload, accept/undo/redo/discard; late/out-of-scope model replies; Steer and browsing; shared light/dark styles and bounded phone controls.
-- Fixed browser-test responses exercise contracts; they are not real model output. Real hosted-model verification is recorded below after the preview deployment.
+- Fixed browser-test responses exercise contracts; they are not real model output. Real hosted-model verification is recorded below.
 
 The implementation covers the core Live iteration loop. It does not inject into arbitrary remote pages, run Impeccable's local agent protocol, or add voice input or drawn annotations.
+
+## Hosted model evidence
+
+On the PR preview, `/api/status?scope=canvas` reported `deepseek` / `deepseek-flash`. A real layout request for a saved Chinese book-note hero produced three structural replacements. Stored-document SHA-256 hashes and revision stayed unchanged during generation and tuning. A tuned second candidate survived refresh and backup download. Accepting it changed B only, advanced revision 1 → 2, added exactly one undo snapshot and retained the explicit B delivery selection. Undo advanced to revision 3 and restored all three document hashes exactly. The raw request/result and hash evidence are retained in the task workspace; no credential is in the repository.
+
+An additional from-scratch brief exposed the old one/two-value padding grammar: generation and its one repair were still rejected for padding. This refactor now accepts one to four validated pixel values (standard CSS shorthand), while continuing to reject arbitrary CSS and oversized/unsafe values. Validation errors include the offending style value to make the single bounded repair actionable. The model-backed retry is checked after deployment of this correction.
+
+A manual screenshot pass covered 1440, 390 and 320 CSS pixels, both interface languages and both color schemes. All six combinations kept the live dock and review controls inside the viewport. The review explanation can expand on demand so long model descriptions do not dominate the page. This is Chrome emulation, not physical-device, Safari or Firefox coverage.
+
+The Impeccable 4.12.0 detector was also run on the unchanged main-site homepage at the local production build. It returned two warnings: italic serif display and cream palette. Both describe deliberate existing main-site design decisions; this canvas refactor preserves that system instead of changing the homepage to silence them.

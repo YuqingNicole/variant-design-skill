@@ -55,11 +55,13 @@ test('a lock left by a crashed writer expires; a fresh lock still blocks',()=>{
   assert.equal(store.mutate(s.id,1,{type:'edit',direction:'B',commands:[{type:'text',nodeId:'headline',text:'Recovered'}]}).revision,2);assert.equal(fs.existsSync(lock),false);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
-test('starters differ in type, order and hero treatment; padding accepts two values',()=>{
+test('starters differ in type, order and hero treatment; padding accepts one to four safe values',()=>{
  const [a,b,c]=['A','B','C'].map(d=>createLanding(d));
  assert.deepEqual([a,b,c].map(d=>d.root.styles.fontFamily),['serif','sans-serif','sans-serif']);
  assert.notDeepEqual(a.root.children.map(n=>n.id),b.root.children.map(n=>n.id));assert.ok(findNode(c,'hero').styles.backgroundColor);
  assert.equal(findNode(applyCommands(b,[{type:'style',nodeId:'hero',styles:{padding:'40px 0'}}]),'hero').styles.padding,'40px 0');
+ assert.equal(findNode(applyCommands(b,[{type:'style',nodeId:'hero',styles:{padding:'32px 24px 16px 0'}}]),'hero').styles.padding,'32px 24px 16px 0');
+ assert.throws(()=>applyCommands(b,[{type:'style',nodeId:'hero',styles:{padding:'1px 2px 3px 4px 5px'}}]),/Unsupported style/);
  assert.throws(()=>applyCommands(b,[{type:'style',nodeId:'hero',styles:{fontFamily:'Comic Sans'}}]),/fontFamily/);
 });
 test('moves keep a leading nav first and a closing footer last',()=>{
