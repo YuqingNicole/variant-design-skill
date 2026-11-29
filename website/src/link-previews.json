@@ -1306,5 +1306,32 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-11-28"
+  },
+  "seeingdouble": {
+    "image": "https://seeingdouble.beer/src/share.jpg",
+    "title": "Seeing Double: IPA vs. Stout",
+    "description": "Pour a beer. Watch half the drawing disappear.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-11-29"
+  },
+  "netcraft": {
+    "image": "https://framerusercontent.com/images/elybHSvK3QUettutmfIPv8CMPk4.jpg",
+    "title": "Netcraft Solutions / Cybersecurity & Network Architecture That Outsmarts Complexity",
+    "description": "Netcraft Solutions builds secure, scalable network infrastructure with AI-driven insight and business-first cybersecurity strategies. Book a consultation to protect and future-proof your IT environment.",
+    "lang": "en",
+    "width": 1201,
+    "height": 631,
+    "fetchedAt": "2026-11-29"
+  },
+  "anekdotestudio": {
+    "image": "https://framerusercontent.com/images/QnWiobGwsjJdGon1rQdOqcaUjo.jpg",
+    "title": "Anekdote Studio — Identity systems for growing brands",
+    "description": "You leave with a mark, a visual language and the rules that hold them. Built once. Still compounding. A Copenhagen studio for growing brands.",
+    "lang": "en-GB",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-11-29"
   }
 }

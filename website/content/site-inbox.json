@@ -503,7 +503,76 @@
       "title": "DADA 2026",
       "publishedAt": "2026-11-27T22:30:10.000Z",
       "foundAt": "2026-11-28T07:00:23.541Z",
-      "status": "pending"
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: craft 3 (The wedge-serif letterforms and the ticket-stub zigzag edge on 'Billets' are deliberate, but the fixed nav runs over the venue paragraph and the dark-red 'Billets' button on the coral panel is low contrast.); hierarchy 3 (The name and the 'Billets' button are clear at once, but the date and venue only show up on the second screen, after the tiles have taken a whole viewport.)",
+      "draft": {
+        "id": "dada-montreal",
+        "name": "DADA",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://dada-montreal.ca/",
+        "source": "link-only",
+        "focus": {
+          "zh": "首屏：黑白混凝土摄影上，绿色与洋红方块承载楔形衬线字母 D-A-D-A，沿对角线逐格下行，右上角锯齿边票根按钮「Billets」→ 第二屏：字母继续下行，接主要合作伙伴 BARIL，大号衬线「De retour en 2027」「4415 St-Antoine O.」，细线分隔 → 第三屏：蓝色与珊瑚红色块，「DADA c'est quoi ?」与三行衬线宣言「Une expérience à habiter.」",
+          "en": "Screen 1: over black-and-white concrete photography, green and magenta tiles carry wedge-serif letters D-A-D-A stepping down diagonally; zigzag ticket-stub 'Billets' button top right → Screen 2: the letters keep stepping down, then partner BARIL and big serif 'De retour en 2027' and '4415 St-Antoine O.' with hairline rules → Screen 3: blue and coral colour blocks, 'DADA c'est quoi ?' and a three-line serif manifesto, 'Une expérience à habiter.'"
+        },
+        "application": {
+          "zh": "活动/展览网站首屏，字标拆解成网格方块",
+          "en": "Event or exhibition hero sections where a wordmark is broken into grid tiles"
+        },
+        "publisher": "DADA",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-11-29",
+        "addedAt": "2026-11-29T07:00:32.976Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/dada-2026/"
+      },
+      "draftPreview": {
+        "image": "https://framerusercontent.com/images/p8Tp6od1II1IjREu7XbDPhoXsM.png",
+        "title": "DADA 2026 | Événement design immersif à Montréal — 1 & 2 oct.",
+        "description": "DADA réunit designers, artisans et architectes au RCA Building de Montréal les 1 et 2 octobre 2026. Installations immersives, ateliers et conférences. Billets en ligne.",
+        "lang": "fr-CA",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-11-29"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The letters D-A-D-A sit on green and magenta tiles that step down diagonally over a black-and-white photo of concrete, so the name reads like a staircase through the building, which fits the 'expérience à habiter' idea."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The wedge-serif letterforms and the ticket-stub zigzag edge on 'Billets' are deliberate, but the fixed nav runs over the venue paragraph and the dark-red 'Billets' button on the coral panel is low contrast."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Making the wordmark into stepping colour tiles over brutalist photography, then switching to flat blue and coral colour-field blocks, is not a template layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The name and the 'Billets' button are clear at once, but the date and venue only show up on the second screen, after the tiles have taken a whole viewport."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The serif and sans pairing carries through, but the palette moves from green and magenta to blue and coral, so the third screen feels like a different system from the hero."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: a wordmark split into a diagonal tile cascade that fills the hero, and a zigzag-edged ticket-stub button as the one call to action."
+          }
+        },
+        "at": "2026-11-29T07:00:32.976Z"
+      },
+      "reviewedAt": "2026-11-29"
     },
     {
       "id": "csswinner-seeingdouble-beer",
@@ -514,7 +583,43 @@
       "title": "Seeing Double",
       "publishedAt": "2026-11-20T00:00:00.000Z",
       "foundAt": "2026-11-28T07:00:23.541Z",
-      "status": "pending"
+      "status": "published",
+      "entry": "seeingdouble",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea runs the whole page: a drawing printed in black and amber inks, where amber IPA hides the amber lines and black stout hides the black ones, with the hero eye and title also printed double."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed black display type, small caps labels and hand-drawn line art hold together, and a foamy wavy edge separates each beer; the scattered dots and the sparse first screen are a little loose."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The background colour switches off half the illustration in each section, a treatment we haven't seen, and it looks nothing like a template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each section has a clear label, headline, explanation and drawing, and a side dot nav shows where you are; the first screen offers no hint to scroll or anything to do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The cream, amber and black palette, the type and the line style stay the same across all three screens, and the colours flip from section to section on purpose."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two takeaways: let the section background hide one ink of a two-colour drawing, and offset a duplicate of the title in the second colour to make a misregistered 'double vision' wordmark."
+          }
+        },
+        "at": "2026-11-29T07:00:32.976Z"
+      },
+      "reviewedAt": "2026-11-29"
     },
     {
       "id": "minimalgallery-mareksevcik-com",
@@ -525,8 +630,142 @@
       "title": "Marek Ševčík",
       "publishedAt": "2026-11-26T22:31:27.000Z",
       "foundAt": "2026-11-28T07:00:23.541Z",
-      "status": "pending"
+      "status": "rejected",
+      "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The line \"I give digital innovation traction.\" is a tagline, not an idea; no concept carries through the rest of the page, and another designer's name could be swapped in without anything feeling off.); originality 2 (A recognisable minimal-portfolio pattern: a short headline, two buttons, a grid of work cards, a 'More projects' toggle and a contact field. Nothing here is new.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The line \"I give digital innovation traction.\" is a tagline, not an idea; no concept carries through the rest of the page, and another designer's name could be swapped in without anything feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spacing, type sizes and the left alignment are tidy. The three-column grid of project cards is even, and the images look sharp."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A recognisable minimal-portfolio pattern: a short headline, two buttons, a grid of work cards, a 'More projects' toggle and a contact field. Nothing here is new."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You read the headline first, then 'SELECTED WORK', then the contact prompt. The order is clear and you can tell at once what each section is for."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same sans-serif, white background and rounded cards run through all three screens, ending in a quiet footer."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only takeaway is the inline 'Shoot me a message!' field that opens with \"Hi!\". Otherwise it is just clean."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-11-29T07:00:32.976Z"
+      },
+      "reviewedAt": "2026-11-29"
+    },
+    {
+      "id": "minimalgallery-netcraft-solutions",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/netcraft-solutions/",
+      "link": "https://netcraft.solutions/",
+      "title": "Netcraft Solutions",
+      "publishedAt": "2026-11-28T22:30:35.000Z",
+      "foundAt": "2026-11-29T07:00:19.962Z",
+      "status": "published",
+      "entry": "netcraft",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through the page: it is drawn like a network diagram, with cream striped 'cable' graphics that route and reroute, a pixel-block S in the logo, and visible grid lines like a schematic."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The two-colour palette and the mix of sans and mono type are well controlled, but some grid bands are empty, the client logo cells sit at uneven heights, and cream strips leak at section edges, so it doesn't hold up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Exposed-grid Swiss layouts are common, but the stepped striped line art that stands for routed traffic and the pixel-block logo letter are a distinctive illustration language."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The huge wordmark comes first, then the all-caps value line and a single coral 'BOOK A CONSULTATION' button; the services are numbered and easy to scan."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same blue, cream and coral palette, the same visible grid, the mono 'n://' section codes and the striped graphics carry from the hero through the USPs and into the services."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: line art that shows routed data as a visual metaphor, and mono codes like '1://B-FD' and '2://SERVICES' set on the grid as wayfinding labels."
+          }
+        },
+        "at": "2026-11-29T07:00:32.976Z"
+      },
+      "reviewedAt": "2026-11-29"
+    },
+    {
+      "id": "minimalgallery-anekdotestudio-dk",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/anekdote-studio/",
+      "link": "https://anekdotestudio.dk/",
+      "title": "Anekdote Studio",
+      "publishedAt": "2026-11-26T22:30:24.000Z",
+      "foundAt": "2026-11-29T07:00:19.962Z",
+      "status": "published",
+      "entry": "anekdotestudio",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The studio's work appears as a curved band of project images wrapped around the head of a 3D character, so the portfolio becomes the studio's face, and the band shrinks as you scroll to reveal the figure and the line 'I make Identity systems'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The work images in the band are sharp, the headline is set in a tightly spaced grotesk with deliberate weight contrast, and the nav with its live clock 'CPH' is restrained; the small mono tag line on screen three feels slightly underused."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A 3D figure whose face is a cylindrical carousel of client work is a treatment we haven't seen, far from the usual grid of case studies."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The work comes first, then a clear statement of what the studio does and what clients get, with 'Schedule a call' always in the nav; the copy and the visuals agree."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type and nav stay the same, but screen three switches to a blue gradient panel with a grid, which reads more generic than the black stage of the first two screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: wrapping the portfolio onto a curved band as a character's head, and a scroll that zooms the band out to reveal the full figure beside the positioning line."
+          }
+        },
+        "at": "2026-11-29T07:00:32.976Z"
+      },
+      "reviewedAt": "2026-11-29"
     }
   ],
-  "updatedAt": "2026-11-28T07:00:33.455Z"
+  "updatedAt": "2026-11-29T07:00:32.976Z"
 }

@@ -9892,6 +9892,78 @@ export const inspirationItems = [
       "text": "",
       "hasMedia": true
     }
+  },
+  {
+    "id": "seeingdouble",
+    "name": "Seeing Double",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://seeingdouble.beer/",
+    "source": "link-only",
+    "focus": {
+      "zh": "奶油色首屏：黑线与琥珀线错位叠印的眼睛插画和\"SEEING DOUBLE\"双层标题 → 泡沫波浪边进入琥珀色区块\"NOW POURING: IPA\"，\"EACH BEER HIDES ITS OWN COLOR.\"，插画只剩黑线 → 再一道波浪边进入黑色区块\"NOW POURING: STOUT\"，\"I HAVE NO IDEA WHAT THIS IS YET.\"，只剩琥珀线条的星星，右侧圆点导航随区块变色。",
+      "en": "Cream hero: an eye drawn in offset black and amber lines over a doubled \"SEEING DOUBLE\" title → foamy wave edge into amber \"NOW POURING: IPA\", \"EACH BEER HIDES ITS OWN COLOR.\", only the black lines remain → wave into black \"NOW POURING: STOUT\", \"I HAVE NO IDEA WHAT THIS IS YET.\", only amber stars remain; the side dot nav changes colour with each section."
+    },
+    "application": {
+      "zh": "双色插画叙事、产品对比页、饮品与包装品牌站",
+      "en": "Two-ink illustration stories, product comparison pages, drink and packaging brand sites"
+    },
+    "publisher": "Seeing Double",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T07:00:32.976Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/seeing-double/19590/"
+  },
+  {
+    "id": "netcraft",
+    "name": "Netcraft Solutions",
+    "category": "landing",
+    "tag": "Developer",
+    "url": "https://netcraft.solutions/",
+    "source": "link-only",
+    "focus": {
+      "zh": "全宽字标「Netcraft Solutions」，S 由像素块拼成 → 大写标语「CYBERSECURITY & NETWORK ARCHITECTURE THAT OUTSMARTS COMPLEXITY」配等宽正文，奶油色条纹线图像网络走线般错位重排 → 奶油底「WHY COMPANIES CHOOSE」五栏 USP，每栏带「1://B-FD」式编号 → 客户与技术 logo 网格 → 深蓝「OUR SERVICES」编号列表，每项配一幅条纹图形。全程网格线外露，珊瑚色按钮是唯一强调色。",
+      "en": "Full-width wordmark 'Netcraft Solutions' with a pixel-block S → caps tagline 'CYBERSECURITY & NETWORK ARCHITECTURE THAT OUTSMARTS COMPLEXITY' over mono body text, with cream striped line art shifting like routed cables → cream 'WHY COMPANIES CHOOSE' row of five USPs, each tagged '1://B-FD' style → client and technology logo grid → blue 'OUR SERVICES' numbered list, each with its own stripe graphic. Grid lines stay visible; coral buttons are the only accent."
+    },
+    "application": {
+      "zh": "B2B 技术服务、基础设施与安全类官网",
+      "en": "B2B tech services, infrastructure and security sites"
+    },
+    "publisher": "Netcraft Solutions",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T07:00:32.976Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/netcraft-solutions/"
+  },
+  {
+    "id": "anekdotestudio",
+    "name": "Anekdote Studio",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://anekdotestudio.dk/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏：3D角色的头部是一条弧形作品带，展示Generator、Resonator、Autor等项目 → 滚动后作品带缩小，露出完整角色和“Small studio. Serious systems.”、大标题“I make Identity systems for growing brands.”及说明文案 → 第三屏换成蓝色渐变网格面板，标题“A mark, a language and the rules behind them, built as one.”，右上角为SPRINT、EXECUTION、ALWAYS ON三张服务卡片。导航栏始终显示实时时钟“CPH”和“Schedule a call”。",
+      "en": "Hero: a 3D character whose head is a curved band of client work (Generator, Resonator, Autor) → on scroll the band shrinks to reveal the full figure, 'Small studio. Serious systems.' and 'I make Identity systems for growing brands.' → a blue gradient grid panel: 'A mark, a language and the rules behind them, built as one.' with SPRINT / EXECUTION / ALWAYS ON cards. The nav keeps a live 'CPH' clock and 'Schedule a call'."
+    },
+    "application": {
+      "zh": "设计工作室作品集首屏、带人物形象的品牌开场",
+      "en": "Studio portfolio heroes and character-led brand intros"
+    },
+    "publisher": "Anekdote Studio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-29",
+    "addedAt": "2026-11-29T07:00:32.976Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/anekdote-studio/"
   }
 ];
 
