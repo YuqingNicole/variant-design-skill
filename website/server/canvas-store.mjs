@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { newProject, packAssets, projectFromBackup, publicState, stateStamp, transition, unpackAssets } from '../shared/canvas-state.mjs';
+import { newProject, packAssets, projectFromBackup, publicState, projectSummary, stateStamp, transition, unpackAssets } from '../shared/canvas-state.mjs';
 import { localFile } from '../../scripts/variant-history.mjs';
 const defaultDirectory = fileURLToPath(new URL('../.canvas-data/',import.meta.url));
 const staleLockMs = 30_000;
@@ -25,5 +25,6 @@ export function canvasStore(directory = process.env.CANVAS_DATA_DIR || defaultDi
       return save(transition(read(id),expectedRevision,action));
     }finally{fs.rmdirSync(lock);}
   }
-  return {read,create,importBackup,mutate,directory};
+  const list=()=>fs.readdirSync(directory).filter(name=>/^[a-f\d-]{36}\.json$/.test(name)).flatMap(name=>{try{return [projectSummary(read(name.slice(0,-5)))];}catch{return [];}}).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+  return {read,create,importBackup,mutate,list,directory};
 }

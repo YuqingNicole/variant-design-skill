@@ -69,3 +69,15 @@ test('moves keep a leading nav first and a closing footer last',()=>{
   assert.throws(()=>move('features',0),/导航/);assert.throws(()=>move('features',ids(doc).length),/页脚/);
   const moved=move('faq',1);assert.deepEqual(ids(moved).slice(0,2),['navigation','faq']);assert.equal(ids(moved).at(-1),'footer');
 });
+
+test('variation drafts reject duplicate, no-op, unsafe and out-of-scope candidates atomically',async()=>{
+ const {newProject,transition,stateStamp,projectBackup,projectFromBackup}=await import('../shared/canvas-state.mjs');
+ const state=newProject('test','Draft validation'),baseline=structuredClone(state);
+ const batch={id:'draft-1',direction:'B',nodeId:'headline',instruction:'Change emphasis',alternatives:['typography','layout','emphasis'].map((axis,i)=>({axis,summary:axis,commands:[{type:'text',nodeId:'headline',text:'Candidate '+i}]}))};
+ for(const change of [b=>b.alternatives[1].commands=b.alternatives[0].commands,b=>b.alternatives[0].commands=[{type:'style',nodeId:'headline',styles:{}}],b=>b.alternatives[0].commands=[{type:'style',nodeId:'headline',styles:{position:'fixed'}}],b=>b.alternatives[0].commands=[{type:'text',nodeId:'intro',text:'Outside'}]]){
+  const broken=structuredClone(batch);change(broken);assert.throws(()=>transition(state,1,{type:'stage',batch:broken}));assert.deepEqual(state,baseline);
+ }
+ const stamp=stateStamp(state);transition(state,1,{type:'stage',batch});assert.notEqual(stateStamp(state),stamp);assert.equal(state.revision,1);assert.equal(state.undo.length,0);
+ const backup=projectBackup(state),restored=projectFromBackup('restored',JSON.parse(JSON.stringify(backup)));assert.equal(restored.variations.alternatives.length,3);
+ const before=JSON.stringify(state.documents);transition(state,1,{type:'discard',batchId:batch.id});assert.equal(JSON.stringify(state.documents),before);assert.equal(state.revision,1);
+});

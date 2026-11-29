@@ -30,7 +30,7 @@ test('model documents validate before saving; proposals remain unapplied, scoped
 test('polling with the current stamp returns 204 without the project body',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'canvas-stamp-')),old=process.env.CANVAS_DATA_DIR;process.env.CANVAS_DATA_DIR=dir;
  try{const created=(await invoke('/api/canvas/projects',{brief:'Polling'})).payload,base='/api/canvas/projects/'+created.id;
-  const stamp=`${created.revision}:${created.active}::`;
+  const stamp=`${created.revision}:${created.active}:::`;
   const same=await invoke(base+'?stamp='+encodeURIComponent(stamp),undefined,'GET');assert.equal(same.status,204);assert.equal(same.payload,undefined);
   await invoke(base+'/selection',{expectedRevision:1,direction:'B',nodeId:'headline'});
   const changed=await invoke(base+'?stamp='+encodeURIComponent(stamp),undefined,'GET');assert.equal(changed.status,200);assert.equal(changed.payload.selection,'headline');
@@ -65,4 +65,27 @@ test('the published site gets stateless model routes but never the project store
   assert.equal((await invoke('/api/canvas/documents',{brief:'Other site'},'POST',{host:'variant.example',origin:'https://elsewhere.example'})).status,403);
   assert.equal((await invoke('/api/canvas/projects',{brief:'Store'},'POST',site)).status,403);
  }finally{global.fetch=oldFetch;if(oldKey===undefined)delete process.env.ANTHROPIC_API_KEY;else process.env.ANTHROPIC_API_KEY=oldKey;}
+});
+
+test('three variations save as a draft, survive reload and accept as one undoable edit',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'canvas-variants-')),oldFetch=global.fetch,oldDir=process.env.CANVAS_DATA_DIR,oldKey=process.env.ANTHROPIC_API_KEY;
+ process.env.CANVAS_DATA_DIR=dir;process.env.ANTHROPIC_API_KEY='test-only';let calls=0;
+ global.fetch=async(_url,init)=>{calls++;const prompt=JSON.parse(init.body).messages[0].content;const text=prompt.includes('Explore typography')?'Type':prompt.includes('Explore composition')?'Layout':'Emphasis';return new Response(JSON.stringify({content:[{type:'text',text:JSON.stringify({summary:text,commands:[{type:'text',nodeId:'headline',text}]})}]}));};
+ try{
+  const p=(await invoke('/api/canvas/projects',{brief:'Online variations'})).payload,base='/api/canvas/projects/'+p.id;
+  const chosen=(await invoke(base+'/select',{expectedRevision:1,direction:'C'})).payload;
+  const generated=await invoke(base+'/variations',{expectedRevision:chosen.revision,direction:'B',nodeId:'headline',instruction:'Make it clearer'});
+  assert.equal(generated.status,200);assert.equal(calls,3);assert.equal(generated.payload.revision,2);assert.equal(generated.payload.undoDepth,0);assert.deepEqual(generated.payload.documents,p.documents);
+  const draft=(await invoke(base,null,'GET')).payload,batch=draft.variations;assert.equal(batch.alternatives.length,3);assert.equal(draft.selected,'C');
+  const {projectBackup}=await import('../shared/canvas-state.mjs');const imported=(await invoke('/api/canvas/import',projectBackup(draft))).payload;assert.equal(imported.variations.expectedRevision,1);
+  const applied=(await invoke(base+'/accept',{expectedRevision:2,batchId:batch.id,index:1})).payload;assert.equal(applied.revision,3);assert.equal(applied.undoDepth,1);assert.equal(applied.selected,'C');assert.equal(applied.variations,undefined);
+  assert.equal(applied.documents.B.root.children.find(n=>n.id==='hero').children.find(n=>n.id==='headline').text,'Layout');
+  const undone=(await invoke(base+'/undo',{expectedRevision:3})).payload;assert.deepEqual(undone.documents,p.documents);assert.equal(undone.selected,'C');
+  const again=(await invoke(base+'/variations',{expectedRevision:4,direction:'B',nodeId:'headline',instruction:'Fresh draft'})).payload;
+  assert.equal((await invoke(base+'/accept',{expectedRevision:4,batchId:'other-batch',index:0})).status,409);
+  await invoke(base+'/edit',{expectedRevision:4,direction:'B',commands:[{type:'text',nodeId:'headline',text:'Human edit'}]});
+  assert.equal((await invoke(base+'/accept',{expectedRevision:5,batchId:again.variations.id,index:0})).status,409);
+  const discarded=(await invoke(base+'/discard',{expectedRevision:5,batchId:again.variations.id})).payload;assert.equal(discarded.variations,undefined);assert.equal(discarded.revision,5);
+  assert.equal((await invoke('/api/canvas/projects',null,'GET')).payload.length,2);
+ }finally{global.fetch=oldFetch;for(const [name,value] of [['CANVAS_DATA_DIR',oldDir],['ANTHROPIC_API_KEY',oldKey]]){if(value===undefined)delete process.env[name];else process.env[name]=value;}fs.rmSync(dir,{recursive:true,force:true});}
 });
