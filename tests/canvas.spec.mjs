@@ -138,3 +138,20 @@ test('online model requests omit embedded images and reject invalid drafts witho
  await expect(page.locator('.lc-project-title')).toContainText('版本 3');await page.locator('[data-layer-id="hero"]').click();await page.getByLabel('选区修改要求').fill('Change spacing');await page.getByRole('button',{name:'生成三个备选',exact:true}).click();
  await expect(page.getByRole('alert')).toContainText('模型修改超出选区');expect(requested).toBe(true);await expect(page.getByRole('dialog')).toHaveCount(0);await expect(page.locator('.lc-project-title')).toContainText('版本 3');await expect(page.getByRole('button',{name:'待审备选'})).toHaveCount(0);
 });
+
+test('canvas shares the site palette and typography in light and dark, including mobile dialogs',async({page})=>{
+ for(const scheme of ['light','dark']){
+  await page.emulateMedia({colorScheme:scheme});await page.setViewportSize({width:1440,height:900});await page.goto('/docs');
+  const site=await page.locator('.content-page').first().evaluate(el=>{const s=getComputedStyle(el);return {paper:s.getPropertyValue('--site-paper').trim(),ink:s.getPropertyValue('--site-ink').trim(),surface:s.getPropertyValue('--site-surface').trim(),font:s.fontFamily,background:s.backgroundColor,color:s.color};});
+  const display=await page.locator('.content-page h1').first().evaluate(el=>getComputedStyle(el).fontFamily),siteBrand=await page.locator('.site-wordmark').boundingBox();
+  await page.goto('/lab/canvas?new=1&storage=browser');await expect(page.locator('.lc-onboarding')).toBeVisible();
+  const canvas=await page.locator('.lc-app').evaluate(el=>{const s=getComputedStyle(el);return {paper:s.getPropertyValue('--site-paper').trim(),ink:s.getPropertyValue('--site-ink').trim(),surface:s.getPropertyValue('--site-surface').trim(),font:s.fontFamily,background:s.backgroundColor,color:s.color};});expect(canvas).toEqual(site);expect((await page.locator('.lc-brand').boundingBox()).x).toBe(siteBrand.x);
+  await expect(page.locator('.lc-onboarding h1')).toHaveCSS('font-family',display);await expect(page.locator('.lc-header-actions button').first()).toHaveCSS('color',site.color);await expect(page.locator('.lc-fan figure').first()).toHaveCSS('box-shadow','none');
+  await page.getByRole('button',{name:'创建三个可编辑起点'}).click();await expect(page.locator('.lc-directions article').first()).toHaveCSS('box-shadow','none');await page.getByRole('button',{name:'编辑 B'}).click();
+  await expect(page.locator('.lc-layers')).toHaveCSS('background-color',site.background);await expect(page.locator('.lc-properties')).toHaveCSS('background-color',site.background);await expect(page.locator('.lc-canvas-scroll')).toHaveCSS('background-image','none');
+  await page.getByRole('button',{name:'我的项目',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCSS('background-color',site.background);await expect(page.getByRole('dialog')).toHaveCSS('box-shadow','none');
+  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const dialog=await page.getByRole('dialog').boundingBox();expect(dialog.x).toBeGreaterThanOrEqual(0);expect(dialog.x+dialog.width).toBeLessThanOrEqual(390);
+  await page.keyboard.press('Escape');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});

@@ -1,11 +1,11 @@
 /* Paper layer (docs/design-system.md §12): every page sits on one full-bleed sheet of warm neutral paper. No painted sky, no
    frosted panel, no spotlight: the collected work is the only colour on the page. Headings are a thin serif, controls are
    outlines or plain text, and white space carries the rhythm. Presentation only; markup, filters and keyboard paths are unchanged. */
-html:has(:is(.content-page,.pricing-page,.paper-home)){background:#f6f3ec}
-html:has(:is(.content-page,.pricing-page,.paper-home)) body{background:transparent}
+html:has(:is(.content-page,.pricing-page,.paper-home,.lc-app)){background:#f6f3ec}
+html:has(:is(.content-page,.pricing-page,.paper-home,.lc-app)) body{background:transparent}
 
 /* The old panel tokens stay as names (pages and dialogs still read them) but resolve to the paper's own colours. */
-:is(.content-page,.pricing-page,.paper-home){--glass:var(--site-paper);--hair:var(--site-line);--card-g:var(--site-surface);--radius-card:4px;--radius-panel:6px;--radius-control:6px;
+:is(.content-page,.pricing-page,.paper-home,.lc-app){--glass:var(--site-paper);--hair:var(--site-line);--card-g:var(--site-surface);--radius-card:4px;--radius-panel:6px;--radius-control:6px;
  min-height:100vh;background:var(--site-paper)}
 
 /* Header: on the paper, not in a panel. The wordmark in the display face, text links, and one outlined pill. */
@@ -52,34 +52,34 @@ html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.pape
 
 /* Selects: transparent, a hairline outline and a thin chevron. Chrome's customizable select (appearance: base-select) gives the
    open list the same paper; other browsers keep their native list. */
-.content-page select{appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--site-ink);
+:is(.content-page,.lc-app) select{appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--site-ink);
  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
  border:1px solid var(--site-line);padding-right:40px;transition:border-color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page select:hover{border-color:var(--site-ink)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){:is(.content-page,.lc-app) select:hover{border-color:var(--site-ink)}}
 .content-page .submission-fields select{min-height:48px;padding-inline:var(--space-3) 40px;border-radius:var(--radius-control)}
 .content-page .insp-bar select{padding-inline:var(--space-4) 36px;background-position:right 13px center}
 @supports (appearance:base-select){
- .content-page select,.content-page select::picker(select){appearance:base-select}
- .content-page select{background-image:none;padding-right:var(--space-3);align-items:center;gap:var(--space-2)}
- .content-page select::picker-icon{content:"";flex:none;width:12px;height:8px;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:none}
+ :is(.content-page,.lc-app) select,:is(.content-page,.lc-app) select::picker(select){appearance:base-select}
+ :is(.content-page,.lc-app) select{background-image:none;padding-right:var(--space-3);align-items:center;gap:var(--space-2)}
+ :is(.content-page,.lc-app) select::picker-icon{content:"";flex:none;width:12px;height:8px;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:none}
  .content-page .insp-bar select{padding-inline:var(--space-4) 13px}
  .content-page .submission-fields select{padding-inline:var(--space-3)}
- .content-page select::picker(select){margin-top:6px;padding:6px;border:1px solid var(--site-line);border-radius:6px;background:var(--site-paper)}
- .content-page select option{padding:8px 12px;border-radius:4px;color:var(--site-ink)}
- @media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page select option:hover{background:var(--site-surface)}}
- .content-page select option:checked{background:var(--site-surface);font-weight:500}
- .content-page select option::checkmark{display:none}
+ :is(.content-page,.lc-app) select::picker(select){margin-top:6px;padding:6px;border:1px solid var(--site-line);border-radius:6px;background:var(--site-paper)}
+ :is(.content-page,.lc-app) select option{padding:8px 12px;border-radius:4px;color:var(--site-ink)}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){:is(.content-page,.lc-app) select option:hover{background:var(--site-surface)}}
+ :is(.content-page,.lc-app) select option:checked{background:var(--site-surface);font-weight:500}
+ :is(.content-page,.lc-app) select option::checkmark{display:none}
 }
-@media(prefers-reduced-motion:reduce){.content-page select,:is(.content-page,.pricing-page,.paper-home) :is(.site-nav-links a,.site-nav-end>*){transition:none}}
+@media(prefers-reduced-motion:reduce){:is(.content-page,.lc-app) select,:is(.content-page,.pricing-page,.paper-home) :is(.site-nav-links a,.site-nav-end>*){transition:none}}
 
 /* Dark: ink paper with paper-coloured type. Only the tokens change (docs/design-system.md §2 and §12.6), so rules stay put. */
 @media(prefers-color-scheme:dark){
- html:has(:is(.content-page,.pricing-page,.paper-home,.site-workbench)){color-scheme:dark;background:#141518}
- :is(.paper-home,.pricing-page,.site-workbench,.content-page,.site-language-notice,.site-tabbar){--site-paper:#141518;--site-surface:#1e1f23;--site-surface-2:#26272c;--site-card:#1a1b1f;--site-ink:#ece9e1;--site-muted:#a4a29b;--site-on-ink:#141518;--site-hot:#ff8a8a;--site-on-hot:#14161a;--site-line:rgba(236,233,225,.16);--site-accent:#222327;--site-wash:#2a2b30;--site-scrim:rgba(0,0,0,.6);--fill-1:rgba(26,27,31,.9);--fill-2:rgba(26,27,31,.72);--fill-3:rgba(236,233,225,.06);--fill-4:rgba(236,233,225,.03);--edge:var(--site-line)}
+ html:has(:is(.content-page,.pricing-page,.paper-home,.site-workbench,.lc-app)){color-scheme:dark;background:#141518}
+ :is(.paper-home,.pricing-page,.site-workbench,.content-page,.site-language-notice,.site-tabbar,.lc-app){--site-paper:#141518;--site-surface:#1e1f23;--site-surface-2:#26272c;--site-card:#1a1b1f;--site-ink:#ece9e1;--site-muted:#a4a29b;--site-on-ink:#141518;--site-hot:#ff8a8a;--site-on-hot:#14161a;--site-line:rgba(236,233,225,.16);--site-accent:#222327;--site-wash:#2a2b30;--site-scrim:rgba(0,0,0,.6);--fill-1:rgba(26,27,31,.9);--fill-2:rgba(26,27,31,.72);--fill-3:rgba(236,233,225,.06);--fill-4:rgba(236,233,225,.03);--edge:var(--site-line)}
  .content-page ::selection{background:#3a3a3e;color:#ece9e1}
- .content-page select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
+ :is(.content-page,.lc-app) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
  @supports (appearance:base-select){
-  .content-page select{background-image:none}
-  .content-page select::picker-icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
+  :is(.content-page,.lc-app) select{background-image:none}
+  :is(.content-page,.lc-app) select::picker-icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
  }
 }
