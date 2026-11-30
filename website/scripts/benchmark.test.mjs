@@ -37,6 +37,7 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.
   const fishbowl = by('x-2124541100480180361');
   assert.deepEqual([fishbowl.label, fishbowl.labelStatus, fishbowl.labelSource, fishbowl.expected.vetoes], ['reject', 'confirmed', 'owner 2026-11-30 (takedown: suggestive)', ['shock']]);
+  assert.ok(fishbowl.calibration, 'the shock veto quotes it, so its agreement is not independent');
   assert.deepEqual(['x-2125528315041829066', 'x-2121622857008685124'].map(id => by(id).label), ['accept', 'accept']);
   assert.ok(by('x-2121906990889017411').calibration, 'the crosswalk is the prompt\'s out-of-scope example');
 });
