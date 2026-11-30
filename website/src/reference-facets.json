@@ -275,5 +275,11 @@
   "x-kellyeld-166036": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","warm"]},
   "x-mxvdxn-120624": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","warm"]},
   "x-antrofrog-948917": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["illustrated","playful","warm"]},
-  "x-henrydaubrez-058599": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":["transition"],"styles":["illustrated","dark"]}
+  "x-henrydaubrez-058599": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":["transition"],"styles":["illustrated","dark"]},
+  "x-agonyframe-619743": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["rendered-3d","playful","colorful"]},
+  "x-anuragteewari-249110": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["retro","photographic","texture"]},
+  "x-haileyailabs-007302": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["illustrated","playful","warm"]},
+  "x-artedeingenio-000564": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["illustrated","playful","warm"]},
+  "x-lordofacca-106938": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","monochrome","texture"]},
+  "x-jaiostds-550873": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["retro","photographic","warm"]}
 }

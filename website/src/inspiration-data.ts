@@ -9317,6 +9317,204 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-lordofacca-106938",
+    "name": "A cone-headed creature dances ballet in the snow",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/Lordofacca/status/2083147360910106938",
+    "source": "link-only",
+    "focus": {
+      "zh": "像一段老胶片纪录：灰白的雪原上，一个头顶尖锥、手指细长的黑色怪物独自跳舞，旋转、大跳劈叉、翻滚，动作出奇地轻盈优雅，最后又蜷成一团伏在雪地里。吓人的造型配上芭蕾，让人又发毛又想笑。",
+      "en": "Like old documentary film: on a grey snowfield, a black creature with a cone for a head and long clawed fingers dances alone, spinning, leaping into splits and tumbling, surprisingly light and graceful, then folds into a crouch in the snow. A frightening design doing ballet is eerie and funny at once."
+    },
+    "application": {
+      "zh": "让一个吓人的造型做最优雅的事，反差本身就是看点",
+      "en": "Give a frightening design the most graceful thing to do; the contrast is the show"
+    },
+    "publisher": "LoA (@Lordofacca)",
+    "kind": "social-post",
+    "designer": "LoA",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:00:03.746Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2083147360910106938",
+      "author": "LoA",
+      "handle": "Lordofacca",
+      "date": "2026-07-31",
+      "lang": "en",
+      "text": "Have a weird and wonderful day 👊",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-anuragteewari-249110",
+    "name": "Prakash Bharati: an 80s news bulletin on today’s problems",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/anuragteewari/status/2097923791234249110",
+    "source": "link-only",
+    "focus": {
+      "zh": "仿八十年代印度国营电视台的虚构新闻节目《प्रकाश भारती》：泛黄的录像画质、地球台标和口号“国家在看，我们也在看”，主播一本正经地播报；记者站在满是水坑的马路边采访路人，塌掉的桥旁有人骑车经过，中间还插播一条“马路伙伴”鞋子的广告，只要 311 卢比。",
+      "en": "A fictional 1980s Indian state-TV bulletin, Prakash Bharati: washed-out tape, a globe ident and the slogan ‘the country is watching, so are we’. Deadpan anchors read the news, a reporter interviews passers-by beside potholes and a collapsed bridge, and an ad break sells ‘Road Companion’ shoes for ₹311."
+    },
+    "application": {
+      "zh": "把今天的烦心事装进一档老电视节目的格式里，格式本身就是笑点",
+      "en": "Put today’s everyday problems into an old TV format; the format carries the joke"
+    },
+    "publisher": "Anurag (@anuragteewari)",
+    "kind": "social-post",
+    "designer": "Anurag",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:00:03.746Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2097923791234249110",
+      "author": "Anurag",
+      "handle": "anuragteewari",
+      "date": "2026-09-10",
+      "lang": "en",
+      "text": "Here is the first episode of my new IP series, PRAKASH BHARATI.\n\nOur first bulletin crossed 300K views on Instagram in under 12 hours.\n\nA fictional 80s-style Indian news network reporting on things that feel a little too familiar.#PrakashBharati #Satire #aifilm…",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-agonyframe-619743",
+    "name": "ŌMONO: thirty-six small fish against one giant catch",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/Agonyframe/status/2118579430939619743",
+    "source": "link-only",
+    "focus": {
+      "zh": "热带小岛的木栈桥上，戴泳镜的男孩一条接一条钓起小鱼，得意地数到三十六，旁边粉头发的女孩一条也没有。她咬牙死扛一根被拽弯的鱼竿，最后拉上来一条比栈桥还大的鱼，男孩捧着一桶小鱼，眼泪汪汪地说“我的……三十六条”。",
+      "en": "On a wooden pier, a boy in swim goggles counts his catch up to thirty-six small fish while the pink-haired girl beside him has none. She hangs on to a rod bent double and hauls up a fish bigger than the pier, leaving him tearfully holding his bucket: ‘my… thirty-six.’"
+    },
+    "application": {
+      "zh": "让两个角色比同一件事，用一个夸张的反转收尾",
+      "en": "Set two characters competing at the same thing and end on one outsized reversal"
+    },
+    "publisher": "Agony (@Agonyframe)",
+    "kind": "social-post",
+    "designer": "Agony",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:00:03.746Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2118579430939619743",
+      "author": "Agony",
+      "handle": "Agonyframe",
+      "date": "2026-11-06",
+      "lang": "en",
+      "text": "ŌMONO a short animation movie \n\nIt’s our brand new style, extremely happy with this short movie, enjoy it guys!\nWe are gonna do more animation with this style with @KodogaAnimation \n\nFeel free to check our other work: https://t.co/gGA9OxaeKg 🐟",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-haileyailabs-007302",
+    "name": "The Girl Who Stole the Sun",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/HaileyAILabs/status/2126887400656007302",
+    "source": "link-only",
+    "focus": {
+      "zh": "纸上画的剪纸小女孩嫌太阳太热，把画里的太阳撕了下来，太阳滚出纸面，掉到真实的书桌上。她追着这团发光的纸太阳穿过夜色和树林，在下雨的窗边把它抱在怀里；最后那只握铅笔的手在桌上给她画出几朵花，窗外的雨天里挂着那轮太阳。",
+      "en": "A paper-cut girl in a drawing finds the sun too hot, tears it off the page, and it rolls out onto a real desk. She chases the glowing paper sun through night and woods and hugs it by a rainy window; in the end the hand holding the pencil draws her some flowers while the sun hangs over the rain outside."
+    },
+    "application": {
+      "zh": "让画里的角色和画画的那只手同处一个画面，打破纸面的边界",
+      "en": "Put the drawn character and the hand drawing it in one frame, and let things cross the edge of the page"
+    },
+    "publisher": "Hailey (@HaileyAILabs)",
+    "kind": "social-post",
+    "designer": "Hailey",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:00:03.746Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126887400656007302",
+      "author": "Hailey",
+      "handle": "HaileyAILabs",
+      "date": "2026-11-29",
+      "lang": "zh",
+      "text": "用 AI 把一个脑洞做成了动画：《偷太阳的女孩》☀️\n\n画里的小女孩嫌太阳太热，直接把太阳撕了下来，结果太阳竟然滚进了现实世界……\n\n这次尝试了真人实拍与二维剪纸动画融合的风格。\n\n很喜欢这种不遵循现实物理规则、有点离奇又有点治愈的艺术表达。\n\nAI… https://t.co/2TGt0Dhsh8",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-jaiostds-550873",
+    "name": "What’s the Job? A man waits to be told his work",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/jaiostds/status/2115146370713550873",
+    "source": "link-only",
+    "focus": {
+      "zh": "复古色调的官僚寓言：穿灰西装的男人从办公桌前、荒原上的一扇木门、坐满人的大厅，一路走到夜里的树林，和长胡子的老人蹲着交谈，想找人告诉他自己的工作是什么；最后他独自坐在夕阳下的草原上。作者的话就是题眼：没人会告诉你你的工作是什么，直到你自己决定。",
+      "en": "A retro-toned bureaucratic fable: a man in a grey suit goes from an office desk to a wooden door on open grassland, a packed hall and a night wood where he crouches beside a bearded old man, looking for someone to tell him his job, and ends alone in a field at sunset. As the author puts it: nobody tells you your job until you decide."
+    },
+    "application": {
+      "zh": "用一连串互不相干的场景追问一个问题，结尾把答案交还给主人公",
+      "en": "Walk one question through a chain of unrelated places and hand the answer back to the hero"
+    },
+    "publisher": "Jaiostudios (@jaiostds)",
+    "kind": "social-post",
+    "designer": "Jaiostudios",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:00:03.746Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2115146370713550873",
+      "author": "Jaiostudios",
+      "handle": "jaiostds",
+      "date": "2026-10-27",
+      "lang": "en",
+      "text": "What's the Job | AAIFF Best Visual Award\n\n50.000 $ prize at Astana AI Film festival, they'll go straight into my next project.\n\nNobody's going to tell you what your job is. Not until you decide.\n\nWritten & directed by Jacopo Zanetti",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-artedeingenio-000564",
+    "name": "The Little Cloud Mender",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/Artedeingenio/status/2125971760504000564",
+    "source": "link-only",
+    "focus": {
+      "zh": "戴大圆护目镜、红头巾的小女孩看见天上一朵云裂了道口子，正往下漏雨。她在阁楼里把缝纫机改成带拼布翅膀的飞行器，飞到屋顶上空，用一大轴黄线把云缝好；补好的云在她头顶笑起来，她驾着缝纫机飞过一片红屋顶的小镇。",
+      "en": "A girl in big round goggles and a red headscarf spots a cloud with a crack in it, leaking rain. In the attic she turns a sewing machine into a flying machine with patchwork wings, flies above the roofs and stitches the cloud shut with a spool of yellow thread; the mended cloud smiles and she flies on over a town of red roofs."
+    },
+    "application": {
+      "zh": "把天上的事当成家里的小修小补来办，一个动作就讲清楚故事",
+      "en": "Treat a problem in the sky like a household repair; one action tells the whole story"
+    },
+    "publisher": "OscarAI (@Artedeingenio)",
+    "kind": "social-post",
+    "designer": "OscarAI",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:00:03.746Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125971760504000564",
+      "author": "OscarAI",
+      "handle": "Artedeingenio",
+      "date": "2026-11-26",
+      "lang": "en",
+      "text": "The Little Cloud Mender\n\nA Whimsical Handcrafted Animated Short Film",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
