@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T10:00:03.746Z",
+  "updatedAt": "2026-11-30T10:32:56.105Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -5277,42 +5277,8 @@
       "likes": 392,
       "group": "manual",
       "query": "Ego Lite: from:japan_nobunaga (listed author)",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
-      "reason": "Score 29/40 → review. Weakest: originality 2 (A stock 3D-cartoon look, and a reply says the tree-guardian concept copies another creator's viral video.); shareability 3 (An easy emotional story, but familiar from similar videos.)",
-      "draft": {
-        "id": "x-japan_nobunaga-345752",
-        "name": "The photographer and the thing that saved her",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/japan_nobunaga/status/2126271063336345752",
-        "source": "link-only",
-        "focus": {
-          "zh": "小女孩在森林里被一棵像人的树救下，从此拿着相机想拍到它。她长大、结婚、抱着孩子，到老坐在树下，一直没拍到；最后打开一箱照片才发现，那棵树一直在给她拍照。",
-          "en": "A girl rescued in the forest by a tree-like creature spends her life trying to photograph it, through marriage, motherhood and old age, never quite catching it. At the end a trunk of photos shows it had been taking pictures of her all along."
-        },
-        "application": {
-          "zh": "把“我在找它”反转成“它一直在看我”，用一箱照片收尾",
-          "en": "Flip \"I was looking for it\" into \"it was watching me\", with a box of photos as the reveal"
-        },
-        "publisher": "NOBUNAGA🇯🇵🏯 (@japan_nobunaga)",
-        "kind": "social-post",
-        "designer": "NOBUNAGA🇯🇵🏯",
-        "checkedAt": "2026-11-30",
-        "addedAt": "2026-11-30T08:27:05.886Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2126271063336345752",
-          "author": "NOBUNAGA🇯🇵🏯",
-          "handle": "japan_nobunaga",
-          "date": "2026-11-27",
-          "lang": "en",
-          "text": "She spent 70 years trying to photograph the thing that saved her.\n\nIt was taking pictures of her the whole time.\n\nOriginal story, characters and music.\nMade with AI",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -5347,7 +5313,9 @@
         },
         "at": "2026-11-30T08:27:05.886Z"
       },
-      "reviewedAt": "2026-11-30"
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: the idea is reportedly copied from another creator's viral video. Screening said: Score 29/40 → review. Weakest: originality 2 (A stock 3D-cartoon look, and a reply says the tree-guardian concept copies another creator's viral video.); shareability 3 (An easy emotional story, but familiar from similar videos.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2115146961611612588",
@@ -5359,42 +5327,8 @@
       "likes": 7813,
       "group": "manual",
       "query": "Ego Lite: #aianimation filter:videos min_faves:1000",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
-      "reason": "Score 27/40 → review. Weakest: idea 3 (A wolf pack ambush interrupted by squabbling henchmen; a setup more than a payoff.); completeness 3 (Reads as one scene of a series (#ShadowfangHunt) rather than a finished short.)",
-      "draft": {
-        "id": "x-lushustj-612588",
-        "name": "Shadowfang Hunt: a wolf pack argues before the ambush",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/lushustj/status/2115146961611612588",
-        "source": "link-only",
-        "focus": {
-          "zh": "狼群和鬣狗手下埋伏在峡谷顶上，准备偷袭一只靠在岩石上的大猫，结果手下们先吵起来：有人问“猫的爪子很利吧”，有人被骂放屁暴露了位置。",
-          "en": "A wolf pack and its hyena henchmen lie in wait above a canyon to ambush a big cat lounging on the rocks, but the henchmen start bickering first: one asks whether cat claws are sharp, another gets told his farting will give away their position."
-        },
-        "application": {
-          "zh": "让反派团队在动手前先内讧，紧张场面里塞进日常笑点",
-          "en": "Let the villains squabble before they strike, putting everyday jokes inside a tense setup"
-        },
-        "publisher": "lushu (@lushustj)",
-        "kind": "social-post",
-        "designer": "lushu",
-        "checkedAt": "2026-11-30",
-        "addedAt": "2026-11-30T08:27:05.886Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2115146961611612588",
-          "author": "lushu",
-          "handle": "lushustj",
-          "date": "2026-10-27",
-          "lang": "en",
-          "text": "What started as a bad day is about to become a much bigger problem.\n\nCreated with Seedance 2.5 using @dzine_ai and @dreamina_ai #ShadowfangHunt #Seedance25 #AIAnimation",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -5429,7 +5363,9 @@
         },
         "at": "2026-11-30T08:27:05.886Z"
       },
-      "reviewedAt": "2026-11-30"
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: a scene from a series, incomplete on its own. Screening said: Score 27/40 → review. Weakest: idea 3 (A wolf pack ambush interrupted by squabbling henchmen; a setup more than a payoff.); completeness 3 (Reads as one scene of a series (#ShadowfangHunt) rather than a finished short.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2106959653250924770",
@@ -6442,42 +6378,8 @@
       "likes": 3530,
       "group": "manual",
       "query": "Ego Lite: following lists of @HaileyAILabs, @anuragteewari, @Agonyframe and @artivient (@keshiAIart)",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
-      "reason": "Score 29/40 → review. Weakest: idea 3 (A chase through town; the cats always win.); originality 3 (A familiar Shinkai-like anime look; part 44 of a running series.)",
-      "draft": {
-        "id": "x-keshiaiart-585266",
-        "name": "Chasing the cat, part 44",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/keshiAIart/status/2117949990039585266",
-        "source": "link-only",
-        "focus": {
-          "zh": "日本小镇的日常：长发女孩一路追两只白猫，经过花店、卸货的卡车、晾衣服的院子、公交站、便利店和自动售货机，猫总比她快一步；最后在石阶上，猫稳稳趴在了她头上。",
-          "en": "An ordinary Japanese town: a long-haired girl chases two white cats past a florist, a delivery truck, a laundry yard, a bus stop, a convenience store and a vending machine, always a step behind, until on a flight of stone steps a cat settles on her head."
-        },
-        "application": {
-          "zh": "用一场追逐把整条街的日常串起来",
-          "en": "Use one chase to string together a whole street’s daily life"
-        },
-        "publisher": "keshi (@keshiAIart)",
-        "kind": "social-post",
-        "designer": "keshi",
-        "checkedAt": "2026-11-30",
-        "addedAt": "2026-11-30T10:00:03.746Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2117949990039585266",
-          "author": "keshi",
-          "handle": "keshiAIart",
-          "date": "2026-11-04",
-          "lang": "ja",
-          "text": "猫と追いかけっこ🐈その44",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -6512,7 +6414,9 @@
         },
         "at": "2026-11-30T10:00:03.746Z"
       },
-      "reviewedAt": "2026-11-30"
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: a familiar Shinkai-like look, part 44 of a running series. Screening said: Score 29/40 → review. Weakest: idea 3 (A chase through town; the cats always win.); originality 3 (A familiar Shinkai-like anime look; part 44 of a running series.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2084250412836880697",
@@ -6524,42 +6428,8 @@
       "likes": 89,
       "group": "manual",
       "query": "Ego Lite: #aivfx filter:videos min_faves:50 since:2026-05-01",
-      "status": "review",
+      "status": "published",
       "watched": true,
-      "reason": "Score 29/40 → review. Weakest: completeness 3 (Fifteen seconds: a single beat rather than a short.); originality 3 (Looks fully generated, not the author’s footage; a familiar AI-transform idea.)",
-      "draft": {
-        "id": "x-seiiiiiiiiiiru-880697",
-        "name": "Let’s repaint the world",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/seiiiiiiiiiiru/status/2084250412836880697",
-        "source": "link-only",
-        "focus": {
-          "zh": "第一人称走在城市街道上，手一碰，靠墙的自行车变成彩色蜡笔画，盆里的小苗长出大叶子，彩色粉笔线从脚下铺满整条街和楼墙；双手一合，一切又变回原样，只剩一只小蝴蝶飞走。",
-          "en": "Walking a city street in first person, a touch turns a parked bicycle into a crayon drawing and a seedling into a leafy plant, and chalk colour spreads over the road and walls; the hands clap together and it all snaps back, leaving one small butterfly."
-        },
-        "application": {
-          "zh": "一个手势改变世界，再一个手势还原",
-          "en": "One gesture changes the world and another undoes it"
-        },
-        "publisher": "SEIIIRU😈AIを使う映像クリエイター (@seiiiiiiiiiiru)",
-        "kind": "social-post",
-        "designer": "SEIIIRU😈AIを使う映像クリエイター",
-        "checkedAt": "2026-11-30",
-        "addedAt": "2026-11-30T10:00:03.746Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2084250412836880697",
-          "author": "SEIIIRU😈AIを使う映像クリエイター",
-          "handle": "seiiiiiiiiiiru",
-          "date": "2026-08-03",
-          "lang": "en",
-          "text": "Let's repaint the world🎨#AIanimation #AIVFX https://t.co/BRwXFwX3ia",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -6594,7 +6464,9 @@
         },
         "at": "2026-11-30T10:00:03.746Z"
       },
-      "reviewedAt": "2026-11-30"
+      "reviewedAt": "2026-11-30",
+      "entry": "x-seiiiiiiiiiiru-880697",
+      "decidedBy": "owner"
     },
     {
       "id": "2098929162735997071",
@@ -6606,42 +6478,8 @@
       "likes": 6029,
       "group": "manual",
       "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@CharlieDFilm)",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
-      "reason": "Score 28/40 → review. Weakest: idea 3 (Twelve frames of a 22-minute chapter show a world, not a premise I can state.); originality 3 (Close to the familiar animal-warrior fantasy genre.)",
-      "draft": {
-        "id": "x-charliedfilm-997071",
-        "name": "Tales of Grimwicke, Chapter I",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/CharlieDFilm/status/2098929162735997071",
-        "source": "link-only",
-        "focus": {
-          "zh": "二十二分钟的写实风动物奇幻片：披甲的鼠类战士在风雪和河水里奔逃，酒馆炉火边刺猬和老鼠围坐，受伤的小老鼠被同伴照料，长着獠牙的野猪站在烤炉前。",
-          "en": "Twenty-two minutes of photoreal animal fantasy: armoured rodent warriors flee through snow and river, hedgehogs and mice crowd a tavern fire, an injured mouse is tended by friends, and a tusked boar stands by the oven."
-        },
-        "application": {
-          "zh": "用写实的毛发和光影讲儿时的动物寓言",
-          "en": "Tell a childhood animal fable with photoreal fur and light"
-        },
-        "publisher": "Charlie Driscoll (@CharlieDFilm)",
-        "kind": "social-post",
-        "designer": "Charlie Driscoll",
-        "checkedAt": "2026-11-30",
-        "addedAt": "2026-11-30T10:00:03.746Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2098929162735997071",
-          "author": "Charlie Driscoll",
-          "handle": "CharlieDFilm",
-          "date": "2026-09-13",
-          "lang": "en",
-          "text": "TALES OF GRIMWICKE — Chapter I is 22 minutes of AI fantasy animation inspired by the many anthropomorphic animal stories I read as a kid, with a dark twist:\n\nThe model: Seedance 2.5 (@ByteDanceSeed_ ) via @Segmind_ai. 847 takes generated, mostly 30-second multi-shot prompts, over…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -6676,7 +6514,9 @@
         },
         "at": "2026-11-30T10:00:03.746Z"
       },
-      "reviewedAt": "2026-11-30"
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: a 22-minute long-form chapter in a familiar genre, with some blood. Screening said: Score 28/40 → review. Weakest: idea 3 (Twelve frames of a 22-minute chapter show a world, not a premise I can state.); originality 3 (Close to the familiar animal-warrior fantasy genre.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2063550595127263509",
@@ -6688,42 +6528,8 @@
       "likes": 592,
       "group": "manual",
       "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@CaptainHaHaa)",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
-      "reason": "Score 29/40 → review. Weakest: completeness 3 (The frames stop at the spider; I cannot see a payoff.); shareability 3 (A slow build for 70 seconds.)",
-      "draft": {
-        "id": "x-captainhahaa-263509",
-        "name": "The Black Forest Cake Woods",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/CaptainHaHaa/status/2063550595127263509",
-        "source": "link-only",
-        "focus": {
-          "zh": "七十年代奇幻片的质感：留鬓角的男人吹着排箫走进一片黑森林蛋糕长成的树林，奶油从树干上往下滴，蛋糕小人躲在树后；他越走越不安，最后撞见一只红白糖果条纹腿的大蜘蛛，正把猎物裹成一团。",
-          "en": "A 1970s fantasy-film look: a man with sideburns plays a pan flute into a wood of black-forest-cake trees dripping cream, with little cake people hiding behind them; uneasy, he meets a giant spider with candy-cane legs wrapping its prey into a ball."
-        },
-        "application": {
-          "zh": "把甜点做成恐怖片布景，用老片质感让荒诞显得一本正经",
-          "en": "Build a horror set out of dessert and let old-film texture keep the absurd straight-faced"
-        },
-        "publisher": "Captain HaHaa (@CaptainHaHaa)",
-        "kind": "social-post",
-        "designer": "Captain HaHaa",
-        "checkedAt": "2026-11-30",
-        "addedAt": "2026-11-30T10:00:03.746Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2063550595127263509",
-          "author": "Captain HaHaa",
-          "handle": "CaptainHaHaa",
-          "date": "2026-06-07",
-          "lang": "en",
-          "text": "The Black Forest Cake Woods are not as sweet as they appear.",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -6758,7 +6564,9 @@
         },
         "at": "2026-11-30T10:00:03.746Z"
       },
-      "reviewedAt": "2026-11-30"
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: no payoff. Screening said: Score 29/40 → review. Weakest: completeness 3 (The frames stop at the spider; I cannot see a payoff.); shareability 3 (A slow build for 70 seconds.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2125099179022463429",

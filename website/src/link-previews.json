@@ -1333,5 +1333,14 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-11-29"
+  },
+  "dada-montreal": {
+    "image": "https://framerusercontent.com/images/p8Tp6od1II1IjREu7XbDPhoXsM.png",
+    "title": "DADA 2026 | Événement design immersif à Montréal — 1 & 2 oct.",
+    "description": "DADA réunit designers, artisans et architectes au RCA Building de Montréal les 1 et 2 octobre 2026. Installations immersives, ateliers et conférences. Billets en ligne.",
+    "lang": "fr-CA",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-11-29"
   }
 }

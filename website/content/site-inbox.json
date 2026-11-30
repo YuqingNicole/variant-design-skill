@@ -503,41 +503,7 @@
       "title": "DADA 2026",
       "publishedAt": "2026-11-27T22:30:10.000Z",
       "foundAt": "2026-11-28T07:00:23.541Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: craft 3 (The wedge-serif letterforms and the ticket-stub zigzag edge on 'Billets' are deliberate, but the fixed nav runs over the venue paragraph and the dark-red 'Billets' button on the coral panel is low contrast.); hierarchy 3 (The name and the 'Billets' button are clear at once, but the date and venue only show up on the second screen, after the tiles have taken a whole viewport.)",
-      "draft": {
-        "id": "dada-montreal",
-        "name": "DADA",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://dada-montreal.ca/",
-        "source": "link-only",
-        "focus": {
-          "zh": "首屏：黑白混凝土摄影上，绿色与洋红方块承载楔形衬线字母 D-A-D-A，沿对角线逐格下行，右上角锯齿边票根按钮「Billets」→ 第二屏：字母继续下行，接主要合作伙伴 BARIL，大号衬线「De retour en 2027」「4415 St-Antoine O.」，细线分隔 → 第三屏：蓝色与珊瑚红色块，「DADA c'est quoi ?」与三行衬线宣言「Une expérience à habiter.」",
-          "en": "Screen 1: over black-and-white concrete photography, green and magenta tiles carry wedge-serif letters D-A-D-A stepping down diagonally; zigzag ticket-stub 'Billets' button top right → Screen 2: the letters keep stepping down, then partner BARIL and big serif 'De retour en 2027' and '4415 St-Antoine O.' with hairline rules → Screen 3: blue and coral colour blocks, 'DADA c'est quoi ?' and a three-line serif manifesto, 'Une expérience à habiter.'"
-        },
-        "application": {
-          "zh": "活动/展览网站首屏，字标拆解成网格方块",
-          "en": "Event or exhibition hero sections where a wordmark is broken into grid tiles"
-        },
-        "publisher": "DADA",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-11-29",
-        "addedAt": "2026-11-29T07:00:32.976Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/dada-2026/"
-      },
-      "draftPreview": {
-        "image": "https://framerusercontent.com/images/p8Tp6od1II1IjREu7XbDPhoXsM.png",
-        "title": "DADA 2026 | Événement design immersif à Montréal — 1 & 2 oct.",
-        "description": "DADA réunit designers, artisans et architectes au RCA Building de Montréal les 1 et 2 octobre 2026. Installations immersives, ateliers et conférences. Billets en ligne.",
-        "lang": "fr-CA",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-11-29"
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -572,7 +538,9 @@
         },
         "at": "2026-11-29T07:00:32.976Z"
       },
-      "reviewedAt": "2026-11-29"
+      "reviewedAt": "2026-11-30",
+      "entry": "dada-montreal",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-seeingdouble-beer",
@@ -767,5 +735,5 @@
       "reviewedAt": "2026-11-29"
     }
   ],
-  "updatedAt": "2026-11-29T07:00:32.976Z"
+  "updatedAt": "2026-11-30T10:32:56.230Z"
 }

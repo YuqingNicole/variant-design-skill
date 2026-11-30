@@ -281,5 +281,7 @@
   "x-haileyailabs-007302": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["illustrated","playful","warm"]},
   "x-artedeingenio-000564": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["illustrated","playful","warm"]},
   "x-lordofacca-106938": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","monochrome","texture"]},
-  "x-jaiostds-550873": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["retro","photographic","warm"]}
+  "x-jaiostds-550873": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["retro","photographic","warm"]},
+  "x-seiiiiiiiiiiru-880697": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":["transition"],"styles":["photographic","colorful","playful"]},
+  "dada-montreal": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":"culture","medium":"website","pageTypes":["homepage"],"patterns":["editorial-type"],"components":["button","logo"],"techniques":[],"styles":["photographic","colorful","brutalist"]}
 }
