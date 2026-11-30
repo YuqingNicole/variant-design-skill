@@ -1545,7 +1545,7 @@ test('the service worker serves a stored page and then the offline page once the
 });
 
 // Videos holds creative videos only (2026-11-20), AI-made only since 2026-11-30, and filters them by form.
-test('the videos tab filters creative videos by how they were made, with the data\'s own counts', async ({page})=>{
+test('the videos tab filters AI creative videos by form, with the data\'s own counts', async ({page})=>{
  test.skip(!libraryCounts.by('videos'),'no creative video published yet');
  await page.goto('/zh/browse/videos');await hydrated(page);
  await expect(page.locator('h1')).toHaveText('创意视频');
