@@ -19,7 +19,7 @@ test('mapping rules: landing is web, product and flow are interface, a video is 
   assert.equal(sectionOf({ category: 'landing', tag: 'SaaS' }), 'web');
   assert.equal(sectionOf({ category: 'product', tag: 'Editor' }), 'interface');
   assert.equal(sectionOf({ category: 'flow', tag: 'History' }), 'interface');
-  for (const kind of ['social-post', 'youtube-video', 'threads-post']) {
+  for (const kind of ['social-post', 'youtube-video', 'threads-post', 'platform-video']) {
     for (const tag of ['Motion', 'Interaction', 'Branding', 'Web', 'Illustration', 'Poster', 'Print', 'Anything else']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'design-motion', tag);
     for (const tag of ['Animation', 'Live-action style', 'Music video', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action', 'Humor']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'videos', tag);
   }

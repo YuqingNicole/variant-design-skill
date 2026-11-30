@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { importTs } from './ts-module.mjs';
+const { PLATFORMS, isPlatformVideo, platformEmbed } = await importTs(new URL('../src/platform-video.ts', import.meta.url).pathname);
 // The data module is plain JSON literals, so CI on Node 22 can read it without a TS loader.
 const source = fs.readFileSync(new URL('../src/inspiration-data.ts', import.meta.url), 'utf8');
 const read = name => { const start = source.indexOf(`export const ${name} = `); assert.ok(start >= 0, name); const from = source.indexOf('[', start); return JSON.parse(source.slice(from, source.indexOf('\n];', from) + 2)); };
@@ -13,7 +15,7 @@ test('every external reference records provenance; unknown designers stay null',
     assert.equal(new URL(i.url).protocol, 'https:', i.id);
     assert.equal(i.source, 'link-only', i.id);
     assert.ok(i.publisher?.trim(), i.id);
-    assert.ok(['official-site', 'product-page', 'documentation', 'social-post', 'youtube-video', 'threads-post'].includes(i.kind), i.id);
+    assert.ok(['official-site', 'product-page', 'documentation', 'social-post', 'youtube-video', 'threads-post', 'platform-video'].includes(i.kind), i.id);
     assert.ok(i.designer === null || i.designer.trim(), i.id);
     assert.match(i.checkedAt, date, i.id);
     assert.ok(Number.isFinite(Date.parse(i.addedAt)), `${i.id}: first collection timestamp`);
@@ -21,7 +23,7 @@ test('every external reference records provenance; unknown designers stay null',
 });
 
 test('best-practice entries and other X links carry the oEmbed fields their card renders', () => {
-  for (const i of items.filter(i => (i.category === 'practice' && !['youtube-video','threads-post'].includes(i.kind)) || i.post || i.kind === 'social-post')) {
+  for (const i of items.filter(i => (i.category === 'practice' && !['youtube-video','threads-post','platform-video'].includes(i.kind)) || i.post || i.kind === 'social-post')) {
     assert.ok(i.post, i.id); assert.equal(i.kind, 'social-post', i.id); assert.equal(i.source, 'link-only', i.id);
     const m = /^https:\/\/x\.com\/([A-Za-z0-9_]+)\/status\/(\d+)(?:\/photo\/(\d+))?$/.exec(i.url); assert.ok(m, i.id);
     assert.equal(i.post.handle, m[1], i.id); assert.equal(i.post.id, m[2], i.id);
@@ -40,7 +42,7 @@ test('best-practice entries and other X links carry the oEmbed fields their card
 });
 
 test('YouTube entries name their video and have no X post fields', () => {
-  for (const i of items.filter(i => i.kind === 'youtube-video' || i.video)) {
+  for (const i of items.filter(i => i.kind === 'youtube-video' || (i.video && i.kind !== 'platform-video'))) {
     assert.equal(i.kind, 'youtube-video', i.id); assert.ok(!i.post, i.id); assert.equal(i.source, 'link-only', i.id); assert.equal(i.category, 'practice', i.id);
     assert.equal(i.video.platform, 'youtube', i.id); assert.match(i.video.id, /^[A-Za-z0-9_-]{11}$/, i.id);
     assert.equal(i.url, `https://www.youtube.com/watch?v=${i.video.id}`, i.id); assert.equal(i.id, `yt-${i.video.id}`, i.id);
@@ -57,6 +59,27 @@ test('Threads video entries retain an original public post identity and no X or 
   assert.ok(p.author.trim()&&typeof p.text==='string'&&p.lang,i.id);assert.match(p.date,date,i.id);
   if(p.seconds)assert.ok(p.seconds>0,i.id);if(p.embedHeight)assert.ok(Number.isInteger(p.embedHeight)&&p.embedHeight>=400&&p.embedHeight<=1600,i.id);
  }
+});
+
+// A video on another platform (platform-video.ts): the link is that platform's page for the stored id, so the official player can only
+// load that video; a poster, when stored, is the platform's own HTTPS address with its real size. Nothing is hosted here.
+test('platform video entries hold their platform, id, credit and an address that matches them', () => {
+  for (const i of items.filter(i => i.kind === 'platform-video')) {
+    assert.ok(isPlatformVideo(i.video), i.id); assert.ok(!i.post && !i.thread, i.id); assert.equal(i.category, 'practice', i.id); assert.equal(i.ai, true, i.id);
+    const v = i.video, spec = PLATFORMS[v.platform]; assert.equal(spec.page.exec(i.url)?.[1], v.id, i.id); assert.equal(i.id, `${v.platform}-${v.id}`, i.id);
+    if (spec.embed) assert.ok(platformEmbed(v, i.url), i.id); else assert.equal(platformEmbed(v, i.url), null, i.id);
+    assert.ok(v.channel?.trim(), i.id); if (v.channelUrl) assert.equal(new URL(v.channelUrl).protocol, 'https:', i.id);
+    if (v.date) assert.match(v.date, date, i.id); if ('seconds' in v) assert.ok(v.seconds > 0, i.id);
+    if (v.poster) { assert.equal(new URL(v.poster.url).protocol, 'https:', i.id); assert.ok(Number.isInteger(v.poster.width) && Number.isInteger(v.poster.height) && v.poster.width > 0 && v.poster.height > 0, i.id); }
+  }
+});
+
+test('the platform player refuses an address that does not carry the stored id', () => {
+  assert.equal(platformEmbed({ platform: 'vimeo', id: '123456789', channel: 'a', channelUrl: null }, 'https://vimeo.com/123456789'), 'https://player.vimeo.com/video/123456789?dnt=1&autoplay=1');
+  assert.equal(platformEmbed({ platform: 'vimeo', id: '123456789', channel: 'a', channelUrl: null }, 'https://vimeo.com/987654321'), null);
+  assert.equal(platformEmbed({ platform: 'bilibili', id: 'BV1xx411c7mD', channel: 'a', channelUrl: null }, 'https://www.bilibili.com/video/BV1xx411c7mD/'), 'https://player.bilibili.com/player.html?bvid=BV1xx411c7mD&autoplay=1&high_quality=1');
+  assert.equal(platformEmbed({ platform: 'xiaohongshu', id: '0123456789abcdef01234567', channel: 'a', channelUrl: null }, 'https://www.xiaohongshu.com/explore/0123456789abcdef01234567'), null);
+  assert.equal(isPlatformVideo({ platform: 'youtube', id: 'aaaaaaaaaaa' }), false); assert.equal(isPlatformVideo({ platform: 'douyin', id: 'javascript:1' }), false);
 });
 
 test('topics stay small, dated and point at existing references', () => {

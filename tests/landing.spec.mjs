@@ -1661,6 +1661,40 @@ test('a Threads original loads its official player only on request and keeps its
  await page.goto('/privacy');await expect(page.getByText('Public posts on Threads')).toBeVisible();
 });
 
+// Videos from other platforms (website/src/platform-video.ts): Bilibili and Vimeo cards show the platform's own poster with no referrer,
+// Douyin's (whose poster addresses expire) a text card; the detail loads only the platform's official player, and only on press.
+const platformHosts=/^https:\/\/(?:i[0-2]\.hdslb\.com|i\.vimeocdn\.com|player\.bilibili\.com|player\.vimeo\.com|open\.douyin\.com|www\.tiktok\.com|www\.instagram\.com)\//;
+const platformPlayers={bilibili:id=>`https://player.bilibili.com/player.html?bvid=${id}&autoplay=1&high_quality=1`,vimeo:id=>`https://player.vimeo.com/video/${id}?dnt=1&autoplay=1`,douyin:id=>`https://open.douyin.com/player/video?vid=${id}&autoplay=1`};
+const platformNames={bilibili:'哔哩哔哩',vimeo:'Vimeo',douyin:'抖音'};
+for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: poster or text card, credit, and the official player only on press`,async({page})=>{
+ const entry=readLibrary().items.find(i=>i.kind==='platform-video'&&i.video.platform===platform);expect(entry,`the library has a ${platform} video`).toBeTruthy();
+ const requests=[];page.on('request',r=>{if(platformHosts.test(r.url()))requests.push(r)});
+ await page.route(platformHosts,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.fulfill({contentType:'text/html',body:'<!doctype html><title>official player</title>'}));
+ await page.goto('/zh/browse/videos');await hydrated(page);
+ const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
+ await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
+ await expect(card.locator('.insp-card-meta small')).toHaveText(`${entry.video.channel} · ${platformNames[platform]}`);
+ if(entry.video.poster){const img=card.locator('img.insp-vcard-media');await expect(img).toHaveAttribute('src',entry.video.poster.url);await expect(img).toHaveAttribute('referrerpolicy','no-referrer');}
+ else await expect(card.locator('img.insp-vcard-media')).toHaveCount(0);
+ expect(requests.filter(r=>r.resourceType()!=='image').map(r=>r.url()),'no player before a press').toEqual([]);
+ for(const colorScheme of ['light','dark'])for(const width of [1440,390]){
+  await page.emulateMedia({colorScheme});await page.setViewportSize({width,height:width>800?900:844});
+  await page.goto(`/zh/inspiration/${entry.id}`);await hydrated(page);
+  await expect(page.locator('.pv-embed iframe')).toHaveCount(0);await expect(page.locator('.pv-embed')).toContainText(new RegExp(`${platformNames[platform]}\\s?可能记录这次访问`));
+  await expect(page.locator('.insp-detail-ai')).toHaveText('AI 参与制作');
+  await expect(page.getByRole('link',{name:new RegExp(`^在\\s?${platformNames[platform]}\\s?上观看$`)}).last()).toHaveAttribute('href',entry.url);
+  if(entry.video.channelUrl)await expect(page.locator('.pv-embed figcaption a').first()).toHaveAttribute('href',entry.video.channelUrl);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${platform} ${width} ${colorScheme}: no sideways scroll`).toBe(true);
+  const frame=page.locator('.pv-embed .yt-embed-frame');
+  expect(await frame.evaluate(el=>{const r=el.getBoundingClientRect();return r.width>100&&r.height>100&&r.right<=innerWidth+1})).toBe(true);
+  await page.screenshot({path:test.info().outputPath(`${platform}-${width}-${colorScheme}.png`)});
+ }
+ await page.getByRole('button',{name:/^播放：/}).click();
+ const iframe=page.locator('.pv-embed iframe');await expect(iframe).toHaveAttribute('src',platformPlayers[platform](entry.video.id));
+ await expect(iframe).toHaveAttribute('referrerpolicy','strict-origin-when-cross-origin');
+ await page.goto('/zh/privacy');await expect(page.getByText('其他平台上的公开视频')).toBeVisible();
+});
+
 test('every indexable page names our share image', () => {
  const dist=new URL('../website/dist/',import.meta.url);
  for(const p of ['index.html','zh/index.html','docs/index.html','browse/design-motion/index.html']){
