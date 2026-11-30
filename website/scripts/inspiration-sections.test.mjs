@@ -52,8 +52,9 @@ test('Videos entries use the current tags, and the AI marker is a plain true on 
   for (const r of refs.filter(r => 'ai' in r)) { assert.equal(r.ai, true, r.id); assert.equal(sectionOf(r), 'videos', r.id); }
   // Owner takedowns: fan work (2026-11-28); tests, demos, showcases and a tool promo (2026-11-29).
   for (const id of ['x-sicknire-355249', 'x-magalyn07-643821', 'x-jvl3djp-980695', 'x-r4nm4_64-527084', 'x-gen_xcx-902642', 'x-yokohara_h-342816', 'x-rivka_huehhh-958240', 'x-zhuwei030430-156163', 'x-xikhar-997818', 'x-xikhar-122403', 'x-xikhar-353617', 'x-chetaslua-275008', 'x-crazykaomei-351374']) assert.ok(!refs.some(r => r.id === id), id);
-  const tagOf = id => refs.find(r => r.id === id)?.tag;
-  assert.deepEqual(['x-kanizo_cg_vfx-634349', 'x-kanetaaaaa-263840', 'x-thomasma_labs-829114'].map(tagOf), ['VFX', 'Real-time', 'Generative']);
+  // Videos holds AI creative videos only (owner, 2026-11-30): the human-made entries removed that day stay out. Daily discovery is
+  // not limited to AI yet (a separate decision), so this does not require the marker on every entry.
+  for (const id of ['x-kuro_40-017411', 'x-worldofio-344364', 'x-kanizo_cg_vfx-634349', 'x-kanetaaaaa-263840', 'x-thomasma_labs-829114', 'x-beigesthetic_-342738', 'x-picassotrigger8-728741']) assert.ok(!refs.some(r => r.id === id), id);
 });
 
 test('a section with no reference has no tab and no page until one exists', () => {

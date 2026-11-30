@@ -1,6 +1,6 @@
 // One reference belongs to exactly one section, and each section is its own page (/browse/<id>). Videos split in two by their tag:
 // design work (interaction, motion, brand, illustration, poster, print) is `design-motion`, filtered by design type; a fun,
-// creative video that is not design work (maintainer's definition, 2026-11-20) is `videos`, filtered by how it was made.
+// creative video that is not design work (maintainer's definition, 2026-11-20; AI creative only since 2026-11-30) is `videos`, filtered by how it was made.
 // Sections are derived from the stored `category`, `tag` and `kind`, so records stay as they are. A section with no
 // reference has no tab and no page; the first record that maps to it makes both appear.
 type Copy = { zh: string; en: string };
@@ -31,7 +31,7 @@ export const sections: Section[] = [
     intro: { zh: '来自 X 和 YouTube 的设计短视频：交互、动效、品牌、插画、海报和印刷作品，每条都能直接看它怎么动、怎么响应。', en: 'Short design videos from X and YouTube: interaction, motion, brand, illustration, poster and print work, each one showing how it moves and responds.' } },
   { id: 'videos', name: { zh: '视频', en: 'Videos' }, work: { zh: '创意视频', en: 'Creative video' }, videoGrid: true, types: creativeTypes, ownPage: true,
     title: { zh: '创意视频', en: 'Creative videos' },
-    intro: { zh: '来自 X、YouTube 和 Threads 的有趣创意短视频，和设计无关：动画、特效、定格和手作、代码生成、游戏和实时场景，还有实拍的脑洞。', en: 'Fun, creative short videos from X, YouTube and Threads that have nothing to do with design: animation, effects, stop-motion and craft, generative work, games and real-time worlds, and live-action ideas.' } },
+    intro: { zh: '来自 X、YouTube 和 Threads 的 AI 创意短视频，和设计无关：用生成式 AI 做出来的动画短片、段子和奇思妙想。', en: 'AI creative short videos from X, YouTube and Threads that have nothing to do with design: animated shorts, gags and odd ideas made with generative AI.' } },
 ];
 
 // `landing` is a website; `product` and `flow` are interface work; a social post or a YouTube video is a video, creative when

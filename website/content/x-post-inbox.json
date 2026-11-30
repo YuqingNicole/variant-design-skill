@@ -66,7 +66,7 @@
       "views": 26959,
       "capturedAt": "2026-11-29T01:00:22.111Z",
       "query": "(from:waltinjapan00 OR from:sol_hana1 OR from:cotterzz OR from:simonxxoo OR from:machinima_jp OR from:chev3d OR from:_cgman_ OR from:picassotrigger8 OR from:rocketboiART OR from:beigesthetic_ OR from:tsumiki_room) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-22",
-      "status": "published",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
       "screening": {
@@ -102,9 +102,9 @@
         },
         "at": "2026-11-29T01:01:58.418Z"
       },
-      "reviewedAt": "2026-11-29",
-      "entry": "x-picassotrigger8-728741",
-      "decidedBy": "owner"
+      "reviewedAt": "2026-11-30",
+      "decidedBy": "owner",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2125710264347549988",
@@ -142,7 +142,7 @@
       "views": 62632,
       "capturedAt": "2026-11-29T01:00:22.111Z",
       "query": "(from:waltinjapan00 OR from:sol_hana1 OR from:cotterzz OR from:simonxxoo OR from:machinima_jp OR from:chev3d OR from:_cgman_ OR from:picassotrigger8 OR from:rocketboiART OR from:beigesthetic_ OR from:tsumiki_room) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-22",
-      "status": "published",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
       "screening": {
@@ -178,9 +178,9 @@
         },
         "at": "2026-11-29T01:01:58.418Z"
       },
-      "reviewedAt": "2026-11-29",
-      "entry": "x-beigesthetic_-342738",
-      "decidedBy": "owner"
+      "reviewedAt": "2026-11-30",
+      "decidedBy": "owner",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2126024709339066469",
@@ -348,9 +348,8 @@
       "likes": 10465,
       "capturedAt": "2026-11-28T15:15:00.000Z",
       "query": "hand-curated, second batch: author list, who library makers follow, keyword sweeps (2026-11-28)",
-      "status": "published",
-      "entry": "x-seevua-590484",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 5,
         "completeness": 4,
@@ -378,7 +377,8 @@
         },
         "below": [],
         "at": "2026-11-28T15:15:00.000Z"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2087142461835506120",
@@ -389,9 +389,8 @@
       "likes": 17217,
       "capturedAt": "2026-11-28T15:15:00.000Z",
       "query": "hand-curated, second batch: author list, who library makers follow, keyword sweeps (2026-11-28)",
-      "status": "published",
-      "entry": "x-kevinbparry-506120",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 5,
         "completeness": 4,
@@ -419,7 +418,8 @@
         },
         "below": [],
         "at": "2026-11-28T15:15:00.000Z"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2088673046643048871",
@@ -583,9 +583,8 @@
       "likes": 18072,
       "capturedAt": "2026-11-28T15:15:00.000Z",
       "query": "hand-curated, second batch: author list, who library makers follow, keyword sweeps (2026-11-28)",
-      "status": "published",
-      "entry": "x-measure_plan-374257",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 4,
         "completeness": 4,
@@ -613,7 +612,8 @@
         },
         "below": [],
         "at": "2026-11-28T15:15:00.000Z"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2107764940954091531",
@@ -723,9 +723,8 @@
       "likes": 551,
       "capturedAt": "2026-11-28T15:15:00.000Z",
       "query": "hand-curated, second batch: author list, who library makers follow, keyword sweeps (2026-11-28)",
-      "status": "published",
-      "entry": "x-dustman_tips-355354",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 5,
         "completeness": 4,
@@ -753,7 +752,8 @@
         },
         "below": [],
         "at": "2026-11-28T15:15:00.000Z"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2115054315094348233",
@@ -803,9 +803,8 @@
       "likes": 7536,
       "capturedAt": "2026-11-28T15:15:00.000Z",
       "query": "hand-curated, second batch: author list, who library makers follow, keyword sweeps (2026-11-28)",
-      "status": "published",
-      "entry": "x-studiony3-289494",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 4,
         "completeness": 4,
@@ -833,7 +832,8 @@
         },
         "below": [],
         "at": "2026-11-28T15:15:00.000Z"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2117422058254762339",
@@ -945,9 +945,8 @@
       "likes": 44892,
       "capturedAt": "2026-11-28T15:15:00.000Z",
       "query": "hand-curated, second batch: author list, who library makers follow, keyword sweeps (2026-11-28)",
-      "status": "published",
-      "entry": "x-jdge180112-218571",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 4,
         "completeness": 3,
@@ -975,7 +974,8 @@
         },
         "below": [],
         "at": "2026-11-28T15:15:00.000Z"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2126488750695882914",
@@ -1062,9 +1062,8 @@
       "likes": 3651,
       "capturedAt": "2026-11-28T15:00:00.000Z",
       "query": "hand-curated from the x-discovery author list (2026-11-28)",
-      "status": "published",
-      "entry": "x-rj5telf-518104",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 4,
         "completeness": 4,
@@ -1073,7 +1072,8 @@
         "shareability": 4,
         "total": 32,
         "notes": "idea: a creepy-cute standee that only moves off camera; completeness: setup, escalation and a payoff in 23s; craft: believable night-mall lighting; original character"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2099061764197634349",
@@ -1084,9 +1084,8 @@
       "likes": 3467,
       "capturedAt": "2026-11-28T15:00:00.000Z",
       "query": "hand-curated from the x-discovery author list (2026-11-28)",
-      "status": "published",
-      "entry": "x-kanizo_cg_vfx-634349",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 3,
         "completeness": 4,
@@ -1095,7 +1094,8 @@
         "shareability": 4,
         "total": 31,
         "notes": "idea: a familiar sci-fi beat; completeness: one finished shot with a payoff; craft: film-grade destruction sim (author is an FX artist); no people harmed"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2099489427848606180",
@@ -1161,9 +1161,8 @@
       "likes": 3413,
       "capturedAt": "2026-11-28T15:00:00.000Z",
       "query": "hand-curated from the x-discovery author list (2026-11-28)",
-      "status": "published",
-      "entry": "x-lucknknock-498686",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 4,
         "completeness": 5,
@@ -1172,7 +1171,8 @@
         "shareability": 3,
         "total": 33,
         "notes": "idea: a living simulation wrapped around a cube; completeness: finished piece, shown installed in a real venue; craft: hand-drawn-looking creatures; shareability: calm rather than viral"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2112349308582576509",
@@ -1209,9 +1209,8 @@
       "likes": 4180,
       "capturedAt": "2026-11-28T15:00:00.000Z",
       "query": "hand-curated from the x-discovery author list (2026-11-28)",
-      "status": "published",
-      "entry": "x-kanetaaaaa-263840",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 4,
         "completeness": 3,
@@ -1220,7 +1219,8 @@
         "shareability": 4,
         "total": 31,
         "notes": "idea: dam the river, then blow it up; completeness: one clear cause-and-effect loop in a world still in progress; craft: lush forest and water rendering"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2116401242591342816",
@@ -1274,9 +1274,8 @@
       "likes": 7905,
       "capturedAt": "2026-11-28T15:00:00.000Z",
       "query": "hand-curated from the x-discovery author list (2026-11-28)",
-      "status": "published",
-      "entry": "x-treasurebooru-241147",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
       "scores": {
         "idea": 3,
         "completeness": 4,
@@ -1285,7 +1284,8 @@
         "shareability": 4,
         "total": 32,
         "notes": "idea: RGB \"gaming\" lighting as a ninja technique; completeness: a polished 14s gag from their own pilot; craft: strong drawing, color and timing"
-      }
+      },
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2120205303405068701",
@@ -1775,10 +1775,10 @@
       "views": 16983,
       "capturedAt": "2026-11-25T09:54:16.863Z",
       "query": "(\"i made\" OR \"i animated\" OR \"made this\" OR \"made a little\" OR \"my animation\" OR \"my new short\" OR \"finally finished\" OR \"took me\" OR \"animation test\" OR wip) (animation OR animated OR animatic OR \"short film\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui filter:videos min_faves:500 since:2026-11-18",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-spicklenuts-478917",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-30",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2123670137073193131",
@@ -1985,10 +1985,10 @@
       "views": 11079,
       "capturedAt": "2026-11-25T09:54:16.863Z",
       "query": "(\"stop motion\" OR stopmotion OR claymation OR \"paper animation\" OR \"frame by frame\" OR \"hand drawn\" OR papercraft) (\"i made\" OR \"made this\" OR \"i animated\" OR \"my first\" OR \"my new\" OR wip OR finished OR \"took me\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui filter:videos min_faves:300 since:2026-11-18",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-toomuchliving-827214",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-30",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2125154776019296658",
@@ -2116,10 +2116,10 @@
       "views": 28705,
       "capturedAt": "2026-11-24T08:45:38.745Z",
       "query": "(shader OR glsl OR \"creative coding\" OR generative OR p5js OR touchdesigner OR \"made in blender\" OR simulation) (\"i made\" OR \"made a\" OR \"made this\" OR wip OR \"playing around\" OR \"playing with\" OR study OR \"real-time\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui filter:videos min_faves:300 since:2026-11-17",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-thomasma_labs-829114",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-30",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2123249742519902642",
@@ -2526,10 +2526,10 @@
       "views": 46026,
       "capturedAt": "2026-11-20T03:44:44.076Z",
       "query": "(\"animated short\" OR \"funny animation\" OR \"short skit\" OR \"comedy short\") -tutorial -course -giveaway -prompt filter:videos min_faves:2000 since:2026-10-21",
-      "status": "published",
+      "status": "rejected",
       "group": "humor",
-      "entry": "x-worldofio-344364",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-30",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2117739872714924165",
@@ -2631,10 +2631,10 @@
       "views": 116007,
       "capturedAt": "2026-11-20T03:44:44.076Z",
       "query": "(\"animated short\" OR \"funny animation\" OR \"short skit\" OR \"comedy short\") -tutorial -course -giveaway -prompt filter:videos min_faves:2000 since:2026-10-21",
-      "status": "published",
+      "status": "rejected",
       "group": "humor",
-      "entry": "x-mizumiya_su-466126",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-30",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2119456820758524021",
@@ -2706,10 +2706,10 @@
       "views": 18690,
       "capturedAt": "2026-11-20T03:44:44.076Z",
       "query": "(\"stop motion\" OR stopmotion OR claymation OR papercraft OR \"paper animation\") -tutorial -course -giveaway filter:videos min_faves:500 since:2026-10-21",
-      "status": "published",
+      "status": "rejected",
       "group": "craft",
-      "entry": "x-jammyjanmo-236023",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-30",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2120180653425590465",
@@ -2871,10 +2871,10 @@
       "views": 225904,
       "capturedAt": "2026-11-20T03:44:44.076Z",
       "query": "(vfx OR \"visual effects\" OR \"forced perspective\" OR \"camera trick\" OR \"in-camera\") -tutorial -course -giveaway -breakdown filter:videos min_faves:1000 since:2026-10-21",
-      "status": "published",
+      "status": "rejected",
       "group": "vfx",
-      "entry": "x-kuro_40-017411",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-30",
+      "reason": "Videos tab is AI creative only (owner 2026-11-30)"
     },
     {
       "id": "2122013352755126431",
