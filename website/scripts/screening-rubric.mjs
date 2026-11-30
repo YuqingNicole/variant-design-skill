@@ -38,7 +38,7 @@ export const VETOES = [
   { code: 'merch', kinds: ['video'], text: 'game assets or merchandise for sale: avatar, emote or animation packs (#robloxugc), commissions, pre-sales, shop links (an original effect made in the Roblox engine is not a game asset)' },
   { code: 'news', kinds: ['video'], text: 'news, politics or sports broadcast footage' },
   { code: 'template', kinds: ['design'], text: "a template demo, theme showcase or link-in-bio page, or a site on a site-builder's subdomain (for example *.framer.website, *.webflow.io, *.sites.uprock.pro), rather than a real brand's or person's own site" },
-  { code: 'shock', kinds: ['design', 'video'], text: 'sexual or suggestive, gory, or shock content (jumpscares, kill animations)' },
+  { code: 'shock', kinds: ['design', 'video'], text: 'sexual or suggestive, gory, or shock content (jumpscares, kill animations). Suggestive includes sexualised framing or innuendo without any nudity: an oiled, shirtless hero posed with a woman\'s hand on his chest under a double-entendre line ("Quit counting and keep swinging boy!") is vetoed however well made; the owner took exactly that short down on 2026-11-30' },
   { code: 'broken', kinds: ['design'], text: 'the page itself fails: a block page, a verification, age or subscription gate, a pop-up covering the content, an error or empty page, a shutdown or farewell notice, a redirect to an unrelated site. A page that shows one screen because it is designed that way (the capture notes when the page stayed put) is not broken; a capture fault is retried, not vetoed' },
   { code: 'out-of-scope', kinds: ['design', 'video'], text: 'outside what this library collects (the source lists what that means below)' },
 ];

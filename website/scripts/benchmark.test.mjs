@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [20, 29]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [20, 30]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -33,7 +33,10 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // tell a scope rejection from a quality one; the AI items keep their own labels.
   const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin']);
   for (const i of items.filter(i => i.rubric === 'video' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
-  assert.equal(items.filter(i => i.labelSource?.startsWith('owner 2026-11-30')).length, 15);
+  assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
+  // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.
+  const fishbowl = by('x-2124541100480180361');
+  assert.deepEqual([fishbowl.label, fishbowl.labelStatus, fishbowl.labelSource, fishbowl.expected.vetoes], ['reject', 'confirmed', 'owner 2026-11-30 (takedown: suggestive)', ['shock']]);
   assert.deepEqual(['x-2125528315041829066', 'x-2121622857008685124'].map(id => by(id).label), ['accept', 'accept']);
   assert.ok(by('x-2121906990889017411').calibration, 'the crosswalk is the prompt\'s out-of-scope example');
 });

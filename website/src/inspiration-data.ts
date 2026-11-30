@@ -9187,39 +9187,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-gossip_goblin-180361",
-    "name": "Fishbowl Spartacus: a sword-and-sandal epic in a fishbowl",
-    "category": "practice",
-    "tag": "Live-action style",
-    "url": "https://x.com/Gossip_Goblin/status/2124541100480180361",
-    "source": "link-only",
-    "focus": {
-      "zh": "六十年代史诗片风格的短片：饱和的特艺彩色里，肌肉英雄在神庙废墟间和骷髅兵厮杀，白胡子长者和女主角在旁看着，他吼出一段“我们靠双手爬上这个世界之巅”的演说。随后镜头拉远：整片废墟装在一个鱼缸里，作者自己那个世界里的巨大苍白赛博人头正凑过来往里看。",
-      "en": "A 1960s sword-and-sandal epic in saturated colour: a muscle-bound hero fights skeleton warriors among temple ruins while a white-bearded elder and a heroine look on, and he roars that mankind dragged itself to the top of this world. Then the camera pulls back: the ruins sit in a fishbowl, and giant pale cyborg heads from the author’s own world peer in."
-    },
-    "application": {
-      "zh": "整片先老老实实拍成一种类型片，最后拉远镜头，揭开是谁在看",
-      "en": "Play one genre completely straight, then pull back to reveal who is watching"
-    },
-    "publisher": "Gossip Goblin (@Gossip_Goblin)",
-    "kind": "social-post",
-    "designer": "Gossip Goblin",
-    "checkedAt": "2026-11-30",
-    "addedAt": "2026-11-30T08:27:05.886Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2124541100480180361",
-      "author": "Gossip Goblin",
-      "handle": "Gossip_Goblin",
-      "date": "2026-11-22",
-      "lang": "en",
-      "text": "Fishbowl Spartacus",
-      "hasMedia": true
-    },
-    "ai": true
-  },
-  {
     "id": "x-antrofrog-948917",
     "name": "Long Day: a giraffe’s neck versus the city",
     "category": "practice",
