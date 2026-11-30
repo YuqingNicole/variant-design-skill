@@ -340,6 +340,10 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 /* Made with AI (2026-11-28): a quiet, always-visible corner label on the card, so it reads before hover; the detail repeats it in words. */
 .insp-card-open:has(.insp-card-ai){position:relative}
 .insp-card-ai{position:absolute;left:8px;top:8px;z-index:1;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;line-height:1.4;pointer-events:none}
+/* A text-only cover (a Threads post, or an analysis card) has its byline in the top-left corner where the badge sits: the badge moves
+   to the cover's padding corner and the text starts one badge height plus the grid gap lower, so the two never overlap. */
+.insp-card-open>div.insp-thumb~.insp-card-ai{left:var(--space-4);top:var(--space-4)}
+.insp-card-open:has(>.insp-card-ai)>div.insp-thumb{padding-top:calc(var(--space-4) + 25px)}
 .insp-vcard-open .insp-play::before{content:"";display:inline-block;margin-right:5px;border-left:7px solid #fff;border-block:4px solid transparent}
 .yt-embed{display:grid;gap:var(--space-3);margin:0;min-width:0}
 .yt-embed-frame{position:relative;aspect-ratio:16/9;border-radius:var(--radius-panel);overflow:hidden;background:var(--site-surface);border:1px solid var(--site-line)}

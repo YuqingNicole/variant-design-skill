@@ -1567,6 +1567,19 @@ test('the videos tab filters AI creative videos by form, with the data\'s own co
  await page.goto(id);await hydrated(page);await expect(page.locator('.site-nav-links a[aria-current=page]')).toHaveText('视频');
 });
 
+// The AI corner label sat on the byline of text-only covers (Threads posts, 2026-11-30): it must not overlap any cover text, at either width.
+test('the AI label never covers the text of a card cover', async ({page})=>{
+ test.skip(!libraryCounts.by('videos'),'no creative video published yet'); // every entry in Videos is AI-made
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});await page.goto('/browse/videos');await hydrated(page);
+  const cards=page.locator('.insp-card-open:has(.insp-card-ai)');await expect(cards.first()).toBeVisible();
+  const clashes=await cards.evaluateAll(cs=>cs.flatMap(c=>{const a=c.querySelector('.insp-card-ai'),r=a.getBoundingClientRect(),size=parseFloat(getComputedStyle(a).fontSize);
+   const hit=[...c.querySelectorAll('.insp-thumb > *, .insp-thumb-fallback > *')].filter(t=>{const q=t.getBoundingClientRect();return q.width&&q.height&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top;});
+   return [...hit.map(t=>`${c.getAttribute('href')}: ${t.textContent.slice(0,30)}`),...(size<12?[`${c.getAttribute('href')}: ${size}px label`]:[])];}));
+  expect(clashes,`at ${width}px`).toEqual([]);
+ }
+});
+
 // Videos has few entries and is not design work (2026-11-20): a wrapping grid with whole titles, notes about what is fun, no design-brief tools.
 test('a creative video reads as a video, not as a design reference', async ({page})=>{
  test.skip(!libraryCounts.by('videos'),'no creative video published yet');
@@ -1583,7 +1596,7 @@ test('a creative video reads as a video, not as a design reference', async ({pag
  // The detail: the type by its Chinese name, notes on what is fun and what to borrow, the creator, and no design-brief tools.
  await feed.locator('.insp-card-open').first().click();
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
- await expect(dialog.locator('.insp-detail-label')).toContainText(/动画短片|特效合成|定格与手作|代码与生成|游戏与实时|实拍脑洞/);
+ await expect(dialog.locator('.insp-detail-label')).toContainText(/动画短片|真人风格|音乐短片|特效合成/);
  await expect(dialog.locator('dt')).toHaveText(['看点','可以借的点子','出处','作者']);
  await expect(dialog.getByRole('button',{name:'生成参考指令'})).toHaveCount(0);await expect(dialog.getByRole('button',{name:'加入参考包'})).toHaveCount(0);
  // Design references keep their tools.
