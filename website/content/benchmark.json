@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-11-30T10:33:37.516Z",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -936,6 +936,113 @@
         "vetoes": [
           "shock"
         ]
+      }
+    },
+    {
+      "id": "x-2084250412836880697",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the 2026-11-30 run (29/40) and decided by the owner: accepted (Let's repaint the world: one gesture redraws the street in crayon, another undoes it)",
+      "labelSource": "owner 2026-11-30 (review band)",
+      "candidate": {
+        "id": "2084250412836880697",
+        "url": "https://x.com/seiiiiiiiiiiru/status/2084250412836880697",
+        "handle": "seiiiiiiiiiiru",
+        "likes": 89
+      }
+    },
+    {
+      "id": "x-2126271063336345752",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the 2026-11-30 run (29/40) and decided by the owner: rejected, the idea is reportedly copied from another creator's viral video",
+      "labelSource": "owner 2026-11-30 (review band)",
+      "candidate": {
+        "id": "2126271063336345752",
+        "url": "https://x.com/japan_nobunaga/status/2126271063336345752",
+        "handle": "japan_nobunaga",
+        "likes": 392
+      }
+    },
+    {
+      "id": "x-2115146961611612588",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the 2026-11-30 run (27/40) and decided by the owner: rejected, a scene from a series (#ShadowfangHunt), incomplete on its own",
+      "labelSource": "owner 2026-11-30 (review band)",
+      "candidate": {
+        "id": "2115146961611612588",
+        "url": "https://x.com/lushustj/status/2115146961611612588",
+        "handle": "lushustj",
+        "likes": 7813
+      }
+    },
+    {
+      "id": "x-2117949990039585266",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the 2026-11-30 run (29/40) and decided by the owner: rejected, a familiar Shinkai-like look and part 44 of a running series",
+      "labelSource": "owner 2026-11-30 (review band)",
+      "candidate": {
+        "id": "2117949990039585266",
+        "url": "https://x.com/keshiAIart/status/2117949990039585266",
+        "handle": "keshiAIart",
+        "likes": 3530
+      }
+    },
+    {
+      "id": "x-2063550595127263509",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the 2026-11-30 run (29/40) and decided by the owner: rejected, no payoff",
+      "labelSource": "owner 2026-11-30 (review band)",
+      "candidate": {
+        "id": "2063550595127263509",
+        "url": "https://x.com/CaptainHaHaa/status/2063550595127263509",
+        "handle": "CaptainHaHaa",
+        "likes": 592
+      }
+    },
+    {
+      "id": "x-2098929162735997071",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the 2026-11-30 run (28/40) and decided by the owner: rejected, a 22-minute long-form chapter in a familiar genre, with some blood",
+      "labelSource": "owner 2026-11-30 (review band)",
+      "candidate": {
+        "id": "2098929162735997071",
+        "url": "https://x.com/CharlieDFilm/status/2098929162735997071",
+        "handle": "CharlieDFilm",
+        "likes": 6029
+      }
+    },
+    {
+      "id": "site-minimalgallery-dada-montreal-ca",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (32/45) and accepted by the owner (DADA 2026, #366)",
+      "labelSource": "owner 2026-11-30 (review band)",
+      "candidate": {
+        "id": "minimalgallery-dada-montreal-ca",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/dada-2026/",
+        "link": "https://dada-montreal.ca/",
+        "title": "DADA 2026"
       }
     }
   ]

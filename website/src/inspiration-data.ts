@@ -9515,6 +9515,63 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-seiiiiiiiiiiru-880697",
+    "name": "Let’s repaint the world",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/seiiiiiiiiiiru/status/2084250412836880697",
+    "source": "link-only",
+    "focus": {
+      "zh": "第一人称走在晴天的城市街道上：手指一碰，靠墙的自行车被描成彩色蜡笔线稿，盆栽小苗长高后也变成手绘；双手一推，彩色粉笔漩涡铺满路面、爬上楼墙；双手一合，街道瞬间复原，只剩一只手绘蝴蝶停在指尖。",
+      "en": "Walking a sunny city street in first person, a fingertip turns a parked bicycle into a coloured crayon drawing and a potted seedling grows and turns hand-drawn too; the hands push out and chalk swirls cover the road and climb the walls; they clap together, the street snaps back, and one drawn butterfly lands on a fingertip."
+    },
+    "application": {
+      "zh": "一个手势把现实画成蜡笔画，再一个手势还原，留下一处痕迹",
+      "en": "One gesture redraws reality in crayon, another undoes it and leaves one trace behind"
+    },
+    "publisher": "SEIIIRU😈AIを使う映像クリエイター (@seiiiiiiiiiiru)",
+    "kind": "social-post",
+    "designer": "SEIIIRU😈AIを使う映像クリエイター",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:32:56.105Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2084250412836880697",
+      "author": "SEIIIRU😈AIを使う映像クリエイター",
+      "handle": "seiiiiiiiiiiru",
+      "date": "2026-08-03",
+      "lang": "en",
+      "text": "Let's repaint the world🎨#AIanimation #AIVFX https://t.co/BRwXFwX3ia",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "dada-montreal",
+    "name": "DADA",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://dada-montreal.ca/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏：黑白混凝土建筑摄影上，绿色和洋红方块各放一个楔形衬线字母，D 横躺、A 直立，D-A-D-A 沿对角线逐格下行出画；右上角衬线导航，「Billets」是紫色锯齿边的黄色票签 → 第二屏：方块走完，接主要合作伙伴 BARIL，大号衬线「De retour en 2027」「4415 St-Antoine O.」，细线分隔 → 第三屏：深灰底上蓝色与珊瑚红色块交叠，「DADA c'est quoi ?」和三行衬线宣言「Une expérience à habiter.」",
+      "en": "Screen 1: over black-and-white photos of concrete architecture, green and magenta tiles each hold one wedge-serif letter, the D lying on its side and the A upright, and D-A-D-A steps down diagonally out of frame; serif nav top right, with 'Billets' as a yellow ticket label with a violet zigzag edge → Screen 2: the tiles end, then partner BARIL and big serif 'De retour en 2027' and '4415 St-Antoine O.' between hairline rules → Screen 3: overlapping blue and coral blocks on dark grey, 'DADA c'est quoi ?' and a three-line serif manifesto, 'Une expérience à habiter.'"
+    },
+    "application": {
+      "zh": "活动/展览首屏：把字标拆成沿对角线下行的彩色方块，压在建筑摄影上",
+      "en": "Event or exhibition heroes: a wordmark split into colour tiles stepping diagonally over architectural photography"
+    },
+    "publisher": "DADA",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T10:32:56.230Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/dada-2026/"
   }
 ];
 
