@@ -53,4 +53,5 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 - **跳过账号**（`skipHandles`）：@AiwithBloodline、@Arisha_Hoqe、@Nely_Brooks（“this video is literally a masterpiece, made with seedance”模板，没有作者署名），@higgsfield_ai、@Kling_ai、@AkoolInc（AI 公司官方账号，片子是广告），@ViralOps_（GitHub 清单）。
 - **原来的 38 位人手作品作者**全部移进 `declined`，原因写“out of scope since 2026-11-30: human-made work, no generative AI”。
 - 库里另外 5 条 AI 作品的作者不在 X 上或没找到 X 账号：@ota.visual、@monsieur.marcel.cat、@0xkurtverism 在 Threads（Threads 视频目前在 Ego Lite 里手工挑，`threads-video-inbox.json`），Zoe Teo 和 Andrew Salter 在 YouTube（YouTube 发现只按关键词，没有频道名单）。
-- 关键词组、排除词和预过滤也换成 AI 短片的版本，见 RFC-008 §8「只收 AI 之后」。当天的干跑结果见 PR 描述。
+- 名单上的人算作 AI 证据：`x-publish.mjs` 把名单那一行的 `why` 作为「账号说明」写进提示词（`makerNote`）。当天干跑时 @Gossip_Goblin 和 @RoxaHQ 的帖子正文只有标题，模型按「看不出 AI」拒成范围外；加了说明后两条按质量打分（32 收、19 拒）。
+- 关键词组、排除词和预过滤也换成 AI 短片的版本，见 RFC-008 §8「只收 AI 之后」。干跑后又加了平台署名（"created with X on @平台"）、`#…Ambassador`、"Black Friday" 横幅这几类预过滤，并跳过工具方账号 @Tec_do2。当天的干跑结果见 PR 描述。

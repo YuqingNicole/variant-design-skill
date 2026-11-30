@@ -16,6 +16,7 @@ import { rubricBlock, answerBlock, screen, record, reviewLines } from './screeni
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/x-post-inbox.json');
 const dataPath = path.resolve(here, '../src/inspiration-data.ts');
+const configPath = path.resolve(here, '../content/x-discovery.json');
 
 // The Videos tab collects fun, creative videos that are not design work (maintainer, 2026-11-20), and since 2026-11-30 only AI-made
 // ones (owner): short films, gags and music videos whose pictures were made with generative AI by the person posting them.
@@ -34,7 +35,7 @@ export const TAG_GUIDE = `Pick exactly one tag by the form of the video. Go thro
 4. Animation: fully generated with an animated look: 3D cartoon, 2D or anime, or a clay, felt or stop-motion look. Examples: a felt-look pirate captain and a giant octopus; a jelly-faced bathroom in the author's own aunties world.
 Comedy is a quality, not a tag: a funny video takes the tag of its form.`;
 // The AI marker (2026-11-28) is now the scope itself: every entry in the tab carries "ai": true, and false is out of scope.
-export const AI_RULE = `Set "ai": true when the post text, title or description, or the frames, show that generative AI made a substantial part of the pictures: the footage, the characters or the animation (for example "made with AI", "AI short film", #aifilm, a named image or video model such as Sora, Veo, Kling, Runway, Midjourney, Pika, Hailuo or Seedance, or a model's watermark in the frames). A look alone is not evidence: polished CG, stop-motion or animation with no such sign is "ai": false. Code written by an AI that renders a scene does not count. When "ai" is false the video is out of scope.`;
+export const AI_RULE = `Set "ai": true when the post text, title or description, or the frames, show that generative AI made a substantial part of the pictures: the footage, the characters or the animation (for example "made with AI", "AI short film", #aifilm, a named image or video model such as Sora, Veo, Kling, Runway, Midjourney, Pika, Hailuo or Seedance, or a model's watermark in the frames). An account note saying a person listed the author as an AI filmmaker also counts. A look alone is not evidence: polished CG, stop-motion or animation with no such sign is "ai": false. Code written by an AI that renders a scene does not count. When "ai" is false the video is out of scope.`;
 export const SCOPE_REJECTS = `not made with generative AI, or no evidence that it was (the AI rule above); design work of any kind (interfaces, apps, websites, logos, brand identities, posters, print, typography, product or UI animation); ads, trailers and official music videos, including a brand's or an AI company's own film; pranks or stunts that hurt or humiliate someone; sexual, violent or shock content`;
 // Fan work of someone else's characters is out even when the craft is good (owner, 2026-11-26): the model accepted a Bonnie-like
 // animatronic and Sega's Whisper the Wolf while rejecting Looney Tunes and TUGS fan work in the same batches, so the rule is spelled out.
@@ -65,13 +66,20 @@ export function authorInLibrary(items, handle) {
   return items.find(i => i.post?.handle?.toLowerCase() === h) ?? null;
 }
 
-export function buildPrompt(candidate, meta, sheet) {
+// A listed author (x-discovery.json `authors.list`) was checked by a person as an AI filmmaker, so the list's note counts as evidence
+// for the AI rule: the 2026-11-30 dry run turned away two listed AI makers whose post text was only a title.
+export function makerNote(config, handle) {
+  const author = config?.authors?.list?.find(a => a.handle.toLowerCase() === String(handle).toLowerCase());
+  return author ? `Account note: a person checked @${author.handle}'s recent videos on ${author.added} and listed them as an AI filmmaker (${author.why}). Count this as evidence for "ai": true unless the frames clearly show filmed footage or handmade work with no generative AI.` : '';
+}
+
+export function buildPrompt(candidate, meta, sheet, note = '') {
   return `You are screening one X video post for the Videos tab of Variant Design's inspiration library. Entries that score in the collect band go live without a person reviewing them.
 ${SCOPE}
 Read the image at ${sheet}: six frames from the post's video, left to right, top to bottom. You cannot play the video, so describe only what the frames show.
 
 Post: https://x.com/${candidate.handle}/status/${candidate.id} by ${meta.author} (@${meta.handle}), ${meta.date}, ${candidate.likes} likes.
-Post text: ${JSON.stringify(meta.text)}
+Post text: ${JSON.stringify(meta.text)}${note ? `\n${note}` : ''}
 
 ${IP_RULE}
 ${AI_RULE}
@@ -158,9 +166,10 @@ export function screeningOrder(candidates) {
 }
 
 // A candidate that cannot be read this time (network, X, the model) stays `pending` for the next run; only a decision changes it.
-export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
+export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, config: configFile = configPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
   const dep = { ...defaults, ...io };
   const inbox = JSON.parse(await fs.readFile(inboxFile, 'utf8'));
+  const config = JSON.parse(await fs.readFile(configFile, 'utf8').catch(() => '{}'));
   let source = await fs.readFile(dataFile, 'utf8');
   const items = readItems(source), today = now.toISOString().slice(0, 10);
   const added = [], summary = { accepted: [], rejected: [], kept: [], review: [] };
@@ -177,7 +186,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         const media = pickMedia(await dep.syndication(post.id));
         if (!media) { decide(candidate, { status: 'rejected', reason: 'The post has no video the embed endpoint serves' }); summary.rejected.push([label, 'no video']); continue; }
         const meta = fromOembed(await dep.oembed(post), post);
-        const prompt = buildPrompt(candidate, meta, await dep.sheet(media.video, dir));
+        const prompt = buildPrompt(candidate, meta, await dep.sheet(media.video, dir), makerNote(config, candidate.handle));
         const scored = await screen(dep.ask, prompt, dir, 'video', parseVerdict), screening = record('video', scored, now.toISOString());
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const entry = entryFor(candidate, meta, scored.notes, now.toISOString());

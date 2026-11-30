@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { appendItems, readItems, parseVerdict, buildPrompt, run, report, authorInLibrary, screeningOrder, TAGS } from './x-publish.mjs';
+import { appendItems, readItems, parseVerdict, buildPrompt, run, report, authorInLibrary, screeningOrder, makerNote, TAGS } from './x-publish.mjs';
 
 const good = { accept: true, name: 'Clay chase', tag: 'Animation', ai: true, focus: { zh: '黏土小人在桌面上追一颗滚动的豆子', en: 'A clay figure chases a rolling bean across a desk' }, application: { zh: '用日常物件讲小故事', en: 'Small stories told with everyday objects' } };
 // Scored answers in the material-benchmark shape (screening-rubric.mjs): 34/40 collects, 27/40 is held for review, 22/40 is rejected.
@@ -140,4 +140,13 @@ test('a video with no evidence of AI is rejected as out of scope before any card
   assert.match(by('4000001').reason, /^Veto out-of-scope: not AI-made/);
   assert.deepEqual(result.accepted.map(a => a[1]), ['x-aimaker-000002']);
   assert.equal(readItems(await fs.readFile(data, 'utf8')).at(-1).ai, true);
+});
+
+test('a listed AI maker\'s note goes into the prompt as evidence for the AI rule; anyone else gets none (dry run, 2026-11-30)', () => {
+  const config = { authors: { list: [{ handle: 'Gossip_Goblin', added: '2026-11-30', from: 'x', why: 'original surreal AI shorts' }] } };
+  const note = makerNote(config, 'gossip_goblin');
+  assert.match(note, /listed them as an AI filmmaker \(original surreal AI shorts\)/); assert.equal(makerNote(config, 'someone'), ''); assert.equal(makerNote({}, 'x'), '');
+  const meta = { author: 'G', handle: 'Gossip_Goblin', date: '2026-11-30', text: 'Fishbowl Spartacus' };
+  assert.match(buildPrompt(cand('1', 'Gossip_Goblin'), meta, '/s.jpg', note), /Post text: "Fishbowl Spartacus"\nAccount note:/);
+  assert.doesNotMatch(buildPrompt(cand('1', 'other'), meta, '/s.jpg'), /Account note:/);
 });

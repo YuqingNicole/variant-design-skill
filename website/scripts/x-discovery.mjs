@@ -199,7 +199,7 @@ export const SKIP_TEXT = [
   // creator-programme hashtags (#dreaminacpp) and the "this video is literally a masterpiece, made with seedance" template.
   ['AI model showcase or comparison', new RegExp(String.raw`\bearly access to @|\b(?:vs\.?|versus)\s+(?:@?[\w-]+\s+){0,2}[\w-]*\d|\bwhich (?:ai |video )?model\b|\b(?:this )?model (?:cooked|test|comparison)\b|\btesting (?:the new|out the)\b|\b(?:${aiModels})(?:[\s-]+[a-z]+)?[\s-]*[\d.]*\s+(?:is|just|hits|has)\s+(?:insane|crazy|wild|unreal|unfair|here|out|live|now|dropped|released|the king|better|cooked|different)\b`, 'i')],
   ['prompt bait or tutorial', /\bprompts?\s+(?:in|below|👇)|\bprompt in cs\b|\bcomment\s+["'“]?\w+["'”]?\s+(?:and|to|for)\b|\bdm (?:me )?for (?:the )?prompts?\b|\bprompt (?:pack|guide|bundle|library)\b|\bhere'?s how (?:i|we|to)\b|\bhow (?:i|we) made\b|\bstep[- ]by[- ]step\b|\btutorial\b/iu],
-  ['creator programme or template post', /#\w+cpp\b|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/i],
+  ['creator programme or template post', /#\w+(?:cpp|ambassador)\b|\b(?:created|made) with [\w .-]{2,30} on @\w+|\bblack friday\b|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/i],
 ];
 
 // Why a row from the results page is not worth screening, or null. `skipHandles` holds lowercased handles from the config;

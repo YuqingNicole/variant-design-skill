@@ -100,6 +100,10 @@ test('posts the screening always rejected are skipped before they cost a model c
     ['This Ai animation is literally A masterpiece 🔥  Made with seedance 2.5', 'creator programme or template post'],
     ['"The Seventh Gate of Darkness" Part 2  @dreamina_ai  #dreaminacpp #aicinema', 'creator programme or template post'],
     ['I tried a story on this one. Thanks to #Dreamina for giving me access to #seedance.', 'creator programme or template post'],
+    // From the 2026-11-30 dry run: platform and ambassador credits, and a sponsor sale banner.
+    ['Created with Seedance 2.5 on @ElevenLabs @ElevenCreative #ElevenLabsAmbassador', 'creator programme or template post'],
+    ['Created with Seedance 2.5 on @GlbGPT. Create your own', 'creator programme or template post'],
+    ['Higgsfield Black Friday -75%, my new Hogwarts short', 'creator programme or template post'],
     ['261121 choi hyunsuk instagram 🎥✨ #최현석', 'repost'],
     // Fan work and shots made for someone else's video (owner, 2026-11-26).
     ['Sonic fan animation I finished this week', 'fan work'],
