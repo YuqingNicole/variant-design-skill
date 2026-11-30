@@ -9185,6 +9185,171 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "x-gossip_goblin-180361",
+    "name": "Fishbowl Spartacus: a sword-and-sandal epic in a fishbowl",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/Gossip_Goblin/status/2124541100480180361",
+    "source": "link-only",
+    "focus": {
+      "zh": "六十年代史诗片风格的短片：饱和的特艺彩色里，肌肉英雄在神庙废墟间和骷髅兵厮杀，白胡子长者和女主角在旁看着，他吼出一段“我们靠双手爬上这个世界之巅”的演说。随后镜头拉远：整片废墟装在一个鱼缸里，作者自己那个世界里的巨大苍白赛博人头正凑过来往里看。",
+      "en": "A 1960s sword-and-sandal epic in saturated colour: a muscle-bound hero fights skeleton warriors among temple ruins while a white-bearded elder and a heroine look on, and he roars that mankind dragged itself to the top of this world. Then the camera pulls back: the ruins sit in a fishbowl, and giant pale cyborg heads from the author’s own world peer in."
+    },
+    "application": {
+      "zh": "整片先老老实实拍成一种类型片，最后拉远镜头，揭开是谁在看",
+      "en": "Play one genre completely straight, then pull back to reveal who is watching"
+    },
+    "publisher": "Gossip Goblin (@Gossip_Goblin)",
+    "kind": "social-post",
+    "designer": "Gossip Goblin",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T08:27:05.886Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2124541100480180361",
+      "author": "Gossip Goblin",
+      "handle": "Gossip_Goblin",
+      "date": "2026-11-22",
+      "lang": "en",
+      "text": "Fishbowl Spartacus",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-antrofrog-948917",
+    "name": "Long Day: a giraffe’s neck versus the city",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/antrofrog/status/2125956284767948917",
+    "source": "link-only",
+    "focus": {
+      "zh": "戴眼镜、穿条纹毛衣的长颈鹿过城市里的一天，麻烦全出在脖子太长：办公室里脖子横穿整排工位去够显示器，站在公交车旁头比车顶还高；泳池里躺在充气垫上，脖子穿过一串彩色泳圈；淋浴间里和一排男人一起排队，过马路时脖子横成一道栏杆。晚上在阳台烛光约会，回家后脖子穿过整套房间，头枕在厨房一摞书上睡着。",
+      "en": "A giraffe in glasses and a striped jumper gets through a city day with a neck far too long: it stretches across the office to reach his monitor, rises above the bus, threads through swim rings as he floats in the pool and becomes a barrier at a crosswalk. After a candlelit date on a balcony, his neck runs across the flat so his head can sleep on a pile of books in the kitchen."
+    },
+    "application": {
+      "zh": "抓住一个身体特征，把它放进一天里每个普通场景",
+      "en": "Take one physical trait and run it through every ordinary place in a day"
+    },
+    "publisher": "antrofrog (@antrofrog)",
+    "kind": "social-post",
+    "designer": "antrofrog",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T08:27:37.939Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125956284767948917",
+      "author": "antrofrog",
+      "handle": "antrofrog",
+      "date": "2026-11-26",
+      "lang": "en",
+      "text": "Long Day",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-mxvdxn-120624",
+    "name": "Debut at 83: a photocopy-shop owner shoots his album cover",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/mxvdxn/status/2107486727791120624",
+    "source": "link-only",
+    "focus": {
+      "zh": "雅加达的商场里，83 岁的复印店老板请路过的女学生帮个忙：给他的出道专辑拍封面。他在街边、扶梯前摆出一本正经又僵硬的姿势；两人回到店里的电脑前看照片、听他的歌，他说自己的音乐“像 koplo 混 breakcore 和工业乐”，对话停在一句“我想当第一个听到的人”。",
+      "en": "In Jakarta, an 83-year-old photocopy-shop owner asks a passing schoolgirl to shoot the cover of his debut album. He strikes stiff, deadly serious poses on the pavement and by the escalators; back at his shop computer they look through the shots and play his track, ‘like koplo mixed with breakcore and industrial’, and it ends on ‘I want to be the very first to hear it.’"
+    },
+    "application": {
+      "zh": "让老人一本正经地做年轻人的事，僵硬的姿势本身就是笑点",
+      "en": "Let an old man take a young person’s pastime completely seriously; the stiff poses carry the joke"
+    },
+    "publisher": "MXVDXN // DAN (@mxvdxn)",
+    "kind": "social-post",
+    "designer": "MXVDXN // DAN",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T08:27:37.939Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2107486727791120624",
+      "author": "MXVDXN // DAN",
+      "handle": "mxvdxn",
+      "date": "2026-10-06",
+      "lang": "en",
+      "text": "At 83 years old, a Jakarta photocopy shop owner is ready for his musical debut. He recruits a passing student to photograph the album cover, striking awkward poses with the confidence of a veteran music producer.\n\nDEBUT AT 83 // AI Short Film by Dan Pradana\nKling 4.0 Flash ·…",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-henrydaubrez-058599",
+    "name": "The Cycle: victims grow into the next bullies",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/henrydaubrez/status/2104650612009058599",
+    "source": "link-only",
+    "focus": {
+      "zh": "黄昏的学校走廊，机位固定得像一个舞台：红头发的小男孩蹲着捡被打翻的书；背书包的少年走过，把一个黑头发小孩的书撞掉；高个的大男孩又把红发小孩按在储物柜上。每次镜头掠过柜子，年纪就互换一次，看到后来才明白：被欺负的孩子长大后成了下一轮的欺负者，循环又从头开始。",
+      "en": "A school corridor at dusk, framed like a fixed stage: a red-haired boy picks up books knocked to the floor; a teenager strolls past and knocks a dark-haired boy’s books down; a tall older boy pins the red-haired kid to the lockers. Each wipe past a locker swaps who is young and who is grown, until it is clear the bullied children become the next round’s bullies, and the loop begins again."
+    },
+    "application": {
+      "zh": "把片子做成无缝循环，让结构本身说出主题",
+      "en": "Build the film as a seamless loop so the structure itself makes the point"
+    },
+    "publisher": "Henry Daubrez 🌸💀 (@henrydaubrez)",
+    "kind": "social-post",
+    "designer": "Henry Daubrez 🌸💀",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T08:27:37.939Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2104650612009058599",
+      "author": "Henry Daubrez 🌸💀",
+      "handle": "henrydaubrez",
+      "date": "2026-09-28",
+      "lang": "en",
+      "text": "THE CYCLE 👊\n\nHurt people hurt people...and around we go.",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-kellyeld-166036",
+    "name": "The Girl in The Boat: a song rowed across a quiet sea",
+    "category": "practice",
+    "tag": "Music video",
+    "url": "https://x.com/kellyeld/status/2126319076050166036",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者给自己写的歌配的音乐短片：黑色短发、穿蓬松奶白外套的女孩划着小木船穿过灰绿色的海，经过长着一棵树的浮岛、白鲸和海龟；在水上小木屋里和白发老人喝茶，顶着风雨划船，最后船舷上立着一只瓶子，远处灯塔亮起。中间有一个镜头，把整段航程绣在一块手帕上。",
+      "en": "A music video for the author’s own song: a girl with a black bob and a puffed cream coat rows a wooden boat across a grey-green sea, past a floating island, white whales and a sea turtle. She takes tea with an old man in a shack on the water, rows through wind and rain, and ends by a bottle as a lighthouse shines. One shot shows the voyage stitched on a handkerchief."
+    },
+    "application": {
+      "zh": "同一个人物、一条船、一套色调，让一串超现实的相遇连成一段旅程",
+      "en": "Keep one character, one boat and one palette so surreal encounters read as one journey"
+    },
+    "publisher": "Kelly Boesch🏳️‍🌈 (@kellyeld)",
+    "kind": "social-post",
+    "designer": "Kelly Boesch🏳️‍🌈",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T08:27:37.939Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126319076050166036",
+      "author": "Kelly Boesch🏳️‍🌈",
+      "handle": "kellyeld",
+      "date": "2026-11-27",
+      "lang": "en",
+      "text": "Another short story today made using #Seedance 2.5 in #dreamina. I love this little story and I love that I have the ability to tell them now. The song is called “The Girl in The Boat”. Lyrics by me and made using #Suno #ai #aiart #aivideo #shortstory",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
