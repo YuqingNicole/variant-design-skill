@@ -1,5 +1,5 @@
 {
-  "exclude": "-filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui -fanart -#fnaf -#hazbinhotel -robloxugc",
+  "exclude": "-filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow",
   "skipHandles": [
     { "handle": "e1genqq", "reason": "repo and tool lists with income claims, five times (2026-11-19 to 11-22)" },
     { "handle": "flxrnc", "reason": "\"N GitHub repos\" list threads, twice (2026-11-20, 11-22)" },
@@ -17,51 +17,30 @@
     { "handle": "CrimsonRakan", "reason": "rigs of Sega's Whisper the Wolf, taken down by the owner (2026-11-26); feed is the same rig" },
     { "handle": "Cursed_Nelari", "reason": "Looney Tunes fan art and animatics (#wileroad), rejected 2026-11-26" },
     { "handle": "lambdarops", "reason": "#gunshow fandom posts, rejected 2026-11-27" },
-    { "handle": "Ast3rea", "reason": "self-described multifandom account; Minecraft creator-series fan animation rejected 2026-11-27" }
+    { "handle": "Ast3rea", "reason": "self-described multifandom account; Minecraft creator-series fan animation rejected 2026-11-27" },
+    { "handle": "AiwithBloodline", "reason": "\"This video is nothing short of a masterpiece. Created with Seedance 2.5\" on clips with no maker credit, three times (2026-11-30)" },
+    { "handle": "Arisha_Hoqe", "reason": "\"This Ai animation is literally a masterpiece, made with seedance\" posts, twice (2026-11-30)" },
+    { "handle": "Nely_Brooks", "reason": "same \"literally a masterpiece, made with seedance\" template (2026-11-30)" },
+    { "handle": "higgsfield_ai", "reason": "an AI company's own account: its films are ads (2026-11-30)" },
+    { "handle": "Kling_ai", "reason": "an AI company's own account: its \"Kling AI Originals\" are ads (2026-11-30)" },
+    { "handle": "AkoolInc", "reason": "an AI company's film-challenge promotion (2026-11-30)" },
+    { "handle": "ViralOps_", "reason": "\"137 camera movements on github\" list for AI filmmakers (2026-11-30)" },
+    { "handle": "Tec_do2", "reason": "a tool maker's own account: Navos-watermarked Seedance showcase series (dry run 2026-11-30)" }
   ],
   "authors": {
     "days": 7,
     "minLikes": 100,
     "list": [
-      { "handle": "kuro_40", "added": "2026-11-28", "from": "library: x-kuro_40-017411", "why": "composites CG into their own street footage (crosswalk turning into a staircase)" },
-      { "handle": "worldofio", "added": "2026-11-28", "from": "library: x-worldofio-344364", "why": "original animated D&D comedy shorts with their own characters" },
-      { "handle": "mizumiya_su", "added": "2026-11-28", "from": "library: x-mizumiya_su-466126", "why": "short animations of their own character, Mini Mizumiya" },
-      { "handle": "r4nM4_64", "added": "2026-11-28", "from": "library: x-r4nm4_64-527084 (taken down 2026-11-29; author kept)", "why": "technical artist posting interactive shader and Godot experiments" },
-      { "handle": "jammyjanmo", "added": "2026-11-28", "from": "library: x-jammyjanmo-236023", "why": "handmade puppet and stop-motion character Bigdude" },
-      { "handle": "xikhar", "added": "2026-11-28", "from": "library: x-xikhar-997818 (taken down 2026-11-29; author kept)", "why": "small playable worlds and generative scenes made in a day; some are AI-assisted (their three library entries were taken down 2026-11-29 as game or tool showcases)" },
-      { "handle": "jvl3djp", "added": "2026-11-28", "from": "library: x-jvl3djp-980695 (taken down 2026-11-29; author kept)", "why": "low-poly Blender character animation" },
-      { "handle": "rivka_huehhh", "added": "2026-11-28", "from": "library: x-rivka_huehhh-958240 (taken down 2026-11-29; author kept)", "why": "2D character animation tests" },
-      { "handle": "thomasma_labs", "added": "2026-11-28", "from": "library: x-thomasma_labs-829114", "why": "real-time sand and physics simulations" },
-      { "handle": "gen_xcx", "added": "2026-11-28", "from": "library: x-gen_xcx-902642 (taken down 2026-11-29; author kept)", "why": "original real-time VFX in Roblox (black hole)" },
-      { "handle": "chetaslua", "added": "2026-11-28", "from": "library: x-chetaslua-275008 (taken down 2026-11-29; author kept)", "why": "three.js flythroughs of illustrated worlds" },
-      { "handle": "SPicklenuts", "added": "2026-11-28", "from": "library: x-spicklenuts-478917", "why": "animates their own friend group into show-intro shorts" },
-      { "handle": "toomuchliving", "added": "2026-11-28", "from": "library: x-toomuchliving-827214", "why": "mixed-media stop motion from their own photos" },
-      { "handle": "zhuwei030430", "added": "2026-11-28", "from": "library: x-zhuwei030430-156163 (taken down 2026-11-29; author kept)", "why": "handmade fursuit of their own character, filmed outdoors" },
-      { "handle": "Nexoxh", "added": "2026-11-28", "from": "library: x-nexoxh-829066", "why": "AI felt stop-motion shorts with original characters" },
-      { "handle": "Yokohara_h", "added": "2026-11-28", "from": "followed by @kuro_40", "why": "UE5 creature tests (a worm-swarm monster that follows the cursor, 17K likes) and loop rooms; some posts are AI-model trials, which the pre-filter catches" },
-      { "handle": "Kanizo_CG_VFX", "added": "2026-11-28", "from": "followed by @kuro_40", "why": "Houdini liquid and FLIP simulations (\"Two liquids\", 2.5K)" },
-      { "handle": "kanetaaaaa", "added": "2026-11-28", "from": "followed by @r4nM4_64", "why": "shader-built forest and river world for VRChat, water you can blast with dynamite (4K)" },
-      { "handle": "TreasureBooru", "added": "2026-11-28", "from": "followed by @r4nM4_64", "why": "animator posting short original gag animations (\"Ninja Art\" series, 9K)" },
-      { "handle": "rj5telf", "added": "2026-11-28", "from": "followed by @kuro_40", "why": "photoreal Blender scenes of Japanese trains and streets (4K)" },
-      { "handle": "waltinjapan00", "added": "2026-11-28", "from": "followed by @kuro_40", "why": "Blender sea and wave renders (1.4K); some posts are tips, which screening rejects" },
-      { "handle": "akella", "added": "2026-11-28", "from": "followed by @thomasma_labs", "why": "three.js and WebGPU generative pieces, a Codevember piece a day (Escher tribute, 10K)" },
-      { "handle": "sol_hana1", "added": "2026-11-28", "from": "followed by @SPicklenuts", "why": "2D animation tests and warm-ups (5K)" },
-      { "handle": "cotterzz", "added": "2026-11-28", "from": "followed by @akella", "why": "shader experiments (the Dirac belt trick with domain repetition, 4K; KIFS fractal clouds)" },
-      { "handle": "simonxxoo", "added": "2026-11-28", "from": "followed by @akella", "why": "Van Gogh scene generator in the browser and oil-paint stroke simulations" },
-      { "handle": "machinima_jp", "added": "2026-11-28", "from": "followed by @Yokohara_h", "why": "hobby Houdini RBD and environment work in progress (2.1K)" },
-      { "handle": "chev3d", "added": "2026-11-28", "from": "followed by @Yokohara_h", "why": "original 3D animation shots and loops (3.6K)" },
-      { "handle": "_cgman_", "added": "2026-11-28", "from": "followed by @rj5telf", "why": "Blender fire and smoke simulations rendered as full shots (1.2K)" },
-      { "handle": "lucknknock", "added": "2026-11-28", "from": "followed by @kanetaaaaa", "why": "artificial ecosystem living inside a cube, generative installation (3.4K)" },
-      { "handle": "picassotrigger8", "added": "2026-11-28", "from": "followed by @TreasureBooru", "why": "short original 2D animation loops (\"Ramen\", 3.5K)" },
-      { "handle": "rocketboiART", "added": "2026-11-28", "from": "followed by @sol_hana1", "why": "kung-fu animation tests (7.4K); also posts shots for other shows, which screening rejects" },
-      { "handle": "JDGE180112", "added": "2026-11-28", "from": "followed by @TreasureBooru, @rj5telf", "why": "original animation shorts drawn in CLIP STUDIO (34K); some posts are client MVs" },
-      { "handle": "beigesthetic_", "added": "2026-11-28", "from": "followed by @Yokohara_h", "why": "flower and creature animation series (3.6K)" },
-      { "handle": "kevinbparry", "added": "2026-11-28", "from": "practical-effects keyword sweep (library: x-kevinbparry-506120)", "why": "in-camera tricks and pixilation of himself (growing-ball trick, 17K; racing office chair, 22K); also sells his own stop-motion book, which screening rejects" },
-      { "handle": "seevua", "added": "2026-11-28", "from": "followed by @akella (library: x-seevua-590484)", "why": "inventor of barely useful machines, filmed live (T-Shirt Flapper, 10K)" },
-      { "handle": "measure_plan", "added": "2026-11-28", "from": "followed by @akella (library: x-measure_plan-374257)", "why": "music written as math functions on a graphing calculator (18K) and computer-vision toys" },
-      { "handle": "dustman_tips", "added": "2026-11-28", "from": "followed by @kuro_40 (library: x-dustman_tips-355354)", "why": "countryside video and AR maker (AR rescue of a stuck boar); their AR runs on their company's platform, so watch for promos" },
-      { "handle": "studioNY3", "added": "2026-11-28", "from": "VRChat world keyword sweep (library: x-studiony3-289494)", "why": "VRChat game worlds built on one playful mechanic (fried-rice tossing, 7.5K)" },
-      { "handle": "tsumiki_room", "added": "2026-11-28", "from": "followed by @kuro_40", "why": "WebGL and TouchDesigner experiments (phone-tilt holographic foil, 3K); close to the bar, not yet in the library" }
+      { "handle": "Nexoxh", "added": "2026-11-28", "from": "library: x-nexoxh-829066", "why": "AI felt stop-motion shorts with original characters; recent posts (2026-11-30) are mostly prompt shares and model comparisons, which the pre-filter and the promo veto catch. In the library, so not searched" },
+      { "handle": "niceaunties", "added": "2026-11-30", "from": "library: x-niceaunties-685124", "why": "Auntieverse: surreal AI shorts starring their own aunties characters (Nice Shower). In the library, so not searched" },
+      { "handle": "Gossip_Goblin", "added": "2026-11-30", "from": "inbox: rejected 2026-11 for a violent ending; AI keyword sweep 2026-11-30", "why": "original surreal AI shorts (The Seams of Mother Nature 14.8K, Scalp Misalignment 13.7K); some endings are violent, which the shock veto catches" },
+      { "handle": "kellyeld", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (\"made with\" Midjourney/Veo)", "why": "AI music videos for songs they write (Midjourney images animated with Veo); some posts thank a tool for access, which the pre-filter skips" },
+      { "handle": "ZunairaSaeedAi", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (\"created with\" Seedance)", "why": "Dragon Life, an original episodic AI animated series about a small dragon (736 likes for episode 3)" },
+      { "handle": "andresvandal", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (#aianimation)", "why": "dark-fantasy AI shorts made in Higgsfield (Two gold coins, 570); one recent post is a tool promo, which screening rejects" },
+      { "handle": "JoshDaws", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (\"ai film\")", "why": "directs the Mary Sue AI series (episodes and bloopers); also posts opinions and gadget hacks, which are not videos the run keeps" },
+      { "handle": "RoxaHQ", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (\"ai short film\")", "why": "dark-fantasy and sci-fi AI short films (The Troll Wasn't the Real Monster, 32K); close to the bar on originality, screening decides" },
+      { "handle": "japan_nobunaga", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (\"made with ai\")", "why": "one-minute AI micro-stories with original characters (the photographer and the thing that saved her); also posts memes and compilations, which screening rejects" },
+      { "handle": "Andrew_McGivern", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (\"ai series\")", "why": "Conspiracy, an ensemble AI series with original characters (Bob Tinkerman origin scene, 784)" }
     ],
     "declined": [
       { "handle": "CrazyKaomei", "reason": "library entry (Ghibli-style stick-figure music video) taken down 2026-11-29 by the owner; the account only posts tool promos" },
@@ -78,7 +57,49 @@
       { "handle": "techartist_", "reason": "followed by @akella; interactive 3D textbooks, closer to education and design" },
       { "handle": "bruno_simon", "reason": "followed by @akella; course lessons and promotion" },
       { "handle": "Ray_T6L", "reason": "followed by @kuro_40; official music videos for clients" },
-      { "handle": "AOSE_KIIRO", "reason": "followed by @TreasureBooru; anime ending work and merchandise sales" }
+      { "handle": "AOSE_KIIRO", "reason": "followed by @TreasureBooru; anime ending work and merchandise sales" },
+      { "handle": "maxescu", "reason": "checked 2026-11-30: AI model tests and tool promos (MAGI-2, Seedance deals), no finished shorts" },
+      { "handle": "otakuai2345", "reason": "checked 2026-11-30: AI episodes set in Harry Potter (Slytherin, Malfoy), fan work of someone else's IP" },
+      { "handle": "NeonGiallo", "reason": "checked 2026-11-30: AI horror reels posted under a tool's creator programme (#dreaminacpp)" },
+      { "handle": "MandelDuck", "reason": "checked 2026-11-30: AI parodies of a real show and real people (Seinfeld AI)" },
+      { "handle": "kuro_40", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (composites CG into their own street footage); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "worldofio", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (original animated D&D comedy shorts with their own characters); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "mizumiya_su", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (short animations of their own character, Mini Mizumiya); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "r4nM4_64", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (technical artist posting interactive shader and Godot experiments); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "jammyjanmo", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (handmade puppet and stop-motion character Bigdude); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "xikhar", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (small playable worlds and generative scenes made in a day); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "jvl3djp", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (low-poly Blender character animation); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "rivka_huehhh", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (2D character animation tests); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "thomasma_labs", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (real-time sand and physics simulations); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "gen_xcx", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (original real-time VFX in Roblox); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "chetaslua", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (three.js flythroughs of illustrated worlds); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "SPicklenuts", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (animates their own friend group into show-intro shorts); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "toomuchliving", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (mixed-media stop motion from their own photos); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "zhuwei030430", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (handmade fursuit of their own character, filmed outdoors); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "Yokohara_h", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (UE5 creature tests); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "Kanizo_CG_VFX", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (Houdini liquid and FLIP simulations); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "kanetaaaaa", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (shader-built forest and river world for VRChat, water you can blast with dynamite); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "TreasureBooru", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (animator posting short original gag animations); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "rj5telf", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (photoreal Blender scenes of Japanese trains and streets); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "waltinjapan00", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (Blender sea and wave renders); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "akella", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (three.js and WebGPU generative pieces, a Codevember piece a day); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "sol_hana1", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (2D animation tests and warm-ups); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "cotterzz", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (shader experiments); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "simonxxoo", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (Van Gogh scene generator in the browser and oil-paint stroke simulations); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "machinima_jp", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (hobby Houdini RBD and environment work in progress); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "chev3d", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (original 3D animation shots and loops); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "_cgman_", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (Blender fire and smoke simulations rendered as full shots); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "lucknknock", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (artificial ecosystem living inside a cube, generative installation); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "picassotrigger8", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (short original 2D animation loops); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "rocketboiART", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (kung-fu animation tests); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "JDGE180112", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (original animation shorts drawn in CLIP STUDIO); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "beigesthetic_", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (flower and creature animation series); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "kevinbparry", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (in-camera tricks and pixilation of himself); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "seevua", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (inventor of barely useful machines, filmed live); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "measure_plan", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (music written as math functions on a graphing calculator); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "dustman_tips", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (countryside video and AR maker); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "studioNY3", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (VRChat game worlds built on one playful mechanic); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "tsumiki_room", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (WebGL and TouchDesigner experiments); the Videos tab collects AI creative video only (owner)" }
     ]
   },
   "groups": [
@@ -88,46 +109,34 @@
       "days": 7,
       "screens": 3,
       "queries": [
-        { "terms": "(\"i made\" OR \"i animated\" OR \"made this\" OR \"made a little\" OR \"my animation\" OR \"my new short\" OR \"finally finished\" OR \"took me\" OR \"animation test\" OR wip) (animation OR animated OR animatic OR \"short film\")", "minLikes": 500, "required": true },
-        { "terms": "(\"stop motion\" OR stopmotion OR claymation OR \"paper animation\" OR \"frame by frame\" OR \"hand drawn\" OR papercraft) (\"i made\" OR \"made this\" OR \"i animated\" OR \"my first\" OR \"my new\" OR wip OR finished OR \"took me\")", "minLikes": 300 },
-        { "terms": "(shader OR glsl OR \"creative coding\" OR generative OR p5js OR touchdesigner OR \"made in blender\" OR simulation) (\"i made\" OR \"made a\" OR \"made this\" OR wip OR \"playing around\" OR \"playing with\" OR study OR \"real-time\")", "minLikes": 300 },
-        { "terms": "(vfx OR \"visual effects\" OR \"forced perspective\" OR \"practical effects\" OR \"in-camera\" OR \"camera trick\" OR compositing) (\"i made\" OR \"made this\" OR \"we made\" OR \"we shot\" OR \"i shot\" OR \"took me\" OR wip OR \"my first\")", "minLikes": 300 },
-        { "terms": "(\"animated short\" OR \"funny animation\" OR \"short skit\" OR \"comedy short\") (\"i made\" OR \"we made\" OR \"made this\" OR \"i animated\" OR \"my new\" OR \"our new\")", "minLikes": 500 },
-        { "terms": "(\"pixel art\" OR \"pixel animation\" OR \"animation loop\" OR rotoscope OR \"2d animation\" OR \"3d animation\" OR \"cel animation\") (\"i made\" OR \"made this\" OR \"i animated\" OR wip OR \"took me\" OR \"my new\" OR finished)", "minLikes": 300 },
-        { "terms": "(miniature OR diorama OR puppet OR \"lego animation\" OR brickfilm OR handmade) (\"i made\" OR \"made this\" OR \"we made\" OR wip OR \"took me\" OR finished OR \"my first\")", "minLikes": 300 },
-        { "terms": "(\"blender animation\" OR houdini OR \"unreal engine\" OR particles OR \"fluid sim\") (\"i made\" OR \"made this\" OR wip OR \"playing with\" OR \"took me\" OR experiment)", "minLikes": 500 }
+        { "terms": "(\"ai short film\" OR \"ai film\" OR \"ai animated short\" OR \"ai short\" OR \"ai animation\") (\"i made\" OR \"my new\" OR \"made this\" OR \"we made\" OR \"our new\" OR \"finally finished\" OR \"took me\" OR \"my first\" OR episode)", "minLikes": 200, "required": true },
+        { "terms": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode)", "minLikes": 300 },
+        { "terms": "(#aifilm OR #aishortfilm OR #aianimation OR #aicinema OR #aishort) (\"short film\" OR story OR episode OR skit OR \"music video\" OR short)", "minLikes": 300 },
+        { "terms": "(\"ai music video\" OR \"ai comedy\" OR \"ai skit\" OR \"ai sitcom\" OR \"ai series\") (\"i made\" OR \"my new\" OR \"we made\" OR \"my song\" OR episode OR \"made this\")", "minLikes": 300 }
       ]
     },
     {
-      "id": "craft",
+      "id": "ai-film",
       "days": 30,
       "screens": 3,
       "queries": [
-        { "terms": "(\"stop motion\" OR stopmotion OR claymation OR papercraft OR \"paper animation\")", "minLikes": 500 }
+        { "terms": "(\"ai short film\" OR #aishortfilm OR #aifilm OR \"ai animated short\")", "minLikes": 2000 }
       ]
     },
     {
-      "id": "vfx",
+      "id": "ai-made-with",
       "days": 30,
       "screens": 3,
       "queries": [
-        { "terms": "(vfx OR \"visual effects\" OR \"forced perspective\" OR \"camera trick\" OR \"in-camera\") -breakdown", "minLikes": 1000 }
+        { "terms": "(\"made with\" OR \"created with\") (sora OR veo OR kling OR runway OR hailuo OR midjourney OR seedance) (short OR story OR animation)", "minLikes": 1500 }
       ]
     },
     {
-      "id": "generative",
+      "id": "ai-music",
       "days": 30,
       "screens": 3,
       "queries": [
-        { "terms": "(\"generative art\" OR creativecoding OR \"creative coding\" OR simulation OR shader) -ui", "minLikes": 500 }
-      ]
-    },
-    {
-      "id": "humor",
-      "days": 30,
-      "screens": 3,
-      "queries": [
-        { "terms": "(\"animated short\" OR \"funny animation\" OR \"short skit\" OR \"comedy short\")", "minLikes": 2000 }
+        { "terms": "(\"ai music video\" OR \"my song\" OR \"i wrote this song\") (veo OR suno OR midjourney OR kling OR sora OR \"made with ai\")", "minLikes": 800 }
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # YouTube 发现与上线
 
-每周一次，通过 **YouTube Data API v3**（官方接口）搜索公开的创意短视频，筛选后进入视频 tab。视频 tab 收的是有趣的创意视频，和设计无关（维护者 2026-11-20）：动画、特效、定格和手作、代码生成、游戏与实时、实拍脑洞（2026-11-28 修订，定义和判断顺序见 RFC-008 §8 末尾，和 X 共用）；设计作品会被拒收。之前收的设计视频在「动态设计」tab（`/browse/design-motion`）。不抓取 youtube.com 页面，不下载视频。
+每周一次，通过 **YouTube Data API v3**（官方接口）搜索公开的创意短视频，筛选后进入视频 tab。视频 tab 收的是有趣的创意视频，和设计无关（维护者 2026-11-20），2026-11-30 起只收 **AI 创意视频**：AI 短片、动画、段子、音乐短片，分类和范围门见 RFC-008 §8「只收 AI 之后」，和 X 共用；人做的作品按范围外拒，设计作品也拒。关键词组同日换成 AI 短片（"AI short film"、"made with Sora|Veo|Kling|Runway short film"、"AI music video original song" 等，排除教程、对比和评测）。之前收的设计视频在「动态设计」tab（`/browse/design-motion`）。不抓取 youtube.com 页面，不下载视频。
 
 ## 一次性准备（需要维护者）
 

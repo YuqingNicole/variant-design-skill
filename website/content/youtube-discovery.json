@@ -6,10 +6,10 @@
       "days": 14,
       "maxSeconds": 240,
       "queries": [
-        { "q": "animated short film", "minViews": 20000 },
-        { "q": "stop motion animation", "minViews": 20000 },
-        { "q": "vfx short", "minViews": 20000 },
-        { "q": "creative video idea", "minViews": 20000 }
+        { "q": "AI short film -tutorial -\"how to\" -vs -trailer", "minViews": 5000 },
+        { "q": "AI animated short film -tutorial -\"how to\" -vs", "minViews": 5000 },
+        { "q": "made with Sora|Veo|Kling|Runway short film -tutorial -vs -review", "minViews": 5000 },
+        { "q": "AI music video original song -tutorial -\"how to\"", "minViews": 5000 }
       ]
     },
     {
@@ -17,10 +17,10 @@
       "days": 60,
       "maxSeconds": 240,
       "queries": [
-        { "q": "claymation short", "minViews": 50000 },
-        { "q": "forced perspective video", "minViews": 50000 },
-        { "q": "generative art animation", "minViews": 50000 },
-        { "q": "funny animation short", "minViews": 50000 }
+        { "q": "AI comedy short -tutorial -\"how to\" -compilation", "minViews": 20000 },
+        { "q": "Veo short film -tutorial -vs -review", "minViews": 20000 },
+        { "q": "Kling AI short film -tutorial -vs -review", "minViews": 20000 },
+        { "q": "AI animation short story -tutorial -\"how to\" -compilation", "minViews": 20000 }
       ]
     }
   ]

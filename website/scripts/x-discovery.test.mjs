@@ -47,22 +47,31 @@ test('an account search keeps only that account, uses its own like threshold and
   assert.equal(extractCandidates(rows, capturedAt, 'q').length, 1, 'the keyword search keeps its 100-like floor and has no watched mark');
 });
 
-test('the shipped config searches for creative videos posted by their makers, not design work or tool lists (Videos tab, 2026-11-20)', () => {
+test('the shipped config searches for AI creative videos posted by their makers, not design work, tool lists or model news (Videos tab, 2026-11-20; AI-only 2026-11-30)', () => {
   const weekly = planSearches(config, { now }).filter(s => s.kind !== 'authors');
   assert.deepEqual([...new Set(weekly.map(s => s.group))], ['weekly']);
   assert.ok(weekly.length >= 1 && weekly[0].required && weekly[0].kind === 'query');
-  assert.match(weekly[0].query, /"i made".*animation.*filter:videos min_faves:\d+ since:2026-11-07$/);
+  assert.match(weekly[0].query, /"ai short film".*"i made".*filter:videos min_faves:\d+ since:2026-11-07$/);
   // The 2026-11-22 run screened six posts and rejected all six: repo lists, income claims, "who made this" reposts.
   for (const s of planSearches(config, { groups: 'all', now }).filter(s => s.kind !== 'authors')) {
     assert.doesNotMatch(s.label.replace(/(^|\s)-\S+/g, ''), /\b(design|typography|dashboard|branding|rebrand|ui|interaction|prototype)\b/i, s.label);
     for (const term of ['-filter:quote', '-filter:replies', '-repos', '-github', '-"who made"']) assert.ok(s.query.includes(term), `${s.label} lacks ${term}`);
     assert.ok(s.query.length <= 500, `${s.label} is ${s.query.length} characters`);
   }
-  for (const s of weekly) assert.match(s.label, /"i made"|"made this"|wip/, `${s.label} has no maker phrasing`);
+  // Every weekly search names AI, and asks for a maker's own phrasing, a "made with" credit or a finished form (short, episode, music video).
+  for (const s of weekly) {
+    assert.match(s.label, /"ai |#ai|\b(?:sora|veo|kling|seedance)\b/i, `${s.label} does not ask for AI work`);
+    assert.match(s.label, /"i made"|"made this"|"made with"|"short film"|episode/, `${s.label} has no maker or finished-work phrasing`);
+  }
+  for (const s of planSearches(config, { groups: 'all', now }).filter(s => s.kind !== 'authors')) {
+    for (const term of ['-vs', '-prompt', '-tutorial', '-#dreaminacpp', '-masterpiece', '-fanmade']) assert.ok(s.query.includes(term), `${s.label} lacks ${term}`);
+  }
   assert.ok(config.skipHandles.some(entry => entry.handle === 'e1genqq'));
   // Fan work filled the 2026-11-27 pool (0 of 6 kept); the commonest markers are cut at search time for every query.
   for (const s of planSearches(config, { groups: 'all', now }).filter(s => s.kind !== 'authors')) {
-    for (const term of ['-fanart', '-#fnaf', '-#hazbinhotel', '-robloxugc']) assert.ok(s.query.includes(term), `${s.label} lacks ${term}`);
+    // The franchise hashtags of the human-made era (#fnaf, #hazbinhotel, robloxugc) left the exclusions on 2026-11-30 to make room
+    // for the AI feed's noise; the pre-filter and IP_RULE still catch them.
+    for (const term of ['-fanart', '-fanmade']) assert.ok(s.query.includes(term), `${s.label} lacks ${term}`);
     // Only hashtags for franchises (a bare name can sit in an original post), and no -"rig by", which would drop "rig by me".
     assert.doesNotMatch(s.query, / -(?:fnaf|hazbinhotel|"rig by")(?:\s|$)/);
   }
@@ -79,9 +88,22 @@ test('posts the screening always rejected are skipped before they cost a model c
     ['so good. credit: @someone', 'repost'],
     ['I make $12k/month with these AI videos', 'income or growth claim'],
     ['My short is live on Kickstarter now', 'promotion'],
-    ['Fable 5.2 did not cheat on this one!!! 100% code', 'AI model showcase'],
     ['This video is just 10KB of code. I made it with my shader-skills repo', 'repo or tool promotion'],
-    ['I made this with GPT Astra 6.2', 'AI model showcase'],
+    // The AI feed's own noise, read from X on 2026-11-30 when the tab became AI-only.
+    ['Gemini 4 Argon vs Claude Opus 5.5', 'AI model showcase or comparison'],
+    ['MAGI-2 is the king of animation.  I tested hundreds of styles', 'AI model showcase or comparison'],
+    ['Seedance 2.5 just dropped and it is wild', 'AI model showcase or comparison'],
+    ['Damn, this Model Cooked!🤯\n\nPrompt in CS👇', 'AI model showcase or comparison'],
+    ['Pixar/Dreamworks Animation\n\nPrompt in CS👇', 'prompt bait or tutorial'],
+    ['Let me share part of the process on how I made my recent Ai film', 'prompt bait or tutorial'],
+    ['Comment "FILM" and I will DM you the prompt', 'prompt bait or tutorial'],
+    ['This Ai animation is literally A masterpiece 🔥  Made with seedance 2.5', 'creator programme or template post'],
+    ['"The Seventh Gate of Darkness" Part 2  @dreamina_ai  #dreaminacpp #aicinema', 'creator programme or template post'],
+    ['I tried a story on this one. Thanks to #Dreamina for giving me access to #seedance.', 'creator programme or template post'],
+    // From the 2026-11-30 dry run: platform and ambassador credits, and a sponsor sale banner.
+    ['Created with Seedance 2.5 on @ElevenLabs @ElevenCreative #ElevenLabsAmbassador', 'creator programme or template post'],
+    ['Created with Seedance 2.5 on @GlbGPT. Create your own', 'creator programme or template post'],
+    ['Higgsfield Black Friday -75%, my new Hogwarts short', 'creator programme or template post'],
     ['261121 choi hyunsuk instagram 🎥✨ #최현석', 'repost'],
     // Fan work and shots made for someone else's video (owner, 2026-11-26).
     ['Sonic fan animation I finished this week', 'fan work'],
@@ -124,6 +146,12 @@ test('posts the screening always rejected are skipped before they cost a model c
     // Published 2026-11-24 (@gen_xcx): an original Roblox effect, so #RobloxDev alone must not count as an asset sale.
     "black hole i made with rocca's textures, the math for the rocks took me too much time 🥀\nbetter quality in my port#Roblox #RobloxVFX #RobloxDev #VFX #realtimevfx",
     'finished my first stop motion, it took me 3 weeks',
+    // Makers name their models in the credits of a finished AI short; since 2026-11-30 that alone is not a showcase.
+    'A curious dragon discovers a mirror. A Dragon’s Life | Episode 3  Created with Seedance 2.5',
+    'I wrote this song as a reminder. Images: #Midjourney Animation: #VEO 3',
+    'Episode 5: Mary Sue Doesn\'t Need Rescuing. Seedance 2.5 4K.',
+    'Cats vs Dogs, my new AI short',
+    'Fable 5.2 did not cheat on this one!!! 100% code',
   ];
   for (const text of kept) assert.equal(skipReason(row(text)), null, text);
   assert.equal(skipReason(row('I made this', { quote: true })), 'quote post');
@@ -262,7 +290,7 @@ test('a run reads each planned search, writes new candidates with their group an
   assert.deepEqual(got.written.candidates.map(c => [c.id, c.status, c.group, c.watched]), [
     ['2120000000000000023', 'pending', 'weekly', true], ['2120000000000000024', 'pending', 'print', undefined], ['2120000000000000021', 'published', undefined, undefined],
   ]);
-  assert.equal(got.lines[0], 'X creative video discovery: 3 qualifying posts, 2 new (0 from listed authors, 2 from keyword searches), from 4 searches');
+  assert.equal(got.lines[0], 'X AI creative video discovery: 3 qualifying posts, 2 new (0 from listed authors, 2 from keyword searches), from 4 searches');
   assert.deepEqual(got.lines.slice(1, -1), [
     '  weekly: 2 qualifying, 1 new; 0/2 searches gave nothing (none)',
     '  print: 1 qualifying, 1 new; 1/2 searches gave nothing (letterpress)',
@@ -334,9 +362,12 @@ test('listed authors are searched first, in batches X still answers, without aut
   assert.equal(planSearches(withAuthors, { groups: 'all', now })[0].kind, 'authors');
 
   // The shipped list: every listed author is searched unless the library already has them, and each batch fits.
-  assert.ok(config.authors.list.length >= 30);
-  const shipped = planSearches(config, { now, inLibrary: new Set(['kuro_40']) }).filter(s => s.kind === 'authors');
-  assert.deepEqual(shipped.flatMap(s => s.handles), config.authors.list.map(a => a.handle).filter(h => h !== 'kuro_40'));
+  // Rebuilt for the AI-only tab (owner, 2026-11-30): AI makers only; the human-made makers moved to `declined` with the reason.
+  assert.ok(config.authors.list.length >= 8);
+  assert.ok(config.authors.list.some(a => a.handle === 'niceaunties') && config.authors.list.some(a => a.handle === 'Nexoxh'));
+  for (const handle of ['kuro_40', 'worldofio', 'kevinbparry', 'thomasma_labs']) assert.match(config.authors.declined.find(e => e.handle === handle)?.reason ?? '', /out of scope since 2026-11-30/, handle);
+  const shipped = planSearches(config, { now, inLibrary: new Set(['nexoxh']) }).filter(s => s.kind === 'authors');
+  assert.deepEqual(shipped.flatMap(s => s.handles), config.authors.list.map(a => a.handle).filter(h => h !== 'Nexoxh'));
   for (const s of shipped) assert.ok(s.query.length <= 500, `${s.label} is ${s.query.length} characters`);
   for (const a of config.authors.list) assert.ok(!config.skipHandles.some(e => e.handle.toLowerCase() === a.handle.toLowerCase()), `@${a.handle} is listed and skipped`);
 });
@@ -375,7 +406,7 @@ test('a run reads listed authors first and stops searching once their new posts 
   assert.equal(got.error, undefined);
   assert.deepEqual(got.visited.map(q => q.split(' ')[0]), ['(from:maker_one'], 'the keyword searches are not needed, and @OldMaker is not searched');
   assert.deepEqual(got.written.candidates.map(c => [c.handle, c.group, c.watched]), [['maker_one', 'authors', true], ['maker_two', 'authors', true]]);
-  assert.equal(got.lines[0], 'X creative video discovery: 2 qualifying posts, 2 new (2 from listed authors, 0 from keyword searches), from 1 searches; 2 keyword searches not needed');
+  assert.equal(got.lines[0], 'X AI creative video discovery: 2 qualifying posts, 2 new (2 from listed authors, 0 from keyword searches), from 1 searches; 2 keyword searches not needed');
   assert.equal(got.lines[1], '  1 listed authors already have an entry in the library and were not searched (one video per author)');
 });
 

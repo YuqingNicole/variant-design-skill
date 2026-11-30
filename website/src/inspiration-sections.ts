@@ -14,9 +14,10 @@ const designTypes: VideoType[] = [
   { id: 'interaction', name: { zh: '交互', en: 'Interaction' } }, { id: 'motion', name: { zh: '动效', en: 'Motion' } }, { id: 'web', name: { zh: '网页', en: 'Web' } },
   { id: 'branding', name: { zh: '品牌', en: 'Branding' } }, { id: 'illustration', name: { zh: '插画', en: 'Illustration' } }, { id: 'posters', name: { zh: '海报', en: 'Posters' } }, { id: 'print', name: { zh: '印刷', en: 'Print' } },
 ];
+// Videos is AI creative work only (owner, 2026-11-30), filtered by form; the tags and their rules are x-publish.mjs TAGS and TAG_GUIDE.
 const creativeTypes: VideoType[] = [
-  { id: 'animation', name: { zh: '动画短片', en: 'Animation' } }, { id: 'vfx', name: { zh: '特效合成', en: 'VFX' } }, { id: 'craft', name: { zh: '定格与手作', en: 'Stop-motion & craft' } },
-  { id: 'generative', name: { zh: '代码与生成', en: 'Generative' } }, { id: 'real-time', name: { zh: '游戏与实时', en: 'Games & real-time' } }, { id: 'live-action', name: { zh: '实拍脑洞', en: 'Live-action ideas' } },
+  { id: 'animation', name: { zh: '动画短片', en: 'Animation' } }, { id: 'live-action-style', name: { zh: '真人风格', en: 'Live-action style' } },
+  { id: 'music-video', name: { zh: '音乐短片', en: 'Music video' } }, { id: 'vfx', name: { zh: '特效合成', en: 'VFX' } },
 ];
 
 export const sections: Section[] = [
@@ -38,8 +39,10 @@ export const sections: Section[] = [
 // its tag is a creative type and design work otherwise. Inside a video section the type is the tag. A social post filed as
 // `landing`, `product` or `flow` is a still of that work (one picture of a photo post), so it follows its category instead.
 const designByTag: Record<string, string> = { motion: 'motion', interaction: 'interaction', branding: 'branding', brand: 'branding', illustration: 'illustration', poster: 'posters', posters: 'posters', print: 'print' };
-// Humor was a tag until 2026-11-28 (a tone, not a medium); a record still carrying it is filed with filmed ideas, never lost to design.
-const creativeByTag: Record<string, string> = { animation: 'animation', vfx: 'vfx', craft: 'craft', generative: 'generative', 'real-time': 'real-time', 'live action': 'live-action', humor: 'live-action' };
+// Tags retired with the human-made videos (Humor on 2026-11-28; Craft, Generative, Real-time and Live action on 2026-11-30) still file
+// a record under Videos, in the nearest current type, so nothing that carries one is lost to design.
+const creativeByTag: Record<string, string> = { animation: 'animation', 'live-action style': 'live-action-style', 'music video': 'music-video', vfx: 'vfx',
+  craft: 'animation', generative: 'animation', 'real-time': 'animation', 'live action': 'live-action-style', humor: 'live-action-style' };
 export function sectionOf(item: { category: string; tag: string; kind?: string }): string {
   if (((item.kind === 'social-post' || item.kind === 'threads-post') && item.category === 'practice') || item.kind === 'youtube-video') return creativeByTag[item.tag.toLowerCase()] ? 'videos' : 'design-motion';
   if (item.category === 'product' || item.category === 'flow') return 'interface';

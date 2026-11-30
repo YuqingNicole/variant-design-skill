@@ -21,7 +21,7 @@ test('mapping rules: landing is web, product and flow are interface, a video is 
   assert.equal(sectionOf({ category: 'flow', tag: 'History' }), 'interface');
   for (const kind of ['social-post', 'youtube-video', 'threads-post']) {
     for (const tag of ['Motion', 'Interaction', 'Branding', 'Web', 'Illustration', 'Poster', 'Print', 'Anything else']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'design-motion', tag);
-    for (const tag of ['Animation', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action', 'Humor']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'videos', tag);
+    for (const tag of ['Animation', 'Live-action style', 'Music video', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action', 'Humor']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'videos', tag);
   }
   assert.equal(sectionOf({ category: 'practice', tag: 'Motion' }), 'web');
   // One picture of a photo post is a still of a page or an interface, so it is filed by its category.
@@ -29,11 +29,13 @@ test('mapping rules: landing is web, product and flow are interface, a video is 
   assert.equal(sectionOf({ category: 'product', tag: 'SaaS', kind: 'social-post' }), 'interface');
   // Inside a video section the type is the tag; an unknown design tag is a web video.
   for (const [tag, id] of [['Motion', 'motion'], ['Interaction', 'interaction'], ['Branding', 'branding'], ['Brand', 'branding'], ['Web', 'web'], ['Illustration', 'illustration'], ['Poster', 'posters'], ['Print', 'print'], ['Anything else', 'web'],
-    ['Animation', 'animation'], ['VFX', 'vfx'], ['Craft', 'craft'], ['Generative', 'generative'], ['Real-time', 'real-time'], ['Live action', 'live-action'], ['Humor', 'live-action']]) assert.equal(videoTypeOf({ tag }), id, tag);
+    ['Animation', 'animation'], ['Live-action style', 'live-action-style'], ['Music video', 'music-video'], ['VFX', 'vfx'],
+    // Tags retired on 2026-11-28 (Humor) and 2026-11-30 (the human-made media) land in the nearest current type.
+    ['Craft', 'animation'], ['Generative', 'animation'], ['Real-time', 'animation'], ['Live action', 'live-action-style'], ['Humor', 'live-action-style']]) assert.equal(videoTypeOf({ tag }), id, tag);
   const types = id => sections.find(s => s.id === id).types.map(v => v.id).sort();
   assert.deepEqual(types('design-motion'), ['branding', 'illustration', 'interaction', 'motion', 'posters', 'print', 'web']);
   assert.deepEqual(designTypeIds.sort(), types('design-motion'));
-  assert.deepEqual(types('videos'), ['animation', 'craft', 'generative', 'live-action', 'real-time', 'vfx']);
+  assert.deepEqual(types('videos'), ['animation', 'live-action-style', 'music-video', 'vfx']);
   assert.equal(sections.find(s => s.id === 'web').types, undefined);
   assert.equal(sectionPath(''), '/'); assert.equal(sectionPath('web'), '/browse/web');
 });
@@ -52,9 +54,10 @@ test('Videos entries use the current tags, and the AI marker is a plain true on 
   for (const r of refs.filter(r => 'ai' in r)) { assert.equal(r.ai, true, r.id); assert.equal(sectionOf(r), 'videos', r.id); }
   // Owner takedowns: fan work (2026-11-28); tests, demos, showcases and a tool promo (2026-11-29).
   for (const id of ['x-sicknire-355249', 'x-magalyn07-643821', 'x-jvl3djp-980695', 'x-r4nm4_64-527084', 'x-gen_xcx-902642', 'x-yokohara_h-342816', 'x-rivka_huehhh-958240', 'x-zhuwei030430-156163', 'x-xikhar-997818', 'x-xikhar-122403', 'x-xikhar-353617', 'x-chetaslua-275008', 'x-crazykaomei-351374']) assert.ok(!refs.some(r => r.id === id), id);
-  // Videos holds AI creative videos only (owner, 2026-11-30): the human-made entries removed that day stay out. Daily discovery is
-  // not limited to AI yet (a separate decision), so this does not require the marker on every entry.
+  // Videos holds AI creative videos only (owner, 2026-11-30): the human-made entries removed that day stay out, and since screening
+  // has the same scope gate (screening-rubric.mjs `aiOnly`), every entry in the tab carries the marker.
   for (const id of ['x-kuro_40-017411', 'x-worldofio-344364', 'x-kanizo_cg_vfx-634349', 'x-kanetaaaaa-263840', 'x-thomasma_labs-829114', 'x-beigesthetic_-342738', 'x-picassotrigger8-728741']) assert.ok(!refs.some(r => r.id === id), id);
+  for (const r of videos) assert.equal(r.ai, true, `${r.id} is in Videos without the AI marker`);
 });
 
 test('a section with no reference has no tab and no page until one exists', () => {

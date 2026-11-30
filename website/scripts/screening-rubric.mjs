@@ -16,14 +16,16 @@ export const RUBRICS = {
       { key: 'learnability', weight: 1, label: 'learnability', high: 'you can point to one or two techniques worth taking away', low: 'all you can say is that it looks nice' },
     ],
   },
+  // The Videos tab collects AI creative video only (owner, 2026-11-30): `aiOnly` makes the code reject any answer with "ai": false
+  // as out of scope before a score counts, so a well-made human video is turned away for scope, never for quality.
   video: {
-    name: 'video', max: 40, accept: 30, review: 24, floors: { idea: 3, completeness: 3 },
+    name: 'video', max: 40, accept: 30, review: 24, floors: { idea: 3, completeness: 3 }, aiOnly: true,
     dims: [
-      { key: 'idea', weight: 2, label: 'idea', high: 'a fun idea you can say in a sentence, with a twist, a contrast or a payoff ending (a crosswalk that becomes stairs into the sky)', low: 'only a tech demo, an animation library clip or empty footage' },
-      { key: 'completeness', weight: 2, label: 'completeness', high: 'it has a beginning and an end and the pacing lands, as a short', low: 'a sketch, an animation or line test, a T-pose, an unfinished WIP, a game, engine or tool showcase' },
-      { key: 'craft', weight: 2, label: 'craft and texture', high: 'material, light and motion are convincing and the style is consistent; stop-motion and handmade work show the human hand', low: 'blurry, flickering, clipping; AI warping, broken fingers, frames that do not follow on' },
-      { key: 'originality', weight: 1, label: 'originality', high: "the characters, world and style are the author's own", low: "borrowed characters or art style from an existing work (fan work is a veto, below)" },
-      { key: 'shareability', weight: 1, label: 'shareability', high: 'someone outside the field gets it and laughs or is amazed', low: 'only insiders get it (fandom jokes, game asset packs)' },
+      { key: 'idea', weight: 2, label: 'idea', high: 'a fun idea you can say in a sentence, with a twist, a contrast or a payoff ending (prison seen through a chicken\'s eyes)', low: 'only a model test, a style reel, one prompt\'s raw output or empty footage' },
+      { key: 'completeness', weight: 2, label: 'completeness', high: 'it has a beginning and an end and the pacing lands, as a short; shots are cut and ordered by someone', low: 'a single generated clip, a montage of unrelated clips, a model or style test, an unfinished WIP, a tool showcase' },
+      { key: 'craft', weight: 2, label: 'craft and texture', high: 'characters, light and motion stay consistent from shot to shot and the style holds; sound and edit fit the picture', low: 'AI warping, morphing faces, extra limbs, garbled text, characters that change between shots, frames that do not follow on' },
+      { key: 'originality', weight: 1, label: 'originality', high: "the characters, world and style are the author's own and do not look like a model's default output", low: "borrowed characters or art style from an existing work (fan work is a veto, below), or a model's stock look" },
+      { key: 'shareability', weight: 1, label: 'shareability', high: 'someone outside the field gets it and laughs or is amazed', low: 'only insiders get it (fandom jokes, AI-community in-jokes, model news)' },
     ],
   },
 };
@@ -32,7 +34,7 @@ export const RUBRICS = {
 export const VETOES = [
   { code: 'fan-work', kinds: ['video'], text: "the main characters are someone else's existing characters (the fan-work rule above spells it out)" },
   { code: 'not-original', kinds: ['design', 'video'], text: 'a repost, a curation or aggregator account, or an original author you cannot confirm ("who made this", "via", credited to someone else)' },
-  { code: 'promo', kinds: ['design', 'video'], text: 'a tool or repo list, a money-making post, a course, or a tool, product or sponsor promotion, including a piece whose main selling point is "made with model X" (mentioning a few tools in passing is not a list)' },
+  { code: 'promo', kinds: ['design', 'video'], text: 'a tool or repo list, a money-making post, a course, or a tool, product or sponsor promotion, including a piece whose main selling point is "made with model X" (mentioning a few tools in passing is not a list). For AI video this also covers a model or tool showcase ("X is the king of animation", "testing the new model"), a model comparison ("X vs Y", "which model is best"), a sponsored or creator-programme post (#ad, "thanks to X for early access"), a prompt sale or prompt bait ("comment X and I will send the prompt") and a tutorial or workflow breakdown. Naming the models in the credits of a finished short is not a promotion' },
   { code: 'merch', kinds: ['video'], text: 'game assets or merchandise for sale: avatar, emote or animation packs (#robloxugc), commissions, pre-sales, shop links (an original effect made in the Roblox engine is not a game asset)' },
   { code: 'news', kinds: ['video'], text: 'news, politics or sports broadcast footage' },
   { code: 'template', kinds: ['design'], text: "a template demo, theme showcase or link-in-bio page, or a site on a site-builder's subdomain (for example *.framer.website, *.webflow.io, *.sites.uprock.pro), rather than a real brand's or person's own site" },
@@ -43,8 +45,8 @@ export const VETOES = [
 export const vetoesFor = kind => VETOES.filter(v => v.kinds.includes(kind));
 
 // Real items scored against this standard in the owner-approved document; the model calibrates its 1–5 scale on them.
-// Totals are the document's; the split across dimensions is ours, chosen to add up to them. The owner moved the Beethoven test
-// from review to reject on 2026-11-29 (tests and demos are not shorts), so its scores are ours.
+// Design totals are the document's; the split across dimensions is ours, chosen to add up to them. The video list was rewritten for
+// the AI-only scope on 2026-11-30 (see below).
 export const CALIBRATION = {
   design: [
     { name: "Mimo's one scene in four tools (motion design video)", scores: { concept: 5, craft: 4, originality: 4, hierarchy: 3, consistency: 4, learnability: 5 }, band: 'accept', why: 'a clear concept and very learnable; the four columns merge into one landscape at the end' },
@@ -52,23 +54,31 @@ export const CALIBRATION = {
     { name: "Gleb Kuznetsov's personal site", scores: { concept: 4, craft: 5, originality: 5, hierarchy: 3, consistency: 3, learnability: 2 }, band: 'accept', why: 'high craft and strong originality' },
     { name: 'Snapa (a site-builder demo for a fictional camera, snapa.sites.uprock.pro)', vetoes: ['template'], band: 'reject', why: 'a template demo site' },
   ],
+  // Rewritten 2026-11-30 when the tab became AI-only: the accepted items are AI shorts in the library with the scores their screening
+  // recorded; the two human-made items that used to be accepted are now out-of-scope examples, not quality rejects.
   video: [
-    { name: 'A crosswalk turns into a staircase in the sky', scores: { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 4 }, band: 'accept', why: 'a strong idea, well finished' },
-    { name: 'Beaver Moon mixed-media stop-motion', scores: { idea: 4, completeness: 4, craft: 5, originality: 4, shareability: 3 }, band: 'accept', why: 'the handmade marks show and the style holds together' },
-    { name: 'Beethoven line animation test', scores: { idea: 2, completeness: 2, craft: 4, originality: 4, shareability: 3 }, band: 'reject', why: 'good craft, but a test, not a short (owner takedown 2026-11-29)' },
+    { name: "Andrew Salter's JAILBIRD: prison through a chicken's eyes (AI short)", scores: { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 3 }, band: 'accept', ai: { generated: true, humanChoices: true }, why: 'a clear premise carried through cut, ordered scenes with consistent characters' },
+    { name: "Kurt Loy's Ziela: superhuman reflexes, ordinary lunch problems (AI short)", scores: { idea: 4, completeness: 4, craft: 4, originality: 4, shareability: 4 }, band: 'accept', ai: { generated: true, humanChoices: true }, why: 'an original character and a gag with a payoff' },
+    { name: "niceaunties' Nice Shower: a jelly-faced bathroom (AI short)", scores: { idea: 4, completeness: 3, craft: 4, originality: 5, shareability: 4 }, band: 'accept', ai: { generated: true, humanChoices: true }, why: "the author's own recurring world, unmistakably theirs" },
     { name: 'AI felt-look pirate short', scores: { idea: 3, completeness: 4, craft: 4, originality: 3, shareability: 3 }, band: 'review', ai: { generated: true, humanChoices: false }, why: 'a consistent style, but which choices a person made needs checking' },
-    { name: 'Low-poly cat walk cycle', scores: { idea: 2, completeness: 3, craft: 4, originality: 2, shareability: 2 }, band: 'reject', why: 'an animation-library demo with no idea' },
+    { name: 'A "this model is the king of animation" reel of style tests', vetoes: ['promo'], band: 'reject', why: 'a model showcase, not a short' },
+    { name: 'An AI short whose ending feeds a courtier to a shredding machine', vetoes: ['shock'], band: 'reject', why: 'a violent ending; the weekly X run rejected it' },
     { name: "A Five Nights at Freddy's purple rabbit animatronic", vetoes: ['fan-work'], band: 'reject', why: 'fan work of an existing franchise' },
+    { name: 'A crosswalk turns into a staircase in the sky (CG composited into filmed footage, no generative AI)', vetoes: ['out-of-scope'], band: 'reject', why: 'well made and once in the library, but not AI-made: out of scope since 2026-11-30, not a quality reject' },
   ],
 };
 
 export const BANDS = ['accept', 'review', 'reject'];
+// The reason an AI-only rubric gives when the model finds no generative AI in the piece.
+export const NOT_AI = 'not AI-made, or no evidence of generative AI in the text or frames (the Videos tab collects AI creative video only, owner 2026-11-30)';
 const dimKeys = d => [d.key, ...(d.alt ? [d.alt.key] : [])];
 
-// The weighted total, floors and band for a set of scores. An AI-generated video with no visible human choices is held for review at most.
+// The weighted total, floors and band for a set of scores. An AI-generated video with no visible human choices is held for review at most;
+// on an AI-only rubric a piece that is not AI-made is out of scope before any score counts.
 export function bandFor(kind, scores, { vetoes = [], ai = null } = {}) {
   const rubric = RUBRICS[kind];
   if (vetoes.length) return { band: 'reject', total: null, max: rubric.max, below: [], capped: false };
+  if (rubric.aiOnly && ai?.generated === false) return { band: 'reject', total: null, max: rubric.max, below: [], capped: false, outOfScope: true };
   let total = 0;
   for (const d of rubric.dims) total += d.weight * (scores[dimKeys(d).find(k => scores[k] != null)] ?? 0);
   const below = Object.entries(rubric.floors).filter(([k, min]) => (scores[k] ?? 0) < min).map(([k]) => k);
@@ -83,7 +93,7 @@ function calibrationText(kind) {
   return CALIBRATION[kind].map(c => {
     if (c.vetoes) return `- ${c.name}: veto ${c.vetoes.join(', ')} → reject (${c.why}).`;
     const { total, max } = bandFor(kind, c.scores, { ai: c.ai });
-    return `- ${c.name}: ${scoreLine(kind, c.scores)} = ${total}/${max} → ${c.band} (${c.why}${c.ai ? '; ai true, humanChoices false' : ''}).`;
+    return `- ${c.name}: ${scoreLine(kind, c.scores)} = ${total}/${max} → ${c.band} (${c.why}${c.ai ? `; ai ${c.ai.generated}, humanChoices ${c.ai.humanChoices}` : ''}).`;
   }).join('\n');
 }
 
@@ -93,13 +103,13 @@ export function rubricBlock(kind, { outOfScope }) {
   const dims = rubric.dims.map(d => `- ${d.key} (${d.label}, weight ×${d.weight}): 5 = ${d.high}; 1–2 = ${d.low}.${d.alt ? `\n- ${d.alt.key} (${d.alt.label}, weight ×${d.weight}): 5 = ${d.alt.high}; 1–2 = ${d.alt.low}. Score either ${d.key} or ${d.alt.key}, not both.` : ''}`).join('\n');
   const vetoes = vetoesFor(kind).map(v => `- ${v.code}: ${v.code === 'out-of-scope' ? outOfScope : v.text}`).join('\n');
   const floors = Object.entries(rubric.floors).map(([k, n]) => `${k} ≥ ${n}`).join(', ');
-  const bar = kind === 'design' ? '"a designer learns something from it", not "it looks fine"' : '"a viewer enjoys it and wants to pass it on", not "it is technically fine"';
+  const bar = kind === 'design' ? '"a designer learns something from it", not "it looks fine"' : '"a viewer enjoys it and wants to pass it on", not "the model rendered it cleanly"';
   return `How to judge it. The bar is ${bar}: quality over quantity, original work by an author you can confirm, a reason it is good that you can say in one sentence, nothing that looks like a template or default AI output.
 First check the vetoes. Any hit rejects it whatever it would score:
 ${vetoes}
 Then score each dimension from 1 to 5, with one line saying why. Score only what you can see; when you are unsure, give the lower score.
 ${dims}
-${kind === 'video' ? `Always answer "ai" (the AI rule above). When "ai" is true, also answer "humanChoices": true only when you can see a person's choices (a storyboard, editing or cuts to music, a consistent art direction), false for a single prompt's raw output or when you cannot tell; an AI piece with no visible human choices is held for review at most. AI warping, extra limbs and garbled text lower the craft score unless clearly used as a style.\n` : ''}The weighted total is out of ${rubric.max}. ${rubric.accept} or more is collected, ${rubric.review}–${rubric.accept - 1} goes to a person for review, below ${rubric.review} is rejected; ${floors} are needed for anything but a rejection. The code adds this up from your scores, so just score honestly.
+${rubric.aiOnly ? `This library collects AI-made video only: always answer "ai" (the AI rule above), and an answer with "ai": false is rejected as out of scope whatever it scores. When "ai" is true, also answer "humanChoices": true only when you can see a person's choices (a storyboard, editing or cuts to music, a consistent art direction), false for a single prompt's raw output or when you cannot tell; an AI piece with no visible human choices is held for review at most. AI warping, extra limbs and garbled text lower the craft score unless clearly used as a style.\n` : ''}The weighted total is out of ${rubric.max}. ${rubric.accept} or more is collected, ${rubric.review}–${rubric.accept - 1} goes to a person for review, below ${rubric.review} is rejected; ${floors} are needed for anything but a rejection. The code adds this up from your scores, so just score honestly.
 Calibration, real items scored against this standard:
 ${calibrationText(kind)}`;
 }
@@ -130,6 +140,11 @@ export function parseScreening(output, kind, parseNotes) {
     if (!line(v.reason, 400)) throw new Error('a veto needs a one-sentence "reason"');
     return { band: 'reject', vetoes: [...v.vetoes], total: null, max: RUBRICS[kind].max, scores: {}, reason: `Veto ${v.vetoes.join(', ')}: ${v.reason.trim()}` };
   }
+  // `ai` is the card's AI marker (x-publish.mjs AI_RULE), asked for every video so the scope gate and the cap apply before any card is written.
+  if (RUBRICS[kind].aiOnly) {
+    if (typeof v.ai !== 'boolean') throw new Error('"ai" must be true or false');
+    if (!v.ai) return { band: 'reject', vetoes: ['out-of-scope'], total: null, max: RUBRICS[kind].max, scores: {}, ai: { generated: false }, reason: `Veto out-of-scope: ${NOT_AI}` };
+  }
   const scores = {}, reasons = {};
   for (const d of RUBRICS[kind].dims) {
     const key = dimKeys(d).find(k => v.scores?.[k] != null);
@@ -138,12 +153,7 @@ export function parseScreening(output, kind, parseNotes) {
     if (!line(s.reason, 300)) throw new Error(`"scores.${key}" needs a one-line "reason"`);
     scores[key] = s.score; reasons[key] = s.reason.trim();
   }
-  let ai = null;
-  // `ai` is the card's AI marker (x-publish.mjs AI_RULE), asked for every video so the cap applies before any card is written.
-  if (kind === 'video') {
-    if (typeof v.ai !== 'boolean') throw new Error('"ai" must be true or false');
-    ai = { generated: v.ai, ...(v.ai ? { humanChoices: v.humanChoices === true } : {}) };
-  }
+  const ai = kind === 'video' ? { generated: v.ai, ...(v.ai ? { humanChoices: v.humanChoices === true } : {}) } : null;
   const result = bandFor(kind, scores, { ai });
   const out = { band: result.band, vetoes: [], total: result.total, max: result.max, scores: Object.fromEntries(Object.keys(scores).map(k => [k, { score: scores[k], reason: reasons[k] }])), ...(ai ? { ai } : {}), ...(result.below.length ? { below: result.below } : {}), ...(result.capped ? { capped: true } : {}) };
   out.reason = summarize(out);

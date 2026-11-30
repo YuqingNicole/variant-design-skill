@@ -4,7 +4,7 @@
 //        node website/scripts/x-authors.mjs add <handle> --from "<how it was found>" --why "<what they post>"
 //        node website/scripts/x-authors.mjs remove <handle>
 //        node website/scripts/x-authors.mjs suggest
-// `suggest` only prints makers of accepted Videos entries who are not listed yet; nothing is added without a person checking
+// `suggest` only prints makers of accepted AI-made Videos entries who are not listed yet; nothing is added without a person checking
 // a few of their posts first (docs/x-discovery.md).
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -35,14 +35,15 @@ export function removeAuthor(config, handle) {
   return validateConfig({ ...config, authors: { ...config.authors, list: list.filter(author => !same(author.handle, name)) } });
 }
 
-// Makers of Videos entries in the library (the tab's tags) who are not listed, declined or skipped, newest entry first.
+// Makers of AI-made Videos entries in the library (the tab's tags and the AI marker; the tab is AI-only since 2026-11-30) who are
+// not listed, declined or skipped, newest entry first.
 export function suggestAuthors(config, items) {
   const listed = new Set((config.authors?.list ?? []).map(author => author.handle.toLowerCase()));
   const skipped = new Set([...(config.skipHandles ?? []), ...(config.authors?.declined ?? [])].map(entry => entry.handle.toLowerCase()));
   const byHandle = new Map();
   for (const item of items) {
     const handle = item.post?.handle;
-    if (!handle || !TAGS.includes(item.tag) || listed.has(handle.toLowerCase()) || skipped.has(handle.toLowerCase())) continue;
+    if (!handle || !TAGS.includes(item.tag) || item.ai !== true || listed.has(handle.toLowerCase()) || skipped.has(handle.toLowerCase())) continue;
     const seen = byHandle.get(handle.toLowerCase());
     if (!seen || String(item.addedAt ?? '') > String(seen.addedAt ?? '')) byHandle.set(handle.toLowerCase(), { handle, entry: item.id, name: item.name, tag: item.tag, addedAt: item.addedAt });
   }

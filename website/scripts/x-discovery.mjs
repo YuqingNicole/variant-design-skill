@@ -22,7 +22,7 @@ export function parseCount(value) {
 // scroll. Groups marked `weekly` run on the schedule; the others run only when named. `minLikes` is per search because
 // a small account's best post would never reach a keyword search's floor. The top-level `exclude` is appended to every
 // keyword query, and `skipHandles` ({ handle, reason }) lists accounts that only ever brought reposts or promotion.
-// `authors` ({ days, minLikes, list: [{ handle, added, from, why }], declined: [{ handle, reason }] }) are makers who post their own creative videos; a run
+// `authors` ({ days, minLikes, list: [{ handle, added, from, why }], declined: [{ handle, reason }] }) are makers who post their own AI creative videos; a run
 // reads their recent posts first and lets the keyword searches fill only the slots left (owner, 2026-11-28: keyword searches
 // kept finding fan work of existing IP). docs/x-discovery.md says how to add or remove one; x-authors.mjs does it.
 const idPattern = /^[a-z0-9][a-z0-9-]*$/, handlePattern = /^[A-Za-z0-9_]{1,15}$/;
@@ -174,11 +174,12 @@ export function planSearches(config, { groups, days, now = new Date(), inLibrary
 
 // Cheap checks before a candidate costs a model screening. Each pattern is a kind of post x-publish.mjs rejected again and
 // again (inbox, 2026-11-16 to 11-22): repo and tool lists, reposts of someone else's video, growth and income posts,
-// promotion, and showcases of an AI model. A quote post is skipped too: its video is usually the quoted account's.
+// promotion, and showcases of an AI model (narrowed for the AI-only tab on 2026-11-30, below). A quote post is skipped too: its video is usually the quoted account's.
 // Fan work and shots made for someone else's video are out too (owner, 2026-11-26). Only explicit markers are matched, since a bare franchise name
 // can sit in an original post ("my OC in a FNAF style"); the screening prompt catches the rest from the frames. After the 2026-11-27 run screened six
 // posts and kept none, the markers grew to what those posts and their accounts actually carried: fan tags inside hashtags (#deadlockfanart), fandom
 // hashtags (only as hashtags, from rejected posts), "AU", someone else's rig or model, and game-asset or commission sales (#robloxugc, ko-fi shop links).
+const aiModels = 'fable|opus|sonnet|claude|gpt|chatgpt|gemini|grok|veo|sora|kling|midjourney|seedance|dreamina|higgsfield|magi|runway|hailuo|pika|wan';
 const fandomTags = 'fnaf|hazbinhotel|helluvaboss|alastor|deltarune|undertale|dandysworld|wemmbu|unstableuniverse|dreamsmp|smg4|mrpuzzles|tlok|looneytunes|wileroad|monsterhunter|deadlock';
 export const SKIP_TEXT = [
   ['resource list', /\b\d+\s+(?:[\w-]+\s+){0,2}(?:repos?|repositories|tools|skills|prompts|resources|websites|plugins)\b|\bbookmark (?:this|these|it)\b|🧵/iu],
@@ -192,7 +193,13 @@ export const SKIP_TEXT = [
   ["someone else's rig or model", /\b(?:rig|model|face animation)s?\s*(?:by|credits?)\b(?!\s*:?\s*(?:me|myself|hand)\b)/i],
   ['asset or commission sale', /#robloxugc\b|\bugc\b|\b(?:animation|asset|emote|model|vfx|sprite)\s+packs?\b|\bemotes?\s+(?:is|are)\s+(?:on sale|out)\b|\bon sale\b|\bavailable (?:now )?on (?:the )?(?:roblox|marketplace|gumroad|itch|booth|fab|ko-?fi|unity asset store|blender ?market|superhive)\b|\b(?:commissions?|comms)\s+(?:are\s+)?open\b|\bopen(?:ed)? for (?:commissions?|comms)\b|ko-?fi\.com\/s\/|gumroad\.com|itch\.io\b/i],
   ['made for someone else', /\b(?:shots?|scenes?|parts?|stuff|bits)\s+(?:i|we)\s+(?:animated|made|did)\s+for\s+(?:@?\w+'s\b|an?\s+client)|\bcommissioned by\b|\bcommission for @/i],
-  ['AI model showcase', /\b(?:fable|opus|sonnet|claude|gpt|chatgpt|gemini|veo|sora|kling|midjourney|seedance|dreamina|higgsfield)(?:[\s-]+[a-z]+)?[\s-]*\d|\bearly access to @/i],
+  // Since 2026-11-30 the tab is AI-only, so naming a model ("made with Seedance 2.5") is normal in a maker's credits and no longer
+  // skipped on its own. What is skipped is the AI feed's own noise, read from X that day: model showcases and comparisons
+  // ("Gemini 4 Argon vs Claude Opus 5.5", "MAGI-2 is the king of animation"), prompt bait ("Prompt in CS👇"), process threads,
+  // creator-programme hashtags (#dreaminacpp) and the "this video is literally a masterpiece, made with seedance" template.
+  ['AI model showcase or comparison', new RegExp(String.raw`\bearly access to @|\b(?:vs\.?|versus)\s+(?:@?[\w-]+\s+){0,2}[\w-]*\d|\bwhich (?:ai |video )?model\b|\b(?:this )?model (?:cooked|test|comparison)\b|\btesting (?:the new|out the)\b|\b(?:${aiModels})(?:[\s-]+[a-z]+)?[\s-]*[\d.]*\s+(?:is|just|hits|has)\s+(?:insane|crazy|wild|unreal|unfair|here|out|live|now|dropped|released|the king|better|cooked|different)\b`, 'i')],
+  ['prompt bait or tutorial', /\bprompts?\s+(?:in|below|👇)|\bprompt in cs\b|\bcomment\s+["'“]?\w+["'”]?\s+(?:and|to|for)\b|\bdm (?:me )?for (?:the )?prompts?\b|\bprompt (?:pack|guide|bundle|library)\b|\bhere'?s how (?:i|we|to)\b|\bhow (?:i|we) made\b|\bstep[- ]by[- ]step\b|\btutorial\b/iu],
+  ['creator programme or template post', /#\w+(?:cpp|ambassador)\b|\b(?:created|made) with [\w .-]{2,30} on @\w+|\bblack friday\b|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/i],
 ];
 
 // Why a row from the results page is not worth screening, or null. `skipHandles` holds lowercased handles from the config;
@@ -344,7 +351,7 @@ export async function run({ groups, days, limit = 20, config = configPath, inbox
   const slots = Number(limit);
   if (!wholeNumber(slots, 1, 1000)) throw new Error(`--limit must be a whole number from 1 to 1000, got ${JSON.stringify(limit)}.`);
   const skipped = new Map();
-  const task = await taskSpace(`X creative video discovery ${capturedAt.replace(/[:.]/g, '-')}`);
+  const task = await taskSpace(`X AI creative video discovery ${capturedAt.replace(/[:.]/g, '-')}`);
   const page = task.page('p1');
 
   // A search marked `required` must read posts, or the run stops and the inbox is left unchanged. For any other search,
@@ -390,7 +397,7 @@ export async function run({ groups, days, limit = 20, config = configPath, inbox
   const merged = mergeCandidates(inbox.candidates, [...fromAuthors, ...fill.kept]);
   await task.finish({ keep: [] });
   const skippedSearches = searches.length - ran;
-  console.log(`X creative video discovery: ${merged.qualifying} qualifying posts, ${merged.added} new (${authorNew.size} from listed authors, ${merged.added - authorNew.size} from keyword searches), from ${ran} searches${skippedSearches ? `; ${skippedSearches} keyword searches not needed` : ''}`);
+  console.log(`X AI creative video discovery: ${merged.qualifying} qualifying posts, ${merged.added} new (${authorNew.size} from listed authors, ${merged.added - authorNew.size} from keyword searches), from ${ran} searches${skippedSearches ? `; ${skippedSearches} keyword searches not needed` : ''}`);
   if (listedInLibrary) console.log(`  ${listedInLibrary} listed authors already have an entry in the library and were not searched (one video per author)`);
   for (const group of new Set(searches.map(search => search.group))) {
     const tally = merged.groups.get(group) ?? { qualifying: 0, added: 0 }, misses = quiet.get(group) ?? [];
