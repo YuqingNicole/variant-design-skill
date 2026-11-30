@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:18:31.933Z",
+  "updatedAt": "2026-11-30T02:08:30.558Z",
   "source": "Manual Ego Lite curation of original public Threads videos",
   "reviewPolicy": "The video rubric in docs/benchmark.md applies. Original-author public posts only; accept-band work reaches the library after CI. The site uses Threads’ official embed, loaded on request; no video or screenshots are copied or hosted.",
   "candidates": [
@@ -50,6 +50,107 @@
         "at": "2026-11-29T15:07:06.871Z"
       },
       "watchEvidence": "Ego Lite playback through 49 of 52.366 seconds, with opening, middle and ending frames inspected. Visual samples only; no audio-quality claim."
+    },
+    {
+      "id": "DgVXKOoEql8",
+      "url": "https://www.threads.com/@monsieur.marcel.cat/post/DgVXKOoEql8",
+      "handle": "monsieur.marcel.cat",
+      "author": "Monsieur Marcel",
+      "capturedAt": "2026-11-30T02:08:30.558Z",
+      "query": "Ego Lite: aihumor",
+      "status": "published",
+      "entry": "threads-DgVXKOoEql8",
+      "watched": true,
+      "reviewedAt": "2026-11-30",
+      "watchEvidence": "Ego Lite playback through 9.18 of 10.144 seconds; dishwashing and carry-away frames inspected, including a repeated loop. Visual observations only.",
+      "authorEvidence": "The original account identifies itself as an AI cat making funny videos, and the post identifies its recurring Marcel/Melissa characters and #AICat/#generativeai. No repost credit or paid partnership label was visible.",
+      "humanChoiceEvidence": "The held framing includes the sink and both characters so that the washing-to-carrying reversal reads as one planned scene; no claim of access to production files.",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The requested kitchen cleanup is reinterpreted as carrying the other character away from the sink."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The dishwashing setup turns into a carry-away payoff within ten seconds."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The sink, both dressed cat characters and their changing actions remain legible in one held composition."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Anthropomorphic cat chores and literal-language jokes are familiar; the particular staged instruction gives this one its gag."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The setup and physical reversal are short and easy to describe, with the caption supplying the wordplay."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-30T02:08:30.558Z"
+      }
+    },
+    {
+      "id": "DfbnELCjhJ4",
+      "url": "https://www.threads.com/@0xkurtverism/post/DfbnELCjhJ4",
+      "handle": "0xkurtverism",
+      "author": "Kurt Loy",
+      "capturedAt": "2026-11-30T02:08:30.558Z",
+      "query": "Ego Lite: original AI-comedy creator → author-scoped Ziela search",
+      "status": "published",
+      "entry": "threads-DfbnELCjhJ4",
+      "watched": true,
+      "reviewedAt": "2026-11-30",
+      "watchEvidence": "Ego Lite playback through 25.17 of 26.857 seconds, with further visual samples near 18.22 and 22.11 seconds to verify the drink-spill payoff. No audio-quality claim.",
+      "authorEvidence": "The public profile names Kurt Loy. His separate original post Df07jGeEbL7 explicitly identifies the three Ziela episodes as his AI comedy production, including paid takes and 3D blockouts. The selected film post contains no tool purchase CTA or visible paid-partnership label.",
+      "humanChoiceEvidence": "The author describes planning with 3D blockouts; the film shows deliberately edited wides, airborne-food shots, a table payoff and a closing title.",
+      "aiProvenanceUrl": "https://www.threads.com/@0xkurtverism/post/Df07jGeEbL7",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 32,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The intern can save an airborne lunch but cannot keep her own drink upright."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The food rescue, confident return to the table, spilled drink and closing normality title form a finished gag."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Wide coverage, slow-motion airborne food, onlookers and the final table close-up support the same character and setting."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Kurt Loy identifies Ziela as his own character and these as his authored comedy episodes, with a particular hawker-centre setting."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The heroic feat versus mundane failure reads through visible action and reaction shots."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-30T02:08:30.558Z"
+      }
     }
   ]
 }

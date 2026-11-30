@@ -9747,6 +9747,84 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "threads-DgVXKOoEql8",
+    "name": "Marcel: the wrong kind of kitchen cleanup",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.threads.com/@monsieur.marcel.cat/post/DgVXKOoEql8",
+    "source": "link-only",
+    "focus": {
+      "zh": "橘猫洗着碗，忽然抱起旁边的白猫离开水槽。“清理厨房”被理解成先把同伴请出去，笑点落在一句话的两种解释上。",
+      "en": "An orange cat washes dishes, then picks up the white cat beside him and carries her away from the sink. Cleaning up the kitchen becomes removing his companion from it: one instruction, two interpretations."
+    },
+    "application": {
+      "zh": "先让观众认同一句普通指令，再用动作兑现另一种字面解释；同一机位也能讲完一个反转。",
+      "en": "Establish an ordinary instruction, then act out a different literal reading. A single camera setup can carry the reversal."
+    },
+    "publisher": "Monsieur Marcel (@monsieur.marcel.cat)",
+    "kind": "threads-post",
+    "designer": "Monsieur Marcel",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T02:08:30.558Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "thread": {
+      "id": "DgVXKOoEql8",
+      "handle": "monsieur.marcel.cat",
+      "author": "Monsieur Marcel",
+      "date": "2026-11-29",
+      "lang": "en",
+      "text": "Melissa asked Marcel to clean up the kitchen…",
+      "seconds": 10,
+      "embedHeight": 756
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "threads-DfbnELCjhJ4",
+    "name": "Ziela: superhuman reflexes, ordinary lunch problems",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.threads.com/@0xkurtverism/post/DfbnELCjhJ4",
+    "source": "link-only",
+    "focus": {
+      "zh": "食阁里飞起一整盘饭菜，实习生靠超人般的反应一一接住。刚摆好英雄架势，自己的饮料却倒了，片尾“我很正常”的宣言又补了一层自嘲。",
+      "en": "An intern catches a whole tray of flying food with superhuman reflexes in a hawker centre. Once she settles into her heroic pose, her own drink spills. A closing claim of normality adds one more self-deprecating beat."
+    },
+    "application": {
+      "zh": "先用慢动作和旁人的反应把主角捧高，再用一杯小饮料打破姿态，让反差在同一个人物身上成立。",
+      "en": "Use slow motion and onlookers to build up the hero, then let one small drink undo the pose. Keep both sides of the contrast in the same character."
+    },
+    "publisher": "Kurt Loy (@0xkurtverism)",
+    "kind": "threads-post",
+    "designer": "Kurt Loy",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T02:08:30.558Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "thread": {
+      "id": "DfbnELCjhJ4",
+      "handle": "0xkurtverism",
+      "author": "Kurt Loy",
+      "date": "2026-11-06",
+      "lang": "en",
+      "text": "Meet Ziela, my new intern.",
+      "seconds": 27,
+      "embedHeight": 674
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 
