@@ -1314,5 +1314,53 @@
     "height": 720,
     "avatar": "https://pbs.twimg.com/profile_images/2055415700475478016/lyK9SAF__bigger.jpg",
     "fetchedAt": "2026-11-30"
+  },
+  "x-lordofacca-106938": {
+    "video": "https://video.twimg.com/amplify_video/2083145749890564096/vid/avc1/1280x720/jdaVbtlKhRXDtfkg.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2083145749890564096/img/0rBO8kd2eyFKKvot.jpg",
+    "width": 3840,
+    "height": 2160,
+    "avatar": "https://pbs.twimg.com/profile_images/1725460410029993984/XN5Zj-R7_bigger.jpg",
+    "fetchedAt": "2026-11-30"
+  },
+  "x-anuragteewari-249110": {
+    "video": "https://video.twimg.com/amplify_video/2097920140834938880/vid/avc1/960x720/Q0N18epZmiBwkXHc.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2097920140834938880/img/pg3I5BG8eB7_QMHa.jpg",
+    "width": 1024,
+    "height": 768,
+    "avatar": "https://pbs.twimg.com/profile_images/2088548251104669697/moY7eQ93_bigger.jpg",
+    "fetchedAt": "2026-11-30"
+  },
+  "x-agonyframe-619743": {
+    "video": "https://video.twimg.com/amplify_video/2118579397339037696/vid/avc1/1280x720/-PfOhIVuizhI6QHT.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2118579397339037696/img/yyNNcgbmBH2pUVt6.jpg",
+    "width": 1920,
+    "height": 1080,
+    "avatar": "https://pbs.twimg.com/profile_images/2106048805615652864/Hw5yGaC-_bigger.jpg",
+    "fetchedAt": "2026-11-30"
+  },
+  "x-haileyailabs-007302": {
+    "video": "https://video.twimg.com/amplify_video/2126887151568900096/vid/avc1/1280x720/BrPNVAroG2Ma5ii5.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126887151568900096/img/bvHB8DwKeNjsXxp5.jpg",
+    "width": 1280,
+    "height": 720,
+    "avatar": "https://pbs.twimg.com/profile_images/2111008663821484032/Y2DfvPdh_bigger.jpg",
+    "fetchedAt": "2026-11-30"
+  },
+  "x-jaiostds-550873": {
+    "video": "https://video.twimg.com/amplify_video/2115144536187871232/vid/avc1/960x720/s_hNOL4rRQ0nTdZm.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2115144536187871232/img/NU9B4oaVJ7siJhpj.jpg",
+    "width": 1440,
+    "height": 1080,
+    "avatar": "https://pbs.twimg.com/profile_images/2112570935450521600/ONfTL64E_bigger.jpg",
+    "fetchedAt": "2026-11-30"
+  },
+  "x-artedeingenio-000564": {
+    "video": "https://video.twimg.com/amplify_video/2125971550499119104/vid/avc1/1280x720/i9wFojwEWSTdNuQH.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2125971550499119104/img/4dHaiHB8IBuyENk5.jpg",
+    "width": 1280,
+    "height": 720,
+    "avatar": "https://pbs.twimg.com/profile_images/1811715899851964417/uIxksPGs_bigger.jpg",
+    "fetchedAt": "2026-11-30"
   }
 }
