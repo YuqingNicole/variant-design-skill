@@ -147,6 +147,8 @@
 
 ### 视频页的分类和 AI 标记（2026-11-28 修订，维护者批准）
 
+> 2026-11-30 视频页改为只收 AI 作品，下面这套按做法的六类已被按形式的四类取代，见本节末尾「只收 AI 之后」。这里保留当时的定义作记录。
+
 视频页（`/browse/videos`）按「怎么做出来的」分类，一条只有一个 `tag`。原来的六类里「幽默」是语气，不是做法，库里 20 条没有一条落进去；「实拍脑洞」也是空的；而游戏和引擎场景被分到了「代码与生成」和「动画短片」两处。修订后：
 
 - **去掉 Humor**：好笑的视频按它的做法归类，拍出来的段子归实拍。旧记录如果还带 `Humor`，`inspiration-sections.ts` 把它当作实拍，不会掉进动态设计。
@@ -166,6 +168,21 @@
 
 同一次修订撤下两条同人作品（Charlie and Lola 纸片翻拍、The Binding of Isaac 黏土短片，违反 2026-11-26 的同人规则），逐条前后对照见 `docs/research/2026-11-28-videos-tag-review.md`。回归：`website/scripts/inspiration-sections.test.mjs`（分类映射、库里视频条目都用现行分类、AI 标记只在视频上）、`x-publish.test.mjs` 和 `youtube-publish.test.mjs`（规则顺序和例子、`ai` 必填）、`tests/landing.spec.mjs`（视频页筛选、AI 角标和详情标签）。
 
-**视频页只收 AI 创意视频（2026-11-30，维护者决定）**：视频页的范围从「有趣的创意视频」收窄为「AI 创意视频」。库里 27 条视频里，7 条带 `"ai": true` 的留下（AI 毛毡海盗、Nice Shower、Come Find Me、外星人搭讪、JAILBIRD、Marcel、Ziela）；另外 20 条逐条重看了帖子正文、画面和筛选记录，都没有 AI 参与的迹象，全部删掉（条目、`x-media.json` 和 `reference-facets.json` 的记录；收件箱那行改 `rejected`，原因 `Videos tab is AI creative only (owner 2026-11-30)`）。它们不进 `benchmark.json` 当拒，见 `docs/benchmark.md`。删完以后 7 条都是动画短片，其他五类没有内容，按空分类规则不显示筛选项；上面分类规则里举的例子多数已不在库里，规则本身不变。X 作者名单不动。每天的发现和筛选脚本（`x-publish.mjs`、`youtube-publish.mjs`、`threads-publish.mjs`）这次没改，仍会收人做的创意视频；要不要只收 AI 另行决定。另外，`x-discovery.mjs` 会跳过库里已有条目的作者，这 20 位作者的条目删掉后，下次作者搜索会重新搜到他们。
+**视频页只收 AI 创意视频（2026-11-30，维护者决定）**：视频页的范围从「有趣的创意视频」收窄为「AI 创意视频」。库里 27 条视频里，7 条带 `"ai": true` 的留下（AI 毛毡海盗、Nice Shower、Come Find Me、外星人搭讪、JAILBIRD、Marcel、Ziela）；另外 20 条逐条重看了帖子正文、画面和筛选记录，都没有 AI 参与的迹象，全部删掉（条目、`x-media.json` 和 `reference-facets.json` 的记录；收件箱那行改 `rejected`，原因 `Videos tab is AI creative only (owner 2026-11-30)`）。它们不进 `benchmark.json` 当拒，见 `docs/benchmark.md`。删完以后 7 条都是动画短片，其他五类没有内容，按空分类规则不显示筛选项；上面分类规则里举的例子多数已不在库里，规则本身不变。X 作者名单不动。发现和筛选当天也改成只收 AI，见下面「只收 AI 之后」；这 20 位作者移进了 X 作者名单的 `declined`，不会再被作者搜索搜到。
 
 **收录门槛（2026-11-28，维护者批准）**：视频页和网站的筛选按素材识别标准逐项打分，收、待审、拒由代码按加权分定，待审的不自动上线。维度、门槛、否决清单、待审处理和测试集见 `docs/benchmark.md`。
+
+### 只收 AI 之后：范围门、分类和发现（2026-11-30，维护者预先批准）
+
+**范围门**：视频筛选（`x-publish.mjs`、`youtube-publish.mjs`，共用 `screening-rubric.mjs`）每条都让模型答 `ai`。判断依据是帖子正文、标题或描述、画面里能看出生成式 AI 做了画面的主要部分（素材、角色或动画），例如「made with AI」「AI short film」、#aifilm、点名 Sora、Veo、Kling、Runway、Midjourney、Pika、Hailuo、Seedance 等模型，或画面里有模型水印。只是“看起来像”不算证据：做得很精的 CG、定格或动画，没有这些迹象就是 `false`；AI 写的渲染代码也不算。答 `false` 的由代码直接按 `out-of-scope` 拒，不看分数（`RUBRICS.video.aiOnly`），所以人做的好作品是“范围外”而不是“质量不够”。原来对 AI 作品的要求不变：看得出人的选择（分镜、剪辑、风格），否则最多待审；AI 瑕疵扣 `craft`；模型或工具展示、模型对比、赞助或创作者计划帖、卖提示词或“评论领提示词”、教程和工作流拆解按 `promo` 拒；成片里写明用了哪些模型不算推广。收的条目一律写 `"ai": true`。打分维度和权重不变，细节见 `docs/benchmark.md`。
+
+**分类**：AI 作品的做法都一样，按做法分会把所有条目都放进「动画短片」，原来的定格与手作、代码与生成、游戏与实时、实拍脑洞对 AI 作品没有意义。改为按形式分四类，判断顺序同样是第一条符合的为准（`TAG_GUIDE`）：
+
+1. **Music video（音乐短片）**：跟着一首歌做的，通常是作者自己的歌，剪辑跟着音乐走。
+2. **VFX（特效合成）**：作者自己拍的实拍素材里合成了 AI 生成的效果、生物或变形，实拍是底子。
+3. **Live-action style（真人风格）**：全部生成，但看起来像实拍：写实的人、动物、场景。例：鸡眼里的监狱；把厨房越收拾越乱的猫。
+4. **Animation（动画短片）**：全部生成，动画的样子：3D 卡通、2D 或动漫、黏土、毛毡或定格质感。例：毛毡海盗和大章鱼；作者自己的阿姨宇宙里的果冻脸浴室。
+
+「喜剧」不设分类：它是语气，2026-11-28 去掉 Humor 也是这个理由；而且库里的 AI 短片大多是搞笑的，设了也几乎装下所有条目，起不到筛选作用。旧分类（Craft、Generative、Real-time、Live action、Humor）的记录如果再出现，`inspiration-sections.ts` 把它们归进最接近的新类，不会掉进动态设计。库里现在 7 条都标 Animation，其中几条写实风格的（Marcel、JAILBIRD 等）是否改成 Live-action style 要看过视频再定，这次没改。
+
+**发现**：X 的关键词组改成找作者自己发的 AI 短片（"ai short film"、"made with" + 模型名 + short film/episode、#aifilm/#aishortfilm、"ai music video"/"ai skit"/"ai series"），共用排除词换成 AI 圈的噪音（`-vs -prompt -tutorial -#ad -sponsored -#dreaminacpp -masterpiece -"early access" -workflow -fanmade` 等）；正文预过滤不再因为点名模型版本就跳过（成片署名里常写“Seedance 2.5”），改为跳过模型展示和对比、“Prompt in CS👇”这类提示词引流、过程帖、创作者计划标签和“this video is literally a masterpiece, made with seedance”模板。作者名单重建：保留库里 AI 条目的作者（Nexoxh、niceaunties），新加 8 位在 Ego Lite 里看过近期视频的 AI 创作者；原来 38 位做人手作品的作者移进 `declined`，写明范围外。YouTube 的关键词也换成 AI 短片。名单和过程见 `docs/x-discovery.md`。

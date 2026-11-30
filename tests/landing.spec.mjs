@@ -1544,14 +1544,14 @@ test('the service worker serves a stored page and then the offline page once the
   } finally { proxy.closeAllConnections(); proxy.close(); await context.close(); }
 });
 
-// Videos holds creative videos only and filters them by how they were made (2026-11-20).
+// Videos holds creative videos only (2026-11-20), AI-made only since 2026-11-30, and filters them by form.
 test('the videos tab filters creative videos by how they were made, with the data\'s own counts', async ({page})=>{
  test.skip(!libraryCounts.by('videos'),'no creative video published yet');
  await page.goto('/zh/browse/videos');await hydrated(page);
  await expect(page.locator('h1')).toHaveText('创意视频');
  // Videos is its own page: Inspiration's tabs are not on it, and it is not one of theirs.
  await expect(page.locator('.insp-pills')).toHaveCount(0);await expect(page.locator('.insp-bar .insp-types')).toHaveCount(1);
- const types=page.locator('.insp-types button'),creative=[['动画短片','animation'],['特效合成','vfx'],['定格与手作','craft'],['代码与生成','generative'],['游戏与实时','real-time'],['实拍脑洞','live-action']];
+ const types=page.locator('.insp-types button'),creative=[['动画短片','animation'],['真人风格','live-action-style'],['音乐短片','music-video'],['特效合成','vfx']];
  const shown=creative.filter(([,key])=>libraryCounts.typeIn('videos',key));
  await expect(types).toHaveText([new RegExp(`^全部\\s*${libraryCounts.by('videos')}$`),...shown.map(([name,key])=>new RegExp(`^${name}\\s*${libraryCounts.typeIn('videos',key)}$`))]);
  for(const name of ['交互','动效','品牌'])await expect(types.filter({hasText:name})).toHaveCount(0);

@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [20, 27]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [20, 29]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -29,7 +29,13 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // The 2026-11-29 takedowns (tests, demos, showcases, a tool promo) are confirmed rejects, the Beethoven test among them.
   const owner = items.filter(i => i.labelSource === 'owner 2026-11-29');
   assert.equal(owner.length, 11); assert.ok(owner.every(i => i.rubric === 'video' && i.label === 'reject' && i.labelStatus === 'confirmed'));
-  assert.ok(owner.some(i => i.id === 'x-2124524949427958240' && i.calibration));
+  // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
+  // tell a scope rejection from a quality one; the AI items keep their own labels.
+  const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin']);
+  for (const i of items.filter(i => i.rubric === 'video' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
+  assert.equal(items.filter(i => i.labelSource?.startsWith('owner 2026-11-30')).length, 15);
+  assert.deepEqual(['x-2125528315041829066', 'x-2121622857008685124'].map(id => by(id).label), ['accept', 'accept']);
+  assert.ok(by('x-2121906990889017411').calibration, 'the crosswalk is the prompt\'s out-of-scope example');
 });
 
 const item = (id, rubric, label, extra = {}) => ({ id, rubric, label, source: 'x', ...extra });

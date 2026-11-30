@@ -39,7 +39,7 @@ ${IP_RULE}
 ${AI_RULE}
 ${rubricBlock('video', { outOfScope: `${VIDEO_OUT_OF_SCOPE}; a course or tips list; a talk, interview, podcast, vlog, reaction or commentary; a compilation of other people's work (the not-original veto); pictures too unclear to describe` })}
 
-Card fields: write notes on what makes it fun or clever.
+Card fields: write notes on what makes it fun or clever, not on which model made it.
 ${TAG_GUIDE}
 Do not invent: no names, claims or tools the pictures and the text do not show.
 
@@ -49,7 +49,7 @@ ${answerBlock('video', VIDEO_CARD)}`;
 export function entryFor(candidate, verdict, at) {
   const channelUrl = candidate.channelUrl ?? null;
   return {
-    id: `yt-${candidate.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ...(verdict.ai ? { ai: true } : {}), url: `https://www.youtube.com/watch?v=${candidate.id}`, source: 'link-only',
+    id: `yt-${candidate.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ai: true, url: `https://www.youtube.com/watch?v=${candidate.id}`, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: candidate.channel, kind: 'youtube-video', designer: null,
     checkedAt: at.slice(0, 10), addedAt: at, verification: 'public-video', mobile: 'not-tested',
     video: { platform: 'youtube', id: candidate.id, channel: candidate.channel, channelUrl, ...(candidate.publishedAt ? { date: candidate.publishedAt.slice(0, 10) } : {}), ...(candidate.seconds ? { seconds: candidate.seconds } : {}) },

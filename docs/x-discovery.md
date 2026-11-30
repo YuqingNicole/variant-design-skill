@@ -31,9 +31,9 @@ node website/scripts/x-discovery.mjs --plan            # 不开浏览器，列�
 website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lite）
 ```
 
-- **加人之前**：在登录的 Ego Lite 里用 `from:<handle> filter:videos -filter:replies` 看最近几条视频。只收自己做原创、非设计的创意视频（动画、特效、定格与手作、代码生成、游戏与实时、实拍脑洞；分类定义见 RFC-008 §8 末尾）的人。同人账号、转发或策展账号（例如 @morrre_dsgn）、卖素材和接委托为主的、教程和课程为主的、官方工作室和 MV 导演，都不收。
+- **加人之前**：在登录的 Ego Lite 里用 `from:<handle> filter:videos -filter:replies` 看最近几条视频。2026-11-30 起只收**用生成式 AI 做原创创意短片**的人（AI 短片、动画、段子、音乐短片；范围和分类见 RFC-008 §8「只收 AI 之后」）。人手做的作品再好也不收（进 `declined`，写“out of scope”）。同人账号（包括 AI 做的名作同人）、转发或策展账号、模型测试和工具推广为主的、卖提示词或“评论领提示词”的、教程和工作流拆解为主的、模型公司和工具的官方账号、创作者计划带货帖（#dreaminacpp 之类），都不收。
 - **删人**：同人或转发多了就删掉；只发同人或转发的，再加进 `skipHandles` 写明原因，关键词搜索也会跳过它。
-- **建议**：`suggest` 列出视频 tab 里已收条目的作者中，不在名单、`declined` 和 `skipHandles` 里的人；每天的 PR 描述末尾也会附上。只建议，不会自动加。
+- **建议**：`suggest` 列出视频 tab 里已收的 AI 条目（`"ai": true`）的作者中，不在名单、`declined` 和 `skipHandles` 里的人；每天的 PR 描述末尾也会附上。只建议，不会自动加。
 - `x-authors.mjs` 写回文件时保持一人一行的格式，加一个人只改一行。
 
 ## 名单从哪来（2026-11-28）
@@ -42,3 +42,15 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 - 在 Ego Lite 里读了这 16 人的关注列表（每人约 50 个），按简介筛出动画、3DCG、特效、着色器、定格等创作者约 150 人，再读第二轮（新入选的 8 人的关注列表）。对其中约 95 人用 `from:` 搜索看了近半年的视频帖，收 18 人，`declined` 记了 12 个看过不收的典型。另有 @akella（库里已有一条 Web 设计条目）也在名单上，因此不会被搜。
 - 读关注者的转发列表没成功：个人主页时间线读不出转发标记，这次只用了关注列表。
 - 名单共 34 人，其中 17 人会被搜（另 17 人库里已有作品）。过程和数据见 `docs/research/2026-11-28-x-author-list.md`。
+
+## 名单重建：只收 AI（2026-11-30）
+
+维护者 2026-11-30 决定视频页只收 AI 创意视频（RFC-008 §8）。#373 删掉了库里 20 条人做的视频，它们的作者不再算“库里已有”，作者搜索会重新搜到，所以名单当天重建：
+
+- **保留**：库里 AI 条目的 X 作者 @Nexoxh、@niceaunties（都在库里，不会被搜，作为找人的起点）。@Nexoxh 近期的帖子大多是“Prompt in CS👇”和模型对比，预过滤会挡掉。
+- **新加 8 位**（在 Ego Lite 里用 `from:` 看过近期视频）：@Gossip_Goblin（超现实 AI 短片，The Seams of Mother Nature 1.48 万赞；之前有一条因暴力结尾被拒）、@kellyeld（自己写歌配 Midjourney + Veo 的音乐短片）、@ZunairaSaeedAi（原创连载《Dragon Life》）、@andresvandal（Higgsfield 做的暗黑童话短片）、@JoshDaws（AI 连续剧 Mary Sue）、@RoxaHQ（暗黑奇幻和科幻 AI 短片，原创性贴近门槛）、@japan_nobunaga（一分钟原创小故事，也发梗图和合集）、@Andrew_McGivern（群像 AI 连续剧 Conspiracy）。每人的 `why` 写了看到的具体作品和要注意的帖子类型。
+- **看过不收**（AI 但不合适，进 `declined`）：@maxescu（模型测试和工具推广）、@otakuai2345（哈利·波特同人）、@NeonGiallo（Dreamina 创作者计划帖）、@MandelDuck（真人和真实剧集的恶搞）。
+- **跳过账号**（`skipHandles`）：@AiwithBloodline、@Arisha_Hoqe、@Nely_Brooks（“this video is literally a masterpiece, made with seedance”模板，没有作者署名），@higgsfield_ai、@Kling_ai、@AkoolInc（AI 公司官方账号，片子是广告），@ViralOps_（GitHub 清单）。
+- **原来的 38 位人手作品作者**全部移进 `declined`，原因写“out of scope since 2026-11-30: human-made work, no generative AI”。
+- 库里另外 5 条 AI 作品的作者不在 X 上或没找到 X 账号：@ota.visual、@monsieur.marcel.cat、@0xkurtverism 在 Threads（Threads 视频目前在 Ego Lite 里手工挑，`threads-video-inbox.json`），Zoe Teo 和 Andrew Salter 在 YouTube（YouTube 发现只按关键词，没有频道名单）。
+- 关键词组、排除词和预过滤也换成 AI 短片的版本，见 RFC-008 §8「只收 AI 之后」。当天的干跑结果见 PR 描述。

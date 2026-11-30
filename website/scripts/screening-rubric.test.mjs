@@ -36,14 +36,19 @@ test('an AI-generated video with no visible human choices is held for review at 
   const top = { idea: 5, completeness: 5, craft: 5, originality: 5, shareability: 5 };
   assert.equal(bandFor('video', top, { ai: { generated: true, humanChoices: false } }).band, 'review');
   assert.equal(bandFor('video', top, { ai: { generated: true, humanChoices: true } }).band, 'accept');
-  assert.equal(bandFor('video', top, { ai: { generated: false } }).band, 'accept');
+  // The Videos tab is AI-only (owner, 2026-11-30): a piece that is not AI-made is out of scope before any score counts.
+  assert.deepEqual([bandFor('video', top, { ai: { generated: false } }).band, bandFor('video', top, { ai: { generated: false } }).outOfScope], ['reject', true]);
   const r = parseScreening(answer(top, { ai: true, name: 'Pirates' }), 'video', notes);
   assert.deepEqual([r.band, r.capped, r.ai], ['review', true, { generated: true, humanChoices: false }]);
   assert.match(r.reason, /AI-generated with no visible human choices/);
 });
 
 test('the calibration items land in the bands the standard gives them', () => {
-  const totals = { "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'A crosswalk turns into a staircase in the sky': 34, 'Beaver Moon mixed-media stop-motion': 33, 'Beethoven line animation test': 23, 'AI felt-look pirate short': 28, 'Low-poly cat walk cycle': 22 };
+  const totals = { "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'AI felt-look pirate short': 28,
+    "Andrew Salter's JAILBIRD: prison through a chicken's eyes (AI short)": 33, "Kurt Loy's Ziela: superhuman reflexes, ordinary lunch problems (AI short)": 32, "niceaunties' Nice Shower: a jelly-faced bathroom (AI short)": 31 };
+  // Every scored video example is AI-made, and the human-made crosswalk that used to be an accept is now an out-of-scope example.
+  for (const c of CALIBRATION.video.filter(c => c.scores)) assert.equal(c.ai?.generated, true, c.name);
+  assert.ok(CALIBRATION.video.some(c => c.vetoes?.includes('out-of-scope') && /crosswalk/.test(c.name)));
   for (const [kind, items] of Object.entries(CALIBRATION)) for (const c of items) {
     const r = bandFor(kind, c.scores ?? {}, { vetoes: c.vetoes ?? [], ai: c.ai });
     assert.equal(r.band, c.band, c.name);
@@ -53,19 +58,24 @@ test('the calibration items land in the bands the standard gives them', () => {
 
 test('parseScreening checks every dimension, the veto codes and the reasons, and asks for card notes only when not rejected', () => {
   const ok = { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 4 };
-  const r = parseScreening(`Here: ${answer(ok, { ai: false, name: 'Stairs' })}`, 'video', notes);
+  const r = parseScreening(`Here: ${answer(ok, { ai: true, humanChoices: true, name: 'Stairs' })}`, 'video', notes);
   assert.deepEqual([r.band, r.total, r.notes.name, r.scores.idea.reason], ['accept', 34, 'Stairs', 'idea line']);
   assert.match(r.reason, /^Score 34\/40 → accept\. Weakest: completeness 4/);
   // A rejection by score needs no card; a review does.
-  assert.equal(parseScreening(answer({ ...ok, idea: 1 }, { ai: false }), 'video', notes).band, 'reject');
-  assert.throws(() => parseScreening(answer({ idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: false }), 'video', notes), /"name"/);
+  assert.equal(parseScreening(answer({ ...ok, idea: 1 }, { ai: true, humanChoices: true }), 'video', notes).band, 'reject');
+  assert.throws(() => parseScreening(answer({ idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: true, humanChoices: true }), 'video', notes), /"name"/);
+  // The scope gate: "ai": false is an out-of-scope rejection, whatever the scores, with no scores or card needed.
+  const human = parseScreening(answer(ok, { ai: false, name: 'Stairs' }), 'video', notes);
+  assert.deepEqual([human.band, human.vetoes, human.total, human.ai], ['reject', ['out-of-scope'], null, { generated: false }]);
+  assert.match(human.reason, /^Veto out-of-scope: not AI-made/);
+  assert.equal(parseScreening('{"vetoes": [], "ai": false}', 'video', notes).band, 'reject');
   const vetoed = parseScreening('{"vetoes": ["fan-work"], "reason": "Sonic and Tails."}', 'video', notes);
   assert.deepEqual([vetoed.band, vetoed.reason, vetoed.total], ['reject', 'Veto fan-work: Sonic and Tails.', null]);
   for (const bad of [
     '', '{"accept": true}', '{"vetoes": ["template"], "reason": "x"}', '{"vetoes": ["fan-work"]}',
-    answer({ ...ok, idea: 6 }, { ai: false }), answer({ ...ok, idea: 4.5 }, { ai: false }),
-    answer({ idea: 5, completeness: 4, craft: 4, originality: 4 }, { ai: false }), answer(ok, {}),
-    JSON.stringify({ vetoes: [], scores: { ...Object.fromEntries(Object.keys(ok).map(k => [k, { score: 4, reason: '' }])) }, ai: false }),
+    answer({ ...ok, idea: 6 }, { ai: true }), answer({ ...ok, idea: 4.5 }, { ai: true }),
+    answer({ idea: 5, completeness: 4, craft: 4, originality: 4 }, { ai: true }), answer(ok, {}),
+    JSON.stringify({ vetoes: [], scores: { ...Object.fromEntries(Object.keys(ok).map(k => [k, { score: 4, reason: '' }])) }, ai: true }),
   ]) assert.throws(() => parseScreening(bad, 'video', notes), undefined, bad);
   // `template` is a design veto, `fan-work` a video one.
   assert.equal(parseScreening('{"vetoes": ["template"], "reason": "A builder demo."}', 'design', notes).band, 'reject');
@@ -79,6 +89,8 @@ test('the prompt blocks name every veto for their kind, the scale, the threshold
     if (v.kinds.includes('video')) assert.match(video, new RegExp(`- ${v.code}: `)); else assert.doesNotMatch(video, new RegExp(`- ${v.code}: `));
   }
   assert.match(design, /out-of-scope: NOT A SITE/); assert.match(video, /humanChoices/); assert.doesNotMatch(design, /humanChoices/);
+  assert.match(video, /collects AI-made video only[^\n]*"ai": false is rejected as out of scope/); assert.doesNotMatch(design, /AI-made video only/);
+  assert.match(video, /model comparison \("X vs Y"/); assert.match(video, /prompt bait/);
   assert.match(design, /when you are unsure, give the lower score/);
   assert.match(answerBlock('design', '"name": "<n>"'), /"learnability": \{"score": <1-5>, "reason": "<one line>"\}\}, "name": "<n>"\}/);
 });
@@ -90,7 +102,7 @@ test('site-builder subdomains are caught by host, real domains are not', () => {
 });
 
 test('the review section lists one line per candidate, and the inbox record keeps the scores', () => {
-  const s = parseScreening(answer({ idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: false, name: 'Test' }), 'video', notes);
+  const s = parseScreening(answer({ idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: true, humanChoices: true, name: 'Test' }), 'video', notes);
   assert.deepEqual(reviewLines([]), []);
   const lines = reviewLines([['@a 1', '1', s, 'Test']]);
   assert.match(lines[1], /Held for review \(1\)/); assert.match(lines[2], /^~ 1 27\/40 Test \(@a 1\)\. Score 27\/40 → review/);

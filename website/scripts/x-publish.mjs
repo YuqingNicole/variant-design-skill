@@ -17,31 +17,30 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/x-post-inbox.json');
 const dataPath = path.resolve(here, '../src/inspiration-data.ts');
 
-// The Videos tab collects fun, creative videos that are not design work (maintainer, 2026-11-20); the tag is how a video was made,
-// and inspiration-sections.ts files a video under `videos` by it. Design videos already in the library stay under `design-motion`.
-// 2026-11-28 (owner-approved tag review): Humor never fit, because it is a tone and every other tag is a medium, so it went and a
-// filmed joke is Live action; Real-time came in for games and engine or browser worlds, which had been split across Generative and Animation.
-export const TAGS = ['Animation', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action'];
+// The Videos tab collects fun, creative videos that are not design work (maintainer, 2026-11-20), and since 2026-11-30 only AI-made
+// ones (owner): short films, gags and music videos whose pictures were made with generative AI by the person posting them.
+// The tag is the form a piece takes, and inspiration-sections.ts files a video under `videos` by it. The earlier medium tags
+// (Craft, Generative, Real-time, Live action) described how people made things by hand or in code; for AI work the medium is always
+// the same, so they would have put every entry under one tag. Comedy is not a tag for the reason Humor left on 2026-11-28: it is
+// a tone, and most AI shorts in the library are funny, so it would hold nearly everything.
+export const TAGS = ['Animation', 'Live-action style', 'Music video', 'VFX'];
 // Shared with youtube-publish.mjs, so both sources apply one definition of what belongs in the tab.
-export const SCOPE = `The Videos tab holds fun, creative short videos that have nothing to do with design: animation, visual effects, stop-motion and handmade craft, generative or code-made visuals, games and real-time worlds, and clever or funny live-action ideas. A viewer should enjoy it or want to share it.`;
-// One tag per video, by how it was made. The rules are checked in order and the first that fits wins, so a borderline video has one answer.
-// The examples are real library entries as tagged on 2026-11-28; those taken down on 2026-11-29 were swapped for entries still in the tab.
-export const TAG_GUIDE = `Pick exactly one tag by how the video was made. Go through these in order and take the first that fits:
-1. VFX: the point is an effect (an explosion, a portal, a black hole, a world cracking apart), either composited into real footage or built as an effect in an engine. Examples: a filmed crosswalk whose stripes rise into steps above the clouds; two spaceships colliding above Earth.
-2. Craft: what you see was physically made by hand: stop-motion with clay, paper, felt or toys, collage, puppets, costumes, models. Examples: brick figures eating a real cookie frame by frame; a stack of printed moon photos shot as stop-motion. A video that only looks handmade but was rendered or AI-generated is not Craft.
-3. Generative: the picture is computed by rules the author wrote or prompted into code (a shader, a physics or fluid simulation, a procedural or endless world), and that system is the subject. Examples: a pickup truck crash test in a real-time sand simulation; an artificial ecosystem living inside a cube.
-4. Real-time: a game, or a world built in a game engine or the browser (Unreal, Unity, Godot, Roblox, three.js), shown as a place someone plays, walks or flies through, rather than as an effect or a simulation. Examples: blasting a dam with dynamite in a VRChat world; a VRChat world built around tossing fried rice.
-5. Animation: an animated film made frame by frame or keyframed, 2D, 3D or hand-drawn, including AI-generated animated shorts. Examples: a hand-drawn D&D comedy short; a short starring the author's own character, Mini Mizumiya; an AI felt-look pirate short.
-6. Live action: filmed people, animals or places where the idea happens in front of the camera (forced perspective, in-camera tricks, performance, a filmed sketch or joke) with no effect, animation or handmade object as the point.
-Humour is a quality, not a tag: a funny video takes the tag of how it was made.`;
-// The AI marker (2026-11-28) is a separate yes/no, so a reader can tell AI-made work at a glance without a tag of its own.
-export const AI_RULE = `Also set "ai": true when the post text or the frames say generative AI made a substantial part of what you see: the frames or footage, the characters, textures or models, or the code that renders the scene (for example "made with AI", "prompt below", a named image or video model, or "Opus wrote this"). Otherwise set "ai": false. Using AI is not a reason to reject; the other rules still apply.`;
-export const SCOPE_REJECTS = `design work of any kind (interfaces, apps, websites, logos, brand identities, posters, print, typography, product or UI animation); ads, trailers and official music videos; pranks or stunts that hurt or humiliate someone; sexual, violent or shock content`;
+export const SCOPE = `The Videos tab holds fun, creative short videos made with generative AI that have nothing to do with design: AI short films and animated shorts, skits and gags, music videos, and AI effects in the author's own footage, made by the person posting them. Human-made work with no generative AI, however good, is outside this tab. A viewer should enjoy it or want to share it.`;
+// One tag per video, by its form. The rules are checked in order and the first that fits wins, so a borderline video has one answer.
+export const TAG_GUIDE = `Pick exactly one tag by the form of the video. Go through these in order and take the first that fits:
+1. Music video: made to a song, usually the author's own, and the edit follows the music (lyrics, beats, a performance). Example: a song the author wrote, set to Midjourney images animated with Veo.
+2. VFX: the author's own filmed footage with an AI-generated effect, creature or transformation composited into it; the real footage is the base.
+3. Live-action style: fully generated, but it looks filmed: photoreal people, animals or places, shot like live action. Examples: a prison seen through a chicken's eyes; a cat that cleans the kitchen the wrong way.
+4. Animation: fully generated with an animated look: 3D cartoon, 2D or anime, or a clay, felt or stop-motion look. Examples: a felt-look pirate captain and a giant octopus; a jelly-faced bathroom in the author's own aunties world.
+Comedy is a quality, not a tag: a funny video takes the tag of its form.`;
+// The AI marker (2026-11-28) is now the scope itself: every entry in the tab carries "ai": true, and false is out of scope.
+export const AI_RULE = `Set "ai": true when the post text, title or description, or the frames, show that generative AI made a substantial part of the pictures: the footage, the characters or the animation (for example "made with AI", "AI short film", #aifilm, a named image or video model such as Sora, Veo, Kling, Runway, Midjourney, Pika, Hailuo or Seedance, or a model's watermark in the frames). A look alone is not evidence: polished CG, stop-motion or animation with no such sign is "ai": false. Code written by an AI that renders a scene does not count. When "ai" is false the video is out of scope.`;
+export const SCOPE_REJECTS = `not made with generative AI, or no evidence that it was (the AI rule above); design work of any kind (interfaces, apps, websites, logos, brand identities, posters, print, typography, product or UI animation); ads, trailers and official music videos, including a brand's or an AI company's own film; pranks or stunts that hurt or humiliate someone; sexual, violent or shock content`;
 // Fan work of someone else's characters is out even when the craft is good (owner, 2026-11-26): the model accepted a Bonnie-like
 // animatronic and Sega's Whisper the Wolf while rejecting Looney Tunes and TUGS fan work in the same batches, so the rule is spelled out.
 export const IP_RULE = `Reject fan work: a video whose main characters are existing characters from someone else's franchise or IP, however good the craft. That covers games, anime, cartoons, comics, films, TV, toys and mascots, for example Five Nights at Freddy's animatronics (Freddy, Bonnie, Chica, Foxy), Sonic characters (Sonic, Tails, Shadow, Whisper the Wolf), Pokémon, Mario, Looney Tunes, Disney or Pixar characters, TUGS, Hazbin Hotel, anime heroes and Minecraft mobs. Fan art, fan animation, fan remakes, "my version of", redesigns, crossovers, cosplay, and an "OC" that is plainly a known character in another name all count. If a character looks like it might come from an existing franchise and you cannot tell it is the author's own, reject. Original characters in a familiar style or medium (a voxel world, a cartoon look, a furry or mascot suit) are fine when nothing ties them to an existing franchise. Also reject shots made for someone else's video, a commission or a client excerpt ("for @someone's video", "commissioned by", "my part in"): the finished work belongs to someone else.`;
 // The source's own `out-of-scope` veto and card fields for the material benchmark (screening-rubric.mjs); youtube-publish.mjs shares both.
-export const VIDEO_OUT_OF_SCOPE = `${SCOPE_REJECTS}; a montage of clips; a tutorial or "how to"; frames too unclear to describe`;
+export const VIDEO_OUT_OF_SCOPE = `${SCOPE_REJECTS}; a montage of clips; a tutorial, workflow breakdown or "how to"; a model test or comparison; frames too unclear to describe`;
 export const VIDEO_CARD = `"name": "<short title, at most 60 characters>", "tag": "<one of ${TAGS.join(', ')}>", "focus": {"zh": "<what happens and what makes it fun or clever, one sentence, at most 300 characters>", "en": "<same, in English>"}, "application": {"zh": "<the idea worth borrowing, a short phrase>", "en": "<same, in English>"}`;
 const cjk = /[㐀-鿿]/, latin = /[A-Za-z]{3}/;
 
@@ -78,7 +77,7 @@ ${IP_RULE}
 ${AI_RULE}
 ${rubricBlock('video', { outOfScope: VIDEO_OUT_OF_SCOPE })}
 
-Card fields: write notes on what makes it fun or clever.
+Card fields: write notes on what makes it fun or clever, not on which model made it.
 ${TAG_GUIDE}
 Do not invent: no names, claims or tools the frames and the text do not show. Keep the author's own credit if the text gives one.
 
@@ -112,7 +111,8 @@ export function entryFor(candidate, meta, verdict, at) {
   const entry = draftEntry(post, meta, verdict.tag, at);
   // X labels Indonesian `in`; the library writes the standard code, as the earlier batches did.
   const lang = { in: 'id' }[entry.post.lang] ?? entry.post.lang;
-  return { ...entry, name: verdict.name, ...(verdict.ai ? { ai: true } : {}), focus: verdict.focus, application: verdict.application, post: { ...entry.post, lang } };
+  // Everything that reaches the tab is AI-made (the scope gate in screening-rubric.mjs), so the marker is set, not asked.
+  return { ...entry, name: verdict.name, ai: true, focus: verdict.focus, application: verdict.application, post: { ...entry.post, lang } };
 }
 
 // `draft` is the card a review-band row would publish (review-queue.mjs); a new decision replaces it.
