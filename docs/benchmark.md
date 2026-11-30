@@ -51,6 +51,8 @@
 
 `node website/scripts/benchmark.mjs [--only id,id] [--rubric design|video] [--jobs n] [--json 文件]`：按各来源同样的步骤（X 抽 6 帧、网站开 Chrome 截前三屏）对每条打分，干跑，不写收件箱和库，也不做“库里已有”的检查。维护者加的 X 设计帖子用视频帧加设计标准打分（视频页的提示词会把设计作品当范围外拒掉）。输出每条的标签和模型结果，以及每类的分档一致率、“收或不收”一致率、否决命中、和校准估分的差，按维度列出收、待审、拒三组的平均分（差距越大，这个维度越能区分好坏）。每条一次模型调用，40 条大约 20–40 分钟。首次运行结果见 `docs/research/2026-11-28-material-benchmark-run.md`。
 
+**范围变更（维护者 2026-11-30）**：视频页只收 AI 创意视频，人做的 20 条从库里删掉（收件箱那行改 `rejected`，原因 `Videos tab is AI creative only (owner 2026-11-30)`）。它们不是质量不够，只是不在新范围里，所以**不进测试集当拒**；测试集里原来标收的 6 条（斑马线变台阶、Beaver Moon、D&D 短片、积木人吃曲奇、沙地皮卡撞车、朋友圈动画片头）标签不变，校准样本也不变，因为它们衡量的是质量而不是范围。每天的发现和筛选脚本这次没改，要不要只收 AI 另行决定。
+
 每月重跑一次。一致率低于 80% 的维度改定义或加例子；维护者新发来的“加入”和“撤下”补进测试集，标签改成 `confirmed`。门槛数字是第一版，第一次跑完后再调。
 
 ---
@@ -65,3 +67,4 @@ The material standard approved by the owner on 2026-11-28 (source: the Claude do
 - The model returns a veto list or a 1–5 score with a one-line reason per dimension; the code computes the weighted total, floors and band. Scores and reasons are stored in the inbox row as `screening`, not shown on the site. The document's calibration items are in the prompts.
 - **Review band**: rows are kept as `review` with the card they would publish (`draft`, plus `draftPreview` for sites) and listed one line each under "Held for review" in the weekly pull request. The owner replies 收 (accept) or 拒 (reject) per id; `node website/scripts/review-queue.mjs accept|reject <id>` applies it (`list` shows the queue). A week with only review items still opens a pull request.
 - **Benchmark set**: `website/content/benchmark.json`, 47 real inbox items. Labels are drafts for the owner to correct, except the 11 Videos entries the owner took down on 2026-11-29 (tech demos, tests, game or tool showcases, a tool promo), which are confirmed rejects (`labelSource: "owner 2026-11-29"`). The Beethoven calibration item moved from review to reject with them. `node website/scripts/benchmark.mjs` screens them in dry run and prints band agreement, collect-or-not agreement, veto hits, distance from the calibration estimates, and per-dimension mean scores by label. Rerun monthly; change a dimension's definition or examples when its agreement falls under 80%.
+- **Scope change (owner, 2026-11-30)**: the Videos tab holds AI creative videos only. The 20 human-made entries were removed and their inbox rows rejected with `Videos tab is AI creative only (owner 2026-11-30)`. They are out of scope, not bad, so they are not added to the benchmark set as rejects; the six already labelled accept keep their labels, and the calibration items are unchanged. The discovery and screening scripts are unchanged; limiting daily discovery to AI is a separate decision.

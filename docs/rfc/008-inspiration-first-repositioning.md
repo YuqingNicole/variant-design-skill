@@ -166,4 +166,6 @@
 
 同一次修订撤下两条同人作品（Charlie and Lola 纸片翻拍、The Binding of Isaac 黏土短片，违反 2026-11-26 的同人规则），逐条前后对照见 `docs/research/2026-11-28-videos-tag-review.md`。回归：`website/scripts/inspiration-sections.test.mjs`（分类映射、库里视频条目都用现行分类、AI 标记只在视频上）、`x-publish.test.mjs` 和 `youtube-publish.test.mjs`（规则顺序和例子、`ai` 必填）、`tests/landing.spec.mjs`（视频页筛选、AI 角标和详情标签）。
 
+**视频页只收 AI 创意视频（2026-11-30，维护者决定）**：视频页的范围从「有趣的创意视频」收窄为「AI 创意视频」。库里 27 条视频里，7 条带 `"ai": true` 的留下（AI 毛毡海盗、Nice Shower、Come Find Me、外星人搭讪、JAILBIRD、Marcel、Ziela）；另外 20 条逐条重看了帖子正文、画面和筛选记录，都没有 AI 参与的迹象，全部删掉（条目、`x-media.json` 和 `reference-facets.json` 的记录；收件箱那行改 `rejected`，原因 `Videos tab is AI creative only (owner 2026-11-30)`）。它们不进 `benchmark.json` 当拒，见 `docs/benchmark.md`。删完以后 7 条都是动画短片，其他五类没有内容，按空分类规则不显示筛选项；上面分类规则里举的例子多数已不在库里，规则本身不变。X 作者名单不动。每天的发现和筛选脚本（`x-publish.mjs`、`youtube-publish.mjs`、`threads-publish.mjs`）这次没改，仍会收人做的创意视频；要不要只收 AI 另行决定。另外，`x-discovery.mjs` 会跳过库里已有条目的作者，这 20 位作者的条目删掉后，下次作者搜索会重新搜到他们。
+
 **收录门槛（2026-11-28，维护者批准）**：视频页和网站的筛选按素材识别标准逐项打分，收、待审、拒由代码按加权分定，待审的不自动上线。维度、门槛、否决清单、待审处理和测试集见 `docs/benchmark.md`。
