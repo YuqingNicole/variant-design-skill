@@ -108,3 +108,8 @@ test('the review section lists one line per candidate, and the inbox record keep
   assert.match(lines[1], /Held for review \(1\)/); assert.match(lines[2], /^~ 1 27\/40 Test \(@a 1\)\. Score 27\/40 → review/);
   assert.deepEqual(Object.keys(record('video', s, 'T')), ['rubric', 'band', 'total', 'max', 'vetoes', 'scores', 'ai', 'at']);
 });
+
+test('the shock veto counts suggestive framing and innuendo without nudity (Fishbowl Spartacus, owner takedown 2026-11-30)', () => {
+  const video = rubricBlock('video', { outOfScope: 'X' });
+  assert.match(video, /- shock: sexual or suggestive.*innuendo without any nudity.*keep swinging boy/);
+});

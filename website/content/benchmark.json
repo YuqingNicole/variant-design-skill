@@ -916,6 +916,27 @@
         "handle": "Gossip_Goblin",
         "likes": 0
       }
+    },
+    {
+      "id": "x-2124541100480180361",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-11-30: suggestive, below bar (Fishbowl Spartacus, published by #376: an oiled shirtless hero with a woman's hand on his chest and the line \"Quit counting and keep swinging boy!\"; sexualised framing without nudity); the shock veto quotes it as its example, so also a calibration item",
+      "calibration": true,
+      "candidate": {
+        "id": "2124541100480180361",
+        "url": "https://x.com/Gossip_Goblin/status/2124541100480180361",
+        "handle": "Gossip_Goblin",
+        "likes": 5263
+      },
+      "labelSource": "owner 2026-11-30 (takedown: suggestive)",
+      "expected": {
+        "vetoes": [
+          "shock"
+        ]
+      }
     }
   ]
 }

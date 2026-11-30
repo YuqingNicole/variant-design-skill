@@ -5032,9 +5032,10 @@
       "likes": 5263,
       "group": "manual",
       "query": "Ego Lite: #374 dry-run pick (listed author)",
-      "status": "published",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
+      "reason": "owner takedown 2026-11-30: suggestive, below bar",
       "watched": true,
-      "entry": "x-gossip_goblin-180361",
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -5068,8 +5069,7 @@
           "humanChoices": true
         },
         "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
+      }
     },
     {
       "id": "2126319076050166036",
