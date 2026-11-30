@@ -32,7 +32,7 @@ export async function ask(url, image, questions = question, { timeout = 120000 }
 
 // What the work is, from the kind of reference alone (the model is not asked): sites are websites, videos are film or motion.
 export function mediumOf(item) {
-  if (item.kind === 'social-post' || item.kind === 'youtube-video') return sections.sectionOf(item) === 'videos' ? 'film' : 'motion-graphics';
+  if (['social-post', 'youtube-video', 'platform-video'].includes(item.kind)) return sections.sectionOf(item) === 'videos' ? 'film' : 'motion-graphics';
   return 'website';
 }
 export function draftFor(item, p) {
@@ -46,6 +46,8 @@ const download = async url => { const res = await fetch(url, { signal: AbortSign
 async function imageOf(item, dir, media, capture) {
   if (item.kind === 'social-post') { const m = media[item.id]; if (!m?.poster) throw new Error('no stored video poster'); return download(m.poster); }
   if (item.kind === 'youtube-video') return download(`https://i.ytimg.com/vi/${item.video?.id}/hqdefault.jpg`);
+  // A video on another platform has a poster only where the platform publishes a stable one; without it there is nothing to judge.
+  if (item.kind === 'platform-video') { if (!item.video?.poster?.url) throw new Error('no stored platform poster'); return download(item.video.poster.url); }
   const file = path.join(dir, `${item.id}.png`); await capture(item.url, file); return { bytes: await fs.readFile(file), type: 'image/png' };
 }
 

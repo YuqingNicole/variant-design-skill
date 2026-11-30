@@ -9572,6 +9572,253 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/dada-2026/"
+  },
+  {
+    "id": "bilibili-BV19iLv6bEKh",
+    "name": "Forever World: when nobody can die",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV19iLv6bEKh/",
+    "source": "link-only",
+    "focus": {
+      "zh": "《永生世界》的片名就是设定：全世界的人都不会死了。画面里是层层叠叠望不到顶的城市、挤满职员的大公司“万事通”和冒着绿烟的工厂；暗巷里一个人说“如果你们想再揍我一顿的话”——死不了，挨打也就没有尽头。漫画风的人物从头到尾长相一致。",
+      "en": "The title is the premise: nobody in the world can die any more. The frames show a city stacked out of sight, a megacorp called Wanshitong packed with staff and a factory venting green smoke; in a back alley a man says “if you want to beat me up again”. When no one can die, a beating never has to end. The comic-style characters keep the same faces throughout."
+    },
+    "application": {
+      "zh": "把一个美好的愿望推到极端，再从电梯、工位、挨打这些日常细节里找它的代价。",
+      "en": "Push a wish to its extreme, then find its cost in everyday details: a lift, a desk, a beating."
+    },
+    "publisher": "胡搞瞎搞MessAround",
+    "kind": "platform-video",
+    "designer": "胡搞瞎搞MessAround",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T12:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV19iLv6bEKh",
+      "channel": "胡搞瞎搞MessAround",
+      "channelUrl": "https://space.bilibili.com/80230166",
+      "date": "2026-05-22",
+      "seconds": 415,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/72fa2be708c48ca3e74b471c4ad0b4504268721e.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1KTwCzsEqR",
+    "name": "One in Billions: a feeling dad, a reasoning daughter",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1KTwCzsEqR/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黏土质感的父女在帐篷里过夜：爸爸讲露营的浪漫，女儿一本正经地用原始人怕黑、催产素这类科学解释接话，画面跟着跳到篝火边的原始人和星空里相撞的天体，最后落在片名《几十亿分之一》上。",
+      "en": "A clay-look father and daughter spend the night in a tent. He talks up the romance of camping; she answers, deadpan, with science about early humans fearing the dark and about oxytocin, and the film cuts to a cave-man campfire and colliding planets before landing on the title, “one in billions”."
+    },
+    "application": {
+      "zh": "让一对性格相反的人物把同一件事讲两遍：一个讲感受，一个讲原理，温度落在两人之间。",
+      "en": "Tell one moment twice through opposite characters, one by feeling and one by reasoning, and let the warmth sit between them."
+    },
+    "publisher": "拓星研究所",
+    "kind": "platform-video",
+    "designer": "拓星研究所",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T12:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1KTwCzsEqR",
+      "channel": "拓星研究所",
+      "channelUrl": "https://space.bilibili.com/10465620",
+      "date": "2026-03-19",
+      "seconds": 356,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/02af70de20342e3025b419d3e04c87be7b859522.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1grgf61Ejx",
+    "name": "Little Meng: the goddess of forgetting retires",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1grgf61Ejx/",
+    "source": "link-only",
+    "focus": {
+      "zh": "《小孟来了》：管遗忘的孟婆要退休了，年轻的小孟来接班。冥界像一间档案柜林立的普通办公室，一个年轻人在病床边和家人告别；简介说小孟以为孟婆只负责让人忘记，后来才明白有些人得先好好告别。结尾老孟婆的嘱托却是：“帮我把电脑上的浏览记录删掉。”",
+      "en": "Meng Po, the goddess who makes the dead forget, is retiring, and young Xiao Meng takes over. The underworld is an ordinary office lined with filing cabinets, and a young man says goodbye to his family from a hospital bed. The description says Xiao Meng thought the job was only about forgetting, then learned some people must first say a proper goodbye. Old Meng Po's last request: “delete the browsing history on my computer.”"
+    },
+    "application": {
+      "zh": "把神话角色放进上班族的日常（交接、档案、电脑），庄重和好笑可以在一句台词里切换。",
+      "en": "Drop a mythic figure into office routine (a handover, files, a computer) so one line can switch from solemn to funny."
+    },
+    "publisher": "艺类分子",
+    "kind": "platform-video",
+    "designer": "艺类分子",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T12:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1grgf61Ejx",
+      "channel": "艺类分子",
+      "channelUrl": "https://space.bilibili.com/3707001943100300",
+      "date": "2026-07-27",
+      "seconds": 386,
+      "poster": {
+        "url": "https://i2.hdslb.com/bfs/archive/d74c0025ee93641c533fafdd64f0ad00164a6c95.jpg@640w_480h_1c.webp",
+        "width": 640,
+        "height": 480
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "douyin-7636435487360634483",
+    "name": "Lu You and his cat: a Song poet stays in",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.douyin.com/video/7636435487360634483",
+    "source": "link-only",
+    "focus": {
+      "zh": "《南宋第一猫奴》：水墨风的陆游带着书童去集市买回一只黑白猫，喂它、给它起名，雪后的田埂上一人一童一猫回家，最后落在“铁马冰河入梦来”。简介点出笑点：同题两首诗里，这句之前那首写的是“溪柴火软蛮毡暖，我与狸奴不出门”。",
+      "en": "In ink-wash style, the poet Lu You and a young servant buy a black-and-white cat at the market, feed it and name it, and walk home along snowy field paths, ending on his famous line about armoured horses and frozen rivers in his dreams. The description supplies the joke: the companion poem written just before it says he and his cat would not leave the house."
+    },
+    "application": {
+      "zh": "在人人会背的名句旁边，找一句没人注意的，把历史人物写成可亲的普通人。",
+      "en": "Beside a line everyone knows, find the one nobody notices, and make the historical figure an ordinary, likeable person."
+    },
+    "publisher": "寥若ˇ晨星",
+    "kind": "platform-video",
+    "designer": "寥若ˇ晨星",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T12:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "douyin",
+      "id": "7636435487360634483",
+      "channel": "寥若ˇ晨星",
+      "channelUrl": "https://www.douyin.com/user/MS4wLjABAAAAIiHECadgxOjfR_YKK3vR1Q8NoadoJ_bnngKL7DiPxbo",
+      "date": "2026-05-06",
+      "seconds": 146
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1kBNm6nEVG",
+    "name": "Odd Pet Shop: the takoyaki octopus fears the menu",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1kBNm6nEVG/",
+    "source": "link-only",
+    "focus": {
+      "zh": "《神奇异宠店》上新：店里的“宠物”全是食物成了精——虾仁做身子的鸡、章鱼小丸子长出八条腿、草莓河马和草莓犀牛、烤串孔雀。顾客边逛边逗，转头就举着烤串干杯，章鱼小丸子哭着问：我会不会也被你们吃掉？",
+      "en": "New arrivals at the Odd Pet Shop are all food come to life: a chicken made of shrimp, a takoyaki ball with octopus legs, strawberry hippos and rhinos, a skewer peacock. Customers coo over them, then raise skewers in a toast, and the takoyaki asks in tears whether it will be eaten too."
+    },
+    "application": {
+      "zh": "把两个毫不相干的类别（宠物和小吃）硬拼在一起，笑点自己就出来了；结尾让角色意识到这层关系。",
+      "en": "Force two unrelated categories together (pets and snacks) and the joke writes itself; end with a character realising what that means."
+    },
+    "publisher": "怪老板日记",
+    "kind": "platform-video",
+    "designer": "怪老板日记",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T12:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1kBNm6nEVG",
+      "channel": "怪老板日记",
+      "channelUrl": "https://space.bilibili.com/3546752661588376",
+      "date": "2026-07-13",
+      "seconds": 62,
+      "poster": {
+        "url": "https://i2.hdslb.com/bfs/archive/8c0cc13c56bb68f0a6321398142a47447b2431f3.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "vimeo-1249430057",
+    "name": "Mateo & Pip: the lost boy on the poster",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://vimeo.com/1249430057",
+    "source": "link-only",
+    "focus": {
+      "zh": "无对白。流落街头的男孩抱着兔子玩偶，被一只边境牧羊犬领着走过地中海小城：杂货店给吃的、巷子里有水、广场上有人注意到他。直到他在栏杆上看到一张写着 MISSING 的寻人启事，上面是他自己的脸。",
+      "en": "Wordless. A boy sleeping rough with a toy rabbit is led through a Mediterranean town by a border collie: food from a grocer, water in an alley, a glance from the playground. Then, on a railing, he finds a MISSING poster with his own face on it."
+    },
+    "application": {
+      "zh": "把转折藏在一个道具里：一张寻人启事就把“被遗忘”翻成“一直有人在找”，不用一句台词。",
+      "en": "Hide the turn in one prop: a missing-person poster flips “forgotten” into “someone has been looking”, with no dialogue."
+    },
+    "publisher": "ARCANEWIZ | DANIEL ATZIL",
+    "kind": "platform-video",
+    "designer": "Daniel Atzil",
+    "checkedAt": "2026-11-30",
+    "addedAt": "2026-11-30T12:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "vimeo",
+      "id": "1249430057",
+      "channel": "ARCANEWIZ | DANIEL ATZIL",
+      "channelUrl": "https://vimeo.com/arcanewiz",
+      "date": "2026-11-23",
+      "seconds": 83,
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2229795973-24a0660691f720d946ef2f1bd72ab8c13570bcec8bdb375e4b36ac7c7b9e555b-d_640?region=us",
+        "width": 640,
+        "height": 357
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 
