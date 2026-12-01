@@ -1,0 +1,6 @@
+{
+  "updatedAt": null,
+  "source": "Vimeo RSS feeds and oEmbed",
+  "reviewPolicy": "Candidates reach the library only through vimeo-publish.mjs, which reads the poster Vimeo publishes in its oEmbed and the author's own description, and writes bilingual notes into the daily pull request. Nothing from a video is downloaded or kept.",
+  "candidates": []
+}

@@ -1,0 +1,119 @@
+{
+  "about": "Daily Vimeo discovery (website/scripts/vimeo-discovery.mjs). Only Vimeo's public RSS feeds and its public oEmbed are read; no page is scraped. Each feed says why it is here. A feed marked requireAiText adds an item only when its title or description says it was made with generative AI, because most of what it carries is human-made and the Videos tab is AI-only. Creator feeds are a starting list from the 2026-11-30 manual batch and a public web search on 2026-12-01; once the library holds one film by a creator, their feed only feeds the one-per-maker rule, so prune them then. Festival and showcase accounts are left out: they repost other people's films, which the not-original veto rejects (a festival is a via credit, never the source).",
+  "days": 30,
+  "minSeconds": 20,
+  "maxSeconds": 900,
+  "feeds": [
+    {
+      "id": "staffpicks",
+      "url": "https://vimeo.com/channels/staffpicks/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Vimeo's own curated picks: judged work, mostly human-made (2026-12-01: 10 items, a New Yorker mockumentary about AI but not made with it). Kept for the rare AI film Vimeo picks."
+    },
+    {
+      "id": "aivideo",
+      "url": "https://vimeo.com/channels/aivideo/videos/rss",
+      "requireAiText": false,
+      "added": "2026-12-01",
+      "why": "The Art in Artificial, a channel that collects short films made with AI (The Giant Search and other AI shorts on 2026-12-01). Every item is screened; it also carries music videos and human work, which the scope gate turns away."
+    },
+    {
+      "id": "shortfilms",
+      "url": "https://vimeo.com/groups/shortfilms/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Short Films, a large open group that updates daily; AI shorts are posted there among human ones (\"I Have a Mom Too\"), so only items whose text declares AI are taken."
+    },
+    {
+      "id": "cgshorts",
+      "url": "https://vimeo.com/groups/cgshorts/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "CG Shorts, a group for short animated films; mostly hand-made 3D, so only items whose text declares AI are taken."
+    },
+    {
+      "id": "animationshorts",
+      "url": "https://vimeo.com/groups/animationshorts/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "3D/2D Animation, a large animation group (about 42K videos); mixed with commercials and explainers, which skipText and the promo veto remove."
+    },
+    {
+      "id": "promptmedialab",
+      "url": "https://vimeo.com/promptmedialab/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "PromptMedialab, an AI studio whose short The Other Side won Project Odyssey; most uploads are brand films, so only items whose text declares AI are taken and the promo veto still applies."
+    },
+    {
+      "id": "rokuro-kobo",
+      "url": "https://vimeo.com/user255911445/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Rokuro-Kobo posts AI animated shorts about weekly (BAR TROPICAL, 27/40 in the 2026-11-30 manual batch; SALAMANDER GIRL on 2026-11-21)."
+    },
+    {
+      "id": "lookinginstanshead",
+      "url": "https://vimeo.com/lookinginstanshead/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Stan Thibodeau's Looking in Stan's Head series, shorts its pages call 100% AI-created (Kling, Seedream, ElevenLabs); he also posts essays and music videos, so AI text is required."
+    },
+    {
+      "id": "michaelwongfilms",
+      "url": "https://vimeo.com/michaelwongfilms/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Michael Wong Films posts AI shorts monthly ('Rage' and 'Forgotten Memories' list Midjourney, Kling and Suno)."
+    },
+    {
+      "id": "felipevalerio",
+      "url": "https://vimeo.com/user249327109/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Felipe Valério made Broken (AI Short Film); most uploads are AI experiments, which the promo and completeness rules turn away, so only declared AI shorts are worth screening."
+    },
+    {
+      "id": "seanhagag",
+      "url": "https://vimeo.com/seanhagag/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Sean Hagag made The Cat and the Pigeon (29/40 in the 2026-11-30 manual batch); posts rarely, cheap to poll."
+    }
+  ],
+  "skipText": [
+    {
+      "pattern": "\\b(trailer|teaser)\\b",
+      "why": "a trailer is not a finished short (completeness; the Douyin batch on 2026-11-30)"
+    },
+    {
+      "pattern": "\\b(tutorial|how to|breakdown|making of|behind the scenes|workflow)\\b",
+      "why": "tutorials and breakdowns are vetoed as promo/out-of-scope"
+    },
+    {
+      "pattern": "\\b(showreel|demo ?reel|reel 20\\d\\d)\\b",
+      "why": "a reel is a montage of clips"
+    },
+    {
+      "pattern": "\\b(commercial|explainer|saas|brand film|spec ad|advert|tvc)\\b",
+      "why": "ads and explainers are out of scope"
+    },
+    {
+      "pattern": "\\b(vs\\.?|versus|model test|comparison)\\b",
+      "why": "model tests and comparisons are vetoed as promo"
+    },
+    {
+      "pattern": "\\b(webinar|podcast|interview|keynote)\\b",
+      "why": "talks are out of scope"
+    }
+  ],
+  "aiEvidence": [
+    "\\bai[- ]?(generated|animated|animation|film|short|made|music video|movie|video|art)\\b",
+    "\\b(made|created|generated|produced) (entirely |fully |100% )?(with|using|by) (generative )?ai\\b",
+    "\\bgenerative ai\\b",
+    "\\b100% ai\\b",
+    "#ai(film|animation|shortfilm|art|video|cinema|generated)\\b",
+    "\\b(sora|veo ?[23](\\.\\d)?|kling|runwayml|runway gen-?\\d|midjourney|pika|hailuo|seedance|seedream|minimax|luma dream machine|nano banana|wan ?2\\.\\d|higgsfield|stable diffusion)\\b"
+  ]
+}

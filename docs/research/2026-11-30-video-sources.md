@@ -30,7 +30,9 @@ On 2026-11-30 the owner asked for a wider search for material: "素材可以多�
 - Card (`PlatformThumb.tsx`): the stored poster, loaded directly from the platform's host with `no-referrer`. Vercel's image service is not used because `vercel.json` already lists 50 image hosts, Vercel's cap (`link-preview.mjs` `imageHostCap`). Bilibili posters are stored at the size Bilibili's own image service serves (`@640w_360h_1c.webp`); Vimeo posters come from oEmbed at 640 px. If the poster fails, the card shows the text card. A platform with no stable poster shows the text card, so nothing pretends to be a frame of the video. The card credit reads "author · platform".
 - Detail (`PlatformPlayer.tsx`, loaded with the other detail media and not part of the home script): the poster with a play button. Pressing it loads the official player. The caption names the creator (linked to their profile) and the length, warns that the platform may record the visit, and links to "Watch on {platform}". Xiaohongshu instead says the platform offers no official embed and links out. Vertical platforms keep a phone-shaped frame. The source line reads "{platform} video" in both languages.
 
-## Phase D: daily discovery sketch (not built)
+## Phase D: daily discovery sketch
+
+Update 2026-12-01: item 1 (Vimeo RSS) is built, see `docs/vimeo-discovery.md`. Item 2 (API search) is not.
 
 Only two of the new platforms offer an official feed that permits automated reading:
 
