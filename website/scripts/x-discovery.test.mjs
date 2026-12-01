@@ -102,8 +102,8 @@ test('posts the screening always rejected are skipped before they cost a model c
     ['I tried a story on this one. Thanks to #Dreamina for giving me access to #seedance.', 'creator programme or template post'],
     // From the 2026-11-30 dry run: platform and ambassador credits, and a sponsor sale banner.
     ['Created with Seedance 2.5 on @ElevenLabs @ElevenCreative #ElevenLabsAmbassador', 'creator programme or template post'],
-    ['Created with Seedance 2.5 on @GlbGPT. Create your own', 'creator programme or template post'],
-    ['Higgsfield Black Friday -75%, my new Hogwarts short', 'creator programme or template post'],
+    ['Created with Seedance 2.5 on @GlbGPT. Create your own', 'AI tool promotion'],
+    ['Higgsfield Black Friday -75%, my new Hogwarts short', 'AI tool promotion'],
     ['261121 choi hyunsuk instagram 🎥✨ #최현석', 'repost'],
     // Fan work and shots made for someone else's video (owner, 2026-11-26).
     ['Sonic fan animation I finished this week', 'fan work'],
@@ -126,6 +126,19 @@ test('posts the screening always rejected are skipped before they cost a model c
     ['https:// ko-fi.com/s/3ab50bc277 HERE IT IS! MY 3D MODEL FOR BLENDER!', 'asset or commission sale'],
     ['free pixel VFX pack, grab it on itch.io', 'asset or commission sale'],
     ["The stuff I animated for Judelow's latest video", 'made for someone else'],
+    // AI-tool promotion: post text read from X on 2026-12-01 for the rejections in #381, line breaks as X renders them.
+    ["\"A wedding, a very unexpected guest, and possibly the most chaotic objection in history. 😭\"\n\nThis is my latest AI microdrama, created with Dreamina Drama Studio by \n@dreamina_ai\n   the world's first AI short-drama Agent.\n\nYou don't need a production crew or professional editing skills.", 'AI tool promotion'],
+    ['Most AI video tools hand you a clip. \n@dreamina_ai\n just built one that hands you a season.\n\nDrama Studio is the world’s first AI short-drama Agent: for the first time, one Agent can produce a full serialized short drama.', 'AI tool promotion'],
+    ["Script in, Series out.\n\nYour first experimentation is effectively unlimited. The only thing you need to bring is the story.\n\nTry it： \nhttps://\ndreamina.capcut.com/ai-tool/novel?\nutm_medium=social&utm_source=x&utm_campaign=nov_drama_xirissy\n…", 'AI tool promotion'],
+    ['Created with Seedance 2.5 on \n@GlbGPT\n \n\nCreate your own : \nhttps://\nglbgpt.com/?fpr=sydney-bl\nake-68fc2b\n…\n\nPlanning a memorable Thanksgiving dinner on short notice can feel overwhelming', 'AI tool promotion'],
+    ['Created with Seedance 2.5 on \n@GlbGPT', 'creator programme or template post'],
+    ['Wishing everyone a warm Thanksgiving. https://\nglbgpt.com/?fpr=sydney-bl\nake-68fc2b', 'AI tool promotion'],
+    ['Seed Audio 1.5 is officially on CapCut Web! Try it in CapCut Web. https:// capcut.com/my-edit?utm_campaign=x', 'AI tool promotion'],
+    ['Got CapCut Pro? Dreamina is giving you free Seedance 2.0 generations. Sign in with the same account and claim up to 10 free videos.', 'AI tool promotion'],
+    ['Limited-time offer: eligible subscribed members get 30 days of unlimited generation', 'AI tool promotion'],
+    ['my new short (ad) thanks to the sponsor', 'AI tool promotion'],
+    // The fifth (@Andrio_Rio) carried its Higgsfield sale banner only in the frames; the text marks the fan work.
+    ['It looks like you guys need to watch from the beginning to understand the context of my Malfoy/Malfoid multiverse of madness 😂 Enjoy this episode! #malfoy #malfoid #harrypotter #dracomalfoy \n\nMade with : \n@higgsfield\n \nuse seedance 2.5 & Magi2', 'fan work'],
   ];
   for (const [text, reason] of rejected) assert.equal(skipReason(row(text)), reason, text);
   const kept = [
@@ -152,6 +165,16 @@ test('posts the screening always rejected are skipped before they cost a model c
     'Episode 5: Mary Sue Doesn\'t Need Rescuing. Seedance 2.5 4K.',
     'Cats vs Dogs, my new AI short',
     'Fable 5.2 did not cheat on this one!!! 100% code',
+    // A maker crediting the tool in a finished short is not promotion (library entries and listed authors, read 2026-12-01).
+    'My Dad Hated Getting Wet. A one-minute story, made with Kling',
+    'Hermione finally gets some rest. Made with: \n@higgsfield\n Use MAGI2',
+    'Created with Fable 5.2 + Magi 2 on Higgsfield. A sky that splits open, a root monster, and a dragon queen.',
+    'The Little Dog Who Unraveled the World A whimsical adventure blending traditional stop-motion animation, hand-drawn paper puppets and mixed-media storytelling.',
+    '用 AI 把一个脑洞做成了动画：《偷太阳的女孩》☀️ 这次尝试了真人实拍与二维剪纸动画融合的风格。',
+    'I wanted to try something new: a short told only in shadows',
+    'I try to keep it free of dialogue, so the music carries it',
+    'my dragon short, 50% hand-drawn, made in Dreamina',
+    'Lupa sudah tamat, episode 3 made with Seedance',
   ];
   for (const text of kept) assert.equal(skipReason(row(text)), null, text);
   assert.equal(skipReason(row('I made this', { quote: true })), 'quote post');
