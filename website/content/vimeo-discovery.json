@@ -1,5 +1,5 @@
 {
-  "about": "Daily Vimeo discovery (website/scripts/vimeo-discovery.mjs). Only Vimeo's public RSS feeds and its public oEmbed are read; no page is scraped. Each feed says why it is here. A feed marked requireAiText adds an item only when its title or description says it was made with generative AI, because most of what it carries is human-made and the Videos tab is AI-only. Creator feeds are a starting list from the 2026-11-30 manual batch and a public web search on 2026-12-01; once the library holds one film by a creator, their feed only feeds the one-per-maker rule, so prune them then. Festival and showcase accounts are left out: they repost other people's films, which the not-original veto rejects (a festival is a via credit, never the source).",
+  "about": "Daily Vimeo discovery (website/scripts/vimeo-discovery.mjs). Only Vimeo's public RSS feeds and its public oEmbed are read; no page is scraped. Each feed says why it is here. A feed marked requireAiText adds an item only when its title or description says it was made with generative AI, because most of what it carries is human-made and the Videos tab is AI-only. Creator feeds come from the 2026-11-30 manual batch, a public web search, Runway AIFF finalist lists and creators' public likes feeds (2026-12-01); every creator feed requires AI text, because creators also post client and human-made work; once the library holds one film by a creator, their feed only feeds the one-per-maker rule, so prune them then. Festival and showcase accounts are left out: they repost other people's films, which the not-original veto rejects (a festival is a via credit, never the source).",
   "days": 30,
   "minSeconds": 20,
   "maxSeconds": 900,
@@ -80,6 +80,62 @@
       "requireAiText": true,
       "added": "2026-12-01",
       "why": "Sean Hagag made The Cat and the Pigeon (29/40 in the 2026-11-30 manual batch); posts rarely, cheap to poll."
+    },
+    {
+      "id": "alexanderkang",
+      "url": "https://vimeo.com/kangal/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Alexander Kang posts original AI animations titled as such (SHELTER FROM THE STORM, ISLAND AT NOON, The Native, VIRTUAL MARY, 2025); his other uploads are client case videos and one tutorial, which skipText and the AI-text gate drop. Found through Looking in Stan's Head's public likes feed."
+    },
+    {
+      "id": "roxanneducharme",
+      "url": "https://vimeo.com/roxanneducharme/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Roxanne Ducharme makes surreal AI shorts (SHORELiNE 7, which her page says won at the Seoul International AI Film Festival; WORTH FIGHTING FOR, made with Seedance 2.0); she also posts model tests and a showreel, which the promo veto and skipText remove."
+    },
+    {
+      "id": "ossagrosse",
+      "url": "https://vimeo.com/user214988461/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Ossa Grosse posts only AI films, each described as such (I've Seen Ghosts, UNTIDY); rare uploads, cheap to poll. Found through a web search for AI shorts on Vimeo."
+    },
+    {
+      "id": "danielti",
+      "url": "https://vimeo.com/user197554732/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Daniel Ti posts AI short films whose descriptions say they were made entirely with AI tools (Ava, ALONE); posts rarely."
+    },
+    {
+      "id": "paultrillo",
+      "url": "https://vimeo.com/paultrillo/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Paul Trillo, a director known for AI films (Try Again Later, made with Veo 2; Washed Out's The Hardest Part); most uploads are breakdowns and client films, so only items whose text declares AI are taken and skipText drops the breakdowns."
+    },
+    {
+      "id": "cadmoquintero",
+      "url": "https://vimeo.com/cadmoquintero/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "Cadmo Quintero, a commercials director whose recent uploads are AI work described as 100% AI-generated (EL FUTBOL, 2026); older uploads are human-made ads, which the AI-text gate and the window leave out."
+    },
+    {
+      "id": "ai25studio",
+      "url": "https://vimeo.com/ai25studio/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "AI25.Studio posts original AI shorts with AI stated in the text (Adiós, Papi; The Mysterious Island, from Verne's public-domain novel); it also posts client commercials, which skipText and the promo veto remove."
+    },
+    {
+      "id": "totm",
+      "url": "https://vimeo.com/totmcreates/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-01",
+      "why": "TOTM made Date! (AI Short Film), whose description lists Midjourney, Kling and Hailuo; few uploads, one of them a music video for a commercial song that the fan-work rule turns away."
     }
   ],
   "skipText": [
