@@ -1378,5 +1378,13 @@
     "height": 854,
     "avatar": "https://pbs.twimg.com/profile_images/2070308258938867712/K0xgDSc8_bigger.jpg",
     "fetchedAt": "2026-12-01"
+  },
+  "x-chetaslua-954771": {
+    "video": "https://video.twimg.com/amplify_video/2127469183629987841/vid/avc1/1718x720/JJ8OYBAMOQke1wOy.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2127469183629987841/img/iMdeUVaiTYK1hYuL.jpg",
+    "width": 1920,
+    "height": 804,
+    "avatar": "https://pbs.twimg.com/profile_images/1926364057004646400/z3oD9QyB_bigger.jpg",
+    "fetchedAt": "2026-12-01"
   }
 }

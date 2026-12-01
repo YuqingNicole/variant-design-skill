@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T01:01:18.746Z",
+  "updatedAt": "2026-12-01T05:49:56.365Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -7345,6 +7345,19 @@
       "status": "rejected",
       "reviewedAt": "2026-11-12",
       "reason": "Reposted video; the original author could not be confirmed"
+    },
+    {
+      "id": "2127470136512954771",
+      "url": "https://x.com/chetaslua/status/2127470136512954771",
+      "handle": "chetaslua",
+      "author": "Chetaslua",
+      "publishedAt": "2026-11-30",
+      "likes": 3550,
+      "capturedAt": "2026-12-01T05:49:56.365Z",
+      "query": "maintainer add (2026-12-01)",
+      "status": "published",
+      "entry": "x-chetaslua-954771",
+      "reviewedAt": "2026-12-01"
     }
   ]
 }

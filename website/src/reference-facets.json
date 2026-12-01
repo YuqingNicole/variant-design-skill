@@ -289,5 +289,6 @@
   "bilibili-BV1grgf61Ejx": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","warm"]},
   "bilibili-BV1kBNm6nEVG": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","playful","colorful"]},
   "douyin-7636435487360634483": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["illustrated","texture"]},
-  "vimeo-1249430057": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["rendered-3d","warm"]}
+  "vimeo-1249430057": {"status":"reviewed","reviewedAt":"2026-11-30","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["rendered-3d","warm"]},
+  "x-chetaslua-954771": {"status":"reviewed","reviewedAt":"2026-12-01","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["rendered-3d","dark","warm"]}
 }
