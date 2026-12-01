@@ -137,6 +137,7 @@ test('posts the screening always rejected are skipped before they cost a model c
     ['Got CapCut Pro? Dreamina is giving you free Seedance 2.0 generations. Sign in with the same account and claim up to 10 free videos.', 'AI tool promotion'],
     ['Limited-time offer: eligible subscribed members get 30 days of unlimited generation', 'AI tool promotion'],
     ['my new short (ad) thanks to the sponsor', 'AI tool promotion'],
+    ['use my discount code ANIM20 for 20% discount', 'AI tool promotion'],
     // The fifth (@Andrio_Rio) carried its Higgsfield sale banner only in the frames; the text marks the fan work.
     ['It looks like you guys need to watch from the beginning to understand the context of my Malfoy/Malfoid multiverse of madness 😂 Enjoy this episode! #malfoy #malfoid #harrypotter #dracomalfoy \n\nMade with : \n@higgsfield\n \nuse seedance 2.5 & Magi2', 'fan work'],
   ];
@@ -175,6 +176,7 @@ test('posts the screening always rejected are skipped before they cost a model c
     'I try to keep it free of dialogue, so the music carries it',
     'my dragon short, 50% hand-drawn, made in Dreamina',
     'Lupa sudah tamat, episode 3 made with Seedance',
+    'My new AI short: a haunted discount store after closing. Made with Kling.',
   ];
   for (const text of kept) assert.equal(skipReason(row(text)), null, text);
   assert.equal(skipReason(row('I made this', { quote: true })), 'quote post');

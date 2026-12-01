@@ -192,7 +192,7 @@ export const SKIP_TEXT = [
   // skipped is the campaign's own phrasing: a sign-up pitch, an offer, an affiliate or campaign link, or a tool name next to one.
   ['AI tool promotion', new RegExp([
     String.raw`\bcreate your own\b|\btry (?:it|this)(?: out)? (?:now|here|for free|free)\b|\btry [\w. ]{1,30}?\s*[:：👇→]\s*(?:https?:\/\/|[\w-]+\.(?:com|ai|io|app)\b)|\bsign up (?:now|here|free|for free)\b|\bclaim (?:your|up to \d)`,
-    String.raw`\b\d{1,2}\s*%\s*off\b|(?:^|\s)-\d{1,2}\s*%|\bblack friday\b|\bcyber monday\b|\bdiscount\b|\bpromo code\b|\blimited[- ]time (?:offer|deal)\b|\bsubscribed members\b|\bunlimited (?:ai )?(?:image |video )?generations?\b|\bfree (?:credits|generations|trial)\b`,
+    String.raw`\b\d{1,2}\s*%\s*off\b|(?:^|\s)-\d{1,2}\s*%|\bblack friday\b|\bcyber monday\b|\bdiscount (?:code|link)\b|\b\d{1,2}\s*% discount\b|\bpromo code\b|\blimited[- ]time (?:offer|deal)\b|\bsubscribed members\b|\bunlimited (?:ai )?(?:image |video )?generations?\b|\bfree (?:credits|generations|trial)\b`,
     String.raw`\[ad\]|\(ad\)|(?:^|\s)ad:|#(?:sponsored|partner|affiliate)\b|\bpaid partnership\b|\baffiliate\b|\breferral\b|utm_campaign=|[?&](?:fpr|ref|aff|referral|invite)=`,
     String.raw`\bworld['’]?s first ai\b|\byou don['’]?t need (?:a )?(?:production crew|professional|any (?:skills|experience))|\bno (?:professional )?(?:editing )?(?:skills|experience) (?:needed|required)\b`,
     String.raw`\b(?:dreamina|drama studio|higgsfield|globalgpt|glbgpt|capcut|openart)\b[^.!?]{0,60}\b(?:try (?:it|now)|subscribe|offer|deal|unlimited|for free|free (?:credits|generations|trial|plan))\b`,
