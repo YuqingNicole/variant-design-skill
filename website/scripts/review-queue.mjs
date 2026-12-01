@@ -13,7 +13,7 @@ import { readItems, appendItems } from './x-publish.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const defaults = { content: path.resolve(here, '../content'), data: path.resolve(here, '../src/inspiration-data.ts'), previews: path.resolve(here, '../src/link-previews.json') };
-export const INBOXES = ['x-post-inbox.json', 'youtube-video-inbox.json', 'site-inbox.json', 'threads-post-inbox.json'];
+export const INBOXES = ['x-post-inbox.json', 'youtube-video-inbox.json', 'vimeo-video-inbox.json', 'site-inbox.json', 'threads-post-inbox.json'];
 
 async function readInboxes(content) {
   const out = [];
