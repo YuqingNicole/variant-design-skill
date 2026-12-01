@@ -1,5 +1,5 @@
 {
-  "exclude": "-filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow",
+  "exclude": "-filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio",
   "skipHandles": [
     { "handle": "e1genqq", "reason": "repo and tool lists with income claims, five times (2026-11-19 to 11-22)" },
     { "handle": "flxrnc", "reason": "\"N GitHub repos\" list threads, twice (2026-11-20, 11-22)" },
@@ -25,7 +25,12 @@
     { "handle": "Kling_ai", "reason": "an AI company's own account: its \"Kling AI Originals\" are ads (2026-11-30)" },
     { "handle": "AkoolInc", "reason": "an AI company's film-challenge promotion (2026-11-30)" },
     { "handle": "ViralOps_", "reason": "\"137 camera movements on github\" list for AI filmmakers (2026-11-30)" },
-    { "handle": "Tec_do2", "reason": "a tool maker's own account: Navos-watermarked Seedance showcase series (dry run 2026-11-30)" }
+    { "handle": "Tec_do2", "reason": "a tool maker's own account: Navos-watermarked Seedance showcase series (dry run 2026-11-30)" },
+    { "handle": "Rosey_watson", "reason": "paid tool campaigns: Dreamina Drama Studio (rejected in #381), CapCut Seed Audio \"Try it\" links, Apob and budgetpixel promos, all in one week (profile 2026-12-01)" },
+    { "handle": "nawalsehar", "reason": "paid tool campaigns: Dreamina Drama Studio (rejected in #381), the CapCut plugin for ChatGPT, Lupa AI upscaler and pricing posts (profile 2026-12-01)" },
+    { "handle": "xIrissy", "reason": "paid tool campaigns: Dreamina Drama Studio (rejected in #381), the CapCut plugin, a Dreamina Black Friday offer and CapCut App ads (profile 2026-12-01)" },
+    { "handle": "SydneyBlakeAI", "reason": "platform credits with affiliate links (GlobalGPT \"Create your own\", rejected in #381) and #ElevenLabsAmbassador, Pollo AI and Mage Space posts every day (profile 2026-12-01)" },
+    { "handle": "Andrio_Rio", "reason": "Harry Potter fan series (Malfoy/Malfoid, 18+ episodes) carrying a Higgsfield sale banner; rejected in #381 (profile 2026-12-01)" }
   ],
   "authors": {
     "days": 7,
@@ -44,7 +49,9 @@
       { "handle": "Agonyframe", "added": "2026-11-30", "from": "following lists of @henrydaubrez, @niceaunties and @Nexoxh; Ego Lite 2026-11-30", "why": "AI art director of Kodoga Animation (an AI hybrid animation studio): short animated gags with their own characters (OMONO, a fishing contest on a pier); also posts style tests and Higgsfield creator-programme work, which screening rejects" },
       { "handle": "anuragteewari", "added": "2026-11-30", "from": "AI keyword sweep 2026-11-30 (\"ai short film\")", "why": "Prakash Bharati, an AI-made fictional 1980s Indian state-TV bulletin (#aifilm; episode 1, 9.9K); later bulletins lean on current affairs, so check each one is satire of everyday life rather than politics" },
       { "handle": "Lordofacca", "added": "2026-11-30", "from": "following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs; Ego Lite 2026-11-30", "why": "LoA: AI shorts with their own creatures (bio: AI shorts and films, creator of worlds, beasts, creatures), such as a cone-headed creature dancing ballet in the snow (10K); many posts carry #dreaminacpp, which the promo veto catches" },
-      { "handle": "jaiostds", "added": "2026-11-30", "from": "following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs; Ego Lite 2026-11-30", "why": "Jacopo Zanetti (Jaiostudios), AI filmmaker: What's the Job?, a 10-minute bureaucratic fable that won Best Visual at the Astana AI Film Festival" }
+      { "handle": "jaiostds", "added": "2026-11-30", "from": "following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs; Ego Lite 2026-11-30", "why": "Jacopo Zanetti (Jaiostudios), AI filmmaker: What's the Job?, a 10-minute bureaucratic fable that won Best Visual at the Astana AI Film Festival" },
+      { "handle": "HaileyAILabs", "added": "2026-12-01", "from": "library: x-haileyailabs-007302", "why": "shorts that blend live-action footage with retro European paper-cut animation (The Girl Who Stole the Sun, The Girl on the Other Side of the Brush, 2026-11-29/30); also posts the method as an open skill, which the screening keeps out" },
+      { "handle": "Artedeingenio", "added": "2026-12-01", "from": "library: x-artedeingenio-000564", "why": "whimsical stop-motion and paper-puppet AI shorts (The Little Cloud Mender, The Little Dog Who Unraveled the World, The Art of Being Alive); also posts Bruce Lee vs. game-character fights and Midjourney --sref style shares, which the screening rejects as fan work or prompts" }
     ],
     "declined": [
       { "handle": "ZunairaSaeedAi", "reason": "listed 2026-11-30, declined the same day by the owner: the recent post screened was promo (\"Prompt below\" bait carrying another account's \"AI Valor\" watermark), like most of the feed" },
@@ -106,7 +113,8 @@
       { "handle": "measure_plan", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (music written as math functions on a graphing calculator); the Videos tab collects AI creative video only (owner)" },
       { "handle": "dustman_tips", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (countryside video and AR maker); the Videos tab collects AI creative video only (owner)" },
       { "handle": "studioNY3", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (VRChat game worlds built on one playful mechanic); the Videos tab collects AI creative video only (owner)" },
-      { "handle": "tsumiki_room", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (WebGL and TouchDesigner experiments); the Videos tab collects AI creative video only (owner)" }
+      { "handle": "tsumiki_room", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (WebGL and TouchDesigner experiments); the Videos tab collects AI creative video only (owner)" },
+      { "handle": "seiiiiiiiiiiru", "reason": "suggested 2026-12-01 from library: x-seiiiiiiiiiiru-880697; recent posts (11-19 to 11-30) are an OpenArt contest promotion, a #DreaminaAI Seed Audio promo, contest tallies and Claude, Blender and Gaussian-splatting experiments, not finished AI shorts" }
     ]
   },
   "groups": [

@@ -180,13 +180,23 @@ export function planSearches(config, { groups, days, now = new Date(), inLibrary
 // posts and kept none, the markers grew to what those posts and their accounts actually carried: fan tags inside hashtags (#deadlockfanart), fandom
 // hashtags (only as hashtags, from rejected posts), "AU", someone else's rig or model, and game-asset or commission sales (#robloxugc, ko-fi shop links).
 const aiModels = 'fable|opus|sonnet|claude|gpt|chatgpt|gemini|grok|veo|sora|kling|midjourney|seedance|dreamina|higgsfield|magi|runway|hailuo|pika|wan';
-const fandomTags = 'fnaf|hazbinhotel|helluvaboss|alastor|deltarune|undertale|dandysworld|wemmbu|unstableuniverse|dreamsmp|smg4|mrpuzzles|tlok|looneytunes|wileroad|monsterhunter|deadlock';
+const fandomTags = 'fnaf|hazbinhotel|helluvaboss|alastor|deltarune|undertale|dandysworld|wemmbu|unstableuniverse|dreamsmp|smg4|mrpuzzles|tlok|looneytunes|wileroad|monsterhunter|deadlock|harrypotter|dracomalfoy';
 export const SKIP_TEXT = [
   ['resource list', /\b\d+\s+(?:[\w-]+\s+){0,2}(?:repos?|repositories|tools|skills|prompts|resources|websites|plugins)\b|\bbookmark (?:this|these|it)\b|🧵/iu],
   ['repo or tool promotion', /\bgithub\b|\brepo\b|\bremotion\b|\bcomfyui\b|\bopen[- ]source\b/i],
   ['repost', /\bwho made this\b|\bcredits?\s*(?::|to\b|goes\b)|\bvia\s+@|\bnot mine\b|(?:^|\s)(?:source|🎥|📹)\s*:|\binstagram\s*(?:🎥|📸|story|post|update|live)/iu],
   ['income or growth claim', /\$\s?\d[\d,.]*\s*[km]?\s*(?:\/|per|a|in)\s*(?:month|mo|week|day)\b|\bpassive income\b|\bmake money\b|\bfollowers in \d+\s*(?:days|weeks)\b/i],
   ['promotion', /\blink in bio\b|\buse code\b|\bpre-?order\b|\bkickstarter\b|\bgiveaway\b|\bsponsored\b|#ad\b|\bwishlist\b/i],
+  // AI-tool promotion (owner, 2026-12-01): five of the eight rejections in #381 were paid campaigns, three of them one Dreamina
+  // "Drama Studio" launch. A tool name alone is a maker's credit ("made with Kling", "Made with: @higgsfield") and stays; what is
+  // skipped is the campaign's own phrasing: a sign-up pitch, an offer, an affiliate or campaign link, or a tool name next to one.
+  ['AI tool promotion', new RegExp([
+    String.raw`\bcreate your own\b|\btry (?:it|this)(?: out)? (?:now|here|for free|free)\b|\btry [\w. ]{1,30}?\s*[:：👇→]\s*(?:https?:\/\/|[\w-]+\.(?:com|ai|io|app)\b)|\bsign up (?:now|here|free|for free)\b|\bclaim (?:your|up to \d)`,
+    String.raw`\b\d{1,2}\s*%\s*off\b|(?:^|\s)-\d{1,2}\s*%|\bblack friday\b|\bcyber monday\b|\bdiscount (?:code|link)\b|\b\d{1,2}\s*% discount\b|\bpromo code\b|\blimited[- ]time (?:offer|deal)\b|\bsubscribed members\b|\bunlimited (?:ai )?(?:image |video )?generations?\b|\bfree (?:credits|generations|trial)\b`,
+    String.raw`\[ad\]|\(ad\)|(?:^|\s)ad:|#(?:sponsored|partner|affiliate)\b|\bpaid partnership\b|\baffiliate\b|\breferral\b|utm_campaign=|[?&](?:fpr|ref|aff|referral|invite)=`,
+    String.raw`\bworld['’]?s first ai\b|\byou don['’]?t need (?:a )?(?:production crew|professional|any (?:skills|experience))|\bno (?:professional )?(?:editing )?(?:skills|experience) (?:needed|required)\b`,
+    String.raw`\b(?:dreamina|drama studio|higgsfield|globalgpt|glbgpt|capcut|openart)\b[^.!?]{0,60}\b(?:try (?:it|now)|subscribe|offer|deal|unlimited|for free|free (?:credits|generations|trial|plan))\b`,
+  ].join('|'), 'iu')],
   ['fan work', new RegExp(String.raw`\bfan[- ]?(?:art|animation|animatic|film|game|remake|made)s?\b|\bfanart\b|#\w*fan(?:art|made|anim|animation|animatic|work|fic)s?\b|#(?:${fandomTags})\b|\boc\s*x\s*canon\b|\bcanon\s*x\s*oc\b`, 'i')],
   // Case-sensitive: "my Undertale AU", "ACTOR AU", #UndertaleAU, but not "shipping to AU" or #artnouveau.
   ['fan work', /#\w*AU\b|(?<!\b(?:to|in|from|across)\s)\bAU\b(?![$\d])/],
@@ -199,7 +209,7 @@ export const SKIP_TEXT = [
   // creator-programme hashtags (#dreaminacpp) and the "this video is literally a masterpiece, made with seedance" template.
   ['AI model showcase or comparison', new RegExp(String.raw`\bearly access to @|\b(?:vs\.?|versus)\s+(?:@?[\w-]+\s+){0,2}[\w-]*\d|\bwhich (?:ai |video )?model\b|\b(?:this )?model (?:cooked|test|comparison)\b|\btesting (?:the new|out the)\b|\b(?:${aiModels})(?:[\s-]+[a-z]+)?[\s-]*[\d.]*\s+(?:is|just|hits|has)\s+(?:insane|crazy|wild|unreal|unfair|here|out|live|now|dropped|released|the king|better|cooked|different)\b`, 'i')],
   ['prompt bait or tutorial', /\bprompts?\s+(?:in|below|👇)|\bprompt in cs\b|\bcomment\s+["'“]?\w+["'”]?\s+(?:and|to|for)\b|\bdm (?:me )?for (?:the )?prompts?\b|\bprompt (?:pack|guide|bundle|library)\b|\bhere'?s how (?:i|we|to)\b|\bhow (?:i|we) made\b|\bstep[- ]by[- ]step\b|\btutorial\b/iu],
-  ['creator programme or template post', /#\w+(?:cpp|ambassador)\b|\b(?:created|made) with [\w .-]{2,30} on @\w+|\bblack friday\b|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/i],
+  ['creator programme or template post', /#\w+(?:cpp|ambassador)\b|\b(?:created|made) with [\w .-]{2,30} on @\w+|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/i],
 ];
 
 // Why a row from the results page is not worth screening, or null. `skipHandles` holds lowercased handles from the config;
@@ -209,7 +219,9 @@ export function skipReason(row, skipHandles = new Set(), inLibrary = new Set()) 
   if (handle && skipHandles.has(handle)) return 'skipped account';
   if (handle && inLibrary.has(handle)) return 'author already in the library';
   if (row.quote) return 'quote post';
-  return SKIP_TEXT.find(([, pattern]) => pattern.test(row.text ?? ''))?.[0] ?? null;
+  // X breaks the text at every mention and link ("on \n@GlbGPT"), so line breaks are read as spaces.
+  const text = String(row.text ?? '').replace(/\s+/g, ' ');
+  return SKIP_TEXT.find(([, pattern]) => pattern.test(text))?.[0] ?? null;
 }
 
 // `options.handle` (or `options.handles`, for an author batch) keeps only those accounts' own posts (an account search can

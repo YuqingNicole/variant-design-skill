@@ -58,3 +58,14 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 - 名单上的人算作 AI 证据：`x-publish.mjs` 把名单那一行的 `why` 作为「账号说明」写进提示词（`makerNote`）。当天干跑时 @Gossip_Goblin 和 @RoxaHQ 的帖子正文只有标题，模型按「看不出 AI」拒成范围外；加了说明后两条按质量打分（32 收、19 拒）。
 - 关键词组、排除词和预过滤也换成 AI 短片的版本，见 RFC-008 §8「只收 AI 之后」。干跑后又加了平台署名（"created with X on @平台"）、`#…Ambassador`、"Black Friday" 横幅这几类预过滤，并跳过工具方账号 @Tec_do2。当天的干跑结果见 PR 描述。
 - **撤下 Gossip Goblin（2026-11-30）**：维护者看了卡片后撤下 #376 上线的《Fishbowl Spartacus》（抹油赤膊的肌肉男、胸口一只女人的手、字幕“Quit counting and keep swinging boy!”），原因“擦边、不够格”。收件箱那行改 `rejected`，测试集加一条 `shock` 拒（`labelSource: "owner 2026-11-30 (takedown: suggestive)"`），`shock` 否决写明性暗示的构图或台词不露点也算。在 Ego Lite 里看了 @Gossip_Goblin 11-18 以来的帖子：只有两条短片，《The Art Chippa》因暴力结尾被拒、这条被撤，其余都是给自己的 R 级长片《Gods Don't Give Gifts》做的宣传（放映投票、播客），所以从名单移进 `declined`。
+
+## 挡掉 AI 工具推广（2026-12-01）
+
+#381 的 8 条拒稿里 5 条是工具推广：三条是同一场 Dreamina「Drama Studio」投放（@Rosey_watson、@nawalsehar、@xIrissy），一条 GlobalGPT 联盟链接（@SydneyBlakeAI），一条帧里带 Higgsfield「Black Friday -75%」横幅的哈利·波特同人（@Andrio_Rio）。维护者当天决定在筛选前挡掉：
+
+- **预过滤新增「AI tool promotion」**：只认推广话术，不认工具名。“create your own”、带链接的“Try it:”、折扣和限时优惠（“-75%”“black friday”“limited-time offer”“subscribed members”“unlimited generations”）、`(ad)`、affiliate/referral、`utm_campaign=` 和 `?fpr=` 这类投放链接、“world's first AI …”“you don't need a production crew”，以及 Dreamina、Drama Studio、Higgsfield、GlobalGPT、CapCut、OpenArt 后面紧跟 try/offer/unlimited/free credits 的句子。“made with Kling”“Made with: @higgsfield”这类成片署名照常放行。测试用的是在 Ego Lite 里读到的这几条原文。
+- **换行当空格读**：X 在每个 @ 和链接处断行（“on \n@GlbGPT”），之前的“created with X on @平台”规则因此漏掉了 @SydneyBlakeAI。`skipReason` 现在先把空白合并再匹配。
+- **同人标签**加 `#harrypotter`、`#dracomalfoy`（来自 @Andrio_Rio 被拒的帖子；横幅只在画面里，文字挡不住）。
+- **排除词**加 `-#dreaminadramastudio`。“create your own”也想加，但最长的关键词查询会超过 X 的 500 字上限，交给预过滤。
+- **跳过账号**：上面 5 个账号的主页近一周几乎全是工具投放或同一部同人连载，进 `skipHandles`，原因写了看到的帖子。
+- **作者名单**：#381 建议的 3 位看了近期帖子。加 @HaileyAILabs（真人实拍加复古剪纸动画的短片）和 @Artedeingenio（定格、纸偶风格的原创短片；也发 Bruce Lee 对战游戏角色和 `--sref` 风格分享，交给筛选）。@seiiiiiiiiiiru 近期是 OpenArt 比赛推广、#DreaminaAI 音频推广和技术实验，没有成片，进 `declined`；要收的话先从 `declined` 删掉再 `add`。
