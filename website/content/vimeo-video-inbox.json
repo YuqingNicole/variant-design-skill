@@ -1,6 +1,209 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-01T10:00:00.000Z",
   "source": "Vimeo RSS feeds and oEmbed",
   "reviewPolicy": "Candidates reach the library only through vimeo-publish.mjs, which reads the poster Vimeo publishes in its oEmbed and the author's own description, and writes bilingual notes into the daily pull request. Nothing from a video is downloaded or kept.",
-  "candidates": []
+  "candidates": [
+    {
+      "id": "1148656480",
+      "url": "https://vimeo.com/1148656480",
+      "title": "The Giant Search (AI Short Film)",
+      "channel": "MAGU",
+      "channelUrl": "https://vimeo.com/magudirectors",
+      "text": "The Giant Search follows a giant crossing São Paulo in a constant search. He observes, explores, and interacts with the city, until his search comes to an end.\n\n The short film was developed entirely using artificial intelligence throughout the entire creative process, from storyboards to final images, from animation to the soundtrack, using ChatGPT, Freepik and Runway (Nano Banana Pro), Kling 2.5, and Suno.\n\nDirected by MAGU Directors.\n\n———\n\nThe Giant Search acompanha um gigante atravessando São Paulo em uma busca constante. Ele observa, explora e interage com a cidade, até que sua procura encontra um fim.\n\nUm curta-metragem desenvolvido integralmente com inteligência artificial ao longo de todo o processo criativo, do storyboard às imagens finais, da animação à trilha sonora, utilizando ChatGPT, Freepik e Runway (Nano Banana Pro), Kling 2.5 e Suno.\n\nDirigido por MAGU Directors.",
+      "seconds": 73,
+      "publishedAt": "2025-12-22T09:12:44.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2098935234-47e167386f1236c800dd3caf9484d0453cd4c4befcf1a09ab069f7125534a2c7-d_640?region=us",
+        "width": 640,
+        "height": 360
+      },
+      "capturedAt": "2026-12-01T10:00:00.000Z",
+      "feed": "manual",
+      "status": "published",
+      "query": "manual batch 2026-12-01 (Vimeo channel The Art in Artificial, read by hand)",
+      "entry": "vimeo-1148656480",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 32,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A giant crosses São Paulo searching, and the search ends at an ordinary window."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "73 seconds with a clear walk and an end to the search."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Scale and light are convincing, but the giant's hair changes from dark to curly blond between early and late shots."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own image of a real city at giant scale, not a stock look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Wordless and visual."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-01T10:00:00.000Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "1179385160",
+      "url": "https://vimeo.com/1179385160",
+      "title": "All swipe. No fight",
+      "channel": "Danny Sangra",
+      "channelUrl": "https://vimeo.com/dannysangra",
+      "text": "An elite team of space ninjas sets out to save the galaxy—\nbut gets distracted along the way.\nA sci-fi trailer parody about attention, avoidance, and the infinite scroll.\n\nAll swipe. No fight.\n\nMade with AI, simply as a way to work through an idea.",
+      "seconds": 77,
+      "publishedAt": "2026-04-01T18:19:30.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2141218494-7ac7a290daef85fd5864a9ee2283fb2cea94073e7ab4644b023a5b3da64f6092-d_640?region=us",
+        "width": 640,
+        "height": 360
+      },
+      "capturedAt": "2026-12-01T10:00:00.000Z",
+      "feed": "manual",
+      "status": "published",
+      "query": "manual batch 2026-12-01 (Vimeo channel The Art in Artificial, read by hand)",
+      "entry": "vimeo-1179385160",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A space-ninja squad out to save the galaxy keeps getting distracted by their phones: a parody about the infinite scroll."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "A trailer parody: a finished joke, but trailer-shaped, with no story ending."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A coherent 1960s tokusatsu look across sets, costumes and monsters."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A look of its own: felt-and-plastic retro sci-fi sets with deadpan casting."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Everyone knows the scroll; the visuals carry the joke."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-01T10:00:00.000Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "1076812677",
+      "url": "https://vimeo.com/1076812677",
+      "title": "this is where",
+      "channel": "Kavin Kapoor",
+      "channelUrl": "https://vimeo.com/kavinkapoor",
+      "text": "Every place holds a memory. What story do yours tell?\n\nIn This is Where, director Kavin Kapoor explores memory, love, and change through the lens of place. The film traces a past relationship by revisiting its key locations - some real, some imagined - blurring the line between memory and dream. Using generative imagery and a unique visual language, Kapoor captures the emotional weight of nostalgia with striking originality.\n\nFull interview available on Curation Hour\nhttps://www.curationhour.com/featured/this-is-where\n\nFeatured on Vimeo Official Experimental picks\nhttps://vimeo.com/categories/experimental\n\nCREDITS\nwritten and directed by kavin kapoor\ntechnical direction by isabelle kalyn\nscore by ramsey white",
+      "seconds": 210,
+      "publishedAt": "2025-04-18T17:49:06.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2019962682-94ae7eda086c62af0010bca32b761afdb30c62b9e3df99bf3d052817eef0319c-d_640?region=us",
+        "width": 640,
+        "height": 338
+      },
+      "capturedAt": "2026-12-01T10:00:00.000Z",
+      "feed": "manual",
+      "status": "review",
+      "query": "manual batch 2026-12-01 (Vimeo channel The Art in Artificial, read by hand)",
+      "reason": "Score 28/40 → review. Weakest: idea 3 (A past relationship retraced through the places it happened; a mood more than a premise.); originality 3 (The memory-of-places montage is a familiar form.)",
+      "draft": {
+        "id": "vimeo-1076812677",
+        "name": "this is where: a relationship told in places",
+        "category": "practice",
+        "tag": "Live-action style",
+        "ai": true,
+        "url": "https://vimeo.com/1076812677",
+        "source": "link-only",
+        "focus": {
+          "zh": "一段感情被讲成一串地点：第一次看到雪的公园、写着 KARA & MAX 的拍立得、摔碎的盘子、一张登机牌、花店门口，最后是相框里的女人和狗。几乎没有人脸，全靠地方和旁白。",
+          "en": "A relationship told as a string of places: the park where she first saw snow, a Polaroid marked KARA & MAX, a broken plate, a boarding pass, a flower shop, and at last a framed photo of a woman and her dog. Almost no faces; the places and the voice-over carry it."
+        },
+        "application": {
+          "zh": "不拍人，只拍发生过事情的地方。",
+          "en": "Film the places where things happened, not the people."
+        },
+        "publisher": "Kavin Kapoor",
+        "kind": "platform-video",
+        "designer": "Kavin Kapoor",
+        "checkedAt": "2026-12-01",
+        "addedAt": "2026-12-01T10:00:00.000Z",
+        "verification": "public-video",
+        "mobile": "not-tested",
+        "video": {
+          "platform": "vimeo",
+          "id": "1076812677",
+          "channel": "Kavin Kapoor",
+          "channelUrl": "https://vimeo.com/kavinkapoor",
+          "date": "2025-04-18",
+          "seconds": 210,
+          "poster": {
+            "url": "https://i.vimeocdn.com/video/2019962682-94ae7eda086c62af0010bca32b761afdb30c62b9e3df99bf3d052817eef0319c-d_640?region=us",
+            "width": 640,
+            "height": 338
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 28,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A past relationship retraced through the places it happened; a mood more than a premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Three and a half minutes with a closing image and credits."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One consistent warm, filmic look across every place."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The memory-of-places montage is a familiar form."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Quiet and voice-over led."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-01T10:00:00.000Z"
+      },
+      "reviewedAt": "2026-12-01"
+    }
+  ]
 }

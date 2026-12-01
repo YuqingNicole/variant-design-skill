@@ -9885,6 +9885,342 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "bilibili-BV1a3th65EQb",
+    "name": "Sisyphus's boulder hatches Sun Wukong",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1a3th65EQb/",
+    "source": "link-only",
+    "focus": {
+      "zh": "西西弗斯推了一辈子的石头，竟是孙悟空要蹦出来的那块。山洞里的猴子和他互相吐槽（“你也好意思说我”），唐僧赶来自报家门，金甲悟空站在他身边；夕阳下他笑着说“所以更得试试”，最后又是一个人。两个神话里的石头，被一句话接上了。",
+      "en": "The boulder Sisyphus pushes for eternity turns out to be the stone Sun Wukong is waiting to burst from. A monkey in a cave trades jabs with him (“You're one to talk”), Tang Sanzang arrives to introduce himself, Wukong appears in golden armour at his side; at sunset Sisyphus smiles, “all the more reason to try”, and ends alone again. Two myths' stones, joined in one line."
+    },
+    "application": {
+      "zh": "找两个故事里同一样东西（一块石头），把它们接成一个新故事。",
+      "en": "Find the same object in two old stories (a stone) and splice them into a new one."
+    },
+    "publisher": "张拉灯",
+    "kind": "platform-video",
+    "designer": "张拉灯",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1a3th65EQb",
+      "channel": "张拉灯",
+      "channelUrl": "https://space.bilibili.com/38823497",
+      "date": "2026-08-31",
+      "seconds": 295,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/f6deea4b2be71c9cb7bba80264abcaed8b33c318.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1fZJ26mEiY",
+    "name": "Physicists play hide-and-seek in units",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1fZJ26mEiY/",
+    "source": "link-only",
+    "focus": {
+      "zh": "一群物理学家在花园里玩捉迷藏，爱因斯坦当鬼。伏特和安培抱在一起躲：“我俩就是伏特除以安培”——被抓到时成了欧姆；牛顿乘米，“所以我现在是焦耳了”。最后一个人说“我不在这里”，旁边有只箱子——薛定谔的箱子。每一次被抓都是一个单位换算的谐音梗。",
+      "en": "Physicists play hide-and-seek in a garden with Einstein as seeker. Volta and Ampère hide in a hug, “we are volts divided by amperes”, so the catch is Ohm; newton times metre, “so now I'm a Joule”. Last, a man says “I'm not here” beside a box: Schrödinger's. Every catch is a unit-conversion pun."
+    },
+    "application": {
+      "zh": "把课本里的公式当成游戏规则，知识本身就是笑点。",
+      "en": "Use textbook formulas as the rules of a game; the knowledge itself is the punchline."
+    },
+    "publisher": "言吾言_",
+    "kind": "platform-video",
+    "designer": "言吾言_",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:01.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1fZJ26mEiY",
+      "channel": "言吾言_",
+      "channelUrl": "https://space.bilibili.com/1157901692",
+      "date": "2026-10-15",
+      "seconds": 138,
+      "poster": {
+        "url": "https://i2.hdslb.com/bfs/archive/64a0dad83048850dfbf41640201ebf85c2e5b6af.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1VKwSzJEhC",
+    "name": "Heaven Affairs Office: leave to see her wed",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1VKwSzJEhC/",
+    "source": "link-only",
+    "focus": {
+      "zh": "《天堂办事处》是专管人死后事务的办公室。一位戴眼镜的爸爸坐着天梯下凡请假，去参加女儿的婚礼：从广州骑楼街的童年、天台上问“哪颗星星是妈妈”，到婚礼上他头顶光环说“我该走了，小公主，祝你新婚快乐”。粤语对白，作者说放进了自己对这座城市和对女儿的感情。",
+      "en": "Heaven Affairs Office handles business after death. A bespectacled dad rides the sky elevator down on leave for his daughter's wedding: from a childhood in Guangzhou's arcade streets and a rooftop question, “which star is Mommy?”, to the banquet where, halo on, he says “I have to go now, my little princess.” In Cantonese; the author says it carries his city and his love for his daughter."
+    },
+    "application": {
+      "zh": "给死亡安排一个办公室和请假条，悲伤就能讲得温柔又好笑。",
+      "en": "Give death an office and a leave slip, and grief can be told gently and with a smile."
+    },
+    "publisher": "柔树特效",
+    "kind": "platform-video",
+    "designer": "柔树特效",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:02.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1VKwSzJEhC",
+      "channel": "柔树特效",
+      "channelUrl": "https://space.bilibili.com/19644135",
+      "date": "2026-03-17",
+      "seconds": 459,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/15d5cfc419bb1df8466c82cc05bb2f12e0c55ffb.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1CTApzoEVd",
+    "name": "Centenarian Kindergarten: a care-home breakout",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1CTApzoEVd/",
+    "source": "link-only",
+    "focus": {
+      "zh": "《百岁幼儿园》：养老院由幼儿园改造，白色机器人护工给老人打“今日多巴胺评分”，个人档案上写着“亲情体验卡”“明日可用时长”。老人们被放进海洋球池——“他们只是被改造过的幼儿园”。于是这群百岁老人开始越狱。片尾一张字卡：中国60岁以上人口3.5亿，其中独居老人约1.2亿。",
+      "en": "Centenarian Kindergarten: a kindergarten converted into a care home, where white robot carers give residents a daily “dopamine score” and files list “family-visit cards” and “screen time for tomorrow”. The old are put in a ball pit, “just a retrofitted kindergarten”. So the centenarians plan a breakout. A closing card: 350 million people over 60 in China, about 120 million living alone."
+    },
+    "application": {
+      "zh": "把“为你好”的系统推到荒诞，让观众自己看出它哪里不对。",
+      "en": "Push a system built ‘for your own good’ to absurdity and let viewers see what is wrong with it."
+    },
+    "publisher": "2xLabs",
+    "kind": "platform-video",
+    "designer": "2xLabs",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:03.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1CTApzoEVd",
+      "channel": "2xLabs",
+      "channelUrl": "https://space.bilibili.com/393130760",
+      "date": "2026-03-20",
+      "seconds": 486,
+      "poster": {
+        "url": "https://i2.hdslb.com/bfs/archive/4518cb378e0c6e2bfbc83e83be2f95bf3e1e4cb1.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1yxr9B8EjY",
+    "name": "Night Watchman's Lullaby: who answers at night",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1yxr9B8EjY/",
+    "source": "link-only",
+    "focus": {
+      "zh": "《守夜人与摇篮曲》：一个上了年纪的保安在岗亭里一边啃馒头，一边对手机里的“小爱老师”说话；另一头，一位抱着孩子的年轻母亲在挤满工位的厂房里通宵做标注——屏幕提示“标注员手动回复语料”。他收到的安慰，原来是另一个睡不够的人一字一字打的。最后裂屏上亮起“生命本身就是答案”。",
+      "en": "Night Watchman's Lullaby: an older security guard eats a steamed bun in his booth and talks to “Teacher Xiao’ai” on his phone. Elsewhere a young mother, baby on her lap, labels data all night in a packed warehouse; the screen reads “annotator replies manually”. His comfort is typed word by word by another person short of sleep. His cracked screen ends on “life itself is the answer”."
+    },
+    "application": {
+      "zh": "把“机器在陪你”翻过来：屏幕那头其实也是一个人。",
+      "en": "Flip ‘the machine keeps you company’: there is a person on the other side of the screen too."
+    },
+    "publisher": "疯四娘",
+    "kind": "platform-video",
+    "designer": "疯四娘",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:04.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1yxr9B8EjY",
+      "channel": "疯四娘",
+      "channelUrl": "https://space.bilibili.com/8600611",
+      "date": "2026-01-17",
+      "seconds": 472,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/ac3ffee2f3eadf8208f6e6007c7cad7f95e92bb4.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1tFApzYEPb",
+    "name": "Paper Phone: a call to grandma",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1tFApzYEPb/",
+    "source": "link-only",
+    "focus": {
+      "zh": "《纸手机》：一个连“去世”是什么都不懂的男孩，攥着攒下的15块钱去纸扎店，要买一部“纸手机”烧给带大他的奶奶。老板随手画了一个打发他，知道真相后追出去，给了他一部真正的纸手机。片尾男孩坐在车里捧着它，字幕是“我会思念你”。",
+      "en": "Paper Phone: a boy who does not yet know what dying means takes the 15 yuan he saved to a paper-offerings shop to buy a “paper phone” to burn for the grandmother who raised him. The owner fobs him off with a drawing, then learns why and runs after him with a real one. The boy ends in a car holding it, and the subtitle reads “I will miss you”."
+    },
+    "application": {
+      "zh": "用一个孩子能理解的物件去讲他还不懂的告别。",
+      "en": "Tell a goodbye a child cannot yet understand through an object he can."
+    },
+    "publisher": "WAI-你听",
+    "kind": "platform-video",
+    "designer": "WAI-你听",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:05.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1tFApzYEPb",
+      "channel": "WAI-你听",
+      "channelUrl": "https://space.bilibili.com/312741666",
+      "date": "2026-03-20",
+      "seconds": 301,
+      "poster": {
+        "url": "https://i2.hdslb.com/bfs/archive/14195a512da4d1b75d6b976b5c80efe93ac53e99.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "vimeo-1179385160",
+    "name": "All swipe. No fight: the Astro Ninja team",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://vimeo.com/1179385160",
+    "source": "link-only",
+    "focus": {
+      "zh": "一部假的六十年代特摄片预告：“太空忍者调查队”要拯救银河，冰洞、毛线丛林、金属巨龙轮番登场——可队员们一直在低头刷手机，连被怪兽爪子围住时也在滑屏。结尾一个红衣忍者捧着一只拿花的仓鼠。作者说这是一部关于注意力和无限滚动的预告片恶搞。",
+      "en": "A mock 1960s tokusatsu trailer: the Astro Ninja Investigation Team sets out to save the galaxy through ice caves, a yarn jungle and a metal dragon, but the members keep scrolling their phones, even with monster claws closing in. It ends on a red ninja holding a hamster with a bunch of flowers. The author calls it a trailer parody about attention and the infinite scroll."
+    },
+    "application": {
+      "zh": "用一种复古的类型片外壳，讲一个今天的毛病。",
+      "en": "Wrap a present-day habit in a retro genre shell."
+    },
+    "publisher": "Danny Sangra",
+    "kind": "platform-video",
+    "designer": "Danny Sangra",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "vimeo",
+      "id": "1179385160",
+      "channel": "Danny Sangra",
+      "channelUrl": "https://vimeo.com/dannysangra",
+      "date": "2026-04-01",
+      "seconds": 77,
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2141218494-7ac7a290daef85fd5864a9ee2283fb2cea94073e7ab4644b023a5b3da64f6092-d_640?region=us",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "vimeo-1148656480",
+    "name": "The Giant Search: across São Paulo",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://vimeo.com/1148656480",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个穿酒红色连帽衫的巨人走过圣保罗：把车流里的汽车像玩具一样拿起、坐在圣保罗美术馆的红色支架上、端详一整面墙的涂鸦，擦窗工人和路人抬头看他。最后他俯身贴近一扇公寓窗户，屋里站着一个穿同样连帽衫的普通年轻人，寻找到此为止。",
+      "en": "A giant in a maroon hoodie crosses São Paulo: he lifts cars out of traffic like toys, sits on the red frame of the MASP museum and studies a mural the height of a tower while a window cleaner and passers-by look up. At last he leans to an apartment window; inside stands an ordinary young man in the same hoodie, and the search ends."
+    },
+    "application": {
+      "zh": "把城市缩成巨人手里的尺寸，让熟悉的街景重新变得陌生。",
+      "en": "Shrink a city to a giant's scale and familiar streets turn strange again."
+    },
+    "publisher": "MAGU",
+    "kind": "platform-video",
+    "designer": "MAGU",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T10:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "vimeo",
+      "id": "1148656480",
+      "channel": "MAGU",
+      "channelUrl": "https://vimeo.com/magudirectors",
+      "date": "2025-12-22",
+      "seconds": 73,
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2098935234-47e167386f1236c800dd3caf9484d0453cd4c4befcf1a09ab069f7125534a2c7-d_640?region=us",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 
