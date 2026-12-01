@@ -10193,7 +10193,7 @@ export const inspirationItems = [
       "en": "A giant in a maroon hoodie crosses São Paulo: he lifts cars out of traffic like toys, sits on the red frame of the MASP museum and studies a mural the height of a tower while a window cleaner and passers-by look up. At last he leans to an apartment window; inside stands an ordinary young man in the same hoodie, and the search ends."
     },
     "application": {
-      "zh": "把城市放大成巨人的尺度，让熟悉的街景重新变得陌生。",
+      "zh": "把城市缩成巨人手里的尺寸，让熟悉的街景重新变得陌生。",
       "en": "Shrink a city to a giant's scale and familiar streets turn strange again."
     },
     "publisher": "MAGU",
