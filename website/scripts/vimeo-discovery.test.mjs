@@ -19,6 +19,13 @@ test('the shipped feed list holds together and every feed says why it is there',
   assert.throws(() => validateConfig({ ...config, feeds: [{ ...config.feeds[0], url: 'https://vimeo.com/search?q=ai' }] }), /RSS feed/);
   assert.throws(() => validateConfig({ ...config, feeds: [{ ...config.feeds[0], why: '' }] }), /why/);
   assert.throws(() => validateConfig({ ...config, feeds: [config.feeds[0], config.feeds[0]] }), /unique/);
+  assert.throws(() => validateConfig({ ...config, feeds: [config.feeds[0], { ...config.feeds[0], id: 'again' }] }), /already listed/);
+});
+
+test('creator feeds need AI text, because only a poster is visible and creators also post client and human-made work', () => {
+  const creators = config.feeds.filter(f => !/vimeo\.com\/(channels|groups)\//.test(f.url));
+  assert.ok(creators.length);
+  for (const f of creators) assert.equal(f.requireAiText, true, f.id);
 });
 
 test('a feed parses into ids, titles, credits, dates and lengths, entities decoded', () => {

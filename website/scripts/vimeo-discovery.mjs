@@ -26,11 +26,13 @@ export const vimeoId = /^\d{6,12}$/;
 export function validateConfig(config) {
   const fail = message => { throw new Error(`vimeo-discovery.json: ${message}`); };
   if (!Array.isArray(config?.feeds) || !config.feeds.length) fail('"feeds" must be a non-empty list');
-  const ids = new Set();
+  const ids = new Set(), urls = new Set();
   for (const f of config.feeds) {
     if (!feedId.test(f.id ?? '') || ids.has(f.id)) fail(`feed id ${JSON.stringify(f.id)} must be unique lowercase letters, digits and hyphens`);
     ids.add(f.id);
     if (!feedUrl.test(f.url ?? '')) fail(`feed ${f.id}: url must be a vimeo.com channel, group or user RSS feed (…/videos/rss)`);
+    if (urls.has(f.url.toLowerCase())) fail(`feed ${f.id}: ${f.url} is already listed under another id`);
+    urls.add(f.url.toLowerCase());
     if (typeof f.requireAiText !== 'boolean') fail(`feed ${f.id}: "requireAiText" must be true or false`);
     if (typeof f.why !== 'string' || f.why.trim().length < 20) fail(`feed ${f.id}: "why" must say why the feed is here`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(f.added ?? '')) fail(`feed ${f.id}: "added" must be a date`);

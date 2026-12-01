@@ -19,6 +19,29 @@
 
 每个 feed 一行：`id`、`url`、`requireAiText`、`added`、`why`（为什么在这里，看过什么）。`validateConfig` 拒绝不是 vimeo.com RSS 的地址和没有理由的 feed。作者 feed 收过一条以后只剩下挡重复的作用，那时可以删掉。电影节和展映账号不放：它们转发别人的片子，会被 `not-original` 否决（电影节只能当 via，不是来源）。
 
+### 加或删一个作者 feed
+
+1. 先找到作者的 Vimeo 主页地址：打开他的一条视频，用 oEmbed（`https://vimeo.com/api/oembed.json?url=https://vimeo.com/<视频 id>`）看 `author_url`。没有自定义地址的作者是 `user<数字>`。
+2. 读他的 `https://vimeo.com/<作者>/videos/rss`，看最近几条：要是他自己的 AI 原创短片，不是工具推广、教程、模型对比、擦边内容或别人的 IP；**描述里通常要写明用了 AI**（会命中 `aiEvidence`），否则这个 feed 永远出不了候选，加了也没用。只转发、只做合集的账号不加。
+3. 在 `feeds` 末尾加一行：`id`（小写字母、数字、连字符）、`url`、`requireAiText: true`（作者 feed 一律为 true，测试会检查）、`added`（当天日期）、`why`（看过哪几条、为什么收、他还发哪些会被挡掉的东西）。同一个地址不能用两个 id（`validateConfig` 会拒）。
+4. 跑 `node --test website/scripts/vimeo-discovery.test.mjs`，再跑一次 `node website/scripts/vimeo-discovery.mjs --feeds <id> --dry-run` 看它读得到、挡掉了什么。
+5. 删：直接删掉那一行。作者已经有一条进了库（之后同一作者都会被挡），或者半年没发、改发广告，就可以删。
+
+## 2026-12-01 加作者 feed（只读，不发布）
+
+目标是 20–40 个，实际只找到 8 个合格的，新增：`alexanderkang`、`roxanneducharme`、`ossagrosse`、`danielti`、`paultrillo`、`cadmoquintero`、`ai25studio`、`totm`。找的路子：库里和 X 作者名单里的作者在 Vimeo 上的同名主页（17 个 X handle 里只有 henrydaubrez 有，且一年只发一条、描述不写 AI，没加；Mateo & Pip 的 ArcaneWiz 已在库里，加了只会挡重复）；Runway AIFF 2024–2025 入围者（能找到主页的几位都主要发广告，AI 片描述不写 AI，比如 Vallée Duhamel、Léo Cannone）；网页搜索 `site:vimeo.com` 的 AI 短片；已收作者公开的 likes RSS。大约看了 60 个主页，多数是接商单的工作室、只发过一条 AI 片、或描述从不写 AI。
+
+试跑（全部 19 个 feed，候选写进临时收件箱，`vimeo-publish.mjs --dry-run`，真的调了模型打分）：
+
+| 窗口 | 读到 | 候选 | 收 | 待审 | 拒 |
+|---|---|---|---|---|---|
+| 30 天（#384：11 个 feed） | 107 | 1 | 0 | 0 | 1 |
+| 30 天（现在：19 个 feed） | 164 | 2 | 0 | 0 | 2 |
+| 120 天（#384） | — | 5 | 0 | 0 | 5 |
+| 120 天（现在） | 164 | 7 | 0 | 0 | 7 |
+
+新 feed 在 30 天里多出 1 条（Roxanne Ducharme 的 REMNANTS，25/40，完整度不够），120 天里多出 2 条（再加 AI25.Studio 的 Every Petal，按客户片否决）。其余拒的理由和 #384 一样：没有转折或结尾、是长片里剪出的片段、是镜头测试。结论不变：靠 RSS 加作者 feed 增量很小，要多还是得申请 Vimeo API token 做搜索。
+
 ## 2026-12-01 试跑（只读，不发布）
 
 - 按现在的配置（30 天）：11 个 feed、107 条，1 条新候选（Rokuro-Kobo 的 SALAMANDER GIRL），模型打 19/40 拒（没有转折，作者自己说是实验性动画）。
