@@ -9852,6 +9852,39 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-chetaslua-954771",
+    "name": "A penguin chick and a fallen star, made by AI in Blender",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/chetaslua/status/2127470136512954771",
+    "source": "link-only",
+    "focus": {
+      "zh": "一只毛茸茸的小企鹅独自站在夜里的暴风雪中，远处雪地里亮起一点光：是一颗落下的橙色星星。它走过去、低头看着星星、垂下眼睛，最后捧起发光的星星，极光在天上亮起，它背着身朝远处走去，画面淡出。这不是视频生成模型直接出的画面：作者说是由一个 AI 模型（作者称之为 Opus 5.6/Next）操作 Blender 搭场景、做角色和渲染的，皮毛、飞雪和暖光都是三维渲染出来的。",
+      "en": "A fluffy penguin chick stands alone in a night blizzard until a light appears in the snow: a fallen orange star. It walks over, stares at it, lowers its eyes, then picks up the glowing star as an aurora lights the sky, and walks off into the distance before the fade. These are not frames from a video generation model: the author says an AI model (the author calls it Opus 5.6/Next) operated Blender to build the scene and character and render it, so the fur, blowing snow and warm glow are 3D renders."
+    },
+    "application": {
+      "zh": "一颗会发光的星星就是全片唯一的暖色，孤独和温暖靠它一个道具讲完",
+      "en": "The glowing star is the only warm colour in the film, so one prop carries both the loneliness and the comfort"
+    },
+    "publisher": "Chetaslua (@chetaslua)",
+    "kind": "social-post",
+    "designer": "Chetaslua",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T05:49:56.365Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127470136512954771",
+      "author": "Chetaslua",
+      "handle": "chetaslua",
+      "date": "2026-11-30",
+      "lang": "en",
+      "text": "Opus 5.6/Next, using Blender. \n\nIt's over for video/image gen models.",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
