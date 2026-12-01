@@ -9819,6 +9819,39 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "x-japan_nobunaga-559624",
+    "name": "My Dad Hated Getting Wet",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/japan_nobunaga/status/2126427090677559624",
+    "source": "link-only",
+    "focus": {
+      "zh": "父亲声称讨厌被淋湿，总穿着黄雨衣、撑着破了洞的伞守在女儿的泳池边；从童年到婚礼再到她成为母亲，结尾她也穿上同样的雨衣、撑起破伞，陪着自己的孩子。",
+      "en": "A father who claims to hate getting wet stands by his daughter's pool in a yellow raincoat under an umbrella with a hole in it, from her childhood through her wedding to her own motherhood, and at the end she wears the same raincoat and holds the same holed umbrella beside her child."
+    },
+    "application": {
+      "zh": "用一个反复出现的道具讲述跨越一生、代代相传的爱",
+      "en": "A recurring prop that carries a lifetime of love across generations"
+    },
+    "publisher": "NOBUNAGA🇯🇵🏯 (@japan_nobunaga)",
+    "kind": "social-post",
+    "designer": "NOBUNAGA🇯🇵🏯",
+    "checkedAt": "2026-12-01",
+    "addedAt": "2026-12-01T01:01:18.746Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126427090677559624",
+      "author": "NOBUNAGA🇯🇵🏯",
+      "handle": "japan_nobunaga",
+      "date": "2026-11-27",
+      "lang": "en",
+      "text": "My dad hated getting wet.\n\nThat's what he let me believe.",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 

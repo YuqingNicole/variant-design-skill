@@ -1370,5 +1370,13 @@
     "height": 720,
     "avatar": "https://pbs.twimg.com/profile_images/1826463703807512576/5v5cXEw6_bigger.jpg",
     "fetchedAt": "2026-11-30"
+  },
+  "x-japan_nobunaga-559624": {
+    "video": "https://video.twimg.com/amplify_video/2126265928065449984/vid/avc1/320x568/Yx_3EZCuZA8xEF8Y.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126265928065449984/img/ut1e5h_FnEitZ8fC.jpg",
+    "width": 480,
+    "height": 854,
+    "avatar": "https://pbs.twimg.com/profile_images/2070308258938867712/K0xgDSc8_bigger.jpg",
+    "fetchedAt": "2026-12-01"
   }
 }

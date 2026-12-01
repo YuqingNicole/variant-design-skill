@@ -1,8 +1,2434 @@
 {
-  "updatedAt": "2026-11-30T10:32:56.105Z",
+  "updatedAt": "2026-12-01T01:01:18.746Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2125100366840697128",
+      "url": "https://x.com/SydneyBlakeAI/status/2125100366840697128",
+      "handle": "SydneyBlakeAI",
+      "author": "Sydney Blake\n@SydneyBlakeAI\n·\nNov 24",
+      "publishedAt": "2026-11-24T05:33:04.000Z",
+      "likes": 325,
+      "views": 34897,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow filter:videos min_faves:300 since:2026-11-24",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: This promotes a tool: the post leads with \"Created with Seedance 2.5 on @GlbGPT\" and a \"Create your own\" link, a GlobalGPT watermark is on every frame, and the frames show a stock-style Thanksgiving hosting clip (a woman opening a laptop, arranging flowers, setting a turkey table) with SEO-style copy rather than a creative short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2125897509721837813",
+      "url": "https://x.com/xIrissy/status/2125897509721837813",
+      "handle": "xIrissy",
+      "author": "Iris\n@xIrissy\n·\nNov 26",
+      "publishedAt": "2026-11-26T10:20:38.000Z",
+      "likes": 224,
+      "views": 2670,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(\"ai short film\" OR \"ai film\" OR \"ai animated short\" OR \"ai short\" OR \"ai animation\") (\"i made\" OR \"my new\" OR \"made this\" OR \"we made\" OR \"our new\" OR \"finally finished\" OR \"took me\" OR \"my first\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow filter:videos min_faves:200 since:2026-11-24",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: The post advertises Dreamina's Drama Studio AI agent, explaining how it works and promising it makes whole episodes automatically. Every frame carries the 'Dreamina AI Drama Studio' watermark, so the clip is a tool showcase, not a finished short sold on its own merits.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2126152894802219502",
+      "url": "https://x.com/RoxaHQ/status/2126152894802219502",
+      "handle": "RoxaHQ",
+      "author": "Roxa\n@RoxaHQ\n·\nNov 27",
+      "publishedAt": "2026-11-27T03:15:26.000Z",
+      "likes": 1358,
+      "views": 160406,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(from:JoshDaws OR from:RoxaHQ OR from:japan_nobunaga OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-24",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto shock: The frames show graphic war violence and gore: a bloodied old man behind a blood-spattered windshield, a head wound with blood spraying, and a bleeding man crawling in the dirt. The 'Part 2' clip also looks like a remake of an existing war film (an old man and a small dog in a WWII setting), not an original short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2126427090677559624",
+      "url": "https://x.com/japan_nobunaga/status/2126427090677559624",
+      "handle": "japan_nobunaga",
+      "author": "NOBUNAGA🇯🇵🏯\n@japan_nobunaga\n·\nNov 28",
+      "publishedAt": "2026-11-27T21:25:00.000Z",
+      "likes": 104,
+      "views": 19257,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(from:JoshDaws OR from:RoxaHQ OR from:japan_nobunaga OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-24",
+      "status": "published",
+      "watched": true,
+      "group": "authors",
+      "entry": "x-japan_nobunaga-559624",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A father in a yellow raincoat 'hates getting wet' yet stands by the pool under an umbrella with a hole in it through his daughter's whole life, and at the end she copies the ritual for her own child: a clear, touching twist."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The frames follow one family through the decades, from childhood pool days to a wedding, an aging father and a new grandchild, ending on a closing image that mirrors the first."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The yellow raincoat, the holed umbrella and the 3D look stay the same across every frame, and the father's aging is shown step by step; no visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters are original, but the glossy 3D family-film look is close to a model's stock cartoon style."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone gets a sentimental story about a quietly devoted parent, and the passed-on raincoat makes people want to share it."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2126632210644042087",
+      "url": "https://x.com/Uncle40plus/status/2126632210644042087",
+      "handle": "Uncle40plus",
+      "author": "Tony Geroge\n@Uncle40plus\n·\nNov 28",
+      "publishedAt": "2026-11-28T11:00:04.000Z",
+      "likes": 3214,
+      "views": 262065,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(\"ai short film\" OR \"ai film\" OR \"ai animated short\" OR \"ai short\" OR \"ai animation\") (\"i made\" OR \"my new\" OR \"made this\" OR \"we made\" OR \"our new\" OR \"finally finished\" OR \"took me\" OR \"my first\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow filter:videos min_faves:200 since:2026-11-24",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto shock: The bathhouse episode is built on suggestive innuendo: the post promises \"slippery soap\" and \"nowhere safe to look\", the frames show shirtless men in a shower with a back scrub, and one subtitle reads \"Xiao Zeng's soft skin\", which is the sexualised framing the shock veto covers.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2126675755778363746",
+      "url": "https://x.com/nawalsehar/status/2126675755778363746",
+      "handle": "nawalsehar",
+      "author": "Nawal\n@nawalsehar\n·\nNov 28",
+      "publishedAt": "2026-11-28T13:53:06.000Z",
+      "likes": 287,
+      "views": 27953,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(\"ai short film\" OR \"ai film\" OR \"ai animated short\" OR \"ai short\" OR \"ai animation\") (\"i made\" OR \"my new\" OR \"made this\" OR \"we made\" OR \"our new\" OR \"finally finished\" OR \"took me\" OR \"my first\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow filter:videos min_faves:200 since:2026-11-24",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: The post promotes Dreamina's new Drama Studio agent, and every frame carries a \"Dreamina AI / DRAMA STUDIO\" badge, so it is a tool showcase whose main selling point is the product, not the author's own short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2126776029448712530",
+      "url": "https://x.com/damonframes/status/2126776029448712530",
+      "handle": "damonframes",
+      "author": "Damon\n@damonframes\n·\nNov 29",
+      "publishedAt": "2026-11-28T20:31:33.000Z",
+      "likes": 582,
+      "views": 10579,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(\"ai short film\" OR \"ai film\" OR \"ai animated short\" OR \"ai short\" OR \"ai animation\") (\"i made\" OR \"my new\" OR \"made this\" OR \"we made\" OR \"our new\" OR \"finally finished\" OR \"took me\" OR \"my first\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow filter:videos min_faves:200 since:2026-11-24",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work: The post text says the main characters are Harry and Malfoy from the Harry Potter franchise and calls the video an AI short film inspired by another creator's series, so it is fan work built on someone else's characters.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2126900659895283827",
+      "url": "https://x.com/Andrio_Rio/status/2126900659895283827",
+      "handle": "Andrio_Rio",
+      "author": "Andrio Pratama\n@Andrio_Rio\n·\nNov 29",
+      "publishedAt": "2026-11-29T04:46:47.000Z",
+      "likes": 348,
+      "views": 6143,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow filter:videos min_faves:300 since:2026-11-24",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work, promo: This is a Harry Potter fan series about Draco Malfoy. The frames show Hogwarts and characters in Gryffindor robes who look like Harry, Ron and Hermione, and every frame carries a 'Higgsfield Black Friday -75%' sponsor overlay.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work",
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2127371981448229063",
+      "url": "https://x.com/Rosey_watson/status/2127371981448229063",
+      "handle": "Rosey_watson",
+      "author": "Rosey Watson\n@Rosey_watson\n·\n13h",
+      "publishedAt": "2026-11-30T11:59:39.000Z",
+      "likes": 349,
+      "views": 11878,
+      "capturedAt": "2026-12-01T01:00:27.936Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow filter:videos min_faves:300 since:2026-11-24",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: The post text reads as a tool promotion: it calls Dreamina Drama Studio \"the world's first AI short-drama Agent\" and pitches that \"you don't need a production crew or professional editing\", and every frame carries the Dreamina AI Drama Studio badge, so the post mainly sells the product rather than presenting a finished short with credits.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-01T01:01:18.746Z"
+      },
+      "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "2063550595127263509",
+      "url": "https://x.com/CaptainHaHaa/status/2063550595127263509",
+      "handle": "CaptainHaHaa",
+      "author": "Captain HaHaa",
+      "publishedAt": "2026-06-07",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 592,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@CaptainHaHaa)",
+      "status": "rejected",
+      "watched": true,
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A 1970s fantasy film set in a forest of black-forest cakes."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The frames stop at the spider; I cannot see a payoff."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Film grain, sets and the lead stay consistent."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own dessert world with candy-cane spider."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "A slow build for 70 seconds."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: no payoff. Screening said: Score 29/40 → review. Weakest: completeness 3 (The frames stop at the spider; I cannot see a payoff.); shareability 3 (A slow build for 70 seconds.)",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2066871432303583408",
+      "url": "https://x.com/charliebcurran/status/2066871432303583408",
+      "handle": "charliebcurran",
+      "author": "Charles Curran",
+      "publishedAt": "2026-06-16",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 7101,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@charliebcurran)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto news: A news explainer about SpaceX in which real people, Elon Musk among them, appear as fruit caricatures.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "news"
+        ],
+        "scores": {},
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2072718833266135243",
+      "url": "https://x.com/MetacoGen/status/2072718833266135243",
+      "handle": "MetacoGen",
+      "author": "MΞTΛCO",
+      "publishedAt": "2026-07-02",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 127,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@MetacoGen)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto fan-work: The heroine (blue bob, orange raincoat, gothic manor) reads as Coraline, and I cannot tell she is the author’s own character.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2075176908694667363",
+      "url": "https://x.com/Uncanny_Harry/status/2075176908694667363",
+      "handle": "Uncanny_Harry",
+      "author": "Uncanny Harry AI",
+      "publishedAt": "2026-07-09",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 289,
+      "group": "manual",
+      "query": "Ego Lite: AI filmmakers checked by handle (from:Uncanny_Harry filter:videos)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 20/40 → reject, below the floor on idea. Weakest: idea 2 (A gangsters-and-monsters world set-up with no premise visible.); originality 2 (A model's stock cinematic look.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 20,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "A gangsters-and-monsters world set-up with no premise visible."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "A long first film in a series."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Stock grim-dark faces and lighting."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A model's stock cinematic look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Six and a half minutes of set-up."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea"
+        ],
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2083147360910106938",
+      "url": "https://x.com/Lordofacca/status/2083147360910106938",
+      "handle": "Lordofacca",
+      "author": "LoA",
+      "publishedAt": "2026-07-31",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 10293,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@Lordofacca)",
+      "status": "published",
+      "watched": true,
+      "entry": "x-lordofacca-106938",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A frightening creature dancing ballet: the contrast is the joke."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "One continuous dance piece rather than a story."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The creature stays on model through spins, leaps and tumbles; old-film grain holds."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The author's own creature design, nothing like a stock look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Eerie and funny to anyone."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2084250412836880697",
+      "url": "https://x.com/seiiiiiiiiiiru/status/2084250412836880697",
+      "handle": "seiiiiiiiiiiru",
+      "author": "SEIIIRU😈AIを使う映像クリエイター",
+      "publishedAt": "2026-08-03",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 89,
+      "group": "manual",
+      "query": "Ego Lite: #aivfx filter:videos min_faves:50 since:2026-05-01",
+      "status": "published",
+      "watched": true,
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "One gesture repaints the street, another undoes it."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Fifteen seconds: a single beat rather than a short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Hands and street stay consistent through the change."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Looks fully generated, not the author’s footage; a familiar AI-transform idea."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Instantly readable."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30",
+      "entry": "x-seiiiiiiiiiiru-880697",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2087886809288036764",
+      "url": "https://x.com/AllarHaltsonen/status/2087886809288036764",
+      "handle": "AllarHaltsonen",
+      "author": "Allar Haltsonen",
+      "publishedAt": "2026-08-13",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 217,
+      "group": "manual",
+      "query": "Ego Lite: AI filmmakers checked by handle (from:AllarHaltsonen filter:videos)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 20/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (Cars, gauges and a driver’s hands with no story: a mood reel.); completeness 2 (Cut like a car-ad sizzle reel.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 20,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "Cars, gauges and a driver’s hands with no story: a mood reel."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "Cut like a car-ad sizzle reel."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean, consistent shots."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Stock car-commercial look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Nothing to pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea",
+          "completeness"
+        ],
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2093007714456936475",
+      "url": "https://x.com/DrDreams/status/2093007714456936475",
+      "handle": "DrDreams",
+      "author": "Dr. Dreams",
+      "publishedAt": "2026-08-27",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 2414,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@DrDreams)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto shock: Bikini warriors framed on their bodies and cleavage, plus blood spray in the battle.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2097923791234249110",
+      "url": "https://x.com/anuragteewari/status/2097923791234249110",
+      "handle": "anuragteewari",
+      "author": "Anurag",
+      "publishedAt": "2026-09-10",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 9906,
+      "group": "manual",
+      "query": "Ego Lite: \"ai short film\" min_faves:300 filter:videos since:2026-09-01",
+      "status": "published",
+      "watched": true,
+      "entry": "x-anuragteewari-249110",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "Everyday civic troubles reported by a deadpan 1980s state-TV bulletin."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A full bulletin: ident, anchors, field report, ad break, sign-off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tape look, idents and anchors hold throughout."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The author's own fictional channel and format."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Hindi only, and the jokes land best with Indian viewers."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2098929162735997071",
+      "url": "https://x.com/CharlieDFilm/status/2098929162735997071",
+      "handle": "CharlieDFilm",
+      "author": "Charlie Driscoll",
+      "publishedAt": "2026-09-13",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 6029,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@CharlieDFilm)",
+      "status": "rejected",
+      "watched": true,
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 28,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "Twelve frames of a 22-minute chapter show a world, not a premise I can state."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A finished first chapter."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Photoreal fur and light hold across scenes."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Close to the familiar animal-warrior fantasy genre."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Long and dark, with some blood."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: a 22-minute long-form chapter in a familiar genre, with some blood. Screening said: Score 28/40 → review. Weakest: idea 3 (Twelve frames of a 22-minute chapter show a world, not a premise I can state.); originality 3 (Close to the familiar animal-warrior fantasy genre.)",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2099155638198976882",
+      "url": "https://x.com/brain_racked/status/2099155638198976882",
+      "handle": "brain_racked",
+      "author": "Ryan McCoy",
+      "publishedAt": "2026-09-13",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 4163,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @HaileyAILabs, @anuragteewari, @Agonyframe and @artivient (@brain_racked)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto shock: Sexualised framing: an open-chested, oiled hero with a latex figure stroking his chest, the shirtless-hunk bait the stricter veto names.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2100185433078460859",
+      "url": "https://x.com/mogumogu_mingol/status/2100185433078460859",
+      "handle": "mogumogu_mingol",
+      "author": "くるみ。",
+      "publishedAt": "2026-09-16",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 2467,
+      "group": "manual",
+      "query": "Ego Lite: (AI動画 OR AIアニメ) (短編 OR ショートフィルム OR オリジナル) min_faves:800 filter:videos",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 22/40 → reject. Weakest: originality 2 (Generic anime look and stock characters.); shareability 2 (Slow and familiar.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 22,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A schoolgirl rescues a stray cat and visits neighbours."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "A three-minute episode that ends at home."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Faces and scale drift between shots."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Generic anime look and stock characters."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Slow and familiar."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2100266932616249393",
+      "url": "https://x.com/MarcoMagarioAI/status/2100266932616249393",
+      "handle": "MarcoMagarioAI",
+      "author": "Marco Magario",
+      "publishedAt": "2026-09-16",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 1108,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @HaileyAILabs, @anuragteewari, @Agonyframe and @artivient (@MarcoMagarioAI)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 22/40 → reject. Weakest: originality 2 (Mostly a stock cinematic look.); shareability 2 (Twenty minutes of art-house comedy.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 22,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "Plato's Myth of Er as dark comedy; the thread does not show in twelve frames of a 20-minute cut."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Finished, but very long for the tab."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Uneven: photoreal scenes next to a cartoon alien and monster."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Mostly a stock cinematic look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Twenty minutes of art-house comedy."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2105428545321546025",
+      "url": "https://x.com/artivient/status/2105428545321546025",
+      "handle": "artivient",
+      "author": "Artivient",
+      "publishedAt": "2026-09-30",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 376,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@artivient)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto promo: The post thanks Framia by Convergence AI for inviting the piece, so it was made at a tool company’s invitation.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2114842118607028567",
+      "url": "https://x.com/KodogaAnimation/status/2114842118607028567",
+      "handle": "KodogaAnimation",
+      "author": "Kodoga Animation",
+      "publishedAt": "2026-10-26",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 236,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@KodogaAnimation)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 24/40 → reject, below the floor on idea. Weakest: idea 2 (A girl lazes, smokes and cooks noodles in her flat: a mood piece with no turn.); shareability 2 (One shot frames her from the crotch up on the bed.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 24,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "A girl lazes, smokes and cooks noodles in her flat: a mood piece with no turn."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "30 seconds, presented as a first test of a style."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Consistent character and room."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Own character and look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "One shot frames her from the crotch up on the bed."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea"
+        ],
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2115146370713550873",
+      "url": "https://x.com/jaiostds/status/2115146370713550873",
+      "handle": "jaiostds",
+      "author": "Jaiostudios",
+      "publishedAt": "2026-10-27",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 457,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@jaiostds)",
+      "status": "published",
+      "watched": true,
+      "entry": "x-jaiostds-550873",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A man looks for someone to tell him his job, and the answer is his own."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A finished 10-minute film with a closing image and title."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Consistent lead, period sets and grade across every scene."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own deadpan bureaucratic world."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Slow and long for a feed."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2117949990039585266",
+      "url": "https://x.com/keshiAIart/status/2117949990039585266",
+      "handle": "keshiAIart",
+      "author": "keshi",
+      "publishedAt": "2026-11-04",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 3530,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @HaileyAILabs, @anuragteewari, @Agonyframe and @artivient (@keshiAIart)",
+      "status": "rejected",
+      "watched": true,
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A chase through town; the cats always win."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Ends on the cat settled on her head."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Consistent girl, cats and town."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar Shinkai-like anime look; part 44 of a running series."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Cute to anyone."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: a familiar Shinkai-like look, part 44 of a running series. Screening said: Score 29/40 → review. Weakest: idea 3 (A chase through town; the cats always win.); originality 3 (A familiar Shinkai-like anime look; part 44 of a running series.)",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2118579430939619743",
+      "url": "https://x.com/Agonyframe/status/2118579430939619743",
+      "handle": "Agonyframe",
+      "author": "Agony",
+      "publishedAt": "2026-11-06",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 753,
+      "group": "manual",
+      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@Agonyframe)",
+      "status": "published",
+      "watched": true,
+      "entry": "x-agonyframe-619743",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 35,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A fishing contest with a giant reversal at the end."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Setup, struggle and payoff, closed on the studio logo."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Characters, palette and water stay consistent; clean subtitles."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The studio's own characters in a toy-like 3D style."
+          },
+          "shareability": {
+            "score": 5,
+            "reason": "Anyone gets the joke."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2125099179022463429",
+      "url": "https://x.com/_CrownDEX/status/2125099179022463429",
+      "handle": "_CrownDEX",
+      "author": "CrownDEX",
+      "publishedAt": "2026-11-24",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 455,
+      "group": "manual",
+      "query": "Ego Lite: \"ai short film\" min_faves:300 filter:videos since:2026-09-01",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto promo: Posted under #dreaminacreators with @dreamina_ai credited and a Dreamina watermark on every frame: a creator-programme piece.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2125971760504000564",
+      "url": "https://x.com/Artedeingenio/status/2125971760504000564",
+      "handle": "Artedeingenio",
+      "author": "OscarAI",
+      "publishedAt": "2026-11-26",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 284,
+      "group": "manual",
+      "query": "Ego Lite: \"music video\" (suno OR veo OR kling OR seedance OR midjourney) sweep, then from:Artedeingenio",
+      "status": "published",
+      "watched": true,
+      "entry": "x-artedeingenio-000564",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 32,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A girl mends a torn rain cloud with a flying sewing machine."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Problem, workshop, repair and a smiling cloud in 30 seconds."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One painterly storybook style throughout; the girl stays on model."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Own character and contraption in a handmade look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "A children’s-story idea anyone gets."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2126887400656007302",
+      "url": "https://x.com/HaileyAILabs/status/2126887400656007302",
+      "handle": "HaileyAILabs",
+      "author": "Hailey",
+      "publishedAt": "2026-11-29",
+      "capturedAt": "2026-11-30T10:00:03.746Z",
+      "likes": 512,
+      "group": "manual",
+      "query": "Ego Lite: (AI短片 OR AI动画 OR AI短剧) min_faves:300 filter:videos since:2026-08-01",
+      "status": "published",
+      "watched": true,
+      "entry": "x-haileyailabs-007302",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "A drawn girl tears off the sun and it rolls out into the real room."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "From the torn sun to the chase to the drawn flowers, it closes."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Paper-cut girl, desk and light stay consistent."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Mixes the drawing hand and a paper-cut world in one frame."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Warm and clear without words."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T10:00:03.746Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2066907375894688183",
+      "url": "https://x.com/8bit_e/status/2066907375894688183",
+      "handle": "8bit_e",
+      "author": "enigmatic_e",
+      "publishedAt": "2026-06-16",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 729,
+      "group": "manual",
+      "query": "Ego Lite: (\"my footage\" OR \"shot on iphone\" …) ai min_faves:200",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto promo: A workflow demo (original and mask shown, the tool chain named, \"far from perfect\") of a Terminator-style endoskeleton effect, not a short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2088292134851842165",
+      "url": "https://x.com/Dustfinger2077/status/2088292134851842165",
+      "handle": "Dustfinger2077",
+      "author": "DUST",
+      "publishedAt": "2026-08-14",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 7007,
+      "group": "manual",
+      "query": "Ego Lite: following list of @Gossip_Goblin → from:Dustfinger2077",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto fan-work, shock: The orange-haired navigator with a segmented staff in a bikini top reads as One Piece's Nami, and the framing is suggestive.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work",
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2088313730031390944",
+      "url": "https://x.com/JulienPrevostFR/status/2088313730031390944",
+      "handle": "JulienPrevostFR",
+      "author": "Julien Prevost｜AI Filmmaker",
+      "publishedAt": "2026-08-14",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 882,
+      "group": "manual",
+      "query": "Ego Lite: (\"my latest short\" …) min_faves:200",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 23/40 → reject, below the floor on idea. Weakest: idea 2 (A mood piece about guilt without a premise you can say.); shareability 2 (Abstract.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 23,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "A mood piece about guilt without a premise you can say."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Edited to a voice-over with a closing card."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Consistent actor and stark staging."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar fashion-film look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Abstract."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea"
+        ],
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2088546485982171432",
+      "url": "https://x.com/Timeless_aiart/status/2088546485982171432",
+      "handle": "Timeless_aiart",
+      "author": "Timeless",
+      "publishedAt": "2026-08-15",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 10875,
+      "group": "manual",
+      "query": "Ego Lite: following list of @mxvdxn → from:Timeless_aiart",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 24/40 → reject, below the floor on completeness. Weakest: completeness 2 (A 27-second action fragment with no beginning or end.); idea 3 (A rooftop fight in a monochrome manga look.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 24,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A rooftop fight in a monochrome manga look."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "A 27-second action fragment with no beginning or end."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The ink style holds well."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar manga action style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Striking but brief."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "completeness"
+        ],
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2091385409104142832",
+      "url": "https://x.com/Lisa__Rodin/status/2091385409104142832",
+      "handle": "Lisa__Rodin",
+      "author": "Lisa Rodin",
+      "publishedAt": "2026-08-23",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 416,
+      "group": "manual",
+      "query": "Ego Lite: (veo OR kling OR seedance…) \"short film\" min_faves:1000",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto promo: A Flova.ai creator-programme post: tool watermark on every frame and \"Made with @Flovaai … Skill: Scripted Short Film\" with a project link.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2092280852751196368",
+      "url": "https://x.com/JoshDaws/status/2092280852751196368",
+      "handle": "JoshDaws",
+      "author": "Josh Daws",
+      "publishedAt": "2026-08-25",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 2380,
+      "group": "manual",
+      "query": "Ego Lite: #374 review item (listed author)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto promo: The post says the episode was \"Produced by @capcutapp\", a sponsored creator-programme episode; it is also episode 4 of a series rather than a standalone short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2095256362930344436",
+      "url": "https://x.com/Aliaksei_AI/status/2095256362930344436",
+      "handle": "Aliaksei_AI",
+      "author": "Aliaksei.AI",
+      "publishedAt": "2026-09-02",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 2415,
+      "group": "manual",
+      "query": "Ego Lite: #aianimation filter:videos min_faves:1000",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 17/40 → reject, below the floor on idea, completeness. Weakest: completeness 1 (A single 14-second clip.); idea 2 (One punch between two monsters.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 17,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "One punch between two monsters."
+          },
+          "completeness": {
+            "score": 1,
+            "reason": "A single 14-second clip."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Clean anime look."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Own designs."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Nothing to pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": false
+        },
+        "below": [
+          "idea",
+          "completeness"
+        ],
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2096274685361058036",
+      "url": "https://x.com/JasonRink/status/2096274685361058036",
+      "handle": "JasonRink",
+      "author": "Jason Rink",
+      "publishedAt": "2026-09-05",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 3393,
+      "group": "manual",
+      "query": "Ego Lite: following list of @Gossip_Goblin → from:JasonRink",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 23/40 → reject. Weakest: shareability 2 (Partisan mockery; half the audience will not share it.); idea 3 (A political-satire cartoon podcaster.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 23,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A political-satire cartoon podcaster."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "An episode with a loose arc."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Stable character, flat staging."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar adult-cartoon look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Partisan mockery; half the audience will not share it."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2097992769629278549",
+      "url": "https://x.com/DiDi_OKK/status/2097992769629278549",
+      "handle": "DiDi_OKK",
+      "author": "DiDi_OK",
+      "publishedAt": "2026-09-10",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 2096,
+      "group": "manual",
+      "query": "Ego Lite: following list of @Gossip_Goblin → from:DiDi_OKK",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto promo: The post says it was made in collaboration with @BytePlusGlobal (the model provider), a sponsored showcase.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2104650612009058599",
+      "url": "https://x.com/henrydaubrez/status/2104650612009058599",
+      "handle": "henrydaubrez",
+      "author": "Henry Daubrez 🌸💀",
+      "publishedAt": "2026-09-28",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 375,
+      "group": "manual",
+      "query": "Ego Lite: following list of @antrofrog → from:henrydaubrez",
+      "status": "published",
+      "watched": true,
+      "entry": "x-henrydaubrez-058599",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "Bullied children grow into the bullies of the next round, told as a seamless loop."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "One locked-off corridor, wipes that swap ages, and a loop that closes where it began."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The three characters stay recognisable as children and teenagers; light and staging hold."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "An own stylised character design and a structure that is the point of the piece."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone gets the loop by the second pass, no context needed."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:37.939Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2106959653250924770",
+      "url": "https://x.com/andresvandal/status/2106959653250924770",
+      "handle": "andresvandal",
+      "author": "Andres Vandal",
+      "publishedAt": "2026-10-05",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 2822,
+      "group": "manual",
+      "query": "Ego Lite: from:andresvandal (listed author)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto shock: Sexualised framing throughout: the camera lingers on Red Riding Hood's cleavage in a latex bikini top; the author also says their content is \"spicy\" and was removed from YouTube and Patreon.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2107486727791120624",
+      "url": "https://x.com/mxvdxn/status/2107486727791120624",
+      "handle": "mxvdxn",
+      "author": "MXVDXN // DAN",
+      "publishedAt": "2026-10-06",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 1227,
+      "group": "manual",
+      "query": "Ego Lite: \"ai short film\" filter:videos min_faves:800",
+      "status": "published",
+      "watched": true,
+      "entry": "x-mxvdxn-120624",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 32,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "An 83-year-old photocopy-shop owner's musical debut, and the schoolgirl he recruits to shoot the cover."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Meeting, photo shoot, listening session and a closing line; a small story with an ending."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The old man and the student stay the same across street, mall and shop scenes; subtitled dialogue fits."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A specific Jakarta setting and characters, not a model's default glamour look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The deadpan poses of a very old man are funny to anyone."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:37.939Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2112585749585420419",
+      "url": "https://x.com/morgoth_raven/status/2112585749585420419",
+      "handle": "morgoth_raven",
+      "author": "Raven Morgoth",
+      "publishedAt": "2026-10-20",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 345,
+      "group": "manual",
+      "query": "Ego Lite: (\"lyrics by me\" OR \"i wrote\") ai music video",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 20/40 → reject, below the floor on idea. Weakest: idea 2 (A singer posing in famous landscapes.); originality 2 (A model's stock epic look.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 20,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "A singer posing in famous landscapes."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Edited to the song."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Consistent singer."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A model's stock epic look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Generic."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea"
+        ],
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2113612588135362884",
+      "url": "https://x.com/RoxaHQ/status/2113612588135362884",
+      "handle": "RoxaHQ",
+      "author": "Roxa",
+      "publishedAt": "2026-10-23",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 3468,
+      "group": "manual",
+      "query": "Ego Lite: from:RoxaHQ (listed author)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 18/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (Generic monsters versus army, no premise beyond spectacle.); completeness 2 (An eleven-minute string of battle shots without a story arc.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 18,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "Generic monsters versus army, no premise beyond spectacle."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "An eleven-minute string of battle shots without a story arc."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Clean renders, but faces and units change between shots."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A stock war-film look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Spectacle only."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": false
+        },
+        "below": [
+          "idea",
+          "completeness"
+        ],
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2115146961611612588",
+      "url": "https://x.com/lushustj/status/2115146961611612588",
+      "handle": "lushustj",
+      "author": "lushu",
+      "publishedAt": "2026-10-27",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 7813,
+      "group": "manual",
+      "query": "Ego Lite: #aianimation filter:videos min_faves:1000",
+      "status": "rejected",
+      "watched": true,
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 27,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A wolf pack ambush interrupted by squabbling henchmen; a setup more than a payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Reads as one scene of a series (#ShadowfangHunt) rather than a finished short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Consistent anthropomorphic characters and a title card; motion and light hold."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Own characters and world with a series logo."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The banter is funny, but the scene leans on knowing the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: a scene from a series, incomplete on its own. Screening said: Score 27/40 → review. Weakest: idea 3 (A wolf pack ambush interrupted by squabbling henchmen; a setup more than a payoff.); completeness 3 (Reads as one scene of a series (#ShadowfangHunt) rather than a finished short.)",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2116489478844174422",
+      "url": "https://x.com/qdot_alagbe/status/2116489478844174422",
+      "handle": "qdot_alagbe",
+      "author": "#OMOMOMORIAMO",
+      "publishedAt": "2026-10-31",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 3080,
+      "group": "manual",
+      "query": "Ego Lite: (\"ai\" \"vfx\") (\"my\" OR \"i\") min_faves:1000",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 24/40 → reject, below the floor on completeness. Weakest: completeness 2 (A trailer-style montage that ends on a title card and a sponsor slate.); shareability 2 (Needs the full film.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 24,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A Yoruba myth of a dead king and a summoned spirit, hard to follow in this cut."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "A trailer-style montage that ends on a title card and a sponsor slate."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Consistent actors and rich grading."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own story world."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Needs the full film."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "completeness"
+        ],
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2123117036721074227",
+      "url": "https://x.com/_Lily_Vance/status/2123117036721074227",
+      "handle": "_Lily_Vance",
+      "author": "Lily",
+      "publishedAt": "2026-11-18",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 910,
+      "group": "manual",
+      "query": "Ego Lite: #aifilm filter:videos min_faves:500",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto not-original: The post credits another creator (\"Credit: cosydooz\"); a repost of interiors, not the poster's own short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2123257938609586526",
+      "url": "https://x.com/ZunairaSaeedAi/status/2123257938609586526",
+      "handle": "ZunairaSaeedAi",
+      "author": "Zunaira",
+      "publishedAt": "2026-11-19",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 736,
+      "group": "manual",
+      "query": "Ego Lite: from:ZunairaSaeedAi (listed author)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto not-original, promo: Every frame carries an \"AI Valor\" watermark, not the poster's, and the post is \"Prompt below\" bait like most of the account.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original",
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2124541100480180361",
+      "url": "https://x.com/Gossip_Goblin/status/2124541100480180361",
+      "handle": "Gossip_Goblin",
+      "author": "Gossip Goblin",
+      "publishedAt": "2026-11-22",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 5263,
+      "group": "manual",
+      "query": "Ego Lite: #374 dry-run pick (listed author)",
+      "status": "rejected",
+      "reviewedAt": "2026-11-30",
+      "reason": "owner takedown 2026-11-30: suggestive, below bar",
+      "watched": true,
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A bombastic sword-and-sandal hero turns out to be performing inside a fishbowl that giant cyborg heads look into."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Builds the epic, lands the speech, then pulls back to the reveal; cut and ordered with a closing turn."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The saturated 1960s film look and the faces hold across shots; subtitles and framing are consistent."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The pale cyborg heads come from the author's own recurring world, not a stock look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The pastiche and the reveal read without context, though the cyborg world rewards followers most."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:05.886Z"
+      }
+    },
+    {
+      "id": "2125063233723899936",
+      "url": "https://x.com/Andrew_McGivern/status/2125063233723899936",
+      "handle": "Andrew_McGivern",
+      "author": "Andrew McGivern",
+      "publishedAt": "2026-11-24",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 11520,
+      "group": "manual",
+      "query": "Ego Lite: from:Andrew_McGivern (listed author)",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Score 19/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (A briefing scene; the premise needs the series to make sense.); completeness 2 (An excerpt from episode V that ends on a ship flying off.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 19,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "A briefing scene; the premise needs the series to make sense."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "An excerpt from episode V that ends on a ship flying off."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Consistent actors and sets, flat staging."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Own series and characters."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "Insider lore for followers of the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea",
+          "completeness"
+        ],
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2125342578946244939",
+      "url": "https://x.com/BennettWaisbren/status/2125342578946244939",
+      "handle": "BennettWaisbren",
+      "author": "Bennett Waisbren",
+      "publishedAt": "2026-11-24",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 1045,
+      "group": "manual",
+      "query": "Ego Lite: (\"my new short\" …) min_faves:200",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto out-of-scope: not AI-made, or no evidence of generative AI in the text or frames (the Videos tab collects AI creative video only, owner 2026-11-30)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "ai": {
+          "generated": false
+        },
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2125554261807542293",
+      "url": "https://x.com/DreamerCodyR/status/2125554261807542293",
+      "handle": "DreamerCodyR",
+      "author": "JT Hart",
+      "publishedAt": "2026-11-25",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 9261,
+      "group": "manual",
+      "query": "Ego Lite: #374 review item",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto shock: Suggestive framing: the episode lingers on shirtless, oiled bodybuilders and a towel-only bathroom shot, and it is a mid-series episode.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2125956284767948917",
+      "url": "https://x.com/antrofrog/status/2125956284767948917",
+      "handle": "antrofrog",
+      "author": "antrofrog",
+      "publishedAt": "2026-11-26",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 3326,
+      "group": "manual",
+      "query": "Ego Lite: following list of @Gossip_Goblin → from:antrofrog",
+      "status": "published",
+      "watched": true,
+      "entry": "x-antrofrog-948917",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 35,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A giraffe's far-too-long neck run through every ordinary place in one city day."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Morning to bedtime, one gag per scene, ending with the neck stretched across the flat to sleep."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "A painterly 2D style that holds in every shot; the giraffe is the same character throughout."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The author's own character and look, unlike any stock model output."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Each sight gag lands without words."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:37.939Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2125959474774970832",
+      "url": "https://x.com/olgabrnv/status/2125959474774970832",
+      "handle": "olgabrnv",
+      "author": "Olga Baranova",
+      "publishedAt": "2026-11-26",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 28,
+      "group": "manual",
+      "query": "Ego Lite: following list of @horacedodd → from:olgabrnv",
+      "status": "rejected",
+      "watched": true,
+      "reason": "Veto promo: The author says the film was produced by Storybook Studios for the launch of @cuelistAI, a launch film for a tool.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2126271063336345752",
+      "url": "https://x.com/japan_nobunaga/status/2126271063336345752",
+      "handle": "japan_nobunaga",
+      "author": "NOBUNAGA🇯🇵🏯",
+      "publishedAt": "2026-11-27",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 392,
+      "group": "manual",
+      "query": "Ego Lite: from:japan_nobunaga (listed author)",
+      "status": "rejected",
+      "watched": true,
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A girl saved by a tree creature photographs it all her life; it was photographing her too."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A life told from childhood to old age with a closing turn."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Characters age consistently across scenes; the look holds."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A stock 3D-cartoon look, and a reply says the tree-guardian concept copies another creator's viral video."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "An easy emotional story, but familiar from similar videos."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:05.886Z"
+      },
+      "reviewedAt": "2026-11-30",
+      "reason": "Rejected by the owner from the review band: the idea is reportedly copied from another creator's viral video. Screening said: Score 29/40 → review. Weakest: originality 2 (A stock 3D-cartoon look, and a reply says the tree-guardian concept copies another creator's viral video.); shareability 3 (An easy emotional story, but familiar from similar videos.)",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2126319076050166036",
+      "url": "https://x.com/kellyeld/status/2126319076050166036",
+      "handle": "kellyeld",
+      "author": "Kelly Boesch🏳️‍🌈",
+      "publishedAt": "2026-11-27",
+      "capturedAt": "2026-11-30T08:27:05.886Z",
+      "likes": 330,
+      "group": "manual",
+      "query": "Ego Lite: #374 dry-run pick (listed author)",
+      "status": "published",
+      "watched": true,
+      "entry": "x-kellyeld-166036",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A song the author wrote, told as one girl rowing through a string of quiet, surreal encounters."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A journey with a departure, stops, a storm and an arrival; the edit follows the song."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The girl, her coat, the boat and the grey-green palette stay consistent from shot to shot."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A distinct storybook-surreal art direction and the author's own lyrics."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Gentle and easy to pass on, though it is a mood piece more than a punchline."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-11-30T08:27:37.939Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2124960045544927524",
+      "url": "https://x.com/xikhar/status/2124960045544927524",
+      "handle": "xikhar",
+      "author": "Shikhar\n@xikhar\n·\nNov 24",
+      "publishedAt": "2026-11-23T20:15:29.000Z",
+      "likes": 1076,
+      "views": 30164,
+      "capturedAt": "2026-11-30T01:00:26.045Z",
+      "query": "(from:r4nM4_64 OR from:xikhar OR from:jvl3djp OR from:rivka_huehhh OR from:gen_xcx OR from:chetaslua OR from:zhuwei030430 OR from:Yokohara_h OR from:waltinjapan00 OR from:sol_hana1 OR from:cotterzz OR from:simonxxoo OR from:machinima_jp OR from:chev3d OR from:_cgman_ OR from:rocketboiART OR from:tsumiki_room) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-23",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: This is a job announcement (\"joining @fal as a creative engineer\"). The papercraft-style cat walks through the diorama to a big red shape that looks like fal's logo, so the video works as a branded announcement for a company rather than a standalone creative short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T01:01:59.203Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2125533613907382396",
+      "url": "https://x.com/chetaslua/status/2125533613907382396",
+      "handle": "chetaslua",
+      "author": "Chetaslua\n@chetaslua\n·\nNov 25",
+      "publishedAt": "2026-11-25T10:14:38.000Z",
+      "likes": 687,
+      "views": 100924,
+      "capturedAt": "2026-11-30T01:00:26.045Z",
+      "query": "(from:r4nM4_64 OR from:xikhar OR from:jvl3djp OR from:rivka_huehhh OR from:gen_xcx OR from:chetaslua OR from:zhuwei030430 OR from:Yokohara_h OR from:waltinjapan00 OR from:sol_hana1 OR from:cotterzz OR from:simonxxoo OR from:machinima_jp OR from:chev3d OR from:_cgman_ OR from:rocketboiART OR from:tsumiki_room) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-23",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto fan-work, promo: Fan animation of Dragon Ball: the frames show Goku on the Flying Nimbus, a Frieza-like villain and a Super Saiyan transformation, and the post's main selling point is that it was 'made by Opus Next'.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work",
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-11-30T01:01:59.203Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2126661701013770333",
+      "url": "https://x.com/aubie_x/status/2126661701013770333",
+      "handle": "aubie_x",
+      "author": "AUBIE X\n@aubie_x\n·\nNov 28",
+      "publishedAt": "2026-11-28T12:57:15.000Z",
+      "likes": 691,
+      "views": 4342,
+      "capturedAt": "2026-11-30T01:00:26.045Z",
+      "query": "(\"i made\" OR \"i animated\" OR \"made this\" OR \"made a little\" OR \"my animation\" OR \"my new short\" OR \"finally finished\" OR \"took me\" OR \"animation test\" OR wip) (animation OR animated OR animatic OR \"short film\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui -fanart -#fnaf -#hazbinhotel -robloxugc filter:videos min_faves:500 since:2026-11-23",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work: The main character is Sonic the Hedgehog from Sega's franchise, holding a Chaos Emerald, and the frames show an animation-software loop test, so it is fan work of someone else's IP.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-11-30T01:01:59.203Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2127003570981756970",
+      "url": "https://x.com/GeorgijG30065/status/2127003570981756970",
+      "handle": "GeorgijG30065",
+      "author": "RariTet\n@GeorgijG30065\n·\n13h",
+      "publishedAt": "2026-11-29T11:35:43.000Z",
+      "likes": 2883,
+      "views": 14604,
+      "capturedAt": "2026-11-30T01:00:26.045Z",
+      "query": "(\"i made\" OR \"i animated\" OR \"made this\" OR \"made a little\" OR \"my animation\" OR \"my new short\" OR \"finally finished\" OR \"took me\" OR \"animation test\" OR wip) (animation OR animated OR animatic OR \"short film\") -filter:replies -filter:quote -repos -github -prompt -prompts -bookmark -thread -tutorial -course -giveaway -trailer -kickstarter -\"who made\" -credit -claude -remotion -comfyui -fanart -#fnaf -#hazbinhotel -robloxugc filter:videos min_faves:500 since:2026-11-23",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work: The main character, a TV-headed host in a bow tie, white gloves and a hat, looks like an existing franchise character (it closely resembles SMG4's Mr. Puzzles), nothing shows it is the author's own, and the post itself calls it an unfinished WIP test.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-11-30T01:01:59.203Z"
+      },
+      "reviewedAt": "2026-11-30"
+    },
+    {
+      "id": "2116098132698382423",
+      "url": "https://x.com/RizwanAly07/status/2116098132698382423",
+      "handle": "RizwanAly07",
+      "capturedAt": "2026-11-29T15:18:53.870Z",
+      "via": "https://www.threads.com/@vyzual.ai/post/DfKaQqeHynG",
+      "query": "Ego Lite: Threads magical-caterpillar credit → original X post",
+      "status": "rejected",
+      "reviewedAt": "2026-11-29",
+      "reason": "The original X post visibly carries a Paid partnership label. Sponsor promotion is vetoed; the Threads discovery post is a repost. No full-watch claim.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "below": [],
+        "at": "2026-11-29T15:18:53.870Z"
+      }
+    },
+    {
+      "id": "2125261471915385272",
+      "url": "https://x.com/Gossip_Goblin/status/2125261471915385272",
+      "handle": "Gossip_Goblin",
+      "author": "Gossip Goblin",
+      "publishedAt": "2026-11-24",
+      "capturedAt": "2026-11-29T12:17:41.469Z",
+      "group": "manual-threads",
+      "via": "https://www.threads.com/@gossipgoblin/post/DgIcJq5Ejzu",
+      "status": "rejected",
+      "watched": true,
+      "reviewedAt": "2026-11-29",
+      "reason": "The ending sends a courtier toward a shredding machine and threatens to put another person in. This violent ending falls outside the Videos brief.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-29T12:17:41.469Z"
+      }
+    },
+    {
+      "id": "2121622857008685124",
+      "url": "https://x.com/niceaunties/status/2121622857008685124",
+      "handle": "niceaunties",
+      "author": "niceaunties",
+      "publishedAt": "2026-11-14",
+      "capturedAt": "2026-11-29T12:08:32.296Z",
+      "group": "manual-threads",
+      "via": "https://www.threads.com/@niceaunties/post/DfugEc0jLH1",
+      "status": "published",
+      "watched": true,
+      "reviewedAt": "2026-11-29",
+      "entry": "x-niceaunties-685124",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "Every bathroom object becomes a soft, living character; the stretched face completes the tactile joke."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "A compact sequence with a return to the same face, rather than a developed narrative."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Coherent jelly and glass surfaces, deliberate cuts, and readable facial distortions."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The artist’s Auntieverse has its own older-woman protagonist and playful material language."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The smiling banana and fish-lipped bottle are understandable without specialist context."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [],
+        "at": "2026-11-29T12:08:32.296Z"
+      }
+    },
     {
       "id": "2125067722904285516",
       "url": "https://x.com/sol_hana1/status/2125067722904285516",
@@ -4919,2065 +7345,6 @@
       "status": "rejected",
       "reviewedAt": "2026-11-12",
       "reason": "Reposted video; the original author could not be confirmed"
-    },
-    {
-      "id": "2121622857008685124",
-      "url": "https://x.com/niceaunties/status/2121622857008685124",
-      "handle": "niceaunties",
-      "author": "niceaunties",
-      "publishedAt": "2026-11-14",
-      "capturedAt": "2026-11-29T12:08:32.296Z",
-      "group": "manual-threads",
-      "via": "https://www.threads.com/@niceaunties/post/DfugEc0jLH1",
-      "status": "published",
-      "watched": true,
-      "reviewedAt": "2026-11-29",
-      "entry": "x-niceaunties-685124",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 31,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "Every bathroom object becomes a soft, living character; the stretched face completes the tactile joke."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "A compact sequence with a return to the same face, rather than a developed narrative."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Coherent jelly and glass surfaces, deliberate cuts, and readable facial distortions."
-          },
-          "originality": {
-            "score": 5,
-            "reason": "The artist’s Auntieverse has its own older-woman protagonist and playful material language."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "The smiling banana and fish-lipped bottle are understandable without specialist context."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [],
-        "at": "2026-11-29T12:08:32.296Z"
-      }
-    },
-    {
-      "id": "2125261471915385272",
-      "url": "https://x.com/Gossip_Goblin/status/2125261471915385272",
-      "handle": "Gossip_Goblin",
-      "author": "Gossip Goblin",
-      "publishedAt": "2026-11-24",
-      "capturedAt": "2026-11-29T12:17:41.469Z",
-      "group": "manual-threads",
-      "via": "https://www.threads.com/@gossipgoblin/post/DgIcJq5Ejzu",
-      "status": "rejected",
-      "watched": true,
-      "reviewedAt": "2026-11-29",
-      "reason": "The ending sends a courtier toward a shredding machine and threatens to put another person in. This violent ending falls outside the Videos brief.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "shock"
-        ],
-        "scores": {},
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [],
-        "at": "2026-11-29T12:17:41.469Z"
-      }
-    },
-    {
-      "id": "2116098132698382423",
-      "url": "https://x.com/RizwanAly07/status/2116098132698382423",
-      "handle": "RizwanAly07",
-      "capturedAt": "2026-11-29T15:18:53.870Z",
-      "via": "https://www.threads.com/@vyzual.ai/post/DfKaQqeHynG",
-      "query": "Ego Lite: Threads magical-caterpillar credit → original X post",
-      "status": "rejected",
-      "reviewedAt": "2026-11-29",
-      "reason": "The original X post visibly carries a Paid partnership label. Sponsor promotion is vetoed; the Threads discovery post is a repost. No full-watch claim.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "below": [],
-        "at": "2026-11-29T15:18:53.870Z"
-      }
-    },
-    {
-      "id": "2124541100480180361",
-      "url": "https://x.com/Gossip_Goblin/status/2124541100480180361",
-      "handle": "Gossip_Goblin",
-      "author": "Gossip Goblin",
-      "publishedAt": "2026-11-22",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 5263,
-      "group": "manual",
-      "query": "Ego Lite: #374 dry-run pick (listed author)",
-      "status": "rejected",
-      "reviewedAt": "2026-11-30",
-      "reason": "owner takedown 2026-11-30: suggestive, below bar",
-      "watched": true,
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 31,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A bombastic sword-and-sandal hero turns out to be performing inside a fishbowl that giant cyborg heads look into."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Builds the epic, lands the speech, then pulls back to the reveal; cut and ordered with a closing turn."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The saturated 1960s film look and the faces hold across shots; subtitles and framing are consistent."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "The pale cyborg heads come from the author's own recurring world, not a stock look."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "The pastiche and the reveal read without context, though the cyborg world rewards followers most."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:05.886Z"
-      }
-    },
-    {
-      "id": "2126319076050166036",
-      "url": "https://x.com/kellyeld/status/2126319076050166036",
-      "handle": "kellyeld",
-      "author": "Kelly Boesch🏳️‍🌈",
-      "publishedAt": "2026-11-27",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 330,
-      "group": "manual",
-      "query": "Ego Lite: #374 dry-run pick (listed author)",
-      "status": "published",
-      "watched": true,
-      "entry": "x-kellyeld-166036",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 31,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A song the author wrote, told as one girl rowing through a string of quiet, surreal encounters."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "A journey with a departure, stops, a storm and an arrival; the edit follows the song."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The girl, her coat, the boat and the grey-green palette stay consistent from shot to shot."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A distinct storybook-surreal art direction and the author's own lyrics."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Gentle and easy to pass on, though it is a mood piece more than a punchline."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:37.939Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2107486727791120624",
-      "url": "https://x.com/mxvdxn/status/2107486727791120624",
-      "handle": "mxvdxn",
-      "author": "MXVDXN // DAN",
-      "publishedAt": "2026-10-06",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 1227,
-      "group": "manual",
-      "query": "Ego Lite: \"ai short film\" filter:videos min_faves:800",
-      "status": "published",
-      "watched": true,
-      "entry": "x-mxvdxn-120624",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 32,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "An 83-year-old photocopy-shop owner's musical debut, and the schoolgirl he recruits to shoot the cover."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Meeting, photo shoot, listening session and a closing line; a small story with an ending."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The old man and the student stay the same across street, mall and shop scenes; subtitled dialogue fits."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A specific Jakarta setting and characters, not a model's default glamour look."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "The deadpan poses of a very old man are funny to anyone."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:37.939Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2125956284767948917",
-      "url": "https://x.com/antrofrog/status/2125956284767948917",
-      "handle": "antrofrog",
-      "author": "antrofrog",
-      "publishedAt": "2026-11-26",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 3326,
-      "group": "manual",
-      "query": "Ego Lite: following list of @Gossip_Goblin → from:antrofrog",
-      "status": "published",
-      "watched": true,
-      "entry": "x-antrofrog-948917",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 35,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A giraffe's far-too-long neck run through every ordinary place in one city day."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Morning to bedtime, one gag per scene, ending with the neck stretched across the flat to sleep."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "A painterly 2D style that holds in every shot; the giraffe is the same character throughout."
-          },
-          "originality": {
-            "score": 5,
-            "reason": "The author's own character and look, unlike any stock model output."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "Each sight gag lands without words."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:37.939Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2104650612009058599",
-      "url": "https://x.com/henrydaubrez/status/2104650612009058599",
-      "handle": "henrydaubrez",
-      "author": "Henry Daubrez 🌸💀",
-      "publishedAt": "2026-09-28",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 375,
-      "group": "manual",
-      "query": "Ego Lite: following list of @antrofrog → from:henrydaubrez",
-      "status": "published",
-      "watched": true,
-      "entry": "x-henrydaubrez-058599",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 34,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 5,
-            "reason": "Bullied children grow into the bullies of the next round, told as a seamless loop."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "One locked-off corridor, wipes that swap ages, and a loop that closes where it began."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The three characters stay recognisable as children and teenagers; light and staging hold."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "An own stylised character design and a structure that is the point of the piece."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "Anyone gets the loop by the second pass, no context needed."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:37.939Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2126271063336345752",
-      "url": "https://x.com/japan_nobunaga/status/2126271063336345752",
-      "handle": "japan_nobunaga",
-      "author": "NOBUNAGA🇯🇵🏯",
-      "publishedAt": "2026-11-27",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 392,
-      "group": "manual",
-      "query": "Ego Lite: from:japan_nobunaga (listed author)",
-      "status": "rejected",
-      "watched": true,
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 29,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A girl saved by a tree creature photographs it all her life; it was photographing her too."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "A life told from childhood to old age with a closing turn."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Characters age consistently across scenes; the look holds."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "A stock 3D-cartoon look, and a reply says the tree-guardian concept copies another creator's viral video."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "An easy emotional story, but familiar from similar videos."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30",
-      "reason": "Rejected by the owner from the review band: the idea is reportedly copied from another creator's viral video. Screening said: Score 29/40 → review. Weakest: originality 2 (A stock 3D-cartoon look, and a reply says the tree-guardian concept copies another creator's viral video.); shareability 3 (An easy emotional story, but familiar from similar videos.)",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2115146961611612588",
-      "url": "https://x.com/lushustj/status/2115146961611612588",
-      "handle": "lushustj",
-      "author": "lushu",
-      "publishedAt": "2026-10-27",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 7813,
-      "group": "manual",
-      "query": "Ego Lite: #aianimation filter:videos min_faves:1000",
-      "status": "rejected",
-      "watched": true,
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 27,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A wolf pack ambush interrupted by squabbling henchmen; a setup more than a payoff."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "Reads as one scene of a series (#ShadowfangHunt) rather than a finished short."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Consistent anthropomorphic characters and a title card; motion and light hold."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Own characters and world with a series logo."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "The banter is funny, but the scene leans on knowing the series."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30",
-      "reason": "Rejected by the owner from the review band: a scene from a series, incomplete on its own. Screening said: Score 27/40 → review. Weakest: idea 3 (A wolf pack ambush interrupted by squabbling henchmen; a setup more than a payoff.); completeness 3 (Reads as one scene of a series (#ShadowfangHunt) rather than a finished short.)",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2106959653250924770",
-      "url": "https://x.com/andresvandal/status/2106959653250924770",
-      "handle": "andresvandal",
-      "author": "Andres Vandal",
-      "publishedAt": "2026-10-05",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 2822,
-      "group": "manual",
-      "query": "Ego Lite: from:andresvandal (listed author)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto shock: Sexualised framing throughout: the camera lingers on Red Riding Hood's cleavage in a latex bikini top; the author also says their content is \"spicy\" and was removed from YouTube and Patreon.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "shock"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2092280852751196368",
-      "url": "https://x.com/JoshDaws/status/2092280852751196368",
-      "handle": "JoshDaws",
-      "author": "Josh Daws",
-      "publishedAt": "2026-08-25",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 2380,
-      "group": "manual",
-      "query": "Ego Lite: #374 review item (listed author)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto promo: The post says the episode was \"Produced by @capcutapp\", a sponsored creator-programme episode; it is also episode 4 of a series rather than a standalone short.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2125554261807542293",
-      "url": "https://x.com/DreamerCodyR/status/2125554261807542293",
-      "handle": "DreamerCodyR",
-      "author": "JT Hart",
-      "publishedAt": "2026-11-25",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 9261,
-      "group": "manual",
-      "query": "Ego Lite: #374 review item",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto shock: Suggestive framing: the episode lingers on shirtless, oiled bodybuilders and a towel-only bathroom shot, and it is a mid-series episode.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "shock"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2123257938609586526",
-      "url": "https://x.com/ZunairaSaeedAi/status/2123257938609586526",
-      "handle": "ZunairaSaeedAi",
-      "author": "Zunaira",
-      "publishedAt": "2026-11-19",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 736,
-      "group": "manual",
-      "query": "Ego Lite: from:ZunairaSaeedAi (listed author)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto not-original, promo: Every frame carries an \"AI Valor\" watermark, not the poster's, and the post is \"Prompt below\" bait like most of the account.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "not-original",
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2113612588135362884",
-      "url": "https://x.com/RoxaHQ/status/2113612588135362884",
-      "handle": "RoxaHQ",
-      "author": "Roxa",
-      "publishedAt": "2026-10-23",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 3468,
-      "group": "manual",
-      "query": "Ego Lite: from:RoxaHQ (listed author)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 18/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (Generic monsters versus army, no premise beyond spectacle.); completeness 2 (An eleven-minute string of battle shots without a story arc.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 18,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "Generic monsters versus army, no premise beyond spectacle."
-          },
-          "completeness": {
-            "score": 2,
-            "reason": "An eleven-minute string of battle shots without a story arc."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Clean renders, but faces and units change between shots."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "A stock war-film look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Spectacle only."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": false
-        },
-        "below": [
-          "idea",
-          "completeness"
-        ],
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2125063233723899936",
-      "url": "https://x.com/Andrew_McGivern/status/2125063233723899936",
-      "handle": "Andrew_McGivern",
-      "author": "Andrew McGivern",
-      "publishedAt": "2026-11-24",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 11520,
-      "group": "manual",
-      "query": "Ego Lite: from:Andrew_McGivern (listed author)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 19/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (A briefing scene; the premise needs the series to make sense.); completeness 2 (An excerpt from episode V that ends on a ship flying off.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 19,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "A briefing scene; the premise needs the series to make sense."
-          },
-          "completeness": {
-            "score": 2,
-            "reason": "An excerpt from episode V that ends on a ship flying off."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Consistent actors and sets, flat staging."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Own series and characters."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Insider lore for followers of the series."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "idea",
-          "completeness"
-        ],
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2097992769629278549",
-      "url": "https://x.com/DiDi_OKK/status/2097992769629278549",
-      "handle": "DiDi_OKK",
-      "author": "DiDi_OK",
-      "publishedAt": "2026-09-10",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 2096,
-      "group": "manual",
-      "query": "Ego Lite: following list of @Gossip_Goblin → from:DiDi_OKK",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto promo: The post says it was made in collaboration with @BytePlusGlobal (the model provider), a sponsored showcase.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2091385409104142832",
-      "url": "https://x.com/Lisa__Rodin/status/2091385409104142832",
-      "handle": "Lisa__Rodin",
-      "author": "Lisa Rodin",
-      "publishedAt": "2026-08-23",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 416,
-      "group": "manual",
-      "query": "Ego Lite: (veo OR kling OR seedance…) \"short film\" min_faves:1000",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto promo: A Flova.ai creator-programme post: tool watermark on every frame and \"Made with @Flovaai … Skill: Scripted Short Film\" with a project link.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2123117036721074227",
-      "url": "https://x.com/_Lily_Vance/status/2123117036721074227",
-      "handle": "_Lily_Vance",
-      "author": "Lily",
-      "publishedAt": "2026-11-18",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 910,
-      "group": "manual",
-      "query": "Ego Lite: #aifilm filter:videos min_faves:500",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto not-original: The post credits another creator (\"Credit: cosydooz\"); a repost of interiors, not the poster's own short.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "not-original"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2088546485982171432",
-      "url": "https://x.com/Timeless_aiart/status/2088546485982171432",
-      "handle": "Timeless_aiart",
-      "author": "Timeless",
-      "publishedAt": "2026-08-15",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 10875,
-      "group": "manual",
-      "query": "Ego Lite: following list of @mxvdxn → from:Timeless_aiart",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 24/40 → reject, below the floor on completeness. Weakest: completeness 2 (A 27-second action fragment with no beginning or end.); idea 3 (A rooftop fight in a monochrome manga look.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 24,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A rooftop fight in a monochrome manga look."
-          },
-          "completeness": {
-            "score": 2,
-            "reason": "A 27-second action fragment with no beginning or end."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The ink style holds well."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "A familiar manga action style."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Striking but brief."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "completeness"
-        ],
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2096274685361058036",
-      "url": "https://x.com/JasonRink/status/2096274685361058036",
-      "handle": "JasonRink",
-      "author": "Jason Rink",
-      "publishedAt": "2026-09-05",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 3393,
-      "group": "manual",
-      "query": "Ego Lite: following list of @Gossip_Goblin → from:JasonRink",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 23/40 → reject. Weakest: shareability 2 (Partisan mockery; half the audience will not share it.); idea 3 (A political-satire cartoon podcaster.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 23,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A political-satire cartoon podcaster."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "An episode with a loose arc."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Stable character, flat staging."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "A familiar adult-cartoon look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Partisan mockery; half the audience will not share it."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2088292134851842165",
-      "url": "https://x.com/Dustfinger2077/status/2088292134851842165",
-      "handle": "Dustfinger2077",
-      "author": "DUST",
-      "publishedAt": "2026-08-14",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 7007,
-      "group": "manual",
-      "query": "Ego Lite: following list of @Gossip_Goblin → from:Dustfinger2077",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto fan-work, shock: The orange-haired navigator with a segmented staff in a bikini top reads as One Piece's Nami, and the framing is suggestive.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "fan-work",
-          "shock"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2066907375894688183",
-      "url": "https://x.com/8bit_e/status/2066907375894688183",
-      "handle": "8bit_e",
-      "author": "enigmatic_e",
-      "publishedAt": "2026-06-16",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 729,
-      "group": "manual",
-      "query": "Ego Lite: (\"my footage\" OR \"shot on iphone\" …) ai min_faves:200",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto promo: A workflow demo (original and mask shown, the tool chain named, \"far from perfect\") of a Terminator-style endoskeleton effect, not a short.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2116489478844174422",
-      "url": "https://x.com/qdot_alagbe/status/2116489478844174422",
-      "handle": "qdot_alagbe",
-      "author": "#OMOMOMORIAMO",
-      "publishedAt": "2026-10-31",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 3080,
-      "group": "manual",
-      "query": "Ego Lite: (\"ai\" \"vfx\") (\"my\" OR \"i\") min_faves:1000",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 24/40 → reject, below the floor on completeness. Weakest: completeness 2 (A trailer-style montage that ends on a title card and a sponsor slate.); shareability 2 (Needs the full film.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 24,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A Yoruba myth of a dead king and a summoned spirit, hard to follow in this cut."
-          },
-          "completeness": {
-            "score": 2,
-            "reason": "A trailer-style montage that ends on a title card and a sponsor slate."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Consistent actors and rich grading."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Its own story world."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Needs the full film."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "completeness"
-        ],
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2125959474774970832",
-      "url": "https://x.com/olgabrnv/status/2125959474774970832",
-      "handle": "olgabrnv",
-      "author": "Olga Baranova",
-      "publishedAt": "2026-11-26",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 28,
-      "group": "manual",
-      "query": "Ego Lite: following list of @horacedodd → from:olgabrnv",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto promo: The author says the film was produced by Storybook Studios for the launch of @cuelistAI, a launch film for a tool.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2095256362930344436",
-      "url": "https://x.com/Aliaksei_AI/status/2095256362930344436",
-      "handle": "Aliaksei_AI",
-      "author": "Aliaksei.AI",
-      "publishedAt": "2026-09-02",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 2415,
-      "group": "manual",
-      "query": "Ego Lite: #aianimation filter:videos min_faves:1000",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 17/40 → reject, below the floor on idea, completeness. Weakest: completeness 1 (A single 14-second clip.); idea 2 (One punch between two monsters.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 17,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "One punch between two monsters."
-          },
-          "completeness": {
-            "score": 1,
-            "reason": "A single 14-second clip."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Clean anime look."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Own designs."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Nothing to pass on."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": false
-        },
-        "below": [
-          "idea",
-          "completeness"
-        ],
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2088313730031390944",
-      "url": "https://x.com/JulienPrevostFR/status/2088313730031390944",
-      "handle": "JulienPrevostFR",
-      "author": "Julien Prevost｜AI Filmmaker",
-      "publishedAt": "2026-08-14",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 882,
-      "group": "manual",
-      "query": "Ego Lite: (\"my latest short\" …) min_faves:200",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 23/40 → reject, below the floor on idea. Weakest: idea 2 (A mood piece about guilt without a premise you can say.); shareability 2 (Abstract.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 23,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "A mood piece about guilt without a premise you can say."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "Edited to a voice-over with a closing card."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Consistent actor and stark staging."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "A familiar fashion-film look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Abstract."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "idea"
-        ],
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2125342578946244939",
-      "url": "https://x.com/BennettWaisbren/status/2125342578946244939",
-      "handle": "BennettWaisbren",
-      "author": "Bennett Waisbren",
-      "publishedAt": "2026-11-24",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 1045,
-      "group": "manual",
-      "query": "Ego Lite: (\"my new short\" …) min_faves:200",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto out-of-scope: not AI-made, or no evidence of generative AI in the text or frames (the Videos tab collects AI creative video only, owner 2026-11-30)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "out-of-scope"
-        ],
-        "scores": {},
-        "ai": {
-          "generated": false
-        },
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2112585749585420419",
-      "url": "https://x.com/morgoth_raven/status/2112585749585420419",
-      "handle": "morgoth_raven",
-      "author": "Raven Morgoth",
-      "publishedAt": "2026-10-20",
-      "capturedAt": "2026-11-30T08:27:05.886Z",
-      "likes": 345,
-      "group": "manual",
-      "query": "Ego Lite: (\"lyrics by me\" OR \"i wrote\") ai music video",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 20/40 → reject, below the floor on idea. Weakest: idea 2 (A singer posing in famous landscapes.); originality 2 (A model's stock epic look.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 20,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "A singer posing in famous landscapes."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "Edited to the song."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Consistent singer."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "A model's stock epic look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Generic."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "idea"
-        ],
-        "at": "2026-11-30T08:27:05.886Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2118579430939619743",
-      "url": "https://x.com/Agonyframe/status/2118579430939619743",
-      "handle": "Agonyframe",
-      "author": "Agony",
-      "publishedAt": "2026-11-06",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 753,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@Agonyframe)",
-      "status": "published",
-      "watched": true,
-      "entry": "x-agonyframe-619743",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 35,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A fishing contest with a giant reversal at the end."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Setup, struggle and payoff, closed on the studio logo."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "Characters, palette and water stay consistent; clean subtitles."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "The studio's own characters in a toy-like 3D style."
-          },
-          "shareability": {
-            "score": 5,
-            "reason": "Anyone gets the joke."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2097923791234249110",
-      "url": "https://x.com/anuragteewari/status/2097923791234249110",
-      "handle": "anuragteewari",
-      "author": "Anurag",
-      "publishedAt": "2026-09-10",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 9906,
-      "group": "manual",
-      "query": "Ego Lite: \"ai short film\" min_faves:300 filter:videos since:2026-09-01",
-      "status": "published",
-      "watched": true,
-      "entry": "x-anuragteewari-249110",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 34,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 5,
-            "reason": "Everyday civic troubles reported by a deadpan 1980s state-TV bulletin."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "A full bulletin: ident, anchors, field report, ad break, sign-off."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The tape look, idents and anchors hold throughout."
-          },
-          "originality": {
-            "score": 5,
-            "reason": "The author's own fictional channel and format."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Hindi only, and the jokes land best with Indian viewers."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2126887400656007302",
-      "url": "https://x.com/HaileyAILabs/status/2126887400656007302",
-      "handle": "HaileyAILabs",
-      "author": "Hailey",
-      "publishedAt": "2026-11-29",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 512,
-      "group": "manual",
-      "query": "Ego Lite: (AI短片 OR AI动画 OR AI短剧) min_faves:300 filter:videos since:2026-08-01",
-      "status": "published",
-      "watched": true,
-      "entry": "x-haileyailabs-007302",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 34,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 5,
-            "reason": "A drawn girl tears off the sun and it rolls out into the real room."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "From the torn sun to the chase to the drawn flowers, it closes."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Paper-cut girl, desk and light stay consistent."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Mixes the drawing hand and a paper-cut world in one frame."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "Warm and clear without words."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2125971760504000564",
-      "url": "https://x.com/Artedeingenio/status/2125971760504000564",
-      "handle": "Artedeingenio",
-      "author": "OscarAI",
-      "publishedAt": "2026-11-26",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 284,
-      "group": "manual",
-      "query": "Ego Lite: \"music video\" (suno OR veo OR kling OR seedance OR midjourney) sweep, then from:Artedeingenio",
-      "status": "published",
-      "watched": true,
-      "entry": "x-artedeingenio-000564",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 32,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A girl mends a torn rain cloud with a flying sewing machine."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Problem, workshop, repair and a smiling cloud in 30 seconds."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "One painterly storybook style throughout; the girl stays on model."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Own character and contraption in a handmade look."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "A children’s-story idea anyone gets."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2083147360910106938",
-      "url": "https://x.com/Lordofacca/status/2083147360910106938",
-      "handle": "Lordofacca",
-      "author": "LoA",
-      "publishedAt": "2026-07-31",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 10293,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@Lordofacca)",
-      "status": "published",
-      "watched": true,
-      "entry": "x-lordofacca-106938",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 33,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A frightening creature dancing ballet: the contrast is the joke."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "One continuous dance piece rather than a story."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "The creature stays on model through spins, leaps and tumbles; old-film grain holds."
-          },
-          "originality": {
-            "score": 5,
-            "reason": "The author's own creature design, nothing like a stock look."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "Eerie and funny to anyone."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2115146370713550873",
-      "url": "https://x.com/jaiostds/status/2115146370713550873",
-      "handle": "jaiostds",
-      "author": "Jaiostudios",
-      "publishedAt": "2026-10-27",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 457,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@jaiostds)",
-      "status": "published",
-      "watched": true,
-      "entry": "x-jaiostds-550873",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 33,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A man looks for someone to tell him his job, and the answer is his own."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "A finished 10-minute film with a closing image and title."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "Consistent lead, period sets and grade across every scene."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Its own deadpan bureaucratic world."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Slow and long for a feed."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2117949990039585266",
-      "url": "https://x.com/keshiAIart/status/2117949990039585266",
-      "handle": "keshiAIart",
-      "author": "keshi",
-      "publishedAt": "2026-11-04",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 3530,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @HaileyAILabs, @anuragteewari, @Agonyframe and @artivient (@keshiAIart)",
-      "status": "rejected",
-      "watched": true,
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 29,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A chase through town; the cats always win."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Ends on the cat settled on her head."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Consistent girl, cats and town."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "A familiar Shinkai-like anime look; part 44 of a running series."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "Cute to anyone."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30",
-      "reason": "Rejected by the owner from the review band: a familiar Shinkai-like look, part 44 of a running series. Screening said: Score 29/40 → review. Weakest: idea 3 (A chase through town; the cats always win.); originality 3 (A familiar Shinkai-like anime look; part 44 of a running series.)",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2084250412836880697",
-      "url": "https://x.com/seiiiiiiiiiiru/status/2084250412836880697",
-      "handle": "seiiiiiiiiiiru",
-      "author": "SEIIIRU😈AIを使う映像クリエイター",
-      "publishedAt": "2026-08-03",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 89,
-      "group": "manual",
-      "query": "Ego Lite: #aivfx filter:videos min_faves:50 since:2026-05-01",
-      "status": "published",
-      "watched": true,
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 29,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "One gesture repaints the street, another undoes it."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "Fifteen seconds: a single beat rather than a short."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Hands and street stay consistent through the change."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Looks fully generated, not the author’s footage; a familiar AI-transform idea."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "Instantly readable."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30",
-      "entry": "x-seiiiiiiiiiiru-880697",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2098929162735997071",
-      "url": "https://x.com/CharlieDFilm/status/2098929162735997071",
-      "handle": "CharlieDFilm",
-      "author": "Charlie Driscoll",
-      "publishedAt": "2026-09-13",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 6029,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@CharlieDFilm)",
-      "status": "rejected",
-      "watched": true,
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 28,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "Twelve frames of a 22-minute chapter show a world, not a premise I can state."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "A finished first chapter."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Photoreal fur and light hold across scenes."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Close to the familiar animal-warrior fantasy genre."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Long and dark, with some blood."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30",
-      "reason": "Rejected by the owner from the review band: a 22-minute long-form chapter in a familiar genre, with some blood. Screening said: Score 28/40 → review. Weakest: idea 3 (Twelve frames of a 22-minute chapter show a world, not a premise I can state.); originality 3 (Close to the familiar animal-warrior fantasy genre.)",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2063550595127263509",
-      "url": "https://x.com/CaptainHaHaa/status/2063550595127263509",
-      "handle": "CaptainHaHaa",
-      "author": "Captain HaHaa",
-      "publishedAt": "2026-06-07",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 592,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@CaptainHaHaa)",
-      "status": "rejected",
-      "watched": true,
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 29,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A 1970s fantasy film set in a forest of black-forest cakes."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "The frames stop at the spider; I cannot see a payoff."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Film grain, sets and the lead stay consistent."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Its own dessert world with candy-cane spider."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "A slow build for 70 seconds."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30",
-      "reason": "Rejected by the owner from the review band: no payoff. Screening said: Score 29/40 → review. Weakest: completeness 3 (The frames stop at the spider; I cannot see a payoff.); shareability 3 (A slow build for 70 seconds.)",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2125099179022463429",
-      "url": "https://x.com/_CrownDEX/status/2125099179022463429",
-      "handle": "_CrownDEX",
-      "author": "CrownDEX",
-      "publishedAt": "2026-11-24",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 455,
-      "group": "manual",
-      "query": "Ego Lite: \"ai short film\" min_faves:300 filter:videos since:2026-09-01",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto promo: Posted under #dreaminacreators with @dreamina_ai credited and a Dreamina watermark on every frame: a creator-programme piece.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2105428545321546025",
-      "url": "https://x.com/artivient/status/2105428545321546025",
-      "handle": "artivient",
-      "author": "Artivient",
-      "publishedAt": "2026-09-30",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 376,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@artivient)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto promo: The post thanks Framia by Convergence AI for inviting the piece, so it was made at a tool company’s invitation.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2114842118607028567",
-      "url": "https://x.com/KodogaAnimation/status/2114842118607028567",
-      "handle": "KodogaAnimation",
-      "author": "Kodoga Animation",
-      "publishedAt": "2026-10-26",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 236,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@KodogaAnimation)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 24/40 → reject, below the floor on idea. Weakest: idea 2 (A girl lazes, smokes and cooks noodles in her flat: a mood piece with no turn.); shareability 2 (One shot frames her from the crotch up on the bed.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 24,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "A girl lazes, smokes and cooks noodles in her flat: a mood piece with no turn."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "30 seconds, presented as a first test of a style."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Consistent character and room."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Own character and look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "One shot frames her from the crotch up on the bed."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "idea"
-        ],
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2072718833266135243",
-      "url": "https://x.com/MetacoGen/status/2072718833266135243",
-      "handle": "MetacoGen",
-      "author": "MΞTΛCO",
-      "publishedAt": "2026-07-02",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 127,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @henrydaubrez, @niceaunties and @Nexoxh (@MetacoGen)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto fan-work: The heroine (blue bob, orange raincoat, gothic manor) reads as Coraline, and I cannot tell she is the author’s own character.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "fan-work"
-        ],
-        "scores": {},
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2075176908694667363",
-      "url": "https://x.com/Uncanny_Harry/status/2075176908694667363",
-      "handle": "Uncanny_Harry",
-      "author": "Uncanny Harry AI",
-      "publishedAt": "2026-07-09",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 289,
-      "group": "manual",
-      "query": "Ego Lite: AI filmmakers checked by handle (from:Uncanny_Harry filter:videos)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 20/40 → reject, below the floor on idea. Weakest: idea 2 (A gangsters-and-monsters world set-up with no premise visible.); originality 2 (A model's stock cinematic look.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 20,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "A gangsters-and-monsters world set-up with no premise visible."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "A long first film in a series."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Stock grim-dark faces and lighting."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "A model's stock cinematic look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Six and a half minutes of set-up."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "idea"
-        ],
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2087886809288036764",
-      "url": "https://x.com/AllarHaltsonen/status/2087886809288036764",
-      "handle": "AllarHaltsonen",
-      "author": "Allar Haltsonen",
-      "publishedAt": "2026-08-13",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 217,
-      "group": "manual",
-      "query": "Ego Lite: AI filmmakers checked by handle (from:AllarHaltsonen filter:videos)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 20/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (Cars, gauges and a driver’s hands with no story: a mood reel.); completeness 2 (Cut like a car-ad sizzle reel.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 20,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 2,
-            "reason": "Cars, gauges and a driver’s hands with no story: a mood reel."
-          },
-          "completeness": {
-            "score": 2,
-            "reason": "Cut like a car-ad sizzle reel."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Clean, consistent shots."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "Stock car-commercial look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Nothing to pass on."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "below": [
-          "idea",
-          "completeness"
-        ],
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2100185433078460859",
-      "url": "https://x.com/mogumogu_mingol/status/2100185433078460859",
-      "handle": "mogumogu_mingol",
-      "author": "くるみ。",
-      "publishedAt": "2026-09-16",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 2467,
-      "group": "manual",
-      "query": "Ego Lite: (AI動画 OR AIアニメ) (短編 OR ショートフィルム OR オリジナル) min_faves:800 filter:videos",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 22/40 → reject. Weakest: originality 2 (Generic anime look and stock characters.); shareability 2 (Slow and familiar.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 22,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A schoolgirl rescues a stray cat and visits neighbours."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "A three-minute episode that ends at home."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Faces and scale drift between shots."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "Generic anime look and stock characters."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Slow and familiar."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2100266932616249393",
-      "url": "https://x.com/MarcoMagarioAI/status/2100266932616249393",
-      "handle": "MarcoMagarioAI",
-      "author": "Marco Magario",
-      "publishedAt": "2026-09-16",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 1108,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @HaileyAILabs, @anuragteewari, @Agonyframe and @artivient (@MarcoMagarioAI)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Score 22/40 → reject. Weakest: originality 2 (Mostly a stock cinematic look.); shareability 2 (Twenty minutes of art-house comedy.)",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": 22,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "Plato's Myth of Er as dark comedy; the thread does not show in twelve frames of a 20-minute cut."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "Finished, but very long for the tab."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "Uneven: photoreal scenes next to a cartoon alien and monster."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "Mostly a stock cinematic look."
-          },
-          "shareability": {
-            "score": 2,
-            "reason": "Twenty minutes of art-house comedy."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2099155638198976882",
-      "url": "https://x.com/brain_racked/status/2099155638198976882",
-      "handle": "brain_racked",
-      "author": "Ryan McCoy",
-      "publishedAt": "2026-09-13",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 4163,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @HaileyAILabs, @anuragteewari, @Agonyframe and @artivient (@brain_racked)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto shock: Sexualised framing: an open-chested, oiled hero with a latex figure stroking his chest, the shirtless-hunk bait the stricter veto names.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "shock"
-        ],
-        "scores": {},
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2093007714456936475",
-      "url": "https://x.com/DrDreams/status/2093007714456936475",
-      "handle": "DrDreams",
-      "author": "Dr. Dreams",
-      "publishedAt": "2026-08-27",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 2414,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@DrDreams)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto shock: Bikini warriors framed on their bodies and cleavage, plus blood spray in the battle.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "shock"
-        ],
-        "scores": {},
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
-    },
-    {
-      "id": "2066871432303583408",
-      "url": "https://x.com/charliebcurran/status/2066871432303583408",
-      "handle": "charliebcurran",
-      "author": "Charles Curran",
-      "publishedAt": "2026-06-16",
-      "capturedAt": "2026-11-30T10:00:03.746Z",
-      "likes": 7101,
-      "group": "manual",
-      "query": "Ego Lite: following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs (@charliebcurran)",
-      "status": "rejected",
-      "watched": true,
-      "reason": "Veto news: A news explainer about SpaceX in which real people, Elon Musk among them, appear as fruit caricatures.",
-      "screening": {
-        "rubric": "video",
-        "band": "reject",
-        "total": null,
-        "max": 40,
-        "vetoes": [
-          "news"
-        ],
-        "scores": {},
-        "at": "2026-11-30T10:00:03.746Z"
-      },
-      "reviewedAt": "2026-11-30"
     }
   ]
 }
