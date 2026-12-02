@@ -757,6 +757,9 @@ test('reference pack reports failed local writes while keeping current edits', a
 
 test('pages read without JavaScript, guides render in both languages, and unknown paths are not indexable', async ({ browser, page, request }) => {
   const noScript = await browser.newContext({ javaScriptEnabled: false }), reader = await noScript.newPage();
+  // Without JavaScript, Chrome loads lazy images eagerly and the local server redirects card covers to their sites, so the home
+  // would wait on 30 remote images; reading the page needs none of them.
+  await noScript.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
   for (const [route, text] of [['/zh/about', 'Variant'], ['/zh/pricing', '本地版'], ['/zh/skills', 'variant-design'], ['/zh/submit', '投稿'], ['/zh', 'AI 时代最好的设计灵感'], ['/zh/guides', '怎么撤回 AI 对设计的修改'], ['/zh/guides/undo-ai-design-changes', 'undo B'], ['/zh/guides/git-or-snapshot-undo', 'git stash'], ['/zh/guides/design-references-with-sources', '核对日期'], ['/zh/changelog', '更新记录']]) {
     await reader.goto(route);
     await expect(reader.locator('h1').first(), route).toBeVisible();
@@ -1054,6 +1057,9 @@ test('X cards whose poster cannot load fall back to the analysis card, not a bro
 
 test('English has its own addresses: readable without JavaScript, linked both ways and never forced', async ({ browser, page, request }) => {
   const noScript = await browser.newContext({ javaScriptEnabled: false }), reader = await noScript.newPage();
+  // Without JavaScript, Chrome loads lazy images eagerly and the local server redirects card covers to their sites, so the home
+  // would wait on 30 remote images; reading the page needs none of them.
+  await noScript.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
   for (const [route, text] of [['/', 'The best design inspiration'], ['/docs', 'Install'], ['/d/pulse', 'Pulse: three ways to read a weekly report'], ['/c/landing', 'Landing pages'], ['/guides/undo-ai-design-changes', 'How to undo design changes made by AI'], ['/about', 'Variant'], ['/pricing', 'Local'], ['/submit', 'Submissions'], ['/sponsor', 'Sponsor'], ['/skills', 'skills'], ['/changelog', 'Changelog']]) {
     await reader.goto(route);
     await expect(reader.locator('html'), route).toHaveAttribute('lang', 'en');
@@ -1123,6 +1129,9 @@ test('every navigation link stays visible on narrow screens in both languages', 
 
 test('without JavaScript the inspiration page links every reference, and with it the grid still pages', async ({ browser, page }) => {
   const noScript = await browser.newContext({ javaScriptEnabled: false }), reader = await noScript.newPage();
+  // Without JavaScript, Chrome loads lazy images eagerly and the local server redirects card covers to their sites, so the home
+  // would wait on 30 remote images; reading the page needs none of them.
+  await noScript.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
   for (const [route, prefix] of [['/zh', '/zh/inspiration/'], ['/', '/inspiration/']]) {
     await reader.goto(route);
     const links = await reader.locator(`#root a[href^="${prefix}"]`).evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
