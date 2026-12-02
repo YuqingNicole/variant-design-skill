@@ -10221,6 +10221,366 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "kometatype",
+    "name": "KOMETA",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://kometatype.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "「KOMETA」与一句「We make fonts that AI couldn't invent. Singular. Expressive. Human.」→ 两幅斜阳下的印刷品照片：Attila 字重样张与橙红海报 → 灰字标签「KOMETA  Attila  1.3 Update」引出新版说明 →「KOMETA Retail Collection.」两张大字样张卡，卡下小号「Buy from €80」。",
+      "en": "'KOMETA' and one line, 'We make fonts that AI couldn't invent. Singular. Expressive. Human.' → two photographs of print in raking sunlight: an Attila weight specimen and an orange poster → grey tabs 'KOMETA  Attila  1.3 Update' introduce the release → 'KOMETA Retail Collection.' with two big specimen cards, each with a small 'Buy from €80'."
+    },
+    "application": {
+      "zh": "字体铸造厂官网、字体发布页、以印刷实物展示产品",
+      "en": "Type foundry sites, font release pages, showing a product through print"
+    },
+    "publisher": "KOMETA",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/kometa-typefaces/"
+  },
+  {
+    "id": "hemstacks-antikythera",
+    "name": "Hemispherical Stacks",
+    "category": "landing",
+    "tag": "Knowledge",
+    "url": "https://hemstacks.antikythera.org/",
+    "source": "link-only",
+    "focus": {
+      "zh": "左上固定黑卡：「antikythera journal / HEMISPHERICAL STACKS」、DOI 与「More Info」→ 全屏模糊三维城市，中部衬线摘要，右侧等宽作者 × 篇名索引只亮一行（「IRIS CARVER — THE TELOS PROJECT」）→ 每滚一步亮起下一行，整屏换成紫色、玫红色的另一座场景 → 底部箭头与「START READING」。",
+      "en": "A black card fixed top left: 'antikythera journal / HEMISPHERICAL STACKS', a DOI and 'More Info' → a full-screen blurred 3D city, a serif excerpt in the middle and a mono author × title index on the right with one row lit ('IRIS CARVER — THE TELOS PROJECT') → each scroll step lights the next row and swaps the screen to another scene in violet or rose → arrows and 'START READING' at the bottom."
+    },
+    "application": {
+      "zh": "期刊与文集目录页、研究机构专题、多篇章叙事入口",
+      "en": "Journal and anthology contents pages, research features, entry pages for multi-chapter stories"
+    },
+    "publisher": "Hemispherical Stacks",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/hemispherical-stacks/"
+  },
+  {
+    "id": "ajournalon",
+    "name": "A Journal on How to Wow People",
+    "category": "landing",
+    "tag": "Knowledge",
+    "url": "https://ajournalon.co/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底，左上「A piece of inspiration from EY Doberman」→ 杂志在画面中央快速翻页，下方白色衬线标题「A JOURNAL ON HOW TO WOW PEOPLE」→ 同一衬线居中宣言：「This is a design, business and everything in between magazine…」，主题 Audacity，点名 Volvo、Nothing、Vipps 等 → 摊开内页的平拍照片。",
+      "en": "Black ground, 'A piece of inspiration from EY Doberman' top left → a magazine riffles open in the centre above the white serif title 'A JOURNAL ON HOW TO WOW PEOPLE' → the same serif, centred: 'This is a design, business and everything in between magazine…', on the theme of Audacity, naming Volvo, Nothing, Vipps and others → an open spread photographed flat."
+    },
+    "application": {
+      "zh": "印刷杂志与书籍的产品页、代理商出版物推广",
+      "en": "Product pages for print magazines and books, agency publications"
+    },
+    "publisher": "A Journal on How to Wow People",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/a-journal-on-how-to-wow-people/"
+  },
+  {
+    "id": "philipphafner",
+    "name": "Philipp Hafner",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://philipphafner.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "米白底，正中字距拉开的衬线名字「PHILIPP HAFNER」，左上 FILM / PHOTO、右上 INFO → 页面中部一条横向电影剧照胶片带，下方小号大写「SELECTED WORKS」→ 滚动时胶片带横移，移到中央的那一帧放大成带「PLAY」的画面，下方换成片名与类型「WALLS AND WAVES / NARRATIVE」「BEFORE YOU LEAVE / NARRATIVE」。整页只有剧照和几行小字。",
+      "en": "Off-white ground, a letterspaced serif 'PHILIPP HAFNER' centred, FILM / PHOTO top left, INFO top right → a horizontal strip of film stills across the middle, small caps 'SELECTED WORKS' below → scrolling slides the strip sideways; the still that reaches the centre grows into a larger frame marked 'PLAY', and the caption becomes its title and genre, 'WALLS AND WAVES / NARRATIVE', 'BEFORE YOU LEAVE / NARRATIVE'. Nothing on the page but stills and a few lines of small type."
+    },
+    "application": {
+      "zh": "导演与摄影师作品集、视频作品列表",
+      "en": "Director and cinematographer portfolios, film reels"
+    },
+    "publisher": "Philipp Hafner",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/philipp-hafner/"
+  },
+  {
+    "id": "samthies",
+    "name": "Sam Thies",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://samthies.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "米白底中央一张小图，滚动后放大成全宽视频：车窗前方的澳洲内陆土路 → 浅灰底六栏网格，等宽字体的项目说明本身占一格，按帧号编排：「1.1–1.4 VIEL OBSCURA Photography, Motion — documents the 2025 filling of Kati Thanda – Lake Eyre」、「2.1–2.4 TRAVEL ASSOCIATES」、「3.1–3.3 OWN THE UNKNOWN」、「4.1–4.4 GULF COUNTRY」、「5.1–5.7 BUSH」→ 其余格子是对应照片：湖面航拍、水下潜水者、牛仔剪影、老人肖像。",
+      "en": "A small image in the middle of an off-white screen grows on scroll into a full-width film: an outback dirt road through a car windscreen → a six-column grid on light grey where each project's mono caption takes one cell, numbered by frame range: '1.1–1.4 VIEL OBSCURA Photography, Motion — documents the 2025 filling of Kati Thanda – Lake Eyre', '2.1–2.4 TRAVEL ASSOCIATES', '3.1–3.3 OWN THE UNKNOWN', '4.1–4.4 GULF COUNTRY', '5.1–5.7 BUSH' → the other cells hold the photographs: aerial lake views, a free diver, a horse rider in silhouette, a stockman's portrait."
+    },
+    "application": {
+      "zh": "摄影师作品索引、纪实项目归档页",
+      "en": "Photographer indexes, documentary project archives"
+    },
+    "publisher": "Sam Thies",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/sam-thies/"
+  },
+  {
+    "id": "theblackdial",
+    "name": "The Black Dial",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://theblackdial.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "近黑底，左上表盘图标与「THE BLACK DIAL」，右上 ABOUT → 一整屏 112 张缩略图排成网格：手表、威士忌瓶、相机与器材 → 底部左侧筛选「WATCHES / STILL LIFE / GEAR」，右侧计数「112 IMAGES」→ 选中 WATCHES 后其余图片变暗，计数变为「46 / 72」；指针下的图片像放大镜一样膨胀，周围几张随之变大，中央出现「VIEW」。页面本身不滚动。",
+      "en": "Near-black ground, a dial icon and 'THE BLACK DIAL' top left, ABOUT top right → one screen of 112 thumbnails in a grid: watches, whisky bottles, cameras and kit → filters 'WATCHES / STILL LIFE / GEAR' bottom left and a '112 IMAGES' count bottom right → with WATCHES chosen the other tiles dim and the count reads '46 / 72'; the tile under the pointer swells like a magnifier, its neighbours grow with it, and 'VIEW' appears. The page itself does not scroll."
+    },
+    "application": {
+      "zh": "产品摄影作品集、大型图片档案的单屏浏览",
+      "en": "Product photography portfolios, single-screen browsing of large image archives"
+    },
+    "publisher": "The Black Dial",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/the-black-dial/"
+  },
+  {
+    "id": "equipo-exe",
+    "name": "EXE",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://equipo-exe.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑屏上散布白点与各语言的「团队」：Equipo、Squadra、команда、Ομάδα、팀……像星图 → 白底衬线宣言「We perceive architecture as a deeply collaborative process…」，句中嵌灰色小标签「See Also · Work」→ 影棚灯下的团队合影 →「Team」：六人抠像半身像与职责，下列全部「other collaborators」。",
+      "en": "A black screen scattered with dots and the word for team in many languages, Equipo, Squadra, команда, Ομάδα, 팀, like a star map → on white, a serif manifesto 'We perceive architecture as a deeply collaborative process…' with small grey tags 'See Also · Work' inside the sentence → group photos under studio lights → 'Team': six cut-out busts with roles, then every 'other collaborator'."
+    },
+    "application": {
+      "zh": "建筑与设计事务所的关于页、团队页、强调协作的工作室官网",
+      "en": "About and team pages for architecture and design practices, collaborative studios"
+    },
+    "publisher": "EXE",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/equipo-exe/"
+  },
+  {
+    "id": "incommonwith",
+    "name": "In Common With",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://www.incommonwith.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "分割首屏：左边吊灯下的餐厅与字标「In Common With」，右边工坊里的玻璃工匠，一句「Old-world craft reimagined for contemporary spaces.」→「Our Catalog」横向卡片「Floor Lamps⁵」「Surface Mounts⁵⁰」「Chandeliers³」，悬停变酒红 → 深绿底「Murano Glass Up Down Sconce」，旁栏斜体写 goti de fornasa 等工艺，配「From $2,750.00」。",
+      "en": "A split hero: a dining room under a pendant with the wordmark 'In Common With', a glassmaker in the workshop beside it, and 'Old-world craft reimagined for contemporary spaces.' → 'Our Catalog' cards 'Floor Lamps⁵', 'Surface Mounts⁵⁰', 'Chandeliers³', turning oxblood on hover → the 'Murano Glass Up Down Sconce' on dark green, a side column naming techniques such as goti de fornasa in italics, 'From $2,750.00'."
+    },
+    "application": {
+      "zh": "家居与灯具电商、手工艺品牌的商品与系列页",
+      "en": "Furniture and lighting shops, product and collection pages for craft brands"
+    },
+    "publisher": "In Common With",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/in-common-with/"
+  },
+  {
+    "id": "gt-standard",
+    "name": "GT Standard",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://gt-standard.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "整页信号橙红底，左上灰色文件夹式标签「standard」，右上「try / buy」→ 巨大黑色小写字标「gt standard」→「① design ② system ③ platform」三栏下各放一个小写 a：带贝塞尔锚点的轮廓、错位叠层的轮廓、完成的字形 →「about」：大号粗体「gt standard is a contemporary response to the pursuit of typographic standardization…」，下面两栏小字说明三种视觉尺寸、六种宽度和可变字体 → 黑色「design」标签页引出「Concept」段落。",
+      "en": "A signal red-orange page with a grey folder tab 'standard' top left and 'try / buy' top right → a huge black lowercase wordmark 'gt standard' → '① design ② system ③ platform', each above a lowercase a: an outline with bezier points, a layered offset outline, the finished glyph → 'about': large bold 'gt standard is a contemporary response to the pursuit of typographic standardization…' with two small columns on three optical sizes, six widths and variable fonts → a black 'design' tab opening the 'Concept' section."
+    },
+    "application": {
+      "zh": "字体发布小站、单一产品介绍页、用三步讲清构造的说明页",
+      "en": "Typeface launch minisites, single-product pages, three-step explainers"
+    },
+    "publisher": "GT Standard",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/gt-standard-minisite/"
+  },
+  {
+    "id": "kaiblamey",
+    "name": "Kai Blamey Nguyen",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://kaiblamey.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "整屏播放影片片段：舞蹈教室里的足球少年、船舱里倚栏的男人、黑底中的头盔人物 → 左侧项目列表像滚筒随滚动转动，两端渐隐，当前项亮白（「Magliano: Magliano」「Prada: Cass」）→ 右侧显示「Director / Production」署名 → 底部分类「Selected / Branded / Music / Special / Beauty」。",
+      "en": "Full-screen film clips: a footballer in a dance studio, a man at a rail in a ship's hold, a helmeted figure on black → the project list on the left turns like a drum as you scroll, fading at both ends, the current title in white ('Magliano: Magliano', 'Prada: Cass') → 'Director / Production' credits on the right → categories 'Selected / Branded / Music / Special / Beauty' at the bottom."
+    },
+    "application": {
+      "zh": "摄影指导与导演作品集、视频作品全屏浏览",
+      "en": "Cinematographer and director portfolios, full-screen video reels"
+    },
+    "publisher": "Kai Blamey Nguyen",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/kai-blamey/"
+  },
+  {
+    "id": "2025-driftime",
+    "name": "Driftime Impact Report 2025",
+    "category": "landing",
+    "tag": "Knowledge",
+    "url": "https://2025.driftime.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "颗粒日落渐变底上巨大窄体字「IMPACT / 2025 / REPORT」，年份装在两个相扣的椭圆里 → 暖灰底超大黑字「A QUICK LOOK AT」，带轻微色差 → 一张折过的信纸升起盖住大字，顶部创始人头像，正文「Reading isn't dead. The panic is mostly vibes…」。左上「Sound on for the best experience」，右上「Introduction」与进度点。",
+      "en": "Huge condensed 'IMPACT / 2025 / REPORT' over a grainy sunset gradient, the year inside two linked ovals → giant black 'A QUICK LOOK AT' on warm grey with faint colour fringing → a folded letter rises over the type, the founder's portrait at its head: 'Reading isn't dead. The panic is mostly vibes…'. 'Sound on for the best experience' top left, 'Introduction' and progress dots top right."
+    },
+    "application": {
+      "zh": "年度报告与影响力报告、创始人信、长篇品牌叙事",
+      "en": "Annual and impact reports, founder letters, long brand stories"
+    },
+    "publisher": "Driftime Impact Report 2025",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/driftime-impact-report/"
+  },
+  {
+    "id": "waterworksproject",
+    "name": "Waterworks",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://waterworksproject.nl/",
+    "source": "link-only",
+    "focus": {
+      "zh": "点开「( ENTER )」后：整屏电光蓝底上一幅灰色日本地图，54 个录音地点画成白色圆圈，大小不一 → 左上「WATERWORKS ( ABOUT ) / JP」，右上「54 LOCATIONS」「( SEE ALL )」→ 左下半透明播放条：缩略图、正在播放的「夜の虫 INSECTS CHIRPING AT NIGHT」、「LINK」，下一行「PREV / PAUSE / 0:08 / 02:25 / NEXT」→ 右下点阵小地图标出当前视野，配指北、放大、缩小与「OFF」按钮。全站只有蓝、灰、白与一种等宽字体。",
+      "en": "After '( ENTER )': a grey map of Japan on an electric blue screen, 54 recording locations drawn as white circles of different sizes → 'WATERWORKS ( ABOUT ) / JP' top left, '54 LOCATIONS' and '( SEE ALL )' top right → a translucent player bottom left: a thumbnail, the recording now playing, '夜の虫 INSECTS CHIRPING AT NIGHT', and 'LINK', then 'PREV / PAUSE / 0:08 / 02:25 / NEXT' → a dot-grid minimap bottom right marking the current view, with north, zoom in, zoom out and 'OFF'. Only blue, grey, white and one mono face throughout."
+    },
+    "application": {
+      "zh": "声音与影像档案、以地图为索引的文化项目、录音与播客合集",
+      "en": "Sound and image archives, cultural projects indexed by a map, field-recording and podcast collections"
+    },
+    "publisher": "Waterworks",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/waterworks/"
+  },
+  {
+    "id": "uff-cfda",
+    "name": "United Flags of Fashion",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://uff.cfda.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏是第五大道的街景影片：圣帕特里克大教堂与旁边的楼群，中央小号大写衬线「UNITED FLAGS of FASHION」与「SCROLL」→ 下方是十栏的旗帜网格，每面旗都拍出布料褶皱：「IDAHO」、加州熊旗的改写「CALIFAZTLAN」、「RI 13」、「MOUNTAIN MOMMAS」等 → 顶部细框标签「GRID / STATES / INDEX / MAP / SEARCH」，左上「ABOUT」，右上项目名。",
+      "en": "A hero film of Fifth Avenue, St Patrick's Cathedral and the buildings beside it, with small caps serif 'UNITED FLAGS of FASHION' and 'SCROLL' in the centre → a ten-column grid of flags, each shot with real fabric folds: 'IDAHO', a reworked California bear flag 'CALIFAZTLAN', 'RI 13', 'MOUNTAIN MOMMAS' and more → thin framed tabs 'GRID / STATES / INDEX / MAP / SEARCH' on top, 'ABOUT' top left, the project name top right."
+    },
+    "application": {
+      "zh": "文化机构项目档案、作品征集展示、多种视图切换的合集页",
+      "en": "Archives for cultural institution projects, open-call showcases, collections with several views"
+    },
+    "publisher": "United Flags of Fashion",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:06.757Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/united-flags-of-fashion/"
+  },
+  {
+    "id": "unionboulangerie",
+    "name": "Union Boulangerie",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://unionboulangerie.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑白首屏视频：面包师从层架取下面团，三段窄体大字「UNE BOULANGERIE DE QUARTIER / POUR / LE QUARTIER」，底部两个门店按钮 → 整屏亮蓝：手写体旁注、橙色「À PROPOS」标签、大标题「PARISIENS, NOUS AVONS GRANDI EN ALLANT À LA BOULANGERIE TOUS LES JOURS.」与打字机字体的创立故事 → 白线法棍与黄油涂鸦 → 闪光灯拍摄的烤炉与可颂拼贴。",
+      "en": "Black-and-white hero film of a baker lifting dough, three condensed lines 'UNE BOULANGERIE DE QUARTIER / POUR / LE QUARTIER' and two shop buttons → bright blue: a handwritten aside, an orange 'À PROPOS' tag, the headline 'PARISIENS, NOUS AVONS GRANDI EN ALLANT À LA BOULANGERIE TOUS LES JOURS.' and the founding story in a typewriter face → white line doodles of a baguette and butter → a flash-lit collage of ovens and croissants."
+    },
+    "application": {
+      "zh": "餐饮与面包店官网、多门店本地商家、手写元素点缀的品牌页",
+      "en": "Bakery and restaurant sites, local shops with several locations, brand pages with handwritten touches"
+    },
+    "publisher": "Union Boulangerie",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:58.704Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/union-boulangerie/"
+  },
+  {
+    "id": "2020isasong",
+    "name": "2020 Is a Song",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://2020isasong.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底深蓝单色：大标题「2020 IS A SONG」与一行打字机字体「A time capsule of music that got us through 2020, as remembered by you.」→ 两段说明与「listen to the playlist」→ 一张长表：SONG TITLE / ARTIST / SUBMITTED BY / LOCATION / FILE UNDER，每行有展开加号和播放三角，如「Free — SAULT — Marisa — NYC — Joy」，FILE UNDER 可筛选。",
+      "en": "Dark blue on white only: the title '2020 IS A SONG' and one typewriter line 'A time capsule of music that got us through 2020, as remembered by you.' → two short paragraphs and 'listen to the playlist' → one long table: SONG TITLE / ARTIST / SUBMITTED BY / LOCATION / FILE UNDER, each row with a plus to expand and a play triangle, such as 'Free — SAULT — Marisa — NYC — Joy'; FILE UNDER is a filter."
+    },
+    "application": {
+      "zh": "用户投稿合集、播放列表与年度回顾页、以表格为主体的编辑型页面",
+      "en": "Collections of submissions, playlist and year-in-review pages, editorial pages built on a table"
+    },
+    "publisher": "2020 Is a Song",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:23:58.704Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/2020-is-a-song/"
   }
 ];
 

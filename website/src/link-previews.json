@@ -1342,5 +1342,140 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-11-29"
+  },
+  "kometatype": {
+    "image": "https://kometatype.com/og-image.png",
+    "title": "Future-Facing Fonts  ● KOMETA",
+    "description": "KOMETA is an independent type design studio specializing in progressive retail and custom typefaces.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "hemstacks-antikythera": {
+    "image": "https://hemstacks.antikythera.org/social-card.jpg",
+    "title": "Hemispherical Stacks | Hemispherical Stacks",
+    "description": "An exploration of planetary computation, emerging geopolitics, and Hemispherical Stacks—covering AI infrastructure, cloud platforms, sovereignty, and the future architecture of global power.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "ajournalon": {
+    "image": "https://www.ajournalon.co/og.gif",
+    "title": "A Journal On How to Wow People",
+    "description": "A design, business and everything in between magazine from EY Doberman",
+    "lang": "en",
+    "width": 1200,
+    "height": 628,
+    "fetchedAt": "2026-12-02"
+  },
+  "philipphafner": {
+    "image": "https://admin.philipphafner.com/uploads/Frame_24985_76a285f741.jpg",
+    "title": "Philipp Hafner",
+    "description": "Portfolio website of Philipp Hafner, a cinematographer working internationally.",
+    "lang": "en",
+    "width": 1280,
+    "height": 720,
+    "fetchedAt": "2026-12-02"
+  },
+  "samthies": {
+    "image": "https://samthies.com/share.jpg",
+    "title": "Australian Film Maker & Photographer",
+    "description": "A collection of visual stories across people, place, and culture.",
+    "lang": "en",
+    "width": 1343,
+    "height": 1007,
+    "fetchedAt": "2026-12-02"
+  },
+  "theblackdial": {
+    "image": "https://www.theblackdial.com/og.jpg",
+    "title": "The Black Dial · Product photography by Max Marele",
+    "description": "The Black Dial is Max Marele’s product photography outlet",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "equipo-exe": {
+    "image": "https://equipo-exe.com/wp-content/uploads/2025/03/Practice-main-2-300x157.png",
+    "title": "Exe",
+    "description": "",
+    "lang": "en-US",
+    "width": 300,
+    "height": 157,
+    "fetchedAt": "2026-12-02"
+  },
+  "incommonwith": {
+    "image": "https://cdn.shopify.com/s/files/1/2998/2346/files/InCommonWith_Showroom_PhotoCreditWilliamJessLaird_02_1.jpg?v=1694616273",
+    "title": "In Common With",
+    "description": "A Brooklyn-based lighting design studio driven by curiosity, materiality, and collaboration. Explore our collections of pendants, sconces, table, and floor lamps.",
+    "lang": "en",
+    "width": 2249,
+    "height": 1500,
+    "fetchedAt": "2026-12-02"
+  },
+  "gt-standard": {
+    "image": "https://gt-standard.com/ogimage.png",
+    "title": "GT Standard",
+    "description": "GT Standard is a contemporary response to the modernist pursuit of standardization. The typeface is systematic yet expressive, built for clarity, adaptability, and precision across every scale and medium.",
+    "lang": "en",
+    "width": 2000,
+    "height": 1050,
+    "fetchedAt": "2026-12-02"
+  },
+  "kaiblamey": {
+    "image": "https://kaiblamey.com/share.jpg",
+    "title": "Kai Blamey Nguyen — Cinematographer & Photographer",
+    "description": "Kai Blamey Nguyen is a cinematographer and photographer blending technical precision with a distinct visual language shaped by film history, culture, and contemporary storytelling.",
+    "lang": "en",
+    "width": 763,
+    "height": 762,
+    "fetchedAt": "2026-12-02"
+  },
+  "2025-driftime": {
+    "image": "https://cdn.sanity.io/images/w8gjon27/production/792d778f4290a8d5c7650e07062e6f5af23c0458-1200x630.png?w=1200&h=630&fm=webp&fit=crop",
+    "title": "Introduction | Impact Report 2025 — Driftime®",
+    "description": "Driftime® are an impact-first strategic and creative partner with a policy-adjacent focus.",
+    "lang": "en-GB",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "waterworksproject": {
+    "image": "https://www.datocms-assets.com/150336/1738241570-waterworks_og.png?auto=format&fit=max&w=1200",
+    "title": "Waterworks",
+    "description": "Initiated by Field Records, Waterworks is an installation project covering Dutch waterworks developed across Japan during the Meiji era.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "uff-cfda": {
+    "image": "https://images.prismic.io/cfda-vogue/ajl_dVbRV8_QfvMK_2400x1260.png?w=1200&h=630&q=80&fit=crop",
+    "title": "United Flags of Fashion",
+    "description": "United Flags of Fashion by CFDA x Vogue x Rockefeller Center x America250 in celebration of the 250th anniversary of the signing of the United States Declaration of Independence.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "unionboulangerie": {
+    "image": "https://unionboulangerie.com/cdn/shop/files/OG_IMAGE_UNION.png?v=1777441333&width=1200",
+    "title": "UNION",
+    "description": "Boulangerie artisanale à Paris proposant des pains frais, des viennoiseries et des créations saisonnières, alliant tradition française et simplicité moderne.",
+    "lang": "fr",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "2020isasong": {
+    "image": "https://2020isasong.com/img/share_this.jpg",
+    "title": "2020 IS A SONG",
+    "description": "A time capsule of music that got us through 2020, as remembered by you.",
+    "lang": "",
+    "width": 1200,
+    "height": 628,
+    "fetchedAt": "2026-12-02"
   }
 }

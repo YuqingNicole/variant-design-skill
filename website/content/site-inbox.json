@@ -733,7 +733,1451 @@
         "at": "2026-11-29T07:00:32.976Z"
       },
       "reviewedAt": "2026-11-29"
+    },
+    {
+      "id": "minimalgallery-unstudio-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/unstudio/",
+      "link": "https://www.unstudio.com/",
+      "title": "UNStudio",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A big caps slogan 'WE EXPLORE LIMITLESS IDEAS' over a photo, then a statement paragraph and office clocks: nothing ties the page to one idea of the practice.); originality 2 (Slogan-over-photo hero and a row of world clocks are a stock studio-site recipe.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 22,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A big caps slogan 'WE EXPLORE LIMITLESS IDEAS' over a photo, then a statement paragraph and office clocks: nothing ties the page to one idea of the practice."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Clean grotesk and pill nav, but the second and third screens are mostly empty and a large cookie panel covers every screen."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Slogan-over-photo hero and a row of world clocks are a stock studio-site recipe."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Clear nav and statement, but no work is visible in the first three screens."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type and nav hold, but the dark photographic hero gives way to plain grey screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Little to take away beyond the office clocks row."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-kaanarchitecten-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/kaan-architecten/",
+      "link": "https://kaanarchitecten.com/",
+      "title": "KAAN Architecten",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-driessenarchitectuur-nl",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/driessen-architectuur/",
+      "link": "https://driessenarchitectuur.nl/",
+      "title": "Driessen Architectuur",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 ('Wij ontwerpen met visie en vakmanschap' over a stock-feeling video; any practice's name could be swapped in.); originality 2 (Centred headline over a video with a phone pill and a contact button is a common agency template.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 22,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "'Wij ontwerpen met visie en vakmanschap' over a stock-feeling video; any practice's name could be swapped in."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Tidy spacing and numbered 1.0 / 1.1 sections, but the floating white nav bar and cookie panel crowd the screens."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Centred headline over a video with a phone pill and a contact button is a common agency template."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Clear what it is, but the work does not appear in three screens."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Cream sections and green accents hold together."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The numbered section labels are the only takeaway."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-vangoghmuseum-nl",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/van-gogh-museum/",
+      "link": "https://www.vangoghmuseum.nl/",
+      "title": "Van Gogh Museum",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Veto broken: A centred cookie consent dialog covers the headline on every screen of the capture; behind it each section takes its flat colour from the painting beside it, worth a manual look with consent given.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-ceciliebahnsen-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/cecilie-bahnsen/",
+      "link": "https://ceciliebahnsen.com/",
+      "title": "Cecilie Bahnsen",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Veto broken: A full cookie consent dialog covers the page on all three screens and the page did not scroll behind it, so nothing of the shop itself can be judged.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-upset-ch",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/upset/",
+      "link": "https://upset.ch/",
+      "title": "Upset",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: concept 3 (A plain two-column grid of case studies under a one-line statement; the work carries the page, not an idea of the site's own.); originality 3 (The floating pill nav and staggered case grid are familiar from many studio sites.)",
+      "draft": {
+        "id": "upset",
+        "name": "UPSET",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://upset.ch/",
+        "source": "link-only",
+        "focus": {
+          "zh": "白底居中小号「UPSET」与一句定位「A Zurich design practice building visual identities, editorial projects, and brand experiences…」→ 两栏错落的案例卡片：KIFF AARAU 名单字墙、Forum Schlossplatz 灰色立体字、TelliVision 手机图标、荧光黄「Grönland / Alles wird anders」倒置字、Das Narr 彩色书脊 → 每张卡下小号项目名与灰色学科标签 → 最后一格是「+ Show More Work」，底部悬浮 Work / Fonts / About 胶囊导航。",
+          "en": "Small centred 'UPSET' and one line, 'A Zurich design practice building visual identities, editorial projects, and brand experiences…' → a staggered two-column case grid: KIFF AARAU's name wall, Forum Schlossplatz's grey extruded type, TelliVision's phone icons, neon 'Grönland / Alles wird anders' with the second line flipped, Das Narr's coloured spines → small name and grey disciplines under each card → a '+ Show More Work' tile in the last slot; a floating Work / Fonts / About pill at the bottom."
+        },
+        "application": {
+          "zh": "设计工作室作品网格、带字体业务的工作室官网",
+          "en": "Studio work grids, studios that also sell typefaces"
+        },
+        "publisher": "UPSET",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-02",
+        "addedAt": "2026-12-02T03:23:06.757Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/upset/"
+      },
+      "draftPreview": {
+        "image": "https://upset.ch/media/site/516b946fee-1751011920/upset_zurich_1312_opengraph-1200x630-crop.jpg",
+        "title": "UPSET",
+        "description": "A Zurich design practice building visual identities, editorial projects, and brand experiences where culture and commerce intersect.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-02"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A plain two-column grid of case studies under a one-line statement; the work carries the page, not an idea of the site's own."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Cards are cropped with care, captions list disciplines in small grey type, and the floating Work / Fonts / About pill with a theme dot stays out of the way."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The floating pill nav and staggered case grid are familiar from many studio sites."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Who they are in one sentence, then work at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Same card, caption and spacing system down the page."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The staggered two-column grid with mixed card heights and a 'Show More Work' tile in the last slot."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-kometatype-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/kometa-typefaces/",
+      "link": "https://kometatype.com/",
+      "title": "KOMETA Typefaces",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "kometatype",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "'We make fonts that AI couldn't invent' is backed by showing the type as printed matter: specimens and posters shot in raking sunlight, not as flat screen samples."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One grotesk in black and grey for every line of UI, photos with real light and shadow, and retail cards set as large specimens with a small 'Buy from €80' pill."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The specimen-card shop grid is standard for foundries; the sunlit print photography is what sets it apart."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Claim, two buttons, the newest release, then the retail collection: clear order."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black, white, grey and one orange 'Updated' label from top to bottom."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Showing a typeface through photographs of print in daylight, and a release block set as 'KOMETA  Attila  1.3 Update' in greyed tabs."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-trulytype-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/trulytype/",
+      "link": "https://trulytype.com/",
+      "title": "trulytype",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: craft 3 (Specimens are set large and even, but mid-grey type on light grey cards is low in contrast and the grey tab nav feels default next to the frogs.); consistency 3 (The card system holds, but each card's button colour changes (orange, green, cyan, black) without a visible rule.)",
+      "draft": {
+        "id": "trulytype",
+        "name": "Truly Type",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://trulytype.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "浅灰底，Afrika Sans 六个字重两栏排开，一只绿底黑点的箭毒蛙趴在字上 →「Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.」配 Learn More / License Now → 「Discover our collection」两栏字体卡：「10Years SMBA WeShow Art」「HANS ULRICH OBRIST」「Ordinary…2017」上又爬着一只蓝黑条纹蛙，每张卡下「X Sans available in N weights」，按钮颜色各不相同。顶部灰色标签导航，Commission 为绿色。",
+          "en": "Light grey ground, Afrika Sans in six weights across two columns with a green, black-spotted dart frog sitting on the letters → 'Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.' with Learn More / License Now → 'Discover our collection' as two-column font cards: '10Years SMBA WeShow Art', 'HANS ULRICH OBRIST', 'Ordinary…2017' with a blue-striped frog crossing it, each captioned 'X Sans available in N weights' with its own button colour. Grey tab nav on top, Commission in green."
+        },
+        "application": {
+          "zh": "字体铸造厂首页、需要吉祥物打破目录感的产品列表",
+          "en": "Type foundry homepages, catalogues that need a mascot to break the grid"
+        },
+        "publisher": "Truly Type",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-02",
+        "addedAt": "2026-12-02T03:23:06.757Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/trulytype/"
+      },
+      "draftPreview": {
+        "image": "https://trulytype.com/media/fonts/twombly/specimen.jpg",
+        "title": "Los Angeles type foundry — trulytype",
+        "description": "@trulytype is an independent type foundry in Los Angeles. Retail sans, serif, script, and mono fonts to license, plus custom type for film titles, music, architecture, and brands.",
+        "lang": "en",
+        "width": 1920,
+        "height": 1080,
+        "fetchedAt": "2026-12-02"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Glossy poison dart frogs crawl over grey type specimens, and each font card's buttons take a frog colour, so a dry catalogue becomes a terrarium."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Specimens are set large and even, but mid-grey type on light grey cards is low in contrast and the grey tab nav feels default next to the frogs."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Photoreal animals as the foundry's recurring motif, crossing the specimens, is a treatment we have not seen on a type site."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "New release first with Learn More / License Now, then 'Discover our collection' as a grid."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The card system holds, but each card's button colour changes (orange, green, cyan, black) without a visible rule."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A mascot that overlaps the specimen type, and per-font accent colours on otherwise identical cards."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-hemstacks-antikythera-org",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/hemispherical-stacks/",
+      "link": "https://hemstacks.antikythera.org/",
+      "title": "Hemispherical Stacks",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "hemstacks-antikythera",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "A journal issue about geopolitics as computation is read as a tour of future cities: each scroll step lights one author and title in the index and swaps the whole screen to that story's tinted, blurred 3D scene."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Serif excerpt, mono index and a black DOI card stay fixed while the scenes change colour; the index's dimmed rows are hard to read on the bright tints."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "An academic table of contents turned into a scroll-driven scene changer is a treatment we have not seen."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The highlighted row and excerpt lead, but the many dimmed rows and three text blocks per screen take a moment to sort out."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same frame, type and controls on every screen; only the scene and its tint change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A fixed index whose active row drives the background scene, and an issue card that carries the DOI like a printed journal."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-ajournalon-co",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/a-journal-on-how-to-wow-people/",
+      "link": "https://ajournalon.co/",
+      "title": "A Journal on How to Wow People",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "ajournalon",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A page for a printed magazine that behaves like the object: the journal riffles open on black, then the manifesto is set like a cover line, then real spreads lie open."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One serif in white on black at a single large size, the riffling-pages film is sharp, and the spreads are photographed flat with legible captions."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Showing a print product through moving spreads is known; the restraint of one typeface and nothing else is what makes it work."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Object, title, what it is and who is in it, then the spreads: read top to bottom without effort."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black ground and one serif carry from the film to the spreads."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A riffling-pages film as the hero for a print product, and a manifesto block that names every contributor as proof."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-dropdeadgenerous-org",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/drop-dead-generous/",
+      "link": "https://dropdeadgenerous.org/",
+      "title": "Drop Dead Generous",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-every-gay",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/every-gay/",
+      "link": "https://every.gay/",
+      "title": "EVERY GAY",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Veto shock: The fixed hero on every screen is a topless performer in nipple covers; the split red feature and white curated grid are well made, but the cover would be suggestive in the library.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-philipphafner-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/philipp-hafner/",
+      "link": "https://philipphafner.com/",
+      "title": "Philipp Hafner",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "philipphafner",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A director's reel laid out as a strip of film stills across the middle of the page; scrolling runs the strip, and whichever still reaches the centre grows into a larger frame marked PLAY with its title below."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Letterspaced serif name and tiny caps labels on warm off-white; stills share one height and one grade, and the active frame grows without breaking the line."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The scroll drives a horizontal strip with a playhead frame rather than moving the page, a treatment rare among filmmaker sites."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Name, the films as images, the current title ('WALLS AND WAVES — NARRATIVE'): nothing else competes."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same strip, type and labels on every screen; only the active frame changes."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A scroll-driven film strip with a centre frame that enlarges into the play target, captioned with title and genre."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-samthies-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/sam-thies/",
+      "link": "https://samthies.com/",
+      "title": "Sam Thies",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "samthies",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A photographer's archive as a contact sheet: after a windscreen film of an outback road, projects are numbered like frames (1.1–1.4) and their captions take a cell in the same grid as the photographs."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Six even columns, mono captions in small caps, photos cropped to a few fixed ratios; the white nav over the opening film is hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Captions living as grid cells beside the pictures, numbered by frame range, is a fresh take on the portfolio index."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The work is all there at once, but the many equal cells make it slow to see where one project ends and the next begins."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One mono face, one grid and one grey ground for every project."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Number a project's images as a frame range (5.1–5.7) and set its caption as one more cell of the grid."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-theblackdial-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/the-black-dial/",
+      "link": "https://theblackdial.com/",
+      "title": "The Black Dial",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "theblackdial",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A product photographer's whole archive on one screen as a wall of 112 thumbnails; the image under the pointer swells like a magnifier while the rest dim, so browsing is the portfolio."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight even gutters on near-black, small caps UI, and a counter ('46 / 72') that updates with the filter; the dimmed wall stays readable."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A dock-style magnifying lens over a full contact sheet is uncommon for a photography portfolio."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Everything is visible at once; the filters (WATCHES, STILL LIFE, GEAR) and the count say how to narrow it."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One screen, one grid and one type size; the filter only changes which tiles stay lit."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A single-screen image wall with a magnifying hover and category filters that dim the rest: easy to borrow for any large archive."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-holographik-space",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/holographik-space/",
+      "link": "https://holographik.space/",
+      "title": "Holographik Space",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Score 26/45 → reject. Weakest: hierarchy 2 (The event titles that should anchor each slide are cropped or covered, so it takes a while to read what each film is.); concept 3 (A Zagreb venue shown as a stack of full-bleed event films numbered 2 / 12, 3 / 12; the idea of the space as a changing room comes through only partly.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A Zagreb venue shown as a stack of full-bleed event films numbered 2 / 12, 3 / 12; the idea of the space as a changing room comes through only partly."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Mono wordmark and a pill nav are neat, but each event's big title is cut off at the screen edge and a 'Happening today' toast and cookie bar sit over every screen."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Numbered full-screen video slides with a floating pill nav are a familiar pattern."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The event titles that should anchor each slide are cropped or covered, so it takes a while to read what each film is."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The frame holds, but the white intro gives way to dark films with no shared colour."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The 'Happening today' toast with date and time is the one detail worth taking."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-giolabs-lu",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/giolabs/",
+      "link": "https://giolabs.lu/",
+      "title": "GIOLABS",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Veto broken: A large cookie consent panel covers the lower half of every screen; what shows behind it (cyan scan-line bands, blue mono type, show cards) is promising but cannot be judged.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-equipo-exe-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/equipo-exe/",
+      "link": "https://equipo-exe.com/",
+      "title": "equipo.exe",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "equipo-exe",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "An architecture practice that rejects single authorship presents itself as a network: the word 'team' in a dozen languages scattered like a star map, a manifesto threaded with 'See Also' cross-references, and every collaborator named."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A large serif for the text and small grotesk for labels, documentary group photos under a studio light, and cut-out busts with even spacing; the fixed footer overlaps the text at one point."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Inline 'See Also → Work / Reflections' tags inside the running sentence and a multilingual constellation as the opening are new to us."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The manifesto reads well, but the opening star map says little until you scroll and the cross-reference tags interrupt the sentence."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black and white with grey labels, one serif and one sans, from the intro to the team grid."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Cross-reference tags set inline in body copy, and a team page that lists the wider collaborators with their roles as equals."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-incommonwith-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/in-common-with/",
+      "link": "https://www.incommonwith.com/",
+      "title": "In Common With",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "incommonwith",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "'Old-world craft reimagined for contemporary spaces' is shown literally: the hero splits a finished dining room from a glassmaker at the furnace, and the featured lamp is explained through Murano techniques by name."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A warm off-white ground with oxblood accents, hairline rules, superscript product counts ('Surface Mounts 50') and an italic for technique names; photography is consistent in warmth."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The editorial shop layout is known from high-end furniture sites; the maker-beside-the-room hero is the distinct move."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Brand line, catalogue by category with counts, then one featured piece with its story and price."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same rule, type and oxblood accent run from catalogue to product feature."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Split the hero between the product in use and the person making it, and put category counts as superscripts beside the names."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-108-supply",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/108-supply/",
+      "link": "https://108.supply/",
+      "title": "108™ Supply",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (Dark pill nav with a lime sign-in, a centred statement over a logo wall and a product carousel are the stock look of template marketplaces.); concept 3 (A template shop that shows its products as mockups in warm, sunlit rooms ('Make it yours'); a sensible idea rather than a memorable one.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A template shop that shows its products as mockups in warm, sunlit rooms ('Make it yours'); a sensible idea rather than a memorable one."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean pill nav, careful mockup photography and tidy product cards with prices."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Dark pill nav with a lime sign-in, a centred statement over a logo wall and a product carousel are the stock look of template marketplaces."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Clear what it sells and how to browse it by type."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Type and components hold across the sunlit hero, the black statement and the white catalogue."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Photographing digital templates on devices in real rooms is the one takeaway."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-eternalblue-co-nz",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/eternal-blue/",
+      "link": "https://eternalblue.co.nz/",
+      "title": "Eternal Blue",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-otonove-studiokhi-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/oto-nove-fest/",
+      "link": "https://otonove.studiokhi.com/",
+      "title": "Oto Nove Fest",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-gt-standard-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/gt-standard-minisite/",
+      "link": "https://gt-standard.com/",
+      "title": "GT Standard Minisite",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "gt-standard",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A typeface's minisite that argues in its own letters: three lowercase 'a's under '① design ② system ③ platform' go from bezier points to layered outlines to the finished glyph."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Everything is set in the typeface at a few deliberate sizes on one signal red-orange; tabbed grey 'standard / try / buy' labels and a black 'design' tab hold up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Showing construction, family and use as three stages of one letter is a fresh specimen device, and the all-lowercase voice is unusual."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Name, the three-part argument, then 'about' and the concept section; try and buy are always top right."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One colour, one typeface and one tab language from the title to the black concept section."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Explain a product in three numbered stages of the same object, and file sections behind folder-style tabs."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-kaiblamey-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/kai-blamey/",
+      "link": "https://kaiblamey.com/",
+      "title": "Kai Blamey",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "kaiblamey",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A cinematographer's reel where the film is the page: one full-screen clip at a time, with the project list turning like a drum on the left and that film's director and production credited on the right."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small white grotesk over footage with the list fading at both ends, credits aligned in label/value pairs, and a quiet category bar at the bottom."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Full-screen reels with a title list are common among film crews; the rolling, fading list is the refinement."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The footage leads, the lit title says what it is, and the credits answer who made it."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same three elements on every screen, whatever the film's palette."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A drum-style project list that fades toward the edges, paired with label/value credits for the current item."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-icebergdoc-org",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/iceberg/",
+      "link": "https://icebergdoc.org/",
+      "title": "Iceberg",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site answered HTTP 402",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-2025-driftime-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/driftime-impact-report/",
+      "link": "https://2025.driftime.com/",
+      "title": "Driftime Impact Report",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "2025-driftime",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "An impact report about reading opens like a poster and then hands you a letter: a folded sheet with the founder's note slides up over giant 'A QUICK LOOK AT' type."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A grainy sunset gradient, a heavy condensed sans with slight colour fringing, and a condensed serif on paper texture for the letter; the round sound and menu buttons are small and neat."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A paper letter as the scroll's central object, overlapping poster-scale type, is a treatment we have not seen in annual reports."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Title, then the framing headline, then the letter; 'Introduction' with five dots tells you where you are."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Grain, the condensed sans and the warm grey ground carry from the cover to the letter."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Let a letter on paper scroll over oversized type, and show chapter progress as a label with dots."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-unionboulangerie-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/union-boulangerie/",
+      "link": "https://unionboulangerie.com/",
+      "title": "Union Boulangerie",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "unionboulangerie",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "'Une boulangerie de quartier pour le quartier': a neighbourhood bakery that writes to its customers by hand, with scrawled notes and line doodles of a baguette and butter on a bakery-bag blue."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight condensed caps, a typewriter face for the story, handwriting set at a slant, and flash-lit documentary photos of the ovens; the blue and orange are used with restraint."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Handwritten margin notes and doodles beside a strict condensed headline give a local shop a voice we have not seen in bakery sites."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The two shops (Union 09 Arr., Union 11 Arr.) are buttons on the first screen; the story and the bakery follow."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Blue, orange, the condensed caps and the hand-drawn marks repeat from the nav to the photo collage."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Pair a strict headline type with handwritten asides in the margins, and put each location as a button on the hero."
+          }
+        },
+        "at": "2026-12-02T03:23:58.704Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-hyllhotel-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/hyll/",
+      "link": "https://hyllhotel.com/",
+      "title": "Hyll",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-allagi-music",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/allagi/",
+      "link": "https://allagi.music/",
+      "title": "Allagi",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-albumcolors-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/album-colors/",
+      "link": "https://albumcolors.com/",
+      "title": "Album Colors Of The Year",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: craft 3 (The big grotesk title and thin frame are tidy, but a flat circle sits over the middle of the cover and the title scrolls under the corner button.); hierarchy 3 (The title and one-line brief are clear, but the cover itself is half hidden and the circle's role is not explained.)",
+      "draft": {
+        "id": "albumcolors",
+        "name": "Album Colors of the Year 2020",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://albumcolors.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "整页染成一张专辑封面的颜色（这一次是灰蓝），左上大号无衬线「ALBUM COLORS OF THE YEAR」，右侧「2020」→ 细线框内一句「A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.」→ 框中央是封面「ANNIVERSARY」，上面压着一个同色圆点 → 右侧竖排「REFRESH TO CHANGE COLOR」，左下竖排「© ALBUM COLORS 2020」，右上方形按钮。每次刷新换一张封面与整页颜色。",
+          "en": "The whole page tinted with one album cover's colour (slate blue this time), a large sans 'ALBUM COLORS OF THE YEAR' top left and '2020' on the right → in a thin frame, 'A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.' → the cover 'ANNIVERSARY' in the middle with a flat circle of the same tint over it → 'REFRESH TO CHANGE COLOR' running down the right, '© ALBUM COLORS 2020' down the left, a square button top right. Each reload deals another cover and recolours the page."
+        },
+        "application": {
+          "zh": "年度盘点与合集页、按图片取色的主题化界面",
+          "en": "Year-in-review and collection pages, interfaces themed from an image"
+        },
+        "publisher": "Album Colors of the Year 2020",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-02",
+        "addedAt": "2026-12-02T03:23:06.757Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/album-colors/"
+      },
+      "draftPreview": {
+        "image": "https://res.cloudinary.com/jgasparian/image/upload/v1608612070/thumbnail_ynlwz4.png",
+        "title": "2020 - Album Colors Of The Year",
+        "description": "Over 150 covers creating a beautiful color palette",
+        "lang": "en",
+        "width": 2400,
+        "height": 1256,
+        "fetchedAt": "2026-12-02"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A year in music told by colour: the whole page takes the tint of one of 150 album covers, and 'REFRESH TO CHANGE COLOR' deals another."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The big grotesk title and thin frame are tidy, but a flat circle sits over the middle of the cover and the title scrolls under the corner button."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Letting one cover recolour the entire interface on every load is a treatment we have not seen."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The title and one-line brief are clear, but the cover itself is half hidden and the circle's role is not explained."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every element shares the cover's tint, so the page reads as one colour system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Derive a page's whole palette from the image it shows, and make reloading the way to browse."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-osklen-com-br",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/osklen/",
+      "link": "https://www.osklen.com.br/",
+      "title": "Osklen",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (Rounded image panels, glassy pill nav and a product carousel are the current default look of fashion e-commerce.); concept 3 (A Rio fashion label's shop with a calm grey wardrobe hero ('Osklen Standards') and a Men / Women split; no idea beyond a tidy store.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A Rio fashion label's shop with a calm grey wardrobe hero ('Osklen Standards') and a Men / Women split; no idea beyond a tidy store."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Soft rounded panels, good studio photography and clear prices; frosted pills, a cookie card, a newsletter card and a sparkle button crowd the corners."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Rounded image panels, glassy pill nav and a product carousel are the current default look of fashion e-commerce."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Clear shop paths, but overlays in three corners compete with the products."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Grey, white and rounded panels throughout."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The wardrobe-gap hero with one shirt on a rail is the takeaway."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-waterworksproject-nl",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/waterworks/",
+      "link": "https://waterworksproject.nl/",
+      "title": "Waterworks",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "waterworksproject",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "Field recordings of Japan placed on its map: 54 circled locations on a grey archipelago in an electric blue sea, with one recording playing at a time ('夜の虫 INSECTS CHIRPING AT NIGHT')."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A strict two-colour palette, small mono caps in brackets ('( ABOUT )', '( SEE ALL )'), and a player and dot-grid minimap set as matching translucent blocks."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A sound archive whose whole interface is a map with tape-deck controls is rare and fully committed."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Map first, count of locations, what is playing and how to move; the about text waits behind a link."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Blue, grey, white and one mono face on every element, from the entry button to the zoom controls."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A map as the index for an archive, with a now-playing bar (PREV / PAUSE / time / NEXT) and a dot-grid minimap for position."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-eirdis-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/eirdis/",
+      "link": "https://eirdis.com/",
+      "title": "Eirdís Ragnarsdóttir",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-12ft-studio",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/12ft-lab/",
+      "link": "https://12ft.studio/",
+      "title": "12ft",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "rejected",
+      "reason": "Score 27/45 → reject, below the floor on concept. Weakest: concept 2 (A big 'twelvefeet' wordmark, a particle animal under a logo row and 'Websites in Sprints, nicht in Monaten' with an FAQ; the parts do not add up to one idea.); originality 3 (Wordmark hero, logo wall and FAQ accordion are the usual studio recipe; the particle figure is the only surprise.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A big 'twelvefeet' wordmark, a particle animal under a logo row and 'Websites in Sprints, nicht in Monaten' with an FAQ; the parts do not add up to one idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Even type, a neat pill nav with a yellow dot, a scroll indicator and a tidy accordion."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Wordmark hero, logo wall and FAQ accordion are the usual studio recipe; the particle figure is the only surprise."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "What they do is clear, though the particle scene says nothing."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The light hero gives way to black sections with cream type."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The yellow-dot cursor echoing the nav dot is the takeaway."
+          }
+        },
+        "below": [
+          "concept"
+        ],
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-uff-cfda-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/united-flags-of-fashion/",
+      "link": "https://uff.cfda.com/",
+      "title": "United Flags of Fashion",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:06.757Z",
+      "status": "published",
+      "entry": "uff-cfda",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "An American fashion project told through flags: after a film of Fifth Avenue, every flag designed for the project hangs in one grid, with STATES, INDEX and MAP as other ways in."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Flags are shot with real cloth folds at one size and spacing; small caps serif labels in thin tabs ('United Flags of Fashion') are quiet and exact."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A grid of rippled fabric flags as the archive's index is a treatment we have not seen."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Title on the film, then the work itself with four ways to sort it."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same tab style, serif caps and flag tile throughout."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Offer one archive as GRID / STATES / INDEX / MAP / SEARCH tabs, and photograph flat artwork as real cloth so the grid has texture."
+          }
+        },
+        "at": "2026-12-02T03:23:06.757Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-2020isasong-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/2020-is-a-song/",
+      "link": "https://2020isasong.com/",
+      "title": "2020 IS A SONG",
+      "publishedAt": null,
+      "foundAt": "2026-12-02T03:23:58.704Z",
+      "status": "published",
+      "entry": "2020isasong",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A time capsule of the songs that got people through 2020, kept as a plain ledger: song, artist, who sent it, where from, and a 'File under' feeling (Joy, Hope, Rage, Insanity)."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One blue on white, a large grotesk title, a typewriter face for labels, even row rules and a play triangle on every row."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A data table as the whole page is a known editorial move; the feeling column is what makes it human."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Title, one-line brief, why it exists, then the table with play buttons and a filter on 'File under'."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Blue on white and the same row pattern from top to bottom."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Turn submissions into a filterable ledger with a mood column and a play control per row."
+          }
+        },
+        "at": "2026-12-02T03:23:58.704Z"
+      },
+      "reviewedAt": "2026-12-02"
     }
   ],
-  "updatedAt": "2026-11-30T10:32:56.230Z"
+  "updatedAt": "2026-12-02T03:23:58.704Z"
 }
