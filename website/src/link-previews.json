@@ -1612,5 +1612,23 @@
     "width": 1220,
     "height": 635,
     "fetchedAt": "2026-12-02"
+  },
+  "danielyesung": {
+    "image": "https://www.danielyesung.com/og.jpg",
+    "title": "Daniel In · Product designer",
+    "description": "Mobile product designer at NerdWallet. A small world of the cities I've lived in, with my work inside.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "pre-stealth": {
+    "image": "https://pre-stealth.com/og-2.png",
+    "title": "Pre-stealth: the stage before stealth",
+    "description": "Has decided to start a company. Hasn’t told the world. Every VC chases the same stealth founders. Specter reads 1bn careers to find them first.",
+    "lang": "en-GB",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
   }
 }

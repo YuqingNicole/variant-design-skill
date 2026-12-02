@@ -2116,7 +2116,365 @@
         "at": "2026-12-02T03:23:58.704Z"
       },
       "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "onepagelove-danielyesung-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/daniel-in",
+      "link": "https://www.danielyesung.com/",
+      "title": "Daniel In",
+      "publishedAt": "2026-12-01T10:57:48.000Z",
+      "foundAt": "2026-12-02T07:00:28.047Z",
+      "status": "published",
+      "entry": "danielyesung",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 42,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The portfolio is a small 3D world of the four cities the designer has lived in, from Seoul through Seattle and Austin to New York. Career and work are mapped onto places you walk through, and the idea holds across every screen."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The isometric models are detailed and lit softly: hanok roofs, Namsan tower, a tiger, a wooden bridge. The overlay UI uses a calm, consistent set of white pill buttons, cards and map controls."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A walkable game-like diorama replaces the usual project grid, and the work sits behind red pins on a map. This is not a template layout."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The intro card makes it clear who he is and what you can do ('Look around' / 'See my work'), and the nav sits top right. The world itself hides the work behind exploration, and screen 2 only repeats the loading view."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The pastel loading map, the textured Seoul island and the rounded UI read as one system. Only the Seoul scene can be seen fully loaded, since Seattle still shows 'Loading'."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things worth taking: a loading screen that previews the whole world as an untextured white map, and a pin-collection counter ('0/14') that turns browsing work into exploring."
+          }
+        },
+        "at": "2026-12-02T07:00:42.474Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-callmelord-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/lord/",
+      "link": "https://callmelord.com/",
+      "title": "LORD",
+      "publishedAt": "2026-11-30T22:31:40.000Z",
+      "foundAt": "2026-12-02T07:00:28.047Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "mindsparkle-fineacts-co",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/fine-acts",
+      "link": "https://fineacts.co/",
+      "title": "Fine Acts",
+      "publishedAt": "2026-11-30T06:00:00.000Z",
+      "foundAt": "2026-12-02T07:00:28.047Z",
+      "status": "pending"
+    },
+    {
+      "id": "csswinner-broadside2037-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/broadside-2037-anime-avatar-studio/19592/",
+      "link": "https://broadside2037.com/",
+      "title": "Broadside 2037: Anime Avatar Studio",
+      "publishedAt": "2026-11-21T00:00:00.000Z",
+      "foundAt": "2026-12-02T07:00:28.047Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: craft 3 (Condensed display type, small mono labels and coloured tag chips are applied consistently, but the page is crowded: a top banner, corner brackets, a floating sound widget over the grid and many tiny labels compete for attention.); hierarchy 3 (The hero and its two calls to action read clearly, but below them the free avatars, commercial ownership, OpenSea sales, traits and sorting all sit at similar weight and take reading to untangle.)",
+      "draft": {
+        "id": "broadside2037",
+        "name": "Broadside",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://broadside2037.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "顶部\"NEW GAME\"横幅 → 全屏插画主视觉：\"A UTOPIA ON THE SURFACE. A DYSTOPIA UNDERNEATH.\"、黄色大字\"YOU'RE THE HERO.\"、\"WEAR A CHARACTER\"与\"READ THE NOVEL FREE\"两个按钮、\"SHUFFLE THE HERO\" → 故障风字标和\"1,754 FREE TO DOWNLOAD\"数据条 → 左侧固定的3D角色查看器（巨大的\"ERIDAN\"、CAM/MOVE切换、\"OWN ERIDAN\"）→ 右侧\"PICK YOUR HERO\"免费头像卡片 → 特征筛选、排序与密集头像网格",
+          "en": "\"NEW GAME\" banner → illustrated hero: \"A UTOPIA ON THE SURFACE. A DYSTOPIA UNDERNEATH.\", a yellow \"YOU'RE THE HERO.\", \"WEAR A CHARACTER\" / \"READ THE NOVEL FREE\" buttons, \"SHUFFLE THE HERO\" → glitch wordmark and a \"1,754 FREE TO DOWNLOAD\" stats strip → sticky 3D viewer on the left (huge \"ERIDAN\", CAM/MOVE toggles, \"OWN ERIDAN\") → \"PICK YOUR HERO\" free avatar cards → trait filters, sort tabs, dense avatar grid"
+        },
+        "application": {
+          "zh": "角色/IP收藏站、带3D预览的商品目录、游戏化品牌页",
+          "en": "Character/IP collection sites, product catalogues with a 3D viewer, game-styled brand pages"
+        },
+        "publisher": "Broadside",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-02",
+        "addedAt": "2026-12-02T07:00:42.474Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://www.csswinner.com/details/broadside-2037-anime-avatar-studio/19592/"
+      },
+      "draftPreview": {
+        "image": "https://broadside2037.com/media/og-crew.jpg",
+        "title": "Free Anime VRChat Avatars + Solarpunk Story",
+        "description": "7,290 anime VRChat & VTuber avatars. 1,754 free CC0 downloads. Own the rest with commercial rights. Your name as the hero of a solarpunk story.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-02"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea runs from the hero to the gallery: a solarpunk novel whose characters you can 'wear' as avatars, with a game-style hero select and the line 'You're the hero.'"
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Condensed display type, small mono labels and coloured tag chips are applied consistently, but the page is crowded: a top banner, corner brackets, a floating sound widget over the grid and many tiny labels compete for attention."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The left panel is a live 3D character viewer with game-style controls (CAM/FULL/CLOSE-UP, MOVE/IDLE/DANCE) and a colour rail, set over a huge cut-off name, so the page reads like a game's character-select screen rather than a landing page."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The hero and its two calls to action read clearly, but below them the free avatars, commercial ownership, OpenSea sales, traits and sorting all sit at similar weight and take reading to untangle."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Electric blue, yellow-orange and green on black, with the same condensed type and outlined chips, carry through all three screens; the left panel stays fixed while the right column scrolls."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: a sticky 3D product viewer with camera and pose toggles beside a scrolling catalogue, and game-HUD chrome (corner brackets, an 'SFX OFF' toggle, '1P' tags) used to set the tone."
+          }
+        },
+        "at": "2026-12-02T07:00:42.474Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "onepagelove-pre-stealth-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/pre-stealth",
+      "link": "https://pre-stealth.com/",
+      "title": "Pre-stealth",
+      "publishedAt": "2026-11-30T11:26:35.000Z",
+      "foundAt": "2026-12-02T07:00:28.047Z",
+      "status": "published",
+      "entry": "pre-stealth",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 41,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The whole page is one idea: a pixel-art street where you guess which passer-by just decided to start a company, which then becomes the definition of the coined word \"pre-stealth\"."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A detailed pixel-art street sits well with a condensed serif and italic accent, and the tooltip and nav pill are neat; the third screen's crop of the scene behind the sticky nav is a little awkward."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A hover-to-guess pixel-art crowd used as a hero, followed by a dictionary-entry layout, is a treatment we have not seen on startup-data sites."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The question headline and the \"Hover over anyone\" pill make the first action clear, and \"Read the definition\" leads into the next section, though you only learn what the product does on the way down."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same serif, red italic accent and pixel-art language carry from the street into the warm-toned room scene behind the definition."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two techniques to take away: turn the hero into a guessing game whose hover tooltip shows the product's signal data, and frame a new term as a dictionary entry."
+          }
+        },
+        "at": "2026-12-02T07:00:42.474Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "minimalgallery-itsasidejob-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/sidejob/",
+      "link": "https://itsasidejob.com/",
+      "title": "Sidejob",
+      "publishedAt": "2026-11-29T22:31:36.000Z",
+      "foundAt": "2026-12-02T07:00:28.047Z",
+      "status": "review",
+      "reason": "Score 30/45 → review. Weakest: concept 3 (Grainy, candid behind-the-scenes shoot photos match the \"no fixed team, just the right one for each job\" pitch, but the idea is a mood more than a single memorable device.); craft 3 (The tight grotesk display type, the soft drop-shadowed tilted photos and the film grain are well judged, but on screen three the sticky nav sits on top of the body copy and a duplicated image, so the text collides.)",
+      "draft": {
+        "id": "itsasidejob",
+        "name": "sidejob",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://itsasidejob.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "首屏：巨大紧排的 \"sidejob\" 字标压在颗粒感幕后照片上，两侧照片倾斜散落、带投影 → 底部小字定位语与 \"Based in Oslo, Norway | Scroll to explore\" → 黑底 about：大段陈述 \"No fixed team. Just the right one for each job.\"，黄色方块标签 \"working with you\"，三段小标题（\"Not an agency\" / \"Crew per project\" / \"From concept to wrap\"） → 白底 services：\"how may we help?\"，巨型堆叠词 \"film / campaigns / photography\"，当前词为黄色，两侧夹着倾斜照片。",
+          "en": "Hero: a huge tightly set \"sidejob\" wordmark over grainy behind-the-scenes photos, smaller ones tilted and drop-shadowed → small positioning line plus \"Based in Oslo, Norway | Scroll to explore\" → dark about section: \"No fixed team. Just the right one for each job.\", yellow-square label \"working with you\", three blocks (\"Not an agency\", \"Crew per project\", \"From concept to wrap\") → light services: \"how may we help?\" with giant stacked words \"film / campaigns / photography\", the active word yellow between tilted photos."
+        },
+        "application": {
+          "zh": "创意制作公司、摄影/影视工作室的作品型官网",
+          "en": "Portfolio sites for creative production agencies and photo or film studios"
+        },
+        "publisher": "sidejob",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-02",
+        "addedAt": "2026-12-02T07:00:42.474Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/sidejob/"
+      },
+      "draftPreview": {
+        "image": "https://www.itsasidejob.com/og.png",
+        "title": "Sidejob | Creative Production Agency in Oslo",
+        "description": "Sidejob is an independent creative production agency in Oslo, building specialist teams for campaigns, film, photography, content and experiences.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-02"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Grainy, candid behind-the-scenes shoot photos match the \"no fixed team, just the right one for each job\" pitch, but the idea is a mood more than a single memorable device."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The tight grotesk display type, the soft drop-shadowed tilted photos and the film grain are well judged, but on screen three the sticky nav sits on top of the body copy and a duplicated image, so the text collides."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A giant wordmark over a scattered photo collage and a stacked list of services in big type are familiar creative-agency moves, carried out well rather than new."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Wordmark, then one-line positioning, then a yellow \"Talk to us\" button: you know at once what it is and what to do, and the section labels (\"working with you\" / \"about\") are clear."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Off-white and near-black grounds, one yellow accent square, one grotesk and the same tilted grainy photos carry from the hero through about and services."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: a services list set as huge stacked words with the active one in yellow between two tilted photos, and a small yellow square marking each section label."
+          }
+        },
+        "at": "2026-12-02T07:00:42.474Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "csswinner-oshri3d-dev",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/oshri-shekuri-full-stack-developer/19598/",
+      "link": "https://www.oshri3d.dev/",
+      "title": "Oshri Shekuri -- Full Stack Developer",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "foundAt": "2026-12-02T07:00:28.047Z",
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: craft 3 (The warm low-poly palette and the hard-shadow UI cards are tidy. But the furniture looks like it could come from a generic low-poly kit, and the pixel text in the terminal looks soft at this size.); originality 3 (Walkable 3D room portfolios with WASD controls are now a familiar genre. What this one adds is a terminal-style greeting and a plain menu beside the scene, not a new kind of interaction.)",
+      "draft": {
+        "id": "oshri3d",
+        "name": "Oshri Shekuri",
+        "category": "landing",
+        "tag": "Developer",
+        "url": "https://www.oshri3d.dev/",
+        "source": "link-only",
+        "focus": {
+          "zh": "左上固定名片「Oshri Shekuri / Full Stack Developer」与三个硬投影按钮「Read the resume」「Open the projects」「Contact」→ 中央俯视低多边形工作室，角色可行走，桌上放着标有「Resume」的纸、书桌显示器、街机 → 终端窗口逐字打出「Welcome to my workspace!」再到「goto desk resume games」→ 底部键位提示「to walk / Shift to run, Space to jump」。",
+          "en": "Pinned top-left name card \"Oshri Shekuri / Full Stack Developer\" with three hard-shadow buttons: \"Read the resume\", \"Open the projects\", \"Contact\" → top-down low-poly studio with a walkable avatar, a paper labelled \"Resume\" on the table, a desk monitor and an arcade cabinet → a terminal window types \"Welcome to my workspace!\", then \"goto desk resume games\" → bottom key hint: \"to walk / Shift to run, Space to jump\"."
+        },
+        "application": {
+          "zh": "把内容板块变成场景中的物件，同时保留常驻 HTML 菜单的互动作品集",
+          "en": "Interactive portfolios that turn sections into objects in a scene and keep an HTML menu"
+        },
+        "publisher": "Oshri Shekuri",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-02",
+        "addedAt": "2026-12-02T07:00:42.474Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://www.csswinner.com/details/oshri-shekuri-full-stack-developer/19598/"
+      },
+      "draftPreview": {
+        "image": "https://www.oshri3d.dev/opengraph-image.jpg?opengraph-image.0xethjouirejd.jpg",
+        "title": "Oshri Shekuri — Full Stack Developer",
+        "description": "Open to full-stack roles. Walk around Oshri's isometric 3D office: read the resume, open the projects on the desk computer and play a few games on the way.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-02"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The portfolio is a walkable 3D model of the developer's own workspace. A paper labelled \"Resume\" sits on the coffee table, the desk has a monitor, an arcade cabinet stands by the wall, and a terminal types \"goto desk resume games\", so the objects in the room stand for the site's sections."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The warm low-poly palette and the hard-shadow UI cards are tidy. But the furniture looks like it could come from a generic low-poly kit, and the pixel text in the terminal looks soft at this size."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Walkable 3D room portfolios with WASD controls are now a familiar genre. What this one adds is a terminal-style greeting and a plain menu beside the scene, not a new kind of interaction."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The name card and three clear actions (\"Read the resume\", \"Open the projects\", \"Contact\") stay pinned top-left, and the WASD/arrow key hint at the bottom says at once how to use the page."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Cream cards with dark outlines and offset shadows, rounded type, and the orange, teal and wood scene colours hold together across all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: each site section is a physical object in the room, and an HTML menu stays on screen so visitors who won't play the game still reach the content."
+          }
+        },
+        "at": "2026-12-02T07:00:42.474Z"
+      },
+      "reviewedAt": "2026-12-02"
     }
   ],
-  "updatedAt": "2026-12-02T03:53:20.820Z"
+  "updatedAt": "2026-12-02T07:00:42.474Z"
 }
