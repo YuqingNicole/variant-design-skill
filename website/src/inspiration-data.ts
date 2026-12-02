@@ -1532,39 +1532,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T11:41:08+08:00"
   },
   {
-    "id": "x-mike_andreuzza-200682",
-    "name": "Halden app site",
-    "category": "practice",
-    "tag": "Web",
-    "url": "https://x.com/Mike_Andreuzza/status/2114698829803200682",
-    "source": "link-only",
-    "focus": {
-      "zh": "应用官网里手机画面横向滑入，同一台手机配不同的功能标题和要点",
-      "en": "An app site where phone screens slide in sideways, the same phone paired with each feature's heading and points"
-    },
-    "application": {
-      "zh": "移动应用的产品页，用同一屏幕依次讲功能",
-      "en": "Mobile app product pages that walk through features on one screen"
-    },
-    "publisher": "Michael Andreuzza (@Mike_Andreuzza)",
-    "kind": "social-post",
-    "designer": "Michael Andreuzza",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/1u0n947-halden-app-website",
-    "post": {
-      "id": "2114698829803200682",
-      "author": "Michael Andreuzza",
-      "handle": "Mike_Andreuzza",
-      "date": "2026-10-26",
-      "lang": "en",
-      "text": "They see me slidin'....",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T11:41:08+08:00"
-  },
-  {
     "id": "x-apostraphi-935683",
     "name": "Infinite scroll roll",
     "category": "practice",
@@ -4668,11 +4635,11 @@ export const inspirationItems = [
     "name": "Runway",
     "category": "landing",
     "tag": "AI",
-    "url": "https://runwayml.com/",
+    "url": "https://runway.com/",
     "source": "link-only",
     "focus": {
-      "zh": "深色影像首屏 → 「Three platforms built on-top of the same models」三栏，每栏一张照片、一段说明和两三个按钮 → 下方用标签页切换三平台",
-      "en": "A dark film still as the first screen → “Three platforms built on-top of the same models” in three columns, each with a photo, a paragraph and two or three buttons → tabs below switch between the three"
+      "zh": "圆角框里的整幅影片首屏 → 「Three platforms built on-top of the same Real-World Intelligence models」三栏，每栏一张照片、一段说明和两三个按钮 → 下方用标签页切换三平台",
+      "en": "A full-width film in a rounded frame as the first screen → “Three platforms built on-top of the same Real-World Intelligence models” in three columns, each with a photo, a paragraph and two or three buttons → tabs below switch between the three"
     },
     "application": {
       "zh": "一家公司多条产品线的分栏介绍",
@@ -4681,7 +4648,7 @@ export const inspirationItems = [
     "publisher": "Runway",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-11-12",
+    "checkedAt": "2026-12-02",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-12T10:38:00+08:00"
@@ -4737,11 +4704,11 @@ export const inspirationItems = [
     "name": "HAY",
     "category": "landing",
     "tag": "Commerce",
-    "url": "https://www.hay.dk/",
+    "url": "https://www.hay.com/",
     "source": "link-only",
     "focus": {
-      "zh": "细字导航 + 居中标志 → 一张大图配衬线大写说明「LIVING ROOM UPDATE /」→ 三张同高的小图，各带设计师署名 → 两张并排",
-      "en": "A thin nav with a centred logo → one large image captioned in serif caps “LIVING ROOM UPDATE /” → three equal images, each crediting its designer → two side by side"
+      "zh": "细字导航 + 居中标志 → 两张满幅大图并排讲当季故事 → 三张同高的图，各配一行以斜杠收尾的衬线大写说明（「SLOW HOLIDAY MORNINGS /」）→ 再两张并排，说明同样写法",
+      "en": "A thin nav with a centred logo → two large images side by side for the season's story → three equal images, each captioned in serif caps ending in a slash (“SLOW HOLIDAY MORNINGS /”) → two more side by side, captioned the same way"
     },
     "application": {
       "zh": "家具与生活方式品牌的编辑式首页",
@@ -4750,7 +4717,7 @@ export const inspirationItems = [
     "publisher": "HAY",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-11-12",
+    "checkedAt": "2026-12-02",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-12T10:34:00+08:00"
@@ -4944,7 +4911,7 @@ export const inspirationItems = [
     "name": "Koto",
     "category": "landing",
     "tag": "Studio",
-    "url": "https://koto.studio/",
+    "url": "https://koto.com/",
     "source": "link-only",
     "focus": {
       "zh": "首屏是整屏影片，左下角两行「We're Koto / The Creative Company」，右上角显示当地时间 → 往下是客户项目的影片卡片",
@@ -4957,7 +4924,7 @@ export const inspirationItems = [
     "publisher": "Koto",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-11-12",
+    "checkedAt": "2026-12-02",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-12T10:22:00+08:00"

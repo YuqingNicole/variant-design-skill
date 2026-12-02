@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T01:01:30.402Z",
+  "updatedAt": "2026-12-02T09:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -7464,6 +7464,19 @@
       "status": "rejected",
       "reviewedAt": "2026-11-12",
       "reason": "Reposted video; the original author could not be confirmed"
+    },
+    {
+      "id": "2114698829803200682",
+      "url": "https://x.com/Mike_Andreuzza/status/2114698829803200682",
+      "handle": "Mike_Andreuzza",
+      "author": "Michael Andreuzza",
+      "publishedAt": "2026-10-26",
+      "capturedAt": "2026-11-02T03:41:08.000Z",
+      "query": "maintainer add (2026-11-02, via recent.design)",
+      "status": "rejected",
+      "reason": "source deleted 2026-12-02: the post now 404s (deleted by its author); library entry x-mike_andreuzza-200682 (Halden app site) taken down",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
     }
   ]
 }

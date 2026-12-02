@@ -486,9 +486,9 @@
     "title": "Runway | Intelligent tools for scaling content and teams.",
     "description": "Runway is building foundational Real-World Intelligence that is changing how the world’s top brands, companies, agencies and studios are able to tell their stories.",
     "lang": "en",
-    "fetchedAt": "2026-11-13",
     "width": 1200,
-    "height": 630
+    "height": 630,
+    "fetchedAt": "2026-12-02"
   },
   "fal": {
     "image": "https://cdn.prod.website-files.com/6a72ef21c470312422dea9b3/6adaf88699e6546368a8ed62_fal-opengraph-full-stack-cyan-pink-1200x630.png",
@@ -513,9 +513,9 @@
     "title": "HAY.com – latest products, designer news and retailer info",
     "description": "View HAY.com’s range of designer furniture, find local dealers, learn more about the designers’ backgrounds and be updated on the latest design news here.",
     "lang": "en-US",
-    "fetchedAt": "2026-11-13",
     "width": 346,
-    "height": 346
+    "height": 346,
+    "fetchedAt": "2026-12-02"
   },
   "oura": {
     "image": "https://ouraring.com/assets/icons/opengraph-400x400.png",
@@ -594,9 +594,9 @@
     "title": "Koto, an international creative agency building impactful brands",
     "description": "​​Meet Koto — a creative studio that partners with brands to shape the future with optimism, collaboration, and craft. Come see what we’re building.",
     "lang": "en",
-    "fetchedAt": "2026-11-13",
     "width": 1200,
-    "height": 630
+    "height": 630,
+    "fetchedAt": "2026-12-02"
   },
   "devouring-details": {
     "image": "https://devouringdetails.com/og/main.png",

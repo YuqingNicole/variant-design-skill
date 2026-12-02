@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [24, 42]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [27, 42]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -48,6 +48,10 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual([dec.length, dec.filter(i => i.label === 'accept').map(i => i.id)], [9, ['site-minimalgallery-trulytype-com', 'site-minimalgallery-albumcolors-com']]);
   assert.ok(dec.every(i => i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
   assert.ok(dec.filter(i => i.rubric === 'video').every(i => !SCREENABLE.includes(i.source)), 'the video decisions wait for a Vimeo or Bilibili screening path');
+  // The #392 review band (owner, 2026-12-02): all three sites rejected; Broadside sells NFT avatars, so its expected veto is promo.
+  const r392 = items.filter(i => i.labelSource === 'owner 2026-12-02 (review band, #392)');
+  assert.deepEqual(r392.map(i => [i.id, i.label, i.labelStatus]), ['csswinner-broadside2037-com', 'minimalgallery-itsasidejob-com', 'csswinner-oshri3d-dev'].map(id => [`site-${id}`, 'reject', 'confirmed']));
+  assert.deepEqual(by('site-csswinner-broadside2037-com').expected.vetoes, ['promo']);
   assert.ok(by('x-2121906990889017411').calibration, 'the crosswalk is the prompt\'s out-of-scope example');
 });
 
