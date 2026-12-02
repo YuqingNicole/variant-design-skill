@@ -1,8 +1,127 @@
 {
-  "updatedAt": "2026-12-01T05:49:56.365Z",
+  "updatedAt": "2026-12-02T01:01:30.402Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2126542832886583555",
+      "url": "https://x.com/damonframes/status/2126542832886583555",
+      "handle": "damonframes",
+      "author": "Damon\n@damonframes\n·\nNov 28",
+      "publishedAt": "2026-11-28T05:04:55.000Z",
+      "likes": 581,
+      "views": 6962,
+      "capturedAt": "2026-12-02T01:00:31.558Z",
+      "query": "(\"ai short film\" OR \"ai film\" OR \"ai animated short\" OR \"ai short\" OR \"ai animation\") (\"i made\" OR \"my new\" OR \"made this\" OR \"we made\" OR \"our new\" OR \"finally finished\" OR \"took me\" OR \"my first\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:200 since:2026-11-25",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work: The post text says the main characters are Harry and Malfoy from the Harry Potter franchise, and it credits the premise to another creator's \"Harry's Alternate Universe\", so this is fan work of someone else's IP.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-12-02T01:01:30.402Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "2126619216380108961",
+      "url": "https://x.com/RoxaHQ/status/2126619216380108961",
+      "handle": "RoxaHQ",
+      "author": "Roxa\n@RoxaHQ\n·\nNov 28",
+      "publishedAt": "2026-11-28T10:08:26.000Z",
+      "likes": 3675,
+      "views": 336097,
+      "capturedAt": "2026-12-02T01:00:31.558Z",
+      "query": "(from:JoshDaws OR from:RoxaHQ OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-25",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 23/40 → reject, below the floor on completeness. Weakest: completeness 2 (Labelled 'Part 1' and ends on a commander staring in shock, so it reads as a cliffhanger instalment rather than a short with its own ending.); originality 2 (Spiky reptile beast, bearded chained giant and red-caped commander are close to the stock look of AI epic-fantasy output, with little that marks the world as the author's own.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 23,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A captured giant and a scaly beast menacing armoured soldiers is an epic setup, but the frames show no twist or contrast beyond the usual dark-fantasy premise."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "Labelled 'Part 1' and ends on a commander staring in shock, so it reads as a cliffhanger instalment rather than a short with its own ending."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The creature, the chained giant and the soldiers look consistent, and the grey-sky, snowy-fortress look holds across shots with no visible warping."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Spiky reptile beast, bearded chained giant and red-caped commander are close to the stock look of AI epic-fantasy output, with little that marks the world as the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Big-creature spectacle is easy to follow for anyone, but without a payoff there is little reason to pass it on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "completeness"
+        ],
+        "at": "2026-12-02T01:01:30.402Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "2127131187223089348",
+      "url": "https://x.com/JoshDaws/status/2127131187223089348",
+      "handle": "JoshDaws",
+      "author": "Josh Daws\n@JoshDaws\n·\nNov 30",
+      "publishedAt": "2026-11-29T20:02:49.000Z",
+      "likes": 207,
+      "views": 4971,
+      "capturedAt": "2026-12-02T01:00:31.558Z",
+      "query": "(from:JoshDaws OR from:RoxaHQ OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-25",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: This is a trailer for the author's own Mary Sue Episode 5: a mock 1980s cinema-lobby testimonial spot with 'ACTUAL X REACTION' captions, a crowd shot from the show, and an end card reading 'Streaming now on X & YouTube'. Trailers are out of scope even when the work is the author's own, so this is not a standalone short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-02T01:01:30.402Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "2127470136512954771",
+      "url": "https://x.com/chetaslua/status/2127470136512954771",
+      "handle": "chetaslua",
+      "author": "Chetaslua",
+      "publishedAt": "2026-11-30",
+      "likes": 3550,
+      "capturedAt": "2026-12-01T05:49:56.365Z",
+      "query": "maintainer add (2026-12-01)",
+      "status": "published",
+      "entry": "x-chetaslua-954771",
+      "reviewedAt": "2026-12-01"
+    },
     {
       "id": "2125100366840697128",
       "url": "https://x.com/SydneyBlakeAI/status/2125100366840697128",
@@ -7345,19 +7464,6 @@
       "status": "rejected",
       "reviewedAt": "2026-11-12",
       "reason": "Reposted video; the original author could not be confirmed"
-    },
-    {
-      "id": "2127470136512954771",
-      "url": "https://x.com/chetaslua/status/2127470136512954771",
-      "handle": "chetaslua",
-      "author": "Chetaslua",
-      "publishedAt": "2026-11-30",
-      "likes": 3550,
-      "capturedAt": "2026-12-01T05:49:56.365Z",
-      "query": "maintainer add (2026-12-01)",
-      "status": "published",
-      "entry": "x-chetaslua-954771",
-      "reviewedAt": "2026-12-01"
     }
   ]
 }
