@@ -1142,6 +1142,7 @@ export const inspirationItems = [
     "name": "Paper widgets",
     "category": "practice",
     "tag": "Motion",
+    "ai": true,
     "url": "https://x.com/seanaiux/status/2116240216751247393",
     "source": "link-only",
     "focus": {

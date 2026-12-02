@@ -63,3 +63,16 @@
 - **AI 标记放开**：设计条目可以带 `ai: true`（作者自己说了用 AI 做的才标），卡片和详情页用视频页同一个徽标，规则写进 `docs/benchmark.md`。这批 8 条都标了；之前加的设计条目里，帖子或笔记写明用 AI 做的也补标：jaimintf（十个方案的 artifact）、gabriell_lab、MSchwaibold、elayadesigns、nono_ai_archive、lexnlin、0xCharlota、aura_uniiiii、blak3shao、MengTo、kevserctk，共 11 条。Ayush Soni 的 Second 帖子只写“documenting the brand”，没说用了 AI，不标。没标、留给维护者看的边界条目：luciebajgart（写了 generated，没说工具）、paper-widgets（附“免费提示词”，没说作品是生成的）、dieegosf（智能体画屏幕，但视频展示的是作者的文档）、benjitaylor（展示的是 Grok 机器人出幻灯片这个功能）。
 - **图片帖归类**：品牌、插画、海报、印刷的图片帖挑一张图成一条（`post.photo`），`category` 留 `practice`，标签用设计类型，归在动态设计页的对应类型下。改动只放宽了 `inspiration-data.test.mjs` 的一条断言，分区代码不用改。
 - **待审 12 条**：收 bloom（取第 2 张，产品图）和 jameygannon（取第 3 张，云层上的 HURRICANE），两条都带 `ai: true`，中英文笔记按图写，英文标草稿，属性已核对。拒 10 条，原因见收件箱和 `benchmark.json`：evilrabbit_（Vercel 员工展示 v0）、piyushxpj（创业营报名页）按 `promo`；robably__（内容多是别家品牌海报）、AmirMushich（点子注明来自 @0xca0a）按 `not-original`；其余 6 条是质量拒。12 条都以 `labelSource: "owner 2026-12-02 (review band, AI design batch)"` 进了 benchmark。
+
+## 四条边界条目复查（2026-12-02，#395 后续）
+
+维护者要求：重读作者本人的帖子、串和回复，作者明说用 AI 做的才标 `ai: true`，否则不标。Ego Lite（已登录 X）打开四条帖子，往下滚读完回复，只看作者本人的话；必要时打开作者自己贴的链接、搜作者的其它帖子。规则同 `docs/benchmark.md` 的 AI 标记：要说出模型或工具，只给提示词、只是“看起来像”都不算。
+
+| 条目 | 作者原话（证据） | 决定 |
+|---|---|---|
+| paper-widgets（Sean Galt @seanaiux） | 主帖 “I love minimalistic cards / Free prompt here ↓”；自回复 “Free prompt:” 附 uberdesigner.ai/t/paper-widgets。该页标题行写 “AI UI COMPONENT · A PROMPT FOR CLAUDE, CODEX AND CURSOR”，并写 “Tested: we rebuild every template from its prompt before it goes live”，即上线的这件作品就是用提示词在这些工具里重建出来的。有人问 “How did you made these animations”，作者没回 | **标**。作者自己给的页面点名了工具，并说作品由提示词生成，不只是“附提示词” |
+| x-luciebajgart-600400（Lucie Bajgart） | 主帖 “generated these little fellas for a concept…”；回复里有人问是不是水彩风格，作者答 “it's a mix haah no name”；问字体，答 “Seasons mix”。没有任何一条提到模型或工具；`from:LucieBajgart midjourney` 搜不到，`from:LucieBajgart AI` 只出来她给 AI 公司做品牌的帖子 | 不标。“generated” 暗示生成，但没说 AI、没说工具 |
+| x-dieegosf-331084（Diego Fernandes） | 主帖（葡语）“我说的设计文档……有了这些，我的智能体在 Paper 里画的屏幕 90% 不用改”；回复说分享了一个 skill 帮人搭这套文档，“在代码里每轮迭代更慢”。视频展示的是这份文档画布（条目笔记写的也是文档） | 不标。AI 用在下游画屏幕，作者没说视频里的文档是 AI 做的 |
+| x-benjitaylor-585048（Benji Taylor） | 主帖 “We gave the whole team a Grok Bot that knows our brand. Now anyone can make a great deck in seconds”；自回复说团队做了一个品牌工具，在设计团队定的边界里生成素材，再通过内部 API 接给 Team Bot。条目看的是“聊天里返回文件、展开成幻灯片墙”这个交互 | 不标。幻灯片是机器人产出的，但条目展示的是 X 团队设计的功能本身；作者是 X 设计负责人，展示自家 Grok 功能，按规则也不能因为“产品是 AI”就标 |
+
+`inspiration-sections.test.mjs` 把这四个决定写死了（paper-widgets 必须带，另外三条必须不带）。
