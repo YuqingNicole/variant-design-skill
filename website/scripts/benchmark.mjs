@@ -117,10 +117,14 @@ export function format(results, a = agreement(results)) {
 // A step that never settles (a capture whose Chrome died) would otherwise end the process with nothing saved, as the first run did.
 const within = (promise, ms) => { let timer; return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer within ${ms / 60000} minutes`)), ms); })]).finally(() => clearTimeout(timer)); };
 
+// Sources screenItem can screen. Other items (Vimeo, Bilibili) carry owner decisions for when a screening path exists; a run skips them.
+export const SCREENABLE = ['x', 'site'];
+export const unscreenable = items => items.filter(i => !SCREENABLE.includes(i.source));
+
 // `save` gets the results so far after every item, so a long run that is stopped keeps what it finished.
 export async function run({ set = setPath, only = null, rubric = null, jobs = 3, io = {}, timeout = 600000, save = null } = {}) {
   const dep = { ...defaults, ...io };
-  const items = JSON.parse(await fs.readFile(set, 'utf8')).items.filter(i => (!only || only.includes(i.id)) && (!rubric || i.rubric === rubric));
+  const items = JSON.parse(await fs.readFile(set, 'utf8')).items.filter(i => SCREENABLE.includes(i.source) && (!only || only.includes(i.id)) && (!rubric || i.rubric === rubric));
   const results = new Array(items.length);
   // Sites open Chrome one at a time; X items run `jobs` at once.
   const lanes = [items.map((item, i) => [item, i]).filter(([item]) => item.source === 'site'), items.map((item, i) => [item, i]).filter(([item]) => item.source !== 'site')];
@@ -141,5 +145,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2), at = flag => (args.includes(flag) ? args[args.indexOf(flag) + 1] : null);
   const save = at('--json') ? done => fs.writeFile(at('--json'), `${JSON.stringify(done, null, 2)}\n`) : null;
   const results = await run({ only: at('--only')?.split(','), rubric: at('--rubric'), jobs: Number(at('--jobs') ?? 3), save });
+  const skipped = unscreenable(JSON.parse(await fs.readFile(setPath, 'utf8')).items);
   console.log(format(results));
+  if (skipped.length) console.log(`\nNot screened: ${skipped.length} labelled items from sources with no screening path yet (${[...new Set(skipped.map(i => i.source))].join(', ')}).`);
 }

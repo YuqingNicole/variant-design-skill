@@ -906,41 +906,7 @@
       "title": "Upset",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "review",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (A plain two-column grid of case studies under a one-line statement; the work carries the page, not an idea of the site's own.); originality 3 (The floating pill nav and staggered case grid are familiar from many studio sites.)",
-      "draft": {
-        "id": "upset",
-        "name": "UPSET",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://upset.ch/",
-        "source": "link-only",
-        "focus": {
-          "zh": "白底居中小号「UPSET」与一句定位「A Zurich design practice building visual identities, editorial projects, and brand experiences…」→ 两栏错落的案例卡片：KIFF AARAU 名单字墙、Forum Schlossplatz 灰色立体字、TelliVision 手机图标、荧光黄「Grönland / Alles wird anders」倒置字、Das Narr 彩色书脊 → 每张卡下小号项目名与灰色学科标签 → 最后一格是「+ Show More Work」，底部悬浮 Work / Fonts / About 胶囊导航。",
-          "en": "Small centred 'UPSET' and one line, 'A Zurich design practice building visual identities, editorial projects, and brand experiences…' → a staggered two-column case grid: KIFF AARAU's name wall, Forum Schlossplatz's grey extruded type, TelliVision's phone icons, neon 'Grönland / Alles wird anders' with the second line flipped, Das Narr's coloured spines → small name and grey disciplines under each card → a '+ Show More Work' tile in the last slot; a floating Work / Fonts / About pill at the bottom."
-        },
-        "application": {
-          "zh": "设计工作室作品网格、带字体业务的工作室官网",
-          "en": "Studio work grids, studios that also sell typefaces"
-        },
-        "publisher": "UPSET",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-02",
-        "addedAt": "2026-12-02T03:23:06.757Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/upset/"
-      },
-      "draftPreview": {
-        "image": "https://upset.ch/media/site/516b946fee-1751011920/upset_zurich_1312_opengraph-1200x630-crop.jpg",
-        "title": "UPSET",
-        "description": "A Zurich design practice building visual identities, editorial projects, and brand experiences where culture and commerce intersect.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-02"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -975,7 +941,9 @@
         },
         "at": "2026-12-02T03:23:06.757Z"
       },
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-02",
+      "reason": "Rejected by the owner from the review band: well made but a familiar case grid. Screening said: Score 31/45 → review. Weakest: concept 3 (A plain two-column grid of case studies under a one-line statement; the work carries the page, not an idea of the site's own.); originality 3 (The floating pill nav and staggered case grid are familiar from many studio sites.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-kometatype-com",
@@ -1033,41 +1001,7 @@
       "title": "trulytype",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: craft 3 (Specimens are set large and even, but mid-grey type on light grey cards is low in contrast and the grey tab nav feels default next to the frogs.); consistency 3 (The card system holds, but each card's button colour changes (orange, green, cyan, black) without a visible rule.)",
-      "draft": {
-        "id": "trulytype",
-        "name": "Truly Type",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://trulytype.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "浅灰底，Afrika Sans 六个字重两栏排开，一只绿底黑点的箭毒蛙趴在字上 →「Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.」配 Learn More / License Now → 「Discover our collection」两栏字体卡：「10Years SMBA WeShow Art」「HANS ULRICH OBRIST」「Ordinary…2017」上又爬着一只蓝黑条纹蛙，每张卡下「X Sans available in N weights」，按钮颜色各不相同。顶部灰色标签导航，Commission 为绿色。",
-          "en": "Light grey ground, Afrika Sans in six weights across two columns with a green, black-spotted dart frog sitting on the letters → 'Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.' with Learn More / License Now → 'Discover our collection' as two-column font cards: '10Years SMBA WeShow Art', 'HANS ULRICH OBRIST', 'Ordinary…2017' with a blue-striped frog crossing it, each captioned 'X Sans available in N weights' with its own button colour. Grey tab nav on top, Commission in green."
-        },
-        "application": {
-          "zh": "字体铸造厂首页、需要吉祥物打破目录感的产品列表",
-          "en": "Type foundry homepages, catalogues that need a mascot to break the grid"
-        },
-        "publisher": "Truly Type",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-02",
-        "addedAt": "2026-12-02T03:23:06.757Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/trulytype/"
-      },
-      "draftPreview": {
-        "image": "https://trulytype.com/media/fonts/twombly/specimen.jpg",
-        "title": "Los Angeles type foundry — trulytype",
-        "description": "@trulytype is an independent type foundry in Los Angeles. Retail sans, serif, script, and mono fonts to license, plus custom type for film titles, music, architecture, and brands.",
-        "lang": "en",
-        "width": 1920,
-        "height": 1080,
-        "fetchedAt": "2026-12-02"
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -1102,7 +1036,9 @@
         },
         "at": "2026-12-02T03:23:06.757Z"
       },
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-02",
+      "entry": "trulytype",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-hemstacks-antikythera-org",
@@ -1853,41 +1789,7 @@
       "title": "Album Colors Of The Year",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: craft 3 (The big grotesk title and thin frame are tidy, but a flat circle sits over the middle of the cover and the title scrolls under the corner button.); hierarchy 3 (The title and one-line brief are clear, but the cover itself is half hidden and the circle's role is not explained.)",
-      "draft": {
-        "id": "albumcolors",
-        "name": "Album Colors of the Year 2020",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://albumcolors.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "整页染成一张专辑封面的颜色（这一次是灰蓝），左上大号无衬线「ALBUM COLORS OF THE YEAR」，右侧「2020」→ 细线框内一句「A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.」→ 框中央是封面「ANNIVERSARY」，上面压着一个同色圆点 → 右侧竖排「REFRESH TO CHANGE COLOR」，左下竖排「© ALBUM COLORS 2020」，右上方形按钮。每次刷新换一张封面与整页颜色。",
-          "en": "The whole page tinted with one album cover's colour (slate blue this time), a large sans 'ALBUM COLORS OF THE YEAR' top left and '2020' on the right → in a thin frame, 'A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.' → the cover 'ANNIVERSARY' in the middle with a flat circle of the same tint over it → 'REFRESH TO CHANGE COLOR' running down the right, '© ALBUM COLORS 2020' down the left, a square button top right. Each reload deals another cover and recolours the page."
-        },
-        "application": {
-          "zh": "年度盘点与合集页、按图片取色的主题化界面",
-          "en": "Year-in-review and collection pages, interfaces themed from an image"
-        },
-        "publisher": "Album Colors of the Year 2020",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-02",
-        "addedAt": "2026-12-02T03:23:06.757Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/album-colors/"
-      },
-      "draftPreview": {
-        "image": "https://res.cloudinary.com/jgasparian/image/upload/v1608612070/thumbnail_ynlwz4.png",
-        "title": "2020 - Album Colors Of The Year",
-        "description": "Over 150 covers creating a beautiful color palette",
-        "lang": "en",
-        "width": 2400,
-        "height": 1256,
-        "fetchedAt": "2026-12-02"
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -1922,7 +1824,9 @@
         },
         "at": "2026-12-02T03:23:06.757Z"
       },
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-02",
+      "entry": "albumcolors",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-osklen-com-br",
@@ -2179,5 +2083,5 @@
       "reviewedAt": "2026-12-02"
     }
   ],
-  "updatedAt": "2026-12-02T03:23:58.704Z"
+  "updatedAt": "2026-12-02T03:53:20.820Z"
 }

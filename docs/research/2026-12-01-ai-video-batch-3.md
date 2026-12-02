@@ -54,6 +54,10 @@ Notes on judgment:
 | [this is where](https://vimeo.com/1076812677) | Vimeo | Kavin Kapoor | 3 / 4 / 4 / 3 / 3 | 28 | A relationship told through places. A mood more than a premise. Row in `vimeo-video-inbox.json` with a draft card. |
 | [《Him》](https://www.bilibili.com/video/BV1Zfz7BVEHx/) | Bilibili | Kesynuj | 3 / 4 / 4 / 3 / 3 | 28 | An homage to *Her*. The end card lists five video models. |
 
+### Owner decision (2026-12-02)
+
+All five rejected, following the recommendation. 《标签》 and 《十万人宿舍》: the watermark does not match the uploader, so the maker cannot be confirmed. 《婚姻有效期》, this is where and 《Him》: below the bar. The Vimeo row was decided with `review-queue.mjs`; the Bilibili items have no inbox row. All five are confirmed reject labels in `website/content/benchmark.json`.
+
 ## Screened out
 
 Scored:
