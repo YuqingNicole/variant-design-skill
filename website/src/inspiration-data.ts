@@ -10993,6 +10993,54 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "danielyesung",
+    "name": "Daniel In",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://www.danielyesung.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "加载屏：柔和渐变背景上的白模等距地图，首尔→西雅图→奥斯汀→纽约串成一条路，下方写着“Building a small world of the cities I've lived in…” → 进入有完整材质的首尔小岛（宫殿、南山塔、“서울 SEOUL”牌匾）→ 介绍卡“Hi, I'm Daniel”，提示“Click anywhere to walk. The red pins are my work”，两个按钮“Look around / See my work” → 右上导航 About me / Work / Résumé，左下作品计数“0/14”。",
+      "en": "Loading screen: an untextured isometric map on a soft gradient, Seoul→Seattle→Austin→New York joined into one path, under \"Building a small world of the cities I've lived in…\" → the fully textured Seoul island (palace, Namsan tower, a \"서울 SEOUL\" sign) → intro card \"Hi, I'm Daniel\" with \"Click anywhere to walk. The red pins are my work\" and the buttons \"Look around / See my work\" → nav top right (About me / Work / Résumé) and a \"0/14\" pin counter bottom left."
+    },
+    "application": {
+      "zh": "把作品集做成可探索的世界：个人作品集、叙事型品牌网站",
+      "en": "Portfolios built as worlds to explore: personal portfolios and story-led brand sites"
+    },
+    "publisher": "Daniel In",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T07:00:42.474Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/daniel-in"
+  },
+  {
+    "id": "pre-stealth",
+    "name": "Pre-stealth",
+    "category": "landing",
+    "tag": "Analytics",
+    "url": "https://pre-stealth.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "像素风街景主视觉，标题“One of these people just decided to start a company. Can you spot them?”配“Hover over anyone”提示 → 悬停某个路人，弹出“91%”提示卡，列出离职信号和“Likely to start a company in the next six months”，标题换成“We can. That’s pre-stealth.”（红色斜体） → 词典词条式排版：“pre-stealth / prē·stĕlth' adjective, noun”，释义“Has decided to start a company. Hasn’t told the world.”，右侧是像素风房间窗景。",
+      "en": "Pixel-art street hero with \"One of these people just decided to start a company. Can you spot them?\" and a \"Hover over anyone\" pill → hovering a passer-by opens a \"91%\" card listing signals and \"Likely to start a company in the next six months\"; the headline changes to \"We can. That's pre-stealth.\" in red italic → dictionary-entry layout \"pre-stealth / prē·stĕlth' adjective, noun\" with \"Has decided to start a company. Hasn't told the world.\" beside a pixel-art room with a window view."
+    },
+    "application": {
+      "zh": "数据产品活动页、新概念造词微站、互动式主视觉",
+      "en": "Data-product campaign pages, microsites coining a term, interactive heroes"
+    },
+    "publisher": "Pre-stealth",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T07:00:42.474Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/pre-stealth"
   }
 ];
 
