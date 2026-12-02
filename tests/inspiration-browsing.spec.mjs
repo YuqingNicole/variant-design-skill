@@ -112,11 +112,13 @@ test('both languages meet the visual budget, show a vertical grid that fills the
   const sample=await page.evaluate(probe);expect(grade(sample).over,`${language} ${width}`).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const meta=page.locator('.insp-card-meta').first();await expect(meta).toHaveCSS('opacity','1');await expect(meta.locator('small')).toBeVisible();// a YouTube card has no avatar, so the credit text is what every card shows
-  if(width<=390){await expect(page.locator('.insp-card-meta:has(.insp-vcard-avatar)').first().locator('.insp-vcard-avatar')).toBeVisible();
+  if(width<=390){
    // Phones: a vertical two-column feed. The first two cards share a row and split the width; the third starts a new row below.
    const tops=await page.locator('.insp-feed>.insp-card').evaluateAll(cs=>cs.slice(0,4).map(c=>{const r=c.getBoundingClientRect();return {top:Math.round(r.top),left:Math.round(r.left),width:Math.round(r.width)}}));
    expect(tops[0].top,`${language} ${width} first row`).toBe(tops[1].top);expect(tops[2].top,`${language} ${width} second row`).toBeGreaterThan(tops[0].top);
    expect(Math.abs(tops[0].width-tops[1].width),`${language} ${width} equal columns`).toBeLessThanOrEqual(1);expect(tops[0].width*2,`${language} ${width} fills the width`).toBeGreaterThan(width*.8);
+   // A post card's avatar stays visible on phones. The home's first page can be all sites after a site batch, so check it where post cards always are.
+   await page.goto(language==='en'?'/en/browse/design-motion':'/zh/browse/design-motion');await expect(page.locator('.insp-card-meta:has(.insp-vcard-avatar)').first().locator('.insp-vcard-avatar')).toBeVisible();
   }else{
    // Desktop: an unframed grid of cards at least 280px wide, four to a row at 1440px (the paper pass, 2026-11-25), nothing sideways, no strip arrows.
    const w=await grid();expect(w.sideways,`${language} ${width} sideways`).toBe(false);expect(w.perRow,`${language} ${width} per row`).toBe(4);expect(w.width).toBeGreaterThanOrEqual(280);

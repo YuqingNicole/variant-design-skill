@@ -1495,5 +1495,122 @@
     "width": 2400,
     "height": 1256,
     "fetchedAt": "2026-12-02"
+  },
+  "linear-insights": {
+    "image": "https://linear.app/api/og/generic?title=Insights&v=5",
+    "title": "Insights – Linear",
+    "description": "Instant analytics and customizable dashboards for product and engineering teams.",
+    "lang": "en",
+    "width": 1200,
+    "height": 628,
+    "fetchedAt": "2026-12-02"
+  },
+  "things": {
+    "image": "https://culturedcode.com/things/2024-01-20/images/meettheallnewthings2-io75.jpg",
+    "title": "Things - To-Do List App for Mac & iOS",
+    "description": "Things is the award-winning personal task manager that helps you plan your day, manage your projects, and make real progress toward your goals.",
+    "lang": "en",
+    "width": 1920,
+    "height": 1080,
+    "fetchedAt": "2026-12-02"
+  },
+  "flighty": {
+    "image": "https://framerusercontent.com/images/vTxvYBhi0Zzlm16K4AQRqpeA.png",
+    "title": "Flighty — Live Flight Tracker: Get flight alerts faster than the airlines",
+    "description": "The only app that tells you everything about your flight and tracks your lifetime of travel. Get real-time updates, the fastest alerts, and delay predictions, so you're always the first to know and rebook.",
+    "lang": "en",
+    "width": 1200,
+    "height": 639,
+    "fetchedAt": "2026-12-02"
+  },
+  "raycast-ios": {
+    "image": "https://www.raycast.com/ios/opengraph-image-19nkdy.jpg?opengraph-image.3pahz883z3kdu.jpg",
+    "title": "Raycast for iOS: AI Chat, Notes and Keyboard for iPhone",
+    "description": "Raycast on your iPhone: AI Chat and Commands, Notes, Snippets, Quicklinks and a keyboard with AI dictation, synced with your Mac.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "linear-changelog": {
+    "image": "https://linear.app/api/og/generic?title=Changelog&v=5",
+    "title": "Changelog – Linear",
+    "description": "New updates and improvements to Linear.",
+    "lang": "en",
+    "width": 1200,
+    "height": 628,
+    "fetchedAt": "2026-12-02"
+  },
+  "screen-studio": {
+    "image": "https://screen.studio/opengraph-image?4dbb513afe306dc0",
+    "title": "Screen Studio — Professional screen recorder for macOS",
+    "description": "Screen recorder for macOS. Create engaging product demos, courses, tutorial and social media videos. Add automatic zoom on mouse actions, smooth mouse movement, and other powerful effects and animations. Designed for macOS.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "cosmos": {
+    "image": "https://www.cosmos.so/opengraph-image.jpg",
+    "title": "Cosmos",
+    "description": "Your space for inspiration",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "linear-pricing": {
+    "image": "https://linear.app/api/og/generic?title=Pricing&v=5",
+    "title": "Pricing – Linear",
+    "description": "Use Linear for free with your whole team. Upgrade to enable unlimited issues, enhanced security controls, and additional features.",
+    "lang": "en",
+    "width": 1200,
+    "height": 628,
+    "fetchedAt": "2026-12-02"
+  },
+  "raycast-pricing": {
+    "image": "https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg",
+    "title": "Raycast - Your shortcut to everything",
+    "description": "A collection of powerful productivity tools all within an extendable launcher.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "vercel-pricing": {
+    "image": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/pricing-og.png",
+    "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+    "description": "From early-stage startups to growing enterprises, Vercel has you covered. Find a plan to power your projects.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1256,
+    "fetchedAt": "2026-12-02"
+  },
+  "figma-pricing": {
+    "image": "https://cdn.sanity.io/images/599r6htc/regionalized/333f4e510bc0adfb0b7076ff7c4df69274b582bd-2400x1260.png?w=1200&q=70&fit=max&auto=format",
+    "title": "Plans & Pricing | Figma",
+    "description": "Learn about Figma pricing plans. Explore Figma products, compare key features, and read through FAQs to choose the right plan and seats for your team.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "attio-pricing": {
+    "image": "https://a.storyblok.com/f/234930/2b22c9dfb2/attio-og-default.png",
+    "title": "Plans & Pricing | Attio",
+    "description": "Start for free. Whether you're a startup or enterprise, Attio is the CRM for agentic revenue at every stage of growth.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "notion-pricing": {
+    "image": "https://www.notion.com/front-static/meta/global-evergreen-01.png",
+    "title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise.",
+    "description": "Learn more about our different pricing plans. We support everyone, from free personal accounts to enterprise businesses.",
+    "lang": "en-us",
+    "width": 1220,
+    "height": 635,
+    "fetchedAt": "2026-12-02"
   }
 }

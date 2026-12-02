@@ -10629,6 +10629,370 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/album-colors/"
+  },
+  {
+    "id": "linear-insights",
+    "name": "Linear Insights",
+    "category": "product",
+    "tag": "Analytics",
+    "url": "https://linear.app/insights",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底首屏是一片红色光点散布的数据场，下面居中「Instant insights. Durable dashboards.」→ 左对齐的「Instant analytics for any stream of work」，配两块半透明的界面切片：一张可点到单元格的透视表、一张按状态着色的散点图→ 「Combine insights into dashboards」后是一整块仪表盘：红灰堆叠的问题量柱状图、按优先级列出的未关 bug、一个大号「58m」中位分诊时长",
+      "en": "Black first screen: a field of scattered red data points over \"Instant insights. Durable dashboards.\" → left-aligned \"Instant analytics for any stream of work\" with two translucent slices of the interface, a pivot table you can click into one cell and a status-coloured scatter plot → \"Combine insights into dashboards\", then a whole dashboard: red-and-grey stacked bars of issue volume, open bugs by priority, and one big \"58m\" median triage time"
+    },
+    "application": {
+      "zh": "仪表盘和分析功能页：先用数据本身做氛围，再把表格、散点和单个大数字分开讲，每块只回答一个问题",
+      "en": "Dashboard and analytics feature pages: let the data set the mood first, then show table, scatter and one big number separately, each answering one question"
+    },
+    "publisher": "Linear",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:00:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "things",
+    "name": "Things",
+    "category": "product",
+    "tag": "Tasks",
+    "url": "https://culturedcode.com/things/",
+    "source": "link-only",
+    "focus": {
+      "zh": "浅灰底居中一枚蓝色勾选框应用图标和「Things」，一段说明加一个蓝色「Watch Introduction Video」→ 斜放的大窗口特写：左侧 Inbox、Today（黄星）、Upcoming、Anytime、Someday 各带自己的彩色图标，右侧一条「Prepare Presentation」待办和手写感的说明 →「Simply Powerful」后 iPhone、Mac 窗口、iPad 和手表并排，同一份 Today 列表在每种屏幕上的排法",
+      "en": "A blue checkbox app icon and \"Things\" centred on light grey, one paragraph and a blue \"Watch Introduction Video\" → a tilted close-up of the window: Inbox, Today (yellow star), Upcoming, Anytime and Someday on the left, each with its own coloured icon, and one to-do, \"Prepare Presentation\", on the right → after \"Simply Powerful\", iPhone, a Mac window, iPad and a watch side by side, showing how the same Today list is laid out on each screen"
+    },
+    "application": {
+      "zh": "任务和清单类应用：每个视图一个固定颜色的图标，用同一份列表展示它在各种屏幕上怎么排",
+      "en": "Task and list apps: one fixed-colour icon per view, and the same list shown across every screen size"
+    },
+    "publisher": "Cultured Code",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:01:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "flighty",
+    "name": "Flighty",
+    "category": "product",
+    "tag": "Travel",
+    "url": "https://flighty.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底大标题「Get the truth when you travel」，下面两枚奖项（Apple Design Award 获奖、App of the Year 入围）→ 手握 iPhone 显示航线地图和「My Flights」，四周散着「Check in is now open」这样的状态卡，底部一条分段标签 Preflight / At the airport / After landing 切换整屏 → 切到深紫底的「My Flight Passport」：世界地图和累计数字 →「See why you’re delayed. Finally!」用闪电夜景配一张「Delayed 30m」的红色状态卡",
+      "en": "Big headline on white, \"Get the truth when you travel\", with two awards (Apple Design Award winner, App of the Year finalist) → a hand holding an iPhone with a route map and \"My Flights\", status cards such as \"Check in is now open\" scattered around it, and a segmented row at the bottom, Preflight / At the airport / After landing, that switches the whole screen → the deep-purple \"My Flight Passport\": a world map and running totals → \"See why you’re delayed. Finally!\" over a lightning-lit night scene with a red \"Delayed 30m\" status card"
+    },
+    "application": {
+      "zh": "移动应用官网：按使用阶段（出发前、在机场、落地后）切换整屏，用真实的状态通知讲功能",
+      "en": "Mobile app sites: switch the whole screen by stage of use (before, at the airport, after landing) and explain features through real status notifications"
+    },
+    "publisher": "Flighty",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:02:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "raycast-ios",
+    "name": "Raycast for iOS",
+    "category": "product",
+    "tag": "Mobile",
+    "url": "https://www.raycast.com/ios",
+    "source": "link-only",
+    "focus": {
+      "zh": "近黑底上一部斜放的手机，屏幕边缘透出红光，下面「Power of Raycast, now on iOS.」和一行小字「AI, Notes, Snippets and Quicklinks always with you.」，右侧固定一个扫码下载的二维码 →「Your home away from home」：居中一块手机界面，顶部搜索框，下面 AI、Notes、Quicklinks、Snippets 四个图标和收藏列表 → 继续下滑，同一块屏幕滚到「Create Note」「iOS Dashboard」和底部的 Raycast AI 输入框",
+      "en": "A tilted phone on near-black with red light leaking from its edge, then \"Power of Raycast, now on iOS.\" and one small line, \"AI, Notes, Snippets and Quicklinks always with you.\", with a scan-to-download QR code pinned on the right → \"Your home away from home\": one phone screen in the centre, a search field at the top, AI, Notes, Quicklinks and Snippets icons and a favourites list below → scrolling on, the same screen moves to \"Create Note\", \"iOS Dashboard\" and the Raycast AI field at the bottom"
+    },
+    "application": {
+      "zh": "桌面工具的移动版介绍页：只放一块手机屏，让它随滚动换内容，把桌面端的条目淡化在两侧做背景",
+      "en": "Mobile companion pages for desktop tools: keep one phone screen and change its content as you scroll, with the desktop items faded on either side"
+    },
+    "publisher": "Raycast",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:03:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "linear-changelog",
+    "name": "Linear Changelog",
+    "category": "landing",
+    "tag": "Changelog",
+    "url": "https://linear.app/changelog",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底左上角一个大字「Now」，下面一行筛选：All、Changelog、Product launches、From the team、From the community、Press，右侧搜索框和订阅铃铛 → 每条更新左边一列小字日期（当前条前有红点），右边是标题、一张深色的产品图、几段说明 → 说明之后 Fixes、Improvements、Keyboard shortcuts、API、MCP server 各收成一行，可以展开 → 下一条照同样的格式排下去",
+      "en": "A big \"Now\" top left on black, with one row of filters below (All, Changelog, Product launches, From the team, From the community, Press) and a search field and subscribe bell on the right → each update has a narrow column of small dates on the left (a red dot on the current one) and on the right a title, one dark product image and a few paragraphs → after the text, Fixes, Improvements, Keyboard shortcuts, API and MCP server each fold into one expandable row → the next update repeats the same format"
+    },
+    "application": {
+      "zh": "更新日志页：日期单独一列、正文一列，次要的修复和改进收成可展开的行，长页面也好扫读",
+      "en": "Changelog pages: dates in their own column, the story in another, and minor fixes and improvements folded into expandable rows so a long page stays scannable"
+    },
+    "publisher": "Linear",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:04:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "screen-studio",
+    "name": "Screen Studio",
+    "category": "product",
+    "tag": "Editor",
+    "url": "https://screen.studio/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底居中渐变紫的应用图标和 Product Hunt「#1 Product of the Day」徽章，大标题「Beautiful screen recordings, in minutes.」，一句点出 zooms、motion、sound、framing 的说明和紫色「Download for Mac」→ 往下是编辑器本身：录下的表格操作画面带圆角人像画中画，底部一条黄色缩放轨和一条紫色剪辑轨，右侧面板是背景壁纸和边距滑块 → 播放时画面跟着光标放大，时间轴上的缩放段落和画面同步",
+      "en": "A violet gradient app icon and a Product Hunt \"#1 Product of the Day\" badge centred on black, the headline \"Beautiful screen recordings, in minutes.\", one line naming zooms, motion, sound and framing, and a violet \"Download for Mac\" → below, the editor itself: a recorded spreadsheet session with a rounded webcam bubble, a yellow zoom track and a violet clip track along the bottom, and a right panel of backdrop wallpapers and padding sliders → as it plays the frame zooms after the cursor, in step with the zoom segments on the timeline"
+    },
+    "application": {
+      "zh": "编辑器类产品首页：直接放能播放的编辑器，让时间轴上的轨道和画面变化对得上",
+      "en": "Editor product homepages: show the editor playing, with the timeline tracks matching what happens in the frame"
+    },
+    "publisher": "Screen Studio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:05:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "cosmos",
+    "name": "Cosmos",
+    "category": "product",
+    "tag": "Gallery",
+    "url": "https://www.cosmos.so/",
+    "source": "link-only",
+    "focus": {
+      "zh": "米白底上漂着一圈倾斜的小图块（色卡、相片、物件），中间「Find your next art obsession」，标题里嵌一张小图，下面一个搜索框写着「Search for art」和一个黑色「Join Cosmos for free」，右下角是带二维码的应用下载卡 →「Build your world, your way」四张功能卡：按颜色搜（#C0110F）、整理收藏、Hide AI（显示、模糊或隐藏 AI 图片）、以图找图 → 创作者卡片一排带 Follow 按钮，最后是标志墙",
+      "en": "A ring of small tilted tiles (colour chips, photos, objects) floats on off-white around \"Find your next art obsession\", with a small image set into the headline, a search field reading \"Search for art\" and a black \"Join Cosmos for free\", and an app card with a QR code bottom right → \"Build your world, your way\": four feature cards, search by colour (#C0110F), organise collections, Hide AI (show, blur or hide AI images) and find similar → a row of creator cards with Follow buttons, then a logo wall"
+    },
+    "application": {
+      "zh": "图片收藏和灵感类产品：首屏只给一个搜索框，功能卡里各放一个最小的界面片段",
+      "en": "Image collection and inspiration products: one search field in the first screen, and a minimal slice of interface inside each feature card"
+    },
+    "publisher": "Cosmos",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:06:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "linear-pricing",
+    "name": "Linear Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://linear.app/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底左上一个「Pricing」，下面四列 Free、Basic、Business、Enterprise 平铺，没有卡片边框，只用细线和对勾列出功能，Basic 和 Business 各带一个「Billed yearly」开关，只有 Business 的「Get started」是浅色实心 → 「Trusted by more than 50,000 companies」和一排白色标志 → 对比表：顶部四个方案名吸顶跟随，左列功能名，悬停时整行变亮并弹出说明（如 Pulse），Business 才有的功能用灰叉区分",
+      "en": "\"Pricing\" top left on black, then four columns, Free, Basic, Business and Enterprise, laid out flat with no card borders, features listed with hairlines and ticks; Basic and Business each carry a \"Billed yearly\" toggle, and only Business has a light solid \"Get started\" → \"Trusted by more than 50,000 companies\" with a row of white logos → the comparison table: the four plan names stick to the top as you scroll, features down the left, a hovered row brightens and shows a note (for example Pulse), and grey crosses mark what only higher plans include"
+    },
+    "application": {
+      "zh": "定价页：方案列去掉卡片框，只靠对齐和一个实心按钮标出推荐方案；对比表的表头吸顶",
+      "en": "Pricing pages: drop the card frames from plan columns and mark the recommended plan with alignment and one solid button; keep the comparison header sticky"
+    },
+    "publisher": "Linear",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:07:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "raycast-pricing",
+    "name": "Raycast Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://www.raycast.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底顶部一道红色斜纹光，居中 Monthly / Yearly 分段开关（Yearly 带「-20%」）→ 三张深色卡：Raycast Free、Raycast Pro+、Teams Pro+；后两张卡里还各有一条 Pro / Plus / Max 的小分段，切换后价格和功能就地变化，中间那张卡更高、按钮是白色 → 每条功能下面一行灰字解释（如 Bring Your Own Key）→ Enterprise 单独一块，左边两列管理功能、右边「Custom Pricing」",
+      "en": "A red diagonal light streak across the top of a black page and a centred Monthly / Yearly switch (Yearly marked \"-20%\") → three dark cards, Raycast Free, Raycast Pro+ and Teams Pro+; the last two each hold a small Pro / Plus / Max switch that changes price and features in place, and the middle card stands taller with a white button → every feature has one grey line of explanation below it (for example Bring Your Own Key) → Enterprise sits in its own block, two columns of admin controls on the left and \"Custom Pricing\" on the right"
+    },
+    "application": {
+      "zh": "档位多的定价页：把子档位做成卡片里的小开关，主卡片数量保持三张",
+      "en": "Pricing pages with many tiers: put sub-tiers in a small switch inside each card so the main cards stay at three"
+    },
+    "publisher": "Raycast",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:08:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "vercel-pricing",
+    "name": "Vercel Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://vercel.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "浅灰底左对齐大标题「Scale your app, control your costs」→ 三列 Hobby $0、Pro $20（带「Popular」小标，背景是白色）、Enterprise Custom，每条功能前一个线性图标 → 对比表的吸顶表头里，方案名左边放了一个「Search feature...」搜索框，下面按 Vercel Network、Configurable Routing、Vercel Firewall 分组，用量写成具体数字和单价",
+      "en": "A left-aligned headline on light grey, \"Scale your app, control your costs\" → three columns, Hobby $0, Pro $20 (with a small \"Popular\" tag on a white background) and Enterprise Custom, each feature led by a line icon → in the sticky header of the comparison table, a \"Search feature...\" field sits left of the plan names; below, groups such as Vercel Network, Configurable Routing and Vercel Firewall, with usage written as exact numbers and unit prices"
+    },
+    "application": {
+      "zh": "功能项很多的对比表：把搜索框放进吸顶表头，按产品分组，用量写成具体数字",
+      "en": "Comparison tables with many rows: put a search field in the sticky header, group rows by product, and write usage as exact numbers"
+    },
+    "publisher": "Vercel",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:09:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "figma-pricing",
+    "name": "Figma Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://www.figma.com/pricing/",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底左上一条绿色「NEW」提示，大标题「Pick your plan, choose your seats」，下面一排带彩色小图标的产品名，右侧货币选择器 → 四列方案，每个付费方案里再分 Full seat、Dev seat、Collab seat 三行价格，每种席位后面跟一串它包含的产品小图标 →「Choose Professional if you:」这样的适用人群清单 →「Compare all features」：可切换席位类型和「All features / Key features」，按产品分组、每行可展开",
+      "en": "A green \"NEW\" notice top left on white, the headline \"Pick your plan, choose your seats\", a row of product names with small coloured icons below and a currency picker on the right → four plan columns; inside each paid plan, three price rows for Full seat, Dev seat and Collab seat, each followed by a string of icons for the products that seat includes → \"Choose Professional if you:\" lists of who each plan suits → \"Compare all features\", with a seat-type picker and an \"All features / Key features\" switch, grouped by product with expandable rows"
+    },
+    "application": {
+      "zh": "按席位计费的定价页：用产品小图标说明每种席位包含什么，比文字清单更快",
+      "en": "Per-seat pricing pages: show what each seat includes with small product icons, faster to read than a text list"
+    },
+    "publisher": "Figma",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:10:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "attio-pricing",
+    "name": "Attio Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://attio.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底居中「Revenue around the clock.」和 Monthly / Annual 分段开关（「Save 20%」）→ 四张圆角卡 Free、Plus、Pro、Ultra，Pro 卡描蓝边并带「Most popular」→ 「Compare plans and features ↓」后一面细线格子的客户标志墙 →「Compare plans」：吸顶表头在滚动后压缩成一行「Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo」，Pro 整列浅蓝底，只有 Pro 的按钮是蓝色实心",
+      "en": "\"Revenue around the clock.\" centred on white with a Monthly / Annual switch (\"Save 20%\") → four rounded cards, Free, Plus, Pro and Ultra; Pro has a blue outline and \"Most popular\" → after \"Compare plans and features ↓\", a customer logo wall in a hairline grid → \"Compare plans\": the sticky header compresses on scroll into one line, \"Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo\", the whole Pro column is tinted pale blue, and only Pro has a solid blue button"
+    },
+    "application": {
+      "zh": "定价对比表：推荐方案整列铺浅色底，滚动后表头压成一行价格",
+      "en": "Pricing comparison tables: tint the whole recommended column and compress the header into one line of prices on scroll"
+    },
+    "publisher": "Attio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:11:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "notion-pricing",
+    "name": "Notion Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://www.notion.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底左对齐大标题「One tool to run your company.」，同一行接一排客户标志 → Pay monthly / Pay yearly 开关和右侧货币选择 → 四个方案分成两组：浅色底的「Essentials for staying organized.」和米色底、配 Notion 风格线描插画的「The AI workspace for work that matters.」（Business 标「Recommended」），Business 才有黑色实心按钮 → 对比表按 Content、Sharing & collaboration、Notion AI 分组，表头吸顶",
+      "en": "A left-aligned headline on white, \"One tool to run your company.\", with a row of customer logos on the same line → a Pay monthly / Pay yearly switch and a currency picker on the right → the four plans split into two groups: \"Essentials for staying organized.\" on a light ground and \"The AI workspace for work that matters.\" on beige with a Notion-style line illustration (Business marked \"Recommended\"); only Business has a solid black button → a comparison table grouped into Content, Sharing & collaboration and Notion AI, with a sticky header"
+    },
+    "application": {
+      "zh": "方案多时的定价页：按用途把方案分成两组底色，让访客先选组、再选档",
+      "en": "Pricing pages with many plans: split plans into two tinted groups by purpose, so visitors pick a group before a tier"
+    },
+    "publisher": "Notion",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:12:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 

@@ -370,7 +370,7 @@ test('inspiration references filter, create an original brief and recover from c
  await expect(cards).toHaveCount(0);
  await expect(page.locator('.inspiration-empty')).toBeVisible();
  await page.locator('.inspiration-empty').getByRole('button',{name:'清除筛选'}).click();
- await expect(page.locator('.inspiration-count[role=status]')).toHaveText('12 个参考');await expect(page.getByRole('searchbox')).toHaveValue('');
+ await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.by('interface')} 个参考`);await expect(page.getByRole('searchbox')).toHaveValue('');
  await expect(page.getByRole('link',{name:'产品界面',exact:true})).toHaveAttribute('aria-current','page');await expect(page.getByRole('link',{name:'全部',exact:true})).not.toHaveAttribute('aria-current','page');
  await page.locator('.site-language').click();
  await expect(page).toHaveURL(/:\d+\/browse\/interface$/);await expect(page.locator('h1')).toHaveText('Product interface and key flow inspiration');

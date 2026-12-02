@@ -93,6 +93,18 @@ export const collections: Collection[] = [
     short: { zh: '俏皮', en: 'Playful' },
     title: { zh: '俏皮风格设计灵感', en: 'Playful design inspiration' },
     intro: { zh: '俏皮靠的是意外：一个会眨眼的角色、一段夸张的回弹、一种不按常理的配色。这一组横跨网站、品牌、界面和短片，看它们把玩心放在哪里，又在哪里收住，免得耽误用户完成正事。', en: 'Playfulness comes from surprise: a character that blinks, an exaggerated bounce, a colour scheme that breaks the rules. This collection spans websites, brands, interfaces and short films; notice where each puts the fun and where it holds back so it does not get in the way of the task.' } },
+  { slug: 'pricing-pages', translations: enDraft, where: { pageTypes: 'pricing' },
+    short: { zh: '定价页', en: 'Pricing' },
+    title: { zh: '定价页设计灵感', en: 'Pricing page design inspiration' },
+    intro: { zh: '定价页要让人在几秒内找到适合自己的那一档，再放心地点下去。这一组来自产品自己的定价页：方案怎么分组、推荐档怎么标、按月和按年怎么切换，以及几十行的对比表怎么做到滚动时还看得清表头。看它们把限制和额外费用写在哪里，而不是藏起来。', en: 'A pricing page has to let someone find their tier in seconds and click with confidence. These are products’ own pricing pages: how plans are grouped, how the recommended tier is marked, how monthly and yearly billing switch, and how a comparison table dozens of rows long keeps its header readable as you scroll. Notice where each states limits and extra costs instead of hiding them.' } },
+  { slug: 'editor-interfaces', translations: enDraft, where: { pageTypes: 'editor' },
+    short: { zh: '编辑器', en: 'Editors' },
+    title: { zh: '编辑器界面设计灵感', en: 'Editor interface inspiration' },
+    intro: { zh: '编辑器是用户待得最久的界面：画布、时间轴、属性面板和工具栏都要放下，又不能挤走作品本身。这一组有产品官网里的编辑器，也有设计师发布的编辑器交互片段。看它们怎么让面板退到一边、怎么让操作和画面变化对得上，以及新手第一次打开时先看到什么。', en: 'An editor is where people spend the longest: the canvas, timeline, property panel and toolbar all have to fit without crowding out the work itself. This collection has editors from product sites and editor interactions posted by designers. Notice how panels step aside, how each action lines up with what changes on screen, and what a newcomer sees the first time it opens.' } },
+  { slug: 'desktop-app-interfaces', translations: enDraft, where: { medium: 'desktop-app' },
+    short: { zh: '桌面应用', en: 'Desktop apps' },
+    title: { zh: '桌面应用界面设计灵感', en: 'Desktop app interface inspiration' },
+    intro: { zh: '桌面应用有大屏幕、键盘和多窗口，可以比网页更密，也更容易做乱。这一组是 Mac 和桌面端的应用界面：侧栏、列表、编辑器和菜单栏小工具。看它们怎么用快捷键和侧栏减少点击，怎么在一个窗口里分出主次，以及窗口变窄时还剩下什么。', en: 'A desktop app has a large screen, a keyboard and several windows, so it can be denser than a web page, and messier. These are Mac and desktop app interfaces: sidebars, lists, editors and menu-bar tools. Notice how shortcuts and sidebars cut down on clicks, how one window separates primary from secondary, and what is left when the window gets narrow.' } },
 ];
 
 export const matches = (c: Collection, f: ReferenceFacets) => (Object.entries(c.where) as [FacetName, string][])
