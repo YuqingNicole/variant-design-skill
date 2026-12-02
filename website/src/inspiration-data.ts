@@ -10581,6 +10581,54 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/2020-is-a-song/"
+  },
+  {
+    "id": "trulytype",
+    "name": "Truly Type",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://trulytype.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "浅灰底，Afrika Sans 六个字重两栏排开，一只绿底黑点的箭毒蛙趴在字上 →「Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.」配 Learn More / License Now → 「Discover our collection」两栏字体卡：「10Years SMBA WeShow Art」「HANS ULRICH OBRIST」「Ordinary…2017」上又爬着另一只箭毒蛙，每张卡下「X Sans available in N weights」，按钮颜色各不相同。顶部灰色标签导航，Commission 为绿色。",
+      "en": "Light grey ground, Afrika Sans in six weights across two columns with a green, black-spotted dart frog sitting on the letters → 'Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.' with Learn More / License Now → 'Discover our collection' as two-column font cards: '10Years SMBA WeShow Art', 'HANS ULRICH OBRIST', 'Ordinary…2017' with a second frog crossing it, each captioned 'X Sans available in N weights' with its own button colour. Grey tab nav on top, Commission in green."
+    },
+    "application": {
+      "zh": "字体铸造厂首页、需要吉祥物打破目录感的产品列表",
+      "en": "Type foundry homepages, catalogues that need a mascot to break the grid"
+    },
+    "publisher": "Truly Type",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:53:20.575Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/trulytype/"
+  },
+  {
+    "id": "albumcolors",
+    "name": "Album Colors of the Year 2020",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://albumcolors.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "整页染成一张专辑封面的颜色（这一次是灰蓝），左上大号无衬线「ALBUM COLORS OF THE YEAR」，右侧「2020」→ 细线框内一句「A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.」→ 框中央是封面「ANNIVERSARY」，上面压着一个同色圆点 → 右侧竖排「REFRESH TO CHANGE COLOR」，左下竖排「© ALBUM COLORS 2020」，右上方形按钮。每次刷新换一张封面与整页颜色。",
+      "en": "The whole page tinted with one album cover's colour (slate blue this time), a large sans 'ALBUM COLORS OF THE YEAR' top left and '2020' on the right → in a thin frame, 'A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.' → the cover 'ANNIVERSARY' in the middle with a flat circle of the same tint over it → 'REFRESH TO CHANGE COLOR' running down the right, '© ALBUM COLORS 2020' down the left, a square button top right. Each reload deals another cover and recolours the page."
+    },
+    "application": {
+      "zh": "年度盘点与合集页、按图片取色的主题化界面",
+      "en": "Year-in-review and collection pages, interfaces themed from an image"
+    },
+    "publisher": "Album Colors of the Year 2020",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T03:53:20.700Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/album-colors/"
   }
 ];
 

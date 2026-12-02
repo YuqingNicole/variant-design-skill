@@ -1477,5 +1477,23 @@
     "width": 1200,
     "height": 628,
     "fetchedAt": "2026-12-02"
+  },
+  "trulytype": {
+    "image": "https://trulytype.com/media/fonts/twombly/specimen.jpg",
+    "title": "Los Angeles type foundry — trulytype",
+    "description": "@trulytype is an independent type foundry in Los Angeles. Retail sans, serif, script, and mono fonts to license, plus custom type for film titles, music, architecture, and brands.",
+    "lang": "en",
+    "width": 1920,
+    "height": 1080,
+    "fetchedAt": "2026-12-02"
+  },
+  "albumcolors": {
+    "image": "https://res.cloudinary.com/jgasparian/image/upload/v1608612070/thumbnail_ynlwz4.png",
+    "title": "2020 - Album Colors Of The Year",
+    "description": "Over 150 covers creating a beautiful color palette",
+    "lang": "en",
+    "width": 2400,
+    "height": 1256,
+    "fetchedAt": "2026-12-02"
   }
 }

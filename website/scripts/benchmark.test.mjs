@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agreement, format, screenItem, designPostPrompt, run } from './benchmark.mjs';
+import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE } from './benchmark.mjs';
 import { VETOES } from './screening-rubric.mjs';
 
 const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/benchmark.json');
@@ -11,11 +11,11 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [21, 36]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [24, 42]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
-    assert.ok(['x', 'site'].includes(i.source) && i.candidate && i.basis, i.id);
+    assert.ok(['x', 'site', 'vimeo', 'bilibili'].includes(i.source) && i.candidate && i.basis, i.id);
     for (const v of i.expected?.vetoes ?? []) assert.ok(VETOES.some(x => x.code === v && x.kinds.includes(i.rubric)), `${i.id} ${v}`);
   }
   for (const kind of ['design', 'video']) {
@@ -32,7 +32,7 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
   const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm']);
-  for (const i of items.filter(i => i.rubric === 'video' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
+  for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.
   const fishbowl = by('x-2124541100480180361');
@@ -43,6 +43,11 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual([band.length, band.filter(i => i.label === 'accept').length], [7, 2]);
   assert.ok(band.every(i => i.labelStatus === 'confirmed' && !i.calibration && !i.expected), 'quality decisions, not vetoes');
   assert.deepEqual(['x-2125528315041829066', 'x-2121622857008685124'].map(id => by(id).label), ['accept', 'accept']);
+  // The 2026-12-02 decisions: two sites accepted, a case grid and six AI videos rejected (two for an unconfirmed maker, four on quality).
+  const dec = items.filter(i => i.labelSource === 'owner 2026-12-02 (review band)');
+  assert.deepEqual([dec.length, dec.filter(i => i.label === 'accept').map(i => i.id)], [9, ['site-minimalgallery-trulytype-com', 'site-minimalgallery-albumcolors-com']]);
+  assert.ok(dec.every(i => i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
+  assert.ok(dec.filter(i => i.rubric === 'video').every(i => !SCREENABLE.includes(i.source)), 'the video decisions wait for a Vimeo or Bilibili screening path');
   assert.ok(by('x-2121906990889017411').calibration, 'the crosswalk is the prompt\'s out-of-scope example');
 });
 
@@ -99,6 +104,12 @@ test('a run keeps an unreadable item as an error and screens the rest, writing n
   const results = await run({ set, io, jobs: 2 });
   assert.equal(results[0].screening.band, 'accept'); assert.match(results[1].error, /no video/);
   assert.equal(await fs.readFile(set, 'utf8'), before);
+});
+
+test('a run skips items from sources it cannot screen yet', async () => {
+  const dir = await fs.mkdtemp(path.join((await import('node:os')).tmpdir(), 'bm-test-')), set = path.join(dir, 'set.json');
+  await fs.writeFile(set, JSON.stringify({ items: [{ id: 'vimeo-1', rubric: 'video', source: 'vimeo', label: 'reject', candidate: { url: 'https://vimeo.com/1' } }] }));
+  assert.deepEqual(await run({ set, io: { ask: () => { throw new Error('should not screen'); } } }), []);
 });
 
 test('an item that never answers times out as an error, and every finished item is saved as it lands', async () => {

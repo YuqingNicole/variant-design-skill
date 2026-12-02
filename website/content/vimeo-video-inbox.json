@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T01:02:44.785Z",
+  "updatedAt": "2026-12-02T03:53:21.034Z",
   "source": "Vimeo RSS feeds and oEmbed",
   "reviewPolicy": "Candidates reach the library only through vimeo-publish.mjs, which reads the poster Vimeo publishes in its oEmbed and the author's own description, and writes bilingual notes into the daily pull request. Nothing from a video is downloaded or kept.",
   "candidates": [
@@ -129,46 +129,8 @@
       },
       "capturedAt": "2026-12-01T10:00:00.000Z",
       "feed": "manual",
-      "status": "review",
+      "status": "rejected",
       "query": "manual batch 2026-12-01 (Vimeo channel The Art in Artificial, read by hand)",
-      "reason": "Score 28/40 → review. Weakest: idea 3 (A past relationship retraced through the places it happened; a mood more than a premise.); originality 3 (The memory-of-places montage is a familiar form.)",
-      "draft": {
-        "id": "vimeo-1076812677",
-        "name": "this is where: a relationship told in places",
-        "category": "practice",
-        "tag": "Live-action style",
-        "ai": true,
-        "url": "https://vimeo.com/1076812677",
-        "source": "link-only",
-        "focus": {
-          "zh": "一段感情被讲成一串地点：第一次看到雪的公园、写着 KARA & MAX 的拍立得、摔碎的盘子、一张登机牌、花店门口，最后是相框里的女人和狗。几乎没有人脸，全靠地方和旁白。",
-          "en": "A relationship told as a string of places: the park where she first saw snow, a Polaroid marked KARA & MAX, a broken plate, a boarding pass, a flower shop, and at last a framed photo of a woman and her dog. Almost no faces; the places and the voice-over carry it."
-        },
-        "application": {
-          "zh": "不拍人，只拍发生过事情的地方。",
-          "en": "Film the places where things happened, not the people."
-        },
-        "publisher": "Kavin Kapoor",
-        "kind": "platform-video",
-        "designer": "Kavin Kapoor",
-        "checkedAt": "2026-12-01",
-        "addedAt": "2026-12-01T10:00:00.000Z",
-        "verification": "public-video",
-        "mobile": "not-tested",
-        "video": {
-          "platform": "vimeo",
-          "id": "1076812677",
-          "channel": "Kavin Kapoor",
-          "channelUrl": "https://vimeo.com/kavinkapoor",
-          "date": "2025-04-18",
-          "seconds": 210,
-          "poster": {
-            "url": "https://i.vimeocdn.com/video/2019962682-94ae7eda086c62af0010bca32b761afdb30c62b9e3df99bf3d052817eef0319c-d_640?region=us",
-            "width": 640,
-            "height": 338
-          }
-        }
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -203,7 +165,9 @@
         },
         "at": "2026-12-01T10:00:00.000Z"
       },
-      "reviewedAt": "2026-12-01"
+      "reviewedAt": "2026-12-02",
+      "reason": "Rejected by the owner from the review band: below the bar. Screening said: Score 28/40 → review. Weakest: idea 3 (A past relationship retraced through the places it happened; a mood more than a premise.); originality 3 (The memory-of-places montage is a familiar form.)",
+      "decidedBy": "owner"
     },
     {
       "id": "1248885265",
@@ -280,46 +244,8 @@
       },
       "capturedAt": "2026-12-02T01:02:19.292Z",
       "feed": "roxanneducharme",
-      "status": "review",
+      "status": "rejected",
       "aiEvidence": "Midjourney",
-      "reason": "Score 26/40 → review. Weakest: shareability 2 (A quiet, abstract art piece about memory that will reach art-minded viewers more than a general audience looking for something to enjoy and pass on.); idea 3 (A clear, personal theme (memory of a first childhood love wearing away with age), but the text describes a mood piece with no twist or payoff.)",
-      "draft": {
-        "id": "vimeo-1248521574",
-        "name": "REMNANTS",
-        "category": "practice",
-        "tag": "Live-action style",
-        "ai": true,
-        "url": "https://vimeo.com/1248521574",
-        "source": "link-only",
-        "focus": {
-          "zh": "Roxanne Ducharme 将自己的十幅原创作品转化为一部实验短片：童年面孔与年老面孔被撕裂、缝合在同一张拼贴肖像中，表现记忆如何随时间被抹去、扭曲和重塑。",
-          "en": "Roxanne Ducharme turns ten of her own artworks into an experimental short where a child's face and an old woman's face are torn and stitched into one collage portrait, showing how time erases, distorts and reshapes memory."
-        },
-        "application": {
-          "zh": "用撕裂缝合的照片拼贴表现记忆与衰老",
-          "en": "Torn, stitched photo collage as a picture of memory and ageing"
-        },
-        "publisher": "Roxanne Ducharme",
-        "kind": "platform-video",
-        "designer": "Roxanne Ducharme",
-        "checkedAt": "2026-12-02",
-        "addedAt": "2026-12-02T01:02:44.785Z",
-        "verification": "public-video",
-        "mobile": "not-tested",
-        "video": {
-          "platform": "vimeo",
-          "id": "1248521574",
-          "channel": "Roxanne Ducharme",
-          "channelUrl": "https://vimeo.com/roxanneducharme",
-          "date": "2026-11-19",
-          "seconds": 40,
-          "poster": {
-            "url": "https://i.vimeocdn.com/video/2229512858-bd043626093a4b17a2e7c4729cd356ecda8013bcaef41ad1387a4f9139f631df-d_640?region=us",
-            "width": 640,
-            "height": 1138
-          }
-        }
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -354,7 +280,9 @@
         },
         "at": "2026-12-02T01:02:44.785Z"
       },
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-02",
+      "reason": "Rejected by the owner from the review band: a quiet mood piece with low shareability, and only a poster to judge. Screening said: Score 26/40 → review. Weakest: shareability 2 (A quiet, abstract art piece about memory that will reach art-minded viewers more than a general audience looking for something to enjoy and pass on.); idea 3 (A clear, personal theme (memory of a first childhood love wearing away with age), but the text describes a mood piece with no twist or payoff.)",
+      "decidedBy": "owner"
     }
   ]
 }
