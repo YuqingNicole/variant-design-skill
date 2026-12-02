@@ -11342,8 +11342,8 @@ export const inspirationItems = [
     "url": "https://x.com/Dari_Designs/status/2013232145217568987/photo/2",
     "source": "link-only",
     "focus": {
-      "zh": "一个面部精华的包装概念：钴蓝方瓶上压一朵手绘感的白色大花，花心一个红点，和胖胖的红色滴管帽同色；正面只有小写的 bloom 字标、三行粗体的 Calming Face Serum 和三行功效小字。帖子另一张是穿同色蓝白毛衣的模特在滴精华。作者写明流程：Midjourney、Photoshop、Nano Banana Pro。",
-      "en": "A packaging concept for a face serum: one big hand-painted white flower on a cobalt square bottle, its red centre matching the chunky red dropper cap; the front carries only a lowercase bloom wordmark, Calming Face Serum in three bold lines and three small lines of benefits. The post’s other picture is a model in a matching blue-and-white jumper using the serum. The maker gives the pipeline: Midjourney, Photoshop and Nano Banana Pro."
+      "zh": "面部精华包装概念：钴蓝方瓶上一朵手绘白花，红色花心和滴管帽同色，正面只有 bloom 字标和三行粗体品名。作者用 Midjourney、Photoshop 和 Nano Banana Pro 做成。",
+      "en": "A face-serum packaging concept: one hand-painted white flower on a cobalt bottle, its red centre matching the dropper cap, with only a bloom wordmark and a three-line bold name on the front. Made with Midjourney, Photoshop and Nano Banana Pro."
     },
     "application": {
       "zh": "一个图形加两种颜色撑起整个包装，瓶盖也算进配色",
@@ -11381,8 +11381,8 @@ export const inspirationItems = [
     "url": "https://x.com/jameygannon/status/1932899293314101747/photo/3",
     "source": "link-only",
     "focus": {
-      "zh": "给一家 AI 创业公司做的标志探索，四张图都是一个白色标志压在一张虚焦、带颗粒的照片上：草叶上的同心圆旋涡、跑步的腿上的 RUNNERS high（粗黑体配手写体）、云层上带弧线的圆环和 HURRICANE 字标、草丛里的墨点星形。作者说是用 Midjourney 和 Figma 做的。这里是云层上的 HURRICANE。",
-      "en": "Logo explorations for an AI start-up, each picture one white mark over a blurred, grainy photograph: concentric swirls over leaves, RUNNERS high (bold sans with a script word) over running legs, a ringed circle and HURRICANE wordmark over clouds, an ink-splat star in a flower bed. The maker says they were made in Midjourney and Figma. This one is HURRICANE over clouds."
+      "zh": "给 AI 创业公司做的标志探索：每张都是一个白色标志压在虚焦、带颗粒的照片上，这张是云层上的圆环和 HURRICANE 字标。作者用 Midjourney 和 Figma 做成。",
+      "en": "Logo explorations for an AI start-up, each a white mark over a blurred, grainy photo; this one is a ringed circle and HURRICANE wordmark over clouds. Made with Midjourney and Figma."
     },
     "application": {
       "zh": "先生成一组有情绪的照片，再把白色标志放上去看哪个方向站得住",
