@@ -46,12 +46,19 @@ test('the publish scripts tag every accepted video with a creative type, so it l
 });
 
 // Owner-approved tag review (2026-11-28): every published creative video carries a current tag, the AI marker is only ever
-// `true` and only on Videos entries, and the two fan-work videos taken down that day stay out.
-test('Videos entries use the current tags, and the AI marker is a plain true on creative videos only', async () => {
+// `true`, and the two fan-work videos taken down that day stay out. Since 2026-12-02 (owner) a design reference whose maker says
+// AI made it may carry the marker too: Videos must, other sections may.
+test('Videos entries use the current tags, and the AI marker is a plain true, required on creative videos and optional on design', async () => {
   const { TAGS } = await import('./x-publish.mjs');
   const refs = loadReferences(), videos = refs.filter(r => sectionOf(r) === 'videos');
   for (const r of videos) assert.ok(TAGS.includes(r.tag), `${r.id}: ${r.tag}`);
-  for (const r of refs.filter(r => 'ai' in r)) { assert.equal(r.ai, true, r.id); assert.equal(sectionOf(r), 'videos', r.id); }
+  for (const r of refs.filter(r => 'ai' in r)) assert.equal(r.ai, true, r.id);
+  // The 2026-12-02 AI design batch (#394), the two image posts accepted from its review band, and the earlier owner-added post.
+  const aiDesign = ['x-yanliudesign-611902', 'x-soontiago-287739', 'x-saragordic-798589', 'x-oluwaphilemon1-018438', 'x-gaanasrini-859194', 'x-dari_designs-460083',
+    'x-emishonowayi-284884', 'x-dannpetty-913262', 'x-dari_designs-568987-02', 'x-jameygannon-101747-03', 'x-jaimintf-959134'];
+  for (const id of aiDesign) { const r = refs.find(r => r.id === id); assert.ok(r, id); assert.equal(r.ai, true, id); assert.notEqual(sectionOf(r), 'videos', id); }
+  // Second's post only documents the brand of an AI product and never says AI made it, so it stays unmarked.
+  assert.ok(!('ai' in refs.find(r => r.id === 'x-ayushsoni_io-884760')));
   // Owner takedowns: fan work (2026-11-28); tests, demos, showcases and a tool promo (2026-11-29).
   for (const id of ['x-sicknire-355249', 'x-magalyn07-643821', 'x-jvl3djp-980695', 'x-r4nm4_64-527084', 'x-gen_xcx-902642', 'x-yokohara_h-342816', 'x-rivka_huehhh-958240', 'x-zhuwei030430-156163', 'x-xikhar-997818', 'x-xikhar-122403', 'x-xikhar-353617', 'x-chetaslua-275008', 'x-crazykaomei-351374']) assert.ok(!refs.some(r => r.id === id), id);
   // Videos holds AI creative videos only (owner, 2026-11-30): the human-made entries removed that day stay out, and since screening

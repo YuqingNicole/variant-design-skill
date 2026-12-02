@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [27, 42]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [39, 42]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -53,6 +53,12 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual(r392.map(i => [i.id, i.label, i.labelStatus]), ['csswinner-broadside2037-com', 'minimalgallery-itsasidejob-com', 'csswinner-oshri3d-dev'].map(id => [`site-${id}`, 'reject', 'confirmed']));
   assert.deepEqual(by('site-csswinner-broadside2037-com').expected.vetoes, ['promo']);
   assert.ok(by('x-2121906990889017411').calibration, 'the crosswalk is the prompt\'s out-of-scope example');
+  // The AI design batch review band (#394, owner 2026-12-02): two image posts accepted, ten rejected; v0 shown by a Vercel designer
+  // and a camp sign-up page are promo, a poster archive of other brands' work and an idea credited to someone else are not-original.
+  const aiBand = items.filter(i => i.labelSource === 'owner 2026-12-02 (review band, AI design batch)');
+  assert.deepEqual([aiBand.length, aiBand.filter(i => i.label === 'accept').map(i => i.candidate.handle)], [12, ['jameygannon', 'Dari_Designs']]);
+  assert.ok(aiBand.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.calibration));
+  assert.deepEqual(by('x-2056625294078079350').expected.vetoes, ['promo']);
 });
 
 const item = (id, rubric, label, extra = {}) => ({ id, rubric, label, source: 'x', ...extra });
