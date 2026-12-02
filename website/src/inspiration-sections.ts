@@ -29,7 +29,7 @@ export const sections: Section[] = [
     intro: { zh: '编辑器、知识库、项目和分析类产品的界面，以及引导、创建、历史和交付这些关键流程。', en: 'Interfaces for editors, knowledge bases, projects and analytics, plus the onboarding, creation, history and delivery flows.' } },
   { id: 'design-motion', name: { zh: '动态设计', en: 'Design in motion' }, work: { zh: '动态设计', en: 'Design in motion' }, videoGrid: true, types: designTypes,
     title: { zh: '动态设计灵感', en: 'Design in motion inspiration' },
-    intro: { zh: '来自 X 和 YouTube 的设计短视频：交互、动效、品牌、插画、海报和印刷作品，每条都能直接看它怎么动、怎么响应。', en: 'Short design videos from X and YouTube: interaction, motion, brand, illustration, poster and print work, each one showing how it moves and responds.' } },
+    intro: { zh: '来自 X 和 YouTube 的设计作品：交互、动效、品牌、插画、海报和印刷。多数是短视频，看它怎么动、怎么响应；也有单张图片，看构图、质感和品牌细节。', en: 'Design work from X and YouTube: interaction, motion, brand, illustration, poster and print. Most are short videos showing how the work moves and responds; some are still images of composition, texture and brand detail.' } },
   { id: 'videos', name: { zh: '视频', en: 'Videos' }, work: { zh: '创意视频', en: 'Creative video' }, videoGrid: true, types: creativeTypes, ownPage: true,
     title: { zh: '创意视频', en: 'Creative videos' },
     intro: { zh: '来自 X、YouTube、Threads、哔哩哔哩、抖音和 Vimeo 的 AI 创意短视频，和设计无关：用生成式 AI 做出来的动画短片、段子和奇思妙想。', en: 'AI creative short videos from X, YouTube, Threads, Bilibili, Douyin and Vimeo that have nothing to do with design: animated shorts, gags and odd ideas made with generative AI.' } },
