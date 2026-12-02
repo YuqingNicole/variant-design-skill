@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T10:00:00.000Z",
+  "updatedAt": "2026-12-02T01:02:44.785Z",
   "source": "Vimeo RSS feeds and oEmbed",
   "reviewPolicy": "Candidates reach the library only through vimeo-publish.mjs, which reads the poster Vimeo publishes in its oEmbed and the author's own description, and writes bilingual notes into the daily pull request. Nothing from a video is downloaded or kept.",
   "candidates": [
@@ -204,6 +204,157 @@
         "at": "2026-12-01T10:00:00.000Z"
       },
       "reviewedAt": "2026-12-01"
+    },
+    {
+      "id": "1248885265",
+      "url": "https://vimeo.com/1248885265",
+      "title": "SALAMANDER GIRL | Climbing the Walls | AI Animated Short",
+      "channel": "Rokuro-Kobo",
+      "channelUrl": "https://vimeo.com/user255911445",
+      "text": "She doesn't need stairs. She doesn't need permission. She just climbs.\nMeet Salamander Girl — a mysterious girl dressed in black, defying gravity as she scales walls with the agility of a salamander.\nA stylish experimental AI animation featuring bold red-and-black sketch aesthetics, gothic fashion, and gravity-defying movement.\nCreated & Directed by Rokuro Kobo\nProduction: Rokuro Kobo\nCountry: Japan | 2026",
+      "seconds": 81,
+      "publishedAt": "2026-11-21T07:42:35.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2229098627-f7fae4dcdb256515324b6170b4f747bd0692b3ca14f15fb6d532f47ff15aec12-d_640?region=us",
+        "width": 640,
+        "height": 360
+      },
+      "capturedAt": "2026-12-02T01:02:19.292Z",
+      "feed": "rokuro-kobo",
+      "status": "rejected",
+      "aiEvidence": "AI Animated",
+      "reason": "Score 19/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (The text gives a character concept (a girl in black who climbs walls like a salamander) but no twist, contrast or payoff, and calls itself an 'experimental' animation built around its look.); completeness 2 (The 81-second piece is described as a stylish experimental animation with no story beats or ending, so there is no sign it is a finished short with a payoff.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 19,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "The text gives a character concept (a girl in black who climbs walls like a salamander) but no twist, contrast or payoff, and calls itself an 'experimental' animation built around its look."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "The 81-second piece is described as a stylish experimental animation with no story beats or ending, so there is no sign it is a finished short with a payoff."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The poster is clean and holds its red-and-black palette: the climbing girl, the brick wall, a helicopter with a searchlight and a brush-script title logo. The glossy rim-lit fantasy-poster rendering still reads close to a model's stock look."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The author's own named character in a red-and-black gothic look, with nothing tying her to an existing franchise, but the rendering of the girl in a crop top and cargo pants is close to a model's default style."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "With no gag or payoff stated, it offers a cool look rather than a moment people outside the field would pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea",
+          "completeness"
+        ],
+        "at": "2026-12-02T01:02:44.785Z"
+      },
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "1248521574",
+      "url": "https://vimeo.com/1248521574",
+      "title": "REMNANTS",
+      "channel": "Roxanne Ducharme",
+      "channelUrl": "https://vimeo.com/roxanneducharme",
+      "text": "REMNANTS \nMemory is not what remains of the past, but what we make of it.\n\nAn experimental short film exploring the fragile and unreliable nature of memory, particularly as we grow older.\n\nInspired by memories of my first childhood love, Remnants reflects on how time gradually erases, distorts, and reshapes the people, places, and moments we once knew.\n\nThrough surreal photographic collages, fragmented portraits, torn surfaces, and shifting imagery, the film attempts to reconstruct a past that can never be fully recovered.\n\nA visual exploration of the space between remembering and forgetting, and our desire to hold on to what time takes away.\n\nCreated as part of my contribution to creAtIva Vol. 11, transforming a series of ten original artworks into a moving-image piece.\n\nCreative Tools: Midjourney, Seedance, Kling, Runway, CapCut, Topaz Video AI.",
+      "seconds": 40,
+      "publishedAt": "2026-11-19T23:46:26.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2229512858-bd043626093a4b17a2e7c4729cd356ecda8013bcaef41ad1387a4f9139f631df-d_640?region=us",
+        "width": 640,
+        "height": 1138
+      },
+      "capturedAt": "2026-12-02T01:02:19.292Z",
+      "feed": "roxanneducharme",
+      "status": "review",
+      "aiEvidence": "Midjourney",
+      "reason": "Score 26/40 → review. Weakest: shareability 2 (A quiet, abstract art piece about memory that will reach art-minded viewers more than a general audience looking for something to enjoy and pass on.); idea 3 (A clear, personal theme (memory of a first childhood love wearing away with age), but the text describes a mood piece with no twist or payoff.)",
+      "draft": {
+        "id": "vimeo-1248521574",
+        "name": "REMNANTS",
+        "category": "practice",
+        "tag": "Live-action style",
+        "ai": true,
+        "url": "https://vimeo.com/1248521574",
+        "source": "link-only",
+        "focus": {
+          "zh": "Roxanne Ducharme 将自己的十幅原创作品转化为一部实验短片：童年面孔与年老面孔被撕裂、缝合在同一张拼贴肖像中，表现记忆如何随时间被抹去、扭曲和重塑。",
+          "en": "Roxanne Ducharme turns ten of her own artworks into an experimental short where a child's face and an old woman's face are torn and stitched into one collage portrait, showing how time erases, distorts and reshapes memory."
+        },
+        "application": {
+          "zh": "用撕裂缝合的照片拼贴表现记忆与衰老",
+          "en": "Torn, stitched photo collage as a picture of memory and ageing"
+        },
+        "publisher": "Roxanne Ducharme",
+        "kind": "platform-video",
+        "designer": "Roxanne Ducharme",
+        "checkedAt": "2026-12-02",
+        "addedAt": "2026-12-02T01:02:44.785Z",
+        "verification": "public-video",
+        "mobile": "not-tested",
+        "video": {
+          "platform": "vimeo",
+          "id": "1248521574",
+          "channel": "Roxanne Ducharme",
+          "channelUrl": "https://vimeo.com/roxanneducharme",
+          "date": "2026-11-19",
+          "seconds": 40,
+          "poster": {
+            "url": "https://i.vimeocdn.com/video/2229512858-bd043626093a4b17a2e7c4729cd356ecda8013bcaef41ad1387a4f9139f631df-d_640?region=us",
+            "width": 640,
+            "height": 1138
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A clear, personal theme (memory of a first childhood love wearing away with age), but the text describes a mood piece with no twist or payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "A credited 40-second short built from a series of ten artworks with a title poster, but the text does not say whether it has an arc or an ending beyond an animated sequence of collages."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The poster's torn-paper collage holds together well: a child's face and an old woman's face share one portrait through cracked, stitched and peeling layers, in muted sepia light with clean title type."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Torn photographic collage, stitches and a child's face merged with an old one form a deliberate art direction from the author's own artworks, not a model's stock look."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "A quiet, abstract art piece about memory that will reach art-minded viewers more than a general audience looking for something to enjoy and pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-02T01:02:44.785Z"
+      },
+      "reviewedAt": "2026-12-02"
     }
   ]
 }
