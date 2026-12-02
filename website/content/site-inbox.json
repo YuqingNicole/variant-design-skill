@@ -2197,41 +2197,7 @@
       "title": "Broadside 2037: Anime Avatar Studio",
       "publishedAt": "2026-11-21T00:00:00.000Z",
       "foundAt": "2026-12-02T07:00:28.047Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: craft 3 (Condensed display type, small mono labels and coloured tag chips are applied consistently, but the page is crowded: a top banner, corner brackets, a floating sound widget over the grid and many tiny labels compete for attention.); hierarchy 3 (The hero and its two calls to action read clearly, but below them the free avatars, commercial ownership, OpenSea sales, traits and sorting all sit at similar weight and take reading to untangle.)",
-      "draft": {
-        "id": "broadside2037",
-        "name": "Broadside",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://broadside2037.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "顶部\"NEW GAME\"横幅 → 全屏插画主视觉：\"A UTOPIA ON THE SURFACE. A DYSTOPIA UNDERNEATH.\"、黄色大字\"YOU'RE THE HERO.\"、\"WEAR A CHARACTER\"与\"READ THE NOVEL FREE\"两个按钮、\"SHUFFLE THE HERO\" → 故障风字标和\"1,754 FREE TO DOWNLOAD\"数据条 → 左侧固定的3D角色查看器（巨大的\"ERIDAN\"、CAM/MOVE切换、\"OWN ERIDAN\"）→ 右侧\"PICK YOUR HERO\"免费头像卡片 → 特征筛选、排序与密集头像网格",
-          "en": "\"NEW GAME\" banner → illustrated hero: \"A UTOPIA ON THE SURFACE. A DYSTOPIA UNDERNEATH.\", a yellow \"YOU'RE THE HERO.\", \"WEAR A CHARACTER\" / \"READ THE NOVEL FREE\" buttons, \"SHUFFLE THE HERO\" → glitch wordmark and a \"1,754 FREE TO DOWNLOAD\" stats strip → sticky 3D viewer on the left (huge \"ERIDAN\", CAM/MOVE toggles, \"OWN ERIDAN\") → \"PICK YOUR HERO\" free avatar cards → trait filters, sort tabs, dense avatar grid"
-        },
-        "application": {
-          "zh": "角色/IP收藏站、带3D预览的商品目录、游戏化品牌页",
-          "en": "Character/IP collection sites, product catalogues with a 3D viewer, game-styled brand pages"
-        },
-        "publisher": "Broadside",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-02",
-        "addedAt": "2026-12-02T07:00:42.474Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/broadside-2037-anime-avatar-studio/19592/"
-      },
-      "draftPreview": {
-        "image": "https://broadside2037.com/media/og-crew.jpg",
-        "title": "Free Anime VRChat Avatars + Solarpunk Story",
-        "description": "7,290 anime VRChat & VTuber avatars. 1,754 free CC0 downloads. Own the rest with commercial rights. Your name as the hero of a solarpunk story.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-02"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -2266,7 +2232,9 @@
         },
         "at": "2026-12-02T07:00:42.474Z"
       },
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-02",
+      "reason": "Rejected by the owner from the review band: crowded page; it sells NFT avatars on OpenSea, so it is promotion. Screening said: Score 33/45 → review. Weakest: craft 3 (Condensed display type, small mono labels and coloured tag chips are applied consistently, but the page is crowded: a top banner, corner brackets, a floating sound widget over the grid and many tiny labels compete for attention.); hierarchy 3 (The hero and its two calls to action read clearly, but below them the free avatars, commercial ownership, OpenSea sales, traits and sorting all sit at similar weight and take reading to untangle.)",
+      "decidedBy": "owner"
     },
     {
       "id": "onepagelove-pre-stealth-com",
@@ -2324,41 +2292,7 @@
       "title": "Sidejob",
       "publishedAt": "2026-11-29T22:31:36.000Z",
       "foundAt": "2026-12-02T07:00:28.047Z",
-      "status": "review",
-      "reason": "Score 30/45 → review. Weakest: concept 3 (Grainy, candid behind-the-scenes shoot photos match the \"no fixed team, just the right one for each job\" pitch, but the idea is a mood more than a single memorable device.); craft 3 (The tight grotesk display type, the soft drop-shadowed tilted photos and the film grain are well judged, but on screen three the sticky nav sits on top of the body copy and a duplicated image, so the text collides.)",
-      "draft": {
-        "id": "itsasidejob",
-        "name": "sidejob",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://itsasidejob.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "首屏：巨大紧排的 \"sidejob\" 字标压在颗粒感幕后照片上，两侧照片倾斜散落、带投影 → 底部小字定位语与 \"Based in Oslo, Norway | Scroll to explore\" → 黑底 about：大段陈述 \"No fixed team. Just the right one for each job.\"，黄色方块标签 \"working with you\"，三段小标题（\"Not an agency\" / \"Crew per project\" / \"From concept to wrap\"） → 白底 services：\"how may we help?\"，巨型堆叠词 \"film / campaigns / photography\"，当前词为黄色，两侧夹着倾斜照片。",
-          "en": "Hero: a huge tightly set \"sidejob\" wordmark over grainy behind-the-scenes photos, smaller ones tilted and drop-shadowed → small positioning line plus \"Based in Oslo, Norway | Scroll to explore\" → dark about section: \"No fixed team. Just the right one for each job.\", yellow-square label \"working with you\", three blocks (\"Not an agency\", \"Crew per project\", \"From concept to wrap\") → light services: \"how may we help?\" with giant stacked words \"film / campaigns / photography\", the active word yellow between tilted photos."
-        },
-        "application": {
-          "zh": "创意制作公司、摄影/影视工作室的作品型官网",
-          "en": "Portfolio sites for creative production agencies and photo or film studios"
-        },
-        "publisher": "sidejob",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-02",
-        "addedAt": "2026-12-02T07:00:42.474Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/sidejob/"
-      },
-      "draftPreview": {
-        "image": "https://www.itsasidejob.com/og.png",
-        "title": "Sidejob | Creative Production Agency in Oslo",
-        "description": "Sidejob is an independent creative production agency in Oslo, building specialist teams for campaigns, film, photography, content and experiences.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-02"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -2393,7 +2327,9 @@
         },
         "at": "2026-12-02T07:00:42.474Z"
       },
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-02",
+      "reason": "Rejected by the owner from the review band: more mood than idea; the sticky nav collides with the body copy on screen 3. Screening said: Score 30/45 → review. Weakest: concept 3 (Grainy, candid behind-the-scenes shoot photos match the \"no fixed team, just the right one for each job\" pitch, but the idea is a mood more than a single memorable device.); craft 3 (The tight grotesk display type, the soft drop-shadowed tilted photos and the film grain are well judged, but on screen three the sticky nav sits on top of the body copy and a duplicated image, so the text collides.)",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-oshri3d-dev",
@@ -2404,41 +2340,7 @@
       "title": "Oshri Shekuri -- Full Stack Developer",
       "publishedAt": "2026-11-23T00:00:00.000Z",
       "foundAt": "2026-12-02T07:00:28.047Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: craft 3 (The warm low-poly palette and the hard-shadow UI cards are tidy. But the furniture looks like it could come from a generic low-poly kit, and the pixel text in the terminal looks soft at this size.); originality 3 (Walkable 3D room portfolios with WASD controls are now a familiar genre. What this one adds is a terminal-style greeting and a plain menu beside the scene, not a new kind of interaction.)",
-      "draft": {
-        "id": "oshri3d",
-        "name": "Oshri Shekuri",
-        "category": "landing",
-        "tag": "Developer",
-        "url": "https://www.oshri3d.dev/",
-        "source": "link-only",
-        "focus": {
-          "zh": "左上固定名片「Oshri Shekuri / Full Stack Developer」与三个硬投影按钮「Read the resume」「Open the projects」「Contact」→ 中央俯视低多边形工作室，角色可行走，桌上放着标有「Resume」的纸、书桌显示器、街机 → 终端窗口逐字打出「Welcome to my workspace!」再到「goto desk resume games」→ 底部键位提示「to walk / Shift to run, Space to jump」。",
-          "en": "Pinned top-left name card \"Oshri Shekuri / Full Stack Developer\" with three hard-shadow buttons: \"Read the resume\", \"Open the projects\", \"Contact\" → top-down low-poly studio with a walkable avatar, a paper labelled \"Resume\" on the table, a desk monitor and an arcade cabinet → a terminal window types \"Welcome to my workspace!\", then \"goto desk resume games\" → bottom key hint: \"to walk / Shift to run, Space to jump\"."
-        },
-        "application": {
-          "zh": "把内容板块变成场景中的物件，同时保留常驻 HTML 菜单的互动作品集",
-          "en": "Interactive portfolios that turn sections into objects in a scene and keep an HTML menu"
-        },
-        "publisher": "Oshri Shekuri",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-02",
-        "addedAt": "2026-12-02T07:00:42.474Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/oshri-shekuri-full-stack-developer/19598/"
-      },
-      "draftPreview": {
-        "image": "https://www.oshri3d.dev/opengraph-image.jpg?opengraph-image.0xethjouirejd.jpg",
-        "title": "Oshri Shekuri — Full Stack Developer",
-        "description": "Open to full-stack roles. Walk around Oshri's isometric 3D office: read the resume, open the projects on the desk computer and play a few games on the way.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-02"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -2473,8 +2375,10 @@
         },
         "at": "2026-12-02T07:00:42.474Z"
       },
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-02",
+      "reason": "Rejected by the owner from the review band: a familiar walkable low-poly 3D room portfolio. Screening said: Score 32/45 → review. Weakest: craft 3 (The warm low-poly palette and the hard-shadow UI cards are tidy. But the furniture looks like it could come from a generic low-poly kit, and the pixel text in the terminal looks soft at this size.); originality 3 (Walkable 3D room portfolios with WASD controls are now a familiar genre. What this one adds is a terminal-style greeting and a plain menu beside the scene, not a new kind of interaction.)",
+      "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-02T07:00:42.474Z"
+  "updatedAt": "2026-12-02T08:00:01.955Z"
 }
