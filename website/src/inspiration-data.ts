@@ -11008,6 +11008,302 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/pre-stealth"
+  },
+  {
+    "id": "x-yanliudesign-611902",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Peel. Cut. Uncover.: a die-cut collage made in Claude Design",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/yanliudesign/status/2087010786430611902",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者说是在 Claude Design 里做的：夹子夹着一页报纸版式，照片拼贴被剪成鸟、鱼、手形，可以一块块揭开；点 peel all，纸像模切卡一样整张翻走，露出底下的风景照。",
+      "en": "The maker says it was made in Claude Design: a binder clip holds a newspaper-style page whose photo collage is cut into birds, fish and hands you peel off piece by piece; peel all flips the sheet away like a die-cut card to show the landscape photos beneath."
+    },
+    "application": {
+      "zh": "把纸张手感当交互：一个揭开动作，配两个按钮就够",
+      "en": "Paper as the interaction: one peel gesture and two buttons"
+    },
+    "publisher": "Yan Liu (@yanliudesign)",
+    "kind": "social-post",
+    "designer": "Yan Liu",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2087010786430611902",
+      "author": "Yan Liu",
+      "handle": "yanliudesign",
+      "date": "2026-08-11",
+      "lang": "en",
+      "text": "Peel. Cut. Uncover. (Made in Claude Design) \n\nꕤ Peel back the paper. \nꕤ Cut through the layers. \nꕤ Find what’s hiding beneath. \n♡ And making a mess in the best way. \n\nA mini video collage that tastes like summer afternoons 🏔️ https://t.co/FydXd1TpMF",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-soontiago-287739",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A designer portfolio rebuilt as the iOS App Store",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/soontiago/status/1945217285574287739",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者把作品集改成 iOS App Store：每个项目是一张 Today 式大卡片和一个带 Play 按钮的 App 详情页，评分区放的是真实评论，About 页是开发者信息。作者说用 Cursor 做的 vibe design，细到每个微交互。",
+      "en": "The maker remade a portfolio as the iOS App Store: each project is a Today-style story card and an app page with a Play button, the ratings section holds real comments, and About is the developer page. Vibe-designed with Cursor, the maker says, down to each micro-interaction."
+    },
+    "application": {
+      "zh": "借一个人人熟悉的界面当作品集框架，读者不用学怎么看",
+      "en": "Borrowing an interface everyone knows as the portfolio frame"
+    },
+    "publisher": "Soontiago (@soontiago)",
+    "kind": "social-post",
+    "designer": "Soontiago",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1945217285574287739",
+      "author": "Soontiago",
+      "handle": "soontiago",
+      "date": "2025-07-15",
+      "lang": "en",
+      "text": "Designers are creating apps now, and it's important to have a portfolio that reflects that change. \n\nNaturally, I remade my portfolio into the iOS App Store, down to the last micro-interaction. Vibe-designed with @Cursor https://t.co/aO5azr0BBk",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-saragordic-798589",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Eight garden fruits as risograph cards, made in Claude Design",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/saragordic/status/2083646483073798589",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者在 Claude Design 里做的八张水果卡：无花果、西瓜、橘子、樱桃等，先是深蓝单色的版画网点，鼠标经过时换成各自的颜色，底下一段打字机字体的小回忆，写的是作者在黑山家里的园子。",
+      "en": "Eight fruit cards the maker made in Claude Design (fig, watermelon, mandarin, cherries and more), first printed in one navy halftone, each turning its own colour on hover, with a short typewriter-set memory of the maker's garden in Montenegro."
+    },
+    "application": {
+      "zh": "单色起手、悬停才上色，让一组卡片有节奏",
+      "en": "Start in one ink and colour only on hover to give a set rhythm"
+    },
+    "publisher": "Sara Gordić (@saragordic)",
+    "kind": "social-post",
+    "designer": "Sara Gordić",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2083646483073798589",
+      "author": "Sara Gordić",
+      "handle": "saragordic",
+      "date": "2026-08-01",
+      "lang": "en",
+      "text": "Got inspired to play with some memories in Claude Design.\n8 fruits from my garden in Montenegro. 🍊 https://t.co/a9Dme3jVoK",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-dari_designs-460083",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "ARMEO: a foil-pouch nutrient shot, Midjourney to Seedance",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/Dari_Designs/status/1958832144169460083",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个 5 秒的包装转台：ARMEO 营养饮料装在压扁的铝箔软瓶里，正面只有品牌字、细框小字和 №1，背面是营养成分表和条码。作者写明流程：Midjourney 出图、Photoshop 修字和标签、Seedance 做成转动视频。",
+      "en": "A 5-second packaging turntable: the ARMEO nutrient shot comes in a crumpled foil flask, the front carrying only the wordmark, small boxed type and №1, the back a nutrition panel and barcode. The maker gives the pipeline: Midjourney for the image, Photoshop for type and label, Seedance for the spin."
+    },
+    "application": {
+      "zh": "生成图之后用 Photoshop 补真实可读的标签，再让视频模型转起来",
+      "en": "Fix readable labels in Photoshop before a video model spins it"
+    },
+    "publisher": "Daria_Surkova (@Dari_Designs)",
+    "kind": "social-post",
+    "designer": "Daria Surkova",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1958832144169460083",
+      "author": "Daria_Surkova",
+      "handle": "Dari_Designs",
+      "date": "2025-08-22",
+      "lang": "en",
+      "text": "Packaging Design Animation\n\nMidjourney → Photoshop → Seedance https://t.co/l0qxjekr7o",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-oluwaphilemon1-018438",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Silencio: an agency site of 3D shelf products, built with Claude",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者让 Claude 设计一个设计工作室网站，把每项服务做成超市包装：白底上漂浮的饮料罐、软袋、牙膏管，滚动后逐个停在编号框里，配条码和侧边竖排小字。帖子附了提示词，并说包装在 Blender 建模，用 Three.js 实时渲染。",
+      "en": "The maker asked Claude for a studio site that presents each service as supermarket packaging: cans, pouches and tubes float on white, then stop one by one in numbered frames with barcodes and vertical side labels. The post shares the prompt; packaging was modelled in Blender and rendered live with Three.js."
+    },
+    "application": {
+      "zh": "提示词里给一个具体隐喻，再说清建模和渲染各用什么",
+      "en": "Give the prompt one concrete metaphor and name the modelling and rendering tools"
+    },
+    "publisher": "FHILY👑 (@Oluwaphilemon1)",
+    "kind": "social-post",
+    "designer": "FHILY",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2055889315801018438",
+      "author": "FHILY👑",
+      "handle": "Oluwaphilemon1",
+      "date": "2026-05-17",
+      "lang": "en",
+      "text": "How I built with Claude 👇\n\nPrompt: \"Design an agency site where services are presented as supermarket product packaging in 3D\"\n\nUse Three.js with WebGL to render all products in real time in the browser\n\nUse Blender to model the packaging then export as GLTF to load in Three.js https://t.co/0iXjgFDCOe",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-gaanasrini-859194",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Sol & Structure: a personal site with a working turntable",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/gaanasrini/status/2040760404255859194",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者周末用 Cursor 和 Claude 做的个人站：左边是磨砂灰的系统侧栏，分 Gallery、Vinyl、Viewfinder、Sketchbook；Vinyl 里是一台唱机，换歌时背景跟着封面变黑、粉、蓝，Gallery 是一堆可拖的照片。要开声音看。",
+      "en": "A personal site the maker vibe-designed and coded over a weekend in Cursor and Claude: a frosted grey sidebar holds Gallery, Vinyl, Viewfinder and Sketchbook; Vinyl is a turntable whose backdrop turns black, pink or blue with each record, and Gallery is a pile of photos to drag. Sound on."
+    },
+    "application": {
+      "zh": "用一件实物（唱机）装下个人趣味，背景跟着内容换色",
+      "en": "One physical object holds the personal taste; the backdrop follows the content"
+    },
+    "publisher": "gaana! ✨ (@gaanasrini)",
+    "kind": "social-post",
+    "designer": "gaana",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2040760404255859194",
+      "author": "gaana! ✨",
+      "handle": "gaanasrini",
+      "date": "2026-04-05",
+      "lang": "en",
+      "text": "Fun personal site, done over the weekend ✨\n\nFully vibe designed and coded in Cursor + Claude, hosted on Vercel.  Sound on! 🔊\n\nGod it feels good to be a designer today. 2 years ago I'd never be able to deploy something like this myself. https://t.co/EnJ9dkcV4w",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-emishonowayi-284884",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A portfolio as a draggable cloud, built with Codex and Claude",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/Emishonowayi/status/2107781166212284884",
+    "source": "link-only",
+    "focus": {
+      "zh": "一位金融科技产品设计师重做的作品集，作者说这次是用 Codex 和 Claude 自己搭的：首页一句介绍加按 Case Studies、Projects、Explorations 筛选的网格，切到空间模式后，几十张作品图散成一片可以拖动的云，点开一张就放大到中间。",
+      "en": "A fintech product designer's rebuilt portfolio, made this time with Codex and Claude, the maker says: one line of intro and a grid filtered by Case Studies, Projects and Explorations; switch to the spatial mode and dozens of pieces scatter into a cloud you drag around, any one opening large in the centre."
+    },
+    "application": {
+      "zh": "同一批作品给两种看法：网格给找东西的人，空间云给逛的人",
+      "en": "Two views of one body of work: a grid for finding, a cloud for wandering"
+    },
+    "publisher": "Emisho (@Emishonowayi)",
+    "kind": "social-post",
+    "designer": "Emisho",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2107781166212284884",
+      "author": "Emisho",
+      "handle": "Emishonowayi",
+      "date": "2026-10-07",
+      "lang": "en",
+      "text": "[L1nk in Thread]\nEarlier this year, I launched a new creative portfolio with a developer. It was elaborate, heavily designed, animated, and I genuinely loved what we made.\n\nThen I decided to build another one from scratch 😅\n\nThis time, I built it with Codex, Claude, and https://t.co/IIIiQ5GVog",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-dannpetty-913262",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Reframe: post images from a screenshot, built in Figma Make",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/DannPetty/status/2028702483585913262",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者做完项目不想再开 Figma 做配图，就在 Figma Make 里做了 Reframe：贴进一张网页截图，自动出一整排排版方案，背景可以换木纹、像素、网点，调完按 1x 或 2x 下载。视频里作者边讲边演示。",
+      "en": "Not wanting to reopen Figma for a post image after each project, the maker built Reframe in Figma Make: paste a site screenshot and a grid of layout options appears, backgrounds switch between wood grain, pixels and halftone, then download at 1x or 2x. The maker talks through it on camera."
+    },
+    "application": {
+      "zh": "设计师用 AI 先给自己做小工具，解决一个重复动作",
+      "en": "A designer using AI to build a small tool for one chore they repeat"
+    },
+    "publisher": "DANN© (@DannPetty)",
+    "kind": "social-post",
+    "designer": "Dann Petty",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T09:09:49.820Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2028702483585913262",
+      "author": "DANN©",
+      "handle": "DannPetty",
+      "date": "2026-03-03",
+      "lang": "en",
+      "text": "After I finish a design project,\nthe last thing I want to do is open Figma again just to make a post image.\n\nI usually default to a plain screenshot.\n\nThat’s why I built Reframe.\n(Entirely in @Figma Make!)\n\nPaste any image — and an entire grid of layout options generates https://t.co/fvUA85w0LM",
+      "hasMedia": true
+    }
   }
 ];
 
