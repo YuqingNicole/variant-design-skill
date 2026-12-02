@@ -7664,11 +7664,11 @@ export const inspirationItems = [
     "name": "Clips",
     "category": "landing",
     "tag": "Creative",
-    "url": "https://plastic.audio/clips",
+    "url": "https://plastic.audio/clips/",
     "source": "link-only",
     "focus": {
-      "zh": "深色背景配荧光绿胶囊导航 → 大号细体标题\"Lyric video maker for Mac and Windows.\"，下方主按钮\"Buy Clips $59\"与次按钮\"Try it free\" → 薰衣草田实景中嵌入应用窗口，展示\"Separating the vocals 85%\"进度、Backdrops 缩略图和歌词面板，附\"Play with sound\"按钮 → 五个竖版成片排成一行，黄色粗体单词叠在人像上，分别标注 Verse 1、Pre、Chorus、Verse 2、Bridge",
-      "en": "Dark page with lime pill nav → large thin headline \"Lyric video maker for Mac and Windows.\" over a lime \"Buy Clips $59\" and a grey \"Try it free\" → app window set in a lavender-field scene, showing \"Separating the vocals 85%\", Backdrops thumbnails, a lyrics panel and a \"Play with sound\" button → row of five vertical clips with bold yellow words over a portrait, labeled Verse 1, Pre, Chorus, Verse 2, Bridge"
+      "zh": "深色背景配荧光绿胶囊导航 → 大号细体标题\"Lyric video maker for Mac and Windows.\"，下方主按钮\"Buy Clips $59\"与次按钮\"Try it free\" → 薰衣草田实景中嵌入应用窗口，演示从\"Drop your song\"开始，依次出现片段缩略图和歌词面板，附\"Play with sound\"按钮 → 五个竖版成片排成一行，黄色粗体单词叠在人像上，分别标注 Verse 1、Pre、Chorus、Verse 2、Bridge",
+      "en": "Dark page with lime pill nav → large thin headline \"Lyric video maker for Mac and Windows.\" over a lime \"Buy Clips $59\" and a grey \"Try it free\" → app window set in a lavender-field scene, its demo starting on \"Drop your song\" and moving on to clip thumbnails and a lyrics panel, with a \"Play with sound\" button → row of five vertical clips with bold yellow words over a portrait, labeled Verse 1, Pre, Chorus, Verse 2, Bridge"
     },
     "application": {
       "zh": "桌面创意软件落地页与产品演示",
@@ -7677,7 +7677,7 @@ export const inspirationItems = [
     "publisher": "Clips",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-02",
     "addedAt": "2026-11-24T08:05:01.938Z",
     "verification": "official-public-source",
     "mobile": "not-tested",
@@ -7763,17 +7763,17 @@ export const inspirationItems = [
     "url": "https://fojcikdominik.com/",
     "source": "link-only",
     "focus": {
-      "zh": "全黑背景上的窄居中单栏 → 圆形黑白头像，像素等宽字体名字“DOMINIK FOJCIK”，小字简介“I build websites for founders, artists and worldwide brands” → 一个浅色实心按钮“Book a meeting”配一个带图标的纯文字链接“Send me Email” → “RECENT PROJECTS”纵向排列六张缩略图，下方左侧为编号“01–06”、右侧为项目名，如“SALESFORCE AI TRUST MAP”“SPATIAL BLOCKS” → “ARTICLES”沿用同样的卡片格式。研究克制的等宽字体外框如何把鲜艳的作品图衬托出来。",
-      "en": "Narrow centred column on pure black → round black-and-white portrait, pixel-mono name \"DOMINIK FOJCIK\", tiny bio \"I build websites for founders, artists and worldwide brands\" → light solid \"Book a meeting\" button next to an icon text link \"Send me Email\" → \"RECENT PROJECTS\": six stacked thumbnails, number \"01–06\" at left and name at right below each, e.g. \"SALESFORCE AI TRUST MAP\", \"SPATIAL BLOCKS\" → \"ARTICLES\" in the same card format. Study how a quiet mono frame sets off vivid work."
+      "zh": "加载条走完后进入暗色 CRT 网格，像素化的人脸在网格里浮现，左侧“DOMINIK FOJCIK // PORTFOLIO”，右侧小号等宽字“Independent design engineer building stunning websites for ambitious startups and worldwide brands” → 向下滚动转入亮白的弧形隧道，左侧固定“SELECTED WORK”编号索引，圆点随滚动标出当前项目 → 每个案例装在一块弯曲、带扫描线和噪点的显像管屏幕里依次推进：“[01] Salesforce AI Trust Map”“[02] Triar”“[03] Catalogue”“[04] Revelium / Milkmaid”，屏幕之间有斜切的面板掠过。研究如何用一个 CRT 隐喻贯穿首屏和全部案例。",
+      "en": "After a loading bar, a dark CRT grid where a pixelated face resolves, \"DOMINIK FOJCIK // PORTFOLIO\" at left and small mono \"Independent design engineer building stunning websites for ambitious startups and worldwide brands\" at right → scrolling turns into a bright, curved white tunnel with a fixed \"SELECTED WORK\" numbered index whose bullet tracks the active project → each case advances inside a curved, scanlined, noisy CRT screen: \"[01] Salesforce AI Trust Map\", \"[02] Triar\", \"[03] Catalogue\", \"[04] Revelium / Milkmaid\", with slanted panels sweeping between them. Study how one CRT metaphor carries from the hero through every case."
     },
     "application": {
-      "zh": "个人作品集、自由职业开发者主页",
-      "en": "Personal portfolios and freelance developer sites"
+      "zh": "设计师与开发者作品集的沉浸式案例展示",
+      "en": "Immersive case-study scrolling for designer and developer portfolios"
     },
     "publisher": "Dominik Fojcik",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-11-24",
+    "checkedAt": "2026-12-02",
     "addedAt": "2026-11-24T08:18:40.835Z",
     "verification": "official-public-source",
     "mobile": "not-tested",

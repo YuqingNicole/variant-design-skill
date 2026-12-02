@@ -200,7 +200,7 @@
       "source": "onepagelove",
       "sourceName": "One Page Love",
       "url": "https://onepagelove.com/clips",
-      "link": "https://plastic.audio/clips",
+      "link": "https://plastic.audio/clips/",
       "title": "Clips",
       "publishedAt": "2026-11-11T10:25:33.000Z",
       "foundAt": "2026-11-24T08:04:41.794Z",
@@ -245,7 +245,42 @@
       "foundAt": "2026-11-24T08:04:41.794Z",
       "status": "published",
       "entry": "fojcikdominik",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-12-02",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 41,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "A retro CRT/VHS monitor idea runs from the grid-face hero through every project, each one shown on a curved, scanlined tube screen."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The small mono type, the fixed left index and the curved screen distortion are controlled, but the heavy noise softens some project images."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The work shows as a tunnel of warped CRT screens with slanted panels flying past, not a grid of thumbnails."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The name and role read at once, and the 'SELECTED WORK' index with an active bullet says where you are, though the hero tagline is small and hard to read over the texture."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same header, index, scanline treatment and screen frame carry through all five screens; the dark hero moves into the bright work section in one style."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: framing case studies in a curved CRT screen with distortion, and a fixed numbered index that tracks the active project as you scroll."
+          }
+        },
+        "reason": "Re-screened after the site redesign (capture waited 40s for the WebGL preloader). Score 41/45 → accept. Weakest: craft 4, hierarchy 4.",
+        "at": "2026-12-02T06:00:00.000Z"
+      }
     },
     {
       "id": "onepagelove-ntch-design",
