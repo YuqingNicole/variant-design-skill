@@ -2294,6 +2294,7 @@ export const inspirationItems = [
     "name": "Riso rabbit hole",
     "category": "practice",
     "tag": "Motion",
+    "ai": true,
     "url": "https://x.com/blak3shao/status/2113324127658602888",
     "source": "link-only",
     "focus": {
@@ -2591,6 +2592,7 @@ export const inspirationItems = [
     "name": "Procedural grass",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/MSchwaibold/status/2112573858754494746",
     "source": "link-only",
     "focus": {
@@ -2789,6 +2791,7 @@ export const inspirationItems = [
     "name": "Hanging gallery",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/gabriell_lab/status/2112520073378488501",
     "source": "link-only",
     "focus": {
@@ -3973,6 +3976,7 @@ export const inspirationItems = [
     "name": "Illustrated landing heroes",
     "category": "practice",
     "tag": "Web",
+    "ai": true,
     "url": "https://x.com/elayadesigns/status/2114049200749175174",
     "source": "link-only",
     "focus": {
@@ -4197,6 +4201,7 @@ export const inspirationItems = [
     "name": "Apartment as a three.js scene",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/MengTo/status/2119746949121495303",
     "source": "link-only",
     "focus": {
@@ -4229,6 +4234,7 @@ export const inspirationItems = [
     "name": "Prompted feature section",
     "category": "practice",
     "tag": "Web",
+    "ai": true,
     "url": "https://x.com/kevserctk/status/2118595554674462879",
     "source": "link-only",
     "focus": {
@@ -5058,6 +5064,7 @@ export const inspirationItems = [
     "name": "NONO MARKET soft grocery concept",
     "category": "practice",
     "tag": "Web",
+    "ai": true,
     "url": "https://x.com/nono_ai_archive/status/2120448953074286698",
     "source": "link-only",
     "focus": {
@@ -7114,6 +7121,7 @@ export const inspirationItems = [
     "name": "Claude logo animation: 3D book pages fold into the mark",
     "category": "practice",
     "tag": "Motion",
+    "ai": true,
     "url": "https://x.com/LexnLin/status/2120167637133238295",
     "source": "link-only",
     "focus": {
@@ -7274,6 +7282,7 @@ export const inspirationItems = [
     "name": "Dot-ring logo explorer with parametric controls",
     "category": "practice",
     "tag": "Branding",
+    "ai": true,
     "url": "https://x.com/0xCharlota/status/2118781184306299354",
     "source": "link-only",
     "focus": {
@@ -8636,6 +8645,7 @@ export const inspirationItems = [
     "name": "One scene made with Claude in Python, Motion Canvas, Three.js and Blender",
     "category": "practice",
     "tag": "Motion",
+    "ai": true,
     "url": "https://x.com/aura_uniiiii/status/2126107363191234774",
     "source": "link-only",
     "focus": {
@@ -8668,6 +8678,7 @@ export const inspirationItems = [
     "name": "Ten Claude-made designs for one diary app, shown in one artifact",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/jaimintf/status/2126326014271959134",
     "source": "link-only",
     "focus": {
@@ -9004,7 +9015,11 @@ export const inspirationItems = [
   },
   {
     "id": "threads-Dd_6-p_GLtF",
-    "translations": { "en": { "status": "draft" } },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
     "name": "Brainrot went intergalactic: an alien pickup",
     "category": "practice",
     "tag": "Live-action style",
@@ -11019,6 +11034,7 @@ export const inspirationItems = [
     "name": "Peel. Cut. Uncover.: a die-cut collage made in Claude Design",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/yanliudesign/status/2087010786430611902",
     "source": "link-only",
     "focus": {
@@ -11056,6 +11072,7 @@ export const inspirationItems = [
     "name": "A designer portfolio rebuilt as the iOS App Store",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/soontiago/status/1945217285574287739",
     "source": "link-only",
     "focus": {
@@ -11093,6 +11110,7 @@ export const inspirationItems = [
     "name": "Eight garden fruits as risograph cards, made in Claude Design",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/saragordic/status/2083646483073798589",
     "source": "link-only",
     "focus": {
@@ -11130,6 +11148,7 @@ export const inspirationItems = [
     "name": "ARMEO: a foil-pouch nutrient shot, Midjourney to Seedance",
     "category": "practice",
     "tag": "Branding",
+    "ai": true,
     "url": "https://x.com/Dari_Designs/status/1958832144169460083",
     "source": "link-only",
     "focus": {
@@ -11167,6 +11186,7 @@ export const inspirationItems = [
     "name": "Silencio: an agency site of 3D shelf products, built with Claude",
     "category": "practice",
     "tag": "Web",
+    "ai": true,
     "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
     "source": "link-only",
     "focus": {
@@ -11204,6 +11224,7 @@ export const inspirationItems = [
     "name": "Sol & Structure: a personal site with a working turntable",
     "category": "practice",
     "tag": "Web",
+    "ai": true,
     "url": "https://x.com/gaanasrini/status/2040760404255859194",
     "source": "link-only",
     "focus": {
@@ -11241,6 +11262,7 @@ export const inspirationItems = [
     "name": "A portfolio as a draggable cloud, built with Codex and Claude",
     "category": "practice",
     "tag": "Web",
+    "ai": true,
     "url": "https://x.com/Emishonowayi/status/2107781166212284884",
     "source": "link-only",
     "focus": {
@@ -11278,6 +11300,7 @@ export const inspirationItems = [
     "name": "Reframe: post images from a screenshot, built in Figma Make",
     "category": "practice",
     "tag": "Interaction",
+    "ai": true,
     "url": "https://x.com/DannPetty/status/2028702483585913262",
     "source": "link-only",
     "focus": {
@@ -11303,6 +11326,84 @@ export const inspirationItems = [
       "lang": "en",
       "text": "After I finish a design project,\nthe last thing I want to do is open Figma again just to make a post image.\n\nI usually default to a plain screenshot.\n\nThat’s why I built Reframe.\n(Entirely in @Figma Make!)\n\nPaste any image — and an entire grid of layout options generates https://t.co/fvUA85w0LM",
       "hasMedia": true
+    }
+  },
+  {
+    "id": "x-dari_designs-568987-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "bloom: a face-serum bottle with one painted flower",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "url": "https://x.com/Dari_Designs/status/2013232145217568987/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个面部精华的包装概念：钴蓝方瓶上压一朵手绘感的白色大花，花心一个红点，和胖胖的红色滴管帽同色；正面只有小写的 bloom 字标、三行粗体的 Calming Face Serum 和三行功效小字。帖子另一张是穿同色蓝白毛衣的模特在滴精华。作者写明流程：Midjourney、Photoshop、Nano Banana Pro。",
+      "en": "A packaging concept for a face serum: one big hand-painted white flower on a cobalt square bottle, its red centre matching the chunky red dropper cap; the front carries only a lowercase bloom wordmark, Calming Face Serum in three bold lines and three small lines of benefits. The post’s other picture is a model in a matching blue-and-white jumper using the serum. The maker gives the pipeline: Midjourney, Photoshop and Nano Banana Pro."
+    },
+    "application": {
+      "zh": "一个图形加两种颜色撑起整个包装，瓶盖也算进配色",
+      "en": "Let one shape and two colours carry the pack, the cap included"
+    },
+    "publisher": "Daria_Surkova (@Dari_Designs)",
+    "kind": "social-post",
+    "designer": "Daria Surkova",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2013232145217568987",
+      "author": "Daria_Surkova",
+      "handle": "Dari_Designs",
+      "date": "2026-01-19",
+      "lang": "en",
+      "text": "Design Concept of the Day \nPackaging for a face serum. Designed for people who want their bathroom shelf to look like a gallery corner.\n\nMidjourney + PS + NanoBanana Pro",
+      "hasMedia": true,
+      "photo": 2
+    }
+  },
+  {
+    "id": "x-jameygannon-101747-03",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Logo explorations for an AI start-up over blurred photos",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "url": "https://x.com/jameygannon/status/1932899293314101747/photo/3",
+    "source": "link-only",
+    "focus": {
+      "zh": "给一家 AI 创业公司做的标志探索，四张图都是一个白色标志压在一张虚焦、带颗粒的照片上：草叶上的同心圆旋涡、跑步的腿上的 RUNNERS high（粗黑体配手写体）、云层上带弧线的圆环和 HURRICANE 字标、草丛里的墨点星形。作者说是用 Midjourney 和 Figma 做的。这里是云层上的 HURRICANE。",
+      "en": "Logo explorations for an AI start-up, each picture one white mark over a blurred, grainy photograph: concentric swirls over leaves, RUNNERS high (bold sans with a script word) over running legs, a ringed circle and HURRICANE wordmark over clouds, an ink-splat star in a flower bed. The maker says they were made in Midjourney and Figma. This one is HURRICANE over clouds."
+    },
+    "application": {
+      "zh": "先生成一组有情绪的照片，再把白色标志放上去看哪个方向站得住",
+      "en": "Generate a set of moody photos, then test each mark on them in white"
+    },
+    "publisher": "techbimbo (@jameygannon)",
+    "kind": "social-post",
+    "designer": "Jamey Gannon",
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1932899293314101747",
+      "author": "techbimbo",
+      "handle": "jameygannon",
+      "date": "2025-06-11",
+      "lang": "en",
+      "text": "logo exploration for a new AI start-up turned into some fun experiments in midjourney + figma 🌫️",
+      "hasMedia": true,
+      "photo": 3
     }
   }
 ];

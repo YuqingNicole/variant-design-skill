@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-02T09:00:00.000Z",
+  "updatedAt": "2026-12-02T10:00:00.000Z",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -1240,6 +1240,206 @@
         "url": "https://www.csswinner.com/details/oshri-shekuri-full-stack-developer/19598/",
         "link": "https://www.oshri3d.dev/",
         "title": "Oshri Shekuri -- Full Stack Developer"
+      }
+    },
+    {
+      "id": "x-2045236928166203583",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 33/45) and rejected by the owner: a payment launch animation made with Claude Design in 12 prompts: good craft, but the black ground, glow and purple-green gradient are the familiar AI look",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "2045236928166203583",
+        "url": "https://x.com/kail_designs/status/2045236928166203583",
+        "handle": "kail_designs",
+        "likes": 13215
+      }
+    },
+    {
+      "id": "x-2104565961999122899",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 33/45) and rejected by the owner: a landing page whose character turns its head to follow the cursor: a good idea, but the character is a generic Pixar-style figure",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "2104565961999122899",
+        "url": "https://x.com/flowwitkingsley/status/2104565961999122899",
+        "handle": "flowwitkingsley",
+        "likes": 409
+      }
+    },
+    {
+      "id": "x-2056625294078079350",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 34/45) and rejected by the owner: shaders built with v0 and presented by a Vercel design lead: the maker works for the tool’s company, so the post promotes v0",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2056625294078079350",
+        "url": "https://x.com/evilrabbit_/status/2056625294078079350",
+        "handle": "evilrabbit_",
+        "likes": 177
+      }
+    },
+    {
+      "id": "x-1932899293314101747",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 35/45) and accepted by the owner: logo explorations for an AI start-up made in Midjourney and Figma; an image post, filed as one picture under Branding",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "1932899293314101747",
+        "url": "https://x.com/jameygannon/status/1932899293314101747",
+        "handle": "jameygannon",
+        "likes": 413
+      }
+    },
+    {
+      "id": "x-2013232145217568987",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 36/45) and accepted by the owner: bloom face-serum packaging (Midjourney + Photoshop + Nano Banana Pro); an image post, filed as one picture under Branding",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "2013232145217568987",
+        "url": "https://x.com/Dari_Designs/status/2013232145217568987",
+        "handle": "Dari_Designs",
+        "likes": 2183
+      }
+    },
+    {
+      "id": "x-2045181813425930386",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 31/45) and rejected by the owner: a subscription calendar widget made with Claude in 20 minutes: clean but thin",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "2045181813425930386",
+        "url": "https://x.com/disarto_max/status/2045181813425930386",
+        "handle": "disarto_max",
+        "likes": 1618
+      }
+    },
+    {
+      "id": "x-2025900475736809514",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 31/45) and rejected by the owner: an AI prompt box micro-interaction made with Figma Make: a common pattern",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "2025900475736809514",
+        "url": "https://x.com/creativestefan/status/2025900475736809514",
+        "handle": "creativestefan",
+        "likes": 801
+      }
+    },
+    {
+      "id": "x-2078327525307011567",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 31/45) and rejected by the owner: a fibre-optic splash animation for an onboarding screen: common",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "2078327525307011567",
+        "url": "https://x.com/uialexk/status/2078327525307011567",
+        "handle": "uialexk",
+        "likes": 142
+      }
+    },
+    {
+      "id": "x-1951874205840199932",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 31/45) and rejected by the owner: a poster archive site built with v0 whose content is mostly other brands’ posters (Nike, Chanel)",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "1951874205840199932",
+        "url": "https://x.com/robably__/status/1951874205840199932",
+        "handle": "robably__",
+        "likes": 264
+      }
+    },
+    {
+      "id": "x-2114437778100691393",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 30/45) and rejected by the owner: cards that open into small 3D scenes; the post credits @0xca0a for the idea and the models’ source is unclear",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "2114437778100691393",
+        "url": "https://x.com/AmirMushich/status/2114437778100691393",
+        "handle": "AmirMushich",
+        "likes": 573
+      }
+    },
+    {
+      "id": "x-2052626131896213667",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 30/45) and rejected by the owner: a sign-up page for a Codex start-up camp made with Midjourney and Claude: event promotion that ends in an apply link",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2052626131896213667",
+        "url": "https://x.com/piyushxpj/status/2052626131896213667",
+        "handle": "piyushxpj",
+        "likes": 1221
+      }
+    },
+    {
+      "id": "x-2088821495841931576",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI design batch (#394, 30/45) and rejected by the owner: a jet-drone site made with Claude and Tripo: a weapons concept dressed with fake client logos (Tesla, Uber)",
+      "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "candidate": {
+        "id": "2088821495841931576",
+        "url": "https://x.com/thebuggeddev/status/2088821495841931576",
+        "handle": "thebuggeddev",
+        "likes": 656
       }
     }
   ]

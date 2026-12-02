@@ -37,7 +37,8 @@ export const sections: Section[] = [
 
 // `landing` is a website; `product` and `flow` are interface work; a social post or a YouTube video is a video, creative when
 // its tag is a creative type and design work otherwise. Inside a video section the type is the tag. A social post filed as
-// `landing`, `product` or `flow` is a still of that work (one picture of a photo post), so it follows its category instead.
+// `landing`, `product` or `flow` is a still of that work (one picture of a photo post), so it follows its category instead; a
+// picture of brand, illustration, poster or print work stays `practice` and files under its design type here (owner, 2026-12-02).
 const designByTag: Record<string, string> = { motion: 'motion', interaction: 'interaction', branding: 'branding', brand: 'branding', illustration: 'illustration', poster: 'posters', posters: 'posters', print: 'print' };
 // Tags retired with the human-made videos (Humor on 2026-11-28; Craft, Generative, Real-time and Live action on 2026-11-30) still file
 // a record under Videos, in the nearest current type, so nothing that carries one is lost to design.

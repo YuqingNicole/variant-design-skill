@@ -1589,6 +1589,30 @@ test('the AI label never covers the text of a card cover', async ({page})=>{
  }
 });
 
+// Made with AI on design work (owner, 2026-12-02): a design reference whose maker says AI made it carries the same corner label as
+// Videos, on video, image and text covers, at both widths and in both themes, never over the cover text or the author row.
+test('AI-made design cards carry the label without covering their cover or author row', async ({browser})=>{
+ const ai=readLibrary().items.filter(i=>i.ai===true&&i.category==='practice'),photo=ai.find(i=>i.post?.photo);
+ test.skip(!photo,'no AI-made design image post published');
+ for(const colorScheme of ['light','dark'])for(const width of [1440,390]){
+  const ctx=await browser.newContext({viewport:{width,height:900},colorScheme}),page=await ctx.newPage();
+  await page.goto('/zh/browse/design-motion?type=branding');await hydrated(page);
+  const card=page.locator(`.insp-card-open[href$="/inspiration/${photo.id}"]`);await card.scrollIntoViewIfNeeded();await expect(card.locator('.insp-card-ai')).toBeVisible();
+  await expect(card.locator('.insp-card-ai')).toHaveText('AI');
+  const clashes=await page.locator('.insp-card-open:has(.insp-card-ai)').evaluateAll(cs=>cs.flatMap(c=>{const a=c.querySelector('.insp-card-ai'),r=a.getBoundingClientRect();
+   const hit=[...c.querySelectorAll('.insp-thumb > *, .insp-thumb-fallback > *, .insp-card-meta, .insp-card-meta > *')].filter(t=>{const q=t.getBoundingClientRect();return q.width&&q.height&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top;});
+   return hit.map(t=>`${c.getAttribute('href')}: ${t.className||t.tagName} ${t.textContent.slice(0,30)}`);}));
+  expect(clashes,`${colorScheme} ${width}px`).toEqual([]);
+  // The label keeps white text on its dark chip in either theme, so it reads on a light photo and on a dark video alike.
+  expect(await card.locator('.insp-card-ai').evaluate(a=>getComputedStyle(a).color)).toBe('rgb(255, 255, 255)');
+  await ctx.close();
+ }
+ const page=await browser.newPage();
+ await page.goto(`/inspiration/${photo.id}`);await hydrated(page);await expect(page.locator('.insp-detail-ai')).toHaveText('Made with AI');
+ await page.goto(`/zh/inspiration/${photo.id}`);await hydrated(page);await expect(page.locator('.insp-detail-ai')).toHaveText('AI 参与制作');
+ await page.close();
+});
+
 // Videos has few entries and is not design work (2026-11-20): a wrapping grid with whole titles, notes about what is fun, no design-brief tools.
 test('a creative video reads as a video, not as a design reference', async ({page})=>{
  test.skip(!libraryCounts.by('videos'),'no creative video published yet');

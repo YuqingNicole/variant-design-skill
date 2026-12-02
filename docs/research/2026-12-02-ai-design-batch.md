@@ -57,3 +57,9 @@
 
 - `npm test --prefix website`：250 通过。`npm run build --prefix website` 成功。
 - 本机 `node website/server.mjs` 打开首页和 ARMEO 详情页，新卡片排在第一页，封面和详情正常显示。首页脚本预算由 `inspiration-split.test.mjs`（22 KB）和 CI 的 landing 测试（125 KB）把关。
+
+## 维护者决定（2026-12-02，同日后续 PR）
+
+- **AI 标记放开**：设计条目可以带 `ai: true`（作者自己说了用 AI 做的才标），卡片和详情页用视频页同一个徽标，规则写进 `docs/benchmark.md`。这批 8 条都标了；之前加的设计条目里，帖子或笔记写明用 AI 做的也补标：jaimintf（十个方案的 artifact）、gabriell_lab、MSchwaibold、elayadesigns、nono_ai_archive、lexnlin、0xCharlota、aura_uniiiii、blak3shao、MengTo、kevserctk，共 11 条。Ayush Soni 的 Second 帖子只写“documenting the brand”，没说用了 AI，不标。没标、留给维护者看的边界条目：luciebajgart（写了 generated，没说工具）、paper-widgets（附“免费提示词”，没说作品是生成的）、dieegosf（智能体画屏幕，但视频展示的是作者的文档）、benjitaylor（展示的是 Grok 机器人出幻灯片这个功能）。
+- **图片帖归类**：品牌、插画、海报、印刷的图片帖挑一张图成一条（`post.photo`），`category` 留 `practice`，标签用设计类型，归在动态设计页的对应类型下。改动只放宽了 `inspiration-data.test.mjs` 的一条断言，分区代码不用改。
+- **待审 12 条**：收 bloom（取第 2 张，产品图）和 jameygannon（取第 3 张，云层上的 HURRICANE），两条都带 `ai: true`，中英文笔记按图写，英文标草稿，属性已核对。拒 10 条，原因见收件箱和 `benchmark.json`：evilrabbit_（Vercel 员工展示 v0）、piyushxpj（创业营报名页）按 `promo`；robably__（内容多是别家品牌海报）、AmirMushich（点子注明来自 @0xca0a）按 `not-original`；其余 6 条是质量拒。12 条都以 `labelSource: "owner 2026-12-02 (review band, AI design batch)"` 进了 benchmark。
