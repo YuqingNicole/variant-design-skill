@@ -44,7 +44,10 @@ test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,forc
 test.afterAll(async()=>{await server?.close();fs.rmSync(fixtureDir,{recursive:true,force:true})});
 test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.abort())});
 const firstCard=page=>page.locator('.insp-feed>.insp-card').first();
-const cardId=async page=>(await firstCard(page).locator('.insp-card-open').getAttribute('href')).split('/').pop();
+// The fixture has no first-page cards, so the feed fills in as each section's records arrive and its first card can change
+// while it loads (a page that mixes sections, 2026-12-02). Read the id once loading settles, then address that card by its id.
+const cardId=async page=>{await page.waitForLoadState('networkidle');return (await firstCard(page).locator('.insp-card-open').getAttribute('href')).split('/').pop()};
+const card=(page,id)=>page.locator('.insp-feed>.insp-card').filter({has:page.locator(`.insp-card-open[href$="/${id}"]`)});
 const store=(page,key)=>page.evaluate(k=>localStorage.getItem(k),key);
 
 test('signed out, saving a reference asks for sign-in and nothing is saved', async ({page})=>{
@@ -60,11 +63,11 @@ test('signed out, saving a reference asks for sign-in and nothing is saved', asy
 
 test('signing in with Google saves the reference that asked for it and cleans the address', async ({page})=>{
  await page.goto(base+'/zh');const id=await cardId(page);
- await firstCard(page).locator('.insp-card-save').click();
+ await card(page,id).locator('.insp-card-save').click();
  await page.getByRole('button',{name:'使用 Google 登录'}).click();
  await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label','账号: reader@example.test');
  await expect(page).toHaveURL(base+'/zh');expect(await store(page,'fake-last-provider')).toBe('google');
- await expect(firstCard(page).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
+ await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
  await expect(page.locator('.inspiration-pack')).toContainText('保存在你的账号里');
  expect(JSON.parse(await store(page,'fake-db'))['user-1']).toEqual({[id]:{use:'',avoid:''}});
 });
@@ -81,7 +84,7 @@ test('the first sign-in imports the pack this browser saved before, notes includ
 
 test('signed in, changes are written to the account and a failed write says so', async ({page})=>{
  await page.goto(base+'/zh');await page.evaluate(()=>localStorage.setItem('sb-fake-auth-token','1'));await page.reload();
- const id=await cardId(page);await firstCard(page).locator('.insp-card-save').click();
+ const id=await cardId(page);await card(page,id).locator('.insp-card-save').click();
  await expect.poll(async()=>JSON.parse(await store(page,'fake-db')||'{}')['user-1']).toEqual({[id]:{use:'',avoid:''}});
  await page.evaluate(()=>localStorage.setItem('fake-fail-writes','99'));
  await page.locator('.inspiration-pack textarea').first().fill('A note');
@@ -115,16 +118,16 @@ test('a save made while the account pack is still loading is kept and written', 
  await page.goto(base+'/zh');const id=await cardId(page);
  await page.evaluate(id=>{localStorage.setItem('fake-db',JSON.stringify({'user-1':{}}));localStorage.setItem('fake-read-delay','1500');localStorage.setItem('sb-fake-auth-token','1')},id);
  await page.reload();await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label',/reader@example\.test/);
- await firstCard(page).locator('.insp-card-save').click();
- await expect(firstCard(page).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
+ await card(page,id).locator('.insp-card-save').click();
+ await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
  await expect.poll(async()=>JSON.parse(await store(page,'fake-db'))['user-1'],{timeout:6000}).toEqual({[id]:{use:'',avoid:''}});
- await expect(firstCard(page).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
+ await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
 });
 
 test('a slow earlier write never overwrites a newer note', async ({page})=>{
  await page.goto(base+'/zh');await page.evaluate(()=>localStorage.setItem('sb-fake-auth-token','1'));await page.reload();
  const id=await cardId(page);await page.evaluate(()=>localStorage.setItem('fake-write-delays',JSON.stringify([1200,0])));
- await firstCard(page).locator('.insp-card-save').click();
+ await card(page,id).locator('.insp-card-save').click();
  const note=page.locator('.inspiration-pack textarea').first();await page.waitForTimeout(600);await note.fill('Newest note');
  await expect.poll(async()=>JSON.parse(await store(page,'fake-db')||'{}')['user-1']?.[id]?.use,{timeout:6000}).toBe('Newest note');
  await page.waitForTimeout(1500);expect(JSON.parse(await store(page,'fake-db'))['user-1'][id].use).toBe('Newest note');
@@ -135,10 +138,10 @@ test('an import whose first write failed is cleared after the next write succeed
  await page.evaluate(id=>{localStorage.setItem('variant-inspiration-pack-v1',JSON.stringify({[id]:{use:'',avoid:''}}));localStorage.setItem('fake-fail-writes','1');localStorage.setItem('sb-fake-auth-token','1')},id);
  await page.reload();await expect(page.getByRole('alert').filter({hasText:'没能把收藏保存到账号'})).toBeVisible();
  expect(await store(page,'variant-inspiration-pack-v1'),'a failed import keeps the browser copy').not.toBeNull();
- await firstCard(page).locator('.insp-card-save').click();await expect(firstCard(page).locator('.insp-card-save')).toHaveAttribute('aria-pressed','false');
+ await card(page,id).locator('.insp-card-save').click();await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','false');
  await expect.poll(()=>store(page,'variant-inspiration-pack-v1')).toBeNull();
  await page.reload();await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label',/reader@example\.test/);await page.waitForTimeout(500);
- await expect(firstCard(page).locator('.insp-card-save')).toHaveAttribute('aria-pressed','false');
+ await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','false');
 });
 
 
