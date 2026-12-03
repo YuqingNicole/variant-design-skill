@@ -65,3 +65,18 @@ test('a middling score stays in review even with AI text', async () => {
   const s = await run({ files, io: { oembed: async () => ({ title: 'x' }), poster: async () => '/p.jpg', ask: async () => scored(MID) } });
   assert.equal(s.review.length, 1); assert.equal(s.accepted.length, 0);
 });
+
+test('a poster that does not look AI-made is not out of scope when the author text says AI made it', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'vp-ev-'));
+  const files = { config: paths.config, inbox: path.join(dir, 'inbox.json'), data: path.join(dir, 'data.ts'), others: [] };
+  await fs.writeFile(files.data, 'export const inspirationItems = [\n];\n');
+  // The poster of a photoreal AI film looks filmed; the author's description is what says AI made it.
+  await fs.writeFile(files.inbox, JSON.stringify({ candidates: [cand(1, { text: 'A short film made entirely with AI.' }), cand(2, { text: 'A quiet film about a lighthouse.' })] }));
+  const prompts = [];
+  const ask = async p => { prompts.push(p); return scored(HIGH, { ai: false }); };
+  const s = await run({ files, io: { oembed: async () => ({ title: 'x' }), poster: async () => '/p.jpg', ask } });
+  assert.deepEqual(s.accepted.map(a => a[1]), [`vimeo-${id(1)}`]);
+  assert.match(prompts.find(p => p.includes('lighthouse') === false), /AI evidence recorded for this video: the author's description says "made entirely with AI"/);
+  assert.doesNotMatch(prompts.find(p => p.includes('lighthouse')), /AI evidence recorded/);
+  assert.deepEqual(s.rejected.map(r => r[1]), [`Veto out-of-scope: ${(await import('./screening-rubric.mjs')).NOT_AI}`]);
+});

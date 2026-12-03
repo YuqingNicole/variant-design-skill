@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record } from './screening-rubric.mjs';
+import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
@@ -45,6 +45,7 @@ test('an AI-generated video with no visible human choices is held for review at 
 
 test('the calibration items land in the bands the standard gives them', () => {
   const totals = { "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'AI felt-look pirate short': 28,
+    "Jamey Gannon's logo explorations for an AI start-up, made in Midjourney and Figma (image post)": 35, "Dari_Designs' bloom face-serum packaging, Midjourney + Photoshop + Nano Banana (image post)": 36, 'Truly Type (type foundry site)': 34,
     "Andrew Salter's JAILBIRD: prison through a chicken's eyes (AI short)": 33, "Kurt Loy's Ziela: superhuman reflexes, ordinary lunch problems (AI short)": 32, "niceaunties' Nice Shower: a jelly-faced bathroom (AI short)": 31 };
   // Every scored video example is AI-made, and the human-made crosswalk that used to be an accept is now an out-of-scope example.
   for (const c of CALIBRATION.video.filter(c => c.scores)) assert.equal(c.ai?.generated, true, c.name);
@@ -84,7 +85,9 @@ test('parseScreening checks every dimension, the veto codes and the reasons, and
 
 test('the prompt blocks name every veto for their kind, the scale, the thresholds and the answer shape', () => {
   const design = rubricBlock('design', { outOfScope: 'NOT A SITE' }), video = rubricBlock('video', { outOfScope: 'NOT A VIDEO' });
-  for (const v of VETOES) {
+  // A code can have one text per kind (promo), so a code is expected in a prompt when any of its entries covers that kind.
+  const covers = (code, kind) => VETOES.some(x => x.code === code && x.kinds.includes(kind));
+  for (const v of VETOES.map(x => ({ code: x.code, kinds: ['design', 'video'].filter(k => covers(x.code, k)) }))) {
     if (v.kinds.includes('design')) assert.match(design, new RegExp(`- ${v.code}: `)); else assert.doesNotMatch(design, new RegExp(`- ${v.code}: `));
     if (v.kinds.includes('video')) assert.match(video, new RegExp(`- ${v.code}: `)); else assert.doesNotMatch(video, new RegExp(`- ${v.code}: `));
   }
@@ -112,4 +115,69 @@ test('the review section lists one line per candidate, and the inbox record keep
 test('the shock veto counts suggestive framing and innuendo without nudity (Fishbowl Spartacus, owner takedown 2026-11-30)', () => {
   const video = rubricBlock('video', { outOfScope: 'X' });
   assert.match(video, /- shock: sexual or suggestive.*innuendo without any nudity.*keep swinging boy/);
+});
+
+// Real post texts from the 2026-12-03 library run (docs/research/2026-12-03-library-scores.md). `promo: false` are the owner's false
+// positives (crediting or explaining the AI in one's own work); `promo: true` are launches, ads and bait. Each quote is verbatim from
+// the post and must sit in the matching part of the veto text, so the model sees the real case on the right side of the line.
+const POSTS = [
+  { id: 'x-designerdaniyel-414535', promo: false, quote: 'Made with Claude (opus 5.5)', text: 'Really happy with how my portfolio turned out.  \n\nIf it can be imagined, it can be built just by describing it. Made with Claude (opus 5.5)' },
+  { id: 'x-gizakdag-914922-02', promo: false, quote: 'Branding: Opus 5.5', text: "Branding explorations with the latest AI models. As a brand designer, I was curious to see how far they've come. Thoughts?\n\nBloomhead\nLogo: Midjourney V8.2\nBranding: Opus 5.5" },
+  { id: 'x-lexnlin-238295', promo: false, quote: 'Claude logo animation made with Fable 5.2 high', text: 'Claude logo animation made with Fable 5.2 high' },
+  { id: 'x-oluwaphilemon1-018438', promo: false, quote: 'How I built with Claude 👇', text: 'How I built with Claude 👇\n\nPrompt: "Design an agency site where services are presented as supermarket product packaging in 3D"\n\nUse Three.js with WebGL to render all products in real time in the browser\n\nUse Blender to model the packaging then export as GLTF to load in Three.js' },
+  { id: 'x-jaimintf-959134', promo: false, quote: 'prompt & artifact example ↓', text: 'people overcomplicate designing apps.\n\n> give claude references\n> ask it for 10 inspired designs\n> tell it to present it in an artifact\n> choose the winner\n\nprompt & artifact example ↓' },
+  { id: 'x-hayashimon1-406859', promo: false, quote: 'すべてプロンプトだけで構築してみました', text: 'Claude Opus 5.5への指示でBlenderで雰囲気あるコインランドリーの3DCGを作成しました。\nBlenderを手動で操作することなく、すべてプロンプトだけで構築してみました。\n基本的な制作の流れはリプで⬇️' },
+  { id: 'x-nono_ai_archive-286698', promo: false, quote: '클로드에게 인터랙션 디자인 맡겨봤습니다', text: 'Opus 5.5\n\n1. 모바일 ui 인터랙션\n2. 레이아웃 디자인 제작 영상\n\n잉여디자인 주고 \n클로드에게 인터랙션 디자인 맡겨봤습니다.' },
+  { id: 'x-aura_uniiiii-234774', promo: false, quote: '下面用同一个场景展示四种常见的制作方案', text: '同样是用 Claude 做视频，为什么有人做出来像动画电影，有人做出来却像 PPT？🥹\n\n下面用同一个场景展示四种常见的制作方案，从左到右，效果差异一目了然👻' },
+  { id: 'x-emilkowalski-406396160540738', promo: false, quote: 'New skill: /gestures', text: 'New skill: /gestures\n\nHelps you build beautiful, intuitive gestures for your app.\n\nAdds rubber banding, velocity support for dragging, drags that carry momentum, everything I learned from building Sonner and Vaul, and more.' },
+  { id: 'x-elayadesigns-175174', promo: false, quote: 'I designed all of these landing pages', text: 'I designed all of these landing pages in the last two months, using @higgsfield , Claude, and Cursor with my custom AI designer skill.\n\nThe skill is open source:' },
+  { id: 'x-dannpetty-913262', promo: true, quote: 'I built Reframe', text: 'After I finish a design project,\nthe last thing I want to do is open Figma again just to make a post image.\n\nI usually default to a plain screenshot.\n\nThat’s why I built Reframe.\n(Entirely in @Figma Make!)\n\nPaste any image — and an entire grid of layout options generates' },
+  { id: 'x-jsngr-648801', promo: true, quote: 'we design and build @mainframe inside of Mainframe', text: "we design and build @mainframe inside of Mainframe\n\nhere's our full frontend and backend running on our canvas" },
+  { id: 'x-abduzeedo-262917', promo: true, quote: 'Fun effects created in just a few clicks with', text: 'Fun effects created in just a few clicks with https://t.co/mbr7KhrzqS. I love typography and kinetic type, so why not make them easy to build?' },
+  { id: 'x-tanglele0318-961255514378', promo: true, quote: '封装成skill开源出来，欢迎体验', text: '之前这个风格的代码建模演示视频意外获得了不少关注，这两天得空封装成skill开源出来，欢迎体验😆' },
+  { id: 'paper-widgets', promo: true, quote: 'Free prompt here ↓', text: 'I love minimalistic cards\n\nFree prompt here ↓' },
+  { id: 'x-kirtanlb-639231', promo: true, quote: 'project files link in the comments', text: 'now you can open the exact files and skip the guessing.\n\nproject files link in the comments ↓' },
+];
+
+test('promo: crediting or explaining the AI in one\'s own work is not promotion; launches, ads and bait are (real posts, 2026-12-03)', () => {
+  const design = rubricBlock('design', { outOfScope: 'X' });
+  const cut = PROMO_DESIGN.indexOf('It is not promo when'), launch = PROMO_DESIGN.slice(0, cut), craft = PROMO_DESIGN.slice(cut);
+  assert.ok(cut > 0 && PROMO_DESIGN.endsWith(NOT_PROMO) && design.includes(`- promo: ${PROMO_DESIGN}`));
+  for (const p of POSTS) {
+    assert.ok(p.text.includes(p.quote), `${p.id}: the quote is verbatim`);
+    if (p.promo) assert.ok(launch.includes(p.quote), `${p.id} is on the promo side`);
+    else assert.ok(craft.includes(p.quote), `${p.id} is on the not-promo side`);
+  }
+  // The clause that vetoed them is gone from both rubrics; the Videos tab keeps model showcases and comparisons, and also says credits are fine.
+  for (const t of [design, rubricBlock('video', { outOfScope: 'X' })]) assert.doesNotMatch(t, /main selling point is "made with model X"/);
+  assert.match(PROMO_VIDEO, /model or tool showcase[\s\S]*model comparison[\s\S]*saying the short was made with AI, is not a promotion/);
+  assert.ok(rubricBlock('video', { outOfScope: 'X' }).includes(`- promo: ${PROMO_VIDEO}`) && !rubricBlock('video', { outOfScope: 'X' }).includes(NOT_PROMO));
+  // Mimo's four-tool comparison is the design calibration accept the old wording vetoed.
+  assert.match(CALIBRATION.design[0].why, /not a promotion/);
+  assert.match(design, /AI-made work is scored like any other[^\n]*never for the credit line/);
+  assert.doesNotMatch(rubricBlock('video', { outOfScope: 'X' }), /AI-made work is scored like any other/);
+});
+
+test('not-original asks whether the poster made a multi-picture post: a roundup is out, a maker\'s own set is not', () => {
+  // @uisabor's owner-sent link stays a true positive; Dmitri's "this is truly insane" is a reaction to someone else's icons.
+  for (const quote of ['20 landing page designs. Which one would you ship?', 'this is truly insane']) assert.ok(NOT_ORIGINAL.includes(quote), quote);
+  assert.match(NOT_ORIGINAL, /presents as their own[^;]*is original/);
+  // Owner-confirmed rejects from AI design batch 2 (#397) and #392: animating another account's generated images; a site selling NFT avatars.
+  assert.match(NOT_ORIGINAL, /only animated, restyled or remixed/); assert.match(PROMO_DESIGN, /sells NFTs, tokens or avatar drops/); assert.match(NOT_ORIGINAL, /many pictures is not by itself a reason/);
+  for (const kind of ['design', 'video']) assert.ok(rubricBlock(kind, { outOfScope: 'X' }).includes(`- not-original: ${NOT_ORIGINAL}`));
+});
+
+test('recorded AI evidence settles the Videos scope for a platform video scored from a poster or small frames', () => {
+  const ok = { idea: 4, completeness: 4, craft: 4, originality: 4, shareability: 4 };
+  const evidence = 'AI creation contest; tags AI, 可灵AI';
+  const block = rubricBlock('video', { outOfScope: 'X', aiEvidence: evidence });
+  assert.match(block, /AI evidence recorded for this video: AI creation contest; tags AI, 可灵AI\. The scope question is settled/);
+  assert.doesNotMatch(rubricBlock('video', { outOfScope: 'X' }), /AI evidence recorded/); assert.doesNotMatch(rubricBlock('design', { outOfScope: 'X', aiEvidence: evidence }), /AI evidence recorded/);
+  // Paper Phone (bilibili-BV1tFApzYEPb) looks filmed in small frames; with its recorded evidence an "ai": false answer is scored, not rejected.
+  const answerFalse = answer(ok, { ai: false, humanChoices: true, name: 'Paper Phone' });
+  assert.deepEqual([parseScreening(answerFalse, 'video', notes).band, parseScreening(answerFalse, 'video', notes).reason], ['reject', `Veto out-of-scope: ${NOT_AI}`]);
+  const r = parseScreening(answerFalse, 'video', notes, { aiEvidence: evidence });
+  assert.deepEqual([r.band, r.total, r.ai], ['accept', 32, { generated: true, humanChoices: true }]);
+  // A veto the model names for another reason still rejects.
+  assert.equal(parseScreening('{"vetoes": ["promo"], "reason": "A brand film for a voice assistant."}', 'video', notes, { aiEvidence: evidence }).band, 'reject');
 });

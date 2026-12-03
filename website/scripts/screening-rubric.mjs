@@ -30,11 +30,22 @@ export const RUBRICS = {
   },
 };
 
+// Crediting or explaining the AI or tool used in one's own finished work is not promotion (owner, 2026-12-03): the 2026-12-03 library
+// run vetoed owner adds such as Mimo's four-tool comparison (a calibration accept), jaimin's Claude designs and Bloomhead as `promo`
+// because the post named the model. Promotion is selling or launching something; the examples are real posts from that run.
+export const NOT_PROMO = 'Not promo: saying which AI model or tool made your own finished work, or explaining how you made it, even when the model is the first word of the post or the subject of the comparison. "Made with Claude (opus 5.5)" under a portfolio, "Logo: Midjourney V8.2 / Branding: Opus 5.5" under a brand exploration, "Claude logo animation made with Fable 5.2 high", "How I built with Claude 👇" followed by the prompt and the Three.js and Blender stack, a rainy-night coin laundry built in Blender only by prompting Claude ("すべてプロンプトだけで構築してみました"), with the steps in the replies, leftover designs handed to Claude for the interaction design ("클로드에게 인터랙션 디자인 맡겨봤습니다"), ten Claude-made designs with "prompt & artifact example ↓", and one scene made in four tools side by side ("下面用同一个场景展示四种常见的制作方案") are all work to score, not promotions; a link to your own example or process is not bait';
+export const PROMO_DESIGN = `the post or page exists to sell or launch something rather than to show work: a tool or repo list, a money-making post, a course, a sponsored post or a discount, affiliate or referral link, files, templates or prompts for sale ("project files link in the comments"), a site that mainly sells NFTs, tokens or avatar drops, a prompt giveaway used as the hook ("Free prompt here ↓", "comment X and I will send it"), or a product launch or ad whose point is what the tool does for you. A maker launching their own product is promo when the post is mainly the launch, with the work only as its demo: "That's why I built Reframe … paste any image and a grid of layout options generates" over a talking head, "Fun effects created in just a few clicks with <link>" over one preset of the author's tool, a founder's tour of their own app running on its canvas ("we design and build @mainframe inside of Mainframe"), "packaged it as a skill and open-sourced it, come and try it" ("封装成skill开源出来，欢迎体验"), a tool company's staff showing what their own product makes (a v0 design lead's v0 shaders). It is not promo when the post mainly shows craft a designer can learn from and the tool is the vehicle: "New skill: /gestures" over a before-and-after of rubber banding and drag momentum, "I designed all of these landing pages" with the open-source skill they used linked at the end. ${NOT_PROMO}`;
+export const PROMO_VIDEO = `a tool or repo list, a money-making post, a course, or a tool, product or sponsor promotion. For AI video this also covers a model or tool showcase whose point is the model, not a story ("X is the king of animation", "testing the new model", "it's over for video models"), a model comparison ("X vs Y", "which model is best"), a sponsored or creator-programme post (#ad, "thanks to X for early access"), a prompt sale or prompt bait ("comment X and I will send the prompt") and a tutorial or workflow breakdown. Naming the models in the credits of a finished short, or saying the short was made with AI, is not a promotion`;
+// A post with several pictures is judged on whether the poster made them (owner, 2026-12-03): @uisabor's uncredited "20 landing page
+// designs" roundup is a true `not-original`; a maker's own carousel is not, however many pictures it has.
+export const NOT_ORIGINAL = 'a repost, a curation or aggregator account, or an original author you cannot confirm ("who made this", "via", "by @someone", credited to someone else, a reaction to someone else\'s work such as "this is truly insane", or pictures someone else made that the poster only animated, restyled or remixed, as in a quote post of another account\'s generated images). For a post with several pictures (a carousel or a set), ask whether the poster is the maker: a set the poster presents as their own (their explorations or project, "I designed", "my", process shots, one consistent hand) is original; a numbered roundup of uncredited pieces in many different hands with no claim of authorship ("20 landing page designs. Which one would you ship?") is not. Having many pictures is not by itself a reason';
+
 // Hit any veto and the candidate is rejected whatever it scores. Most are mistakes the library has already made once.
 export const VETOES = [
   { code: 'fan-work', kinds: ['video'], text: "the main characters are someone else's existing characters (the fan-work rule above spells it out)" },
-  { code: 'not-original', kinds: ['design', 'video'], text: 'a repost, a curation or aggregator account, or an original author you cannot confirm ("who made this", "via", credited to someone else)' },
-  { code: 'promo', kinds: ['design', 'video'], text: 'a tool or repo list, a money-making post, a course, or a tool, product or sponsor promotion, including a piece whose main selling point is "made with model X" (mentioning a few tools in passing is not a list). For AI video this also covers a model or tool showcase ("X is the king of animation", "testing the new model"), a model comparison ("X vs Y", "which model is best"), a sponsored or creator-programme post (#ad, "thanks to X for early access"), a prompt sale or prompt bait ("comment X and I will send the prompt") and a tutorial or workflow breakdown. Naming the models in the credits of a finished short is not a promotion' },
+  { code: 'not-original', kinds: ['design', 'video'], text: NOT_ORIGINAL },
+  { code: 'promo', kinds: ['design'], text: PROMO_DESIGN },
+  { code: 'promo', kinds: ['video'], text: PROMO_VIDEO },
   { code: 'merch', kinds: ['video'], text: 'game assets or merchandise for sale: avatar, emote or animation packs (#robloxugc), commissions, pre-sales, shop links (an original effect made in the Roblox engine is not a game asset)' },
   { code: 'news', kinds: ['video'], text: 'news, politics or sports broadcast footage' },
   { code: 'template', kinds: ['design'], text: "a template demo, theme showcase or link-in-bio page, or a site on a site-builder's subdomain (for example *.framer.website, *.webflow.io, *.sites.uprock.pro), rather than a real brand's or person's own site" },
@@ -49,9 +60,14 @@ export const vetoesFor = kind => VETOES.filter(v => v.kinds.includes(kind));
 // the AI-only scope on 2026-11-30 (see below).
 export const CALIBRATION = {
   design: [
-    { name: "Mimo's one scene in four tools (motion design video)", scores: { concept: 5, craft: 4, originality: 4, hierarchy: 3, consistency: 4, learnability: 5 }, band: 'accept', why: 'a clear concept and very learnable; the four columns merge into one landscape at the end' },
+    { name: "Mimo's one scene in four tools (motion design video)", scores: { concept: 5, craft: 4, originality: 4, hierarchy: 3, consistency: 4, learnability: 5 }, band: 'accept', why: 'a clear concept and very learnable; the four columns merge into one landscape at the end; comparing the tools that made it is the subject, not a promotion' },
     { name: "Ayush Soni's Second identity (brand)", scores: { concept: 4, craft: 5, originality: 4, extensibility: 4, consistency: 4, learnability: 3 }, band: 'accept', why: 'hand-painted illustration and a fine serif form one system that carries onto envelopes and sleeves' },
     { name: "Gleb Kuznetsov's personal site", scores: { concept: 4, craft: 5, originality: 5, hierarchy: 3, consistency: 3, learnability: 2 }, band: 'accept', why: 'high craft and strong originality' },
+    // Owner-confirmed accepts from the review band (benchmark.json, labelStatus confirmed): the run that held them scored 33–36, and AI
+    // work in particular came in a band low, so the scale is anchored on what the owner took. Added 2026-12-03.
+    { name: "Jamey Gannon's logo explorations for an AI start-up, made in Midjourney and Figma (image post)", scores: { concept: 4, craft: 4, originality: 4, extensibility: 4, consistency: 4, learnability: 3 }, band: 'accept', why: 'owner-accepted 2026-12-02: AI-made marks scored on what they show; naming Midjourney is credit, not promotion, and not a reason to lower originality' },
+    { name: "Dari_Designs' bloom face-serum packaging, Midjourney + Photoshop + Nano Banana (image post)", scores: { concept: 4, craft: 4, originality: 4, extensibility: 4, consistency: 4, learnability: 4 }, band: 'accept', why: 'owner-accepted 2026-12-02: a sculptural dropper and a flower cropped off the box edges; the tools are credited, the idea is the designer\'s' },
+    { name: 'Truly Type (type foundry site)', scores: { concept: 4, craft: 4, originality: 4, hierarchy: 3, consistency: 3, learnability: 4 }, band: 'accept', why: 'owner-accepted 2026-12-02 from the review band (screened 33/45): frog mascots and big specimens give it a voice of its own; some default-looking UI does not outweigh that' },
     { name: 'Snapa (a site-builder demo for a fictional camera, snapa.sites.uprock.pro)', vetoes: ['template'], band: 'reject', why: 'a template demo site' },
   ],
   // Rewritten 2026-11-30 when the tab became AI-only: the accepted items are AI shorts in the library with the scores their screening
@@ -98,7 +114,7 @@ function calibrationText(kind) {
 }
 
 // The scoring part of a screening prompt. `outOfScope` is the source's own list of what the library does not collect.
-export function rubricBlock(kind, { outOfScope }) {
+export function rubricBlock(kind, { outOfScope, aiEvidence = null }) {
   const rubric = RUBRICS[kind];
   const dims = rubric.dims.map(d => `- ${d.key} (${d.label}, weight ×${d.weight}): 5 = ${d.high}; 1–2 = ${d.low}.${d.alt ? `\n- ${d.alt.key} (${d.alt.label}, weight ×${d.weight}): 5 = ${d.alt.high}; 1–2 = ${d.alt.low}. Score either ${d.key} or ${d.alt.key}, not both.` : ''}`).join('\n');
   const vetoes = vetoesFor(kind).map(v => `- ${v.code}: ${v.code === 'out-of-scope' ? outOfScope : v.text}`).join('\n');
@@ -109,7 +125,7 @@ First check the vetoes. Any hit rejects it whatever it would score:
 ${vetoes}
 Then score each dimension from 1 to 5, with one line saying why. Score only what you can see; when you are unsure, give the lower score.
 ${dims}
-${rubric.aiOnly ? `This library collects AI-made video only: always answer "ai" (the AI rule above), and an answer with "ai": false is rejected as out of scope whatever it scores. When "ai" is true, also answer "humanChoices": true only when you can see a person's choices (a storyboard, editing or cuts to music, a consistent art direction), false for a single prompt's raw output or when you cannot tell; an AI piece with no visible human choices is held for review at most. AI warping, extra limbs and garbled text lower the craft score unless clearly used as a style.\n` : ''}The weighted total is out of ${rubric.max}. ${rubric.accept} or more is collected, ${rubric.review}–${rubric.accept - 1} goes to a person for review, below ${rubric.review} is rejected; ${floors} are needed for anything but a rejection. The code adds this up from your scores, so just score honestly.
+${kind === 'design' ? 'AI-made work is scored like any other: that the author used a model or a tool, or says so, lowers nothing. Concept and originality go down only for what you can see, such as a stock AI look (purple-blue gradients, glossy default renders, generic SaaS sections), never for the credit line.\n' : ''}${rubric.aiOnly ? `This library collects AI-made video only: always answer "ai" (the AI rule above), and an answer with "ai": false is rejected as out of scope whatever it scores. When "ai" is true, also answer "humanChoices": true only when you can see a person's choices (a storyboard, editing or cuts to music, a consistent art direction), false for a single prompt's raw output or when you cannot tell; an AI piece with no visible human choices is held for review at most. AI warping, extra limbs and garbled text lower the craft score unless clearly used as a style.\n` : ''}${rubric.aiOnly && aiEvidence ? `${aiEvidenceNote(aiEvidence)}\n` : ''}The weighted total is out of ${rubric.max}. ${rubric.accept} or more is collected, ${rubric.review}–${rubric.accept - 1} goes to a person for review, below ${rubric.review} is rejected; ${floors} are needed for anything but a rejection. The code adds this up from your scores, so just score honestly.
 Calibration, real items scored against this standard:
 ${calibrationText(kind)}`;
 }
@@ -127,7 +143,13 @@ const line = (value, max) => typeof value === 'string' && value.trim() && value.
 
 // Reads the model's answer into scores, vetoes and a band. `parseNotes` is the source's own card validator (its parseVerdict),
 // run only when the band is not a rejection, so a rejection never fails over a missing note.
-export function parseScreening(output, kind, parseNotes) {
+// Evidence of generative AI that a person or the author's own words recorded when the video was found or added (a Vimeo description
+// that says "made with AI", the Bilibili tags a person read, the x-discovery author note). A platform video is scored from one poster
+// or a few small frames, which cannot show that AI made it, so the scope question is settled by the record (owner, 2026-12-03).
+export const aiEvidenceNote = evidence => `AI evidence recorded for this video: ${evidence}. The scope question is settled by that record: answer "ai": true, and do not use the out-of-scope veto because the pictures alone do not show AI (use it only for the other things the out-of-scope list names).`;
+
+// `aiEvidence`: the recorded evidence above. With it an AI-only rubric does not reject "ai": false as out of scope; the pictures could not show it.
+export function parseScreening(output, kind, parseNotes, { aiEvidence = null } = {}) {
   const match = /\{[\s\S]*\}/.exec(String(output ?? ''));
   if (!match) throw new Error('no JSON object in the model answer');
   let v;
@@ -142,6 +164,7 @@ export function parseScreening(output, kind, parseNotes) {
   }
   // `ai` is the card's AI marker (x-publish.mjs AI_RULE), asked for every video so the scope gate and the cap apply before any card is written.
   if (RUBRICS[kind].aiOnly) {
+    if (aiEvidence && v.ai === false) v.ai = true;
     if (typeof v.ai !== 'boolean') throw new Error('"ai" must be true or false');
     if (!v.ai) return { band: 'reject', vetoes: ['out-of-scope'], total: null, max: RUBRICS[kind].max, scores: {}, ai: { generated: false }, reason: `Veto out-of-scope: ${NOT_AI}` };
   }
@@ -172,10 +195,10 @@ function summarize(s) {
 export const record = (kind, s, at) => ({ rubric: kind, band: s.band, total: s.total, max: s.max, vetoes: s.vetoes, scores: s.scores, ...(s.ai ? { ai: s.ai } : {}), ...(s.below ? { below: s.below } : {}), ...(s.capped ? { capped: true } : {}), at });
 
 // An answer that fails validation is sent back once with the reason, as the card validators already do.
-export async function screen(ask, prompt, dir, kind, parseNotes) {
+export async function screen(ask, prompt, dir, kind, parseNotes, options = {}) {
   const first = await ask(prompt, dir);
-  try { return parseScreening(first, kind, parseNotes); } catch (error) {
-    return parseScreening(await ask(`${prompt}\n\nYour previous answer was rejected: ${error.message}. Answer again with the corrected JSON object only.`, dir), kind, parseNotes);
+  try { return parseScreening(first, kind, parseNotes, options); } catch (error) {
+    return parseScreening(await ask(`${prompt}\n\nYour previous answer was rejected: ${error.message}. Answer again with the corrected JSON object only.`, dir), kind, parseNotes, options);
   }
 }
 

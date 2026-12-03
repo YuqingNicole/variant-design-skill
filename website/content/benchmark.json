@@ -1053,6 +1053,7 @@
       "labelStatus": "confirmed",
       "basis": "held in the review band by the weekly gallery run (33/45) and accepted by the owner (Truly Type)",
       "labelSource": "owner 2026-12-02 (review band)",
+      "calibration": true,
       "candidate": {
         "id": "minimalgallery-trulytype-com",
         "source": "minimalgallery",
@@ -1300,6 +1301,7 @@
       "labelStatus": "confirmed",
       "basis": "held in the review band of the AI design batch (#394, 35/45) and accepted by the owner: logo explorations for an AI start-up made in Midjourney and Figma; an image post, filed as one picture under Branding",
       "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "calibration": true,
       "candidate": {
         "id": "1932899293314101747",
         "url": "https://x.com/jameygannon/status/1932899293314101747",
@@ -1315,6 +1317,7 @@
       "labelStatus": "confirmed",
       "basis": "held in the review band of the AI design batch (#394, 36/45) and accepted by the owner: bloom face-serum packaging (Midjourney + Photoshop + Nano Banana Pro); an image post, filed as one picture under Branding",
       "labelSource": "owner 2026-12-02 (review band, AI design batch)",
+      "calibration": true,
       "candidate": {
         "id": "2013232145217568987",
         "url": "https://x.com/Dari_Designs/status/2013232145217568987",
