@@ -57,5 +57,5 @@
 ## 检查
 
 - `npm test --prefix website`：250 通过。`npm run build --prefix website` 成功。
-- 首页拆分线：本机 zh 22.87 KB、en 21.73 KB（上限 24，CI 的 x64 gzip 约大 0.35 KB）。笔记是正常长度，没有为压线剪短。
+- 首页拆分线：合并 master 后本机 zh 22.10 KB、en 20.99 KB（上限 24，CI 的 x64 gzip 约大 0.35 KB）。笔记是正常长度，没有为压线剪短。
 - 本机 `node website/server.mjs` 打开首页和 B 站条目、茶味图标的详情页：新卡片排在第一页，封面、AI 小标正常；B 站详情页点击前只显示封面，作者和“在哔哩哔哩观看”链接正常。
