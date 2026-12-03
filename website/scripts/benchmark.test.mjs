@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [39, 42]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [53, 42]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -59,6 +59,12 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual([aiBand.length, aiBand.filter(i => i.label === 'accept').map(i => i.candidate.handle)], [12, ['jameygannon', 'Dari_Designs']]);
   assert.ok(aiBand.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.calibration));
   assert.deepEqual(by('x-2056625294078079350').expected.vetoes, ['promo']);
+  // AI design batch 2 review band (#397, owner 2026-12-03): all fourteen rejected; animating someone else's images is not-original,
+  // a seller of 3D asset packs showing an editor is promo, the rest are quality or scope rejects without a veto.
+  const ai2 = items.filter(i => i.labelSource === 'owner 2026-12-03 (review band, AI design batch 2)');
+  assert.deepEqual([ai2.length, ai2.filter(i => i.label === 'accept').length], [14, 0]);
+  assert.ok(ai2.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.calibration));
+  assert.deepEqual(ai2.filter(i => i.expected).map(i => [i.candidate.handle, i.expected.vetoes]), [['vikktorrrre', ['not-original']], ['hamster_wat', ['promo']]]);
 });
 
 const item = (id, rubric, label, extra = {}) => ({ id, rubric, label, source: 'x', ...extra });
