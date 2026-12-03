@@ -12178,6 +12178,281 @@ export const inspirationItems = [
       "text": "Took some time, but here’s a Tint Colour settings screen for an upcoming app I’m working on 🌈👀\n\nThe animation comprises of _actual_ UIKit components, so dark mode, dynamic type, etc. are fully supported. Also, couldn’t resists using the private variableBlur CAFilter! 😁",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-dilumsanjaya-582082",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Strawberry Corner, a café you can wander",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "url": "https://x.com/DilumSanjaya/status/2111864428010582082",
+    "source": "link-only",
+    "focus": {
+      "zh": "用 Opus 5.5 做的小咖啡店网站概念：左边一栋手绘感的三维街角小楼，右边是菜单、单品详情、活动日历和购物袋，衬线斜体标题、草莓红按钮和便签纸贴条把每一页都包成同一家店。作者先画了一张店的插画，再一页页和 Opus 来回商量、给设计意见。",
+      "en": "A small coffee-shop site concept made with Opus 5.5: a hand-drawn-looking 3D corner building on the left, and on the right a menu, product details, an events calendar and a basket, with italic serif titles, strawberry-red buttons and paper-tape labels wrapping every page in the same shop. The maker drew the shop first, then went page by page with Opus, giving design feedback."
+    },
+    "application": {
+      "zh": "先画一张定调的插画，再逐页和模型商量，整站跟着那张图走",
+      "en": "Draw one illustration that sets the tone, then work page by page with the model so the site follows it"
+    },
+    "publisher": "Dilum Sanjaya (@DilumSanjaya)",
+    "kind": "social-post",
+    "designer": "Dilum Sanjaya",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T12:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2111864428010582082",
+      "author": "Dilum Sanjaya",
+      "handle": "DilumSanjaya",
+      "date": "2026-10-18",
+      "lang": "en",
+      "text": "A cozy website concept for a small coffee shop. \n\nDesigned to give customers a warm, unique experience they’ll love and keep coming back to.\n\nMade with Opus 5.5",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-devxnuj-581717-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Polished Snow in dithered sunlight",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "url": "https://x.com/devxnuj/status/2081344559389581717/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "品牌设计师用 Midjourney 给 Polished Snow 做的品牌图片：希腊神庙、橄榄树、白屋和远山，全部做成点阵抖动的像素质感，色调是暖粉、赭石和淡蓝。这一张是神庙。",
+      "en": "Brand imagery a brand designer made with Midjourney for Polished Snow: a Greek temple, olive trees, white houses and distant mountains, all rendered as dithered pixel texture in warm pink, ochre and pale blue. This picture is the temple."
+    },
+    "application": {
+      "zh": "整套图统一成一种抖动点阵质感，题材再多也像同一个品牌",
+      "en": "Give every image the same dithered texture, and varied subjects still read as one brand"
+    },
+    "publisher": "Dev Nath (@devxnuj)",
+    "kind": "social-post",
+    "designer": "Dev Nath",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T12:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2081344559389581717",
+      "author": "Dev Nath",
+      "handle": "devxnuj",
+      "date": "2026-07-26",
+      "lang": "en",
+      "text": "Brand imagery made with Midjourney for Polished Snow",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-marcelkargul-049121-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Stellar on two red stamps",
+    "category": "practice",
+    "tag": "Print",
+    "ai": true,
+    "url": "https://x.com/marcelkargul/status/2046963422756049121/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "用 Figma 和 Midjourney 做的品牌延展，做成两枚邮票：一枚是橙红单色线描的地铁站台，压着大号无衬线小写字“stellar”；另一枚一半留白写一句标语，一半是车厢里看窗外的女孩。编号 01、02 让它像一套。",
+      "en": "Branding work in progress made with Figma and Midjourney, shown as two stamps: one is a single-colour orange-red line drawing of a metro platform under a big lowercase sans “stellar”; the other is half blank space with a tagline and half a girl looking out of a train window. Numbers 01 and 02 make them a set."
+    },
+    "application": {
+      "zh": "AI 只出单色插图，排版、齿孔边和编号在 Figma 里收成一套",
+      "en": "Let the AI make only single-colour drawings; type, perforated edges and numbering are set in Figma"
+    },
+    "publisher": "Marcel (@marcelkargul)",
+    "kind": "social-post",
+    "designer": "Marcel Kargul",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T12:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2046963422756049121",
+      "author": "Marcel",
+      "handle": "marcelkargul",
+      "date": "2026-04-22",
+      "lang": "en",
+      "text": "branding work in progress…\n\nmade with Figma and Midjourney",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-designbyaron-322602-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A race car on a red band",
+    "category": "practice",
+    "tag": "Poster",
+    "ai": true,
+    "url": "https://x.com/designbyaron/status/1985427160891322602/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "设计工作室负责人用 Midjourney 给一个未公开客户做的品牌视觉探索：黑底上一条红色横带，一辆赛车的侧影压在红白交界处，背景是速度拉出的细横线。同组还有弯道俯视和低角度跟拍。",
+      "en": "A brand visual exploration a studio founder made with Midjourney for an undisclosed client: a red band across black, a race car silhouette sitting on the line where red meets white, fine speed lines behind. The same set has a bird’s-eye curve and a low tracking shot."
+    },
+    "application": {
+      "zh": "只用黑、白、一抹红，一组图靠同一种色块切分保持一致",
+      "en": "Black, white and one red; the same colour split keeps the set consistent"
+    },
+    "publisher": "aron (@designbyaron)",
+    "kind": "social-post",
+    "designer": "Aron",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T12:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1985427160891322602",
+      "author": "aron",
+      "handle": "designbyaron",
+      "date": "2025-11-03",
+      "lang": "en",
+      "text": "branding visual exploration for [redacted] with midjourney",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-the_sycomore-451004-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Kido, a brand from three models",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "url": "https://x.com/The_Sycomore/status/2047741485219451004/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者试着让每个模型只做它最擅长的：Recraft V4 出软糖一样的“Kido”字标，Midjourney 出彩色花瓣的视觉语言，GPT-Image-2 把两者拼成整套品牌手册（标志变体、图标、标语页、周边、户外广告、App 界面）。一张图把流程和成品都摆了出来。",
+      "en": "The maker tried giving each model only what it does best: Recraft V4 for the gummy “Kido” wordmark, Midjourney for the colourful petal language, and GPT-Image-2 to combine them into a full kit (logo variants, icons, a tagline page, merch, outdoor ads, app screens). One image shows both the process and the result."
+    },
+    "application": {
+      "zh": "按模型分工：一个出标志、一个出视觉语言、一个拼成整套延展",
+      "en": "Split the work by model: one for the mark, one for the visual language, one to build the kit"
+    },
+    "publisher": "Sycomore (@The_Sycomore)",
+    "kind": "social-post",
+    "designer": "Sycomore",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T12:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2047741485219451004",
+      "author": "Sycomore",
+      "handle": "The_Sycomore",
+      "date": "2026-04-24",
+      "lang": "en",
+      "text": "Inspired by @jameygannon's post, I tried to see if it was possible to create a brand by using different models only for what they’re best at.\n\nRecraft V4 for the logo, Midjourney for the aesthetic, GPT-Image-2 for the kit .\n\nAnd… it’s surprising.",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-grinkevych-900523-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Fifty tea-note icons",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "url": "https://x.com/grinkevych/status/1902779435280900523/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者为一家日本茶店用 Midjourney 做了 50 多个茶味图标：花、果、坚果、木头、冰糖、矿石，白底、同样的角度和光线，像一组悬浮的产品照。串里写了做法：每个都保持一致的光和角度，糖和盐这类就拉近到微距，有些东西不写原名才画得对。",
+      "en": "Fifty-plus tea tasting-note icons the maker made with Midjourney for a Japanese tea shop: flowers, fruit, nuts, wood, rock sugar, minerals, on white with the same angle and light, like floating product shots. The thread explains the method: keep light and angle consistent, go macro for things like sugar and salt, and describe some things without their names to get them right."
+    },
+    "application": {
+      "zh": "整套图标先定死角度、光线和背景，再一个个生成",
+      "en": "Fix angle, light and background for the whole set before generating each icon"
+    },
+    "publisher": "dmytro (@grinkevych)",
+    "kind": "social-post",
+    "designer": "Dmytro Grinkevych",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T12:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1902779435280900523",
+      "author": "dmytro",
+      "handle": "grinkevych",
+      "date": "2025-03-20",
+      "lang": "en",
+      "text": "Last year, I made 50+ realistic tea tasting notes icons with Midjourney for a client managing a Japanese tea shop.\n\nThe whole thing turned out pretty fun, so here is a quick breakdown with close-ups.\n\n1/🧵",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "bilibili-BV1dGJQ69EfM",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A hilltop shop that holds a portfolio",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1dGJQ69EfM/",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者和 Claude 一起做的个人网站，从建模到宣传片都是：先是一块方块小岛，点进去就第一人称沿着溪水爬山，有晴雨、黄昏和星空，林子里有宝箱和僵尸；山顶一家白色便利店，货架上的每张唱片就是一件作品，点开看视频。",
+      "en": "A personal site the maker built with Claude, from the modelling to this promo: a block-built island you click into, then a first-person hike up a stream through sun, rain, dusk and stars, with chests and zombies in the woods; at the top a white convenience store whose shelf of records is the portfolio, each one opening a video."
+    },
+    "application": {
+      "zh": "把作品集变成一个地方：作品是货架上的东西，浏览就是走过去拿",
+      "en": "Make the portfolio a place: the work sits on shelves and browsing means walking up to it"
+    },
+    "publisher": "王师傅有1说1",
+    "kind": "platform-video",
+    "designer": "王师傅有1说1",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T12:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1dGJQ69EfM",
+      "channel": "王师傅有1说1",
+      "channelUrl": "https://space.bilibili.com/267661950",
+      "date": "2026-10-16",
+      "seconds": 62,
+      "poster": {
+        "url": "https://i1.hdslb.com/bfs/archive/ab286b6bdeea2337879c970157f97ace3af24f03.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    }
   }
 ];
 
