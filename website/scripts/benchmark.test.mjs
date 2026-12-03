@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [55, 42]);
+  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [74, 42]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -68,6 +68,14 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // The #399 gallery run's review band (owner 2026-12-03): both sites rejected on quality, no veto.
   const r399 = items.filter(i => i.labelSource === 'owner 2026-12-03 (review band, gallery run #399)');
   assert.deepEqual(r399.map(i => [i.id, i.label, i.labelStatus, !!i.expected]), ['minimalgallery-mariona-agency', 'csswinner-ttm-supply'].map(id => [`site-${id}`, 'reject', 'confirmed', false]));
+  // Takedowns after the library re-score (owner 2026-12-03): five reposts by curation accounts are not-original, the
+  // sexualised illustration is shock. The uncredited photo roundup (uisabor) is left out: the benchmark screens video posts only.
+  const t1203 = items.filter(i => i.labelSource === 'owner 2026-12-03 (takedown, library re-score)');
+  assert.deepEqual(t1203.map(i => [i.candidate.handle, i.label, i.expected.vetoes[0]]), [['motionographer', 'reject', 'not-original'], ['rebrandgallery', 'reject', 'not-original'], ['spottedinprod', 'reject', 'not-original'], ['visualatelier8', 'reject', 'not-original'], ['theShaneLevine', 'reject', 'not-original'], ['TayeRexx', 'reject', 'shock']]);
+  // The UI details review band (#402, owner 2026-12-03): three accepted, ten rejected on quality, no veto.
+  const uiBand = items.filter(i => i.labelSource === 'owner 2026-12-03 (review band, UI details batch)');
+  assert.deepEqual([uiBand.length, uiBand.filter(i => i.label === 'accept').map(i => i.candidate.handle)], [13, ['mike_matas', 'jeetnirnejak', 'samselikoff']]);
+  assert.ok(uiBand.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
 });
 
 const item = (id, rubric, label, extra = {}) => ({ id, rubric, label, source: 'x', ...extra });
