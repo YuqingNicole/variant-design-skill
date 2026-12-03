@@ -60,3 +60,10 @@
 - `npm test --prefix website`：250 通过。`npm run build --prefix website` 成功。
 - 首页脚本预算：5 条加进来后 zh 一度到 22.35 KB（上限 22）。CI 的 x64 gzip 比本机大约 0.35 KB（同一份数据本机 21.72，CI 22.06，测试失败信息现在会打印大小）。把 5 条的焦点句、名称压到一句话，去掉帖子正文末尾的 t.co 媒体链接后，本机 zh 21.60 KB（CI 约 21.95）。焦点句因此很短，细节放在“可以借的点子”和这份记录里。
 - 本机 `node website/server.mjs` 打开首页和 Bloomhead 详情页，新卡片排在第一页，封面、AI 小标和详情正常显示。
+
+## 维护者拍板与焦点句恢复（2026-12-03）
+
+- 待审的 14 条全部拒，`x-post-inbox.json` 里补了 14 行 rejected（`decidedBy: "owner"`，理由写在 `reason`），`benchmark.json` 加 14 条确认标签（`labelSource: "owner 2026-12-03 (review band, AI design batch 2)"`）：vikktorrrre 的四张原图是别人生成的，按 `not-original`；hamster_wat 卖 three.js、Unity、Blender 素材包，按 `promo`；handsher_NGU 改的是 Claude 自家界面，kevin_t_ngo 的角色像 Claude 吉祥物、像粉丝作品，这两条不带否决（设计类没有对应的否决码）；其余 10 条是质量拒。
+- `inspiration-split.test.mjs` 的首页线从 22 KB 提到 24 KB：索引每条一行，按设计就会随库变大；CI 的 x64 gzip 比本机大约 0.35 KB；真正把关的是 Playwright 的 125 KB 首页预算。
+- 之后把为了压线剪短的焦点句恢复成正常长度的中英文：这批 5 条按帧重写（它们在第一次提交前就已经压过一次，没有更早的长版本可取）；#395 的 Dari_Designs bloom 精华、jameygannon HURRICANE 两条取回剪之前的版本；#389 的 Linear Insights、Flighty、Attio、Notion 定价四条取回 PR 第一次推送（`2f55166`）里的版本，那已经是删过一轮的，更早的本地版本没有留下。#388 的网站批次没有剪过。
+- 恢复后本机首页拆分线 zh 22.63 KB（CI 约 23.0），低于 24；Playwright 实测首页脚本 118.6 KB（上限 125）。`npm test --prefix website` 250 通过，landing 套件 126 通过。

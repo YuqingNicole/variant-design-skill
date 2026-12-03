@@ -10621,8 +10621,8 @@ export const inspirationItems = [
     "url": "https://linear.app/insights",
     "source": "link-only",
     "focus": {
-      "zh": "黑底首屏是一片红色光点散布的数据场，下面居中「Instant insights. Durable dashboards.」→ 左对齐的「Instant analytics for any stream of work」，配两块半透明的界面切片：一张可点到单元格的透视表、一张按状态着色的散点图→ 「Combine insights into dashboards」后是一整块仪表盘：红灰堆叠的问题量柱状图、按优先级列出的未关 bug、一个大号「58m」中位分诊时长",
-      "en": "Black first screen: a field of scattered red data points over \"Instant insights. Durable dashboards.\" → left-aligned \"Instant analytics for any stream of work\" with two translucent slices of the interface, a pivot table you can click into one cell and a status-coloured scatter plot → \"Combine insights into dashboards\", then a whole dashboard: red-and-grey stacked bars of issue volume, open bugs by priority, and one big \"58m\" median triage time"
+      "zh": "黑底首屏是一片红色光点散布的数据场，下面居中「Instant insights. Durable dashboards.」→ 左对齐的「Instant analytics for any stream of work」，配两块半透明的界面切片：一张可点到单元格的透视表、一张按状态着色的散点图（「Drill down on any data point」「Zoom out to narrow in」）→ 「Combine insights into dashboards」后是一整块仪表盘：红灰堆叠的问题量柱状图、按优先级列出的未关 bug、一个大号「58m」中位分诊时长",
+      "en": "Black first screen: a field of scattered red data points over \"Instant insights. Durable dashboards.\" → left-aligned \"Instant analytics for any stream of work\" with two translucent slices of the interface, a pivot table you can click into one cell and a status-coloured scatter plot (\"Drill down on any data point\", \"Zoom out to narrow in\") → \"Combine insights into dashboards\", then a whole dashboard: red-and-grey stacked bars of issue volume, open bugs by priority, and one big \"58m\" median triage time"
     },
     "application": {
       "zh": "仪表盘和分析功能页：先用数据本身做氛围，再把表格、散点和单个大数字分开讲，每块只回答一个问题",
@@ -10677,8 +10677,8 @@ export const inspirationItems = [
     "url": "https://flighty.com/",
     "source": "link-only",
     "focus": {
-      "zh": "白底大标题「Get the truth when you travel」，下面两枚奖项（Apple Design Award 获奖、App of the Year 入围）→ 手握 iPhone 显示航线地图和「My Flights」，四周散着「Check in is now open」这样的状态卡，底部一条分段标签 Preflight / At the airport / After landing 切换整屏 → 切到深紫底的「My Flight Passport」：世界地图和累计数字 →「See why you’re delayed. Finally!」用闪电夜景配一张「Delayed 30m」的红色状态卡",
-      "en": "Big headline on white, \"Get the truth when you travel\", with two awards (Apple Design Award winner, App of the Year finalist) → a hand holding an iPhone with a route map and \"My Flights\", status cards such as \"Check in is now open\" scattered around it, and a segmented row at the bottom, Preflight / At the airport / After landing, that switches the whole screen → the deep-purple \"My Flight Passport\": a world map and running totals → \"See why you’re delayed. Finally!\" over a lightning-lit night scene with a red \"Delayed 30m\" status card"
+      "zh": "白底大标题「Get the truth when you travel」，下面两枚奖项（Apple Design Award 获奖、App of the Year 入围）→ 手握 iPhone 显示航线地图和「My Flights」，四周散着「Check in is now open」这样的状态卡，底部一条分段标签 Preflight / At the airport / After landing 切换整屏 → 切到深紫底的「My Flight Passport」：世界地图、454 次航班、93 931 km 等累计数字 → 媒体标志墙 →「See why you’re delayed. Finally!」用闪电夜景配一张「Delayed 30m」的红色状态卡",
+      "en": "Big headline on white, \"Get the truth when you travel\", with two awards (Apple Design Award winner, App of the Year finalist) → a hand holding an iPhone with a route map and \"My Flights\", status cards such as \"Check in is now open\" scattered around it, and a segmented row at the bottom, Preflight / At the airport / After landing, that switches the whole screen → the deep-purple \"My Flight Passport\": a world map and running totals such as 454 flights and 93,931 km → a press logo wall → \"See why you’re delayed. Finally!\" over a lightning-lit night scene with a red \"Delayed 30m\" status card"
     },
     "application": {
       "zh": "移动应用官网：按使用阶段（出发前、在机场、落地后）切换整屏，用真实的状态通知讲功能",
@@ -10929,8 +10929,8 @@ export const inspirationItems = [
     "url": "https://attio.com/pricing",
     "source": "link-only",
     "focus": {
-      "zh": "白底居中「Revenue around the clock.」和 Monthly / Annual 分段开关（「Save 20%」）→ 四张圆角卡 Free、Plus、Pro、Ultra，Pro 卡描蓝边并带「Most popular」→ 「Compare plans and features ↓」后一面细线格子的客户标志墙 →「Compare plans」：吸顶表头在滚动后压缩成一行「Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo」，Pro 整列浅蓝底，只有 Pro 的按钮是蓝色实心",
-      "en": "\"Revenue around the clock.\" centred on white with a Monthly / Annual switch (\"Save 20%\") → four rounded cards, Free, Plus, Pro and Ultra; Pro has a blue outline and \"Most popular\" → after \"Compare plans and features ↓\", a customer logo wall in a hairline grid → \"Compare plans\": the sticky header compresses on scroll into one line, \"Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo\", the whole Pro column is tinted pale blue, and only Pro has a solid blue button"
+      "zh": "白底居中「Revenue around the clock.」和 Monthly / Annual 分段开关（「Save 20%」）→ 四张圆角卡 Free、Plus、Pro、Ultra，每张左上一个小图标，Pro 卡描蓝边并带「Most popular」→ 「Compare plans and features ↓」后一面细线格子的客户标志墙 →「Compare plans」：吸顶表头在滚动后压缩成一行「Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo」，Pro 整列浅蓝底，按钮只有 Pro 是蓝色实心、Ultra 是黑色",
+      "en": "\"Revenue around the clock.\" centred on white with a Monthly / Annual switch (\"Save 20%\") → four rounded cards, Free, Plus, Pro and Ultra, each with a small icon top left; Pro has a blue outline and \"Most popular\" → after \"Compare plans and features ↓\", a customer logo wall in a hairline grid → \"Compare plans\": the sticky header compresses on scroll into one line, \"Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo\", the whole Pro column is tinted pale blue, and only Pro has a solid blue button, Ultra a black one"
     },
     "application": {
       "zh": "定价对比表：推荐方案整列铺浅色底，滚动后表头压成一行价格",
@@ -10957,8 +10957,8 @@ export const inspirationItems = [
     "url": "https://www.notion.com/pricing",
     "source": "link-only",
     "focus": {
-      "zh": "白底左对齐大标题「One tool to run your company.」，同一行接一排客户标志 → Pay monthly / Pay yearly 开关和右侧货币选择 → 四个方案分成两组：浅色底的「Essentials for staying organized.」和米色底、配 Notion 风格线描插画的「The AI workspace for work that matters.」（Business 标「Recommended」），Business 才有黑色实心按钮 → 对比表按 Content、Sharing & collaboration、Notion AI 分组，表头吸顶",
-      "en": "A left-aligned headline on white, \"One tool to run your company.\", with a row of customer logos on the same line → a Pay monthly / Pay yearly switch and a currency picker on the right → the four plans split into two groups: \"Essentials for staying organized.\" on a light ground and \"The AI workspace for work that matters.\" on beige with a Notion-style line illustration (Business marked \"Recommended\"); only Business has a solid black button → a comparison table grouped into Content, Sharing & collaboration and Notion AI, with a sticky header"
+      "zh": "白底左对齐大标题「One tool to run your company.」，同一行接一排客户标志 → Pay monthly / Pay yearly 开关和右侧货币选择 → 四个方案分成两组：浅色底的「Essentials for staying organized.」（Free、Plus）和米色底、配 Notion 风格线描插画的「The AI workspace for work that matters.」（Business 带「Recommended」、Enterprise），Business 才有黑色实心按钮 → 一段 OpenAI 的衬线引语 → 对比表按 Content、Sharing & collaboration、Notion AI 分组，表头吸顶",
+      "en": "A left-aligned headline on white, \"One tool to run your company.\", with a row of customer logos on the same line → a Pay monthly / Pay yearly switch and a currency picker on the right → the four plans split into two groups: \"Essentials for staying organized.\" on a light ground (Free, Plus) and \"The AI workspace for work that matters.\" on beige with a Notion-style line illustration (Business, marked \"Recommended\", and Enterprise); only Business has a solid black button → a serif quote from OpenAI → a comparison table grouped into Content, Sharing & collaboration and Notion AI, with a sticky header"
     },
     "application": {
       "zh": "方案多时的定价页：按用途把方案分成两组底色，让访客先选组、再选档",
@@ -11343,8 +11343,8 @@ export const inspirationItems = [
     "url": "https://x.com/Dari_Designs/status/2013232145217568987/photo/2",
     "source": "link-only",
     "focus": {
-      "zh": "面部精华包装概念：钴蓝方瓶上一朵手绘白花，红色花心和滴管帽同色，正面只有 bloom 字标和三行粗体品名。作者用 Midjourney、Photoshop 和 Nano Banana Pro 做成。",
-      "en": "A face-serum packaging concept: one hand-painted white flower on a cobalt bottle, its red centre matching the dropper cap, with only a bloom wordmark and a three-line bold name on the front. Made with Midjourney, Photoshop and Nano Banana Pro."
+      "zh": "一个面部精华的包装概念：钴蓝方瓶上压一朵手绘感的白色大花，花心一个红点，和胖胖的红色滴管帽同色；正面只有小写的 bloom 字标、三行粗体的 Calming Face Serum 和三行功效小字。帖子另一张是穿同色蓝白毛衣的模特在滴精华。作者写明流程：Midjourney、Photoshop、Nano Banana Pro。",
+      "en": "A packaging concept for a face serum: one big hand-painted white flower on a cobalt square bottle, its red centre matching the chunky red dropper cap; the front carries only a lowercase bloom wordmark, Calming Face Serum in three bold lines and three small lines of benefits. The post’s other picture is a model in a matching blue-and-white jumper using the serum. The maker gives the pipeline: Midjourney, Photoshop and Nano Banana Pro."
     },
     "application": {
       "zh": "一个图形加两种颜色撑起整个包装，瓶盖也算进配色",
@@ -11382,8 +11382,8 @@ export const inspirationItems = [
     "url": "https://x.com/jameygannon/status/1932899293314101747/photo/3",
     "source": "link-only",
     "focus": {
-      "zh": "给 AI 创业公司做的标志探索：每张都是一个白色标志压在虚焦、带颗粒的照片上，这张是云层上的圆环和 HURRICANE 字标。作者用 Midjourney 和 Figma 做成。",
-      "en": "Logo explorations for an AI start-up, each a white mark over a blurred, grainy photo; this one is a ringed circle and HURRICANE wordmark over clouds. Made with Midjourney and Figma."
+      "zh": "给一家 AI 创业公司做的标志探索，四张图都是一个白色标志压在一张虚焦、带颗粒的照片上：草叶上的同心圆旋涡、跑步的腿上的 RUNNERS high（粗黑体配手写体）、云层上带弧线的圆环和 HURRICANE 字标、草丛里的墨点星形。作者说是用 Midjourney 和 Figma 做的。这里是云层上的 HURRICANE。",
+      "en": "Logo explorations for an AI start-up, each picture one white mark over a blurred, grainy photograph: concentric swirls over leaves, RUNNERS high (bold sans with a script word) over running legs, a ringed circle and HURRICANE wordmark over clouds, an ink-splat star in a flower bed. The maker says they were made in Midjourney and Figma. This one is HURRICANE over clouds."
     },
     "application": {
       "zh": "先生成一组有情绪的照片，再把白色标志放上去看哪个方向站得住",
@@ -11421,8 +11421,8 @@ export const inspirationItems = [
     "url": "https://x.com/gizakdag/status/2109369476705914922/photo/2",
     "source": "link-only",
     "focus": {
-      "zh": "Midjourney 出标志、Opus 5.5 做延展的品牌。",
-      "en": "A brand with its mark from Midjourney and its rollout from Opus 5.5."
+      "zh": "作者说标志用 Midjourney V8.2 生成、整套延展交给 Opus 5.5：一朵橙色百合从侧脸人头里长出来，边缘像喷漆一样发毛；橙黑两色铺到黑色易拉罐、公交站灯箱海报「LET YOUR HEAD BLOOM.」、帆布袋和刺绣棒球帽上。这里是第 2 张，手握的黑罐。",
+      "en": "The maker says the mark came from Midjourney V8.2 and the whole rollout from Opus 5.5: an orange lily growing out of a head in profile, its edges fuzzy like spray paint, carried in orange and black onto a black can, a bus-shelter poster reading 'LET YOUR HEAD BLOOM.', a tote and an embroidered cap. This is picture 2, the can held in a hand."
     },
     "application": {
       "zh": "图像模型只出标志，延展交给另一个模型，一橙一黑撑起整套",
@@ -11460,8 +11460,8 @@ export const inspirationItems = [
     "url": "https://x.com/rushilshah_life/status/1936042041760264202/photo/1",
     "source": "link-only",
     "focus": {
-      "zh": "Midjourney 探索的香水方向，只有瓶子是清楚的。",
-      "en": "A perfume direction explored in Midjourney; only the bottle is sharp."
+      "zh": "作者用 Midjourney 探索的香水品牌方向 SÉLEN：人像被拉成橙色和蓝紫色的光痕，五官都化开，只有手里那只竖纹玻璃瓶是清楚的；顶上一行细衬线品牌字，底部一句「Unseen • Yet unforgettable.」，四周留着圆角黑边。",
+      "en": "SÉLEN, a perfume direction the maker explored in Midjourney: the figure smears into streaks of orange and blue-violet light until the face dissolves, and only the ribbed glass bottle in the hand stays sharp; a thin serif wordmark at the top, one line at the bottom, 'Unseen • Yet unforgettable.', inside a rounded black frame."
     },
     "application": {
       "zh": "只让产品清楚，模糊本身就在说“看不见的香味”",
@@ -11499,8 +11499,8 @@ export const inspirationItems = [
     "url": "https://x.com/wozu_co/status/2042171413407101043",
     "source": "link-only",
     "focus": {
-      "zh": "点像素狗，它去闻绿植；Claude Code、Nano Banana、Firefly 分工做成。",
-      "en": "Click the pixel dog and it sniffs the plant; made with Claude Code, Nano Banana and Firefly."
+      "zh": "白底首屏只有两行斜体衬线大标题、一段说明和两个按钮，底部一条像素画场景：沙发、绿植、坐在台灯下敲电脑的人；点沙发上的黑狗，它跳下来去闻绿植再跑回原位。作者说 Claude Code 写需求，Nano Banana 画像素图，Firefly 做动画。",
+      "en": "A white hero with only two lines of big italic serif, a short paragraph and two buttons, above a strip of pixel art: a sofa, a plant and a man typing under a desk lamp; click the black dog on the sofa and it hops down, sniffs the plant and runs back. The maker says Claude Code wrote the spec, Nano Banana drew the pixels and Firefly animated them."
     },
     "application": {
       "zh": "干净的首屏留一个可点的小角色，图和动画分给不同的 AI 工具",
@@ -11537,8 +11537,8 @@ export const inspirationItems = [
     "url": "https://x.com/designerdaniyel/status/2108100551892414535",
     "source": "link-only",
     "focus": {
-      "zh": "对 Claude 描述着做的作品集，文件夹打开是作品墙。",
-      "en": "A portfolio described to Claude; its folders open onto a wall of work."
+      "zh": "作者说是对 Claude（Opus 5.5）描述着做的作品集：浅灰底中央一句「I'm Dan / Product designer」，四周散着 About、Projects、Playground 三个彩色文件夹和一张黑色 Contact me 卡；打开 Playground 是一面可拖动、可缩放的作品墙，Projects 是三张大卡，About 页的人像线稿下有 Short、Long 等按钮切换造型。",
+      "en": "A portfolio the maker built by describing it to Claude (Opus 5.5): 'I'm Dan / Product designer' centred on light grey, with three coloured folders, About, Projects and Playground, and a black Contact me card scattered around it; Playground opens onto a wall of work you can drag and zoom, Projects onto three big cards, and buttons such as Short and Long restyle the line portrait on the About page."
     },
     "application": {
       "zh": "用桌面文件夹当导航，作品多的部分做成可拖动的画布",
@@ -11575,8 +11575,8 @@ export const inspirationItems = [
     "url": "https://x.com/hayashimon1/status/2108913484805406859",
     "source": "link-only",
     "focus": {
-      "zh": "只用指令让 Claude 在 Blender 里搭出的雨夜洗衣店。",
-      "en": "A rainy-night laundry Claude built in Blender from instructions alone."
+      "zh": "作者只给 Claude Opus 5.5 下指令、自己不碰 Blender，搭出一间雨夜里的投币洗衣店：日光灯管、叠放的不锈钢烘干机和洗衣机、编号牌和价签、蓝色水桶、窗外斜落的雨；镜头慢慢推进。串里写了完整流程：先给目标图，再逐处指出哪里不像让它改。",
+      "en": "A coin laundry on a rainy night that the maker built only by instructing Claude Opus 5.5, never touching Blender: strip lights, stacked steel dryers and washers with number plates and price tags, a blue bucket, rain slanting past the window, the camera slowly pushing in. The thread lays out the process: give it a target image, then point out what doesn't match until it fixes each part."
     },
     "application": {
       "zh": "先给模型一张目标图，再一层层指出哪里不像，让它逐处改",
