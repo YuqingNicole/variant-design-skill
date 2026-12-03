@@ -418,3 +418,25 @@ Also counted here: three sites whose capture reached a block page instead of the
 3. **The Videos tab holds up.** 27 of 33 accept. Three are vetoed: Paper Phone looks like filmed live action despite its AI tags; Night Watchman's Lullaby reads as a branded film for an AI voice assistant; and the Blender penguin, rendered from AI-written code, is outside the AI-video scope by the rule's own words. The tab was screened recently, against this rubric.
 4. **Design in motion has the most vetoes (28 of 156)**: AI-tool promotion (see (c)), curation reposts (`not-original`: Motionographer, Rebrand gallery, Visual Atelier 8, spottedinprod, Shane Levine) and a few off-scope posts (a declassified-documents video, an illustration timelapse). These, plus the 48 entries that total under 27, are the clearest candidates for the owner's weekly takedown look, with the owner-added caveat in (c).
 5. **This is one reading per entry**, as in a weekly run. A single total has a few points of noise, so a review-band result is a prompt for a look, not a verdict. Nothing was removed. The next step is the owner's: decide the `promo` calibration question in (c), then use the reject and veto lists for takedowns.
+
+## Owner decisions (2026-12-03)
+
+The owner took down the entries below as genuine problems (29 entries; the library goes from 411 to 382 before the UI-detail additions). Entry, `x-media.json`, facet, link-preview and `library-scores.json` records are gone; X inbox rows are `rejected` with `decidedBy: "owner"`, and rows were added for the three posts that came in by hand from recent.design.
+
+- **Reposts by curation accounts** (`not-original`): Motionographer's Food Forest: Ketelbroek (Freek Freriks), Rebrand's Onest identity (BR*Studio), spottedinprod's Grok Bot upsell sheet, Visual Atelier 8's 'Bloom' (Teknosis), and Shane Levine's Lucky Air Balloon identity (credited to @turbodesignco). @motionographer, @rebrandgallery, @spottedinprod and @visualatelier8 are now in the X discovery `skipHandles`.
+- **x-uisabor-296658-01 to -20**: an uncredited "20 landing page designs" roundup.
+- **Figma help-centre pages** `export` and `history`: documentation, not designed sites. The "Documentation pages" collection falls to 5 reviewed members and unpublishes in production.
+- **Lemon Squeezy**: the site is now a shutdown notice.
+- **x-tayerexx-188180**: sexualised character illustration (`shock`).
+
+Kept: Aesop, Lovable and Nothing. Their vetoes came from a bot wall or a pop-up over the capture, and the sites themselves are fine.
+
+Did the original makers post these themselves on X? This was checked with X search in Ego Lite on 2026-12-03:
+
+- **Lucky Air Balloon**: Shane Levine's X bio reads "Founder @turbodesignco", and on 2026-11-19 he posted about "one of my favorite details *we* added" to the Lucky Air Balloon page. The post is most likely the studio founder showing his studio's own work, so the `not-original` veto is probably wrong for it. @turbodesignco has no post of its own about the project. It is a candidate for a re-add if the owner agrees.
+- **Food Forest: Ketelbroek**: the artist's handle credited elsewhere, @freek3d, no longer exists. Every X post found was a repost (Motionographer, 80 Level, Houdini.School, A Ftelina, MG25).
+- **Bloom (Teknosis)**: there is no Teknosis account on X; the work appears only through reposts (Visual Atelier 8, PixlPin, Design Everywhere).
+- **Onest (BR*Studio)**: no post by the studio was found, only Rebrand's.
+- **Grok Bot upsell sheet**: the designer is not named anywhere.
+
+The six X video takedowns (the five reposts and TayeRexx) are now confirmed rejects in `website/content/benchmark.json`. The photo roundup and the three hand-added sites are not: the benchmark screens only video posts and sites that have a discovery source.

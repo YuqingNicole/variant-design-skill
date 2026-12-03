@@ -69,3 +69,7 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 - **排除词**加 `-#dreaminadramastudio`。“create your own”也想加，但最长的关键词查询会超过 X 的 500 字上限，交给预过滤。
 - **跳过账号**：上面 5 个账号的主页近一周几乎全是工具投放或同一部同人连载，进 `skipHandles`，原因写了看到的帖子。
 - **作者名单**：#381 建议的 3 位看了近期帖子。加 @HaileyAILabs（真人实拍加复古剪纸动画的短片）和 @Artedeingenio（定格、纸偶风格的原创短片；也发 Bruce Lee 对战游戏角色和 `--sref` 风格分享，交给筛选）。@seiiiiiiiiiiru 近期是 OpenArt 比赛推广、#DreaminaAI 音频推广和技术实验，没有成片，进 `declined`；要收的话先从 `declined` 删掉再 `add`。
+
+## 跳过策展号（2026-12-03）
+
+库重打分（`docs/research/2026-12-03-library-scores.md`）后维护者撤下 5 条策展号或转发帖。其中 4 个是只发别人作品的策展号，进 `skipHandles`：@motionographer（转 Freek Freriks 的《Food Forest》）、@rebrandgallery（转 BR*Studio 的 Onest）、@spottedinprod（转录别家产品的界面，这次是 X 的 Grok 升级弹层）、@visualatelier8（转 Teknosis 的《Bloom》）。@theShaneLevine 是设计师本人，那条只是发了 @turbodesignco 的作品，不进跳过名单。

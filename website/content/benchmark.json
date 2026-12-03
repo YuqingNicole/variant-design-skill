@@ -1681,6 +1681,318 @@
         "link": "https://ttm.supply/",
         "title": "TTM - Templates That Move"
       }
+    },
+    {
+      "id": "x-2112916128167076189",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published in the library and taken down by the owner after the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md): repost by a curation account: Food Forest: Ketelbroek is Freek Freriks' film",
+      "labelSource": "owner 2026-12-03 (takedown, library re-score)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "2112916128167076189",
+        "url": "https://x.com/motionographer/status/2112916128167076189",
+        "handle": "motionographer",
+        "likes": 262
+      }
+    },
+    {
+      "id": "x-2117580278608609336",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published in the library and taken down by the owner after the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md): repost by a curation account: the Onest identity is BR*Studio's work",
+      "labelSource": "owner 2026-12-03 (takedown, library re-score)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "2117580278608609336",
+        "url": "https://x.com/rebrandgallery/status/2117580278608609336",
+        "handle": "rebrandgallery",
+        "likes": 523
+      }
+    },
+    {
+      "id": "x-2113814891475722437",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published in the library and taken down by the owner after the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md): repost by a curation account: a screen recording of X's Grok Bot upsell sheet, its designer not credited",
+      "labelSource": "owner 2026-12-03 (takedown, library re-score)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "2113814891475722437",
+        "url": "https://x.com/spottedinprod/status/2113814891475722437",
+        "handle": "spottedinprod"
+      }
+    },
+    {
+      "id": "x-2113989522723893561",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published in the library and taken down by the owner after the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md): repost by a curation account: 'Bloom' is by Teknosis",
+      "labelSource": "owner 2026-12-03 (takedown, library re-score)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "2113989522723893561",
+        "url": "https://x.com/visualatelier8/status/2113989522723893561",
+        "handle": "visualatelier8"
+      }
+    },
+    {
+      "id": "x-2116219986020880404",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published in the library and taken down by the owner after the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md): posted as work \"by @turbodesignco\", not the poster's own",
+      "labelSource": "owner 2026-12-03 (takedown, library re-score)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "2116219986020880404",
+        "url": "https://x.com/theShaneLevine/status/2116219986020880404",
+        "handle": "theShaneLevine"
+      }
+    },
+    {
+      "id": "x-2120695954689188180",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published in the library and taken down by the owner after the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md): sexualised character illustration (cleavage framed as the subject, garters and thigh-highs)",
+      "labelSource": "owner 2026-12-03 (takedown, library re-score)",
+      "expected": {
+        "vetoes": [
+          "shock"
+        ]
+      },
+      "candidate": {
+        "id": "2120695954689188180",
+        "url": "https://x.com/TayeRexx/status/2120695954689188180",
+        "handle": "TayeRexx",
+        "likes": 197
+      }
+    },
+    {
+      "id": "x-2020850857819205700",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 40/45 from frames) and accepted by the owner: LoveFrom's electric Ferrari interior: physical controls and digital gauges designed as one interface; accepted as a UI detail although it is a whole interior",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "2020850857819205700",
+        "url": "https://x.com/mike_matas/status/2020850857819205700",
+        "handle": "mike_matas",
+        "likes": 8423
+      }
+    },
+    {
+      "id": "x-2085725970720591984",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 36/45 from frames) and accepted by the owner: a booking date range picker whose fill and knobs move on a spring with the colour a beat behind, so a preset switch reads as one motion",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "2085725970720591984",
+        "url": "https://x.com/jeetnirnejak/status/2085725970720591984",
+        "handle": "jeetnirnejak",
+        "likes": 1365
+      }
+    },
+    {
+      "id": "x-1848432262075101208",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 34/45 from frames) and accepted by the owner: one spinner sized by the font that fits in a button, an input or beside text",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "1848432262075101208",
+        "url": "https://x.com/samselikoff/status/1848432262075101208",
+        "handle": "samselikoff",
+        "likes": 401
+      }
+    },
+    {
+      "id": "x-1957854026630074470",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 33/45 from frames) and rejected by the owner: `hover:not-[:has(:hover)]` stops the card highlighting when a child is hovered; useful, but the picture is a plain list",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "1957854026630074470",
+        "url": "https://x.com/nandafyi/status/1957854026630074470",
+        "handle": "nandafyi",
+        "likes": 896
+      }
+    },
+    {
+      "id": "x-1916524953773486312",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 33/45 from frames) and rejected by the owner: hover a word for two alternatives and press a number key to replace it; a good idea in a bare prototype",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "1916524953773486312",
+        "url": "https://x.com/hobdaydesign/status/1916524953773486312",
+        "handle": "hobdaydesign",
+        "likes": 62
+      }
+    },
+    {
+      "id": "x-2097400239162351924",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 33/45 from frames) and rejected by the owner: a liquid-glass nav morphing into search and notifications; well timed, but the glass look is a common current one",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "2097400239162351924",
+        "url": "https://x.com/renzobianchi_/status/2097400239162351924",
+        "handle": "renzobianchi_",
+        "likes": 902
+      }
+    },
+    {
+      "id": "x-1752624600461009380",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 33/45 from frames) and rejected by the owner: an unshipped app icon press animation; pretty, but only a concept",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "1752624600461009380",
+        "url": "https://x.com/avstorm/status/1752624600461009380",
+        "handle": "avstorm",
+        "likes": 3360
+      }
+    },
+    {
+      "id": "x-1942817222767878391",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 32/45 from frames) and rejected by the owner: a dense data grid for 13-inch laptops with expandable rows; a real problem, a familiar picture",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "1942817222767878391",
+        "url": "https://x.com/virgil_pana/status/1942817222767878391",
+        "handle": "virgil_pana",
+        "likes": 497
+      }
+    },
+    {
+      "id": "x-2122676799633285289",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 32/45 from frames) and rejected by the owner: a nurse-station dashboard sidebar that drags wider or collapses to an icon rail; synthetic data, concept work",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "2122676799633285289",
+        "url": "https://x.com/ikramhsakib/status/2122676799633285289",
+        "handle": "ikramhsakib",
+        "likes": 389
+      }
+    },
+    {
+      "id": "x-1977479721358078110",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 32/45 from frames) and rejected by the owner: a search icon that expands into an input with a blur transition and an empty state; common",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "1977479721358078110",
+        "url": "https://x.com/aydahnizzy/status/1977479721358078110",
+        "handle": "aydahnizzy",
+        "likes": 272
+      }
+    },
+    {
+      "id": "x-2100464789671870789",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 32/45 from frames) and rejected by the owner: a download button that morphs into a progress bar with percent and seconds left; common",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "2100464789671870789",
+        "url": "https://x.com/ujjwalagg2603/status/2100464789671870789",
+        "handle": "ujjwalagg2603",
+        "likes": 173
+      }
+    },
+    {
+      "id": "x-2041076961162702868",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 32/45 from frames) and rejected by the owner: an inline table date picker with presets such as This week and Last quarter; common",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "2041076961162702868",
+        "url": "https://x.com/dejvdesign/status/2041076961162702868",
+        "handle": "dejvdesign",
+        "likes": 152
+      }
+    },
+    {
+      "id": "x-2121378128098734216",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the UI details batch (#402, 32/45 from frames) and rejected by the owner: a cleanup of Claude Code's project settings screen; the author works at Anthropic and shows their own product, and the picture is small",
+      "labelSource": "owner 2026-12-03 (review band, UI details batch)",
+      "candidate": {
+        "id": "2121378128098734216",
+        "url": "https://x.com/gem_ray/status/2121378128098734216",
+        "handle": "gem_ray",
+        "likes": 147
+      }
     }
   ]
 }
