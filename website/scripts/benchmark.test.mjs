@@ -46,7 +46,9 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // The 2026-12-02 decisions: two sites accepted, a case grid and six AI videos rejected (two for an unconfirmed maker, four on quality).
   const dec = items.filter(i => i.labelSource === 'owner 2026-12-02 (review band)');
   assert.deepEqual([dec.length, dec.filter(i => i.label === 'accept').map(i => i.id)], [9, ['site-minimalgallery-trulytype-com', 'site-minimalgallery-albumcolors-com']]);
-  assert.ok(dec.every(i => i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
+  // Three owner-confirmed accepts became design calibration items on 2026-12-03 (screening-rubric.mjs CALIBRATION.design).
+  const calibrated = new Set(['site-minimalgallery-trulytype-com', 'x-1932899293314101747', 'x-2013232145217568987']);
+  assert.ok(dec.every(i => i.labelStatus === 'confirmed' && Boolean(i.calibration) === calibrated.has(i.id) && !i.expected));
   assert.ok(dec.filter(i => i.rubric === 'video').every(i => !SCREENABLE.includes(i.source)), 'the video decisions wait for a Vimeo or Bilibili screening path');
   // The #392 review band (owner, 2026-12-02): all three sites rejected; Broadside sells NFT avatars, so its expected veto is promo.
   const r392 = items.filter(i => i.labelSource === 'owner 2026-12-02 (review band, #392)');
@@ -57,7 +59,7 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // and a camp sign-up page are promo, a poster archive of other brands' work and an idea credited to someone else are not-original.
   const aiBand = items.filter(i => i.labelSource === 'owner 2026-12-02 (review band, AI design batch)');
   assert.deepEqual([aiBand.length, aiBand.filter(i => i.label === 'accept').map(i => i.candidate.handle)], [12, ['jameygannon', 'Dari_Designs']]);
-  assert.ok(aiBand.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.calibration));
+  assert.ok(aiBand.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && Boolean(i.calibration) === calibrated.has(i.id)));
   assert.deepEqual(by('x-2056625294078079350').expected.vetoes, ['promo']);
   // AI design batch 2 review band (#397, owner 2026-12-03): all fourteen rejected; animating someone else's images is not-original,
   // a seller of 3D asset packs showing an editor is promo, the rest are quality or scope rejects without a veto.

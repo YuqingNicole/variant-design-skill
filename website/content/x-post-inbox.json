@@ -131,10 +131,19 @@
           "out-of-scope"
         ],
         "scores": {},
-        "at": "2026-12-03T08:40:34.860Z",
-        "reason": "Veto promo, out-of-scope: The post shows off a model ('Opus 5.6/Next, using Blender. It's over for video/image gen models'), and the penguin short is a Blender render driven by AI-written code rather than generative video or image output, so it falls outside the AI-video scope.",
+        "at": "2026-12-03T11:37:16.446Z",
+        "reason": "Veto promo, out-of-scope: The post presents the penguin short as a showcase for an AI model (\"It's over for video/image gen models\"), not as a story in its own right, and it was rendered in Blender from AI-written code, which the rules say does not count as generative AI footage.",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo",
+            "out-of-scope"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -648,7 +657,50 @@
       },
       "reviewedAt": "2026-11-30",
       "entry": "x-seiiiiiiiiiiru-880697",
-      "decidedBy": "owner"
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A first-person hand turns a street into crayon drawings with a touch, a clap brings it back to normal, and a drawn butterfly stays behind as a small payoff."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "It has a clear arc: the bike, then the plant, then the whole street repainted, a clap back to reality, and a butterfly to end on."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The street, the denim sleeves and the hands stay consistent from shot to shot, and the crayon look holds; the jumps between real and drawn objects are deliberate."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The pastel-chalk restyle is pleasant, but touch-to-transform POV clips are a common AI VFX format."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone gets it right away, and the magic-touch effect is easy to enjoy."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T11:36:22.506Z",
+        "reason": "Score 31/40 → accept. Weakest: originality 3 (The pastel-chalk restyle is pleasant, but touch-to-transform POV clips are a common AI VFX format.); idea 4 (A first-person hand turns a street into crayon drawings with a touch, a clap brings it back to normal, and a drawn butterfly stays behind as a small payoff.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 29,
+          "vetoes": [],
+          "by": "publish-time screening"
+        }
+      }
     },
     {
       "id": "2087886809288036764",
@@ -3963,17 +4015,48 @@
       "reviewedAt": "2026-11-28",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "accept",
+        "total": 35,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T08:33:48.650Z",
-        "reason": "Veto promo: The post is a workflow tutorial for generating app designs with Claude ('give claude references, ask it for 10 inspired designs…', 'prompt & artifact example ↓'), so its main selling point is the AI process and prompt rather than a finished design piece, even though the illustrated diary-app screens are appealing.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One illustrated character and her dog Pepper carry ten directions for a diary app (one-line drawing, play streak, week recap, library), so the set holds together as one product idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Bold condensed headlines, clean phone layouts and a confident red, blue and yellow ink-line illustration style hold up across the frames; some screens, like the blank Today view, are thin."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Hand-drawn editorial illustration drives each screen instead of stock UI. The 'oneline' doodle path and the pop-up week diorama are fresh treatments, not default AI output."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each phone screen reads clearly with a big headline and one action, but the tiny thumbnail grid beside it is too small to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same character, palette and line weight run through all ten concepts, so they are clearly by one hand despite the different layouts."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "There are two things to take away: generate ten variations and compare them side by side in one board, and let a recurring mascot tie different app concepts into one system."
+          }
+        },
+        "at": "2026-12-03T11:32:46.561Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each phone screen reads clearly with a big headline and one action, but the tiny thumbnail grid beside it is too small to read.); concept 4 (One illustrated character and her dog Pepper carry ten directions for a diary app (one-line drawing, play streak, week recap, library), so the set holds together as one product idea.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -4110,17 +4193,48 @@
       "reviewedAt": "2026-11-27",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "accept",
+        "total": 38,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T08:33:37.924Z",
-        "reason": "Veto promo: The post compares four tools for making videos with Claude (Python, Motion Canvas, Three.js, Blender), labels each column with its tool, and ends by telling readers to pick the right tool, which makes it a tool showcase and comparison rather than a finished piece, even though the calibration list scores this same post 38/45.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One pastoral scene rendered in four tools side by side, with a paper plane crossing the column seams so the comparison itself becomes the animation."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The horizon, clouds and path line up across all four columns, and the plane's transitions between them are smooth, though a few frames get busy with overlays."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A split-screen tool comparison staged as one continuous landscape is a fresh format, well beyond a stock AI look."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Labelled columns make the comparison clear, but the comic captions and effects compete for attention at times."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "A shared palette, horizon and storyline keep four different rendering styles reading as one piece."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "It shows directly how Python, Motion Canvas, Three.js and Blender change texture, lighting and motion on the same scene."
+          }
+        },
+        "at": "2026-12-03T11:32:31.135Z",
+        "reason": "Score 38/45 → accept. Weakest: hierarchy 3 (Labelled columns make the comparison clear, but the comic captions and effects compete for attention at times.); craft 4 (The horizon, clouds and path line up across all four columns, and the plane's transitions between them are smooth, though a few frames get busy with overlays.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -4247,10 +4361,18 @@
           "not-original"
         ],
         "scores": {},
-        "at": "2026-12-03T08:33:04.750Z",
-        "reason": "Veto not-original: The caption \"this is truly insane\" reads as a reaction to someone else's work, and the frames show twelve app icons, each in a different style for a different product, with nothing that confirms Dmitri made them.",
+        "at": "2026-12-03T11:32:01.444Z",
+        "reason": "Veto not-original: The caption \"this is truly insane\" reacts to someone else's work, and the frames show a set of app icons in many hands, apparently from existing products, with no claim that the poster made them.",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "not-original"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -4268,39 +4390,45 @@
       "libraryScore": {
         "rubric": "design",
         "band": "review",
-        "total": 30,
+        "total": 32,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "The common thread is each icon spilling into its own background (orbits for the atom, an awning for the shop, wireframe lines for the polyhedron), but it is a reel of unrelated app icons, not one idea that stays with you."
+            "score": 4,
+            "reason": "One idea runs through every frame: each app icon's motif spills into its backdrop (awning stripes, atom orbits, polyhedron edges, colour bands), so the icon looks like it's in its own world and invites a tap."
           },
           "craft": {
             "score": 4,
-            "reason": "Squircle proportions, highlights, inner glows and depth are consistent and clean, and the character faces are drawn with care, though a few glossy icons look plain."
+            "reason": "Corner radii, soft gloss, inner shadows and character faces are clean and consistent, and the same branded lockup sits in the same place on every frame."
           },
           "originality": {
             "score": 3,
-            "reason": "The character icons (split face, screaming mouth, eared cat) and the stage extensions feel fresh, but the glossy green blob, petal butterfly and soft blue eyes are familiar Dribbble app-icon styles."
+            "reason": "The character icons (half-skull face, shouting mouth under an awning, eared blob) feel fresh, but several are standard glossy squircle app icons common on Dribbble."
           },
           "extensibility": {
             "score": 3,
-            "reason": "The background extensions show some icons growing into larger scenes, but each icon is its own one-off mark rather than a language that would carry across a system."
+            "reason": "Each icon carries into a full-frame scene, which shows its motif scaling up, but each language stays tied to a single icon rather than a wider system."
           },
           "consistency": {
             "score": 3,
-            "reason": "The fixed squircle, centred framing and wordmark lockup hold the reel together, while the illustration styles move between flat cartoon, glossy 3D and line wireframe."
+            "reason": "The frame, lockup and squircle are shared, but rendering styles swing from flat cartoon to glassy 3D to wireframe."
           },
           "learnability": {
             "score": 4,
-            "reason": "Worth taking away: building the icon's motif out into the presentation backdrop to sell it, and giving a squircle a face with two simple eyes for instant charm."
+            "reason": "Two techniques to take away: let the icon's geometry grow into its presentation background, and give a mark a face to make it feel tappable."
           }
         },
-        "at": "2026-12-03T08:33:23.951Z",
-        "reason": "Score 30/45 → review. Weakest: concept 3 (The common thread is each icon spilling into its own background (orbits for the atom, an awning for the shop, wireframe lines for the polyhedron), but it is a reel of unrelated app icons, not one idea that stays with you.); originality 3 (The character icons (split face, screaming mouth, eared cat) and the stage extensions feel fresh, but the glossy green blob, petal butterfly and soft blue eyes are familiar Dribbble app-icon styles.)",
+        "at": "2026-12-03T11:32:18.712Z",
+        "reason": "Score 32/45 → review. Weakest: originality 3 (The character icons (half-skull face, shouting mouth under an awning, eared blob) feel fresh, but several are standard glossy squircle app icons common on Dribbble.); extensibility 3 (Each icon carries into a full-frame scene, which shows its motif scaling up, but each language stays tied to a single icon rather than a wider system.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 30,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -4368,39 +4496,46 @@
       "libraryScore": {
         "rubric": "video",
         "band": "review",
-        "total": 28,
+        "total": 30,
         "max": 40,
         "vetoes": [],
         "scores": {
           "idea": {
-            "score": 3,
-            "reason": "A felt kraken attacks a pirate ship and is unravelled into yarn that becomes the sails. The ending has a small twist, but it is a stock pirate-versus-kraken setup."
+            "score": 4,
+            "reason": "A felt kraken attacks a pirate ship, the captain cuts it, and it unravels into coloured yarn that becomes the ship's sails: a clear twist with a payoff."
           },
           "completeness": {
             "score": 4,
-            "reason": "There is a clear beginning (ship at sea), a middle (attack, whirlpool, captain fights back) and an end (the octopus's yarn becomes sails), told across cut and ordered shots."
+            "reason": "Calm sea, attack, whirlpool, fight and a yarn-sail ending give a beginning and an end across ordered shots."
           },
           "craft": {
             "score": 4,
-            "reason": "The felt texture, stitched waves, captain and octopus stay consistent from shot to shot with no visible warping. The tilted ship-hull frame is a little hard to read."
+            "reason": "The felt and yarn texture, the pirate's design and the ship hold from shot to shot, with no visible warping."
           },
           "originality": {
             "score": 3,
-            "reason": "The pirate characters are the author's own, but felt stop-motion is a common AI look and the pirate design is generic."
+            "reason": "Original characters, but the felt pirate-and-kraken look is close to a common AI stop-motion style."
           },
           "shareability": {
             "score": 3,
-            "reason": "The handmade felt look and the yarn-to-sail payoff are charming to a general viewer, but it won't get a big laugh or wow."
+            "reason": "The unravelling kraken is a nice moment anyone gets, though it is charming rather than a laugh-out-loud gag."
           }
         },
         "ai": {
           "generated": true,
           "humanChoices": false
         },
-        "at": "2026-12-03T08:30:38.209Z",
-        "reason": "Score 28/40 → review. Weakest: idea 3 (A felt kraken attacks a pirate ship and is unravelled into yarn that becomes the sails. The ending has a small twist, but it is a stock pirate-versus-kraken setup.); originality 3 (The pirate characters are the author's own, but felt stop-motion is a common AI look and the pirate design is generic.)",
+        "capped": true,
+        "at": "2026-12-03T11:31:13.439Z",
+        "reason": "Score 30/40 → review, AI-generated with no visible human choices. Weakest: originality 3 (Original characters, but the felt pirate-and-kraken look is close to a common AI stop-motion style.); shareability 3 (The unravelling kraken is a nice moment anyone gets, though it is charming rather than a laugh-out-loud gag.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -5824,43 +5959,46 @@
       "reviewedAt": "2026-11-19",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": 24,
+        "band": "review",
+        "total": 28,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "A hand-made lenticular card where a creature moves across a pond scene as the card tilts is a charming idea, but the moving subject is too murky to stay with you."
+            "reason": "A lenticular card in which a creature swims across a pond strip as you tilt it: a simple, likeable idea, but small in scope."
           },
           "craft": {
-            "score": 2,
-            "reason": "The moving figure in the lenticular layer ghosts and smears in every frame, so the motion doesn't read cleanly, though the static border illustration is tidy."
+            "score": 3,
+            "reason": "The flat, banded illustration is tidy and well coloured, but the moving figure ghosts and blurs between frames, so the lenticular effect does not read crisply."
           },
           "originality": {
             "score": 3,
-            "reason": "The hand-drawn illustration has a personal style, but a lenticular card with tilt motion is a familiar print novelty."
+            "reason": "A naive hand-drawn style with small ghost figures has its own voice, though a tilt-animated lenticular card is a familiar format."
           },
           "hierarchy": {
-            "score": 2,
-            "reason": "You notice the framed landscape first, but it's hard to tell what the moving element in the centre is meant to be."
+            "score": 3,
+            "reason": "The animal in the water band is clearly what to watch; the sky, ghost and grass bands frame it without competing."
           },
           "consistency": {
             "score": 4,
-            "reason": "The palette and line style stay the same across the sky, grass and creature bands."
+            "reason": "The palette, line weight and banded composition stay the same in every frame, all by one hand."
           },
           "learnability": {
-            "score": 2,
-            "reason": "It shows how a static frame around a moving middle layer can work, but the frames don't show enough clearly to take a technique away."
+            "score": 3,
+            "reason": "It shows how to keep the moving part of a lenticular print to one band while the rest stays still, though the frames show little about how it was made."
           }
         },
-        "below": [
-          "craft"
-        ],
-        "at": "2026-12-03T08:19:15.137Z",
-        "reason": "Score 24/45 → reject, below the floor on craft. Weakest: craft 2 (The moving figure in the lenticular layer ghosts and smears in every frame, so the motion doesn't read cleanly, though the static border illustration is tidy.); hierarchy 2 (You notice the framed landscape first, but it's hard to tell what the moving element in the centre is meant to be.)",
+        "at": "2026-12-03T11:26:40.317Z",
+        "reason": "Score 28/45 → review. Weakest: concept 3 (A lenticular card in which a creature swims across a pond strip as you tilt it: a simple, likeable idea, but small in scope.); craft 3 (The flat, banded illustration is tidy and well coloured, but the moving figure ghosts and blurs between frames, so the lenticular effect does not read crisply.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 24,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -5978,33 +6116,39 @@
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "A printed lifestyle magazine set inside the game's world, with a cover, sneaker catalogue, gadget ads and a feature story, carried through the whole zine."
+            "reason": "A physical in-world lifestyle magazine for the Splatoon universe, with cover stories, sneaker spreads and ads, holds together as one clear idea from cover to contributors page."
           },
           "craft": {
             "score": 3,
-            "reason": "The spreads look deliberate, with confident display type and product-catalogue layouts, but the handheld phone footage hides close detail, and the dense text pages look ordinary."
+            "reason": "Print production and spreads look careful (coloured stock, sticker-style headlines, product layouts), but the handheld video frames are too blurry to check type and spacing closely."
           },
           "originality": {
             "score": 3,
-            "reason": "It closely follows real magazine conventions with fan art of an existing IP; the in-world framing is fresh, but the layout language is borrowed."
+            "reason": "Fun and well done, but it borrows Splatoon's established graphic language and standard magazine conventions rather than inventing a new treatment."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "The cover lines and spread headlines read clearly, but the contributor and text pages are busy, with no strong entry point."
+            "reason": "The cover reads clearly as a magazine with a lead story, and the inner spreads are busy but still legible as editorial pages."
           },
           "consistency": {
             "score": 4,
-            "reason": "Bright pop palette, cyan page-edge tabs and bold display type repeat across the cover, catalogue and feature spreads."
+            "reason": "Saturated pop colour, chunky display type and the illustration style carry across the cover, feature spreads, sneaker catalogue and back cover."
           },
           "learnability": {
             "score": 3,
-            "reason": "Shows how to make a fan zine feel real by borrowing magazine devices such as cover lines, catalogue grids and ad pages."
+            "reason": "Shows how to make a fan zine feel real by copying magazine furniture: cover lines, product catalogue spreads, a contributors' signature page and coloured paper stock."
           }
         },
-        "at": "2026-12-03T08:18:55.014Z",
-        "reason": "Score 30/45 → review. Weakest: craft 3 (The spreads look deliberate, with confident display type and product-catalogue layouts, but the handheld phone footage hides close detail, and the dense text pages look ordinary.); originality 3 (It closely follows real magazine conventions with fan art of an existing IP; the in-world framing is fresh, but the layout language is borrowed.)",
+        "at": "2026-12-03T11:26:25.069Z",
+        "reason": "Score 30/45 → review. Weakest: craft 3 (Print production and spreads look careful (coloured stock, sticker-style headlines, product layouts), but the handheld video frames are too blurry to check type and spacing closely.); originality 3 (Fun and well done, but it borrows Splatoon's established graphic language and standard magazine conventions rather than inventing a new treatment.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 30,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -6457,39 +6601,45 @@
       "libraryScore": {
         "rubric": "design",
         "band": "review",
-        "total": 29,
+        "total": 31,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "A kitschy dollhouse and doll-portrait world runs through every zine, but the idea doesn't sharpen beyond a shared aesthetic."
+            "score": 4,
+            "reason": "Each one-off spiral-bound zine is a collage world of dolls, toys and stars, so every copy is its own object."
           },
           "craft": {
             "score": 3,
-            "reason": "The layered laser-cut style covers, spiral bindings and framed doll illustrations look carefully made, but the blurry handheld frames hide the detail."
+            "reason": "The die-cut layers, stars and painted doll portraits look carefully made, but the shaky, blurred handheld footage hides the detail."
           },
           "originality": {
             "score": 4,
-            "reason": "Its own illustration language: eerie vintage dolls, toy collage and ornamental pink and teal cut-outs that don't read as a template."
+            "reason": "A clear personal style: hot pink and teal filigree, layered cut-outs and uncanny painted dolls look nothing like a template."
           },
           "hierarchy": {
             "score": 2,
-            "reason": "A fast, blurry flip-through with heavy watermarks makes it hard to tell what to look at or how a single zine is laid out."
+            "reason": "Quick, busy flipping leaves no clear focus, and nothing in the frames says what the objects are or what the event is."
           },
           "consistency": {
             "score": 4,
-            "reason": "Hot pink, teal, green labels, star motifs and the MEYLIN LAND tag tie every piece into one system."
+            "reason": "The pink, teal and lime palette, the star motif and the Meylin Land labels tie every zine to the same hand."
           },
           "learnability": {
             "score": 3,
-            "reason": "Two things to take away: layering die-cut ornamental frames over illustration, and making each copy of a zine different within a fixed palette."
+            "reason": "Shows how layered die-cut frames and a strict three-colour palette make a series of one-offs read as one product line."
           }
         },
-        "at": "2026-12-03T08:18:36.063Z",
-        "reason": "Score 29/45 → review. Weakest: hierarchy 2 (A fast, blurry flip-through with heavy watermarks makes it hard to tell what to look at or how a single zine is laid out.); concept 3 (A kitschy dollhouse and doll-portrait world runs through every zine, but the idea doesn't sharpen beyond a shared aesthetic.)",
+        "at": "2026-12-03T11:26:08.963Z",
+        "reason": "Score 31/45 → review. Weakest: hierarchy 2 (Quick, busy flipping leaves no clear focus, and nothing in the frames says what the objects are or what the event is.); craft 3 (The die-cut layers, stars and painted doll portraits look carefully made, but the shaky, blurred handheld footage hides the detail.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 29,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -6539,17 +6689,53 @@
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
-        "total": null,
+        "total": 20,
         "max": 45,
-        "vetoes": [
-          "out-of-scope",
-          "promo"
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The post is about an AI model hacking a binary; the design idea, a better page-turn swipe, is a fix to Amazon's existing Kindle UI rather than a concept of the author's own."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "A handheld phone video of two iPads showing a stock reading layout; any gain in animation feel cannot be seen in the frames."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Both screens show the unchanged Kindle reader; adjusting swipe threshold and page-turn animation is not a new treatment."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The left-versus-right comparison is clear from the caption, but the frames alone do not show what is better."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "It is the same app on both sides, so it is consistent only because it is Amazon's own system."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "There is a vague lesson that swipe detection and turn animation matter, but no visible technique or parameters to take away."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
         ],
-        "scores": {},
-        "at": "2026-12-03T08:16:15.547Z",
-        "reason": "Veto out-of-scope, promo: This is a phone video of Amazon's Kindle app next to a version patched by an AI model. The only design change is a swipe and page-turn tweak that the frames cannot show, and the post's main selling point is that '6.1 Sol' did the patch.",
+        "at": "2026-12-03T11:24:12.673Z",
+        "reason": "Score 20/45 → reject, below the floor on concept, craft, originality. Weakest: concept 2 (The post is about an AI model hacking a binary; the design idea, a better page-turn swipe, is a fix to Amazon's existing Kindle UI rather than a concept of the author's own.); craft 2 (A handheld phone video of two iPads showing a stock reading layout; any gain in animation feel cannot be seen in the frames.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "out-of-scope",
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -6600,40 +6786,46 @@
       "reviewedAt": "2026-11-19",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 31,
+        "band": "accept",
+        "total": 36,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "One clear idea runs through every frame: a logo built from dots in rings and grids, explored with parameters, with the metaball bridges between dots giving the marks their own character."
+            "reason": "One clear idea holds it together: a logo mark built from dots in rings and grids, explored with a throwaway parametric tool as a way of thinking rather than as a deliverable."
           },
           "craft": {
-            "score": 3,
-            "reason": "The navy marks are crisp and the ghosted grey dots read well, but the control panel is a plain, default-looking sidebar of sliders and the UI chrome gets little care."
+            "score": 4,
+            "reason": "The marks are clean, with smooth metaball-like joins and even ring spacing; the tool's own UI is a plain default panel, but it is not the deliverable."
           },
           "originality": {
-            "score": 3,
-            "reason": "Parametric dot-ring logo generators are a known genre, but the merging dot pairs and the ghost-grid overlay are a fresher take than a stock generator."
+            "score": 4,
+            "reason": "Rings of dots that fuse into dumbbell links and pinwheels, over a ghost lattice of unfilled positions, make a distinctive generative mark language."
           },
-          "hierarchy": {
+          "extensibility": {
             "score": 3,
-            "reason": "The large canvas clearly comes first and the controls sit to the side, though the small panel text and the saved thumbnails are hard to read."
+            "reason": "The dot-and-ring system could clearly produce many variants and patterns, but the frames only show the mark inside the tool, never applied anywhere."
           },
           "consistency": {
             "score": 4,
-            "reason": "One navy-on-white dot language holds across every variation, from rings to dumbbells to the dense grid."
+            "reason": "One navy-on-white palette and one dot grammar run through every variant, from sparse rings to the dense grid."
           },
           "learnability": {
-            "score": 4,
-            "reason": "The technique to take away is building a quick throwaway parametric tool to explore a mark system, with ring count, dot size and merge controls plus saved snapshots, instead of drawing each logo by hand."
+            "score": 5,
+            "reason": "Building quick throwaway tools with sliders for ring count, dot size and merging, to search the space of a mark, is a process designers can copy directly."
           }
         },
-        "at": "2026-12-03T08:17:57.704Z",
-        "reason": "Score 31/45 → review. Weakest: craft 3 (The navy marks are crisp and the ghosted grey dots read well, but the control panel is a plain, default-looking sidebar of sliders and the UI chrome gets little care.); originality 3 (Parametric dot-ring logo generators are a known genre, but the merging dot pairs and the ghost-grid overlay are a fresher take than a stock generator.)",
+        "at": "2026-12-03T11:25:42.070Z",
+        "reason": "Score 36/45 → accept. Weakest: extensibility 3 (The dot-and-ring system could clearly produce many variants and patterns, but the frames only show the mark inside the tool, never applied anywhere.); concept 4 (One clear idea holds it together: a logo mark built from dots in rings and grids, explored with a throwaway parametric tool as a way of thinking rather than as a deliverable.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -6652,40 +6844,46 @@
       "reviewedAt": "2026-11-19",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 30,
+        "band": "reject",
+        "total": 26,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 4,
-            "reason": "The language course is shown as a winding isometric road through small arrival scenes like immigration and first greetings, so the learning path doubles as a journey into a new country."
+            "score": 3,
+            "reason": "A winding road through isometric scenes as the course map for an immigration-themed language course fits the subject, but it is a familiar gamified lesson-path idea."
           },
           "craft": {
             "score": 3,
-            "reason": "The handwritten headings, orange chips and illustrated scenes look carefully placed, but the blurry phone-camera footage hides spacing and transition detail, so it can't be checked up close."
+            "reason": "The isometric scenes and the orange-on-cream palette look carefully made, but the phone footage is too blurry to judge type, spacing or transitions close up."
           },
           "originality": {
             "score": 3,
-            "reason": "A winding level-map path is a common learning-app pattern; the detailed isometric 3D scenes along the road are what set it apart."
+            "reason": "Isometric 3D vignettes along the road lift it above a plain node path, but the snaking lesson-map layout is a well-known pattern in learning apps."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "A pinned card shows the current module and the road reads top to bottom, but the small floating action buttons and the tiny copy are hard to read."
+            "reason": "The current-module card and its orange button stand out at the top, but the floating action buttons and path nodes are hard to read in these frames."
           },
           "consistency": {
-            "score": 4,
-            "reason": "The dark navy road, orange accents, blush background and handwritten display type carry from the home screen to the map and the lesson sheet."
+            "score": 3,
+            "reason": "The handwritten headings, orange accents and dark cards carry across the screens, and the shipped app appears to match the design on the monitor behind it."
           },
           "learnability": {
-            "score": 3,
-            "reason": "Worth taking: illustrated isometric scenes that tie each lesson node to a place, and a fixed current-module card above a scrolling map."
+            "score": 2,
+            "reason": "The post is about matching a design in code; the frames show no technique a designer could take away beyond the map idea itself."
           }
         },
-        "at": "2026-12-03T08:19:47.497Z",
-        "reason": "Score 30/45 → review. Weakest: craft 3 (The handwritten headings, orange chips and illustrated scenes look carefully placed, but the blurry phone-camera footage hides spacing and transition detail, so it can't be checked up close.); originality 3 (A winding level-map path is a common learning-app pattern; the detailed isometric 3D scenes along the road are what set it apart.)",
+        "at": "2026-12-03T11:26:57.183Z",
+        "reason": "Score 26/45 → reject. Weakest: learnability 2 (The post is about matching a design in code; the frames show no technique a designer could take away beyond the map idea itself.); concept 3 (A winding road through isometric scenes as the course map for an immigration-themed language course fits the subject, but it is a familiar gamified lesson-path idea.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 30,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -6810,17 +7008,48 @@
       "reviewedAt": "2026-11-19",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "accept",
+        "total": 35,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T08:16:27.992Z",
-        "reason": "Veto promo: The whole caption is \"made with Fable 5.2 high\", so the post's main selling point is the model that made it (a model showcase), even though the book-pages-fanning-into-the-spark animation is well crafted.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A book whose pages fan out until, seen from above, they form the Claude starburst: one idea you can say in a sentence that ties the mark to reading and knowledge."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Moody lighting, a warm terracotta-and-cream palette and controlled depth of field; some page edges look jagged or stepped in a few frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Building a logo out of the fanned pages of a physical book is an unusual, tactile reveal, not a stock particle or morph logo sting."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The opening close-ups are hard to read until the book is shown, and the payoff only lands at the top-down reveal and the lockup."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same coral and cream run from the 3D book to the flat mark and the serif wordmark on the end card."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It teaches building a logo from a real object's geometry and changing the camera to a top-down view to resolve the shape."
+          }
+        },
+        "at": "2026-12-03T11:24:25.668Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The opening close-ups are hard to read until the book is shown, and the payoff only lands at the top-down reveal and the lockup.); concept 4 (A book whose pages fan out until, seen from above, they form the Claude starburst: one idea you can say in a sentence that ties the mark to reading and knowledge.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -6979,43 +7208,46 @@
       "reviewedAt": "2026-11-19",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": 25,
+        "band": "review",
+        "total": 32,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "The idea of stress-testing a mark across many contexts before choosing it is clear, but the Neueface bar-and-asterisk mark is not memorable in its own right."
+            "score": 4,
+            "reason": "One clear idea runs through every frame: put a candidate logo through stress tests (scaled down, dark and light, app icon, business card, 3D render, pattern) before you commit to it."
           },
           "craft": {
             "score": 3,
-            "reason": "The canvas is neatly laid out with tidy cards and labels, but the mockups (dock icons, business cards, 3D renders, patterns) are small, generic and hard to read up close."
+            "reason": "The canvas is tidy and evenly laid out, but the frames are small and the generated renders and mockups look sketchy rather than finished up close."
           },
           "originality": {
-            "score": 2,
-            "reason": "The applications look like default LLM-generated mockup boards: stock dock, card and 3D-extrusion treatments with no fresh visual language."
+            "score": 3,
+            "reason": "The waveform-bar mark is pleasant but familiar; what is new is the LLM-built stress-test board, not the identity itself."
           },
           "extensibility": {
-            "score": 3,
-            "reason": "The mark holds up as an app icon, on light and dark, in a lockup and as a repeat pattern, though the pattern and 3D variants feel automatic rather than designed."
+            "score": 4,
+            "reason": "The mark holds across favicon sizes, app-icon docks, business cards, 3D renders, colour swatches and repeat patterns."
           },
           "consistency": {
-            "score": 3,
-            "reason": "The monochrome system stays coherent throughout, but the sudden blue pattern tiles and colourful icon variants break from it."
+            "score": 4,
+            "reason": "Every exploration block shares one canvas format, one type style and one mark, so the board reads as one system."
           },
           "learnability": {
-            "score": 3,
-            "reason": "The process is worth taking away (test a logo across sizes, contexts and patterns before committing), but the work itself teaches little."
+            "score": 4,
+            "reason": "A process designers can copy: lay a logo out across sizes, inverted versions, real-world mockups and patterns to find where it breaks."
           }
         },
-        "below": [
-          "originality"
-        ],
-        "at": "2026-12-03T08:17:21.646Z",
-        "reason": "Score 25/45 → reject, below the floor on originality. Weakest: originality 2 (The applications look like default LLM-generated mockup boards: stock dock, card and 3D-extrusion treatments with no fresh visual language.); concept 3 (The idea of stress-testing a mark across many contexts before choosing it is clear, but the Neueface bar-and-asterisk mark is not memorable in its own right.)",
+        "at": "2026-12-03T11:25:11.650Z",
+        "reason": "Score 32/45 → review. Weakest: craft 3 (The canvas is tidy and evenly laid out, but the frames are small and the generated renders and mockups look sketchy rather than finished up close.); originality 3 (The waveform-bar mark is pleasant but familiar; what is new is the LLM-built stress-test board, not the identity itself.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7035,40 +7267,46 @@
       "reviewedAt": "2026-11-19",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 32,
+        "band": "accept",
+        "total": 36,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "One clear idea runs through every frame: a complex plan read as a graph of question-and-answer cards, where each answer opens a deeper card beside it."
+            "reason": "A complex plan becomes a tree of question cards with one-sentence answers that you drill into, and that idea runs through every frame."
           },
           "craft": {
-            "score": 3,
-            "reason": "The serif text, soft row highlights and faded neighbouring cards are tidy and restrained, but it is a plain working prototype and the small frames don't show much fine detail."
+            "score": 4,
+            "reason": "Serif text, quiet highlighted rows and parent and sibling cards that fade as you go deeper all look deliberate; the frames are too small to check fine detail."
           },
           "originality": {
-            "score": 3,
-            "reason": "Organising the content around questions is a fresh angle, but the sideways sliding stack of cards is close to the familiar Miller-column and Andy Matuschak-style sliding notes pattern."
+            "score": 4,
+            "reason": "It is like Miller columns, but holds prose questions and answers with diagrams and code inside the cards, a fresh way to replace a markdown document."
           },
           "hierarchy": {
             "score": 4,
-            "reason": "Each card puts a question first, then a one-sentence answer, then sub-questions, and the highlighted row plus arrow hints make it obvious what is in focus and where to go next."
+            "reason": "The focused card is sharp and centred, the context around it fades, and one arrow hint shows the next key to press."
           },
           "consistency": {
             "score": 4,
-            "reason": "Every card, from the overview to the timer diagram and code sample, uses the same type, spacing and fade treatment."
+            "reason": "Every level uses the same card, type and highlight treatment, whether it holds prose, a diagram or code."
           },
           "learnability": {
             "score": 4,
-            "reason": "Two techniques worth taking away: write each level as a question with a one-sentence answer, and fade the parent and sibling cards so you keep your place while reading in focus."
+            "reason": "Two techniques to take away: organising content as questions with short answers at each depth, and fading the surrounding cards for keyboard-driven focus."
           }
         },
-        "at": "2026-12-03T08:17:39.147Z",
-        "reason": "Score 32/45 → review. Weakest: craft 3 (The serif text, soft row highlights and faded neighbouring cards are tidy and restrained, but it is a plain working prototype and the small frames don't show much fine detail.); originality 3 (Organising the content around questions is a fresh angle, but the sideways sliding stack of cards is close to the familiar Miller-column and Andy Matuschak-style sliding notes pattern.)",
+        "at": "2026-12-03T11:25:25.376Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A complex plan becomes a tree of question cards with one-sentence answers that you drill into, and that idea runs through every frame.); craft 4 (Serif text, quiet highlighted rows and parent and sibling cards that fade as you go deeper all look deliberate; the frames are too small to check fine detail.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7263,33 +7501,39 @@
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "An eerie, morphing iridescent glass form stands in for zero-knowledge 'moon math', but the tie between the blob and the brand is loose, and another crypto brand could use it without much feeling off."
+            "reason": "A morphing iridescent blob stands for 'moon math' made friendly, which is coherent but only loosely tied to Fermah; the frames show only the hero, so the idea isn't carried through a full page."
           },
           "craft": {
             "score": 4,
-            "reason": "The halftone dot screen over the glass gives believable rim light, chromatic edges and inner reflections, and the word-highlight reveal and CTA entrance are timed cleanly."
+            "reason": "The shader holds up close, with halftone dot grain, thin chromatic rims and controlled glow, and the headline highlight, button entrance and dotted click ripple are deliberately timed."
           },
           "originality": {
             "score": 3,
-            "reason": "Rendering the iridescent blob through a halftone pixel grid and adding a dotted ripple on hover give it some character, but a glowing blob hero over a centred headline with one button is a familiar Web3 pattern."
+            "reason": "Glowing iridescent blobs over a dark hero with a centred headline and one pill CTA are a familiar crypto/AI pattern; the halftone dithering and dot-ripple cursor are the fresh parts."
           },
           "hierarchy": {
             "score": 4,
-            "reason": "The order is clear: the form first, then a short headline with 'moon math' highlighted, then a single 'Start proving' CTA."
+            "reason": "The order is clear: the blob, then the highlighted 'moon math' headline, then the single 'Start proving' button."
           },
           "consistency": {
             "score": 4,
-            "reason": "The mint-green palette, the halftone texture shared by the blob and the cursor ripple, and the small logotype read as one system across every frame."
+            "reason": "The mint-teal palette, dot-matrix texture on the blob and the click ripple, and the sequenced reveals read as one system across the frames shown."
           },
           "learnability": {
             "score": 4,
-            "reason": "Three techniques to take away: a halftone or dot-matrix shader that keeps a glass surface from looking like a default render, a boxed highlight that reveals the key phrase, and a hover ripple drawn in the same dot texture."
+            "reason": "Two techniques to take away: a halftone/dither pass over an iridescent 3D shader to make it feel eerie and print-like, and a matching dotted ripple as click feedback."
           }
         },
-        "at": "2026-12-03T08:16:01.862Z",
-        "reason": "Score 32/45 → review. Weakest: concept 3 (An eerie, morphing iridescent glass form stands in for zero-knowledge 'moon math', but the tie between the blob and the brand is loose, and another crypto brand could use it without much feeling off.); originality 3 (Rendering the iridescent blob through a halftone pixel grid and adding a dotted ripple on hover give it some character, but a glowing blob hero over a centred headline with one button is a familiar Web3 pattern.)",
+        "at": "2026-12-03T11:23:56.299Z",
+        "reason": "Score 32/45 → review. Weakest: concept 3 (A morphing iridescent blob stands for 'moon math' made friendly, which is coherent but only loosely tied to Fermah; the frames show only the hero, so the idea isn't carried through a full page.); originality 3 (Glowing iridescent blobs over a dark hero with a centred headline and one pill CTA are a familiar crypto/AI pattern; the halftone dithering and dot-ripple cursor are the fresh parts.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7309,39 +7553,45 @@
       "libraryScore": {
         "rubric": "design",
         "band": "review",
-        "total": 29,
+        "total": 32,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "Each letter of S-M-O-T is a small character (a blob, a cloud, an O wearing headphones, a ghost), so the wordmark itself carries the 'not serious' idea from the post text."
+            "reason": "Each letter of S-M-O-T is a small creature with eyes (a blob, a lump, an O wearing headphones, a ghost T), which answers the post's line that a tech startup doesn't need to look serious."
           },
           "craft": {
-            "score": 3,
-            "reason": "The rounded white shapes match each other in weight and sit on a clean deep-green field, but the frames are small and show only a little idle motion, so the detail can't be checked up close."
+            "score": 4,
+            "reason": "The white shapes are clean and share the same weight and eye style, and the small idle motions (blinks, music notes, the ghost bobbing) are restrained, though the mark is tiny in the frame."
           },
           "originality": {
             "score": 3,
-            "reason": "Turning letters into characters has been done before; the ghost T and the headphone O are charming, but the approach isn't new."
+            "reason": "Turning letters into mascot characters is a familiar move; the headphone O and ghost T add charm but not a new approach."
           },
-          "hierarchy": {
-            "score": 2,
-            "reason": "Scored as extensibility: every frame shows only the animated wordmark, with no posters, packaging or interfaces, so there is no evidence the system carries elsewhere."
+          "extensibility": {
+            "score": 3,
+            "reason": "The letters could plausibly work as separate mascots across the brand, but the frames show only the wordmark on one green background."
           },
           "consistency": {
             "score": 4,
-            "reason": "The four letter-characters share one shape language, one colour pair and a similar small animation style."
+            "reason": "The four letters share one shape language, one eye style and one two-colour palette, so they read as a set."
           },
           "learnability": {
             "score": 3,
-            "reason": "Worth taking away: give each letter of a wordmark its own personality with small idle loops (music notes, blinking) while keeping the mark readable."
+            "reason": "You can take away the idea of giving each wordmark letter its own personality and a quiet idle loop, but the frames show little beyond that."
           }
         },
-        "at": "2026-12-03T08:17:03.822Z",
-        "reason": "Score 29/45 → review. Weakest: hierarchy 2 (Scored as extensibility: every frame shows only the animated wordmark, with no posters, packaging or interfaces, so there is no evidence the system carries elsewhere.); craft 3 (The rounded white shapes match each other in weight and sit on a clean deep-green field, but the frames are small and show only a little idle motion, so the detail can't be checked up close.)",
+        "at": "2026-12-03T11:24:55.932Z",
+        "reason": "Score 32/45 → review. Weakest: originality 3 (Turning letters into mascot characters is a familiar move; the headphone O and ghost T add charm but not a new approach.); extensibility 3 (The letters could plausibly work as separate mascots across the brand, but the frames show only the wordmark on one green background.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 29,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7423,43 +7673,48 @@
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
-        "total": 23,
+        "total": 25,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 2,
-            "reason": "A pan across a Paper canvas of documented screens and component states; there's no single idea beyond showing how much documentation exists."
+            "score": 3,
+            "reason": "A clear working idea, detailed design documentation that lets AI agents draw screens without fixes, but the frames show a scroll through doc pages, not one idea that stays with you."
           },
           "craft": {
             "score": 3,
-            "reason": "Tidy, evenly spaced neutral UI with consistent component states, but the frames are tiny and dense and nothing holds up as refined up close."
+            "reason": "The doc sections are neat and consistent, with component states, alerts and pricing cards, but at this size the type and spacing look like standard clean UI with nothing that stands out close up."
           },
           "originality": {
             "score": 2,
-            "reason": "Stock shadcn-style grey cards, black pill buttons and light gradient hero cards that read as default UI kit output, which fits the post's point that the screens are AI-drawn."
+            "reason": "Generic light SaaS components (alert bars, toast rows, plan cards, a pale gradient hero card) set out on a canvas; nothing in the layout, type or interaction is new."
           },
           "hierarchy": {
-            "score": 2,
-            "reason": "Long text annotations sit beside small screens, and at video scale you can't tell what to look at first or what the product does."
+            "score": 3,
+            "reason": "Each section has a left-hand heading and description beside its examples, which reads clearly, though the dense small text makes it slow to take in."
           },
           "consistency": {
-            "score": 4,
-            "reason": "Every section uses the same neutral palette, type and components, so it all clearly belongs to one system."
+            "score": 3,
+            "reason": "Every frame shares the same neutral palette, type and section pattern, but that sameness comes from a plain default system rather than a distinct one."
           },
           "learnability": {
             "score": 3,
-            "reason": "Putting each screen next to its written rationale and its states (errors, changes, prices) is a documentation habit worth copying, though it's hard to read here."
+            "reason": "One useful lesson: write the rules next to each component and its states (errors, changes, pricing) so agents can follow them, but the design itself teaches little."
           }
         },
         "below": [
-          "concept",
           "originality"
         ],
-        "at": "2026-12-03T08:16:46.781Z",
-        "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A pan across a Paper canvas of documented screens and component states; there's no single idea beyond showing how much documentation exists.); originality 2 (Stock shadcn-style grey cards, black pill buttons and light gradient hero cards that read as default UI kit output, which fits the post's point that the screens are AI-drawn.)",
+        "at": "2026-12-03T11:24:41.157Z",
+        "reason": "Score 25/45 → reject, below the floor on originality. Weakest: originality 2 (Generic light SaaS components (alert bars, toast rows, plan cards, a pale gradient hero card) set out on a canvas; nothing in the layout, type or interaction is new.); concept 3 (A clear working idea, detailed design documentation that lets AI agents draw screens without fixes, but the frames show a scroll through doc pages, not one idea that stays with you.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 23,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7554,42 +7809,48 @@
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
-        "total": 25,
+        "total": 26,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "A personal 21st-birthday zine folded and sealed in a printed envelope like a letter is a charming idea, but it is a one-off gift rather than one idea carried through the whole piece."
+            "reason": "A folded birthday zine sent inside a duotone envelope like a letter is a nice, personal idea, but it reads as a one-off gift rather than one idea that stays with you."
           },
           "craft": {
             "score": 2,
-            "reason": "The duotone envelope print is nice, but the birthday cover uses default-looking type with uneven placement, the photo cutouts are low resolution, and the collage covers look rough."
+            "reason": "The pink and yellow duotone envelope print is strong, but the card uses plain default type with pasted photos, the collage cover is crowded, and the inside pages look rough."
           },
           "originality": {
             "score": 3,
-            "reason": "The pink-and-yellow risograph-style duotone and the torn-envelope packaging are fresh for a personal gift, though the Y2K collage zine look is familiar."
+            "reason": "The riso-style duotone and DIY collage look is a familiar zine language, used with some personal touches but not a new treatment."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "The 'Happy 21st Birthday' message reads at once, but the interior spreads and collage covers are busy and hard to read in the frames."
+            "reason": "The \"Happy 21st Birthday\" card makes the purpose clear, but the collage cover and inside spreads have no clear reading order."
           },
           "consistency": {
-            "score": 3,
-            "reason": "Acid yellow-green and hot pink tie the envelope and the covers together, but the type and image treatments change from piece to piece."
+            "score": 4,
+            "reason": "Acid yellow, pink and magenta carry across the envelope, card, covers and inserts, so the set feels like one package."
           },
           "learnability": {
             "score": 3,
-            "reason": "One technique worth taking: wrapping printed matter in a matching duotone envelope so the packaging becomes part of the piece."
+            "reason": "Two takeaways: a duotone-printed photo works well as envelope wrap, and a zine can be packaged as mail, though little else carries over."
           }
         },
         "below": [
           "craft"
         ],
-        "at": "2026-12-03T07:54:05.382Z",
-        "reason": "Score 25/45 → reject, below the floor on craft. Weakest: craft 2 (The duotone envelope print is nice, but the birthday cover uses default-looking type with uneven placement, the photo cutouts are low resolution, and the collage covers look rough.); concept 3 (A personal 21st-birthday zine folded and sealed in a printed envelope like a letter is a charming idea, but it is a one-off gift rather than one idea carried through the whole piece.)",
+        "at": "2026-12-03T11:08:20.349Z",
+        "reason": "Score 26/45 → reject, below the floor on craft. Weakest: craft 2 (The pink and yellow duotone envelope print is strong, but the card uses plain default type with pasted photos, the collage cover is crowded, and the inside pages look rough.); concept 3 (A folded birthday zine sent inside a duotone envelope like a letter is a nice, personal idea, but it reads as a one-off gift rather than one idea that stays with you.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7607,40 +7868,50 @@
       "reviewedAt": "2026-11-13",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 30,
+        "band": "reject",
+        "total": 22,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "A single micro-interaction: a resize handle that shows up on hover as a pill-shaped grip and lets you drag the side panel against a node graph. It is a clear idea but a small one, not a concept that runs through a whole piece."
+            "score": 2,
+            "reason": "A single resize handle on a side panel; the frames show no idea that runs through the piece beyond the handle appearing and the panel width changing."
           },
           "craft": {
-            "score": 4,
-            "reason": "The dark UI is tidy, the colour-coded record rows have even rhythm and alignment, and the handle changes from a thin line to a grip cleanly across the frames."
+            "score": 3,
+            "reason": "Clean dark UI with tidy colour-coded record rows, and the handle bar grows quietly on hover, but the frames show too little of the interaction to judge it closely."
           },
           "originality": {
-            "score": 3,
-            "reason": "The author says she is re-implementing a handle she admired elsewhere. The colour-coded categories next to a graph view are a nice touch, but the pattern itself is familiar."
+            "score": 2,
+            "reason": "The author says they borrowed the handle from someone else's work, and the panel around it is a standard dark list."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "The panel's header, gap count and category list read clearly, but the frames don't make the handle's affordance obvious at once."
+            "reason": "The panel, the graph and the handle between them read clearly, though the subject only shows up as a small cursor and bar change."
           },
           "consistency": {
-            "score": 4,
-            "reason": "The muted dark surface, the category hues and the green graph nodes read as one system in every frame."
+            "score": 3,
+            "reason": "The coloured categories, graph nodes and dark surfaces hang together across the frames."
           },
           "learnability": {
-            "score": 3,
-            "reason": "One takeaway: hide the resize affordance until hover, then show a grip that tracks the cursor along the panel edge."
+            "score": 2,
+            "reason": "The only thing to take away is a hover-revealed drag handle, and the frames barely show how it behaves."
           }
         },
-        "at": "2026-12-03T08:07:05.572Z",
-        "reason": "Score 30/45 → review. Weakest: concept 3 (A single micro-interaction: a resize handle that shows up on hover as a pill-shaped grip and lets you drag the side panel against a node graph. It is a clear idea but a small one, not a concept that runs through a whole piece.); originality 3 (The author says she is re-implementing a handle she admired elsewhere. The colour-coded categories next to a graph view are a nice touch, but the pattern itself is familiar.)",
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T11:19:47.053Z",
+        "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A single resize handle on a side panel; the frames show no idea that runs through the piece beyond the handle appearing and the panel width changing.); originality 2 (The author says they borrowed the handle from someone else's work, and the panel around it is a standard dark list.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 30,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7710,39 +7981,45 @@
       "libraryScore": {
         "rubric": "design",
         "band": "review",
-        "total": 31,
+        "total": 32,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "One clear idea: the thumb icon jumps out of its button when you give feedback, then settles back into a soft coloured glow. It is charming but it is a single micro-interaction, not a bigger concept."
+            "reason": "One clear playful idea: the chosen thumb jumps out of its button, then settles back with a coloured glow. It is a small, self-contained moment, not a memorable system."
           },
           "craft": {
             "score": 4,
-            "reason": "The split pill has even spacing, soft shadows and a press-scale state. The green and red glows bloom and fade smoothly, and the icons stay crisp in every frame."
+            "reason": "The soft split pill, the blurred green and red glows and the press-shrink states look deliberate and clean. The frames can't show the timing up close."
           },
           "originality": {
             "score": 3,
-            "reason": "The icon popping out of its container is a nice touch, but glowing like/dislike buttons are a familiar pattern in micro-interaction work."
+            "reason": "The oversized icon that pops above the button is a fresh touch. Glow-feedback like/dislike buttons are otherwise a familiar micro-interaction pattern."
           },
           "hierarchy": {
             "score": 4,
-            "reason": "The two actions are clear at once, and the colour feedback confirms the choice without any text."
+            "reason": "The two actions are immediately clear, and green or red colour coding makes the response easy to read."
           },
           "consistency": {
             "score": 4,
-            "reason": "The like and dislike states use the same motion and glow language, only in a different colour, so the two read as one system."
+            "reason": "The positive and negative states share the same press, glow and fade behaviour, so they read as one system."
           },
           "learnability": {
-            "score": 3,
-            "reason": "Two techniques worth taking: let the icon leave its button for a moment, and use a blurred colour glow in place of a filled state as confirmation."
+            "score": 4,
+            "reason": "Two techniques to take away: the icon breaking out of its container as a reward, and a coloured blur glow that fades as a confirmation state."
           }
         },
-        "at": "2026-12-03T08:04:35.118Z",
-        "reason": "Score 31/45 → review. Weakest: concept 3 (One clear idea: the thumb icon jumps out of its button when you give feedback, then settles back into a soft coloured glow. It is charming but it is a single micro-interaction, not a bigger concept.); originality 3 (The icon popping out of its container is a nice touch, but glowing like/dislike buttons are a familiar pattern in micro-interaction work.)",
+        "at": "2026-12-03T11:17:29.118Z",
+        "reason": "Score 32/45 → review. Weakest: concept 3 (One clear playful idea: the chosen thumb jumps out of its button, then settles back with a coloured glow. It is a small, self-contained moment, not a memorable system.); originality 3 (The oversized icon that pops above the button is a fresh touch. Glow-feedback like/dislike buttons are otherwise a familiar micro-interaction pattern.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7767,33 +8044,39 @@
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "A confident serif wordmark with a joined 'ra' and a clipped-corner T badge reads as trustworthy, but nothing ties the identity to the 'AI safety net for trade' idea, so it stays generic premium rather than memorable."
+            "reason": "The 'AI safety net for trade' line shows up in the copy, but the marks don't carry it clearly: the clipped-corner T box and the 'ra' ligature say solid and established more than they say safety net."
           },
           "craft": {
             "score": 4,
-            "reason": "The wordmark's construction points, consistent cream-on-charcoal contrast and neat lockups on badges, book spines and posters are carefully made; the photography and mockups are standard."
+            "reason": "The construction-line build of the wordmark, the custom 'ra' join, the tight serif spacing and the tidy layouts on the book spines, badge and social posts all look deliberate."
           },
           "originality": {
             "score": 3,
-            "reason": "The dark-and-cream serif look with a boxed monogram is common among recent AI-startup identities; the custom 'ra' ligature and the clipped badge corner are the only distinctive moves."
+            "reason": "Cream-on-charcoal editorial serif with moody portrait photography is a familiar look for premium AI start-ups; the cut-corner monogram and the 'ra' ligature are the only distinctive touches."
           },
-          "hierarchy": {
+          "extensibility": {
             "score": 4,
-            "reason": "Extensibility: the wordmark, the T badge and the three-colour palette carry onto books, lanyards, social posts and stage screens, with an extra set of geometric icons."
+            "reason": "The monogram, wordmark and three-colour palette carry onto stacked books, a lanyard badge, social posts and a stage backdrop, and there is a set of secondary symbols."
           },
           "consistency": {
             "score": 4,
-            "reason": "Charcoal, cream and serif type hold across every application and motion frame, so each piece is clearly by the same hand."
+            "reason": "Palette, serif and warm low-key photography hold together across every application, so it reads as one hand."
           },
           "learnability": {
             "score": 3,
-            "reason": "The construction-point reveal of the wordmark and the off-corner monogram container are worth taking away; the rest is familiar presentation."
+            "reason": "Showing the wordmark and monogram as point-and-construction-line drawings is a nice reveal device, and the 'ra' ligature is worth noting; beyond that it's a well-run familiar playbook."
           }
         },
-        "at": "2026-12-03T08:00:30.168Z",
-        "reason": "Score 31/45 → review. Weakest: concept 3 (A confident serif wordmark with a joined 'ra' and a clipped-corner T badge reads as trustworthy, but nothing ties the identity to the 'AI safety net for trade' idea, so it stays generic premium rather than memorable.); originality 3 (The dark-and-cream serif look with a boxed monogram is common among recent AI-startup identities; the custom 'ra' ligature and the clipped badge corner are the only distinctive moves.)",
+        "at": "2026-12-03T11:14:17.750Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (The 'AI safety net for trade' line shows up in the copy, but the marks don't carry it clearly: the clipped-corner T box and the 'ra' ligature say solid and established more than they say safety net.); originality 3 (Cream-on-charcoal editorial serif with moody portrait photography is a familiar look for premium AI start-ups; the cut-corner monogram and the 'ra' ligature are the only distinctive touches.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7818,33 +8101,39 @@
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "A calm 'what's new' onboarding where each benefit gets a small animated diorama, tied together by a rabbit mascot peeking over the CTA; charming, but not one memorable idea."
+            "reason": "An onboarding flow where each feature is a small live mock of the calendar, with a rabbit mascot perched on the CTA; it is charming, but the shared idea is light."
           },
           "craft": {
             "score": 4,
-            "reason": "Spacing and type are clean, the mini calendar diagrams are tidy, and the blur crossfade between headlines looks deliberate; the stock blue pill buttons feel default."
+            "reason": "Restrained type, consistent spacing and neat mini-UI illustrations (view switcher, now/before load, airplane-window offline card), with blurred cross-fades between titles."
           },
           "originality": {
             "score": 3,
-            "reason": "The rabbit sitting on the button and the airplane-window 'works offline' vignette are fresh, but the layout is the standard headline, illustration, dots and button."
+            "reason": "The rabbit sitting on the button and the 'Reveal' pen gesture add character, but the screens follow the familiar icon, title, illustration and big blue button pattern."
           },
           "hierarchy": {
             "score": 4,
-            "reason": "Each screen has one headline, one illustration that shows the claim, and one action, so it reads instantly."
+            "reason": "Each screen has one headline, one illustration that shows the feature, and one clear action, with page dots and Skip."
           },
           "consistency": {
             "score": 4,
-            "reason": "The calendar icon, centred headline, soft pastel event chips and mascot repeat on every screen and lead into the real app's calendar."
+            "reason": "The same layout, palette, mascot and animated mini-calendar language carry across every step into the real calendar view."
           },
           "learnability": {
             "score": 3,
-            "reason": "Two takeaways: miniature product UI used as feature illustration (the Now/Before comparison), and a mascot placed on the CTA to give a plain flow some personality."
+            "reason": "Two ideas to take away: animate cut-down versions of the real UI instead of using screenshots, and give the CTA a small mascot so the flow feels lighter."
           }
         },
-        "at": "2026-12-03T07:52:10.321Z",
-        "reason": "Score 31/45 → review. Weakest: concept 3 (A calm 'what's new' onboarding where each benefit gets a small animated diorama, tied together by a rabbit mascot peeking over the CTA; charming, but not one memorable idea.); originality 3 (The rabbit sitting on the button and the airplane-window 'works offline' vignette are fresh, but the layout is the standard headline, illustration, dots and button.)",
+        "at": "2026-12-03T11:06:24.340Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (An onboarding flow where each feature is a small live mock of the calendar, with a rabbit mascot perched on the CTA; it is charming, but the shared idea is light.); originality 3 (The rabbit sitting on the button and the 'Reveal' pen gesture add character, but the screens follow the familiar icon, title, illustration and big blue button pattern.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -7971,10 +8260,18 @@
           "promo"
         ],
         "scores": {},
-        "at": "2026-12-03T08:09:12.491Z",
-        "reason": "Veto promo: This is a founder's demo of their own tool, Mainframe, running its frontend and backend on its canvas; it shows generic editor chrome and a simple to-do app rather than design work a designer could learn from.",
+        "at": "2026-12-03T11:20:34.242Z",
+        "reason": "Veto promo: A founder's tour of their own product running on its canvas ('we design and build @mainframe inside of Mainframe'); the post mainly promotes the tool, and the work is only its demo.",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8209,10 +8506,18 @@
           "out-of-scope"
         ],
         "scores": {},
-        "at": "2026-12-03T07:39:50.324Z",
-        "reason": "Veto out-of-scope: This is a timelapse of a character illustration going from sketch to inks to flat colour, not interface, web, brand or motion design work, and the bare-shouldered catgirl in a collar with her fingers at her mouth also comes close to suggestive framing.",
+        "at": "2026-12-03T10:57:56.302Z",
+        "reason": "Veto out-of-scope: This is a timelapse of a personal character illustration (a cat-eared girl, drawn from sketch to a flat two-tone fill), which is fine-art illustration rather than interface, web, brand or motion design work; the bare-shouldered, choker and glove-to-mouth framing also leans toward the suggestive.",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "out-of-scope"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8282,43 +8587,48 @@
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
-        "total": 25,
+        "total": 28,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 2,
-            "reason": "A fine portrait of a girl touching her face with no idea behind it beyond a pretty figure; the timelapse is a straightforward record of the drawing, not a concept."
+            "reason": "A pretty portrait of a girl, hand to face, shown as a pencil-to-watercolour timelapse; there is no idea beyond the subject and nothing that stays with you."
           },
           "craft": {
             "score": 4,
-            "reason": "Confident, clean pencil linework on hands, rings, earrings and hair, and the soft watercolour finish with a red-earring accent is skilfully controlled."
+            "reason": "Pencil linework is confident and clean, the fingers, hair and jewellery are well drawn, and the soft lavender watercolour finish with red earrings as the accent holds up close."
           },
           "originality": {
-            "score": 2,
-            "reason": "The soft watercolour shoujo-style portrait with lavender hair is very common in Japanese illustration and has no new treatment."
+            "score": 3,
+            "reason": "A skilled hand, but the soft watercolour girl-illustration style and the pencil-timelapse format are very common on social media."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "The face and hands are clearly the focal point and the red earrings pull the eye, but there is no information or interaction to organise."
+            "reason": "The face and the red earrings draw the eye first in the finished piece, but there is no information or design function to organise."
           },
           "consistency": {
             "score": 4,
-            "reason": "The line weight and the muted palette with one red accent hold together from the first sketch to the finished piece."
+            "reason": "The line quality and palette are coherent from the first eye sketch to the signed final piece; it is clearly one hand throughout."
           },
           "learnability": {
-            "score": 2,
-            "reason": "Beyond showing a sketch-first workflow and the use of one saturated accent, there is little a designer can take away for interface or brand work."
+            "score": 3,
+            "reason": "It shows a drawing order (eyes, then features, hand and hair) and how a single saturated accent (the red earrings) lifts a muted palette, but there is little a designer can take away beyond that."
           }
         },
         "below": [
-          "concept",
-          "originality"
+          "concept"
         ],
-        "at": "2026-12-03T07:35:28.926Z",
-        "reason": "Score 25/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A fine portrait of a girl touching her face with no idea behind it beyond a pretty figure; the timelapse is a straightforward record of the drawing, not a concept.); originality 2 (The soft watercolour shoujo-style portrait with lavender hair is very common in Japanese illustration and has no new treatment.)",
+        "at": "2026-12-03T10:55:07.225Z",
+        "reason": "Score 28/45 → reject, below the floor on concept. Weakest: concept 2 (A pretty portrait of a girl, hand to face, shown as a pencil-to-watercolour timelapse; there is no idea beyond the subject and nothing that stays with you.); originality 3 (A skilled hand, but the soft watercolour girl-illustration style and the pencil-timelapse format are very common on social media.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8468,39 +8778,45 @@
       "libraryScore": {
         "rubric": "design",
         "band": "review",
-        "total": 30,
+        "total": 31,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "A clear brief (a wall of Live Activity widgets, each turning a live state into a bar, waveform or arc) but no single idea that stays with you beyond the collection itself."
+            "reason": "A clear premise, a set of Live Activity widgets each showing live data as animated bars, waveforms and arcs, but it is an exploration grid rather than one idea that stays with you."
           },
           "craft": {
             "score": 4,
-            "reason": "Tight pill containers, consistent radii, tidy tabular numerals and colour-coded progress bars hold up across a dense grid, though the frames are too small to check the fine detail."
+            "reason": "Consistent rounded black cards, careful small type, colour-coded progress bars and data visualisations look deliberate across about twenty widget types, though the frames are too small to check detail up close."
           },
           "originality": {
             "score": 3,
-            "reason": "The data-viz treatments (ISS flyover arc, race-track sector map, espresso tick timer, heart-rate waveform) are fresh touches inside a widget format that is already widely explored."
+            "reason": "Live Activity and Dynamic Island concepts are a common genre; the ISS-flyover arc, espresso-timer ticks and race-lap trace add some fresh touches without a new treatment."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "Each widget leads with one big value (ETA, timer, SFO→YEG) above small supporting labels, but the grid overview makes it hard to read any single one."
+            "reason": "Each widget leads with one big number or bar, but the dense scrolling wall makes it hard to know where to look first."
           },
           "consistency": {
             "score": 4,
-            "reason": "One dark system with shared pill shapes, one accent colour per use case and the same layout pattern throughout, clearly by one hand."
+            "reason": "One dark system with shared card shapes, type and per-widget accent colours; every tile is clearly by the same hand."
           },
           "learnability": {
-            "score": 3,
-            "reason": "Using one micro-visualisation per state (ticking bars for timers, arcs for orbits, waveforms for vitals) is a takeaway, but the frames show only a scrolling overview, not the motion in detail."
+            "score": 4,
+            "reason": "Shows how to turn live status (flight progress, timers, heart rate, delivery) into compact animated data-viz inside a tight widget frame."
           }
         },
-        "at": "2026-12-03T07:32:02.070Z",
-        "reason": "Score 30/45 → review. Weakest: concept 3 (A clear brief (a wall of Live Activity widgets, each turning a live state into a bar, waveform or arc) but no single idea that stays with you beyond the collection itself.); originality 3 (The data-viz treatments (ISS flyover arc, race-track sector map, espresso tick timer, heart-rate waveform) are fresh touches inside a widget format that is already widely explored.)",
+        "at": "2026-12-03T10:53:00.539Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (A clear premise, a set of Live Activity widgets each showing live data as animated bars, waveforms and arcs, but it is an exploration grid rather than one idea that stays with you.); originality 3 (Live Activity and Dynamic Island concepts are a common genre; the ISS-flyover arc, espresso-timer ticks and race-lap trace add some fresh touches without a new treatment.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 30,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8518,17 +8834,48 @@
       "entry": "x-nono_ai_archive-286698",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "accept",
+        "total": 39,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T07:33:43.640Z",
-        "reason": "Veto promo: The post leads with \"Opus 5.5\" and presents the piece as a test of the model (\"I gave Claude my leftover designs and let it handle the interaction design\"), so its main selling point is what the model made, even though the blurred grocery illustrations are the author's own.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea, 'a blurry grocery list delivered in focus', runs from the soft-focus loader through the hover list to the product pages and the copy."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Light grotesk type, thin rules and generous spacing are restrained and consistent; the loader counter and the hover-reveal transitions look deliberate, though the faint secondary text is close to unreadable."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Airbrushed, soft-focus produce floating over a stark Swiss-style list is a fresh pairing, nothing like stock AI UI."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "List, product name, price and Add to cart read at once; the cart count updates and the copy matches the visuals."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same palette, type and blurred illustration style hold from the loader to the closing info page."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A list row that pops up its blurred object on hover, and a large-number loader that resolves into the hero, are techniques to take away."
+          }
+        },
+        "at": "2026-12-03T10:54:16.197Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (Light grotesk type, thin rules and generous spacing are restrained and consistent; the loader counter and the hover-reveal transitions look deliberate, though the faint secondary text is close to unreadable.); originality 4 (Airbrushed, soft-focus produce floating over a stark Swiss-style list is a fresh pairing, nothing like stock AI UI.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8583,10 +8930,18 @@
           "promo"
         ],
         "scores": {},
-        "at": "2026-12-03T07:13:32.070Z",
-        "reason": "Veto promo: The post promotes the author's own kinetic-type tool (ascente.design), selling 'effects in just a few clicks', and every frame shows the same tool UI with one preset tunnel effect, so it reads as a product demo rather than a finished design piece.",
+        "at": "2026-12-03T10:42:26.186Z",
+        "reason": "Veto promo: The author is launching their own tool (ascente.design): the post says \"Fun effects created in just a few clicks with <link>\", and every frame shows one kinetic-type vortex preset running inside the tool's editor, so the work is only a demo of the product.",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8611,10 +8966,18 @@
           "promo"
         ],
         "scores": {},
-        "at": "2026-12-03T07:13:22.250Z",
-        "reason": "Veto promo: The post is a montage of the author's past product-launch clips, and its purpose is to send people to the project files linked in the comments (\"now you can open the exact files and skip the guessing\"), so it is a sales or lead-generation post rather than a single design piece.",
+        "at": "2026-12-03T10:42:11.159Z",
+        "reason": "Veto promo: The post exists to push the author's motion project files (\"now you can open the exact files… project files link in the comments ↓\"), which is the files-for-sale or download-bait case the promo veto lists, rather than a showing of the work itself.",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8661,40 +9024,46 @@
       "entry": "x-praveenisomer-310062",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 28,
+        "band": "accept",
+        "total": 34,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "One idea, volumetric scan data shown as blooming coronal forms, ties the name to the imagery, but only one poster, a ring mark and one card are shown."
+            "score": 4,
+            "reason": "'Coronal' turns medical volumetric scan data into slowly morphing blue bloom forms, a single idea tied to the name (the coronal imaging plane) that runs through poster, ring mark and UI card."
           },
           "craft": {
-            "score": 3,
-            "reason": "The pale-blue palette, small grotesk type and grid layout are tidy, but the type is tiny and the UI card is a generic price-and-chart panel with two buttons."
+            "score": 4,
+            "reason": "Restrained monochrome blue, a quiet grumpy-free grotesk, generous white space and a clean floating data card; fine detail is hard to verify at this frame size."
           },
           "originality": {
-            "score": 3,
-            "reason": "The animated monochrome blue texture stands out more than most health-tech work, but generative blue blooms are a familiar look for these brand explorations."
+            "score": 4,
+            "reason": "Voxel-like, scan-textured organic shapes are a fresh visual language for health tech, far from the usual gradient-and-cross clichés."
           },
           "extensibility": {
             "score": 3,
-            "reason": "The texture carries onto a poster, the ring mark and the edge of an app card, but there is no packaging, signage or motion-system evidence beyond that."
+            "reason": "The language is shown on a poster, a ring emblem and one product card, which suggests it carries, but few applications are actually shown."
           },
           "consistency": {
             "score": 4,
-            "reason": "One colour, one typeface and one texture run through every panel, so it clearly reads as one system."
+            "reason": "One blue palette, one texture and one type style hold across every element and every frame."
           },
           "learnability": {
             "score": 3,
-            "reason": "Using a live generative data texture as the identity's main asset and cropping it behind the UI is the technique to take away; there is little else."
+            "reason": "Using live volumetric data renders as the brand's generative imagery, set against sparse clinical typography, is a technique worth taking away."
           }
         },
-        "at": "2026-12-03T07:12:54.940Z",
-        "reason": "Score 28/45 → review. Weakest: concept 3 (One idea, volumetric scan data shown as blooming coronal forms, ties the name to the imagery, but only one poster, a ring mark and one card are shown.); craft 3 (The pale-blue palette, small grotesk type and grid layout are tidy, but the type is tiny and the UI card is a generic price-and-chart panel with two buttons.)",
+        "at": "2026-12-03T10:42:03.028Z",
+        "reason": "Score 34/45 → accept. Weakest: extensibility 3 (The language is shown on a poster, a ring emblem and one product card, which suggests it carries, but few applications are actually shown.); learnability 3 (Using live volumetric data renders as the brand's generative imagery, set against sparse clinical typography, is a technique worth taking away.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8764,43 +9133,49 @@
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
-        "total": 24,
+        "total": 23,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 2,
-            "reason": "A generic 'less busywork, more momentum' SaaS feature section; any productivity brand could be swapped in without anything feeling off."
+            "reason": "A generic productivity feature section ('Less busywork. More momentum.') with no idea of its own; any SaaS brand could be swapped in."
           },
           "craft": {
             "score": 3,
-            "reason": "Spacing, the small mono eyebrow and the warm sunset photo cards are tidy, but the card UI is tiny and the frames show only slight micro-motion."
+            "reason": "The warm sunset photos, small UI overlays and corner tick marks are tidy, but the type is small and the frames show only slight, hard-to-read changes."
           },
           "originality": {
             "score": 2,
-            "reason": "It is the standard headline-plus-CTA over three feature cards with UI overlaid on stock-like photos, which reads as default prompted output."
+            "reason": "A headline with a button over three feature cards is the stock SaaS section that AI tools produce by default; only the photo backgrounds set it apart a little."
           },
           "hierarchy": {
-            "score": 4,
-            "reason": "The headline, CTA and three captioned cards read at once, and the copy matches the visuals."
+            "score": 3,
+            "reason": "The headline and three captioned cards read clearly, but the supporting copy is tiny."
           },
           "consistency": {
             "score": 4,
-            "reason": "The warm palette, photo treatment and card overlays stay uniform across all three cards."
+            "reason": "The palette of warm browns and cream and the card treatment stay consistent across all three cards."
           },
           "learnability": {
             "score": 2,
-            "reason": "Apart from layering UI on atmospheric photos, there is little technique to take away from the frames."
+            "reason": "Apart from placing small UI chips over atmospheric photos, the frames show little in the motion to take away."
           }
         },
         "below": [
           "concept",
           "originality"
         ],
-        "at": "2026-12-03T07:14:02.257Z",
-        "reason": "Score 24/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A generic 'less busywork, more momentum' SaaS feature section; any productivity brand could be swapped in without anything feeling off.); originality 2 (It is the standard headline-plus-CTA over three feature cards with UI overlaid on stock-like photos, which reads as default prompted output.)",
+        "at": "2026-12-03T10:42:55.507Z",
+        "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A generic productivity feature section ('Less busywork. More momentum.') with no idea of its own; any SaaS brand could be swapped in.); originality 2 (A headline with a button over three feature cards is the stock SaaS section that AI tools produce by default; only the photo backgrounds set it apart a little.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 24,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8818,40 +9193,46 @@
       "entry": "x-mengto-495303",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 31,
+        "band": "accept",
+        "total": 35,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "A walkable digital twin of the author's own apartment is a clear, personal idea, but it is a room scan rather than a design idea that stays with you."
+            "score": 4,
+            "reason": "The author's own apartment rebuilt as a walkable browser scene to film tutorials in is a clear, personal idea that sticks."
           },
           "craft": {
             "score": 4,
-            "reason": "The sunlight through the blinds, the shadows and the dense props (desk setup, bookshelves, piano, patio) read convincingly, though some frames look noisy and a little soft."
+            "reason": "Sunlight through the blinds, soft shadows and dense desk and shelf props look convincing in real time, though some props look soft or mushy up close."
           },
           "originality": {
-            "score": 3,
-            "reason": "Switching one browser scene between realistic, clay and blue wireframe renders is a nice touch, but realistic three.js room walkthroughs are a familiar genre."
+            "score": 4,
+            "reason": "Real-time three.js is rarely used to rebuild a lived-in, cluttered room, and the clay and blue wireframe render modes go beyond the usual demo look."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "A pill toolbar at the top makes the render and lighting modes easy to find, but its small labels compete with a busy scene."
+            "reason": "A small top pill bar for modes and lighting stays out of the way, but its labels are tiny and the controls are barely visible."
           },
           "consistency": {
             "score": 4,
-            "reason": "The warm natural lighting and the art direction hold across every room and angle, and the render modes clearly come from the same model."
+            "reason": "Every render mode and camera angle reads as the same room with the same lighting logic, held together by one minimal UI."
           },
           "learnability": {
             "score": 4,
-            "reason": "You can take away the switchable render styles (lit, clay, wireframe) and the lighting presets as a way to present one 3D scene."
+            "reason": "Two things to take away: switchable render styles (lit, clay, wireframe) over one scene, and a sunlit, prop-dense interior built entirely in code."
           }
         },
-        "at": "2026-12-03T07:13:49.024Z",
-        "reason": "Score 31/45 → review. Weakest: concept 3 (A walkable digital twin of the author's own apartment is a clear, personal idea, but it is a room scan rather than a design idea that stays with you.); originality 3 (Switching one browser scene between realistic, clay and blue wireframe renders is a nice touch, but realistic three.js room walkthroughs are a familiar genre.)",
+        "at": "2026-12-03T10:42:41.540Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (A small top pill bar for modes and lighting stays out of the way, but its labels are tiny and the controls are barely visible.); concept 4 (The author's own apartment rebuilt as a walkable browser scene to film tutorials in is a clear, personal idea that sticks.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8876,33 +9257,39 @@
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "One clear idea runs through it: a digital currency set in the line of ancient coinage (obol, drachma, denarius, then Kyron), carried by coins, wax seals, stamps and classical ruins."
+            "reason": "One clear idea runs through every tile: digital currency framed as the next chapter of ancient money, with obols, denarii, temples and wax seals."
           },
           "craft": {
             "score": 4,
-            "reason": "The light serif headlines, the restrained cream, olive and brown palette and the cross-shaped coin mark are applied with care, though the painterly ruin images look generated and a little soft."
+            "reason": "The light serif headlines, muted sage, cream and bronze palette, and coin renders are handled with care; some of the painted classical scenes read as generic stock-style imagery."
           },
           "originality": {
             "score": 3,
-            "reason": "Pairing classical antiquity with a fintech brand is unusual, but the animated bento grid of mockups is a familiar studio format, and the AI-looking classical imagery cuts the distinctiveness."
+            "reason": "The antiquity-meets-crypto angle is fresh, but the bento-grid presentation and painterly classical scenes are a familiar identity-showcase look right now."
           },
           "extensibility": {
             "score": 4,
-            "reason": "The mark and palette carry across stamps, wax seals, embossed coins, merch, posters, banners, a web hero and icon sets."
+            "reason": "The coin mark carries onto wax seals, stamps, stickers, a jacket, posters, a banner, an editorial spread and a web hero."
           },
           "consistency": {
             "score": 4,
-            "reason": "Every tile shares the same type, colour and antique-material language, so it clearly reads as one system."
+            "reason": "Palette, type and the embossed coin motif hold steadily across every tile, so it all reads as one system."
           },
           "learnability": {
             "score": 3,
-            "reason": "Worth taking away: the numbered currency-lineage story (1–4) as a brand narrative, and turning a digital mark into physical tokens such as seals and coins to make it feel real."
+            "reason": "A numbered coin-history sequence (Obol, Drachma, Denarius, Kyron) shows how to tell a brand story through lineage, and the mark is turned into physical objects such as seals and coins."
           }
         },
-        "at": "2026-12-03T07:12:38.428Z",
-        "reason": "Score 33/45 → review. Weakest: originality 3 (Pairing classical antiquity with a fintech brand is unusual, but the animated bento grid of mockups is a familiar studio format, and the AI-looking classical imagery cuts the distinctiveness.); learnability 3 (Worth taking away: the numbered currency-lineage story (1–4) as a brand narrative, and turning a digital mark into physical tokens such as seals and coins to make it feel real.)",
+        "at": "2026-12-03T10:41:47.338Z",
+        "reason": "Score 33/45 → review. Weakest: originality 3 (The antiquity-meets-crypto angle is fresh, but the bento-grid presentation and painterly classical scenes are a familiar identity-showcase look right now.); learnability 3 (A numbered coin-history sequence (Obol, Drachma, Denarius, Kyron) shows how to tell a brand story through lineage, and the mark is turned into physical objects such as seals and coins.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 33,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -8943,33 +9330,39 @@
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "The idea is clear but modest: quiet observability charts where you focus a series by greying out the others. No single memorable idea goes beyond careful dashboard polish."
+            "reason": "A clear goal (charts that let you isolate one series against the rest) runs through every frame, but it is a well-made feature, not a memorable idea."
           },
           "craft": {
             "score": 4,
-            "reason": "Spacing, legends, tooltips and muted grey ghost lines are handled with care. The type in the tooltip and legend is clean and the colours are restrained."
+            "reason": "Careful details throughout: soft tinted fills, dark tooltips with tidy numbers, legend chips that dim the other series and a breakdown bar that dims with its legend."
           },
           "originality": {
             "score": 3,
-            "reason": "Stacked areas, breakdown bars and dark tooltips are familiar analytics patterns. They are done well, but the treatment itself is not new."
+            "reason": "The chart types are familiar dashboard patterns, made fresher by the dot timeline with a 'compared to average' multiplier and the series that fade to grey."
           },
           "hierarchy": {
             "score": 4,
-            "reason": "Big totals and averages come first, and focusing a series makes the selected data stand out at once. The breakdown legend reads clearly."
+            "reason": "The chosen series or category stands out at once while the others fade to grey or pale tints, so the eye goes straight to the one you are looking at."
           },
           "consistency": {
             "score": 4,
-            "reason": "The same palette, tooltip style and dimming behaviour run through the area charts, the dot plot and the breakdown bar."
+            "reason": "One quiet palette, the same tooltip style and the same highlight-and-dim behaviour carry across the area, dot and bar charts."
           },
           "learnability": {
             "score": 4,
-            "reason": "Two techniques worth taking: isolating a series by turning the others into grey ghosts while keeping the shape of the whole, and a tooltip that compares the point to the average (\"2.6x\")."
+            "reason": "Two techniques to take away: hover a legend item to focus one series while the rest turn grey, and give a single data point a tooltip that shows it as a multiple of the average."
           }
         },
-        "at": "2026-12-03T07:11:44.693Z",
-        "reason": "Score 32/45 → review. Weakest: concept 3 (The idea is clear but modest: quiet observability charts where you focus a series by greying out the others. No single memorable idea goes beyond careful dashboard polish.); originality 3 (Stacked areas, breakdown bars and dark tooltips are familiar analytics patterns. They are done well, but the treatment itself is not new.)",
+        "at": "2026-12-03T10:41:09.263Z",
+        "reason": "Score 32/45 → review. Weakest: concept 3 (A clear goal (charts that let you isolate one series against the rest) runs through every frame, but it is a well-made feature, not a memorable idea.); originality 3 (The chart types are familiar dashboard patterns, made fresher by the dot timeline with a 'compared to average' multiplier and the series that fade to grey.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9169,17 +9562,48 @@
       "entry": "x-elayadesigns-175174",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "review",
+        "total": 28,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T07:12:12.218Z",
-        "reason": "Veto promo: The post's main selling point is that these AI-generated landing pages for fictional brands were made with Higgsfield, Claude and Cursor, and it exists to promote the author's open-source AI designer skill, so it is a tool and repo promotion rather than finished design work.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Each page pairs a strong illustrated hero with its brand (a lighthouse crowd for 'waiting for your ship', a marionette hand for 'real control'), but it is a set of unrelated pages and the idea stops at the hero image."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Clean type and tidy spacing with good image grading, but the copy blocks, buttons and stat rows are small, generic and repeat the same scaffold."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The image styles are fresh (blue toile engraving, pixel-dithered sky, halftone figure, painted cockpit), but the layouts are stock SaaS: left headline, two buttons, a row of stats."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Big hero image and headline first, CTA right below; each page reads at a glance."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Within a page the palette and image style match, but the frames show little beyond the first screen, and the pricing screen looks like a stock dark UI."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Shows how one distinctive art-directed illustration with a colour-matched page can lift a standard landing-page layout."
+          }
+        },
+        "at": "2026-12-03T10:41:32.130Z",
+        "reason": "Score 28/45 → review. Weakest: concept 3 (Each page pairs a strong illustrated hero with its brand (a lighthouse crowd for 'waiting for your ship', a marionette hand for 'real control'), but it is a set of unrelated pages and the idea stops at the hero image.); craft 3 (Clean type and tidy spacing with good image grading, but the copy blocks, buttons and stat rows are small, generic and repeat the same scaffold.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9280,33 +9704,39 @@
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "One clear idea, a portfolio presented as App Store listings with case studies as Today cards and projects as apps, holds from the first frame to the last and sticks in memory."
+            "reason": "One clear idea runs through the whole piece: a designer's portfolio told as the iOS App Store, with case studies as app pages, ratings and reviews as testimonials, and an About sheet."
           },
           "craft": {
             "score": 4,
-            "reason": "The card-to-detail expansion, ratings section, Play buttons and About sheet are faithful down to spacing and type weight, though the case-study screens fall back on dense small body text."
+            "reason": "The App Store type, spacing and card-expand transitions are copied faithfully and hold up across screens, though the frames are too small to judge the finest details."
           },
           "originality": {
             "score": 3,
-            "reason": "Framing a portfolio as an App Store is a fresh move, but the visual language is borrowed whole from Apple's App Store, so the treatment itself isn't new."
+            "reason": "Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment."
           },
           "hierarchy": {
             "score": 4,
-            "reason": "The App Store pattern tells you at once what to look at first: a hero card, then the app listing, then the Play action and reviews."
+            "reason": "Familiar App Store patterns make it obvious at once what each card is and what tapping does, and the 'Play' buttons open the prototypes."
           },
           "consistency": {
             "score": 4,
-            "reason": "The Today cards, app pages, gallery and About sheet all share one system, with the red Polaroid hero recurring as the anchor."
+            "reason": "Every screen, from the Today cards and app pages to reviews, gallery and About, sits in the same system with matching motion."
           },
           "learnability": {
             "score": 3,
-            "reason": "You can take away two things: borrow a familiar platform's grammar to frame your own work, and use real reviews (X posts) as social proof."
+            "reason": "Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design."
           }
         },
-        "at": "2026-12-03T08:50:43.695Z",
-        "reason": "Score 33/45 → review. Weakest: originality 3 (Framing a portfolio as an App Store is a fresh move, but the visual language is borrowed whole from Apple's App Store, so the treatment itself isn't new.); learnability 3 (You can take away two things: borrow a familiar platform's grammar to frame your own work, and use real reviews (X posts) as social proof.)",
+        "at": "2026-12-03T11:43:14.781Z",
+        "reason": "Score 33/45 → review. Weakest: originality 3 (Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment.); learnability 3 (Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 33,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9323,40 +9753,46 @@
       "reviewedAt": "2026-12-02",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 32,
+        "band": "accept",
+        "total": 35,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "Eight personal garden fruits printed as blue-ink specimen cards that bloom into their real colour on hover, so each card reads like a faded memory coming back."
+            "reason": "Eight fruits from the author's garden as a set of memory cards: each etched in blue ink until hovered, when it blooms into its own colour, so the memories 'come alive'."
           },
           "craft": {
-            "score": 3,
-            "reason": "The halftone illustrations and monospaced captions are consistent, but the hover states vary (watermelon and orange flood the whole card, others only tint the fruit) and the frames are too small to check type and spacing up close."
+            "score": 4,
+            "reason": "Stippled engraving-style illustrations hold one line weight, the cream cards share the same grid, mono captions and small notes, and the hover colour fills (crimson wedge, orange halftone) look deliberate; the frames are too small to check type closely."
           },
           "originality": {
-            "score": 3,
-            "reason": "The risograph-style halftone and the mono-to-colour reveal are charming but familiar, and the illustrations could plausibly be generated."
+            "score": 4,
+            "reason": "A monochrome blue etching that turns into a full-colour riso/halftone print on hover is an unusual illustration-led interaction, unlike a stock AI card grid, even though the card grid itself is conventional."
           },
           "hierarchy": {
-            "score": 4,
-            "reason": "A clear 4×2 grid of image, name and short story, so it is obvious at once what to look at and that the cards respond to hover."
+            "score": 3,
+            "reason": "The fruit illustration clearly leads, then the name and a short story, but the body copy is tiny and the grid gives no obvious entry point."
           },
           "consistency": {
             "score": 4,
-            "reason": "One blue ink, one paper tone, one type style and one hover behaviour hold across all eight cards."
+            "reason": "Every card uses the same ink, paper colour, type and hover behaviour, so the set reads as one system by one hand."
           },
           "learnability": {
             "score": 4,
-            "reason": "Two takeaways: use a single-ink duotone as the resting state and reveal full colour on interaction, and pair specimen cards with personal captions."
+            "reason": "Worth taking away: one-colour engraved illustration as the resting state with a colour or halftone reveal on hover, and a tight grid of paper cards that turns personal stories into a collection."
           }
         },
-        "at": "2026-12-03T08:51:01.487Z",
-        "reason": "Score 32/45 → review. Weakest: craft 3 (The halftone illustrations and monospaced captions are consistent, but the hover states vary (watermelon and orange flood the whole card, others only tint the fruit) and the frames are too small to check type and spacing up close.); originality 3 (The risograph-style halftone and the mono-to-colour reveal are charming but familiar, and the illustrations could plausibly be generated.)",
+        "at": "2026-12-03T11:43:30.655Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The fruit illustration clearly leads, then the name and a short story, but the body copy is tiny and the grid gives no obvious entry point.); concept 4 (Eight fruits from the author's garden as a set of memory cards: each etched in blue ink until hovered, when it blooms into its own colour, so the memories 'come alive'.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9373,43 +9809,46 @@
       "reviewedAt": "2026-12-02",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": 25,
+        "band": "review",
+        "total": 32,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "A crumpled chrome pouch for a 'future fuel' nutrient shot is a clear idea, but it is a single turntable of one object and not memorable beyond the material."
+            "score": 4,
+            "reason": "A nutrient shot packed as a crumpled chrome pouch-flask with a screw cap, reading as 'future fuel', is one clear idea that the label copy (№1, Future Fuel) backs up."
           },
           "craft": {
-            "score": 3,
-            "reason": "The mono label type, the boxed 'Nutrient Shot' tag and the №1 mark sit cleanly, but the fine copy and the nutrition panel blur into AI mush and the label warps differently from frame to frame."
+            "score": 4,
+            "reason": "The small monospace type, the pill tag and the nutrition panel with its barcode are set cleanly and wrap convincingly on the foil through the full turn, though the label text is too small to check up close."
           },
           "originality": {
-            "score": 2,
-            "reason": "Liquid-chrome packaging on a grey seamless background with a turntable spin is a familiar default look for Midjourney and Seedance output."
-          },
-          "hierarchy": {
             "score": 3,
-            "reason": "The front reads brand, then product type, then number in a sensible order, and the back nutrition panel is laid out conventionally."
+            "reason": "The rigid flask shape built from a soft foil pouch is fresh, but chrome with sparse mono type is a familiar trend in current AI-assisted packaging."
+          },
+          "extensibility": {
+            "score": 3,
+            "reason": "The chrome-and-mono language and the №1 numbering could carry across a range, but only one item and one surface are shown."
           },
           "consistency": {
             "score": 4,
-            "reason": "The same silver material, mono type system and neutral backdrop hold from the front through the back and around to the front again."
+            "reason": "One material, one typeface family and one neutral studio setup hold from the front face to the back panel and through the turntable motion."
           },
           "learnability": {
-            "score": 2,
-            "reason": "Apart from the pairing of a minimal mono label with crinkled foil, there is little technique to take away beyond 'chrome looks premium'."
+            "score": 3,
+            "reason": "Takeaways are pairing a pouch material with a bottle form, and keeping the label to a clinical mono layout with №1 numbering so the material carries the brand."
           }
         },
-        "below": [
-          "originality"
-        ],
-        "at": "2026-12-03T08:51:18.034Z",
-        "reason": "Score 25/45 → reject, below the floor on originality. Weakest: originality 2 (Liquid-chrome packaging on a grey seamless background with a turntable spin is a familiar default look for Midjourney and Seedance output.); learnability 2 (Apart from the pairing of a minimal mono label with crinkled foil, there is little technique to take away beyond 'chrome looks premium'.)",
+        "at": "2026-12-03T11:43:46.899Z",
+        "reason": "Score 32/45 → review. Weakest: originality 3 (The rigid flask shape built from a soft foil pouch is fresh, but chrome with sparse mono type is a familiar trend in current AI-assisted packaging.); extensibility 3 (The chrome-and-mono language and the №1 numbering could carry across a range, but only one item and one surface are shown.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9426,17 +9865,48 @@
       "reviewedAt": "2026-12-02",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "accept",
+        "total": 35,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T08:51:28.797Z",
-        "reason": "Veto promo: The post sells the piece as something Claude made: the video's overlay reads \"Can you believe Claude did this?\" and the text is a \"How I built with Claude\" prompt-and-workflow breakdown, so its main selling point is \"made with model X\".",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "Agency services shown as supermarket packaging, with shop-label microcopy in the margins ('self service store', 'no return policy', 'consume responsibly', product numbers, barcodes), so one idea carries the whole site."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The condensed type, vertical edge labels and floating 3D packs look deliberate, but the screen is filmed off a laptop, so spacing and transitions can't be checked up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Real-time 3D product packs as the portfolio items, with retail-label language worked into the editorial layout, is a fresh treatment and nothing like a stock AI layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each section leads with one hero pack or one large headline, but the small spec-sheet copy around it is hard to read and its role isn't clear."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same type, label system and pack objects run through every section, and the dark 'Daring Brands' section still reads as the same hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: modelling services as Blender packaging loaded into Three.js, and using shop-label copy as a framing device around the content."
+          }
+        },
+        "at": "2026-12-03T11:44:03.638Z",
+        "reason": "Score 35/45 → accept. Weakest: craft 3 (The condensed type, vertical edge labels and floating 3D packs look deliberate, but the screen is filmed off a laptop, so spacing and transitions can't be checked up close.); hierarchy 3 (Each section leads with one hero pack or one large headline, but the small spec-sheet copy around it is hard to read and its role isn't clear.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9453,40 +9923,46 @@
       "reviewedAt": "2026-12-02",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 33,
+        "band": "accept",
+        "total": 35,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 4,
-            "reason": "The personal site is built as a set of physical objects (scattered photo stacks, a turntable, a viewfinder), so browsing the work feels like handling it, and the sound makes it stick."
+            "reason": "The personal site works like a hi-fi device, with Gallery, Vinyl, Viewfinder and Sketchbook modes, a playable turntable and a scattered photo stack, so it reads as one memorable idea about the author's taste."
           },
           "craft": {
             "score": 4,
-            "reason": "The soft-lit turntable, the working tonearm, the equaliser bars and the quiet sidebar look deliberate, though the frames are too small to check type and spacing closely."
+            "reason": "The skeuomorphic tonearm, the soft-lit turntable plinth, the EQ meter and the tidy sidebar control panel look deliberate, and the background colour shifts cleanly with each record."
           },
           "originality": {
-            "score": 3,
-            "reason": "Skeuomorphic turntables are familiar on Dribbble, and the freshness comes from combining one with the scattered photo gallery and a full-page colour that changes per record."
+            "score": 4,
+            "reason": "A tactile turntable that recolours the whole page to match each album, plus a loose pile of photo prints, is far from a template portfolio or a default AI look."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "The sidebar of sections and the single central object make it clear what to look at, but the labels are tiny and what each section holds isn't obvious at first."
+            "reason": "The turntable or photo cluster is clearly the focal point, but the sidebar labels are tiny and the track info is faint, so it is not obvious at once what you can do."
           },
           "consistency": {
             "score": 4,
-            "reason": "The same sidebar shell, soft shadows and centred stage carry from the gallery to the vinyl views, while the background shifts from black to pink to blue."
+            "reason": "The silver sidebar, the soft shadows and the object-like rendering carry through the gallery and vinyl views, even as the colour themes change."
           },
           "learnability": {
             "score": 4,
-            "reason": "Two techniques to take away: the whole page takes its colour from the current album, and the tonearm is a direct control for playing music."
+            "reason": "Two techniques worth taking: drive the page palette from the current record's artwork, and frame site sections as modes of a physical device with sound."
           }
         },
-        "at": "2026-12-03T08:51:45.553Z",
-        "reason": "Score 33/45 → review. Weakest: originality 3 (Skeuomorphic turntables are familiar on Dribbble, and the freshness comes from combining one with the scattered photo gallery and a full-page colour that changes per record.); hierarchy 3 (The sidebar of sections and the single central object make it clear what to look at, but the labels are tiny and what each section holds isn't obvious at first.)",
+        "at": "2026-12-03T11:44:17.424Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The turntable or photo cluster is clearly the focal point, but the sidebar labels are tiny and the track info is faint, so it is not obvious at once what you can do.); concept 4 (The personal site works like a hi-fi device, with Gallery, Vinyl, Viewfinder and Sketchbook modes, a playable turntable and a scattered photo stack, so it reads as one memorable idea about the author's taste.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 33,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9504,39 +9980,45 @@
       "libraryScore": {
         "rubric": "design",
         "band": "review",
-        "total": 27,
+        "total": 29,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
             "score": 3,
-            "reason": "A product designer's portfolio where all the work floats as a scattered collage canvas that zooms into case studies; clear idea, but nothing specific to this designer holds it together."
+            "reason": "A product designer's portfolio that switches from a clean grid of case studies to a scattered cloud of project cards; it works, but no single memorable idea ties it together."
           },
           "craft": {
-            "score": 3,
-            "reason": "The intro type and spacing are tidy and the zooming cloud of thumbnails feels smooth, but the collage density is uneven and one transition frame shows a blank white panel."
+            "score": 4,
+            "reason": "Small type, tight spacing and the cards scattering and regrouping look deliberate, though the dark overlay frame and the tiny text are hard to judge at this size."
           },
           "originality": {
             "score": 3,
-            "reason": "The explorable cloud of thumbnails is a known pattern for portfolios right now; it is done competently but not pushed further."
+            "reason": "The floating collage of project cards is a well-used portfolio pattern now, and the hero (centred avatar and short intro line) is standard."
           },
           "hierarchy": {
             "score": 3,
-            "reason": "The short intro line and filter tabs state who this is at once, but the collage view leaves little sense of which project to open first."
+            "reason": "The intro line and filter tabs make clear whose site it is and what is there, but the cloud of cards gives the eye no clear place to start."
           },
           "consistency": {
             "score": 3,
-            "reason": "The neutral white shell stays the same across views, while the thumbnails vary so much that the canvas reads as a mood board rather than one system."
+            "reason": "The neutral white frame holds steady, but the projects come in many different styles, so the site has little visual identity of its own."
           },
           "learnability": {
             "score": 3,
-            "reason": "Worth taking away: the move from a grid to a scattered canvas, and the hover labels that name each project as you pass over it."
+            "reason": "Moving from a grid of case studies to a zoomable cloud of cards is a technique worth taking away for showing a large body of work."
           }
         },
-        "at": "2026-12-03T08:52:02.690Z",
-        "reason": "Score 27/45 → review. Weakest: concept 3 (A product designer's portfolio where all the work floats as a scattered collage canvas that zooms into case studies; clear idea, but nothing specific to this designer holds it together.); craft 3 (The intro type and spacing are tidy and the zooming cloud of thumbnails feels smooth, but the collage density is uneven and one transition frame shows a blank white panel.)",
+        "at": "2026-12-03T11:44:31.468Z",
+        "reason": "Score 29/45 → review. Weakest: concept 3 (A product designer's portfolio that switches from a clean grid of case studies to a scattered cloud of project cards; it works, but no single memorable idea ties it together.); originality 3 (The floating collage of project cards is a well-used portfolio pattern now, and the hero (centred avatar and short intro line) is standard.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9560,10 +10042,18 @@
           "promo"
         ],
         "scores": {},
-        "at": "2026-12-03T08:52:22.145Z",
-        "reason": "Veto promo: This is a talking-head launch of the author's own tool, Reframe, which generates layout mockups for post images, and it stresses that the tool was built entirely in Figma Make. That makes it a tool promotion, not a piece of design work a designer learns from.",
+        "at": "2026-12-03T11:44:40.196Z",
+        "reason": "Veto promo: The post mainly launches the author's own tool, Reframe (\"That's why I built Reframe … paste any image and a grid of layout options generates\"), and the visuals only demo what it does, which the benchmark names as promo.",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9662,40 +10152,46 @@
       "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 27,
+        "band": "accept",
+        "total": 35,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "One clear, literal idea: concentric rings form a storm's eye and break into arcs spinning outward, set inside a hazy cloud scene; it fits the name but is expected."
+            "score": 4,
+            "reason": "The name Hurricane becomes a spiral of concentric arcs that break into dashes as they spin outward, set inside a blurred storm-cloud scene, so the mark reads as weather and speed at a glance."
           },
           "craft": {
-            "score": 3,
-            "reason": "The mark's line weights and gaps are even and the extended sans wordmark sits cleanly beside it, but the type is generic and the grain blurs the edges."
+            "score": 4,
+            "reason": "The arc spacing and the wide, even-weight wordmark are well balanced, and the grain and glitch edges look deliberate; a slightly soft, noisy edge on the mark keeps it from a 5."
           },
           "originality": {
-            "score": 3,
-            "reason": "The grainy Midjourney clouds with edge glitch are a familiar AI mood treatment, and the ring mark comes close to common radar or signal icons."
+            "score": 4,
+            "reason": "Pairing a Y2K techno wordmark and a radar-like spiral with a hazy, filmic cloud photo is a fresh mood for an AI brand, well away from the usual purple-gradient AI look."
           },
           "extensibility": {
-            "score": 3,
-            "reason": "A simple line mark and grainy atmospheric imagery could carry onto other formats, but this one lockup on a backdrop doesn't prove it."
+            "score": 4,
+            "reason": "The single-colour mark and the arc motif would carry onto motion, packaging and interfaces, and the cloud-and-blur imagery gives a reusable photographic world."
           },
           "consistency": {
-            "score": 3,
-            "reason": "Mark, wordmark and the soft, grainy cloud mood agree, but there is only one frame to judge."
+            "score": 4,
+            "reason": "The white mark, the muted green-grey palette, the grain and the blur form one coherent atmosphere."
           },
           "learnability": {
             "score": 3,
-            "reason": "Two techniques worth taking: rings that break into arcs to suggest rotation, and film grain applied to the logo as well as the image so it sits inside the scene."
+            "reason": "Two techniques worth taking: arcs that break into dashed strokes to suggest motion, and a crisp mark set over a defocused, glitched photo for depth."
           }
         },
-        "at": "2026-12-03T08:52:58.177Z",
-        "reason": "Score 27/45 → review. Weakest: concept 3 (One clear, literal idea: concentric rings form a storm's eye and break into arcs spinning outward, set inside a hazy cloud scene; it fits the name but is expected.); craft 3 (The mark's line weights and gaps are even and the extended sans wordmark sits cleanly beside it, but the type is generic and the grain blurs the edges.)",
+        "at": "2026-12-03T11:45:07.113Z",
+        "reason": "Score 35/45 → accept. Weakest: learnability 3 (Two techniques worth taking: arcs that break into dashed strokes to suggest motion, and a crisp mark set over a defocused, glitched photo for depth.); concept 4 (The name Hurricane becomes a spiral of concentric arcs that break into dashes as they spin outward, set inside a blurred storm-cloud scene, so the mark reads as weather and speed at a glance.)",
         "input": "post photo 3",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9713,40 +10209,46 @@
       "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
-        "band": "review",
-        "total": 29,
+        "band": "accept",
+        "total": 36,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "The 'gallery object' idea comes through in the chunky sculptural dropper and a flower cropped off the edges of the box, but 'bloom' plus a daisy for a calming serum is an expected link."
+            "score": 4,
+            "reason": "A gallery-object serum: an oversized flower cropped off the edges of the box and a sculptural red-and-cream dropper make the bottle read like a small sculpture on a shelf."
           },
           "craft": {
-            "score": 3,
-            "reason": "The colours, grotesk type and soft matte render are well judged, but the dropper and the render are AI-generated, the text sits small and tight in the corner, and the copy is uneven ('Calms' next to 'Reduce')."
+            "score": 4,
+            "reason": "A tight blue, red and cream palette; the rough-edged flower against the clean grotesque type and matte render holds up close, though the claims are worded inconsistently ('Calms' vs 'Reduce')."
           },
           "originality": {
-            "score": 3,
-            "reason": "A cobalt, red and cream palette with an oversized painted daisy is a familiar Marimekko-style packaging trend; the stacked sculptural cap is the most distinctive part."
-          },
-          "hierarchy": {
             "score": 4,
-            "reason": "The flower draws the eye first, then the product name in bold type, then the benefits and volume, so the reading order is clear."
+            "reason": "Avoids the clinical skincare cliché: a naive painted flower, a chunky toy-like dropper and a blue-on-blue set read as a fresh, art-object take on serum packaging."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The cropped flower, red dot and three-colour palette would carry easily onto other SKUs, cartons, posters and a site."
           },
           "consistency": {
             "score": 4,
-            "reason": "The background, box, flower centre and cap all come from one three-colour system, with the red repeated on the cap and the flower centre."
+            "reason": "The dropper's red repeats the flower's centre and the backdrop matches the box blue, so object, label and set form one system."
           },
           "learnability": {
-            "score": 3,
-            "reason": "You can take away two things: let the cap repeat the graphic's accent colour, and crop the motif hard off the box edges so it reads as a painting."
+            "score": 4,
+            "reason": "Worth taking away: cropping a single huge motif across the faces of the pack, and turning the closure into a coloured sculptural element that echoes the graphic."
           }
         },
-        "at": "2026-12-03T08:52:40.223Z",
-        "reason": "Score 29/45 → review. Weakest: concept 3 (The 'gallery object' idea comes through in the chunky sculptural dropper and a flower cropped off the edges of the box, but 'bloom' plus a daisy for a calming serum is an expected link.); craft 3 (The colours, grotesk type and soft matte render are well judged, but the dropper and the render are AI-generated, the text sits small and tight in the corner, and the copy is uneven ('Calms' next to 'Reduce').)",
+        "at": "2026-12-03T11:44:53.834Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A gallery-object serum: an oversized flower cropped off the edges of the box and a sculptural red-and-cream dropper make the bottle read like a small sculpture on a shelf.); craft 4 (A tight blue, red and cream palette; the rough-edged flower against the clean grotesque type and matte render holds up close, though the claims are worded inconsistently ('Calms' vs 'Reduce').)",
         "input": "post photo 2",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 29,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9861,17 +10363,48 @@
       "reviewedAt": "2026-12-03",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "review",
+        "total": 31,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T08:53:11.954Z",
-        "reason": "Veto promo: The post presents the work as a test of AI models (\"Branding explorations with the latest AI models… curious to see how far they've come\", logo by Midjourney V8.2, branding by Opus 5.5), so its main selling point is \"made with model X\"; the mock-up also shows typical AI flaws, such as a shadow that doesn't match the hand and can.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The name is drawn literally as a flower bursting out of a head, so 'Bloomhead' reads as one clear, memorable idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grainy, spray-stipple orange mark sits well on the matte black can and the condensed type is set cleanly, though the head at the bottom of the mark goes a little muddy."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The stippled, airbrushed illustration has some character, but black can, orange mark, condensed caps and a hand-held can on a sunlit wall is a familiar beverage-mockup formula."
+          },
+          "extensibility": {
+            "score": 3,
+            "reason": "The textured single-colour mark and wordmark look as if they could carry onto other media, but this picture shows only one application."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The two-colour palette, the texture and the type agree with each other, but one can is too little to judge a whole system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Rendering the mark in a grainy stipple gives it a tactile, printed feel, and that is worth taking away."
+          }
+        },
+        "at": "2026-12-03T11:45:22.442Z",
+        "reason": "Score 31/45 → review. Weakest: originality 3 (The stippled, airbrushed illustration has some character, but black can, orange mark, condensed caps and a hand-held can on a sunlit wall is a familiar beverage-mockup formula.); extensibility 3 (The textured single-colour mark and wordmark look as if they could carry onto other media, but this picture shows only one application.)",
         "input": "post photo 2",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9888,43 +10421,46 @@
       "reviewedAt": "2026-12-03",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": 23,
+        "band": "review",
+        "total": 30,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "The 'Unseen • Yet unforgettable' line ties to the blurred, faceless figure, but the idea stays at the mood-image level and doesn't become a system."
+            "score": 4,
+            "reason": "The tagline 'Unseen • Yet unforgettable' is the image itself: faceless figures smeared into light trails, with only the bottle in sharp focus."
           },
           "craft": {
             "score": 3,
-            "reason": "The two images read as a matched pair, but the type is a stock centred serif wordmark over a thin geometric sans tagline, and the hands and bottle details look soft, like AI renders."
+            "reason": "The images are rich and well lit, but the type is plain: a basic serif wordmark and a default-looking light geometric sans for the tagline, with no further typographic detail."
           },
           "originality": {
-            "score": 2,
-            "reason": "Glowing light trails on a purple-blue gradient with a motion-blurred silhouette is a familiar default Midjourney look, not a new treatment."
+            "score": 3,
+            "reason": "Motion-blurred light streaks and a neon sunset palette are a familiar Midjourney look, though here they carry the brief rather than decorate it."
           },
           "extensibility": {
-            "score": 2,
-            "reason": "There is only a plain wordmark and two key visuals; nothing shows the language carrying onto packaging, interfaces or other touchpoints."
+            "score": 3,
+            "reason": "The blurred-light photography and the bottle as the one sharp point could carry a campaign, but the wordmark and type system are too thin to show how it would extend to packaging or interfaces."
           },
           "consistency": {
-            "score": 3,
-            "reason": "Palette, layout and type match across both posters, but two images are too few to show a real system."
+            "score": 4,
+            "reason": "Both posters share the layout, palette, type placement and blur treatment and are clearly one series."
           },
           "learnability": {
-            "score": 2,
-            "reason": "Apart from matching the tagline to the blurred imagery, there is little to take away beyond the image looking nice."
+            "score": 3,
+            "reason": "The lesson is to leave the subject blurred and keep the product as the only sharp element, which makes a fragrance's invisibility the visual idea."
           }
         },
-        "below": [
-          "originality"
-        ],
-        "at": "2026-12-03T08:53:28.317Z",
-        "reason": "Score 23/45 → reject, below the floor on originality. Weakest: originality 2 (Glowing light trails on a purple-blue gradient with a motion-blurred silhouette is a familiar default Midjourney look, not a new treatment.); extensibility 2 (There is only a plain wordmark and two key visuals; nothing shows the language carrying onto packaging, interfaces or other touchpoints.)",
+        "at": "2026-12-03T11:45:36.475Z",
+        "reason": "Score 30/45 → review. Weakest: craft 3 (The images are rich and well lit, but the type is plain: a basic serif wordmark and a default-looking light geometric sans for the tagline, with no further typographic detail.); originality 3 (Motion-blurred light streaks and a neon sunset palette are a familiar Midjourney look, though here they carry the brief rather than decorate it.)",
         "input": "post photo 1",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 23,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9942,39 +10478,45 @@
       "libraryScore": {
         "rubric": "design",
         "band": "review",
-        "total": 27,
+        "total": 33,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "A personal workspace scene with a clickable dog that walks over to sniff the plant gives the site some warmth, but the idea stays in the bottom strip and doesn't run through the rest of the page."
+            "score": 4,
+            "reason": "The author's own desk scene, with a dog you can click to send it off to sniff the plant, gives the site a warm personal signature that sticks."
           },
           "craft": {
             "score": 3,
-            "reason": "The illustration is clean and the dog's walk cycle reads well across the frames, but the page above it is a sparse default layout of a centred italic serif, small body copy and two buttons."
+            "reason": "The illustration is consistent and the dog's walk cycle reads smoothly across the frames, but the hero above it is a stock centred stack of headline, small copy and two buttons."
           },
           "originality": {
-            "score": 3,
-            "reason": "The clickable illustrated scene is a fresh touch, but the hero is the stock centred headline with two buttons, and the art is AI-generated illustration of a familiar kind."
+            "score": 4,
+            "reason": "A clickable living-room scene at the foot of a hero is a fresh touch, though the layout above it is the familiar centred-headline pattern."
           },
           "hierarchy": {
-            "score": 3,
-            "reason": "Headline, subcopy and the main button read clearly in order, but the copy and the dog-and-desk scene don't say the same thing."
+            "score": 4,
+            "reason": "The big italic headline, the call to action and then the scene read in a clear order, and the copy about doing things with AI matches the person at the desk."
           },
           "consistency": {
             "score": 3,
-            "reason": "The monochrome illustration matches the black-and-white type, but only one screen is shown, so there's nothing further to judge."
+            "reason": "The illustration holds one style throughout, but the minimal UI and the detailed grey scene feel like two separate layers."
           },
           "learnability": {
-            "score": 3,
-            "reason": "One takeaway: a small click-triggered animation in a hero illustration as a playful easter egg, which other designers can borrow."
+            "score": 4,
+            "reason": "Two takeaways: a small click-triggered character animation as a delight moment, and a workflow that turns a generated image into an animated website asset."
           }
         },
-        "at": "2026-12-03T08:53:44.746Z",
-        "reason": "Score 27/45 → review. Weakest: concept 3 (A personal workspace scene with a clickable dog that walks over to sniff the plant gives the site some warmth, but the idea stays in the bottom strip and doesn't run through the rest of the page.); craft 3 (The illustration is clean and the dog's walk cycle reads well across the frames, but the page above it is a sparse default layout of a centred italic serif, small body copy and two buttons.)",
+        "at": "2026-12-03T11:45:51.101Z",
+        "reason": "Score 33/45 → review. Weakest: craft 3 (The illustration is consistent and the dog's walk cycle reads smoothly across the frames, but the hero above it is a stock centred stack of headline, small copy and two buttons.); consistency 3 (The illustration holds one style throughout, but the minimal UI and the detailed grey scene feel like two separate layers.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9991,17 +10533,48 @@
       "reviewedAt": "2026-12-03",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "review",
+        "total": 31,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T08:54:00.075Z",
-        "reason": "Veto promo: The portfolio is the author's own, but half the post is about the tool: 'it can be built just by describing it. Made with Claude (opus 5.5)' sells what the model can do, so 'made with model X' is the main selling point.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A desktop metaphor runs through the site: coloured folders for About, Projects and Playground and a card for Contact. It holds together, but it is a familiar idea for a portfolio."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small serif type, quiet spacing, a blurred modal behind the watch preview and smooth moves between views look deliberate; a few labels are too small to check closely."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The pannable playground canvas and the avatar whose hair and beard can be switched are fresh touches, but folder icons on a pale grey desktop have been done many times."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "'I'm Dan' with a one-line role sits in the middle with four labelled folders around it, so you know at once what it is and where to go."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The pale grey ground, small serif type and soft shadows carry through the folders, the canvas, About and the project grid."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two ideas worth taking: a pannable canvas of thumbnails for a playground, and an illustrated self-portrait with options as a playful About section."
+          }
+        },
+        "at": "2026-12-03T10:00:39.663Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (A desktop metaphor runs through the site: coloured folders for About, Projects and Playground and a card for Contact. It holds together, but it is a familiar idea for a portfolio.); originality 3 (The pannable playground canvas and the avatar whose hair and beard can be switched are fresh touches, but folder icons on a pale grey desktop have been done many times.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -10018,17 +10591,48 @@
       "reviewedAt": "2026-12-03",
       "libraryScore": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "review",
+        "total": 30,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T08:54:10.294Z",
-        "reason": "Veto promo: The post's main selling point is that the laundromat scene was built in Blender entirely by prompting Claude Opus 5.5, and it points to a workflow breakdown in the replies, so it is a model showcase and tutorial rather than a design piece.",
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear, moody idea (a quiet Japanese coin laundry late at night) carried by one slow camera push, but it is a single scene rather than an idea that builds."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Believable fluorescent lighting, worn concrete, numbered machines with displays, signage, a basket of laundry and a blue bucket; the frames show no obvious render artefacts."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A mundane, nostalgic setting avoids the glossy default AI look, but the realistic interior walkthrough is a familiar 3D genre."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The camera leads clearly to the row of washers and the folding table; there is little else to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The palette, lighting and level of detail stay the same in every frame of the dolly move."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The frames teach mood-setting through cold overhead light and lived-in props; the prompt-only Blender process is in the replies, not in the frames."
+          }
+        },
+        "at": "2026-12-03T11:46:06.652Z",
+        "reason": "Score 30/45 → review. Weakest: concept 3 (A clear, moody idea (a quiet Japanese coin laundry late at night) carried by one slow camera push, but it is a single scene rather than an idea that builds.); originality 3 (A mundane, nostalgic setting avoids the glossy default AI look, but the realistic interior walkthrough is a familiar 3D genre.)",
         "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {

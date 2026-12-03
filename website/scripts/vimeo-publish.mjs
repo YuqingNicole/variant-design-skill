@@ -15,7 +15,8 @@ import { paths, vimeoId, aiEvidence, validateConfig, libraryMakers, makerInLibra
 
 export const NO_TEXT_EVIDENCE = 'held for review: the model saw one poster, and the title and description do not say the film was made with generative AI';
 
-export function buildPrompt(candidate, image) {
+// `evidence`: the author's own words that say generative AI made it (aiEvidence), recorded so the poster alone does not decide the scope.
+export function buildPrompt(candidate, image, evidence = null) {
   const facts = [`Title: ${JSON.stringify(candidate.title)}`, `Author: ${candidate.channel}${candidate.channelUrl ? ` (${candidate.channelUrl})` : ''}`,
     candidate.seconds ? `Length: ${candidate.seconds} seconds` : null, candidate.publishedAt ? `Published: ${candidate.publishedAt.slice(0, 10)}` : null,
     candidate.text ? `Description by the author: ${JSON.stringify(candidate.text)}` : 'The author wrote no description.'].filter(Boolean).join('\n');
@@ -27,7 +28,7 @@ ${facts}
 
 ${IP_RULE}
 ${AI_RULE}
-${rubricBlock('video', { outOfScope: `${VIDEO_OUT_OF_SCOPE}; a course or tips list; a talk, interview, podcast or vlog; a studio or agency reel or a client piece (the description offers a service, a client or a call to action); a compilation of other people's work (the not-original veto); a poster too unclear to describe` })}
+${rubricBlock('video', { outOfScope: `${VIDEO_OUT_OF_SCOPE}; a course or tips list; a talk, interview, podcast or vlog; a studio or agency reel or a client piece (the description offers a service, a client or a call to action); a compilation of other people's work (the not-original veto); a poster too unclear to describe`, aiEvidence: evidence ? `the author's description says ${JSON.stringify(evidence)}` : null })}
 
 Card fields: write notes on what makes it fun or clever, not on which model made it.
 ${TAG_GUIDE}
@@ -83,9 +84,10 @@ export async function run({ files = paths, limit = 10, dryRun = false, now = new
         if (own) { reject(candidate, label, `The library already has a video by this maker (${own})`); continue; }
         const meta = await dep.oembed(candidate.id);
         if (!meta?.title) { reject(candidate, label, `Vimeo does not serve this video for embedding (oEmbed HTTP ${meta?.status ?? '?'})`); continue; }
-        const scored = await screen(dep.ask, buildPrompt(candidate, await dep.poster(candidate, dir)), dir, 'video', parseVerdict);
-        // The text gate: one poster is weak evidence, so an accept needs the author's own words to say generative AI made it.
+        // The text gate: one poster is weak evidence, so an accept needs the author's own words to say generative AI made it. Those
+        // words also settle the scope question, so a poster that does not look AI-made is not rejected as out of scope.
         const evidence = aiEvidence(config, `${candidate.title}\n${candidate.text}`);
+        const scored = await screen(dep.ask, buildPrompt(candidate, await dep.poster(candidate, dir), evidence), dir, 'video', parseVerdict, { aiEvidence: evidence });
         if (scored.band === 'accept' && !evidence) Object.assign(scored, { band: 'review', reason: `${scored.reason.replace('→ accept', '→ review')}; ${NO_TEXT_EVIDENCE}` });
         const screening = record('video', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }

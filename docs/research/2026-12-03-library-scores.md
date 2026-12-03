@@ -16,6 +16,333 @@ Owner request, 2026-12-03: score every published library entry with the owner-ap
 
 Scored 395 of 396 (350 new, 45 stored). Accept 156, review 118, reject on score 76, veto 45; could not score 1.
 
+**Update, same day:** after the owner took down 29 entries (#403) and the rubric was calibrated, the 210 entries left below accept were re-scored. Of the 392 published entries, 180 now accept (first run 156), 102 review, 68 reject on score, 16 veto, and 26 that were added later are unscored. Owner-added entries still published: 8 accept, 3 review, 1 reject, 2 veto (first run 2, 8, 0, 4). See "Calibrated re-score" below.
+
+## Calibrated re-score (same day, second run)
+
+The first run's calibration flag (section (c): 32 of 34 owner-added entries below accept) was a rubric problem, so the owner approved fixing the rubric and re-scoring (2026-12-03). The lists in this section replace (a) and (c) below, which stay as the record of the first run.
+
+### What changed in the rubric
+
+In `website/scripts/screening-rubric.mjs` (`PROMO_DESIGN`, `PROMO_VIDEO`, `NOT_PROMO`, `NOT_ORIGINAL`, `aiEvidenceNote`), described in `docs/benchmark.md`. Weekly and daily screening use the same text, so this changes them too; thresholds, weights and floors are unchanged.
+
+- **`promo`** is now selling or launching something: tool or repo lists, money-making posts, courses, sponsors and discount, affiliate or referral links, files, templates or prompts for sale, a prompt giveaway as the hook ("Free prompt here ↓"), a site that mainly sells NFTs, and a launch or ad whose point is what the tool does for you. **Crediting or explaining the AI or tool used in one's own finished work is not promo**, even when the model is the post's first word. The design text quotes the real posts from the first run on each side of the line. Not promo: designerdaniyel's "Made with Claude (opus 5.5)", Bloomhead's "Logo: Midjourney V8.2 / Branding: Opus 5.5", lexnlin's "made with Fable 5.2 high", Silencio's "How I built with Claude 👇", the coin laundry built by prompting Claude, NONO MARKET, jaimin's ten designs with "prompt & artifact example ↓", and Mimo's one scene in four tools. Promo: a maker's own launch when the post is mainly the launch and the work only its demo (Reframe, Mainframe inside Mainframe, ascente's "effects in just a few clicks with <link>", "packaged as a skill and open-sourced, come and try it", a tool company's staff showing their product's output). Not promo: a launch where the post mainly shows craft a designer can learn from (Emil Kowalski's /gestures: rubber banding and drag momentum) and Elaya's "I designed all of these landing pages", which links the skill she used at the end. The Videos tab keeps model showcases, model comparisons and tutorials as promo, and now says outright that saying a short was made with AI is not.
+- **`not-original`** asks, for a multi-picture post, whether the poster is the maker. A set the poster presents as their own is original. A numbered roundup of uncredited pieces in many hands is not ("20 landing page designs. Which one would you ship?", kept as the true positive). Neither is animating or restyling pictures someone else generated (an owner reject from AI design batch 2). Having many pictures is no longer a reason in itself.
+- **Videos scope gate on platform videos.** Bilibili, Vimeo and Douyin are scored from a poster or small preview frames, which cannot show that AI made the pictures. The AI evidence recorded when the video was found or added now goes into the prompt, and the code does not turn an `"ai": false` answer into an out-of-scope veto (`parseScreening(…, { aiEvidence })`). That evidence is the author's own text matched by `aiEvidence`, the Bilibili tags a person read, or the "AI evidence" column of the batch records. `vimeo-publish.mjs` passes the description evidence in daily runs. Without text evidence a Vimeo accept is still held for review.
+- **Design calibration** adds three owner-confirmed accepts from `benchmark.json` (now `calibration: true`): jameygannon's AI start-up logo explorations (35), Dari_Designs' bloom packaging (36) and Truly Type (34). The first two are AI-made and had come in a band low. Thresholds were not lowered. The design prompt also says that using or naming a model lowers nothing: concept and originality go down only for a stock AI look that can be seen.
+- Regression tests (`screening-rubric.test.mjs`, `vimeo-publish.test.mjs`) hold the real post texts. Each quote must be verbatim from its post and must sit on the right side of the promo line. Paper Phone's recorded evidence must turn an `"ai": false` answer into a score, and a Vimeo poster with "made entirely with AI" in its description must not be rejected as out of scope.
+
+### Benchmark before and after
+
+`node website/scripts/benchmark.mjs --jobs 1` on the 97-item set as it stood at the start of this work (91 screenable; X image posts and a few videos the embed endpoint does not serve could not be screened, the same in both runs), before the change and after it. The comparison is on the 79 items both runs screened, with today's labels. One model reading per item: a few items move on noise alone.
+
+| group | n | band agreement before → after | collect-or-not before → after |
+|---|---|---|---|
+| design, all | 45 | 19 → 17 | 33 → 35 |
+| design, without calibration items | 41 | 16 → 13 | 30 → 31 |
+| design, label accept | 12 | 5 → 7 | 5 → 7 |
+| design, label reject | 33 | 14 → 10 | 28 → 28 |
+| design, X posts | 27 | 16 → 11 | 22 → 22 |
+| design, sites | 18 | 3 → 6 | 11 → 13 |
+| design, owner-confirmed labels | 29 | 12 → 9 | 22 → 23 |
+| video, all | 34 | 28 → 28 | 32 → 32 |
+| video, label accept | 3 | 1 → 1 | 1 → 1 |
+| video, label reject | 31 | 27 → 27 | 31 → 31 |
+
+Design confusion (label → model; accept / review / reject): before, accept 5 / 5 / 2 and reject 5 / 14 / 14; after, accept 7 / 3 / 2 and reject 5 / 18 / 10. Expected vetoes found: 26 → 29 of 35. `promo` vetoes fell from 15 to 8. Before, 2 of the 15 were on owner accepts. Now all 8 are on items labelled reject.
+
+- **What got better.** Collect-or-not (the decision that puts a card on the site) went from 33 to 35 of 45 for design. Owner accepts recognised went from 5 to 7 of 12: jaimin's designs went from a `promo` veto to accept 35, and Truly Type from review to accept. Nexoxh's felt pirate short went from a `promo` veto to review 28, which is the standard's own estimate. The new examples also catch what the old rule missed: the v0 shaders shown by a Vercel designer, the motion-template store ttm.supply and Broadside's NFT store are now `promo`, matching the owner's reasons, and the not-original remix case matches its label.
+- **What looks worse, and why.** Band agreement on design rejects fell from 14 to 10 of 33. These are the owner's quality rejects from review bands (AI design batches #394 and #397, galleries #392 and #399). The old rule had rejected them with a wrong-reason `promo` veto. They now score in review, which is still "not collected", so collect-or-not on rejects is unchanged at 28/33. Five labelled rejects still score accept, the same count as before. Now they are wowww.art, sidejob and three AI batch-2 posts (among them the Claude chat reskin). Before they were wowww.art, Oshri, the v0 shaders, one AI batch-2 post and ttm.supply. These are quality calls the rubric does not reproduce.
+- Video is unchanged (28/34, collect-or-not 32/34). The Videos tab's promo rules were left as they were apart from the credit sentence.
+
+### Were AI entries under-scored?
+
+Yes, mostly through the veto. Among the 24 re-scored design entries the library marks as AI-made, the first run vetoed 11; the re-score vetoes 2. On those it scored, mean concept went from 3.23 to 3.82 and originality from 2.77 to 3.50 (first run n = 13, now n = 22, so these are partly different entries). The 180 re-scored non-AI design entries did not move (originality 2.70 → 2.70, total 29.2 → 29.3), so this is not general drift. Of the 23 re-scored design entries that now accept, 11 are AI-made.
+
+### New counts
+
+Re-scored 210 entries: every entry the first run left below accept (review band, reject band or veto), except the 29 the owner took down in #403 the same day (five curation reposts, the 20 pictures of @uisabor's roundup, Figma's two help articles, Lemon Squeezy and TayeRexx's illustration), which were not re-scored. 0 could not be scored. Entries the first run accepted were not re-scored.
+
+All 392 published entries (26 added after the first run and not scored): first run accept 156, review 117, reject on score 65, veto 28, unscored 26; now accept 180, review 102, reject on score 68, veto 16, unscored 26.
+
+Moves among the re-scored: review → review 87; reject → reject 54; review → accept 18; veto → veto 16; review → reject 12; reject → review 11; veto → accept 6; veto → review 4; veto → reject 2.
+
+Owner-added entries still published (14; the first run's other 20 were the @uisabor pictures taken down in #403): first run accept 2, review 8, reject on score 0, veto 4; now accept 8, review 3, reject on score 1, veto 2.
+
+| id | title | source | first run | now | weakest / reason |
+|---|---|---|---|---|---|
+| `x-duckwhocodes-939918` | Pop-up book of rooms | #316 | accept 41 | accept 41 | craft 4, hierarchy 4 |
+| `x-aura_uniiiii-234774` | One scene made with Claude in Python, Motion Canv… | #346 | veto  | accept 38 | hierarchy 3, craft 4 |
+| `x-ayushsoni_io-884760` | Second: a painted-landscape identity for a person… | #343 | accept 37 | accept 37 | learnability 3, concept 4 |
+| `x-dari_designs-568987-02` | bloom: a face-serum bottle with one painted flower | #395 | review 29 | accept 36 | concept 4, craft 4 |
+| `x-jaimintf-959134` | Ten Claude-made designs for one diary app, shown … | #351 | veto  | accept 35 | hierarchy 3, concept 4 |
+| `x-jameygannon-101747-03` | Logo explorations for an AI start-up over blurred… | #395 | review 27 | accept 35 | learnability 3, concept 4 |
+| `trulytype` | Truly Type | #390 | review 33 | accept 34 | hierarchy 3, consistency 3 |
+| `x-sdymoondesign-237413` | Mascot and symbol app icons, one per frame | #343 | review 30 | review 32 | originality 3, extensibility 3 |
+| `dada-montreal` | DADA | #379 | review 32 | review 32 | craft 3, hierarchy 3 |
+| `x-seiiiiiiiiiiru-880697` | Let’s repaint the world | #379 | review 29 | accept 31 | originality 3, idea 4 |
+| `x-nexoxh-829066` | AI felt stop-motion: a pirate captain and a giant… | #340 | review 28 | review 30 | originality 3, shareability 3 |
+| `albumcolors` | Album Colors of the Year 2020 | #390 | review 33 | reject 20 | craft 2, originality 2 |
+| `x-dmiiiitrii-045957` | Character app icons with two dot eyes | #343 | veto  | veto  | The caption "this is truly insane" reacts to someone else's work, and the frames show a set of app icons in many hands, apparently from exi… |
+| `x-chetaslua-954771` | A penguin chick and a fallen star, made by AI in … | #383 | veto  | veto  | The post presents the penguin short as a showcase for an AI model ("It's over for video/image gen models"), not as a story in its own right… |
+
+Notes on the list below:
+
+- Aesop, Lovable and Nothing are vetoed `broken` again by the same bot wall and pop-up. The owner kept them (see Owner decisions), so treat these as capture faults.
+- Paper Phone (`bilibili-BV1tFApzYEPb`) is no longer rejected for lacking AI evidence: the recorded evidence settled the scope. It is now vetoed `not-original`, because the model says the frames look like an existing live-action short film of the same name reposted. Nobody has checked that claim. It needs a person to look before anything is done.
+- Album Colors (an owner review-band accept) fell from review 33 to 20/45, with craft and originality 2. One reading of a fresh capture; worth a look at the live page before reading anything into it.
+- The Lucky Air Balloon identity, which Owner decisions below suggests may be the studio founder's own work, was taken down in #403 and not re-scored.
+
+### Entries still below the accept line
+
+Grouped by band, then by section; lowest first. Each line has the score, the two weakest dimensions and the one-line reason the model gave (for a veto, its reason).
+
+#### Veto (16)
+
+**web** (3)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `aesop` | Aesop | veto `broken` | — | All three screens show only Cloudflare's 'Performing security verification' page for www.aesop.com, so none of the site's design was captured; this is probably a bot check triggered by the capture, s… |
+| `lovable` | Lovable | veto `broken` | — | All three screens show only Cloudflare's 'Performing security verification' bot check for lovable.dev, so none of the actual site is visible to score. |
+| `nothing` | Nothing | veto `broken` | — | A store-locator pop-up ("Are you in the right place?") covers the hero on all three screens and stops the page from scrolling, so the only content visible is a dimmed first screen behind the dialog. |
+
+**design-motion** (10)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `paper-widgets` | Paper widgets | veto `promo` | — | The post's hook is a prompt giveaway ("Free prompt here ↓"), and the card designs are there to promote the free prompt rather than to show the author's craft. |
+| `x-abduzeedo-262917` | Kinetic type spiral | veto `promo` | — | The author is launching their own tool (ascente.design): the post says "Fun effects created in just a few clicks with <link>", and every frame shows one kinetic-type vortex preset running inside the … |
+| `x-alcrego_-022151` | Light motion study | veto `out-of-scope` | — | The frames show a high-contrast black-and-white art clip of a crowd reaching toward a burst of light, a creative video with no type, interface, brand or other design subject. |
+| `x-benjitaylor-585048` | Deck from chat | veto `promo` | — | A tool company's staff member shows what their own product (an in-house Grok brand bot) does for the team, so the work is only a demo of the tool: the point is fast, on-brand decks generated in secon… |
+| `x-dannpetty-913262` | Reframe: post images from a screenshot, built in Figma Make | veto `promo` | — | The post mainly launches the author's own tool, Reframe ("That's why I built Reframe … paste any image and a grid of layout options generates"), and the visuals only demo what it does, which the benc… |
+| `x-dmiiiitrii-045957` | Character app icons with two dot eyes | veto `not-original` | — | The caption "this is truly insane" reacts to someone else's work, and the frames show a set of app icons in many hands, apparently from existing products, with no claim that the poster made them. **(owner: #343)** |
+| `x-jsngr-648801` | Mainframe designed inside Mainframe | veto `promo` | — | A founder's tour of their own product running on its canvas ('we design and build @mainframe inside of Mainframe'); the post mainly promotes the tool, and the work is only its demo. |
+| `x-kirtanlb-639231` | Rebuilt interactions reel | veto `promo` | — | The post exists to push the author's motion project files ("now you can open the exact files… project files link in the comments ↓"), which is the files-for-sale or download-bait case the promo veto … |
+| `x-kuvshinov_ilya-883737` | Cat-ear girl timelapse | veto `out-of-scope` | — | This is a timelapse of a personal character illustration (a cat-eared girl, drawn from sketch to a flat two-tone fill), which is fine-art illustration rather than interface, web, brand or motion desi… |
+| `x-tanglele0318-961255514378` | Hangzhou landmarks in 3D blueprint | veto `promo` | — | The post's main purpose is to announce that the author has packaged this blueprint-style code-modelling demo as an open-source skill and to invite people to try it ("封装成skill开源出来，欢迎体验"), so the attra… |
+
+**videos** (3)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `bilibili-BV1tFApzYEPb` | Paper Phone: a call to grandma | veto `not-original` | — | The frames look like the well-known live-action Malaysian short film "Paper Phone" (natural actors, iPhone 6-era props, real locations, a consistent cinematic grade), reposted with Chinese and Englis… |
+| `bilibili-BV1yxr9B8EjY` | Night Watchman's Lullaby: who answers at night | veto `promo` | — | The short is built around a branded AI voice assistant: the frames show its phone interface, its waveform and a '小爱' reply card, and it closes on a product-style tagline screen, so it plays as an ad … |
+| `x-chetaslua-954771` | A penguin chick and a fallen star, made by AI in Blender | veto `promo, out-of-scope` | — | The post presents the penguin short as a showcase for an AI model ("It's over for video/image gen models"), not as a story in its own right, and it was rendered in Blender from AI-written code, which… **(owner: #383)** |
+
+#### Reject band (68)
+
+**web** (47)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `albumcolors` | Album Colors of the Year 2020 | 20/45 (floor: craft, originality) | craft 2, originality 2 | The large tight grotesk heading and the thin-ruled frame are confident, but the fixed record badge sits on top of the '2020' numerals once you scroll, and the main frame is empty. **(owner: #390)** |
+| `thebrinkagency` | The Brink | 22/45 (floor: concept, originality) | concept 2, originality 2 | The 'Bold Dutch Design' claim never becomes a visual idea. A blurred 3D hero, white sections and car renders could belong to any agency. |
+| `honeycomb` | Honeycomb | 23/45 (floor: concept, originality) | concept 2, originality 2 | Nothing beyond 'observability for the AI era' carries through the page; with the terminal snippet and logo strip, any dev-tools brand could swap its logo in. |
+| `miro` | Miro | 23/45 (floor: concept, originality) | concept 2, originality 2 | The 'human collaboration at the speed of AI' line is generic. Apart from the yellow logo, nothing in these screens is specific to Miro: no idea runs through the page. |
+| `pitch` | Pitch | 23/45 (floor: concept, originality) | concept 2, originality 2 | "Create slides that win" over a prompt box is a generic AI-tool pitch; another AI product's logo could replace Pitch's without anything feeling off. |
+| `nothing-to-watch` | There’s nothing to watch | 24/45 (floor: originality) | originality 2, learnability 2 | What is visible is a centred headline over a standard three-option selector and a button on near-black, a common pre-loader settings gate; the presumably distinctive interactive scene is not shown. |
+| `pinecone` | Pinecone | 24/45 (floor: concept, originality) | concept 2, originality 2 | The 'give agents knowledge' message is clear, but apart from a dotted halftone field nothing in the visuals carries an idea, so another dev-tool brand's logo could be swapped in without anything feel… |
+| `ladybird` | Ladybird | 25/45 (floor: originality) | originality 2, learnability 2 | It is a familiar SaaS layout: a purple-violet gradient wash, a big headline with a download button, a product screenshot, then a dark gradient band with three feature columns. |
+| `lottiefiles` | LottieFiles | 25/45 (floor: originality) | originality 2, learnability 2 | Apart from the mascot illustration, it is the usual SaaS layout: a logo strip, feature cards, a dark product section with tabs and a big centred headline. |
+| `together` | Together AI | 25/45 (floor: concept, originality) | concept 2, originality 2 | Apart from the hero's 3D 'stack' sculpture labelled inference, training and research, the page is a standard AI-cloud pitch, and swapping in another provider's logo would change little. |
+| `amie` | Amie | 26/45 (floor: concept, originality) | concept 2, originality 2 | A standard AI-productivity pitch ('run your workday on autopilot'); you could put another brand's logo on it and nothing would feel off. |
+| `astro-dither` | Astro Dither | 26/45 | hierarchy 2, concept 3 | The single 'click to enter + enable audio' prompt tells you what to do, but nothing says what the piece is or who made it, and every screen sits behind the gate. |
+| `attio-pricing` | Attio Pricing | 26/45 (floor: concept, originality) | concept 2, originality 2 | A standard SaaS pricing page: a headline, a monthly/annual toggle, four plan cards and a comparison table. You could swap in any CRM's logo and nothing would feel off. |
+| `brex` | Brex | 26/45 (floor: concept, originality) | concept 2, originality 2 | The orange accent and the card-on-a-desk hero are pleasant, but no single idea runs through the page; with a different logo it could be any fintech SaaS site. |
+| `cuberto` | Cuberto | 26/45 (floor: concept, originality) | concept 2, originality 2 | A generic 'Digital design & development agency' headline over a stack of service cards; no single idea, and any studio's logo could replace Cuberto's without anything feeling off. |
+| `dontmatter` | DontMatter | 26/45 | consistency 2, concept 3 | The bold orange illustrated hero gives way to plain white screens, and the third screen is almost empty apart from a loader square and a 'Our Clients' bar, so the page past the first screen doesn't s… |
+| `fillout` | Fillout | 26/45 (floor: originality) | originality 2, consistency 2 | Apart from the illustrated backdrop it follows the standard SaaS pattern: a centred headline over an AI prompt box with suggestion chips, product tabs, a logo strip, review-score cards and two-column… |
+| `runway` | Runway | 26/45 (floor: concept, originality) | concept 2, originality 2 | The 'Real-World Intelligence' message is plain copy; nothing visual carries it through the page, and another AI company's logo would fit without anything feeling off. |
+| `spline` | Spline | 26/45 (floor: concept, originality) | concept 2, originality 2 | The 'for your team and agents' line is a product pitch, not an idea, and in this capture the 3D scene that should carry the page shows only 'This scene requires a WebGPU-capable browser.' |
+| `tldraw` | tldraw SDK | 26/45 (floor: originality) | originality 2, concept 3 | Below the live hero it is a standard SaaS layout: a two-by-two 'Why tldraw?' feature grid, logo case-study cards and a 'What's inside' list. |
+| `turso` | Turso | 26/45 (floor: originality) | originality 2, learnability 2 | A familiar dark developer-tool layout: a mint accent, a headline beside a code snippet, a logo strip and a row of five numbered feature cards. |
+| `upstash` | Upstash | 26/45 (floor: concept, originality) | concept 2, originality 2 | A standard developer-platform pitch (gradient headline, product tabs, feature cards, code sample, globe with stats); no single idea runs through it, and another data-infrastructure brand could swap i… |
+| `v0` | v0 | 26/45 (floor: concept, originality) | concept 2, originality 2 | A prompt box, a template gallery and a feature bento grid; nothing ties the page together beyond 'type a prompt and build', and another AI builder's logo could be swapped in. |
+| `bellroy` | Bellroy | 27/45 (floor: originality) | originality 2, learnability 2 | It follows the standard e-commerce pattern: promo bar, mega nav and search, carousel hero, category chips, a card slider and bestseller tabs; only the faint grid-paper background and owl mark depart … |
+| `displace` | Displace | 27/45 (floor: concept, originality) | concept 2, originality 2 | A generic 'websites that work' agency pitch with a blurred hero; another studio's logo could replace this one and nothing would feel off. |
+| `figma-pricing` | Figma Pricing | 27/45 (floor: concept, originality) | concept 2, originality 2 | A clear, useful pricing table, but no central idea; swap the logo and product icons and it could be any SaaS pricing page. |
+| `folk` | folk | 27/45 (floor: concept, originality) | concept 2, originality 2 | A clean pitch for an AI CRM with no single idea running through it; another SaaS logo could go in its place without anything feeling off. |
+| `linear-pricing` | Linear Pricing | 27/45 (floor: concept, originality) | concept 2, originality 2 | A well-made, restrained dark pricing page, but no single idea runs through it; with another logo it would feel the same as any SaaS pricing page. |
+| `arcade` | Arcade | 28/45 (floor: originality) | originality 2, learnability 2 | A centred headline with inline icons over a prompt box and preset chips, then a logo wall and scroll-highlighted statement text, is the current default AI-tool landing page. |
+| `descript` | Descript | 28/45 (floor: originality) | originality 2, learnability 2 | The layout is standard SaaS: eyebrow, centred headline with one CTA, product screenshot, logo strip, three testimonial cards, then tabbed features. Only the colour and serif give it a voice. |
+| `fellow` | Fellow | 28/45 (floor: originality) | originality 2, learnability 2 | The layout is standard e-commerce: a mega-nav, a hero image grid, a 'Shop by category' carousel and a 'Best Sellers' carousel with Shop All pills, so the distinctiveness comes from the photos, not th… |
+| `fonting` | Fonting | 28/45 (floor: originality) | originality 2, learnability 2 | A standard Apple-style SaaS layout: centred headline with one pill button, grey panels holding app mock-ups and phone frames. Only the tiles stand out. |
+| `jitter` | Jitter | 28/45 (floor: originality) | originality 2, learnability 2 | This is the standard SaaS hero: an announcement pill, a centred two-line headline, one purple CTA and a customer-logo strip; only the poster-style showcase cards stand out. |
+| `mannadesign` | Manna | 28/45 (floor: originality) | originality 2, learnability 2 | The layout is the familiar agency pattern: a big headline with a call-to-action button, a client logo marquee, a strip of mockup images, a dark about section with a stat, and a testimonial. |
+| `sketch` | Sketch | 28/45 (floor: originality) | originality 2, learnability 2 | It is the familiar SaaS homepage: a soft lavender-pink gradient hero, a large product screenshot, a testimonial carousel and tagged feature sections, with nothing here we have not seen. |
+| `superhuman` | Superhuman | 28/45 (floor: originality) | originality 2, concept 3 | A purple-blue gradient hero with a centred headline and a single button, then a logo strip and a split feature card, is the familiar SaaS template look. |
+| `tana` | Tana | 28/45 (floor: originality) | originality 2, learnability 2 | This is a familiar SaaS layout: a pastel gradient hero card around a product screenshot, a row of logo chips, compliance badges, a centred testimonial and tabbed use cases. |
+| `trigger` | Trigger.dev | 28/45 (floor: originality) | originality 2, learnability 2 | A recognisable dev-tool SaaS pattern: a perspective-skewed product shot behind a centred headline with two buttons, use-case tabs beside code, a logo strip and a customer quote. |
+| `attio` | Attio | 29/45 (floor: originality) | originality 2, concept 3 | A centred headline with a pill above, two buttons, a soft lavender gradient, a product screenshot and then a logo grid is the standard SaaS landing pattern we have seen many times. |
+| `axiom` | Axiom | 29/45 (floor: originality) | originality 2, concept 3 | Familiar dark developer-SaaS look: big left-aligned headline, orange and outline buttons, diagonal light streaks, a logo wall and a row of three problem cards. |
+| `fern` | Fern | 29/45 (floor: originality) | originality 2, concept 3 | The usual developer-tool SaaS pattern: left headline, product screenshot on a painted backdrop, logo strip, three stat cards, a centred section heading with integration chips. |
+| `mintlify` | Mintlify | 29/45 (floor: originality) | originality 2, concept 3 | The sections are familiar SaaS ones: a left-aligned hero with two buttons over a product screenshot, a logo grid of big customers and bento feature cards. |
+| `muesli` | Muesli | 29/45 (floor: originality) | originality 2, concept 3 | A centred big headline with one CTA, a browser-frame product shot, an award badge and a bento grid of feature cards is the standard modern SaaS layout; only the halftone dot motif is its own. |
+| `notion` | Notion | 29/45 (floor: originality) | originality 2, concept 3 | Under the painted backdrop, the structure is the familiar SaaS pattern: centred headline, two buttons, a product screenshot, then three feature columns. |
+| `raycast-pricing` | Raycast Pricing | 29/45 (floor: originality) | originality 2, concept 3 | The layout is the familiar three-card pricing grid with a raised middle card and a Monthly/Yearly toggle; the plan toggles inside each card are the only new touch. |
+| `render` | Render | 29/45 (floor: originality) | originality 2, concept 3 | It follows the standard dev-platform formula: purple-lavender gradient, big left-aligned headline with two buttons, a logo strip, three numbered step cards and a grid of tech icons. |
+| `workos` | WorkOS | 29/45 (floor: originality) | originality 2, concept 3 | The standard SaaS kit: purple-blue gradient headline, a logo wall, a tilted login-card mockup and a two-column grid of icons and features. |
+
+**interface** (7)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `first-page` | Notion · First page | 21/45 (floor: concept, originality) | originality 1, concept 2 | A conventional docs layout of breadcrumb, H1, tags, video, bullets, 'Was this helpful?' and footer, with nothing a designer hasn't seen many times. |
+| `plausible` | Plausible | 23/45 (floor: concept, originality) | concept 2, originality 2 | A standard SaaS pitch (headline, dashboard screenshot, feature grid); any analytics brand's logo could replace it without anything feeling off. |
+| `asana` | Asana | 25/45 (floor: concept, originality) | concept 2, originality 2 | There is no idea that holds the page together: a centred headline over a sign-up form, a customer-logo strip and a dark feature tab section. Another work-management brand's logo could replace Asana's… |
+| `new-project` | Linear · Projects | 26/45 (floor: concept, originality) | concept 2, originality 2 | A standard help article with nothing beyond plain documentation; swap the logo and it could be any SaaS product's docs. |
+| `framer` | Framer | 28/45 (floor: originality) | originality 2, learnability 2 | It is the standard dark SaaS homepage: big headline with one button, a large product screenshot, a customer-logo wall and a blue glow, a layout seen across countless tool sites. |
+| `obsidian` | Obsidian | 29/45 (floor: originality) | originality 2, concept 3 | It follows a familiar dark SaaS pattern: a purple primary button, a headline with two calls to action over a product screenshot, a benefits column next to the app icon, then a centred heading above f… |
+| `screen-studio` | Screen Studio | 29/45 (floor: originality) | originality 2, concept 3 | It follows the standard dark SaaS pattern: a purple glowing app icon, a Product Hunt badge, a centred two-line headline with one purple button, then a product screenshot. |
+
+**design-motion** (14)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `x-mamunrabbe-307719` | Motion inspo 009 | 17/45 (floor: concept, craft, originality) | hierarchy 1, learnability 1 | Every frame is a full page of dense small text, so nothing stands out to look at first. |
+| `x-nfarina-083943` | Kindle iOS page-turn swipe: stock vs. patched | 20/45 (floor: concept, craft, originality) | concept 2, craft 2 | The post is about an AI model hacking a binary; the design idea, a better page-turn swipe, is a fix to Amazon's existing Kindle UI rather than a concept of the author's own. |
+| `x-luciebajgart-600400` | Butterfly brand concept | 21/45 (floor: concept, originality) | concept 2, originality 2 | A pleasant painterly seaside scene with a fluttering butterfly, but no brand idea is shown yet; it is a mood clip waiting for a brand. |
+| `yt-v3tbi0I9xrc` | Broadway Magic Hour wordmark animation | 21/45 (floor: concept, originality) | concept 2, originality 2 | A plain white Didone-style wordmark on black, revealed letter by letter; no idea that ties it to Broadway or 'magic hour' beyond the type itself. |
+| `x-jckhlry-859376` | Art Input shapes | 22/45 (floor: concept, originality) | concept 2, originality 2 | Stock primitives (torus, cube, pyramid) rotating with a gradient shader; there is no idea beyond trying out a tool's shapes. |
+| `x-mrncst-643645` | Resize handle on a side panel | 22/45 (floor: concept, originality) | concept 2, originality 2 | A single resize handle on a side panel; the frames show no idea that runs through the piece beyond the handle appearing and the panel width changing. |
+| `x-rickyretouch-841352` | Sphere clusters | 22/45 (floor: concept, originality) | concept 2, originality 2 | A single cluster of blue-green spheres that churns in place, with no idea beyond the motion itself and no caption to give it one. |
+| `x-kevserctk-462879` | Prompted feature section | 23/45 (floor: concept, originality) | concept 2, originality 2 | A generic productivity feature section ('Less busywork. More momentum.') with no idea of its own; any SaaS brand could be swapped in. |
+| `x-dieegosf-331084` | Design documentation canvas with UI states and copy specs | 25/45 (floor: originality) | originality 2, concept 3 | Generic light SaaS components (alert bars, toast rows, plan cards, a pale gradient hero card) set out on a canvas; nothing in the layout, type or interaction is new. |
+| `x-narynorlu-895806` | Folded zine in a letter wrap | 26/45 (floor: craft) | craft 2, concept 3 | The pink and yellow duotone envelope print is strong, but the card uses plain default type with pasted photos, the collage cover is crowded, and the inside pages look rough. |
+| `x-rashedatj-387724` | Isometric winding-road lesson map in a mobile app | 26/45 | learnability 2, concept 3 | The post is about matching a design in code; the frames show no technique a designer could take away beyond the map idea itself. |
+| `x-thenickpattison-111518` | A year in logos | 26/45 (floor: originality) | originality 2, learnability 2 | Most are the familiar startup formula of a geometric symbol beside a neutral grotesk (Paper, Frame, Talentium, onyx); only Kino and Heracles push their letterforms. |
+| `x-nahographics-594724` | Pencil portrait timelapse | 28/45 (floor: concept) | concept 2, originality 3 | A pretty portrait of a girl, hand to face, shown as a pencil-to-watercolour timelapse; there is no idea beyond the subject and nothing that stays with you. |
+| `x-withanimationui-849625` | Action wheel | 29/45 (floor: originality) | originality 2, concept 3 | This is the well-known radial FAB menu with standard glyph icons on soft white buttons, and the frames show little beyond the usual treatment. |
+
+#### Review band (102)
+
+**web** (52)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `kagi` | Kagi | 27/45 | learnability 2, concept 3 | Putting a working search box as the hero, with suggested queries, is the one takeaway; the rest is conventional. |
+| `magicspoon` | Magic Spoon | 27/45 | learnability 2, concept 3 | The pill-button craving picker in the hero is one small takeaway; otherwise it is a well-run but conventional store. |
+| `furnitureconnect` | Furniture Connect | 28/45 | concept 3, craft 3 | Heavy extended caps and furniture cut out inside playful shaped frames give it a furniture-retail voice, but the stats cards and demo form below it are generic SaaS that would suit any B2B tool. |
+| `convex` | Convex | 30/45 | concept 3, originality 3 | The 'All gas, no breakages' line and the 70s racing stripes in orange, red and purple give the hero a clear speed idea, but it stays in the hero and the sections below read as a standard developer-pl… |
+| `cursor` | Cursor | 30/45 | concept 3, originality 3 | The idea of setting real product UI on painted landscape canvases is there, but the first screen is a near-empty rebrand splash ('Cursor is now Grok Build'), so no one idea runs through the whole pag… |
+| `hay` | HAY | 30/45 | concept 3, originality 3 | Art-directed product still lifes on bold colour and pattern give HAY a recognisable playful-Danish voice, but the page itself is a plain editorial tile feed with no single idea running through it. |
+| `hume` | Hume | 30/45 | concept 3, originality 3 | The idea of turning audio into structured answers carries from the question-and-answer grid to the 'Analyzing… Tone / Expression' overlays on the photos, but it is a product message more than a memor… |
+| `inngest` | Inngest | 30/45 | concept 3, originality 3 | The 'unbreakable backend' idea shows in the hero, where step.run calls get green 'completed' timing badges, but further down it turns into a standard developer-tool story of product screenshot then f… |
+| `knock` | Knock | 30/45 | concept 3, originality 3 | The hero's branching particle tree, with labelled agent steps growing from 'prompt your agent', shows the agentic idea well, but below it the page turns into a generic SaaS product tour. |
+| `metalab` | Metalab | 30/45 | concept 3, originality 3 | "We make interfaces" and the client list say clearly what the studio is, but the inflated chrome star doesn't tie that line to a memorable idea. |
+| `basic` | BASIC/DEPT® | 31/45 | concept 3, originality 3 | The hero frames a client's live KFC site over a full-bleed photo of fries, which shows the work in context, but the screens below are a standard agency sequence of awards, mission statement and case … |
+| `buck` | BUCK | 31/45 | concept 3, originality 3 | A plain white gallery that lets the client work speak; there is no single idea of the site's own beyond the B/3 monogram, so it is clear but not memorable. |
+| `clerk` | Clerk | 31/45 | concept 3, originality 3 | The hero is the product itself: a working sign-up component framed by faded versions of the others, so the auth UI is the pitch, but the idea fades into standard SaaS sections further down. |
+| `collins` | COLLINS | 31/45 | concept 3, originality 3 | The 'Rewrite your worth' premium-positioning line ties the headline to the programmes list, but on these screens it reads as a polished agency site, not one idea that stays with you. |
+| `danielvignal` | Daniel Vignal | 31/45 | concept 3, originality 3 | The DP's frames are the whole site, set as a staggered contact sheet; it fits the work, but the idea is a familiar one for cinematographer portfolios. |
+| `elevenlabs` | ElevenLabs | 31/45 | concept 3, originality 3 | Each voice is shown as a colour-gradient orb you can play, which fits 'bringing technology to life', but the rest of the page doesn't carry that idea. |
+| `granola` | Granola | 31/45 | concept 3, originality 3 | A warm 'paper notepad' idea comes through in the soft serif headlines, off-white ground and olive accent, but it isn't pushed far enough to be memorable beyond a well-dressed product shot. |
+| `groq` | Groq | 31/45 | concept 3, originality 3 | Speed is the one idea: a lightning-bolt mark, a giant bolt shape in the hero and copy built around 'fast', but after the first screen it turns into a familiar infra-company story. |
+| `harry-atkins` | Harry Atkins | 31/45 | concept 3, originality 3 | A huge 'H A' monogram that shrinks into a sticky header above a numbered archive of client sites makes the page a developer's index; it's clear, but it's a familiar portfolio idea rather than one tha… |
+| `hey` | HEY | 31/45 | concept 3, originality 3 | A confident, opinionated voice ('We finally fixed your email + calendar!', 'Screen emails like you screen your calls'), but the first three screens are a hero and a wall of testimonials, not one idea… |
+| `instrument` | Instrument | 31/45 | concept 3, originality 3 | A full-width black INSTRUMENT wordmark over a showreel and a 'creativity meets technology' line is confident, but it is the usual agency idea with no single memorable thread beyond the work itself. |
+| `interfere` | Interfere | 31/45 | concept 3, originality 3 | One bug story, the broken password reset link, runs from the hero product UI through the feature cards and the code diff, but the page is otherwise a standard SaaS pitch. |
+| `justinschueler` | Justin Schueler | 31/45 | concept 3, originality 3 | A quiet, founder-as-craftsman portfolio with a clear voice, but no single idea runs through the page or stays with you after it closes. |
+| `kevinhipke` | Kevin Hipke | 31/45 | concept 3, originality 3 | A clear designer's portfolio (huge name, black-and-white portrait, a one-line statement, then the work), but no single idea runs through it beyond restrained confidence. The local-time and daylight l… |
+| `koto` | Koto | 31/45 | concept 3, originality 3 | The client work is the concept: full-bleed films and wordmarks (Copilot, Lyft, Instagram) do the talking. It is a strong but familiar agency idea, with no single idea of its own that you remember. |
+| `olipop` | OLIPOP | 31/45 | concept 3, originality 3 | The holiday yeti cans give it a seasonal story, but the page around them is a standard DTC soda shop, so the idea lives in the packaging more than the site. |
+| `ordinary-folk` | Ordinary Folk | 31/45 | concept 3, originality 3 | The friendly 'Hi. We are Ordinary Folk. We love good work.' voice matches the name, but past the greeting the work carries the page, not one idea of the studio's own. |
+| `oura` | Oura | 31/45 | concept 3, originality 3 | A warm, calm wellness tone and a seasonal 'Health is a gift' hero with the ring tied to a gift box, but no single idea runs through the whole page beyond a well-styled product story. |
+| `plastic` | Clips | 31/45 | concept 3, originality 3 | One clear idea, a song turned into word-by-word lyric clips, runs from the drop-your-song demo to the row of clips, but the black hero with a centred headline could belong to any Mac utility. |
+| `ramp` | Ramp | 31/45 | concept 3, originality 3 | The 'Time is money' line is backed by live counters (payments processed, agents at work), which gives a sense of speed, but the idea fades into ordinary product cards below. |
+| `rapha` | Rapha | 31/45 | concept 3, originality 3 | A strong brand voice comes through the photography, the script wordmark and the local weather line ('Ebisuminami · 17°C, Much like yesterday'), but the page itself is a seasonal gift-edit storefront … |
+| `readwise` | Readwise | 31/45 | concept 3, originality 3 | The highlighting idea runs through the page: a yellow marker on 'highlights and annotations', quote cards floating in the hero and real highlight cards in the sections, though the page still follows … |
+| `remarkable` | reMarkable | 31/45 | concept 3, originality 3 | A calm, paper-like feel (warm off-white ground, quiet serif, the tablet's own toolbar drawn over faint handwriting) matches the focus message, but the first screen is a generic seasonal gift banner. |
+| `slowrat` | SLOWRAT | 31/45 | concept 3, originality 3 | The 'brands for companies ready to be taken seriously' line and the case-study grid with a one-line result for each client make a clear studio pitch, but the site itself is a fairly conventional show… |
+| `speakeasy` | Speakeasy | 31/45 | concept 3, originality 3 | A thread of ASCII-art figures (a reaching hand, glyph clusters) carries the AI and agent idea, but it is a mood more than one memorable idea running through the page. |
+| `supabase` | Supabase | 31/45 | concept 3, originality 3 | A clear 'build in a weekend, scale to millions' Postgres platform story told through product cards, but no single memorable idea; it reads as a well-made developer SaaS page. |
+| `tally` | Tally | 31/45 | concept 3, originality 3 | The playful idea of a form that is as easy as typing a doc shows in the hand-drawn speech bubbles and the live editor in the hero, but below that the page turns into standard SaaS feature cards. |
+| `cal-com` | Cal.com | 32/45 | concept 3, originality 3 | A 'finding the time to meet' idea shows up in the inline clock and booking chips in the headline and the email-chaos story, but it fades into standard SaaS sections like the logo wall and feature tab… |
+| `dada-montreal` | DADA | 32/45 | craft 3, hierarchy 3 | The rotated D and the slab serif are confident, but the venue copy collides with the sticky nav during scroll, and the pale red body text and red Billets button on red have weak contrast. **(owner: #379)** |
+| `family` | Family | 32/45 | originality 3, consistency 3 | The hero's illustration language of coin and blob characters is its own, but the bento feature grid and three phone mockups below follow a familiar fintech landing pattern. |
+| `gregor-collienne` | Gregor Collienne | 32/45 | originality 3, hierarchy 3 | A scrolling field of images around a centred name is a known pattern for photographer portfolios, and the layering of photos over the name is a nice touch rather than a new treatment. |
+| `neon` | Neon | 32/45 | concept 3, originality 3 | Branching is a real thread, shown as branch diagrams and in the copy, but the blurred green-bar hero and dark dev-tool look could belong to many infrastructure brands. |
+| `notion-pricing` | Notion Pricing | 32/45 | concept 3, originality 3 | The 'one tool to run your company' line and the split into personal and AI-workspace tiers frame the page, but it is still a pricing page more than a memorable idea. |
+| `psychoactive-co` | Psychoactive Studios | 32/45 | concept 3, originality 3 | A hazy, psychedelic nebula backdrop and swapping 'Imagine scale / innovate' words fit the Psychoactive name, but the idea stays at mood and never becomes one clear thought you remember. |
+| `temporal` | Temporal | 32/45 | concept 3, originality 3 | The interactive 'workflow runs, something breaks, it recovers' demo shows durable execution clearly, but the hero is a generic AI-platform claim any brand could make. |
+| `vercel-pricing` | Vercel Pricing | 32/45 | concept 3, originality 3 | The headline 'control your costs' carries into the idle-time and spend-limit diagrams, but most of the page is a standard three-tier table and feature matrix. |
+| `analogue` | Analogue | 33/45 | originality 3, learnability 3 | The hero collage of tilted cards is distinctive, but below it come familiar Apple-style product blocks: a small eyebrow, a centred headline, a render and a pill Buy button. |
+| `anytype` | Anytype | 33/45 | originality 3, learnability 3 | The pixel-line illustration, the oversized serif and the floating WHAT/WHY/WHO pill give it a voice of its own, but the three feature cards with 'Read more' are familiar SaaS layout. |
+| `craft` | Craft | 33/45 | originality 3, learnability 3 | The collage hero and the torn-paper portraits are distinctive, but the line-icon feature row and the testimonial carousel are standard SaaS sections. |
+| `dixonbaxi` | DixonBaxi | 33/45 | originality 3, learnability 3 | Turning the wheel moves a horizontal card carousel and blurs the fixed prompt, which is a neat touch, but a strip of rounded portfolio cards is a familiar studio-site pattern. |
+| `linear-changelog` | Linear Changelog | 33/45 | concept 3, originality 3 | A calm dated timeline of releases that reads like a product journal; it fits Linear but carries no single idea you would remember once the page is closed. |
+| `openinghours` | OPENINGHOURS | 33/45 | originality 3, hierarchy 3 | The manifesto header is a fresh touch, but the soft glowing orb and staggered white case-study grid are familiar studio-site moves. |
+
+**interface** (3)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `figma` | Figma Design | 31/45 | concept 3, originality 3 | The idea 'big picture, perfect to every pixel' shows up as a real canvas of museum-app screens, but beyond that it reads as a standard product page. |
+| `linear-insights` | Linear Insights | 31/45 | concept 3, originality 3 | The hero's blurred red scatter plot, dots glowing like lights in the dark, ties the page to analytics, but past it the page is a standard feature walkthrough with no idea that carries through. |
+| `wiki` | Notion Wikis | 31/45 | concept 3, originality 3 | A clear message ('the wiki that redefines wiki') shown through a realistic Acme workspace, but past the hero it turns into standard SaaS proof sections (customer logos, G2 badges, testimonial). |
+
+**design-motion** (45)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `x-anaarsonist-010370` | Pixel skater game | 27/45 | learnability 2, concept 3 | Beyond using a restrained single-hue palette with parallax layers, there is little specific to take away. |
+| `x-mschwaibold-494746` | Procedural grass | 27/45 | concept 3, craft 3 | One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it. |
+| `x-soluna_stensale-941180` | Matcha brand pitch page | 27/45 | concept 3, craft 3 | A personal pitch site where a sphere of matcha and lifestyle imagery stands for the influencer's world; the idea is clear but only the globe carries it, and the case-study sections below don't. |
+| `x-elayadesigns-175174` | Illustrated landing heroes | 28/45 | concept 3, craft 3 | Each page pairs a strong illustrated hero with its brand (a lighthouse crowd for 'waiting for your ship', a marionette hand for 'real control'), but it is a set of unrelated pages and the idea stops … |
+| `x-kail_designs-624593` | Keycap ASCII fish | 28/45 | concept 3, craft 3 | Two goldfish swimming, rendered as a grid of tiny keycap-like ASCII cells: a clear single idea, though as an experiment it is a study rather than a memorable piece. |
+| `x-touhubook-733613` | Lenticular illustrated card with a figure that moves on tilt | 28/45 | concept 3, craft 3 | A lenticular card in which a creature swims across a pond strip as you tilt it: a simple, likeable idea, but small in scope. |
+| `x-yashisinghh-180619` | Dot simulation visuals | 28/45 | concept 3, craft 3 | A neuron-like branching network drawn on an LED dot grid, with white pulses moving through it, reads clearly as 'simulation/computing', but it is one motif repeated with no larger idea. |
+| `x-emishonowayi-284884` | A portfolio as a draggable cloud, built with Codex and Clau… | 29/45 | concept 3, originality 3 | A product designer's portfolio that switches from a clean grid of case studies to a scattered cloud of project cards; it works, but no single memorable idea ties it together. |
+| `x-sethihq-774366` | Spider-Verse text reveal | 29/45 | concept 3, craft 3 | One clear idea: each word lands with a comic-book glitch, with offset colour channels and coloured sticker boxes, then settles into calm body text. It is a single effect rather than a full piece. |
+| `x-freshnfits-235004` | Fresh 'n Fits physical fan zine flip-through | 30/45 | craft 3, originality 3 | Print production and spreads look careful (coloured stock, sticker-style headlines, product layouts), but the handheld video frames are too blurry to check type and spacing closely. |
+| `x-hayashimon1-406859` | A rainy-night coin laundry in Blender | 30/45 | concept 3, originality 3 | A clear, moody idea (a quiet Japanese coin laundry late at night) carried by one slow camera push, but it is a single scene rather than an idea that builds. |
+| `x-nikkbadlani-025127` | Map & feed exploration | 30/45 | concept 3, originality 3 | A travel-memory app where trips are drawn as a route on a map and photos become stamp-framed pins; a clear idea, but it fades into familiar social-feed territory on the Feed screen. |
+| `x-okazz_-819528` | Ellipse sphere | 30/45 | concept 3, originality 3 | One clear idea, a sphere built from rings and ticks projected onto its surface, but it stays a single study and doesn't build into anything bigger. |
+| `x-rushilshah_life-264202-01` | SÉLEN perfume in a blur of light | 30/45 | craft 3, originality 3 | The images are rich and well lit, but the type is plain: a basic serif wordmark and a default-looking light geometric sans for the tagline, with no further typographic detail. |
+| `x-xrarchitect-541962` | Splat portals | 30/45 | craft 3, originality 3 | The portal rims with their particle edges blend each world into the next nicely, but the splat scenes show smearing and blur up close, and some frames are washed out by bloom. |
+| `x-abu_uiuxdesign-690328` | Live Activity widget wall | 31/45 | concept 3, originality 3 | A clear premise, a set of Live Activity widgets each showing live data as animated bars, waveforms and arcs, but it is an exploration grid rather than one idea that stays with you. |
+| `x-designerdaniyel-414535` | A portfolio of four folders | 31/45 | concept 3, originality 3 | A desktop metaphor runs through the site: coloured folders for About, Projects and Playground and a card for Contact. It holds together, but it is a familiar idea for a portfolio. |
+| `x-dsgn_aleksei-418250` | Krea Agent onboarding | 31/45 | concept 3, originality 3 | An onboarding modal for Krea Agent where a floating collage of images settles into the welcome card and each step shows a small illustration of itself; clear, but it is a familiar onboarding idea rat… |
+| `x-gizakdag-914922-02` | Bloomhead, a lily-headed brand | 31/45 | originality 3, extensibility 3 | The stippled, airbrushed illustration has some character, but black can, orange mark, condensed caps and a hand-held can on a sunlit wall is a familiar beverage-mockup formula. |
+| `x-heysatya_-378573` | Step tracker | 31/45 | concept 3, originality 3 | A step tracker whose daily total fills a gauge, with a week of flame streak icons; clear and pleasant but a familiar fitness-app idea without a memorable hook. |
+| `x-meylin_room-214540` | Meylin Land freestyle collage ZINE, spiral-bound | 31/45 | hierarchy 2, craft 3 | Quick, busy flipping leaves no clear focus, and nothing in the frames says what the objects are or what the event is. |
+| `x-polar_sh-195565` | Agent-first billing guide | 31/45 | concept 3, originality 3 | A 'field guide' framing with a technical-manual grid of numbered topic cells fits an engineering deep-dive, but the idea is only sketched and doesn't stay with you. |
+| `x-raphaelschaad-757747` | Cron mobile onboarding | 31/45 | concept 3, originality 3 | An onboarding flow where each feature is a small live mock of the calendar, with a rabbit mascot perched on the CTA; it is charming, but the shared idea is light. |
+| `x-socoloffalex-382665` | Trava identity | 31/45 | concept 3, originality 3 | The 'AI safety net for trade' line shows up in the copy, but the marks don't carry it clearly: the clipped-corner T box and the 'ra' ligature say solid and established more than they say safety net. |
+| `x-24qwapp-741468` | Core Pack widgets | 32/45 | craft 3, hierarchy 3 | The pack's tilt, the drag-to-tear interaction and the sticker-like elements floating around it look deliberate, but the phone is filmed off-screen and blurry, so the type and spacing can't be checked… |
+| `x-adelineastraos-883731` | Fermah iridescent blob hero with dot-grid shading | 32/45 | concept 3, originality 3 | A morphing iridescent blob stands for 'moon math' made friendly, which is coherent but only loosely tied to Fermah; the frames show only the hero, so the idea isn't carried through a full page. |
+| `x-alexabraham-625417` | Stock ticker card | 32/45 | concept 3, originality 3 | A clear idea — a stock ticker pill on the timeline that opens into a chart you can scrub — but it is one component, not a memorable concept. |
+| `x-dari_designs-460083` | ARMEO: a foil-pouch nutrient shot, Midjourney to Seedance | 32/45 | originality 3, extensibility 3 | The rigid flask shape built from a soft foil pouch is fresh, but chrome with sparse mono type is a familiar trend in current AI-assisted packaging. |
+| `x-hamzainstantly-048130` | Smot brand identity: playful white blob mascots | 32/45 | originality 3, extensibility 3 | Turning letters into mascot characters is a familiar move; the headphone O and ghost T add charm but not a new approach. |
+| `x-ibelick-734726` | Neueface logo stress test across real-world contexts | 32/45 | craft 3, originality 3 | The canvas is tidy and evenly laid out, but the frames are small and the generated renders and mockups look sketchy rather than finished up close. |
+| `x-jakubkrehel-379386` | Interfere charts | 32/45 | concept 3, originality 3 | A clear goal (charts that let you isolate one series against the rest) runs through every frame, but it is a well-made feature, not a memorable idea. |
+| `x-nitishkmrk-546145` | Playful thumbs feedback | 32/45 | concept 3, originality 3 | One clear playful idea: the chosen thumb jumps out of its button, then settles back with a coloured glow. It is a small, self-contained moment, not a memorable system. |
+| `x-nomandsign-484770` | AI spreadsheet fill | 32/45 | concept 3, originality 3 | One clear idea: a prompt makes a skeleton spreadsheet bloom with colour and then settle into real rows, but it reads as a polished take on a common AI generation pattern rather than a memorable idea. |
+| `x-pmalay694-122583` | Fold toolbar | 32/45 | concept 3, originality 3 | One clear idea: a tool group unfolds inline into its variants and folds back to the chosen icon, so you never need a dropdown. It's a neat micro-interaction rather than an idea that stays with you. |
+| `x-sdymoondesign-237413` | Mascot and symbol app icons, one per frame | 32/45 | originality 3, extensibility 3 | The character icons (half-skull face, shouting mouth under an awning, eared blob) feel fresh, but several are standard glossy squircle app icons common on Dribbble. **(owner: #343)** |
+| `x-shlok776-509637` | Feature section without a screenshot | 32/45 | concept 3, originality 3 | Each feature gets one small transaction card on its own colour field instead of an app screenshot. The idea is clear, but the 'money moves while you're not looking' story stays generic fintech. |
+| `x-dmitrykurash-352663` | Embossed holo brand card | 33/45 | originality 3, hierarchy 3 | The emboss and grain lift it above a generic holo-card shader, but cursor-driven iridescent foil is a familiar effect and the wireframe-globe mark is stock Y2K. |
+| `x-driceroland-305252` | Office Commun opening | 33/45 | originality 3, learnability 3 | Restrained sans wordmark over cinematic nature footage is a familiar studio-identity look; the dot mark and the naming system add some character but aren't a new treatment. |
+| `x-fallengrey-891751` | Fallengrey studio site | 33/45 | originality 3, hierarchy 3 | The ring-to-strip morph is well executed, but circular 3D card galleries are a familiar pattern on studio sites right now. |
+| `x-jamesm-388873` | Animated icon set | 33/45 | concept 3, originality 3 | A set of 28 icons where each one animates its own meaning (refresh spins, the chart line draws, the face changes expression), but the idea is a craft exercise rather than something memorable. |
+| `x-kraigdesigns-124137` | Strata micrographics | 33/45 | originality 3, learnability 3 | Well executed, but it stays inside the familiar techno-brutalist micrographics style (barcodes, CE marks, globe icons, mono spec text). |
+| `x-sajon_co-125123` | Kyron identity | 33/45 | originality 3, learnability 3 | The antiquity-meets-crypto angle is fresh, but the bento-grid presentation and painterly classical scenes are a familiar identity-showcase look right now. |
+| `x-soontiago-287739` | A designer portfolio rebuilt as the iOS App Store | 33/45 | originality 3, learnability 3 | Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment. |
+| `x-val_soonafter-171837` | Liquid button | 33/45 | originality 3, hierarchy 3 | The gooey metaball effect on a cursor is a known technique, though the dark-to-iridescent colour change makes it the author's own. |
+| `x-wozu_co-101043` | A pixel dog on a portfolio hero | 33/45 | craft 3, consistency 3 | The illustration is consistent and the dog's walk cycle reads smoothly across the frames, but the hero above it is a stock centred stack of headline, small copy and two buttons. |
+
+**videos** (2)
+
+| id | title | score | weakest | reason |
+|---|---|---|---|---|
+| `vimeo-1249430057` | Mateo & Pip: the lost boy on the poster | 25/40 | originality 2, idea 3 | The characters are the author's own, but the glossy Pixar-like boy-and-dog look is close to a stock AI 3D animation default. |
+| `x-nexoxh-829066` | AI felt stop-motion: a pirate captain and a giant octopus | 30/40 | originality 3, shareability 3 | Original characters, but the felt pirate-and-kraken look is close to a common AI stop-motion style. **(owner: #340)** |
+
+## First run (as merged in #401)
+
+The sections (a) to (d) and Findings below are the first run, before the rubric was calibrated. They are kept as the record; the current scores and the current below-accept list are in the section above.
+
 ## (a) Entries below the accept line
 
 ### Veto hits (45)
