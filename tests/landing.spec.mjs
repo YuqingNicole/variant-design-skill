@@ -596,7 +596,10 @@ test('a site detail shows the preview the link publishes and falls back when its
 // The prerendered button does nothing until React takes over the page, so wait for that first.
 // After a reload the browser may restore a scroll position near the end, where the sentinel has already loaded every card and
 // the button is gone; the counts the callers check next still catch a real failure.
-const pressLoadMore=async page=>{await hydrated(page);await page.evaluate(()=>scrollTo(0,0));const more=page.locator('.insp-more button');if(await more.count())await more.dispatchEvent('click',undefined,{timeout:5000});};
+// One press adds a page of 30; `all` keeps pressing until every card is mounted (a type can outgrow two pages).
+const pressLoadMore=async(page,{all=false}={})=>{await hydrated(page);await page.evaluate(()=>scrollTo(0,0));const more=page.locator('.insp-more button');
+ for(let i=0;i<(all?10:1)&&await more.count();i++){const label=await more.textContent();await more.dispatchEvent('click',undefined,{timeout:5000});
+  await expect.poll(async()=>!(await more.count())||await more.textContent()!==label).toBe(true);}};
 test('best practice shows each X post as its looping video, credits the author and falls back to the poster', async ({page})=>{
  const media=JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json',import.meta.url),'utf8'));
  const xRequests=[];page.on('request',r=>{if(/twitter\.com|x\.com|twimg\.com/.test(new URL(r.url()).hostname))xRequests.push(r.url())});
@@ -611,7 +614,7 @@ test('best practice shows each X post as its looping video, credits the author a
  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content','no-referrer');
  // The motion type lists every motion video; the feed mounts its first 30, and the widgets card is the oldest, so load the rest first.
  const motion=page.locator('.insp-videos > li');await expect(motion).toHaveCount(Math.min(30,libraryCounts.type('motion')));await expect(page.locator('.inspiration-grid')).toHaveCount(1);
- await pressLoadMore(page);await expect(motion).toHaveCount(libraryCounts.type('motion'));
+ await pressLoadMore(page,{all:true});await expect(motion).toHaveCount(libraryCounts.type('motion'));
  const widgets=motion.filter({has:page.locator('a[href="/zh/inspiration/paper-widgets"]')});
  // Videos only start once visible, and a newer card can push this one below the fold. A re-render can replace the card mid-scroll, so retry that.
  await expect(async()=>{await widgets.scrollIntoViewIfNeeded()}).toPass();
@@ -622,7 +625,7 @@ test('best practice shows each X post as its looping video, credits the author a
  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content','no-referrer');
  // Newer posts pushed the sheep past the first 30 cards, so load the rest before looking for it. The feed grows downwards, so the
  // button is pressed from the top of the page without scrolling to it: the cards it adds stay far below the fold.
- await pressLoadMore(page);await expect(cards).toHaveCount(libraryCounts.type('interaction'));
+ await pressLoadMore(page,{all:true});await expect(cards).toHaveCount(libraryCounts.type('interaction'));
  const sheep=cards.filter({has:page.locator('a[href="/zh/inspiration/x-areadnemaria-444419"]')});
  // Videos far below the fold attach their file only as they near the screen.
  expect(await cards.last().locator('video').evaluate(v=>v.getAttribute('src'))).toBeNull();
@@ -639,7 +642,7 @@ test('best practice shows each X post as its looping video, credits the author a
  await page.keyboard.press('Escape');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload();
- await pressLoadMore(page);await expect(sheep).toBeAttached();
+ await pressLoadMore(page,{all:true});await expect(sheep).toBeAttached();
  await page.waitForTimeout(800);expect(await sheep.locator('video').evaluate(v=>v.paused)).toBe(true);
  // A post found through another curator credits it beside the source.
  await page.goto('/zh/inspiration/x-keviduk-'+Object.keys(media).find(k=>k.startsWith('x-keviduk-')).slice(-6));
@@ -1659,7 +1662,8 @@ test('a YouTube video shows its thumbnail, loads nothing from YouTube but that p
  const hosts=new Set();page.on('request',r=>hosts.add(new URL(r.url()).hostname));
  await page.route(/i\.ytimg\.com/,r=>r.fulfill({contentType:'image/png',body:pixel}));await page.route(/youtube-nocookie\.com/,r=>r.fulfill({contentType:'text/html',body:'<title>player</title>'}));
  // The feed: a thumbnail card in the videos tab, credited to the channel, no player.
- await page.goto('/zh/browse/design-motion');await hydrated(page);
+ // Newer posts can push the video past the first page of 30, so mount the whole feed first.
+ await page.goto('/zh/browse/design-motion');await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();await expect(card.locator('img.insp-vcard-media')).toHaveAttribute('src',new RegExp(`i\\.ytimg\\.com/vi/${entry.video.id}/`));
  await expect(card.locator('.insp-card-meta small')).toHaveText(entry.video.channel);
