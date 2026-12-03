@@ -11598,6 +11598,30 @@ export const inspirationItems = [
       "text": "Claude Opus 5.5への指示でBlenderで雰囲気あるコインランドリーの3DCGを作成しました。\nBlenderを手動で操作することなく、すべてプロンプトだけで構築してみました。\n基本的な制作の流れはリプで⬇️",
       "hasMedia": true
     }
+  },
+  {
+    "id": "onceagain",
+    "name": "Once Again",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://www.onceagain.au/",
+    "source": "link-only",
+    "focus": {
+      "zh": "模糊的钴蓝色“ONCE AGAIN”大字叠在空旷办公室中的蓝色沙发上，下方标注“99.1% Waste”与“plus 8 bolts and 56 screws” → 材料清单式文案“Fifty two t-shirts. 364 Ocean-bound PET bottles…”，在衬线与无衬线之间逐词切换 → “Waste, reimagined.”铺在回收毡特写背景上，配“Australian Made”等胶囊标签 → 横向材料卡片（Frame / Foam），用实物照片配等宽字体说明来源",
+      "en": "Blurred cobalt \"ONCE AGAIN\" over a blue sofa in an empty office, with \"99.1% Waste\" and \"plus 8 bolts and 56 screws\" below → a parts-list paragraph, \"Fifty two t-shirts. 364 Ocean-bound PET bottles…\", switching between serif and sans word by word → \"Waste, reimagined.\" on a recycled-felt close-up, with pill tags like \"Australian Made\" → a row of material cards (Frame / Foam) pairing real-material photos with mono captions"
+    },
+    "application": {
+      "zh": "可持续产品发布页、材料溯源叙事",
+      "en": "Sustainable product launches and pages that tell a material's origin story"
+    },
+    "publisher": "Once Again",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T07:01:11.076Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/once-again"
   }
 ];
 
