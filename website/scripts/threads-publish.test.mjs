@@ -99,3 +99,41 @@ test('an answer that fails validation is retried once with the reason, then the 
   assert.match(seen[1], /previous answer was rejected: "focus" needs/i);
   await assert.rejects(screen(() => bad, 'P', '/d', 'design', parseVerdict), /"focus" needs/);
 });
+
+test('late captures cannot turn a rubric reject into a final decision', async t => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-late-'));
+  t.after(() => fs.rm(dir, { recursive: true, force: true }));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  const candidates = ['late', 'complete', 'timeout', 'borderline'].map(id => cand(id, `https://${id}.example/`));
+  await fs.writeFile(inbox, JSON.stringify({ candidates }));
+  await fs.writeFile(data, source);
+  await fs.writeFile(previews, '{}');
+  let retry = false;
+  const io = {
+    page: async url => ({ status: 200, url, html }),
+    screenshot: async url => {
+      if (url.includes('timeout')) throw new Error('Chrome stopped responding');
+      return { file: '/s.png', moved: [null, false, false], late: !retry && url.includes('late.example') };
+    },
+    ask: prompt => prompt.includes('borderline.example') ? scored(MID) : '{"vetoes": ["broken"], "reason": "Most of the capture is blank."}',
+    size: async () => null,
+  };
+  const result = await run({ inbox, data, previews, io });
+  const stored = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.deepEqual(stored[0], candidates[0], 'late reject stays pending with no persisted verdict');
+  assert.deepEqual(stored[2], candidates[2], 'capture errors also stay pending');
+  assert.equal(stored[1].status, 'rejected');
+  assert.equal(stored[1].screening.band, 'reject');
+  assert.equal(stored[3].status, 'review');
+  assert.equal(stored[3].draft.id, 'borderline');
+  assert.equal(stored[3].draftPreview.image, 'https://cdn.acme.example/og.png');
+  assert.match(result.kept[0][1], /needs a complete retry/);
+  assert.match(report(result), /Accepted 0, rejected 1, left pending 2, held for review 1\./);
+  assert.equal(await fs.readFile(previews, 'utf8'), '{}');
+
+  retry = true;
+  const again = await run({ inbox, data, previews, io });
+  assert.equal(again.rejected.length, 1);
+  const retried = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates[0];
+  assert.equal(retried.status, 'rejected', 'the completed retry can reject the candidate');
+});

@@ -128,9 +128,15 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         const preview = parsePreview(page.html, page.url);
         if (!preview) { reject(candidate, label, 'The site publishes no share preview image'); continue; }
         if (siteInLibrary([...items, ...added], page.url)) { reject(candidate, label, 'The link redirects to a site the library already has'); continue; }
-        const prompt = buildPrompt(candidate, preview, await dep.screenshot(candidate.link, dir));
+        const shot = await dep.screenshot(candidate.link, dir);
+        const prompt = buildPrompt(candidate, preview, shot);
         const scored = await screen(dep.ask, prompt, dir, 'design', parseVerdict), screening = record('design', scored, stamp);
-        if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
+        if (scored.band === 'reject') {
+          // A shorter wait can make an otherwise healthy site look blank. Don't persist a verdict from that capture.
+          if (shot.late === true) summary.kept.push([label, `Capture ran short on time; needs a complete retry (model: ${scored.reason})`]);
+          else { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); }
+          continue;
+        }
         const id = idFor(candidate.link, new Set([...items, ...added].map(i => i.id)));
         const entry = entryFor(candidate, scored.notes, id, stamp), card = { ...preview, ...(await dep.size(preview.image) ?? {}), fetchedAt: today };
         if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, draftPreview: card, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
