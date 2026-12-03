@@ -11421,8 +11421,8 @@ export const inspirationItems = [
     "url": "https://x.com/gizakdag/status/2109369476705914922/photo/2",
     "source": "link-only",
     "focus": {
-      "zh": "标志用 Midjourney V8.2、延展用 Opus 5.5：从人头里长出的橙色百合，印在黑罐上。",
-      "en": "Mark by Midjourney V8.2, rollout by Opus 5.5: an orange lily growing out of a head, printed on a black can."
+      "zh": "Midjourney 出标志、Opus 5.5 做延展的品牌。",
+      "en": "A brand with its mark from Midjourney and its rollout from Opus 5.5."
     },
     "application": {
       "zh": "图像模型只出标志，延展交给另一个模型，一橙一黑撑起整套",
@@ -11460,8 +11460,8 @@ export const inspirationItems = [
     "url": "https://x.com/rushilshah_life/status/1936042041760264202/photo/1",
     "source": "link-only",
     "focus": {
-      "zh": "用 Midjourney 探索的香水方向：人像拉成橙蓝光痕，只有香水瓶是清楚的。",
-      "en": "A perfume direction explored in Midjourney: the figure smears into orange and blue light, and only the bottle stays sharp."
+      "zh": "Midjourney 探索的香水方向，只有瓶子是清楚的。",
+      "en": "A perfume direction explored in Midjourney; only the bottle is sharp."
     },
     "application": {
       "zh": "只让产品清楚，模糊本身就在说“看不见的香味”",
@@ -11499,8 +11499,8 @@ export const inspirationItems = [
     "url": "https://x.com/wozu_co/status/2042171413407101043",
     "source": "link-only",
     "focus": {
-      "zh": "点首屏的像素狗，它跳下沙发闻绿植：Claude Code 写需求，Nano Banana 画，Firefly 动。",
-      "en": "Click the pixel dog in the hero and it hops off the sofa to sniff the plant: Claude Code wrote the spec, Nano Banana drew it, Firefly animated it."
+      "zh": "点像素狗，它去闻绿植；Claude Code、Nano Banana、Firefly 分工做成。",
+      "en": "Click the pixel dog and it sniffs the plant; made with Claude Code, Nano Banana and Firefly."
     },
     "application": {
       "zh": "干净的首屏留一个可点的小角色，图和动画分给不同的 AI 工具",
@@ -11537,8 +11537,8 @@ export const inspirationItems = [
     "url": "https://x.com/designerdaniyel/status/2108100551892414535",
     "source": "link-only",
     "focus": {
-      "zh": "对 Claude（Opus 5.5）描述着做的作品集：四个彩色文件夹，打开是可拖动的作品墙。",
-      "en": "A portfolio built by describing it to Claude (Opus 5.5): four coloured folders that open onto a draggable wall of work."
+      "zh": "对 Claude 描述着做的作品集，文件夹打开是作品墙。",
+      "en": "A portfolio described to Claude; its folders open onto a wall of work."
     },
     "application": {
       "zh": "用桌面文件夹当导航，作品多的部分做成可拖动的画布",
@@ -11575,8 +11575,8 @@ export const inspirationItems = [
     "url": "https://x.com/hayashimon1/status/2108913484805406859",
     "source": "link-only",
     "focus": {
-      "zh": "只给 Claude Opus 5.5 下指令、不碰 Blender 搭出的雨夜洗衣店，串里写了完整流程。",
-      "en": "A rainy-night laundry built only by instructing Claude Opus 5.5, without touching Blender; the thread lays out the whole process."
+      "zh": "只用指令让 Claude 在 Blender 里搭出的雨夜洗衣店。",
+      "en": "A rainy-night laundry Claude built in Blender from instructions alone."
     },
     "application": {
       "zh": "先给模型一张目标图，再一层层指出哪里不像，让它逐处改",
