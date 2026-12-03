@@ -1647,6 +1647,40 @@
         "url": "https://x.com/layout_guy/status/2039378838095045068",
         "handle": "layout_guy"
       }
+    },
+    {
+      "id": "site-minimalgallery-mariona-agency",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the 2026-12-03 gallery run (#399, 31/45) and rejected by the owner: a video shrinking between giant thin display words is a known award-site pattern, and the concept does not carry through the page",
+      "labelSource": "owner 2026-12-03 (review band, gallery run #399)",
+      "candidate": {
+        "id": "minimalgallery-mariona-agency",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/marionaagency/",
+        "link": "https://mariona.agency/",
+        "title": "MarionaAgency"
+      }
+    },
+    {
+      "id": "site-csswinner-ttm-supply",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the 2026-12-03 gallery run (#399, 31/45) and rejected by the owner: a familiar pastel 3D and dark hero trend with mismatched nav colours; the site sells templates",
+      "labelSource": "owner 2026-12-03 (review band, gallery run #399)",
+      "candidate": {
+        "id": "csswinner-ttm-supply",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/ttm-templates-that-move/19603/",
+        "link": "https://ttm.supply/",
+        "title": "TTM - Templates That Move"
+      }
     }
   ]
 }
