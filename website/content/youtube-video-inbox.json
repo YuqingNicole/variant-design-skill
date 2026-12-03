@@ -25,37 +25,43 @@
         "scores": {
           "concept": {
             "score": 2,
-            "reason": "A white high-contrast wordmark builds letter by letter on black; the frames show no idea tied to Broadway or 'magic hour' beyond a basic type-on reveal."
+            "reason": "A plain white Didone-style wordmark on black, revealed letter by letter; no idea that ties it to Broadway or 'magic hour' beyond the type itself."
           },
           "craft": {
             "score": 3,
-            "reason": "The display typeface is elegant and the two lines are tightly locked up, but the reveal looks like a plain sequential type-on with nothing notable in the transitions."
+            "reason": "The high-contrast type and stacked lockup are tidy, but the frames show only a basic reveal, and the low-resolution thumbnails don't show enough to rate the detail higher."
           },
           "originality": {
             "score": 2,
-            "reason": "Letters revealing on a black background is a stock logo-animation treatment, and nothing in the frames sets it apart."
+            "reason": "A thin serif wordmark on black with a letter reveal is a common, near-default treatment for a title."
           },
           "extensibility": {
             "score": 2,
-            "reason": "Only the wordmark is shown, in white on black, with no sign the motion or visual language carries onto other uses."
+            "reason": "This is a single type lockup with no wider visual language, so nothing shows it carrying onto posters, packaging or screens."
           },
           "consistency": {
             "score": 3,
-            "reason": "Type and colour stay the same in every frame, but the system is too small to judge much more."
+            "reason": "One typeface and a black-and-white palette stay the same in every frame, but the system is too small for this to count for much."
           },
           "learnability": {
             "score": 2,
-            "reason": "There is no technique to take away beyond a simple letter-by-letter reveal."
+            "reason": "Beyond a simple letter-by-letter reveal there is no visible technique worth taking away."
           }
         },
         "below": [
           "concept",
           "originality"
         ],
-        "at": "2026-12-03T08:20:04.404Z",
-        "reason": "Score 21/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A white high-contrast wordmark builds letter by letter on black; the frames show no idea tied to Broadway or 'magic hour' beyond a basic type-on reveal.); originality 2 (Letters revealing on a black background is a stock logo-animation treatment, and nothing in the frames sets it apart.)",
+        "at": "2026-12-03T11:27:09.854Z",
+        "reason": "Score 21/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A plain white Didone-style wordmark on black, revealed letter by letter; no idea that ties it to Broadway or 'magic hour' beyond the type itself.); originality 2 (A thin serif wordmark on black with a letter reveal is a common, near-default treatment for a title.)",
         "input": "YouTube thumbnails (cover + 3 frames)",
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 21,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
