@@ -50,7 +50,44 @@
       "foundAt": "2026-11-22T12:22:51.879Z",
       "status": "published",
       "entry": "geoform",
-      "reviewedAt": "2026-11-22"
+      "reviewedAt": "2026-11-22",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One clear idea: 3D renders of packages, jars, devices and a banana sit inside the words, so the studio's work is literally built into its own statement."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The renders share one lighting and colour treatment and sit cleanly in tightly set heavy type, though the bare mid-word line breaks ('s / tudio', 'y / ears') make it harder to read in places."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "Using product objects as letter-spacers inside running display text is a type-and-object treatment that is rarely seen and far from any template."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The giant statement says at once what the studio is and what it offers, but no navigation, work samples or next step appears in the three screens."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "All three screens use the same black type, white ground and render style without a break, so they are plainly one system by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Putting product renders inline as glyph-sized objects, and letting justified lines break mid-word for rhythm, are both techniques a designer can take away."
+          }
+        },
+        "at": "2026-12-03T08:20:33.934Z",
+        "reason": "Score 40/45 → accept. Weakest: hierarchy 3 (The giant statement says at once what the studio is and what it offers, but no navigation, work samples or next step appears in the three screens.); craft 4 (The renders share one lighting and colour treatment and sit cleanly in tightly set heavy type, though the bare mid-word line breaks ('s / tudio', 'y / ears') make it harder to read in places.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "onepagelove-fonting-co",
@@ -63,7 +100,47 @@
       "foundAt": "2026-11-22T12:22:51.879Z",
       "status": "published",
       "entry": "fonting",
-      "reviewedAt": "2026-11-22"
+      "reviewedAt": "2026-11-22",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The colour-coded type-category tiles (Serif, Grotesque, Italic…) give a light 'home for your fonts' idea that comes back as the collection icons, but beyond that the page reads as a generic app landing page."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tight, heavy grotesque headline, careful small-print hierarchy, even spacing and crisp mock-ups are cleanly done, with no visible rough edges."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "It is recognisably the standard Apple-style SaaS layout: centred headline, one dark pill button, then centred section headings over grey mock-up panels."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "What it is, who it's for, the price and the download action are all clear in the first screen, and the copy matches the visuals."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The tile colours and glyphs carry into the library mock-up, and type and buttons stay the same across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The one takeaway is using glyph tiles in category colours as a reusable icon system; otherwise it is mainly tidy."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T08:21:02.150Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (It is recognisably the standard Apple-style SaaS layout: centred headline, one dark pill button, then centred section headings over grey mock-up panels.); learnability 2 (The one takeaway is using glyph tiles in category colours as a reusable icon system; otherwise it is mainly tidy.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "onepagelove-gethoy-app",
@@ -102,7 +179,44 @@
       "foundAt": "2026-11-22T12:22:51.879Z",
       "status": "published",
       "entry": "justinschueler",
-      "reviewedAt": "2026-11-22"
+      "reviewedAt": "2026-11-22",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear, quiet idea (a founder's calm, text-led one-pager with soft floating cards) runs through it, but it is restrained rather than memorable, and another designer's name could sit on it without much feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Type sizes and weights, a narrow centred column, generous even spacing, soft card shadows and hand-drawn wavy link underlines are all handled with care; the content is too sparse to show detail beyond that."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The layout is the familiar minimal-portfolio format; the wavy underlines and project cards that show working product screens fanned in a row are small but real departures from the default."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "A big intro sentence says who he is and what he runs, then plainly labelled sections (Companies, Projects, Services, Thoughts) make it easy to scan."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same off-white cards, soft shadows, grey labels and single typeface carry through all three screens, which are clearly by one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things worth taking: wavy underlines that mark links inside running prose, and showing projects as live-looking product UI cards instead of thumbnails."
+          }
+        },
+        "at": "2026-12-03T08:21:38.038Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (A clear, quiet idea (a founder's calm, text-led one-pager with soft floating cards) runs through it, but it is restrained rather than memorable, and another designer's name could sit on it without much feeling off.); originality 3 (The layout is the familiar minimal-portfolio format; the wavy underlines and project cards that show working product screens fanned in a row are small but real departures from the default.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-studioplato-co",
@@ -141,7 +255,48 @@
       "foundAt": "2026-11-22T12:22:51.879Z",
       "status": "published",
       "entry": "thebrinkagency",
-      "reviewedAt": "2026-11-26"
+      "reviewedAt": "2026-11-26",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 22,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The 'Bold Dutch Design, Engineered for Tomorrow' line is a slogan rather than an idea the page acts out; after the blurred 3D hero it becomes a generic agency work grid where any studio's logo would fit."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The grotesk headlines are set well and the 3D renders look good, but the nav is hard to read over the hero and the floating showreel thumbnail covers the project title text on the third screen."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Full-bleed hero video, a centred statement, a staggered two-column case grid, a sticky showreel pill and an Awwwards ribbon are the standard parts of an award-chasing agency site."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and service line make it clear at once that this is a design and 3D studio, and the projects come next, though the cookie banner and floating elements compete for attention."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type and the black-on-white system hold together after the hero, but the warm, painterly first screen gives way to a plain white grid with little shared visual language."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only thing to take away is a staggered case grid with offset captions, and that is a common pattern."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T08:31:21.726Z",
+        "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The 'Bold Dutch Design, Engineered for Tomorrow' line is a slogan rather than an idea the page acts out; after the blurred 3D hero it becomes a generic agency work grid where any studio's logo would fit.); originality 2 (Full-bleed hero video, a centred statement, a staggered two-column case grid, a sticky showreel pill and an Awwwards ribbon are the standard parts of an award-chasing agency site.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-glebich-com",
@@ -154,7 +309,44 @@
       "foundAt": "2026-11-22T12:22:51.879Z",
       "status": "published",
       "entry": "glebich",
-      "reviewedAt": "2026-11-26"
+      "reviewedAt": "2026-11-26",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The line \"technology should be a natural extension of your mind\" runs through soft, dreamlike 3D scenes and into the Natural OS story, so the page reads as a manifesto, not just a portfolio."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Tight grotesk type at well-judged sizes, generous and even spacing, clean hairline rules and polished renders, with the UI card sitting neatly over the product shot."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The pale, sunlit 3D worlds with glass orbs and a tiny figure at the foot of a phone portal are clearly his own visual language, though the layout around them is a familiar restrained minimal grid."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The huge name, the one-line thesis and the role plus reel link make it clear at once who this is and what to do, and each later section opens with a labelled rule."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All three screens share the cool grey-white palette, one type family, the same hairline section labels and the same render style, so they are plainly by one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things worth taking: the headline that fills from grey to black line by line as you scroll, and a live-looking assistant card laid over the product photo to show the product working."
+          }
+        },
+        "at": "2026-12-03T08:32:05.316Z",
+        "reason": "Score 37/45 → accept. Weakest: learnability 3 (Two things worth taking: the headline that fills from grey to black line by line as you scroll, and a live-looking assistant card laid over the product photo to show the product working.); concept 4 (The line \"technology should be a natural extension of your mind\" runs through soft, dreamlike 3D scenes and into the Natural OS story, so the page reads as a manifesto, not just a portfolio.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-protipmarketing-com",
@@ -180,7 +372,44 @@
       "foundAt": "2026-11-22T12:22:51.879Z",
       "status": "published",
       "entry": "kevinhipke",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-24",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'simple at the core, never simplistic' line matches the restrained black-and-white layout, but it is a familiar Swiss-minimal portfolio stance rather than an idea you would remember after closing the page."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The edge-to-edge grotesk name split by a pill nav, the tight manifesto type, the small mono-style metadata and the numbered work cards with pill tags are cleanly aligned and well spaced."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The giant name header, B&W portrait and dark card grid follow a common designer-portfolio idiom; the local-time and 'light at 08:00' daylight bar and the staggered, scaling work grid add some character."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Name, portrait, positioning statement, disciplines and then selected client work (Kia, Aston Martin, Gaggenau, Rimowa) read in an obvious order, and the nav stays fixed."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same near-black ground, white grotesk and pill-shaped controls carry from the hero through the manifesto and into the work grid, so all three screens look like one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: the live local-time and daylight countdown strip as a personal detail, and the scattered grid where work cards change size as you scroll."
+          }
+        },
+        "at": "2026-12-03T08:23:01.902Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (The 'simple at the core, never simplistic' line matches the restrained black-and-white layout, but it is a familiar Swiss-minimal portfolio stance rather than an idea you would remember after closing the page.); originality 3 (The giant name header, B&W portrait and dark card grid follow a common designer-portfolio idiom; the local-time and 'light at 08:00' daylight bar and the staggered, scaling work grid add some character.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-openinghours-studio",
@@ -193,7 +422,44 @@
       "foundAt": "2026-11-22T12:22:51.879Z",
       "status": "published",
       "entry": "openinghours",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-24",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 'OPENINGHOURS is for the dreamers' line keeps rewriting itself in the header as you scroll ('Those who…', 'Togeth…'), and with the chrome hourglass-and-lens objects the page reads as a dreamy, open-aperture idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Plain grotesk type, generous white space and a framed lens image that opens into the work grid look deliberate, though the header copy collides with the images where they overlap."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The rewriting header line and the chrome 3D objects stand out, but the offset case-study grid below is a familiar studio-site pattern."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The studio name, a short nav and a clear hero object say what the site is at once, but the truncated, shifting header text and the large empty gaps slow down the reading."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Monochrome chrome, black frames around the case-study images and one typeface run through all three screens, so they look like the same hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "A sticky header sentence whose ending changes as you scroll is a technique worth taking away; the rest is a well-done but standard work grid."
+          }
+        },
+        "at": "2026-12-03T08:23:38.935Z",
+        "reason": "Score 32/45 → review. Weakest: originality 3 (The rewriting header line and the chrome 3D objects stand out, but the offset case-study grid below is a familiar studio-site pattern.); hierarchy 3 (The studio name, a short nav and a clear hero object say what the site is at once, but the truncated, shifting header text and the large empty gaps slow down the reading.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "onepagelove-plastic-audio",
@@ -206,7 +472,44 @@
       "foundAt": "2026-11-24T08:04:41.794Z",
       "status": "published",
       "entry": "plastic",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-24",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The product's output carries the page: an app demo running in a scenic render and a row of word-by-word lyric clips. But the hero is generic, and only the lyric clips are memorable."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Pill nav, lime accents, the app UI mockup and the heavy condensed type on the clip posters are tidy and consistent. The small print under the hero sits tight and partly overlaps the fold."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A centred headline with two buttons and an app window floating on a rendered landscape is a familiar SaaS pattern. Only the lyric-clip strip feels specific to this product."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can tell at once what it is, what it costs and what it does. The demo and the clips show the same promise the copy makes."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Near-black ground, lime accent and the pill components carry from the hero through the demo to the clip grid. All three screens look like the same hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: showing a row of the tool's own outputs, each a different song section with one word of the lyric, as live proof."
+          }
+        },
+        "at": "2026-12-03T08:22:24.065Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (The product's output carries the page: an app demo running in a scenic render and a row of word-by-word lyric clips. But the hero is generic, and only the lyric clips are memorable.); originality 3 (A centred headline with two buttons and an app window floating on a rendered landscape is a familiar SaaS pattern. Only the lyric-clip strip feels specific to this product.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-furnitureconnect-com",
@@ -219,7 +522,44 @@
       "foundAt": "2026-11-24T08:04:41.794Z",
       "status": "published",
       "entry": "furnitureconnect",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-24",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Furniture cut out inside bold coloured shapes carries the idea of a playful catalog, but below the product tiles it settles into standard SaaS stat cards and a feature list."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The heavy extended headlines and product tiles are tidy, but the floating demo button sits over the stat cards and the auto-opened booking form covers the third-screen headline."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Product photos masked into bubble, scallop and house shapes on flat colour are a fresh touch; the rest (wide black headlines, purple pill buttons, logo strip, three stat cards) is a familiar SaaS formula."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The huge 'Show & Sell More Furniture' headline, a one-line explanation and a single call to action make it clear at once what the product is and what to do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same black extended type, pastel and saturated colour blocks and purple accents run through all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One technique worth taking away: masking product cut-outs into simple shapes on flat colour to give each product line its own character."
+          }
+        },
+        "at": "2026-12-03T08:24:28.880Z",
+        "reason": "Score 29/45 → review. Weakest: concept 3 (Furniture cut out inside bold coloured shapes carries the idea of a playful catalog, but below the product tiles it settles into standard SaaS stat cards and a feature list.); craft 3 (The heavy extended headlines and product tiles are tidy, but the floating demo button sits over the stat cards and the auto-opened booking form covers the third-screen headline.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "mindsparkle-gssilatam-org",
@@ -306,7 +646,44 @@
       "foundAt": "2026-11-24T08:04:41.794Z",
       "status": "published",
       "entry": "danielvignal",
-      "reviewedAt": "2026-11-24"
+      "reviewedAt": "2026-11-24",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The idea is clear: the stills carry the page, and a rotated project credit labels each group of frames. But it is a gallery format more than one idea that stays with you."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Gutters stay even across the two-column grid, the frames are sharp and colour-rich, the small type is restrained, and the info column stays fixed on the right. The images do vary in height, which leaves ragged gaps between rows."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The vertical credit in two tones (project in black, director in grey) running down the left margin is a distinctive touch. The rest is a familiar two-column portfolio grid with a fixed sidebar."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The name, role, Work/About/Photo links and category filters (All, Commercial, Music Video, Narrative) are plain to see at once, and the images make the trade obvious."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All three screens keep the same grid, the same type and the same fixed info block, and the colour grading feels like one cinematic hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things worth taking: a rotated two-tone project credit that labels each group of frames, and a tiny fixed info column that leaves the work to the images."
+          }
+        },
+        "at": "2026-12-03T08:25:02.053Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (The idea is clear: the stills carry the page, and a rotated project credit labels each group of frames. But it is a gallery format more than one idea that stays with you.); originality 3 (The vertical credit in two tones (project in black, director in grey) running down the left margin is a distinctive touch. The rest is a familiar two-column portfolio grid with a fixed sidebar.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "mindsparkle-studyhall-design",
@@ -384,7 +761,44 @@
       "foundAt": "2026-11-26T07:00:08.427Z",
       "status": "published",
       "entry": "solea-dj",
-      "reviewedAt": "2026-11-26"
+      "reviewedAt": "2026-11-26",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea runs through every screen, stated outright in the copy: black tiles, warm white and a single orange used only for what is 'on'. The orange BPM tiles and accents in the UI mockup follow it."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tight condensed display type, small mono labels, red square section markers and dot-matrix waveforms are precise and well aligned. The fading scroll-reveal paragraph is handled with care."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The hero is the product's own dot-matrix stem waveform with a playhead and live BPM, key and remaining-time readouts. It avoids the usual dark-mode app landing page."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, live waveform and 'Download for Mac' button make it clear at once what the product is and what to do. The numbered sections (01 Why, 02 Perform) guide the scroll."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The palette, pixel-grid motif, type and orange accents carry from the hero through the marquee and manifesto into the app mockup. All three screens are clearly by the same hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: the product's own data visualisation (the stem waveform) becomes the hero, and the colour rule is both used and explained in the copy, with the text fading in as you scroll."
+          }
+        },
+        "at": "2026-12-03T08:32:36.412Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (One idea runs through every screen, stated outright in the copy: black tiles, warm white and a single orange used only for what is 'on'. The orange BPM tiles and accents in the UI mockup follow it.); craft 4 (The tight condensed display type, small mono labels, red square section markers and dot-matrix waveforms are precise and well aligned. The fading scroll-reveal paragraph is handled with care.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-teriksandersstudio-com",
@@ -423,7 +837,44 @@
       "foundAt": "2026-11-26T07:00:08.427Z",
       "status": "published",
       "entry": "uxcrunch-co",
-      "reviewedAt": "2026-11-28"
+      "reviewedAt": "2026-11-28",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "'Where it all meets' is drawn literally: hundreds of black pebble-people gather around the 3D orange mark, and the gathering carries through scroll into a ticket where the crowd forms a ring."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The 3D render has soft shadows, the tight black grotesk with an orange accent is controlled and the ticket card has perforated edges; small grey copy and faint nav labels lose some detail."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A scroll-driven 3D crowd that regathers around a logo is a fresh event-site treatment, nothing like the usual speaker grid and gradient."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, one-line description and status pill read at once, and the third screen makes the single action clear: get notified about the next event."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One palette of warm grey, black and signal orange, with the pebble motif repeated in hero, scroll scene and ticket; the second screen is all animation with no copy."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Worth taking away: turning the audience into the hero visual, and reusing that same motif as the ticket artwork."
+          }
+        },
+        "at": "2026-12-03T08:34:33.359Z",
+        "reason": "Score 38/45 → accept. Weakest: craft 4 (The 3D render has soft shadows, the tight black grotesk with an orange accent is controlled and the ticket card has perforated edges; small grey copy and faint nav labels lose some detail.); originality 4 (A scroll-driven 3D crowd that regathers around a logo is a fresh event-site treatment, nothing like the usual speaker grid and gradient.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "onepagelove-seifrinat-com",
@@ -449,7 +900,44 @@
       "foundAt": "2026-11-26T07:00:08.427Z",
       "status": "published",
       "entry": "dontmatter",
-      "reviewedAt": "2026-11-28"
+      "reviewedAt": "2026-11-28",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The upside-down 'Matter' in the logo and the underlined 'matters' in the About line make a real wordplay idea, but the generic red-astronaut hero doesn't carry it."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The thumbnail filmstrip, the pill nav and the tidy grotesk statement are well made, but the floating 'hi/look' orb and the grey 'View All' bars look tacked on."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The mirrored-type logo and the live clock are nice touches, but a dark cinematic hero with a nav pill and a centred manifesto is a familiar studio-site formula."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Navigation and the About line are clear, but the third screen is an almost empty field with a single black square, so it's unclear what to look at."
+          },
+          "consistency": {
+            "score": 2,
+            "reason": "The dark, saturated 3D hero gives way to plain off-white screens that share little of its look, and the third screen shows almost no content."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only takeaway is the mirrored-word logo; the rest is standard studio-site practice."
+          }
+        },
+        "at": "2026-12-03T08:35:18.733Z",
+        "reason": "Score 25/45 → reject. Weakest: consistency 2 (The dark, saturated 3D hero gives way to plain off-white screens that share little of its look, and the third screen shows almost no content.); learnability 2 (The only takeaway is the mirrored-word logo; the rest is standard studio-site practice.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "mindsparkle-farmminerals-com",
@@ -462,7 +950,44 @@
       "foundAt": "2026-11-26T07:00:08.427Z",
       "status": "published",
       "entry": "farmminerals",
-      "reviewedAt": "2026-11-28"
+      "reviewedAt": "2026-11-28",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The embossed carbon capsule recurs as the hero object, and the page builds its story around wasted nitrogen, so it is clearly about this product. The Mars teaser band dilutes that a little."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The 3D capsule renders are high quality, the light grotesk headlines are set with care and the green palette is well controlled. The small all-caps body copy is cramped and hard to read."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The plant line drawing with a filled level is a fresh touch. The product-on-podium render and the logo strip are familiar premium-DTC tropes."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "A big claim, the product and one CTA make the first screen clear. The next screens move cleanly from problem statistic to question, with copy and visuals saying the same thing."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Moss greens, cream, the macro photography and the capsule motif tie the screens together. The dark Mars band with its mono-type HUD styling is the one odd section."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Worth taking away: a statistic shown as a line drawing whose solid fill rises only to the share of nitrogen that reaches the plant, and a tactile 3D render that turns a commodity product into a hero object."
+          }
+        },
+        "at": "2026-12-03T08:35:56.715Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (The plant line drawing with a filled level is a fresh touch. The product-on-podium render and the logo strip are familiar premium-DTC tropes.); concept 4 (The embossed carbon capsule recurs as the hero object, and the page builds its story around wasted nitrogen, so it is clearly about this product. The Mars teaser band dilutes that a little.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "csswinner-psychoactive-co-nz",
@@ -475,7 +1000,44 @@
       "foundAt": "2026-11-26T07:00:08.427Z",
       "status": "published",
       "entry": "psychoactive-co",
-      "reviewedAt": "2026-11-28"
+      "reviewedAt": "2026-11-28",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A cosmic, coordinate-plotted 'Imagine scale' theme runs across the screens, but it reads as general agency atmosphere more than one memorable idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight pairing of mono labels with large grotesk display type, careful spacing and a smooth reel-to-fullscreen transition, though the bright blue CTA and 'Since 2010' next to 'eight years' feel a little loose."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The scattered work thumbnails cascading around the headline are a nice touch, but a dark nebula background, a central play reel and big display words are a familiar award-site agency style."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Large display words, a clear 'Start a project' button and the reel make it obvious at once what to look at and what to do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The blurred nebula field, the mono microcopy, the logo and the circular controls carry through all three screens as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: a small inline reel that grows into a full-bleed player as you scroll, and project screenshots trailing around a headline as social proof."
+          }
+        },
+        "at": "2026-12-03T08:37:32.048Z",
+        "reason": "Score 32/45 → review. Weakest: concept 3 (A cosmic, coordinate-plotted 'Imagine scale' theme runs across the screens, but it reads as general agency atmosphere more than one memorable idea.); originality 3 (The scattered work thumbnails cascading around the headline are a nice touch, but a dark nebula background, a central play reel and big display words are a familiar award-site agency style.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "onepagelove-mannadesign-net",
@@ -488,7 +1050,47 @@
       "foundAt": "2026-11-28T07:00:23.541Z",
       "status": "published",
       "entry": "mannadesign",
-      "reviewedAt": "2026-11-28"
+      "reviewedAt": "2026-11-28",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'be seen for the business you have become' positioning runs from the headline into the scroll-revealed copy, but it is a message, not a visual idea, and another studio's logo could be swapped in."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk headlines, a muted grey/black palette, mono eyebrow labels and well-mocked case imagery are cleanly spaced and aligned."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "This is the standard modern agency layout: a big headline with a CTA on the right, a client logo strip, a scrolling image mosaic, grey-to-black text that fills in on scroll, and a founder card. We have seen it many times."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see at once what the studio offers and the action (Book an Intro Call), and the copy and case visuals say the same thing."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The light and dark sections share one type system, palette and button style across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Beyond the familiar grey-to-black text reveal on scroll, there is little to take away that a designer has not already seen."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T08:38:11.504Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (This is the standard modern agency layout: a big headline with a CTA on the right, a client logo strip, a scrolling image mosaic, grey-to-black text that fills in on scroll, and a founder card. We have seen it many times.); learnability 2 (Beyond the familiar grey-to-black text reveal on scroll, there is little to take away that a designer has not already seen.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-slowrat-com",
@@ -501,7 +1103,44 @@
       "foundAt": "2026-11-28T07:00:23.541Z",
       "status": "published",
       "entry": "slowrat",
-      "reviewedAt": "2026-11-28"
+      "reviewedAt": "2026-11-28",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A work-first studio page where each project gets a one-line business outcome and a three-image strip; it is clear but no single idea runs through it beyond 'show the work'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed serif and heavy grotesk pairing, the bubble-letter MENU pills and the image grid are tidy and deliberate, though the fixed logo collides with the Foxdeli image on screen three."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A staggered three-column grid of case studies is a familiar studio-portfolio pattern; the touches that stand out are the bubble-pill MENU and the serif/grotesk contrast."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The big headline says what they do, the serif line invites contact, and each project is labelled with its client and a one-sentence result before the images."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The warm off-white ground, type pairing and project rhythm hold across all three screens, and the client work's colours sit well inside the neutral frame."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things to take away: a measurable outcome in each project caption, and a staggered, varied-height image strip per case that keeps a long portfolio list moving."
+          }
+        },
+        "at": "2026-12-03T08:38:43.612Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (A work-first studio page where each project gets a one-line business outcome and a three-image strip; it is clear but no single idea runs through it beyond 'show the work'.); originality 3 (A staggered three-column grid of case studies is a familiar studio-portfolio pattern; the touches that stand out are the bubble-pill MENU and the serif/grotesk contrast.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "csswinner-aday-daikifujita-com",
@@ -527,7 +1166,47 @@
       "foundAt": "2026-11-28T07:00:23.541Z",
       "status": "published",
       "entry": "muesli",
-      "reviewedAt": "2026-11-28"
+      "reviewedAt": "2026-11-28",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'reader that listens' idea comes through in the live 'Listening…' mock and the desk/bus/bed tabs, but the page around it is a generic SaaS layout that would fit another product's logo."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk headlines, even spacing, a single orange accent and careful product mockups with real reading content hold up close."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A recognisable SaaS pattern: centred two-line headline, one black button, a framed browser screenshot, a laurel award badge and a bento card grid. Only the orange halftone dots, which echo the logo, add anything of its own."
+          },
+          "hierarchy": {
+            "score": 5,
+            "reason": "Headline, subline, CTA and a product demo captioned 'Hold Space, say what you think' make the product and the next step clear at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The neutral greys, black buttons, orange accent and real-content UI cards carry through all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The context tabs and live-state product mock are useful but familiar. Beyond that there is little to take away except that it is tidy."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T08:39:08.858Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (A recognisable SaaS pattern: centred two-line headline, one black button, a framed browser screenshot, a laurel award badge and a bento card grid. Only the orange halftone dots, which echo the logo, add anything of its own.); learnability 2 (The context tabs and live-state product mock are useful but familiar. Beyond that there is little to take away except that it is tidy.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "minimalgallery-dada-montreal-ca",

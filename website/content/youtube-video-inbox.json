@@ -15,7 +15,48 @@
       "group": "manual",
       "status": "published",
       "entry": "yt-v3tbi0I9xrc",
-      "reviewedAt": "2026-11-19"
+      "reviewedAt": "2026-11-19",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 21,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A white high-contrast wordmark builds letter by letter on black; the frames show no idea tied to Broadway or 'magic hour' beyond a basic type-on reveal."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The display typeface is elegant and the two lines are tightly locked up, but the reveal looks like a plain sequential type-on with nothing notable in the transitions."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Letters revealing on a black background is a stock logo-animation treatment, and nothing in the frames sets it apart."
+          },
+          "extensibility": {
+            "score": 2,
+            "reason": "Only the wordmark is shown, in white on black, with no sign the motion or visual language carries onto other uses."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type and colour stay the same in every frame, but the system is too small to judge much more."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "There is no technique to take away beyond a simple letter-by-letter reveal."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T08:20:04.404Z",
+        "reason": "Score 21/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A white high-contrast wordmark builds letter by letter on black; the frames show no idea tied to Broadway or 'magic hour' beyond a basic type-on reveal.); originality 2 (Letters revealing on a black background is a stock logo-animation treatment, and nothing in the frames sets it apart.)",
+        "input": "YouTube thumbnails (cover + 3 frames)",
+        "by": "library re-score 2026-12-03"
+      }
     },
     {
       "id": "IvUHYgDjSl4",
