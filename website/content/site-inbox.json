@@ -2378,7 +2378,214 @@
       "reviewedAt": "2026-12-02",
       "reason": "Rejected by the owner from the review band: a familiar walkable low-poly 3D room portfolio. Screening said: Score 32/45 → review. Weakest: craft 3 (The warm low-poly palette and the hard-shadow UI cards are tidy. But the furniture looks like it could come from a generic low-poly kit, and the pixel text in the terminal looks soft at this size.); originality 3 (Walkable 3D room portfolios with WASD controls are now a familiar genre. What this one adds is a terminal-style greeting and a plain menu beside the scene, not a new kind of interaction.)",
       "decidedBy": "owner"
+    },
+    {
+      "id": "onepagelove-onceagain-au",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/once-again",
+      "link": "https://www.onceagain.au/",
+      "title": "Once Again",
+      "publishedAt": "2026-12-02T10:27:16.000Z",
+      "foundAt": "2026-12-03T07:00:47.265Z",
+      "status": "published",
+      "entry": "onceagain",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea runs through the whole page: the sofa is a sum of waste. \"99.1% Waste\" leads into an itemised list of materials, then a material texture fills the background, so the claim is shown as well as stated."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The blurred blue wordmark over a sharp photo, the mix of grotesk and serif/mono type and the small pill tags are all deliberate; the second screen leaves a large empty area below the text."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The sofa is staged in an empty fluorescent-lit office, the headline is a percentage of waste, and the copy is a parts list that switches between serif and sans word by word. None of this reads as a template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see the brand, then the sofa, then \"99.1% Waste\", in that order, and the material cards explain each part clearly; the only actions on offer are a small \"Subscribe\" and \"Contact\"."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Cobalt blue, grey-white, the grotesk/serif pairing and the OA1 tag carry through all three screens, and the photos of real materials match the sofa's palette."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: the claim written as a material inventory that switches typeface mid-sentence, and a close-up texture of the raw material used as the section background behind the spec cards."
+          }
+        },
+        "at": "2026-12-03T07:01:11.076Z"
+      },
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "minimalgallery-mariona-agency",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/marionaagency/",
+      "link": "https://mariona.agency/",
+      "title": "MarionaAgency",
+      "publishedAt": "2026-12-02T22:30:07.000Z",
+      "foundAt": "2026-12-03T07:00:47.265Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: concept 3 (\"Clear Flow / Human First\" is a clear agency line, and the full-bleed event video shrinking into a card between the words gives it a scene, but the idea doesn't run through the rest of the page in a way you'd remember.); originality 3 (A video that shrinks between giant thin display words is a known award-site pattern; the treatment is tidy rather than new.)",
+      "draft": {
+        "id": "mariona",
+        "name": "mariona agency",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://mariona.agency/",
+        "source": "link-only",
+        "focus": {
+          "zh": "全屏活动视频（\"BARCELONA PREMIUM\" 宝马）上方悬浮药丸导航，橙色 \"¿Hablamos?\" → 视频缩成画框卡片，夹在超细巨型字 \"Clear Flow\" / \"Human First\" 之间 → \"m|\" 标志与宽字距小标题 \"AGENCIA ESTRATÉGICA Y CREATIVA · BARCELONA\" → 细体长句 \"Ordenamos lo que tu marca quiere decir…\"，仅 \"experiencias\" 和 \"criterio\" 用橙色 → \"QUIÉNES SOMOS →\"",
+          "en": "Full-bleed event video (\"BARCELONA PREMIUM\" BMW) under a floating pill nav with an orange \"¿Hablamos?\" → video shrinks into a framed card between the hairline display lines \"Clear Flow\" / \"Human First\" → \"m|\" mark and tracked caps \"AGENCIA ESTRATÉGICA Y CREATIVA · BARCELONA\" → light statement \"Ordenamos lo que tu marca quiere decir…\" with only \"experiencias\" and \"criterio\" in orange → \"QUIÉNES SOMOS →\""
+        },
+        "application": {
+          "zh": "代理机构/活动工作室首页的视频转场与超细大字标题",
+          "en": "Agency or events studio homepages: video-to-headline transition with hairline display type"
+        },
+        "publisher": "mariona agency",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-03",
+        "addedAt": "2026-12-03T07:01:11.076Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/marionaagency/"
+      },
+      "draftPreview": {
+        "image": "https://mariona.agency/wp-content/uploads/2026/07/marionaagency-oficinas-02.jpg",
+        "title": "Inicio",
+        "description": "Agencia estratégica y creativa en Barcelona. Ordenamos tu marca y la convertimos en experiencias que fluyen: branding, comunicación y eventos con criterio.",
+        "lang": "es",
+        "width": 1672,
+        "height": 941,
+        "fetchedAt": "2026-12-03"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "\"Clear Flow / Human First\" is a clear agency line, and the full-bleed event video shrinking into a card between the words gives it a scene, but the idea doesn't run through the rest of the page in a way you'd remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The huge hairline grotesk, the single orange accent, the floating pill nav and the tracked-caps labels are controlled and evenly spaced, though the large cookie panel hides part of every screen."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A video that shrinks between giant thin display words is a known award-site pattern; the treatment is tidy rather than new."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The video and headline set the mood before the page says what it is; \"Agencia estratégica y creativa · Barcelona\" and the services statement only arrive on the third screen."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The charcoal background, the off-white ultra-light type and the orange used on the CTA and on key words hold together as one system across all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques worth taking: a full-bleed video that shrinks into a framed card placed between the lines of a huge hairline headline, and orange used only on the words that matter in a long light-weight statement."
+          }
+        },
+        "at": "2026-12-03T07:01:11.076Z"
+      },
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "csswinner-ttm-supply",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/ttm-templates-that-move/19603/",
+      "link": "https://ttm.supply/",
+      "title": "TTM - Templates That Move",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "foundAt": "2026-12-03T07:00:47.265Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: craft 3 (The large geometric sans and pastel 3D shapes are handled with care, but the blocky nav buttons in mismatched colours and the cards crowding over the 'THAT MOVE' line feel less refined.); originality 3 (The orbit of slide cards around a ratio selector is a fresh idea, but glossy pastel 3D blobs and a dark hero with a huge headline are a familiar current trend.)",
+      "draft": {
+        "id": "ttm",
+        "name": "TTM - Templates That Move",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://ttm.supply/",
+        "source": "link-only",
+        "focus": {
+          "zh": "顶部按钮式导航（TTM / Menu / Login / Get Started）→ 超大标题\"TEMPLATES THAT MOVE\"，上方的受众词轮换（You / Designers / Marketers），周围漂浮着 3D 粉彩形状 → 社交模板卡片沿同心圆环绕中央的\"Canvas size\"比例选择器（9:16–16:9）和\"Change your output in seconds.\" → \"So what's TTM about?\"宣言，文字由灰转白，句中嵌入头像。",
+          "en": "Button-row nav (TTM / Menu / Login / Get Started) → huge 'TEMPLATES THAT MOVE' headline with a rotating audience word above it (You / Designers / Marketers) and floating pastel 3D shapes → social template cards orbit a central 'Canvas size' ratio selector (9:16–16:9) and 'Change your output in seconds.' → a 'So what's TTM about?' manifesto whose words shift from grey to white, with an avatar set inline."
+        },
+        "application": {
+          "zh": "创意工具与模板产品落地页",
+          "en": "Landing pages for creative tools and template products"
+        },
+        "publisher": "TTM - Templates That Move",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-03",
+        "addedAt": "2026-12-03T07:01:11.076Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://www.csswinner.com/details/ttm-templates-that-move/19603/"
+      },
+      "draftPreview": {
+        "image": "https://ttm.supply/wp-content/uploads/2026/11/TTM-Share-image-1.jpg",
+        "title": "TTM - Templates That Move",
+        "description": "A growing library of pre-built templates, animated social slides that give you the head start you need. Go from template to finished motion in just a few clicks.",
+        "lang": "en-GB",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-03"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 'Templates That Move' idea is shown, not just said: sample social slides orbit a central 'Canvas size' switcher, so the page itself reads like the product in motion."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The large geometric sans and pastel 3D shapes are handled with care, but the blocky nav buttons in mismatched colours and the cards crowding over the 'THAT MOVE' line feel less refined."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The orbit of slide cards around a ratio selector is a fresh idea, but glossy pastel 3D blobs and a dark hero with a huge headline are a familiar current trend."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can tell straight away what it is: the headline, the 'Pre-built motion templates for Marketers' line and the 'Get Started' button all say the same thing."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All three screens keep the same dark background, faint ring lines, pastel accents and yellow 'Feed · 4:5' tags."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things are worth taking: the aspect-ratio selector used as the page's centrepiece while samples orbit it, and the manifesto text that moves from grey to white with an inline avatar."
+          }
+        },
+        "at": "2026-12-03T07:01:11.076Z"
+      },
+      "reviewedAt": "2026-12-03"
     }
   ],
-  "updatedAt": "2026-12-02T08:00:01.955Z"
+  "updatedAt": "2026-12-03T07:01:11.076Z"
 }
