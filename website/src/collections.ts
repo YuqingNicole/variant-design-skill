@@ -105,6 +105,14 @@ export const collections: Collection[] = [
     short: { zh: '桌面应用', en: 'Desktop apps' },
     title: { zh: '桌面应用界面设计灵感', en: 'Desktop app interface inspiration' },
     intro: { zh: '桌面应用有大屏幕、键盘和多窗口，可以比网页更密，也更容易做乱。这一组是 Mac 和桌面端的应用界面：侧栏、列表、编辑器和菜单栏小工具。看它们怎么用快捷键和侧栏减少点击，怎么在一个窗口里分出主次，以及窗口变窄时还剩下什么。', en: 'A desktop app has a large screen, a keyboard and several windows, so it can be denser than a web page, and messier. These are Mac and desktop app interfaces: sidebars, lists, editors and menu-bar tools. Notice how shortcuts and sidebars cut down on clicks, how one window separates primary from secondary, and what is left when the window gets narrow.' } },
+  { slug: 'loading-states', translations: enDraft, where: { components: 'loader' },
+    short: { zh: '加载状态', en: 'Loading states' },
+    title: { zh: '加载状态设计灵感', en: 'Loading state design inspiration' },
+    intro: { zh: '加载是用户在等，界面要回答三件事：在做什么、还要多久、做完长什么样。这一组有组件自己画出的占位、先渲染第一帧再动的画面、在结果位置上转的进度圈。看它们怎么让等待时的布局和加载完的一致，免得内容到了整页一跳。', en: 'Loading is the user waiting, and the interface has to answer three questions: what is happening, how long it will take and what the result will look like. This collection has components that draw their own placeholders, pages that render the first frame before they move, and progress shown where the result will appear. Notice how each keeps the waiting layout identical to the loaded one, so nothing jumps when the content arrives.' } },
+  { slug: 'form-inputs', translations: enDraft, where: { components: 'input' },
+    short: { zh: '输入与表单', en: 'Inputs and forms' },
+    title: { zh: '输入框与表单设计灵感', en: 'Input and form design inspiration' },
+    intro: { zh: '输入框是用户亲手给产品数据的地方，出错最多，也最能看出细心。这一组有验证码、字数上限、搜索框和 AI 输入框，以及会随输入改变提示的选择器。看它们在什么时候提示、错误怎么说清楚还能做什么，以及能替用户填的地方有没有替他填。', en: 'An input is where people hand data to a product themselves, so it is where most errors happen and where care shows most. This collection has code inputs, length limits, search fields and AI prompt boxes, plus pickers whose suggestions change as you type. Notice when each one gives feedback, how an error says what you can still do, and whether it fills in what it could fill in for you.' } },
 ];
 
 export const matches = (c: Collection, f: ReferenceFacets) => (Object.entries(c.where) as [FacetName, string][])

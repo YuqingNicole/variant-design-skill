@@ -11622,6 +11622,562 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/once-again"
+  },
+  {
+    "id": "x-pacocoursey-323202",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Components that draw their own placeholder",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/pacocoursey/status/1428057307670323202",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个开关让每个组件按自己的尺寸画出占位，数据回来时布局不跳。",
+      "en": "One switch makes every component draw a placeholder at its own size, so nothing jumps when data arrives."
+    },
+    "application": {
+      "zh": "让组件自己负责加载态，骨架屏不用另画一套，也不会和真实布局对不上",
+      "en": "Let each component own its loading state, so the skeleton never drifts from the real layout"
+    },
+    "publisher": "Paco (@pacocoursey)",
+    "kind": "social-post",
+    "designer": "Paco",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1428057307670323202",
+      "author": "Paco",
+      "handle": "pacocoursey",
+      "date": "2021-08-18",
+      "lang": "en",
+      "text": "Components that placeholder themselves",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-jordienr-983854",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Type a number, get a time range",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/jordienr/status/2012005055373983854",
+    "source": "link-only",
+    "focus": {
+      "zh": "敲“12”就给出最近 12 分钟、小时、天，超出套餐的那项挂 TEAM 标。",
+      "en": "Type “12” and get the last 12 minutes, hours or days, with a TEAM badge on the range your plan lacks."
+    },
+    "application": {
+      "zh": "预设之外接受随手敲的数字，按几种单位解释给人挑；套餐限制写在选项上，而不是点了才报错",
+      "en": "Beside the presets, accept a bare number and offer it in several units; mark plan limits on the option instead of erroring after the click"
+    },
+    "publisher": "jordi (@jordienr)",
+    "kind": "social-post",
+    "designer": "jordi",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2012005055373983854",
+      "author": "jordi",
+      "handle": "jordienr",
+      "date": "2026-01-16",
+      "lang": "en",
+      "text": "add dynamic helpers to your date picker",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-nonzeroexitcode-976190",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Hover that keeps up while you scroll",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/nonzeroexitcode/status/2060458318619976190",
+    "source": "link-only",
+    "focus": {
+      "zh": "浏览器滚动时不更新悬停，这个库每帧检查光标下是哪一行，高亮跟着滚。",
+      "en": "Browsers skip hover updates while scrolling; this library checks the row under the cursor every frame."
+    },
+    "application": {
+      "zh": "长列表和表格里有悬停预览时，滚动中也让悬停跟上，否则看到的不是指着的那一行",
+      "en": "In long lists with hover previews, keep hover in step while scrolling, or what shows is not the row you point at"
+    },
+    "publisher": "daniel petho (@nonzeroexitcode)",
+    "kind": "social-post",
+    "designer": "daniel petho",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2060458318619976190",
+      "author": "daniel petho",
+      "handle": "nonzeroexitcode",
+      "date": "2026-05-29",
+      "lang": "en",
+      "text": "browsers mostly skip updating hover state while you scroll\n\nso I made super-hover, a tiny utility library that checks what's under your cursor every frame!\n\n`pnpm add super-hover`",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-mitchellh-112947",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A lock cursor at the password prompt",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/mitchellh/status/1836916194286112947",
+    "source": "link-only",
+    "focus": {
+      "zh": "终端在问密码时光标变成小锁，打开安全输入，点盾牌图标看原因。",
+      "en": "At a password prompt the cursor becomes a lock, Secure Input turns on, and a shield icon explains why."
+    },
+    "application": {
+      "zh": "安全状态变了就给一个看得见的标记，并在原地解释它，而不是悄悄开关",
+      "en": "When a security state changes, show a visible sign and explain it in place instead of switching silently"
+    },
+    "publisher": "Mitchell Hashimoto (@mitchellh)",
+    "kind": "social-post",
+    "designer": "Mitchell Hashimoto",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1836916194286112947",
+      "author": "Mitchell Hashimoto",
+      "handle": "mitchellh",
+      "date": "2024-09-19",
+      "lang": "en",
+      "text": "When Ghostty detects a password input prompt, it now changes the cursor to a lock and on macOS enables the secure input API. When the secure input API is enabled, we show a neat, animated icon that explains what's going on when clicked. Another example of native UI wins (imo).",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-shadcn-330858",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A command menu that says what Enter does",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/shadcn/status/1923070905204330858",
+    "source": "link-only",
+    "focus": {
+      "zh": "命令菜单底栏随选中项改写：颜色是 Enter 复制 OKLCH，组件是 ⌘C 复制安装命令。",
+      "en": "The footer changes with the selection: Enter copies OKLCH on a colour, ⌘C the install command on a component."
+    },
+    "application": {
+      "zh": "底栏随选中项改写快捷键说明，同一个列表里不同类型的结果就能各有各的主操作",
+      "en": "Rewrite the shortcut hints for the selected item, so each kind of result in one list gets its own main action"
+    },
+    "publisher": "shadcn (@shadcn)",
+    "kind": "social-post",
+    "designer": "shadcn",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1923070905204330858",
+      "author": "shadcn",
+      "handle": "shadcn",
+      "date": "2025-05-15",
+      "lang": "en",
+      "text": "Working on a new Command Menu to surface more context where you need it:\n\n- Colors in all formats. Enter to copy oklch or cmd+c for other format\n- Shortcut to copy cli command for components\n- Remembers your color format & package manager\n\nSmall UX wins. Huge impact for docs.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-flornkm-503257",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Avatar upload that removes the background",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/flornkm/status/1991577785601503257",
+    "source": "link-only",
+    "focus": {
+      "zh": "上传头像时外圈刻度转着抠掉背景，再切到会员卡预览成品。",
+      "en": "A ring of ticks spins while the avatar’s background is removed, then a tab previews it on the member card."
+    },
+    "application": {
+      "zh": "处理要几秒时，把进度放在结果会出现的位置，再顺手预览这张图会用在哪里",
+      "en": "When processing takes seconds, show progress where the result will appear, then preview where the image will be used"
+    },
+    "publisher": "Florian (@flornkm)",
+    "kind": "social-post",
+    "designer": "Florian",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1991577785601503257",
+      "author": "Florian",
+      "handle": "flornkm",
+      "date": "2025-11-20",
+      "lang": "en",
+      "text": "This avatar upload interaction with automatic background removal remains one of my favorites",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-dev_ya-738364",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A code input from typo to verified",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/dev_ya/status/2119614657371738364",
+    "source": "link-only",
+    "focus": {
+      "zh": "验证码可从邮件一键填入；填错整排变红，写明还剩 2 次。",
+      "en": "The code fills from Mail in one tap; a wrong one turns the row red and says 2 attempts are left."
+    },
+    "application": {
+      "zh": "错误提示写剩几次和下一步，不只说“错了”；能代填的就给出来源",
+      "en": "An error should say how many tries remain and what to do next, not just that it failed; when the code can be filled for the user, show where it came from"
+    },
+    "publisher": "Yanis Lebzar (@dev_ya)",
+    "kind": "social-post",
+    "designer": "Yanis Lebzar",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2119614657371738364",
+      "author": "Yanis Lebzar",
+      "handle": "dev_ya",
+      "date": "2026-11-09",
+      "lang": "en",
+      "text": "OTP input, from typo to verified ✨\n\nUsed @motiondotdev",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-obsdmd-239950",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Markdown Gamepad",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/obsdmd/status/2128198168366239950",
+    "source": "link-only",
+    "focus": {
+      "zh": "键盘区换成格式面板和方向键手柄，手机上移光标、选字、缩进不用离开拇指区。",
+      "en": "The keyboard area swaps to a format panel and a d-pad for moving, selecting and indenting on a phone."
+    },
+    "application": {
+      "zh": "手机上难的是选中和移动，不是打字；把这些操作做成键盘位置的专用面板，拇指不用离开原处",
+      "en": "On a phone the hard part is selecting and moving, not typing; give those actions a panel where the keyboard sits so the thumb stays put"
+    },
+    "publisher": "Obsidian (@obsdmd)",
+    "kind": "social-post",
+    "designer": "Obsidian",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128198168366239950",
+      "author": "Obsidian",
+      "handle": "obsdmd",
+      "date": "2026-12-02",
+      "lang": "en",
+      "text": "Obsidian 1.16.0 is now available for early access, introducing a beautiful native interface for iOS and Android!\n\nThis update features a unique new input we call the Markdown Gamepad. The most efficient way to write, edit, and format Markdown on mobile.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-0xnichy-651948",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Show the first frame before it moves",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/0xnichy/status/2121646368284651948",
+    "source": "link-only",
+    "focus": {
+      "zh": "先用 HTML 画出第一帧，再让脚本接着动，加载时不会是一块灰。",
+      "en": "Draw the first frame in HTML and let the script take over, so loading never shows a grey block."
+    },
+    "application": {
+      "zh": "视频先挂海报图，动画先在 HTML 里渲染初始状态，动起来之前就有东西可看",
+      "en": "Give video a poster and render an animation’s initial state in HTML, so there is something to see before it moves"
+    },
+    "publisher": "nichy (@0xnichy)",
+    "kind": "social-post",
+    "designer": "nichy",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121646368284651948",
+      "author": "nichy",
+      "handle": "0xnichy",
+      "date": "2026-11-14",
+      "lang": "en",
+      "text": "design eng tip for loading visual content. show the first frame before the motion is ready.\n\ni learned this the hard way and had an anxiety inducing janky website for 2 days.\n\nfor video, use a poster image until the video has a frame ready to play. for a javascript composition, render its initial state in html, then let react take over.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kvnkld-109241",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "An empty state that previews its agents",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "url": "https://x.com/kvnkld/status/2041514329439109241",
+    "source": "link-only",
+    "focus": {
+      "zh": "空状态后面一排半透明卡片轮流亮起示例，先让人看到填满后的样子。",
+      "en": "Faded cards behind the empty state light up one example at a time, showing what will fill it."
+    },
+    "application": {
+      "zh": "空状态里放“填满之后的样子”，人先看到结果，再去点添加；作者说是用 Claude Code 做的",
+      "en": "Show the empty state what will fill it, so people see the result before they add the first one; the maker says it was built with Claude Code"
+    },
+    "publisher": "Kevin (@kvnkld)",
+    "kind": "social-post",
+    "designer": "Kevin",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2041514329439109241",
+      "author": "Kevin",
+      "handle": "kvnkld",
+      "date": "2026-04-07",
+      "lang": "en",
+      "text": "Empty State & Navigation - built with Claude Code",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-mbarvian-333605",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "NumberFlow",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/mbarvian/status/1846234563695333605",
+    "source": "link-only",
+    "focus": {
+      "zh": "只滚动变了的那几位数字，格式交给 Intl.NumberFormat。",
+      "en": "Only the digits that change roll, and Intl.NumberFormat handles the formatting."
+    },
+    "application": {
+      "zh": "数字变化时让人看出哪几位变了、往哪个方向变，格式交给本地化规则",
+      "en": "When a number changes, show which digits moved and which way, and leave the formatting to the locale"
+    },
+    "publisher": "Max Barvian (@mbarvian)",
+    "kind": "social-post",
+    "designer": "Max Barvian",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1846234563695333605",
+      "author": "Max Barvian",
+      "handle": "mbarvian",
+      "date": "2024-10-15",
+      "lang": "en",
+      "text": "Introducing <NumberFlow/> for React:\nTransition, format, and localize numbers.\n\nBuilt on Intl.NumberFormat and Web Animations. Dependency-free. Accessible. Customizable.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-colmtuite-373562",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A switch whose colour travels with the thumb",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/colmtuite/status/1876362488440373562",
+    "source": "link-only",
+    "focus": {
+      "zh": "开关底色放进伪元素和圆钮一起走，颜色不会先于圆钮到位。",
+      "en": "The switch fill lives in a pseudo-element that slides with the thumb, so colour never arrives first."
+    },
+    "application": {
+      "zh": "状态色绑在会动的部件上，开关和分段控件就不会出现“颜色先到、位置后到”",
+      "en": "Tie the state colour to the moving part, so switches and segmented controls never show the colour before the position"
+    },
+    "publisher": "Colm Tuite (@colmtuite)",
+    "kind": "social-post",
+    "designer": "Colm Tuite",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1876362488440373562",
+      "author": "Colm Tuite",
+      "handle": "colmtuite",
+      "date": "2025-01-06",
+      "lang": "en",
+      "text": "Pro tip: use a pseudo element for your Switch component background, so it transitions with the thumb, rather than changing color before the thumb settles.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-maybepratikk-033684",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A tooltip that flips when there is no room",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/maybepratikk/status/2124777974235033684",
+    "source": "link-only",
+    "focus": {
+      "zh": "一行 CSS 让提示气泡上方放不下时自动开到下方，不用 JavaScript 量位置。",
+      "en": "One line of CSS flips the tooltip below when there is no room above, with no JavaScript measuring."
+    },
+    "application": {
+      "zh": "贴着窗口边缘的按钮最容易让提示被裁掉，翻转交给浏览器",
+      "en": "Buttons at the window edge are where tooltips get clipped; let the browser do the flip"
+    },
+    "publisher": "Pratik (@maybepratikk)",
+    "kind": "social-post",
+    "designer": "Pratik",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2124777974235033684",
+      "author": "Pratik",
+      "handle": "maybepratikk",
+      "date": "2026-11-23",
+      "lang": "en",
+      "text": "design tip:\n\nanchor your tooltip with CSS and add:\nposition-try-fallbacks: flip-block;\n\nwhen there's no room above, the browser opens it below for you, with no JavaScript to do the measuring.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-nicolvsmvrx-483644",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Notifications that stretch like gum",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/nicolvsmvrx/status/2085390634475483644",
+    "source": "link-only",
+    "focus": {
+      "zh": "通知叠成一串，往下拉像口香糖一样拉长，松手全部收起。",
+      "en": "Stacked notifications stretch like gum when pulled down and all close on release."
+    },
+    "application": {
+      "zh": "一次关掉一堆通知用一个手势，拉伸本身告诉人“再拉就关”；弹性和黏度做成可调参数",
+      "en": "One gesture dismisses the whole stack, and the stretch itself says a little further will close it; stiffness and goo are tunable"
+    },
+    "publisher": "Nicolas (@nicolvsmvrx)",
+    "kind": "social-post",
+    "designer": "Nicolas",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2085390634475483644",
+      "author": "Nicolas",
+      "handle": "nicolvsmvrx",
+      "date": "2026-08-06",
+      "lang": "en",
+      "text": "Notifications stack, stretch like gum, and close by pulling them down.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-sebjvidal-512197",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A tint picker that previews the app",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/SebJVidal/status/1678100030165512197",
+    "source": "link-only",
+    "focus": {
+      "zh": "选主题色时，上方用真实组件拼的应用小样跟着换色。",
+      "en": "As you pick a tint, an app preview built from real components changes colour with it."
+    },
+    "application": {
+      "zh": "外观设置别只给色块，让人在真实界面上看到颜色会落在哪里",
+      "en": "Do not offer bare swatches in appearance settings; show where the colour lands in the real interface"
+    },
+    "publisher": "Seb Vidal (@SebJVidal)",
+    "kind": "social-post",
+    "designer": "Seb Vidal",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1678100030165512197",
+      "author": "Seb Vidal",
+      "handle": "SebJVidal",
+      "date": "2023-07-09",
+      "lang": "en",
+      "text": "Took some time, but here’s a Tint Colour settings screen for an upcoming app I’m working on 🌈👀\n\nThe animation comprises of _actual_ UIKit components, so dark mode, dynamic type, etc. are fully supported. Also, couldn’t resists using the private variableBlur CAFilter! 😁",
+      "hasMedia": true
+    }
   }
 ];
 
