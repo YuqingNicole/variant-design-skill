@@ -798,52 +798,6 @@ export const inspirationItems = [
     "addedAt": "2026-10-07T20:39:49+08:00"
   },
   {
-    "id": "history",
-    "name": "Figma · Version history",
-    "category": "flow",
-    "tag": "History",
-    "url": "https://help.figma.com/hc/en-us/articles/360038006754-View-a-file-s-version-history",
-    "source": "link-only",
-    "focus": {
-      "zh": "查看历史与恢复的边界",
-      "en": "Boundaries between viewing and restoring"
-    },
-    "application": {
-      "zh": "分开当前查看、试改与最终选择",
-      "en": "Separate viewing, editing and final selection"
-    },
-    "publisher": "Figma",
-    "kind": "documentation",
-    "designer": null,
-    "checkedAt": "2026-10-07",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
-    "id": "export",
-    "name": "Figma · Export",
-    "category": "flow",
-    "tag": "Delivery",
-    "url": "https://help.figma.com/hc/en-us/articles/13402894554519-Export-formats-and-settings-for-static-designs",
-    "source": "link-only",
-    "focus": {
-      "zh": "格式、配置与输出结果",
-      "en": "Format, settings and output"
-    },
-    "application": {
-      "zh": "在交付前解释用户将得到什么",
-      "en": "Explain the deliverable before export"
-    },
-    "publisher": "Figma",
-    "kind": "documentation",
-    "designer": null,
-    "checkedAt": "2026-10-07",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
     "id": "interfere",
     "name": "Interfere",
     "category": "landing",
@@ -1264,39 +1218,6 @@ export const inspirationItems = [
       "date": "2026-10-30",
       "lang": "en",
       "text": "this serif is meant to used tastefully.\n\npowered by pre-text by @_chenglou",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T11:41:08+08:00"
-  },
-  {
-    "id": "x-theshanelevine-880404",
-    "name": "Lucky Air Balloon identity",
-    "category": "practice",
-    "tag": "Branding",
-    "url": "https://x.com/theShaneLevine/status/2116219986020880404",
-    "source": "link-only",
-    "focus": {
-      "zh": "同一套识别贯穿字标、发光 LAB 标志、绿色图形、大字口号、产品页和 3D 角色",
-      "en": "One identity carried through wordmark, glowing LAB mark, green symbol, big-type slogan, product page and 3D character"
-    },
-    "application": {
-      "zh": "面向大众的 AI 或游戏工具做品牌时，让产品页和角色延续同一套语言",
-      "en": "Branding a consumer AI or game tool so the product page and character share one language"
-    },
-    "publisher": "Shane Levine (@theShaneLevine)",
-    "kind": "social-post",
-    "designer": null,
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/vzr4zlr-lucky-air-balloon-brand-identity",
-    "post": {
-      "id": "2116219986020880404",
-      "author": "Shane Levine",
-      "handle": "theShaneLevine",
-      "date": "2026-10-30",
-      "lang": "en",
-      "text": "Brand identity for Lucky Air Balloon by @turbodesignco \n\nAn intentional and fun universe where agents help you, as the main character, build the games of your dreams.",
       "hasMedia": true
     },
     "addedAt": "2026-11-02T11:41:08+08:00"
@@ -1796,39 +1717,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-03T20:20:18+08:00"
   },
   {
-    "id": "x-spottedinprod-722437",
-    "name": "Grok Bot upsell sheet",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/spottedinprod/status/2113814891475722437",
-    "source": "link-only",
-    "focus": {
-      "zh": "聊天列表上弹出的推广面板：一群彩色小角色弹跳，配标题和一个按钮",
-      "en": "A promo sheet over the chat list: a crowd of colourful characters bounce above a title and one button"
-    },
-    "application": {
-      "zh": "新功能推广面板；也可作为“推销过度”的反例来讨论",
-      "en": "Feature promotion sheets, or as a discussion case for over-selling"
-    },
-    "publisher": "SIP (@spottedinprod)",
-    "kind": "social-post",
-    "designer": null,
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/jwd5fyq-grok-bot-upsell-sheet",
-    "post": {
-      "id": "2113814891475722437",
-      "author": "SIP",
-      "handle": "spottedinprod",
-      "date": "2026-10-24",
-      "lang": "en",
-      "text": "grok bot · aggressive upselling\nby @bot",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T11:41:08+08:00"
-  },
-  {
     "id": "x-samdape-374388",
     "name": "Doodle check-in",
     "category": "practice",
@@ -2190,39 +2078,6 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "addedAt": "2026-11-02T11:41:08+08:00"
-  },
-  {
-    "id": "x-visualatelier8-893561",
-    "name": "Bloom",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/visualatelier8/status/2113989522723893561",
-    "source": "link-only",
-    "focus": {
-      "zh": "柔和渐变材质的 3D 花朵在浅色底上轻轻摆动",
-      "en": "A soft gradient-material 3D flower swaying gently on a pale ground"
-    },
-    "application": {
-      "zh": "需要安静氛围的首屏装饰或品牌片段",
-      "en": "Quiet hero ornaments or brand moments"
-    },
-    "publisher": "Visual Atelier 8 (@visualatelier8)",
-    "kind": "social-post",
-    "designer": null,
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/7bqklue-bloom",
-    "post": {
-      "id": "2113989522723893561",
-      "author": "Visual Atelier 8",
-      "handle": "visualatelier8",
-      "date": "2026-10-24",
-      "lang": "en",
-      "text": "‘Bloom’ by Teknosis\n\n#cinema4d #motion #digitalart #gradient",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T12:30:25+08:00"
   },
   {
     "id": "x-yashisinghh-180619",
@@ -4002,38 +3857,6 @@ export const inspirationItems = [
       "date": "2026-10-24",
       "lang": "en",
       "text": "I designed all of these landing pages in the last two months, using @higgsfield , Claude, and Cursor with my custom AI designer skill.\n\nThe skill is open source: https://t.co/Gs1RT1BZxi https://t.co/XhWtFFoLNu",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-rebrandgallery-609336",
-    "name": "Onest identity",
-    "category": "practice",
-    "tag": "Branding",
-    "url": "https://x.com/rebrandgallery/status/2117580278608609336",
-    "source": "link-only",
-    "focus": {
-      "zh": "饮料品牌的识别系统：粗圆黑体字标配水果剪影，每种口味一组颜色，字标、瓶身、社交帖和图标在同一网格里逐格切换",
-      "en": "A drinks brand identity: a chunky rounded wordmark with fruit silhouettes, one colour set per flavour, and wordmark, bottle, social post and icon cycling cell by cell inside the same grid"
-    },
-    "application": {
-      "zh": "快消品牌的口味色彩系统和社交媒体模板",
-      "en": "Flavour colour systems and social templates for consumer brands"
-    },
-    "publisher": "Rebrand Gallery (@rebrandgallery)",
-    "kind": "social-post",
-    "designer": "BR*Studio",
-    "checkedAt": "2026-11-12",
-    "addedAt": "2026-11-12T10:47:00+08:00",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2117580278608609336",
-      "author": "Rebrand",
-      "handle": "rebrandgallery",
-      "date": "2026-11-03",
-      "lang": "en",
-      "text": "Onest Visual Identity by BR*Studio 🍐 https://t.co/S8yCpj5Jk2",
       "hasMedia": true
     }
   },
@@ -5925,61 +5748,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T11:22:00+08:00"
   },
   {
-    "id": "lemonsqueezy",
-    "name": "Lemon Squeezy",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://www.lemonsqueezy.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "黄色通告条 → 紫罗兰色首屏：左侧四行白色标题和白色药丸按钮，右侧一台倾斜的平板显示数据面板 → 白色客户标志 → 白底上一整段加大的宣言式正文 → 左侧编号手风琴（01 Global tax compliance …），右侧粉色面板里的「Merchant of Record」勾选清单",
-      "en": "A yellow notice bar → a violet first screen: a four-line white headline and a white pill button on the left, a tilted tablet showing a dashboard on the right → white customer logos → one enlarged manifesto-style paragraph on white → a numbered accordion on the left (01 Global tax compliance …) and a pink panel with a “Merchant of Record” checklist on the right"
-    },
-    "application": {
-      "zh": "支付产品的单色首屏与编号清单",
-      "en": "Single-colour first screens and numbered lists for payment products"
-    },
-    "publisher": "Lemon Squeezy",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:21:00+08:00"
-  },
-  {
-    "id": "x-motionographer-076189",
-    "name": "Food Forest: Ketelbroek",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/motionographer/status/2112916128167076189",
-    "source": "link-only",
-    "focus": {
-      "zh": "一段讲荷兰食物森林的动画：灌木和果树从方格纸上长出来，圆规在草地上画圈，整片森林在木桌上成形，最后缩成餐盘里的一小片林子",
-      "en": "An animation about a Dutch food forest: shrubs and fruit trees grow out of graph paper, a compass draws circles in the grass, a whole forest forms on a wooden desk and ends as a small wood on a dinner plate"
-    },
-    "application": {
-      "zh": "用桌面比例讲宏观议题的说明动画",
-      "en": "Explainer animation that tells a big subject at desk scale"
-    },
-    "publisher": "Motionographer (@motionographer)",
-    "kind": "social-post",
-    "designer": "Freek Freriks",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2112916128167076189",
-      "author": "Motionographer®",
-      "handle": "motionographer",
-      "date": "2026-10-21",
-      "lang": "en",
-      "text": "Food Forest: Ketelbroek | Freek Freriks\n\nA forest designed to feed us.\n\nFreek Freriks combines animation and VFX in Houdini to introduce Ketelbroek, a food forest in the Netherlands, and its mission in just 33 seconds.\n\nCreated over two months, the film’s visuals are entirely https://t.co/JE3qpVKX7X",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T11:20:00+08:00"
-  },
-  {
     "id": "x-raphaelschaad-757747",
     "name": "Cron mobile onboarding",
     "category": "practice",
@@ -7440,38 +7208,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-tayerexx-188180",
-    "name": "Cherry-blossom swing character illustration process",
-    "category": "practice",
-    "tag": "Illustration",
-    "url": "https://x.com/TayeRexx/status/2120695954689188180",
-    "source": "link-only",
-    "focus": {
-      "zh": "观察这幅插画从线稿到完稿的步骤：先铺平涂色块和粉蓝渐变发色，再加入缠绕秋千绳的藤蔓与樱花，最后补上撒满花瓣的草地背景和柔和的光影，让人物与场景融为一体。",
-      "en": "Follow how the piece moves from a clean line sketch to flat colour and pink-to-blue gradient hair, then adds vines and cherry blossoms wrapped around the swing ropes, and finishes with a petal-covered grass background and soft lighting that ties the character into the scene."
-    },
-    "application": {
-      "zh": "动漫风角色插画与分步过程展示",
-      "en": "Anime-style character illustration and step-by-step process showcases"
-    },
-    "publisher": "taye ₍ᐢ •̀⩊•́ ᐢ₎ (@TayeRexx)",
-    "kind": "social-post",
-    "designer": "taye ₍ᐢ •̀⩊•́ ᐢ₎",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T02:04:23.161Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2120695954689188180",
-      "author": "taye ₍ᐢ •̀⩊•́ ᐢ₎",
-      "handle": "TayeRexx",
-      "date": "2026-11-12",
-      "lang": "en",
-      "text": "snapshot illustration process ‧₊˚🌸",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-rashedatj-387724",
     "name": "Isometric winding-road lesson map in a mobile app",
     "category": "practice",
@@ -7779,666 +7515,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/daniel-vignal/"
-  },
-  {
-    "id": "x-uisabor-296658-01",
-    "name": "Nelson CRM: a face tearing through clouds",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/1",
-    "source": "link-only",
-    "focus": {
-      "zh": "首屏是整幅蓝天云海，中间像撕开一张纸，露出古典油画里的一只眼睛和扒着纸边的手 → 白底上衬线大标题“All-in-One CRM for Sales Teams”，上方一行头像和“Used by 1,000+ sales teams” → 通栏 logo 条 → 左侧蓝色分段标签和四项特性，右侧古典雕像群配一张柱状图卡片，继续用撕纸云朵收边。",
-      "en": "A full-bleed sky of clouds with a torn hole in the middle, through which an eye and a hand from an old oil painting peer out → a serif headline “All-in-One CRM for Sales Teams” on white, with a row of avatars and “Used by 1,000+ sales teams” above it → a full-width logo strip → blue segmented tabs and four features on the left, a group of classical statues with a bar-chart card on the right, edged with the same torn clouds."
-    },
-    "application": {
-      "zh": "想让 B2B 产品首屏有记忆点时，用撕纸拼贴把古典图像和天空组合",
-      "en": "Giving a B2B first screen a memorable image by collaging classical art into sky with torn-paper edges"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 1
-    }
-  },
-  {
-    "id": "x-uisabor-296658-02",
-    "name": "Opero: a lamp post in a blue swirl",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/2",
-    "source": "link-only",
-    "focus": {
-      "zh": "首屏是深蓝和米色的旋涡笔触，正中一盏路灯，右上角一弯月亮，悬浮导航条压在画面顶端 → 客户 logo 做成米色小卡片排在主视觉底边 → 标题“The AI integration layer for modern enterprises.”里“integration”换成衬线体 → 深蓝区块里放一张米色的流程图卡片，带头像光标和“nice flow!”气泡。",
-      "en": "A first screen of dark-blue and cream swirling brushstrokes with a single lamp post in the centre and a crescent moon top right, under a floating nav bar → customer logos as small cream tiles along the bottom edge of the image → the headline “The AI integration layer for modern enterprises.” sets “integration” in a serif → a dark-blue band holding a cream flowchart card with avatar cursors and a “nice flow!” bubble."
-    },
-    "application": {
-      "zh": "用一幅笔触感强的插画给 AI 基础设施产品定下双色调",
-      "en": "Setting a two-colour palette for an AI infrastructure product from one painterly illustration"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 2
-    }
-  },
-  {
-    "id": "x-uisabor-296658-03",
-    "name": "Opero: a workflow editor sunk into a forest",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/3",
-    "source": "link-only",
-    "focus": {
-      "zh": "暮色山林照片做底，衬线标题“Turn complex processes into reliable automations”和 4.8 评分居中 → 工作流编辑器截图立在林中，下半截被前景的粉色树冠吞没，像从森林里长出来 → 黑底上一排企业 logo → “As Automation Grows, Most Tools Become Hard to Trust”引出深色卡片里的流程图。",
-      "en": "A dusk photo of forested hills behind a centred serif headline “Turn complex processes into reliable automations” and a 4.8 rating → a screenshot of the workflow editor stands among the trees, its lower half swallowed by pink-lit canopy in the foreground → a row of enterprise logos on black → “As Automation Grows, Most Tools Become Hard to Trust” leads into a flowchart in a dark card."
-    },
-    "application": {
-      "zh": "让产品截图被风景前景遮住一截，做出纵深而不是平贴",
-      "en": "Letting a landscape foreground overlap the product screenshot for depth instead of a flat paste"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 3
-    }
-  },
-  {
-    "id": "x-uisabor-296658-04",
-    "name": "MeetSense: a dashboard behind green hills",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/4",
-    "source": "link-only",
-    "focus": {
-      "zh": "浅蓝天空和远山下，衬线标题“Record talks. Stay on track.”配黑白两枚按钮 → 会议报告仪表盘从层层草坡后面露出，只看得到上半部分 → 草地上写“Trusted by 100+ companies”和一排白色 logo → 白底上三张人群卡片，中间那张反成黑底并多一行“3,800+ founders”。",
-      "en": "Under a pale sky and distant mountains, the serif headline “Record talks. Stay on track.” with a black and a white button → a meeting-report dashboard rises from behind rolling green hills, only its top half visible → “Trusted by 100+ companies” and white logos laid over the grass → three audience cards on white, the middle one inverted to black with an extra “3,800+ founders” row."
-    },
-    "application": {
-      "zh": "用草坡遮住仪表盘下半部分，把产品图和自然场景接成一张图；三栏卡片用反色突出主推人群",
-      "en": "Hiding a dashboard behind hills to merge product and landscape; inverting one of three cards to push the main audience"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 4
-    }
-  },
-  {
-    "id": "x-uisabor-296658-05",
-    "name": "Orbit CRM: a Roman general in blue halftone",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/5",
-    "source": "link-only",
-    "focus": {
-      "zh": "整屏克莱因蓝单色网点插画：戴月桂冠的统帅背影举手，面对排到地平线的军阵 → 像素等宽字体的大标题“Manage customers and revenue with AI”压在画面左上，按钮是黑白两块直角 → 白底两栏引言后，一排深蓝网点底的卡片，每张中间放一块白色界面（销售助手、权限列表、留存图表）。",
-      "en": "A full-screen single-colour Klein-blue halftone illustration: a laurel-crowned general seen from behind, hand raised before an army that runs to the horizon → a pixel monospace headline “Manage customers and revenue with AI” in the top left, with square black and white buttons → after a two-column intro on white, a row of deep-blue halftone cards, each centring one white interface panel (sales assistant, access list, retention chart)."
-    },
-    "application": {
-      "zh": "用单色网点插画和像素等宽字给 CRM 这类常规 SaaS 换一种复古印刷气质",
-      "en": "Giving routine SaaS such as a CRM a retro print feel with single-colour halftone art and pixel monospace type"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 5
-    }
-  },
-  {
-    "id": "x-uisabor-296658-06",
-    "name": "Opero: a translucent dashboard at dusk",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/6",
-    "source": "link-only",
-    "focus": {
-      "zh": "暮色山脉照片，标题“The AI integration layer for modern enterprises.”后半句转成灰色 → 半透明深色仪表盘（四个指标卡和一条竖线柱状趋势图）压在照片下沿，一路接进纯黑页面 → “Track tokens. Streamline workflows effortlessly.”下面是设备—Logo—云三个方块的连线图 → 四个大数字统计，单位字母（B、M、%）用灰色。",
-      "en": "A dusk mountain photo; in the headline “The AI integration layer for modern enterprises.” the second half turns grey → a translucent dark dashboard (four metric cards and a trend chart of thin bars) sits over the photo’s lower edge and runs on into a pure-black page → under “Track tokens. Streamline workflows effortlessly.” a device–logo–cloud diagram of three connected squares → four large statistics with their units (B, M, %) in grey."
-    },
-    "application": {
-      "zh": "从照片首屏过渡到黑底内容区；用灰色区分标题的主次和数字的单位",
-      "en": "Moving from a photo first screen to a black page; using grey to rank headline phrases and number units"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 6
-    }
-  },
-  {
-    "id": "x-uisabor-296658-07",
-    "name": "Sendoq CRM: orange on cream",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/7",
-    "source": "link-only",
-    "focus": {
-      "zh": "米色页面上嵌一块黑色大圆角首屏，衬线标题“All-in-One CRM for Sales Teams”和橙色胶囊按钮 → 按钮下拉出细线，连到三张扇形展开的米色数据卡（线索仪表、销售管道柱状图、交易列表）→ 米色底上大号 logo 一行 → 黑色分段标签配特性列表，右侧人物照片上叠一张柱状图卡片。",
-      "en": "A large rounded black first screen set into a cream page, with the serif headline “All-in-One CRM for Sales Teams” and an orange pill button → thin lines run from the button to three fanned cream data cards (a leads gauge, a pipeline bar chart, a deals list) → a row of large logos on cream → black segmented tabs with features, and a portrait photo with a bar-chart card laid over it on the right."
-    },
-    "application": {
-      "zh": "用细线把首屏按钮和下方数据卡连起来，引导视线；米、黑、橙三色的克制配色",
-      "en": "Connecting the call to action to the data cards below with thin lines; a restrained cream, black and orange palette"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 7
-    }
-  },
-  {
-    "id": "x-uisabor-296658-08",
-    "name": "finku: money app with people photos",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/8",
-    "source": "link-only",
-    "focus": {
-      "zh": "整页套一圈薄荷绿边框，白底上淡淡的同心圆，深绿标题“Manage money with confidence everyday”和深绿描边按钮 → 一行银行 logo → 两张大圆角人物照片并排，照片角上叠余额“$48,250.75”和“Recent Transactions”的绿色卡片 → “Manage Your Money Worldwide”下是一个可加减金额的转账组件。",
-      "en": "The whole page framed in a mint-green border; faint concentric circles on white behind a dark-green headline “Manage money with confidence everyday” and an outlined dark-green button → a row of bank logos → two large rounded people photos side by side, with green cards for a “$48,250.75” balance and “Recent Transactions” laid on their corners → under “Manage Your Money Worldwide”, a transfer widget with plus and minus buttons around the amount."
-    },
-    "application": {
-      "zh": "消费级理财产品用真人照片配数据浮层，比单放界面更有温度",
-      "en": "Consumer finance products pairing real people photos with data overlays, warmer than an interface alone"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 8
-    }
-  },
-  {
-    "id": "x-uisabor-296658-09",
-    "name": "synais: a glowing device in hand",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/9",
-    "source": "link-only",
-    "focus": {
-      "zh": "浅灰米底上铺满电路板式细线和小芯片，“Backend by Y Combinator”下标题“Smarter Financial Management”里“Financial”是浅棕色，酒红色按钮 → 一只手从下方举起一块边缘发光的灰绿色小设备，右下两张深棕支出 / 收入卡片 → 深棕区块的大段介绍文字从白色渐变成灰色，句中嵌三枚图标小方块 → 三列大数字统计。",
-      "en": "A light grey-beige ground covered in circuit-board lines and small chips; under “Backend by Y Combinator” the headline “Smarter Financial Management” sets “Financial” in light brown, with a burgundy button → a hand rises from below holding a small sage device with a glowing edge, beside two dark-brown expense and income cards → in a dark-brown band a long statement fades from white to grey, with three icon tiles set inside the sentence → three columns of large statistics."
-    },
-    "application": {
-      "zh": "用一件实体硬件做首屏主角；长段介绍文字由白渐灰，引导阅读重点",
-      "en": "Making a physical device the hero of the first screen; fading a long statement from white to grey to lead the eye"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 9
-    }
-  },
-  {
-    "id": "x-uisabor-296658-10",
-    "name": "Qredible: a workflow editor in a meadow",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/10",
-    "source": "link-only",
-    "focus": {
-      "zh": "饱和蓝底上衬线标题“Automation that adapts to every team”和黑色按钮 → 工作流编辑器截图下半截被粉色草穗的绿色草坡挡住 → 草地上一排白色 logo → 白底“Automation for every department”后，深蓝卡片的底部继续露出同样的草坡，卡片里放图标和流程节点。",
-      "en": "A saturated blue ground with the serif headline “Automation that adapts to every team” and a black button → the lower half of a workflow-editor screenshot hidden by a green slope of pink-tipped grass → white logos across the grass → after “Automation for every department” on white, deep-blue cards whose bottoms show the same grass, holding icons and flow nodes."
-    },
-    "application": {
-      "zh": "把首屏的草坡素材延续到下方卡片，让整页视觉连起来",
-      "en": "Carrying the first screen’s grass into the cards below so the page reads as one picture"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 10
-    }
-  },
-  {
-    "id": "x-uisabor-296658-11",
-    "name": "Fluxyn: sunrise over a sea of clouds",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/11",
-    "source": "link-only",
-    "focus": {
-      "zh": "日出时的云海山脉照片铺满首屏，衬线标题“Say Goodbye to Email Overwhelm”配黑白两枚按钮和一行五星评分 → 照片底部的松林剪影里压一排白色 logo，画面渐暗接入黑底 → “Built-in Intelligence. Designed for Speed.”下是暗色半透明卡片网格，每张一个图表或洞察面板，卡片背后隐约透出山景。",
-      "en": "A sunrise photo of mountains above a sea of clouds fills the first screen, with the serif headline “Say Goodbye to Email Overwhelm”, black and white buttons and a five-star row → white logos over the silhouetted pines at the bottom as the image darkens into black → under “Built-in Intelligence. Designed for Speed.” a grid of dark translucent cards, each with a chart or insight panel and the mountains faintly behind."
-    },
-    "application": {
-      "zh": "风景照首屏渐暗接入暗色功能区，卡片背景透出同一张照片",
-      "en": "Fading a landscape first screen into a dark features section whose cards let the same photo show through"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 11
-    }
-  },
-  {
-    "id": "x-uisabor-296658-12",
-    "name": "Goit: a phone ringed by floating cards",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/12",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底，衬线标题“Empowering your financial future”，黑色实心和描边两枚按钮 → 居中一部手机显示余额和两张银行卡，背后是淡灰同心圆，四周浮着可用率柱图、交易卡片和蓝、黄两枚“Smart Asset Allocation”标签（带指针箭头）→ 一行 logo → 左侧标题，右侧超大衬线“92%”配一排头像 → 01 / 02 / 03 编号分栏。",
-      "en": "White ground, the serif headline “Empowering your financial future”, a filled and an outlined button → a phone in the centre showing a balance and two cards, faint grey concentric circles behind it, with an uptime bar chart, a transactions card and blue and yellow “Smart Asset Allocation” tags with pointer arrows floating around → a logo row → a headline on the left and an oversized serif “92%” with avatars on the right → numbered 01 / 02 / 03 columns."
-    },
-    "application": {
-      "zh": "移动 App 落地页的“手机居中 + 浮动卡片”首屏；超大数字配头像做社会证明",
-      "en": "A mobile-app landing pattern of a centred phone with floating cards; an oversized figure with avatars as social proof"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 12
-    }
-  },
-  {
-    "id": "x-uisabor-296658-13",
-    "name": "Metricly: a full dashboard with a warm glow",
-    "category": "landing",
-    "tag": "Analytics",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/13",
-    "source": "link-only",
-    "focus": {
-      "zh": "暖白底，右侧一团橙紫色弥散光晕，顶部融资公告胶囊，无衬线粗体标题“Automate smarter. grow faster. With AI.”和带价格的黑色试用按钮 → 一整块仪表盘做主视觉：侧栏、收入流、三个指标、目标进度、转化率折线和评分小卡，金额数字全用衬线体 → 一行 logo → 黑色标签“The features”引出下一节标题。",
-      "en": "A warm white ground with an orange and violet glow on the right, a funding-news pill at the top, a bold sans headline “Automate smarter. grow faster. With AI.” and a black trial button that states its price → a complete dashboard as the hero: sidebar, revenue stream, three metrics, goal progress, a conversion line chart and a small rating card, with every amount set in a serif → a logo row → a black “The features” tag leading into the next heading."
-    },
-    "application": {
-      "zh": "直接把完整仪表盘当首屏主视觉，用衬线数字给数据界面加一点编辑感",
-      "en": "Using the whole dashboard as the hero, with serif figures giving a data interface an editorial touch"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 13
-    }
-  },
-  {
-    "id": "x-uisabor-296658-14",
-    "name": "fintec: a gold card held up in brown tones",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/14",
-    "source": "link-only",
-    "focus": {
-      "zh": "奶白底和淡赭色雾团、两侧点阵，标题“Make Smarter Use Of Your Money”中嵌一枚箭头小开关，后半句浅棕 → 一只手从底部举起一张金色 VISA 卡，手臂穿过一排赭棕色数据卡（交易、收支折线、柱状图、用户分布地图）→ 赭棕色 logo 格栏 → 整块赭棕色区块放一句大号用户引言和翻页按钮。",
-      "en": "A cream ground with soft ochre haze and dot grids on both sides; the headline “Make Smarter Use Of Your Money” has a small arrow toggle set into it and its second half in light brown → a hand rises from the bottom holding a gold VISA card, the arm passing in front of a row of ochre data cards (transactions, an income line chart, a bar chart, a user map) → an ochre grid of logos → a solid ochre band with one large customer quote and paging buttons."
-    },
-    "application": {
-      "zh": "单色系（赭棕）贯穿整页的金融首屏；手持实物卡片做焦点",
-      "en": "A finance page held to one colour family (ochre and brown) throughout, with a hand-held card as the focal point"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 14
-    }
-  },
-  {
-    "id": "x-uisabor-296658-15",
-    "name": "monee: two philosophers and a card",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/15",
-    "source": "link-only",
-    "focus": {
-      "zh": "浅灰底上隐约一张由字符点阵组成的世界地图，衬线标题“Build a Smarter Financial Future”，按钮和顶部胶囊用等宽字 → 两尊对坐交谈的古典哲人雕像分居左右，中间悬一张深灰银色的余额卡 → 白底两栏“Manage every payment with ease and confidence” → 同一张卡片叠成一摞，两侧是各国国旗图标。",
-      "en": "A light grey ground with a faint world map made of text characters; the serif headline “Build a Smarter Financial Future”, with buttons and the top pill in monospace → two classical philosopher statues seated in conversation on either side, a dark-grey and silver balance card floating between them → a two-column “Manage every payment with ease and confidence” on white → the same card stacked into a pile, with country-flag icons on either side."
-    },
-    "application": {
-      "zh": "用古典雕像的“对话”构图托住产品；字符点阵地图做低调背景纹理",
-      "en": "Framing the product between classical statues in conversation; a character-grid map as a quiet background texture"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 15
-    }
-  },
-  {
-    "id": "x-uisabor-296658-16",
-    "name": "Opero: split hero over a lavender field",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/16",
-    "source": "link-only",
-    "focus": {
-      "zh": "整页背后是一张薰衣草山坡照片，只在边缘露出 → 首屏是深墨绿圆角大块左右分栏：左边标题“The AI integration layer for modern enterprises.”、淡紫按钮和一张分支连线到等距方块的示意图；右边淡紫色产品界面（侧栏、指标、柱状趋势和工作流表格）压在照片上 → 左侧一句话，右侧 3×3 logo 格 → 居中“Track tokens. streamline workflows effortlessly.”。",
-      "en": "A lavender-hillside photo sits behind the whole page, showing only at its edges → the first screen is a large rounded dark-green block split in two: the headline “The AI integration layer for modern enterprises.”, lilac buttons and a diagram branching to isometric blocks on the left; a lilac product interface (sidebar, metrics, bar trends, a workflow table) laid over the photo on the right → one line of text beside a 3×3 grid of logos → a centred “Track tokens. streamline workflows effortlessly.”"
-    },
-    "application": {
-      "zh": "左文右图的分栏首屏，让产品界面的淡紫色和背景照片的紫色呼应",
-      "en": "A split first screen where the interface’s lilac echoes the purple of the background photo"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 16
-    }
-  },
-  {
-    "id": "x-uisabor-296658-17",
-    "name": "Finance: a card rising between rocks",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/17",
-    "source": "link-only",
-    "focus": {
-      "zh": "米白底和淡淡的同心圆，标题“Manage Business Finances with Ease”第二行浅灰，一行灰色 logo → 两块长着青苔的岩石从左右夹进画面，中间一只手捏着金色卡片向上伸出，后面是淡化的财务仪表盘卡片，底部渐隐 → “Why you should choose us”同样上黑下灰 → 三张白色特性卡。",
-      "en": "A cream ground with faint concentric circles; the headline “Manage Business Finances with Ease” with its second line in light grey, and a row of grey logos → two mossy rocks closing in from left and right, a hand between them lifting a gold card, faded finance-dashboard cards behind and a fade at the bottom → “Why you should choose us”, again black over grey → three white feature cards."
-    },
-    "application": {
-      "zh": "用两侧岩石框住中间的手和卡片，形成舞台感；标题上黑下灰的固定写法",
-      "en": "Framing a hand and card between two rocks like a stage; a fixed black-over-grey headline style"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 17
-    }
-  },
-  {
-    "id": "x-uisabor-296658-18",
-    "name": "Veridical: a dashboard between mossy rocks",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/18",
-    "source": "link-only",
-    "focus": {
-      "zh": "米白首屏，标题“AI agents that boost productivity”第二行浅灰，黑色和文字两枚按钮、一行灰色 logo → 分析仪表盘夹在左右两块青苔岩石之间，被岩石挡住两侧 → 白底上一个 logo 节点向下分出三张 agent 项目卡（带进度条和 Active 状态），四周散落“Created 2 research summaries”这类已完成动作的胶囊 → “How veridical agents handle complex tasks”。",
-      "en": "A cream first screen; the headline “AI agents that boost productivity” with its second line in light grey, a black and a text button, a row of grey logos → an analytics dashboard wedged between two mossy rocks that cover its sides → on white, a logo node branching down to three agent project cards (progress bars, Active status), with pills of finished actions such as “Created 2 research summaries” scattered around → “How veridical agents handle complex tasks”."
-    },
-    "application": {
-      "zh": "AI agent 产品用“节点树 + 散落的已完成动作”讲清它替你做了什么",
-      "en": "Showing what an AI agent did for you with a node tree and scattered finished-action pills"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 18
-    }
-  },
-  {
-    "id": "x-uisabor-296658-19",
-    "name": "Calsum: a voice tool among shrubs and stones",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/19",
-    "source": "link-only",
-    "focus": {
-      "zh": "米色底，“Backend by Y Combinator”下衬线标题“The Future of Ai Conversations”，白黑两枚直角按钮，一行灰色 logo → 一张完整的文字转语音工作台（四个用量指标、输入面板、声波输出、最近项目表、模板列表、用量环图），两侧灌木和白色大石从后面探出 → “Why choose Callium for voice agent automation?”下三张对比卡：传统方案、普通 AI、Callium AI。",
-      "en": "A cream ground; under “Backend by Y Combinator” the serif headline “The Future of Ai Conversations”, square white and black buttons, a row of grey logos → a complete text-to-speech workspace (four usage metrics, input panel, waveform output, recent-projects table, templates, usage ring) with shrubs and large white stones peeking out from behind on both sides → under “Why choose Callium for voice agent automation?”, three comparison cards: traditional, conventional AI and Callium AI."
-    },
-    "application": {
-      "zh": "用“传统 / 普通 AI / 我们”三栏卡片讲产品差异；首屏放完整工作台",
-      "en": "Explaining the difference with three cards (traditional, conventional AI, ours); a complete workspace on the first screen"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 19
-    }
-  },
-  {
-    "id": "x-uisabor-296658-20",
-    "name": "Xenora: a workflow canvas under a Greek temple",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://x.com/uisabor/status/2125154776019296658/photo/20",
-    "source": "link-only",
-    "focus": {
-      "zh": "蓝天白云和远处希腊神庙的照片，左对齐无衬线标题“Automation that adapts to every team”，等宽字按钮旁拉出一根细线连到“Across Teams”小标签 → 一整块工作流画布截图（开始、任务、AI 分析节点，右侧配置面板）压在照片下沿 → 白底“Automation for every department”和同样的部门卡片网格。",
-      "en": "A photo of blue sky, clouds and a distant Greek temple; a left-aligned sans headline “Automation that adapts to every team”, and beside the monospace button a thin line runs to a small “Across Teams” tag → a full workflow-canvas screenshot (start, tasks and AI-analysis nodes, a settings panel on the right) laid across the photo’s lower edge → “Automation for every department” on white with a grid of department cards."
-    },
-    "application": {
-      "zh": "左对齐标题配风景照，大幅产品截图压住照片下缘，把首屏和内容区接起来",
-      "en": "A left-aligned headline over a landscape, with a wide product screenshot across the photo’s lower edge joining the first screen to the content"
-    },
-    "publisher": "Saboor (@uisabor)",
-    "kind": "social-post",
-    "designer": "Saboor",
-    "checkedAt": "2026-11-25",
-    "addedAt": "2026-11-25T09:07:04.015Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2125154776019296658",
-      "author": "Saboor",
-      "handle": "uisabor",
-      "date": "2026-11-24",
-      "lang": "en",
-      "text": "20 landing page designs. Which one would you ship?",
-      "hasMedia": true,
-      "photo": 20
-    }
   },
   {
     "id": "x-nexoxh-829066",
@@ -12176,6 +11252,117 @@ export const inspirationItems = [
       "date": "2023-07-09",
       "lang": "en",
       "text": "Took some time, but here’s a Tint Colour settings screen for an upcoming app I’m working on 🌈👀\n\nThe animation comprises of _actual_ UIKit components, so dark mode, dynamic type, etc. are fully supported. Also, couldn’t resists using the private variableBlur CAFilter! 😁",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-mike_matas-205700",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Electric Ferrari interior by LoveFrom",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/mike_matas/status/2020850857819205700",
+    "source": "link-only",
+    "focus": {
+      "zh": "实体旋钮按键和数字仪表做成一套：表盘按 RANGE、PERFO 整块换色，中屏放时钟、气温和功率曲线。",
+      "en": "Physical knobs and keys and digital gauges made as one set: the dials recolour whole for RANGE and PERFO, and the centre screen holds a clock, temperature and power curves."
+    },
+    "application": {
+      "zh": "硬件和屏幕一起设计时，让屏幕图形借实体件的形状和刻度，模式切换用整块换色交代",
+      "en": "When hardware and screen are designed together, let the graphics borrow the physical parts’ shapes and scales, and signal a mode change by recolouring the whole dial"
+    },
+    "publisher": "Mike Matas (@mike_matas)",
+    "kind": "social-post",
+    "designer": "LoveFrom",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2020850857819205700",
+      "author": "Mike Matas",
+      "handle": "mike_matas",
+      "date": "2026-02-09",
+      "lang": "en",
+      "text": "After many years of development, I’m excited to share the interior of the first electric Ferrari designed by LoveFrom. Tactile controls and digital interactions blend into one cohesive interface, shaped through deep collaboration across engineering, interaction, graphics, typography, sound, and industrial design. So incredibly proud of the thoughtfulness and care the team brought to every detail.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-jeetnirnejak-591984",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Date range picker on a spring",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/jeetnirnejak/status/2085725970720591984",
+    "source": "link-only",
+    "focus": {
+      "zh": "点两天或选“周末”“2 周”，填充和端点在弹簧上走、颜色慢半拍，每个预设一种颜色。",
+      "en": "Tap two days or pick Weekend or 2 weeks; the fill and knobs move on a spring, the colour follows a beat later, one colour per preset."
+    },
+    "application": {
+      "zh": "范围选择里把常用时长做成快捷项，标题旁写出“几晚”；切换时让范围整体移动，而不是几处同时跳变",
+      "en": "Offer common lengths as shortcuts in a range picker and show the night count by the title; on a switch, move the range as one piece instead of changing several things at once"
+    },
+    "publisher": "Jeet (@jeetnirnejak)",
+    "kind": "social-post",
+    "designer": "Jeet",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2085725970720591984",
+      "author": "Jeet",
+      "handle": "jeetnirnejak",
+      "date": "2026-08-07",
+      "lang": "en",
+      "text": "Date Range Picker: a booking calendar. tap two days, or take a shortcut like Weekend or 2 weeks.\n\nthe fill and the knobs move on a spring, and the color follows a little slower. so a preset switch looks like one thing moving instead of four things changing at once.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-samselikoff-101208",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "One spinner for buttons, inputs and text",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/samselikoff/status/1848432262075101208",
+    "source": "link-only",
+    "focus": {
+      "zh": "同一个加载圈放进按钮、搜索框或文字旁，尺寸跟着字号走，按钮宽度不变。",
+      "en": "One spinner sits in a button, a search field or beside text, sized by the font, and the button keeps its width."
+    },
+    "application": {
+      "zh": "加载圈按字号定尺寸，替换原位置的图标或文字，加载时按钮不变宽、输入框图标不跳",
+      "en": "Size the spinner from the font and swap it in for the icon or label it replaces, so buttons keep their width and the input’s icon stays put"
+    },
+    "publisher": "Sam Selikoff (@samselikoff)",
+    "kind": "social-post",
+    "designer": "Sam Selikoff",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1848432262075101208",
+      "author": "Sam Selikoff",
+      "handle": "samselikoff",
+      "date": "2024-10-21",
+      "lang": "en",
+      "text": "Working on a <Spinner> that you can copy and paste between any app.\n\nWorks with buttons, inputs, even just alongside some text. Demo here is shadcn.",
       "hasMedia": true
     }
   },

@@ -87,3 +87,12 @@
 - `npm test --prefix website`：250 通过。`npm run build --prefix website` 成功，24 个公开合集。
 - landing 套件（`PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`）：126 通过。
 - `x-media.mjs` 给 15 条都取到了视频记录。
+
+## 维护者拍板（2026-12-03）
+
+- **收 3 条**：mike_matas（LoveFrom 电动法拉利内饰，40）、jeetnirnejak（订房日期范围选择，36）、samselikoff（通用加载圈，34）。都是 `practice / Interaction`、`social-post`，英文标草稿；中英说明是看 12 帧拼图写的，`x-media.json` 取到了视频，属性已核对（`reviewedBy: "agent"`）。
+  - `x-mike_matas-205700`：出行、`3d`（整段是渲染片），组件 按钮、图表、小组件，深色、高端、三维渲染。帖子说是 LoveFrom 设计，`designer` 记 LoveFrom。不进任何 UI 合集。
+  - `x-jeetnirnejak-591984`：出行、网页应用，组件 日历、输入、按钮，技法 微交互、转场。进“输入与表单”“微交互”。
+  - `x-samselikoff-101208`：开发者工具、网页应用，组件 加载、按钮、输入，技法 加载过程。进“加载状态”“输入与表单”。
+- **拒 10 条**：上面待审表里其余 10 条，理由同表，都是质量拒、不带否决。收件箱记 `rejected`，`decidedBy: "owner"`。
+- 13 条都进 `benchmark.json`，`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-03 (review band, UI details batch)"`。

@@ -242,24 +242,6 @@
     "width": 1200,
     "height": 628
   },
-  "history": {
-    "image": "https://help.figma.com/hc/theming_assets/01HZFG1N1QJPKABHT3PHQQ0J9J",
-    "title": "View a file's version history",
-    "description": "Before you start\nWho can use this feature\n\n\nAll plans\n\n\n\n\nKeep track of changes you've made to your files with version history. Explore a timeline of events dating back to the file's creati...",
-    "lang": "en-US",
-    "fetchedAt": "2026-11-13",
-    "width": 38,
-    "height": 57
-  },
-  "export": {
-    "image": "https://help.figma.com/hc/theming_assets/01HZFG1N1QJPKABHT3PHQQ0J9J",
-    "title": "Export formats and settings for static designs",
-    "description": "Figma Design supports a variety of export formats and settings. Use this article to determine which format best suits your needs. When you’re ready to export your designs, check out Export from Fig...",
-    "lang": "en-US",
-    "fetchedAt": "2026-11-13",
-    "width": 38,
-    "height": 57
-  },
   "interfere": {
     "image": "https://interfere.com/og/opengraph-image.png",
     "title": "Production visibility for teams that ship fast › Interfere",
@@ -858,15 +840,6 @@
     "fetchedAt": "2026-11-13",
     "width": 1200,
     "height": 630
-  },
-  "lemonsqueezy": {
-    "image": "https://cdn.prod.website-files.com/6347244ba8d63489ba51c08e/6358e59c97dcbfdc770e1ff8_og2.jpg",
-    "title": "Payments, Tax & Subscriptions for SaaS",
-    "description": "Sell digital products and SaaS software the easy peasy way with Lemon Squeezy. As your merchant of record, we handle the tax compliance burden so you can focus on more revenue and less headache.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1920,
-    "height": 1080
   },
   "render": {
     "image": "https://cdn.sanity.io/images/hvk0tap5/production/5a3d09340caee8e7a85e7daa6eef416b4197581e-1200x630.png?fit=max&auto=format",
