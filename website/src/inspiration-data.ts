@@ -11406,6 +11406,198 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 3
     }
+  },
+  {
+    "id": "x-gizakdag-914922-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Bloomhead, a lily-headed brand",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "url": "https://x.com/gizakdag/status/2109369476705914922/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "标志用 Midjourney V8.2、延展用 Opus 5.5：从人头里长出的橙色百合，印在黑罐上。",
+      "en": "Mark by Midjourney V8.2, rollout by Opus 5.5: an orange lily growing out of a head, printed on a black can."
+    },
+    "application": {
+      "zh": "图像模型只出标志，延展交给另一个模型，一橙一黑撑起整套",
+      "en": "One model for the mark, another for the rollout; orange and black hold it together"
+    },
+    "publisher": "Gizem Akdag (@gizakdag)",
+    "kind": "social-post",
+    "designer": "Gizem Akdag",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T08:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2109369476705914922",
+      "author": "Gizem Akdag",
+      "handle": "gizakdag",
+      "date": "2026-10-11",
+      "lang": "en",
+      "text": "Branding explorations with the latest AI models. As a brand designer, I was curious to see how far they've come. Thoughts?\n\nBloomhead\nLogo: Midjourney V8.2\nBranding: Opus 5.5",
+      "hasMedia": true,
+      "photo": 2
+    }
+  },
+  {
+    "id": "x-rushilshah_life-264202-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "SÉLEN perfume in a blur of light",
+    "category": "practice",
+    "tag": "Poster",
+    "ai": true,
+    "url": "https://x.com/rushilshah_life/status/1936042041760264202/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "用 Midjourney 探索的香水方向：人像拉成橙蓝光痕，只有香水瓶是清楚的。",
+      "en": "A perfume direction explored in Midjourney: the figure smears into orange and blue light, and only the bottle stays sharp."
+    },
+    "application": {
+      "zh": "只让产品清楚，模糊本身就在说“看不见的香味”",
+      "en": "Keep only the product sharp; the blur itself says scent"
+    },
+    "publisher": "Rushil Shah (@rushilshah_life)",
+    "kind": "social-post",
+    "designer": "Rushil Shah",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T08:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1936042041760264202",
+      "author": "Rushil Shah",
+      "handle": "rushilshah_life",
+      "date": "2025-06-20",
+      "lang": "en",
+      "text": "Exploring branding directions using Midjourney.",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-wozu_co-101043",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A pixel dog on a portfolio hero",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "url": "https://x.com/wozu_co/status/2042171413407101043",
+    "source": "link-only",
+    "focus": {
+      "zh": "点首屏的像素狗，它跳下沙发闻绿植：Claude Code 写需求，Nano Banana 画，Firefly 动。",
+      "en": "Click the pixel dog in the hero and it hops off the sofa to sniff the plant: Claude Code wrote the spec, Nano Banana drew it, Firefly animated it."
+    },
+    "application": {
+      "zh": "干净的首屏留一个可点的小角色，图和动画分给不同的 AI 工具",
+      "en": "Leave one clickable character in a plain hero; split drawing and animation across AI tools"
+    },
+    "publisher": "wozu (@wozu_co)",
+    "kind": "social-post",
+    "designer": "wozu",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T08:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2042171413407101043",
+      "author": "wozu",
+      "handle": "wozu_co",
+      "date": "2026-04-09",
+      "lang": "en",
+      "text": "vibecoded animation on my website\n\nNow you can click the dog, and it'll go sniff the plant - totally important roi feature.\n\nStack:\n- Obisdian - to describe, note, keep context\n- Claude Code - write spec \n- Nano Banana - generate intial graphic\n- Firefly - animate the assate\n-",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-designerdaniyel-414535",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A portfolio of four folders",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "url": "https://x.com/designerdaniyel/status/2108100551892414535",
+    "source": "link-only",
+    "focus": {
+      "zh": "对 Claude（Opus 5.5）描述着做的作品集：四个彩色文件夹，打开是可拖动的作品墙。",
+      "en": "A portfolio built by describing it to Claude (Opus 5.5): four coloured folders that open onto a draggable wall of work."
+    },
+    "application": {
+      "zh": "用桌面文件夹当导航，作品多的部分做成可拖动的画布",
+      "en": "Desktop folders as navigation, a draggable canvas for the bulk of the work"
+    },
+    "publisher": "Dan | D33 (@designerdaniyel)",
+    "kind": "social-post",
+    "designer": "Dan",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T08:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2108100551892414535",
+      "author": "Dan | D33",
+      "handle": "designerdaniyel",
+      "date": "2026-10-08",
+      "lang": "en",
+      "text": "Really happy with how my portfolio turned out.  \n\nIf it can be imagined, it can be built just by describing it. Made with Claude (opus 5.5)",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-hayashimon1-406859",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A rainy-night coin laundry in Blender",
+    "category": "practice",
+    "tag": "Motion",
+    "ai": true,
+    "url": "https://x.com/hayashimon1/status/2108913484805406859",
+    "source": "link-only",
+    "focus": {
+      "zh": "只给 Claude Opus 5.5 下指令、不碰 Blender 搭出的雨夜洗衣店，串里写了完整流程。",
+      "en": "A rainy-night laundry built only by instructing Claude Opus 5.5, without touching Blender; the thread lays out the whole process."
+    },
+    "application": {
+      "zh": "先给模型一张目标图，再一层层指出哪里不像，让它逐处改",
+      "en": "Give the model a target image, then point out what looks wrong, layer by layer"
+    },
+    "publisher": "ハヤシモン (@hayashimon1)",
+    "kind": "social-post",
+    "designer": "Hayashimon",
+    "checkedAt": "2026-12-03",
+    "addedAt": "2026-12-03T08:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2108913484805406859",
+      "author": "ハヤシモン AI×3Dクリエイター",
+      "handle": "hayashimon1",
+      "date": "2026-10-10",
+      "lang": "ja",
+      "text": "Claude Opus 5.5への指示でBlenderで雰囲気あるコインランドリーの3DCGを作成しました。\nBlenderを手動で操作することなく、すべてプロンプトだけで構築してみました。\n基本的な制作の流れはリプで⬇️",
+      "hasMedia": true
+    }
   }
 ];
 
