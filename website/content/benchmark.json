@@ -1,6 +1,6 @@
 {
-  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-04T12:00:00.000Z",
+  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
+  "updatedAt": "2026-12-04T18:00:00.000Z",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -1800,7 +1800,7 @@
     },
     {
       "id": "x-2020850857819205700",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "accept",
       "labelStatus": "confirmed",
@@ -1815,7 +1815,7 @@
     },
     {
       "id": "x-2085725970720591984",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "accept",
       "labelStatus": "confirmed",
@@ -1826,11 +1826,12 @@
         "url": "https://x.com/jeetnirnejak/status/2085725970720591984",
         "handle": "jeetnirnejak",
         "likes": 1365
-      }
+      },
+      "calibration": true
     },
     {
       "id": "x-1848432262075101208",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "accept",
       "labelStatus": "confirmed",
@@ -1841,11 +1842,12 @@
         "url": "https://x.com/samselikoff/status/1848432262075101208",
         "handle": "samselikoff",
         "likes": 401
-      }
+      },
+      "calibration": true
     },
     {
       "id": "x-1957854026630074470",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1860,7 +1862,7 @@
     },
     {
       "id": "x-1916524953773486312",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1875,7 +1877,7 @@
     },
     {
       "id": "x-2097400239162351924",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1890,7 +1892,7 @@
     },
     {
       "id": "x-1752624600461009380",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1905,7 +1907,7 @@
     },
     {
       "id": "x-1942817222767878391",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1920,7 +1922,7 @@
     },
     {
       "id": "x-2122676799633285289",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1931,11 +1933,12 @@
         "url": "https://x.com/ikramhsakib/status/2122676799633285289",
         "handle": "ikramhsakib",
         "likes": 389
-      }
+      },
+      "calibration": true
     },
     {
       "id": "x-1977479721358078110",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1950,7 +1953,7 @@
     },
     {
       "id": "x-2100464789671870789",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1961,11 +1964,12 @@
         "url": "https://x.com/ujjwalagg2603/status/2100464789671870789",
         "handle": "ujjwalagg2603",
         "likes": 173
-      }
+      },
+      "calibration": true
     },
     {
       "id": "x-2041076961162702868",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -1980,7 +1984,7 @@
     },
     {
       "id": "x-2121378128098734216",
-      "rubric": "design",
+      "rubric": "product",
       "source": "x",
       "label": "reject",
       "labelStatus": "confirmed",
@@ -2116,6 +2120,460 @@
         "url": "https://x.com/AIwithJessica/status/2127950838555721834",
         "handle": "AIwithJessica",
         "likes": 616
+      }
+    },
+    {
+      "id": "x-1428057307670323202",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-pacocoursey-323202; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "1428057307670323202",
+        "url": "https://x.com/pacocoursey/status/1428057307670323202",
+        "handle": "pacocoursey",
+        "likes": 1245
+      }
+    },
+    {
+      "id": "x-1678100030165512197",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-sebjvidal-512197; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "1678100030165512197",
+        "url": "https://x.com/SebJVidal/status/1678100030165512197",
+        "handle": "SebJVidal",
+        "likes": 241
+      }
+    },
+    {
+      "id": "x-1836916194286112947",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-mitchellh-112947; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "1836916194286112947",
+        "url": "https://x.com/mitchellh/status/1836916194286112947",
+        "handle": "mitchellh",
+        "likes": 714
+      }
+    },
+    {
+      "id": "x-1846234563695333605",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-mbarvian-333605; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "1846234563695333605",
+        "url": "https://x.com/mbarvian/status/1846234563695333605",
+        "handle": "mbarvian",
+        "likes": 5550
+      }
+    },
+    {
+      "id": "x-1876362488440373562",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-colmtuite-373562; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "1876362488440373562",
+        "url": "https://x.com/colmtuite/status/1876362488440373562",
+        "handle": "colmtuite",
+        "likes": 151
+      }
+    },
+    {
+      "id": "x-1923070905204330858",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-shadcn-330858; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "1923070905204330858",
+        "url": "https://x.com/shadcn/status/1923070905204330858",
+        "handle": "shadcn",
+        "likes": 1201
+      }
+    },
+    {
+      "id": "x-1991577785601503257",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-flornkm-503257; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "1991577785601503257",
+        "url": "https://x.com/flornkm/status/1991577785601503257",
+        "handle": "flornkm",
+        "likes": 768
+      }
+    },
+    {
+      "id": "x-2012005055373983854",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-jordienr-983854; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2012005055373983854",
+        "url": "https://x.com/jordienr/status/2012005055373983854",
+        "handle": "jordienr",
+        "likes": 516
+      }
+    },
+    {
+      "id": "x-2041514329439109241",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-kvnkld-109241; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2041514329439109241",
+        "url": "https://x.com/kvnkld/status/2041514329439109241",
+        "handle": "kvnkld",
+        "likes": 1245
+      }
+    },
+    {
+      "id": "x-2060458318619976190",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-nonzeroexitcode-976190; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2060458318619976190",
+        "url": "https://x.com/nonzeroexitcode/status/2060458318619976190",
+        "handle": "nonzeroexitcode",
+        "likes": 2650
+      }
+    },
+    {
+      "id": "x-2085390634475483644",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-nicolvsmvrx-483644; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2085390634475483644",
+        "url": "https://x.com/nicolvsmvrx/status/2085390634475483644",
+        "handle": "nicolvsmvrx",
+        "likes": 307
+      }
+    },
+    {
+      "id": "x-2119614657371738364",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-dev_ya-738364; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2119614657371738364",
+        "url": "https://x.com/dev_ya/status/2119614657371738364",
+        "handle": "dev_ya",
+        "likes": 567
+      }
+    },
+    {
+      "id": "x-2121646368284651948",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-0xnichy-651948; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2121646368284651948",
+        "url": "https://x.com/0xnichy/status/2121646368284651948",
+        "handle": "0xnichy",
+        "likes": 449
+      }
+    },
+    {
+      "id": "x-2124777974235033684",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-maybepratikk-033684; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2124777974235033684",
+        "url": "https://x.com/maybepratikk/status/2124777974235033684",
+        "handle": "maybepratikk",
+        "likes": 344
+      }
+    },
+    {
+      "id": "x-2128198168366239950",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "draft",
+      "basis": "published in the UI details batch (#402, docs/research/2026-12-03-ui-details-batch.md) as x-obsdmd-239950; agent-curated, merged by the owner",
+      "candidate": {
+        "id": "2128198168366239950",
+        "url": "https://x.com/obsdmd/status/2128198168366239950",
+        "handle": "obsdmd",
+        "likes": 2449
+      }
+    },
+    {
+      "id": "site-library-linear-insights",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 39/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-linear-insights",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://linear.app/insights",
+        "title": "Linear Insights"
+      }
+    },
+    {
+      "id": "site-library-things",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 39/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-things",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://culturedcode.com/things/",
+        "title": "Things"
+      }
+    },
+    {
+      "id": "site-library-flighty",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 42/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-flighty",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://flighty.com/",
+        "title": "Flighty"
+      }
+    },
+    {
+      "id": "site-library-raycast-ios",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 39/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-raycast-ios",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://www.raycast.com/ios",
+        "title": "Raycast for iOS"
+      }
+    },
+    {
+      "id": "site-library-screen-studio",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 39/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "calibration": true,
+      "candidate": {
+        "id": "library-screen-studio",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://screen.studio/",
+        "title": "Screen Studio"
+      }
+    },
+    {
+      "id": "site-library-cosmos",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 36/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-cosmos",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://www.cosmos.so/",
+        "title": "Cosmos"
+      }
+    },
+    {
+      "id": "site-library-linear-changelog",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 41/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-linear-changelog",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://linear.app/changelog",
+        "title": "Linear Changelog"
+      }
+    },
+    {
+      "id": "site-library-linear-pricing",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 37/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "calibration": true,
+      "candidate": {
+        "id": "library-linear-pricing",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://linear.app/pricing",
+        "title": "Linear Pricing"
+      }
+    },
+    {
+      "id": "site-library-raycast-pricing",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 39/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "calibration": true,
+      "candidate": {
+        "id": "library-raycast-pricing",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://www.raycast.com/pricing",
+        "title": "Raycast Pricing"
+      }
+    },
+    {
+      "id": "site-library-vercel-pricing",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 35/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-vercel-pricing",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://vercel.com/pricing",
+        "title": "Vercel Pricing"
+      }
+    },
+    {
+      "id": "site-library-figma-pricing",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 36/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-figma-pricing",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://www.figma.com/pricing/",
+        "title": "Figma Pricing"
+      }
+    },
+    {
+      "id": "site-library-attio-pricing",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 35/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-attio-pricing",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://attio.com/pricing",
+        "title": "Attio Pricing"
+      }
+    },
+    {
+      "id": "site-library-notion-pricing",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "added in #389 (product UI and pricing, hand-curated 36/45 on the design rubric from four captured screens) and kept by the owner on 2026-12-04 as product UI",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-notion-pricing",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://www.notion.com/pricing",
+        "title": "Notion Pricing"
+      }
+    },
+    {
+      "id": "site-library-new-project",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "hand-curated docs-flow page, kept by the owner on 2026-12-04 as product UI (the design rubric's library re-score had put it in the reject band on originality)",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "calibration": true,
+      "candidate": {
+        "id": "library-new-project",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://linear.app/docs/projects",
+        "title": "Linear · Projects"
+      }
+    },
+    {
+      "id": "site-library-first-page",
+      "rubric": "product",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "hand-curated docs-flow page, kept by the owner on 2026-12-04 as product UI (the design rubric's library re-score had put it in the reject band on originality)",
+      "labelSource": "owner 2026-12-04 (keep product UI)",
+      "candidate": {
+        "id": "library-first-page",
+        "source": "library",
+        "sourceName": "Variant Design's own hand curation",
+        "link": "https://www.notion.com/help/guides/creating-a-page",
+        "title": "Notion · First page"
       }
     }
   ]

@@ -17,6 +17,22 @@ export const RUBRICS = {
       { key: 'learnability', weight: 1, label: 'learnability', high: 'you can point to one or two techniques worth taking away', low: 'all you can say is that it looks nice' },
     ],
   },
+  // Product UI (owner, 2026-12-04): in-product screens, dashboards, editors, settings, pricing, changelogs, docs-like product pages and
+  // UI details. They earn their place by clarity, hierarchy and interaction craft, not novelty: on the design rubric the 2026-12-03
+  // library re-score gave them concept and originality 2 and pushed owner-kept pages (Linear, Figma, Attio, Raycast pricing 26–29/45)
+  // into the reject band through the originality floor. Same maximum and bands as design, so library scores stay comparable; the
+  // floors sit on clarity and craft, and originality counts once with no floor. `rubricFor` says which entries use it.
+  product: {
+    name: 'product', family: 'design', max: 45, accept: 34, review: 27, floors: { clarity: 3, craft: 3 },
+    dims: [
+      { key: 'clarity', weight: 2, label: 'clarity and hierarchy', high: 'you know at once what the screen is for, what matters most and what you can do; grouping, labels and density make a complex thing read easily', low: 'you hunt for the main action or the number that matters; everything has the same weight' },
+      { key: 'craft', weight: 2, label: 'craft and detail', high: 'type, spacing, alignment, icons, states and transitions are deliberate everywhere and hold up close (table rules, empty, hover and loading states)', low: 'uneven spacing, misaligned columns, default components that clash' },
+      { key: 'interaction', weight: 2, label: 'interaction and usability', high: 'controls, states and feedback solve a real usage problem well (a switch that changes the price in place, a comparison header that stays in view, a zoom that follows the cursor, an error that says how to fix it); motion explains what changed', low: 'controls are default or confusing, feedback is missing, or motion is decoration that slows use' },
+      { key: 'consistency', weight: 1, label: 'consistency', high: 'one system across screens, states and components; the second screen is clearly by the same hand as the first', low: 'a polished first screen, then default components below it' },
+      { key: 'learnability', weight: 1, label: 'learnability', high: 'a pattern a product designer can name and reuse in their own product', low: 'all you can say is that it looks clean' },
+      { key: 'originality', weight: 1, label: 'originality', high: 'a treatment we have not seen for this kind of screen', low: 'a template or UI kit with nothing of its own; a familiar layout for its type (plan columns, a comparison table, a sidebar app) done exceptionally well scores 3, not 1–2' },
+    ],
+  },
   // The Videos tab collects AI creative video only (owner, 2026-11-30): `aiOnly` makes the code reject any answer with "ai": false
   // as out of scope before a score counts, so a well-made human video is turned away for scope, never for quality.
   video: {
@@ -54,7 +70,25 @@ export const VETOES = [
   { code: 'broken', kinds: ['design'], text: 'the page itself fails: a block page, a verification, age or subscription gate, a pop-up covering the content, an error or empty page, a shutdown or farewell notice, a redirect to an unrelated site. A page that shows one screen because it is designed that way (the capture notes when the page stayed put) is not broken; a capture fault is retried, not vetoed' },
   { code: 'out-of-scope', kinds: ['design', 'video'], text: 'outside what this library collects (the source lists what that means below)' },
 ];
-export const vetoesFor = kind => VETOES.filter(v => v.kinds.includes(kind));
+// A rubric's family decides which vetoes and prompt rules apply: product UI is design work and shares design's vetoes.
+export const familyOf = kind => RUBRICS[kind]?.family ?? kind;
+export const vetoesFor = kind => VETOES.filter(v => v.kinds.includes(familyOf(kind)));
+
+// Which rubric a published library entry is scored on (owner, 2026-12-04). `facets` is its reference-facets.json record. Product UI:
+// the interface section (category product or flow); a functional page (pricing, changelog, docs, settings, dashboard) of a site; and a
+// UI detail, an Interaction post that shows a named UI control in an app or on a site, not a 3D scene and not a homepage or about
+// section (those are expressive work and stay on the design rubric). Videos-tab entries are scored on the video rubric by the caller.
+export const PRODUCT_PAGES = ['pricing', 'changelog', 'docs', 'settings', 'dashboard'];
+// Components that frame content rather than being a control: a post that shows only these (a card gallery, a map) is not a UI detail.
+export const SHOWCASE = ['card', 'gallery', 'carousel', 'map'];
+export function rubricFor(entry, facets = {}) {
+  const pages = facets.pageTypes ?? [], is = list => pages.some(p => list.includes(p));
+  if (entry.category === 'product' || entry.category === 'flow') return 'product';
+  if (entry.category === 'landing' && (['Pricing', 'Changelog'].includes(entry.tag) || is(PRODUCT_PAGES))) return 'product';
+  const control = (facets.components ?? []).some(c => !SHOWCASE.includes(c));
+  if (entry.tag === 'Interaction' && control && !['3d', 'motion-graphics'].includes(facets.medium) && !(facets.styles ?? []).includes('rendered-3d') && !is(['homepage', 'about'])) return 'product';
+  return 'design';
+}
 
 // Real items scored against this standard in the owner-approved document; the model calibrates its 1–5 scale on them.
 // Design totals are the document's; the split across dimensions is ours, chosen to add up to them. The video list was rewritten for
@@ -70,6 +104,20 @@ export const CALIBRATION = {
     { name: "Dari_Designs' bloom face-serum packaging, Midjourney + Photoshop + Nano Banana (image post)", scores: { concept: 4, craft: 4, originality: 4, extensibility: 4, consistency: 4, learnability: 4 }, band: 'accept', why: 'owner-accepted 2026-12-02: a sculptural dropper and a flower cropped off the box edges; the tools are credited, the idea is the designer\'s' },
     { name: 'Truly Type (type foundry site)', scores: { concept: 4, craft: 4, originality: 4, hierarchy: 3, consistency: 3, learnability: 4 }, band: 'accept', why: 'owner-accepted 2026-12-02 from the review band (screened 33/45): frog mascots and big specimens give it a voice of its own; some default-looking UI does not outweigh that' },
     { name: 'Snapa (a site-builder demo for a fictional camera, snapa.sites.uprock.pro)', vetoes: ['template'], band: 'reject', why: 'a template demo site' },
+  ],
+  // Owner-kept product UI (owner, 2026-12-04: keep product UI; #389 pricing pages and product pages, #402 UI details). Totals are the
+  // hand-curation scores the entries were added on (#389 from four captured screens, #402 from frames); the split across the product
+  // dimensions is ours, chosen to add up to them. The library re-score of 2026-12-03 had put the first three at 27, 26 and 29 on the
+  // design rubric. The two owner rejects are from the UI details review band: well made, but familiar or concept work.
+  product: [
+    { name: 'Linear Pricing (plan columns and comparison table)', scores: { clarity: 5, craft: 5, interaction: 4, consistency: 4, learnability: 3, originality: 2 }, band: 'accept', why: 'owner-kept 2026-12-04: plan columns without card frames, one solid button marks the recommended plan, and the comparison header stays in view; a familiar page type, so originality is low and that is not a reason to reject' },
+    { name: 'Linear · Projects (a docs page on creating a project)', scores: { clarity: 5, craft: 4, interaction: 4, consistency: 4, learnability: 4, originality: 2 }, band: 'accept', why: 'owner-kept 2026-12-04: each step pairs one sentence with the real screen it describes; a docs layout, done with care' },
+    { name: 'Screen Studio (an editor shown playing on its own homepage)', scores: { clarity: 5, craft: 5, interaction: 4, consistency: 4, learnability: 4, originality: 3 }, band: 'accept', why: 'owner-kept 2026-12-04: the zoom and clip tracks on the timeline move in step with the frame, so the editor explains itself' },
+    { name: 'Raycast Pricing', scores: { clarity: 4, craft: 5, interaction: 5, consistency: 4, learnability: 4, originality: 3 }, band: 'accept', why: 'owner-kept 2026-12-04: a Pro / Plus / Max switch inside each card changes price and features in place, and every feature has one line explaining it' },
+    { name: "jeetnirnejak's booking date range picker (UI detail, video frames)", scores: { clarity: 4, craft: 4, interaction: 5, consistency: 3, learnability: 4, originality: 3 }, band: 'accept', why: 'owner-accepted 2026-12-03: the fill and knobs move on a spring with the colour a beat behind, so a preset switch reads as one motion' },
+    { name: "samselikoff's one spinner for buttons, inputs and text (UI detail, video frames)", scores: { clarity: 4, craft: 4, interaction: 4, consistency: 4, learnability: 4, originality: 2 }, band: 'accept', why: 'owner-accepted 2026-12-03: one loader sized by the font, so it fits a button, an input or a line of text; small and reusable' },
+    { name: 'A download button that morphs into a progress bar with percent and time left (UI detail, video frames)', scores: { clarity: 4, craft: 3, interaction: 3, consistency: 2, learnability: 2, originality: 2 }, band: 'reject', why: 'owner-rejected 2026-12-03: tidy, but a pattern seen many times, with nothing a designer would take away' },
+    { name: 'A nurse-station dashboard sidebar that drags wider or collapses to an icon rail, on synthetic data (UI detail, video frames)', scores: { clarity: 3, craft: 3, interaction: 3, consistency: 3, learnability: 3, originality: 2 }, band: 'reject', why: 'owner-rejected 2026-12-03: concept work on made-up data; the resize itself is ordinary' },
   ],
   // Rewritten 2026-11-30 when the tab became AI-only: the accepted items are AI shorts in the library with the scores their screening
   // recorded; the two human-made items that used to be accepted are now out-of-scope examples, not quality rejects.
@@ -118,6 +166,14 @@ function calibrationText(kind) {
 // sites, so the prompt says how to read them, and that a single picture leaves some of them unproven.
 export const STILL_INPUT = 'This is one still picture of design work (brand, illustration, poster, print, interface or motion), not a website: read "page" in the dimensions as "the work", score hierarchy as how the picture reads (or extensibility for a brand or identity), and judge consistency from what this picture shows. The rest of the project is not in front of you; do not reward or punish what you cannot see.';
 
+// Product UI (RUBRICS.product): what it is and why a conventional layout is not a fault, so the model does not fall back on novelty.
+export const PRODUCT_INPUT = 'This is product UI: an in-product screen, dashboard, editor, settings, a pricing page, a changelog, a docs-like product page or a UI detail (one control, state or transition). It is collected for clarity, hierarchy, interaction craft and patterns done exceptionally well, not for novelty: a familiar pattern executed better than most is a strong entry. Do not lower a score because the layout is the usual one for its type (plan columns, a comparison table, a sidebar app, a settings list); lower it for what is unclear, careless or hard to use. A product\'s own pricing, feature, changelog or docs page is not `promo`: it shows the product\'s interface, so judge that, not the fact that the company sells something.';
+const BARS = {
+  design: '"a designer learns something from it", not "it looks fine"',
+  product: '"a product designer learns how to make a screen clearer or easier to use from it", not "it is new"',
+  video: '"a viewer enjoys it and wants to pass it on", not "the model rendered it cleanly"',
+};
+
 // The scoring part of a screening prompt. `outOfScope` is the source's own list of what the library does not collect. `still` marks
 // design work judged from one picture (STILL_INPUT).
 export function rubricBlock(kind, { outOfScope, aiEvidence = null, still = false }) {
@@ -125,13 +181,13 @@ export function rubricBlock(kind, { outOfScope, aiEvidence = null, still = false
   const dims = rubric.dims.map(d => `- ${d.key} (${d.label}, weight ×${d.weight}): 5 = ${d.high}; 1–2 = ${d.low}.${d.alt ? `\n- ${d.alt.key} (${d.alt.label}, weight ×${d.weight}): 5 = ${d.alt.high}; 1–2 = ${d.alt.low}. Score either ${d.key} or ${d.alt.key}, not both.` : ''}`).join('\n');
   const vetoes = vetoesFor(kind).map(v => `- ${v.code}: ${v.code === 'out-of-scope' ? outOfScope : v.text}`).join('\n');
   const floors = Object.entries(rubric.floors).map(([k, n]) => `${k} ≥ ${n}`).join(', ');
-  const bar = kind === 'design' ? '"a designer learns something from it", not "it looks fine"' : '"a viewer enjoys it and wants to pass it on", not "the model rendered it cleanly"';
-  return `How to judge it. The bar is ${bar}: quality over quantity, original work by an author you can confirm, a reason it is good that you can say in one sentence, nothing that looks like a template or default AI output.
-${still && kind === 'design' ? `${STILL_INPUT}\n` : ''}First check the vetoes. Any hit rejects it whatever it would score:
+  const design = familyOf(kind) === 'design', bar = BARS[kind];
+  return `How to judge it. The bar is ${bar}: quality over quantity, original work by an author you can confirm, a reason it is good that you can say in one sentence, nothing that looks like ${kind === 'product' ? 'a template or a UI kit with nothing of its own' : 'a template or default AI output'}.
+${kind === 'product' ? `${PRODUCT_INPUT}\n` : ''}${still && design ? `${STILL_INPUT}\n` : ''}First check the vetoes. Any hit rejects it whatever it would score:
 ${vetoes}
 Then score each dimension from 1 to 5, with one line saying why. Score only what you can see; when you are unsure, give the lower score.
 ${dims}
-${kind === 'design' ? 'AI-made work is scored like any other: that the author used a model or a tool, or says so, lowers nothing. Concept and originality go down only for what you can see, such as a stock AI look (purple-blue gradients, glossy default renders, generic SaaS sections), never for the credit line.\n' : ''}${rubric.aiOnly ? `This library collects AI-made video only: always answer "ai" (the AI rule above), and an answer with "ai": false is rejected as out of scope whatever it scores. When "ai" is true, also answer "humanChoices": true only when you can see a person's choices (a storyboard, editing or cuts to music, a consistent art direction), false for a single prompt's raw output or when you cannot tell; an AI piece with no visible human choices is held for review at most. AI warping, extra limbs and garbled text lower the craft score unless clearly used as a style.\n` : ''}${rubric.aiOnly && aiEvidence ? `${aiEvidenceNote(aiEvidence)}\n` : ''}The weighted total is out of ${rubric.max}. ${rubric.accept} or more is collected, ${rubric.review}–${rubric.accept - 1} goes to a person for review, below ${rubric.review} is rejected; ${floors} are needed for anything but a rejection. The code adds this up from your scores, so just score honestly.
+${design ? `AI-made work is scored like any other: that the author used a model or a tool, or says so, lowers nothing. ${kind === 'product' ? 'Originality goes' : 'Concept and originality go'} down only for what you can see, such as a stock AI look (purple-blue gradients, glossy default renders, generic SaaS sections), never for the credit line.\n` : ''}${rubric.aiOnly ? `This library collects AI-made video only: always answer "ai" (the AI rule above), and an answer with "ai": false is rejected as out of scope whatever it scores. When "ai" is true, also answer "humanChoices": true only when you can see a person's choices (a storyboard, editing or cuts to music, a consistent art direction), false for a single prompt's raw output or when you cannot tell; an AI piece with no visible human choices is held for review at most. AI warping, extra limbs and garbled text lower the craft score unless clearly used as a style.\n` : ''}${rubric.aiOnly && aiEvidence ? `${aiEvidenceNote(aiEvidence)}\n` : ''}The weighted total is out of ${rubric.max}. ${rubric.accept} or more is collected, ${rubric.review}–${rubric.accept - 1} goes to a person for review, below ${rubric.review} is rejected; ${floors} are needed for anything but a rejection. The code adds this up from your scores, so just score honestly.
 Calibration, real items scored against this standard:
 ${calibrationText(kind)}`;
 }

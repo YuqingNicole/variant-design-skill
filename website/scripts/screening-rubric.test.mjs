@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT } from './screening-rubric.mjs';
+import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
 
 test('the rubrics match the owner-approved standard: weights, maxima, bands and floors', () => {
-  for (const [kind, max] of [['design', 45], ['video', 40]]) assert.equal(RUBRICS[kind].dims.reduce((n, d) => n + 5 * d.weight, 0), max, kind);
+  for (const [kind, max] of [['design', 45], ['product', 45], ['video', 40]]) assert.equal(RUBRICS[kind].dims.reduce((n, d) => n + 5 * d.weight, 0), max, kind);
   assert.deepEqual([RUBRICS.design.accept, RUBRICS.design.review, RUBRICS.video.accept, RUBRICS.video.review], [34, 27, 30, 24]);
   // 75% and 60% of the weighted maximum, rounded up.
   for (const r of Object.values(RUBRICS)) assert.deepEqual([r.accept, r.review], [Math.ceil(r.max * 0.75), Math.ceil(r.max * 0.6)]);
@@ -44,7 +44,10 @@ test('an AI-generated video with no visible human choices is held for review at 
 });
 
 test('the calibration items land in the bands the standard gives them', () => {
-  const totals = { "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'AI felt-look pirate short': 28,
+  const totals = { 'Linear Pricing (plan columns and comparison table)': 37, 'Linear · Projects (a docs page on creating a project)': 36, 'Screen Studio (an editor shown playing on its own homepage)': 39, 'Raycast Pricing': 39,
+    "jeetnirnejak's booking date range picker (UI detail, video frames)": 36, "samselikoff's one spinner for buttons, inputs and text (UI detail, video frames)": 34,
+    'A download button that morphs into a progress bar with percent and time left (UI detail, video frames)': 26, 'A nurse-station dashboard sidebar that drags wider or collapses to an icon rail, on synthetic data (UI detail, video frames)': 26,
+    "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'AI felt-look pirate short': 28,
     "Jamey Gannon's logo explorations for an AI start-up, made in Midjourney and Figma (image post)": 35, "Dari_Designs' bloom face-serum packaging, Midjourney + Photoshop + Nano Banana (image post)": 36, 'Truly Type (type foundry site)': 34,
     "Andrew Salter's JAILBIRD: prison through a chicken's eyes (AI short)": 33, "Kurt Loy's Ziela: superhuman reflexes, ordinary lunch problems (AI short)": 32, "niceaunties' Nice Shower: a jelly-faced bathroom (AI short)": 31 };
   // Every scored video example is AI-made, and the human-made crosswalk that used to be an accept is now an out-of-scope example.
@@ -188,4 +191,54 @@ test('a still picture of design work is scored on the design rubric with the sti
   assert.ok(still.includes(STILL_INPUT)); assert.match(still, /read "page" in the dimensions as "the work"/); assert.match(still, /34 or more is collected/);
   assert.ok(!rubricBlock('design', { outOfScope: 'x' }).includes(STILL_INPUT));
   assert.ok(!rubricBlock('video', { outOfScope: 'x', still: true }).includes(STILL_INPUT));
+});
+
+// Product UI (owner, 2026-12-04): functional pages are judged on clarity, craft and interaction, with originality counted once and no
+// originality floor. The design rubric put owner-kept pricing pages in the reject band through that floor.
+test('the product rubric has the design maximum and bands, floors on clarity and craft, and no originality floor', () => {
+  const p = RUBRICS.product;
+  assert.deepEqual([p.max, p.accept, p.review, p.family], [45, 34, 27, 'design']);
+  assert.deepEqual(Object.fromEntries(p.dims.map(d => [d.key, d.weight])), { clarity: 2, craft: 2, interaction: 2, consistency: 1, learnability: 1, originality: 1 });
+  assert.deepEqual(p.floors, { clarity: 3, craft: 3 });
+  const s = (clarity, craft, interaction, consistency, learnability, originality) => ({ clarity, craft, interaction, consistency, learnability, originality });
+  // Linear Pricing as the design rubric's library re-score saw it (originality 2): rejected there, collected here.
+  assert.equal(bandFor('design', { concept: 3, craft: 4, originality: 2, hierarchy: 4, consistency: 4, learnability: 3 }).band, 'reject');
+  assert.deepEqual([bandFor('product', s(5, 5, 4, 4, 3, 2)).band, bandFor('product', s(5, 5, 4, 4, 3, 2)).total], ['accept', 37]);
+  assert.equal(bandFor('product', s(4, 4, 4, 3, 3, 1)).band, 'review');      // 31, originality 1 is no floor
+  assert.equal(bandFor('product', s(4, 4, 4, 4, 3, 3)).band, 'accept');      // 34
+  assert.deepEqual(bandFor('product', s(2, 5, 5, 5, 5, 5)).below, ['clarity']);
+  assert.deepEqual(bandFor('product', s(5, 2, 5, 5, 5, 5)).below, ['craft']);
+  assert.equal(bandFor('product', s(5, 5, 5, 5, 5, 5), { vetoes: ['template'] }).band, 'reject');
+});
+
+test('the product prompt keeps the design vetoes, says a familiar layout is no fault and a pricing page is not promo', () => {
+  assert.deepEqual(vetoesFor('product').map(v => v.code), vetoesFor('design').map(v => v.code));
+  const block = rubricBlock('product', { outOfScope: 'NOT US' });
+  assert.ok(block.includes(PRODUCT_INPUT)); assert.match(block, /not for novelty/); assert.match(block, /pricing, feature, changelog or docs page is not `promo`/);
+  assert.match(block, /- interaction \(interaction and usability, weight ×2\)/); assert.match(block, /clarity ≥ 3, craft ≥ 3 are needed/);
+  assert.match(block, /Linear Pricing .* = 37\/45 → accept/); assert.match(block, /out-of-scope: NOT US/);
+  assert.doesNotMatch(block, /concept \(/); assert.match(block, /Originality goes down only for what you can see/);
+  assert.doesNotMatch(rubricBlock('design', { outOfScope: 'x' }), /This is product UI/);
+  const parsed = parseScreening(answer({ clarity: 5, craft: 5, interaction: 4, consistency: 4, learnability: 3, originality: 2 }, { name: 'Linear Pricing' }), 'product', notes);
+  assert.deepEqual([parsed.band, parsed.total, parsed.max, record('product', parsed, 'now').rubric], ['accept', 37, 45, 'product']);
+  assert.match(answerBlock('product', '"name": "<n>"'), /"interaction": \{"score"/);
+});
+
+test('rubricFor sends interface, functional pages and UI details to the product rubric, and expressive work to design', () => {
+  const r = (category, tag, facets) => rubricFor({ category, tag }, facets);
+  assert.equal(r('product', 'Editor', { pageTypes: ['homepage'] }), 'product');          // Screen Studio, the interface section
+  assert.equal(r('flow', 'Creation', { pageTypes: ['docs'] }), 'product');               // Linear · Projects
+  assert.equal(r('landing', 'Pricing', { pageTypes: ['pricing'] }), 'product');
+  assert.equal(r('landing', 'Changelog', {}), 'product');
+  assert.equal(r('landing', 'Developer', { pageTypes: ['docs'] }), 'product');
+  assert.equal(r('landing', 'Studio', { pageTypes: ['homepage'] }), 'design');
+  assert.equal(r('practice', 'Interaction', { medium: 'web-app', components: ['loader', 'button'] }), 'product');   // Paco's skeletons
+  assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['slider'] }), 'product');
+  assert.equal(r('practice', 'Interaction', { medium: '3d', components: [] }), 'design');                            // Sheep pasture
+  assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['toggle'], styles: ['rendered-3d'] }), 'design');  // a three.js apartment
+  assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['button'], pageTypes: ['homepage'] }), 'design');  // a homepage hero
+  assert.equal(r('practice', 'Interaction', { medium: 'website', components: [] }), 'design');
+  assert.equal(r('practice', 'Interaction', { medium: 'web-app', components: ['carousel'] }), 'design');                        // a pop-up book of rooms
+  assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['card', 'chart'] }), 'product');
+  assert.equal(r('practice', 'Branding', { medium: 'website', components: ['button'] }), 'design');
 });

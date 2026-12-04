@@ -19,13 +19,20 @@ export const freshBoost = 10, freshDays = 30;
 const inboxFiles = dir => fs.readdirSync(dir).filter(f => /-inbox\.json$/.test(f)).sort().map(f => path.join(dir, f));
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 
-// id → { pct, veto } from every source, in the order above; and the ids the owner added.
-export function readScores(dir = contentDir) {
-  const rows = inboxFiles(dir).flatMap(f => json(f).candidates ?? []).filter(c => c.entry), scores = {}, owner = new Set(json(path.join(dir, 'owner-picks.json')).ids);
-  const put = (id, s) => { if (scores[id] || !s?.max) return; scores[id] = typeof s.total === 'number' ? { pct: 100 * s.total / s.max } : { veto: s.vetoes ?? [] }; };
+// id → the score record that counts (first found, in the order above), whatever its rubric: product-UI entries carry a
+// product-rubric record (owner 2026-12-04), on the same 45-point scale as design, so the percentage compares.
+export function scoreRecords(dir = contentDir, rows = inboxFiles(dir).flatMap(f => json(f).candidates ?? []).filter(c => c.entry)) {
+  const records = {}, put = (id, s) => { if (!records[id] && s?.max) records[id] = s; };
   for (const c of rows) put(c.entry, c.libraryScore);
   for (const [id, s] of Object.entries(json(path.join(dir, 'library-scores.json')).entries)) put(id, s);
   for (const c of rows) put(c.entry, c.screening);
+  return records;
+}
+
+// id → { pct, veto } from every source, in the order above; and the ids the owner added.
+export function readScores(dir = contentDir) {
+  const rows = inboxFiles(dir).flatMap(f => json(f).candidates ?? []).filter(c => c.entry), owner = new Set(json(path.join(dir, 'owner-picks.json')).ids);
+  const scores = Object.fromEntries(Object.entries(scoreRecords(dir, rows)).map(([id, s]) => [id, typeof s.total === 'number' ? { pct: 100 * s.total / s.max } : { veto: s.vetoes ?? [] }]));
   for (const c of rows) if (c.decidedBy === 'owner' || /^maintainer/i.test(c.query ?? '')) owner.add(c.entry);
   return { scores, owner };
 }

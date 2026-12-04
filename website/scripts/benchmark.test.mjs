@@ -4,21 +4,21 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE } from './benchmark.mjs';
-import { VETOES } from './screening-rubric.mjs';
+import { VETOES, CALIBRATION, familyOf } from './screening-rubric.mjs';
 
 const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/benchmark.json');
 
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual([items.filter(i => i.rubric === 'design').length, items.filter(i => i.rubric === 'video').length], [81, 43]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [68, 43, 43]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
     assert.ok(['x', 'site', 'vimeo', 'bilibili'].includes(i.source) && i.candidate && i.basis, i.id);
-    for (const v of i.expected?.vetoes ?? []) assert.ok(VETOES.some(x => x.code === v && x.kinds.includes(i.rubric)), `${i.id} ${v}`);
+    for (const v of i.expected?.vetoes ?? []) assert.ok(VETOES.some(x => x.code === v && x.kinds.includes(familyOf(i.rubric))), `${i.id} ${v}`);
   }
-  for (const kind of ['design', 'video']) {
+  for (const kind of ['design', 'product', 'video']) {
     const k = items.filter(i => i.rubric === kind);
     assert.ok(k.some(i => i.label === 'accept') && k.some(i => i.label === 'reject'), kind);
   }
@@ -87,7 +87,18 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // The UI details review band (#402, owner 2026-12-03): three accepted, ten rejected on quality, no veto.
   const uiBand = items.filter(i => i.labelSource === 'owner 2026-12-03 (review band, UI details batch)');
   assert.deepEqual([uiBand.length, uiBand.filter(i => i.label === 'accept').map(i => i.candidate.handle)], [13, ['mike_matas', 'jeetnirnejak', 'samselikoff']]);
-  assert.ok(uiBand.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
+  // Since 2026-12-04 they are scored on the product rubric; four of them are its calibration examples.
+  assert.ok(uiBand.every(i => i.rubric === 'product' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.expected));
+  assert.deepEqual(uiBand.filter(i => i.calibration).map(i => i.candidate.handle), ['jeetnirnejak', 'samselikoff', 'ikramhsakib', 'ujjwalagg2603']);
+  // Product UI the owner kept (2026-12-04): the 13 product and pricing pages of #389, Linear · Projects and Notion · First page,
+  // all accepts on the product rubric; the fifteen published UI details of #402 are draft accepts.
+  const kept = items.filter(i => i.labelSource === 'owner 2026-12-04 (keep product UI)');
+  assert.equal(kept.length, 15);
+  assert.ok(kept.every(i => i.rubric === 'product' && i.source === 'site' && i.label === 'accept' && i.labelStatus === 'confirmed' && i.candidate.link));
+  assert.deepEqual(kept.filter(i => i.calibration).map(i => i.id).sort(), ['site-library-linear-pricing', 'site-library-new-project', 'site-library-raycast-pricing', 'site-library-screen-studio']);
+  const published = items.filter(i => /^published in the UI details batch \(#402/.test(i.basis));
+  assert.ok(published.length === 15 && published.every(i => i.rubric === 'product' && i.label === 'accept' && i.labelStatus === 'draft'));
+  assert.equal(CALIBRATION.product.length, items.filter(i => i.rubric === 'product' && i.calibration).length, 'every product calibration example is a benchmark item');
 });
 
 const item = (id, rubric, label, extra = {}) => ({ id, rubric, label, source: 'x', ...extra });
@@ -157,4 +168,20 @@ test('an item that never answers times out as an error, and every finished item 
   const saved = [];
   const results = await run({ set, timeout: 50, io: { page: () => new Promise(() => {}) }, save: done => { saved.push(done.length); } });
   assert.match(results[0].error, /no answer within/); assert.deepEqual(saved, [1]);
+});
+
+test('a product item is screened on the product rubric, for X posts and sites alike', async () => {
+  const asked = [], product = JSON.stringify({ vetoes: [], name: 'Linear Pricing', tag: 'SaaS', focus: { zh: '方案列', en: 'Plan columns' }, application: { zh: '定价页', en: 'Pricing pages' },
+    scores: Object.fromEntries(Object.entries({ clarity: 5, craft: 5, interaction: 4, consistency: 4, learnability: 3, originality: 2 }).map(([k, n]) => [k, { score: n, reason: 'r' }])) });
+  const dep = {
+    ask: p => { asked.push(p); return product; },
+    syndication: () => ({ mediaDetails: [{ type: 'video', video_info: { variants: [{ content_type: 'video/mp4', url: 'https://video.twimg.com/a/720x720/v.mp4' }] } }] }),
+    oembed: () => ({ author_name: 'D', html: '<blockquote><p lang="en">a picker</p>&mdash; D (@d) <a href="https://twitter.com/d/status/1">November 1, 2026</a></blockquote>' }),
+    sheet: () => '/s.jpg', page: () => ({ html: '<title>Pricing</title><meta property="og:title" content="Pricing">', url: 'https://linear.app/pricing', status: 200 }), screenshot: () => '/s.png',
+  };
+  const post = await screenItem({ id: 'x-1', rubric: 'product', source: 'x', candidate: { id: '2100000000000000001', url: 'https://x.com/d/status/2100000000000000001', handle: 'd' } }, dep, '/tmp');
+  const site = await screenItem({ id: 's', rubric: 'product', source: 'site', candidate: { link: 'https://linear.app/pricing', title: 'Linear Pricing', source: 'library', sourceName: 'hand curation' } }, dep, '/tmp');
+  for (const r of [post, site]) assert.deepEqual([r.band, r.total, r.max], ['accept', 37, 45]);
+  for (const p of asked) { assert.match(p, /This is product UI/); assert.match(p, /- interaction \(interaction and usability/); assert.doesNotMatch(p, /extensibility instead of hierarchy/); }
+  assert.match(asked[1], /scores low on clarity and consistency/);
 });
