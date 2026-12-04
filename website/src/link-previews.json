@@ -116,6 +116,15 @@
     "width": 1200,
     "height": 630
   },
+  "framer": {
+    "image": "https://framerusercontent.com/images/vt65Mbfi3w8ymfTyRfbmgM4Tyo.png",
+    "title": "Framer: Free website builder and AI design agent",
+    "description": "The free website builder with a design agent that takes you from idea to launch. Changes stay editable, with hosting, CMS, analytics, SEO, and AEO built in.",
+    "lang": "en",
+    "fetchedAt": "2026-11-13",
+    "width": 2400,
+    "height": 1260
+  },
   "wiki": {
     "image": "https://www.notion.com/front-static/meta/global-evergreen-02.png",
     "title": "Your connected workspace for wiki, docs & projects | Notion",
@@ -124,6 +133,15 @@
     "fetchedAt": "2026-11-13",
     "width": 1220,
     "height": 635
+  },
+  "obsidian": {
+    "image": "https://obsidian.md/images/banner.png",
+    "title": "Obsidian - Sharpen your thinking",
+    "description": "The free and flexible app for your private thoughts.",
+    "lang": "en",
+    "fetchedAt": "2026-11-13",
+    "width": 1200,
+    "height": 688
   },
   "linear-features": {
     "image": "https://linear.app/api/og/generic?title=Features&v=5",
@@ -134,6 +152,15 @@
     "width": 1200,
     "height": 628
   },
+  "asana": {
+    "image": "https://assets.asana.biz/transform/8f92fea7-093e-47f7-a498-cbf1122f79df/CN24-web-product-ui-overlay-goals",
+    "title": "Asana Work Management - Features, Uses & Product • Asana",
+    "description": "What is Asana? Read about features, how to use it, and signing up for an account. Asana has business features for your projects, workflows, goals, and team!",
+    "lang": "en",
+    "fetchedAt": "2026-11-13",
+    "width": 1256,
+    "height": 1256
+  },
   "posthog": {
     "image": "https://res.cloudinary.com/dmukukwp6/image/upload/product_analytics_d5ab5a02cb.jpg",
     "title": "Product Analytics – Funnels, retention, and paths | PostHog",
@@ -142,6 +169,33 @@
     "fetchedAt": "2026-11-13",
     "width": 1200,
     "height": 630
+  },
+  "plausible": {
+    "image": "https://plausible.io/assets/images/plausible_promo.jpg",
+    "title": "Plausible Analytics",
+    "description": "Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.",
+    "lang": "en",
+    "fetchedAt": "2026-11-13",
+    "width": 1200,
+    "height": 628
+  },
+  "first-page": {
+    "image": "https://images.ctfassets.net/spoqsaf9291f/3NOGXxdVV5dIdTht2gwssh/ba46b20f8bdf31aad2957d2905c74656/creating-a-page.png",
+    "title": "Creating a page",
+    "description": "New to Notion? Learn how to get started by adding a new page to your Notion workspace.",
+    "lang": "en-us",
+    "fetchedAt": "2026-11-13",
+    "width": 1200,
+    "height": 630
+  },
+  "new-project": {
+    "image": "https://linear.app/api/og/docs?title=Projects",
+    "title": "Projects – Linear Docs",
+    "description": "Create Projects for features or large units of work.",
+    "lang": "en",
+    "fetchedAt": "2026-11-13",
+    "width": 1200,
+    "height": 628
   },
   "interfere": {
     "image": "https://interfere.com/og/opengraph-image.png",
@@ -1082,10 +1136,37 @@
     "height": 628,
     "fetchedAt": "2026-12-02"
   },
+  "screen-studio": {
+    "image": "https://screen.studio/opengraph-image?4dbb513afe306dc0",
+    "title": "Screen Studio — Professional screen recorder for macOS",
+    "description": "Screen recorder for macOS. Create engaging product demos, courses, tutorial and social media videos. Add automatic zoom on mouse actions, smooth mouse movement, and other powerful effects and animations. Designed for macOS.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
   "cosmos": {
     "image": "https://www.cosmos.so/opengraph-image.jpg",
     "title": "Cosmos",
     "description": "Your space for inspiration",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "linear-pricing": {
+    "image": "https://linear.app/api/og/generic?title=Pricing&v=5",
+    "title": "Pricing – Linear",
+    "description": "Use Linear for free with your whole team. Upgrade to enable unlimited issues, enhanced security controls, and additional features.",
+    "lang": "en",
+    "width": 1200,
+    "height": 628,
+    "fetchedAt": "2026-12-02"
+  },
+  "raycast-pricing": {
+    "image": "https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg",
+    "title": "Raycast - Your shortcut to everything",
+    "description": "A collection of powerful productivity tools all within an extendable launcher.",
     "lang": "en",
     "width": 1200,
     "height": 630,
@@ -1098,6 +1179,24 @@
     "lang": "en",
     "width": 2400,
     "height": 1256,
+    "fetchedAt": "2026-12-02"
+  },
+  "figma-pricing": {
+    "image": "https://cdn.sanity.io/images/599r6htc/regionalized/333f4e510bc0adfb0b7076ff7c4df69274b582bd-2400x1260.png?w=1200&q=70&fit=max&auto=format",
+    "title": "Plans & Pricing | Figma",
+    "description": "Learn about Figma pricing plans. Explore Figma products, compare key features, and read through FAQs to choose the right plan and seats for your team.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-02"
+  },
+  "attio-pricing": {
+    "image": "https://a.storyblok.com/f/234930/2b22c9dfb2/attio-og-default.png",
+    "title": "Plans & Pricing | Attio",
+    "description": "Start for free. Whether you're a startup or enterprise, Attio is the CRM for agentic revenue at every stage of growth.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
     "fetchedAt": "2026-12-02"
   },
   "notion-pricing": {

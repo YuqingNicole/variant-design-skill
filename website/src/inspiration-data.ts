@@ -449,6 +449,29 @@ export const inspirationItems = [
     }
   },
   {
+    "id": "framer",
+    "name": "Framer",
+    "category": "product",
+    "tag": "Editor",
+    "url": "https://www.framer.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "设计代理 → 可编辑画布 → 发布上线",
+      "en": "Design agent → editable canvas → published site"
+    },
+    "application": {
+      "zh": "讲清从生成到交付的路径",
+      "en": "Explain the path from generation to delivery"
+    },
+    "publisher": "Framer",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-10-29",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "addedAt": "2026-10-07T20:39:49+08:00"
+  },
+  {
     "id": "wiki",
     "name": "Notion Wikis",
     "category": "product",
@@ -467,6 +490,29 @@ export const inspirationItems = [
     "kind": "product-page",
     "designer": null,
     "checkedAt": "2026-10-07",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "addedAt": "2026-10-07T20:39:49+08:00"
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "category": "product",
+    "tag": "Knowledge",
+    "url": "https://obsidian.md/",
+    "source": "link-only",
+    "focus": {
+      "zh": "笔记、连接与知识导航",
+      "en": "Notes, connections and navigation"
+    },
+    "application": {
+      "zh": "支持从局部内容回到整体结构",
+      "en": "Connect local content to the overall structure"
+    },
+    "publisher": "Obsidian",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-10-29",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-10-07T20:39:49+08:00"
@@ -495,6 +541,29 @@ export const inspirationItems = [
     "addedAt": "2026-10-07T20:39:49+08:00"
   },
   {
+    "id": "asana",
+    "name": "Asana",
+    "category": "product",
+    "tag": "Projects",
+    "url": "https://asana.com/product",
+    "source": "link-only",
+    "focus": {
+      "zh": "团队目标与工作管理的连接",
+      "en": "Connecting team goals to work"
+    },
+    "application": {
+      "zh": "把单个动作放回团队任务中",
+      "en": "Connect individual actions to team work"
+    },
+    "publisher": "Asana",
+    "kind": "product-page",
+    "designer": null,
+    "checkedAt": "2026-10-07",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "addedAt": "2026-10-07T20:39:49+08:00"
+  },
+  {
     "id": "posthog",
     "name": "PostHog Analytics",
     "category": "product",
@@ -511,6 +580,75 @@ export const inspirationItems = [
     },
     "publisher": "PostHog",
     "kind": "product-page",
+    "designer": null,
+    "checkedAt": "2026-10-07",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "addedAt": "2026-10-07T20:39:49+08:00"
+  },
+  {
+    "id": "plausible",
+    "name": "Plausible",
+    "category": "product",
+    "tag": "Analytics",
+    "url": "https://plausible.io/",
+    "source": "link-only",
+    "focus": {
+      "zh": "核心指标与简化的分析界面",
+      "en": "Core metrics and simplified analytics"
+    },
+    "application": {
+      "zh": "明确默认展示与次级信息",
+      "en": "Separate default and secondary information"
+    },
+    "publisher": "Plausible",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-10-29",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "addedAt": "2026-10-07T20:39:49+08:00"
+  },
+  {
+    "id": "first-page",
+    "name": "Notion · First page",
+    "category": "flow",
+    "tag": "Onboarding",
+    "url": "https://www.notion.com/help/guides/creating-a-page",
+    "source": "link-only",
+    "focus": {
+      "zh": "首次创建的最小步骤",
+      "en": "Minimum steps to first creation"
+    },
+    "application": {
+      "zh": "让新用户完成第一个有意义的动作",
+      "en": "Help new users complete a meaningful action"
+    },
+    "publisher": "Notion",
+    "kind": "documentation",
+    "designer": null,
+    "checkedAt": "2026-10-07",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "addedAt": "2026-10-07T20:39:49+08:00"
+  },
+  {
+    "id": "new-project",
+    "name": "Linear · Projects",
+    "category": "flow",
+    "tag": "Creation",
+    "url": "https://linear.app/docs/projects",
+    "source": "link-only",
+    "focus": {
+      "zh": "项目创建、属性与持续管理",
+      "en": "Project creation, properties and management"
+    },
+    "application": {
+      "zh": "让创建表单对齐后续工作",
+      "en": "Align creation forms with later work"
+    },
+    "publisher": "Linear",
+    "kind": "documentation",
     "designer": null,
     "checkedAt": "2026-10-07",
     "verification": "official-public-source",
@@ -7975,6 +8113,34 @@ export const inspirationItems = [
     }
   },
   {
+    "id": "screen-studio",
+    "name": "Screen Studio",
+    "category": "product",
+    "tag": "Editor",
+    "url": "https://screen.studio/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底居中渐变紫的应用图标和 Product Hunt「#1 Product of the Day」徽章，大标题「Beautiful screen recordings, in minutes.」，一句点出 zooms、motion、sound、framing 的说明和紫色「Download for Mac」→ 往下是编辑器本身：录下的表格操作画面带圆角人像画中画，底部一条黄色缩放轨和一条紫色剪辑轨，右侧面板是背景壁纸和边距滑块 → 播放时画面跟着光标放大，时间轴上的缩放段落和画面同步",
+      "en": "A violet gradient app icon and a Product Hunt \"#1 Product of the Day\" badge centred on black, the headline \"Beautiful screen recordings, in minutes.\", one line naming zooms, motion, sound and framing, and a violet \"Download for Mac\" → below, the editor itself: a recorded spreadsheet session with a rounded webcam bubble, a yellow zoom track and a violet clip track along the bottom, and a right panel of backdrop wallpapers and padding sliders → as it plays the frame zooms after the cursor, in step with the zoom segments on the timeline"
+    },
+    "application": {
+      "zh": "编辑器类产品首页：直接放能播放的编辑器，让时间轴上的轨道和画面变化对得上",
+      "en": "Editor product homepages: show the editor playing, with the timeline tracks matching what happens in the frame"
+    },
+    "publisher": "Screen Studio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:05:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
     "id": "cosmos",
     "name": "Cosmos",
     "category": "product",
@@ -8003,6 +8169,62 @@ export const inspirationItems = [
     }
   },
   {
+    "id": "linear-pricing",
+    "name": "Linear Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://linear.app/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底左上一个「Pricing」，下面四列 Free、Basic、Business、Enterprise 平铺，没有卡片边框，只用细线和对勾列出功能，Basic 和 Business 各带一个「Billed yearly」开关，只有 Business 的「Get started」是浅色实心 → 「Trusted by more than 50,000 companies」和一排白色标志 → 对比表：顶部四个方案名吸顶跟随，左列功能名，悬停时整行变亮并弹出说明（如 Pulse），Business 才有的功能用灰叉区分",
+      "en": "\"Pricing\" top left on black, then four columns, Free, Basic, Business and Enterprise, laid out flat with no card borders, features listed with hairlines and ticks; Basic and Business each carry a \"Billed yearly\" toggle, and only Business has a light solid \"Get started\" → \"Trusted by more than 50,000 companies\" with a row of white logos → the comparison table: the four plan names stick to the top as you scroll, features down the left, a hovered row brightens and shows a note (for example Pulse), and grey crosses mark what only higher plans include"
+    },
+    "application": {
+      "zh": "定价页：方案列去掉卡片框，只靠对齐和一个实心按钮标出推荐方案；对比表的表头吸顶",
+      "en": "Pricing pages: drop the card frames from plan columns and mark the recommended plan with alignment and one solid button; keep the comparison header sticky"
+    },
+    "publisher": "Linear",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:07:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "raycast-pricing",
+    "name": "Raycast Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://www.raycast.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑底顶部一道红色斜纹光，居中 Monthly / Yearly 分段开关（Yearly 带「-20%」）→ 三张深色卡：Raycast Free、Raycast Pro+、Teams Pro+；后两张卡里还各有一条 Pro / Plus / Max 的小分段，切换后价格和功能就地变化，中间那张卡更高、按钮是白色 → 每条功能下面一行灰字解释（如 Bring Your Own Key）→ Enterprise 单独一块，左边两列管理功能、右边「Custom Pricing」",
+      "en": "A red diagonal light streak across the top of a black page and a centred Monthly / Yearly switch (Yearly marked \"-20%\") → three dark cards, Raycast Free, Raycast Pro+ and Teams Pro+; the last two each hold a small Pro / Plus / Max switch that changes price and features in place, and the middle card stands taller with a white button → every feature has one grey line of explanation below it (for example Bring Your Own Key) → Enterprise sits in its own block, two columns of admin controls on the left and \"Custom Pricing\" on the right"
+    },
+    "application": {
+      "zh": "档位多的定价页：把子档位做成卡片里的小开关，主卡片数量保持三张",
+      "en": "Pricing pages with many tiers: put sub-tiers in a small switch inside each card so the main cards stay at three"
+    },
+    "publisher": "Raycast",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:08:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
     "id": "vercel-pricing",
     "name": "Vercel Pricing",
     "category": "landing",
@@ -8022,6 +8244,62 @@ export const inspirationItems = [
     "designer": null,
     "checkedAt": "2026-12-02",
     "addedAt": "2026-12-02T12:09:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "figma-pricing",
+    "name": "Figma Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://www.figma.com/pricing/",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底左上一条绿色「NEW」提示，大标题「Pick your plan, choose your seats」，下面一排带彩色小图标的产品名，右侧货币选择器 → 四列方案，每个付费方案里再分 Full seat、Dev seat、Collab seat 三行价格，每种席位后面跟一串它包含的产品小图标 →「Choose Professional if you:」这样的适用人群清单 →「Compare all features」：可切换席位类型和「All features / Key features」，按产品分组、每行可展开",
+      "en": "A green \"NEW\" notice top left on white, the headline \"Pick your plan, choose your seats\", a row of product names with small coloured icons below and a currency picker on the right → four plan columns; inside each paid plan, three price rows for Full seat, Dev seat and Collab seat, each followed by a string of icons for the products that seat includes → \"Choose Professional if you:\" lists of who each plan suits → \"Compare all features\", with a seat-type picker and an \"All features / Key features\" switch, grouped by product with expandable rows"
+    },
+    "application": {
+      "zh": "按席位计费的定价页：用产品小图标说明每种席位包含什么，比文字清单更快",
+      "en": "Per-seat pricing pages: show what each seat includes with small product icons, faster to read than a text list"
+    },
+    "publisher": "Figma",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:10:00+08:00",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "attio-pricing",
+    "name": "Attio Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://attio.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底居中「Revenue around the clock.」和 Monthly / Annual 分段开关（「Save 20%」）→ 四张圆角卡 Free、Plus、Pro、Ultra，每张左上一个小图标，Pro 卡描蓝边并带「Most popular」→ 「Compare plans and features ↓」后一面细线格子的客户标志墙 →「Compare plans」：吸顶表头在滚动后压缩成一行「Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo」，Pro 整列浅蓝底，按钮只有 Pro 是蓝色实心、Ultra 是黑色",
+      "en": "\"Revenue around the clock.\" centred on white with a Monthly / Annual switch (\"Save 20%\") → four rounded cards, Free, Plus, Pro and Ultra, each with a small icon top left; Pro has a blue outline and \"Most popular\" → after \"Compare plans and features ↓\", a customer logo wall in a hairline grid → \"Compare plans\": the sticky header compresses on scroll into one line, \"Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo\", the whole Pro column is tinted pale blue, and only Pro has a solid blue button, Ultra a black one"
+    },
+    "application": {
+      "zh": "定价对比表：推荐方案整列铺浅色底，滚动后表头压成一行价格",
+      "en": "Pricing comparison tables: tint the whole recommended column and compress the header into one line of prices on scroll"
+    },
+    "publisher": "Attio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-02",
+    "addedAt": "2026-12-02T12:11:00+08:00",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "translations": {
@@ -9770,7 +10048,7 @@ export const inspirationTopics = [
     "id": "saas-home",
     "title": { "zh": "SaaS 首页", "en": "SaaS homepages" },
     "task": { "zh": "为一个数字产品的首页找结构参考：主张、产品画面和行动入口如何排序。", "en": "Find structure for a digital product's homepage: how the claim, product view and call to action are ordered." },
-    "items": ["linear", "raycast", "resend", "cursor", "impeccable"],
+    "items": ["linear", "raycast", "resend", "cursor", "impeccable", "framer", "obsidian", "plausible"],
     "linksCheckedAt": "2026-10-29"
   },
   {

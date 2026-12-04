@@ -689,7 +689,7 @@ test('the footer links the feed in both languages, and the feed answers', async 
 
 test('a topic narrows the library to its dated references and states what is unknown', async ({page})=>{
  await page.goto('/zh?topic=saas-home');
- await expect(page.locator('.inspiration-grid .insp-card')).toHaveCount(5);
+ await expect(page.locator('.inspiration-grid .insp-card')).toHaveCount(8);
  await expect(page.locator('.inspiration-topic')).toBeVisible();
  await page.goto('/zh?topic=startup-home');
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText('7 个参考');await expect(page.locator('.inspiration-topic')).toContainText('2026-11-01');
@@ -699,7 +699,7 @@ test('a topic narrows the library to its dated references and states what is unk
  await page.goto('/zh');await hydrated(page);
  const cards=page.locator('.inspiration-grid .insp-card');
  await page.goto('/zh?topic=saas-home');await hydrated(page);
- await expect(cards).toHaveCount(5);
+ await expect(cards).toHaveCount(8);
  await expect(page.locator('.inspiration-topic')).toContainText('2026-10-29');
  await expect(cards.locator('.insp-card-open[href="/zh/inspiration/lovable"]')).toHaveCount(0);
  await expect(cards.locator('.insp-card-out[href="https://impeccable.style/"]')).toHaveCount(1);
@@ -1197,7 +1197,7 @@ test('home leads with the inspiration feed, cases have their own page, and the s
  await page.goto('/zh?utm_source=practice');
  await expect(page.locator('.site-nav-links a').first()).toHaveAttribute('aria-current','page');await expect(page.locator('.site-nav-links a[aria-current=page]')).toHaveCount(1);
  await page.goto('/zh/inspiration?topic=saas-home');
- await expect(page).toHaveURL(/:\d+\/zh\?topic=saas-home$/);await expect(page.locator('.inspiration-grid .insp-card')).toHaveCount(5);
+ await expect(page).toHaveURL(/:\d+\/zh\?topic=saas-home$/);await expect(page.locator('.inspiration-grid .insp-card')).toHaveCount(8);
  await page.goto('/zh/inspiration/linear');await expect(page.locator('.site-nav-links a').first()).toHaveAttribute('aria-current','page');
  await page.goto('/zh/cases');await expect(page).toHaveTitle('A/B/C 案例 — Variant Design 方向库');
  await expect(page.locator('h1')).toHaveText('一个任务，三种方向。');await expect(page.locator('.library-grid .library-card')).toHaveCount(8);
