@@ -50,56 +50,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "notion",
-    "name": "Notion",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://www.notion.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "一个概念当标题，之后每段先给结论、再给三个短小标题",
-      "en": "One idea as the headline, then each section a conclusion plus three short subheads"
-    },
-    "application": {
-      "zh": "减少首屏认知负担",
-      "en": "Reduce first-screen cognitive load"
-    },
-    "publisher": "Notion",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-20",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00",
-    "analysis": {
-      "structure": {
-        "zh": "居中的大标题「A shared brain for your team and agents.」，一行说明，两个按钮（实心的「Get Notion free」、浅灰的「Request a demo」），下面是一个嵌在绿色绘画感背景里的产品窗口，窗口里是一篇标题为 Scaling your ambitions 的页面，和一个停在输入瞬间的搜索框。往下依次是：「Notion knows what your agents don’t.」（Bring all your context together / Make any agent smarter / More control, lower cost）→「All your context, in one place.」（Know what everyone knows / Do the work once / Have more “aha!” moments）→「The smartest teams already work this way.」→「Join the new way of working.」。五个页面里它最短。",
-        "en": "A centered headline, “A shared brain for your team and agents.”, one line of explanation and two buttons (a solid “Get Notion free” and a pale grey “Request a demo”). Below sits a product window set inside a painterly green background, showing a page titled Scaling your ambitions and a search box caught mid-typing. Then: “Notion knows what your agents don’t.” (Bring all your context together / Make any agent smarter / More control, lower cost) → “All your context, in one place.” (Know what everyone knows / Do the work once / Have more “aha!” moments) → “The smartest teams already work this way.” → “Join the new way of working.” It is the shortest of the five pages."
-      },
-      "measured": {
-        "zh": [
-          "标题字体 Die Grotesk，80px、字重 500；正文 NotionInter（回退 Inter）",
-          "白底 rgb(255, 255, 255)，正文 rgba(0, 0, 0, 0.95)",
-          "标题、说明和按钮全部居中；两个主按钮和页头的 Try Notion 都是整圆角"
-        ],
-        "en": [
-          "Headline font Die Grotesk, 80px, weight 500; body NotionInter (falling back to Inter)",
-          "White background rgb(255, 255, 255), text rgba(0, 0, 0, 0.95)",
-          "Headline, explanation and buttons are all centered; both main buttons and Try Notion in the header are fully rounded"
-        ]
-      },
-      "learn": {
-        "zh": "标题只讲一个概念（共享的大脑），后面每一段都是同一个节奏：先给一句结论，再给三个短小标题。读者往下滑，每屏只需要记住一句话。",
-        "en": "The headline carries one idea, a shared brain, and every later section keeps the same rhythm: one conclusion, then three short subheads. Scrolling down, a reader only has to hold one sentence per screen."
-      },
-      "avoid": {
-        "zh": "绿色绘画感背景加产品窗口是 Notion 自己的视觉语言，照搬会让别家产品像在模仿它。可以借的是分工：背景负责气质，窗口负责信息，而不是背景本身。",
-        "en": "The green painterly background with a product window is Notion’s own visual language; copying it makes another product look like an imitation. What to borrow is the division of labour, the background for mood and the window for information, not the background itself."
-      },
-      "checkedAt": "2026-11-20"
-    }
-  },
-  {
     "id": "raycast",
     "name": "Raycast",
     "category": "landing",
@@ -188,29 +138,6 @@ export const inspirationItems = [
       "en": "Demonstrate AI through concrete tasks"
     },
     "publisher": "Cursor",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-10-29",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
-    "id": "v0",
-    "name": "v0",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://v0.app/",
-    "source": "link-only",
-    "focus": {
-      "zh": "输入框与示例起步的关系",
-      "en": "Prompt entry and example starting points"
-    },
-    "application": {
-      "zh": "缩短从浏览到第一次尝试",
-      "en": "Shorten the path to a first attempt"
-    },
-    "publisher": "Vercel",
     "kind": "official-site",
     "designer": null,
     "checkedAt": "2026-10-29",
@@ -403,29 +330,6 @@ export const inspirationItems = [
     "addedAt": "2026-10-07T20:39:49+08:00"
   },
   {
-    "id": "attio",
-    "name": "Attio",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://attio.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "分阶段标签切换，每个阶段配一张对应的产品画面",
-      "en": "Tabbed stages, each paired with its own product view"
-    },
-    "application": {
-      "zh": "按工作阶段讲清一个多功能产品",
-      "en": "Explain a multi-stage product by stage of work"
-    },
-    "publisher": "Attio Ltd",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-01",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-01T11:31:43+08:00"
-  },
-  {
     "id": "ramp",
     "name": "Ramp",
     "category": "landing",
@@ -495,52 +399,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-01T11:31:43+08:00"
   },
   {
-    "id": "tldraw",
-    "name": "tldraw SDK",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://tldraw.dev/",
-    "source": "link-only",
-    "focus": {
-      "zh": "安装命令和代码片段做首屏，社区数字放在页面中段",
-      "en": "Install command and code sample as the hero, community numbers mid-page"
-    },
-    "application": {
-      "zh": "SDK 和开源项目的首页",
-      "en": "Homepages for SDKs and open-source projects"
-    },
-    "publisher": "tldraw",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-01",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-01T11:31:43+08:00"
-  },
-  {
-    "id": "pitch",
-    "name": "Pitch",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://pitch.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "首屏用真实幻灯片缩略图拼贴，先展示产出再解释",
-      "en": "A mosaic of real slide thumbnails shows the output before any explanation"
-    },
-    "application": {
-      "zh": "生成类产品先展示交付物",
-      "en": "Show the deliverable first for generative products"
-    },
-    "publisher": "Pitch Software GmbH",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-01",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-01T11:31:43+08:00"
-  },
-  {
     "id": "figma",
     "name": "Figma Design",
     "category": "product",
@@ -591,29 +449,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "framer",
-    "name": "Framer",
-    "category": "product",
-    "tag": "Editor",
-    "url": "https://www.framer.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "设计代理 → 可编辑画布 → 发布上线",
-      "en": "Design agent → editable canvas → published site"
-    },
-    "application": {
-      "zh": "讲清从生成到交付的路径",
-      "en": "Explain the path from generation to delivery"
-    },
-    "publisher": "Framer",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-10-29",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
     "id": "wiki",
     "name": "Notion Wikis",
     "category": "product",
@@ -637,29 +472,6 @@ export const inspirationItems = [
     "addedAt": "2026-10-07T20:39:49+08:00"
   },
   {
-    "id": "obsidian",
-    "name": "Obsidian",
-    "category": "product",
-    "tag": "Knowledge",
-    "url": "https://obsidian.md/",
-    "source": "link-only",
-    "focus": {
-      "zh": "笔记、连接与知识导航",
-      "en": "Notes, connections and navigation"
-    },
-    "application": {
-      "zh": "支持从局部内容回到整体结构",
-      "en": "Connect local content to the overall structure"
-    },
-    "publisher": "Obsidian",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-10-29",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
     "id": "linear-features",
     "name": "Linear Features",
     "category": "product",
@@ -675,29 +487,6 @@ export const inspirationItems = [
       "en": "Separate objects by hierarchy"
     },
     "publisher": "Linear",
-    "kind": "product-page",
-    "designer": null,
-    "checkedAt": "2026-10-07",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
-    "id": "asana",
-    "name": "Asana",
-    "category": "product",
-    "tag": "Projects",
-    "url": "https://asana.com/product",
-    "source": "link-only",
-    "focus": {
-      "zh": "团队目标与工作管理的连接",
-      "en": "Connecting team goals to work"
-    },
-    "application": {
-      "zh": "把单个动作放回团队任务中",
-      "en": "Connect individual actions to team work"
-    },
-    "publisher": "Asana",
     "kind": "product-page",
     "designer": null,
     "checkedAt": "2026-10-07",
@@ -729,75 +518,6 @@ export const inspirationItems = [
     "addedAt": "2026-10-07T20:39:49+08:00"
   },
   {
-    "id": "plausible",
-    "name": "Plausible",
-    "category": "product",
-    "tag": "Analytics",
-    "url": "https://plausible.io/",
-    "source": "link-only",
-    "focus": {
-      "zh": "核心指标与简化的分析界面",
-      "en": "Core metrics and simplified analytics"
-    },
-    "application": {
-      "zh": "明确默认展示与次级信息",
-      "en": "Separate default and secondary information"
-    },
-    "publisher": "Plausible",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-10-29",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
-    "id": "first-page",
-    "name": "Notion · First page",
-    "category": "flow",
-    "tag": "Onboarding",
-    "url": "https://www.notion.com/help/guides/creating-a-page",
-    "source": "link-only",
-    "focus": {
-      "zh": "首次创建的最小步骤",
-      "en": "Minimum steps to first creation"
-    },
-    "application": {
-      "zh": "让新用户完成第一个有意义的动作",
-      "en": "Help new users complete a meaningful action"
-    },
-    "publisher": "Notion",
-    "kind": "documentation",
-    "designer": null,
-    "checkedAt": "2026-10-07",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
-    "id": "new-project",
-    "name": "Linear · Projects",
-    "category": "flow",
-    "tag": "Creation",
-    "url": "https://linear.app/docs/projects",
-    "source": "link-only",
-    "focus": {
-      "zh": "项目创建、属性与持续管理",
-      "en": "Project creation, properties and management"
-    },
-    "application": {
-      "zh": "让创建表单对齐后续工作",
-      "en": "Align creation forms with later work"
-    },
-    "publisher": "Linear",
-    "kind": "documentation",
-    "designer": null,
-    "checkedAt": "2026-10-07",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-10-07T20:39:49+08:00"
-  },
-  {
     "id": "interfere",
     "name": "Interfere",
     "category": "landing",
@@ -821,29 +541,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-11T07:50:00Z"
   },
   {
-    "id": "displace",
-    "name": "Displace",
-    "category": "landing",
-    "tag": "Commerce",
-    "url": "https://displace.agency/",
-    "source": "link-only",
-    "focus": {
-      "zh": "主张 → 输入网址的行动框 → 价格与客户证言",
-      "en": "Proposition → a field for your store address → price and testimonials"
-    },
-    "application": {
-      "zh": "服务型业务把报价和承诺放进首屏",
-      "en": "Put the price and the promise on a service business’s first screen"
-    },
-    "publisher": "Displace Agency",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-11",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-11T07:51:00Z"
-  },
-  {
     "id": "orior",
     "name": "Orior AI",
     "category": "landing",
@@ -865,29 +562,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-11T07:52:00Z"
-  },
-  {
-    "id": "nothing-to-watch",
-    "name": "There’s nothing to watch",
-    "category": "landing",
-    "tag": "Creative",
-    "url": "https://nothing-to-watch.port80.ch/",
-    "source": "link-only",
-    "focus": {
-      "zh": "反话式标题 → 先选设备档位再进入",
-      "en": "An ironic headline → choose a device tier before entering"
-    },
-    "application": {
-      "zh": "重型交互站点在开场前让用户选择性能档位",
-      "en": "Let visitors pick a performance tier before a heavy interactive site loads"
-    },
-    "publisher": "Port80",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-11",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-11T07:53:00Z"
   },
   {
     "id": "shopify-editions-winter-26",
@@ -982,29 +656,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-11T07:57:00Z"
   },
   {
-    "id": "astro-dither",
-    "name": "Astro Dither",
-    "category": "landing",
-    "tag": "Creative",
-    "url": "https://astrodither.robertborghesi.is/",
-    "source": "link-only",
-    "focus": {
-      "zh": "黑底上只有一行进入提示和像素图标 → 点击后开启声音",
-      "en": "Black ground with one entry prompt and a pixel icon → click to enter and turn the sound on"
-    },
-    "application": {
-      "zh": "实验性视听站点用一道“进入”门槛开启声音",
-      "en": "An experimental audiovisual site that opens its sound behind an explicit “enter” gate"
-    },
-    "publisher": "Robert Borghesi",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-11",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-11T07:58:00Z"
-  },
-  {
     "id": "cathy-dolle",
     "name": "Cathy Dolle",
     "category": "landing",
@@ -1026,38 +677,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-11T07:59:00Z"
-  },
-  {
-    "id": "x-luciebajgart-600400",
-    "name": "Butterfly brand concept",
-    "category": "practice",
-    "tag": "Brand",
-    "url": "https://x.com/LucieBajgart/status/2118039625952600400",
-    "source": "link-only",
-    "focus": {
-      "zh": "蝴蝶插画、颗粒肌理与留白构成轻盈的品牌概念",
-      "en": "Butterfly illustration, grain and generous space create an airy brand concept"
-    },
-    "application": {
-      "zh": "探索品牌插画、情绪板和富有想象力的视觉叙事",
-      "en": "Explore brand illustration, moodboards and imaginative visual storytelling"
-    },
-    "publisher": "Lucie Bajgart (@LucieBajgart)",
-    "kind": "social-post",
-    "designer": "Lucie Bajgart",
-    "checkedAt": "2026-11-05",
-    "addedAt": "2026-11-05T11:57:34Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2118039625952600400",
-      "author": "Lucie Bajgart",
-      "handle": "LucieBajgart",
-      "date": "2026-11-04",
-      "lang": "en",
-      "text": "generated these little fellas for a concept and now i want to build a whole brand around them.\n\nif you're making something that helps people dream and aspire, they're looking for a home",
-      "hasMedia": true
-    }
   },
   {
     "id": "x-nikkbadlani-025127",
@@ -1090,39 +709,6 @@ export const inspirationItems = [
       "text": "The most cleanest app we ever designed at studio 😎",
       "hasMedia": true
     }
-  },
-  {
-    "id": "paper-widgets",
-    "name": "Paper widgets",
-    "category": "practice",
-    "tag": "Motion",
-    "ai": true,
-    "url": "https://x.com/seanaiux/status/2116240216751247393",
-    "source": "link-only",
-    "focus": {
-      "zh": "纸感小组件依次浮入，数字递增，开关把卡片翻成深色",
-      "en": "Paper widgets that rise in sequence, count up, and flip dark on a toggle"
-    },
-    "application": {
-      "zh": "仪表盘、个人主页和状态卡片的入场节奏",
-      "en": "Entry rhythm for dashboards, profiles and status cards"
-    },
-    "publisher": "Sean Galt (@seanaiux)",
-    "kind": "social-post",
-    "designer": "Sean Galt",
-    "checkedAt": "2026-10-31",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2116240216751247393",
-      "author": "Sean Galt",
-      "handle": "seanaiux",
-      "date": "2026-10-30",
-      "lang": "en",
-      "text": "I love minimalistic cards\n\nFree prompt here ↓",
-      "hasMedia": true
-    },
-    "addedAt": "2026-10-31T20:44:22+08:00"
   },
   {
     "id": "x-areadnemaria-444419",
@@ -1948,39 +1534,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T11:41:08+08:00"
   },
   {
-    "id": "x-benjitaylor-585048",
-    "name": "Deck from chat",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/benjitaylor/status/2112986857474585048",
-    "source": "link-only",
-    "focus": {
-      "zh": "在聊天里要一份演示稿，回复是一个文件，展开后铺成一墙幻灯片预览",
-      "en": "Asking for a deck in chat returns a file that spreads into a wall of slide previews"
-    },
-    "application": {
-      "zh": "AI 生成文件时怎样在对话里展示结果",
-      "en": "Showing AI-generated files as results inside a conversation"
-    },
-    "publisher": "Benji Taylor (@benjitaylor)",
-    "kind": "social-post",
-    "designer": null,
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/shqu5nd-ai-brand-bot-deck-generation",
-    "post": {
-      "id": "2112986857474585048",
-      "author": "Benji Taylor",
-      "handle": "benjitaylor",
-      "date": "2026-10-21",
-      "lang": "en",
-      "text": "We gave the whole team a Grok Bot that knows our brand. Now anyone can make a great deck in seconds, and I don't have to worry if someone is using the wrong font.",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T11:41:08+08:00"
-  },
-  {
     "id": "x-aleksksaa-344552",
     "name": "Buttons with feelings",
     "category": "practice",
@@ -2146,39 +1699,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T12:30:25+08:00"
   },
   {
-    "id": "x-jckhlry-859376",
-    "name": "Art Input shapes",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/JCKHLRY/status/2113314443358859376",
-    "source": "link-only",
-    "focus": {
-      "zh": "圆环、立方体、四棱锥共用一套流动渐变材质，彼此切换",
-      "en": "A torus, cube and pyramid share one flowing gradient material and turn into each other"
-    },
-    "application": {
-      "zh": "品牌 3D 资产：用同一种材质串起一组形状",
-      "en": "Brand 3D assets tied together by one material"
-    },
-    "publisher": "JACKⒿ (@JCKHLRY)",
-    "kind": "social-post",
-    "designer": "JACKⒿ",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/sov8eea-art-input-shape-studies",
-    "post": {
-      "id": "2113314443358859376",
-      "author": "JACKⒿ",
-      "handle": "JCKHLRY",
-      "date": "2026-10-22",
-      "lang": "en",
-      "text": "Playing around with the Art Input shapes 👁️",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T12:30:25+08:00"
-  },
-  {
     "id": "x-blak3shao-602888",
     "name": "Riso rabbit hole",
     "category": "practice",
@@ -2241,39 +1761,6 @@ export const inspirationItems = [
       "date": "2026-10-22",
       "lang": "en",
       "text": "Probably a little overkill for where these will live in the new UI, but a delightful experience when it all comes together. 🌚",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T12:30:25+08:00"
-  },
-  {
-    "id": "x-rickyretouch-841352",
-    "name": "Sphere clusters",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/rickyretouch/status/2113035998405841352",
-    "source": "link-only",
-    "focus": {
-      "zh": "一团柔软的小球在团内翻滚、换位，配色只用蓝绿",
-      "en": "A cluster of soft balls tumbling and trading places, in blues and greens only"
-    },
-    "application": {
-      "zh": "首屏或加载区域的生成式视觉",
-      "en": "Generative visuals for heroes or loading areas"
-    },
-    "publisher": "Ricky Retouch (@rickyretouch)",
-    "kind": "social-post",
-    "designer": "Ricky Retouch",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/muudyly-animated-sphere-clusters",
-    "post": {
-      "id": "2113035998405841352",
-      "author": "Ricky Retouch",
-      "handle": "rickyretouch",
-      "date": "2026-10-21",
-      "lang": "zxx",
-      "text": "",
       "hasMedia": true
     },
     "addedAt": "2026-11-02T12:30:25+08:00"
@@ -2776,39 +2263,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T12:30:25+08:00"
   },
   {
-    "id": "x-withanimationui-849625",
-    "name": "Action wheel",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/withAnimationUI/status/2110643020890849625",
-    "source": "link-only",
-    "focus": {
-      "zh": "加号展开成一圈快捷操作，带模糊淡入淡出",
-      "en": "A plus button opens a ring of quick actions with blurred fade in and out"
-    },
-    "application": {
-      "zh": "移动端或画布上的快捷操作菜单",
-      "en": "Quick-action menus on mobile or canvases"
-    },
-    "publisher": "withAnimation (@withAnimationUI)",
-    "kind": "social-post",
-    "designer": "withAnimation",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/qnirxwz-action-wheel-interaction",
-    "post": {
-      "id": "2110643020890849625",
-      "author": "withAnimation",
-      "handle": "withAnimationUI",
-      "date": "2026-10-15",
-      "lang": "en",
-      "text": "action wheel interaction ⎯⟡°",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T12:30:25+08:00"
-  },
-  {
     "id": "x-anaarsonist-010370",
     "name": "Pixel skater game",
     "category": "practice",
@@ -3071,38 +2525,6 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "addedAt": "2026-11-02T12:30:25+08:00"
-  },
-  {
-    "id": "x-tanglele0318-961255514378",
-    "name": "Hangzhou landmarks in 3D blueprint",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/tanglele0318/status/2119620961255514378",
-    "source": "link-only",
-    "focus": {
-      "zh": "蓝图网格里的六个杭州地标模型，每张卡片都有旋转、平移、复位和展开",
-      "en": "Six Hangzhou landmark models on a blueprint grid, each card with rotate, pan, reset and expand"
-    },
-    "application": {
-      "zh": "做可拖动查看的 3D 模型卡片、产品或建筑展示，以及单色蓝图风格的界面",
-      "en": "Build draggable 3D model cards, product or architecture showcases, and single-colour blueprint-style interfaces"
-    },
-    "publisher": "木渡川 (@tanglele0318)",
-    "kind": "social-post",
-    "designer": "木渡川",
-    "checkedAt": "2026-11-09",
-    "addedAt": "2026-11-09T04:50:00Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2119620961255514378",
-      "author": "木渡川",
-      "handle": "tanglele0318",
-      "date": "2026-11-09",
-      "lang": "zh",
-      "text": "之前这个风格的代码建模演示视频意外获得了不少关注，这两天得空封装成skill开源出来，欢迎体验😆",
-      "hasMedia": true
-    }
   },
   {
     "id": "x-emilkowalski-406396160540738",
@@ -3368,39 +2790,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-mamunrabbe-307719",
-    "name": "Motion inspo 009",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/mamunrabbe/status/2119779316238307719",
-    "source": "link-only",
-    "focus": {
-      "zh": "以涂黑的档案文件为素材的动效习作，是作者系列的第 009 号",
-      "en": "A motion study built on a redacted archive document, number 009 in the author’s series"
-    },
-    "application": {
-      "zh": "编辑感强的动态海报、片头和字幕素材",
-      "en": "Editorial motion posters, titles and caption material"
-    },
-    "publisher": "Mamun (@mamunrabbe)",
-    "kind": "social-post",
-    "designer": "Mamun",
-    "checkedAt": "2026-11-11",
-    "addedAt": "2026-11-11T08:08:00Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/gk72os6-kinetic-text-motion-studies",
-    "post": {
-      "id": "2119779316238307719",
-      "author": "Mamun",
-      "handle": "mamunrabbe",
-      "date": "2026-11-09",
-      "lang": "en",
-      "text": "Motion inspo 009",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-hellohex-159441",
     "name": "HEX website opening",
     "category": "practice",
@@ -3496,39 +2885,6 @@ export const inspirationItems = [
       "date": "2026-11-06",
       "lang": "en",
       "text": "spider-verse inspired text reveal",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-alcrego_-022151",
-    "name": "Light motion study",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/ALCrego_/status/2116980955525022151",
-    "source": "link-only",
-    "focus": {
-      "zh": "高反差黑白网点颗粒的人群影像，以光与影而不是色彩做画面",
-      "en": "A high-contrast black-and-white halftone crowd image where light and shadow replace colour"
-    },
-    "application": {
-      "zh": "品牌片头和专题页的影像质感",
-      "en": "Image texture for brand openers and feature pages"
-    },
-    "publisher": "A. L. Crego (@ALCrego_)",
-    "kind": "social-post",
-    "designer": "A. L. Crego",
-    "checkedAt": "2026-11-11",
-    "addedAt": "2026-11-11T08:12:00Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/tquycvu-light-motion-study",
-    "post": {
-      "id": "2116980955525022151",
-      "author": "A. L. Crego",
-      "handle": "ALCrego_",
-      "date": "2026-11-01",
-      "lang": "en",
-      "text": "· Light ·",
       "hasMedia": true
     }
   },
@@ -3764,39 +3120,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-thenickpattison-111518",
-    "name": "A year in logos",
-    "category": "practice",
-    "tag": "Branding",
-    "url": "https://x.com/thenickpattison/status/2111490729101111518",
-    "source": "link-only",
-    "focus": {
-      "zh": "一年里设计的标志合辑，视频里逐个切换不同品牌的字标，每个都配自己的底色",
-      "en": "A collection of a year’s logo work; the video cycles through different brands’ wordmarks, each on its own ground"
-    },
-    "application": {
-      "zh": "年度作品合辑和品牌案例汇总",
-      "en": "Year-in-review reels and brand case round-ups"
-    },
-    "publisher": "Nick Pattison (@thenickpattison)",
-    "kind": "social-post",
-    "designer": "Nick Pattison",
-    "checkedAt": "2026-11-11",
-    "addedAt": "2026-11-11T08:20:00Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/s21xh1n-x-com",
-    "post": {
-      "id": "2111490729101111518",
-      "author": "Nick Pattison",
-      "handle": "thenickpattison",
-      "date": "2026-10-17",
-      "lang": "en",
-      "text": "A collection of some of the logos we have designed in the last year",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-jakubkrehel-379386",
     "name": "Interfere charts",
     "category": "practice",
@@ -3990,70 +3313,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-kirtanlb-639231",
-    "name": "Rebuilt interactions reel",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/kirtanlb/status/2117571888398639231",
-    "source": "link-only",
-    "focus": {
-      "zh": "作者重做过的界面动效合辑：输入框、勾选、按钮、价格提交、工具条等几十个小片段拼成网格，一屏对比各种节奏",
-      "en": "A reel of interface motions the author rebuilt: dozens of short clips of inputs, checks, buttons, checkout and toolbars tiled in a grid so their rhythms can be compared on one screen"
-    },
-    "application": {
-      "zh": "练习和对比微交互的节奏",
-      "en": "Practising and comparing micro-interaction timing"
-    },
-    "publisher": "Kirtan Limbani (@kirtanlb)",
-    "kind": "social-post",
-    "designer": "Kirtan Limbani",
-    "checkedAt": "2026-11-12",
-    "addedAt": "2026-11-12T10:31:00+08:00",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2117571888398639231",
-      "author": "Kirtan Limbani",
-      "handle": "kirtanlb",
-      "date": "2026-11-03",
-      "lang": "en",
-      "text": "I didn’t get good at motion design by watching tutorials.\n\nmost of what I know came from rebuilding things over and over.\n\nnow you can open the exact files and skip the guessing.\n\nproject files link in the comments ↓ https://t.co/xCDbEdSDzR",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-abduzeedo-262917",
-    "name": "Kinetic type spiral",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/abduzeedo/status/2116971583487262917",
-    "source": "link-only",
-    "focus": {
-      "zh": "竖版画布上一行白字沿螺旋旋入黑色漩涡，两侧是生成这段动态字体的参数面板",
-      "en": "On a portrait canvas a line of white type spirals into a black vortex, with the parameter panels that generated the kinetic type on either side"
-    },
-    "application": {
-      "zh": "动态字体海报与短视频开场",
-      "en": "Kinetic type posters and short video openers"
-    },
-    "publisher": "Fabio - abduzeedo (@abduzeedo)",
-    "kind": "social-post",
-    "designer": "Fabio Sasso",
-    "checkedAt": "2026-11-12",
-    "addedAt": "2026-11-12T10:27:00+08:00",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2116971583487262917",
-      "author": "Fabio - abduzeedo",
-      "handle": "abduzeedo",
-      "date": "2026-11-01",
-      "lang": "en",
-      "text": "Fun effects created in just a few clicks with https://t.co/mbr7KhrzqS. I love typography and kinetic type, so why not make them easy to build? https://t.co/WPNJUApd4r",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-mengto-495303",
     "name": "Apartment as a three.js scene",
     "category": "practice",
@@ -4083,39 +3342,6 @@ export const inspirationItems = [
       "date": "2026-11-09",
       "lang": "en",
       "text": "I turned my apartment into a three.js scene with Opus 5.5 so I can record videos for my tutorials.\n\nIt's fully interactive and you can walk through it in the browser. You can change the lighting and set different render styles. All objects are code using the scoring system. https://t.co/kX575vSOHt",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-kevserctk-462879",
-    "name": "Prompted feature section",
-    "category": "practice",
-    "tag": "Web",
-    "ai": true,
-    "url": "https://x.com/kevserctk/status/2118595554674462879",
-    "source": "link-only",
-    "focus": {
-      "zh": "一段用提示词生成的功能区块：左侧两行标题、右侧一段说明和按钮，下面三张同样暖色调的界面截图配编号小标题",
-      "en": "A feature section generated from a prompt: a two-line headline left, a paragraph and button right, and three matching warm-toned interface shots below with numbered subheads"
-    },
-    "application": {
-      "zh": "功能介绍区块的基础版式",
-      "en": "A baseline layout for feature sections"
-    },
-    "publisher": "Kevser (@kevserctk)",
-    "kind": "social-post",
-    "designer": "Kevser",
-    "checkedAt": "2026-11-12",
-    "addedAt": "2026-11-12T10:20:00+08:00",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2118595554674462879",
-      "author": "Kevser",
-      "handle": "kevserctk",
-      "date": "2026-11-06",
-      "lang": "en",
-      "text": "I Prompted. UI Animation. https://t.co/B32ltAkozR",
       "hasMedia": true
     }
   },
@@ -4425,52 +3651,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-12T10:44:00+08:00"
   },
   {
-    "id": "amie",
-    "name": "Amie",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://amie.so/",
-    "source": "link-only",
-    "focus": {
-      "zh": "Product Hunt 和 App Store 徽章 → 标题 → 一张完整的会议笔记界面 → 「Within 47 seconds:」高亮的一句承诺 → 「Replaces: Fireflies, Otter, Fathom」和一段自问自答的 Why Amie",
-      "en": "Product Hunt and App Store badges → headline → one complete meeting-notes screen → a promise with “Within 47 seconds:” highlighted → “Replaces: Fireflies, Otter, Fathom” and a self-questioning “Why Amie?” paragraph"
-    },
-    "application": {
-      "zh": "小团队产品用坦白语气写首页",
-      "en": "Small-team products that write the homepage in a candid voice"
-    },
-    "publisher": "Amie",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-12",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-12T10:42:00+08:00"
-  },
-  {
-    "id": "superhuman",
-    "name": "Superhuman",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://superhuman.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "紫色晚霞里一个人的背影做首屏，标题和一个按钮 → 标志格 → 「Superhuman Go」小节：标题、一句、两个按钮，再是深绿和深红两张功能卡",
-      "en": "A person's back against a purple dusk as the first screen with the headline and one button → logo grid → a “Superhuman Go” section: title, one line, two buttons, then deep-green and deep-red feature cards"
-    },
-    "application": {
-      "zh": "多产品套件的首页",
-      "en": "Homepages for multi-product suites"
-    },
-    "publisher": "Superhuman",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-12",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-12T10:41:00+08:00"
-  },
-  {
     "id": "elevenlabs",
     "name": "ElevenLabs",
     "category": "landing",
@@ -4492,29 +3672,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-12T10:40:00+08:00"
-  },
-  {
-    "id": "runway",
-    "name": "Runway",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://runway.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "圆角框里的整幅影片首屏 → 「Three platforms built on-top of the same Real-World Intelligence models」三栏，每栏一张照片、一段说明和两三个按钮 → 下方用标签页切换三平台",
-      "en": "A full-width film in a rounded frame as the first screen → “Three platforms built on-top of the same Real-World Intelligence models” in three columns, each with a photo, a paragraph and two or three buttons → tabs below switch between the three"
-    },
-    "application": {
-      "zh": "一家公司多条产品线的分栏介绍",
-      "en": "Column layouts for a company with several product lines"
-    },
-    "publisher": "Runway",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-12-02",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-12T10:38:00+08:00"
   },
   {
     "id": "fal",
@@ -4996,84 +4153,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T11:53:00+08:00"
   },
   {
-    "id": "trigger",
-    "name": "Trigger.dev",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://trigger.dev/",
-    "source": "link-only",
-    "focus": {
-      "zh": "深色首屏的背景是一张放大虚化的运行时间线 → 「NEW」胶囊、两行标题、荧光绿主按钮和「Copy setup prompt」次按钮 → 一排用例标签（AI agents、Webhooks、Media processing …）切换左侧代码和右侧说明 → 客户标志 → 整段引用占满一屏",
-      "en": "A blurred, enlarged run timeline as the dark hero background → a “NEW” pill, a two-line headline, a neon green primary button and a “Copy setup prompt” secondary → a row of use-case tabs (AI agents, Webhooks, Media processing …) switching the code on the left and the copy on the right → customer logos → one quote filling a screen"
-    },
-    "application": {
-      "zh": "按用例切换代码示例的开发者平台首页",
-      "en": "Developer platform homepages that switch code samples by use case"
-    },
-    "publisher": "Trigger.dev",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:52:00+08:00"
-  },
-  {
-    "id": "x-nahographics-594724",
-    "name": "Pencil portrait timelapse",
-    "category": "practice",
-    "tag": "Illustration",
-    "url": "https://x.com/NahoGraphics/status/2120032687658594724",
-    "source": "link-only",
-    "focus": {
-      "zh": "一张少女肖像从铅笔线稿到上色的延时：先定眉眼和鼻梁，再勾手、手表和长发，最后以淡紫灰的发色、红唇和红耳环收尾，纸纹始终可见",
-      "en": "A timelapse of a girl’s portrait from pencil lines to colour: eyes, brows and nose first, then the hand, the watch and the long hair, finished with lilac-grey hair, red lips and red earrings, the paper grain visible throughout"
-    },
-    "application": {
-      "zh": "人物插画的起稿顺序和手绘质感",
-      "en": "Drawing order and hand-made texture for character illustration"
-    },
-    "publisher": "ソウノナホ｜Illustrator (@NahoGraphics)",
-    "kind": "social-post",
-    "designer": "ソウノナホ｜Illustrator",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2120032687658594724",
-      "author": "ソウノナホ｜Illustrator",
-      "handle": "NahoGraphics",
-      "date": "2026-11-10",
-      "lang": "en",
-      "text": "#illustration #timelapse #drawing https://t.co/4xopm6MONT",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T11:51:00+08:00"
-  },
-  {
-    "id": "mintlify",
-    "name": "Mintlify",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://mintlify.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "左上一枚「Agent traffic 77.6561%」的数据小标 → 衬线三行标题 → 右侧文档站截图，背后是黄绿色细线束扫过 → 「Join 20,000+ …」加八格标志 → 一行实时数字条（Agents at work today、API requests …）→ 四张带线束插画的功能卡，第一张嵌着「Ask AI anything…」输入框",
-      "en": "A small data chip “Agent traffic 77.6561%” top left → a three-line serif headline → a docs-site screenshot on the right with bundles of yellow-green hairlines sweeping behind it → “Join 20,000+ …” beside an eight-cell logo grid → a live numbers strip (Agents at work today, API requests …) → four feature cards with the same line art, the first holding an “Ask AI anything…” field"
-    },
-    "application": {
-      "zh": "把实时数据当装饰的文档和开发者产品首页",
-      "en": "Docs and developer product homepages that use live numbers as ornament"
-    },
-    "publisher": "Mintlify",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:50:00+08:00"
-  },
-  {
     "id": "fly",
     "name": "Fly.io",
     "category": "landing",
@@ -5173,130 +4252,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T11:46:00+08:00"
-  },
-  {
-    "id": "together",
-    "name": "Together AI",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://www.together.ai/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底左侧两行标题（第二行灰）和两个方角按钮，右侧一组蓝紫橙的玻璃质 3D 形体，带「PRODUCTION INFERENCE」「OPTIMIZED TRAINING」这类标注线 → 「TRUSTED BY」标志条 → 三个大标签（Inference、Compute、Model shaping）切换下方的功能清单和产品截图 → 深蓝区块里四张研究论文卡，各带分类小标",
-      "en": "A two-line headline (second line grey) and two square-cornered buttons on the left, and on the right a cluster of blue, purple and orange glassy 3D forms with callout lines such as “PRODUCTION INFERENCE” and “OPTIMIZED TRAINING” → a “TRUSTED BY” strip → three big tabs (Inference, Compute, Model shaping) switching the feature list and product shot below → four research-paper cards with category tags on deep navy"
-    },
-    "application": {
-      "zh": "用标注线把 3D 主视觉和产品线对应起来",
-      "en": "Callout lines that tie a 3D key visual to the product lines"
-    },
-    "publisher": "Together AI",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:45:00+08:00"
-  },
-  {
-    "id": "arcade",
-    "name": "Arcade",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://www.arcade.software/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底上隐约一条时间轴刻度（00:10、00:15 …）→ 标题里嵌着视频片段和光标两个小图标 → 一个提示输入框和用途小标签 → 「Trusted by 37,000+ teams …」加灰色标志 → 一叠翻开的卡片，最上面写着「The coordination tax」→ 浅灰大字段落里同样嵌着小图标",
-      "en": "A faint timeline ruler (00:10, 00:15 …) across white → a headline with a video clip and a cursor set inline as small icons → a prompt box with use-case chips → “Trusted by 37,000+ teams …” over grey logos → a fanned stack of cards, the top one reading “The coordination tax” → pale grey display paragraphs with the same inline icons"
-    },
-    "application": {
-      "zh": "在标题里嵌小图标的 AI 产品首页",
-      "en": "AI product homepages with small icons set inline in the headline"
-    },
-    "publisher": "Arcade",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:44:00+08:00"
-  },
-  {
-    "id": "x-kuvshinov_ilya-883737",
-    "name": "Cat-ear girl timelapse",
-    "category": "practice",
-    "tag": "Illustration",
-    "url": "https://x.com/Kuvshinov_Ilya/status/2119623276070883737",
-    "source": "link-only",
-    "focus": {
-      "zh": "洋红色单色的插画延时：先在淡粉网格上画紫线草稿，再描成干净的黑线，最后整张转成洋红底、深紫影的双色画面，配一个猫头对话泡",
-      "en": "A magenta monochrome illustration timelapse: a purple-line draft on a pale pink grid, then clean black line art, then the whole image switched to a two-tone of magenta ground and deep purple shadow, with a cat-head speech bubble"
-    },
-    "application": {
-      "zh": "双色插画和社交头图",
-      "en": "Two-tone illustration and social avatars"
-    },
-    "publisher": "イリヤ・クブシノブ (@Kuvshinov_Ilya)",
-    "kind": "social-post",
-    "designer": "イリヤ・クブシノブ",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2119623276070883737",
-      "author": "イリヤ・クブシノブ",
-      "handle": "Kuvshinov_Ilya",
-      "date": "2026-11-09",
-      "lang": "ja",
-      "text": "タイムラプス🐈‍⬛💕 https://t.co/XjDyoYLlsL",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T11:43:00+08:00"
-  },
-  {
-    "id": "spline",
-    "name": "Spline",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://spline.design/",
-    "source": "link-only",
-    "focus": {
-      "zh": "黑底居中标题，「3D design tool」外框着一个选区框，「team」「agents」带下划线 → 一个提示输入框和示例标签（Product viewer、Website hero、Island game …）→ 编辑器截图，里面是体素城市 → 客户标志 → 「From prompt to production in one file」下面是 01 PROMPT、02 CONNECT、03 BUILD、04 SHIP 四张编号卡",
-      "en": "A centred headline on black with a selection box drawn around “3D design tool” and “team” and “agents” underlined → a prompt box with example chips (Product viewer, Website hero, Island game …) → an editor screenshot holding a voxel city → customer logos → “From prompt to production in one file” over four numbered cards: 01 PROMPT, 02 CONNECT, 03 BUILD, 04 SHIP"
-    },
-    "application": {
-      "zh": "创作工具首页的编号步骤卡",
-      "en": "Numbered step cards for creative tool homepages"
-    },
-    "publisher": "Spline",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:42:00+08:00"
-  },
-  {
-    "id": "miro",
-    "name": "Miro",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://miro.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "顶部一条黑色通告带着光标和名牌 → 点阵画布上居中衬线标题「Human collaboration at the speed of AI」，邮箱框和黑色按钮，两侧浮着带连接线的卡片 → 灰色客户标志 → 一块研究画布的插画：访谈脚本、视频卡、便利贴，带「Andrey」「Brian」这样的协作者名牌和「Research Sidekick」标签 → 黄色高亮的用例标签行",
-      "en": "A black notice bar with a cursor and a name tag → on a dotted canvas a centred serif headline “Human collaboration at the speed of AI”, an email field and a black button, with cards on connector lines floating either side → grey customer logos → an illustration of a research canvas: interview script, video cards, sticky notes, collaborator name tags such as “Andrey” and “Brian” and a “Research Sidekick” label → a row of use-case tabs with a yellow highlight"
-    },
-    "application": {
-      "zh": "协作产品用画布和名牌讲多人协作",
-      "en": "Collaboration products that show teamwork with a canvas and name tags"
-    },
-    "publisher": "Miro",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:41:00+08:00"
   },
   {
     "id": "tally",
@@ -5501,29 +4456,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T11:33:00+08:00"
   },
   {
-    "id": "jitter",
-    "name": "Jitter",
-    "category": "landing",
-    "tag": "Creative",
-    "url": "https://jitter.video/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底居中的两行特粗标题「Design in motion. Now with AI.」和一枚淡紫药丸按钮 → 一行客户标志 → 三张灰底模板卡（海报、产品转场、宣传片）各带作者头像 → 一段浅灰色的大字说明 → 编辑器截图",
-      "en": "A centred two-line extra-bold headline “Design in motion. Now with AI.” and a lavender pill button on white → one row of customer logos → three grey template cards (a poster, a product transition, a promo reel) each with an author avatar → a paragraph of large pale grey type → an editor screenshot"
-    },
-    "application": {
-      "zh": "用模板卡展示动效工具的产出",
-      "en": "Template cards that show what a motion tool produces"
-    },
-    "publisher": "Jitter",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:32:00+08:00"
-  },
-  {
     "id": "x-ayushsoni_io-482292",
     "name": "Indent identity, rejected direction",
     "category": "practice",
@@ -5556,29 +4488,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T11:31:00+08:00"
   },
   {
-    "id": "sketch",
-    "name": "Sketch",
-    "category": "landing",
-    "tag": "Creative",
-    "url": "https://www.sketch.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "粉紫渐变首屏，左侧衬线「Designers, welcome home.」，右侧说明和一个渐变描边的下载按钮 → 一张带应用图标的测试版通告卡 → 大幅编辑器截图，画布上是电视应用的界面和散落的组件 → 用户评价卡的横向轮播 → 「DESIGN」小标和衬线大标题「Design without distractions」",
-      "en": "A pink-to-blue gradient first screen with serif “Designers, welcome home.” on the left and copy with a gradient-bordered download button on the right → a beta notice card with the app icon → a large editor screenshot, a TV app interface and loose components on the canvas → a horizontal carousel of testimonial cards → a “DESIGN” tag and a serif heading “Design without distractions”"
-    },
-    "application": {
-      "zh": "设计工具的渐变首屏和衬线标题",
-      "en": "Gradient first screens and serif headings for design tools"
-    },
-    "publisher": "Sketch",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:30:00+08:00"
-  },
-  {
     "id": "graza",
     "name": "Graza",
     "category": "landing",
@@ -5600,29 +4509,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T11:29:00+08:00"
-  },
-  {
-    "id": "bellroy",
-    "name": "Bellroy",
-    "category": "landing",
-    "tag": "Commerce",
-    "url": "https://bellroy.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "首屏轮播：灰色背景上一只手举着棕色钱包，左侧三行粗体标题和橙色按钮 → 一排圆形分类小图 → 方格纸底上的一句话「We’re committed to moving you through the world with confidence …」和四张照片卡（SMOOTHER TRAVEL、ORGANIZED WORKDAYS …）→ 畅销品标签页和带色点的产品卡",
-      "en": "A hero carousel: a hand holding a tan wallet on grey, a three-line bold headline and an orange button on the left → a row of round category thumbnails → on graph paper, one sentence “We’re committed to moving you through the world with confidence …” and four photo cards (SMOOTHER TRAVEL, ORGANIZED WORKDAYS …) → bestseller tabs and product cards with colour dots"
-    },
-    "application": {
-      "zh": "配件品牌按场景分组的商品首页",
-      "en": "Accessory stores that group products by scenario"
-    },
-    "publisher": "Bellroy",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:28:00+08:00"
   },
   {
     "id": "x-specials3241-701099",
@@ -5758,29 +4644,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T11:23:00+08:00"
   },
   {
-    "id": "cuberto",
-    "name": "Cuberto",
-    "category": "landing",
-    "tag": "Studio",
-    "url": "https://cuberto.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底居中两行标题「Digital design & development agency」→ 一组项目截图围着中央一张「Not another HR tool」的页面拼成拼贴 → 「WHAT WE DO」两栏 → 服务清单做成编号手风琴：01 Digital Product Design 展开为黑色大卡，02 到 05 是灰色折叠行",
-      "en": "A centred two-line headline “Digital design & development agency” on white → project screens arranged as a collage around a central “Not another HR tool” page → a two-column “WHAT WE DO” → the services as a numbered accordion: 01 Digital Product Design opened as a large black card, 02 to 05 as grey collapsed rows"
-    },
-    "application": {
-      "zh": "服务列表的手风琴写法",
-      "en": "Service lists written as an accordion"
-    },
-    "publisher": "Cuberto",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T11:22:00+08:00"
-  },
-  {
     "id": "x-raphaelschaad-757747",
     "name": "Cron mobile onboarding",
     "category": "practice",
@@ -5811,130 +4674,6 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "addedAt": "2026-11-13T17:59:00+08:00"
-  },
-  {
-    "id": "render",
-    "name": "Render",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://render.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底首屏：两行特大黑体标题 → 一句说明 → 紫色主按钮和一个黑色次按钮 → 一张紫色渐变天空上的架构卡片：九个服务小卡（Storefront、API、Agents……）各带 Live 或 Deploying 状态，右侧一块部署日志终端 → 灰色客户标志行 → 「Click, click, done.」三步：编号方块、标题、一句说明和各自的小界面图 → 淡紫渐变上的框架图标墙",
-      "en": "A white first screen: a two-line extra-large headline → one sentence → a purple primary button and a black secondary one → an architecture card on a purple gradient sky: nine service tiles (Storefront, API, Agents…) each with a Live or Deploying status and a deploy-log terminal on the right → a grey customer-logo row → “Click, click, done.” in three numbered steps, each with a title, a sentence and its own small interface shot → a wall of framework icons on a lilac gradient"
-    },
-    "application": {
-      "zh": "把部署平台讲成三步的首页",
-      "en": "Homepages that explain a deploy platform in three steps"
-    },
-    "publisher": "Render",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:58:00+08:00"
-  },
-  {
-    "id": "turso",
-    "name": "Turso",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://turso.tech/",
-    "source": "link-only",
-    "focus": {
-      "zh": "墨黑底、薄荷绿强调：左侧三行大标题，最后一行绿色 → 一句说明和绿色药丸按钮 → 右侧一块 setup.ts 代码卡 → 一条带说明的客户标志栏 → 一张圆角大卡：居中的论点标题、一段灰色正文、一句绿色结论，下面并排画出「集中式」九宫格和「每个租户一个库」的网格对比图 → 「五个属性」：01 到 05 的编号列，各一句",
-      "en": "Ink black with a mint accent: a three-line headline on the left, the last line green → one sentence and a green pill button → a setup.ts code card on the right → a customer-logo bar with its own caption → one big rounded card: a centred thesis headline, a grey paragraph, a green conclusion, then side-by-side diagrams of a “centralized” nine-cell grid versus a database-per-tenant grid → “five properties” as numbered columns 01 to 05, one sentence each"
-    },
-    "application": {
-      "zh": "用对比图讲架构主张的开发者首页",
-      "en": "Developer homepages that argue an architecture with a side-by-side diagram"
-    },
-    "publisher": "Turso",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:57:00+08:00"
-  },
-  {
-    "id": "upstash",
-    "name": "Upstash",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://upstash.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "浅灰底，两行超大绿到黄渐变的标题 → 一句说明 → 绿色主按钮旁一个「复制 agent 提示词」按钮 → 六个产品 tab（Redis、QStash、Workflow、Vector、Box、Blob）像文件夹标签排在一张白色大卡上，卡内三栏各三条带编号的卖点 → 一块黑色代码面板，左栏是用例列表、右栏 TypeScript 和 Python 切换 → 「Fast Anywhere」整宽渐变大字压在一个点阵地球上，四个大数字",
-      "en": "Light grey ground, a two-line oversized headline in a green-to-yellow gradient → one sentence → a green primary button beside a “copy agent prompt” button → six product tabs (Redis, QStash, Workflow, Vector, Box, Blob) sitting like folder tabs on one big white card, three columns of numbered claims inside → a black code panel with a use-case list on the left and a TypeScript/Python switch → “Fast Anywhere” as full-width gradient type over a dotted globe, with four big numbers"
-    },
-    "application": {
-      "zh": "多产品数据平台的标签式首页",
-      "en": "Tabbed homepages for a multi-product data platform"
-    },
-    "publisher": "Upstash",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:56:00+08:00"
-  },
-  {
-    "id": "x-narynorlu-895806",
-    "name": "Folded zine in a letter wrap",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/narynorlu/status/2109936492084895806",
-    "source": "link-only",
-    "focus": {
-      "zh": "一本对折的小 zine 和一个信封式的包装：封套是洋红和荧光黄双色的粗颗粒影像，像 riso 印出来的；zine 封面是荧光黄底上的像素格子和「SUT」「Sept 09」「23」的拼贴，内页有一张「Happy 21st Birthday」的卡片，都摊在木地板上拍",
-      "en": "A folded mini zine with an envelope-style wrap: the sleeve is a coarse-grained magenta-and-fluorescent-yellow image like a riso print; the zine cover collages pixel squares with “SUT”, “Sept 09” and “23” on fluorescent yellow, and inside is a “Happy 21st Birthday” card, all shot on a wooden floor"
-    },
-    "application": {
-      "zh": "小印量 zine 的双色印刷和折页包装",
-      "en": "Two-colour printing and folded wraps for small-run zines"
-    },
-    "publisher": "kartu debit (@narynorlu)",
-    "kind": "social-post",
-    "designer": "kartu debit",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2109936492084895806",
-      "author": "kartu debit",
-      "handle": "narynorlu",
-      "date": "2026-10-13",
-      "lang": "id",
-      "text": "dan first time gw buat zine yang di fold + gw bungkus ala2 surat https://t.co/BNBxfLIywU",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T17:55:00+08:00"
-  },
-  {
-    "id": "workos",
-    "name": "WorkOS",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://workos.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底，两行标题，第二行蓝紫渐变 → 两句说明 → 蓝紫主按钮和文字链接 → 右侧一列堆叠的开关行（Audit Logs、Enterprise SSO、SCIM……），各带 Enabled 或 Ready 标签，背后是细竖线纹 → 一条公告横幅：主题演讲缩略图和三个产品小卡 → 二十四个客户标志的灰色方格墙 → 「Enterprise SSO (and a whole lot more)」：左文右图，一张倾斜的登录卡片，下面六个带图标的功能项",
-      "en": "White ground, a two-line headline with the second line in a blue-violet gradient → two sentences → a violet primary button and a text link → a stacked column of toggle rows on the right (Audit Logs, Enterprise SSO, SCIM…), each tagged Enabled or Ready, over fine vertical stripes → an announcement strip with a keynote thumbnail and three product tiles → a grey grid wall of twenty-four customer logos → “Enterprise SSO (and a whole lot more)”: text left, a tilted sign-in card right, six icon features below"
-    },
-    "application": {
-      "zh": "把功能清单做成开关列的 API 产品首页",
-      "en": "API product homepages that show the feature list as a column of switches"
-    },
-    "publisher": "WorkOS",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:54:00+08:00"
   },
   {
     "id": "inngest",
@@ -6015,29 +4754,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T17:51:00+08:00"
   },
   {
-    "id": "fern",
-    "name": "Fern",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://buildwithfern.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "浅灰首屏：左上两行标题和一句说明，右上一排 AI 客户端图标和「用 agent 配置」按钮 → 一整块深蓝到绿的山景油画面板，中央一个「Ask AI a question」输入条，顶部两个产品 tab，底部一句白字 → 灰色客户标志行 → 三张数字卡：20M+、99%、14x 各配客户名和一张文档截图 → 一条滚动计数带 → 居中的「Docs, SDKs, and CLI from one source of truth」和四个协议胶囊、一个终端小窗",
-      "en": "A light grey first screen: a two-line headline and one sentence top left, a row of AI-client icons and a “set up with your agent” button top right → a full-bleed painted mountain panel in blue and green with an “Ask AI a question” bar in the middle, two product tabs on top and one white line at the bottom → a grey customer-logo row → three figure cards (20M+, 99%, 14x) each with a customer name and a docs screenshot → a scrolling counter strip → a centred “Docs, SDKs, and CLI from one source of truth” with four protocol pills and a small terminal"
-    },
-    "application": {
-      "zh": "用一幅画面板打破灰白版式的开发者工具首页",
-      "en": "Developer-tool homepages that break a grey layout with one painted panel"
-    },
-    "publisher": "Fern",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:50:00+08:00"
-  },
-  {
     "id": "speakeasy",
     "name": "Speakeasy",
     "category": "landing",
@@ -6082,75 +4798,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:48:00+08:00"
-  },
-  {
-    "id": "axiom",
-    "name": "Axiom",
-    "category": "landing",
-    "tag": "Analytics",
-    "url": "https://axiom.co/",
-    "source": "link-only",
-    "focus": {
-      "zh": "黑底，右上角几道橙色斜线：两行大标题、两行说明、橙色主按钮 → 一块深色产品界面：顶部 Query/Stream/Dashboards tab，一个三行查询，下面是数据集列表、字段列表和一个 axiom-agent 终端对话 → 左边一段引语、右边八个客户标志的方格 → 「What worked at terabytes doesn't work at petabytes.」→ 三张深色卡：折线图、一张「Over Budget」的发票、一张架构图",
-      "en": "Black ground with a few orange diagonals top right: a two-line headline, two lines of copy, an orange primary button → a dark product interface: Query/Stream/Dashboards tabs, a three-line query, then a dataset list, a field list and an axiom-agent terminal conversation → a quotation on the left and a grid of eight customer logos on the right → “What worked at terabytes doesn’t work at petabytes.” → three dark cards: a line chart, an “Over Budget” invoice and an architecture diagram"
-    },
-    "application": {
-      "zh": "把产品界面当首屏主体的数据平台",
-      "en": "Data platforms that make the product interface the first screen"
-    },
-    "publisher": "Axiom",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:46:00+08:00"
-  },
-  {
-    "id": "honeycomb",
-    "name": "Honeycomb",
-    "category": "landing",
-    "tag": "Analytics",
-    "url": "https://www.honeycomb.io/",
-    "source": "link-only",
-    "focus": {
-      "zh": "淡蓝渐变首屏：两行标题，关键词蓝色 → 三行说明 → 蓝色实心和描边两个按钮 → 一个深色终端卡，agent 在里面查 checkout 延迟 → 灰色客户标志行 → 「One unified platform. Built for today's software.」→ 三张圆角大卡，分别是草绿、黄、浅蓝底，各放一张产品截图和一段说明",
-      "en": "A pale blue gradient first screen: a two-line headline with the key term in blue → three lines of copy → a solid and an outlined blue button → a dark terminal card where an agent investigates checkout latency → a grey customer-logo row → “One unified platform. Built for today’s software.” → three big rounded cards on grass green, yellow and light blue, each with a product screenshot and a paragraph"
-    },
-    "application": {
-      "zh": "三色大卡分栏的可观测性产品首页",
-      "en": "Observability homepages that split features into three coloured cards"
-    },
-    "publisher": "Honeycomb",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:45:00+08:00"
-  },
-  {
-    "id": "pinecone",
-    "name": "Pinecone",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://www.pinecone.io/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底带细网格线：左上「Give agents data」，data 是蓝色，一段说明，蓝色方按钮 → 右上一片由小字符组成的蓝色点阵渐变 → 顶部一个「Builder / Business Leader」切换 → 客户标志行 → 「One API key. Every way you build.」：一块代码卡，tab 是 Claude Code、Cursor、Copilot…… → 「Cost-performance at any scale」：两个下拉和一个「Get an estimate」按钮 → Nexus 一节：左边 {lower cost} 这样的等宽标签和一句说明，右边 97%、30x 的大数字",
-      "en": "White ground with fine grid lines: “Give agents data” top left with data in blue, a paragraph, a square blue button → a blue dot-gradient of tiny characters top right → a “Builder / Business Leader” switch at the top → a customer-logo row → “One API key. Every way you build.”: a code card whose tabs are Claude Code, Cursor, Copilot… → “Cost-performance at any scale”: two dropdowns and a “Get an estimate” button → a Nexus section with monospace tags like {lower cost} and a sentence on the left, big figures such as 97% and 30x on the right"
-    },
-    "application": {
-      "zh": "按读者身份切换的开发者首页",
-      "en": "Developer homepages that switch by who is reading"
-    },
-    "publisher": "Pinecone",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:44:00+08:00"
   },
   {
     "id": "x-socoloffalex-382665",
@@ -6206,52 +4853,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:42:00+08:00"
-  },
-  {
-    "id": "folk",
-    "name": "folk",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://www.folk.app/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底：等宽小字的公告「[ INTRODUCING PHONE CALL RECORDING ]」→ 两行紧排的黑体大标题 → 一句说明 → 一个邮箱输入、团队规模下拉和黑色按钮拼成的一行 → 一张灰色渐变上的产品界面：左侧导航、中间按阶段分列的客户卡、右侧带「Relation summary」的联系人侧栏 → 一张表格式的客户标志墙，左栏是评分 → 两行超大标题「Everything your team needs to manage customer relationships, end-to-end.」",
-      "en": "White ground: a small monospace announcement “[ INTRODUCING PHONE CALL RECORDING ]” → a tightly set two-line headline → one sentence → an email field, a team-size dropdown and a black button joined into one row → a product interface on a grey gradient: side navigation, client cards in stage columns, a contact sidebar with a “Relation summary” → a table-like wall of customer logos with ratings in the first column → an oversized two-line headline, “Everything your team needs to manage customer relationships, end-to-end.”"
-    },
-    "application": {
-      "zh": "紧排黑体和表格线的 CRM 首页",
-      "en": "CRM homepages with tight grotesk type and table rules"
-    },
-    "publisher": "folk",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:41:00+08:00"
-  },
-  {
-    "id": "tana",
-    "name": "Tana",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://tana.inc/",
-    "source": "link-only",
-    "focus": {
-      "zh": "米白底：一行衬线大标题「Bring your own agents into the meeting」→ 三行说明 → 一排 agent 胶囊（Claude、ChatGPT、Gemini……）→ 右侧黑色「Download for Mac」按钮 → 一张粉紫到杏色渐变上的视频会议界面，旁边浮着一块深色的 agent 面板 → 七个合规胶囊（SOC 2、GDPR……）→ 居中的四行衬线引语和署名 → 「Your meetings. Minus the homework.」和一排场景 tab，下面是带屏幕共享的会议截图和三个状态胶囊",
-      "en": "Off-white ground: one serif headline, “Bring your own agents into the meeting” → three lines of copy → a row of agent pills (Claude, ChatGPT, Gemini…) → a black “Download for Mac” button on the right → a video-call interface on a pink-to-apricot gradient with a dark agent panel floating beside it → seven compliance pills (SOC 2, GDPR…) → a centred four-line serif quotation with attribution → “Your meetings. Minus the homework.” with a row of scenario tabs, a screen-share meeting screenshot and three status pills below"
-    },
-    "application": {
-      "zh": "衬线标题加胶囊标签的 AI 会议工具首页",
-      "en": "AI meeting-tool homepages with serif headlines and pill labels"
-    },
-    "publisher": "Tana",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:40:00+08:00"
   },
   {
     "id": "x-secondeight_-999903",
@@ -6332,29 +4933,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T17:37:00+08:00"
   },
   {
-    "id": "descript",
-    "name": "Descript",
-    "category": "landing",
-    "tag": "Creative",
-    "url": "https://www.descript.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "酒红底：等宽小字眉标「AI VIDEO EDITOR」→ 两行白色衬线大标题 → 两行说明 → 珊瑚红按钮 → 一张编辑器截图，右侧叠着一块白色「Underlord」对话卡 → 一句带客户名的说明和灰色媒体标志行 → 三张黑色证言卡，各带公司标志 → 「The whole workflow, right here」衬线标题和 Record、Edit、Refine、Share、Multiply 五个 tab",
-      "en": "Wine-red ground: a small monospace kicker “AI VIDEO EDITOR” → a two-line white serif headline → two lines of copy → a coral button → an editor screenshot with a white “Underlord” chat card laid over its right side → one sentence naming customers and a grey media-logo row → three black testimonial cards with company logos → a serif “The whole workflow, right here” and five tabs: Record, Edit, Refine, Share, Multiply"
-    },
-    "application": {
-      "zh": "深底衬线的创作工具首页",
-      "en": "Creative-tool homepages in serif on a dark ground"
-    },
-    "publisher": "Descript",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:36:00+08:00"
-  },
-  {
     "id": "x-nitishkmrk-546145",
     "name": "Playful thumbs feedback",
     "category": "practice",
@@ -6385,107 +4963,6 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "addedAt": "2026-11-13T17:35:00+08:00"
-  },
-  {
-    "id": "lottiefiles",
-    "name": "LottieFiles",
-    "category": "landing",
-    "tag": "Creative",
-    "url": "https://lottiefiles.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底：顶部一张「LAUNCH WEEK」公告卡 → 左侧四行特大黑体标题，右侧一群彩色的卡通角色（星星、橙子、三角、机器人）→ 两个按钮 → 四张带彩色图标的小卡（Tiny、Motion Tokens、Interactive、Dev ready）→ 一行客户标志 → 一排作品卡：Walmart、The Washington Post、Canva、CNN 各一张插画 → 黑色区块「Your motion creation, simplified」和五个产品 tab",
-      "en": "White ground: a “LAUNCH WEEK” announcement card on top → a four-line extra-large headline on the left and a crowd of colourful cartoon characters (a star, an orange, a triangle, a robot) on the right → two buttons → four small cards with coloured icons (Tiny, Motion Tokens, Interactive, Dev ready) → a customer-logo row → a row of work cards, one illustration each for Walmart, The Washington Post, Canva and CNN → a black block, “Your motion creation, simplified”, with five product tabs"
-    },
-    "application": {
-      "zh": "用角色插画和作品墙介绍动效工具的首页",
-      "en": "Motion-tool homepages that lead with character illustration and a work wall"
-    },
-    "publisher": "LottieFiles",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:34:00+08:00"
-  },
-  {
-    "id": "fillout",
-    "name": "Fillout",
-    "category": "landing",
-    "tag": "SaaS",
-    "url": "https://www.fillout.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "一幅插画城市天空做整屏背景：居中两行白色标题，一句说明，一个「描述你要的表单」输入框和三个示例胶囊 → 六个产品 tab（Forms、Scheduling、PDF……）横排在一张白色大卡顶部，卡内左文右图：预约日历界面叠在粉色面板上 → 灰色客户标志行 → 「100,000+ organizations」和两张评分卡 → 「It all starts with a form」和两张并排的「Build with AI」「Build with drag and drop」卡",
-      "en": "An illustrated city sky as the full-screen backdrop: a centred two-line white headline, one sentence, a “describe the form you want” box and three example pills → six product tabs (Forms, Scheduling, PDF…) across the top of a big white card, text left and image right inside, a booking-calendar interface over a pink panel → a grey customer-logo row → “100,000+ organizations” with two rating cards → “It all starts with a form” and two side-by-side cards, “Build with AI” and “Build with drag and drop”"
-    },
-    "application": {
-      "zh": "插画背景上的表单工具首页",
-      "en": "Form-tool homepages on an illustrated backdrop"
-    },
-    "publisher": "Fillout",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:33:00+08:00"
-  },
-  {
-    "id": "brex",
-    "name": "Brex",
-    "category": "landing",
-    "tag": "Fintech",
-    "url": "https://www.brex.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底：左侧两行黑体大标题、一句说明、邮箱输入加橙色按钮、一个播放链接 → 右侧一张白色桌面上的黑色卡片和手机照片，橙色细线和十字点缀 → 淡紫灰底的「Trusted by 35,000+ top companies.」和两行灰色标志 → 「The card is just the start.」→ 五张灰色小卡，各带标题、说明和一张小界面图 → 「Solutions for every stage of growth.」三张橙色调人物照片",
-      "en": "White ground: a two-line grotesk headline, one sentence, an email field with an orange button and a play link on the left → a photo of a black card and a phone on a white desk on the right, with fine orange lines and crosses → “Trusted by 35,000+ top companies.” on pale lavender with two rows of grey logos → “The card is just the start.” → five grey cards, each a title, a sentence and a small interface image → “Solutions for every stage of growth.” with three orange-toned portraits"
-    },
-    "application": {
-      "zh": "金融产品的白底实物照片首页",
-      "en": "Fintech homepages with product photography on white"
-    },
-    "publisher": "Brex",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:32:00+08:00"
-  },
-  {
-    "id": "x-mrncst-643645",
-    "name": "Resize handle on a side panel",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/mrncst/status/2111112939889643645",
-    "source": "link-only",
-    "focus": {
-      "zh": "一个深色的「Brand Context Records」侧栏：左边是一张绿色节点的关系图，侧栏边缘有一个小小的拖拽把手，光标靠近时把手显现，拖动时侧栏变宽变窄，图随之让位；作者说这个把手的做法来自 Jamie Merrill 的一条帖子，自己在 Profound 的新项目里实现了一遍",
-      "en": "A dark “Brand Context Records” side panel: a graph of green nodes on the left, and a tiny drag handle on the panel’s edge that appears as the pointer nears and widens or narrows the panel while the graph makes room; the author says the handle comes from a post by Jamie Merrill and was reimplemented in a new project at Profound"
-    },
-    "application": {
-      "zh": "面板边缘的拖拽把手",
-      "en": "Drag handles on panel edges"
-    },
-    "publisher": "Mariana Castilho (@mrncst)",
-    "kind": "social-post",
-    "designer": "Mariana Castilho",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2111112939889643645",
-      "author": "Mariana Castilho",
-      "handle": "mrncst",
-      "date": "2026-10-16",
-      "lang": "en",
-      "text": "loved this small handle so much i implemented it in a new project we're shipping soon at @profound https://t.co/rPMCS3JLji",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T17:31:00+08:00"
   },
   {
     "id": "wise",
@@ -6555,61 +5032,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:28:00+08:00"
-  },
-  {
-    "id": "x-jsngr-648801",
-    "name": "Mainframe designed inside Mainframe",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/jsngr/status/2120181097363648801",
-    "source": "link-only",
-    "focus": {
-      "zh": "在 Mainframe 自己的画布里设计和运行 Mainframe：一个无边框的大画布上放着产品的前端界面（「Today」的待办列表）和一个聊天面板，右侧是 Frame 的属性和一个「Create PR」按钮，底部是一条工具条；对话框里输入后，画布上的界面跟着更新；作者说前端和后端都在这块画布上跑",
-      "en": "Designing and running Mainframe inside Mainframe’s own canvas: a borderless canvas holds the product’s front end (a “Today” to-do list) and a chat panel, Frame properties and a “Create PR” button on the right, a toolbar along the bottom; typing in the chat updates the interface on the canvas, and the author says the whole front end and back end run on this canvas"
-    },
-    "application": {
-      "zh": "画布式的设计加运行环境",
-      "en": "Canvas-based design-and-run environments"
-    },
-    "publisher": "Jordan Singer (@jsngr)",
-    "kind": "social-post",
-    "designer": "Jordan Singer",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2120181097363648801",
-      "author": "Jordan Singer",
-      "handle": "jsngr",
-      "date": "2026-11-10",
-      "lang": "en",
-      "text": "we design and build @mainframe inside of Mainframe\n\nhere's our full frontend and backend running on our canvas https://t.co/GAFcS5AFZN",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T17:27:00+08:00"
-  },
-  {
-    "id": "ladybird",
-    "name": "Ladybird",
-    "category": "landing",
-    "tag": "Developer",
-    "url": "https://ladybird.org/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底，右上角一团淡紫光晕：两行细黑体标题 → 两句说明，一个紫色链接 → 两个描边按钮 → 一张浏览器截图，窗口里打开着维基百科的瓢虫词条 → 两段大号正文 → 一块深紫到靛蓝渐变的区块「What makes Ladybird different」，三栏各一个标题和一段说明，栏顶一条细线 → 「News」列表",
-      "en": "White ground with a lilac glow top right: a two-line light grotesk headline → two sentences with a purple link → two outlined buttons → a browser screenshot showing the Wikipedia article on ladybirds → two paragraphs of large body text → a deep purple-to-indigo gradient block, “What makes Ladybird different”, three columns each with a title and a paragraph under a hairline → a “News” list"
-    },
-    "application": {
-      "zh": "非营利项目的克制首页",
-      "en": "Restrained homepages for a non-profit project"
-    },
-    "publisher": "Ladybird Browser Initiative",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:26:00+08:00"
   },
   {
     "id": "wispr",
@@ -6711,29 +5133,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:22:00+08:00"
-  },
-  {
-    "id": "fellow",
-    "name": "Fellow",
-    "category": "landing",
-    "tag": "Commerce",
-    "url": "https://fellowproducts.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "深灰顶栏下一张整宽的照片九宫格：浓缩咖啡机、人物、调酒套装、早餐、黑色咖啡机各占一格，左下格是「Holiday Gift Guides」的标题和说明 → 「Shop by category」四张浅灰底的产品图（Mixology Set、Coffee Maker、Kettles、Espresso）→ 左文右图的日历礼盒一节，一只手举着印着「24」的咖啡豆袋 → 整屏的灰墙木桌场景，红黑的浓缩咖啡机和「Espresso, evolved.」",
-      "en": "Under a dark grey nav, a full-width photo grid: an espresso machine, a person, a cocktail set, breakfast and a black coffee maker each in a cell, with a “Holiday Gift Guides” title and blurb in the lower-left cell → “Shop by category” with four products on light grey (Mixology Set, Coffee Maker, Kettles, Espresso) → a text-left, image-right advent-calendar section with a hand holding a bean bag printed “24” → a full-screen grey-wall, wooden-table scene with a red-and-black espresso machine and “Espresso, evolved.”"
-    },
-    "application": {
-      "zh": "器物品牌的照片网格首页",
-      "en": "Photo-grid homepages for an objects brand"
-    },
-    "publisher": "Fellow",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-13",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "addedAt": "2026-11-13T17:21:00+08:00"
   },
   {
     "id": "poppi",
@@ -6887,38 +5286,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-nfarina-083943",
-    "name": "Kindle iOS page-turn swipe: stock vs. patched",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/nfarina/status/2118420136118083943",
-    "source": "link-only",
-    "focus": {
-      "zh": "对比左右两台设备上的同一阅读页面：左为亚马逊原版 Kindle iOS 应用，右为作者 Nick Farina 修改滑动识别与翻页动画后的版本；观察手指滑动时页面的响应方式与过渡效果（右侧画面中出现文字运动模糊的翻页过渡）。",
-      "en": "Compare the same reading page on two devices side by side: Amazon's stock Kindle iOS app on the left and Nick Farina's version on the right, with his changes to swipe detection and the page-turn animation. Watch how each page responds to the finger swipe and how the turn transitions. On the right, the text shows motion blur mid-turn."
-    },
-    "application": {
-      "zh": "电子阅读器翻页手势与过渡动画",
-      "en": "E-reader page-turn gestures and transition animation"
-    },
-    "publisher": "Nick Farina (@nfarina)",
-    "kind": "social-post",
-    "designer": "Nick Farina",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T01:29:56.997Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2118420136118083943",
-      "author": "Nick Farina",
-      "handle": "nfarina",
-      "date": "2026-11-05",
-      "lang": "en",
-      "text": "So…I was very annoyed with Kindle, then remembered Unfairplay. I asked 6.1 Sol to \"fix\" the iOS app by patching the binary directly and adjusting the swipe detection and animation. And it f*cking DID IT. Shitty Amazon version on left, patched version on right.\n\nI'm scared https://t.co/NTYmjtJCGo",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-lexnlin-238295",
     "name": "Claude logo animation: 3D book pages fold into the mark",
     "category": "practice",
@@ -6948,38 +5315,6 @@ export const inspirationItems = [
       "date": "2026-11-10",
       "lang": "en",
       "text": "Claude logo animation made with Fable 5.2 high",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-dieegosf-331084",
-    "name": "Design documentation canvas with UI states and copy specs",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/dieegosf/status/2122721932659331084",
-    "source": "link-only",
-    "focus": {
-      "zh": "研究作者如何在同一画布上把界面文档化：每个组件旁配有说明文字、状态矩阵（默认、悬停、按下、聚焦、禁用）、用量额度卡片的多种状态变体、事件与界面响应对照表，以及逐步提问的表单流程，使界面设计可以被直接复用。",
-      "en": "Study how the author documents an interface on a single canvas: each component sits beside written rationale, a state matrix (default, hover, pressed, focus, disabled), usage-credit cards shown in several state variants, a table pairing events with UI responses, and a step-by-step question flow, so the screens can be reused directly."
-    },
-    "application": {
-      "zh": "产品设计系统与界面规格文档",
-      "en": "Product design systems and UI spec documentation"
-    },
-    "publisher": "Diego Fernandes (@dieegosf)",
-    "kind": "social-post",
-    "designer": "Diego Fernandes",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T01:29:56.997Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2122721932659331084",
-      "author": "Diego Fernandes",
-      "handle": "dieegosf",
-      "date": "2026-11-17",
-      "lang": "pt",
-      "text": "quando eu falo sobre documentação de design\n\ncom tudo isso aí, as telas que meus agentes desenham no Paper saem 90% sem qualquer tipo de ajuste, eu no máximo mexo em algum fluxo que ficou estranho\n\n(eu nem to mostrando tudo no vídeo)",
       "hasMedia": true
     }
   },
@@ -7241,67 +5576,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-rashedatj-387724",
-    "name": "Isometric winding-road lesson map in a mobile app",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/RashedatJ/status/2118795397770387724",
-    "source": "link-only",
-    "focus": {
-      "zh": "研究如何把课程进度做成可滚动的等距视角蜿蜒道路地图：圆形节点代表课时，沿路布置小场景插画，顶部固定深色模块卡片和橙色行动按钮，并与设计稿逐一对照还原。",
-      "en": "Study how lesson progress becomes a scrollable isometric winding-road map: round nodes mark lessons, small illustrated scenes sit along the road, and a pinned dark module card with an orange action button stays on top, shown side by side with the design file."
-    },
-    "application": {
-      "zh": "移动学习应用的课程进度地图",
-      "en": "Course progress maps in mobile learning apps"
-    },
-    "publisher": "Engr. Rashedat (@RashedatJ)",
-    "kind": "social-post",
-    "designer": "Engr. Rashedat",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T02:04:23.161Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2118795397770387724",
-      "author": "Engr. Rashedat",
-      "handle": "RashedatJ",
-      "date": "2026-11-06",
-      "lang": "en",
-      "text": "When it comes to converting designs to code perfectly, leave it for me. \nMy manger was skeptical about how doable this UI was and I built a perfect implementation regardless. This feature is available to Koyology subscribers on the koyo mobile app. \n\nThe design vs The mobile app https://t.co/HIwDrU586X",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "yt-v3tbi0I9xrc",
-    "name": "Broadway Magic Hour wordmark animation",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://www.youtube.com/watch?v=v3tbi0I9xrc",
-    "source": "link-only",
-    "focus": {
-      "zh": "研究黑底白色高对比衬线字标“BROADWAY MAGIC HOUR”的两行排版，以及画面中第二行只出现一部分、字标在不同帧中大小不同的出现方式。",
-      "en": "Study the two-line white high-contrast serif wordmark \"BROADWAY MAGIC HOUR\" on black, and how it appears in the frames: the second line only partly formed in one, and the mark shown at different sizes across frames."
-    },
-    "application": {
-      "zh": "演出或活动品牌的字标片头",
-      "en": "Wordmark intros for show or event brands"
-    },
-    "publisher": "AnimotionsStudio",
-    "kind": "youtube-video",
-    "designer": null,
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T07:57:29.703Z",
-    "verification": "public-video",
-    "mobile": "not-tested",
-    "video": {
-      "platform": "youtube",
-      "id": "v3tbi0I9xrc",
-      "channel": "AnimotionsStudio",
-      "channelUrl": "https://www.youtube.com/@AnimotionsStudio"
-    }
-  },
-  {
     "id": "geoform",
     "name": "GEOFORM®",
     "category": "landing",
@@ -7324,30 +5598,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/geoform"
-  },
-  {
-    "id": "fonting",
-    "name": "Fonting",
-    "category": "landing",
-    "tag": "Creative",
-    "url": "https://www.fonting.co/",
-    "source": "link-only",
-    "focus": {
-      "zh": "居中的极简首屏：小号副文案“Font manager for Mac.”，下接超大紧排标题“A home for your fonts.”，黑色胶囊按钮“Download for Mac”配“$79. No subscription.” → 一排六张高饱和色块卡片，各用一个字形展示字体分类（Serif、Grotesque、Italic、Display、Monospace、Variable） → “Your fonts, wherever you go.”配简化的应用窗口模型“My font library”，沿用同色图标 → “Your library, in your pocket.”配 App Store 按钮和 iPhone 截图。",
-      "en": "Centered minimal hero: small kicker \"Font manager for Mac.\" over a huge tightly tracked \"A home for your fonts.\", black pill \"Download for Mac\" with \"$79. No subscription.\" → row of six saturated color tiles, each showing one glyph per category (Serif, Grotesque, Italic, Display, Monospace, Variable) → \"Your fonts, wherever you go.\" with a simplified \"My font library\" window reusing the tile colors → \"Your library, in your pocket.\" with App Store button and iPhone mockups."
-    },
-    "application": {
-      "zh": "Mac 工具或设计类应用的产品落地页",
-      "en": "Landing pages for Mac utilities or design-tool apps"
-    },
-    "publisher": "Fonting",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-22",
-    "addedAt": "2026-11-22T12:23:03.713Z",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "via": "https://onepagelove.com/fonting"
   },
   {
     "id": "justinschueler",
@@ -7581,30 +5831,6 @@ export const inspirationItems = [
       "text": "Stop-motion using AI\n\nPrompt in CS👇",
       "hasMedia": true
     }
-  },
-  {
-    "id": "thebrinkagency",
-    "name": "The Brink",
-    "category": "landing",
-    "tag": "Studio",
-    "url": "https://thebrinkagency.com/",
-    "source": "link-only",
-    "focus": {
-      "zh": "全屏微距花卉3D场景主视觉，叠加白色大字标题\"Bold Dutch Design, Engineered for Tomorrow\"与服务简介，右上角为白色胶囊按钮\"Let's talk\" → 白底居中的黑色大字宣言\"Turn your ideas into reality with bold & effective Dutch design.\"，下方小黑点，左下角悬浮\"Watch Our Showreel\"缩略卡片 → 错落双列作品网格：右列为绿色跑车渲染图配标题\"Bringing the Preliator to life.\"与灰色标签\"3D Technology, Ai-Powered content\"，左列为\"THE MORNING\"案例，两列高度错开。",
-      "en": "Full-bleed macro 3D flower scene with large white headline \"Bold Dutch Design, Engineered for Tomorrow\" and a services blurb, white pill \"Let's talk\" top right → centered black statement on white, \"Turn your ideas into reality with bold & effective Dutch design.\", small black dot, floating \"Watch Our Showreel\" thumbnail card bottom left → staggered two-column work grid: green sports car render with \"Bringing the Preliator to life.\" and grey tags \"3D Technology, Ai-Powered content\", offset \"THE MORNING\" case."
-    },
-    "application": {
-      "zh": "创意/3D工作室官网首页与错落式作品集网格",
-      "en": "Creative/3D studio homepages and staggered portfolio grids"
-    },
-    "publisher": "The Brink",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-26",
-    "addedAt": "2026-11-26T07:00:27.124Z",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "via": "https://minimal.gallery/the-brink-agency/"
   },
   {
     "id": "glebich",
@@ -7841,30 +6067,6 @@ export const inspirationItems = [
     "via": "https://www.csswinner.com/details/ux-crunch/19581/"
   },
   {
-    "id": "dontmatter",
-    "name": "DontMatter",
-    "category": "landing",
-    "tag": "Studio",
-    "url": "https://dontmatter.eu/",
-    "source": "link-only",
-    "focus": {
-      "zh": "顶部：Logo“//Don't Matter//”后半段倒置，旁边是实时时钟“(GMT+9)”和“ENGLISH / GREEK”语言切换 → 全屏黑红宇航员星球主视觉，底部一排项目缩略图，下方是悬浮胶囊导航“About Services Work Clients Blog Jobs Archive Contact”，角落有“click me!”圆形按钮 → 米白底“About Us”大字宣言，“matters”“development”“direction”三个词加下划线 → 底部“Works View All”胶囊按钮 → 第三屏几乎留空，只有一个黑色小方块，底部是“Our Clients View All”。",
-      "en": "Top: logo \"//Don't Matter//\" with the second word flipped, a live \"(GMT+9)\" clock and an \"ENGLISH / GREEK\" switch → full-screen black-and-red astronaut-on-planet hero, a strip of project thumbnails along the bottom, a floating pill nav \"About Services Work Clients Blog Jobs Archive Contact\" and a round \"click me!\" orb → off-white \"About Us\" statement with \"matters\", \"development\" and \"direction\" underlined → \"Works View All\" pill → near-empty screen with one black square and \"Our Clients View All\"."
-    },
-    "application": {
-      "zh": "设计工作室官网首页与品牌宣言区",
-      "en": "Agency homepages and studio manifesto sections"
-    },
-    "publisher": "DontMatter",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-28",
-    "addedAt": "2026-11-28T07:00:33.455Z",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "via": "https://minimal.gallery/dontmatter/"
-  },
-  {
     "id": "farmminerals",
     "name": "Farm Minerals",
     "category": "landing",
@@ -7913,30 +6115,6 @@ export const inspirationItems = [
     "via": "https://www.csswinner.com/details/psychoactive-studios/19580/"
   },
   {
-    "id": "mannadesign",
-    "name": "Manna",
-    "category": "landing",
-    "tag": "Studio",
-    "url": "https://www.mannadesign.net/",
-    "source": "link-only",
-    "focus": {
-      "zh": "米灰底上的超大无衬线标题\"Be seen for the business you have become.\"，末词\"become\"用灰色，右侧短介绍配黑色\"Book an Intro Call\"箭头按钮 → 灰度客户Logo条 → 带暂停键的横向项目图片带 → 深色区块：等宽小标签\"WHERE YOU ARE NOW\"，大段陈述由白渐变为灰；右栏\"ABOUT MANNA\"，含\"20+ Years of expertise\"和创始人卡片 → 浅色底大字客户引言。",
-      "en": "Oversized sans headline \"Be seen for the business you have become.\" on warm off-white, last word \"become\" in grey, short intro and black \"Book an Intro Call\" arrow button → greyscale client logo strip → sliding project image band with a pause control → dark section: mono labels \"WHERE YOU ARE NOW\", statement text fading from white to grey, \"ABOUT MANNA\" column with \"20+ Years of expertise\" and a founder card → large client quote on a light background."
-    },
-    "application": {
-      "zh": "品牌与网站设计工作室官网首页",
-      "en": "Branding and web design studio homepages"
-    },
-    "publisher": "Manna",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-28",
-    "addedAt": "2026-11-28T07:00:33.455Z",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "via": "https://onepagelove.com/manna"
-  },
-  {
     "id": "slowrat",
     "name": "SLOWRAT",
     "category": "landing",
@@ -7959,30 +6137,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/slowrat/"
-  },
-  {
-    "id": "muesli",
-    "name": "Muesli",
-    "category": "landing",
-    "tag": "AI",
-    "url": "https://www.muesli.ing/",
-    "source": "link-only",
-    "focus": {
-      "zh": "居中大标题“Talk to your books. Keep what you learn.”配黑色“Start reading”按钮 → “At your desk / On the bus / In bed”分段切换，下方是浏览器框产品演示，带橙色引文竖线、录音条“…um”和“Esc to cancel”，背景有渐变橙色圆点 → 月桂叶装饰的“#3 Project of the Week”徽章 → “Turn reading into doing.”便当格卡片，每张上半是界面片段、下半是标题加说明，如“The point, before you start”",
-      "en": "Large centered headline \"Talk to your books. Keep what you learn.\" with a black \"Start reading\" button → \"At your desk / On the bus / In bed\" segmented toggle above a browser-frame demo: orange quote rule, \"…um\" recording bar with \"Esc to cancel\", and a fading orange dot pattern behind → laurel-framed \"#3 Project of the Week\" badge → \"Turn reading into doing.\" bento cards, each with a UI snippet on top and a title plus caption below, e.g. \"The point, before you start\""
-    },
-    "application": {
-      "zh": "AI 阅读或消费类应用落地页，用界面片段展示功能",
-      "en": "Landing pages for AI reading or consumer apps that show features as UI snippets"
-    },
-    "publisher": "Muesli",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-11-28",
-    "addedAt": "2026-11-28T07:00:33.455Z",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "via": "https://onepagelove.com/muesli"
   },
   {
     "id": "seeingdouble",
@@ -9147,48 +7301,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "bilibili-BV1yxr9B8EjY",
-    "name": "Night Watchman's Lullaby: who answers at night",
-    "category": "practice",
-    "tag": "Live-action style",
-    "ai": true,
-    "url": "https://www.bilibili.com/video/BV1yxr9B8EjY/",
-    "source": "link-only",
-    "focus": {
-      "zh": "《守夜人与摇篮曲》：一个上了年纪的保安在岗亭里一边啃馒头，一边对手机里的“小爱老师”说话；另一头，一位抱着孩子的年轻母亲在挤满工位的厂房里通宵做标注——屏幕提示“标注员手动回复语料”。他收到的安慰，原来是另一个睡不够的人一字一字打的。最后裂屏上亮起“生命本身就是答案”。",
-      "en": "Night Watchman's Lullaby: an older security guard eats a steamed bun in his booth and talks to “Teacher Xiao’ai” on his phone. Elsewhere a young mother, baby on her lap, labels data all night in a packed warehouse; the screen reads “annotator replies manually”. His comfort is typed word by word by another person short of sleep. His cracked screen ends on “life itself is the answer”."
-    },
-    "application": {
-      "zh": "把“机器在陪你”翻过来：屏幕那头其实也是一个人。",
-      "en": "Flip ‘the machine keeps you company’: there is a person on the other side of the screen too."
-    },
-    "publisher": "疯四娘",
-    "kind": "platform-video",
-    "designer": "疯四娘",
-    "checkedAt": "2026-12-01",
-    "addedAt": "2026-12-01T10:00:04.000Z",
-    "verification": "public-video",
-    "mobile": "not-tested",
-    "video": {
-      "platform": "bilibili",
-      "id": "BV1yxr9B8EjY",
-      "channel": "疯四娘",
-      "channelUrl": "https://space.bilibili.com/8600611",
-      "date": "2026-01-17",
-      "seconds": 472,
-      "poster": {
-        "url": "https://i0.hdslb.com/bfs/archive/ac3ffee2f3eadf8208f6e6007c7cad7f95e92bb4.jpg@640w_360h_1c.webp",
-        "width": 640,
-        "height": 360
-      }
-    },
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
     "id": "bilibili-BV1tFApzYEPb",
     "name": "Paper Phone: a call to grandma",
     "category": "practice",
@@ -9863,34 +7975,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "screen-studio",
-    "name": "Screen Studio",
-    "category": "product",
-    "tag": "Editor",
-    "url": "https://screen.studio/",
-    "source": "link-only",
-    "focus": {
-      "zh": "黑底居中渐变紫的应用图标和 Product Hunt「#1 Product of the Day」徽章，大标题「Beautiful screen recordings, in minutes.」，一句点出 zooms、motion、sound、framing 的说明和紫色「Download for Mac」→ 往下是编辑器本身：录下的表格操作画面带圆角人像画中画，底部一条黄色缩放轨和一条紫色剪辑轨，右侧面板是背景壁纸和边距滑块 → 播放时画面跟着光标放大，时间轴上的缩放段落和画面同步",
-      "en": "A violet gradient app icon and a Product Hunt \"#1 Product of the Day\" badge centred on black, the headline \"Beautiful screen recordings, in minutes.\", one line naming zooms, motion, sound and framing, and a violet \"Download for Mac\" → below, the editor itself: a recorded spreadsheet session with a rounded webcam bubble, a yellow zoom track and a violet clip track along the bottom, and a right panel of backdrop wallpapers and padding sliders → as it plays the frame zooms after the cursor, in step with the zoom segments on the timeline"
-    },
-    "application": {
-      "zh": "编辑器类产品首页：直接放能播放的编辑器，让时间轴上的轨道和画面变化对得上",
-      "en": "Editor product homepages: show the editor playing, with the timeline tracks matching what happens in the frame"
-    },
-    "publisher": "Screen Studio",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T12:05:00+08:00",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
     "id": "cosmos",
     "name": "Cosmos",
     "category": "product",
@@ -9919,62 +8003,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "linear-pricing",
-    "name": "Linear Pricing",
-    "category": "landing",
-    "tag": "Pricing",
-    "url": "https://linear.app/pricing",
-    "source": "link-only",
-    "focus": {
-      "zh": "黑底左上一个「Pricing」，下面四列 Free、Basic、Business、Enterprise 平铺，没有卡片边框，只用细线和对勾列出功能，Basic 和 Business 各带一个「Billed yearly」开关，只有 Business 的「Get started」是浅色实心 → 「Trusted by more than 50,000 companies」和一排白色标志 → 对比表：顶部四个方案名吸顶跟随，左列功能名，悬停时整行变亮并弹出说明（如 Pulse），Business 才有的功能用灰叉区分",
-      "en": "\"Pricing\" top left on black, then four columns, Free, Basic, Business and Enterprise, laid out flat with no card borders, features listed with hairlines and ticks; Basic and Business each carry a \"Billed yearly\" toggle, and only Business has a light solid \"Get started\" → \"Trusted by more than 50,000 companies\" with a row of white logos → the comparison table: the four plan names stick to the top as you scroll, features down the left, a hovered row brightens and shows a note (for example Pulse), and grey crosses mark what only higher plans include"
-    },
-    "application": {
-      "zh": "定价页：方案列去掉卡片框，只靠对齐和一个实心按钮标出推荐方案；对比表的表头吸顶",
-      "en": "Pricing pages: drop the card frames from plan columns and mark the recommended plan with alignment and one solid button; keep the comparison header sticky"
-    },
-    "publisher": "Linear",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T12:07:00+08:00",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
-    "id": "raycast-pricing",
-    "name": "Raycast Pricing",
-    "category": "landing",
-    "tag": "Pricing",
-    "url": "https://www.raycast.com/pricing",
-    "source": "link-only",
-    "focus": {
-      "zh": "黑底顶部一道红色斜纹光，居中 Monthly / Yearly 分段开关（Yearly 带「-20%」）→ 三张深色卡：Raycast Free、Raycast Pro+、Teams Pro+；后两张卡里还各有一条 Pro / Plus / Max 的小分段，切换后价格和功能就地变化，中间那张卡更高、按钮是白色 → 每条功能下面一行灰字解释（如 Bring Your Own Key）→ Enterprise 单独一块，左边两列管理功能、右边「Custom Pricing」",
-      "en": "A red diagonal light streak across the top of a black page and a centred Monthly / Yearly switch (Yearly marked \"-20%\") → three dark cards, Raycast Free, Raycast Pro+ and Teams Pro+; the last two each hold a small Pro / Plus / Max switch that changes price and features in place, and the middle card stands taller with a white button → every feature has one grey line of explanation below it (for example Bring Your Own Key) → Enterprise sits in its own block, two columns of admin controls on the left and \"Custom Pricing\" on the right"
-    },
-    "application": {
-      "zh": "档位多的定价页：把子档位做成卡片里的小开关，主卡片数量保持三张",
-      "en": "Pricing pages with many tiers: put sub-tiers in a small switch inside each card so the main cards stay at three"
-    },
-    "publisher": "Raycast",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T12:08:00+08:00",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
     "id": "vercel-pricing",
     "name": "Vercel Pricing",
     "category": "landing",
@@ -9994,62 +8022,6 @@ export const inspirationItems = [
     "designer": null,
     "checkedAt": "2026-12-02",
     "addedAt": "2026-12-02T12:09:00+08:00",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
-    "id": "figma-pricing",
-    "name": "Figma Pricing",
-    "category": "landing",
-    "tag": "Pricing",
-    "url": "https://www.figma.com/pricing/",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底左上一条绿色「NEW」提示，大标题「Pick your plan, choose your seats」，下面一排带彩色小图标的产品名，右侧货币选择器 → 四列方案，每个付费方案里再分 Full seat、Dev seat、Collab seat 三行价格，每种席位后面跟一串它包含的产品小图标 →「Choose Professional if you:」这样的适用人群清单 →「Compare all features」：可切换席位类型和「All features / Key features」，按产品分组、每行可展开",
-      "en": "A green \"NEW\" notice top left on white, the headline \"Pick your plan, choose your seats\", a row of product names with small coloured icons below and a currency picker on the right → four plan columns; inside each paid plan, three price rows for Full seat, Dev seat and Collab seat, each followed by a string of icons for the products that seat includes → \"Choose Professional if you:\" lists of who each plan suits → \"Compare all features\", with a seat-type picker and an \"All features / Key features\" switch, grouped by product with expandable rows"
-    },
-    "application": {
-      "zh": "按席位计费的定价页：用产品小图标说明每种席位包含什么，比文字清单更快",
-      "en": "Per-seat pricing pages: show what each seat includes with small product icons, faster to read than a text list"
-    },
-    "publisher": "Figma",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T12:10:00+08:00",
-    "verification": "official-public-source",
-    "mobile": "not-tested",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
-    "id": "attio-pricing",
-    "name": "Attio Pricing",
-    "category": "landing",
-    "tag": "Pricing",
-    "url": "https://attio.com/pricing",
-    "source": "link-only",
-    "focus": {
-      "zh": "白底居中「Revenue around the clock.」和 Monthly / Annual 分段开关（「Save 20%」）→ 四张圆角卡 Free、Plus、Pro、Ultra，每张左上一个小图标，Pro 卡描蓝边并带「Most popular」→ 「Compare plans and features ↓」后一面细线格子的客户标志墙 →「Compare plans」：吸顶表头在滚动后压缩成一行「Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo」，Pro 整列浅蓝底，按钮只有 Pro 是蓝色实心、Ultra 是黑色",
-      "en": "\"Revenue around the clock.\" centred on white with a Monthly / Annual switch (\"Save 20%\") → four rounded cards, Free, Plus, Pro and Ultra, each with a small icon top left; Pro has a blue outline and \"Most popular\" → after \"Compare plans and features ↓\", a customer logo wall in a hairline grid → \"Compare plans\": the sticky header compresses on scroll into one line, \"Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo\", the whole Pro column is tinted pale blue, and only Pro has a solid blue button, Ultra a black one"
-    },
-    "application": {
-      "zh": "定价对比表：推荐方案整列铺浅色底，滚动后表头压成一行价格",
-      "en": "Pricing comparison tables: tint the whole recommended column and compress the header into one line of prices on scroll"
-    },
-    "publisher": "Attio",
-    "kind": "official-site",
-    "designer": null,
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T12:11:00+08:00",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "translations": {
@@ -10397,44 +8369,6 @@ export const inspirationItems = [
       "date": "2026-10-07",
       "lang": "en",
       "text": "[L1nk in Thread]\nEarlier this year, I launched a new creative portfolio with a developer. It was elaborate, heavily designed, animated, and I genuinely loved what we made.\n\nThen I decided to build another one from scratch 😅\n\nThis time, I built it with Codex, Claude, and https://t.co/IIIiQ5GVog",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-dannpetty-913262",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "Reframe: post images from a screenshot, built in Figma Make",
-    "category": "practice",
-    "tag": "Interaction",
-    "ai": true,
-    "url": "https://x.com/DannPetty/status/2028702483585913262",
-    "source": "link-only",
-    "focus": {
-      "zh": "作者做完项目不想再开 Figma 做配图，就在 Figma Make 里做了 Reframe：贴进一张网页截图，自动出一整排排版方案，背景可以换木纹、像素、网点，调完按 1x 或 2x 下载。视频里作者边讲边演示。",
-      "en": "Not wanting to reopen Figma for a post image after each project, the maker built Reframe in Figma Make: paste a site screenshot and a grid of layout options appears, backgrounds switch between wood grain, pixels and halftone, then download at 1x or 2x. The maker talks through it on camera."
-    },
-    "application": {
-      "zh": "设计师用 AI 先给自己做小工具，解决一个重复动作",
-      "en": "A designer using AI to build a small tool for one chore they repeat"
-    },
-    "publisher": "DANN© (@DannPetty)",
-    "kind": "social-post",
-    "designer": "Dann Petty",
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T09:09:49.820Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2028702483585913262",
-      "author": "DANN©",
-      "handle": "DannPetty",
-      "date": "2026-03-03",
-      "lang": "en",
-      "text": "After I finish a design project,\nthe last thing I want to do is open Figma again just to make a post image.\n\nI usually default to a plain screenshot.\n\nThat’s why I built Reframe.\n(Entirely in @Figma Make!)\n\nPaste any image — and an entire grid of layout options generates https://t.co/fvUA85w0LM",
       "hasMedia": true
     }
   },
@@ -11836,14 +9770,14 @@ export const inspirationTopics = [
     "id": "saas-home",
     "title": { "zh": "SaaS 首页", "en": "SaaS homepages" },
     "task": { "zh": "为一个数字产品的首页找结构参考：主张、产品画面和行动入口如何排序。", "en": "Find structure for a digital product's homepage: how the claim, product view and call to action are ordered." },
-    "items": ["linear", "notion", "raycast", "resend", "cursor", "v0", "impeccable", "framer", "obsidian", "plausible"],
+    "items": ["linear", "raycast", "resend", "cursor", "impeccable"],
     "linksCheckedAt": "2026-10-29"
   },
   {
     "id": "startup-home",
     "title": { "zh": "初创公司首页", "en": "Startup homepages" },
     "task": { "zh": "看初创公司怎样在一屏内讲清产品，并用产品画面、数字或代码建立信任。", "en": "See how startups explain the product in one screen and earn trust with product views, numbers or code." },
-    "items": ["attio", "ramp", "cal-com", "rive", "tldraw", "pitch", "linear", "resend", "raycast", "cursor", "v0"],
+    "items": ["ramp", "cal-com", "rive", "linear", "resend", "raycast", "cursor"],
     "linksCheckedAt": "2026-11-01"
   }
 ];

@@ -8,15 +8,6 @@
     "width": 1200,
     "height": 630
   },
-  "notion": {
-    "image": "https://www.notion.com/front-static/meta/teams-and-agents.jpg",
-    "title": "The AI workspace that works for you. | Notion",
-    "description": "Build Custom Agents, search across all your apps, and automate busywork. The AI workspace where teams get more done, faster.",
-    "lang": "en-us",
-    "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1250
-  },
   "raycast": {
     "image": "https://www.raycast.com/opengraph-image-pwu6ef.png?opengraph-image.1f-98etzkaz5s.png",
     "title": "Raycast - Your shortcut to everything",
@@ -43,15 +34,6 @@
     "fetchedAt": "2026-11-13",
     "width": 2401,
     "height": 1260
-  },
-  "v0": {
-    "image": "https://v0.app/chat/api/og",
-    "title": "v0 by Vercel - Build Full-Stack Web Apps with AI",
-    "description": "Your collaborative AI assistant to design, iterate, and scale full-stack applications for the web.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
   },
   "impeccable": {
     "image": "https://impeccable.style/og-image-v6.png",
@@ -98,15 +80,6 @@
     "width": 1200,
     "height": 630
   },
-  "attio": {
-    "image": "https://a.storyblok.com/f/234930/1200x630/df480627b4/attio-og-image.jpg",
-    "title": "Attio: The CRM for agentic revenue",
-    "description": "The system for revenue teams to build pipeline, accelerate deals, and grow accounts around the clock.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
   "ramp": {
     "image": "https://next.ramp.com/assets/images/default-og-image.jpg",
     "title": "Spend Management, Corporate Cards & Accounts Payable Solutions | Ramp",
@@ -134,24 +107,6 @@
     "width": 1200,
     "height": 630
   },
-  "tldraw": {
-    "image": "https://cdn.sanity.io/images/ij3ytvrl/production/9bbdab1656512165d2426e787a553be0a8fd60a6-512x256.webp?w=1200&fit=max",
-    "title": "tldraw: Infinite Canvas SDK for React",
-    "description": "The tldraw SDK provides tools, services, and APIs to build beautiful whiteboards and infinite canvas applications with real-time collaboration and a powerful React-based canvas.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 512,
-    "height": 256
-  },
-  "pitch": {
-    "image": "https://framerusercontent.com/assets/WJrArV3ktU515VCNK75vEu7SjNg.jpg",
-    "title": "The AI presentation workspace",
-    "description": "Pitch is the collaborative presentation platform for teams that want to create, share, and deliver better work.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
   "figma": {
     "image": "https://cdn.sanity.io/images/599r6htc/regionalized/135d2170e6a27e5d4249b3e4029bc9cd1e512457-2400x1260.jpg?w=1200&q=70&fit=max&auto=format",
     "title": "Free Design Tool for Websites, Product Design & More | Figma",
@@ -160,15 +115,6 @@
     "fetchedAt": "2026-11-13",
     "width": 1200,
     "height": 630
-  },
-  "framer": {
-    "image": "https://framerusercontent.com/images/vt65Mbfi3w8ymfTyRfbmgM4Tyo.png",
-    "title": "Framer: Free website builder and AI design agent",
-    "description": "The free website builder with a design agent that takes you from idea to launch. Changes stay editable, with hosting, CMS, analytics, SEO, and AEO built in.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
   },
   "wiki": {
     "image": "https://www.notion.com/front-static/meta/global-evergreen-02.png",
@@ -179,15 +125,6 @@
     "width": 1220,
     "height": 635
   },
-  "obsidian": {
-    "image": "https://obsidian.md/images/banner.png",
-    "title": "Obsidian - Sharpen your thinking",
-    "description": "The free and flexible app for your private thoughts.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 688
-  },
   "linear-features": {
     "image": "https://linear.app/api/og/generic?title=Features&v=5",
     "title": "Features – Linear",
@@ -196,15 +133,6 @@
     "fetchedAt": "2026-11-13",
     "width": 1200,
     "height": 628
-  },
-  "asana": {
-    "image": "https://assets.asana.biz/transform/8f92fea7-093e-47f7-a498-cbf1122f79df/CN24-web-product-ui-overlay-goals",
-    "title": "Asana Work Management - Features, Uses & Product • Asana",
-    "description": "What is Asana? Read about features, how to use it, and signing up for an account. Asana has business features for your projects, workflows, goals, and team!",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1256,
-    "height": 1256
   },
   "posthog": {
     "image": "https://res.cloudinary.com/dmukukwp6/image/upload/product_analytics_d5ab5a02cb.jpg",
@@ -215,33 +143,6 @@
     "width": 1200,
     "height": 630
   },
-  "plausible": {
-    "image": "https://plausible.io/assets/images/plausible_promo.jpg",
-    "title": "Plausible Analytics",
-    "description": "Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 628
-  },
-  "first-page": {
-    "image": "https://images.ctfassets.net/spoqsaf9291f/3NOGXxdVV5dIdTht2gwssh/ba46b20f8bdf31aad2957d2905c74656/creating-a-page.png",
-    "title": "Creating a page",
-    "description": "New to Notion? Learn how to get started by adding a new page to your Notion workspace.",
-    "lang": "en-us",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "new-project": {
-    "image": "https://linear.app/api/og/docs?title=Projects",
-    "title": "Projects – Linear Docs",
-    "description": "Create Projects for features or large units of work.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 628
-  },
   "interfere": {
     "image": "https://interfere.com/og/opengraph-image.png",
     "title": "Production visibility for teams that ship fast › Interfere",
@@ -251,15 +152,6 @@
     "width": 2400,
     "height": 1260
   },
-  "displace": {
-    "image": "https://displace.agency/opengraph-image?45e30ba1bb32a4c0",
-    "title": "Displace Agency | Stores, websites and platforms",
-    "description": "We design, build and run Shopify stores, websites and custom platforms for design-led brands, from Madrid and Miami. Live on a date we write down.",
-    "lang": "en-US",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
   "orior": {
     "image": "https://www.oriorai.com/opengraph-image?e89efaff61b314ad",
     "title": "Orior AI | Create Photorealistic UGC Characters & Post Everywhere",
@@ -268,15 +160,6 @@
     "fetchedAt": "2026-11-13",
     "width": 1200,
     "height": 630
-  },
-  "nothing-to-watch": {
-    "image": "https://nothing-to-watch.port80.ch/og.jpg",
-    "title": "There's nothing to watch - Interactive Movie Discovery",
-    "description": "Discover movies through an interactive visualization. Explore tens of thousands of films in a unique force-directed voronoi diagram interface.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 800,
-    "height": 800
   },
   "shopify-editions-winter-26": {
     "image": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/share.png?v=1765212809",
@@ -309,15 +192,6 @@
     "fetchedAt": "2026-11-13",
     "width": 1600,
     "height": 900
-  },
-  "astro-dither": {
-    "image": "https://astrodither.robertborghesi.is/share.jpg",
-    "title": "ASTRODITHER — Robert Borghesi LAB — [SIGNAL. LOST. BEAUTY. FOUND. DIGITAL. CHAOS.]",
-    "description": "[SIGNAL. LOST. BEAUTY. FOUND. DIGITAL. CHAOS.] — AstroDither, an audio reactive Threejs /WebGPU experiment by Robert Borghesi on dithering and fluid simulation with TSL.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
   },
   "cathy-dolle": {
     "image": "https://cdn.sanity.io/images/7npwh62g/production/d44a83155905b03cb0ae63b31ddd05041505e594-1440x810.webp",
@@ -436,24 +310,6 @@
     "width": 1200,
     "height": 630
   },
-  "amie": {
-    "image": "https://amie.so/images/meta.png",
-    "title": "Amie - AI Note Taker",
-    "description": "Turn meeting notes into automated workflows. Handle meetings, summaries, todos and emails (soon) with your AI personal assistant.",
-    "lang": "",
-    "fetchedAt": "2026-11-13",
-    "width": 1728,
-    "height": 1117
-  },
-  "superhuman": {
-    "image": "https://superhumanstatic.com/vwfkeyj6n9ac/70d5WBekIRRrA200BtyOob/7ecef93df6ed744b4e7df600140732e1/HP-Meta-Image-8-12-2026__1_.gif",
-    "title": "Superhuman: Docs, Mail, and AI That Work Everywhere",
-    "description": "Superhuman is the AI productivity suite that gives you superpowers everywhere you work. So you can be more creative, strategic, and impactful.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 900,
-    "height": 472
-  },
   "elevenlabs": {
     "image": "https://elevenlabs.io/cover.png",
     "title": "Free AI Voice Generator & Voice Agents Platform | ElevenLabs",
@@ -462,15 +318,6 @@
     "fetchedAt": "2026-11-13",
     "width": 1200,
     "height": 630
-  },
-  "runway": {
-    "image": "https://d3phaj0sisr2ct.cloudfront.net/site/assets/homepage-og-card-v3.webp",
-    "title": "Runway | Intelligent tools for scaling content and teams.",
-    "description": "Runway is building foundational Real-World Intelligence that is changing how the world’s top brands, companies, agencies and studios are able to tell their stories.",
-    "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
   },
   "fal": {
     "image": "https://cdn.prod.website-files.com/6a72ef21c470312422dea9b3/6adaf88699e6546368a8ed62_fal-opengraph-full-stack-cyan-pink-1200x630.png",
@@ -634,24 +481,6 @@
     "width": 1200,
     "height": 630
   },
-  "trigger": {
-    "image": "https://trigger.dev/assets/og-image-hAiXVmBp.jpg",
-    "title": "Trigger.dev | The open source platform for durable AI agents",
-    "description": "Trigger.dev is the open source platform for durable AI agents and workflows in TypeScript. Long-running tasks with retries, queues, and LLM observability.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1280,
-    "height": 640
-  },
-  "mintlify": {
-    "image": "https://www.mintlify.com/_next/static/media/og.28576e75.png",
-    "title": "Mintlify - The documentation platform for agents",
-    "description": "Self-updating documentation for startups, enterprises, and agents.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1120,
-    "height": 630
-  },
   "fly": {
     "image": "https://fly.io/phx/images/og/home-8f51ecc065542ebfe86badc4143a197d.jpg?vsn=d",
     "title": "Fly.io | Deploy apps and agents on hardware-isolated VMs",
@@ -674,42 +503,6 @@
     "image": "https://groq.com/images/og.png",
     "title": "Groq is the premier neocloud for fast inference",
     "description": "Groq is the premier neocloud for fast inference. One fully integrated platform for infrastructure, inference, and control. Millions of developers run trillions of tokens on Groq every week.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "together": {
-    "image": "https://cdn.prod.website-files.com/69654e88dce9154b5f1206dd/69a49f86fc70648ca04854f6_OG-image-home.png",
-    "title": "Together AI | The AI Native Cloud",
-    "description": "Build what's next on the AI Native Cloud. Full-stack AI platform for inference, fine-tuning, and GPU clusters — powered by cutting-edge research.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "arcade": {
-    "image": "https://cdn.prod.website-files.com/61d72a2cda50bc679e28766b/6ad6296fc947c3b5328c13c5_OG%402x.jpg",
-    "title": "Arcade | AI Video Generator for Marketing Teams",
-    "description": "Arcade is the AI video platform for marketing teams. Turn an idea into a polished launch video, tutorial or social clip. Start free.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
-  },
-  "spline": {
-    "image": "https://spline.design/_next/static/immutable/media/spline_og.41onuyn8l-00s.png",
-    "title": "Spline - Free 3D Design Tool in Your Browser",
-    "description": "Spline is free 3D design and 3D modeling software in your browser. Animation, textures and real-time collaboration with AI agents for interactive web experiences.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "miro": {
-    "image": "https://framerusercontent.com/assets/Bab0War93Jeq5MpDPwqKFiyI.png",
-    "title": "AI Innovation Workspace | Miro",
-    "description": "Speed up product development from ideation to launch. Align teams, break tool silos, and ship what customers need in one AI-powered visual platform.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
     "width": 1200,
@@ -769,24 +562,6 @@
     "width": 1024,
     "height": 538
   },
-  "jitter": {
-    "image": "https://jitter.video/assets/homepage-2026-DXrOP74Y.png",
-    "title": "Jitter · A fast and simple motion design tool on the web",
-    "description": "Jitter is a collaborative motion design tool that lets you create professional animations in minutes, no matter your experience with motion.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "sketch": {
-    "image": "https://www.sketch.com/images/metadata/pages/home.jpg",
-    "title": "Sketch · Design, prototype, collaborate and handoff",
-    "description": "Sketch puts the focus back on you and your work. Made by designers, for designers.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 2000,
-    "height": 1000
-  },
   "graza": {
     "image": "https://cdn.shopify.com/s/files/1/0550/0003/9638/files/GRAZA_SG_ILLOCARD.jpg?v=1641577069",
     "title": "GRAZA | High Quality Olive Oil\n | Graza",
@@ -795,15 +570,6 @@
     "fetchedAt": "2026-11-13",
     "width": 3200,
     "height": 1749
-  },
-  "bellroy": {
-    "image": "https://bellroy-cms-images.imgix.net/default-og-image.jpg",
-    "title": "Bellroy | Considered Carry Goods: Wallets, Bags, Phone Cases & More",
-    "description": "Bellroy puts its heart, soul and countless design hours into helping the world carry with simplicity and ease. Every piece has been deeply considered, for the best of life's little moments.",
-    "lang": "",
-    "fetchedAt": "2026-11-13",
-    "width": 1277,
-    "height": 640
   },
   "remarkable": {
     "image": "https://cdn.sanity.io/images/xpujt61d/production/59cad973950c0d1b88516159950dff94e2bf73d4-2400x1260.png",
@@ -832,51 +598,6 @@
     "width": 1200,
     "height": 630
   },
-  "cuberto": {
-    "image": "https://cuberto.com/cover.png",
-    "title": "Digital Design & Development Agency",
-    "description": "Cuberto is a UI/UX design agency based in USA. We specialise in UI/UX design, branding, web, and mobile development.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "render": {
-    "image": "https://cdn.sanity.io/images/hvk0tap5/production/5a3d09340caee8e7a85e7daa6eef416b4197581e-1200x630.png?fit=max&auto=format",
-    "title": "Render | The cloud for builders",
-    "description": "Deploy and scale any app or agent from your first user to your billionth. Build faster on intuitive cloud infrastructure for the modern web.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "turso": {
-    "image": "https://turso.tech/opengraph-image.png?8abb64b5fd9d7c60",
-    "title": "Turso - Millions of Databases. One Architecture.",
-    "description": "Turso is the SQLite-based database architecture for millions of databases. Spin up a database for every user, agent, and tenant, with embedded replication, per-database encryption, and economics that scale with you.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
-  },
-  "upstash": {
-    "image": "https://upstash.com/og-home.jpg",
-    "title": "Upstash: Serverless Data Platform - Redis, Vector, Search",
-    "description": "Serverless Redis, Vector and Search databases with low latency and pay-as-you-go pricing. Upstash is the data platform for modern and AI applications — create a Redis database in seconds.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1760,
-    "height": 920
-  },
-  "workos": {
-    "image": "https://cdn.prod.website-files.com/621f54116cab10f6e9215d8b/627321b887917b110d342e2b_homepage.png",
-    "title": "WorkOS — Your app, Enterprise Ready.",
-    "description": "Developer APIs/SDKs for Enterprise Ready features like Single Sign-On, Directory Sync, Audit Logging, and more. Get started for free.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
   "inngest": {
     "image": "https://www.inngest.com/assets/homepage/open-graph-2026.png",
     "title": "Inngest - Durable Execution for Workflows & AI",
@@ -890,15 +611,6 @@
     "image": "https://temporal.io/images/open-graph/shiny.png",
     "title": "Durable Execution Solutions",
     "description": "Build invincible apps with Temporal's open source durable execution platform. Eliminate complexity and ship features faster. Talk to an expert today!",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "fern": {
-    "image": "https://buildwithfern.com/og-default.jpg",
-    "title": "Fern: Docs, SDKs, and CLIs for your API",
-    "description": "Start with OpenAPI. Generate SDKs in multiple languages, interactive API documentation, and an agent-first CLI.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
     "width": 1200,
@@ -922,55 +634,10 @@
     "width": 1200,
     "height": 630
   },
-  "axiom": {
-    "image": "https://axiom.co/opengraph-image?6ebaa6990827af23",
-    "title": "Axiom - The modern machine data platform",
-    "description": "The modern machine data platform — Petabyte-scale, schema-less ingest on a fully managed event store, so you keep every byte without the operational cost of running it yourself.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 675
-  },
-  "honeycomb": {
-    "image": "https://cdn.sanity.io/images/927dxq0h/production/006bedf3086d9e1697baebf6a8b9a88b1fd08c08-2880x1590.png?rect=0,43,2880,1505&w=1200&h=627&fit=crop",
-    "title": "Honeycomb: AI-Ready Observability Platform",
-    "description": "Honeycomb is the observability platform built for AI-era software. Fast queries, unified telemetry, and LLM observability. Used by Slack, Intercom, and Dropbox.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 627
-  },
-  "pinecone": {
-    "image": "https://www.pinecone.io/api/og/?title=Trusted+knowledge+for&highlight=AI+in+production&alignment=center",
-    "title": "The trusted AI knowledge company | Pinecone",
-    "description": "Pinecone is the trusted AI knowledge company. Its AI knowledge platform—Database, Nexus, and Marketplace—powers accurate, fast, cost-effective AI for 10,000+ customers and 1M developers worldwide.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
   "hume": {
     "image": "https://www.hume.ai/opengraph-image.jpg",
     "title": "Measure and improve real-world voice AI performance",
     "description": "Hume helps frontier labs and enterprises build more emotionally intelligent voice AI through voice-native evaluation, human judgment, and evidence that guides improvement.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "folk": {
-    "image": "https://cdn.prod.website-files.com/626be00c396339c5a816353b/6ac36f507774a775e9d11ef9_Open-graph.webp",
-    "title": "The AI CRM for your entire sales motion",
-    "description": "One platform for your entire sales motion. Prospect, engage, and close deals with the only AI CRM your team needs. Trusted by 5,000+ companies.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1590,
-    "height": 835
-  },
-  "tana": {
-    "image": "https://tana.inc/og?type=landing&page=%2F&v=151yg6a",
-    "title": "Tana - Do work in the meeting",
-    "description": "Tana is the agentic meeting platform for teams. Bring your own Claude or ChatGPT into the meeting: it gets the live transcript and the shared screen, and the work gets done while you talk. No bot joins the call.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
     "width": 1200,
@@ -993,42 +660,6 @@
     "fetchedAt": "2026-11-13",
     "width": 2400,
     "height": 1260
-  },
-  "descript": {
-    "image": "https://cdn.sanity.io/images/lsw4j9eq/production/126b70d12a747eb60c81bad5b72942f7d75041dd-1200x630.jpg?fit=max&auto=format",
-    "title": "Descript: AI Video & Audio Text-based Editor — Try Free",
-    "description": "Descript is the AI video and audio editor that makes editing as easy as editing text. Record, transcribe, edit, and publish in one tool. Try it free.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
-  },
-  "lottiefiles": {
-    "image": "https://stp-v4-cdn.lottiefiles.com/ogimage_Homepage_b5840ac00c.png",
-    "title": "LottieFiles: Download Free lightweight animations for website & apps.",
-    "description": "Effortlessly bring the smallest, free, ready-to-use motion graphics for the web, app, social, and designs. Create, edit, test, collaborate, and ship Lottie animations in no time!",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
-  },
-  "fillout": {
-    "image": "https://static.fillout.com/fillout-og-image.png",
-    "title": "Fillout | Forms that do it all",
-    "description": "Create powerful forms, surveys and quizzes your audience will answer. Store responses directly where you need them.",
-    "lang": "en-US",
-    "fetchedAt": "2026-11-13",
-    "width": 960,
-    "height": 504
-  },
-  "brex": {
-    "image": "https://www.brex.com/api/proxy-image?url=https%3A%2F%2Fbrand.brex.com%2Ftransform%2F7b10bdf8-ed31-4a40-8429-c9fe54f83aa5%2FHomepage-preview%3Fio%3Dtransform%3Afit%2Cwidth%3A1200",
-    "title": "Brex: The Modern Finance Software Platform | Spend Smarter",
-    "description": "Simplify expense management with Brex's finance platform. From company cards to banking, Brex helps you drive growth, automate processes, & earn more.",
-    "lang": "en-US",
-    "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
   },
   "wise": {
     "image": "https://wise.com/public-resources/assets/icons/wise-personal/share_landscape.png",
@@ -1057,15 +688,6 @@
     "width": 1200,
     "height": 630
   },
-  "ladybird": {
-    "image": "https://ladybird.org/assets/img/ladybird-purple-on-black.png",
-    "title": "Ladybird",
-    "description": "Ladybird is a truly independent web browser, backed by a non-profit.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 1100,
-    "height": 1100
-  },
   "wispr": {
     "image": "https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/6a724a4fff322698a57a7d97_dictation-og%20(1).jpg",
     "title": "Wispr Flow | Voice to Text Dictation & AI Notetaker",
@@ -1091,15 +713,6 @@
     "width": 2400,
     "height": 1256
   },
-  "fellow": {
-    "image": "https://fellowproducts.com/cdn/shop/files/Fellow-Web-Share-v2.jpg?v=1773786600",
-    "title": "Fellow - Everyday Magic.™",
-    "description": "Greetings fellow coffee lovers. What happens when a love for coffee and a passion for product design meet up for a romantic candlelit dinner? Fellow happens. Makers of the award winning Stagg EKG Electric Pour-Over Kettle.",
-    "lang": "en",
-    "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1256
-  },
   "poppi": {
     "image": "https://assets.decovostatic.com/static-images/poppi/poppi/favicon.png",
     "title": "poppi",
@@ -1117,15 +730,6 @@
     "fetchedAt": "2026-11-22",
     "width": 1200,
     "height": 630
-  },
-  "fonting": {
-    "image": "https://fonting.co/og-71de66ba0a.jpg",
-    "title": "Fonting — A home for your fonts.",
-    "description": "Organize and preview the fonts on your Mac, and take your library with you on iPhone. $79, no subscription. Your library in your own iCloud, on every Mac and your iPhone.",
-    "lang": "en",
-    "fetchedAt": "2026-11-22",
-    "width": 1730,
-    "height": 909
   },
   "justinschueler": {
     "image": "https://justinschueler.com/assets/og-image.png?v=33d2a5a1",
@@ -1190,15 +794,6 @@
     "height": 630,
     "fetchedAt": "2026-11-24"
   },
-  "thebrinkagency": {
-    "image": "https://cdn.thebrinkagency.com/9ab7a5cda28da1782b44627469d7785b.jpg",
-    "title": "Home",
-    "description": "Bold and effective dutch design agency from Amsterdam. We help you cut through the noise with Identity, Development, 3D Technology and Ai-Powered content.",
-    "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-11-26"
-  },
   "glebich": {
     "image": "https://glebich.com/og/home.jpg",
     "title": "Gleb Kuznetsov, Chief Design Officer at Brain.AI, Founder and CEO of Milkinside",
@@ -1226,15 +821,6 @@
     "height": 630,
     "fetchedAt": "2026-11-28"
   },
-  "dontmatter": {
-    "image": "https://dontmatter.eu/uploads/logos/2PleeWTJtQKtggGSXiE4w7NrBd2W9VEayjKNSfxg.png",
-    "title": "DontMatter | Web Design, Development & Digital Marketing",
-    "description": "DontMatter: digital agency στη Θεσσαλονίκη για custom web design & development, digital platforms, branding και performance marketing.",
-    "lang": "en",
-    "width": 3600,
-    "height": 1890,
-    "fetchedAt": "2026-11-28"
-  },
   "farmminerals": {
     "image": "https://cdn.prod.website-files.com/68b5b8542c5c0a63b1d91b3b/6936f0bbb320188eeeb5f39e_main_badge.png",
     "title": "Farm Minerals | Low-Carbon, Acre-Rate Crop Nutrition",
@@ -1253,29 +839,11 @@
     "height": 630,
     "fetchedAt": "2026-11-28"
   },
-  "mannadesign": {
-    "image": "https://mannadesign.net/wp-content/uploads/2026/10/manna-share-2026.webp",
-    "title": "Manna | Branding & Web Design Agency, Donegal, Ireland",
-    "description": "Strategy-led branding and websites for established companies that have outgrown their brand. Award-winning studio in Donegal, Ireland, working worldwide.",
-    "lang": "en-GB",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-11-28"
-  },
   "slowrat": {
     "image": "https://framerusercontent.com/assets/hKRfQcQfFqE4FTciCqDL2qayGo.jpg",
     "title": "SLOWRAT • Brand Identity & Web Design Studio in Prague",
     "description": "We design brands and build websites for companies ready to be taken seriously. Strategy, design, and code – no handoffs. Based in Prague, working across Europe.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-11-28"
-  },
-  "muesli": {
-    "image": "https://www.muesli.ing/og/home.png",
-    "title": "Muesli: Talk to your books.",
-    "description": "Muesli is a reader that listens. Read, listen to or talk through articles and physical books, on the web, with iPhone coming soon, and what you learn stays with you.",
-    "lang": "en-GB",
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-11-28"
@@ -1514,37 +1082,10 @@
     "height": 628,
     "fetchedAt": "2026-12-02"
   },
-  "screen-studio": {
-    "image": "https://screen.studio/opengraph-image?4dbb513afe306dc0",
-    "title": "Screen Studio — Professional screen recorder for macOS",
-    "description": "Screen recorder for macOS. Create engaging product demos, courses, tutorial and social media videos. Add automatic zoom on mouse actions, smooth mouse movement, and other powerful effects and animations. Designed for macOS.",
-    "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
-  },
   "cosmos": {
     "image": "https://www.cosmos.so/opengraph-image.jpg",
     "title": "Cosmos",
     "description": "Your space for inspiration",
-    "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
-  },
-  "linear-pricing": {
-    "image": "https://linear.app/api/og/generic?title=Pricing&v=5",
-    "title": "Pricing – Linear",
-    "description": "Use Linear for free with your whole team. Upgrade to enable unlimited issues, enhanced security controls, and additional features.",
-    "lang": "en",
-    "width": 1200,
-    "height": 628,
-    "fetchedAt": "2026-12-02"
-  },
-  "raycast-pricing": {
-    "image": "https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg",
-    "title": "Raycast - Your shortcut to everything",
-    "description": "A collection of powerful productivity tools all within an extendable launcher.",
     "lang": "en",
     "width": 1200,
     "height": 630,
@@ -1557,24 +1098,6 @@
     "lang": "en",
     "width": 2400,
     "height": 1256,
-    "fetchedAt": "2026-12-02"
-  },
-  "figma-pricing": {
-    "image": "https://cdn.sanity.io/images/599r6htc/regionalized/333f4e510bc0adfb0b7076ff7c4df69274b582bd-2400x1260.png?w=1200&q=70&fit=max&auto=format",
-    "title": "Plans & Pricing | Figma",
-    "description": "Learn about Figma pricing plans. Explore Figma products, compare key features, and read through FAQs to choose the right plan and seats for your team.",
-    "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
-  },
-  "attio-pricing": {
-    "image": "https://a.storyblok.com/f/234930/2b22c9dfb2/attio-og-default.png",
-    "title": "Plans & Pricing | Attio",
-    "description": "Start for free. Whether you're a startup or enterprise, Attio is the CRM for agentic revenue at every stage of growth.",
-    "lang": "en",
-    "width": 1200,
-    "height": 630,
     "fetchedAt": "2026-12-02"
   },
   "notion-pricing": {

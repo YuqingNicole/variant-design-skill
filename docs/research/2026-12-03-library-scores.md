@@ -18,6 +18,8 @@ Scored 395 of 396 (350 new, 45 stored). Accept 156, review 118, reject on score 
 
 **Update, same day:** after the owner took down 29 entries (#403) and the rubric was calibrated, the 210 entries left below accept were re-scored. Of the 392 published entries, 180 now accept (first run 156), 102 review, 68 reject on score, 16 veto, and 26 that were added later are unscored. Owner-added entries still published: 8 accept, 3 review, 1 reject, 2 veto (first run 2, 8, 0, 4). See "Calibrated re-score" below.
 
+**Update, 2026-12-04:** the owner took down 77 entries: the veto group and the reject band, keeping owner-added entries, the three capture faults and Paper Phone. The list and how to restore any of them are in `docs/research/2026-12-04-library-takedown.md`.
+
 ## Calibrated re-score (same day, second run)
 
 The first run's calibration flag (section (c): 32 of 34 owner-added entries below accept) was a rubric problem, so the owner approved fixing the rubric and re-scoring (2026-12-03). The lists in this section replace (a) and (c) below, which stay as the record of the first run.
