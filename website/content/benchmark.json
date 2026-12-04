@@ -2694,6 +2694,111 @@
         "link": "https://allagi.music/",
         "title": "Allagi"
       }
+    },
+    {
+      "id": "bilibili-BV19pn86hEUJ",
+      "rubric": "video",
+      "source": "bilibili",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 4 (#417, 35/40) and decided by the owner: rejected, AI authorship unconfirmed: the only evidence is an event tag, and the channel posts its real cats",
+      "labelSource": "owner 2026-12-04 (review band, AI video batch 4)",
+      "candidate": {
+        "id": "BV19pn86hEUJ",
+        "url": "https://www.bilibili.com/video/BV19pn86hEUJ/",
+        "title": "名片交换",
+        "author": "俊俊和朗朗"
+      }
+    },
+    {
+      "id": "vimeo-1221935241",
+      "rubric": "video",
+      "source": "vimeo",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 4 (#417, 30/40) and decided by the owner: rejected, the description reads as a studio commercial case study (scope, tools, pipeline)",
+      "labelSource": "owner 2026-12-04 (review band, AI video batch 4)",
+      "candidate": {
+        "id": "1221935241",
+        "url": "https://vimeo.com/1221935241",
+        "title": "Adiós, Papi",
+        "author": "AI25.Studio"
+      }
+    },
+    {
+      "id": "bilibili-BV1ZiKS6pE5a",
+      "rubric": "video",
+      "source": "bilibili",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 4 (#417, 29/40) and decided by the owner: rejected, below the bar",
+      "labelSource": "owner 2026-12-04 (review band, AI video batch 4)",
+      "candidate": {
+        "id": "BV1ZiKS6pE5a",
+        "url": "https://www.bilibili.com/video/BV1ZiKS6pE5a/",
+        "title": "江边小卖部",
+        "author": "檐上大人"
+      }
+    },
+    {
+      "id": "bilibili-BV1gpkrzoEbh",
+      "rubric": "video",
+      "source": "bilibili",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 4 (#417, 29/40) and decided by the owner: rejected, below the bar: tradition against capital is a familiar idea",
+      "labelSource": "owner 2026-12-04 (review band, AI video batch 4)",
+      "candidate": {
+        "id": "BV1gpkrzoEbh",
+        "url": "https://www.bilibili.com/video/BV1gpkrzoEbh/",
+        "title": "《墨戏》",
+        "author": "柔情也风情"
+      }
+    },
+    {
+      "id": "bilibili-BV1by1szEEL5",
+      "rubric": "video",
+      "source": "bilibili",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 4 (#417, 29/40) and decided by the owner: rejected, below the bar: a string of vignettes in a model-default look",
+      "labelSource": "owner 2026-12-04 (review band, AI video batch 4)",
+      "candidate": {
+        "id": "BV1by1szEEL5",
+        "url": "https://www.bilibili.com/video/BV1by1szEEL5/",
+        "title": "小时候可爱的语言系统belike",
+        "author": "AI由爱生成"
+      }
+    },
+    {
+      "id": "vimeo-1181653554",
+      "rubric": "video",
+      "source": "vimeo",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 4 (#417, 29/40) and decided by the owner: rejected, below the bar: a mood more than a premise",
+      "labelSource": "owner 2026-12-04 (review band, AI video batch 4)",
+      "candidate": {
+        "id": "1181653554",
+        "url": "https://vimeo.com/1181653554",
+        "title": "EL FUTBOL",
+        "author": "Cadmo Quintero"
+      }
+    },
+    {
+      "id": "x-2122202889292857704",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 4 (#417, 27/40) and decided by the owner: rejected, below the bar: one episode of a series, with an anime look close to a model default",
+      "labelSource": "owner 2026-12-04 (review band, AI video batch 4)",
+      "candidate": {
+        "id": "2122202889292857704",
+        "url": "https://x.com/piichanmanz/status/2122202889292857704",
+        "handle": "piichanmanz",
+        "likes": 674
+      }
     }
   ]
 }

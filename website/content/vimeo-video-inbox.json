@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:00:00.000Z",
+  "updatedAt": "2026-12-04T14:25:17.732Z",
   "source": "Vimeo RSS feeds and oEmbed",
   "reviewPolicy": "Candidates reach the library only through vimeo-publish.mjs, which reads the poster Vimeo publishes in its oEmbed and the author's own description, and writes bilingual notes into the daily pull request. Nothing from a video is downloaded or kept.",
   "candidates": [
@@ -300,50 +300,8 @@
       },
       "capturedAt": "2026-12-04T10:00:00.000Z",
       "feed": "manual",
-      "status": "review",
+      "status": "rejected",
       "query": "manual batch 4 2026-12-04 (creator feed in vimeo-discovery.json, read by hand)",
-      "draft": {
-        "id": "vimeo-1181653554",
-        "name": "EL FUTBOL: an old artist on why the goal is all that matters",
-        "category": "practice",
-        "tag": "Live-action style",
-        "ai": true,
-        "url": "https://vimeo.com/1181653554",
-        "source": "link-only",
-        "focus": {
-          "zh": "一个有点古怪的南美老艺术家谈足球：墙上写着 EL FUTBOL 的街角、穿球衣看电视的女孩、看台上的祖孙、泥地里的射门、球网后的球场。他笑着讲球员的天价身价和被利用的球迷，可进球那一刻什么都不重要了。竖屏、近乎纪录片的质感，作者说片子百分之百由 AI 生成，参考图是他自己以前拍的照片。",
-          "en": "An offbeat old South American artist talks about football: a street corner painted EL FUTBOL, a girl in a jersey in front of the TV, a grandfather and granddaughter in the stands, a shot on a muddy pitch, the field seen through the net. He smiles about transfer fees and exploited fans, yet nothing matters the moment a goal goes in. Vertical, almost documentary in feel; the author says it is 100% AI-generated, guided by photographs he took himself."
-        },
-        "application": {
-          "zh": "用自己拍的照片定调色和质感，让生成的画面像纪录片。",
-          "en": "Use your own photographs to set the palette and texture so generated shots feel documentary."
-        },
-        "publisher": "Cadmo Quintero",
-        "kind": "platform-video",
-        "designer": "Cadmo Quintero",
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T10:00:07.000Z",
-        "verification": "public-video",
-        "mobile": "not-tested",
-        "video": {
-          "platform": "vimeo",
-          "id": "1181653554",
-          "channel": "Cadmo Quintero",
-          "channelUrl": "https://vimeo.com/cadmoquintero",
-          "date": "2026-04-09",
-          "seconds": 206,
-          "poster": {
-            "url": "https://i.vimeocdn.com/video/2144072194-0268e6bcc2cc00bcae0557691dcaa38d4863163510a1a86c38d69bb806273f1d-d_640?region=us",
-            "width": 640,
-            "height": 360
-          }
-        },
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        }
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -378,7 +336,10 @@
         },
         "at": "2026-12-04T10:00:00.000Z",
         "reason": "Score 29/40 → review. Weakest: idea 3 (A portrait of a fan’s contradiction, but a mood more than a premise.); shareability 3 (Football is universal, but the piece is talky and quiet.)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: below the bar: a mood more than a premise. Screening said: no reason recorded",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
     },
     {
       "id": "1221935241",
@@ -396,50 +357,8 @@
       },
       "capturedAt": "2026-12-04T10:00:00.000Z",
       "feed": "manual",
-      "status": "review",
+      "status": "rejected",
       "query": "manual batch 4 2026-12-04 (creator feed in vimeo-discovery.json, read by hand)",
-      "draft": {
-        "id": "vimeo-1221935241",
-        "name": "Adiós, Papi: a road trip that ends without him",
-        "category": "practice",
-        "tag": "Live-action style",
-        "ai": true,
-        "url": "https://vimeo.com/1221935241",
-        "source": "link-only",
-        "focus": {
-          "zh": "一个护士在男友手机上看到一条消息，什么也没说。第二天她提议来一场说走就走的公路旅行：切洋葱的刀、桌上的护照、副驾驶上睡着的他、沙漠公路上的落日。最后车停在路边，她下车，镜头停在她的笑。几乎没有台词，全靠细小的动作变化。",
-          "en": "A nurse finds a message on her boyfriend’s phone and says nothing. The next morning she suggests a spontaneous road trip: a knife through an onion, a passport on the counter, him asleep in the passenger seat, sunset on a desert highway. At the end the car stops by the road, she gets out, and the camera holds on her smile. Almost no dialogue; small changes in behaviour carry it."
-        },
-        "application": {
-          "zh": "把台词全部拿掉，用道具和小动作让观众自己拼出发生了什么。",
-          "en": "Take out the dialogue and let props and small gestures make the viewer piece together what happened."
-        },
-        "publisher": "AI25.Studio",
-        "kind": "platform-video",
-        "designer": "AI25.Studio",
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T10:00:08.000Z",
-        "verification": "public-video",
-        "mobile": "not-tested",
-        "video": {
-          "platform": "vimeo",
-          "id": "1221935241",
-          "channel": "AI25.Studio",
-          "channelUrl": "https://vimeo.com/ai25studio",
-          "date": "2026-08-27",
-          "seconds": 246,
-          "poster": {
-            "url": "https://i.vimeocdn.com/video/2194770829-8344c5884baee43df01422aed3e375d8a660fbcd73ff19371cddf14f28bdd736-d_640?region=us",
-            "width": 640,
-            "height": 360
-          }
-        },
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        }
-      },
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -474,7 +393,10 @@
         },
         "at": "2026-12-04T10:00:00.000Z",
         "reason": "Score 30/40 → accept. Weakest: originality 3 (A familiar thriller shape in a polished but common look.); shareability 3 (Understood without words, but slow and restrained.)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: the description reads as a studio commercial case study (scope, tools and pipeline), not an independent short. Screening said: no reason recorded",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
     }
   ]
 }

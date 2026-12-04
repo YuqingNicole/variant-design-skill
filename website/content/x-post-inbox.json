@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:00:00.000Z",
+  "updatedAt": "2026-12-04T14:25:17.844Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -13025,45 +13025,7 @@
       "likes": 674,
       "capturedAt": "2026-12-04T10:00:00.000Z",
       "query": "manual batch 4 (2026-12-04, X search \"AIアニメ 短編\", read by hand; AI evidence: author bio \"experimenting with storytelling and visual expression using generative AI\")",
-      "status": "review",
-      "draft": {
-        "id": "x-piichanmanz-857704",
-        "name": "Mikumari, Then Sunshine: Dad’s Kei Truck",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/piichanmanz/status/2122202889292857704",
-        "source": "link-only",
-        "focus": {
-          "zh": "一个穿西装的男人回到山里的稻田：父亲的轻型卡车停在石墙边的土路上，他拉开一罐饮料，望着晨雾里的梯田。水珠在稻田上漂浮，一个穿蓝白和服、抱着小鸟布偶的水神少女坐在神社石阶上看着他。片尾字幕“水のそばに”。系列《みくまり、のち晴れ。》的一集，作者说这次是安静、有点伤感的故事。",
-          "en": "A man in a suit returns to the rice paddies in the hills: his father’s kei truck waits on a dirt road by a stone wall, he opens a can and looks out over terraces in the morning mist. Water droplets float above the paddies, and a water-spirit girl in a blue-and-white kimono, holding a bird plush, watches him from the shrine steps. The closing title reads \"水のそばに\". An episode of the series Mikumari, Then Sunshine; the author calls it a quiet, slightly sad story."
-        },
-        "application": {
-          "zh": "用风景、表情和留白讲故事，不靠台词。",
-          "en": "Tell the story with landscape, faces and empty space rather than dialogue."
-        },
-        "publisher": "あかぎみつは (@piichanmanz)",
-        "kind": "social-post",
-        "designer": "あかぎみつは",
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T10:00:06.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122202889292857704",
-          "author": "あかぎみつは",
-          "handle": "piichanmanz",
-          "date": "2026-11-16",
-          "lang": "ja",
-          "text": "短編アニメーション\n『みくまり、のち晴れ。』\n　　～父の軽トラック～\n\n今回は、いつものコメディとは少し違う、静かで、ちょっと切ない物語です。\n\n言葉で説明するよりも、\n風景や表情、余白で伝えられたら。\n\nそんなことを考えながら制作しました。\n\n見てくださった方それぞれに、",
-          "hasMedia": true
-        },
-        "ai": true,
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        }
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -13098,7 +13060,10 @@
         },
         "at": "2026-12-04T10:00:00.000Z",
         "reason": "Score 27/40 → review. Weakest: originality 2 (The look is close to a familiar anime-film style that AI models reproduce by default.); idea 3 (A son returns to his late father’s village and a water spirit watches over him: gentle, but a familiar homecoming story.)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: below the bar: one episode of a series, quiet, and the anime look is close to a model default. Screening said: no reason recorded",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
     }
   ]
 }
