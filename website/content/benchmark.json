@@ -2592,6 +2592,108 @@
         "link": "https://novapharm.com.au/",
         "title": "Nova Pharmaceuticals"
       }
+    },
+    {
+      "id": "site-minimalgallery-callmelord-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the text-card re-screen (#415, 33/45) and decided by the owner: accepted: image tucked between the lines of a wide display headline, a clear big-type hero for branding studios",
+      "labelSource": "owner 2026-12-04 (review band, #415 re-screen)",
+      "candidate": {
+        "id": "minimalgallery-callmelord-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/lord/",
+        "link": "https://callmelord.com/",
+        "title": "LORD"
+      }
+    },
+    {
+      "id": "site-minimalgallery-kaanarchitecten-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the text-card re-screen (#415, 32/45) and decided by the owner: accepted: an architecture practice whose project titles stack into a compact index on scroll",
+      "labelSource": "owner 2026-12-04 (review band, #415 re-screen)",
+      "candidate": {
+        "id": "minimalgallery-kaanarchitecten-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/kaan-architecten/",
+        "link": "https://kaanarchitecten.com/",
+        "title": "KAAN Architecten"
+      }
+    },
+    {
+      "id": "site-minimalgallery-operaneon-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the text-card re-screen (#415, 30/45) and decided by the owner: rejected: a polished product launch with no single idea to remember, in a familiar editorial-tech style",
+      "labelSource": "owner 2026-12-04 (review band, #415 re-screen)",
+      "candidate": {
+        "id": "minimalgallery-operaneon-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/opera-neon/",
+        "link": "https://operaneon.com/",
+        "title": "Opera Neon"
+      }
+    },
+    {
+      "id": "site-minimalgallery-otonove-studiokhi-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the text-card re-screen (#415, 29/45) and decided by the owner: rejected: the sound idea shows only in the hero, and the stripes and condensed title are familiar festival-poster moves",
+      "labelSource": "owner 2026-12-04 (review band, #415 re-screen)",
+      "candidate": {
+        "id": "minimalgallery-otonove-studiokhi-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/oto-nove-fest/",
+        "link": "https://otonove.studiokhi.com/",
+        "title": "Oto Nove Fest"
+      }
+    },
+    {
+      "id": "site-minimalgallery-teriksandersstudio-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the text-card re-screen (#415, 28/45) and decided by the owner: rejected: no single idea to remember, and the small bio and empty dark screen look unresolved",
+      "labelSource": "owner 2026-12-04 (review band, #415 re-screen)",
+      "candidate": {
+        "id": "minimalgallery-teriksandersstudio-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/teri-sanders/",
+        "link": "https://teriksandersstudio.com/",
+        "title": "Teri Sanders"
+      }
+    },
+    {
+      "id": "site-minimalgallery-allagi-music",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the text-card re-screen (#415, 28/45) and decided by the owner: rejected: a familiar music-player idea, with tiny low-contrast type and the default Made in Webflow badge on top",
+      "labelSource": "owner 2026-12-04 (review band, #415 re-screen)",
+      "candidate": {
+        "id": "minimalgallery-allagi-music",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/allagi/",
+        "link": "https://allagi.music/",
+        "title": "Allagi"
+      }
     }
   ]
 }

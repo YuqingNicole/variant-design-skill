@@ -893,38 +893,8 @@
       "title": "Teri Sanders",
       "publishedAt": "2026-11-25T22:31:02.000Z",
       "foundAt": "2026-11-26T07:00:08.427Z",
-      "status": "review",
+      "status": "rejected",
       "reviewedAt": "2026-12-04",
-      "reason": "Score 28/45 → review. Weakest: concept 3 (The page frames the artist's own paintings with heavy, poster-like type and first-person statements, but beyond 'the painter speaks, then the painting speaks' there is no single idea you would remember.); craft 3 (The giant tight-set wordmark and the full-bleed caps line over a painting look deliberate, but the bio is set very small under the centred image and the dark middle screen has large empty areas that feel unresolved.)",
-      "draft": {
-        "id": "teriksandersstudio",
-        "name": "Teri Sanders",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://teriksandersstudio.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "奶白底上巨大的紧排黑体名字“TERI SANDERS” → 转入深棕底，大号细体自述“I'm interested in the space between observation and feeling…” → 居中竖幅画作（钢梁与人像），下附小字简介与粉色“MORE ABOUT ME”链接 → 画作满版铺开，叠加粗体大写引语“ART IS HOW I TRANSLATE FEELING INTO FORM…”。",
-          "en": "Huge, tightly set wordmark \"TERI SANDERS\" on cream → switch to deep brown with a large light-weight statement, \"I'm interested in the space between observation and feeling…\" → centred portrait-format painting (steel girders over a face) with a small bio and a pink \"MORE ABOUT ME\" link → the painting goes full-bleed under a heavy caps quote, \"ART IS HOW I TRANSLATE FEELING INTO FORM…\""
-        },
-        "application": {
-          "zh": "画家、插画师作品集；以文字与作品交替讲述的艺术家个人站",
-          "en": "Painter and illustrator portfolios; artist sites that alternate statement text with the work"
-        },
-        "publisher": "Teri Sanders",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T08:03:18.278Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/teri-sanders/",
-        "palette": [
-          "#251605",
-          "#f6f1eb",
-          "#010101"
-        ]
-      },
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -958,7 +928,9 @@
           }
         },
         "at": "2026-12-04T08:03:18.278Z"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: no single idea to remember, and the small bio and empty dark screen look unresolved. Screening said: Score 28/45 → review. Weakest: concept 3 (The page frames the artist's own paintings with heavy, poster-like type and first-person statements, but beyond 'the painter speaks, then the painting speaks' there is no single idea you would remember.); craft 3 (The giant tight-set wordmark and the full-bleed caps line over a painting look deliberate, but the bio is set very small under the centred image and the dark middle screen has large empty areas that feel unresolved.)",
+      "decidedBy": "owner"
     },
     {
       "id": "mindsparkle-buckssauce-com",
@@ -1731,38 +1703,8 @@
       "title": "KAAN Architecten",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "review",
+      "status": "published",
       "reviewedAt": "2026-12-04",
-      "reason": "Score 32/45 → review. Weakest: concept 3 (The page reads as a ruled project index under a full-bleed architecture photo. It suits a Dutch practice, but the screens don't show one idea strong enough that another studio's name couldn't go on it.); originality 3 (Swiss-style split screens with oversized nav are familiar among architecture sites. What stands out is the project titles stacking into a compact index as you scroll, not the layout as a whole.)",
-      "draft": {
-        "id": "kaanarchitecten",
-        "name": "KAAN Architecten",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://kaanarchitecten.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "全屏建筑仰拍照片，中央白色\"KAAN Architecten\"字标（粗体KAAN配细体Architecten）→ 左栏固定的超大导航\"ABOUT / WORK / REPOSITORY\"，以细线分隔；右栏项目流，每个项目一行小号大写标题配地点（如\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\"）再接大图 → 滚动时项目标题行逐条叠成紧凑索引 → \"NEWS\"列表：日期加大写标题，右侧\"+\"展开。",
-          "en": "Full-bleed upward photo of a building with a centred white \"KAAN Architecten\" wordmark (bold KAAN, light Architecten) → split screen: oversized \"ABOUT / WORK / REPOSITORY\" nav pinned on the left between hairline rules; on the right a project feed where each item has a small uppercase title and location (\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\") above a large photo → on scroll the title rows stack into a compact index → \"NEWS\" list: dates, uppercase headlines and \"+\" toggles."
-        },
-        "application": {
-          "zh": "建筑、设计事务所的作品索引与新闻页",
-          "en": "Project indexes and news pages for architecture and design studios"
-        },
-        "publisher": "KAAN Architecten",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T08:03:18.278Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/kaan-architecten/",
-        "palette": [
-          "#ffffff",
-          "#aab2b6",
-          "#000000"
-        ]
-      },
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -1796,7 +1738,9 @@
           }
         },
         "at": "2026-12-04T08:03:18.278Z"
-      }
+      },
+      "entry": "kaanarchitecten",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-driessenarchitectuur-nl",
@@ -2637,39 +2581,8 @@
       "title": "Oto Nove Fest",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "review",
+      "status": "rejected",
       "reviewedAt": "2026-12-04",
-      "reason": "Score 29/45 → review. Weakest: concept 3 (Shifting pastel vertical stripes with a \"PLAY SOUND\" toggle hint at sound bars or a sound-led idea, but the screens alone can't confirm the idea runs deeper than one hero.); originality 3 (Full-bleed gradient stripes and a giant condensed title are familiar festival-poster moves; the stripe-column grid for the nav is the fresher part.)",
-      "draft": {
-        "id": "otonove-studiokhi",
-        "name": "Oto Nove Fest",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://otonove.studiokhi.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "全屏固定首屏：粉橙色竖条渐变铺满画面，条纹在屏间轻微变化 → 顶部竖排导航\"HOME\"\"FRIDAY\"\"SATURDAY\"\"SUNDAY\"\"TICKETS\"，每项各占一条竖栏 → 底部超窄高白色字标\"OTO NOVE FEST\"贴边铺开 → 右下竖排描边按钮\"PLAY SOUND\"。可学习：用背景条纹作为导航网格。",
-          "en": "One fixed full-screen hero: pink-to-peach vertical gradient stripes fill the frame and shift slightly between screens → rotated nav \"HOME\", \"FRIDAY\", \"SATURDAY\", \"SUNDAY\", \"TICKETS\" along the top, each set in its own stripe column → a tall condensed white wordmark \"OTO NOVE FEST\" running along the bottom edge → a rotated outlined \"PLAY SOUND\" button at bottom right. Takeaway: the background stripes double as the nav grid."
-        },
-        "application": {
-          "zh": "音乐节、活动单页首屏",
-          "en": "Music festival and event one-page heroes"
-        },
-        "publisher": "Oto Nove Fest",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T08:03:18.278Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/oto-nove-fest/",
-        "palette": [
-          "#ffffff",
-          "#ffccc4",
-          "#feaca3",
-          "#fdb3c3"
-        ]
-      },
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -2703,7 +2616,9 @@
           }
         },
         "at": "2026-12-04T08:03:18.278Z"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: the sound idea shows only in the hero, and the stripes and condensed title are familiar festival-poster moves. Screening said: Score 29/45 → review. Weakest: concept 3 (Shifting pastel vertical stripes with a \"PLAY SOUND\" toggle hint at sound bars or a sound-led idea, but the screens alone can't confirm the idea runs deeper than one hero.); originality 3 (Full-bleed gradient stripes and a giant condensed title are familiar festival-poster moves; the stripe-column grid for the nav is the fresher part.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-gt-standard-com",
@@ -2962,38 +2877,8 @@
       "title": "Allagi",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "review",
+      "status": "rejected",
       "reviewedAt": "2026-12-04",
-      "reason": "Score 28/45 → review. Weakest: concept 3 (The artist's discography works as a music player: a sleeve with a CD sliding out, and a timeline of cover thumbnails below. It's a clear idea, but a familiar one.); craft 3 (Spacing is clean and centred, and the sleeve-and-disc detail is nicely done. But the type is tiny and low-contrast, the controls are faint grey pills, and the default 'Made in Webflow' badge stays on top of everything.)",
-      "draft": {
-        "id": "allagi",
-        "name": "Allagi",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://allagi.music/",
-        "source": "link-only",
-        "focus": {
-          "zh": "手写体“Allagi”标志 → 灰色胶囊按钮“Open in Spotify” → 大幅专辑封面，右侧露出半张 CD → 艺人名“Allagi”与曲名“Hypnotized”，下方是播放、快退、快进控件 → 底部一排发行封面缩略图，当前项加框，配“<< scroll timeline >>>”提示，左下角标注日期“Aug 25”。整个站只有一屏，用横向时间轴代替页面滚动。",
-          "en": "Handwritten 'Allagi' logo → grey pill button 'Open in Spotify' → large album cover with a CD peeking out on the right → artist 'Allagi' and track 'Hypnotized' above play, back and forward controls → a row of release-cover thumbnails with the current one outlined, a '<< scroll timeline >>>' hint and the date 'Aug 25' at bottom left. The whole site is one screen, with a horizontal timeline in place of page scrolling."
-        },
-        "application": {
-          "zh": "音乐人或厂牌的单屏作品集与发行时间轴",
-          "en": "One-screen musician or label sites with a release timeline"
-        },
-        "publisher": "Allagi",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T08:03:18.278Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/allagi/",
-        "palette": [
-          "#ffffff",
-          "#1c151b",
-          "#d6d6d6"
-        ]
-      },
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -3027,7 +2912,9 @@
           }
         },
         "at": "2026-12-04T08:03:18.278Z"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: a familiar music-player idea, with tiny low-contrast type and the default Made in Webflow badge on top. Screening said: Score 28/45 → review. Weakest: concept 3 (The artist's discography works as a music player: a sleeve with a CD sliding out, and a timeline of cover thumbnails below. It's a clear idea, but a familiar one.); craft 3 (Spacing is clean and centred, and the sleeve-and-disc detail is nicely done. But the type is tiny and low-contrast, the controls are faint grey pills, and the default 'Made in Webflow' badge stays on top of everything.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-albumcolors-com",
@@ -3473,38 +3360,8 @@
       "title": "LORD",
       "publishedAt": "2026-11-30T22:31:40.000Z",
       "foundAt": "2026-12-02T07:00:28.047Z",
-      "status": "review",
+      "status": "published",
       "reviewedAt": "2026-12-04",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (Huge wide grotesk headlines with a serif statement on black are a familiar look for agency sites; tucking the image into the headline is the only fresh move.); learnability 3 (Worth taking away: a hero image placed between and behind lines of display type to suggest depth, and a heavy display face set against a light serif for the statement.)",
-      "draft": {
-        "id": "callmelord",
-        "name": "LORD",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://callmelord.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "白底首屏：超宽黑体\"DISTINCT / STARTS DEEP\"夹住一张品牌作品图，两侧衬线小字\"Beyond the surface\"\"In-depth branding\" → 黑底\"What we do\"：居中细衬线长句\"We are an international branding agency…\" → 黑底大标题\"WE REACH FOR YOUR CORE\"，下方开始出现图像；导航胶囊与\"09 : 10 Paris\"时钟始终固定在顶部。",
-          "en": "White hero: extra-wide black grotesk \"DISTINCT / STARTS DEEP\" with a brand-work image wedged between and behind the lines, flanked by small serif \"Beyond the surface\" and \"In-depth branding\" → black \"What we do\": a centred light serif statement, \"We are an international branding agency…\" → black display headline \"WE REACH FOR YOUR CORE\" with imagery starting below; the pill nav and \"09 : 10 Paris\" clock stay fixed on top."
-        },
-        "application": {
-          "zh": "品牌/创意工作室官网首屏的大字排版",
-          "en": "Big-type heroes for branding and creative studio sites"
-        },
-        "publisher": "LORD",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T08:03:18.278Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/lord/",
-        "palette": [
-          "#000000",
-          "#ffffff",
-          "#3528ae"
-        ]
-      },
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -3538,7 +3395,9 @@
           }
         },
         "at": "2026-12-04T08:03:18.278Z"
-      }
+      },
+      "entry": "callmelord",
+      "decidedBy": "owner"
     },
     {
       "id": "mindsparkle-fineacts-co",
@@ -6247,38 +6106,8 @@
       "title": "Opera Neon",
       "publishedAt": "2026-12-03T22:30:47.000Z",
       "foundAt": "2026-12-04T07:00:34.553Z",
-      "status": "review",
+      "status": "rejected",
       "reviewedAt": "2026-12-04",
-      "reason": "Score 30/45 → review. Weakest: concept 3 (The 'built to act' line comes with a grainy dark orb, crosshair registration marks and floating agent labels ('Browsing Agent', 'Scheduled tasks', 'Deep research'), but it reads as a polished product launch rather than one idea you'd remember.); originality 3 (The noise-textured orb, the technical crosshair grid and the mono/grotesk pairing look fresh for a browser site, but they draw on a familiar editorial-tech style.)",
-      "draft": {
-        "id": "operaneon",
-        "name": "Opera Neon",
-        "category": "landing",
-        "tag": "AI",
-        "url": "https://operaneon.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "深色噪点光球背景配大号无衬线标题“Opera Neon This browser is built to act”与橙色“Get Opera Neon”按钮，四周十字定位标记 → 浏览器截图两侧漂浮功能标签“Browsing Agent”“Scheduled tasks”“Deep research” → 等宽小标题“ABOUT OPERA NEON”下的大段文字由白渐变为灰，配“WATCH VIDEO”竖线链接 → 切换为米白底的视频画面与“RESEARCH, SHAPE, DELIVER”章节。",
-          "en": "Dark grainy orb behind a large grotesk headline, 'Opera Neon This browser is built to act', with an orange 'Get Opera Neon' button, framed by crosshair marks → browser screenshot with floating feature chips: 'Browsing Agent', 'Scheduled tasks', 'Deep research' → under the mono label 'ABOUT OPERA NEON', a big paragraph that fades from white to grey, with a 'WATCH VIDEO' vertical-rule link → switch to a cream background with a video still and a 'RESEARCH, SHAPE, DELIVER' section."
-        },
-        "application": {
-          "zh": "AI 产品发布页、浏览器或工具类落地页",
-          "en": "AI product launch pages and landing pages for browsers or tools"
-        },
-        "publisher": "Opera Neon",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T08:03:18.278Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/opera-neon/",
-        "palette": [
-          "#1b1a18",
-          "#f0eee6",
-          "#ea591a"
-        ]
-      },
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -6312,8 +6141,10 @@
           }
         },
         "at": "2026-12-04T08:03:18.278Z"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: a polished product launch with no single idea to remember, in a familiar editorial-tech style. Screening said: Score 30/45 → review. Weakest: concept 3 (The 'built to act' line comes with a grainy dark orb, crosshair registration marks and floating agent labels ('Browsing Agent', 'Scheduled tasks', 'Deep research'), but it reads as a polished product launch rather than one idea you'd remember.); originality 3 (The noise-textured orb, the technical crosshair grid and the mono/grotesk pairing look fresh for a browser site, but they draw on a familiar editorial-tech style.)",
+      "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-04T08:03:18.278Z"
+  "updatedAt": "2026-12-04T09:59:53.509Z"
 }

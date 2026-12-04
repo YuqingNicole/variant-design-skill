@@ -27,6 +27,8 @@
 
 待审的 6 条留在收件箱（`status: review`，带草稿卡片和颜色），没有上线；维护者回复「收」或「拒」后用 `node website/scripts/review-queue.mjs accept|reject <id>` 处理。
 
+2026-12-04 维护者拍板：收 LORD（33/45）和 KAAN Architecten（32/45），以文字卡加色条上线；拒 Opera Neon（30）、Oto Nove Fest（29）、Teri Sanders（28）、Allagi（28）。6 条都作为维护者确认的标签加进 `benchmark.json`。
+
 Eternal Blue 和 Shapes by Hydro 是被截图时的弹窗否决的，不是设计本身的分数。截图器只会点全屏入口按钮，不会关弹窗。如果维护者想再看一次，需要人工判断，这次没有改截图器。
 
 ## 颜色是怎么量的

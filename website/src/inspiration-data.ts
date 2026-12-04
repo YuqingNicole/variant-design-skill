@@ -10142,6 +10142,64 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/hyll/"
+  },
+  {
+    "id": "callmelord",
+    "name": "LORD",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://callmelord.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "白底首屏：超宽黑体\"DISTINCT / STARTS DEEP\"夹住一张品牌作品图，两侧衬线小字\"Beyond the surface\"\"In-depth branding\" → 黑底\"What we do\"：居中细衬线长句\"We are an international branding agency…\" → 黑底大标题\"WE REACH FOR YOUR CORE\"，下方开始出现图像；导航胶囊与\"09 : 10 Paris\"时钟始终固定在顶部。",
+      "en": "White hero: extra-wide black grotesk \"DISTINCT / STARTS DEEP\" with a brand-work image wedged between and behind the lines, flanked by small serif \"Beyond the surface\" and \"In-depth branding\" → black \"What we do\": a centred light serif statement, \"We are an international branding agency…\" → black display headline \"WE REACH FOR YOUR CORE\" with imagery starting below; the pill nav and \"09 : 10 Paris\" clock stay fixed on top."
+    },
+    "application": {
+      "zh": "品牌/创意工作室官网首屏的大字排版",
+      "en": "Big-type heroes for branding and creative studio sites"
+    },
+    "publisher": "LORD",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T09:59:52.689Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/lord/",
+    "palette": [
+      "#000000",
+      "#ffffff",
+      "#3528ae"
+    ]
+  },
+  {
+    "id": "kaanarchitecten",
+    "name": "KAAN Architecten",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://kaanarchitecten.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "全屏建筑仰拍照片，中央白色\"KAAN Architecten\"字标（粗体KAAN配细体Architecten）→ 左栏固定的超大导航\"ABOUT / WORK / REPOSITORY\"，以细线分隔；右栏项目流，每个项目一行小号大写标题配地点（如\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\"）再接大图 → 滚动时项目标题行逐条叠成紧凑索引 → \"NEWS\"列表：日期加大写标题，右侧\"+\"展开。",
+      "en": "Full-bleed upward photo of a building with a centred white \"KAAN Architecten\" wordmark (bold KAAN, light Architecten) → split screen: oversized \"ABOUT / WORK / REPOSITORY\" nav pinned on the left between hairline rules; on the right a project feed where each item has a small uppercase title and location (\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\") above a large photo → on scroll the title rows stack into a compact index → \"NEWS\" list: dates, uppercase headlines and \"+\" toggles."
+    },
+    "application": {
+      "zh": "建筑、设计事务所的作品索引与新闻页",
+      "en": "Project indexes and news pages for architecture and design studios"
+    },
+    "publisher": "KAAN Architecten",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T09:59:52.922Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/kaan-architecten/",
+    "palette": [
+      "#ffffff",
+      "#aab2b6",
+      "#000000"
+    ]
   }
 ];
 
