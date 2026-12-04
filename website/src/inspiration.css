@@ -359,6 +359,8 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .pv-embed .yt-embed-frame{aspect-ratio:var(--ar,16/9)}.pv-embed .yt-embed-frame>a{position:absolute;inset:0;display:block;color:inherit}
 .pv-embed:is(.pv-douyin,.pv-tiktok,.pv-instagram,.pv-xiaohongshu) .yt-embed-frame{width:min(100%,420px,calc(70vh * 9 / 16));margin-inline:auto}
 .pv-panel{position:absolute;inset:0;display:grid;align-content:start;padding-top:18%;justify-items:center;gap:var(--space-2);padding:var(--space-6);text-align:center;background:var(--site-surface);color:var(--site-ink)}.pv-panel b{font-size:20px}.pv-panel span{color:var(--site-muted);font-size:14px;max-width:28ch}
+/* A portfolio post (PortfolioShot): its cover at the cover's own proportions, never taller than the viewport allows, linked to the post. */
+.pf-shot .yt-embed-frame{aspect-ratio:var(--ar,4/3);width:min(100%,calc(72vh * var(--ar,4/3)));margin-inline:auto}.pf-shot .yt-embed-frame>a{position:absolute;inset:0;display:block;color:inherit}.pf-shot .yt-embed-frame img{object-fit:contain}
 .yt-embed figcaption{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);font-size:13px;color:var(--site-muted)}.yt-embed figcaption a{color:inherit;text-underline-offset:3px}
 /* Videos (its own page, few entries): a wrapping grid instead of the three-row strip, whole titles over two lines, and no save button. */
 @media(min-width:651px){

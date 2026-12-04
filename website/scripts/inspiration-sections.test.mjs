@@ -24,6 +24,8 @@ test('mapping rules: landing is web, product and flow are interface, a video is 
     for (const tag of ['Animation', 'Live-action style', 'Music video', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action', 'Humor']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'videos', tag);
   }
   assert.equal(sectionOf({ category: 'practice', tag: 'Motion' }), 'web');
+  // A portfolio post (Dribbble, Behance, Figma Community) is a still of design work: always Design in motion, even with a creative tag.
+  for (const tag of ['Branding', 'Poster', 'Illustration', 'Animation']) assert.equal(sectionOf({ category: 'practice', tag, kind: 'portfolio-post' }), 'design-motion', tag);
   // One picture of a photo post is a still of a page or an interface, so it is filed by its category.
   assert.equal(sectionOf({ category: 'landing', tag: 'SaaS', kind: 'social-post' }), 'web');
   assert.equal(sectionOf({ category: 'product', tag: 'SaaS', kind: 'social-post' }), 'interface');

@@ -11743,6 +11743,88 @@ export const inspirationItems = [
       "text": "A garden behind glass. 🌼✨\n✦ Built with React Native, @expo, and WebGPU\n\nAvailable now! 👇 https://t.co/tp6OcVTxO0",
       "hasMedia": true
     }
+  },
+  {
+    "id": "behance-245685841",
+    "name": "Bizarre",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/245685841/Bizarre-Art-Wooden-Toys-Brand-Identity-%28AI%29",
+    "focus": {
+      "zh": "一个木质潮玩品牌：一排彩绘角色站在同一层展架上，标题“COLLECT THE ODD”。角色身上拼满波点、条纹和几何色块，标题字体也有意做得古怪，“怪”同时落在字和角色上。作者说，品牌想法就是把 AI 的不完美当成品牌基因：角色、图案和应用用 Midjourney 探索，再由她做美术指导。",
+      "en": "A wooden art-toy brand: painted characters stand on one shelf under “COLLECT THE ODD”. The figures are patchworks of dots, stripes and colour blocks, and the display type is deliberately odd too, so the quirk lives in the letters as well as the toys. The maker says the idea was to treat AI imperfection as the brand’s DNA: characters, patterns and applications were explored in Midjourney and art-directed by her."
+    },
+    "application": {
+      "zh": "潮玩、收藏品和以角色为核心的品牌识别",
+      "en": "Art toys, collectibles and character-led brand identities"
+    },
+    "publisher": "Anastasiia Galagan",
+    "designer": "Anastasiia Galagan",
+    "portfolio": {
+      "platform": "behance",
+      "id": "245685841",
+      "maker": "Anastasiia Galagan",
+      "makerUrl": "https://www.behance.net/galagandesign",
+      "date": "2026-08-02",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/1d9a25245685841.6ac51de4a77c0.png",
+        "width": 1400,
+        "height": 788
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-246592531",
+    "name": "Siren's Secret",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/246592531/Sirens-Secret-Branding-Ai",
+    "focus": {
+      "zh": "一个以海妖为原型的珠宝品牌：水母标志的触须垂在字标上，窄衬线把正体“siren’s”和斜体“secret”排在一起；戒指插在纸浆蛋托里的海胆上，珊瑚枝形戒指放在绿色丝绒盒里。奶油底色和黑色标志贯穿吊牌、证书和手写卡片。作者说明模特和产品都由 AI 生成（Midjourney、Nano Banana），设计在 Figma 完成。",
+      "en": "A jewellery brand built on the siren as an archetype: a jellyfish mark trails its tentacles over the wordmark, and a condensed serif sets roman “siren’s” beside italic “secret”. Rings sit on sea urchins in a pulp egg carton; a coral-branch ring rests in a green velvet box. Cream grounds and a black mark run across tags, a certificate and a handwritten card. The maker says the models and products were generated with AI (Midjourney, Nano Banana), and the design was done in Figma."
+    },
+    "application": {
+      "zh": "珠宝和小众品牌的识别与产品陈列",
+      "en": "Identity and product staging for jewellery and niche brands"
+    },
+    "publisher": "Viktoryia Shashura",
+    "designer": "Viktoryia Shashura",
+    "portfolio": {
+      "platform": "behance",
+      "id": "246592531",
+      "maker": "Viktoryia Shashura",
+      "makerUrl": "https://www.behance.net/viktoryshashur",
+      "date": "2026-03-28",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/39ef83246592531.69c7b7b20289c.png",
+        "width": 1400,
+        "height": 850
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 
