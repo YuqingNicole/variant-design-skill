@@ -590,7 +590,7 @@ test('a site detail shows the preview the link publishes and falls back when its
  await expect(page.locator('.insp-shot figcaption')).toContainText(previews.raycast.description);await expect(page.locator('.insp-shot figcaption')).toContainText('www.raycast.com 为分享链接公开的预览');
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
  await page.goto('/zh/inspiration/raycast?sort=curated');await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-shot figcaption span')).toHaveAttribute('lang',previews.resend.lang);
- await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > div.insp-thumb b')).toHaveText('Aesop');
+ await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
 });
 

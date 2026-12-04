@@ -1243,5 +1243,14 @@
     "width": 1920,
     "height": 1008,
     "fetchedAt": "2026-12-04"
+  },
+  "hyllhotel": {
+    "image": "https://img.kormsen.com/s/hyll/9lzjESDmtVbR-zb8r1zsf1dX9hkADd3wciGEeXcnLNk/el:f/f:webp/q:78/rt:fit/w:1280/aHR0cHM6Ly9tZWRpYS5rb3Jtc2VuLmNvbS9oeWxsL21lZGlhL2dyb3VuZHMtaHlsbC1oaWdocmVzLTMtMi1hMzBkZGEwOS5qcGc",
+    "title": "Hyll Hotel - Boutique Country House Hotel in The Cotswolds",
+    "description": "Discover our 14th-century country house hotel. We have 26 rooms with character and charm, incredible dining, and unrivalled views of the Cotswolds. Book online.",
+    "lang": "en",
+    "width": 1280,
+    "height": 854,
+    "fetchedAt": "2026-12-04"
   }
 }

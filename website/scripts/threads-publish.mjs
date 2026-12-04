@@ -12,7 +12,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readItems, appendItems, askClaude, report } from './x-publish.mjs';
-import { parsePreview } from './link-preview.mjs';
+import { parseMeta } from './link-preview.mjs';
+import { paletteFromFile } from './site-palette.mjs';
 import { fetchImageSize } from './image-size.mjs';
 import { captureScreens } from './site-capture.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost } from './screening-rubric.mjs';
@@ -81,12 +82,13 @@ export function parseVerdict(output, tags = SITE_TAGS) {
   return { accept: true, name: v.name.trim(), tag: v.tag, focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };
 }
 
-export function entryFor(candidate, verdict, id, at) {
+// `palette`: for a site with no share image, its main colours measured on our capture (site-palette.mjs); its card is then a text card.
+export function entryFor(candidate, verdict, id, at, palette) {
   const page = new URL(candidate.link);
   return {
     id, name: verdict.name, category: 'landing', tag: verdict.tag, url: `${page.origin}${page.pathname === '/' ? '/' : page.pathname}`, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: verdict.name, kind: 'official-site', designer: null,
-    checkedAt: at.slice(0, 10), addedAt: at, verification: 'official-public-source', mobile: 'not-tested', via: candidate.url,
+    checkedAt: at.slice(0, 10), addedAt: at, verification: 'official-public-source', mobile: 'not-tested', via: candidate.url, ...(palette?.length ? { palette } : {}),
   };
 }
 
@@ -162,8 +164,9 @@ export async function fetchPage(url) {
   const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; VariantDesignLinkPreview/1.0)', accept: 'text/html' }, signal: AbortSignal.timeout(20000), redirect: 'follow' });
   return { status: res.status, url: res.url, html: res.ok ? await res.text() : '' };
 }
-// `size` reads the preview image's width and height so the feed can lay its cover out before it loads.
-const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover };
+// `size` reads the preview image's width and height so the feed can lay its cover out before it loads. `palette` reads the
+// capture of a site with no share image; the capture stays in the run's temporary folder and is deleted with it.
+const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover, palette: shot => paletteFromFile(typeof shot === 'string' ? shot : shot.file) };
 
 // A candidate that cannot be read this time (network, Chrome, the model) stays `pending`; only a decision changes it.
 export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
@@ -201,16 +204,19 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         if (own) { reject(candidate, label, `The library already has this site (${own.id})`); continue; }
         const page = await dep.page(candidate.link);
         if (!page.html) { reject(candidate, label, `The site answered HTTP ${page.status}`); continue; }
-        const preview = parsePreview(page.html, page.url);
-        if (!preview) { reject(candidate, label, 'The site publishes no share preview image'); continue; }
+        // A site with no share image is screened like any other (until 2026-12-04 it was rejected for that alone) and published
+        // with a text card: its name, focus, domain and main colours, never our capture (RFC-008 §6, owner 2026-12-04).
+        const meta = parseMeta(page.html, page.url), preview = meta.image ? meta : null;
         if (siteInLibrary([...items, ...added], page.url)) { reject(candidate, label, 'The link redirects to a site the library already has'); continue; }
-        const prompt = buildPrompt(candidate, preview, await dep.screenshot(candidate.link, dir));
+        const shot = await dep.screenshot(candidate.link, dir);
+        const prompt = buildPrompt(candidate, meta, shot);
         const scored = await screen(dep.ask, prompt, dir, 'design', parseVerdict), screening = record('design', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const id = idFor(candidate.link, new Set([...items, ...added].map(i => i.id)));
-        const entry = entryFor(candidate, scored.notes, id, stamp), card = { ...preview, ...(await dep.size(preview.image) ?? {}), fetchedAt: today };
-        if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, draftPreview: card, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
-        added.push(entry); newPreviews[id] = card;
+        const palette = preview ? null : await dep.palette(shot);
+        const entry = entryFor(candidate, scored.notes, id, stamp, palette), card = preview && { ...preview, ...(await dep.size(preview.image) ?? {}), fetchedAt: today };
+        if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, ...(card ? { draftPreview: card } : {}), screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
+        added.push(entry); if (card) newPreviews[id] = card;
         decide(candidate, { status: 'published', entry: id, screening });
         summary.accepted.push([label, id, entry.tag, entry.name, scored]);
       } catch (error) { summary.kept.push([label, error.message]); }

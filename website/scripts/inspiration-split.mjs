@@ -16,9 +16,9 @@ export const pageSize = 30;
 export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'rank', 'by', 'gallery'];
 const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
-// page's one language, an X post's, a video's or a portfolio post's own fields, and the made-with-AI flag its corner label reads. The notes, the other language and the rest of the
+// page's one language, an X post's, a video's or a portfolio post's own fields, the made-with-AI flag its corner label reads, and a text card's colour swatches (`palette`, a site with no share image). The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
-export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai'];
+export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 'palette'];
 // The languages the home is served in, each with its fallback chain (src/i18n/locales.ts); a card carries the one text it shows.
 export const cardLocales = { zh: ['zh'], en: ['en', 'zh'] };
 export const cardOf = (r, locale) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, r[k]]])), focus: { zh: cardLocales[locale].map(l => r.focus[l]).find(Boolean) } });

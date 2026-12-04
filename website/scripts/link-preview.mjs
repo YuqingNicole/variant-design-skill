@@ -12,7 +12,8 @@ const entities = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'",
 const decode = s => s.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, (all, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : entities[e] ?? all);
 const attr = (tag, name) => { const m = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>\`]+))`, 'i').exec(tag); return m ? decode(m[1] ?? m[2] ?? m[3]).trim() : ''; };
 
-export function parsePreview(html, base) {
+// The page's share metadata; `image` is null when it publishes none (threads-publish.mjs then screens it for a text card).
+export function parseMeta(html, base) {
   const meta = {};
   for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
     const key = (attr(tag, 'property') || attr(tag, 'name')).toLowerCase(), content = attr(tag, 'content');
@@ -26,8 +27,9 @@ export function parsePreview(html, base) {
   const description = meta['og:description'] || meta['twitter:description'] || meta.description || '';
   // The page's own language, so screen readers read its title and description with the right rules.
   const lang = /<html\b[^>]*>/i.exec(html)?.[0].match(/\slang\s*=\s*["']?([A-Za-z]{2,3}(?:-[A-Za-z0-9]+)*)/)?.[1] ?? '';
-  return image ? { image, title, description, lang } : null;
+  return { image, title, description, lang };
 }
+export const parsePreview = (html, base) => { const meta = parseMeta(html, base); return meta.image ? meta : null; };
 
 // The https image hosts of the previews, added to the existing remotePatterns (others are kept). Vercel accepts at most
 // 50 patterns, so once the list is full the hosts used by the most previews come first and the rest are left out: their

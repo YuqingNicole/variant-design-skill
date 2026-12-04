@@ -9,9 +9,43 @@
       "title": "Damián Panes",
       "publishedAt": "2026-11-22T10:42:44.000Z",
       "foundAt": "2026-11-22T12:22:51.879Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-11-22"
+      "status": "published",
+      "reviewedAt": "2026-12-04",
+      "entry": "dapan",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The whole site is a dithered isometric chessboard, and each piece is a section of the site (Socials, About me, Articles, KeroKero), so moving around the board is how you navigate."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The 1-bit mint-on-black dithering is used consistently, the board fades out at its edges through gradually thinner dither, and the serif labels sit cleanly over the pieces."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "We have not seen a personal site built as a dithered chess scene you drag around; nothing in it looks like a template."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The labelled pieces and the line \"Drag to move around\" make the controls clear, but the owner's name and role never appear on screen, so you can't tell whose site it is."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every screen keeps the same palette, dither texture and serif labels; screens 2 and 3 show the board panned away so the pieces leave the frame."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: graded dithering that dissolves a scene's edges into the background, and putting navigation on objects inside a scene you explore."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "onepagelove-soma-health-co",
@@ -859,9 +893,72 @@
       "title": "Teri Sanders",
       "publishedAt": "2026-11-25T22:31:02.000Z",
       "foundAt": "2026-11-26T07:00:08.427Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-11-26"
+      "status": "review",
+      "reviewedAt": "2026-12-04",
+      "reason": "Score 28/45 → review. Weakest: concept 3 (The page frames the artist's own paintings with heavy, poster-like type and first-person statements, but beyond 'the painter speaks, then the painting speaks' there is no single idea you would remember.); craft 3 (The giant tight-set wordmark and the full-bleed caps line over a painting look deliberate, but the bio is set very small under the centred image and the dark middle screen has large empty areas that feel unresolved.)",
+      "draft": {
+        "id": "teriksandersstudio",
+        "name": "Teri Sanders",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://teriksandersstudio.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "奶白底上巨大的紧排黑体名字“TERI SANDERS” → 转入深棕底，大号细体自述“I'm interested in the space between observation and feeling…” → 居中竖幅画作（钢梁与人像），下附小字简介与粉色“MORE ABOUT ME”链接 → 画作满版铺开，叠加粗体大写引语“ART IS HOW I TRANSLATE FEELING INTO FORM…”。",
+          "en": "Huge, tightly set wordmark \"TERI SANDERS\" on cream → switch to deep brown with a large light-weight statement, \"I'm interested in the space between observation and feeling…\" → centred portrait-format painting (steel girders over a face) with a small bio and a pink \"MORE ABOUT ME\" link → the painting goes full-bleed under a heavy caps quote, \"ART IS HOW I TRANSLATE FEELING INTO FORM…\""
+        },
+        "application": {
+          "zh": "画家、插画师作品集；以文字与作品交替讲述的艺术家个人站",
+          "en": "Painter and illustrator portfolios; artist sites that alternate statement text with the work"
+        },
+        "publisher": "Teri Sanders",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-04",
+        "addedAt": "2026-12-04T08:03:18.278Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/teri-sanders/",
+        "palette": [
+          "#251605",
+          "#f6f1eb",
+          "#010101"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The page frames the artist's own paintings with heavy, poster-like type and first-person statements, but beyond 'the painter speaks, then the painting speaks' there is no single idea you would remember."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The giant tight-set wordmark and the full-bleed caps line over a painting look deliberate, but the bio is set very small under the centred image and the dark middle screen has large empty areas that feel unresolved."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Huge wordmark, statement paragraph and centred image is a familiar minimal-portfolio pattern; the heavy caps statement over a full-bleed painting is the only fresher move."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Name first, then statement, then work and bio is clear, but no navigation or menu shows in these screens, and the only action is a tiny pink 'MORE ABOUT ME' link."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One warm palette (cream, deep brown, painting colours), one grotesk family in two weights and a single pink accent hold across all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking: swapping cream for deep brown between sections, and setting a heavy caps quote directly over a full-bleed crop of the artwork."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "mindsparkle-buckssauce-com",
@@ -1634,9 +1731,72 @@
       "title": "KAAN Architecten",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "status": "review",
+      "reviewedAt": "2026-12-04",
+      "reason": "Score 32/45 → review. Weakest: concept 3 (The page reads as a ruled project index under a full-bleed architecture photo. It suits a Dutch practice, but the screens don't show one idea strong enough that another studio's name couldn't go on it.); originality 3 (Swiss-style split screens with oversized nav are familiar among architecture sites. What stands out is the project titles stacking into a compact index as you scroll, not the layout as a whole.)",
+      "draft": {
+        "id": "kaanarchitecten",
+        "name": "KAAN Architecten",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://kaanarchitecten.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "全屏建筑仰拍照片，中央白色\"KAAN Architecten\"字标（粗体KAAN配细体Architecten）→ 左栏固定的超大导航\"ABOUT / WORK / REPOSITORY\"，以细线分隔；右栏项目流，每个项目一行小号大写标题配地点（如\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\"）再接大图 → 滚动时项目标题行逐条叠成紧凑索引 → \"NEWS\"列表：日期加大写标题，右侧\"+\"展开。",
+          "en": "Full-bleed upward photo of a building with a centred white \"KAAN Architecten\" wordmark (bold KAAN, light Architecten) → split screen: oversized \"ABOUT / WORK / REPOSITORY\" nav pinned on the left between hairline rules; on the right a project feed where each item has a small uppercase title and location (\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\") above a large photo → on scroll the title rows stack into a compact index → \"NEWS\" list: dates, uppercase headlines and \"+\" toggles."
+        },
+        "application": {
+          "zh": "建筑、设计事务所的作品索引与新闻页",
+          "en": "Project indexes and news pages for architecture and design studios"
+        },
+        "publisher": "KAAN Architecten",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-04",
+        "addedAt": "2026-12-04T08:03:18.278Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/kaan-architecten/",
+        "palette": [
+          "#ffffff",
+          "#aab2b6",
+          "#000000"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The page reads as a ruled project index under a full-bleed architecture photo. It suits a Dutch practice, but the screens don't show one idea strong enough that another studio's name couldn't go on it."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Hairline rules, small uppercase captions with locations aligned in a column, and a big grotesk for the nav are all set carefully. The news headlines are tightly leaded and wrap a bit heavily."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Swiss-style split screens with oversized nav are familiar among architecture sites. What stands out is the project titles stacking into a compact index as you scroll, not the layout as a whole."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Three huge links (ABOUT / WORK / REPOSITORY) sit on the left and a scrolling project feed with titles and places sits on the right, so you know what it is and where to go straight away."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One black-and-white system of rules, uppercase grotesk and documentary photos runs from the project list to the news list."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: the left nav stays pinned while the right column scrolls, and project rows collapse into a stacked ruled index while the image beneath them shrinks."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "minimalgallery-driessenarchitectuur-nl",
@@ -2026,9 +2186,43 @@
       "title": "Drop Dead Generous",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "status": "published",
+      "reviewedAt": "2026-12-04",
+      "entry": "dropdeadgenerous",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 'ripple effect' idea is acted out in the type: letters in 'ONE [GOOD] THING LEADS TO ANOTHER' swap into pixel and blackletter glyphs, and the mission statement flows grant → talks → dispatches as one sentence."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The grotesk type and colour blocks are tight, but the floating newsletter window covers the subhead and the manifesto, and the sticky pill nav sits on top of the big text."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Mixed-glyph headline letters, keyword highlights that double as a colour code for the nav, and OS-style file windows ('ddg_launch_day.mp4') holding meme GIFs give a cheeky, non-template voice."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "A clear statement ('A GLOBAL EXPERIMENT IN GENEROSITY') follows the hero, and the three highlighted words map straight onto the Grants / Talks / Dispatches nav."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Yellow, purple and green highlights, uppercase grotesk, window-chrome frames and the emoji pill nav carry through all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques worth taking: highlight colours that tie manifesto keywords to nav sections, and glitch-style glyph swaps inside an otherwise plain headline."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "minimalgallery-every-gay",
@@ -2420,8 +2614,19 @@
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
       "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-04",
+      "reason": "Veto broken: A large newsletter sign-up pop-up ('Sign up and enjoy 10% off*') covers roughly the right 40% of all three screens and hides the hero, the ritual product row and the botanicals section, so the page can't be judged as built.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "minimalgallery-otonove-studiokhi-com",
@@ -2432,9 +2637,73 @@
       "title": "Oto Nove Fest",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "status": "review",
+      "reviewedAt": "2026-12-04",
+      "reason": "Score 29/45 → review. Weakest: concept 3 (Shifting pastel vertical stripes with a \"PLAY SOUND\" toggle hint at sound bars or a sound-led idea, but the screens alone can't confirm the idea runs deeper than one hero.); originality 3 (Full-bleed gradient stripes and a giant condensed title are familiar festival-poster moves; the stripe-column grid for the nav is the fresher part.)",
+      "draft": {
+        "id": "otonove-studiokhi",
+        "name": "Oto Nove Fest",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://otonove.studiokhi.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "全屏固定首屏：粉橙色竖条渐变铺满画面，条纹在屏间轻微变化 → 顶部竖排导航\"HOME\"\"FRIDAY\"\"SATURDAY\"\"SUNDAY\"\"TICKETS\"，每项各占一条竖栏 → 底部超窄高白色字标\"OTO NOVE FEST\"贴边铺开 → 右下竖排描边按钮\"PLAY SOUND\"。可学习：用背景条纹作为导航网格。",
+          "en": "One fixed full-screen hero: pink-to-peach vertical gradient stripes fill the frame and shift slightly between screens → rotated nav \"HOME\", \"FRIDAY\", \"SATURDAY\", \"SUNDAY\", \"TICKETS\" along the top, each set in its own stripe column → a tall condensed white wordmark \"OTO NOVE FEST\" running along the bottom edge → a rotated outlined \"PLAY SOUND\" button at bottom right. Takeaway: the background stripes double as the nav grid."
+        },
+        "application": {
+          "zh": "音乐节、活动单页首屏",
+          "en": "Music festival and event one-page heroes"
+        },
+        "publisher": "Oto Nove Fest",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-04",
+        "addedAt": "2026-12-04T08:03:18.278Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/oto-nove-fest/",
+        "palette": [
+          "#ffffff",
+          "#ffccc4",
+          "#feaca3",
+          "#fdb3c3"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Shifting pastel vertical stripes with a \"PLAY SOUND\" toggle hint at sound bars or a sound-led idea, but the screens alone can't confirm the idea runs deeper than one hero."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The vertical nav labels sit exactly in the stripe columns, and the tall condensed white wordmark fills the bottom edge with tight, deliberate spacing."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Full-bleed gradient stripes and a giant condensed title are familiar festival-poster moves; the stripe-column grid for the nav is the fresher part."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The name reads at once and the day and ticket links are clear, but the screens say little else about the festival."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Colour, type and grid are coherent, but the page is one fixed screen, so there is no second section to test the system on."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Rotated nav labels set into the columns of the background stripes, plus an opt-in sound toggle, are a technique worth taking away."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "minimalgallery-gt-standard-com",
@@ -2646,9 +2915,43 @@
       "title": "Hyll",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "status": "published",
+      "reviewedAt": "2026-12-04",
+      "entry": "hyllhotel",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 'SLOW DOWN' line is acted out by the page itself: warm, candlelit photos drift past a fixed statement and blur in and out of focus, like a lazy evening by the fire."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed serif wordmark, the tracked small-caps labels and a body serif with bold sans words picked out are handled with care, and the cream ground matches the warm photo grading; one floating image overlaps the text in the third screen."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Using blur to give scattered photos depth around a pinned statement is a well-judged treatment, but the parts are familiar from boutique hospitality sites: a centred wordmark, a 'BOOK NOW' pill and a framed hero."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Brand, the 'BOOK NOW' button and a one-line positioning statement ('HYLL IS A HOTEL IN THE COTSWOLDS') make it clear at once what this is and what to do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same palette, type pairing and amber photo grading carry through all three screens; the cookie card sits within the system too."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: floating photos that blur in and out of focus to create depth and a slow pace, and a body serif with key phrases set in bold sans caps."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "minimalgallery-allagi-music",
@@ -2659,9 +2962,72 @@
       "title": "Allagi",
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "status": "review",
+      "reviewedAt": "2026-12-04",
+      "reason": "Score 28/45 → review. Weakest: concept 3 (The artist's discography works as a music player: a sleeve with a CD sliding out, and a timeline of cover thumbnails below. It's a clear idea, but a familiar one.); craft 3 (Spacing is clean and centred, and the sleeve-and-disc detail is nicely done. But the type is tiny and low-contrast, the controls are faint grey pills, and the default 'Made in Webflow' badge stays on top of everything.)",
+      "draft": {
+        "id": "allagi",
+        "name": "Allagi",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://allagi.music/",
+        "source": "link-only",
+        "focus": {
+          "zh": "手写体“Allagi”标志 → 灰色胶囊按钮“Open in Spotify” → 大幅专辑封面，右侧露出半张 CD → 艺人名“Allagi”与曲名“Hypnotized”，下方是播放、快退、快进控件 → 底部一排发行封面缩略图，当前项加框，配“<< scroll timeline >>>”提示，左下角标注日期“Aug 25”。整个站只有一屏，用横向时间轴代替页面滚动。",
+          "en": "Handwritten 'Allagi' logo → grey pill button 'Open in Spotify' → large album cover with a CD peeking out on the right → artist 'Allagi' and track 'Hypnotized' above play, back and forward controls → a row of release-cover thumbnails with the current one outlined, a '<< scroll timeline >>>' hint and the date 'Aug 25' at bottom left. The whole site is one screen, with a horizontal timeline in place of page scrolling."
+        },
+        "application": {
+          "zh": "音乐人或厂牌的单屏作品集与发行时间轴",
+          "en": "One-screen musician or label sites with a release timeline"
+        },
+        "publisher": "Allagi",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-04",
+        "addedAt": "2026-12-04T08:03:18.278Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/allagi/",
+        "palette": [
+          "#ffffff",
+          "#1c151b",
+          "#d6d6d6"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The artist's discography works as a music player: a sleeve with a CD sliding out, and a timeline of cover thumbnails below. It's a clear idea, but a familiar one."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Spacing is clean and centred, and the sleeve-and-disc detail is nicely done. But the type is tiny and low-contrast, the controls are faint grey pills, and the default 'Made in Webflow' badge stays on top of everything."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A record sleeve, a peeking CD and a strip of thumbnails make a recognisable player-style layout, not a new treatment."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see the cover first, then the title 'Hypnotized' and the play button, then the timeline. It's obvious at once that this is a music player."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "All three screens are the same fixed view, which the capture confirms is by design. It hangs together, but there's only one screen of system to judge."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things to take away: a horizontal cover timeline used as the page's navigation instead of scrolling, and a disc peeking out of the sleeve to signal 'playable'."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "minimalgallery-albumcolors-com",
@@ -2865,8 +3231,47 @@
       "publishedAt": null,
       "foundAt": "2026-12-02T03:23:06.757Z",
       "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "reviewedAt": "2026-12-04",
+      "reason": "Score 15/45 → reject, below the floor on concept, craft, originality. Weakest: originality 1 (The nav row with a cart icon, the full-width image block and the centred icon footer look like a stock site-builder store layout.); learnability 1 (The only thing to take away is pairing a rough hand-drawn logo with a plain sans-serif nav.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 15,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The page is one photo of the paintings hung in a white gallery, under a hand-lettered 'EIRDÍS' wordmark; there is no idea beyond showing the work."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The gallery photo is clean, but under it sits most of a screen of empty white before a grey footer with three social icons, so the spacing looks unplanned."
+          },
+          "originality": {
+            "score": 1,
+            "reason": "The nav row with a cart icon, the full-width image block and the centred icon footer look like a stock site-builder store layout."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "You can tell at once it is an artist showing paintings, but the home page gives no text, no title for the works and no next step besides the nav links."
+          },
+          "consistency": {
+            "score": 2,
+            "reason": "The capture shows only one image and then blank space, too little to judge whether the site holds together as a system."
+          },
+          "learnability": {
+            "score": 1,
+            "reason": "The only thing to take away is pairing a rough hand-drawn logo with a plain sans-serif nav."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
+        ],
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "minimalgallery-12ft-studio",
@@ -3068,9 +3473,72 @@
       "title": "LORD",
       "publishedAt": "2026-11-30T22:31:40.000Z",
       "foundAt": "2026-12-02T07:00:28.047Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-02"
+      "status": "review",
+      "reviewedAt": "2026-12-04",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (Huge wide grotesk headlines with a serif statement on black are a familiar look for agency sites; tucking the image into the headline is the only fresh move.); learnability 3 (Worth taking away: a hero image placed between and behind lines of display type to suggest depth, and a heavy display face set against a light serif for the statement.)",
+      "draft": {
+        "id": "callmelord",
+        "name": "LORD",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://callmelord.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "白底首屏：超宽黑体\"DISTINCT / STARTS DEEP\"夹住一张品牌作品图，两侧衬线小字\"Beyond the surface\"\"In-depth branding\" → 黑底\"What we do\"：居中细衬线长句\"We are an international branding agency…\" → 黑底大标题\"WE REACH FOR YOUR CORE\"，下方开始出现图像；导航胶囊与\"09 : 10 Paris\"时钟始终固定在顶部。",
+          "en": "White hero: extra-wide black grotesk \"DISTINCT / STARTS DEEP\" with a brand-work image wedged between and behind the lines, flanked by small serif \"Beyond the surface\" and \"In-depth branding\" → black \"What we do\": a centred light serif statement, \"We are an international branding agency…\" → black display headline \"WE REACH FOR YOUR CORE\" with imagery starting below; the pill nav and \"09 : 10 Paris\" clock stay fixed on top."
+        },
+        "application": {
+          "zh": "品牌/创意工作室官网首屏的大字排版",
+          "en": "Big-type heroes for branding and creative studio sites"
+        },
+        "publisher": "LORD",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-04",
+        "addedAt": "2026-12-04T08:03:18.278Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/lord/",
+        "palette": [
+          "#000000",
+          "#ffffff",
+          "#3528ae"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea, depth, carries through all three screens: \"Starts deep\", \"Beyond the surface\", \"We reach for your core\", and the hero image sits between and behind the headline lines so it reads as layered."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The extra-wide black grotesk and the light serif are paired carefully, the hero lines interlock tightly with the image, and the nav and clock pills stay aligned across white and black screens; the visible lower sections give little to check up close."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Huge wide grotesk headlines with a serif statement on black are a familiar look for agency sites; tucking the image into the headline is the only fresh move."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You read the hero headline first, then the serif \"What we do\" statement says plainly what the agency is, and the nav (Work, Approach, About, Contact) is clear."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same two typefaces, the pill nav and the Paris clock carry from the white hero into the black sections, which are clearly by the same hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: a hero image placed between and behind lines of display type to suggest depth, and a heavy display face set against a light serif for the statement."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "mindsparkle-fineacts-co",
@@ -5708,8 +6176,19 @@
       "publishedAt": "2026-12-03T22:31:44.000Z",
       "foundAt": "2026-12-04T07:00:34.553Z",
       "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-04"
+      "reviewedAt": "2026-12-04",
+      "reason": "Veto broken: A large Cookiebot consent pop-up sits in the middle of all three screens and hides the headlines and most of the editorial content, so the page cannot be judged as it is captured.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     },
     {
       "id": "csswinner-novapharm-com-au",
@@ -5768,10 +6247,73 @@
       "title": "Opera Neon",
       "publishedAt": "2026-12-03T22:30:47.000Z",
       "foundAt": "2026-12-04T07:00:34.553Z",
-      "status": "rejected",
-      "reason": "The site publishes no share preview image",
-      "reviewedAt": "2026-12-04"
+      "status": "review",
+      "reviewedAt": "2026-12-04",
+      "reason": "Score 30/45 → review. Weakest: concept 3 (The 'built to act' line comes with a grainy dark orb, crosshair registration marks and floating agent labels ('Browsing Agent', 'Scheduled tasks', 'Deep research'), but it reads as a polished product launch rather than one idea you'd remember.); originality 3 (The noise-textured orb, the technical crosshair grid and the mono/grotesk pairing look fresh for a browser site, but they draw on a familiar editorial-tech style.)",
+      "draft": {
+        "id": "operaneon",
+        "name": "Opera Neon",
+        "category": "landing",
+        "tag": "AI",
+        "url": "https://operaneon.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "深色噪点光球背景配大号无衬线标题“Opera Neon This browser is built to act”与橙色“Get Opera Neon”按钮，四周十字定位标记 → 浏览器截图两侧漂浮功能标签“Browsing Agent”“Scheduled tasks”“Deep research” → 等宽小标题“ABOUT OPERA NEON”下的大段文字由白渐变为灰，配“WATCH VIDEO”竖线链接 → 切换为米白底的视频画面与“RESEARCH, SHAPE, DELIVER”章节。",
+          "en": "Dark grainy orb behind a large grotesk headline, 'Opera Neon This browser is built to act', with an orange 'Get Opera Neon' button, framed by crosshair marks → browser screenshot with floating feature chips: 'Browsing Agent', 'Scheduled tasks', 'Deep research' → under the mono label 'ABOUT OPERA NEON', a big paragraph that fades from white to grey, with a 'WATCH VIDEO' vertical-rule link → switch to a cream background with a video still and a 'RESEARCH, SHAPE, DELIVER' section."
+        },
+        "application": {
+          "zh": "AI 产品发布页、浏览器或工具类落地页",
+          "en": "AI product launch pages and landing pages for browsers or tools"
+        },
+        "publisher": "Opera Neon",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-04",
+        "addedAt": "2026-12-04T08:03:18.278Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/opera-neon/",
+        "palette": [
+          "#1b1a18",
+          "#f0eee6",
+          "#ea591a"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'built to act' line comes with a grainy dark orb, crosshair registration marks and floating agent labels ('Browsing Agent', 'Scheduled tasks', 'Deep research'), but it reads as a polished product launch rather than one idea you'd remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The large tight grotesk headlines, the mono uppercase labels, the plus-mark grid and the single orange accent are all set with care; the about paragraph fades from white to grey as you read."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The noise-textured orb, the technical crosshair grid and the mono/grotesk pairing look fresh for a browser site, but they draw on a familiar editorial-tech style."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the orange 'Get Opera Neon' button and the product screenshot make it clear at once what this is and what to do; a large cookie panel and a survey pop-up cover part of screens 2 and 3."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type, crosshair marks and pill navigation carry from the dark screens to the cream third screen, but the overlays hide too much of screen 3 to confirm the system holds."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things worth taking: the paragraph that fades from white to grey as it is read, and floating feature chips placed around a product screenshot on a crosshair grid."
+          }
+        },
+        "at": "2026-12-04T08:03:18.278Z"
+      }
     }
   ],
-  "updatedAt": "2026-12-04T07:25:18.496Z"
+  "updatedAt": "2026-12-04T08:03:18.278Z"
 }
