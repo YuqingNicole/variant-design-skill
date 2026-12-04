@@ -10200,6 +10200,254 @@ export const inspirationItems = [
       "#aab2b6",
       "#000000"
     ]
+  },
+  {
+    "id": "bilibili-BV1E8hi67EiZ",
+    "name": "Waiting 30 seconds of earthquake to get rich",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1E8hi67EiZ/",
+    "source": "link-only",
+    "focus": {
+      "zh": "日本小城的一个普通男人：散落的啤酒罐、电线杆下的街道、骑车过桥、新干线和晴空塔。镜头最后落到推币机里堆成塔的硬币上，片尾大字写着“地震的这30秒，是一攫千金的唯一机会”。日常的冷静镜头一路铺垫，到结尾才说出他等的是什么。整片像一部日本电影，作者说是用 AI 做的“日本电影风格”系列第三集。",
+      "en": "An ordinary man in a Japanese town: beer cans on the floor, streets under power lines, a bike ride over a bridge, a bullet train and the Skytree. The camera ends on a tower of coins in a coin-pusher machine, and the closing title reads \"These 30 seconds of earthquake are my one chance to strike it rich.\" Calm everyday shots build up to what he has been waiting for. It looks like a Japanese film; the author says it is the third in an AI \"Japanese film style\" series."
+    },
+    "application": {
+      "zh": "用最安静的日常镜头铺垫一个荒唐的念头，到最后一张字卡才揭晓。",
+      "en": "Build an absurd idea out of the quietest everyday shots and reveal it only on the last title card."
+    },
+    "publisher": "苹果箱AppleBoxFilm",
+    "kind": "platform-video",
+    "designer": "苹果箱AppleBoxFilm",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T10:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1E8hi67EiZ",
+      "channel": "苹果箱AppleBoxFilm",
+      "channelUrl": "https://space.bilibili.com/23621427",
+      "date": "2026-09-21",
+      "seconds": 157,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/3d1cfb8bfcdbbcd7f59057692a71c44b655056d4.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV19R1xz8ETr",
+    "name": "Li Bai won’t leave, and Wang Lun is going broke",
+    "category": "practice",
+    "tag": "Music video",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV19R1xz8ETr/",
+    "source": "link-only",
+    "focus": {
+      "zh": "把《赠汪伦》倒过来唱：李白在汪伦家吃火锅、躺椅上晒太阳、让汪伦下厨，一只兔子账房拖着长长的账单卷轴出场。最后李白乘舟离开，汪伦在岸上又喊又挥手——课本里的“踏歌送别”，原来是终于把客人送走的欢呼。三维卡通风格，配一首原创歌曲。",
+      "en": "《赠汪伦》 sung in reverse: Li Bai eats hotpot at Wang Lun’s house, lounges in a deck chair and has Wang Lun cook for him, while a rabbit bookkeeper rolls out an endless scroll of bills. When Li Bai finally sails off, Wang Lun shouts and waves from the bank: the farewell song in the textbook was relief at last. 3D cartoon style with an original song."
+    },
+    "application": {
+      "zh": "把一首人人背过的诗换个立场重讲，熟悉的句子自己就成了笑点。",
+      "en": "Retell a poem everyone memorised from the other side, and the familiar lines become the punchline."
+    },
+    "publisher": "情绪小半杯",
+    "kind": "platform-video",
+    "designer": "情绪小半杯",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T10:00:01.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV19R1xz8ETr",
+      "channel": "情绪小半杯",
+      "channelUrl": "https://space.bilibili.com/3747587955887827",
+      "date": "2026-11-27",
+      "seconds": 179,
+      "poster": {
+        "url": "https://i1.hdslb.com/bfs/archive/c4af9abc5c6c09743f3b423f75cb41f0a6a914c2.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV13Eeb6pET4",
+    "name": "《屿安》 Grey adolescence, in black and white",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV13Eeb6pET4/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黑白的二维动画：起跑器上的钉鞋、昏暗走廊、跑步机上的女孩、电视前背对她的父亲（“家里也顾不过来”）。选拔赛前，另一个女孩深夜拧松了她的钉鞋，一封举报信写着教练和学生“不正当关系”。全片只用黑、白、灰，鱼群投影和最后草地上的小鸟把情绪说完。作者说是用 AI 做的动画风格短片，学生作品。",
+      "en": "Black-and-white 2D animation: spikes on starting blocks, a dim corridor, a girl on a treadmill, a father facing the TV with his back to her (\"we can barely keep up at home\"). Before the trials another girl loosens her spikes at night, and a letter accuses the coach of an \"improper relationship\" with a student. Only black, white and grey; a shadow of fish and a small bird on the grass at the end carry the feeling. The author calls it an AI animation-style short, a student work."
+    },
+    "application": {
+      "zh": "把调色板压到只剩灰度，让“青春的灰度”这个题目本身成为画面语言。",
+      "en": "Cut the palette down to greys so the title, the grey of adolescence, becomes the visual language."
+    },
+    "publisher": "Keemay不爱吃西瓜",
+    "kind": "platform-video",
+    "designer": "Keemay不爱吃西瓜",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T10:00:02.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV13Eeb6pET4",
+      "channel": "Keemay不爱吃西瓜",
+      "channelUrl": "https://space.bilibili.com/330075478",
+      "date": "2026-09-19",
+      "seconds": 753,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/a7816c9e9734b7f0f084274f11e50af88877d9ff.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1sWsH6YEW4",
+    "name": "《敕勒川》: the textbook poem as a defeated general’s lament",
+    "category": "practice",
+    "tag": "Music video",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1sWsH6YEW4/",
+    "source": "link-only",
+    "focus": {
+      "zh": "课本里的《敕勒歌》，在史书里是高欢围攻玉璧失败后、强撑病体让老将斛律金唱起、自己跟着落泪的歌。MV 用新编的歌词补上高欢的一生：边镇戍兵、骑马的娄昭君、灯火通明的府门、筑城的士卒、黄河对岸的十几年鏖战，最后是雪地上那只手和写着“澄清天下”的信。片尾列出每一处画面的史料出处。",
+      "en": "The 《敕勒歌》 from the school textbook is, in the histories, the song Gao Huan had the old general Hulü Jin sing after failing to take Yubi, joining in through tears. The music video fills in Gao Huan’s life with new lyrics: a border soldier, Lou Zhaojun on horseback, a lantern-lit gate, troops building walls, a decade of war across the Yellow River, and at last a hand in the snow and a letter reading \"澄清天下\". The end card lists the historical source for every scene."
+    },
+    "application": {
+      "zh": "给一首人人会背的诗找回它被唱起的那一刻，歌词和画面讲的是诗背后的人。",
+      "en": "Find the moment a poem everyone knows was first sung, and let the lyrics and pictures tell the man behind it."
+    },
+    "publisher": "时光流逝工作室",
+    "kind": "platform-video",
+    "designer": "时光流逝工作室",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T10:00:03.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1sWsH6YEW4",
+      "channel": "时光流逝工作室",
+      "channelUrl": "https://space.bilibili.com/8575068",
+      "date": "2026-11-16",
+      "seconds": 409,
+      "poster": {
+        "url": "https://i1.hdslb.com/bfs/archive/e644278e36c9cf6930b56f6b3a862cc286998321.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1T317zZErt",
+    "name": "《木兰无名》 There was never a Mulan",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1T317zZErt/",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个叫陈阿蛮的女孩一直想成为花木兰，有一天离家奔赴战场：麦田里带血的刀锋、行军的队伍、满脸泥血的嘶吼、帐中的少女与将军、哭着说出的那句“这里根本没有花木兰”。最后是两骑走过草原、她直视镜头。作者是做了十三年剪辑的电影剪辑师，说从剧本到画面、剪辑、配乐都是一个人二十天用 AI 完成的。",
+      "en": "A girl named Chen Aman has always wanted to be Hua Mulan, and one night runs away to the war: a bloodied blade in the wheat, marching columns, a mud-and-blood battle cry, a girl and a general in a tent, and the tearful line \"there was never any Mulan here.\" It ends with two riders on the grassland and her gaze into the camera. The author, a film editor of thirteen years, says one person made it with AI in twenty days, from script to images, edit and score."
+    },
+    "application": {
+      "zh": "给传说问一个“如果”：不是替父从军，而是自愿从军，结局会一样吗？",
+      "en": "Ask a legend one \"what if\": not taking her father’s place, but choosing to go. Would it end the same?"
+    },
+    "publisher": "Before0116",
+    "kind": "platform-video",
+    "designer": "Before0116",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T10:00:04.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1T317zZErt",
+      "channel": "Before0116",
+      "channelUrl": "https://space.bilibili.com/27380170",
+      "date": "2026-11-27",
+      "seconds": 628,
+      "poster": {
+        "url": "https://i1.hdslb.com/bfs/archive/f42715b47337546701e7f1bcabc7602ef03afb50.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-99bubbls-947383",
+    "name": "The Cat Does What It Wants: a claymation song",
+    "category": "practice",
+    "tag": "Music video",
+    "url": "https://x.com/99bubbls/status/2118889916322947383",
+    "source": "link-only",
+    "focus": {
+      "zh": "一只橘色条纹的黏土猫：在月下的篱笆上得意地走、在彩色街道上闲逛、在客厅里绕着紫发主人转、站在屋顶插旗。后来它走进满是黄眼睛的黑森林，撞上一头张着大嘴的灰狼；最后是主人坐在家里，窗外一轮月亮，地上只剩一只空碗。“它想干嘛就干嘛……直到不能。”整首歌都是作者自己的。",
+      "en": "A ginger striped clay cat struts along a fence under the moon, strolls a colourful street, circles its purple-haired owner in the living room and plants a flag on the rooftops. Then it walks into a dark forest full of yellow eyes and meets a grey wolf with its mouth wide open; at the end the owner sits at home under the moon, and only an empty bowl is left. \"The cat does what it wants… until it doesn’t.\" The song is the author’s own."
+    },
+    "application": {
+      "zh": "一首歌唱完一段性格，最后一个空碗就是结局，不用一句话解释。",
+      "en": "Let one song carry a character, and let an empty bowl be the ending without a word of explanation."
+    },
+    "publisher": "99bubbls (@99bubbls)",
+    "kind": "social-post",
+    "designer": "99bubbls",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T10:00:05.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2118889916322947383",
+      "author": "99bubbls",
+      "handle": "99bubbls",
+      "date": "2026-11-07",
+      "lang": "en",
+      "text": "The cat does what it wants… until it doesn't. 🐈🐺 Claymation music video for my new song, The Cat Does What It Wants. Made with AI. #claymation #stopmotion #AIart #NewMusic2026",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 
