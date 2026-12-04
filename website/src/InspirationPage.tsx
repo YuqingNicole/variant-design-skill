@@ -106,8 +106,8 @@ export function ReferenceCover({item,locale}:{item:Drawn;locale:Locale}){const m
 // measured on its first screens (scripts/site-palette.mjs). Only hex values are stored; no capture of the site is ever shown (RFC-008 §6).
 const paletteOf=(item:object)=>{const p=(item as {palette?:unknown}).palette;return Array.isArray(p)?p.filter((c):c is string=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)).slice(0,5):[]};
 const hostOf=(url:string)=>{try{return new URL(url).hostname.replace(/^www\./,'')}catch{return ''}};
-// The hex label on a swatch takes whichever of near-black or white contrasts more with it.
-const inkOn=(c:string)=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});const l=.2126*r+.7152*g+.0722*b;return (l+.05)/.0566>1.05/(l+.05)?'#111111':'#ffffff'};
+// The hex label on a swatch takes whichever of black or white contrasts more with it; one of the two always reaches 4.58:1.
+const inkOn=(c:string)=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});const l=.2126*r+.7152*g+.0722*b;return (l+.05)/.05>1.05/(l+.05)?'#000000':'#ffffff'};
 const isSite=(item:Drawn)=>{const i=item as {video?:unknown;portfolio?:unknown;post?:unknown;thread?:unknown};return !i.video&&!i.portfolio&&!i.post&&!i.thread&&!permissionOf(item)};
 function TextCard({item,locale,detail=false}:{item:Drawn;locale:Locale;detail?:boolean}){const pal=paletteOf(item),host=hostOf(item.url),publisher=detail?(item as {publisher?:string}).publisher:undefined;
  return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{publisher&&publisher!==item.name?`${publisher} · ${host}`:host}</small><b>{item.name}</b><span>{t(item.focus,locale)}</span></div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}

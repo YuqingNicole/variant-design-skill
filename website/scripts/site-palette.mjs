@@ -37,7 +37,8 @@ export function paletteOf(png, { min = 3, max = 5, share = 0.02, floor = 0.002, 
     const l = lab(c.rgb), near = kept.find(k => distance(k.lab, l) < apart);
     if (near) near.n += c.n; else kept.push({ ...c, lab: l });
   }
-  return [...new Set(kept.map(k => hex(k.rgb)))];
+  // Merging can move a colour ahead of one picked before it, so the order is settled by the merged areas.
+  return [...new Set(kept.sort((a, b) => b.n - a.n).map(k => hex(k.rgb)))];
 }
 
 export async function paletteFromFile(file, options) {

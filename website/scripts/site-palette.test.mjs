@@ -14,6 +14,12 @@ test('colours are ranked by area, near-duplicates merge, and specks never count'
   assert.ok(isPalette(p));
 });
 
+test('merged areas decide the order', () => {
+  // 40% white, then two darks of 35% and 25% that are one colour to the eye: together they cover 60% and come first.
+  const png = image(100, 1, x => x < 40 ? [255, 255, 255] : x < 75 ? [8, 8, 8] : [16, 16, 16]);
+  assert.deepEqual(paletteOf(png, { step: 1, screen: 1, gap: 0 }), ['#080808', '#ffffff']);
+});
+
 test('the grey lines between screens are not part of the page', () => {
   const png = image(10, 18, (x, y) => y >= 8 && y < 10 ? [154, 154, 154] : y < 8 ? [255, 255, 255] : [0, 0, 0]);
   assert.deepEqual(paletteOf(png, { step: 1, screen: 8, gap: 2 }), ['#ffffff', '#000000']);
