@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-03T12:00:00.000Z",
+  "updatedAt": "2026-12-04T12:00:00.000Z",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -1767,19 +1767,15 @@
       "id": "x-2116219986020880404",
       "rubric": "design",
       "source": "x",
-      "label": "reject",
+      "label": "accept",
       "labelStatus": "confirmed",
-      "basis": "published in the library and taken down by the owner after the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md): posted as work \"by @turbodesignco\", not the poster's own",
-      "labelSource": "owner 2026-12-03 (takedown, library re-score)",
-      "expected": {
-        "vetoes": [
-          "not-original"
-        ]
-      },
+      "basis": "taken down on 2026-12-03 as not-original (posted as work \"by @turbodesignco\") and re-added by the owner: Shane Levine is the founder of @turbodesignco and posted the studio's detail shots, so the identity is his studio's own work; the not-original veto was wrong",
+      "labelSource": "owner 2026-12-04 (re-add, studio founder's own work)",
       "candidate": {
         "id": "2116219986020880404",
         "url": "https://x.com/theShaneLevine/status/2116219986020880404",
-        "handle": "theShaneLevine"
+        "handle": "theShaneLevine",
+        "likes": 52
       }
     },
     {
@@ -1995,6 +1991,131 @@
         "url": "https://x.com/gem_ray/status/2121378128098734216",
         "handle": "gem_ray",
         "likes": 147
+      }
+    },
+    {
+      "id": "x-2108095076929085510",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 3 (#404, 31/45 by the rubric, 36 from frames) and accepted by the owner: a grass-meadow personal site one-shotted with Opus 5.5; the cursor parts the grass, a Morning / Golden / Night switch relights the scene, fireflies at night",
+      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "candidate": {
+        "id": "2108095076929085510",
+        "url": "https://x.com/Guronnimo/status/2108095076929085510",
+        "handle": "Guronnimo",
+        "likes": 5759
+      }
+    },
+    {
+      "id": "x-1939264469848264740",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 3 (#404, 33/45) and rejected by the owner: a portfolio project page illustrated with Midjourney; the Swiss-style layout is clean but common",
+      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "candidate": {
+        "id": "1939264469848264740",
+        "url": "https://x.com/KoiGeorgi/status/1939264469848264740",
+        "handle": "KoiGeorgi",
+        "likes": 120
+      }
+    },
+    {
+      "id": "x-2046161150459740482",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 3 (#404, 33/45) and rejected by the owner: a Claude Design music visualiser: horizontal pink, blue and ochre bands pulse on cream; a good palette, but only an abstract graphic",
+      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "candidate": {
+        "id": "2046161150459740482",
+        "url": "https://x.com/claireytee/status/2046161150459740482",
+        "handle": "claireytee",
+        "likes": 586
+      }
+    },
+    {
+      "id": "x-2108228989063991575",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 3 (#404, 33/45) and rejected by the owner: an isometric phone-check illustration Opus 5.5 made for the author's own Simulithic landing page, lines lighting up as browser, system and network switch; the isometric style already reads as the AI look",
+      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "candidate": {
+        "id": "2108228989063991575",
+        "url": "https://x.com/itsnotryan/status/2108228989063991575",
+        "handle": "itsnotryan",
+        "likes": 1118
+      }
+    },
+    {
+      "id": "x-2127874867366449265",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 3 (#404, 33/45) and rejected by the owner: code-character particle animations (whale, horse, cathedral) written in Python with Opus 5.5; an \"AI can do this\" demo account whose replies keep promising the prompt later",
+      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "candidate": {
+        "id": "2127874867366449265",
+        "url": "https://x.com/pradeepXkapoor/status/2127874867366449265",
+        "handle": "pradeepXkapoor",
+        "likes": 2373
+      }
+    },
+    {
+      "id": "x-2049566835692245403",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 3 (#404, 32/45) and rejected by the owner: a task widget made with Claude, gradient header over beige cards; complete but common",
+      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "candidate": {
+        "id": "2049566835692245403",
+        "url": "https://x.com/GuptaSanskritii/status/2049566835692245403",
+        "handle": "GuptaSanskritii",
+        "likes": 189
+      }
+    },
+    {
+      "id": "x-1824122064535462079",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 3 (#404, 31/45) and rejected by the owner: soap product shots made with Midjourney; good texture, but only three product photos",
+      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "candidate": {
+        "id": "1824122064535462079",
+        "url": "https://x.com/theresa_strolz/status/1824122064535462079",
+        "handle": "theresa_strolz",
+        "likes": 702
+      }
+    },
+    {
+      "id": "x-2127950838555721834",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published by the weekly X run of 2026-12-04 (#406, 31/40) and taken down by the owner: \"Created with @FishCreativeHQ using Seedance 2.5\" reads as a platform collaboration or sponsored piece; a thin gag in a generic AI-influencer look",
+      "labelSource": "owner 2026-12-04 (takedown: platform collab)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2127950838555721834",
+        "url": "https://x.com/AIwithJessica/status/2127950838555721834",
+        "handle": "AIwithJessica",
+        "likes": 616
       }
     }
   ]
