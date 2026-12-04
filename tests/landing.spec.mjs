@@ -10,6 +10,10 @@ import { readLibrary, splitReferences } from '../website/scripts/inspiration-spl
 const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
 // Where a reference sits in its section's default (Curated) order: the address of its page of 100 (src/curated-order.ts).
+// Third-party requests a no-JavaScript reader must not wait on. Preview images go through our /_vercel/image, which locally answers
+// with a redirect to the source; a route never sees that redirect's follow-up, so the local request itself is stopped too
+// (a slow source host held the page's load past the timeout on CI, 2026-12-04).
+const offline=u=>!['127.0.0.1','localhost'].includes(u.hostname)||u.pathname==='/_vercel/image';
 const sectionPageOf=await (async()=>{const {sectionOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),{curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname),{rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
  const items=readLibrary().items,ranks=rankLibrary(items,sectionOf,readScores());return id=>{const section=sectionOf(items.find(i=>i.id===id)),at=curatedOrder(items.filter(i=>sectionOf(i)===section).map(i=>({...i,...ranks[i.id]})),sectionOf).findIndex(i=>i.id===id),n=Math.floor(at/100)+1;return `/zh/browse/${section}${n>1?`?page=${n}`:''}`}})();
 const libraryCounts=await (async()=>{const {sectionOf,videoTypeOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),items=readLibrary().items;const by=key=>items.filter(i=>sectionOf(i)===key).length;const type=key=>items.filter(i=>sectionOf(i)==='design-motion'&&videoTypeOf(i)===key).length;const typeIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key).length;const aiIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key&&i.ai===true).length;return{total:items.length,home:items.length-by('videos'),web:by('web'),by,type,typeIn,aiIn};})();
@@ -765,7 +769,7 @@ test('pages read without JavaScript, guides render in both languages, and unknow
   const noScript = await browser.newContext({ javaScriptEnabled: false }), reader = await noScript.newPage();
   // Without JavaScript, Chrome loads lazy images eagerly and the local server redirects card covers to their sites, so the home
   // would wait on 30 remote images; reading the page needs none of them.
-  await noScript.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
+  await noScript.route(offline, r => r.abort());
   for (const [route, text] of [['/zh/about', 'Variant'], ['/zh/pricing', '本地版'], ['/zh/skills', 'variant-design'], ['/zh/submit', '投稿'], ['/zh', 'AI 时代最好的设计灵感'], ['/zh/guides', '怎么撤回 AI 对设计的修改'], ['/zh/guides/undo-ai-design-changes', 'undo B'], ['/zh/guides/git-or-snapshot-undo', 'git stash'], ['/zh/guides/design-references-with-sources', '核对日期'], ['/zh/changelog', '更新记录']]) {
     await reader.goto(route);
     await expect(reader.locator('h1').first(), route).toBeVisible();
@@ -1065,7 +1069,7 @@ test('English has its own addresses: readable without JavaScript, linked both wa
   const noScript = await browser.newContext({ javaScriptEnabled: false }), reader = await noScript.newPage();
   // Without JavaScript, Chrome loads lazy images eagerly and the local server redirects card covers to their sites, so the home
   // would wait on 30 remote images; reading the page needs none of them.
-  await noScript.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
+  await noScript.route(offline, r => r.abort());
   for (const [route, text] of [['/', 'The best design inspiration'], ['/docs', 'Install'], ['/d/pulse', 'Pulse: three ways to read a weekly report'], ['/c/landing', 'Landing pages'], ['/guides/undo-ai-design-changes', 'How to undo design changes made by AI'], ['/about', 'Variant'], ['/pricing', 'Local'], ['/submit', 'Submissions'], ['/sponsor', 'Sponsor'], ['/skills', 'skills'], ['/changelog', 'Changelog']]) {
     await reader.goto(route);
     await expect(reader.locator('html'), route).toHaveAttribute('lang', 'en');
@@ -1137,7 +1141,7 @@ test('without JavaScript the inspiration page links every reference, and with it
   const noScript = await browser.newContext({ javaScriptEnabled: false }), reader = await noScript.newPage();
   // Without JavaScript, Chrome loads lazy images eagerly and the local server redirects card covers to their sites, so the home
   // would wait on 30 remote images; reading the page needs none of them.
-  await noScript.route(u => !['127.0.0.1', 'localhost'].includes(u.hostname), r => r.abort());
+  await noScript.route(offline, r => r.abort());
   for (const [route, prefix] of [['/zh', '/zh/inspiration/'], ['/', '/inspiration/']]) {
     await reader.goto(route);
     const links = await reader.locator(`#root a[href^="${prefix}"]`).evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
