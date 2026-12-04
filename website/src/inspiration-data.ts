@@ -10037,6 +10037,30 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "northeasttomato",
+    "name": "Northeast Tomato",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://www.northeasttomato.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "复古椭圆徽标与USDA/Kosher/Halal认证 → 橄榄绿与番茄红粗体标题\"Your Tomato Manufacturing Partner\"，两侧是番茄和罐头 → 红色滚动条，产品名实色与半透明交替\"Paste Tomato Puree Pizza Sauce\" → 美国地图虚线路线从加州连到新泽西，配\"California tomatoes. New Jersey canning.\"、农田照片、\"California Grown\"贴纸和倾斜的工厂照片 → \"Our Brands\"品牌标志行",
+      "en": "Retro oval badge with USDA/Kosher/Halal marks → olive and tomato-red headline \"Your Tomato Manufacturing Partner\" between a tomato and a can → red marquee of product names in alternating solid and faded type, \"Paste Tomato Puree Pizza Sauce\" → US map with a dashed route from California to New Jersey under \"California tomatoes. New Jersey canning.\", farm photo, \"California Grown\" stamp, tilted factory photos → \"Our Brands\" row"
+    },
+    "application": {
+      "zh": "食品制造与B2B供应链品牌官网",
+      "en": "Food manufacturer and B2B supply-chain brand sites"
+    },
+    "publisher": "Northeast Tomato",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T07:00:50.974Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/northeast-tomato"
   }
 ];
 

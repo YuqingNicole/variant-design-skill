@@ -5650,7 +5650,160 @@
           "by": "library re-score 2026-12-03"
         }
       }
+    },
+    {
+      "id": "onepagelove-northeasttomato-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/northeast-tomato",
+      "link": "https://www.northeasttomato.com/",
+      "title": "Northeast Tomato",
+      "publishedAt": "2026-12-03T10:00:36.000Z",
+      "foundAt": "2026-12-04T07:00:34.553Z",
+      "status": "published",
+      "entry": "northeasttomato",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The line \"California tomatoes. New Jersey canning.\" drives the page: a dashed route runs across a US map from a red California to a green New Jersey, with farm photos on one side and factory photos on the other."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A tight heavy grotesk in olive and tomato red, a retro oval badge and a tilted \"California Grown\" stamp are all handled carefully; the tiny condensed all-caps body copy is hard to read."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The map route and the stack of rotated, rounded factory photos are fresh for a B2B manufacturer, but a tomato and a can flanking a centred headline and a scrolling marquee are familiar retro-food moves."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The huge \"Your Tomato Manufacturing Partner\" headline, the certification badges and a single \"Get in touch\" button tell you at once what this is and what to do next."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The cream, olive and tomato-red palette and the condensed caps carry from the hero through the marquee and map down to the brands row, all clearly by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: telling a supply chain as a dashed route on a map, framed by origin and destination photos, and a marquee of product names in alternating solid and faded type."
+          }
+        },
+        "at": "2026-12-04T07:00:50.974Z"
+      },
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "id": "minimalgallery-shapesbyhydro-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/shapes-by-hydro/",
+      "link": "https://shapesbyhydro.com/",
+      "title": "Shapes by Hydro",
+      "publishedAt": "2026-12-03T22:31:44.000Z",
+      "foundAt": "2026-12-04T07:00:34.553Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "id": "csswinner-novapharm-com-au",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/nova-pharmaceuticals/19605/",
+      "link": "https://novapharm.com.au/",
+      "title": "Nova Pharmaceuticals",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "foundAt": "2026-12-04T07:00:34.553Z",
+      "status": "review",
+      "reason": "Score 30/45 → review. Weakest: concept 3 (The blue capsule in the hero turns into a whole screen of blue, which ties to 'Bringing Medicine Closer', but the idea is only hinted at in three screens, not carried through.); originality 3 (The single-colour blue system and the statement framed by a broken circle feel fresh for pharma, but the hero photo with a pill nav and corner CTA is a familiar agency layout.)",
+      "draft": {
+        "id": "novapharm-com",
+        "name": "Nova Pharmaceuticals",
+        "category": "landing",
+        "tag": "Commerce",
+        "url": "https://novapharm.com.au/",
+        "source": "link-only",
+        "focus": {
+          "zh": "顶部蓝色“PRODUCT RECALL”提示条 → 主视觉：侧脸女性捏着一粒蓝色胶囊，左下大号字“Bringing Medicine Closer”，右下蓝色“Learn About Us”卡片，白色胶囊形导航浮在上方 → 整屏从深海军蓝渐变到电光蓝的色场，延续胶囊的蓝 → 细线断开的圆环中居中一句“We connect research, manufacturing and commercialisation to bring quality medicines within reach.”",
+          "en": "Blue 'PRODUCT RECALL' bar at the top → hero of a woman in profile holding a blue capsule, with a large 'Bringing Medicine Closer' at bottom left, a blue 'Learn About Us' card at bottom right and a floating white pill nav → a full screen of navy-to-electric-blue gradient picking up the capsule's colour → centred line 'We connect research, manufacturing and commercialisation to bring quality medicines within reach.' inside a thin broken circle"
+        },
+        "application": {
+          "zh": "医疗、制药企业官网，以产品色构建品牌色场",
+          "en": "Healthcare and pharma corporate sites that use the product's colour as the brand colour"
+        },
+        "publisher": "Nova Pharmaceuticals",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-04",
+        "addedAt": "2026-12-04T07:00:50.974Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://www.csswinner.com/details/nova-pharmaceuticals/19605/"
+      },
+      "draftPreview": {
+        "image": "https://cdn.prod.website-files.com/6af126e2822ba5691d084ad1/6af8cc3972f986bd3886ccd4_Home.jpg",
+        "title": "Nova Pharmaceuticals Australasia · Bringing medicine closer",
+        "description": "Bringing medicine closer. Quality medicines for Australia and New Zealand, from formulation to the pharmacy shelf.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-04"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The blue capsule in the hero turns into a whole screen of blue, which ties to 'Bringing Medicine Closer', but the idea is only hinted at in three screens, not carried through."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A well-lit hero photo, a large tight-tracked grotesk headline, a neat floating white nav pill and a monospace recall bar look deliberate; the second screen is empty blue, which costs it a point of certainty."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The single-colour blue system and the statement framed by a broken circle feel fresh for pharma, but the hero photo with a pill nav and corner CTA is a familiar agency layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and the 'Learn About Us' card read first, but a whole screen of empty gradient delays the message on the third screen."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One electric blue runs from the recall bar and buttons into the full-screen gradient, and the type and nav stay the same on all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Using the product's colour (the blue capsule) as the page's colour field, and setting a mission line inside a thin broken circle, are both worth taking."
+          }
+        },
+        "at": "2026-12-04T07:00:50.974Z"
+      },
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "id": "minimalgallery-operaneon-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/opera-neon/",
+      "link": "https://operaneon.com/",
+      "title": "Opera Neon",
+      "publishedAt": "2026-12-03T22:30:47.000Z",
+      "foundAt": "2026-12-04T07:00:34.553Z",
+      "status": "rejected",
+      "reason": "The site publishes no share preview image",
+      "reviewedAt": "2026-12-04"
     }
   ],
-  "updatedAt": "2026-12-03T08:01:26.534Z"
+  "updatedAt": "2026-12-04T07:00:50.974Z"
 }
