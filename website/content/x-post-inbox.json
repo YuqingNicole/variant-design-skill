@@ -1,8 +1,1985 @@
 {
-  "updatedAt": "2026-12-03T12:00:00.000Z",
+  "updatedAt": "2026-12-04T01:02:17.967Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2127766783717466313",
+      "url": "https://x.com/RoxaHQ/status/2127766783717466313",
+      "handle": "RoxaHQ",
+      "author": "Roxa\n@RoxaHQ\n·\nDec 1",
+      "publishedAt": "2026-12-01T14:08:27.000Z",
+      "likes": 6069,
+      "views": 1020620,
+      "capturedAt": "2026-12-04T01:00:32.708Z",
+      "query": "(from:JoshDaws OR from:RoxaHQ OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-27",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 18/40 → reject, below the floor on idea, completeness. Weakest: idea 2 (A stock castaway-survival premise sold with a clickbait title; the frames show no twist, contrast or payoff.); completeness 2 (Labelled 'Part 01' of a serial, so it is an opening chapter with no ending of its own, and the frames show only scattered setup shots.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 18,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "A stock castaway-survival premise sold with a clickbait title; the frames show no twist, contrast or payoff."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "Labelled 'Part 01' of a serial, so it is an opening chapter with no ending of its own, and the frames show only scattered setup shots."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The jungle and island shots look photoreal and the hero stays consistent, but the creature frame is murky and hard to read."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A generic muscular shirtless hero who looks like a famous actor, a WWII airman with a pin-up photo, and default cinematic AI looks."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "A clickbait serial opener with no self-contained moment to pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "idea",
+          "completeness"
+        ],
+        "at": "2026-12-04T01:02:17.967Z"
+      },
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "id": "2127950838555721834",
+      "url": "https://x.com/AIwithJessica/status/2127950838555721834",
+      "handle": "AIwithJessica",
+      "author": "Jessica Collins\n@AIwithJessica\n·\nDec 2",
+      "publishedAt": "2026-12-02T02:19:49.000Z",
+      "likes": 616,
+      "views": 480210,
+      "capturedAt": "2026-12-04T01:00:32.708Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-11-27",
+      "status": "published",
+      "group": "weekly",
+      "entry": "x-aiwithjessica-721834",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear pun with a payoff: 'falling in love' played literally, as a woman falls, gets caught in a man's arms and ends up at their wedding."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The frames run in order from a lead-in (boots on dirt, a trampoline under a basalt cliff) to the catch and then to a wedding ending, so a person cut and ordered the shots."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The couple stays consistent across shots, down to her blue headband, and the light and photoreal look hold, with no visible warping in the frames."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters are original, but the glossy romance-and-wedding look is close to a model's stock output."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone gets a visual pun on falling in love, and the sweet ending makes it easy to share."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T01:02:17.967Z"
+      },
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "id": "2128166332679979151",
+      "url": "https://x.com/pt5films/status/2128166332679979151",
+      "handle": "pt5films",
+      "author": "Mike Miller\n@pt5films\n·\nDec 3",
+      "publishedAt": "2026-12-02T16:36:07.000Z",
+      "likes": 320,
+      "views": 7752,
+      "capturedAt": "2026-12-04T01:00:32.708Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-11-27",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work, promo: This is fan animation of The Lord of the Rings: the frames show Gandalf fighting the Balrog, and the end card says \"A fan-made film\", so the main characters belong to someone else; the post also offers a course (\"Reply CRAFT and I'll DM you my free 3-day challenge\").",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work",
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-04T01:02:17.967Z"
+      },
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "id": "1896398064765849842",
+      "url": "https://x.com/notjerrywang/status/1896398064765849842",
+      "handle": "notjerrywang",
+      "author": "jerrywang",
+      "publishedAt": "2025-03-03",
+      "likes": 459,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-03",
+      "reason": "Score 22/45 (design rubric): a filterable card grid in the default v0/shadcn look; no idea beyond a tidied-up Notion database"
+    },
+    {
+      "id": "1902779435280900523",
+      "url": "https://x.com/grinkevych/status/1902779435280900523",
+      "handle": "grinkevych",
+      "author": "dmytro",
+      "publishedAt": "2025-03-20",
+      "likes": 2981,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-grinkevych-900523-01",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1980194213397676063",
+      "url": "https://x.com/BenjaminUIX/status/1980194213397676063",
+      "handle": "BenjaminUIX",
+      "author": "BenjaminUIX",
+      "publishedAt": "2025-10-20",
+      "likes": 377,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "purple gradient hero with centred headline, two buttons and a logo row: the AI default look",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1985427160891322602",
+      "url": "https://x.com/designbyaron/status/1985427160891322602",
+      "handle": "designbyaron",
+      "author": "aron",
+      "publishedAt": "2025-11-03",
+      "likes": 2280,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-designbyaron-322602-01",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2026338048070275283",
+      "url": "https://x.com/dejvdesign/status/2026338048070275283",
+      "handle": "dejvdesign",
+      "author": "DejvDesign",
+      "publishedAt": "2026-02-24",
+      "likes": 118,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "Figma Make kanban filters that copy Linear closely; nothing of the author's own",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2046913293097554124",
+      "url": "https://x.com/iirfan/status/2046913293097554124",
+      "handle": "iirfan",
+      "author": "Irfan",
+      "publishedAt": "2026-04-22",
+      "likes": 601,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "Claude Design crypto wallet tabs, clean but common (31/45)",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2046963422756049121",
+      "url": "https://x.com/marcelkargul/status/2046963422756049121",
+      "handle": "marcelkargul",
+      "author": "Marcel",
+      "publishedAt": "2026-04-22",
+      "likes": 321,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-marcelkargul-049121-01",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2047741485219451004",
+      "url": "https://x.com/The_Sycomore/status/2047741485219451004",
+      "handle": "The_Sycomore",
+      "author": "Sycomore",
+      "publishedAt": "2026-04-24",
+      "likes": 1788,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-the_sycomore-451004-01",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2074794417731297526",
+      "url": "https://x.com/jeffreympark/status/2074794417731297526",
+      "handle": "jeffreympark",
+      "author": "Jeff Park",
+      "publishedAt": "2026-07-08",
+      "likes": 100,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "generic direct-response product page (sale banner, stacked badges, upsell tiers)",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2081344559389581717",
+      "url": "https://x.com/devxnuj/status/2081344559389581717",
+      "handle": "devxnuj",
+      "author": "Dev Nath",
+      "publishedAt": "2026-07-26",
+      "likes": 1546,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-devxnuj-581717-01",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2098897131012497496",
+      "url": "https://x.com/inspiredDZN/status/2098897131012497496",
+      "handle": "inspiredDZN",
+      "author": "InspiredDZN",
+      "publishedAt": "2026-09-12",
+      "likes": 569,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "a phone filming the After Effects timeline; the work itself is barely visible",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2111864428010582082",
+      "url": "https://x.com/DilumSanjaya/status/2111864428010582082",
+      "handle": "DilumSanjaya",
+      "author": "Dilum Sanjaya",
+      "publishedAt": "2026-10-18",
+      "likes": 3453,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-dilumsanjaya-582082",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1428057307670323202",
+      "url": "https://x.com/pacocoursey/status/1428057307670323202",
+      "handle": "pacocoursey",
+      "author": "Paco",
+      "publishedAt": "2021-08-18",
+      "likes": 1245,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-pacocoursey-323202",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1678100030165512197",
+      "url": "https://x.com/SebJVidal/status/1678100030165512197",
+      "handle": "SebJVidal",
+      "author": "Seb Vidal",
+      "publishedAt": "2023-07-09",
+      "likes": 241,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-sebjvidal-512197",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1752624600461009380",
+      "url": "https://x.com/avstorm/status/1752624600461009380",
+      "handle": "avstorm",
+      "author": "Andreas Storm",
+      "publishedAt": "2024-01-31",
+      "likes": 3360,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): an unshipped app icon press animation; pretty, but only a concept",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1836916194286112947",
+      "url": "https://x.com/mitchellh/status/1836916194286112947",
+      "handle": "mitchellh",
+      "author": "Mitchell Hashimoto",
+      "publishedAt": "2024-09-19",
+      "likes": 714,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-mitchellh-112947",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1846234563695333605",
+      "url": "https://x.com/mbarvian/status/1846234563695333605",
+      "handle": "mbarvian",
+      "author": "Max Barvian",
+      "publishedAt": "2024-10-15",
+      "likes": 5550,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-mbarvian-333605",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1848432262075101208",
+      "url": "https://x.com/samselikoff/status/1848432262075101208",
+      "handle": "samselikoff",
+      "author": "Sam Selikoff",
+      "publishedAt": "2024-10-21",
+      "likes": 401,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-samselikoff-101208",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1876362488440373562",
+      "url": "https://x.com/colmtuite/status/1876362488440373562",
+      "handle": "colmtuite",
+      "author": "Colm Tuite",
+      "publishedAt": "2025-01-06",
+      "likes": 151,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-colmtuite-373562",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1916524953773486312",
+      "url": "https://x.com/hobdaydesign/status/1916524953773486312",
+      "handle": "hobdaydesign",
+      "author": "Anthony Hobday",
+      "publishedAt": "2025-04-27",
+      "likes": 62,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): hover a word for two alternatives and press a number key to replace it; a good idea in a bare prototype",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1923070905204330858",
+      "url": "https://x.com/shadcn/status/1923070905204330858",
+      "handle": "shadcn",
+      "author": "shadcn",
+      "publishedAt": "2025-05-15",
+      "likes": 1201,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-shadcn-330858",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1942817222767878391",
+      "url": "https://x.com/virgil_pana/status/1942817222767878391",
+      "handle": "virgil_pana",
+      "author": "virgil pana",
+      "publishedAt": "2025-07-09",
+      "likes": 497,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a dense data grid for 13-inch laptops with expandable rows; a real problem, a familiar picture",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1957854026630074470",
+      "url": "https://x.com/nandafyi/status/1957854026630074470",
+      "handle": "nandafyi",
+      "author": "nanda",
+      "publishedAt": "2025-08-19",
+      "likes": 896,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): `hover:not-[:has(:hover)]` stops the card highlighting when a child is hovered; useful, but the picture is a plain list",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1977479721358078110",
+      "url": "https://x.com/aydahnizzy/status/1977479721358078110",
+      "handle": "aydahnizzy",
+      "author": "Ayomidé Daniel",
+      "publishedAt": "2025-10-12",
+      "likes": 272,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a search icon that expands into an input with a blur transition and an empty state; common",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1991577785601503257",
+      "url": "https://x.com/flornkm/status/1991577785601503257",
+      "handle": "flornkm",
+      "author": "Florian",
+      "publishedAt": "2025-11-20",
+      "likes": 768,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-flornkm-503257",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2012005055373983854",
+      "url": "https://x.com/jordienr/status/2012005055373983854",
+      "handle": "jordienr",
+      "author": "jordi",
+      "publishedAt": "2026-01-16",
+      "likes": 516,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-jordienr-983854",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2020850857819205700",
+      "url": "https://x.com/mike_matas/status/2020850857819205700",
+      "handle": "mike_matas",
+      "author": "Mike Matas",
+      "publishedAt": "2026-02-09",
+      "likes": 8423,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-mike_matas-205700",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2041076961162702868",
+      "url": "https://x.com/dejvdesign/status/2041076961162702868",
+      "handle": "dejvdesign",
+      "author": "DejvDesign",
+      "publishedAt": "2026-04-06",
+      "likes": 152,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): an inline table date picker with presets such as This week and Last quarter; common",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2041514329439109241",
+      "url": "https://x.com/kvnkld/status/2041514329439109241",
+      "handle": "kvnkld",
+      "author": "Kevin",
+      "publishedAt": "2026-04-07",
+      "likes": 1245,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-kvnkld-109241",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2060458318619976190",
+      "url": "https://x.com/nonzeroexitcode/status/2060458318619976190",
+      "handle": "nonzeroexitcode",
+      "author": "daniel petho",
+      "publishedAt": "2026-05-29",
+      "likes": 2650,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-nonzeroexitcode-976190",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2085390634475483644",
+      "url": "https://x.com/nicolvsmvrx/status/2085390634475483644",
+      "handle": "nicolvsmvrx",
+      "author": "Nicolas",
+      "publishedAt": "2026-08-06",
+      "likes": 307,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-nicolvsmvrx-483644",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2085725970720591984",
+      "url": "https://x.com/jeetnirnejak/status/2085725970720591984",
+      "handle": "jeetnirnejak",
+      "author": "Jeet",
+      "publishedAt": "2026-08-07",
+      "likes": 1365,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-jeetnirnejak-591984",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2097400239162351924",
+      "url": "https://x.com/renzobianchi_/status/2097400239162351924",
+      "handle": "renzobianchi_",
+      "author": "Renzo Bianchi",
+      "publishedAt": "2026-09-08",
+      "likes": 902,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): a liquid-glass nav morphing into search and notifications; well timed, but the glass look is a common current one",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2100464789671870789",
+      "url": "https://x.com/ujjwalagg2603/status/2100464789671870789",
+      "handle": "ujjwalagg2603",
+      "author": "Ujjwal Aggarwal",
+      "publishedAt": "2026-09-17",
+      "likes": 173,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a download button that morphs into a progress bar with percent and seconds left; common",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2119614657371738364",
+      "url": "https://x.com/dev_ya/status/2119614657371738364",
+      "handle": "dev_ya",
+      "author": "Yanis Lebzar",
+      "publishedAt": "2026-11-09",
+      "likes": 567,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-dev_ya-738364",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2121378128098734216",
+      "url": "https://x.com/gem_ray/status/2121378128098734216",
+      "handle": "gem_ray",
+      "author": "cemre güngör",
+      "publishedAt": "2026-11-13",
+      "likes": 147,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a cleanup of Claude Code's project settings screen; the author works at Anthropic and shows their own product, and the picture is small",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2121646368284651948",
+      "url": "https://x.com/0xnichy/status/2121646368284651948",
+      "handle": "0xnichy",
+      "author": "nichy",
+      "publishedAt": "2026-11-14",
+      "likes": 449,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-0xnichy-651948",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2122676799633285289",
+      "url": "https://x.com/ikramhsakib/status/2122676799633285289",
+      "handle": "ikramhsakib",
+      "author": "Ikram Sakib",
+      "publishedAt": "2026-11-17",
+      "likes": 389,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a nurse-station dashboard sidebar that drags wider or collapses to an icon rail; synthetic data, concept work",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2124777974235033684",
+      "url": "https://x.com/maybepratikk/status/2124777974235033684",
+      "handle": "maybepratikk",
+      "author": "Pratik",
+      "publishedAt": "2026-11-23",
+      "likes": 344,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-maybepratikk-033684",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2128198168366239950",
+      "url": "https://x.com/obsdmd/status/2128198168366239950",
+      "handle": "obsdmd",
+      "author": "Obsidian",
+      "publishedAt": "2026-12-02",
+      "likes": 2449,
+      "capturedAt": "2026-12-03T09:00:00.000Z",
+      "query": "hand-curated UI details batch (2026-12-03)",
+      "status": "published",
+      "entry": "x-obsdmd-239950",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1936042041760264202",
+      "url": "https://x.com/rushilshah_life/status/1936042041760264202",
+      "handle": "rushilshah_life",
+      "author": "Rushil Shah",
+      "publishedAt": "2025-06-20",
+      "likes": 614,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "published",
+      "entry": "x-rushilshah_life-264202-01",
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The tagline 'Unseen • Yet unforgettable' is the image itself: faceless figures smeared into light trails, with only the bottle in sharp focus."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The images are rich and well lit, but the type is plain: a basic serif wordmark and a default-looking light geometric sans for the tagline, with no further typographic detail."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Motion-blurred light streaks and a neon sunset palette are a familiar Midjourney look, though here they carry the brief rather than decorate it."
+          },
+          "extensibility": {
+            "score": 3,
+            "reason": "The blurred-light photography and the bottle as the one sharp point could carry a campaign, but the wordmark and type system are too thin to show how it would extend to packaging or interfaces."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both posters share the layout, palette, type placement and blur treatment and are clearly one series."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The lesson is to leave the subject blurred and keep the product as the only sharp element, which makes a fragrance's invisibility the visual idea."
+          }
+        },
+        "at": "2026-12-03T11:45:36.475Z",
+        "reason": "Score 30/45 → review. Weakest: craft 3 (The images are rich and well lit, but the type is plain: a basic serif wordmark and a default-looking light geometric sans for the tagline, with no further typographic detail.); originality 3 (Motion-blurred light streaks and a neon sunset palette are a familiar Midjourney look, though here they carry the brief rather than decorate it.)",
+        "input": "post photo 1",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 23,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "1959588786590855380",
+      "url": "https://x.com/legionsdev/status/1959588786590855380",
+      "handle": "legionsdev",
+      "author": "legionsdev",
+      "publishedAt": "2025-08-24",
+      "likes": 279,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "AI design batch 2 (2026-12-03): a common glowing chat input offered as a template in the replies (template demo)",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1987567313990848589",
+      "url": "https://x.com/joelbqz/status/1987567313990848589",
+      "handle": "joelbqz",
+      "author": "joelbqz",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 31/45): a particle sports-car morph made with v0 and Cursor; a common effect",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1987603201026367608",
+      "url": "https://x.com/keilethh/status/1987603201026367608",
+      "handle": "keilethh",
+      "author": "keilethh",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 32/45): ZeroNode, a brand extended from a Midjourney dither-and-blur style; the glass capsule buttons and Web3/AI subject are the common AI look",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1988730424412233810",
+      "url": "https://x.com/iamsahaj_xyz/status/1988730424412233810",
+      "handle": "iamsahaj_xyz",
+      "author": "iamsahaj_xyz",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 32/45): a guitar chord library made with v0, wood fretboard and warm list; useful but simple",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1990691133761163508",
+      "url": "https://x.com/jshguo/status/1990691133761163508",
+      "handle": "jshguo",
+      "author": "jshguo",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 32/45): a globe that unfolds into a flat map, made with v0; clean but a single component",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2009607064511983947",
+      "url": "https://x.com/ukauwa_david/status/2009607064511983947",
+      "handle": "ukauwa_david",
+      "author": "ukauwa_david",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 31/45): drawing polygons by hand gesture in Figma Make; a good idea with ordinary finish",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2020559452785565793",
+      "url": "https://x.com/akbuilds_/status/2020559452785565793",
+      "handle": "akbuilds_",
+      "author": "akbuilds_",
+      "publishedAt": "2026-02-08",
+      "likes": 1760,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "AI design batch 2 (2026-12-03): a drive-around 3D portfolio in the manner of Bruno Simon's site, already in the library (not original)",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2028536789741240527",
+      "url": "https://x.com/kubadesign/status/2028536789741240527",
+      "handle": "kubadesign",
+      "author": "kubadesign",
+      "publishedAt": "2026-03-02",
+      "likes": 416,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "AI design batch 2 (2026-12-03): four Midjourney mood photos with no mark, type or system yet, score 27/45",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2039378838095045068",
+      "url": "https://x.com/layout_guy/status/2039378838095045068",
+      "handle": "layout_guy",
+      "author": "layout_guy",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 29/45): Midjourney brand visual explorations close to Ghibli background paintings; below the bar",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2041484340182364205",
+      "url": "https://x.com/damienghader/status/2041484340182364205",
+      "handle": "damienghader",
+      "author": "damienghader",
+      "publishedAt": "2026-04-07",
+      "likes": 179,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "AI design batch 2 (2026-12-03): a generic dark dashboard posted as 'copy my exact process' (promo), score 25/45",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2042171413407101043",
+      "url": "https://x.com/wozu_co/status/2042171413407101043",
+      "handle": "wozu_co",
+      "author": "wozu",
+      "publishedAt": "2026-04-09",
+      "likes": 801,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "published",
+      "entry": "x-wozu_co-101043",
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The author's own desk scene, with a dog you can click to send it off to sniff the plant, gives the site a warm personal signature that sticks."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The illustration is consistent and the dog's walk cycle reads smoothly across the frames, but the hero above it is a stock centred stack of headline, small copy and two buttons."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A clickable living-room scene at the foot of a hero is a fresh touch, though the layout above it is the familiar centred-headline pattern."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The big italic headline, the call to action and then the scene read in a clear order, and the copy about doing things with AI matches the person at the desk."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The illustration holds one style throughout, but the minimal UI and the detailed grey scene feel like two separate layers."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: a small click-triggered character animation as a delight moment, and a workflow that turns a generated image into an animated website asset."
+          }
+        },
+        "at": "2026-12-03T11:45:51.101Z",
+        "reason": "Score 33/45 → review. Weakest: craft 3 (The illustration is consistent and the dog's walk cycle reads smoothly across the frames, but the hero above it is a stock centred stack of headline, small copy and two buttons.); consistency 3 (The illustration holds one style throughout, but the minimal UI and the detailed grey scene feel like two separate layers.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2044091777003446666",
+      "url": "https://x.com/flohoeller/status/2044091777003446666",
+      "handle": "flohoeller",
+      "author": "flohoeller",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 31/45): a workflow editor designed with Claude, one image; clean but common",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2045588444974321804",
+      "url": "https://x.com/Lukeedesigner/status/2045588444974321804",
+      "handle": "Lukeedesigner",
+      "author": "Lukeedesigner",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 30/45): a yield aggregator home page made in an hour with Claude Design, classical angel paintings over a crypto subject; common",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2045797049069633636",
+      "url": "https://x.com/yuichirohonda_/status/2045797049069633636",
+      "handle": "yuichirohonda_",
+      "author": "yuichirohonda_",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 32/45): a to-do app prototype made in 30 minutes with Claude Design; cute but thin",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2045925301293810087",
+      "url": "https://x.com/Blindvfx123/status/2045925301293810087",
+      "handle": "Blindvfx123",
+      "author": "Blindvfx123",
+      "publishedAt": "2026-04-19",
+      "likes": 508,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "AI design batch 2 (2026-12-03): purple-gradient launch frames in the AI default look, score 24/45",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2059313346332234063",
+      "url": "https://x.com/0xInk_/status/2059313346332234063",
+      "handle": "0xInk_",
+      "author": "0xInk_",
+      "publishedAt": "2026-05-26",
+      "likes": 3794,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "AI design batch 2 (2026-12-03): a sponsored animated film with car and brand logos, belongs to neither the design tabs nor Videos (promo)",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2080755736624157000",
+      "url": "https://x.com/hamster_wat/status/2080755736624157000",
+      "handle": "hamster_wat",
+      "author": "hamster_wat",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 35/45): procedural mansard row houses with a tuning editor, made with Codex and Three.js; the author sells three.js, Unity and Blender asset packs and replies ask what the editor costs, so it reads as an asset showcase",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2087383384565669933",
+      "url": "https://x.com/amirmxt/status/2087383384565669933",
+      "handle": "amirmxt",
+      "author": "amirmxt",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 31/45): round icon variants generated by an agent in Paper; the frames are mostly the working interface and the icons themselves are not developed",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2091210092494397723",
+      "url": "https://x.com/vikktorrrre/status/2091210092494397723",
+      "handle": "vikktorrrre",
+      "author": "vikktorrrre",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 36/45): a Claude Design animation of four blue-and-white print-style images; the post quotes another account and the four source images were generated by someone else, the author only animated them",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2105059029928292699",
+      "url": "https://x.com/kevin_t_ngo/status/2105059029928292699",
+      "handle": "kevin_t_ngo",
+      "author": "kevin_t_ngo",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 33/45): a looping Blender animation of a blocky character written in Python by Claude Opus and Sonnet; the character looks like Claude's orange mascot and another post thanks @claudeai, a fan piece",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2108100551892414535",
+      "url": "https://x.com/designerdaniyel/status/2108100551892414535",
+      "handle": "designerdaniyel",
+      "author": "Dan | D33",
+      "publishedAt": "2026-10-08",
+      "likes": 407,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "published",
+      "entry": "x-designerdaniyel-414535",
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A desktop metaphor runs through the site: coloured folders for About, Projects and Playground and a card for Contact. It holds together, but it is a familiar idea for a portfolio."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small serif type, quiet spacing, a blurred modal behind the watch preview and smooth moves between views look deliberate; a few labels are too small to check closely."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The pannable playground canvas and the avatar whose hair and beard can be switched are fresh touches, but folder icons on a pale grey desktop have been done many times."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "'I'm Dan' with a one-line role sits in the middle with four labelled folders around it, so you know at once what it is and where to go."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The pale grey ground, small serif type and soft shadows carry through the folders, the canvas, About and the project grid."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two ideas worth taking: a pannable canvas of thumbnails for a playground, and an illustrated self-portrait with options as a playful About section."
+          }
+        },
+        "at": "2026-12-03T10:00:39.663Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (A desktop metaphor runs through the site: coloured folders for About, Projects and Playground and a card for Contact. It holds together, but it is a familiar idea for a portfolio.); originality 3 (The pannable playground canvas and the avatar whose hair and beard can be switched are fresh touches, but folder icons on a pale grey desktop have been done many times.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2108597016364536065",
+      "url": "https://x.com/ALMunthir/status/2108597016364536065",
+      "handle": "ALMunthir",
+      "author": "ALMunthir",
+      "publishedAt": "2026-10-09",
+      "likes": 300,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "AI design batch 2 (2026-12-03): a Claude Design walkthrough promoting the maker's YouTube video (tutorial, promo)",
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2108913484805406859",
+      "url": "https://x.com/hayashimon1/status/2108913484805406859",
+      "handle": "hayashimon1",
+      "author": "ハヤシモン AI×3Dクリエイター",
+      "publishedAt": "2026-10-10",
+      "likes": 5384,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "published",
+      "entry": "x-hayashimon1-406859",
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear, moody idea (a quiet Japanese coin laundry late at night) carried by one slow camera push, but it is a single scene rather than an idea that builds."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Believable fluorescent lighting, worn concrete, numbered machines with displays, signage, a basket of laundry and a blue bucket; the frames show no obvious render artefacts."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A mundane, nostalgic setting avoids the glossy default AI look, but the realistic interior walkthrough is a familiar 3D genre."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The camera leads clearly to the row of washers and the folding table; there is little else to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The palette, lighting and level of detail stay the same in every frame of the dolly move."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The frames teach mood-setting through cold overhead light and lived-in props; the prompt-only Blender process is in the replies, not in the frames."
+          }
+        },
+        "at": "2026-12-03T11:46:06.652Z",
+        "reason": "Score 30/45 → review. Weakest: concept 3 (A clear, moody idea (a quiet Japanese coin laundry late at night) carried by one slow camera push, but it is a single scene rather than an idea that builds.); originality 3 (A mundane, nostalgic setting avoids the glossy default AI look, but the realistic interior walkthrough is a familiar 3D genre.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2109369476705914922",
+      "url": "https://x.com/gizakdag/status/2109369476705914922",
+      "handle": "gizakdag",
+      "author": "Gizem Akdag",
+      "publishedAt": "2026-10-11",
+      "likes": 236,
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "published",
+      "entry": "x-gizakdag-914922-02",
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The name is drawn literally as a flower bursting out of a head, so 'Bloomhead' reads as one clear, memorable idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grainy, spray-stipple orange mark sits well on the matte black can and the condensed type is set cleanly, though the head at the bottom of the mark goes a little muddy."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The stippled, airbrushed illustration has some character, but black can, orange mark, condensed caps and a hand-held can on a sunlit wall is a familiar beverage-mockup formula."
+          },
+          "extensibility": {
+            "score": 3,
+            "reason": "The textured single-colour mark and wordmark look as if they could carry onto other media, but this picture shows only one application."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The two-colour palette, the texture and the type agree with each other, but one can is too little to judge a whole system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Rendering the mark in a grainy stipple gives it a tactile, printed feel, and that is worth taking away."
+          }
+        },
+        "at": "2026-12-03T11:45:22.442Z",
+        "reason": "Score 31/45 → review. Weakest: originality 3 (The stippled, airbrushed illustration has some character, but black can, orange mark, condensed caps and a hand-held can on a sunlit wall is a familiar beverage-mockup formula.); extensibility 3 (The textured single-colour mark and wordmark look as if they could carry onto other media, but this picture shows only one application.)",
+        "input": "post photo 2",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2115089152165462326",
+      "url": "https://x.com/handsher_NGU/status/2115089152165462326",
+      "handle": "handsher_NGU",
+      "author": "handsher_NGU",
+      "capturedAt": "2026-12-03T08:00:00.000Z",
+      "query": "hand-curated AI design batch 2 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-03 (review band, 33/45): a Claude chat theme concept with an ASCII coral reef and turtles behind the chat; a reskin of Claude's own interface",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2126873529266373002",
+      "url": "https://x.com/RoxaHQ/status/2126873529266373002",
+      "handle": "RoxaHQ",
+      "author": "Roxa\n@RoxaHQ\n·\nNov 29",
+      "publishedAt": "2026-11-29T02:58:59.000Z",
+      "likes": 1310,
+      "views": 197919,
+      "capturedAt": "2026-12-03T01:00:24.158Z",
+      "query": "(from:JoshDaws OR from:RoxaHQ OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-26",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 21/40 → reject, below the floor on completeness. Weakest: completeness 2 (Billed as 'Part -2' of a series, so it is a middle chapter rather than a self-contained short with a beginning and an end.); originality 2 (The white and orange dragons, hooded heroine and snowy medieval town look like a model's default epic-fantasy output.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 21,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A girl protects a baby dragon from a hunting monster: a clear premise, but a stock fantasy setup with no visible twist or payoff."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "Billed as 'Part -2' of a series, so it is a middle chapter rather than a self-contained short with a beginning and an end."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The dragons and snowy village look polished, but the heroine's hair changes from dark to blonde between shots and some frames are blurry or do not follow on."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The white and orange dragons, hooded heroine and snowy medieval town look like a model's default epic-fantasy output."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anyone can follow a dragon-rescue adventure, but nothing in the frames would amaze or delight a general viewer."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "completeness"
+        ],
+        "at": "2026-12-03T01:02:08.996Z"
+      },
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1932899293314101747",
+      "url": "https://x.com/jameygannon/status/1932899293314101747",
+      "handle": "jameygannon",
+      "author": "techbimbo",
+      "publishedAt": "2025-06-11",
+      "likes": 413,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-jameygannon-101747-03",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The name Hurricane becomes a spiral of concentric arcs that break into dashes as they spin outward, set inside a blurred storm-cloud scene, so the mark reads as weather and speed at a glance."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The arc spacing and the wide, even-weight wordmark are well balanced, and the grain and glitch edges look deliberate; a slightly soft, noisy edge on the mark keeps it from a 5."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Pairing a Y2K techno wordmark and a radar-like spiral with a hazy, filmic cloud photo is a fresh mood for an AI brand, well away from the usual purple-gradient AI look."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The single-colour mark and the arc motif would carry onto motion, packaging and interfaces, and the cloud-and-blur imagery gives a reusable photographic world."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The white mark, the muted green-grey palette, the grain and the blur form one coherent atmosphere."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two techniques worth taking: arcs that break into dashed strokes to suggest motion, and a crisp mark set over a defocused, glitched photo for depth."
+          }
+        },
+        "at": "2026-12-03T11:45:07.113Z",
+        "reason": "Score 35/45 → accept. Weakest: learnability 3 (Two techniques worth taking: arcs that break into dashed strokes to suggest motion, and a crisp mark set over a defocused, glitched photo for depth.); concept 4 (The name Hurricane becomes a spiral of concentric arcs that break into dashes as they spin outward, set inside a blurred storm-cloud scene, so the mark reads as weather and speed at a glance.)",
+        "input": "post photo 3",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "1945217285574287739",
+      "url": "https://x.com/soontiago/status/1945217285574287739",
+      "handle": "soontiago",
+      "author": "Soontiago",
+      "publishedAt": "2025-07-15",
+      "likes": 649,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-soontiago-287739",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through the whole piece: a designer's portfolio told as the iOS App Store, with case studies as app pages, ratings and reviews as testimonials, and an About sheet."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The App Store type, spacing and card-expand transitions are copied faithfully and hold up across screens, though the frames are too small to judge the finest details."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Familiar App Store patterns make it obvious at once what each card is and what tapping does, and the 'Play' buttons open the prototypes."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every screen, from the Today cards and app pages to reviews, gallery and About, sits in the same system with matching motion."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design."
+          }
+        },
+        "at": "2026-12-03T11:43:14.781Z",
+        "reason": "Score 33/45 → review. Weakest: originality 3 (Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment.); learnability 3 (Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 33,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "1951874205840199932",
+      "url": "https://x.com/robably__/status/1951874205840199932",
+      "handle": "robably__",
+      "author": "rob 🌿",
+      "publishedAt": "2025-08-03",
+      "likes": 264,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 31/45): a poster archive site built with v0 whose content is mostly other brands’ posters (Nike, Chanel)",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1958832144169460083",
+      "url": "https://x.com/Dari_Designs/status/1958832144169460083",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2025-08-22",
+      "likes": 379,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-dari_designs-460083",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A nutrient shot packed as a crumpled chrome pouch-flask with a screw cap, reading as 'future fuel', is one clear idea that the label copy (№1, Future Fuel) backs up."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The small monospace type, the pill tag and the nutrition panel with its barcode are set cleanly and wrap convincingly on the foil through the full turn, though the label text is too small to check up close."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The rigid flask shape built from a soft foil pouch is fresh, but chrome with sparse mono type is a familiar trend in current AI-assisted packaging."
+          },
+          "extensibility": {
+            "score": 3,
+            "reason": "The chrome-and-mono language and the №1 numbering could carry across a range, but only one item and one surface are shown."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One material, one typeface family and one neutral studio setup hold from the front face to the back panel and through the turntable motion."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Takeaways are pairing a pouch material with a bottle form, and keeping the label to a clinical mono layout with №1 numbering so the material carries the brand."
+          }
+        },
+        "at": "2026-12-03T11:43:46.899Z",
+        "reason": "Score 32/45 → review. Weakest: originality 3 (The rigid flask shape built from a soft foil pouch is fresh, but chrome with sparse mono type is a familiar trend in current AI-assisted packaging.); extensibility 3 (The chrome-and-mono language and the №1 numbering could carry across a range, but only one item and one surface are shown.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2013232145217568987",
+      "url": "https://x.com/Dari_Designs/status/2013232145217568987",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2026-01-19",
+      "likes": 2183,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-dari_designs-568987-02",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A gallery-object serum: an oversized flower cropped off the edges of the box and a sculptural red-and-cream dropper make the bottle read like a small sculpture on a shelf."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A tight blue, red and cream palette; the rough-edged flower against the clean grotesque type and matte render holds up close, though the claims are worded inconsistently ('Calms' vs 'Reduce')."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Avoids the clinical skincare cliché: a naive painted flower, a chunky toy-like dropper and a blue-on-blue set read as a fresh, art-object take on serum packaging."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The cropped flower, red dot and three-colour palette would carry easily onto other SKUs, cartons, posters and a site."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The dropper's red repeats the flower's centre and the backdrop matches the box blue, so object, label and set form one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Worth taking away: cropping a single huge motif across the faces of the pack, and turning the closure into a coloured sculptural element that echoes the graphic."
+          }
+        },
+        "at": "2026-12-03T11:44:53.834Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A gallery-object serum: an oversized flower cropped off the edges of the box and a sculptural red-and-cream dropper make the bottle read like a small sculpture on a shelf.); craft 4 (A tight blue, red and cream palette; the rough-edged flower against the clean grotesque type and matte render holds up close, though the claims are worded inconsistently ('Calms' vs 'Reduce').)",
+        "input": "post photo 2",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 29,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2025900475736809514",
+      "url": "https://x.com/creativestefan/status/2025900475736809514",
+      "handle": "creativestefan",
+      "author": "Stefan",
+      "publishedAt": "2026-02-23",
+      "likes": 801,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 31/45): an AI prompt box micro-interaction made with Figma Make: a common pattern",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2028702483585913262",
+      "url": "https://x.com/DannPetty/status/2028702483585913262",
+      "handle": "DannPetty",
+      "author": "DANN©",
+      "publishedAt": "2026-03-03",
+      "likes": 1604,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-dannpetty-913262",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-03T11:44:40.196Z",
+        "reason": "Veto promo: The post mainly launches the author's own tool, Reframe (\"That's why I built Reframe … paste any image and a grid of layout options generates\"), and the visuals only demo what it does, which the benchmark names as promo.",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2040760404255859194",
+      "url": "https://x.com/gaanasrini/status/2040760404255859194",
+      "handle": "gaanasrini",
+      "author": "gaana! ✨",
+      "publishedAt": "2026-04-05",
+      "likes": 684,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-gaanasrini-859194",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The personal site works like a hi-fi device, with Gallery, Vinyl, Viewfinder and Sketchbook modes, a playable turntable and a scattered photo stack, so it reads as one memorable idea about the author's taste."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The skeuomorphic tonearm, the soft-lit turntable plinth, the EQ meter and the tidy sidebar control panel look deliberate, and the background colour shifts cleanly with each record."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A tactile turntable that recolours the whole page to match each album, plus a loose pile of photo prints, is far from a template portfolio or a default AI look."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The turntable or photo cluster is clearly the focal point, but the sidebar labels are tiny and the track info is faint, so it is not obvious at once what you can do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The silver sidebar, the soft shadows and the object-like rendering carry through the gallery and vinyl views, even as the colour themes change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques worth taking: drive the page palette from the current record's artwork, and frame site sections as modes of a physical device with sound."
+          }
+        },
+        "at": "2026-12-03T11:44:17.424Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The turntable or photo cluster is clearly the focal point, but the sidebar labels are tiny and the track info is faint, so it is not obvious at once what you can do.); concept 4 (The personal site works like a hi-fi device, with Gallery, Vinyl, Viewfinder and Sketchbook modes, a playable turntable and a scattered photo stack, so it reads as one memorable idea about the author's taste.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 33,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2045181813425930386",
+      "url": "https://x.com/disarto_max/status/2045181813425930386",
+      "handle": "disarto_max",
+      "author": "Maxim Kuznetsov",
+      "publishedAt": "2026-04-17",
+      "likes": 1618,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 31/45): a subscription calendar widget made with Claude in 20 minutes: clean but thin",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2045236928166203583",
+      "url": "https://x.com/kail_designs/status/2045236928166203583",
+      "handle": "kail_designs",
+      "author": "Kailash",
+      "publishedAt": "2026-04-17",
+      "likes": 13215,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 33/45): a payment launch animation made with Claude Design in 12 prompts: good craft, but the black ground, glow and purple-green gradient are the familiar AI look",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2052626131896213667",
+      "url": "https://x.com/piyushxpj/status/2052626131896213667",
+      "handle": "piyushxpj",
+      "author": "Piyush Jain",
+      "publishedAt": "2026-05-08",
+      "likes": 1221,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 30/45): a sign-up page for a Codex start-up camp made with Midjourney and Claude: event promotion that ends in an apply link",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2055889315801018438",
+      "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
+      "handle": "Oluwaphilemon1",
+      "author": "FHILY👑",
+      "publishedAt": "2026-05-17",
+      "likes": 596,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-oluwaphilemon1-018438",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "Agency services shown as supermarket packaging, with shop-label microcopy in the margins ('self service store', 'no return policy', 'consume responsibly', product numbers, barcodes), so one idea carries the whole site."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The condensed type, vertical edge labels and floating 3D packs look deliberate, but the screen is filmed off a laptop, so spacing and transitions can't be checked up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Real-time 3D product packs as the portfolio items, with retail-label language worked into the editorial layout, is a fresh treatment and nothing like a stock AI layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each section leads with one hero pack or one large headline, but the small spec-sheet copy around it is hard to read and its role isn't clear."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same type, label system and pack objects run through every section, and the dark 'Daring Brands' section still reads as the same hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: modelling services as Blender packaging loaded into Three.js, and using shop-label copy as a framing device around the content."
+          }
+        },
+        "at": "2026-12-03T11:44:03.638Z",
+        "reason": "Score 35/45 → accept. Weakest: craft 3 (The condensed type, vertical edge labels and floating 3D packs look deliberate, but the screen is filmed off a laptop, so spacing and transitions can't be checked up close.); hierarchy 3 (Each section leads with one hero pack or one large headline, but the small spec-sheet copy around it is hard to read and its role isn't clear.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2056625294078079350",
+      "url": "https://x.com/evilrabbit_/status/2056625294078079350",
+      "handle": "evilrabbit_",
+      "author": "Evil Rabbit",
+      "publishedAt": "2026-05-19",
+      "likes": 177,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 34/45): shaders built with v0 and presented by a Vercel design lead: the maker works for the tool’s company, so the post promotes v0",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2078327525307011567",
+      "url": "https://x.com/uialexk/status/2078327525307011567",
+      "handle": "uialexk",
+      "author": "Alex K",
+      "publishedAt": "2026-07-18",
+      "likes": 142,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 31/45): a fibre-optic splash animation for an onboarding screen: common",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2083646483073798589",
+      "url": "https://x.com/saragordic/status/2083646483073798589",
+      "handle": "saragordic",
+      "author": "Sara Gordić",
+      "publishedAt": "2026-08-01",
+      "likes": 806,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-saragordic-798589",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Eight fruits from the author's garden as a set of memory cards: each etched in blue ink until hovered, when it blooms into its own colour, so the memories 'come alive'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Stippled engraving-style illustrations hold one line weight, the cream cards share the same grid, mono captions and small notes, and the hover colour fills (crimson wedge, orange halftone) look deliberate; the frames are too small to check type closely."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A monochrome blue etching that turns into a full-colour riso/halftone print on hover is an unusual illustration-led interaction, unlike a stock AI card grid, even though the card grid itself is conventional."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The fruit illustration clearly leads, then the name and a short story, but the body copy is tiny and the grid gives no obvious entry point."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every card uses the same ink, paper colour, type and hover behaviour, so the set reads as one system by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Worth taking away: one-colour engraved illustration as the resting state with a colour or halftone reveal on hover, and a tight grid of paper cards that turns personal stories into a collection."
+          }
+        },
+        "at": "2026-12-03T11:43:30.655Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The fruit illustration clearly leads, then the name and a short story, but the body copy is tiny and the grid gives no obvious entry point.); concept 4 (Eight fruits from the author's garden as a set of memory cards: each etched in blue ink until hovered, when it blooms into its own colour, so the memories 'come alive'.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2087010786430611902",
+      "url": "https://x.com/yanliudesign/status/2087010786430611902",
+      "handle": "yanliudesign",
+      "author": "Yan Liu",
+      "publishedAt": "2026-08-11",
+      "likes": 431,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-yanliudesign-611902",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through the whole piece: a clipped editorial sheet with die-cut holes peels away to show a summer photo collage, then goes back on."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The paper curls and shadows realistically, the typewriter-serif editorial layout is tidy, and the organic cut-out shapes line up with the photos beneath; the frames are too small to check the fine type closely."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A die-cut, peel-back paper reveal as the interaction for an interface is a fresh, tactile treatment, far from default AI or template output."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and the cut-out shapes draw the eye first, but the small body copy and two small buttons give little sense of what the piece is for."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The paper, binder clip, typewriter type and nature photos stay one system across the peel, cut and reveal states."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: using die-cut masks over a layer of photos as a reveal, and a page-curl peel transition that makes a digital page feel physical."
+          }
+        },
+        "at": "2026-12-03T08:50:27.800Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The headline and the cut-out shapes draw the eye first, but the small body copy and two small buttons give little sense of what the piece is for.); concept 4 (One clear idea runs through the whole piece: a clipped editorial sheet with die-cut holes peels away to show a summer photo collage, then goes back on.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    {
+      "id": "2088821495841931576",
+      "url": "https://x.com/thebuggeddev/status/2088821495841931576",
+      "handle": "thebuggeddev",
+      "author": "The Bugged Dev",
+      "publishedAt": "2026-08-16",
+      "likes": 656,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 30/45): a jet-drone site made with Claude and Tripo: a weapons concept dressed with fake client logos (Tesla, Uber)",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2100243994248622480",
+      "url": "https://x.com/Wuraoladesigns/status/2100243994248622480",
+      "handle": "Wuraoladesigns",
+      "author": "Wuraola",
+      "publishedAt": "2026-09-16",
+      "likes": 938,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "AI design batch 2026-12-02: a generic social feed app (score 27/45), nothing to learn beyond the default look",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "2104218645010231376",
+      "url": "https://x.com/Tegadesigns/status/2104218645010231376",
+      "handle": "Tegadesigns",
+      "author": "Tega",
+      "publishedAt": "2026-09-27",
+      "likes": 151,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "AI design batch 2026-12-02: dating app screens in the AI default look (purple gradient splash, centred cards), score 26/45",
+      "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "2104565961999122899",
+      "url": "https://x.com/flowwitkingsley/status/2104565961999122899",
+      "handle": "flowwitkingsley",
+      "author": "designwithkingsley",
+      "publishedAt": "2026-09-28",
+      "likes": 409,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 33/45): a landing page whose character turns its head to follow the cursor: a good idea, but the character is a generic Pixar-style figure",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2107781166212284884",
+      "url": "https://x.com/Emishonowayi/status/2107781166212284884",
+      "handle": "Emishonowayi",
+      "author": "Emisho",
+      "publishedAt": "2026-10-07",
+      "likes": 163,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "published",
+      "entry": "x-emishonowayi-284884",
+      "reviewedAt": "2026-12-02",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A product designer's portfolio that switches from a clean grid of case studies to a scattered cloud of project cards; it works, but no single memorable idea ties it together."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small type, tight spacing and the cards scattering and regrouping look deliberate, though the dark overlay frame and the tiny text are hard to judge at this size."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The floating collage of project cards is a well-used portfolio pattern now, and the hero (centred avatar and short intro line) is standard."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The intro line and filter tabs make clear whose site it is and what is there, but the cloud of cards gives the eye no clear place to start."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The neutral white frame holds steady, but the projects come in many different styles, so the site has little visual identity of its own."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Moving from a grid of case studies to a zoomable cloud of cards is a technique worth taking away for showing a large body of work."
+          }
+        },
+        "at": "2026-12-03T11:44:31.468Z",
+        "reason": "Score 29/45 → review. Weakest: concept 3 (A product designer's portfolio that switches from a clean grid of case studies to a scattered cloud of project cards; it works, but no single memorable idea ties it together.); originality 3 (The floating collage of project cards is a well-used portfolio pattern now, and the hero (centred avatar and short intro line) is standard.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2114437778100691393",
+      "url": "https://x.com/AmirMushich/status/2114437778100691393",
+      "handle": "AmirMushich",
+      "author": "AmirMušić",
+      "publishedAt": "2026-10-25",
+      "likes": 573,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "owner 2026-12-02 (review band, 30/45): cards that open into small 3D scenes; the post credits @0xca0a for the idea and the models’ source is unclear",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2127377529132716525",
+      "url": "https://x.com/amananimates/status/2127377529132716525",
+      "handle": "amananimates",
+      "author": "Aman Singh",
+      "publishedAt": "2026-11-30",
+      "likes": 839,
+      "capturedAt": "2026-12-02T09:09:49.820Z",
+      "query": "hand-curated AI design batch (2026-12-02)",
+      "status": "rejected",
+      "reason": "Promotes a paid prompt and skill product (scrolltide) like the four earlier posts from this account; the Sprig page is the product demo",
+      "reviewedAt": "2026-12-02"
+    },
     {
       "id": "2126542832886583555",
       "url": "https://x.com/damonframes/status/2126542832886583555",
@@ -9621,1473 +11598,17 @@
       "reason": "Reposted video; the original author could not be confirmed"
     },
     {
-      "id": "2114698829803200682",
-      "url": "https://x.com/Mike_Andreuzza/status/2114698829803200682",
-      "handle": "Mike_Andreuzza",
-      "author": "Michael Andreuzza",
-      "publishedAt": "2026-10-26",
-      "capturedAt": "2026-11-02T03:41:08.000Z",
+      "id": "2113989522723893561",
+      "url": "https://x.com/visualatelier8/status/2113989522723893561",
+      "handle": "visualatelier8",
+      "author": "Visual Atelier 8",
+      "publishedAt": "2026-10-24",
+      "capturedAt": "2026-11-02T04:30:25.000Z",
       "query": "maintainer add (2026-11-02, via recent.design)",
       "status": "rejected",
-      "reason": "source deleted 2026-12-02: the post now 404s (deleted by its author); library entry x-mike_andreuzza-200682 (Halden app site) taken down",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2087010786430611902",
-      "url": "https://x.com/yanliudesign/status/2087010786430611902",
-      "handle": "yanliudesign",
-      "author": "Yan Liu",
-      "publishedAt": "2026-08-11",
-      "likes": 431,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-yanliudesign-611902",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea runs through the whole piece: a clipped editorial sheet with die-cut holes peels away to show a summer photo collage, then goes back on."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The paper curls and shadows realistically, the typewriter-serif editorial layout is tidy, and the organic cut-out shapes line up with the photos beneath; the frames are too small to check the fine type closely."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A die-cut, peel-back paper reveal as the interaction for an interface is a fresh, tactile treatment, far from default AI or template output."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The headline and the cut-out shapes draw the eye first, but the small body copy and two small buttons give little sense of what the piece is for."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The paper, binder clip, typewriter type and nature photos stay one system across the peel, cut and reveal states."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two takeaways: using die-cut masks over a layer of photos as a reveal, and a page-curl peel transition that makes a digital page feel physical."
-          }
-        },
-        "at": "2026-12-03T08:50:27.800Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The headline and the cut-out shapes draw the eye first, but the small body copy and two small buttons give little sense of what the piece is for.); concept 4 (One clear idea runs through the whole piece: a clipped editorial sheet with die-cut holes peels away to show a summer photo collage, then goes back on.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
-      }
-    },
-    {
-      "id": "1945217285574287739",
-      "url": "https://x.com/soontiago/status/1945217285574287739",
-      "handle": "soontiago",
-      "author": "Soontiago",
-      "publishedAt": "2025-07-15",
-      "likes": 649,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-soontiago-287739",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 33,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea runs through the whole piece: a designer's portfolio told as the iOS App Store, with case studies as app pages, ratings and reviews as testimonials, and an About sheet."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The App Store type, spacing and card-expand transitions are copied faithfully and hold up across screens, though the frames are too small to judge the finest details."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Familiar App Store patterns make it obvious at once what each card is and what tapping does, and the 'Play' buttons open the prototypes."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Every screen, from the Today cards and app pages to reviews, gallery and About, sits in the same system with matching motion."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design."
-          }
-        },
-        "at": "2026-12-03T11:43:14.781Z",
-        "reason": "Score 33/45 → review. Weakest: originality 3 (Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment.); learnability 3 (Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 33,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2083646483073798589",
-      "url": "https://x.com/saragordic/status/2083646483073798589",
-      "handle": "saragordic",
-      "author": "Sara Gordić",
-      "publishedAt": "2026-08-01",
-      "likes": 806,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-saragordic-798589",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "Eight fruits from the author's garden as a set of memory cards: each etched in blue ink until hovered, when it blooms into its own colour, so the memories 'come alive'."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Stippled engraving-style illustrations hold one line weight, the cream cards share the same grid, mono captions and small notes, and the hover colour fills (crimson wedge, orange halftone) look deliberate; the frames are too small to check type closely."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A monochrome blue etching that turns into a full-colour riso/halftone print on hover is an unusual illustration-led interaction, unlike a stock AI card grid, even though the card grid itself is conventional."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The fruit illustration clearly leads, then the name and a short story, but the body copy is tiny and the grid gives no obvious entry point."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Every card uses the same ink, paper colour, type and hover behaviour, so the set reads as one system by one hand."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Worth taking away: one-colour engraved illustration as the resting state with a colour or halftone reveal on hover, and a tight grid of paper cards that turns personal stories into a collection."
-          }
-        },
-        "at": "2026-12-03T11:43:30.655Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The fruit illustration clearly leads, then the name and a short story, but the body copy is tiny and the grid gives no obvious entry point.); concept 4 (Eight fruits from the author's garden as a set of memory cards: each etched in blue ink until hovered, when it blooms into its own colour, so the memories 'come alive'.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 32,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "1958832144169460083",
-      "url": "https://x.com/Dari_Designs/status/1958832144169460083",
-      "handle": "Dari_Designs",
-      "author": "Daria_Surkova",
-      "publishedAt": "2025-08-22",
-      "likes": 379,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-dari_designs-460083",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 32,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "A nutrient shot packed as a crumpled chrome pouch-flask with a screw cap, reading as 'future fuel', is one clear idea that the label copy (№1, Future Fuel) backs up."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The small monospace type, the pill tag and the nutrition panel with its barcode are set cleanly and wrap convincingly on the foil through the full turn, though the label text is too small to check up close."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "The rigid flask shape built from a soft foil pouch is fresh, but chrome with sparse mono type is a familiar trend in current AI-assisted packaging."
-          },
-          "extensibility": {
-            "score": 3,
-            "reason": "The chrome-and-mono language and the №1 numbering could carry across a range, but only one item and one surface are shown."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "One material, one typeface family and one neutral studio setup hold from the front face to the back panel and through the turntable motion."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Takeaways are pairing a pouch material with a bottle form, and keeping the label to a clinical mono layout with №1 numbering so the material carries the brand."
-          }
-        },
-        "at": "2026-12-03T11:43:46.899Z",
-        "reason": "Score 32/45 → review. Weakest: originality 3 (The rigid flask shape built from a soft foil pouch is fresh, but chrome with sparse mono type is a familiar trend in current AI-assisted packaging.); extensibility 3 (The chrome-and-mono language and the №1 numbering could carry across a range, but only one item and one surface are shown.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": 25,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2055889315801018438",
-      "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
-      "handle": "Oluwaphilemon1",
-      "author": "FHILY👑",
-      "publishedAt": "2026-05-17",
-      "likes": 596,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-oluwaphilemon1-018438",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "Agency services shown as supermarket packaging, with shop-label microcopy in the margins ('self service store', 'no return policy', 'consume responsibly', product numbers, barcodes), so one idea carries the whole site."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "The condensed type, vertical edge labels and floating 3D packs look deliberate, but the screen is filmed off a laptop, so spacing and transitions can't be checked up close."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Real-time 3D product packs as the portfolio items, with retail-label language worked into the editorial layout, is a fresh treatment and nothing like a stock AI layout."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "Each section leads with one hero pack or one large headline, but the small spec-sheet copy around it is hard to read and its role isn't clear."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The same type, label system and pack objects run through every section, and the dark 'Daring Brands' section still reads as the same hand."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two things to take away: modelling services as Blender packaging loaded into Three.js, and using shop-label copy as a framing device around the content."
-          }
-        },
-        "at": "2026-12-03T11:44:03.638Z",
-        "reason": "Score 35/45 → accept. Weakest: craft 3 (The condensed type, vertical edge labels and floating 3D packs look deliberate, but the screen is filmed off a laptop, so spacing and transitions can't be checked up close.); hierarchy 3 (Each section leads with one hero pack or one large headline, but the small spec-sheet copy around it is hard to read and its role isn't clear.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2040760404255859194",
-      "url": "https://x.com/gaanasrini/status/2040760404255859194",
-      "handle": "gaanasrini",
-      "author": "gaana! ✨",
-      "publishedAt": "2026-04-05",
-      "likes": 684,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-gaanasrini-859194",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The personal site works like a hi-fi device, with Gallery, Vinyl, Viewfinder and Sketchbook modes, a playable turntable and a scattered photo stack, so it reads as one memorable idea about the author's taste."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The skeuomorphic tonearm, the soft-lit turntable plinth, the EQ meter and the tidy sidebar control panel look deliberate, and the background colour shifts cleanly with each record."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A tactile turntable that recolours the whole page to match each album, plus a loose pile of photo prints, is far from a template portfolio or a default AI look."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The turntable or photo cluster is clearly the focal point, but the sidebar labels are tiny and the track info is faint, so it is not obvious at once what you can do."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The silver sidebar, the soft shadows and the object-like rendering carry through the gallery and vinyl views, even as the colour themes change."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two techniques worth taking: drive the page palette from the current record's artwork, and frame site sections as modes of a physical device with sound."
-          }
-        },
-        "at": "2026-12-03T11:44:17.424Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The turntable or photo cluster is clearly the focal point, but the sidebar labels are tiny and the track info is faint, so it is not obvious at once what you can do.); concept 4 (The personal site works like a hi-fi device, with Gallery, Vinyl, Viewfinder and Sketchbook modes, a playable turntable and a scattered photo stack, so it reads as one memorable idea about the author's taste.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 33,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2107781166212284884",
-      "url": "https://x.com/Emishonowayi/status/2107781166212284884",
-      "handle": "Emishonowayi",
-      "author": "Emisho",
-      "publishedAt": "2026-10-07",
-      "likes": 163,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-emishonowayi-284884",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 29,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "A product designer's portfolio that switches from a clean grid of case studies to a scattered cloud of project cards; it works, but no single memorable idea ties it together."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Small type, tight spacing and the cards scattering and regrouping look deliberate, though the dark overlay frame and the tiny text are hard to judge at this size."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "The floating collage of project cards is a well-used portfolio pattern now, and the hero (centred avatar and short intro line) is standard."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The intro line and filter tabs make clear whose site it is and what is there, but the cloud of cards gives the eye no clear place to start."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "The neutral white frame holds steady, but the projects come in many different styles, so the site has little visual identity of its own."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Moving from a grid of case studies to a zoomable cloud of cards is a technique worth taking away for showing a large body of work."
-          }
-        },
-        "at": "2026-12-03T11:44:31.468Z",
-        "reason": "Score 29/45 → review. Weakest: concept 3 (A product designer's portfolio that switches from a clean grid of case studies to a scattered cloud of project cards; it works, but no single memorable idea ties it together.); originality 3 (The floating collage of project cards is a well-used portfolio pattern now, and the hero (centred avatar and short intro line) is standard.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 27,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2028702483585913262",
-      "url": "https://x.com/DannPetty/status/2028702483585913262",
-      "handle": "DannPetty",
-      "author": "DANN©",
-      "publishedAt": "2026-03-03",
-      "likes": 1604,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-dannpetty-913262",
-      "reviewedAt": "2026-12-02",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": null,
-        "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T11:44:40.196Z",
-        "reason": "Veto promo: The post mainly launches the author's own tool, Reframe (\"That's why I built Reframe … paste any image and a grid of layout options generates\"), and the visuals only demo what it does, which the benchmark names as promo.",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2127377529132716525",
-      "url": "https://x.com/amananimates/status/2127377529132716525",
-      "handle": "amananimates",
-      "author": "Aman Singh",
-      "publishedAt": "2026-11-30",
-      "likes": 839,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "Promotes a paid prompt and skill product (scrolltide) like the four earlier posts from this account; the Sprig page is the product demo",
-      "reviewedAt": "2026-12-02"
-    },
-    {
-      "id": "2100243994248622480",
-      "url": "https://x.com/Wuraoladesigns/status/2100243994248622480",
-      "handle": "Wuraoladesigns",
-      "author": "Wuraola",
-      "publishedAt": "2026-09-16",
-      "likes": 938,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "AI design batch 2026-12-02: a generic social feed app (score 27/45), nothing to learn beyond the default look",
-      "reviewedAt": "2026-12-02"
-    },
-    {
-      "id": "2104218645010231376",
-      "url": "https://x.com/Tegadesigns/status/2104218645010231376",
-      "handle": "Tegadesigns",
-      "author": "Tega",
-      "publishedAt": "2026-09-27",
-      "likes": 151,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "AI design batch 2026-12-02: dating app screens in the AI default look (purple gradient splash, centred cards), score 26/45",
-      "reviewedAt": "2026-12-02"
-    },
-    {
-      "id": "2045236928166203583",
-      "url": "https://x.com/kail_designs/status/2045236928166203583",
-      "handle": "kail_designs",
-      "author": "Kailash",
-      "publishedAt": "2026-04-17",
-      "likes": 13215,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 33/45): a payment launch animation made with Claude Design in 12 prompts: good craft, but the black ground, glow and purple-green gradient are the familiar AI look",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2104565961999122899",
-      "url": "https://x.com/flowwitkingsley/status/2104565961999122899",
-      "handle": "flowwitkingsley",
-      "author": "designwithkingsley",
-      "publishedAt": "2026-09-28",
-      "likes": 409,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 33/45): a landing page whose character turns its head to follow the cursor: a good idea, but the character is a generic Pixar-style figure",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2056625294078079350",
-      "url": "https://x.com/evilrabbit_/status/2056625294078079350",
-      "handle": "evilrabbit_",
-      "author": "Evil Rabbit",
-      "publishedAt": "2026-05-19",
-      "likes": 177,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 34/45): shaders built with v0 and presented by a Vercel design lead: the maker works for the tool’s company, so the post promotes v0",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1932899293314101747",
-      "url": "https://x.com/jameygannon/status/1932899293314101747",
-      "handle": "jameygannon",
-      "author": "techbimbo",
-      "publishedAt": "2025-06-11",
-      "likes": 413,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-jameygannon-101747-03",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The name Hurricane becomes a spiral of concentric arcs that break into dashes as they spin outward, set inside a blurred storm-cloud scene, so the mark reads as weather and speed at a glance."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The arc spacing and the wide, even-weight wordmark are well balanced, and the grain and glitch edges look deliberate; a slightly soft, noisy edge on the mark keeps it from a 5."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Pairing a Y2K techno wordmark and a radar-like spiral with a hazy, filmic cloud photo is a fresh mood for an AI brand, well away from the usual purple-gradient AI look."
-          },
-          "extensibility": {
-            "score": 4,
-            "reason": "The single-colour mark and the arc motif would carry onto motion, packaging and interfaces, and the cloud-and-blur imagery gives a reusable photographic world."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The white mark, the muted green-grey palette, the grain and the blur form one coherent atmosphere."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Two techniques worth taking: arcs that break into dashed strokes to suggest motion, and a crisp mark set over a defocused, glitched photo for depth."
-          }
-        },
-        "at": "2026-12-03T11:45:07.113Z",
-        "reason": "Score 35/45 → accept. Weakest: learnability 3 (Two techniques worth taking: arcs that break into dashed strokes to suggest motion, and a crisp mark set over a defocused, glitched photo for depth.); concept 4 (The name Hurricane becomes a spiral of concentric arcs that break into dashes as they spin outward, set inside a blurred storm-cloud scene, so the mark reads as weather and speed at a glance.)",
-        "input": "post photo 3",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 27,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2013232145217568987",
-      "url": "https://x.com/Dari_Designs/status/2013232145217568987",
-      "handle": "Dari_Designs",
-      "author": "Daria_Surkova",
-      "publishedAt": "2026-01-19",
-      "likes": 2183,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-dari_designs-568987-02",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 36,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "A gallery-object serum: an oversized flower cropped off the edges of the box and a sculptural red-and-cream dropper make the bottle read like a small sculpture on a shelf."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "A tight blue, red and cream palette; the rough-edged flower against the clean grotesque type and matte render holds up close, though the claims are worded inconsistently ('Calms' vs 'Reduce')."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Avoids the clinical skincare cliché: a naive painted flower, a chunky toy-like dropper and a blue-on-blue set read as a fresh, art-object take on serum packaging."
-          },
-          "extensibility": {
-            "score": 4,
-            "reason": "The cropped flower, red dot and three-colour palette would carry easily onto other SKUs, cartons, posters and a site."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The dropper's red repeats the flower's centre and the backdrop matches the box blue, so object, label and set form one system."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Worth taking away: cropping a single huge motif across the faces of the pack, and turning the closure into a coloured sculptural element that echoes the graphic."
-          }
-        },
-        "at": "2026-12-03T11:44:53.834Z",
-        "reason": "Score 36/45 → accept. Weakest: concept 4 (A gallery-object serum: an oversized flower cropped off the edges of the box and a sculptural red-and-cream dropper make the bottle read like a small sculpture on a shelf.); craft 4 (A tight blue, red and cream palette; the rough-edged flower against the clean grotesque type and matte render holds up close, though the claims are worded inconsistently ('Calms' vs 'Reduce').)",
-        "input": "post photo 2",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 29,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2045181813425930386",
-      "url": "https://x.com/disarto_max/status/2045181813425930386",
-      "handle": "disarto_max",
-      "author": "Maxim Kuznetsov",
-      "publishedAt": "2026-04-17",
-      "likes": 1618,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 31/45): a subscription calendar widget made with Claude in 20 minutes: clean but thin",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2025900475736809514",
-      "url": "https://x.com/creativestefan/status/2025900475736809514",
-      "handle": "creativestefan",
-      "author": "Stefan",
-      "publishedAt": "2026-02-23",
-      "likes": 801,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 31/45): an AI prompt box micro-interaction made with Figma Make: a common pattern",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2078327525307011567",
-      "url": "https://x.com/uialexk/status/2078327525307011567",
-      "handle": "uialexk",
-      "author": "Alex K",
-      "publishedAt": "2026-07-18",
-      "likes": 142,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 31/45): a fibre-optic splash animation for an onboarding screen: common",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1951874205840199932",
-      "url": "https://x.com/robably__/status/1951874205840199932",
-      "handle": "robably__",
-      "author": "rob 🌿",
-      "publishedAt": "2025-08-03",
-      "likes": 264,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 31/45): a poster archive site built with v0 whose content is mostly other brands’ posters (Nike, Chanel)",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2114437778100691393",
-      "url": "https://x.com/AmirMushich/status/2114437778100691393",
-      "handle": "AmirMushich",
-      "author": "AmirMušić",
-      "publishedAt": "2026-10-25",
-      "likes": 573,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 30/45): cards that open into small 3D scenes; the post credits @0xca0a for the idea and the models’ source is unclear",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2052626131896213667",
-      "url": "https://x.com/piyushxpj/status/2052626131896213667",
-      "handle": "piyushxpj",
-      "author": "Piyush Jain",
-      "publishedAt": "2026-05-08",
-      "likes": 1221,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 30/45): a sign-up page for a Codex start-up camp made with Midjourney and Claude: event promotion that ends in an apply link",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2088821495841931576",
-      "url": "https://x.com/thebuggeddev/status/2088821495841931576",
-      "handle": "thebuggeddev",
-      "author": "The Bugged Dev",
-      "publishedAt": "2026-08-16",
-      "likes": 656,
-      "capturedAt": "2026-12-02T09:09:49.820Z",
-      "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "rejected",
-      "reason": "owner 2026-12-02 (review band, 30/45): a jet-drone site made with Claude and Tripo: a weapons concept dressed with fake client logos (Tesla, Uber)",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2109369476705914922",
-      "url": "https://x.com/gizakdag/status/2109369476705914922",
-      "handle": "gizakdag",
-      "author": "Gizem Akdag",
-      "publishedAt": "2026-10-11",
-      "likes": 236,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "published",
-      "entry": "x-gizakdag-914922-02",
-      "reviewedAt": "2026-12-03",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 31,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The name is drawn literally as a flower bursting out of a head, so 'Bloomhead' reads as one clear, memorable idea."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The grainy, spray-stipple orange mark sits well on the matte black can and the condensed type is set cleanly, though the head at the bottom of the mark goes a little muddy."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "The stippled, airbrushed illustration has some character, but black can, orange mark, condensed caps and a hand-held can on a sunlit wall is a familiar beverage-mockup formula."
-          },
-          "extensibility": {
-            "score": 3,
-            "reason": "The textured single-colour mark and wordmark look as if they could carry onto other media, but this picture shows only one application."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "The two-colour palette, the texture and the type agree with each other, but one can is too little to judge a whole system."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Rendering the mark in a grainy stipple gives it a tactile, printed feel, and that is worth taking away."
-          }
-        },
-        "at": "2026-12-03T11:45:22.442Z",
-        "reason": "Score 31/45 → review. Weakest: originality 3 (The stippled, airbrushed illustration has some character, but black can, orange mark, condensed caps and a hand-held can on a sunlit wall is a familiar beverage-mockup formula.); extensibility 3 (The textured single-colour mark and wordmark look as if they could carry onto other media, but this picture shows only one application.)",
-        "input": "post photo 2",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "1936042041760264202",
-      "url": "https://x.com/rushilshah_life/status/1936042041760264202",
-      "handle": "rushilshah_life",
-      "author": "Rushil Shah",
-      "publishedAt": "2025-06-20",
-      "likes": 614,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "published",
-      "entry": "x-rushilshah_life-264202-01",
-      "reviewedAt": "2026-12-03",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 30,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The tagline 'Unseen • Yet unforgettable' is the image itself: faceless figures smeared into light trails, with only the bottle in sharp focus."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "The images are rich and well lit, but the type is plain: a basic serif wordmark and a default-looking light geometric sans for the tagline, with no further typographic detail."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Motion-blurred light streaks and a neon sunset palette are a familiar Midjourney look, though here they carry the brief rather than decorate it."
-          },
-          "extensibility": {
-            "score": 3,
-            "reason": "The blurred-light photography and the bottle as the one sharp point could carry a campaign, but the wordmark and type system are too thin to show how it would extend to packaging or interfaces."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Both posters share the layout, palette, type placement and blur treatment and are clearly one series."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "The lesson is to leave the subject blurred and keep the product as the only sharp element, which makes a fragrance's invisibility the visual idea."
-          }
-        },
-        "at": "2026-12-03T11:45:36.475Z",
-        "reason": "Score 30/45 → review. Weakest: craft 3 (The images are rich and well lit, but the type is plain: a basic serif wordmark and a default-looking light geometric sans for the tagline, with no further typographic detail.); originality 3 (Motion-blurred light streaks and a neon sunset palette are a familiar Midjourney look, though here they carry the brief rather than decorate it.)",
-        "input": "post photo 1",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": 23,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2042171413407101043",
-      "url": "https://x.com/wozu_co/status/2042171413407101043",
-      "handle": "wozu_co",
-      "author": "wozu",
-      "publishedAt": "2026-04-09",
-      "likes": 801,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "published",
-      "entry": "x-wozu_co-101043",
-      "reviewedAt": "2026-12-03",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 33,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The author's own desk scene, with a dog you can click to send it off to sniff the plant, gives the site a warm personal signature that sticks."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "The illustration is consistent and the dog's walk cycle reads smoothly across the frames, but the hero above it is a stock centred stack of headline, small copy and two buttons."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A clickable living-room scene at the foot of a hero is a fresh touch, though the layout above it is the familiar centred-headline pattern."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The big italic headline, the call to action and then the scene read in a clear order, and the copy about doing things with AI matches the person at the desk."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "The illustration holds one style throughout, but the minimal UI and the detailed grey scene feel like two separate layers."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two takeaways: a small click-triggered character animation as a delight moment, and a workflow that turns a generated image into an animated website asset."
-          }
-        },
-        "at": "2026-12-03T11:45:51.101Z",
-        "reason": "Score 33/45 → review. Weakest: craft 3 (The illustration is consistent and the dog's walk cycle reads smoothly across the frames, but the hero above it is a stock centred stack of headline, small copy and two buttons.); consistency 3 (The illustration holds one style throughout, but the minimal UI and the detailed grey scene feel like two separate layers.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 27,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2108100551892414535",
-      "url": "https://x.com/designerdaniyel/status/2108100551892414535",
-      "handle": "designerdaniyel",
-      "author": "Dan | D33",
-      "publishedAt": "2026-10-08",
-      "likes": 407,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "published",
-      "entry": "x-designerdaniyel-414535",
-      "reviewedAt": "2026-12-03",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 31,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "A desktop metaphor runs through the site: coloured folders for About, Projects and Playground and a card for Contact. It holds together, but it is a familiar idea for a portfolio."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Small serif type, quiet spacing, a blurred modal behind the watch preview and smooth moves between views look deliberate; a few labels are too small to check closely."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "The pannable playground canvas and the avatar whose hair and beard can be switched are fresh touches, but folder icons on a pale grey desktop have been done many times."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "'I'm Dan' with a one-line role sits in the middle with four labelled folders around it, so you know at once what it is and where to go."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The pale grey ground, small serif type and soft shadows carry through the folders, the canvas, About and the project grid."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Two ideas worth taking: a pannable canvas of thumbnails for a playground, and an illustrated self-portrait with options as a playful About section."
-          }
-        },
-        "at": "2026-12-03T10:00:39.663Z",
-        "reason": "Score 31/45 → review. Weakest: concept 3 (A desktop metaphor runs through the site: coloured folders for About, Projects and Playground and a card for Contact. It holds together, but it is a familiar idea for a portfolio.); originality 3 (The pannable playground canvas and the avatar whose hair and beard can be switched are fresh touches, but folder icons on a pale grey desktop have been done many times.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2108913484805406859",
-      "url": "https://x.com/hayashimon1/status/2108913484805406859",
-      "handle": "hayashimon1",
-      "author": "ハヤシモン AI×3Dクリエイター",
-      "publishedAt": "2026-10-10",
-      "likes": 5384,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "published",
-      "entry": "x-hayashimon1-406859",
-      "reviewedAt": "2026-12-03",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 30,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "A clear, moody idea (a quiet Japanese coin laundry late at night) carried by one slow camera push, but it is a single scene rather than an idea that builds."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Believable fluorescent lighting, worn concrete, numbered machines with displays, signage, a basket of laundry and a blue bucket; the frames show no obvious render artefacts."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "A mundane, nostalgic setting avoids the glossy default AI look, but the realistic interior walkthrough is a familiar 3D genre."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The camera leads clearly to the row of washers and the folding table; there is little else to read."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The palette, lighting and level of detail stay the same in every frame of the dolly move."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "The frames teach mood-setting through cold overhead light and lived-in props; the prompt-only Blender process is in the replies, not in the frames."
-          }
-        },
-        "at": "2026-12-03T11:46:06.652Z",
-        "reason": "Score 30/45 → review. Weakest: concept 3 (A clear, moody idea (a quiet Japanese coin laundry late at night) carried by one slow camera push, but it is a single scene rather than an idea that builds.); originality 3 (A mundane, nostalgic setting avoids the glossy default AI look, but the realistic interior walkthrough is a familiar 3D genre.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2045925301293810087",
-      "url": "https://x.com/Blindvfx123/status/2045925301293810087",
-      "handle": "Blindvfx123",
-      "author": "Blindvfx123",
-      "publishedAt": "2026-04-19",
-      "likes": 508,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "AI design batch 2 (2026-12-03): purple-gradient launch frames in the AI default look, score 24/45",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1959588786590855380",
-      "url": "https://x.com/legionsdev/status/1959588786590855380",
-      "handle": "legionsdev",
-      "author": "legionsdev",
-      "publishedAt": "2025-08-24",
-      "likes": 279,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "AI design batch 2 (2026-12-03): a common glowing chat input offered as a template in the replies (template demo)",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2041484340182364205",
-      "url": "https://x.com/damienghader/status/2041484340182364205",
-      "handle": "damienghader",
-      "author": "damienghader",
-      "publishedAt": "2026-04-07",
-      "likes": 179,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "AI design batch 2 (2026-12-03): a generic dark dashboard posted as 'copy my exact process' (promo), score 25/45",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2020559452785565793",
-      "url": "https://x.com/akbuilds_/status/2020559452785565793",
-      "handle": "akbuilds_",
-      "author": "akbuilds_",
-      "publishedAt": "2026-02-08",
-      "likes": 1760,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "AI design batch 2 (2026-12-03): a drive-around 3D portfolio in the manner of Bruno Simon's site, already in the library (not original)",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2028536789741240527",
-      "url": "https://x.com/kubadesign/status/2028536789741240527",
-      "handle": "kubadesign",
-      "author": "kubadesign",
-      "publishedAt": "2026-03-02",
-      "likes": 416,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "AI design batch 2 (2026-12-03): four Midjourney mood photos with no mark, type or system yet, score 27/45",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2059313346332234063",
-      "url": "https://x.com/0xInk_/status/2059313346332234063",
-      "handle": "0xInk_",
-      "author": "0xInk_",
-      "publishedAt": "2026-05-26",
-      "likes": 3794,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "AI design batch 2 (2026-12-03): a sponsored animated film with car and brand logos, belongs to neither the design tabs nor Videos (promo)",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2108597016364536065",
-      "url": "https://x.com/ALMunthir/status/2108597016364536065",
-      "handle": "ALMunthir",
-      "author": "ALMunthir",
-      "publishedAt": "2026-10-09",
-      "likes": 300,
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "AI design batch 2 (2026-12-03): a Claude Design walkthrough promoting the maker's YouTube video (tutorial, promo)",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2091210092494397723",
-      "url": "https://x.com/vikktorrrre/status/2091210092494397723",
-      "handle": "vikktorrrre",
-      "author": "vikktorrrre",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 36/45): a Claude Design animation of four blue-and-white print-style images; the post quotes another account and the four source images were generated by someone else, the author only animated them",
+      "reason": "owner takedown 2026-12-03 (library re-score): repost by a curation account: 'Bloom' is by Teknosis; library entry x-visualatelier8-893561 taken down",
       "reviewedAt": "2026-12-03",
       "decidedBy": "owner"
-    },
-    {
-      "id": "2080755736624157000",
-      "url": "https://x.com/hamster_wat/status/2080755736624157000",
-      "handle": "hamster_wat",
-      "author": "hamster_wat",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 35/45): procedural mansard row houses with a tuning editor, made with Codex and Three.js; the author sells three.js, Unity and Blender asset packs and replies ask what the editor costs, so it reads as an asset showcase",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2115089152165462326",
-      "url": "https://x.com/handsher_NGU/status/2115089152165462326",
-      "handle": "handsher_NGU",
-      "author": "handsher_NGU",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 33/45): a Claude chat theme concept with an ASCII coral reef and turtles behind the chat; a reskin of Claude's own interface",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2105059029928292699",
-      "url": "https://x.com/kevin_t_ngo/status/2105059029928292699",
-      "handle": "kevin_t_ngo",
-      "author": "kevin_t_ngo",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 33/45): a looping Blender animation of a blocky character written in Python by Claude Opus and Sonnet; the character looks like Claude's orange mascot and another post thanks @claudeai, a fan piece",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1987603201026367608",
-      "url": "https://x.com/keilethh/status/1987603201026367608",
-      "handle": "keilethh",
-      "author": "keilethh",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 32/45): ZeroNode, a brand extended from a Midjourney dither-and-blur style; the glass capsule buttons and Web3/AI subject are the common AI look",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2045797049069633636",
-      "url": "https://x.com/yuichirohonda_/status/2045797049069633636",
-      "handle": "yuichirohonda_",
-      "author": "yuichirohonda_",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 32/45): a to-do app prototype made in 30 minutes with Claude Design; cute but thin",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1988730424412233810",
-      "url": "https://x.com/iamsahaj_xyz/status/1988730424412233810",
-      "handle": "iamsahaj_xyz",
-      "author": "iamsahaj_xyz",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 32/45): a guitar chord library made with v0, wood fretboard and warm list; useful but simple",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1990691133761163508",
-      "url": "https://x.com/jshguo/status/1990691133761163508",
-      "handle": "jshguo",
-      "author": "jshguo",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 32/45): a globe that unfolds into a flat map, made with v0; clean but a single component",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1987567313990848589",
-      "url": "https://x.com/joelbqz/status/1987567313990848589",
-      "handle": "joelbqz",
-      "author": "joelbqz",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 31/45): a particle sports-car morph made with v0 and Cursor; a common effect",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2087383384565669933",
-      "url": "https://x.com/amirmxt/status/2087383384565669933",
-      "handle": "amirmxt",
-      "author": "amirmxt",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 31/45): round icon variants generated by an agent in Paper; the frames are mostly the working interface and the icons themselves are not developed",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2009607064511983947",
-      "url": "https://x.com/ukauwa_david/status/2009607064511983947",
-      "handle": "ukauwa_david",
-      "author": "ukauwa_david",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 31/45): drawing polygons by hand gesture in Figma Make; a good idea with ordinary finish",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2044091777003446666",
-      "url": "https://x.com/flohoeller/status/2044091777003446666",
-      "handle": "flohoeller",
-      "author": "flohoeller",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 31/45): a workflow editor designed with Claude, one image; clean but common",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2045588444974321804",
-      "url": "https://x.com/Lukeedesigner/status/2045588444974321804",
-      "handle": "Lukeedesigner",
-      "author": "Lukeedesigner",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 30/45): a yield aggregator home page made in an hour with Claude Design, classical angel paintings over a crypto subject; common",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2039378838095045068",
-      "url": "https://x.com/layout_guy/status/2039378838095045068",
-      "handle": "layout_guy",
-      "author": "layout_guy",
-      "capturedAt": "2026-12-03T08:00:00.000Z",
-      "query": "hand-curated AI design batch 2 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, 29/45): Midjourney brand visual explorations close to Ghibli background paintings; below the bar",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1428057307670323202",
-      "url": "https://x.com/pacocoursey/status/1428057307670323202",
-      "handle": "pacocoursey",
-      "author": "Paco",
-      "publishedAt": "2021-08-18",
-      "likes": 1245,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-pacocoursey-323202",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2012005055373983854",
-      "url": "https://x.com/jordienr/status/2012005055373983854",
-      "handle": "jordienr",
-      "author": "jordi",
-      "publishedAt": "2026-01-16",
-      "likes": 516,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-jordienr-983854",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2060458318619976190",
-      "url": "https://x.com/nonzeroexitcode/status/2060458318619976190",
-      "handle": "nonzeroexitcode",
-      "author": "daniel petho",
-      "publishedAt": "2026-05-29",
-      "likes": 2650,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-nonzeroexitcode-976190",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1836916194286112947",
-      "url": "https://x.com/mitchellh/status/1836916194286112947",
-      "handle": "mitchellh",
-      "author": "Mitchell Hashimoto",
-      "publishedAt": "2024-09-19",
-      "likes": 714,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-mitchellh-112947",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1923070905204330858",
-      "url": "https://x.com/shadcn/status/1923070905204330858",
-      "handle": "shadcn",
-      "author": "shadcn",
-      "publishedAt": "2025-05-15",
-      "likes": 1201,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-shadcn-330858",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1991577785601503257",
-      "url": "https://x.com/flornkm/status/1991577785601503257",
-      "handle": "flornkm",
-      "author": "Florian",
-      "publishedAt": "2025-11-20",
-      "likes": 768,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-flornkm-503257",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2119614657371738364",
-      "url": "https://x.com/dev_ya/status/2119614657371738364",
-      "handle": "dev_ya",
-      "author": "Yanis Lebzar",
-      "publishedAt": "2026-11-09",
-      "likes": 567,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-dev_ya-738364",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2128198168366239950",
-      "url": "https://x.com/obsdmd/status/2128198168366239950",
-      "handle": "obsdmd",
-      "author": "Obsidian",
-      "publishedAt": "2026-12-02",
-      "likes": 2449,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-obsdmd-239950",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2121646368284651948",
-      "url": "https://x.com/0xnichy/status/2121646368284651948",
-      "handle": "0xnichy",
-      "author": "nichy",
-      "publishedAt": "2026-11-14",
-      "likes": 449,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-0xnichy-651948",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2041514329439109241",
-      "url": "https://x.com/kvnkld/status/2041514329439109241",
-      "handle": "kvnkld",
-      "author": "Kevin",
-      "publishedAt": "2026-04-07",
-      "likes": 1245,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-kvnkld-109241",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1846234563695333605",
-      "url": "https://x.com/mbarvian/status/1846234563695333605",
-      "handle": "mbarvian",
-      "author": "Max Barvian",
-      "publishedAt": "2024-10-15",
-      "likes": 5550,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-mbarvian-333605",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1876362488440373562",
-      "url": "https://x.com/colmtuite/status/1876362488440373562",
-      "handle": "colmtuite",
-      "author": "Colm Tuite",
-      "publishedAt": "2025-01-06",
-      "likes": 151,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-colmtuite-373562",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2124777974235033684",
-      "url": "https://x.com/maybepratikk/status/2124777974235033684",
-      "handle": "maybepratikk",
-      "author": "Pratik",
-      "publishedAt": "2026-11-23",
-      "likes": 344,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-maybepratikk-033684",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2085390634475483644",
-      "url": "https://x.com/nicolvsmvrx/status/2085390634475483644",
-      "handle": "nicolvsmvrx",
-      "author": "Nicolas",
-      "publishedAt": "2026-08-06",
-      "likes": 307,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-nicolvsmvrx-483644",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1678100030165512197",
-      "url": "https://x.com/SebJVidal/status/1678100030165512197",
-      "handle": "SebJVidal",
-      "author": "Seb Vidal",
-      "publishedAt": "2023-07-09",
-      "likes": 241,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-sebjvidal-512197",
-      "reviewedAt": "2026-12-03"
     },
     {
       "id": "2113814891475722437",
@@ -11103,16 +11624,16 @@
       "decidedBy": "owner"
     },
     {
-      "id": "2113989522723893561",
-      "url": "https://x.com/visualatelier8/status/2113989522723893561",
-      "handle": "visualatelier8",
-      "author": "Visual Atelier 8",
-      "publishedAt": "2026-10-24",
-      "capturedAt": "2026-11-02T04:30:25.000Z",
+      "id": "2114698829803200682",
+      "url": "https://x.com/Mike_Andreuzza/status/2114698829803200682",
+      "handle": "Mike_Andreuzza",
+      "author": "Michael Andreuzza",
+      "publishedAt": "2026-10-26",
+      "capturedAt": "2026-11-02T03:41:08.000Z",
       "query": "maintainer add (2026-11-02, via recent.design)",
       "status": "rejected",
-      "reason": "owner takedown 2026-12-03 (library re-score): repost by a curation account: 'Bloom' is by Teknosis; library entry x-visualatelier8-893561 taken down",
-      "reviewedAt": "2026-12-03",
+      "reason": "source deleted 2026-12-02: the post now 404s (deleted by its author); library entry x-mike_andreuzza-200682 (Halden app site) taken down",
+      "reviewedAt": "2026-12-02",
       "decidedBy": "owner"
     },
     {
@@ -11127,344 +11648,6 @@
       "reason": "owner takedown 2026-12-03 (library re-score): posted as work \"by @turbodesignco\", not the poster's own; library entry x-theshanelevine-880404 taken down",
       "reviewedAt": "2026-12-03",
       "decidedBy": "owner"
-    },
-    {
-      "id": "2020850857819205700",
-      "url": "https://x.com/mike_matas/status/2020850857819205700",
-      "handle": "mike_matas",
-      "author": "Mike Matas",
-      "publishedAt": "2026-02-09",
-      "likes": 8423,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-mike_matas-205700",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2085725970720591984",
-      "url": "https://x.com/jeetnirnejak/status/2085725970720591984",
-      "handle": "jeetnirnejak",
-      "author": "Jeet",
-      "publishedAt": "2026-08-07",
-      "likes": 1365,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-jeetnirnejak-591984",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1848432262075101208",
-      "url": "https://x.com/samselikoff/status/1848432262075101208",
-      "handle": "samselikoff",
-      "author": "Sam Selikoff",
-      "publishedAt": "2024-10-21",
-      "likes": 401,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "published",
-      "entry": "x-samselikoff-101208",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1957854026630074470",
-      "url": "https://x.com/nandafyi/status/1957854026630074470",
-      "handle": "nandafyi",
-      "author": "nanda",
-      "publishedAt": "2025-08-19",
-      "likes": 896,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): `hover:not-[:has(:hover)]` stops the card highlighting when a child is hovered; useful, but the picture is a plain list",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1916524953773486312",
-      "url": "https://x.com/hobdaydesign/status/1916524953773486312",
-      "handle": "hobdaydesign",
-      "author": "Anthony Hobday",
-      "publishedAt": "2025-04-27",
-      "likes": 62,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): hover a word for two alternatives and press a number key to replace it; a good idea in a bare prototype",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2097400239162351924",
-      "url": "https://x.com/renzobianchi_/status/2097400239162351924",
-      "handle": "renzobianchi_",
-      "author": "Renzo Bianchi",
-      "publishedAt": "2026-09-08",
-      "likes": 902,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): a liquid-glass nav morphing into search and notifications; well timed, but the glass look is a common current one",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1752624600461009380",
-      "url": "https://x.com/avstorm/status/1752624600461009380",
-      "handle": "avstorm",
-      "author": "Andreas Storm",
-      "publishedAt": "2024-01-31",
-      "likes": 3360,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 33/45): an unshipped app icon press animation; pretty, but only a concept",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1942817222767878391",
-      "url": "https://x.com/virgil_pana/status/1942817222767878391",
-      "handle": "virgil_pana",
-      "author": "virgil pana",
-      "publishedAt": "2025-07-09",
-      "likes": 497,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a dense data grid for 13-inch laptops with expandable rows; a real problem, a familiar picture",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2122676799633285289",
-      "url": "https://x.com/ikramhsakib/status/2122676799633285289",
-      "handle": "ikramhsakib",
-      "author": "Ikram Sakib",
-      "publishedAt": "2026-11-17",
-      "likes": 389,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a nurse-station dashboard sidebar that drags wider or collapses to an icon rail; synthetic data, concept work",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1977479721358078110",
-      "url": "https://x.com/aydahnizzy/status/1977479721358078110",
-      "handle": "aydahnizzy",
-      "author": "Ayomidé Daniel",
-      "publishedAt": "2025-10-12",
-      "likes": 272,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a search icon that expands into an input with a blur transition and an empty state; common",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2100464789671870789",
-      "url": "https://x.com/ujjwalagg2603/status/2100464789671870789",
-      "handle": "ujjwalagg2603",
-      "author": "Ujjwal Aggarwal",
-      "publishedAt": "2026-09-17",
-      "likes": 173,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a download button that morphs into a progress bar with percent and seconds left; common",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2041076961162702868",
-      "url": "https://x.com/dejvdesign/status/2041076961162702868",
-      "handle": "dejvdesign",
-      "author": "DejvDesign",
-      "publishedAt": "2026-04-06",
-      "likes": 152,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): an inline table date picker with presets such as This week and Last quarter; common",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2121378128098734216",
-      "url": "https://x.com/gem_ray/status/2121378128098734216",
-      "handle": "gem_ray",
-      "author": "cemre güngör",
-      "publishedAt": "2026-11-13",
-      "likes": 147,
-      "capturedAt": "2026-12-03T09:00:00.000Z",
-      "query": "hand-curated UI details batch (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-03 (review band, UI details batch, 32/45): a cleanup of Claude Code's project settings screen; the author works at Anthropic and shows their own product, and the picture is small",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2111864428010582082",
-      "url": "https://x.com/DilumSanjaya/status/2111864428010582082",
-      "handle": "DilumSanjaya",
-      "author": "Dilum Sanjaya",
-      "publishedAt": "2026-10-18",
-      "likes": 3453,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "published",
-      "entry": "x-dilumsanjaya-582082",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2081344559389581717",
-      "url": "https://x.com/devxnuj/status/2081344559389581717",
-      "handle": "devxnuj",
-      "author": "Dev Nath",
-      "publishedAt": "2026-07-26",
-      "likes": 1546,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "published",
-      "entry": "x-devxnuj-581717-01",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2046963422756049121",
-      "url": "https://x.com/marcelkargul/status/2046963422756049121",
-      "handle": "marcelkargul",
-      "author": "Marcel",
-      "publishedAt": "2026-04-22",
-      "likes": 321,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "published",
-      "entry": "x-marcelkargul-049121-01",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1985427160891322602",
-      "url": "https://x.com/designbyaron/status/1985427160891322602",
-      "handle": "designbyaron",
-      "author": "aron",
-      "publishedAt": "2025-11-03",
-      "likes": 2280,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "published",
-      "entry": "x-designbyaron-322602-01",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2047741485219451004",
-      "url": "https://x.com/The_Sycomore/status/2047741485219451004",
-      "handle": "The_Sycomore",
-      "author": "Sycomore",
-      "publishedAt": "2026-04-24",
-      "likes": 1788,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "published",
-      "entry": "x-the_sycomore-451004-01",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1896398064765849842",
-      "url": "https://x.com/notjerrywang/status/1896398064765849842",
-      "handle": "notjerrywang",
-      "author": "jerrywang",
-      "publishedAt": "2025-03-03",
-      "likes": 459,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reviewedAt": "2026-12-03",
-      "reason": "Score 22/45 (design rubric): a filterable card grid in the default v0/shadcn look; no idea beyond a tidied-up Notion database"
-    },
-    {
-      "id": "1902779435280900523",
-      "url": "https://x.com/grinkevych/status/1902779435280900523",
-      "handle": "grinkevych",
-      "author": "dmytro",
-      "publishedAt": "2025-03-20",
-      "likes": 2981,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "published",
-      "entry": "x-grinkevych-900523-01",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "1980194213397676063",
-      "url": "https://x.com/BenjaminUIX/status/1980194213397676063",
-      "handle": "BenjaminUIX",
-      "author": "BenjaminUIX",
-      "publishedAt": "2025-10-20",
-      "likes": 377,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "purple gradient hero with centred headline, two buttons and a logo row: the AI default look",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2074794417731297526",
-      "url": "https://x.com/jeffreympark/status/2074794417731297526",
-      "handle": "jeffreympark",
-      "author": "Jeff Park",
-      "publishedAt": "2026-07-08",
-      "likes": 100,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "generic direct-response product page (sale banner, stacked badges, upsell tiers)",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2098897131012497496",
-      "url": "https://x.com/inspiredDZN/status/2098897131012497496",
-      "handle": "inspiredDZN",
-      "author": "InspiredDZN",
-      "publishedAt": "2026-09-12",
-      "likes": 569,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "a phone filming the After Effects timeline; the work itself is barely visible",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2026338048070275283",
-      "url": "https://x.com/dejvdesign/status/2026338048070275283",
-      "handle": "dejvdesign",
-      "author": "DejvDesign",
-      "publishedAt": "2026-02-24",
-      "likes": 118,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "Figma Make kanban filters that copy Linear closely; nothing of the author's own",
-      "reviewedAt": "2026-12-03"
-    },
-    {
-      "id": "2046913293097554124",
-      "url": "https://x.com/iirfan/status/2046913293097554124",
-      "handle": "iirfan",
-      "author": "Irfan",
-      "publishedAt": "2026-04-22",
-      "likes": 601,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "Claude Design crypto wallet tabs, clean but common (31/45)",
-      "reviewedAt": "2026-12-03"
     }
   ]
 }
