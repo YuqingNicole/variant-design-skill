@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { readItems } from './x-publish.mjs';
-import { parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, SITE_TAGS } from './threads-publish.mjs';
+import { parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, SITE_TAGS, portfolioLink, buildPortfolioPrompt, parsePortfolioVerdict, PORTFOLIO_TAGS } from './threads-publish.mjs';
 import { screen } from './screening-rubric.mjs';
 
 const good = { accept: true, name: 'Acme', tag: 'SaaS', focus: { zh: '主张 → 产品界面 → 定价', en: 'Proposition → interface → pricing' }, application: { zh: '软件产品首页', en: 'Software product homepages' } };
@@ -98,4 +98,54 @@ test('an answer that fails validation is retried once with the reason, then the 
   assert.equal((await screen(p => { seen.push(p); return seen.length === 1 ? bad : scored(HIGH); }, 'P', '/d', 'design', parseVerdict)).notes.name, 'Acme');
   assert.match(seen[1], /previous answer was rejected: "focus" needs/i);
   await assert.rejects(screen(() => bad, 'P', '/d', 'design', parseVerdict), /"focus" needs/);
+});
+
+// A lead that points to a Dribbble, Behance or Figma Community post (owner 2026-12-04) is screened as an image on its recorded cover; the
+// post page is never loaded (the platforms refuse scripted loads and their terms forbid scraping).
+const post = (id, extra = {}) => ({ platform: 'behance', id, maker: 'Ana', makerUrl: 'https://www.behance.net/ana', date: '2026-08-02', cover: { url: `https://mir-s3-cdn-cf.behance.net/project_modules/1400/${id}.png`, width: 1400, height: 788 }, ...extra });
+const work = { ...good, name: 'Bizarre', tag: 'Branding', ai: true };
+
+test('portfolio links are recognised per platform, and the verdict takes design tags and the AI flag', async () => {
+  assert.deepEqual(await portfolioLink('https://www.behance.net/gallery/245685841/Bizarre-Art-Wooden-Toys-Brand-Identity-%28AI%29'), { platform: 'behance', id: '245685841' });
+  assert.deepEqual(await portfolioLink('https://dribbble.com/shots/27695917-Auren'), { platform: 'dribbble', id: '27695917' });
+  assert.deepEqual(await portfolioLink('https://www.figma.com/community/file/1529932739396860076/fortune-cookie'), { platform: 'figma-community', id: '1529932739396860076' });
+  for (const url of ['https://dribbble.com/ana', 'https://www.behance.net/ana', 'https://acme.example/', null]) assert.equal(await portfolioLink(url), null, url);
+  assert.equal(parsePortfolioVerdict(JSON.stringify(work)).ai, true);
+  assert.throws(() => parsePortfolioVerdict(JSON.stringify({ ...work, ai: 'yes' })), /"ai" must be true or false/);
+  assert.throws(() => parsePortfolioVerdict(JSON.stringify({ ...work, tag: 'SaaS' })), /"tag" must be one of Branding/);
+  assert.ok(PORTFOLIO_TAGS.includes('Poster'));
+  const p = buildPortfolioPrompt({ link: 'https://www.behance.net/gallery/1234567/x', title: 'Bizarre', description: 'Made with Midjourney.' }, post('1234567'), '/c.png');
+  assert.match(p, /Read the image at \/c\.png: the cover Behance publishes/); assert.match(p, /posted by Ana \(https:\/\/www\.behance\.net\/ana\) on 2026-08-02/);
+  assert.match(p, /Made with Midjourney/); assert.match(p, /not a website: read "page" in the dimensions as "the work"/); assert.match(p, /34 or more is collected/); assert.doesNotMatch(p, /1280×800/);
+});
+
+test('a portfolio lead is screened on its cover, publishes a portfolio-post entry, and never loads the post page', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  const link = id => `https://www.behance.net/gallery/${id}/Work`;
+  const candidates = [
+    { id: 'a', link: link('1111111'), title: 'Bizarre', description: 'Midjourney art direction', portfolio: post('1111111'), status: 'pending' },
+    { id: 'b', link: link('2222222'), title: 'Bare', status: 'pending' },
+    { id: 'c', link: link('3333333'), title: 'Wrong', portfolio: post('4444444'), status: 'pending' },
+    { id: 'd', link: link('5555555'), title: 'Maybe', portfolio: post('5555555'), status: 'pending' },
+  ];
+  await fs.writeFile(inbox, JSON.stringify({ candidates })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const covers = [];
+  const io = { page: () => { throw new Error('the post page must not be loaded'); }, screenshot: () => { throw new Error('no capture'); }, size: async () => null,
+    cover: async (url, file) => { covers.push(url); return `${file}.png`; },
+    ask: prompt => prompt.includes('Maybe') ? scored(MID, { ...work, name: 'Maybe', ai: false }) : scored(HIGH, work) };
+  const result = await run({ inbox, data, previews, io, now: new Date('2026-12-04T01:00:00Z') });
+  assert.deepEqual(covers, ['https://mir-s3-cdn-cf.behance.net/project_modules/1400/1111111.png', 'https://mir-s3-cdn-cf.behance.net/project_modules/1400/5555555.png']);
+  const stored = JSON.parse(await fs.readFile(inbox, 'utf8')), by = id => stored.candidates.find(c => c.id === id);
+  assert.deepEqual([by('a').status, by('a').entry, by('a').screening.total], ['published', 'behance-1111111', 36]);
+  assert.equal(by('b').status, 'pending'); assert.equal(by('c').status, 'pending', 'a recorded post that does not match its link is not screened');
+  assert.deepEqual([by('d').status, by('d').draft.kind, by('d').draft.ai, by('d').draftPreview], ['review', 'portfolio-post', undefined, undefined]);
+  const entry = readItems(await fs.readFile(data, 'utf8')).at(-1);
+  assert.deepEqual([entry.id, entry.kind, entry.category, entry.tag, entry.ai, entry.designer, entry.url, entry.portfolio.maker], ['behance-1111111', 'portfolio-post', 'practice', 'Branding', true, 'Ana', link('1111111'), 'Ana']);
+  assert.deepEqual(JSON.parse(await fs.readFile(previews, 'utf8')), {}, 'a portfolio post adds no link preview');
+  assert.match(report(result), /Accepted 1, rejected 0, left pending 2, held for review 1\./);
+  // A second run does not screen the same post again.
+  const again = JSON.parse(await fs.readFile(inbox, 'utf8')); again.candidates.push({ id: 'e', link: link('1111111'), portfolio: post('1111111'), status: 'pending' }); await fs.writeFile(inbox, JSON.stringify(again));
+  await run({ inbox, data, previews, io, now: new Date('2026-12-04T02:00:00Z') });
+  assert.match(JSON.parse(await fs.readFile(inbox, 'utf8')).candidates.find(c => c.id === 'e').reason, /already has this post \(behance-1111111\)/);
 });

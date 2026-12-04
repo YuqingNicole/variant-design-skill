@@ -3,3 +3,4 @@ export { XPost } from './XPost';
 export { YouTubeEmbed } from './YouTubePlayer';
 export { ThreadsPost } from './ThreadsPost';
 export { PlatformPlayer } from './PlatformPlayer';
+export { PortfolioShot } from './PortfolioShot';

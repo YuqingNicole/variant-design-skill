@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI } from './screening-rubric.mjs';
+import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
@@ -180,4 +180,12 @@ test('recorded AI evidence settles the Videos scope for a platform video scored 
   assert.deepEqual([r.band, r.total, r.ai], ['accept', 32, { generated: true, humanChoices: true }]);
   // A veto the model names for another reason still rejects.
   assert.equal(parseScreening('{"vetoes": ["promo"], "reason": "A brand film for a voice assistant."}', 'video', notes, { aiEvidence: evidence }).band, 'reject');
+});
+
+// A portfolio post's cover (owner 2026-12-04) is scored on the design rubric as one still picture; sites and videos are unchanged.
+test('a still picture of design work is scored on the design rubric with the still-input note, and only there', () => {
+  const still = rubricBlock('design', { outOfScope: 'x', still: true });
+  assert.ok(still.includes(STILL_INPUT)); assert.match(still, /read "page" in the dimensions as "the work"/); assert.match(still, /34 or more is collected/);
+  assert.ok(!rubricBlock('design', { outOfScope: 'x' }).includes(STILL_INPUT));
+  assert.ok(!rubricBlock('video', { outOfScope: 'x', still: true }).includes(STILL_INPUT));
 });

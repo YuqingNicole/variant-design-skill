@@ -13,6 +13,8 @@ test('a Jev draft marks dark only above the threshold, records the probability a
   assert.equal(mediumOf({ kind: 'social-post', category: 'practice', tag: 'Animation' }), 'film');
   assert.equal(mediumOf({ kind: 'social-post', category: 'practice', tag: 'Interaction' }), 'motion-graphics');
   assert.equal(mediumOf({ kind: 'platform-video', category: 'practice', tag: 'Animation' }), 'film');
+  assert.equal(mediumOf({ kind: 'portfolio-post', category: 'practice', tag: 'Branding' }), 'brand-identity');
+  assert.equal(mediumOf({ kind: 'portfolio-post', category: 'practice', tag: 'Poster' }), 'poster');
 });
 
 test('the client sends the image and questions to /v1/systemone and reads the probabilities', async () => {

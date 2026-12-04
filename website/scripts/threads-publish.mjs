@@ -5,6 +5,7 @@
 // against the material benchmark (screening-rubric.mjs) with bilingual notes; the code turns the scores into accept, review (held in the inbox) or reject.
 // Nothing here publishes by itself: run-threads-weekly.sh puts the change in a pull request that merges once CI passes, with no person reviewing it.
 // The same screening serves the curated-gallery inbox (site-discovery.mjs): pass --inbox website/content/site-inbox.json.
+// A lead that is a Dribbble, Behance or Figma Community post with a recorded `portfolio` is screened on its cover image instead (below).
 // Usage: node website/scripts/threads-publish.mjs [--inbox file] [--limit n] [--dry-run]
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -17,6 +18,9 @@ import { captureScreens } from './site-capture.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+// Loaded only for a portfolio lead, so a run of ordinary sites never needs the TypeScript transpiler (run-sites-weekly.sh installs it later).
+const portfolioModule = async () => (await import('./ts-module.mjs')).importTs(path.join(here, '../src/portfolio-post.ts'));
+export const PORTFOLIO_HOSTS = ['dribbble.com', 'behance.net', 'figma.com'];
 const inboxPath = path.resolve(here, '../content/threads-post-inbox.json');
 const dataPath = path.resolve(here, '../src/inspiration-data.ts');
 const previewsPath = path.resolve(here, '../src/link-previews.json');
@@ -25,7 +29,7 @@ export const SITE_TAGS = ['Developer', 'SaaS', 'AI', 'Commerce', 'Studio', 'Crea
 const cjk = /[㐀-鿿]/, latin = /[A-Za-z]{3}/;
 
 const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase(); } catch { return null; } };
-export const siteInLibrary = (items, url) => { const host = hostOf(url); return host ? items.find(i => !i.post && i.kind !== 'youtube-video' && i.kind !== 'platform-video' && hostOf(i.url) === host) ?? null : null; };
+export const siteInLibrary = (items, url) => { const host = hostOf(url); return host ? items.find(i => !i.post && !['youtube-video', 'platform-video', 'portfolio-post'].includes(i.kind) && hostOf(i.url) === host) ?? null : null; };
 // `drinkpoppi.com` → `drinkpoppi`; a clash gets the next free number, so ids never repeat.
 export function idFor(url, taken) {
   const base = (hostOf(url) ?? 'site').split('.').slice(0, -1).join('-').replace(/[^a-z0-9-]/g, '') || 'site';
@@ -56,7 +60,7 @@ ${answerBlock('design', `"name": "<the site's own name>", "tag": "<one of ${SITE
 }
 
 const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/TODO/i.test(value);
-export function parseVerdict(output) {
+export function parseVerdict(output, tags = SITE_TAGS) {
   const match = /\{[\s\S]*\}/.exec(String(output ?? ''));
   if (!match) throw new Error('no JSON object in the model answer');
   let v;
@@ -67,7 +71,7 @@ export function parseVerdict(output) {
   }
   if (v.accept !== true) throw new Error('"accept" must be true or false');
   if (!text(v.name, 60)) throw new Error('"name" must be 1–60 characters');
-  if (!SITE_TAGS.includes(v.tag)) throw new Error(`"tag" must be one of ${SITE_TAGS.join(', ')}`);
+  if (!tags.includes(v.tag)) throw new Error(`"tag" must be one of ${tags.join(', ')}`);
   for (const [key, max] of [['focus', 700], ['application', 160]]) {
     if (!text(v[key]?.zh, max) || !text(v[key]?.en, max)) throw new Error(`"${key}" needs zh and en text of at most ${max} characters`);
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
@@ -90,6 +94,62 @@ export function review(candidate, patch, today) {
   return { ...rest, ...patch, reviewedAt: today };
 }
 
+// A lead may point to design work posted on Dribbble, Behance or Figma Community (portfolio-post.ts, owner 2026-12-04). That is not a
+// site: it is screened as an image, on the cover the platform publishes for the post, with the maker's own description. The platforms turn
+// scripted page loads away (Behance answers 403, Dribbble a challenge) and their terms forbid scraping, so this never loads the post page:
+// the lead carries `portfolio` (platform, id, maker, makerUrl, cover, optional date) and `description`, recorded once by whoever found it,
+// as a link preview would. Only the cover image is fetched, from the platform's own CDN, for the model to read.
+// docs/research/2026-12-04-portfolio-posts.md.
+export const PORTFOLIO_TAGS = ['Branding', 'Illustration', 'Poster', 'Print', 'Interaction', 'Motion', 'Web'];
+export async function portfolioLink(url) {
+  if (!PORTFOLIO_HOSTS.includes(hostOf(url))) return null;
+  const { PORTFOLIO_PLATFORMS } = await portfolioModule();
+  for (const [platform, spec] of Object.entries(PORTFOLIO_PLATFORMS)) { const id = spec.page.exec(String(url))?.[1]; if (id) return { platform, id }; }
+  return null;
+}
+// The lead's recorded post, when it holds together and matches its link.
+export async function portfolioLead(candidate) {
+  const link = await portfolioLink(candidate.link), p = candidate.portfolio;
+  return link && (await portfolioModule()).isPortfolioPost(p) && p.platform === link.platform && p.id === link.id ? p : null;
+}
+const platformNames = { dribbble: 'Dribbble', behance: 'Behance', 'figma-community': 'Figma Community' };
+export function buildPortfolioPrompt(candidate, post, image) {
+  const name = platformNames[post.platform];
+  return `You are screening one piece of design work for Variant Design's design inspiration library. Entries that score in the collect band go live without a person reviewing them.
+Read the image at ${image}: the cover ${name} publishes for the post ${candidate.link}, the picture its card would show. The post has more pictures on ${name} that you cannot see; score only what this cover and the maker's own words show, and when a dimension cannot be judged from one picture, give the lower score.
+It was posted by ${post.maker} (${post.makerUrl})${post.date ? ` on ${post.date}` : ''}. Its title: ${JSON.stringify(candidate.title ?? '')}
+The maker's description: ${JSON.stringify(String(candidate.description ?? '').slice(0, 1500))}
+${rubricBlock('design', { still: true, outOfScope: 'not design work its poster made: a photo dump, a UI kit, template, mockup or asset pack for sale or download, a free-resource giveaway, a job post or a "hire me" sheet, or a reupload of someone else\'s work' })}
+
+Card fields: write notes a designer can use: "focus" says what the cover shows and what the idea is, using only the cover and the description (real copy in quotes), in at most 450 characters per language; "application" at most 100. "ai" is true only when the description, title or listed tools say a generative model or tool (Midjourney, Nano Banana, Figma Make, Firefly, Stable Diffusion, an LLM...) made a substantial part of the work; a look alone is not evidence. Do not invent names, claims or tools.
+
+${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, "focus": {"zh": "<what to study>", "en": "<same, in English>"}, "application": {"zh": "<where it applies, a short phrase>", "en": "<same, in English>"}`)}`;
+}
+export function parsePortfolioVerdict(output) {
+  const v = parseVerdict(output, PORTFOLIO_TAGS);
+  if (!v.accept) return v;
+  const raw = JSON.parse(/\{[\s\S]*\}/.exec(String(output))[0]);
+  if (typeof raw.ai !== 'boolean') throw new Error('"ai" must be true or false');
+  return { ...v, ai: raw.ai };
+}
+export function portfolioEntryFor(candidate, post, verdict, at) {
+  return {
+    id: `${post.platform}-${post.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ...(verdict.ai ? { ai: true } : {}), url: candidate.link, source: 'link-only',
+    focus: verdict.focus, application: verdict.application, publisher: post.maker, kind: 'portfolio-post', designer: post.maker,
+    checkedAt: at.slice(0, 10), addedAt: at, verification: 'public-post', mobile: 'not-tested', portfolio: post, ...(candidate.url && candidate.url !== candidate.link ? { via: candidate.url } : {}),
+  };
+}
+// Downloads the cover to the run's folder so the model can read it.
+export async function fetchCover(url, file) {
+  const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', accept: 'image/*' }, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`the cover answered HTTP ${res.status}`);
+  // The model's image reader goes by the file name, so the file takes the type the CDN answered with.
+  const type = (res.headers.get('content-type') ?? '').split(';')[0], ext = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'image/gif': '.gif' }[type];
+  if (!ext) throw new Error(`the cover is not an image (${type || 'no type'})`);
+  await fs.writeFile(`${file}${ext}`, Buffer.from(await res.arrayBuffer()));
+  return `${file}${ext}`;
+}
+
 // One headless load, the page's first three screens as a single image, with whether the page moved between them.
 export async function screenshot(url, dir) {
   return captureScreens(url, path.join(dir, 'site.png'));
@@ -101,7 +161,7 @@ export async function fetchPage(url) {
   return { status: res.status, url: res.url, html: res.ok ? await res.text() : '' };
 }
 // `size` reads the preview image's width and height so the feed can lay its cover out before it loads.
-const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null) };
+const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover };
 
 // A candidate that cannot be read this time (network, Chrome, the model) stays `pending`; only a decision changes it.
 export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
@@ -117,9 +177,23 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
   const reject = (candidate, label, reason) => { decide(candidate, { status: 'rejected', reason }); summary.rejected.push([label, reason]); };
   try {
     for (const candidate of queue) {
-      const label = candidate.source ? `${candidate.sourceName}: ${candidate.title}` : `@${candidate.username ?? '?'} ${candidate.id}`;
+      const label = candidate.source ? `${candidate.sourceName}: ${candidate.title}` : candidate.portfolio?.maker && !candidate.username ? `${candidate.portfolio.maker}: ${candidate.title ?? candidate.id}` : `@${candidate.username ?? '?'} ${candidate.id}`;
       try {
         if (!candidate.link || !/^https:\/\//.test(candidate.link)) { reject(candidate, label, 'The lead points to no website; the library collects sites, not posts'); continue; }
+        if (await portfolioLink(candidate.link)) {
+          const post = await portfolioLead(candidate);
+          if (!post) { summary.kept.push([label, 'A portfolio post needs its recorded maker, profile and cover (portfolio) before it can be screened']); continue; }
+          const id = `${post.platform}-${post.id}`;
+          if ([...items, ...added].some(i => i.id === id)) { reject(candidate, label, `The library already has this post (${id})`); continue; }
+          const image = await dep.cover(post.cover.url, path.join(dir, id));
+          const scored = await screen(dep.ask, buildPortfolioPrompt(candidate, post, image), dir, 'design', parsePortfolioVerdict), screening = record('design', scored, stamp);
+          if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
+          const entry = portfolioEntryFor(candidate, post, scored.notes, stamp);
+          if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
+          added.push(entry); decide(candidate, { status: 'published', entry: id, screening });
+          summary.accepted.push([label, id, entry.tag, entry.name, scored]);
+          continue;
+        }
         if (builderHost(candidate.link)) { reject(candidate, label, `Veto template: ${new URL(candidate.link).hostname} is a site-builder subdomain, a template demo rather than a real brand's site`); continue; }
         const own = siteInLibrary([...items, ...added], candidate.link);
         if (own) { reject(candidate, label, `The library already has this site (${own.id})`); continue; }

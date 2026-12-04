@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { importTs } from './ts-module.mjs';
 const { PLATFORMS, isPlatformVideo, platformEmbed } = await importTs(new URL('../src/platform-video.ts', import.meta.url).pathname);
+const { PORTFOLIO_PLATFORMS, isPortfolioPost, portfolioMatches, portfolioCard, portfolioLarge } = await importTs(new URL('../src/portfolio-post.ts', import.meta.url).pathname);
 // The data module is plain JSON literals, so CI on Node 22 can read it without a TS loader.
 const source = fs.readFileSync(new URL('../src/inspiration-data.ts', import.meta.url), 'utf8');
 const read = name => { const start = source.indexOf(`export const ${name} = `); assert.ok(start >= 0, name); const from = source.indexOf('[', start); return JSON.parse(source.slice(from, source.indexOf('\n];', from) + 2)); };
@@ -15,7 +16,7 @@ test('every external reference records provenance; unknown designers stay null',
     assert.equal(new URL(i.url).protocol, 'https:', i.id);
     assert.equal(i.source, 'link-only', i.id);
     assert.ok(i.publisher?.trim(), i.id);
-    assert.ok(['official-site', 'product-page', 'documentation', 'social-post', 'youtube-video', 'threads-post', 'platform-video'].includes(i.kind), i.id);
+    assert.ok(['official-site', 'product-page', 'documentation', 'social-post', 'youtube-video', 'threads-post', 'platform-video', 'portfolio-post'].includes(i.kind), i.id);
     assert.ok(i.designer === null || i.designer.trim(), i.id);
     assert.match(i.checkedAt, date, i.id);
     assert.ok(Number.isFinite(Date.parse(i.addedAt)), `${i.id}: first collection timestamp`);
@@ -23,7 +24,7 @@ test('every external reference records provenance; unknown designers stay null',
 });
 
 test('best-practice entries and other X links carry the oEmbed fields their card renders', () => {
-  for (const i of items.filter(i => (i.category === 'practice' && !['youtube-video','threads-post','platform-video'].includes(i.kind)) || i.post || i.kind === 'social-post')) {
+  for (const i of items.filter(i => (i.category === 'practice' && !['youtube-video','threads-post','platform-video','portfolio-post'].includes(i.kind)) || i.post || i.kind === 'social-post')) {
     assert.ok(i.post, i.id); assert.equal(i.kind, 'social-post', i.id); assert.equal(i.source, 'link-only', i.id);
     const m = /^https:\/\/x\.com\/([A-Za-z0-9_]+)\/status\/(\d+)(?:\/photo\/(\d+))?$/.exec(i.url); assert.ok(m, i.id);
     assert.equal(i.post.handle, m[1], i.id); assert.equal(i.post.id, m[2], i.id);
@@ -81,6 +82,42 @@ test('the platform player refuses an address that does not carry the stored id',
   assert.equal(platformEmbed({ platform: 'bilibili', id: 'BV1xx411c7mD', channel: 'a', channelUrl: null }, 'https://www.bilibili.com/video/BV1xx411c7mD/'), 'https://player.bilibili.com/player.html?bvid=BV1xx411c7mD&autoplay=1&high_quality=1');
   assert.equal(platformEmbed({ platform: 'xiaohongshu', id: '0123456789abcdef01234567', channel: 'a', channelUrl: null }, 'https://www.xiaohongshu.com/explore/0123456789abcdef01234567'), null);
   assert.equal(isPlatformVideo({ platform: 'youtube', id: 'aaaaaaaaaaa' }), false); assert.equal(isPlatformVideo({ platform: 'douyin', id: 'javascript:1' }), false);
+});
+
+// Design work on Dribbble, Behance or Figma Community (portfolio-post.ts, owner 2026-12-04): the link is the post for the stored id, the maker
+// is named with a profile on the same platform, and the cover is the platform's own image at its real size. Link-only; nothing is hosted.
+test('portfolio post entries hold their platform, id, maker and cover, and an address that matches them', () => {
+  const posts = items.filter(i => i.kind === 'portfolio-post');
+  assert.ok(posts.length >= 2, 'the first examples are in the library');
+  for (const i of posts) {
+    assert.ok(isPortfolioPost(i.portfolio), i.id); assert.ok(!i.post && !i.thread && !i.video, i.id); assert.equal(i.category, 'practice', i.id);
+    const p = i.portfolio; assert.ok(portfolioMatches(p, i.url), i.id); assert.equal(i.id, `${p.platform}-${p.id}`, i.id);
+    assert.equal(i.designer, p.maker, i.id); assert.equal(i.publisher, p.maker, i.id); assert.equal(i.verification, 'public-post', i.id);
+    if (p.date) assert.match(p.date, date, i.id);
+    assert.ok(Number.isInteger(p.cover.width) && Number.isInteger(p.cover.height), i.id);
+    if ('ai' in i) assert.equal(i.ai, true, i.id);
+  }
+});
+
+test('a portfolio record that does not hold together is refused, and cards ask the platform for its smaller copy', () => {
+  const post = { platform: 'behance', id: '245685841', maker: 'A', makerUrl: 'https://www.behance.net/a', cover: { url: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400/1d9a25245685841.6ac51de4a77c0.png', width: 1400, height: 788 } };
+  assert.equal(isPortfolioPost(post), true);
+  assert.equal(portfolioMatches(post, 'https://www.behance.net/gallery/245685841/Bizarre'), true);
+  assert.equal(portfolioMatches(post, 'https://www.behance.net/gallery/999999999/Other'), false);
+  for (const bad of [{ ...post, platform: 'pinterest' }, { ...post, id: '12' }, { ...post, maker: ' ' }, { ...post, makerUrl: 'https://evil.example/a' }, { ...post, makerUrl: 'https://dribbble.com/a' },
+    { ...post, cover: { ...post.cover, url: 'https://evil.example/x.png' } }, { ...post, cover: { ...post.cover, width: 0 } }, { ...post, cover: undefined }])
+    assert.equal(isPortfolioPost(bad), false, JSON.stringify(bad));
+  assert.equal(portfolioCard(post), 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1d9a25245685841.6ac51de4a77c0.png');
+  const shot = { platform: 'dribbble', id: '27695917', maker: 'B', makerUrl: 'https://dribbble.com/b', cover: { url: 'https://cdn.dribbble.com/userupload/48892584/file/1e20974cc13a6586ba413dd200819d7c.png?resize=1600x1200', width: 1600, height: 1200 } };
+  assert.equal(isPortfolioPost(shot), true); assert.equal(portfolioMatches(shot, 'https://dribbble.com/shots/27695917-Auren-Branding-Product-Art-Direction'), true);
+  assert.equal(portfolioCard(shot), 'https://cdn.dribbble.com/userupload/48892584/file/1e20974cc13a6586ba413dd200819d7c.png?format=webp&resize=800x600&vertical=center');
+  assert.equal(portfolioLarge(shot), 'https://cdn.dribbble.com/userupload/48892584/file/1e20974cc13a6586ba413dd200819d7c.png?format=webp&resize=1600x1200&vertical=center');
+  const file = { platform: 'figma-community', id: '1529932739396860076', maker: 'C', makerUrl: 'https://www.figma.com/@c', cover: { url: 'https://s3-alpha.figma.com/hub/file/2251065976681826440/b10f0179-2a05-4c11-8e59-d8a5afeec8ba-cover.png', width: 1427, height: 964 } };
+  assert.equal(isPortfolioPost(file), true); assert.equal(portfolioMatches(file, 'https://www.figma.com/community/file/1529932739396860076/fortune-cookie'), true);
+  assert.equal(portfolioCard(file), file.cover.url, 'Figma serves no smaller copy of a file cover, so the stored address stands');
+  const carousel = { ...file, cover: { ...file.cover, url: 'https://s3-figma-hubfile-images-production-cdn-cgi.figma.com/cdn-cgi/image/format=auto,quality=auto,width=1600,height=960/hub/file/carousel/img/0aad/0c6a' } };
+  assert.equal(portfolioCard(carousel), 'https://s3-figma-hubfile-images-production-cdn-cgi.figma.com/cdn-cgi/image/format=auto,quality=auto,width=800/hub/file/carousel/img/0aad/0c6a');
+  assert.deepEqual(Object.keys(PORTFOLIO_PLATFORMS).sort(), ['behance', 'dribbble', 'figma-community']);
 });
 
 test('topics stay small, dated and point at existing references', () => {

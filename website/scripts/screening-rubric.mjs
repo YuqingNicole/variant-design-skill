@@ -1,7 +1,8 @@
 // The material benchmark (owner-approved 2026-11-28; docs/benchmark.md): what every screening prompt scores, and the
 // thresholds that turn the model's per-dimension scores into accept, review or reject. The model only scores and names vetoes;
 // the weighted total, the floors and the band are computed here, so the bar is the same whatever the model's arithmetic.
-// Used by threads-publish.mjs (sites), x-publish.mjs and youtube-publish.mjs (Videos tab), and benchmark.mjs.
+// Used by threads-publish.mjs (sites, and Dribbble, Behance or Figma Community posts screened on their cover), x-publish.mjs and
+// youtube-publish.mjs (Videos tab), and benchmark.mjs.
 
 // Weighted dimensions, scored 1–5. `alt` is a dimension that may stand in for this one (brands score extensibility, not hierarchy).
 export const RUBRICS = {
@@ -113,15 +114,20 @@ function calibrationText(kind) {
   }).join('\n');
 }
 
-// The scoring part of a screening prompt. `outOfScope` is the source's own list of what the library does not collect.
-export function rubricBlock(kind, { outOfScope, aiEvidence = null }) {
+// Design work judged from one still picture (a portfolio post's cover, owner 2026-12-04) rather than a page: the dimensions are written for
+// sites, so the prompt says how to read them, and that a single picture leaves some of them unproven.
+export const STILL_INPUT = 'This is one still picture of design work (brand, illustration, poster, print, interface or motion), not a website: read "page" in the dimensions as "the work", score hierarchy as how the picture reads (or extensibility for a brand or identity), and judge consistency from what this picture shows. The rest of the project is not in front of you; do not reward or punish what you cannot see.';
+
+// The scoring part of a screening prompt. `outOfScope` is the source's own list of what the library does not collect. `still` marks
+// design work judged from one picture (STILL_INPUT).
+export function rubricBlock(kind, { outOfScope, aiEvidence = null, still = false }) {
   const rubric = RUBRICS[kind];
   const dims = rubric.dims.map(d => `- ${d.key} (${d.label}, weight ×${d.weight}): 5 = ${d.high}; 1–2 = ${d.low}.${d.alt ? `\n- ${d.alt.key} (${d.alt.label}, weight ×${d.weight}): 5 = ${d.alt.high}; 1–2 = ${d.alt.low}. Score either ${d.key} or ${d.alt.key}, not both.` : ''}`).join('\n');
   const vetoes = vetoesFor(kind).map(v => `- ${v.code}: ${v.code === 'out-of-scope' ? outOfScope : v.text}`).join('\n');
   const floors = Object.entries(rubric.floors).map(([k, n]) => `${k} ≥ ${n}`).join(', ');
   const bar = kind === 'design' ? '"a designer learns something from it", not "it looks fine"' : '"a viewer enjoys it and wants to pass it on", not "the model rendered it cleanly"';
   return `How to judge it. The bar is ${bar}: quality over quantity, original work by an author you can confirm, a reason it is good that you can say in one sentence, nothing that looks like a template or default AI output.
-First check the vetoes. Any hit rejects it whatever it would score:
+${still && kind === 'design' ? `${STILL_INPUT}\n` : ''}First check the vetoes. Any hit rejects it whatever it would score:
 ${vetoes}
 Then score each dimension from 1 to 5, with one line saying why. Score only what you can see; when you are unsure, give the lower score.
 ${dims}

@@ -30,9 +30,12 @@ export async function ask(url, image, questions = question, { timeout = 120000 }
   return Object.fromEntries(Object.entries(data.answers ?? {}).map(([k, v]) => [k, Number(v?.noul)]));
 }
 
+const portfolioMedium = { branding: 'brand-identity', brand: 'brand-identity', poster: 'poster', posters: 'poster', print: 'print', illustration: 'illustration', motion: 'motion-graphics', interaction: 'web-app', web: 'website' };
 // What the work is, from the kind of reference alone (the model is not asked): sites are websites, videos are film or motion.
 export function mediumOf(item) {
   if (['social-post', 'youtube-video', 'platform-video'].includes(item.kind)) return sections.sectionOf(item) === 'videos' ? 'film' : 'motion-graphics';
+  // A portfolio post is a still of design work; its design tag says which kind.
+  if (item.kind === 'portfolio-post') return portfolioMedium[String(item.tag).toLowerCase()] ?? 'brand-identity';
   return 'website';
 }
 export function draftFor(item, p) {
@@ -48,6 +51,8 @@ async function imageOf(item, dir, media, capture) {
   if (item.kind === 'youtube-video') return download(`https://i.ytimg.com/vi/${item.video?.id}/hqdefault.jpg`);
   // A video on another platform has a poster only where the platform publishes a stable one; without it there is nothing to judge.
   if (item.kind === 'platform-video') { if (!item.video?.poster?.url) throw new Error('no stored platform poster'); return download(item.video.poster.url); }
+  // A portfolio post is judged on the cover its platform publishes, the same picture its card shows.
+  if (item.kind === 'portfolio-post') { if (!item.portfolio?.cover?.url) throw new Error('no stored portfolio cover'); return download(item.portfolio.cover.url); }
   const file = path.join(dir, `${item.id}.png`); await capture(item.url, file); return { bytes: await fs.readFile(file), type: 'image/png' };
 }
 

@@ -1732,6 +1732,45 @@ for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: po
  await page.goto('/zh/privacy');await expect(page.getByText('其他平台上的公开视频')).toBeVisible();
 });
 
+// Design work on portfolio platforms (website/src/portfolio-post.ts, 2026-12-04): the card shows the platform's own smaller copy of the
+// cover with no referrer, the detail shows the cover linked to the post with the maker's name and profile, and nothing is embedded.
+const portfolioHosts=/^https:\/\/(?:mir-s3-cdn-cf\.behance\.net|cdn\.dribbble\.com|s3-alpha\.figma\.com|s3-figma-hubfile-images-production-cdn-cgi\.figma\.com)\//;
+test('a portfolio post: the platform cover on the card, credit and a link out on the detail, at 1440 and 390 in both themes',async({page})=>{
+ const {portfolioCard,portfolioLarge}=await importTs(new URL('../website/src/portfolio-post.ts',import.meta.url).pathname);
+ const entries=readLibrary().items.filter(i=>i.kind==='portfolio-post');expect(entries.length,'the library has portfolio posts').toBeGreaterThan(0);
+ const requests=[];page.on('request',r=>{if(portfolioHosts.test(r.url()))requests.push(r)});
+ await page.route(portfolioHosts,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.abort());
+ const names={behance:'Behance',dribbble:'Dribbble','figma-community':'Figma 社区'},entry=entries[0],p=entry.portfolio;
+ for(const colorScheme of ['light','dark'])for(const width of [1440,390]){
+  await page.emulateMedia({colorScheme});await page.setViewportSize({width,height:width>800?900:844});
+  await page.goto('/zh/browse/design-motion?type=branding');await hydrated(page);
+  const card=page.locator('.insp-card',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
+  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
+  await expect(card.locator('.insp-card-meta small')).toHaveText(`${p.maker} · ${names[p.platform]}`);
+  const img=card.locator('img.insp-vcard-media');await expect(img).toHaveAttribute('src',portfolioCard(p));await expect(img).toHaveAttribute('referrerpolicy','no-referrer');await expect(img).toHaveAttribute('loading','lazy');
+  await expect(card.locator('.insp-card-out')).toHaveAttribute('href',entry.url);
+  if(entry.ai)await expect(card.locator('.insp-card-ai')).toBeVisible();
+  const box=await img.boundingBox();expect(box&&box.width>100&&box.height>60,`${width} ${colorScheme}: the cover is drawn`).toBe(true);
+  await page.screenshot({path:test.info().outputPath(`portfolio-card-${width}-${colorScheme}.png`)});
+  await page.goto(`/zh/inspiration/${entry.id}`);await hydrated(page);
+  const shot=page.locator('.pf-shot');await expect(shot).toBeVisible();
+  await expect(shot.locator('img')).toHaveAttribute('src',portfolioLarge(p));await expect(shot.locator('img')).toHaveAttribute('referrerpolicy','no-referrer');
+  await expect(shot.locator('iframe')).toHaveCount(0);
+  await expect(shot.locator('figcaption a').first()).toHaveAttribute('href',p.makerUrl);await expect(shot.locator('figcaption')).toContainText(`作者：${p.maker}`);
+  await expect(page.getByRole('link',{name:new RegExp(`^在\\s?${names[p.platform]}\\s?上查看$`)})).toHaveAttribute('href',entry.url);
+  await expect(page.locator('.insp-detail dd').filter({hasText:`${names[p.platform]} 作品`})).toHaveCount(1);
+  if(entry.ai)await expect(page.locator('.insp-detail-ai')).toHaveText('AI 参与制作');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${colorScheme}: no sideways scroll`).toBe(true);
+  const frame=await shot.locator('.yt-embed-frame').evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,right:r.right,vh:innerHeight}});
+  expect(frame.w>100&&frame.h>100&&frame.right<=width+1&&frame.h<=frame.vh,`${width} ${colorScheme}: the cover fits the screen`).toBe(true);
+  await page.screenshot({path:test.info().outputPath(`portfolio-detail-${width}-${colorScheme}.png`)});
+ }
+ expect(requests.filter(r=>r.resourceType()!=='image').map(r=>r.url()),'only images load from the platforms').toEqual([]);
+ await page.goto('/inspiration/'+entry.id);await hydrated(page);
+ await expect(page.getByRole('link',{name:new RegExp(`^View on ${names[p.platform]}$`)})).toHaveAttribute('href',entry.url);
+ await page.goto('/zh/privacy');await expect(page.getByText('Dribbble、Behance 和 Figma 社区上的作品')).toBeVisible();
+});
+
 test('every indexable page names our share image', () => {
  const dist=new URL('../website/dist/',import.meta.url);
  for(const p of ['index.html','zh/index.html','docs/index.html','browse/design-motion/index.html']){
