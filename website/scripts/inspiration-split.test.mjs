@@ -15,8 +15,9 @@ test('the index keeps every reference in file order with only the row fields', (
   assert.ok(split.index.length === 0 || 'focus' in library.items[0]);
 });
 
-test('the first page is the newest references the home lists (no Videos), as the home sorts them, with their previews and media', () => {
-  const newest = [...library.items].filter(r => !pageOf(r)).sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt)).slice(0, pageSize);
+const { curatedOrder } = await importTs(new URL('../src/curated-order.ts', import.meta.url).pathname);
+test('the first page is the home\'s first Curated page (no Videos), as the home sorts it, with its previews and media', () => {
+  const newest = curatedOrder(split.index.filter(r => !pageOf(r)), sectionOf).slice(0, pageSize);
   assert.deepEqual(split.first.items.map(r => r.id), newest.map(r => r.id));
   for (const r of split.first.items) {
     assert.equal(split.first.previews[r.id], library.previews[r.id]);

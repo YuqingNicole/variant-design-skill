@@ -7,7 +7,8 @@ import { importTs } from './ts-module.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {referenceRecords} from './reference-records.mjs';
+import {referenceRecords, baseReferences} from './reference-records.mjs';
+import { rankLibrary, readScores } from './library-rank.mjs';
 import { contentRoot, loadEntries, toCard } from './content.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repository = 'https://github.com/YuqingNicole/variant-design-skill';
@@ -87,7 +88,11 @@ const sectionModule = await importTs(path.join(here, '../src/inspiration-section
 // The home (Inspiration) lists everything except an own-page section such as Videos, so its counts leave those out.
 const onHome = references => references.filter(r => !sectionModule.pageOf(r));
 export const sectionPages = (references, englishReferences = references) => sectionModule.activeSections(references).map(c => ({ ...c, count: { zh: references.filter(r => sectionModule.sectionOf(r) === c.id).length, en: englishReferences.filter(r => sectionModule.sectionOf(r) === c.id).length } }));
-export const loadReferences=()=>referenceRecords().published;
+// Every record carries the default Curated order's rank (scripts/library-rank.mjs), ranked over the same records as the
+// browser's index, so a section's and a collection's list here is in the order its page shows.
+const { curatedOrder } = await importTs(path.join(here, '../src/curated-order.ts'));
+export const withRanks = references => { const ranks = rankLibrary(baseReferences(), sectionModule.sectionOf, readScores()); return references.map(r => ranks[r.id] ? { ...r, ...ranks[r.id] } : r); };
+export const loadReferences=()=>withRanks(referenceRecords().published);
 export const loadWithdrawnReferences=()=>referenceRecords().withdrawn;
 // Without JavaScript the inspiration page shows only its first tab; this index links every reference page.
 export function referenceIndex(references, lang = 'zh') {
@@ -191,7 +196,7 @@ export function referenceData(r, site, lang, sections) {
     { '@type': 'CreativeWork', name: r.name, description: `${r.focus[lang]}`, url, inLanguage: en ? 'en' : 'zh-CN', keywords: r.tag, dateModified: r.checkedAt, isBasedOn: r.url, isPartOf: { '@id': `${site}/#website` } }] };
 }
 export function listData(section, references, site, lang) {
-  const en = lang === 'en', url = site + pathIn(`/browse/${section.id}`, lang), items = references.filter(r => sectionModule.sectionOf(r) === section.id);
+  const en = lang === 'en', url = site + pathIn(`/browse/${section.id}`, lang), items = curatedOrder(references.filter(r => sectionModule.sectionOf(r) === section.id), sectionModule.sectionOf);
   return { '@type': 'CollectionPage', name: section.title[lang], description: section.intro[lang], url, inLanguage: en ? 'en' : 'zh-CN', mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${r.id}`, lang), name: r.name })) } };
 }
 // A collection page: where it sits (BreadcrumbList) and what it lists (CollectionPage with an ItemList of reference pages).

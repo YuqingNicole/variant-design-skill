@@ -5,11 +5,12 @@
 // Plain data and functions only: the prerender imports this without a TS loader for JSX.
 import type { FacetName, ReferenceFacets } from './reference-facets';
 import { sectionOf } from './inspiration-sections';
+import { curatedOrder, type Ranked } from './curated-order';
 import type { Translations } from './i18n/translations';
 type Copy = { zh: string; en: string };
 // `section` narrows a collection to one library section (inspiration-sections.ts), e.g. sites only for a "websites" page.
 export type Collection = { slug: string; where: Partial<Record<FacetName, string>>; section?: string; short: Copy; title: Copy; intro: Copy; translations?: Translations };
-type Row = { id: string; category: string; tag: string; kind?: string };
+type Row = Ranked;
 export const minimumReviewed = 6;
 // The English titles and intros were written by an agent and nobody has reviewed them (RFC-005 §3.5): production leaves the
 // English collection pages out until a collection's `translations` is removed; the index follows `indexTranslations`.
@@ -117,9 +118,9 @@ export const collections: Collection[] = [
 
 export const matches = (c: Collection, f: ReferenceFacets) => (Object.entries(c.where) as [FacetName, string][])
   .every(([facet, value]) => Array.isArray(f[facet]) ? (f[facet] as string[]).includes(value) : f[facet] === value);
-// Members in the order of `rows` (the library's order), split by review status.
+// Members in the default Curated order (src/curated-order.ts), as the home and section pages list them, split by review status.
 export function collectionState(c: Collection, facets: Record<string, ReferenceFacets>, rows: Row[]) {
-  const members = rows.filter(r => facets[r.id] && matches(c, facets[r.id]) && (!c.section || sectionOf(r) === c.section)).map(r => r.id);
+  const members = curatedOrder(rows.filter(r => facets[r.id] && matches(c, facets[r.id]) && (!c.section || sectionOf(r) === c.section)), sectionOf).map(r => r.id);
   const reviewed = members.filter(id => facets[id].status === 'reviewed');
   return { members, reviewed, ready: reviewed.length >= minimumReviewed };
 }

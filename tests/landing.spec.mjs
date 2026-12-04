@@ -9,6 +9,9 @@ import { readLibrary, splitReferences } from '../website/scripts/inspiration-spl
 // The sections the home has to fetch once a reader reaches past its first page (a section whose references are all on that page is never fetched).
 const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
+// Where a reference sits in its section's default (Curated) order: the address of its page of 100 (src/curated-order.ts).
+const sectionPageOf=await (async()=>{const {sectionOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),{curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname),{rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
+ const items=readLibrary().items,ranks=rankLibrary(items,sectionOf,readScores());return id=>{const section=sectionOf(items.find(i=>i.id===id)),at=curatedOrder(items.filter(i=>sectionOf(i)===section).map(i=>({...i,...ranks[i.id]})),sectionOf).findIndex(i=>i.id===id),n=Math.floor(at/100)+1;return `/zh/browse/${section}${n>1?`?page=${n}`:''}`}})();
 const libraryCounts=await (async()=>{const {sectionOf,videoTypeOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),items=readLibrary().items;const by=key=>items.filter(i=>sectionOf(i)===key).length;const type=key=>items.filter(i=>sectionOf(i)==='design-motion'&&videoTypeOf(i)===key).length;const typeIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key).length;const aiIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key&&i.ai===true).length;return{total:items.length,home:items.length-by('videos'),web:by('web'),by,type,typeIn,aiIn};})();
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 // The homepage includes X motion now; regressions isolate its media in every scenario.
@@ -1662,8 +1665,8 @@ test('a YouTube video shows its thumbnail, loads nothing from YouTube but that p
  const hosts=new Set();page.on('request',r=>hosts.add(new URL(r.url()).hostname));
  await page.route(/i\.ytimg\.com/,r=>r.fulfill({contentType:'image/png',body:pixel}));await page.route(/youtube-nocookie\.com/,r=>r.fulfill({contentType:'text/html',body:'<title>player</title>'}));
  // The feed: a thumbnail card in the videos tab, credited to the channel, no player.
- // Newer posts can push the video past the first page of 30, so mount the whole feed first.
- await page.goto('/zh/browse/design-motion');await pressLoadMore(page,{all:true});
+ // The video can sit past the first 30 or on a later page of 100, so open its page and mount all of it first.
+ await page.goto(sectionPageOf(entry.id));await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();await expect(card.locator('img.insp-vcard-media')).toHaveAttribute('src',new RegExp(`i\\.ytimg\\.com/vi/${entry.video.id}/`));
  await expect(card.locator('.insp-card-meta small')).toHaveText(entry.video.channel);
@@ -1707,7 +1710,7 @@ for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: po
  const entry=readLibrary().items.find(i=>i.kind==='platform-video'&&i.video.platform===platform);expect(entry,`the library has a ${platform} video`).toBeTruthy();
  const requests=[];page.on('request',r=>{if(platformHosts.test(r.url()))requests.push(r)});
  await page.route(platformHosts,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.fulfill({contentType:'text/html',body:'<!doctype html><title>official player</title>'}));
- await page.goto('/zh/browse/videos');await hydrated(page);
+ await page.goto(sectionPageOf(entry.id));await hydrated(page);await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
  await expect(card.locator('.insp-card-meta small')).toHaveText(`${entry.video.channel} · ${platformNames[platform]}`);
