@@ -59,3 +59,14 @@
 - `npm test --prefix website`：250 通过。`npm run build --prefix website` 成功。
 - 首页拆分线：合并 master 后本机 zh 22.10 KB、en 20.99 KB（上限 24，CI 的 x64 gzip 约大 0.35 KB）。笔记是正常长度，没有为压线剪短。
 - 本机 `node website/server.mjs` 打开首页和 B 站条目、茶味图标的详情页：新卡片排在第一页，封面、AI 小标正常；B 站详情页点击前只显示封面，作者和“在哔哩哔哩观看”链接正常。
+
+## 维护者拍板（2026-12-04）
+
+- 待审 7 条：**收 Guronnimo** 的草地个人站（`x-guronnimo-085510`，动态设计 / Web，`ai: true`，作者写明 Opus 5.5 一次做出）。按视频 9 帧写了中英文笔记：光标是一只手，划过草会拨开再弹回；顶部“Morning / Golden / Night”开关一起换天色、光线和草色；夜里有萤火虫。英文标 draft。x-media 记录取自嵌入接口，属性已核对（个人作品集、网站首页、首屏三维、可操作演示、光标和开关、WebGL、粒子、悬停）。
+- **拒 6 条**，都是质量拒、不带否决：KoiGeorgi（常见的瑞士式项目页）、claireytee（只是一段抽象图形）、itsnotryan（等距插图已是 AI 样子）、pradeepXkapoor（“AI 能做这个”的演示号，回复里一直说稍后给提示词）、GuptaSanskritii（常见的任务小组件）、theresa_strolz（只有三张产品图）。
+- 收件箱补了 7 行（1 条 published、6 条 rejected，`decidedBy: "owner"`）；`benchmark.json` 加 7 条确认标签（`labelSource: "owner 2026-12-04 (review band, AI design batch 3)"`）。
+
+同一个 PR 里还有两条维护者决定：
+
+- **Shane Levine 的 Lucky Air Balloon 识别改回收**（`x-theshanelevine-880404`，#403 按 `not-original` 撤下）：他是 @turbodesignco 的创始人，发过工作室给这个项目做的细节图，是他工作室自己的作品。条目、x-media（重新取了一次）、属性记录从 #403 之前的版本恢复；收件箱那行改回 published，`note` 写明原因；benchmark 标签改成 accept。#403 删掉的那条 `library-scores.json` 记录是错判的 `not-original` 否决，没有恢复。
+- **撤下 AIwithJessica 的《Falling in Love, Literally》**（`x-aiwithjessica-721834`，#406 周跑上线）：“Created with @FishCreativeHQ using Seedance 2.5” 读起来是平台合作或赞助内容，梗单薄，是通用的 AI 网红样子。条目和 x-media 删掉，收件箱那行改 rejected 写原因，benchmark 加一条确认的 `promo` 拒。

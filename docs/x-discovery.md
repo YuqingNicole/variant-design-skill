@@ -72,4 +72,4 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 
 ## 跳过策展号（2026-12-03）
 
-库重打分（`docs/research/2026-12-03-library-scores.md`）后维护者撤下 5 条策展号或转发帖。其中 4 个是只发别人作品的策展号，进 `skipHandles`：@motionographer（转 Freek Freriks 的《Food Forest》）、@rebrandgallery（转 BR*Studio 的 Onest）、@spottedinprod（转录别家产品的界面，这次是 X 的 Grok 升级弹层）、@visualatelier8（转 Teknosis 的《Bloom》）。@theShaneLevine 是设计师本人，那条只是发了 @turbodesignco 的作品，不进跳过名单。
+库重打分（`docs/research/2026-12-03-library-scores.md`）后维护者撤下 5 条策展号或转发帖。其中 4 个是只发别人作品的策展号，进 `skipHandles`：@motionographer（转 Freek Freriks 的《Food Forest》）、@rebrandgallery（转 BR*Studio 的 Onest）、@spottedinprod（转录别家产品的界面，这次是 X 的 Grok 升级弹层）、@visualatelier8（转 Teknosis 的《Bloom》）。@theShaneLevine 是设计师本人，不进跳过名单；他是 @turbodesignco 的创始人，那条 2026-12-04 维护者改回收（工作室自己的作品）。

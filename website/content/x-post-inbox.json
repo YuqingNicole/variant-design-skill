@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T01:02:17.967Z",
+  "updatedAt": "2026-12-04T02:07:30.647Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -67,9 +67,8 @@
       "views": 480210,
       "capturedAt": "2026-12-04T01:00:32.708Z",
       "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-11-27",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-aiwithjessica-721834",
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -104,7 +103,9 @@
         },
         "at": "2026-12-04T01:02:17.967Z"
       },
-      "reviewedAt": "2026-12-04"
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-04: \"Created with @FishCreativeHQ using Seedance 2.5\" reads as a platform collaboration or sponsored piece; a thin gag in a generic AI-influencer look; library entry x-aiwithjessica-721834 taken down"
     },
     {
       "id": "2128166332679979151",
@@ -288,6 +289,104 @@
       "status": "published",
       "entry": "x-dilumsanjaya-582082",
       "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2108095076929085510",
+      "url": "https://x.com/Guronnimo/status/2108095076929085510",
+      "handle": "Guronnimo",
+      "author": "Jeroen van Welsenes",
+      "publishedAt": "2026-10-08",
+      "likes": 5759,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-guronnimo-085510",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1939264469848264740",
+      "url": "https://x.com/KoiGeorgi/status/1939264469848264740",
+      "handle": "KoiGeorgi",
+      "author": "Georgi",
+      "publishedAt": "2025-06-29",
+      "likes": 120,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 33/45): a portfolio project page illustrated with Midjourney; the Swiss-style layout is clean but common",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2046161150459740482",
+      "url": "https://x.com/claireytee/status/2046161150459740482",
+      "handle": "claireytee",
+      "author": "Claire",
+      "publishedAt": "2026-04-20",
+      "likes": 586,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 33/45): a Claude Design music visualiser: horizontal pink, blue and ochre bands pulse on cream; a good palette, but only an abstract graphic",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2108228989063991575",
+      "url": "https://x.com/itsnotryan/status/2108228989063991575",
+      "handle": "itsnotryan",
+      "author": "Ryan Ning",
+      "publishedAt": "2026-10-08",
+      "likes": 1118,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 33/45): an isometric phone-check illustration Opus 5.5 made for the author's own Simulithic landing page, lines lighting up as browser, system and network switch; the isometric style already reads as the AI look",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2127874867366449265",
+      "url": "https://x.com/pradeepXkapoor/status/2127874867366449265",
+      "handle": "pradeepXkapoor",
+      "author": "Pradeep Kapoor",
+      "publishedAt": "2026-12-01",
+      "likes": 2373,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 33/45): code-character particle animations (whale, horse, cathedral) written in Python with Opus 5.5; an \"AI can do this\" demo account whose replies keep promising the prompt later",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2049566835692245403",
+      "url": "https://x.com/GuptaSanskritii/status/2049566835692245403",
+      "handle": "GuptaSanskritii",
+      "author": "Sanskriti Gupta",
+      "publishedAt": "2026-04-29",
+      "likes": 189,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 32/45): a task widget made with Claude, gradient header over beige cards; complete but common",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1824122064535462079",
+      "url": "https://x.com/theresa_strolz/status/1824122064535462079",
+      "handle": "theresa_strolz",
+      "author": "Theresa Strolz",
+      "publishedAt": "2024-08-15",
+      "likes": 702,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 31/45): soap product shots made with Midjourney; good texture, but only three product photos",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
     },
     {
       "id": "1428057307670323202",
@@ -11644,10 +11743,61 @@
       "publishedAt": "2026-10-30",
       "capturedAt": "2026-11-02T03:41:08.000Z",
       "query": "maintainer add (2026-11-02, via recent.design)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-03 (library re-score): posted as work \"by @turbodesignco\", not the poster's own; library entry x-theshanelevine-880404 taken down",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
+      "status": "published",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "entry": "x-theshanelevine-880404",
+      "note": "owner re-add 2026-12-04: Shane Levine is the founder of @turbodesignco and posted the studio's detail shots of the project, so the identity is his studio's own work; the 2026-12-03 not-original takedown is reversed"
+    },
+    {
+      "id": "2128390151860781327",
+      "url": "https://x.com/sumitXbravo/status/2128390151860781327",
+      "handle": "sumitXbravo",
+      "author": "sumit kumar",
+      "publishedAt": "2026-12-03",
+      "likes": 741,
+      "capturedAt": "2026-12-04T02:07:30.647Z",
+      "query": "maintainer add (2026-12-04)",
+      "status": "published",
+      "entry": "x-sumitxbravo-781327",
+      "reviewedAt": "2026-12-04",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea carries the whole flow: a garden behind glass whose light moves from morning to night as you page through, so the onboarding steps read as one day passing."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Soft depth of field, drifting petals, fine grain on the glass and a calm sans headline are handled with care; the small body copy over bright flowers is faint on the golden-hour and dusk screens."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A live-rendered WebGPU scene as an onboarding background, changed by time of day rather than swapped per screen, is uncommon on mobile; the text block, Skip, dots and Next button follow the standard onboarding layout."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Time-of-day label, headline, one line of copy and a single Next button; you know where you are and what to tap."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One scene, one type system and one glass treatment across all four screens; only the light and the button label change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: change one scene's light instead of illustrations to show progress, and render that scene live (React Native, Expo, WebGPU) so it moves."
+          }
+        },
+        "at": "2026-12-04T02:07:30.647Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (faint body copy on the brighter screens); originality 4 (standard onboarding layout over an uncommon live scene).",
+        "input": "12-frame contact sheet",
+        "by": "maintainer add 2026-12-04, calibrated rubric"
+      }
     }
   ]
 }

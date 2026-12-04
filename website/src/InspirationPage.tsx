@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { transition } from './view-transition';
@@ -23,6 +23,7 @@ import { useLocale } from './i18n/LocaleProvider';
 import { localePath, parseLocale } from './i18n/locale-route';
 import { showCases } from './case-visibility';
 import { packKey, parsePack, mergePacks, createPackWriter, type Intent, type Pack } from './pack';
+import { curatedOrder } from './curated-order';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
 type Item=Reference;
 // A video whose author says generative AI made a substantial part of it (frames, assets or the code that renders it) carries `ai: true`
@@ -65,7 +66,7 @@ const m={withdrawnPack:{zh:'已撤下的参考',en:'Removed references'},withdra
  rights:{zh:'作品版权归原作者；仅链接的参考与作者授权的媒体分别注明来源和权限。',en:'The work belongs to its owners; link-only references and author-permission media each state their source and rights.'},rightsMore:{zh:'展示方式与数据来源',en:'How media is shown and where data comes from'},
 
  refType:{zh:'参考类型',en:'Reference type'},videoType:{zh:'视频类型',en:'Video type'},all:{zh:'全部',en:'All'},search:{zh:'搜索参考',en:'Search references'},searching:{zh:'搜索',en:'Search'},searchPlaceholder:{zh:'搜索作品、风格或品牌',en:'Search work, styles or brands'},clearSearch:{zh:'清除搜索',en:'Clear search'},searchHint:{zh:'搜索 ⌘K',en:'Search ⌘K'},
- sort:{zh:'排序',en:'Sort'},curated:{zh:'最近收录',en:'Recently added'},original:{zh:'编辑顺序',en:'Editorial order'},recent:{zh:'最近核对',en:'Recently checked'},byName:{zh:'按名称',en:'By name'},references:{zh:'个参考',en:'references'},openOnX:{zh:'在 X 上打开',en:'Open on X'},
+ sort:{zh:'排序',en:'Sort'},curated:{zh:'精选',en:'Curated'},added:{zh:'最近收录',en:'Recently added'},original:{zh:'编辑顺序',en:'Editorial order'},recent:{zh:'最近核对',en:'Recently checked'},byName:{zh:'按名称',en:'By name'},references:{zh:'个参考',en:'references'},openOnX:{zh:'在 X 上打开',en:'Open on X'},
  openSource:{zh:'打开来源',en:'Open source'},noMatches:{zh:'没有匹配结果。试试其他关键词或专题。',en:'No matches. Try another query or topic.'},clear:{zh:'清除筛选',en:'Clear filters'},
  closing:{zh:'看过之后，做出自己的版本。',en:'After looking, make your own version.'},install:{zh:'安装并开始',en:'Install & start'},studies:{zh:'查看我们的 A/B/C 案例',en:'See our A/B/C cases'},
  checked:{zh:'公开来源核对：2026-10-07；SaaS 首页专题复核：2026-10-29；初创公司首页专题核对：2026-11-01',en:'Public sources checked: 2026-10-07; SaaS homepages topic rechecked: 2026-10-29; startup homepages topic checked: 2026-11-01'},
@@ -104,6 +105,8 @@ function LinkPreview({item,preview,locale}:{item:Item;preview:Preview;locale:Loc
  return <figure className="inspiration-demo insp-shot">{failed?<AnalysisCard item={item} locale={locale}/>:<img src={tries?preview.image:sized(preview.image,1280)} alt={preview.title} lang={lang} referrerPolicy="no-referrer" style={preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined} onError={()=>setTries(t=>t+1)}/>}<figcaption><span lang={lang}><b>{preview.title}</b>{preview.description&&<> — {preview.description}</>}</span><br/>{t(f.caption,locale)(host,preview.fetchedAt,failed)}</figcaption></figure>}
 const Icon=({d}:{d:string})=><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
 const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5'};
+// The sorts the address can name; anything else is the default, Curated. `added` (Recently added) was the default until 2026-12-04.
+const sortOf=(s:string|null)=>s==='name'||s==='checked'||s==='curated'||s==='added'?s:'default';
 // One page of cards: a multiple of the two-, three-, five- and six-column grids, so a page ends on a full row.
 const pageSize=30;
 // The feed shows at most 100 cards; the rest are on numbered pages (maintainer, 2026-11-23). Inside a page cards still arrive 30 at a time.
@@ -125,7 +128,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // A detail belongs to the page of its reference, so one opened by address lands in the right place.
  const all=referencesFor(language),[page]=useState(()=>sectionById(sectionProp)?.ownPage?sectionProp:detail?pageOf(all.find(r=>r.id===detail)??{category:'',tag:''}):'');
  const rows=all.filter(r=>pageOf(r)===page),total=rows.length,count=(c:string)=>rows.filter(i=>sectionOf(i)===c).length,tabs=activeSections(rows),withdrawn=withdrawnReferences.find(r=>r.id===detail);const l=(k:keyof typeof m)=>t(m[k],language),fl=<K extends keyof typeof f>(k:K)=>t(f[k] as Localized<(typeof f)[K]['zh']>,language);// A section is the page's own address (/browse/<id>); a detail opened from one keeps it in `in` so Esc and the arrows stay inside it.
- const [section]=useState(()=>{const id=sectionProp||(detail?new URLSearchParams(location.search).get('in')??'':'');return tabs.some(s=>s.id===id)?id:page});const sectionInfo=sectionById(section);const [query,setQuery]=useState(()=>new URLSearchParams(location.search).get('q')??'');const [prompt,setPrompt]=useState('');const [notice,setNotice]=useState('');const [topic,setTopic]=useState(()=>{const id=new URLSearchParams(location.search).get('topic');return inspirationTopics.some(t=>t.id===id)?id!:''});const activeTopic=inspirationTopics.find(t=>t.id===topic);const [type,setType]=useState(()=>{const id=new URLSearchParams(location.search).get('type');return (sectionInfo?.types??[]).some(v=>v.id===id)?id!:''});const [sort,setSort]=useState(()=>{const s=new URLSearchParams(location.search).get('sort');return s==='name'||s==='checked'||s==='curated'?s:'default'});const [visible,setVisible]=useState(pageSize);
+ const [section]=useState(()=>{const id=sectionProp||(detail?new URLSearchParams(location.search).get('in')??'':'');return tabs.some(s=>s.id===id)?id:page});const sectionInfo=sectionById(section);const [query,setQuery]=useState(()=>new URLSearchParams(location.search).get('q')??'');const [prompt,setPrompt]=useState('');const [notice,setNotice]=useState('');const [topic,setTopic]=useState(()=>{const id=new URLSearchParams(location.search).get('topic');return inspirationTopics.some(t=>t.id===id)?id!:''});const activeTopic=inspirationTopics.find(t=>t.id===topic);const [type,setType]=useState(()=>{const id=new URLSearchParams(location.search).get('type');return (sectionInfo?.types??[]).some(v=>v.id===id)?id!:''});const [sort,setSort]=useState(()=>{const s=new URLSearchParams(location.search).get('sort');return sortOf(s)});const [visible,setVisible]=useState(pageSize);
  // `page` is a detail opened by its own address; `modal` is one opened from the grid over it.
  const [open,setOpen]=useState<{id:string;mode:'page'|'modal'}|null>(()=>rows.some(i=>i.id===detail)?{id:detail,mode:'page'}:null);
  const requestedOpen=useRef(open);
@@ -161,12 +164,14 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  function createPack(){if(needAccount('brief'))return;setNotice('');ensure(selected.map(r=>r.id)).then(()=>setPrompt(fl('packHead').concat(selected.flatMap(r=>{const item=referenceOf(r.id);return item?[fl('packItem')(item,selection[item.id],unknowns(item,language))]:[]})).join('\n')))}
  const briefRef=useRef<HTMLElement>(null);
  useEffect(()=>{if(prompt){briefRef.current?.focus({preventScroll:true});briefRef.current?.scrollIntoView({block:'center',behavior:'instant'});}},[prompt]);
- // One stream, sorted by the commit that first collected each reference, not its later review date.
+ // The default is Curated (src/curated-order.ts: library score, freshness, no long runs of one section, tag, author or gallery);
+ // Recently added sorts by the commit that first collected each reference, not its later review date. `?sort=curated` is the
+ // editorial (file) order, as it always was, so old links keep working.
  // A query matches the notes too, so it asks for every record; until they arrive only the name and tag of an unfetched reference count.
  const q=query.trim().toLowerCase(),text=(r:Row)=>{const full=referenceOf(r.id);return (full?[full.name,full.tag,full.publisher,...Object.values(full.focus),...Object.values(full.application)]:[r.name,r.tag]).join(' ').toLowerCase()};
  const matches=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(!q||text(r).includes(q)));
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
- const results=sort==='checked'?[...matches].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)):sort==='name'?[...matches].sort((a,b)=>a.name.localeCompare(b.name)):sort==='curated'?matches:[...matches].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt));
+ const results=useMemo(()=>sort==='checked'?[...matches].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)):sort==='name'?[...matches].sort((a,b)=>a.name.localeCompare(b.name)):sort==='curated'?matches:sort==='added'?[...matches].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)):curatedOrder(matches,sectionOf),[matches.map(r=>r.id).join(' '),sort]);
  // Cards render from records or first-page cards; the rows on screen with neither ask for their section, and the store re-renders the page when it lands.
  const pages=Math.max(1,Math.ceil(results.length/perPage)),pageAt=Math.min(pageNo,pages),pageResults=results.slice((pageAt-1)*perPage,pageAt*perPage);
  const shown=pageResults.slice(0,visible),cards=shown.flatMap(r=>cardOf(r.id)??[]),missing=shown.filter(r=>!cardOf(r.id)).map(r=>r.id).join(' ');
@@ -185,7 +190,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   const valid=rows.some(i=>i.id===id);if(valid&&fromGrid.current&&!returnTo.current)remember();
   const next=valid?{id,mode:fromGrid.current?'modal' as const:'page' as const}:null;requestedOpen.current=next;
   const apply=()=>transition(()=>{setOpen(next);
-   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setSort(s==='name'||s==='checked'||s==='curated'?s:'default');setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
+   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setSort(sortOf(s));setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
   if(next&&!(loaded([next.id])&&detailMedia()))Promise.all([ensure([next.id]),loadDetailMedia()]).then(()=>{if(requestedOpen.current===next)apply()});else apply();
  };addEventListener('popstate',onPop);return()=>removeEventListener('popstate',onPop)},[]);
  useEffect(()=>{const url=new URL(location.href);for(const [key,value] of Object.entries({topic,type:sectionInfo?.types?type:'',q:query,sort:sort==='default'?'':sort,page:pageAt>1?String(pageAt):''})){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(history.state,'',url.pathname+url.search+url.hash)},[topic,type,query,sort,pageAt]);
@@ -297,13 +302,13 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {page?typeRow:<nav className="insp-pills" aria-label={l('refType')} ref={pillsRef}>{[{id:'',name:{zh:'全部',en:'All'}},...tabs].map(c=><a key={c.id||'all'} href={localePath(sectionPath(c.id),language)} aria-current={section===c.id?'page':undefined} onPointerEnter={prefetch} onFocus={prefetch} onTouchStart={prefetch}>{t(c.name,language)} <small aria-hidden="true">{c.id?count(c.id):total}</small></a>)}</nav>}
    
    <label className="insp-search"><Icon d={icons.search}/><span className="insp-visually-hidden">{l('search')}</span><input ref={searchRef} type="search" value={query} onChange={e=>{setQuery(e.target.value);setVisible(pageSize);setPageNo(1)}} placeholder={l('searchHint')}/></label>
-   <select aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}><option value="default">{l('curated')}</option><option value="curated">{l('original')}</option><option value="checked">{l('recent')}</option><option value="name">{l('byName')}</option></select>
+   <select aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}><option value="default">{l('curated')}</option><option value="added">{l('added')}</option><option value="curated">{l('original')}</option><option value="checked">{l('recent')}</option><option value="name">{l('byName')}</option></select>
   </div>{sectionInfo?.types&&!page&&<div className="site-shell">{typeRow}</div>}</div>
   <section className="site-shell insp-body">
    {/* Phones: results of a search or topic get the query chip and the sort as text tabs, as a notes app's results page does; desktop keeps both in the bar. */}
    {(query||activeTopic)&&<div className="insp-result-bar">
     {query&&<button type="button" className="insp-query-chip" aria-label={`${l('clearSearch')}：${query}`} onClick={()=>filter(()=>setQuery(''))}>{l('searching')}：{query}<Icon d={icons.close}/></button>}
-    <div className="insp-result-sort" role="radiogroup" aria-label={l('sort')}>{([['default','curated'],['curated','original'],['checked','recent'],['name','byName']] as const).map(([value,key])=><button key={value} type="button" role="radio" aria-checked={sort===value} onClick={()=>filter(()=>setSort(value))}>{l(key)}</button>)}</div>
+    <div className="insp-result-sort" role="radiogroup" aria-label={l('sort')}>{([['default','curated'],['added','added'],['curated','original'],['checked','recent'],['name','byName']] as const).map(([value,key])=><button key={value} type="button" role="radio" aria-checked={sort===value} onClick={()=>filter(()=>setSort(value))}>{l(key)}</button>)}</div>
    </div>}
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    <p className="inspiration-count" role="status">{results.length} {l('references')}</p>

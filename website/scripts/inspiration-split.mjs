@@ -7,11 +7,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { importTs } from './ts-module.mjs';
+import { rankLibrary, readScores } from './library-rank.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 export const pageSize = 30;
 // What the tabs, counts, sort orders, topics, pack and prev/next order need without the record itself.
-export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind'];
+// `rank`, `by` and `gallery` are the default Curated order's inputs, computed here at build time (scripts/library-rank.mjs).
+export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'rank', 'by', 'gallery'];
+const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, and the made-with-AI flag its corner label reads. The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
@@ -30,17 +33,17 @@ export function readLibrary(dir = src) {
   return { items: block(source, 'inspirationItems'), topics: block(source, 'inspirationTopics'), previews: json('link-previews.json'), media: json('x-media.json') };
 }
 
-// `first` is the home's default order (newest `addedAt` first, file order on ties, as InspirationPage sorts) cut at one page,
+// `first` is the home's default order (Curated, src/curated-order.ts, as InspirationPage sorts) cut at one page,
 // leaving out what the home does not list (`onHome`: an own-page section such as Videos);
 // each section chunk keeps file order and carries its own link previews and X media, so nothing per reference ships twice
 // except the first page, which its section repeats.
-export function splitReferences(items, sectionOf, { previews = {}, media = {}, onHome = () => true } = {}) {
+export function splitReferences(items, sectionOf, { previews = {}, media = {}, onHome = () => true, ranks = rankLibrary(items, sectionOf, readScores()) } = {}) {
   const part = list => ({ items: list, previews: Object.fromEntries(list.flatMap(r => previews[r.id] ? [[r.id, previews[r.id]]] : [])), media: Object.fromEntries(list.flatMap(r => media[r.id] ? [[r.id, media[r.id]]] : [])) });
-  const sections = {};
+  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
   for (const r of items) (sections[sectionOf(r)] ??= []).push(r);
   return {
-    index: items.map(r => Object.fromEntries(rowFields.map(k => [k, r[k]]))),
-    first: part([...items].filter(onHome).sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt)).slice(0, pageSize)),
+    index,
+    first: part(curatedOrder(index.filter(onHome), sectionOf).slice(0, pageSize).map(r => record.get(r.id))),
     sections: Object.fromEntries(Object.entries(sections).map(([id, list]) => [id, part(list)])),
     all: part(items),
   };

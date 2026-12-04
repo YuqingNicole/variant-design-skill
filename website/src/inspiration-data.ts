@@ -1223,6 +1223,39 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T11:41:08+08:00"
   },
   {
+    "id": "x-theshanelevine-880404",
+    "name": "Lucky Air Balloon identity",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/theShaneLevine/status/2116219986020880404",
+    "source": "link-only",
+    "focus": {
+      "zh": "同一套识别贯穿字标、发光 LAB 标志、绿色图形、大字口号、产品页和 3D 角色",
+      "en": "One identity carried through wordmark, glowing LAB mark, green symbol, big-type slogan, product page and 3D character"
+    },
+    "application": {
+      "zh": "面向大众的 AI 或游戏工具做品牌时，让产品页和角色延续同一套语言",
+      "en": "Branding a consumer AI or game tool so the product page and character share one language"
+    },
+    "publisher": "Shane Levine (@theShaneLevine)",
+    "kind": "social-post",
+    "designer": null,
+    "checkedAt": "2026-11-02",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "via": "https://recent.design/i/vzr4zlr-lucky-air-balloon-brand-identity",
+    "post": {
+      "id": "2116219986020880404",
+      "author": "Shane Levine",
+      "handle": "theShaneLevine",
+      "date": "2026-10-30",
+      "lang": "en",
+      "text": "Brand identity for Lucky Air Balloon by @turbodesignco \n\nAn intentional and fun universe where agents help you, as the main character, build the games of your dreams.",
+      "hasMedia": true
+    },
+    "addedAt": "2026-11-02T11:41:08+08:00"
+  },
+  {
     "id": "x-evilrabbit_-563665",
     "name": "Geist Serif specimen",
     "category": "practice",
@@ -11405,6 +11438,44 @@ export const inspirationItems = [
     }
   },
   {
+    "id": "x-guronnimo-085510",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Touch grass, a personal site in a meadow",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "url": "https://x.com/Guronnimo/status/2108095076929085510",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者用 Opus 5.5 一次做出的个人网站：整页是一片三维草地，山坡上一棵孤树，光标是一只手，划过去草会被拨开再弹回。顶部的“Morning / Golden / Night”开关切换清晨、黄昏和夜晚，天色、光线和草色一起变，夜里草丛中飞起萤火虫。",
+      "en": "A personal site the maker one-shotted with Opus 5.5: the whole page is a 3D meadow with a lone tree on the hill, and the cursor is a hand that parts the grass as it passes, the blades springing back after. A Morning / Golden / Night switch at the top changes the sky, light and grass colour together, and at night fireflies rise from the grass."
+    },
+    "application": {
+      "zh": "让光标直接碰到场景里的东西，再用一个时段开关换整页的光线和氛围",
+      "en": "Let the cursor touch something in the scene, and use one time-of-day switch to change the light and mood of the whole page"
+    },
+    "publisher": "Jeroen van Welsenes (@Guronnimo)",
+    "kind": "social-post",
+    "designer": "Jeroen van Welsenes",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T03:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2108095076929085510",
+      "author": "Jeroen van Welsenes",
+      "handle": "Guronnimo",
+      "date": "2026-10-08",
+      "lang": "en",
+      "text": "Made my own website so i can touch grass without going outside\n\nOne shotted with Opus 5.5",
+      "hasMedia": true
+    }
+  },
+  {
     "id": "x-devxnuj-581717-01",
     "translations": {
       "en": {
@@ -11642,37 +11713,36 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-aiwithjessica-721834",
-    "name": "Falling in Love, Literally",
+    "id": "x-sumitxbravo-781327",
+    "name": "A garden behind glass: a four-screen onboarding from morning to night",
     "category": "practice",
-    "tag": "Live-action style",
-    "url": "https://x.com/AIwithJessica/status/2127950838555721834",
+    "tag": "Interaction",
+    "url": "https://x.com/sumitXbravo/status/2128390151860781327",
     "source": "link-only",
     "focus": {
-      "zh": "一个女孩真的“坠入”爱河：从悬崖下的蹦床意外跌落，被男孩一把接住，接着直接剪到两人的梦幻婚礼，把一句俗语拍成了从意外到结婚的甜蜜笑话。",
-      "en": "A woman literally falls into love: a trampoline mishap below a cliff drops her into a stranger's arms, and the story cuts straight to their dreamy wedding, turning a stock phrase into a sweet gag that runs from accident to marriage."
+      "zh": "一个手机 App 的四屏引导，背景是一片隔着磨砂玻璃看的花园：白色和紫色的花在风里慢慢漂，近处清楚、远处虚化，玻璃上有一层细颗粒。每点一次 Next，花园就换一个时辰：早晨的蓝天、金色黄昏、紫粉色的傍晚，最后是深色的夜里，标题跟着从“A window to slow down”换到“Let your mind bloom”，最后一屏的按钮变成 Get started。作者说是用 React Native、Expo 和 WebGPU 做的，也就是说这片花园是手机上实时渲染的，不是一段视频。",
+      "en": "A four-screen onboarding for a mobile app, set over a garden seen through frosted glass: white and violet flowers drift slowly in the breeze, sharp up close and blurred further back, under a fine grain on the glass. Each tap on Next moves the garden to another time of day, from a blue morning to golden hour, a pink and violet dusk and finally a dark night, while the headline changes from \"A window to slow down\" to \"Let your mind bloom\" and the last button becomes Get started. The author says it is built with React Native, Expo and WebGPU, so the garden is rendered live on the phone rather than played back as a video."
     },
     "application": {
-      "zh": "把一句俗语按字面拍出来，作为故事主线",
-      "en": "Act out a common idiom literally and build the story on it"
+      "zh": "引导页不换插画，只换同一片花园的光线，几屏之间的进度就变成了一天的时间",
+      "en": "Instead of a new illustration per screen, the onboarding changes only the light on one garden, so progress through the screens reads as a day passing"
     },
-    "publisher": "Jessica Collins (@AIwithJessica)",
+    "publisher": "sumit kumar (@sumitXbravo)",
     "kind": "social-post",
-    "designer": "Jessica Collins",
+    "designer": "sumit kumar",
     "checkedAt": "2026-12-04",
-    "addedAt": "2026-12-04T01:02:17.967Z",
+    "addedAt": "2026-12-04T02:07:30.647Z",
     "verification": "public-post",
     "mobile": "not-tested",
     "post": {
-      "id": "2127950838555721834",
-      "author": "Jessica Collins",
-      "handle": "AIwithJessica",
-      "date": "2026-12-02",
+      "id": "2128390151860781327",
+      "author": "sumit kumar",
+      "handle": "sumitXbravo",
+      "date": "2026-12-03",
       "lang": "en",
-      "text": "When falling in love becomes a little too literal. 😂❤️\nCreated with @FishCreativeHQ using Seedance 2.5.\n\nFrom an unexpected accident to a dreamy wedding, a love story nobody saw coming.",
+      "text": "A garden behind glass. 🌼✨\n✦ Built with React Native, @expo, and WebGPU\n\nAvailable now! 👇 https://t.co/tp6OcVTxO0",
       "hasMedia": true
-    },
-    "ai": true
+    }
   },
   {
     "id": "behance-245685841",

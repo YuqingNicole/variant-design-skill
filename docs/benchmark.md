@@ -65,9 +65,13 @@
 
 2026-12-03 维护者拒掉 AI 设计素材第二批（#397，记录见 `docs/research/2026-12-03-ai-design-batch-2.md`）留在待审档的全部 14 条 X 帖子，`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-03 (review band, AI design batch 2)"`：vikktorrrre 的动画原图是别人生成的，按 `not-original`；hamster_wat 在卖三维素材包，按 `promo`；handsher_NGU 改的是 Claude 自家界面、kevin_t_ngo 的角色像 Claude 吉祥物、像粉丝作品，不带否决；其余 10 条是质量拒（常见的 AI 样子、单薄、只有一个组件、低于标准线）。
 
-同日维护者按库重打分（`docs/research/2026-12-03-library-scores.md`）撤下一批已上线条目，其中 6 条 X 视频帖加进来，`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-03 (takedown, library re-score)"`：策展号转发的 5 条按 `not-original` 拒（motionographer 转 Freek Freriks 的《Food Forest》、rebrandgallery 转 BR*Studio 的 Onest、spottedinprod 转 X 的 Grok 升级弹层、visualatelier8 转 Teknosis 的《Bloom》、theShaneLevine 发的是 @turbodesignco 的作品），TayeRexx 擦边的角色插画按 `shock` 拒。uisabor 那条“20 个落地页”无署名合集也撤了，但它是图片帖，benchmark 只筛视频帖，没有加。Figma 帮助文档两页和已关站的 Lemon Squeezy 是手加的网站，没有发现来源，也没有加。
+同日维护者按库重打分（`docs/research/2026-12-03-library-scores.md`）撤下一批已上线条目，其中 6 条 X 视频帖加进来（theShaneLevine 那条 2026-12-04 改回收，见下），`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-03 (takedown, library re-score)"`：策展号转发的 4 条按 `not-original` 拒（motionographer 转 Freek Freriks 的《Food Forest》、rebrandgallery 转 BR*Studio 的 Onest、spottedinprod 转 X 的 Grok 升级弹层、visualatelier8 转 Teknosis 的《Bloom》），TayeRexx 擦边的角色插画按 `shock` 拒。uisabor 那条“20 个落地页”无署名合集也撤了，但它是图片帖，benchmark 只筛视频帖，没有加。Figma 帮助文档两页和已关站的 Lemon Squeezy 是手加的网站，没有发现来源，也没有加。
 
 同日维护者拍板 UI 细节那批（#402，记录见 `docs/research/2026-12-03-ui-details-batch.md`）留在待审档的 13 条，`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-03 (review band, UI details batch)"`：收 3 条（mike_matas 的 LoveFrom 电动法拉利内饰 40/45、jeetnirnejak 的订房日期范围选择 36/45、samselikoff 的通用加载圈 34/45），拒 10 条，都是质量拒、不带否决（画面普通、只是概念、常见）。
+
+2026-12-04 维护者拍板 AI 设计素材第三批（#404，记录见 `docs/research/2026-12-03-ai-design-batch-3.md`）留在待审档的 7 条 X 帖子，`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-04 (review band, AI design batch 3)"`：收 Guronnimo 用 Opus 5.5 做的草地个人站（rubric 31/45，看图 36），带 `ai: true`；拒 6 条，都是质量拒、不带否决（KoiGeorgi 常见的瑞士式项目页、claireytee 只是一段抽象图形、itsnotryan 的等距插图已是 AI 样子、pradeepXkapoor 是“AI 能做这个”的演示号、GuptaSanskritii 常见的任务小组件、theresa_strolz 只有三张产品图）。
+
+同日两条改动：theShaneLevine 的 Lucky Air Balloon 识别改回收（`label: "accept"`，`labelSource: "owner 2026-12-04 (re-add, studio founder's own work)"`）：他是 @turbodesignco 的创始人，发过工作室给这个项目做的细节图，是他工作室自己的作品，`not-original` 否决判错了。AIwithJessica 的《Falling in Love, Literally》（#406 周跑上线，31/40）撤下，按 `promo` 拒（`labelSource: "owner 2026-12-04 (takedown: platform collab)"`）：“Created with @FishCreativeHQ using Seedance 2.5” 读起来是平台合作或赞助内容，梗单薄，是通用的 AI 网红样子。
 
 `node website/scripts/benchmark.mjs [--only id,id] [--rubric design|video] [--jobs n] [--json 文件]`：按各来源同样的步骤（X 抽 6 帧、网站开 Chrome 截前三屏）对每条打分，干跑，不写收件箱和库，也不做“库里已有”的检查。维护者加的 X 设计帖子用视频帧加设计标准打分（视频页的提示词会把设计作品当范围外拒掉）。输出每条的标签和模型结果，以及每类的分档一致率、“收或不收”一致率、否决命中、和校准估分的差，按维度列出收、待审、拒三组的平均分（差距越大，这个维度越能区分好坏）。每条一次模型调用，40 条大约 20–40 分钟。首次运行结果见 `docs/research/2026-11-28-material-benchmark-run.md`。
 
