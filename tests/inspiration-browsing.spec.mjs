@@ -4,17 +4,21 @@ import { probe, grade } from '../scripts/style-budget.mjs';
 import { importTs } from '../website/scripts/ts-module.mjs';
 const source=fs.readFileSync(new URL('../website/src/inspiration-data.ts',import.meta.url),'utf8'),from=source.indexOf('[',source.indexOf('export const inspirationItems = '));
 const items=JSON.parse(source.slice(from,source.indexOf('\n];',from)+2));
+// The default order is Curated, computed from the real helpers (scripts/library-rank.mjs, src/curated-order.ts).
+const {sectionOf:sectionOfItem,pageOf:pageOfItem}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);
+const {curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname);
+const {rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
+const ranks=rankLibrary(items,sectionOfItem,readScores()),curated=list=>curatedOrder(list.map(i=>({...i,...ranks[i.id]})),sectionOfItem);
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());
  await page.route(/\/_vercel\/image\?/,r=>r.fulfill({contentType:'image/png',body:pixel}));
 });
 
-test('the chronological stream includes every kind on the home (Videos is its own page), pages and preserves shareable filters',async({page})=>{
+test('the curated stream includes every kind on the home (Videos is its own page), pages and preserves shareable filters',async({page})=>{
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh?utm_source=regression');
  const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(30);
- const {pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);
- const expected=items.filter(i=>!pageOf(i)).sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt));
+ const expected=curated(items.filter(i=>!pageOfItem(i)));
  expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()))).toEqual(expected.slice(0,30).map(i=>i.id));
  // Scrolling fills a page up to 100 cards (30 at a time); the rest are on numbered pages, so every reference is reachable and website
  // previews and X videos share the stream. A page's cards arrive as their section chunks land (reference-library.ts), so each round
@@ -69,6 +73,36 @@ test('phones get a tab bar fixed to the bottom that marks the current page, and 
  await expect(async()=>{await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));expect(await count()).toBeGreaterThan(before)}).toPass();
  await page.setViewportSize({width:1440,height:900});await expect(bar).toBeHidden();await expect(page.locator('.site-nav-links')).toBeVisible();
  const bare=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},baseURL}),q=await bare.newPage();await q.goto('/zh/docs');await expect(q.locator('.site-nav-links')).toBeVisible();await bare.close();
+});
+
+// Owner, 2026-12-04: the default is Curated (score, freshness, no long runs of one section, tag, author or gallery); the old
+// default is Recently added (?sort=added) and ?sort=curated stays the editorial order, so old links keep their meaning.
+test('Curated mixes the first page and every sort is one switch away, kept in the address',async({page})=>{
+ const cards=page.locator('.insp-feed>.insp-card'),ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()));
+ const home=items.filter(i=>!pageOfItem(i)),byId=new Map(items.map(i=>[i.id,i]));
+ const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,30).map(i=>i.id),editorial=home.slice(0,30).map(i=>i.id),best=curated(home).slice(0,30).map(i=>i.id);
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh');await expect(cards).toHaveCount(30);
+ await page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+ const sort=page.getByRole('combobox',{name:'排序',exact:true});await expect(sort).toHaveValue('default');await expect(sort.locator('option:checked')).toHaveText('精选');
+ await expect(sort.locator('option')).toHaveText(['精选','最近收录','编辑顺序','最近核对','按名称']);
+ const first=await ids();expect(first).toEqual(best);
+ // Page 1 mixes the sections, and no section runs longer than two cards in a row.
+ const sections=first.map(id=>sectionOfItem(byId.get(id)));
+ for(const s of ['web','interface','design-motion'])expect(sections,s).toContain(s);
+ expect(sections.some((s,i)=>i>1&&s===sections[i-1]&&s===sections[i-2])).toBe(false);
+ for(const [value,url,list] of [['added',/\/zh\?sort=added$/,added],['curated',/\/zh\?sort=curated$/,editorial],['default',/\/zh$/,best]]){
+  await sort.selectOption(value);await expect(page).toHaveURL(url);await expect.poll(ids).toEqual(list);
+ }
+ await page.goto('/zh?sort=added');await expect.poll(ids).toEqual(added);await expect(sort).toHaveValue('added');
+ // A section page ranks its own references the same way.
+ await page.goto('/zh/browse/design-motion');await expect.poll(ids).toEqual(curated(items.filter(i=>sectionOfItem(i)==='design-motion')).slice(0,30).map(i=>i.id));
+ // Phones: a topic's results carry the sorts as text tabs.
+ await page.setViewportSize({width:390,height:844});await page.goto('/zh?topic=saas-home');
+ await page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+ const tabs=page.locator('.insp-result-sort');await expect(tabs.getByRole('radio')).toHaveText(['精选','最近收录','编辑顺序','最近核对','按名称']);
+ await expect(tabs.getByRole('radio',{name:'精选'})).toHaveAttribute('aria-checked','true');
+ await tabs.getByRole('radio',{name:'最近收录'}).click();await expect(page).toHaveURL(/topic=saas-home&sort=added$/);await expect(tabs.getByRole('radio',{name:'最近收录'})).toHaveAttribute('aria-checked','true');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
 test('details share an element transition and restore focus, history and the scrolled feed',async({page})=>{
