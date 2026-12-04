@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T01:02:17.967Z",
+  "updatedAt": "2026-12-04T02:07:30.647Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -11748,6 +11748,56 @@
       "decidedBy": "owner",
       "entry": "x-theshanelevine-880404",
       "note": "owner re-add 2026-12-04: Shane Levine is the founder of @turbodesignco and posted the studio's detail shots of the project, so the identity is his studio's own work; the 2026-12-03 not-original takedown is reversed"
+    },
+    {
+      "id": "2128390151860781327",
+      "url": "https://x.com/sumitXbravo/status/2128390151860781327",
+      "handle": "sumitXbravo",
+      "author": "sumit kumar",
+      "publishedAt": "2026-12-03",
+      "likes": 741,
+      "capturedAt": "2026-12-04T02:07:30.647Z",
+      "query": "maintainer add (2026-12-04)",
+      "status": "published",
+      "entry": "x-sumitxbravo-781327",
+      "reviewedAt": "2026-12-04",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea carries the whole flow: a garden behind glass whose light moves from morning to night as you page through, so the onboarding steps read as one day passing."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Soft depth of field, drifting petals, fine grain on the glass and a calm sans headline are handled with care; the small body copy over bright flowers is faint on the golden-hour and dusk screens."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A live-rendered WebGPU scene as an onboarding background, changed by time of day rather than swapped per screen, is uncommon on mobile; the text block, Skip, dots and Next button follow the standard onboarding layout."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Time-of-day label, headline, one line of copy and a single Next button; you know where you are and what to tap."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One scene, one type system and one glass treatment across all four screens; only the light and the button label change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: change one scene's light instead of illustrations to show progress, and render that scene live (React Native, Expo, WebGPU) so it moves."
+          }
+        },
+        "at": "2026-12-04T02:07:30.647Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (faint body copy on the brighter screens); originality 4 (standard onboarding layout over an uncommon live scene).",
+        "input": "12-frame contact sheet",
+        "by": "maintainer add 2026-12-04, calibrated rubric"
+      }
     }
   ]
 }

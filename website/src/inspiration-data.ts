@@ -11711,6 +11711,38 @@ export const inspirationItems = [
         "height": 360
       }
     }
+  },
+  {
+    "id": "x-sumitxbravo-781327",
+    "name": "A garden behind glass: a four-screen onboarding from morning to night",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/sumitXbravo/status/2128390151860781327",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个手机 App 的四屏引导，背景是一片隔着磨砂玻璃看的花园：白色和紫色的花在风里慢慢漂，近处清楚、远处虚化，玻璃上有一层细颗粒。每点一次 Next，花园就换一个时辰：早晨的蓝天、金色黄昏、紫粉色的傍晚，最后是深色的夜里，标题跟着从“A window to slow down”换到“Let your mind bloom”，最后一屏的按钮变成 Get started。作者说是用 React Native、Expo 和 WebGPU 做的，也就是说这片花园是手机上实时渲染的，不是一段视频。",
+      "en": "A four-screen onboarding for a mobile app, set over a garden seen through frosted glass: white and violet flowers drift slowly in the breeze, sharp up close and blurred further back, under a fine grain on the glass. Each tap on Next moves the garden to another time of day, from a blue morning to golden hour, a pink and violet dusk and finally a dark night, while the headline changes from \"A window to slow down\" to \"Let your mind bloom\" and the last button becomes Get started. The author says it is built with React Native, Expo and WebGPU, so the garden is rendered live on the phone rather than played back as a video."
+    },
+    "application": {
+      "zh": "引导页不换插画，只换同一片花园的光线，几屏之间的进度就变成了一天的时间",
+      "en": "Instead of a new illustration per screen, the onboarding changes only the light on one garden, so progress through the screens reads as a day passing"
+    },
+    "publisher": "sumit kumar (@sumitXbravo)",
+    "kind": "social-post",
+    "designer": "sumit kumar",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T02:07:30.647Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128390151860781327",
+      "author": "sumit kumar",
+      "handle": "sumitXbravo",
+      "date": "2026-12-03",
+      "lang": "en",
+      "text": "A garden behind glass. 🌼✨\n✦ Built with React Native, @expo, and WebGPU\n\nAvailable now! 👇 https://t.co/tp6OcVTxO0",
+      "hasMedia": true
+    }
   }
 ];
 
