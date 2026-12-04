@@ -1626,9 +1626,8 @@
       "likes": 1604,
       "capturedAt": "2026-12-02T09:09:49.820Z",
       "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-dannpetty-913262",
-      "reviewedAt": "2026-12-02",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -1650,7 +1649,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post mainly launches the author's own tool, Reframe (\"That's why I built Reframe … paste any image and a grid of layout options generates\"), and the visuals only demo what it does, which the benchmark names as promo.); library entry x-dannpetty-913262 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2040760404255859194",
@@ -8758,10 +8759,9 @@
       "views": 50989,
       "capturedAt": "2026-11-19T01:24:49.410Z",
       "query": "(\"app design\" OR \"mobile app\" OR \"ios app\" OR \"app concept\") (ui OR interface OR animation) -tutorial -course -free -prompt -template filter:videos min_faves:150 since:2026-10-20",
-      "status": "published",
+      "status": "rejected",
       "group": "apps",
-      "entry": "x-nfarina-083943",
-      "reviewedAt": "2026-11-19",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -8812,7 +8812,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 20/45 concept 2, craft 2); library entry x-nfarina-083943 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2118623968630620318",
@@ -8914,10 +8916,9 @@
       "views": 4301,
       "capturedAt": "2026-11-19T01:24:49.410Z",
       "query": "(\"app design\" OR \"mobile app\" OR \"ios app\" OR \"app concept\") (ui OR interface OR animation) -tutorial -course -free -prompt -template filter:videos min_faves:150 since:2026-10-20",
-      "status": "published",
+      "status": "rejected",
       "group": "apps",
-      "entry": "x-rashedatj-387724",
-      "reviewedAt": "2026-11-19",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -8960,7 +8961,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 learnability 2, concept 3); library entry x-rashedatj-387724 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2118882795485565100",
@@ -9742,10 +9745,9 @@
       "views": 24661,
       "capturedAt": "2026-11-19T01:24:49.410Z",
       "query": "(design OR UI OR interaction OR motion) filter:videos min_faves:100 since:2026-11-12",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-dieegosf-331084",
-      "reviewedAt": "2026-11-19",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -9791,7 +9793,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 25/45 originality 2, concept 3); library entry x-dieegosf-331084 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2122776125613240648",
@@ -9879,9 +9883,8 @@
       "views": 29268,
       "capturedAt": "2026-11-13T08:54:31.474Z",
       "query": "(\"packaging design\" OR \"print design\" OR risograph OR letterpress OR zine OR \"book cover\" OR \"book design\") -tutorial -course -free -prompt filter:videos min_faves:150 since:2026-10-13",
-      "status": "published",
-      "entry": "x-narynorlu-895806",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -9927,7 +9930,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 craft 2, concept 3); library entry x-narynorlu-895806 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2111112939889643645",
@@ -9939,9 +9944,8 @@
       "views": 14342,
       "capturedAt": "2026-11-13T08:54:31.474Z",
       "query": "from:mrncst -filter:replies filter:videos min_faves:100 since:2026-10-13",
-      "status": "published",
-      "entry": "x-mrncst-643645",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -9988,7 +9992,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 22/45 concept 2, originality 2); library entry x-mrncst-643645 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2111786398437314726",
@@ -10324,9 +10330,8 @@
       "views": 17452,
       "capturedAt": "2026-11-13T08:54:31.474Z",
       "query": "from:jsngr -filter:replies filter:videos min_faves:200 since:2026-10-13",
-      "status": "published",
-      "entry": "x-jsngr-648801",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -10348,7 +10353,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; A founder's tour of their own product running on its canvas ('we design and build @mainframe inside of Mainframe'); the post mainly promotes the tool, and the work is only its demo.); library entry x-jsngr-648801 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2119717795134882263",
@@ -10570,9 +10577,8 @@
       "views": 29000,
       "capturedAt": "2026-11-12T15:13:10.512Z",
       "query": "from:kuvshinov_ilya -filter:replies filter:videos min_faves:100 since:2026-10-13",
-      "status": "published",
-      "entry": "x-kuvshinov_ilya-883737",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -10594,7 +10600,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): out-of-scope; This is a timelapse of a personal character illustration (a cat-eared girl, drawn from sketch to a flat two-tone fill), which is fine-art illustration rather than interface, web, brand or motion design work; the bare-shouldered, choker and glove-to-mouth framing also leans toward the suggestive.); library entry x-kuvshinov_ilya-883737 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2119812756052549951",
@@ -10657,9 +10665,8 @@
       "views": 52585,
       "capturedAt": "2026-11-12T15:13:10.512Z",
       "query": "(illustration OR illustrator OR \"character design\") (process OR timelapse OR animated OR animation) -tutorial -course -free -prompt filter:videos min_faves:150 since:2026-11-06",
-      "status": "published",
-      "entry": "x-nahographics-594724",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -10705,7 +10712,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 concept 2, originality 3); library entry x-nahographics-594724 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2120257536557482292",
@@ -10994,9 +11003,8 @@
       "views": 10116,
       "capturedAt": "2026-11-12T02:30:00.000Z",
       "query": "(poster OR \"poster design\" OR typography OR typeface OR lettering) filter:videos min_faves:150 since:2026-11-02",
-      "status": "published",
-      "reviewedAt": "2026-11-12",
-      "entry": "x-abduzeedo-262917",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -11018,7 +11026,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The author is launching their own tool (ascente.design): the post says \"Fun effects created in just a few clicks with <link>\", and every frame shows one kinetic-type vortex preset running inside the tool's editor, so the work is only a demo of the product.); library entry x-abduzeedo-262917 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2117571888398639231",
@@ -11030,9 +11040,8 @@
       "views": 7267,
       "capturedAt": "2026-11-12T02:30:00.000Z",
       "query": "(\"motion design\" OR microinteraction OR \"ui animation\" OR \"framer motion\" OR prototype) filter:videos min_faves:150 since:2026-11-02",
-      "status": "published",
-      "reviewedAt": "2026-11-12",
-      "entry": "x-kirtanlb-639231",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -11054,7 +11063,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post exists to push the author's motion project files (\"now you can open the exact files… project files link in the comments ↓\"), which is the files-for-sale or download-bait case the promo veto lists, rather than a showing of the work itself.); library entry x-kirtanlb-639231 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2117580278608609336",
@@ -11203,9 +11214,8 @@
       "views": 16821,
       "capturedAt": "2026-11-12T02:30:00.000Z",
       "query": "(\"motion design\" OR microinteraction OR \"ui animation\" OR \"framer motion\" OR prototype) filter:videos min_faves:150 since:2026-11-02",
-      "status": "published",
-      "reviewedAt": "2026-11-12",
-      "entry": "x-kevserctk-462879",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -11252,7 +11262,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 23/45 concept 2, originality 2); library entry x-kevserctk-462879 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2119746949121495303",
@@ -11797,6 +11809,507 @@
         "reason": "Score 39/45 → accept. Weakest: craft 4 (faint body copy on the brighter screens); originality 4 (standard onboarding layout over an uncommon live scene).",
         "input": "12-frame contact sheet",
         "by": "maintainer add 2026-12-04, calibrated rubric"
+      }
+    },
+    {
+      "id": "2118039625952600400",
+      "url": "https://x.com/LucieBajgart/status/2118039625952600400",
+      "handle": "LucieBajgart",
+      "author": "Lucie Bajgart",
+      "publishedAt": "2026-11-04",
+      "capturedAt": "2026-11-05T11:57:34Z",
+      "query": "library entry x-luciebajgart-600400 (added 2026-11-05; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 21/45 concept 2, originality 2); library entry x-luciebajgart-600400 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 21,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A pleasant painterly seaside scene with a fluttering butterfly, but no brand idea is shown yet; it is a mood clip waiting for a brand."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The gouache-like texture and soft palette are consistent, and the butterfly loop is gentle, but edges are smeary and detail breaks down up close."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The soft watercolour countryside with a cottage and butterflies is a familiar generated-illustration look we have seen many times."
+          },
+          "extensibility": {
+            "score": 2,
+            "reason": "One looping scene with a butterfly motif; there is no mark, type or system to show how it would carry onto other touchpoints."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Colour and texture hold steady across frames, but there is only one static composition to judge."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Beyond a subtle single-element loop over a still painting, there is little technique to take away."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:20:12.696Z",
+        "reason": "Score 21/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A pleasant painterly seaside scene with a fluttering butterfly, but no brand idea is shown yet; it is a mood clip waiting for a brand.); originality 2 (The soft watercolour countryside with a cottage and butterflies is a familiar generated-illustration look we have seen many times.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 21,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2116240216751247393",
+      "url": "https://x.com/seanaiux/status/2116240216751247393",
+      "handle": "seanaiux",
+      "author": "Sean Galt",
+      "publishedAt": "2026-10-30",
+      "capturedAt": "2026-10-31T20:44:22+08:00",
+      "query": "library entry paper-widgets (added 2026-10-31; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post's hook is a prompt giveaway (\"Free prompt here ↓\"), and the card designs are there to promote the free prompt rather than to show the author's craft.); library entry paper-widgets taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-03T10:20:38.864Z",
+        "reason": "Veto promo: The post's hook is a prompt giveaway (\"Free prompt here ↓\"), and the card designs are there to promote the free prompt rather than to show the author's craft.",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2112986857474585048",
+      "url": "https://x.com/benjitaylor/status/2112986857474585048",
+      "handle": "benjitaylor",
+      "author": "Benji Taylor",
+      "publishedAt": "2026-10-21",
+      "capturedAt": "2026-11-02T11:41:08+08:00",
+      "query": "library entry x-benjitaylor-585048 (added 2026-11-02, via https://recent.design/i/shqu5nd-ai-brand-bot-deck-generation; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; A tool company's staff member shows what their own product (an in-house Grok brand bot) does for the team, so the work is only a demo of the tool: the point is fast, on-brand decks generated in seconds, not a design technique a designer can learn from.); library entry x-benjitaylor-585048 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-03T10:22:40.355Z",
+        "reason": "Veto promo: A tool company's staff member shows what their own product (an in-house Grok brand bot) does for the team, so the work is only a demo of the tool: the point is fast, on-brand decks generated in seconds, not a design technique a designer can learn from.",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2113314443358859376",
+      "url": "https://x.com/JCKHLRY/status/2113314443358859376",
+      "handle": "JCKHLRY",
+      "author": "JACKⒿ",
+      "publishedAt": "2026-10-22",
+      "capturedAt": "2026-11-02T12:30:25+08:00",
+      "query": "library entry x-jckhlry-859376 (added 2026-11-02, via https://recent.design/i/sov8eea-art-input-shape-studies; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 22/45 concept 2, originality 2); library entry x-jckhlry-859376 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 22,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "Stock primitives (torus, cube, pyramid) rotating with a gradient shader; there is no idea beyond trying out a tool's shapes."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The gradient shading is smooth and the bevelled edges are clean, but it is a plain rotation on black with nothing composed around it."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The purple-blue-orange gradient on default 3D primitives is a familiar stock look, and nothing in the treatment is new."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "There is one centred object per frame with no context, so you can't tell what it is for."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same palette and shading run across every shape."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Beyond 'gradient material on primitives' there is no technique to take away."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:23:27.767Z",
+        "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 (Stock primitives (torus, cube, pyramid) rotating with a gradient shader; there is no idea beyond trying out a tool's shapes.); originality 2 (The purple-blue-orange gradient on default 3D primitives is a familiar stock look, and nothing in the treatment is new.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 22,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2113035998405841352",
+      "url": "https://x.com/rickyretouch/status/2113035998405841352",
+      "handle": "rickyretouch",
+      "author": "Ricky Retouch",
+      "publishedAt": "2026-10-21",
+      "capturedAt": "2026-11-02T12:30:25+08:00",
+      "query": "library entry x-rickyretouch-841352 (added 2026-11-02, via https://recent.design/i/muudyly-animated-sphere-clusters; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 22/45 concept 2, originality 2); library entry x-rickyretouch-841352 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 22,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A single cluster of blue-green spheres that churns in place, with no idea beyond the motion itself and no caption to give it one."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The soft gradient spheres are clean and the palette is consistent, but the frames show only a small, uniform motion with no visible detail work."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A cluster of pastel spheres is a common generative or 3D motion exercise, and nothing in the frames sets this one apart."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "There is only one object on a plain ground and no text or context, so it is hard to tell what it is for."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The colour, shape and motion stay the same across all twelve frames."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Without the code or any explanation, all a designer can take from it is the colour palette."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:23:57.217Z",
+        "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A single cluster of blue-green spheres that churns in place, with no idea beyond the motion itself and no caption to give it one.); originality 2 (A cluster of pastel spheres is a common generative or 3D motion exercise, and nothing in the frames sets this one apart.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 22,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2110643020890849625",
+      "url": "https://x.com/withAnimationUI/status/2110643020890849625",
+      "handle": "withAnimationUI",
+      "author": "withAnimation",
+      "publishedAt": "2026-10-15",
+      "capturedAt": "2026-11-02T12:30:25+08:00",
+      "query": "library entry x-withanimationui-849625 (added 2026-11-02, via https://recent.design/i/qnirxwz-action-wheel-interaction; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry x-withanimationui-849625 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A plus button that opens into a ring of six actions is a clear, single idea, but it is a familiar pattern rather than one that stays with you."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The buttons are evenly spaced and softly shadowed, the plus turns into a close mark, and the ring blurs and scatters on exit, so the motion looks deliberate."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "This is the well-known radial FAB menu with standard glyph icons on soft white buttons, and the frames show little beyond the usual treatment."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The single plus button, then the ring around a central close button, make it obvious at once what to press and how to dismiss it."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The monochrome icons, matching circular buttons and soft shadows form one tidy system throughout."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The blur-and-scatter exit and the plus-to-close swap are worth noting, but there is not much more to take away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:36:42.173Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (This is the well-known radial FAB menu with standard glyph icons on soft white buttons, and the frames show little beyond the usual treatment.); concept 3 (A plus button that opens into a ring of six actions is a clear, single idea, but it is a familiar pattern rather than one that stays with you.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 23,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2119620961255514378",
+      "url": "https://x.com/tanglele0318/status/2119620961255514378",
+      "handle": "tanglele0318",
+      "author": "木渡川",
+      "publishedAt": "2026-11-09",
+      "capturedAt": "2026-11-09T04:50:00Z",
+      "query": "library entry x-tanglele0318-961255514378 (added 2026-11-09; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post's main purpose is to announce that the author has packaged this blueprint-style code-modelling demo as an open-source skill and to invite people to try it (\"封装成skill开源出来，欢迎体验\"), so the attractive Hangzhou landmark line drawings serve only as the launch demo.); library entry x-tanglele0318-961255514378 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-03T10:37:27.249Z",
+        "reason": "Veto promo: The post's main purpose is to announce that the author has packaged this blueprint-style code-modelling demo as an open-source skill and to invite people to try it (\"封装成skill开源出来，欢迎体验\"), so the attractive Hangzhou landmark line drawings serve only as the launch demo.",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2119779316238307719",
+      "url": "https://x.com/mamunrabbe/status/2119779316238307719",
+      "handle": "mamunrabbe",
+      "author": "Mamun",
+      "publishedAt": "2026-11-09",
+      "capturedAt": "2026-11-11T08:08:00Z",
+      "query": "library entry x-mamunrabbe-307719 (added 2026-11-11, via https://recent.design/i/gk72os6-kinetic-text-motion-studies; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 17/45 hierarchy 1, learnability 1); library entry x-mamunrabbe-307719 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 17,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The frames show declassified CIA pages cut together, with no visible design idea beyond the archival look."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The pages are raw low-resolution scans with blurred text, and the frames show no type, layout or framing added by the author."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Flashing redacted documents is a familiar found-footage look, and the frames show nothing the author made."
+          },
+          "hierarchy": {
+            "score": 1,
+            "reason": "Every frame is a full page of dense small text, so nothing stands out to look at first."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The black-and-white scans and redaction bars look the same throughout, but that comes from the source documents, not from a system the author built."
+          },
+          "learnability": {
+            "score": 1,
+            "reason": "From still frames there is no technique to take away beyond quick cuts between pages, possibly with some overlap."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
+        ],
+        "at": "2026-12-03T10:38:28.236Z",
+        "reason": "Score 17/45 → reject, below the floor on concept, craft, originality. Weakest: hierarchy 1 (Every frame is a full page of dense small text, so nothing stands out to look at first.); learnability 1 (From still frames there is no technique to take away beyond quick cuts between pages, possibly with some overlap.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "out-of-scope"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2116980955525022151",
+      "url": "https://x.com/ALCrego_/status/2116980955525022151",
+      "handle": "ALCrego_",
+      "author": "A. L. Crego",
+      "publishedAt": "2026-11-01",
+      "capturedAt": "2026-11-11T08:12:00Z",
+      "query": "library entry x-alcrego_-022151 (added 2026-11-11, via https://recent.design/i/tquycvu-light-motion-study; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): out-of-scope; The frames show a high-contrast black-and-white art clip of a crowd reaching toward a burst of light, a creative video with no type, interface, brand or other design subject.); library entry x-alcrego_-022151 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-03T10:39:34.049Z",
+        "reason": "Veto out-of-scope: The frames show a high-contrast black-and-white art clip of a crowd reaching toward a burst of light, a creative video with no type, interface, brand or other design subject.",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "out-of-scope"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2111490729101111518",
+      "url": "https://x.com/thenickpattison/status/2111490729101111518",
+      "handle": "thenickpattison",
+      "author": "Nick Pattison",
+      "publishedAt": "2026-10-17",
+      "capturedAt": "2026-11-11T08:20:00Z",
+      "query": "library entry x-thenickpattison-111518 (added 2026-11-11, via https://recent.design/i/s21xh1n-x-com; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 originality 2, learnability 2); library entry x-thenickpattison-111518 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Each mark has a small idea (Rye's swap arrows, Farcaster's arch, Atria's rabbit), but nothing ties the reel together beyond 'logos we made'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The wordmarks are clean and well spaced, symbol and type sit well together, and each mark is set on a considered colour field."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Most are the familiar startup formula of a geometric symbol beside a neutral grotesk (Paper, Frame, Talentium, onyx); only Kino and Heracles push their letterforms."
+          },
+          "extensibility": {
+            "score": 3,
+            "reason": "The marks are shown only as lockups on flat or grid backgrounds, so you cannot see how any of them carries into a wider system."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The presentation is uniform, but these are twelve separate brands with no shared language to judge."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from the Kino and Heracles letterforms, there is little to take away beyond 'tidy symbol plus sans'."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:40:53.248Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Most are the familiar startup formula of a geometric symbol beside a neutral grotesk (Paper, Frame, Talentium, onyx); only Kino and Heracles push their letterforms.); learnability 2 (Apart from the Kino and Heracles letterforms, there is little to take away beyond 'tidy symbol plus sans'.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 20,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     }
   ]

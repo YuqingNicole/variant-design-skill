@@ -13,9 +13,8 @@
       "capturedAt": "2026-11-19T07:57:29.482Z",
       "query": "by address",
       "group": "manual",
-      "status": "published",
-      "entry": "yt-v3tbi0I9xrc",
-      "reviewedAt": "2026-11-19",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -62,7 +61,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 21/45 concept 2, originality 2); library entry yt-v3tbi0I9xrc taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "IvUHYgDjSl4",

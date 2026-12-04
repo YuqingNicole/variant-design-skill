@@ -57,16 +57,13 @@ test('Videos entries use the current tags, and the AI marker is a plain true, re
   for (const r of refs.filter(r => 'ai' in r)) assert.equal(r.ai, true, r.id);
   // The 2026-12-02 AI design batch (#394), the two image posts accepted from its review band, and the earlier owner-added post.
   const aiDesign = ['x-yanliudesign-611902', 'x-soontiago-287739', 'x-saragordic-798589', 'x-oluwaphilemon1-018438', 'x-gaanasrini-859194', 'x-dari_designs-460083',
-    'x-emishonowayi-284884', 'x-dannpetty-913262', 'x-dari_designs-568987-02', 'x-jameygannon-101747-03', 'x-jaimintf-959134'];
+    'x-emishonowayi-284884', 'x-dari_designs-568987-02', 'x-jameygannon-101747-03', 'x-jaimintf-959134'];
   for (const id of aiDesign) { const r = refs.find(r => r.id === id); assert.ok(r, id); assert.equal(r.ai, true, id); assert.notEqual(sectionOf(r), 'videos', id); }
   // Second's post only documents the brand of an AI product and never says AI made it, so it stays unmarked.
   assert.ok(!('ai' in refs.find(r => r.id === 'x-ayushsoni_io-884760')));
-  // The four borderline posts, re-read on 2026-12-02 (docs/research/2026-12-02-ai-design-batch.md): Sean Galt's own prompt page
-  // calls paper widgets an AI UI component rebuilt from its prompt in Claude, Codex or Cursor, so it is marked; Lucie Bajgart
-  // says "generated" but names no model or tool, Diego Fernandes shows the documentation he feeds his agents, and Benji Taylor
-  // shows the Grok Bot feature, so those three stay unmarked.
-  assert.equal(refs.find(r => r.id === 'paper-widgets').ai, true);
-  for (const id of ['x-luciebajgart-600400', 'x-dieegosf-331084', 'x-benjitaylor-585048']) assert.ok(!('ai' in refs.find(r => r.id === id)), id);
+  // The four borderline posts re-read on 2026-12-02 (paper widgets, Lucie Bajgart, Diego Fernandes, Benji Taylor) and Dann Petty's
+  // Reframe were taken down with the low library scores (owner, 2026-12-04; docs/research/2026-12-04-library-takedown.md).
+  for (const id of ['paper-widgets', 'x-luciebajgart-600400', 'x-dieegosf-331084', 'x-benjitaylor-585048', 'x-dannpetty-913262']) assert.ok(!refs.some(r => r.id === id), id);
   // Owner takedowns: fan work (2026-11-28); tests, demos, showcases and a tool promo (2026-11-29).
   for (const id of ['x-sicknire-355249', 'x-magalyn07-643821', 'x-jvl3djp-980695', 'x-r4nm4_64-527084', 'x-gen_xcx-902642', 'x-yokohara_h-342816', 'x-rivka_huehhh-958240', 'x-zhuwei030430-156163', 'x-xikhar-997818', 'x-xikhar-122403', 'x-xikhar-353617', 'x-chetaslua-275008', 'x-crazykaomei-351374']) assert.ok(!refs.some(r => r.id === id), id);
   // Videos holds AI creative videos only (owner, 2026-11-30): the human-made entries removed that day stay out, and since screening

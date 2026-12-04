@@ -98,9 +98,8 @@
       "title": "Fonting",
       "publishedAt": "2026-11-18T10:13:09.000Z",
       "foundAt": "2026-11-22T12:22:51.879Z",
-      "status": "published",
-      "entry": "fonting",
-      "reviewedAt": "2026-11-22",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -146,7 +145,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry fonting taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "onepagelove-gethoy-app",
@@ -265,9 +266,8 @@
       "title": "The Brink Agency",
       "publishedAt": "2026-11-20T22:31:40.000Z",
       "foundAt": "2026-11-22T12:22:51.879Z",
-      "status": "published",
-      "entry": "thebrinkagency",
-      "reviewedAt": "2026-11-26",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -314,7 +314,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 22/45 concept 2, originality 2); library entry thebrinkagency taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-glebich-com",
@@ -946,9 +948,8 @@
       "title": "DontMatter",
       "publishedAt": "2026-11-25T22:30:07.000Z",
       "foundAt": "2026-11-26T07:00:08.427Z",
-      "status": "published",
-      "entry": "dontmatter",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -991,7 +992,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 consistency 2, concept 3); library entry dontmatter taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "mindsparkle-farmminerals-com",
@@ -1108,9 +1111,8 @@
       "title": "Manna",
       "publishedAt": "2026-11-27T10:31:53.000Z",
       "foundAt": "2026-11-28T07:00:23.541Z",
-      "status": "published",
-      "entry": "mannadesign",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -1156,7 +1158,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry mannadesign taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-slowrat-com",
@@ -1236,9 +1240,8 @@
       "title": "Muesli",
       "publishedAt": "2026-11-26T10:30:30.000Z",
       "foundAt": "2026-11-28T07:00:23.541Z",
-      "status": "published",
-      "entry": "muesli",
-      "reviewedAt": "2026-11-28",
+      "status": "rejected",
+      "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
@@ -1284,7 +1287,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry muesli taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-dada-montreal-ca",
@@ -3414,6 +3419,2237 @@
       "reviewedAt": "2026-12-03",
       "reason": "Rejected by the owner from the review band: a familiar pastel 3D and dark hero trend with mismatched nav colours, and the site sells templates. Screening said: Score 31/45 → review. Weakest: craft 3 (The large geometric sans and pastel 3D shapes are handled with care, but the blocky nav buttons in mismatched colours and the cards crowding over the 'THAT MOVE' line feel less refined.); originality 3 (The orbit of slide cards around a ratio selector is a fresh idea, but glossy pastel 3D blobs and a dark hero with a huge headline are a familiar current trend.)",
       "decidedBy": "owner"
+    },
+    {
+      "id": "library-notion",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.notion.com/",
+      "link": "https://www.notion.com/",
+      "title": "Notion",
+      "publishedAt": null,
+      "foundAt": "2026-10-07T20:39:49+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry notion taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'shared brain / context your agents are missing' idea is clear in the copy and the floating agent icons, but it reads as a product pitch more than a memorable idea running through the page."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight sans headlines, careful spacing, a crisp product-UI demo framed on a painterly backdrop, and a neat three-column feature row all hold up close."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Under the painted backdrop, the structure is the familiar SaaS pattern: centred headline, two buttons, a product screenshot, then three feature columns."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see at once what it is and what to do: big headline, one-line subhead, prompt field with clear CTAs, then a demo that shows the claim."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The black-and-white type, the tie-dye texture and the floating app icons carry from the first screen to the third without a break."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Framing a live product UI inside a hand-painted texture, and orbiting the integration icons around one workspace card, are techniques worth taking away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:01:37.174Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (Under the painted backdrop, the structure is the familiar SaaS pattern: centred headline, two buttons, a product screenshot, then three feature columns.); concept 3 (The 'shared brain / context your agents are missing' idea is clear in the copy and the floating agent icons, but it reads as a product pitch more than a memorable idea running through the page.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-v0",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://v0.app/",
+      "link": "https://v0.app/",
+      "title": "v0",
+      "publishedAt": null,
+      "foundAt": "2026-10-07T20:39:49+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 concept 2, originality 2); library entry v0 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A prompt box, a template gallery and a feature bento grid; nothing ties the page together beyond 'type a prompt and build', and another AI builder's logo could be swapped in."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tidy monochrome system with even card spacing, consistent radii and small details like the design-mode toolbar and the icon field; the template thumbnails are small and busy, and the second screen has empty placeholder cards."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A centred headline over a chat input with suggestion chips, then a three-column card gallery and a bento feature grid: the stock AI-tool SaaS layout."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You know at once what to do (type into the prompt box), and templates and features follow in a clear order."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same neutral greys, Geist-style type and rounded cards run through all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Small UI vignettes inside the feature cards (the design-mode toolbar, the type specimen) are the only takeaway; otherwise it is a familiar pattern."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:03:12.064Z",
+        "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A prompt box, a template gallery and a feature bento grid; nothing ties the page together beyond 'type a prompt and build', and another AI builder's logo could be swapped in.); originality 2 (A centred headline over a chat input with suggestion chips, then a three-column card gallery and a bento feature grid: the stock AI-tool SaaS layout.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 26,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-attio",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://attio.com/",
+      "link": "https://attio.com/",
+      "title": "Attio",
+      "publishedAt": null,
+      "foundAt": "2026-11-01T11:31:43+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry attio taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'agentic revenue' line runs from the hero through the live agent chat demo to the 'Picks up leads at 2am' copy, but the visual language could belong to almost any modern SaaS brand."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Type weights, the hairline grid around the logo wall and feature tabs, the faded tab labels and the two-tone grey headline are careful and even; the product mockup is crisp."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A centred headline with a pill above, two buttons, a soft lavender gradient, a product screenshot and then a logo grid is the standard SaaS landing pattern we have seen many times."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You know at once what it is and what to do: a clear headline, a one-line description, the two calls to action, then proof and features in order."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same restrained greys, the near-black buttons, the hairline grid and the Inter-style type carry across all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things are worth taking: the two-tone headline that greys out the supporting clause, and the bordered grid that ties the logo wall and the feature tabs into one frame."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:07:01.789Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (A centred headline with a pill above, two buttons, a soft lavender gradient, a product screenshot and then a logo grid is the standard SaaS landing pattern we have seen many times.); concept 3 (The 'agentic revenue' line runs from the hero through the live agent chat demo to the 'Picks up leads at 2am' copy, but the visual language could belong to almost any modern SaaS brand.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-tldraw",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://tldraw.dev/",
+      "link": "https://tldraw.dev/",
+      "title": "tldraw SDK",
+      "publishedAt": null,
+      "foundAt": "2026-11-01T11:31:43+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 originality 2, concept 3); library entry tldraw taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A working tldraw canvas next to the App.tsx code in the hero shows the product well, but that idea stops after the first screen."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Clean type and alignment with tidy tilted case-study screenshots, but the spacing and components are the plain defaults of a developer-tool site, not refined detail."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Below the live hero it is a standard SaaS layout: a two-by-two 'Why tldraw?' feature grid, logo case-study cards and a 'What's inside' list."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the npm command and the live editor make it clear at once what the product is and what to do first."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The monochrome look with blue links stays consistent, but the playful canvas tone of the hero fades into generic text sections."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Putting the real product in the hero, with its code beside it, is a useful technique; little else stands out."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:09:15.966Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Below the live hero it is a standard SaaS layout: a two-by-two 'Why tldraw?' feature grid, logo case-study cards and a 'What's inside' list.); concept 3 (A working tldraw canvas next to the App.tsx code in the hero shows the product well, but that idea stops after the first screen.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-pitch",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://pitch.com/",
+      "link": "https://pitch.com/",
+      "title": "Pitch",
+      "publishedAt": null,
+      "foundAt": "2026-11-01T11:31:43+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 23/45 concept 2, originality 2); library entry pitch taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "\"Create slides that win\" over a prompt box is a generic AI-tool pitch; another AI product's logo could replace Pitch's without anything feeling off."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The bold geometric headline and the faded template thumbnails behind it are tidy, but the third screen is mostly empty grey around a half-loaded \"Searching\" animation."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "This is the stock AI-SaaS look: a purple-violet gradient, a centred headline over a prompt input, a logo strip, then a centred eyebrow label, heading and paragraph."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline and prompt box make the main action clear at once, and the copy and visuals tell the same story."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Purple runs through the banner, nav and logo fade, but the white sections below the first screen feel generic and less authored."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Only the blurred template thumbnails used as hero texture are worth taking away; otherwise all you can say is that it looks polished."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:10:00.320Z",
+        "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (\"Create slides that win\" over a prompt box is a generic AI-tool pitch; another AI product's logo could replace Pitch's without anything feeling off.); originality 2 (This is the stock AI-SaaS look: a purple-violet gradient, a centred headline over a prompt input, a logo strip, then a centred eyebrow label, heading and paragraph.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-displace",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://displace.agency/",
+      "link": "https://displace.agency/",
+      "title": "Displace",
+      "publishedAt": null,
+      "foundAt": "2026-11-11T07:51:00Z",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 27/45 concept 2, originality 2); library entry displace taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A generic 'websites that work' agency pitch with a blurred hero; another studio's logo could replace this one and nothing would feel off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk type, even spacing and well-art-directed case-study imagery hold up; the bright stack-logo tiles clash a little with the restrained palette."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Familiar agency pattern: a big sans headline over a dark gradient hero, a grid of partner-logo tiles, three case cards and a three-tier pricing block."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can tell at once what they offer and what to do: the store-link input, the work, and pricing set out with a quote builder."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Type, grey panels and black buttons carry through all three screens as one system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The 'paste your store link' audit as the hero call to action, and case captions that lead with measurable results, are useful conversion ideas, but there is little visual technique to take away."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:16:16.375Z",
+        "reason": "Score 27/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A generic 'websites that work' agency pitch with a blurred hero; another studio's logo could replace this one and nothing would feel off.); originality 2 (Familiar agency pattern: a big sans headline over a dark gradient hero, a grid of partner-logo tiles, three case cards and a three-tier pricing block.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 26,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-nothing-to-watch",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://nothing-to-watch.port80.ch/",
+      "link": "https://nothing-to-watch.port80.ch/",
+      "title": "There’s nothing to watch",
+      "publishedAt": null,
+      "foundAt": "2026-11-11T07:53:00Z",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 24/45 originality 2, learnability 2); library entry nothing-to-watch taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 24,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The ironic quoted headline \"There's nothing to watch\"... and the playful 'Potato' device tier hint at a cheeky movie-discovery idea, but the captured screens never show it carried into the experience itself."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Bold italic headline, tidy segmented device picker with an 'Estimated' tag and check badge, and a clean full-width button are neatly aligned, but there is too little on screen to judge detail or motion."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "What is visible is a centred headline over a standard three-option selector and a button on near-black, a common pre-loader settings gate; the presumably distinctive interactive scene is not shown."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline reads first and the one action (pick a device tier, continue) is clear, though nothing yet tells you what the site actually does."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Monochrome palette and type are coherent across the one repeated screen, which is all the capture can show of the system."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only takeaway is the humane 'Potato / Mid-range / High-end' performance gate with an auto-estimated default; the rest cannot be assessed from these screens."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:17:06.822Z",
+        "reason": "Score 24/45 → reject, below the floor on originality. Weakest: originality 2 (What is visible is a centred headline over a standard three-option selector and a button on near-black, a common pre-loader settings gate; the presumably distinctive interactive scene is not shown.); learnability 2 (The only takeaway is the humane 'Potato / Mid-range / High-end' performance gate with an auto-estimated default; the rest cannot be assessed from these screens.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 24,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-astro-dither",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://astrodither.robertborghesi.is/",
+      "link": "https://astrodither.robertborghesi.is/",
+      "title": "Astro Dither",
+      "publishedAt": null,
+      "foundAt": "2026-11-11T07:58:00Z",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 hierarchy 2, concept 3); library entry astro-dither taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The dither and lost-signal idea shows in the RGB phosphor-dot field and the glitchy pixel figure, but the captures only reach the entry screen, so the idea is never shown developing."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The CRT subpixel texture with its curved moiré is well rendered and the bracketed monospace label is tidy, but there is too little on screen to judge detail or transitions."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A phosphor-mask screen dissolving into a column of glyphs and pink squares is not a template look, but it stays inside the familiar creative-lab dither-shader genre."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The single 'click to enter + enable audio' prompt tells you what to do, but nothing says what the piece is or who made it, and every screen sits behind the gate."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The monospace label and pixel-glyph language carry from screen to screen, but the grey dot field and the black glyph screen are the only two states shown."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One technique is worth taking: an RGB subpixel/CRT-mask shader with barrel distortion, morphing into a sparse glyph-mosaic figure."
+          }
+        },
+        "at": "2026-12-03T10:19:56.406Z",
+        "reason": "Score 26/45 → reject. Weakest: hierarchy 2 (The single 'click to enter + enable audio' prompt tells you what to do, but nothing says what the piece is or who made it, and every screen sits behind the gate.); concept 3 (The dither and lost-signal idea shows in the RGB phosphor-dot field and the glitchy pixel figure, but the captures only reach the entry screen, so the idea is never shown developing.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 26,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-amie",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://amie.so/",
+      "link": "https://amie.so/",
+      "title": "Amie",
+      "publishedAt": null,
+      "foundAt": "2026-11-12T10:42:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 concept 2, originality 2); library entry amie taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A standard AI-productivity pitch ('run your workday on autopilot'); you could put another brand's logo on it and nothing would feel off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tidy type, even spacing and a sharp, detailed product screenshot, plus a scroll-reveal headline that greys out each line until you reach it."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A familiar SaaS layout: headline with two buttons, app screenshot, logo strip, then feature sections. The handwritten arrow note is the only personal touch."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "It is clear at once what the product does and what to click, and the sections are labelled clearly."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The neutral grey background, bold sans and single blue for actions stay the same across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Only small things to take away: the line-by-line headline reveal and the handwritten note under the logo strip."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:46:49.089Z",
+        "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A standard AI-productivity pitch ('run your workday on autopilot'); you could put another brand's logo on it and nothing would feel off.); originality 2 (A familiar SaaS layout: headline with two buttons, app screenshot, logo strip, then feature sections. The handwritten arrow note is the only personal touch.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-superhuman",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://superhuman.com/",
+      "link": "https://superhuman.com/",
+      "title": "Superhuman",
+      "publishedAt": null,
+      "foundAt": "2026-11-12T10:41:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, concept 3); library entry superhuman taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'superpowers everywhere you work' idea comes through in the AI suggestion overlays floating over the portrait, but it is a feature pitch more than a memorable idea, and another assistant brand could swap in its logo without much feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Type is clean and evenly weighted, the overlay UI chips are neatly done and the inline-suggestion demo is precise, though the logo strip and plain section breaks are standard."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A purple-blue gradient hero with a centred headline and a single button, then a logo strip and a split feature card, is the familiar SaaS template look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, subline and 'Get Superhuman' make the product and the action clear at once, and the overlays show what the headline claims."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The gradient hero gives way to a beige section with a purple button and a dark teal card, which reads as one product but not a tight system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Floating the assistant's UI over a lifestyle photo and showing a live inline-suggestion demo are useful, if familiar, techniques."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:47:21.166Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (A purple-blue gradient hero with a centred headline and a single button, then a logo strip and a split feature card, is the familiar SaaS template look.); concept 3 (The 'superpowers everywhere you work' idea comes through in the AI suggestion overlays floating over the portrait, but it is a feature pitch more than a memorable idea, and another assistant brand could swap in its logo without much feeling off.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-runway",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://runway.com/",
+      "link": "https://runway.com/",
+      "title": "Runway",
+      "publishedAt": null,
+      "foundAt": "2026-11-12T10:38:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 concept 2, originality 2); library entry runway taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The 'Real-World Intelligence' message is plain copy; nothing visual carries it through the page, and another AI company's logo would fit without anything feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spacing, the type scale and image crops are clean and even, and the faded tab labels with thin dividers are done with care, but nothing goes beyond good standard SaaS polish."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "It follows the stock SaaS order: a video hero with a headline and one button, a logo strip, a centred headline over three cards with buttons, then tabbed feature panels."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The hero headline and CTA come first and the three-platform split is easy to grasp, though the promo bar and a nav with seven menus compete for attention."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same grotesk type, neutral palette and rounded image cards run through all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Beyond the greyed-out tab labels with thin connecting lines, there is no technique worth taking away; mostly it just looks tidy."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:48:32.800Z",
+        "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The 'Real-World Intelligence' message is plain copy; nothing visual carries it through the page, and another AI company's logo would fit without anything feeling off.); originality 2 (It follows the stock SaaS order: a video hero with a headline and one button, a logo strip, a centred headline over three cards with buttons, then tabbed feature panels.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 24,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-trigger",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://trigger.dev/",
+      "link": "https://trigger.dev/",
+      "title": "Trigger.dev",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:52:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry trigger taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The hero turns run traces into a tilted, blurred timeline of durations, which fits 'durable runs', but below it the page drops into standard code-tab and testimonial sections and the idea does not carry."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean dark UI with a careful monospace code block, a consistent lime accent, tidy hairline grid borders and well-set large quote type."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A recognisable dev-tool SaaS pattern: a perspective-skewed product shot behind a centred headline with two buttons, use-case tabs beside code, a logo strip and a customer quote."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, subline and lime primary button make it clear at once what the product is and what to do, and the code sample backs up the copy."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The near-black ground, lime accent, hairline grid and sans/mono pairing hold steady across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Little to take away beyond the blurred, tilted trace-timeline hero, which is a common treatment."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:54:52.473Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (A recognisable dev-tool SaaS pattern: a perspective-skewed product shot behind a centred headline with two buttons, use-case tabs beside code, a logo strip and a customer quote.); learnability 2 (Little to take away beyond the blurred, tilted trace-timeline hero, which is a common treatment.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-mintlify",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://mintlify.com/",
+      "link": "https://mintlify.com/",
+      "title": "Mintlify",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:50:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry mintlify taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'docs for agents' idea shows up in the agent-traffic ticker and the live docs-activity counters, but the rest is a standard SaaS pitch that would still work with another dev-tool logo."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spacing, type weights and hairline borders are precise, the counters are set in tabular monospace, and the fine green line-wave sits neatly behind the product UI."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The sections are familiar SaaS ones: a left-aligned hero with two buttons over a product screenshot, a logo grid of big customers and bento feature cards."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the main button and the product preview make clear right away what it is and what to do next."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The green-on-white palette, the line-wave motif, the monospace data chips and the bordered card grid carry through all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One technique worth taking: showing live usage figures as monospace counter chips (agent traffic, pages read) as social proof."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:55:47.776Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (The sections are familiar SaaS ones: a left-aligned hero with two buttons over a product screenshot, a logo grid of big customers and bento feature cards.); concept 3 (The 'docs for agents' idea shows up in the agent-traffic ticker and the live docs-activity counters, but the rest is a standard SaaS pitch that would still work with another dev-tool logo.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-together",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.together.ai/",
+      "link": "https://www.together.ai/",
+      "title": "Together AI",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:45:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 25/45 concept 2, originality 2); library entry together taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "Apart from the hero's 3D 'stack' sculpture labelled inference, training and research, the page is a standard AI-cloud pitch, and swapping in another provider's logo would change little."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean type with a mono label voice, neat model-card grid and tidy product screenshot with code panel; spacing and alignment are careful throughout."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Glossy purple-blue-orange 3D render, logo strip, model card grid and an accordion beside a product screenshot are familiar AI-SaaS patterns."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Headline, subline and Start Building / Contact Sales make it clear at once what this is and what to do, and the sections follow a clear order."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type, mono labels and black buttons carry through, but the colourful hero sculpture gives way to plain white cards and a generic screenshot panel."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The hero's leader-line callouts on the 3D object are a small takeaway; otherwise it is well-executed convention."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:56:57.344Z",
+        "reason": "Score 25/45 → reject, below the floor on concept, originality. Weakest: concept 2 (Apart from the hero's 3D 'stack' sculpture labelled inference, training and research, the page is a standard AI-cloud pitch, and swapping in another provider's logo would change little.); originality 2 (Glossy purple-blue-orange 3D render, logo strip, model card grid and an accordion beside a product screenshot are familiar AI-SaaS patterns.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-arcade",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.arcade.software/",
+      "link": "https://www.arcade.software/",
+      "title": "Arcade",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:44:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry arcade taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A video-editor timeline runs behind the hero and tilted video cards are scattered as if on a canvas, which hints at 'AI video that doesn't look like AI', but the idea fades into standard SaaS sections below."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spacing is calm and even, the grotesk type is well set, the logo strip is clean and the cards have careful shadows and tilt; nothing looks rough up close."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A centred headline with inline icons over a prompt box and preset chips, then a logo wall and scroll-highlighted statement text, is the current default AI-tool landing page."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see the headline and prompt box first and know at once what the product does and what to do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same monochrome UI, type and orange or blue card accents carry cleanly from the first screen to the third."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The faint timecode ticks as a hero background are a small takeaway; the rest is familiar patterns done neatly."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:57:42.158Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (A centred headline with inline icons over a prompt box and preset chips, then a logo wall and scroll-highlighted statement text, is the current default AI-tool landing page.); learnability 2 (The faint timecode ticks as a hero background are a small takeaway; the rest is familiar patterns done neatly.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-spline",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://spline.design/",
+      "link": "https://spline.design/",
+      "title": "Spline",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:42:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 concept 2, originality 2); library entry spline taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The 'for your team and agents' line is a product pitch, not an idea, and in this capture the 3D scene that should carry the page shows only 'This scene requires a WebGPU-capable browser.'"
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight type, careful dim-to-bright weight contrast in the headline, and neat mono step labels on the four cards are well executed throughout."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Familiar dark SaaS pattern: centred headline with a pill CTA, a product-UI mock, a scrolling logo strip and a row of four feature cards."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see at once what it is and what to do: headline, one 'Get started for free' button, then a numbered prompt-connect-build-ship flow."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same near-black surfaces, grey type and rounded cards run from the hero through the logo strip to the feature section."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from the greyed words in the headline, little a designer would take away that is not already standard dev-tool landing-page practice."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:58:28.764Z",
+        "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The 'for your team and agents' line is a product pitch, not an idea, and in this capture the 3D scene that should carry the page shows only 'This scene requires a WebGPU-capable browser.'); originality 2 (Familiar dark SaaS pattern: centred headline with a pill CTA, a product-UI mock, a scrolling logo strip and a row of four feature cards.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-miro",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://miro.com/",
+      "link": "https://miro.com/",
+      "title": "Miro",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:41:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 23/45 concept 2, originality 2); library entry miro taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The 'human collaboration at the speed of AI' line is generic. Apart from the yellow logo, nothing in these screens is specific to Miro: no idea runs through the page."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Clean, even spacing and a neat nav and tab pill, but the large empty grey gaps, the faint logo strip and the half-loaded canvas previews look unfinished at this size."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Standard SaaS template: centred headline, an email field with a blue button over a lavender glow, a logo strip, use-case tabs and three stat cards."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, sign-up field and CTA make it obvious at once what Miro is and what to do next."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type and the yellow-and-black accents hold across all three screens, but the system is generic and the sections feel loosely spaced."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Only the small cursor tags with names ('Andrey', 'Aida', 'Miro AI') hint at the product's collaboration. There is not much else to take away."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T10:59:15.216Z",
+        "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The 'human collaboration at the speed of AI' line is generic. Apart from the yellow logo, nothing in these screens is specific to Miro: no idea runs through the page.); originality 2 (Standard SaaS template: centred headline, an email field with a blue button over a lavender glow, a logo strip, use-case tabs and three stat cards.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-jitter",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://jitter.video/",
+      "link": "https://jitter.video/",
+      "title": "Jitter",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:32:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry jitter taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "'Design in motion' is the stated idea, but the still screens show only a gallery of example animations, and no single idea ties the page together beyond the product pitch."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk type, generous even spacing, cleanly aligned rounded showcase cards and consistent pill buttons; well finished, though the logo strip looks unevenly weighted and one logo looks almost blank."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "This is the standard SaaS hero: an announcement pill, a centred two-line headline, one purple CTA and a customer-logo strip; only the poster-style showcase cards stand out."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can see at once that it is a motion-design tool and what to do (sign up or try it free), and the example reels match the copy."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The monochrome UI, bold grotesk type, pill buttons and light-grey surfaces carry from the hero to the gallery to the product section."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from the large rounded cards framing poster-style examples, there is little to take away that is not a familiar SaaS landing-page pattern."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:02:14.556Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (This is the standard SaaS hero: an announcement pill, a centred two-line headline, one purple CTA and a customer-logo strip; only the poster-style showcase cards stand out.); learnability 2 (Apart from the large rounded cards framing poster-style examples, there is little to take away that is not a familiar SaaS landing-page pattern.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-sketch",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.sketch.com/",
+      "link": "https://www.sketch.com/",
+      "title": "Sketch",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:30:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry sketch taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "\"Designers, welcome home\" and \"Not for PMs, developers or clients\" give it a clear designer-first stance, but that idea lives in the copy and barely shapes the visuals."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The serif display headlines and clean sans body are set with care, the spacing is even, and the detailed app mock-up holds up close."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "It is the familiar SaaS homepage: a soft lavender-pink gradient hero, a large product screenshot, a testimonial carousel and tagged feature sections, with nothing here we have not seen."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You know at once what it is and what to do: the headline, one-line pitch and single dark CTA come first, then the product itself."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The serif-and-sans pairing, dark pill buttons and soft neutral palette carry steadily from the hero through the testimonial to the feature section."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Pairing an editorial serif with UI sans is nice, but beyond that it is a well-made standard product page with little to take away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:02:40.793Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (It is the familiar SaaS homepage: a soft lavender-pink gradient hero, a large product screenshot, a testimonial carousel and tagged feature sections, with nothing here we have not seen.); learnability 2 (Pairing an editorial serif with UI sans is nice, but beyond that it is a well-made standard product page with little to take away.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 29,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-bellroy",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://bellroy.com/",
+      "link": "https://bellroy.com/",
+      "title": "Bellroy",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:28:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 27/45 originality 2, learnability 2); library entry bellroy taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'move through the world with confidence' carry message ties the action hero and the use-case cards together, but the page mostly reads as a well-run retail homepage, not one memorable idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Product photography is consistent and well lit, the bold condensed headlines pair cleanly with the light sans, and the spacing is tidy; the hero headline is set over a busy photo and the chip row is crowded."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "It follows the standard e-commerce pattern: promo bar, mega nav and search, carousel hero, category chips, a card slider and bestseller tabs; only the faint grid-paper background and owl mark depart from it."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "It is clear at once that this is a carry-goods store, and the hero, category shortcuts and bestsellers lead the eye in a sensible order."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Product shots and the rust accent colour hold together, but the hero's heavy display type, the mixed type styles on the category chips and the plain product grid feel like separate pieces."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from colour swatches on the product cards and benefit-led category cards ('Smoother', 'Organized'), there is little technique to take away; it is competent but conventional retail UI."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:03:21.013Z",
+        "reason": "Score 27/45 → reject, below the floor on originality. Weakest: originality 2 (It follows the standard e-commerce pattern: promo bar, mega nav and search, carousel hero, category chips, a card slider and bestseller tabs; only the faint grid-paper background and owl mark depart from it.); learnability 2 (Apart from colour swatches on the product cards and benefit-led category cards ('Smoother', 'Organized'), there is little technique to take away; it is competent but conventional retail UI.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 23,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-cuberto",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://cuberto.com/",
+      "link": "https://cuberto.com/",
+      "title": "Cuberto",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T11:22:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 concept 2, originality 2); library entry cuberto taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A generic 'Digital design & development agency' headline over a stack of service cards; no single idea, and any studio's logo could replace Cuberto's without anything feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean type scale, generous even spacing, consistent rounded cards and neat numbered labels with Explore controls; well finished though not exceptional in the screens shown."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A centred headline, a rounded video hero and dark service cards with purple-blue gradient geometric shapes read as a familiar agency or SaaS pattern rather than a new treatment."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "It is clear at once that this is an agency, what it offers and where to click, and the numbered service list reads easily."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Rounded cards, one sans typeface and a monochrome palette with violet accents hold together across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from the stacked numbered service cards, each with its own abstract shape, there is little technique to take away from the screens shown."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T11:06:09.405Z",
+        "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A generic 'Digital design & development agency' headline over a stack of service cards; no single idea, and any studio's logo could replace Cuberto's without anything feeling off.); originality 2 (A centred headline, a rounded video hero and dark service cards with purple-blue gradient geometric shapes read as a familiar agency or SaaS pattern rather than a new treatment.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-render",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://render.com/",
+      "link": "https://render.com/",
+      "title": "Render",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:58:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry render taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "\"Click, click, done\" and the live service diagram tell the deploy story clearly, but nothing about it would stay with you after the page closes."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk headlines, careful mono terminal details, status chips and aligned three-step product mockups are well made, though the lavender gradient bands look soft and generic."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "It follows the standard dev-platform formula: purple-lavender gradient, big left-aligned headline with two buttons, a logo strip, three numbered step cards and a grid of tech icons."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the CTAs and the infrastructure diagram say right away what it is, and the three steps make the flow easy to follow."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Type, the violet accent, mono snippets and the UI-card language carry steadily from the hero through the steps and the stack section."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Using real product-state mockups (deploy logs, Live/Deploying chips) as the illustration is a useful technique, but it is a common one."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:07:15.051Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (It follows the standard dev-platform formula: purple-lavender gradient, big left-aligned headline with two buttons, a logo strip, three numbered step cards and a grid of tech icons.); concept 3 (\"Click, click, done\" and the live service diagram tell the deploy story clearly, but nothing about it would stay with you after the page closes.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 29,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-turso",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://turso.tech/",
+      "link": "https://turso.tech/",
+      "title": "Turso",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:57:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 originality 2, learnability 2); library entry turso taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'millions of databases, one architecture' idea carries from the headline into the diagram comparing one shared database with one database per tenant, but nothing about it is memorable once the page closes."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Clean, steady spacing and a tidy code card, but the centred body paragraph is a dense wall of grey text and the tenant grid fading at the edge looks unfinished."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A familiar dark developer-tool layout: a mint accent, a headline beside a code snippet, a logo strip and a row of five numbered feature cards."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, code snippet and single green call to action make it clear at once what the product is and what to do next."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same dark background, mint accent, sans-serif type and bordered cards run through all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The side-by-side diagram of one shared database against a fleet of per-tenant databases is a decent way to explain the idea, but there is little else to take away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:07:40.186Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (A familiar dark developer-tool layout: a mint accent, a headline beside a code snippet, a logo strip and a row of five numbered feature cards.); learnability 2 (The side-by-side diagram of one shared database against a fleet of per-tenant databases is a decent way to explain the idea, but there is little else to take away.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 26,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-upstash",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://upstash.com/",
+      "link": "https://upstash.com/",
+      "title": "Upstash",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:56:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 concept 2, originality 2); library entry upstash taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A standard developer-platform pitch (gradient headline, product tabs, feature cards, code sample, globe with stats); no single idea runs through it, and another data-infrastructure brand could swap in without anything feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean, careful execution: tight display type, consistent rounded cards, a tidy tabbed code example and even spacing, though nothing stands out up close."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Familiar dev-tool SaaS patterns: a green-to-lime gradient headline over two buttons, three numbered feature cards, a dark code tab panel and a dotted globe behind a stats strip."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The huge headline, short subline and clear primary button make it plain what the product is and what to do, and the product tabs organise the offering well."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The mint-green palette, gradient display type and rounded components carry steadily across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Little to take away beyond a competent SaaS layout; the oversized gradient 'Fast Anywhere' cropped over the globe is the only notable touch."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T11:08:04.670Z",
+        "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A standard developer-platform pitch (gradient headline, product tabs, feature cards, code sample, globe with stats); no single idea runs through it, and another data-infrastructure brand could swap in without anything feeling off.); originality 2 (Familiar dev-tool SaaS patterns: a green-to-lime gradient headline over two buttons, three numbered feature cards, a dark code tab panel and a dotted globe behind a stats strip.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 26,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-workos",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://workos.com/",
+      "link": "https://workos.com/",
+      "title": "WorkOS",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:54:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry workos taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The hero's stack of feature toggles (SSO, SCIM, RBAC switched to Enabled) turns 'enterprise ready' into a picture, but the idea stops after the first screen."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight type, careful logo grid, a soft striped glow behind the toggle cards and polished 3D icons; spacing and alignment hold up throughout."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The standard SaaS kit: purple-blue gradient headline, a logo wall, a tilted login-card mockup and a two-column grid of icons and features."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, subline and 'Get started' button say right away what it is and what to do, and the sections step down clearly."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The indigo accent, typeface and soft-shadow cards carry through all three screens; the dark section below keeps the same type."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Showing product features as toggle switches is a neat way to picture what the product does; the rest is familiar."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:08:54.942Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (The standard SaaS kit: purple-blue gradient headline, a logo wall, a tilted login-card mockup and a two-column grid of icons and features.); concept 3 (The hero's stack of feature toggles (SSO, SCIM, RBAC switched to Enabled) turns 'enterprise ready' into a picture, but the idea stops after the first screen.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 30,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-fern",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://buildwithfern.com/",
+      "link": "https://buildwithfern.com/",
+      "title": "Fern",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:50:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry fern taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear 'docs for developers and agents' message, carried by the agent-terminal demo and the 'Agents at work' counters, but it does not add up to a memorable idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean type scale, careful product mock-ups with realistic code and terminal detail, and neat odometer-style counters; the stat cards are cropped awkwardly where they overlap the floating Ask AI bar."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The usual developer-tool SaaS pattern: left headline, product screenshot on a painted backdrop, logo strip, three stat cards, a centred section heading with integration chips."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Headline, subline and tabbed product demo make it clear at once what Fern does and what to click."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The neutral grey, green accent and monospace details stay the same across all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The scripted agent-in-terminal walkthrough over the docs mock-up and the live counters are worth noting, though both are familiar."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:11:01.382Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (The usual developer-tool SaaS pattern: left headline, product screenshot on a painted backdrop, logo strip, three stat cards, a centred section heading with integration chips.); concept 3 (A clear 'docs for developers and agents' message, carried by the agent-terminal demo and the 'Agents at work' counters, but it does not add up to a memorable idea.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-axiom",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://axiom.co/",
+      "link": "https://axiom.co/",
+      "title": "Axiom",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:46:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry axiom taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A working query console and an AI incident terminal as the hero show the product clearly, but the idea is the usual 'show the product' approach of dev-tool sites, not one memorable idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight type scale, careful monospace UI detail, fading dataset lists and a restrained orange accent hold up close; the cards in the third screen are evenly spaced."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Familiar dark developer-SaaS look: big left-aligned headline, orange and outline buttons, diagonal light streaks, a logo wall and a row of three problem cards."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the Start free button and the live query demo make clear at once what it is and what to do; the copy and the product UI say the same thing."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black ground, one orange accent and the same mix of sans and mono run through all three screens, which are clearly by the same hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The hero product mock-up, with a real query, an AI terminal mid-answer ('Axioming…') and dataset lists that fade out, is worth taking away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:12:41.466Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (Familiar dark developer-SaaS look: big left-aligned headline, orange and outline buttons, diagonal light streaks, a logo wall and a row of three problem cards.); concept 3 (A working query console and an AI incident terminal as the hero show the product clearly, but the idea is the usual 'show the product' approach of dev-tool sites, not one memorable idea.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 31,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-honeycomb",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.honeycomb.io/",
+      "link": "https://www.honeycomb.io/",
+      "title": "Honeycomb",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:45:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 23/45 concept 2, originality 2); library entry honeycomb taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "Nothing beyond 'observability for the AI era' carries through the page; with the terminal snippet and logo strip, any dev-tools brand could swap its logo in."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Spacing and the two-colour headline treatment are tidy, but the terminal demo is cut off awkwardly over the hero edge, with a large empty gap before the logo strip and tiny unreadable UI screenshots in the cards."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A textbook SaaS layout: a centred headline with two buttons, a customer-logo strip, then three pastel feature cards with product screenshots."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You know at once what it is and what to do: a clear headline, plain body copy and obvious demo and free-trial calls to action."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Blue accents and the same geometric sans run through every screen, but the green, yellow and blue cards bring in a palette the hero never sets up."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Little to take away beyond the familiar split-colour headline and pastel feature cards."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T11:13:27.363Z",
+        "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (Nothing beyond 'observability for the AI era' carries through the page; with the terminal snippet and logo strip, any dev-tools brand could swap its logo in.); originality 2 (A textbook SaaS layout: a centred headline with two buttons, a customer-logo strip, then three pastel feature cards with product screenshots.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 23,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-pinecone",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.pinecone.io/",
+      "link": "https://www.pinecone.io/",
+      "title": "Pinecone",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:44:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 24/45 concept 2, originality 2); library entry pinecone taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 24,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The 'give agents knowledge' message is clear, but apart from a dotted halftone field nothing in the visuals carries an idea, so another dev-tool brand's logo could be swapped in without anything feeling off."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The hairline grid frame, mono labels, code-tab panel and stat rows are tidy and consistently aligned, but there are large empty gaps between sections and nothing is refined beyond solid SaaS work."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Familiar developer-SaaS kit: a left-aligned headline with two buttons, a logo strip, a tabbed code block, a pricing calculator, and a blue accent on near-white."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the builder/business-leader toggle and the CTAs make it clear right away what the product is and what you can do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same grid lines, blue accent, mono eyebrow labels and type carry through all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Little to take away beyond the audience toggle at the top and the monospace {lower cost} tags; it is mostly a well-executed convention."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T11:14:03.419Z",
+        "reason": "Score 24/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The 'give agents knowledge' message is clear, but apart from a dotted halftone field nothing in the visuals carries an idea, so another dev-tool brand's logo could be swapped in without anything feeling off.); originality 2 (Familiar developer-SaaS kit: a left-aligned headline with two buttons, a logo strip, a tabbed code block, a pricing calculator, and a blue accent on near-white.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-folk",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.folk.app/",
+      "link": "https://www.folk.app/",
+      "title": "folk",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:41:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 27/45 concept 2, originality 2); library entry folk taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A clean pitch for an AI CRM with no single idea running through it; another SaaS logo could go in its place without anything feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tightly kerned grotesk headlines, mono bracket labels, a grain gradient behind the product shot and a ruled logo grid are all set with care and even spacing."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A centred headline and button over a product screenshot, then a logo wall and feature sections: the familiar SaaS pattern, with grain and hairline rules as the only accents."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, one dark CTA and the real product UI tell you at once what it is and what to do, and the sections below are clearly labelled."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The monochrome palette, hairline borders, grain-textured panels and the same display type carry from the hero to the logo grid and feature sections."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: grain gradients framing a crisp product UI, and a bordered logo grid with a stats cell, but little beyond that."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T11:15:26.169Z",
+        "reason": "Score 27/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A clean pitch for an AI CRM with no single idea running through it; another SaaS logo could go in its place without anything feeling off.); originality 2 (A centred headline and button over a product screenshot, then a logo wall and feature sections: the familiar SaaS pattern, with grain and hairline rules as the only accents.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-tana",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://tana.inc/",
+      "link": "https://tana.inc/",
+      "title": "Tana",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:40:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry tana taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Every screen sticks to one idea, an AI agent working inside a live video call, but it is told through standard product demos and is not especially memorable."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The serif headlines over a clean sans, the tidy chips and the detailed mock meeting and Linear interfaces are carefully spaced and aligned."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "This is a familiar SaaS layout: a pastel gradient hero card around a product screenshot, a row of logo chips, compliance badges, a centred testimonial and tabbed use cases."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the Download for Mac button and the meeting mock-up make it clear at once what the product is and what to do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The warm off-white background, serif and sans pairing and dark UI mock-ups carry through all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Staging the agent's output beside a realistic video-call grid is a neat demo, but there is little technique a designer would take away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:16:08.445Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (This is a familiar SaaS layout: a pastel gradient hero card around a product screenshot, a row of logo chips, compliance badges, a centred testimonial and tabbed use cases.); learnability 2 (Staging the agent's output beside a realistic video-call grid is a neat demo, but there is little technique a designer would take away.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-descript",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.descript.com/",
+      "link": "https://www.descript.com/",
+      "title": "Descript",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:36:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry descript taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The hero shows the actual idea, editing video by editing a transcript with an AI co-editor alongside, but the sections around it are generic and the idea doesn't stay with you after the hero."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight display serif, a disciplined wine-and-coral palette, and a clean product mock with an overlapping Underlord panel; the spacing and alignment hold up."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The layout is standard SaaS: eyebrow, centred headline with one CTA, product screenshot, logo strip, three testimonial cards, then tabbed features. Only the colour and serif give it a voice."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You know at once that it is an AI video editor and what to click; the transcript-plus-timeline mock says the same thing as the copy."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The maroon field, serif headlines and coral accents carry through all three screens, so they clearly come from one system."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only takeaway is the overlapping AI chat panel on the product shot; otherwise it is a well-executed but familiar SaaS page."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:17:16.268Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (The layout is standard SaaS: eyebrow, centred headline with one CTA, product screenshot, logo strip, three testimonial cards, then tabbed features. Only the colour and serif give it a voice.); learnability 2 (The only takeaway is the overlapping AI chat panel on the product shot; otherwise it is a well-executed but familiar SaaS page.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-lottiefiles",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://lottiefiles.com/",
+      "link": "https://lottiefiles.com/",
+      "title": "LottieFiles",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:34:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 25/45 originality 2, learnability 2); library entry lottiefiles taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'come alive with motion' line and the cast of shape characters set up an idea, but below the hero it turns into a standard product-marketing page."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Big grotesk headlines, even spacing and neat customer-case cards are competent and clean, but the components are stock SaaS."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Apart from the mascot illustration, it is the usual SaaS layout: a logo strip, feature cards, a dark product section with tabs and a big centred headline."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, hero art and sign-up buttons make it clear at once that this is a motion and animation product."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The bright, playful hero and colourful case cards sit awkwardly beside the dark, sober tool section, though the type and accent colour are shared."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only takeaway is the friendly geometric mascot group; the layout teaches nothing new."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:18:14.916Z",
+        "reason": "Score 25/45 → reject, below the floor on originality. Weakest: originality 2 (Apart from the mascot illustration, it is the usual SaaS layout: a logo strip, feature cards, a dark product section with tabs and a big centred headline.); learnability 2 (The only takeaway is the friendly geometric mascot group; the layout teaches nothing new.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-fillout",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.fillout.com/",
+      "link": "https://www.fillout.com/",
+      "title": "Fillout",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:33:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 originality 2, consistency 2); library entry fillout taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The anime-style city-and-sky hero gives a warm first impression, but no idea carries past the first screen; below it the logo could be any form or SaaS brand."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tidy type weights, consistent rounded cards and careful product mock-ups with dashed connector lines, all well aligned."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Apart from the illustrated backdrop it follows the standard SaaS pattern: a centred headline over an AI prompt box with suggestion chips, product tabs, a logo strip, review-score cards and two-column feature cards."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see at once what it is and what to do: the headline, the 'describe your form' box and 'Create form' lead, and the product tabs come next."
+          },
+          "consistency": {
+            "score": 2,
+            "reason": "The painted hero gives way to a plain grey-and-white SaaS layout on screens two and three, which share none of its look."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Little to take away beyond a painted scene behind a prompt box and the dashed-line mapping in the PDF mock-up."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:18:46.790Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Apart from the illustrated backdrop it follows the standard SaaS pattern: a centred headline over an AI prompt box with suggestion chips, product tabs, a logo strip, review-score cards and two-column feature cards.); consistency 2 (The painted hero gives way to a plain grey-and-white SaaS layout on screens two and three, which share none of its look.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 26,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-brex",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://www.brex.com/",
+      "link": "https://www.brex.com/",
+      "title": "Brex",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:32:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 concept 2, originality 2); library entry brex taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The orange accent and the card-on-a-desk hero are pleasant, but no single idea runs through the page; with a different logo it could be any fintech SaaS site."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Type weights, spacing and alignment are tidy, the hero render is crisp and the product mini-UIs inside the feature cards are carefully made."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The layout is standard SaaS: hero with an email capture, a grey logo wall, a row of five feature cards and three persona photo cards."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the orange Apply now button and the product image make it clear at once what Brex is and what to do next."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The orange-on-white palette, the grotesk type and the orange-graded photography stay the same across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only thing worth taking away is how the orange-tinted photos tie into the brand colour; the rest is familiar SaaS practice."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-03T11:19:32.913Z",
+        "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The orange accent and the card-on-a-desk hero are pleasant, but no single idea runs through the page; with a different logo it could be any fintech SaaS site.); originality 2 (The layout is standard SaaS: hero with an email capture, a grey logo wall, a row of five feature cards and three persona photo cards.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 26,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-ladybird",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://ladybird.org/",
+      "link": "https://ladybird.org/",
+      "title": "Ladybird",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:26:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 25/45 originality 2, learnability 2); library entry ladybird taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'truly independent browser' message is clear, and the hero screenshot cleverly shows the browser open on the Coccinellidae Wikipedia page, but little else on the page carries that idea."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The light grotesk headlines, generous spacing and tidy alignment are well done, but the glossy purple pill button and the plain three-column block look stock."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "It is a familiar SaaS layout: a purple-violet gradient wash, a big headline with a download button, a product screenshot, then a dark gradient band with three feature columns."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see at once what it is (an independent browser) and what to do (download for macOS), and the manifesto copy and feature columns back that up."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The type and purple palette hold across all three screens, but the dark gradient band shifts into a more generic template register."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Beyond using a self-referential ladybird page as the product screenshot, there is no specific technique a designer would take away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:21:07.347Z",
+        "reason": "Score 25/45 → reject, below the floor on originality. Weakest: originality 2 (It is a familiar SaaS layout: a purple-violet gradient wash, a big headline with a download button, a product screenshot, then a dark gradient band with three feature columns.); learnability 2 (Beyond using a self-referential ladybird page as the product screenshot, there is no specific technique a designer would take away.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 28,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "library-fellow",
+      "source": "library",
+      "sourceName": "Library (hand-curated)",
+      "url": "https://fellowproducts.com/",
+      "link": "https://fellowproducts.com/",
+      "title": "Fellow",
+      "publishedAt": null,
+      "foundAt": "2026-11-13T17:21:00+08:00",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 28/45 originality 2, learnability 2); library entry fellow taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A consistent premium matte-black-and-steel product world comes through, but no single idea runs through the page beyond seasonal gift-guide merchandising, and 'Everyday Magic' never shows up visually."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Product photography and the reflective mixology still life are art-directed with care, and type and spacing are clean and even, though the large cookie modal with its dimmed overlay hides the middle of every screen."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The layout is standard e-commerce: a mega-nav, a hero image grid, a 'Shop by category' carousel and a 'Best Sellers' carousel with Shop All pills, so the distinctiveness comes from the photos, not the design."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You know straight away what the site sells and how to shop it, with clear section headings and calls to action."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The neutral grey backgrounds, dark pill buttons, one sans-serif and the matte product styling hold together on all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only takeaway is product still-life art direction; the interface itself teaches no technique."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T11:23:26.929Z",
+        "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (The layout is standard e-commerce: a mega-nav, a hero image grid, a 'Shop by category' carousel and a 'Best Sellers' carousel with Shop All pills, so the distinctiveness comes from the photos, not the design.); learnability 2 (The only takeaway is product still-life art direction; the interface itself teaches no technique.)",
+        "input": "fresh capture (site-capture.mjs, 3 screens)",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 25,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
     }
   ],
   "updatedAt": "2026-12-03T08:01:26.534Z"
