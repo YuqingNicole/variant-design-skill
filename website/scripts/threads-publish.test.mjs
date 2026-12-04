@@ -46,7 +46,7 @@ test('the prompt says when the capture checked that the page did not move, and s
   assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { file: '/s.png', moved: [null, true, true], gate: null }), /entry button/);
 });
 
-test('a run records every decision, adds the preview, and keeps unreadable sites pending', async () => {
+test('a run records every decision, adds the preview or the measured colours, and keeps unreadable sites pending', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   const candidates = [
@@ -55,28 +55,33 @@ test('a run records every decision, adds the preview, and keeps unreadable sites
     cand('9', 'https://snapa.sites.uprock.pro/'), cand('10', 'https://maybe.example/'),
   ];
   await fs.writeFile(inbox, JSON.stringify({ candidates })); await fs.writeFile(data, source); await fs.writeFile(previews, '{"old":{"image":"https://o/x.png"}}');
-  const asked = [];
+  const asked = [], palettes = [];
   const io = {
     page: async url => url.includes('gone') ? { status: 404, url, html: '' } : url.includes('flaky') ? Promise.reject(new Error('timeout')) : { status: 200, url, html: url.includes('bare') ? '<html></html>' : html },
-    screenshot: () => '/s.png', size: async () => ({ width: 1200, height: 630 }),
+    screenshot: () => '/s.png', size: async () => ({ width: 1200, height: 630 }), palette: async shot => { palettes.push(shot); return ['#f4f1ea', '#111111', '#c8452d']; },
     ask: prompt => { asked.push(prompt); return prompt.includes('gate.example') ? '{"vetoes": ["broken"], "reason": "A verification gate covers the page."}' : prompt.includes('maybe.example') ? scored(MID, { ...good, name: 'Maybe' }) : scored(HIGH); },
   };
   const result = await run({ inbox, data, previews, io, now: new Date('2026-11-17T01:00:00Z') });
-  assert.equal(asked.length, 3, 'only the readable sites reach the model; a site-builder subdomain never does');
+  assert.equal(asked.length, 4, 'only the readable sites reach the model; a site-builder subdomain never does');
   const stored = JSON.parse(await fs.readFile(inbox, 'utf8')), by = id => stored.candidates.find(c => c.id === id);
   assert.deepEqual([by('1').status, by('1').entry, by('1').reviewedAt], ['published', 'acme', '2026-11-17']);
   assert.match(by('2').reason, /no website/); assert.match(by('3').reason, /already has this site \(old\)/);
-  assert.match(by('4').reason, /HTTP 404/); assert.match(by('5').reason, /no share preview/);
+  assert.match(by('4').reason, /HTTP 404/); assert.deepEqual([by('5').status, by('5').entry], ['published', 'bare'], 'a site with no share image is screened, not rejected for it');
   assert.equal(by('6').status, 'pending'); assert.equal(by('7').reason, 'Veto broken: A verification gate covers the page.'); assert.equal(by('8').reason, 'earlier');
   assert.match(by('9').reason, /^Veto template: snapa\.sites\.uprock\.pro is a site-builder subdomain/);
   assert.deepEqual([by('10').status, by('10').draft.id, by('10').draftPreview.image, by('10').screening.total], ['review', 'maybe', 'https://cdn.acme.example/og.png', 32]);
   assert.equal(by('1').screening.total, 36);
-  const entry = readItems(await fs.readFile(data, 'utf8')).at(-1);
+  const entry = readItems(await fs.readFile(data, 'utf8')).find(i => i.id === 'acme');
   assert.deepEqual([entry.id, entry.url, entry.kind, entry.designer, entry.via, entry.source], ['acme', 'https://acme.example/', 'official-site', null, 'https://www.threads.com/@u/post/1', 'link-only']);
   const p = JSON.parse(await fs.readFile(previews, 'utf8'));
   assert.equal(p.acme.image, 'https://cdn.acme.example/og.png'); assert.equal(p.acme.fetchedAt, '2026-11-17'); assert.ok(p.old);
   assert.deepEqual([p.acme.width, p.acme.height], [1200, 630], 'the preview keeps its image size for the feed');
-  assert.match(report(result), /Accepted 1, rejected 6, left pending 1, held for review 1\./);
+  assert.match(report(result), /Accepted 2, rejected 5, left pending 1, held for review 1\./);
+  // The text card's colours come from our own capture; nothing of it is stored but the hex values, and no preview is made up.
+  const bare = readItems(await fs.readFile(data, 'utf8')).find(i => i.id === 'bare');
+  assert.deepEqual(bare.palette, ['#f4f1ea', '#111111', '#c8452d']); assert.deepEqual(palettes, ['/s.png'], 'only the site without a share image is measured');
+  assert.equal(entry.palette, undefined, 'a site with a share image keeps its preview and gets no palette');
+  assert.equal(p.bare, undefined);
   assert.equal(JSON.parse(await fs.readFile(previews, 'utf8')).maybe, undefined, 'a held site adds no preview yet');
 });
 
@@ -148,4 +153,14 @@ test('a portfolio lead is screened on its cover, publishes a portfolio-post entr
   const again = JSON.parse(await fs.readFile(inbox, 'utf8')); again.candidates.push({ id: 'e', link: link('1111111'), portfolio: post('1111111'), status: 'pending' }); await fs.writeFile(inbox, JSON.stringify(again));
   await run({ inbox, data, previews, io, now: new Date('2026-12-04T02:00:00Z') });
   assert.match(JSON.parse(await fs.readFile(inbox, 'utf8')).candidates.find(c => c.id === 'e').reason, /already has this post \(behance-1111111\)/);
+});
+
+test('a held site with no share image keeps its colours in the draft and has no draft preview', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://plain.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const io = { page: async url => ({ status: 200, url, html: '<title>Plain</title>' }), screenshot: () => ({ file: '/s.png', moved: [null, true, true] }), ask: () => scored(MID, { ...good, name: 'Plain' }), palette: async () => ['#ffffff', '#000000', '#3355ff'], size: async () => { throw new Error('no image to size'); } };
+  await run({ inbox, data, previews, io, now: new Date('2026-12-04T01:00:00Z') });
+  const row = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates[0];
+  assert.deepEqual([row.status, row.draft.palette, row.draftPreview], ['review', ['#ffffff', '#000000', '#3355ff'], undefined]);
 });

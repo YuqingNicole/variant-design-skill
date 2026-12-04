@@ -536,3 +536,32 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-page-gap{color:var(--site-muted);font-size:16px}
 /* Phones: the arrows alone, so previous, the numbers and next stay on one line; the words remain for screen readers. */
 @media(max-width:650px){.insp-pages button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.insp-pages button{padding:0 12px}}
+/* Text card (2026-12-04): a site with no share image shows its domain, name and focus on paper, and a strip of the main colours our
+   screening measured on its first screens, edge to edge like a paint chip. The swatch colours are the site's (data), not tokens. */
+div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:0;background:var(--site-card)}
+.insp-text-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:var(--space-5);overflow:hidden}
+.insp-thumb-text .insp-thumb-tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;color:var(--site-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.insp-thumb-text b{margin-top:auto;font-family:var(--font-display);font-weight:400;line-height:1.05;letter-spacing:-.015em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.insp-thumb-text .insp-text-body span{max-width:44ch;color:var(--site-muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.insp-swatches{display:flex;flex:none;height:22%;min-height:28px;margin:0;padding:0;list-style:none;border-top:1px solid var(--site-line)}
+.insp-swatches li{flex:1;min-width:0;display:flex;align-items:flex-end;padding:0 0 10px 12px}
+.insp-swatches li+li{box-shadow:inset 1px 0 0 var(--site-line)}
+.insp-swatches code{font-family:var(--font-mono);font-size:12px;letter-spacing:.02em;background:none;padding:0}
+.inspiration-page .insp-feed .insp-thumb-text b{font-size:clamp(26px,2.4vw,34px)}
+.inspiration-page .insp-feed .insp-thumb-text :is(span,.insp-thumb-tag){font-size:12px}
+:is(.insp-detail-media,.insp-shot)>div.insp-thumb.insp-thumb-text{padding:0}
+:is(.insp-detail-media,.insp-shot)>.insp-thumb-text .insp-text-body{padding:var(--space-6)}
+:is(.insp-detail-media,.insp-shot)>.insp-thumb-text b{font-size:clamp(36px,5vw,64px)}
+:is(.insp-detail-media,.insp-shot)>.insp-thumb-text .insp-text-body span{font-size:16px;-webkit-line-clamp:3}
+:is(.insp-detail-media,.insp-shot)>.insp-thumb-text .insp-swatches{height:26%;min-height:56px}
+.insp-detail-visual .insp-thumb-text .insp-thumb-tag{display:block}
+.insp-text-shot figcaption{color:var(--site-muted)}
+@media(max-width:650px){
+ .insp-text-body{padding:var(--space-3);gap:4px}
+ .inspiration-page .insp-feed .insp-thumb-text b{font-size:20px}
+ .inspiration-page .insp-feed .insp-thumb-text .insp-text-body span{display:none}
+ :is(.insp-detail-media,.insp-shot)>.insp-thumb-text .insp-text-body{padding:var(--space-4)}
+ :is(.insp-detail-media,.insp-shot)>.insp-thumb-text b{font-size:32px}
+ :is(.insp-detail-media,.insp-shot)>.insp-thumb-text .insp-text-body span{font-size:14px;-webkit-line-clamp:2}
+ .insp-swatches li{padding:0 0 6px 6px}
+}

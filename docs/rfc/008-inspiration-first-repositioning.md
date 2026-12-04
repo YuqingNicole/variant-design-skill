@@ -186,3 +186,13 @@
 「喜剧」不设分类：它是语气，2026-11-28 去掉 Humor 也是这个理由；而且库里的 AI 短片大多是搞笑的，设了也几乎装下所有条目，起不到筛选作用。旧分类（Craft、Generative、Real-time、Live action、Humor）的记录如果再出现，`inspiration-sections.ts` 把它们归进最接近的新类，不会掉进动态设计。库里现在 7 条都标 Animation，其中几条写实风格的（Marcel、JAILBIRD 等）是否改成 Live-action style 要看过视频再定，这次没改。
 
 **发现**：X 的关键词组改成找作者自己发的 AI 短片（"ai short film"、"made with" + 模型名 + short film/episode、#aifilm/#aishortfilm、"ai music video"/"ai skit"/"ai series"），共用排除词换成 AI 圈的噪音（`-vs -prompt -tutorial -#ad -sponsored -#dreaminacpp -masterpiece -"early access" -workflow -fanmade` 等）；正文预过滤不再因为点名模型版本就跳过（成片署名里常写“Seedance 2.5”），改为跳过模型展示和对比、“Prompt in CS👇”这类提示词引流、过程帖、创作者计划标签和“this video is literally a masterpiece, made with seedance”模板。作者名单重建：保留库里 AI 条目的作者（Nexoxh、niceaunties），新加 8 位在 Ego Lite 里看过近期视频的 AI 创作者；原来 38 位做人手作品的作者移进 `declined`，写明范围外。YouTube 的关键词也换成 AI 短片。名单和过程见 `docs/x-discovery.md`。
+
+### 没有分享图的网站：文字卡（2026-12-04，维护者批准）
+
+以前网站筛选（`threads-publish.mjs`，周更画廊和 Threads 共用）遇到没有 og/twitter 分享图的网站，只因为这一条就拒（`The site publishes no share preview image`）。原因是卡片和详情页没有图可放，而第 5 节不许用我们自己截的第三方网站截图代替。现在改为：
+
+- **照常筛选**：仍然用无头 Chrome 截前三屏给模型打分（素材识别标准，`docs/benchmark.md`），截图只用于打分和量颜色，留在这次运行的临时目录里，跑完删除，从不提交、不发布。
+- **只留颜色值**：没有分享图的网站，在删除截图之前从截图里量出最多 5 个主要颜色（一般 3–5 个，页面颜色少于 3 种时就只有一两个）（`website/scripts/site-palette.mjs`：按面积排序，跳过屏与屏之间的灰线，CIELAB 距离太近的合并），条目里只存十六进制值（`palette`）。不存截图、缩略图或任何裁切。
+- **文字卡**：卡片和详情页显示网站名（展示衬线体）、一句「研究什么」、出版者/域名，以及这几个颜色的色条（手机上的列表卡片太小，不显示「研究什么」，详情页照常显示）；详情页用同样的文字卡代替主图，说明文字写明「这里只用文字和色块，不展示原站的任何图片」。首页、分类页、合集页和详情页共用同一个组件（`InspirationPage.tsx` 的 `TextCard`）。
+
+这符合第 5 节：页面上没有任何第三方图片，也没有我们截的图。颜色值是我们测得的事实描述，不是对方的素材。已经有分享图的网站不变，仍显示对方公开的分享预览；库里原来就没有分享图的三条（`lovable`、`aesop`、`nothing`）也改成文字卡，只是没有色条。重新筛选那批只因没有分享图被拒的网站，结果见 `docs/research/2026-12-04-text-card-rescreen.md`。

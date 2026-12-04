@@ -10061,6 +10061,87 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/northeast-tomato"
+  },
+  {
+    "id": "dapan",
+    "name": "Damián Panes",
+    "category": "landing",
+    "tag": "Developer",
+    "url": "https://www.dapan.es/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏：深色背景上的抖动像素等距棋盘，棋子即导航，标签\"Socials\"\"About me\"\"Articles\"\"KeroKero\"，底部提示\"Drag to move around\" → 滚动后棋盘平移，棋子逐渐移出画面 → 只剩空棋盘，边缘以逐级变稀的抖动点融入黑色背景。可学习：用单色抖动统一插画与界面，把导航放进可探索的场景里。",
+      "en": "First screen: a dithered isometric chessboard on black, where the pieces are the navigation, labelled \"Socials\", \"About me\", \"Articles\" and \"KeroKero\", with \"Drag to move around\" below → scrolling pans the board and the pieces slide out of frame → an empty board whose edges dissolve into black through gradually thinner dither. To study: one-colour dithering that ties illustration and UI together, and navigation placed inside a scene you explore."
+    },
+    "application": {
+      "zh": "个人作品集、创意开发者网站、探索式导航",
+      "en": "Personal portfolios, creative developer sites, navigation you explore"
+    },
+    "publisher": "Damián Panes",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T08:03:18.278Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/damian-panes",
+    "palette": [
+      "#0c0c0e",
+      "#c8ffe8"
+    ]
+  },
+  {
+    "id": "dropdeadgenerous",
+    "name": "Drop Dead Generous",
+    "category": "landing",
+    "tag": "Knowledge",
+    "url": "https://dropdeadgenerous.org/",
+    "source": "link-only",
+    "focus": {
+      "zh": "黄色首屏，大写标题\"ONE [GOOD] THING LEADS TO ANOTHER\"中部分字母换成像素体和哥特体 → 底部胶囊导航\"Grants / Talks / Dispatches\"配表情图标 → 灰底宣言\"DROP DEAD GENEROUS IS A GLOBAL EXPERIMENT IN GENEROSITY\"，\"$500 GRANTS\"\"TALKS\"\"DISPATCHES\"分别用黄、紫、绿高亮，对应导航 → 系统窗口样式的\"ddg_launch_day.mp4\"装着表情包 GIF；右下角浮动订阅窗\"Kind $h*t. Emailed. Weekly. Ish.\"",
+      "en": "Yellow hero, uppercase 'ONE [GOOD] THING LEADS TO ANOTHER' with some letters swapped for pixel and blackletter glyphs → emoji pill nav 'Grants / Talks / Dispatches' → grey manifesto 'DROP DEAD GENEROUS IS A GLOBAL EXPERIMENT IN GENEROSITY', with '$500 GRANTS', 'TALKS' and 'DISPATCHES' highlighted yellow, purple and green to match the nav → OS-window 'ddg_launch_day.mp4' holding a meme GIF; floating 'Kind $h*t. Emailed. Weekly. Ish.' newsletter window"
+    },
+    "application": {
+      "zh": "非营利或使命型网站：用高亮色把宣言关键词和导航分区对应起来",
+      "en": "Nonprofit or mission sites: highlight colours that link manifesto keywords to nav sections"
+    },
+    "publisher": "Drop Dead Generous",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T08:03:18.278Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/drop-dead-generous/",
+    "palette": [
+      "#f1f1f2",
+      "#fcff51",
+      "#2c2c2c"
+    ]
+  },
+  {
+    "id": "hyllhotel",
+    "name": "Hyll",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://hyllhotel.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "居中的窄体衬线标志「HYLL」配「BOOK NOW」按钮，下方是暖调圆角大图，壁灯照着扶手椅 → 滚动时图片散开、模糊景深，围绕一段固定的居中文字：小号大写标签「HYLL IS A HOTEL IN THE COTSWOLDS」，正文衬线中夹粗体无衬线大写「SLOW DOWN」「MAKE YOURSELF AT HOME」→ 弹珠、多米诺、壁炉等照片在文字周围漂入，焦点时虚时实",
+      "en": "Centred condensed-serif 'HYLL' wordmark with a 'BOOK NOW' pill over a warm, rounded hero of a lamp-lit armchair → on scroll the photos scatter and blur around a pinned centred statement: small-caps 'HYLL IS A HOTEL IN THE COTSWOLDS', then serif body with bold sans caps for 'SLOW DOWN' and 'MAKE YOURSELF AT HOME' → photos of marbles, dominoes and a fireplace drift past the text, moving in and out of focus"
+    },
+    "application": {
+      "zh": "酒店、餐厅等讲究氛围的生活方式品牌官网",
+      "en": "Hotel, restaurant and other mood-led lifestyle brand sites"
+    },
+    "publisher": "Hyll",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T08:03:18.278Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/hyll/"
   }
 ];
 
