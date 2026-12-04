@@ -9548,6 +9548,80 @@
       "reason": "Score 39/45 → accept. Weakest: concept 4 (The page reads like an engineer's drafting sheet: blueprint grid rules with crosshair marks, keyboard-shortcut chips on every button and real editor screenshots all say 'a precise tool for builders', though the two-product split weakens a single idea.); originality 4 (Product cards styled as app-store listings with a founding year, and the visible construction-grid framework, set it apart from typical dev-tool gradients, even though the feature-accordion sections are familiar.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
       "by": "library re-score 2026-12-03"
+    },
+    "behance-245685841": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 35,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea, 'Collect the odd', runs through everything: the deliberately wrong letterforms in the headline match the patchwork of mismatched patterns on each wooden character."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The four corners frame the shelf of figures cleanly, the type sizes and spacing are controlled, and the painted surfaces hold up close; a few mixed sticker-like pattern edges look a little generic."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The custom display face with odd glyphs (a C-like E, an angled cut in the C) and the folk-meets-Memphis painted block figures give the brand a voice of its own, though painted art toys are a familiar genre."
+        },
+        "extensibility": {
+          "score": 3,
+          "reason": "The pattern library and quirky type look like they could carry onto other pieces, but the cover shows only this one key visual, so packaging and other applications cannot be checked."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "One primary-plus-pink palette, recurring polka dots and stripes, and the bristly 'BIZARRE' wordmark and blob mascot all read as one hand."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two things to take away: use letterforms that are a little wrong to say 'odd' in the type itself, and line the characters up on one shelf so the cover reads like a collector's display."
+        }
+      },
+      "at": "2026-12-04T02:24:19.283Z",
+      "reason": "Score 35/45 → accept. Weakest: extensibility 3 (The pattern library and quirky type look like they could carry onto other pieces, but the cover shows only this one key visual, so packaging and other applications cannot be checked.); concept 4 (One idea, 'Collect the odd', runs through everything: the deliberately wrong letterforms in the headline match the patchwork of mismatched patterns on each wooden character.)",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "portfolio-post screening 2026-12-04"
+    },
+    "behance-246592531": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 36,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "A sea-creature secret runs through the whole set: a jellyfish whose tentacles trail off the wordmark, rings nested in sea urchins in an egg carton, and a coral-branch ring in a velvet box."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "A tight condensed serif mixes roman \"siren's\" with italic \"secret\", the grotesk metadata is set small and consistent, and the cream panels are aligned with care; the small collateral is too small to check up close."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Spiky urchins in a pulp egg carton used as a ring display, plus a hand-drawn jellyfish mark, avoid the glossy stock-AI jewellery look."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The wordmark comes first and the product shots second, and the line \"ai+design for a jewelry brand\" says exactly what it is."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The cream ground, black mark, muted sea-green and sand photography, and the same header layout on every panel read as one hand."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Pairing an ordinary package (an egg carton) with a natural texture (urchin spines) to stage a product, and switching from roman to italic inside one wordmark, are both easy to take away."
+        }
+      },
+      "at": "2026-12-04T02:24:19.283Z",
+      "reason": "Score 36/45 → accept. Weakest: concept 4 (A sea-creature secret runs through the whole set: a jellyfish whose tentacles trail off the wordmark, rings nested in sea urchins in an egg carton, and a coral-branch ring in a velvet box.); craft 4 (A tight condensed serif mixes roman \"siren's\" with italic \"secret\", the grotesk metadata is set small and consistent, and the cream panels are aligned with care; the small collateral is too small to check up close.)",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "portfolio-post screening 2026-12-04"
     }
   },
   "unscored": {
