@@ -1234,5 +1234,14 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-03"
+  },
+  "northeasttomato": {
+    "image": "https://cdn.prod.website-files.com/69e63e5237b365d9ccb9184f/69e778245e250b3d47532b8a_d3e7a18e801930ae6555f258d5cff46a_Northeast%20OG%20Image.jpg",
+    "title": "Northeast Tomato | California Tomatoes, NJ Canning",
+    "description": "Canned tomato manufacturer since 2015. California-grown tomatoes processed in Paterson, NJ. Private label & institutional orders available.",
+    "lang": "en",
+    "width": 1920,
+    "height": 1008,
+    "fetchedAt": "2026-12-04"
   }
 }
