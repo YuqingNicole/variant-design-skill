@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-04T18:00:00.000Z",
+  "updatedAt": "2026-12-04",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -2574,6 +2574,23 @@
         "sourceName": "Variant Design's own hand curation",
         "link": "https://www.notion.com/help/guides/creating-a-page",
         "title": "Notion · First page"
+      }
+    },
+    {
+      "id": "site-csswinner-novapharm-com-au",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (30/45) and decided by the owner: rejected, the concept is only hinted and the hero is a familiar agency layout",
+      "labelSource": "owner 2026-12-04 (review band)",
+      "candidate": {
+        "id": "csswinner-novapharm-com-au",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/nova-pharmaceuticals/19605/",
+        "link": "https://novapharm.com.au/",
+        "title": "Nova Pharmaceuticals"
       }
     }
   ]

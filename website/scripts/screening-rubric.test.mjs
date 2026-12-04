@@ -138,6 +138,7 @@ const POSTS = [
   { id: 'x-jsngr-648801', promo: true, quote: 'we design and build @mainframe inside of Mainframe', text: "we design and build @mainframe inside of Mainframe\n\nhere's our full frontend and backend running on our canvas" },
   { id: 'x-abduzeedo-262917', promo: true, quote: 'Fun effects created in just a few clicks with', text: 'Fun effects created in just a few clicks with https://t.co/mbr7KhrzqS. I love typography and kinetic type, so why not make them easy to build?' },
   { id: 'x-tanglele0318-961255514378', promo: true, quote: '封装成skill开源出来，欢迎体验', text: '之前这个风格的代码建模演示视频意外获得了不少关注，这两天得空封装成skill开源出来，欢迎体验😆' },
+  { id: 'x-sumitxbravo-781327', promo: false, quote: 'Available now! 👇', text: 'A garden behind glass. 🌼✨\n✦ Built with React Native, @expo, and WebGPU\n\nAvailable now! 👇 https://t.co/tp6OcVTxO0' },
   { id: 'paper-widgets', promo: true, quote: 'Free prompt here ↓', text: 'I love minimalistic cards\n\nFree prompt here ↓' },
   { id: 'x-kirtanlb-639231', promo: true, quote: 'project files link in the comments', text: 'now you can open the exact files and skip the guessing.\n\nproject files link in the comments ↓' },
 ];
@@ -237,6 +238,9 @@ test('rubricFor sends interface, functional pages and UI details to the product 
   assert.equal(r('practice', 'Interaction', { medium: '3d', components: [] }), 'design');                            // Sheep pasture
   assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['toggle'], styles: ['rendered-3d'] }), 'design');  // a three.js apartment
   assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['button'], pageTypes: ['homepage'] }), 'design');  // a homepage hero
+  // Peel. Cut. Uncover. (#412 follow-up): a die-cut newspaper collage whose peel-all button only triggers it is expressive work.
+  assert.equal(r('practice', 'Interaction', { medium: 'web-app', components: ['button'], styles: ['editorial', 'texture', 'photographic'] }), 'design');
+  assert.equal(r('practice', 'Interaction', { medium: 'mobile-app', components: ['button'], pageTypes: ['onboarding'], styles: ['glass', 'texture'] }), 'product');  // sumitXbravo's garden onboarding
   assert.equal(r('practice', 'Interaction', { medium: 'website', components: [] }), 'design');
   assert.equal(r('practice', 'Interaction', { medium: 'web-app', components: ['carousel'] }), 'design');                        // a pop-up book of rooms
   assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['card', 'chart'] }), 'product');
