@@ -108,3 +108,13 @@ Moves: unscored → accept 13, unscored → review 4, reject → accept 5, rejec
 | `x-jeetnirnejak-591984` | Date range picker on a spring | ui-detail | unscored | accept 36 | consistency 3, originality 3 |
 | `x-samselikoff-101208` | One spinner for buttons, inputs and text | ui-detail | unscored | accept 34 | originality 2, clarity 4 |
 | `x-sumitxbravo-781327` | A garden behind glass: a four-screen onboarding  | ui-detail | accept 39 | veto promo |  |
+
+## Follow-ups (owner, 2026-12-04)
+
+The owner settled the three entries listed above under "Probably wrong".
+
+- **Peel. Cut. Uncover.** (`x-yanliudesign-611902`) is an expressive piece, not a UI detail. `rubricFor` now keeps Interaction posts with a print- or photo-led style (`EXPRESSIVE_STYLES`: `rendered-3d`, `editorial`, `photographic`) on the design rubric; their buttons only trigger the piece. Among published entries this moves only Peel (43 → 42 UI details on the product rubric). It was re-scored on the design rubric from the same 6-frame contact sheet and the post text: **accept 35** (concept 4, craft 4, originality 4, hierarchy 3, consistency 4, learnability 4), the same total as the 2026-12-03 design reading. The product record (reject 27) is kept as `previous`.
+- **sumitXbravo's garden onboarding** (`x-sumitxbravo-781327`, owner-added) is not promo. The post reads "A garden behind glass. 🌼✨ ✦ Built with React Native, @expo, and WebGPU / Available now! 👇", and the link is the post's own video (`t.co` resolves to `/status/2128390151860781327/video/1`). `NOT_PROMO` now quotes it as a maker showing their own app's screens, and `screening-rubric.test.mjs` holds the verbatim text on the not-promo side. Re-scored on the product rubric: **no veto, review 33** (clarity 4, craft 4, interaction 3, consistency 4, learnability 3, originality 4). It stays published; the score only places it in the Curated order.
+- **Notion · First page** stays published at 25: a low score ranks it lower and takes nothing down.
+
+Both re-scores are single model readings, as in the main run.

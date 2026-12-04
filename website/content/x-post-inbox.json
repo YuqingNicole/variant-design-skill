@@ -2536,50 +2536,47 @@
       "entry": "x-yanliudesign-611902",
       "reviewedAt": "2026-12-02",
       "libraryScore": {
-        "rubric": "product",
-        "band": "reject",
-        "total": 27,
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
         "max": 45,
         "vetoes": [],
         "scores": {
-          "clarity": {
-            "score": 2,
-            "reason": "An interactive collage toy, not a product screen: the only controls are two tiny 'peel all' and 'fresh sheet' pills, and nothing tells you that drawing on the page cuts a window through it."
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through every frame: you draw a shape and cut it out of a printed editorial page to uncover a summer photo collage underneath, and the copy ('Nothing stays covered for long', 'Whatever shape you draw, that is the window you get') says the same thing."
           },
           "craft": {
             "score": 4,
-            "reason": "The editorial typewriter layout, paper texture, binder-clip staging and curling peel are carefully made and match one another."
-          },
-          "interaction": {
-            "score": 3,
-            "reason": "Drawing a freehand shape to die-cut the page and show a photo beneath is a playful gesture, but it serves expression, not a usage problem, and gives no feedback beyond the reveal."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "The paper, cut-outs and controls hold together as one piece, but there is only a single screen to judge."
-          },
-          "learnability": {
-            "score": 2,
-            "reason": "Beyond a peel-and-cut reveal effect, a product designer has little they could reuse to make a screen clearer or easier to use."
+            "reason": "The typewriter serif layout has deliberate columns and rules, the binder-clip sheet and the page-curl peel read as physical paper, and the cut-outs keep clean edges, though the frames are too small to check fine detail."
           },
           "originality": {
             "score": 4,
-            "reason": "Freehand die-cut windows into a printed page are a fresh, tactile treatment, with no stock AI look."
+            "reason": "A die-cut interaction where freehand drawn shapes become windows into a photo collage is a treatment we have not seen, and nothing in it looks like stock AI output."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and the 'peel all' and 'fresh sheet' controls make the interaction clear, but the body copy is placeholder-like and the collage soon buries the page."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The cream paper, black typewriter type and the photo cut-outs form one system from the first frame to the last."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Worth taking away: a drawn path used as a clipping mask to reveal a layer below, a page-curl peel transition, and copy that describes the interaction itself."
           }
         },
-        "below": [
-          "clarity"
-        ],
-        "at": "2026-12-04T04:22:01.402Z",
-        "reason": "Score 27/45 → reject, below the floor on clarity. Weakest: clarity 2 (An interactive collage toy, not a product screen: the only controls are two tiny 'peel all' and 'fresh sheet' pills, and nothing tells you that drawing on the page cuts a window through it.); learnability 2 (Beyond a peel-and-cut reveal effect, a product designer has little they could reuse to make a screen clearer or easier to use.)",
+        "at": "2026-12-04T07:25:54.214Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The headline and the 'peel all' and 'fresh sheet' controls make the interaction clear, but the body copy is placeholder-like and the collage soon buries the page.); concept 4 (One clear idea runs through every frame: you draw a shape and cut it out of a printed editorial page to uncover a summer photo collage underneath, and the copy ('Nothing stays covered for long', 'Whatever shape you draw, that is the window you get') says the same thing.)",
         "input": "6-frame contact sheet (x-media.json video) + post text",
-        "by": "product-UI re-score 2026-12-04 (product rubric)",
+        "by": "#412 follow-up 2026-12-04 (design rubric: expressive piece, rubricFor)",
         "previous": {
-          "rubric": "design",
-          "band": "accept",
-          "total": 35,
+          "rubric": "product",
+          "band": "reject",
+          "total": 27,
           "vetoes": [],
-          "by": "library re-score 2026-12-03"
+          "by": "product-UI re-score 2026-12-04 (product rubric)"
         }
       }
     },
@@ -12425,23 +12422,48 @@
       "reviewedAt": "2026-12-04",
       "libraryScore": {
         "rubric": "product",
-        "band": "reject",
-        "total": null,
+        "band": "review",
+        "total": 33,
         "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-04T04:30:19.418Z",
-        "reason": "Veto promo: The post ends with \"Available now! 👇\" pointing to a link, so it reads as a release or sale of this React Native/WebGPU onboarding piece, and the frames work as its demo rather than as a shown piece of work.",
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each onboarding screen is easy to read: a small time-of-day label, a bold two-line headline, one supporting sentence, Skip at the top and Next at the bottom, but the body text loses contrast where it sits over the flowers."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The type scale, the glass blur over the garden and the colour grading from morning to night are deliberate, but the small grey body copy and the tiny progress dots are hard to read against the busy background."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Moving through the screens changes the light from morning to golden hour, dusk and night, and the last button turns into Get started, but the frames show nothing beyond a standard paged onboarding."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All the screens share one layout, one type system and one control set, and the dark night screen still reads as the same hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Using time of day as the onboarding progress, so the background tells you how far you are, is a reusable idea, though mostly an atmospheric one."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A live WebGPU flower field behind frosted glass that changes with the time of day is an unusual treatment for onboarding screens."
+          }
+        },
+        "at": "2026-12-04T07:25:54.227Z",
+        "reason": "Score 33/45 → review. Weakest: interaction 3 (Moving through the screens changes the light from morning to golden hour, dusk and night, and the last button turns into Get started, but the frames show nothing beyond a standard paged onboarding.); learnability 3 (Using time of day as the onboarding progress, so the background tells you how far you are, is a reusable idea, though mostly an atmospheric one.)",
         "input": "6-frame contact sheet (x-media.json video) + post text",
-        "by": "product-UI re-score 2026-12-04 (product rubric)",
+        "by": "#412 follow-up 2026-12-04 (product rubric: a maker showing their own app is not promo)",
         "previous": {
-          "rubric": "design",
-          "band": "accept",
-          "total": 39,
-          "vetoes": [],
-          "by": "maintainer add 2026-12-04, calibrated rubric"
+          "rubric": "product",
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "product-UI re-score 2026-12-04 (product rubric)"
         }
       }
     },

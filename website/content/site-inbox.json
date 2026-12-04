@@ -5720,41 +5720,7 @@
       "title": "Nova Pharmaceuticals",
       "publishedAt": "2026-11-24T00:00:00.000Z",
       "foundAt": "2026-12-04T07:00:34.553Z",
-      "status": "review",
-      "reason": "Score 30/45 → review. Weakest: concept 3 (The blue capsule in the hero turns into a whole screen of blue, which ties to 'Bringing Medicine Closer', but the idea is only hinted at in three screens, not carried through.); originality 3 (The single-colour blue system and the statement framed by a broken circle feel fresh for pharma, but the hero photo with a pill nav and corner CTA is a familiar agency layout.)",
-      "draft": {
-        "id": "novapharm-com",
-        "name": "Nova Pharmaceuticals",
-        "category": "landing",
-        "tag": "Commerce",
-        "url": "https://novapharm.com.au/",
-        "source": "link-only",
-        "focus": {
-          "zh": "顶部蓝色“PRODUCT RECALL”提示条 → 主视觉：侧脸女性捏着一粒蓝色胶囊，左下大号字“Bringing Medicine Closer”，右下蓝色“Learn About Us”卡片，白色胶囊形导航浮在上方 → 整屏从深海军蓝渐变到电光蓝的色场，延续胶囊的蓝 → 细线断开的圆环中居中一句“We connect research, manufacturing and commercialisation to bring quality medicines within reach.”",
-          "en": "Blue 'PRODUCT RECALL' bar at the top → hero of a woman in profile holding a blue capsule, with a large 'Bringing Medicine Closer' at bottom left, a blue 'Learn About Us' card at bottom right and a floating white pill nav → a full screen of navy-to-electric-blue gradient picking up the capsule's colour → centred line 'We connect research, manufacturing and commercialisation to bring quality medicines within reach.' inside a thin broken circle"
-        },
-        "application": {
-          "zh": "医疗、制药企业官网，以产品色构建品牌色场",
-          "en": "Healthcare and pharma corporate sites that use the product's colour as the brand colour"
-        },
-        "publisher": "Nova Pharmaceuticals",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-04",
-        "addedAt": "2026-12-04T07:00:50.974Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/nova-pharmaceuticals/19605/"
-      },
-      "draftPreview": {
-        "image": "https://cdn.prod.website-files.com/6af126e2822ba5691d084ad1/6af8cc3972f986bd3886ccd4_Home.jpg",
-        "title": "Nova Pharmaceuticals Australasia · Bringing medicine closer",
-        "description": "Bringing medicine closer. Quality medicines for Australia and New Zealand, from formulation to the pharmacy shelf.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-04"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -5789,7 +5755,9 @@
         },
         "at": "2026-12-04T07:00:50.974Z"
       },
-      "reviewedAt": "2026-12-04"
+      "reviewedAt": "2026-12-04",
+      "reason": "Rejected by the owner from the review band: concept only hinted; familiar agency hero layout. Screening said: Score 30/45 → review. Weakest: concept 3 (The blue capsule in the hero turns into a whole screen of blue, which ties to 'Bringing Medicine Closer', but the idea is only hinted at in three screens, not carried through.); originality 3 (The single-colour blue system and the statement framed by a broken circle feel fresh for pharma, but the hero photo with a pill nav and corner CTA is a familiar agency layout.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-operaneon-com",
@@ -5805,5 +5773,5 @@
       "reviewedAt": "2026-12-04"
     }
   ],
-  "updatedAt": "2026-12-04T07:00:50.974Z"
+  "updatedAt": "2026-12-04T07:25:18.496Z"
 }
