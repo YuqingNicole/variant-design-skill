@@ -11640,6 +11640,39 @@ export const inspirationItems = [
         "height": 360
       }
     }
+  },
+  {
+    "id": "x-aiwithjessica-721834",
+    "name": "Falling in Love, Literally",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/AIwithJessica/status/2127950838555721834",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个女孩真的“坠入”爱河：从悬崖下的蹦床意外跌落，被男孩一把接住，接着直接剪到两人的梦幻婚礼，把一句俗语拍成了从意外到结婚的甜蜜笑话。",
+      "en": "A woman literally falls into love: a trampoline mishap below a cliff drops her into a stranger's arms, and the story cuts straight to their dreamy wedding, turning a stock phrase into a sweet gag that runs from accident to marriage."
+    },
+    "application": {
+      "zh": "把一句俗语按字面拍出来，作为故事主线",
+      "en": "Act out a common idiom literally and build the story on it"
+    },
+    "publisher": "Jessica Collins (@AIwithJessica)",
+    "kind": "social-post",
+    "designer": "Jessica Collins",
+    "checkedAt": "2026-12-04",
+    "addedAt": "2026-12-04T01:02:17.967Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127950838555721834",
+      "author": "Jessica Collins",
+      "handle": "AIwithJessica",
+      "date": "2026-12-02",
+      "lang": "en",
+      "text": "When falling in love becomes a little too literal. 😂❤️\nCreated with @FishCreativeHQ using Seedance 2.5.\n\nFrom an unexpected accident to a dreamy wedding, a love story nobody saw coming.",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
