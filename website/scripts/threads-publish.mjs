@@ -39,8 +39,10 @@ export function idFor(url, taken) {
 }
 
 // `shot`: the capture's image path, or the capture itself ({ file, moved, gate }) so the prompt can say when the page did not
-// move and when an entry gate was clicked.
-export function buildPrompt(candidate, preview, shot) {
+// move and when an entry gate was clicked. `rubric` is 'product' for a product page (a pricing page, a docs page, an in-product
+// screen; screening-rubric.mjs rubricFor), which the benchmark and library re-scores use; weekly gallery sites stay on 'design'.
+export const PRODUCT_OUT_OF_SCOPE = 'not the interface or own page of a real product (a store listing, a social profile, a link-in-bio page, a help article with no interface in it)';
+export function buildPrompt(candidate, preview, shot, { rubric = 'design' } = {}) {
   const sheet = typeof shot === 'string' ? shot : shot.file;
   const still = (shot.moved ?? []).flatMap((went, i) => (went === false ? [i + 1] : []));
   const stuck = still.length ? `\nThe capture checked this: the page did not move to reach screen ${still.join(' or ')}, even after a second wheel pass and the Page Down key, so the repeat is how the page behaves (a fixed hero, a drag or click-to-explore scene), not a capture fault.` : '';
@@ -51,12 +53,12 @@ Read the image at ${sheet}: the first three screens of ${candidate.link} in a 12
 ${candidate.source ? `It was picked by ${candidate.sourceName}, a curated website gallery, as ${JSON.stringify(candidate.title)}; a gallery pick is a lead, not proof of quality.` : `It was found in a Threads post by @${candidate.username ?? 'unknown'}: ${JSON.stringify(candidate.text)}`}
 Its share preview title: ${JSON.stringify(preview.title)}
 
-A page whose screens repeat because it did not render past the first screen, or that shows only one screen of content, scores low on hierarchy and consistency unless the capture says the page is built that way; a small cookie banner alone is not a fault.
-${rubricBlock('design', { outOfScope: 'not a website for a real product, studio, person or project (a document, a store listing, a social profile, a link-in-bio page)' })}
+A page whose screens repeat because it did not render past the first screen, or that shows only one screen of content, scores low on ${rubric === 'product' ? 'clarity' : 'hierarchy'} and consistency unless the capture says the page is built that way; a small cookie banner alone is not a fault.
+${rubricBlock(rubric, { outOfScope: rubric === 'product' ? PRODUCT_OUT_OF_SCOPE : 'not a website for a real product, studio, person or project (a document, a store listing, a social profile, a link-in-bio page)' })}
 
 Card fields: write notes a designer can use: "focus" walks the page top to bottom with an arrow between sections, using only what the screens show (real copy in quotes), in at most 450 characters per language; "application" at most 100. Do not invent names, claims or tools.
 
-${answerBlock('design', `"name": "<the site's own name>", "tag": "<one of ${SITE_TAGS.join(', ')}>", "focus": {"zh": "<what to study>", "en": "<same, in English>"}, "application": {"zh": "<where it applies, a short phrase>", "en": "<same, in English>"}`)}`;
+${answerBlock(rubric, `"name": "<the site's own name>", "tag": "<one of ${SITE_TAGS.join(', ')}>", "focus": {"zh": "<what to study>", "en": "<same, in English>"}, "application": {"zh": "<where it applies, a short phrase>", "en": "<same, in English>"}`)}`;
 }
 
 const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/TODO/i.test(value);

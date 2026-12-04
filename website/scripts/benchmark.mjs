@@ -4,7 +4,7 @@
 // how well the scores separate accepted items from rejected ones. Nothing is written to an inbox or the library.
 // Each item goes through the same steps as a weekly run (screening-rubric.mjs and the source's own prompt), without the
 // "already in the library" checks, since many labelled items are in the library. Costs one model call per item (two on a retry).
-// Usage: node website/scripts/benchmark.mjs [--only id,id] [--rubric design|video] [--jobs n] [--json file]   (--json is rewritten after every item)
+// Usage: node website/scripts/benchmark.mjs [--only id,id] [--rubric design|product|video] [--jobs n] [--json file]   (--json is rewritten after every item)
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -19,18 +19,18 @@ import { parsePreview } from './link-preview.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const setPath = path.resolve(here, '../content/benchmark.json');
 
-// X posts the owner added as design references (the Videos prompt would turn them away as design work): six frames, the design rubric.
-export function designPostPrompt(candidate, meta, sheet) {
+// X posts the owner added as design references (the Videos prompt would turn them away as design work): six frames, the design rubric,
+// or the product rubric for a UI detail (item.rubric 'product', screening-rubric.mjs rubricFor).
+export function designPostPrompt(candidate, meta, sheet, rubric = 'design') {
   return `You are scoring one X post for Variant Design's design inspiration library (interfaces, websites, brands, motion design).
 Read the image at ${sheet}: six frames from the post's video, left to right, top to bottom. You cannot play the video, so judge only what the frames show.
 
 Post: https://x.com/${candidate.handle}/status/${candidate.id} by ${meta.author} (@${meta.handle}), ${meta.date}.
 Post text: ${JSON.stringify(meta.text)}
 
-${rubricBlock('design', { outOfScope: 'not design work: a creative video with no design subject, a meme, a screenshot of someone else\'s product with nothing of the author\'s own' })}
-Score a brand identity, logo or icon set on extensibility instead of hierarchy.
-
-${answerBlock('design', '"name": "<short title, at most 60 characters>"')}`;
+${rubricBlock(rubric, { outOfScope: 'not design work: a creative video with no design subject, a meme, a screenshot of someone else\'s product with nothing of the author\'s own' })}
+${rubric === 'design' ? 'Score a brand identity, logo or icon set on extensibility instead of hierarchy.\n' : ''}
+${answerBlock(rubric, '"name": "<short title, at most 60 characters>"')}`;
 }
 const nameOnly = json => { const v = JSON.parse(json); if (typeof v.name !== 'string' || !v.name.trim() || v.name.length > 60) throw new Error('"name" must be 1–60 characters'); return { name: v.name.trim() }; };
 
@@ -54,14 +54,14 @@ export async function screenItem(item, dep, dir) {
     const media = pickMedia(await dep.syndication(post.id));
     if (!media) throw new Error('the post has no video the embed endpoint serves');
     const meta = fromOembed(await dep.oembed(post), post), sheet = await dep.sheet(media.video, dir);
-    return item.rubric === 'video' ? screen(dep.ask, xp.buildPrompt(c, meta, sheet), dir, 'video', xp.parseVerdict) : screen(dep.ask, designPostPrompt(c, meta, sheet), dir, 'design', nameOnly);
+    return item.rubric === 'video' ? screen(dep.ask, xp.buildPrompt(c, meta, sheet), dir, 'video', xp.parseVerdict) : screen(dep.ask, designPostPrompt(c, meta, sheet, item.rubric), dir, item.rubric, nameOnly);
   }
   if (item.source === 'site') {
-    if (builderHost(c.link)) return { band: 'reject', vetoes: ['template'], total: null, max: RUBRICS.design.max, scores: {}, reason: 'Veto template: site-builder subdomain (checked in code)' };
+    if (builderHost(c.link)) return { band: 'reject', vetoes: ['template'], total: null, max: RUBRICS[item.rubric].max, scores: {}, reason: 'Veto template: site-builder subdomain (checked in code)' };
     const page = await dep.page(c.link);
     if (!page.html) throw new Error(`the site answered HTTP ${page.status}`);
     const preview = parsePreview(page.html, page.url) ?? { title: '' };
-    return screen(dep.ask, tp.buildPrompt(c, preview, await dep.screenshot(c.link, dir)), dir, 'design', tp.parseVerdict);
+    return screen(dep.ask, tp.buildPrompt(c, preview, await dep.screenshot(c.link, dir), { rubric: item.rubric }), dir, item.rubric, tp.parseVerdict);
   }
   throw new Error(`unknown source ${item.source}`);
 }

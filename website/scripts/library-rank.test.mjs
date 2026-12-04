@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { importTs } from './ts-module.mjs';
-import { authorOf, freshBoost, freshDays, galleryOf, rankLibrary, readScores } from './library-rank.mjs';
+import { authorOf, freshBoost, freshDays, galleryOf, rankLibrary, readScores, scoreRecords } from './library-rank.mjs';
+import { rubricFor } from './screening-rubric.mjs';
 import { readLibrary } from './inspiration-split.mjs';
 
 const src = new URL('../src/', import.meta.url).pathname;
@@ -105,4 +106,17 @@ test('the real library: the home\'s first page mixes sections and has no long ru
   assert.ok(longestRun(home, r => r.gallery) <= runLimits.gallery);
   const videos = curatedOrder(lib.items.filter(r => pageOf(r) === 'videos').map(r => ({ ...r, ...ranks[r.id] })), sectionOf);
   assert.ok(longestRun(videos.slice(0, 30), r => r.by) <= runLimits.by, 'the Videos page spreads its authors too');
+});
+
+// Product UI (owner, 2026-12-04): pricing pages, the interface section and UI details are ranked on their product-rubric score, not
+// the design score that put owner-kept pages in the reject band. Percentile within the section is unchanged.
+test('the real library: product-UI entries rank on a product-rubric score', () => {
+  const lib = readLibrary(), facets = JSON.parse(fs.readFileSync(src + 'reference-facets.json', 'utf8')), records = scoreRecords();
+  const product = lib.items.filter(r => sectionOf(r) !== 'videos' && rubricFor(r, facets[r.id]) === 'product');
+  assert.ok(product.length >= 50, `${product.length} product-UI entries`);
+  for (const r of product) assert.equal(records[r.id]?.rubric, 'product', `${r.id} is scored on the product rubric`);
+  // The six pricing pages sat at 26–32 on the design rubric, four of them in the reject band; on the product rubric none is.
+  const pricing = product.filter(r => r.tag === 'Pricing');
+  assert.equal(pricing.length, 6);
+  for (const r of pricing) assert.ok(records[r.id].total >= 27 && records[r.id].previous?.rubric === 'design', r.id);
 });
