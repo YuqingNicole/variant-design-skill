@@ -19,14 +19,16 @@ Owner request, 2026-12-04 (approved in advance): functional product pages scored
 
 ## Results
 
+All 72 were scored. While the run was going, #411 (owner takedown of entries below the bar, revised to keep product UI) merged and removed six of them: the three `promo` vetoes (Reframe, Mainframe, the Grok deck, vetoed again here), Action wheel (review 28), Resize handle (review 28) and the design-documentation canvas (review 27). Their records were not written. The counts below cover the 66 that are still published.
+
 | | accept | review | reject on score | veto | unscored |
 |---|---|---|---|---|---|
-| before (design rubric) | 24 | 14 | 14 | 3 | 17 |
-| now (product rubric) | 32 | 34 | 2 | 4 | 0 |
+| before (design rubric) | 24 | 14 | 11 | 0 | 17 |
+| now (product rubric) | 32 | 31 | 2 | 1 | 0 |
 
-By kind, now: pricing 5 accept and 1 review (Figma 33); changelog 1 accept (Linear 40); interface section 5 accept, 10 review and 1 reject; UI details 21 accept, 23 review, 1 reject and 4 veto.
+By kind, now: pricing 5 accept and 1 review (Figma 33); changelog 1 accept (Linear 40); interface section 5 accept, 10 review and 1 reject; UI details 21 accept, 20 review, 1 reject and 1 veto.
 
-Moves: unscored → accept 13, unscored → review 4, reject → accept 5, reject → review 8, reject → reject 1, review → accept 6, review → review 8, accept → accept 8, accept → review 14, accept → reject 1, accept → veto 1, veto → veto 3.
+Moves: unscored → accept 13, unscored → review 4, reject → accept 5, reject → review 5, reject → reject 1, review → accept 6, review → review 8, accept → accept 8, accept → review 14, accept → reject 1, accept → veto 1.
 
 - **What the change fixed.** No pricing page is in the reject band now. Linear 27 → 37, Raycast 29 → 37, Attio 26 → 34, Vercel 32 → 39, Notion 32 → 37, Figma 31 → 33. Screen Studio went 29 → 39 and Plausible 23 → 34. The 17 UI details that had no score (#402 and its review band) are all scored: 13 accept and 4 review.
 - **What scored lower.** 14 entries accepted on the design rubric are in review on the product rubric. Eleven are expressive UI details whose design score came from concept and originality (Buttons with feelings, Effort slider and Effort dial, Dachshund password meter, Vibe selector, Ramp login). Their interaction and learnability scored 2–3. Flighty, Raycast for iOS and Cosmos are homepage-style product pages that dropped from 34–36 to 32. These are honest product-rubric readings, not errors, but the owner may prefer to keep expressive UI details on the design rubric. That would need a narrower `rubricFor`.
@@ -34,7 +36,7 @@ Moves: unscored → accept 13, unscored → review 4, reject → accept 5, rejec
   - `x-yanliudesign-611902` (Peel. Cut. Uncover.) was rejected at 27 on the clarity floor. The model called it "an interactive collage toy, not a product screen". `rubricFor` picked it because its facets list a button. It belongs on the design rubric, where it was 35.
   - `x-sumitxbravo-781327` (garden onboarding, 39 on design) got a `promo` veto because the post ends "Available now! 👇". Earlier readings did not veto it.
   - `first-page` (Notion · First page) was rejected at 25 even on the product rubric (interaction 2, learnability 2: "a standard help-article layout"), although the owner kept it.
-  - The three other vetoes (Reframe, Mainframe, the Grok deck) were vetoed before as well.
+- Nothing was removed: scores are data for the owner. In the Curated order the 66 entries now rank on these scores, as a percentile within their section.
 
 ## Every entry
 
@@ -54,12 +56,10 @@ Moves: unscored → accept 13, unscored → review 4, reject → accept 5, rejec
 | `x-val_soonafter-171837` | Liquid button | ui-detail | review 33 | review 27 | interaction 2, learnability 2 |
 | `x-kushsolitary-495682` | Look-away orb | ui-detail | accept 34 | review 30 | clarity 3, interaction 3 |
 | `x-michaelfilipiuk-855524` | Sidebar cleanup | ui-detail | accept 35 | review 33 | interaction 3, originality 3 |
-| `x-benjitaylor-585048` | Deck from chat | ui-detail | reject veto | veto promo |  |
 | `x-aleksksaa-344552` | Buttons with feelings | ui-detail | accept 37 | review 33 | interaction 3, learnability 3 |
 | `x-24qwapp-741468` | Core Pack widgets | ui-detail | review 32 | review 27 | learnability 2, clarity 3 |
 | `x-heysatya_-378573` | Step tracker | ui-detail | review 31 | review 29 | originality 2, craft 3 |
 | `x-raminnasibov-596460` | Dachshund password meter | ui-detail | accept 36 | review 30 | craft 3, interaction 3 |
-| `x-withanimationui-849625` | Action wheel | ui-detail | reject 29 | review 28 | originality 2, clarity 3 |
 | `x-hollysem-170792` | Plasma add money | ui-detail | accept 36 | review 33 | interaction 3, originality 3 |
 | `x-vanjek-116634` | Vibe selector | ui-detail | accept 35 | review 27 | interaction 2, learnability 2 |
 | `x-ozzyxs1a-389677` | Effort slider | ui-detail | accept 36 | review 33 | interaction 3, learnability 3 |
@@ -74,9 +74,6 @@ Moves: unscored → accept 13, unscored → review 4, reject → accept 5, rejec
 | `x-jakubkrehel-379386` | Interfere charts | ui-detail | review 32 | accept 35 | originality 3, clarity 4 |
 | `x-specials3241-701099` | Bartending game menus | ui-detail | accept 35 | accept 36 | learnability 3, clarity 4 |
 | `x-raphaelschaad-757747` | Cron mobile onboarding | ui-detail | review 31 | review 32 | interaction 3, learnability 3 |
-| `x-mrncst-643645` | Resize handle on a side panel | ui-detail | reject 22 | review 28 | originality 2, clarity 3 |
-| `x-jsngr-648801` | Mainframe designed inside Mainframe | ui-detail | reject veto | veto promo |  |
-| `x-dieegosf-331084` | Design documentation canvas with UI states and c | ui-detail | reject 25 | review 27 | originality 2, clarity 3 |
 | `x-steveruizok-959007` | Question-and-answer card graph for reading a com | ui-detail | accept 36 | accept 36 | clarity 4, craft 4 |
 | `linear-insights` | Linear Insights | interface | review 31 | review 31 | originality 2, interaction 3 |
 | `things` | Things | interface | accept 35 | accept 37 | interaction 3, originality 3 |
@@ -93,7 +90,6 @@ Moves: unscored → accept 13, unscored → review 4, reject → accept 5, rejec
 | `notion-pricing` | Notion Pricing | pricing | review 32 | accept 37 | originality 3, craft 4 |
 | `x-yanliudesign-611902` | Peel. Cut. Uncover.: a die-cut collage made in C | ui-detail | accept 35 | reject 27 | clarity 2, learnability 2 |
 | `x-soontiago-287739` | A designer portfolio rebuilt as the iOS App Stor | ui-detail | review 33 | review 30 | learnability 2, originality 2 |
-| `x-dannpetty-913262` | Reframe: post images from a screenshot, built in | ui-detail | reject veto | veto promo |  |
 | `x-pacocoursey-323202` | Components that draw their own placeholder | ui-detail | unscored | accept 38 | clarity 4, craft 4 |
 | `x-jordienr-983854` | Type a number, get a time range | ui-detail | unscored | accept 36 | originality 3, clarity 4 |
 | `x-nonzeroexitcode-976190` | Hover that keeps up while you scroll | ui-detail | unscored | accept 35 | originality 3, clarity 4 |
