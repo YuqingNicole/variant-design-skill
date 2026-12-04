@@ -77,6 +77,10 @@ Notes on judgment:
 | [EL FUTBOL](https://vimeo.com/1181653554) | Vimeo | Cadmo Quintero | 3 / 4 / 4 / 4 / 3 | 29 | An old artist reflects on football, in a documentary-like vertical film. It is a mood more than a premise. Row in `vimeo-video-inbox.json`. |
 | [みくまり、のち晴れ。～父の軽トラック～](https://x.com/piichanmanz/status/2122202889292857704) | X | あかぎみつは (@piichanmanz) | 3 / 4 / 4 / 2 / 3 | 27 | A quiet homecoming with a water spirit, one episode of a series. The post does not say AI; the author's bio does ("experimenting with storytelling and visual expression using generative AI"). The anime look is close to a model default. Row in `x-post-inbox.json`. |
 
+### Owner decision (2026-12-04)
+
+All seven rejected. 名片交换: AI authorship is unconfirmed, and the channel posts its real cats. Adiós, Papi: it reads as a studio commercial case study. 江边小卖部, 《墨戏》, 小时候可爱的语言系统, EL FUTBOL and みくまり、のち晴れ。: below the bar. The X and Vimeo rows were decided with `review-queue.mjs reject`; the four Bilibili items have no inbox row, so this section is their record. All seven are confirmed reject labels in `website/content/benchmark.json`.
+
 ## Screened out
 
 Scored or played:
