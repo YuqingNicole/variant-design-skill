@@ -7618,6 +7618,196 @@
       "reason": "Score 36/45 → accept. Weakest: concept 4 (A sea-creature secret runs through the whole set: a jellyfish whose tentacles trail off the wordmark, rings nested in sea urchins in an egg carton, and a coral-branch ring in a velvet box.); craft 4 (A tight condensed serif mixes roman \"siren's\" with italic \"secret\", the grotesk metadata is set small and consistent, and the cream panels are aligned with care; the small collateral is too small to check up close.)",
       "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
       "by": "portfolio-post screening 2026-12-04"
+    },
+    "bilibili-BV1E8hi67EiZ": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 36,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 5,
+          "reason": "An earthquake as the one chance to win at a coin-pusher machine: a sentence-long, absurd premise with a payoff title card."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "Two and a half minutes of build-up, ordered and cut toward the reveal at the end."
+        },
+        "craft": {
+          "score": 5,
+          "reason": "Reads as live-action Japanese cinema: consistent man, streets, light and texture, with no visible warping in the frames seen."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "A look and premise of its own, not a stock model look."
+        },
+        "shareability": {
+          "score": 4,
+          "reason": "The joke lands for anyone who has seen a coin-pusher; the visuals carry it."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-04T10:00:00.000Z",
+      "reason": "Score 36/40 → accept. Weakest: completeness 4 (Two and a half minutes of build-up, ordered and cut toward the reveal at the end.); originality 4 (A look and premise of its own, not a stock model look.)",
+      "input": "12-frame contact sheet (Bilibili player, seeked)",
+      "by": "manual batch 4 2026-12-04",
+      "aiEvidence": "Description: made with current AI technology (\"利用现有的 AI 技术\"); tags AI, AIGC; \"APPLE BOX A+I\" watermark"
+    },
+    "bilibili-BV19R1xz8ETr": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 33,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 5,
+          "reason": "A famous farewell poem reread as a host desperate for his guest to leave: a clear twist with a payoff in the farewell."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "A three-minute song with set-up, escalating bills and the send-off as its ending."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Li Bai, Wang Lun and the rabbit stay the same across shots; the calligraphy on the wall reads correctly."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The idea is its own, but the glossy 3D cartoon look is close to a model default."
+        },
+        "shareability": {
+          "score": 4,
+          "reason": "Anyone who learned the poem at school gets it at once."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-04T10:00:00.000Z",
+      "reason": "Score 33/40 → accept. Weakest: originality 3 (The idea is its own, but the glossy 3D cartoon look is close to a model default.); completeness 4 (A three-minute song with set-up, escalating bills and the send-off as its ending.)",
+      "input": "12-frame contact sheet (Bilibili player, seeked)",
+      "by": "manual batch 4 2026-12-04",
+      "aiEvidence": "Title tags #AI动画 and #原创音乐"
+    },
+    "bilibili-BV13Eeb6pET4": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 32,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 4,
+          "reason": "Rivalry before a school track trial, sabotage and a false report: a story about growing up in grey, with contrast built in."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "A twelve-minute narrative with subtitles and a closing image; cut and ordered as a short."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The ponytailed girl and the flat monochrome style hold from shot to shot."
+        },
+        "originality": {
+          "score": 5,
+          "reason": "A strong graphic look of its own: flat black, white and grey with paper texture, far from a model default."
+        },
+        "shareability": {
+          "score": 3,
+          "reason": "Clear to general viewers, but long and quiet."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-04T10:00:00.000Z",
+      "reason": "Score 32/40 → accept. Weakest: shareability 3 (Clear to general viewers, but long and quiet.); idea 4 (Rivalry before a school track trial, sabotage and a false report: a story about growing up in grey, with contrast built in.)",
+      "input": "12-frame contact sheet (Bilibili player, seeked)",
+      "by": "manual batch 4 2026-12-04",
+      "aiEvidence": "Title \"AI动画风格短片\"; tags AI动画, AIGC; entered in the HiShorts! × updream AI短片大赛"
+    },
+    "bilibili-BV1sWsH6YEW4": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 31,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 4,
+          "reason": "A textbook poem reread as a dying general’s lament: a clear premise with a strong turn."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "A full song that moves through a life and ends on the letter and the sources card."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Gao Huan, the armour, the riders and the night scenes keep one painterly look across the piece."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The world and the take on history are the studio’s own; the look is cinematic rather than stock."
+        },
+        "shareability": {
+          "score": 3,
+          "reason": "Moving for anyone who learned the poem, though it leans on knowing the history."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-04T10:00:00.000Z",
+      "reason": "Score 31/40 → accept. Weakest: shareability 3 (Moving for anyone who learned the poem, though it leans on knowing the history.); idea 4 (A textbook poem reread as a dying general’s lament: a clear premise with a strong turn.)",
+      "input": "12-frame contact sheet (Bilibili player, seeked)",
+      "by": "manual batch 4 2026-12-04",
+      "aiEvidence": "Description: pictures and voice made by AI (\"画面与声音由 AI 生成\"), lists Suno, Seedance 2.0 and Jimeng 5; tag AI MV 大赛"
+    },
+    "bilibili-BV1T317zZErt": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 31,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 4,
+          "reason": "A girl who wants to be Mulan finds there is no Mulan at the front: a clear what-if with a turn."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "Ten minutes with a beginning at home, the war and an ending on the grassland; cut by an experienced editor."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The heroine, armour and warm battle light hold across shots; war wounds are shown, not dwelt on."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Its own heroine and take on a public-domain legend, not a franchise."
+        },
+        "shareability": {
+          "score": 3,
+          "reason": "A legend everyone knows, but long and earnest."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-04T10:00:00.000Z",
+      "reason": "Score 31/40 → accept. Weakest: shareability 3 (A legend everyone knows, but long and earnest.); idea 4 (A girl who wants to be Mulan finds there is no Mulan at the front: a clear what-if with a turn.)",
+      "input": "12-frame contact sheet (Bilibili player, seeked)",
+      "by": "manual batch 4 2026-12-04",
+      "aiEvidence": "Description: made alone with AI, from script to images to generation (\"抽卡\"); tags AI短片, AI创作, AIGC; title \"世界AI电影节入围短片\""
     }
   },
   "unscored": {
