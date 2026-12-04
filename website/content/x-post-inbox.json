@@ -399,7 +399,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-pacocoursey-323202",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A plain demo panel with one Placeholder toggle; each skeleton keeps its component's exact footprint, so you can still read the layout in placeholder form."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The skeleton blocks match each control's width, height and radius, from the icon buttons and inputs to the switch, slider and link rows, in a restrained dark palette."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "One toggle swaps every component into its loading shape in place with no layout shift, which solves the real problem of skeletons drifting from the UI they stand in for."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Every component in the set follows the same placeholder rule, so the skeleton state reads as part of one system."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A nameable, reusable pattern: components that render their own skeleton, instead of skeleton screens drawn by hand for each page."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Building the skeleton into each component, instead of maintaining separate skeleton layouts, is an uncommon and smart treatment of loading states."
+          }
+        },
+        "at": "2026-12-04T03:59:56.417Z",
+        "reason": "Score 38/45 → accept. Weakest: clarity 4 (A plain demo panel with one Placeholder toggle; each skeleton keeps its component's exact footprint, so you can still read the layout in placeholder form.); craft 4 (The skeleton blocks match each control's width, height and radius, from the icon buttons and inputs to the switch, slider and link rows, in a restrained dark palette.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1678100030165512197",
@@ -412,7 +449,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-sebjvidal-512197",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "One job per screen: a live miniature of the app sits above the colour wheel, so you can see what you are choosing and how it will look; the colour has no name or 'selected' label, though."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tint reaches the back button, the tab bar, the spinner and the preview's buttons together, and the swatches fade into a blur at the edges; the preview uses plain grey placeholder blocks."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The swatches sit on a curved carousel and the selected one moves to the top, while the preview switches screens to show the tint on real controls, so you see the result as you pick."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Built from real UIKit parts, so the chosen tint carries through the nav bar, tab bar and preview in every frame, in one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern for appearance settings: preview the change on a live miniature of the app, with the picker right below it."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Tint pickers are usually a grid of dots; a swatch wheel with blurred edges over a live preview of the app is a fresh take."
+          }
+        },
+        "at": "2026-12-04T04:29:42.530Z",
+        "reason": "Score 36/45 → accept. Weakest: clarity 4 (One job per screen: a live miniature of the app sits above the colour wheel, so you can see what you are choosing and how it will look; the colour has no name or 'selected' label, though.); craft 4 (The tint reaches the back button, the tab bar, the spinner and the preview's buttons together, and the swatches fade into a blur at the edges; the preview uses plain grey placeholder blocks.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1752624600461009380",
@@ -439,7 +513,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-mitchellh-112947",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "At the password prompt the cursor turns into a lock and a small badge appears top right, so the secure state is visible at once without crowding the terminal."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The native macOS popover and icon are tidy, but the badge is tiny in the frames and a debug-build warning banner sits across the top of every shot."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The terminal detects the password prompt by itself, turns on secure input, and explains what that means in a popover when you click the badge; the state clears once the prompt ends."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The lock cursor, badge and popover all use native platform styling, but there are only a few states to compare."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A designer can reuse the pattern: show a security state where the user is looking (the cursor) and give a short explanation on demand behind an indicator."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Swapping the cursor for a lock at a password prompt is a treatment rarely seen in terminals."
+          }
+        },
+        "at": "2026-12-04T04:27:15.285Z",
+        "reason": "Score 33/45 → review. Weakest: craft 3 (The native macOS popover and icon are tidy, but the badge is tiny in the frames and a debug-build warning banner sits across the top of every shot.); consistency 3 (The lock cursor, badge and popover all use native platform styling, but there are only a few states to compare.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1846234563695333605",
@@ -452,7 +563,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-mbarvian-333605",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 42,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each demo puts one number at the centre of a familiar control (stepper, price with change badge, slider value, post action counts), so the number is always what matters on the screen."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Digits roll through with a motion blur and only the changed places move, while the formatting ($, decimals, %) and the badge colours stay crisp and lined up in every state."
+          },
+          "interaction": {
+            "score": 5,
+            "reason": "Rolling only the digits that changed makes a value change easy to read in place, from a stepper click to a slider drag to a like count, so the motion explains what changed rather than decorating it."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One digit-roll system is used the same way across four very different controls, all clearly by the same hand."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A named, reusable pattern: animate a number change place by place with locale-aware formatting, which drops straight into prices, counters and inputs."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Odometer counters exist, but this carries the per-digit roll through formatting changes and across controls more fully than most."
+          }
+        },
+        "at": "2026-12-04T04:28:51.730Z",
+        "reason": "Score 42/45 → accept. Weakest: clarity 4 (Each demo puts one number at the centre of a familiar control (stepper, price with change badge, slider value, post action counts), so the number is always what matters on the screen.); originality 4 (Odometer counters exist, but this carries the per-digit roll through formatting changes and across controls more fully than most.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1848432262075101208",
@@ -466,7 +614,44 @@
       "status": "published",
       "entry": "x-samselikoff-101208",
       "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "One spinner shown in four contexts (button, search input, body text, heading) side by side, so the point is clear right away."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The spinner scales with the font size and sits on the text baseline. In the button it takes the label's place without changing the button's width, and in the input it takes the search icon's place without shifting anything."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "Loading states fit where they belong: the button dims and shows only the spinner while pending, and the search icon turns into the spinner while a query runs."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same spinner and the same stock shadcn styling across all four contexts, so it reads as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: a loader sized by the font that replaces an existing icon or label, so it fits a button, an input or a line of text."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A standard radial spinner on default shadcn components; the value is in how it fits each context, not in how it looks."
+          }
+        },
+        "at": "2026-12-04T04:30:05.610Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 2 (A standard radial spinner on default shadcn components; the value is in how it fits each context, not in how it looks.); clarity 4 (One spinner shown in four contexts (button, search input, body text, heading) side by side, so the point is clear right away.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1876362488440373562",
@@ -479,7 +664,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-colmtuite-373562",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The frames put the switch in a real menu next to the devtools that drive it, so you can see the one CSS rule behind the effect, though the tiny switch is small in the frame."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A pseudo-element fill with a custom cubic-bezier, a 125ms transform and inset 0: careful, close-up attention to how one control moves between states."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "It solves a real glitch: the colour no longer changes before the thumb arrives, because the fill slides with the thumb and the switch reads as one motion."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The switch matches the checkbox and radio items in the same menu, but only one component is shown."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A named technique any designer-developer can copy straight away: a translateX ::before fill tied to data-checked instead of a background-color transition."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A switch is a familiar control, but moving the background with the thumb is a detail most switches skip."
+          }
+        },
+        "at": "2026-12-04T04:29:03.719Z",
+        "reason": "Score 35/45 → accept. Weakest: consistency 3 (The switch matches the checkbox and radio items in the same menu, but only one component is shown.); originality 3 (A switch is a familiar control, but moving the background with the thumb is a detail most switches skip.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1916524953773486312",
@@ -506,7 +728,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-shadcn-330858",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A plain search list with swatch, token name and oklch value on each row, and a footer that spells out exactly what Enter and ⌘C will do for the selected row."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spacing, monospace values aligned to the right, colour swatches and keycap hints are tidy and consistent in the dark theme, though the frames are too small to check states up close."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The footer action changes with the selected item: 'Copy OKLCH / ⌘C cyan-500' for a colour, 'Go to Page / ⌘C pnpm dlx shadcn add sidebar' for a component. Users see the exact output before they copy, which solves a real docs task."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same row structure and footer pattern hold for colour results and page results, all in one visual system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: a context-aware command palette footer that shows a primary and a secondary action, with a preview of the exact value each will produce."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar ⌘K palette, but the per-item secondary action with a live preview of what gets copied is a thoughtful touch beyond the usual."
+          }
+        },
+        "at": "2026-12-04T04:27:28.456Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (A familiar ⌘K palette, but the per-item secondary action with a live preview of what gets copied is a thoughtful touch beyond the usual.); clarity 4 (A plain search list with swatch, token name and oklch value on each row, and a footer that spells out exactly what Enter and ⌘C will do for the selected row.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1942817222767878391",
@@ -561,7 +820,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-flornkm-503257",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A modal with only two parts: a big avatar preview with one Change profile image button and a hint line, plus a Profile Photo / Member Card toggle, so the main action is clear at once."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The radial tick ring while it processes, the avatar sitting cleanly on the orange disc and the matching toast are all deliberate, and type and spacing are calm and even."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "Background removal runs on its own with visible progress and a success toast, and the Member Card tab shows the cut-out photo in place on the card, so you see the result right away."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The orange gradient, the pill tabs and the dark toast carry from the settings page through the modal to the member card."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Reusable patterns: process the photo on upload with a progress ring, then preview it where it will actually appear (avatar and member card) inside the same modal."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Avatar upload is a familiar pattern, but automatic cut-out onto a brand-coloured disc and the member-card preview take it beyond the usual cropper."
+          }
+        },
+        "at": "2026-12-04T04:27:42.091Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (Avatar upload is a familiar pattern, but automatic cut-out onto a brand-coloured disc and the member-card preview take it beyond the usual cropper.); clarity 4 (A modal with only two parts: a big avatar preview with one Change profile image button and a hint line, plus a Profile Photo / Member Card toggle, so the main action is clear at once.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2012005055373983854",
@@ -574,7 +870,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-jordienr-983854",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The input sits above the presets and the calendar, and typed text turns into one plain suggestion like \"Last 12 days\", so what you will get is clear at a glance."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The dark theme is tidy: spaced time fields, a green selected day matching the Apply button, and a small TEAM badge marking plan-gated ranges; the empty preset column when only one suggestion shows is a little bare."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "Typing shorthand (12d, 12m) or a bare number (25) gives instant parsed suggestions for minutes, hours and days, so you skip the calendar for common log queries; the frames can't show how the motion feels."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same picker, presets, footer actions and badge styling hold across every typed state and match the logs view behind it."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A nameable, reusable pattern: a free-text relative-range input that parses shorthand and offers unit options for an ambiguous number, with plan gating shown inline."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Relative-range presets are common, but suggestions that change as you type, plus unit disambiguation, are done better than most."
+          }
+        },
+        "at": "2026-12-04T04:22:45.832Z",
+        "reason": "Score 36/45 → accept. Weakest: originality 3 (Relative-range presets are common, but suggestions that change as you type, plus unit disambiguation, are done better than most.); clarity 4 (The input sits above the presets and the calendar, and typed text turns into one plain suggestion like \"Last 12 days\", so what you will get is clear at a glance.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2020850857819205700",
@@ -615,7 +948,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-kvnkld-109241",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The empty state reads at once: a headline, one line of explanation and a single solid Add Agent button, with sample agent cards above showing what the page will hold."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The type and spacing are tidy, and the cards fade and blur toward the sides so the centre one stays in focus; at this frame size the small sidebar and header text can't be checked closely."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "The sample cards cycle through roles (John, Sarah, Alex) to show what an agent is, and the icon rail has a tooltip and expands to a labelled sidebar; both are useful but ordinary."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The full-page empty state and the in-app version use the same cards, button and monochrome system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "A reusable empty-state pattern: preview sample content behind the main action instead of showing a blank screen; the collapsible rail is standard."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A generic monochrome SaaS shell and a familiar empty-state layout; the blurred card carousel is the only touch of its own."
+          }
+        },
+        "at": "2026-12-04T04:28:38.225Z",
+        "reason": "Score 31/45 → review. Weakest: originality 2 (A generic monochrome SaaS shell and a familiar empty-state layout; the blurred card carousel is the only touch of its own.); interaction 3 (The sample cards cycle through roles (John, Sarah, Alex) to show what an agent is, and the icon rail has a tooltip and expands to a labelled sidebar; both are useful but ordinary.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2060458318619976190",
@@ -628,7 +998,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-nonzeroexitcode-976190",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A plain monospaced album table where the hovered row gets an underline and a cover preview, with a labelled Native hover / Super hover toggle that makes the before-and-after obvious."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight mono type, even rows, aligned columns, rows that fade out at the top and bottom edges, and a small cover beside the hovered row: careful work, though the frames are a demo rather than a full product."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "Fixes a real usability bug: browsers leave the hover state stale while you scroll, and here the highlight and preview stay on whatever row is under the cursor."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same table, highlight and preview treatment appears in every frame and in both toggle states."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A nameable, reusable fix: check what is under the pointer on every frame during scroll so hover-driven previews in long lists stay correct."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar list with a hover preview, but fixing hover during scroll is an uncommon detail that few products bother with."
+          }
+        },
+        "at": "2026-12-04T04:27:00.964Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (A familiar list with a hover preview, but fixing hover during scroll is an uncommon detail that few products bother with.); clarity 4 (A plain monospaced album table where the hovered row gets an underline and a cover preview, with a labelled Native hover / Super hover toggle that makes the before-and-after obvious.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2085390634475483644",
@@ -641,7 +1048,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-nicolvsmvrx-483644",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each black pill holds one line (file name plus 'saved' or 'Download failed') and one clear action, and the error pill stands out with an alert icon and a Retry button."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Pills size to their content, long names are cut off cleanly, the type and spacing match from pill to pill, and the spring and goo tuning panel shows the motion was tuned on purpose."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Stacking under the island-style notch and adding or clearing pills are visible, but the gum-like stretch and pull-down-to-close the post describes cannot be confirmed from still frames."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Success and error pills share one shape, one action-button style and one way of stacking out of the top capsule."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "A designer can reuse stacked toasts that grow out of a notch, with one inline action each, but the springy dismiss gesture is not shown well enough to take away."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Toast stacks are familiar; growing them out of a Dynamic Island-style capsule with a gooey stretch is a fresher take but not a new kind of thing."
+          }
+        },
+        "at": "2026-12-04T04:29:28.819Z",
+        "reason": "Score 32/45 → review. Weakest: interaction 3 (Stacking under the island-style notch and adding or clearing pills are visible, but the gum-like stretch and pull-down-to-close the post describes cannot be confirmed from still frames.); learnability 3 (A designer can reuse stacked toasts that grow out of a notch, with one inline action each, but the springy dismiss gesture is not shown well enough to take away.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2085725970720591984",
@@ -655,7 +1099,44 @@
       "status": "published",
       "entry": "x-jeetnirnejak-591984",
       "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A compact card with check-in and check-out fields, a nights badge, a month grid and preset chips: purpose and next step are obvious, though the chips and Clear sit small and low in weight."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tidy type, even grid spacing, rounded range fill that wraps across weeks cleanly, a tab underline on the active field and greyed past days; small chip text is the only weak spot."
+          },
+          "interaction": {
+            "score": 5,
+            "reason": "Hover previews the range and the night count before you commit, and presets like 2 weeks redraw the fill and knobs as one sprung motion with the colour trailing, so a switch reads as one change."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "One component in one system across all states, but there is only one screen to judge."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A range picker with a live hover preview, a nights badge and preset shortcuts, plus spring-staggered colour, is a pattern any booking product can reuse."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar booking calendar layout made better by the motion choreography; the layout itself is the standard one."
+          }
+        },
+        "at": "2026-12-04T04:29:54.063Z",
+        "reason": "Score 36/45 → accept. Weakest: consistency 3 (One component in one system across all states, but there is only one screen to judge.); originality 3 (A familiar booking calendar layout made better by the motion choreography; the layout itself is the standard one.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2097400239162351924",
@@ -696,7 +1177,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-dev_ya-738364",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 5,
+            "reason": "One task per state: the heading, a single line of status copy and six grouped cells make it clear what to do and what just happened, with the email and the resend timer in their own places."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tidy type and spacing, a soft cell style with a clear focused cell and a 3+3 split with a dash; the error, success and blurred-transition frames hold up, though the frames can't show the finest detail."
+          },
+          "interaction": {
+            "score": 5,
+            "reason": "It covers the whole flow: a wrong code turns red and says how many attempts are left, the cells clear while a code-from-Mail suggestion offers autofill, the cells turn green and collapse into a Verified pill, and the resend countdown keeps running."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same card, icon, cell shape and footer line carry through every state, with only colour and copy changing."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A complete OTP state model to copy: error with attempts left, autofill chip, success that collapses into a confirmation, and resend with a countdown."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar OTP control, done better than most, especially the cells collapsing into the Verified pill."
+          }
+        },
+        "at": "2026-12-04T04:27:55.274Z",
+        "reason": "Score 39/45 → accept. Weakest: originality 3 (A familiar OTP control, done better than most, especially the cells collapsing into the Verified pill.); craft 4 (Tidy type and spacing, a soft cell style with a clear focused cell and a 3+3 split with a dash; the error, success and blurred-transition frames hold up, though the frames can't show the finest detail.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2121378128098734216",
@@ -723,7 +1241,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-0xnichy-651948",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Two identical tiles labelled 'JavaScript' and 'HTML to live' make the comparison obvious: one starts as a faded blank while the other shows its first frame at once."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tiled composition is deliberate, with consistent rounded cards, gutters and a bold palette, and the minimal labels with check and cross icons stay out of the way."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "It fixes a real loading problem: the HTML first frame is shown until the motion can play, so the page never flashes empty or jumps."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Both versions use the same composition, so the comparison is fair, but there is only one demo and no other screens or states."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A designer can name it and reuse it: show a poster or static first frame before the video or JS animation is ready."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Poster frames and progressive hydration are well-known techniques; the side-by-side demo is clear but not a new treatment."
+          }
+        },
+        "at": "2026-12-04T04:28:26.097Z",
+        "reason": "Score 33/45 → review. Weakest: originality 2 (Poster frames and progressive hydration are well-known techniques; the side-by-side demo is clear but not a new treatment.); consistency 3 (Both versions use the same composition, so the comparison is fair, but there is only one demo and no other screens or states.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2122676799633285289",
@@ -750,7 +1305,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-maybepratikk-033684",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "One toolbar mock with a single toggle: the tooltip is first shown clipped (marked '13px outside viewport'), then flipped below, then left alone when it fits, so the point lands at once."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Calm, consistent mock browser, a tidy tooltip with its shortcut hint, and devtools-style labels that call out each state without cluttering the screen."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "Fixes a real problem: tooltips cut off at the viewport edge. The Rename case shows the fallback only kicks in when there is no room, though the flip itself is the browser's default behaviour."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same screen, toggle and annotation style across every state, all clearly by one hand."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A named, copyable technique (CSS anchor positioning with position-try-fallbacks: flip-block) that any product designer or engineer can use today."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Tooltips are a familiar pattern, but the before/after toggle with live overflow labels is an unusually clear way to teach it."
+          }
+        },
+        "at": "2026-12-04T04:29:16.288Z",
+        "reason": "Score 36/45 → accept. Weakest: originality 3 (Tooltips are a familiar pattern, but the before/after toggle with live overflow labels is an unusually clear way to teach it.); clarity 4 (One toolbar mock with a single toggle: the tooltip is first shown clipped (marked '13px outside viewport'), then flipped below, then left alone when it fits, so the point lands at once.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "2128198168366239950",
@@ -763,7 +1355,44 @@
       "query": "hand-curated UI details batch (2026-12-03)",
       "status": "published",
       "entry": "x-obsdmd-239950",
-      "reviewedAt": "2026-12-03"
+      "reviewedAt": "2026-12-03",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The note stays on top and the input panel below groups headings, inline styles, lists and block actions into clear rows, though some of the small glyph-only keys need learning."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Native iOS spacing, one purple accent used for selection handles, the active toolbar state and the selected list rows, and an icon set that matches throughout; a few icons are hard to read at this size."
+          },
+          "interaction": {
+            "score": 5,
+            "reason": "The Markdown Gamepad replaces the keyboard with paged panels: d-pads move the cursor or extend a selection, a block can be selected and copied, and list and indent keys turn lines into bullets and checkboxes in place, which fixes the real problem of editing Markdown on a phone."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The format sheet, the gamepad pages and the toolbar all use the same pill keys, grey surface and accent states, and the toolbar shows which mode is active."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Pattern to reuse: when the system keyboard is wrong for structured editing, swap it for a paged panel of directional and block controls that you open from the toolbar."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A d-pad gamepad for moving the cursor and selecting blocks in a mobile text editor is a treatment rarely seen for this kind of screen."
+          }
+        },
+        "at": "2026-12-04T04:28:10.718Z",
+        "reason": "Score 38/45 → accept. Weakest: clarity 4 (The note stays on top and the input panel below groups headings, inline styles, lists and block actions into clear rows, though some of the small glyph-only keys need learning.); craft 4 (Native iOS spacing, one purple accent used for selection handles, the active toolbar state and the selected list rows, and an icon set that matches throughout; a few icons are hard to read at this size.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)"
+      }
     },
     {
       "id": "1936042041760264202",
@@ -1433,46 +2062,47 @@
       "entry": "x-soontiago-287739",
       "reviewedAt": "2026-12-02",
       "libraryScore": {
-        "rubric": "design",
+        "rubric": "product",
         "band": "review",
-        "total": 33,
+        "total": 30,
         "max": 45,
         "vetoes": [],
         "scores": {
-          "concept": {
+          "clarity": {
             "score": 4,
-            "reason": "One clear idea runs through the whole piece: a designer's portfolio told as the iOS App Store, with case studies as app pages, ratings and reviews as testimonials, and an About sheet."
+            "reason": "The App Store layout makes the portfolio easy to read: a Today hero card, a Case Studies list, app detail pages with stats and screenshots, and a tab bar for Today and Gallery."
           },
           "craft": {
             "score": 4,
-            "reason": "The App Store type, spacing and card-expand transitions are copied faithfully and hold up across screens, though the frames are too small to judge the finest details."
+            "reason": "Type, spacing, the stats row and the Play buttons follow iOS closely and hold up across screens, though the frames are too small to check fine detail or states."
           },
-          "originality": {
+          "interaction": {
             "score": 3,
-            "reason": "Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Familiar App Store patterns make it obvious at once what each card is and what tapping does, and the 'Play' buttons open the prototypes."
+            "reason": "The post claims micro-interactions, but the frames only show cursor taps leading from a card to a detail page and a zoomed hero; the motion itself can't be judged from stills."
           },
           "consistency": {
             "score": 4,
-            "reason": "Every screen, from the Today cards and app pages to reviews, gallery and About, sits in the same system with matching motion."
+            "reason": "The Today, detail and Gallery screens use one system throughout, borrowed from iOS."
           },
           "learnability": {
-            "score": 3,
-            "reason": "Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design."
+            "score": 2,
+            "reason": "The takeaway is the idea of presenting case studies as App Store listings; there is little UI pattern here beyond Apple's own."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A faithful recreation of Apple's App Store interface, filled with the author's projects; the concept is clever but the screens themselves are Apple's design."
           }
         },
-        "at": "2026-12-03T11:43:14.781Z",
-        "reason": "Score 33/45 → review. Weakest: originality 3 (Using the App Store as a portfolio is a fresh framing, but the visual language is Apple's own UI copied almost one to one, not a new treatment.); learnability 3 (Shows how to map case studies onto a known platform's patterns and reuse its micro-interactions, but most of what you learn is Apple's own design.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
+        "at": "2026-12-04T04:22:15.976Z",
+        "reason": "Score 30/45 → review. Weakest: learnability 2 (The takeaway is the idea of presenting case studies as App Store listings; there is little UI pattern here beyond Apple's own.); originality 2 (A faithful recreation of Apple's App Store interface, filled with the author's projects; the concept is clever but the screens themselves are Apple's design.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
         "previous": {
+          "rubric": "design",
           "band": "review",
           "total": 33,
           "vetoes": [],
-          "by": "library re-score 2026-12-03"
+          "by": "library re-score 2026-12-03, calibrated rubric"
         }
       }
     },
@@ -1906,41 +2536,51 @@
       "entry": "x-yanliudesign-611902",
       "reviewedAt": "2026-12-02",
       "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
+        "rubric": "product",
+        "band": "reject",
+        "total": 27,
         "max": 45,
         "vetoes": [],
         "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea runs through the whole piece: a clipped editorial sheet with die-cut holes peels away to show a summer photo collage, then goes back on."
+          "clarity": {
+            "score": 2,
+            "reason": "An interactive collage toy, not a product screen: the only controls are two tiny 'peel all' and 'fresh sheet' pills, and nothing tells you that drawing on the page cuts a window through it."
           },
           "craft": {
             "score": 4,
-            "reason": "The paper curls and shadows realistically, the typewriter-serif editorial layout is tidy, and the organic cut-out shapes line up with the photos beneath; the frames are too small to check the fine type closely."
+            "reason": "The editorial typewriter layout, paper texture, binder-clip staging and curling peel are carefully made and match one another."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Drawing a freehand shape to die-cut the page and show a photo beneath is a playful gesture, but it serves expression, not a usage problem, and gives no feedback beyond the reveal."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The paper, cut-outs and controls hold together as one piece, but there is only a single screen to judge."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Beyond a peel-and-cut reveal effect, a product designer has little they could reuse to make a screen clearer or easier to use."
           },
           "originality": {
             "score": 4,
-            "reason": "A die-cut, peel-back paper reveal as the interaction for an interface is a fresh, tactile treatment, far from default AI or template output."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The headline and the cut-out shapes draw the eye first, but the small body copy and two small buttons give little sense of what the piece is for."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The paper, binder clip, typewriter type and nature photos stay one system across the peel, cut and reveal states."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two takeaways: using die-cut masks over a layer of photos as a reveal, and a page-curl peel transition that makes a digital page feel physical."
+            "reason": "Freehand die-cut windows into a printed page are a fresh, tactile treatment, with no stock AI look."
           }
         },
-        "at": "2026-12-03T08:50:27.800Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The headline and the cut-out shapes draw the eye first, but the small body copy and two small buttons give little sense of what the piece is for.); concept 4 (One clear idea runs through the whole piece: a clipped editorial sheet with die-cut holes peels away to show a summer photo collage, then goes back on.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "below": [
+          "clarity"
+        ],
+        "at": "2026-12-04T04:22:01.402Z",
+        "reason": "Score 27/45 → reject, below the floor on clarity. Weakest: clarity 2 (An interactive collage toy, not a product screen: the only controls are two tiny 'peel all' and 'fresh sheet' pills, and nothing tells you that drawing on the page cuts a window through it.); learnability 2 (Beyond a peel-and-cut reveal effect, a product designer has little they could reuse to make a screen clearer or easier to use.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
+        "previous": {
+          "rubric": "design",
+          "band": "accept",
+          "total": 35,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -9345,46 +9985,47 @@
       "entry": "x-steveruizok-959007",
       "reviewedAt": "2026-11-19",
       "libraryScore": {
-        "rubric": "design",
+        "rubric": "product",
         "band": "accept",
         "total": 36,
         "max": 45,
         "vetoes": [],
         "scores": {
-          "concept": {
+          "clarity": {
             "score": 4,
-            "reason": "A complex plan becomes a tree of question cards with one-sentence answers that you drill into, and that idea runs through every frame."
+            "reason": "Each card puts the question as its title, the one-sentence answer in a highlighted block and the follow-up questions as rows below, so the reading order is obvious and a breadcrumb shows where you are."
           },
           "craft": {
             "score": 4,
-            "reason": "Serif text, quiet highlighted rows and parent and sibling cards that fade as you go deeper all look deliberate; the frames are too small to check fine detail."
+            "reason": "Serif answers sit under sans question labels with even row spacing, a soft highlight on the focused row, and code cards in the same frame, all calm and deliberate; the frames are too small to check details up close."
           },
-          "originality": {
+          "interaction": {
             "score": 4,
-            "reason": "It is like Miller columns, but holds prose questions and answers with diagrams and code inside the cards, a fresh way to replace a markdown document."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The focused card is sharp and centred, the context around it fades, and one arrow hint shows the next key to press."
+            "reason": "You move with the keyboard: the parent card fades back on the left, a line ties the open row to its child card, the arrow overlays show which key was pressed, and the move/open/back/close hints stay at the top."
           },
           "consistency": {
             "score": 4,
-            "reason": "Every level uses the same card, type and highlight treatment, whether it holds prose, a diagram or code."
+            "reason": "Every level uses the same card, highlighted answer and question rows, and the code-detail card is clearly by the same hand."
           },
           "learnability": {
             "score": 4,
-            "reason": "Two techniques to take away: organising content as questions with short answers at each depth, and fading the surrounding cards for keyboard-driven focus."
+            "reason": "A nameable, reusable pattern: show a long document as a keyboard-driven graph of question-and-answer cards, where each level opens one more layer of detail."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Reading a complex plan as a sideways-unfolding graph of question cards is a fresh alternative to a long markdown page."
           }
         },
-        "at": "2026-12-03T11:25:25.376Z",
-        "reason": "Score 36/45 → accept. Weakest: concept 4 (A complex plan becomes a tree of question cards with one-sentence answers that you drill into, and that idea runs through every frame.); craft 4 (Serif text, quiet highlighted rows and parent and sibling cards that fade as you go deeper all look deliberate; the frames are too small to check fine detail.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
+        "at": "2026-12-04T04:14:18.719Z",
+        "reason": "Score 36/45 → accept. Weakest: clarity 4 (Each card puts the question as its title, the one-sentence answer in a highlighted block and the follow-up questions as rows below, so the reading order is obvious and a breadcrumb shows where you are.); craft 4 (Serif answers sit under sans question labels with even row spacing, a soft highlight on the focused row, and code cards in the same frame, all calm and deliberate; the frames are too small to check details up close.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
         "previous": {
-          "band": "review",
-          "total": 32,
+          "rubric": "design",
+          "band": "accept",
+          "total": 36,
           "vetoes": [],
-          "by": "library re-score 2026-12-03"
+          "by": "library re-score 2026-12-03, calibrated rubric"
         }
       }
     },
@@ -10175,46 +10816,47 @@
       "entry": "x-raphaelschaad-757747",
       "reviewedAt": "2026-11-13",
       "libraryScore": {
-        "rubric": "design",
+        "rubric": "product",
         "band": "review",
-        "total": 31,
+        "total": 32,
         "max": 45,
         "vetoes": [],
         "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "An onboarding flow where each feature is a small live mock of the calendar, with a rabbit mascot perched on the CTA; it is charming, but the shared idea is light."
+          "clarity": {
+            "score": 4,
+            "reason": "Every onboarding step has one icon, one short headline, one small feature picture and one full-width button, so each screen reads at a glance."
           },
           "craft": {
             "score": 4,
-            "reason": "Restrained type, consistent spacing and neat mini-UI illustrations (view switcher, now/before load, airplane-window offline card), with blurred cross-fades between titles."
+            "reason": "Spacing and type stay the same from step to step, the feature pictures are miniatures of the real calendar (a view switcher, Now vs Before, a 'Saved offline' event), and the bunny sits neatly on the button edge."
           },
-          "originality": {
+          "interaction": {
             "score": 3,
-            "reason": "The rabbit sitting on the button and the 'Reveal' pen gesture add character, but the screens follow the familiar icon, title, illustration and big blue button pattern."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Each screen has one headline, one illustration that shows the feature, and one clear action, with page dots and Skip."
+            "reason": "The frames suggest each picture blurs into focus and that 'Get started' fades into the live calendar, but it is still a standard Skip / Next / page-dots carousel."
           },
           "consistency": {
             "score": 4,
-            "reason": "The same layout, palette, mascot and animated mini-calendar language carry across every step into the real calendar view."
+            "reason": "All the steps share one layout, icon, button and illustration style, and the miniatures look like the app that follows."
           },
           "learnability": {
             "score": 3,
-            "reason": "Two ideas to take away: animate cut-down versions of the real UI instead of using screenshots, and give the CTA a small mascot so the flow feels lighter."
+            "reason": "A reusable idea: explain each feature with a stripped-down piece of the real UI instead of marketing art. The pattern itself is a familiar one."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar onboarding layout done well, with a bit of personality from the bunny peeking over the main button."
           }
         },
-        "at": "2026-12-03T11:06:24.340Z",
-        "reason": "Score 31/45 → review. Weakest: concept 3 (An onboarding flow where each feature is a small live mock of the calendar, with a rabbit mascot perched on the CTA; it is charming, but the shared idea is light.); originality 3 (The rabbit sitting on the button and the 'Reveal' pen gesture add character, but the screens follow the familiar icon, title, illustration and big blue button pattern.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
+        "at": "2026-12-04T04:12:58.346Z",
+        "reason": "Score 32/45 → review. Weakest: interaction 3 (The frames suggest each picture blurs into focus and that 'Get started' fades into the live calendar, but it is still a standard Skip / Next / page-dots carousel.); learnability 3 (A reusable idea: explain each feature with a stripped-down piece of the real UI instead of marketing art. The pattern itself is a familiar one.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
         "previous": {
+          "rubric": "design",
           "band": "review",
           "total": 31,
           "vetoes": [],
-          "by": "library re-score 2026-12-03"
+          "by": "library re-score 2026-12-03, calibrated rubric"
         }
       }
     },
@@ -10781,41 +11423,48 @@
       "entry": "x-specials3241-701099",
       "reviewedAt": "2026-11-13",
       "libraryScore": {
-        "rubric": "design",
+        "rubric": "product",
         "band": "accept",
-        "total": 35,
+        "total": 36,
         "max": 45,
         "vetoes": [],
         "scores": {
-          "concept": {
+          "clarity": {
             "score": 4,
-            "reason": "Cocktail-bar noir runs through every screen: the menu is a printed bar card, spirits are bottle-shaped tabs, and pouring is a timing gauge with a 'GOOD' stamp."
+            "reason": "One solid orange fill marks the selected bottle or spirit, and the recipe card puts each flavour stat as a big number in its own row, though the Stats and Inventory text is tiny and hard to read."
           },
           "craft": {
             "score": 4,
-            "reason": "Condensed slab display type, a strict greyscale with one orange accent and flat cut-paper illustration all look deliberate; the small spec text on the menu card is cramped and hard to read."
+            "reason": "Bottle-shaped menu tabs, halftone textures, the bold condensed MENU/CRAFT type and the single orange accent are deliberate throughout, though the dense secondary lists feel cramped."
           },
-          "originality": {
+          "interaction": {
             "score": 4,
-            "reason": "The menu is styled as a printed menu card with poster-like cropped 'MENU/CRAFT' type and flat noir hands and bottles, which is far from a stock game-UI kit."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The active choices are clear because orange marks the selected spirit and the pour gauge, but the dense right-hand stat card competes for attention."
+            "reason": "The pour gauge has a marked target zone and a needle, and the recipe card's Flavor and Intensity numbers change as you mix, so you get direct feedback on what each action did."
           },
           "consistency": {
             "score": 4,
-            "reason": "The cocktail list, ingredient picker, pour minigame and result screen share one palette, one typeface and one illustration language."
+            "reason": "The ESC menu, ingredient picker, pouring scene and recipe card share one palette, type system and highlight treatment."
           },
           "learnability": {
-            "score": 4,
-            "reason": "Two techniques to take away: one accent colour used only for the current selection and the timing target, and turning a skill check (the pour gauge) into a diegetic illustrated moment with a typographic stamp."
+            "score": 3,
+            "reason": "A designer can take the pour meter with a target zone and the live recipe card that updates as you build, but much of the appeal is the game's styling."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "Menu items drawn as bottles held in a tattooed hand and a noir cocktail-card layout are a treatment not seen before for a pause menu or crafting screen."
           }
         },
-        "at": "2026-12-03T07:48:13.862Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The active choices are clear because orange marks the selected spirit and the pour gauge, but the dense right-hand stat card competes for attention.); concept 4 (Cocktail-bar noir runs through every screen: the menu is a printed bar card, spirits are bottle-shaped tabs, and pouring is a timing gauge with a 'GOOD' stamp.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
+        "at": "2026-12-04T04:12:41.390Z",
+        "reason": "Score 36/45 → accept. Weakest: learnability 3 (A designer can take the pour meter with a target zone and the live recipe card that updates as you build, but much of the appeal is the game's styling.); clarity 4 (One solid orange fill marks the selected bottle or spirit, and the recipe card puts each flavour stat as a big number in its own row, though the Stats and Inventory text is tiny and hard to read.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
+        "previous": {
+          "rubric": "design",
+          "band": "accept",
+          "total": 35,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     },
     {
@@ -11410,46 +12059,47 @@
       "reviewedAt": "2026-11-12",
       "entry": "x-jakubkrehel-379386",
       "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 32,
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
         "max": 45,
         "vetoes": [],
         "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "A clear goal (charts that let you isolate one series against the rest) runs through every frame, but it is a well-made feature, not a memorable idea."
+          "clarity": {
+            "score": 4,
+            "reason": "The app details page puts status, release and problems on the left and the metrics in a chart grid; every chart leads with a big number such as 167ms or 48.2K, so you can tell at once what each one measures."
           },
           "craft": {
             "score": 4,
-            "reason": "Careful details throughout: soft tinted fills, dark tooltips with tidy numbers, legend chips that dim the other series and a breakdown bar that dims with its legend."
+            "reason": "Stacked areas in soft colours, a dark tooltip with right-aligned values, and release dots along the top edge are handled with care; one tooltip frame is caught mid-transition with garbled text, so it does not quite reach 5."
           },
-          "originality": {
-            "score": 3,
-            "reason": "The chart types are familiar dashboard patterns, made fresher by the dot timeline with a 'compared to average' multiplier and the series that fade to grey."
-          },
-          "hierarchy": {
+          "interaction": {
             "score": 4,
-            "reason": "The chosen series or category stands out at once while the others fade to grey or pale tints, so the eye goes straight to the one you are looking at."
+            "reason": "Picking a series in the collapsible legend greys out the others, the tooltip lists every series for the hovered time bucket, and hovering a row of the breakdown bar dims the other segments, so each control helps you read a dense chart."
           },
           "consistency": {
             "score": 4,
-            "reason": "One quiet palette, the same tooltip style and the same highlight-and-dim behaviour carry across the area, dot and bar charts."
+            "reason": "The line, stacked-area and segmented-bar charts share one palette, one type scale, the same tooltip and the same legend behaviour, so they read as one chart system."
           },
           "learnability": {
             "score": 4,
-            "reason": "Two techniques to take away: hover a legend item to focus one series while the rest turn grey, and give a single data point a tooltip that shows it as a multiple of the average."
+            "reason": "Several patterns transfer directly: a series filter that hides behind a 'Series' toggle, isolating a series by greying the rest, release markers along the chart edge, and a proportion bar paired with a legend that highlights on hover."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "These are familiar observability chart types, but the legend toggle, the release markers and the breakdown hover are executed better than most."
           }
         },
-        "at": "2026-12-03T10:41:09.263Z",
-        "reason": "Score 32/45 → review. Weakest: concept 3 (A clear goal (charts that let you isolate one series against the rest) runs through every frame, but it is a well-made feature, not a memorable idea.); originality 3 (The chart types are familiar dashboard patterns, made fresher by the dot timeline with a 'compared to average' multiplier and the series that fade to grey.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
+        "at": "2026-12-04T04:12:19.901Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (These are familiar observability chart types, but the legend toggle, the release markers and the breakdown hover are executed better than most.); clarity 4 (The app details page puts status, release and problems on the left and the metrics in a chart grid; every chart leads with a big number such as 167ms or 48.2K, so you can tell at once what each one measures.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
         "previous": {
+          "rubric": "design",
           "band": "review",
           "total": 32,
           "vetoes": [],
-          "by": "library re-score 2026-12-03"
+          "by": "library re-score 2026-12-03, calibrated rubric"
         }
       }
     },
@@ -11774,41 +12424,25 @@
       "entry": "x-sumitxbravo-781327",
       "reviewedAt": "2026-12-04",
       "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 39,
+        "rubric": "product",
+        "band": "reject",
+        "total": null,
         "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "One idea carries the whole flow: a garden behind glass whose light moves from morning to night as you page through, so the onboarding steps read as one day passing."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Soft depth of field, drifting petals, fine grain on the glass and a calm sans headline are handled with care; the small body copy over bright flowers is faint on the golden-hour and dusk screens."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A live-rendered WebGPU scene as an onboarding background, changed by time of day rather than swapped per screen, is uncommon on mobile; the text block, Skip, dots and Next button follow the standard onboarding layout."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Time-of-day label, headline, one line of copy and a single Next button; you know where you are and what to tap."
-          },
-          "consistency": {
-            "score": 5,
-            "reason": "One scene, one type system and one glass treatment across all four screens; only the light and the button label change."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two takeaways: change one scene's light instead of illustrations to show progress, and render that scene live (React Native, Expo, WebGPU) so it moves."
-          }
-        },
-        "at": "2026-12-04T02:07:30.647Z",
-        "reason": "Score 39/45 → accept. Weakest: craft 4 (faint body copy on the brighter screens); originality 4 (standard onboarding layout over an uncommon live scene).",
-        "input": "12-frame contact sheet",
-        "by": "maintainer add 2026-12-04, calibrated rubric"
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-04T04:30:19.418Z",
+        "reason": "Veto promo: The post ends with \"Available now! 👇\" pointing to a link, so it reads as a release or sale of this React Native/WebGPU onboarding piece, and the frames work as its demo rather than as a shown piece of work.",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
+        "previous": {
+          "rubric": "design",
+          "band": "accept",
+          "total": 39,
+          "vetoes": [],
+          "by": "maintainer add 2026-12-04, calibrated rubric"
+        }
       }
     },
     {

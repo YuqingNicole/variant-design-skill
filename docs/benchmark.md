@@ -38,7 +38,7 @@
 - **哪些条目用它**（`rubricFor(条目, 属性)`）：界面分区（`category` 是 `product` 或 `flow`）；网站里的功能页（标签 `Pricing`、`Changelog`，或页面类型有 `pricing`、`changelog`、`docs`、`settings`、`dashboard`）；UI 细节，即 `Interaction` 标签、属性里点出了一个界面控件（只有 `card`、`gallery`、`carousel`、`map` 这类展示用的组件不算）、媒介不是 `3d` 或 `motion-graphics`、不是 `rendered-3d` 风格、也不是首页或关于页的帖子。表现型的网站、动效和 3D 场景照旧用设计标准。
 - **例子**：Linear 定价页按设计标准是 27（概念 2、原创 2，两项低于最低线，拒）；按产品标准是 37（清楚 5、工艺 5、交互 4、一致 4、可学习 3、原创 2，收），原创 2 不再挡住它。jeetnirnejak 的订房日期范围选择（36）和 samselikoff 的通用加载圈（34）收；维护者从待审拒掉的“下载按钮变进度条”（26）和“护士站侧栏拖宽收窄、假数据”（26）拒：做得整齐，但常见或只是概念。
 - **校准**：上面 8 条写进产品标准的提示词（`CALIBRATION.product`）。总分是这些条目入库时人工打的分（#389 看 4 屏截图，#402 看帧），各维度怎么分是我们按总分拆的。
-- **用在哪**：`benchmark.mjs` 里 `rubric: "product"` 的条目；全库重打分（`docs/research/2026-12-04-product-ui-scores.md`：72 条重打，收 32、待审 34、按分拒 2、否决 4；原来按设计标准是收 24、待审 14、按分拒 14、否决 3、未评 17）。`threads-publish.mjs` 的 `buildPrompt` 可以传 `{ rubric: 'product' }`，但每周从图库来的网站都是首页，照旧按设计标准；`x-publish.mjs` 是视频页，不变。
+- **用在哪**：`benchmark.mjs` 里 `rubric: "product"` 的条目；全库重打分（`docs/research/2026-12-04-product-ui-scores.md`：72 条重打，其中 6 条同时被 #411 撤下；仍在库里的 66 条现在收 32、待审 31、按分拒 2、否决 1，原来按设计标准是收 24、待审 14、按分拒 11、未评 17）。`threads-publish.mjs` 的 `buildPrompt` 可以传 `{ rubric: 'product' }`，但每周从图库来的网站都是首页，照旧按设计标准；`x-publish.mjs` 是视频页，不变。
 - 默认的“精选”排序（#409，`library-rank.mjs`）读的就是这条记录：分数换算成满分的百分比，在分区内排百分位，产品标准和设计标准同是 45 分制，不用另外换算。
 
 **创意视频（视频页，2026-11-30 起只收 AI 作品）**，五个维度，满分 40：点子 `idea` ×2、完成度 `completeness` ×2、手艺与质感 `craft` ×2、原创性 `originality` ×1、可分享性 `shareability` ×1。≥ 30 直接收，24–29 待审，< 24 拒；`idea`、`completeness` 各要 ≥ 3。

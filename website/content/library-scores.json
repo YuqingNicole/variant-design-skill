@@ -148,97 +148,91 @@
       "by": "library re-score 2026-12-03"
     },
     "asana": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 25,
+      "rubric": "product",
+      "band": "review",
+      "total": 28,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 2,
-          "reason": "There is no idea that holds the page together: a centred headline over a sign-up form, a customer-logo strip and a dark feature tab section. Another work-management brand's logo could replace Asana's and nothing would feel off."
+        "clarity": {
+          "score": 4,
+          "reason": "The hero states the purpose plainly and puts sign-up first (Google, Microsoft or email, then one solid Continue), and every later section makes one point, but the only product screen shown is too small to read."
         },
         "craft": {
           "score": 4,
-          "reason": "The work is clean and careful: tight headline tracking, a well-spaced sign-up form, even rounded image corners and a neatly laid-over AI activity card on the photos."
+          "reason": "Type, rounded pill buttons and spacing are consistent and tidy, and the AI activity card over the photos is neatly built, but the in-product table is a shrunk screenshot whose detail can't be read."
         },
-        "originality": {
+        "interaction": {
           "score": 2,
-          "reason": "Every section is a standard SaaS pattern: a centred headline with Google and Microsoft sign-in, stock-style office photos, a logo row, and a dark tab panel with a product screenshot next to a 'Learn more' button."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "It is clear at once what the product is and that the action is to sign up. Below that, the long copy and the dark tabbed section, which is cut off at the top, ask for more reading."
+          "reason": "The only controls visible are a standard sign-up form, a sticky nav and a row of product tabs; nothing shows a state or feedback that solves a real usage problem."
         },
         "consistency": {
           "score": 4,
-          "reason": "Black, white and Asana's coral, the same sans-serif and the same pill buttons appear on all three screens, so they look made by one hand."
+          "reason": "One system across all three screens: the same black pill buttons, type and rounded corners carry from the white hero into the dark product section."
         },
         "learnability": {
           "score": 2,
-          "reason": "The AI activity card bridging the two photos is a small, neat move. Beyond that there is nothing a designer would take away."
+          "reason": "Little a product designer can take away beyond a clean sign-up-first hero and a tabbed feature showcase, both very common."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "The usual SaaS feature page: a big headline, photos with a floating UI card, a customer logo row and tabs over a screenshot."
         }
       },
-      "below": [
-        "concept",
-        "originality"
-      ],
-      "at": "2026-12-03T10:13:04.435Z",
-      "reason": "Score 25/45 → reject, below the floor on concept, originality. Weakest: concept 2 (There is no idea that holds the page together: a centred headline over a sign-up form, a customer-logo strip and a dark feature tab section. Another work-management brand's logo could replace Asana's and nothing would feel off.); originality 2 (Every section is a standard SaaS pattern: a centred headline with Google and Microsoft sign-in, stock-style office photos, a logo row, and a dark tab panel with a product screenshot next to a 'Learn more' button.)",
+      "at": "2026-12-04T04:04:21.033Z",
+      "reason": "Score 28/45 → review. Weakest: interaction 2 (The only controls visible are a standard sign-up form, a sticky nav and a row of product tabs; nothing shows a state or feedback that solves a real usage problem.); learnability 2 (Little a product designer can take away beyond a clean sign-up-first hero and a tabbed feature showcase, both very common.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
-        "total": 26,
+        "total": 25,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "attio-pricing": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 26,
+      "rubric": "product",
+      "band": "accept",
+      "total": 34,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 2,
-          "reason": "A standard SaaS pricing page: a headline, a monthly/annual toggle, four plan cards and a comparison table. You could swap in any CRM's logo and nothing would feel off."
+        "clarity": {
+          "score": 4,
+          "reason": "Plain hierarchy: a headline, then a Monthly/Annual switch with a blue 'Save 20%' note, then four plan cards with large prices and per-seat terms. Pro is marked by a blue outline and a 'Most popular' tag, and a 'Compare plans and features' link leads to the table."
         },
         "craft": {
           "score": 4,
-          "reason": "Spacing, type weights and alignment are tidy and deliberate. The Pro column's blue outline and tint carry through to the comparison table, and the hairline grid of the customer logos is neat."
+          "reason": "Type, thin rules and card spacing are careful and even. The check-mark feature lists line up across all four cards, and the comparison table keeps the columns, tinted Pro column and button styles in line with the cards. It is restrained rather than detailed up close."
         },
-        "originality": {
-          "score": 2,
-          "reason": "It follows the familiar pricing layout: a centred headline, a segmented toggle, plan cards with a 'Most popular' badge, a logo wall and a check-mark table."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "The order is obvious at once: headline, billing toggle, prices, then features. The price figures are large and the Pro tier is clearly highlighted."
+          "reason": "The billing-cycle switch appears again inside the comparison-table header with plan prices and a button for each plan, so you can change the cycle while comparing. Info icons sit next to feature names. The screens cannot show whether the header stays in view as you scroll."
         },
         "consistency": {
           "score": 4,
-          "reason": "The monochrome palette with a single blue accent, the same plan icons and the same type run through all three screens."
+          "reason": "The cards, plan icons, blue accent for Pro and dark button for Ultra carry through from the plan columns to the comparison table. The logo strip in between is in the same thin-rule grid."
         },
         "learnability": {
+          "score": 4,
+          "reason": "A designer can name and reuse two patterns: the billing switch repeated in the comparison header, and one accent colour that follows the recommended plan from its card to a tinted table column."
+        },
+        "originality": {
           "score": 2,
-          "reason": "The only takeaway is that the highlighted tier carries through from the cards into the comparison table. There is little else to learn here."
+          "reason": "A familiar layout of plan columns, a logo wall and a comparison table, done cleanly, with no treatment of its own."
         }
       },
-      "below": [
-        "concept",
-        "originality"
-      ],
-      "at": "2026-12-03T11:42:33.668Z",
-      "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A standard SaaS pricing page: a headline, a monthly/annual toggle, four plan cards and a comparison table. You could swap in any CRM's logo and nothing would feel off.); originality 2 (It follows the familiar pricing layout: a centred headline, a segmented toggle, plan cards with a 'Most popular' badge, a logo wall and a check-mark table.)",
+      "at": "2026-12-04T04:21:11.608Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 2 (A familiar layout of plan columns, a logo wall and a comparison table, done cleanly, with no treatment of its own.); clarity 4 (Plain hierarchy: a headline, then a Monthly/Annual switch with a blue 'Save 20%' note, then four plan cards with large prices and per-seat terms. Pro is marked by a blue outline and a 'Most popular' tag, and a 'Compare plans and features' link leads to the table.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
-        "total": 27,
+        "total": 26,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "basecamp": {
@@ -966,41 +960,48 @@
       }
     },
     "cosmos": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 34,
+      "rubric": "product",
+      "band": "review",
+      "total": 32,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "One idea runs through every screen, with art itself as the interface: tilted artwork tiles float around the search field, and the third screen is a type-led list of collections that reveals their images."
+          "reason": "One bold headline, a single search field with a colour-search button beside it, and one solid 'Join Cosmos for free' button make the purpose and main action obvious, though the scattered floating art tiles pull the eye a little."
         },
         "craft": {
           "score": 4,
-          "reason": "Tight grotesk headlines, a restrained off-white palette, soft shadows on the tilted 3D tiles and even card spacing; the feature cards are clean but plain."
+          "reason": "Tight type, generous even spacing, one black pill-button style and neat feature cards with matching titles and captions; the tile row cut off at the right edge and the half-scrolled brand list are the only rough spots visible."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "The scattered 3D artwork hero and the large grey list of collection names with one highlighted are fresh, but the row of four feature cards is a standard SaaS pattern."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The headline, search field and single black call to action make the purpose and the first action clear at once, and the feature cards state each capability in a few words."
+          "reason": "The feature cards show real controls (a Show / Blur / Hide switch for AI-flagged images, a hex colour chip, a 'saved to collection' line, a find-similar arrow), but the stills don't show how they respond or animate."
         },
         "consistency": {
           "score": 4,
-          "reason": "The same off-white ground, black pill buttons, grotesk type and image-first language carry from the hero through the cards to the collections list."
+          "reason": "All three screens share the same warm off-white background, the same sticky header with a black Sign up pill and the same type scale, so it clearly reads as one system."
         },
         "learnability": {
-          "score": 4,
-          "reason": "Two techniques to take away: tilted floating artwork tiles framing a central search, and a giant list of names in grey where the active one turns black and shows its avatar beside an image collage."
+          "score": 3,
+          "reason": "The three-way Show / Blur / Hide control for AI content and searching by exact hex colour are reusable patterns, but most of the page is a marketing feature tour, not a working screen."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Floating art tiles around the search field and a list of greyed-out brand names with the active one in black and product photos beside it give it some character; the feature-card row is a familiar layout."
         }
       },
-      "at": "2026-12-03T08:47:29.112Z",
-      "reason": "Score 34/45 → accept. Weakest: originality 3 (The scattered 3D artwork hero and the large grey list of collection names with one highlighted are fresh, but the row of four feature cards is a standard SaaS pattern.); concept 4 (One idea runs through every screen, with art itself as the interface: tilted artwork tiles float around the search field, and the third screen is a type-led list of collections that reveals their images.)",
+      "at": "2026-12-04T04:18:56.386Z",
+      "reason": "Score 32/45 → review. Weakest: interaction 3 (The feature cards show real controls (a Show / Blur / Hide switch for AI-flagged images, a hex colour chip, a 'saved to collection' line, a find-similar arrow), but the stills don't show how they respond or animate.); learnability 3 (The three-way Show / Blur / Hide control for AI content and searching by exact hex colour are reusable patterns, but most of the page is a marketing feature tour, not a working screen.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03"
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "craft": {
       "rubric": "design",
@@ -1366,183 +1367,179 @@
       }
     },
     "figma": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "review",
-      "total": 31,
+      "total": 32,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The idea 'big picture, perfect to every pixel' shows up as a real canvas of museum-app screens, but beyond that it reads as a standard product page."
+        "clarity": {
+          "score": 4,
+          "reason": "Product name, one-line promise and a single solid Get started button lead clearly, and each feature tile pairs a real editor crop with a short label and an Explore link, though the large cookie panel covers part of every screen."
         },
         "craft": {
           "score": 4,
-          "reason": "Tidy type in two tones (black headline, grey subline), even spacing, and crisp, detailed UI mockups on grainy gradient frames hold up close."
+          "reason": "Type, spacing and the black-and-white button pair hold together, and the editor crops (tag states, colour swatches, toolbar, motion timeline) are sharp and deliberately framed."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "The grainy pink-lilac frames and the acid-yellow demo content add some character, but the layout is a familiar SaaS sequence: headline with two buttons, a tab row, then three feature cards."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "You know at once that it is Figma Design and what to click, and the tabs and feature cards explain the product in order."
+          "reason": "The Flexible workflows / Collaborative canvas / Design fundamentals tabs and the timeline scrubber suggest guided demos, but the stills show no feedback or state change to judge."
         },
         "consistency": {
           "score": 4,
-          "reason": "The same type, the black-and-white controls and the demo museum app carry through all three screens."
+          "reason": "The same museum-app sample, lilac grain backdrop and nav carry from the hero through the canvas view to the feature tiles, clearly one system."
         },
         "learnability": {
           "score": 3,
-          "reason": "Showing the product through one consistent fictional client project inside the real editor is a technique worth taking; little else stands out."
+          "reason": "Showing the product's real editor UI on the same sample project as proof for each feature is a reusable pattern, though a familiar one."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A standard feature-page layout made distinctive by the running sample project and the grainy lilac canvas backdrop, with no stock SaaS look."
         }
       },
-      "at": "2026-12-03T10:10:38.949Z",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (The idea 'big picture, perfect to every pixel' shows up as a real canvas of museum-app screens, but beyond that it reads as a standard product page.); originality 3 (The grainy pink-lilac frames and the acid-yellow demo content add some character, but the layout is a familiar SaaS sequence: headline with two buttons, a tab row, then three feature cards.)",
+      "at": "2026-12-04T04:01:12.054Z",
+      "reason": "Score 32/45 → review. Weakest: interaction 3 (The Flexible workflows / Collaborative canvas / Design fundamentals tabs and the timeline scrubber suggest guided demos, but the stills show no feedback or state change to judge.); learnability 3 (Showing the product's real editor UI on the same sample project as proof for each feature is a reusable pattern, though a familiar one.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
         "total": 31,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "figma-pricing": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 27,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 2,
-          "reason": "A clear, useful pricing table, but no central idea; swap the logo and product icons and it could be any SaaS pricing page."
+        "clarity": {
+          "score": 4,
+          "reason": "The plans are clear at a glance. Each plan column splits its price into Full, Dev and Collab seats, with a row of product icons showing what each seat includes. The tiny icons and the many seat rows make the columns dense."
         },
         "craft": {
           "score": 4,
-          "reason": "Tight type scale, even column rhythm and color-coded product icons on each seat row; the dense small print is careful, but nothing stands out up close."
+          "reason": "Unframed columns sit on thin rules, and the type and coloured product icons are applied evenly. The cookie banner stays fixed and covers the Enterprise column on every screen, so that column can't be checked up close."
         },
-        "originality": {
-          "score": 2,
-          "reason": "The standard layout: a big left-aligned headline, four plan columns with black CTA buttons, then add-on cards."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The headline, plan names, seat prices and Select buttons read in clear order, and the product-icon legend makes the per-seat contents easy to scan."
+        "interaction": {
+          "score": 3,
+          "reason": "There is a Monthly/Annual switch inside the Professional card and a currency picker, both useful controls. They are small and fairly standard, and the capture shows nothing more."
         },
         "consistency": {
           "score": 4,
-          "reason": "The same neutral palette, grotesk type and bordered cards run from the plan table into the add-ons section."
+          "reason": "The plan columns, beta notes and add-on cards all use the same type, icons and restrained black-and-white system."
         },
         "learnability": {
+          "score": 4,
+          "reason": "A designer can reuse this: price each seat type inside a plan column and show which products each seat covers with a row of product icons."
+        },
+        "originality": {
           "score": 3,
-          "reason": "One technique worth taking: a product-icon legend reused inside each seat row to show what each seat includes."
+          "reason": "These are the usual plan columns, but the seat-by-seat breakdown with product icons is Figma's own and fits its many products."
         }
       },
-      "below": [
-        "concept",
-        "originality"
-      ],
-      "at": "2026-12-03T11:42:08.939Z",
-      "reason": "Score 27/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A clear, useful pricing table, but no central idea; swap the logo and product icons and it could be any SaaS pricing page.); originality 2 (The standard layout: a big left-aligned headline, four plan columns with black CTA buttons, then add-on cards.)",
+      "at": "2026-12-04T04:20:35.004Z",
+      "reason": "Score 33/45 → review. Weakest: interaction 3 (There is a Monthly/Annual switch inside the Professional card and a currency picker, both useful controls. They are small and fairly standard, and the capture shows nothing more.); originality 3 (These are the usual plan columns, but the seat-by-seat breakdown with product icons is Figma's own and fits its many products.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
         "total": 27,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "first-page": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "reject",
-      "total": 21,
+      "total": 25,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 2,
-          "reason": "A standard help-centre article: title, embedded video, bullet steps and a feedback widget, with no idea running through it beyond being Notion's docs."
+        "clarity": {
+          "score": 4,
+          "reason": "Breadcrumb, a large title, a one-line summary and tags make the article's purpose clear at once, and the steps are short bullets with the 'New page' button set as an inline UI chip."
         },
         "craft": {
           "score": 3,
-          "reason": "The serif body text and sans headings are set neatly with good line length, but under 'Start with a template' there is a large empty gap where the gallery should be, and the feedback buttons look plain."
+          "reason": "Type and spacing are tidy, but the body switches to a serif against sans headings, and the 'Start with a template' section is followed by a large empty gap where content seems not to have loaded."
         },
-        "originality": {
-          "score": 1,
-          "reason": "A conventional docs layout of breadcrumb, H1, tags, video, bullets, 'Was this helpful?' and footer, with nothing a designer hasn't seen many times."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The title, the summary line and the video make it clear at once what the page covers and where to begin."
+        "interaction": {
+          "score": 2,
+          "reason": "The only controls are a video play button, thumbs up/down feedback and share icons; nothing solves a usage problem, and the steps are not paired with the screens they describe."
         },
         "consistency": {
           "score": 3,
-          "reason": "The black-and-white Notion type system holds across the screens, but the pink Academy video thumbnail and the empty template block break the rhythm."
+          "reason": "The header, side rail and share column stay the same on every screen, but the serif bullet list and the blank template block feel less finished than the hero."
         },
         "learnability": {
           "score": 2,
-          "reason": "The only takeaway is pairing serif body copy with sans headings in docs, and that alone is not worth collecting."
+          "reason": "A standard help-article layout (video, then bullets, then feedback); a designer gets little beyond 'show the button name as a chip'."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "A generic help-center page with a video thumbnail and text, and no treatment of its own."
         }
       },
-      "below": [
-        "concept",
-        "originality"
-      ],
-      "at": "2026-12-03T10:14:04.817Z",
-      "reason": "Score 21/45 → reject, below the floor on concept, originality. Weakest: originality 1 (A conventional docs layout of breadcrumb, H1, tags, video, bullets, 'Was this helpful?' and footer, with nothing a designer hasn't seen many times.); concept 2 (A standard help-centre article: title, embedded video, bullet steps and a feedback widget, with no idea running through it beyond being Notion's docs.)",
+      "at": "2026-12-04T04:06:12.260Z",
+      "reason": "Score 25/45 → reject. Weakest: interaction 2 (The only controls are a video play button, thumbs up/down feedback and share icons; nothing solves a usage problem, and the steps are not paired with the screens they describe.); learnability 2 (A standard help-article layout (video, then bullets, then feedback); a designer gets little beyond 'show the button name as a chip'.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
-        "total": 23,
+        "total": 21,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "flighty": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 34,
+      "rubric": "product",
+      "band": "review",
+      "total": 32,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "The page follows one trip (Preflight, At the airport, After landing) with the phone held in hand, and the page's colours change from bright to dark purple as the stage changes."
+          "reason": "A plain headline, the real app on a phone in the centre, and a four-step travel row (Preflight, At the airport, After landing, Download) make it clear at once what the product does and how the tour runs, though the in-app screens are small at this size."
         },
         "craft": {
           "score": 4,
-          "reason": "The UI on the phone is crisp, the faded notification cards are layered well and the type is tight, but the press-logo grid is generic."
+          "reason": "Spacing and type are careful, the soft-focus notification cards around the phone feel deliberate, and the dark Passport scene is polished; the third screen drops to a plain grid of press logos."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "A phone in a hand ringed by floating notification cards is a familiar app-landing pattern; only the theme change per trip stage lifts it above the usual."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "A strong headline, award badges and the device in the centre make clear at once what the product is, and the stage pills show where you are."
+          "reason": "The travel-step row moves from Preflight to After landing and swaps the phone screen and the cards around it, which is a sensible way to tour by trip stage, but the capture shows no real in-product controls or feedback up close."
         },
         "consistency": {
           "score": 4,
-          "reason": "The switch from light to dark is a deliberate part of the trip story; the pill nav, the yellow accent and the device framing stay the same across screens."
+          "reason": "The pill-shaped step row, the phone framing and the nav stay the same as the page goes from the light first screen to the dark second one, so it reads as one hand."
         },
         "learnability": {
-          "score": 4,
-          "reason": "Worth taking away: a scroll-driven stage stepper that re-themes the whole page for each stage, and faded data cards behind the device that tell the story around it."
+          "score": 3,
+          "reason": "Organising a feature tour by the stages of a trip, with real UI in the centre and its alerts floating around it, is a pattern a designer can reuse; the app's own screens are too small to study."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar app-homepage layout done better than most; the faded alert cards around the phone and the passport-style stats screen are its own, but the press-logo grid is generic."
         }
       },
-      "at": "2026-12-03T11:39:27.627Z",
-      "reason": "Score 34/45 → accept. Weakest: originality 3 (A phone in a hand ringed by floating notification cards is a familiar app-landing pattern; only the theme change per trip stage lifts it above the usual.); concept 4 (The page follows one trip (Preflight, At the airport, After landing) with the phone held in hand, and the page's colours change from bright to dark purple as the stage changes.)",
+      "at": "2026-12-04T04:16:26.253Z",
+      "reason": "Score 32/45 → review. Weakest: interaction 3 (The travel-step row moves from Preflight to After landing and swaps the phone screen and the cards around it, which is a sensible way to tour by trip stage, but the capture shows no real in-product controls or feedback up close.); learnability 3 (Organising a feature tour by the stages of a trip, with real UI in the centre and its alerts floating around it, is a pattern a designer can reuse; the app's own screens are too small to study.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
-        "band": "review",
-        "total": 33,
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "fly": {
@@ -1583,49 +1580,47 @@
       "by": "library re-score 2026-12-03"
     },
     "framer": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 28,
+      "rubric": "product",
+      "band": "review",
+      "total": 32,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The idea of an agent working inside an editable canvas comes through in the product shots, but the page itself has no idea of its own that stays with you."
+        "clarity": {
+          "score": 4,
+          "reason": "The headline makes one plain claim and there is one solid 'Get started for free' button; below it, the demo puts the canvas and the agent panel side by side, so you can see what the product does without reading more."
         },
         "craft": {
           "score": 4,
-          "reason": "The headline type is tight and confident, the spacing and dark surfaces are consistent, and the product UI is rendered crisply and carefully."
+          "reason": "Type, spacing and the dark surfaces look deliberate in all three screens, and the editor holds up close (pages tree with indented routes, Pages/Layers/Assets tabs, a toolbar with zoom), though the neon blue glow on the first demo is heavy-handed."
         },
-        "originality": {
-          "score": 2,
-          "reason": "It is the standard dark SaaS homepage: big headline with one button, a large product screenshot, a customer-logo wall and a blue glow, a layout seen across countless tool sites."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "You know at once that it is a website builder with an AI agent; the headline, the call to action and the product demo all say the same thing."
+        "interaction": {
+          "score": 3,
+          "reason": "The agent panel shows the run as steps (prompt, 'Created a design plan', thought time, 'Adding model cards…', a follow-up box with a model picker), which is useful feedback, but the capture is static, so how the demo moves and how the editor's controls behave can't be judged."
         },
         "consistency": {
           "score": 4,
-          "reason": "The black ground, white type and UI chrome carry across all three screens without a break."
+          "reason": "The hero demo and the full editor below it use the same Agent/Style panel, Desktop 1200 frame bar and dark system, clearly by the same hand; only the logo strip between them is generic."
         },
         "learnability": {
-          "score": 2,
-          "reason": "There is little to take away beyond a polished product screenshot used as the hero; the techniques are the familiar ones."
+          "score": 3,
+          "reason": "A designer can reuse the AI agent side panel that lists plan, thinking and actions next to the canvas it edits, but the page shows it mostly at marketing scale rather than in detail."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar homepage built around its own editor, done well, with a stock-looking neon wireframe treatment on the first demo."
         }
       },
-      "below": [
-        "originality"
-      ],
-      "at": "2026-12-03T10:11:19.264Z",
-      "reason": "Score 28/45 → reject, below the floor on originality. Weakest: originality 2 (It is the standard dark SaaS homepage: big headline with one button, a large product screenshot, a customer-logo wall and a blue glow, a layout seen across countless tool sites.); learnability 2 (There is little to take away beyond a polished product screenshot used as the hero; the techniques are the familiar ones.)",
+      "at": "2026-12-04T04:01:46.494Z",
+      "reason": "Score 32/45 → review. Weakest: interaction 3 (The agent panel shows the run as steps (prompt, 'Created a design plan', thought time, 'Adding model cards…', a follow-up box with a model picker), which is useful feedback, but the capture is static, so how the demo moves and how the editor's controls behave can't be judged.); learnability 3 (A designer can reuse the AI agent side panel that lists plan, thinking and actions next to the canvas it edits, but the page shows it mostly at marketing scale rather than in detail.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
-        "band": "review",
-        "total": 32,
+        "rubric": "design",
+        "band": "reject",
+        "total": 28,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "granola": {
@@ -2299,173 +2294,179 @@
       "by": "library re-score 2026-12-03"
     },
     "linear-changelog": {
-      "rubric": "design",
-      "band": "review",
-      "total": 33,
+      "rubric": "product",
+      "band": "accept",
+      "total": 40,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "A calm dated timeline of releases that reads like a product journal; it fits Linear but carries no single idea you would remember once the page is closed."
+        "clarity": {
+          "score": 5,
+          "reason": "Each entry has a date on a left timeline rail and a large title, with one real product screenshot, bolded lead-ins on the bullets and an inline Help Center link, so a long release reads at a glance; the All / Changelog / Product launches filter row and search make clear what you can do."
         },
         "craft": {
-          "score": 4,
-          "reason": "Spacing, the light-on-dark type steps and the hairline dividers are precise; the restrained renders, like the two API-key cards and the angled phone, hold up close."
+          "score": 5,
+          "reason": "Dark type, spacing and the measure of the single text column stay the same down all three screens, and the date dot and thin rail line up with each entry's title; the screenshot is framed cleanly with nothing careless in it."
         },
-        "originality": {
-          "score": 3,
-          "reason": "This is the dark Linear look that many SaaS sites now copy, and the changelog layout follows a familiar date-column-plus-entries pattern."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "The orange dot marks the newest entry, big titles head each release, and Fixes, Improvements and the other detail sections fold away below, so scanning is immediate."
+          "reason": "The release date stays fixed beside the text as you scroll through a long entry and switches to the next date (November 12) at the next entry, so you always know which release you are reading; the category filters, search and notification bell are visible, but their states are not shown."
         },
         "consistency": {
           "score": 5,
-          "reason": "The same palette, type, date rail and image treatment carry unchanged from entry to entry across all three screens."
+          "reason": "All three screens use one system: the same sticky header, date rail, heading sizes and bullet style, so the lower screens are clearly by the same hand as the first."
         },
         "learnability": {
           "score": 4,
-          "reason": "Worth taking away: a date rail with a status dot that sticks beside the entry, collapsible detail sections that keep release notes short, and abstract product renders in place of screenshots."
+          "reason": "A pattern you can name and reuse: a sticky date rail next to a single text column, with feature bullets that start with a bold one-line benefit and then explain it."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar changelog layout done exceptionally well rather than a new treatment for this kind of page."
         }
       },
-      "at": "2026-12-03T11:39:54.420Z",
-      "reason": "Score 33/45 → review. Weakest: concept 3 (A calm dated timeline of releases that reads like a product journal; it fits Linear but carries no single idea you would remember once the page is closed.); originality 3 (This is the dark Linear look that many SaaS sites now copy, and the changelog layout follows a familiar date-column-plus-entries pattern.)",
+      "at": "2026-12-04T04:17:33.579Z",
+      "reason": "Score 40/45 → accept. Weakest: originality 3 (A familiar changelog layout done exceptionally well rather than a new treatment for this kind of page.); interaction 4 (The release date stays fixed beside the text as you scroll through a long entry and switches to the next date (November 12) at the next entry, so you always know which release you are reading; the category filters, search and notification bell are visible, but their states are not shown.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
-        "total": 31,
+        "total": 33,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03, calibrated rubric"
+      }
+    },
+    "linear-features": {
+      "rubric": "product",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "clarity": {
+          "score": 4,
+          "reason": "The headline, one subline and a large real issue view make clear what the product is, and the issue screen ranks title, description, activity and agent panel clearly, though most of the page sells the product rather than walking through features."
+        },
+        "craft": {
+          "score": 5,
+          "reason": "Type, muted greys, icon sizes and spacing in the mock app are careful throughout: status dots, diff counts in green and red, timestamps and code tokens all hold up close."
+        },
+        "interaction": {
+          "score": 3,
+          "reason": "The issue activity shows a believable agent flow (mention, connected, draft PR, status change) with a reply box and a skills menu, but the still capture shows no live states or transitions to judge."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The dark palette, nav, thin rules and quiet grey text carry from the app mock through the logo strip to the FIG-numbered line illustrations, so it is clearly one hand."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "A nameable pattern: an agent's work log and PR status sit in a side panel next to the human comment thread on one issue, but the capture shows little beyond that one view."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar SaaS hero with a logo strip and three feature columns, done well above average, and the wireframe FIG illustrations are its own."
+        }
+      },
+      "at": "2026-12-04T04:03:35.885Z",
+      "reason": "Score 34/45 → accept. Weakest: interaction 3 (The issue activity shows a believable agent flow (mention, connected, draft PR, status change) with a reply box and a skills menu, but the still capture shows no live states or transitions to judge.); learnability 3 (A nameable pattern: an agent's work log and PR status sit in a side panel next to the human comment thread on one issue, but the capture shows little beyond that one view.)",
+      "input": "fresh capture (site-capture.mjs, 3 screens)",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
         "vetoes": [],
         "by": "library re-score 2026-12-03"
       }
     },
-    "linear-features": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 38,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "The page sells 'a product development system for teams and agents' by showing it working: a real issue being handled by an agent in the product UI, then the 'new species of product tool' line, then numbered technical-drawing figures."
-        },
-        "craft": {
-          "score": 5,
-          "reason": "Tight type weights, a carefully dimmed grey scale, the hero headline left-aligned with the logo, a crisp product mock with realistic content, and evenly spaced line drawings all hold up close."
-        },
-        "originality": {
-          "score": 3,
-          "reason": "Linear created this dark, monochrome SaaS look, but it has been copied so widely that it now reads as familiar; the isometric wireframe 'FIG 0.x' plates are the freshest part."
-        },
-        "hierarchy": {
-          "score": 5,
-          "reason": "Headline, product proof, customer logos, then a two-tone statement where the lead phrase is bright and the rest is dimmed: the reading order is obvious, and the copy and visuals say the same thing."
-        },
-        "consistency": {
-          "score": 5,
-          "reason": "The same near-black ground, Inter-style sans, monospace labels and hairline strokes run through all three screens without a break."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Worth taking away: the two-tone statement paragraph that dims the secondary copy, monospace 'FIG 0.1' captions on isometric line art, and a product mock filled with believable real content instead of placeholder text."
-        }
-      },
-      "at": "2026-12-03T06:38:35.434Z",
-      "reason": "Score 38/45 → accept. Weakest: originality 3 (Linear created this dark, monochrome SaaS look, but it has been copied so widely that it now reads as familiar; the isometric wireframe 'FIG 0.x' plates are the freshest part.); concept 4 (The page sells 'a product development system for teams and agents' by showing it working: a real issue being handled by an agent in the product UI, then the 'new species of product tool' line, then numbered technical-drawing figures.)",
-      "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03"
-    },
     "linear-insights": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "review",
       "total": 31,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The hero's blurred red scatter plot, dots glowing like lights in the dark, ties the page to analytics, but past it the page is a standard feature walkthrough with no idea that carries through."
+        "clarity": {
+          "score": 4,
+          "reason": "The headline and the short intros make it clear at once that this page is about analytics, and each feature pairs a short title with a cropped product view, but the hero chart is a dark, tilted backdrop you can barely read and the third screen is mostly empty space around a quote."
         },
         "craft": {
           "score": 4,
-          "reason": "Tight type scale with a bright lead sentence over grey body copy, even spacing, and crisp, finely detailed UI crops (the table cell in focus, the scatter-plot tooltip) that hold up close."
+          "reason": "Type, rules and spacing are careful throughout: the table has tidy column headers, the selected cell has a crisp outline with a clear button, and the scatter tooltip shows the issue ID and assignee chip; the faded, cropped product shots keep detail from holding up close."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "The depth-of-field data hero is a nice touch, but the dark Linear house style, centred headline, two-column feature cards and centred logo quote are widely copied and look familiar."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The headline, short subhead and feature headings say at once what the product does, and the product crops show the same thing the copy says."
+          "reason": "A selected table cell and a hover tooltip on the scatter plot hint at drill-down from any data point, but the capture only shows these as still pictures, so you cannot see how the controls actually behave."
         },
         "consistency": {
           "score": 4,
-          "reason": "The near-black background, one grotesk typeface, muted grey and spare accent colours run unchanged from the hero through the features and the testimonial."
+          "reason": "One dark system runs across all three screens, with the same type scale, muted greys and the same way of framing product shots."
         },
         "learnability": {
           "score": 3,
-          "reason": "Two things to take away: product data shot like a photograph with shallow depth of field as the hero, and UI crops that fade into the dark background so the eye lands on one interaction."
+          "reason": "Clicking any cell in a breakdown table to open the issues behind it, and a scatter of cycle time with a tooltip per issue, are patterns a designer can name and reuse, but they are shown only as small crops."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "A familiar dark SaaS feature-page layout (hero, two-column feature cards, a customer quote), done well but with little of its own beyond the tilted chart in the hero."
         }
       },
-      "at": "2026-12-03T11:38:48.277Z",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (The hero's blurred red scatter plot, dots glowing like lights in the dark, ties the page to analytics, but past it the page is a standard feature walkthrough with no idea that carries through.); originality 3 (The depth-of-field data hero is a nice touch, but the dark Linear house style, centred headline, two-column feature cards and centred logo quote are widely copied and look familiar.)",
+      "at": "2026-12-04T04:15:03.544Z",
+      "reason": "Score 31/45 → review. Weakest: originality 2 (A familiar dark SaaS feature-page layout (hero, two-column feature cards, a customer quote), done well but with little of its own beyond the tilted chart in the hero.); interaction 3 (A selected table cell and a hover tooltip on the scatter plot hint at drill-down from any data point, but the capture only shows these as still pictures, so you cannot see how the controls actually behave.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
-        "total": 32,
+        "total": 31,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "linear-pricing": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 27,
+      "rubric": "product",
+      "band": "accept",
+      "total": 37,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 2,
-          "reason": "A well-made, restrained dark pricing page, but no single idea runs through it; with another logo it would feel the same as any SaaS pricing page."
+        "clarity": {
+          "score": 5,
+          "reason": "Four plan columns with no card frames, the price set right under each plan name, and a single solid Get started button on Business, so the recommended plan and the next step are obvious at a glance."
         },
         "craft": {
-          "score": 4,
-          "reason": "Type weights, muted grey tones, hairline dividers and check-icon alignment are precise and even across the tier columns and the sticky comparison table."
+          "score": 5,
+          "reason": "Type, check icons and column rules line up exactly from the plan columns down through the comparison table, and the row hover highlight on Pulse is subtle and deliberate."
         },
-        "originality": {
-          "score": 2,
-          "reason": "The standard SaaS pricing pattern: four tier columns with CTAs, a 'Trusted by' logo strip, then a feature comparison grid, with no new treatment."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "The plan names, prices and buttons are clear right away, and the comparison table reads easily, with a sticky header and a highlighted row on hover."
+          "reason": "Billed-yearly toggles sit inside the paid plans, the comparison header stays pinned while you scroll the rows, and rows highlight on hover with an info icon, but the screens never show the price change when a toggle is switched."
         },
         "consistency": {
           "score": 4,
-          "reason": "Colour, type and icon language stay the same from the tier cards through the logo strip to the table, so all three screens are clearly by the same hand."
+          "reason": "The same dark system, type scale and check marks run across all three screens; the logo strip between them is plainer but still matches."
         },
         "learnability": {
           "score": 3,
-          "reason": "Worth noting: the sticky tier header on the comparison table and how quiet greys and check/cross glyphs carry a dense table without boxes."
+          "reason": "Frameless plan columns, one filled button for the recommended plan and a pinned comparison header are patterns a designer can name and reuse, though all are familiar."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "This is the standard pricing layout of plan columns and a comparison table, done exceptionally well but with no new treatment of its own."
         }
       },
-      "below": [
-        "concept",
-        "originality"
-      ],
-      "at": "2026-12-03T11:40:51.085Z",
-      "reason": "Score 27/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A well-made, restrained dark pricing page, but no single idea runs through it; with another logo it would feel the same as any SaaS pricing page.); originality 2 (The standard SaaS pricing pattern: four tier columns with CTAs, a 'Trusted by' logo strip, then a feature comparison grid, with no new treatment.)",
+      "at": "2026-12-04T03:59:40.555Z",
+      "reason": "Score 37/45 → accept. Weakest: originality 2 (This is the standard pricing layout of plan columns and a comparison table, done exceptionally well but with no new treatment of its own.); learnability 3 (Frameless plan columns, one filled button for the recommended plan and a pinned comparison header are patterns a designer can name and reuse, though all are familiar.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
-        "total": 29,
+        "total": 27,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "liveblocks": {
@@ -2805,50 +2806,47 @@
       }
     },
     "new-project": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 26,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 2,
-          "reason": "A standard help article with nothing beyond plain documentation; swap the logo and it could be any SaaS product's docs."
+        "clarity": {
+          "score": 5,
+          "reason": "The page reads at a glance: a breadcrumb, a section sidebar and an 'on this page' outline frame one centred column, with clear H1/H2 steps and short paragraphs that lead with the action."
         },
         "craft": {
           "score": 4,
-          "reason": "Tidy dark theme with even spacing, clean Inter-style type, neat keycap shortcut chips and a sharp product screenshot, though the faded sidebar items look slightly cut off."
+          "reason": "The dark type, spacing and muted secondary text are careful, and the hero shows the real project screen with its property chips. The YouTube thumbnail with its red play button breaks the palette, and the fade at the bottom of the sidebar cuts items off mid-word."
         },
-        "originality": {
-          "score": 2,
-          "reason": "The common three-column docs layout (nav sidebar, article, on-this-page table of contents) used by many docs templates, with no new treatment."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "Breadcrumb, a large page title, clear section headings and a scroll-tracking table of contents make it obvious where you are and what to read."
+        "interaction": {
+          "score": 3,
+          "reason": "Small but useful aids: the outline highlights the section you are reading as you scroll, shortcuts appear as key chips (Shift P, C), and there is a Copy page menu and a theme toggle. Beyond the embedded video, screens 2–3 are mostly static text."
         },
         "consistency": {
           "score": 4,
-          "reason": "All three screens share the same dark palette, type scale and components, so they are clearly one system."
+          "reason": "The chrome, type scale and link style stay the same across all three screens. Only the video embed looks foreign."
         },
         "learnability": {
+          "score": 3,
+          "reason": "A designer can take away the outline that follows the scroll, inline key chips and opening the doc on the real product screen. In this capture only the first step shows its screen, and screens 2–3 are plain prose."
+        },
+        "originality": {
           "score": 2,
-          "reason": "Apart from the inline keycap chips and the active-section marker in the table of contents, there is little to take away that other docs sites don't already do."
+          "reason": "A standard three-column docs layout done neatly, with no treatment of its own in these screens."
         }
       },
-      "below": [
-        "concept",
-        "originality"
-      ],
-      "at": "2026-12-03T10:14:30.440Z",
-      "reason": "Score 26/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A standard help article with nothing beyond plain documentation; swap the logo and it could be any SaaS product's docs.); originality 2 (The common three-column docs layout (nav sidebar, article, on-this-page table of contents) used by many docs templates, with no new treatment.)",
+      "at": "2026-12-04T04:06:42.832Z",
+      "reason": "Score 33/45 → review. Weakest: originality 2 (A standard three-column docs layout done neatly, with no treatment of its own in these screens.); interaction 3 (Small but useful aids: the outline highlights the section you are reading as you scroll, shortcuts appear as key chips (Shift P, C), and there is a Copy page menu and a theme toggle. Beyond the embedded video, screens 2–3 are mostly static text.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
         "total": 26,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "nothing": {
@@ -2874,92 +2872,91 @@
       }
     },
     "notion-pricing": {
-      "rubric": "design",
-      "band": "review",
-      "total": 32,
+      "rubric": "product",
+      "band": "accept",
+      "total": 37,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The 'one tool to run your company' line and the split into personal and AI-workspace tiers frame the page, but it is still a pricing page more than a memorable idea."
+        "clarity": {
+          "score": 5,
+          "reason": "The four plans sit in two labelled groups ('Essentials for staying organized' and 'The AI workspace for work that matters'). Prices are large, each plan has a one-line audience, and the recommended Business plan has the only solid button, so the main choice reads at once."
         },
         "craft": {
           "score": 4,
-          "reason": "Tight type weights, even spacing, clean check lists and a well-aligned comparison table with dotted-underline tooltips hold up close."
+          "reason": "Type, check-list spacing, table rules and the small grey tax notes are careful throughout. One slip: Free's button is a pale pill in the cards but solid black in the comparison header, which weakens the 'one solid button' signal."
         },
-        "originality": {
-          "score": 3,
-          "reason": "Notion's hand-drawn face illustrations and the serif quote give it some voice, but the layout follows familiar pricing cards and a comparison table."
-        },
-        "hierarchy": {
-          "score": 5,
-          "reason": "Plans, prices and calls to action read at once; the yearly/monthly toggle, the Recommended tag and the one black button point clearly to Business."
+        "interaction": {
+          "score": 4,
+          "reason": "A monthly/yearly switch with 'Save up to 20% with yearly' beside it and a currency picker change the prices in place. Plan names, prices and buttons repeat at the top of the comparison table so you can sign up from there, and dotted-underline feature names hint at definitions."
         },
         "consistency": {
           "score": 4,
-          "reason": "The monochrome palette, Notion's sans with a serif accent and the line illustrations carry from the plan cards through the credits box to the table."
+          "reason": "The cards, quote, credits callout and comparison table share one type scale, warm grey panel and line-icon style across all three screens. The only break is the button-weight change in the table."
         },
         "learnability": {
+          "score": 4,
+          "reason": "Grouping plans into two audience tiers, each in its own panel with its own headline, is a pattern a designer can name and reuse. So is a comparison table that repeats each plan's price and button and gives every row a definable label."
+        },
+        "originality": {
           "score": 3,
-          "reason": "Pairing four plans into two themed cards, the free/paid and AI-workspace tiers, is a neat way to reduce choice, and the serif quote breaks up the sans."
+          "reason": "Plan columns and a comparison table are the usual layout. The two-panel tier grouping and Notion's own hand-drawn illustrations give it something of its own."
         }
       },
-      "at": "2026-12-03T11:43:00.983Z",
-      "reason": "Score 32/45 → review. Weakest: concept 3 (The 'one tool to run your company' line and the split into personal and AI-workspace tiers frame the page, but it is still a pricing page more than a memorable idea.); originality 3 (Notion's hand-drawn face illustrations and the serif quote give it some voice, but the layout follows familiar pricing cards and a comparison table.)",
+      "at": "2026-12-04T04:21:46.279Z",
+      "reason": "Score 37/45 → accept. Weakest: originality 3 (Plan columns and a comparison table are the usual layout. The two-panel tier grouping and Notion's own hand-drawn illustrations give it something of its own.); craft 4 (Type, check-list spacing, table rules and the small grey tax notes are careful throughout. One slip: Free's button is a pale pill in the cards but solid black in the comparison header, which weakens the 'one solid button' signal.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
         "total": 32,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "obsidian": {
-      "rubric": "design",
-      "band": "reject",
+      "rubric": "product",
+      "band": "review",
       "total": 29,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The 'Sharpen your thinking' line is backed by real notes in the hero ('Writing is telepathy' with its link graph), but past that the page is a list of product benefits, not one idea that sticks."
+        "clarity": {
+          "score": 4,
+          "reason": "One headline, one solid purple download button with a quieter text link beside it, and below that the real app showing sidebar, note and graph, so you know at once what the product is and what to do."
         },
         "craft": {
           "score": 4,
-          "reason": "The type, spacing and alignment are tidy and deliberate, and the desktop-and-phone product mockup is sharp and filled with believable content."
+          "reason": "Type and spacing are restrained and even on the dark background, and the app screenshot holds up close (tab strip, tag pills, backlink and word-count footer, small phone toolbar icons), though the feature sections below are plain text blocks."
         },
-        "originality": {
+        "interaction": {
           "score": 2,
-          "reason": "It follows a familiar dark SaaS pattern: a purple primary button, a headline with two calls to action over a product screenshot, a benefits column next to the app icon, then a centred heading above feature cards."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The headline, subline and download button make it clear at once what the product is and what to do, and the screenshot shows the same thing the copy says."
+          "reason": "The screens show only static captures of the editor and phone with no control, state change or feedback, and the long app image runs under the sticky header across two screens."
         },
         "consistency": {
           "score": 4,
-          "reason": "The near-black background, a single purple accent and one sans-serif family carry through all three screens with no change of hand."
+          "reason": "The same dark palette, purple accent and type carry from the hero through the app screens to the feature rows and the 'Spark ideas' section, so it reads as one hand."
         },
         "learnability": {
           "score": 3,
-          "reason": "Filling the product mockup with real, on-message notes and a live-looking graph is a technique worth taking away; the rest is standard."
+          "reason": "Showing the real desktop editor with a phone view overlapping it, filled with believable content, is a reusable way to present a product, but there is little interface pattern to take beyond that."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "A familiar SaaS homepage: hero, big product screenshot, alternating feature text and a card grid, done cleanly but with nothing new for this kind of page."
         }
       },
-      "below": [
-        "originality"
-      ],
-      "at": "2026-12-03T10:12:24.908Z",
-      "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (It follows a familiar dark SaaS pattern: a purple primary button, a headline with two calls to action over a product screenshot, a benefits column next to the app icon, then a centred heading above feature cards.); concept 3 (The 'Sharpen your thinking' line is backed by real notes in the hero ('Writing is telepathy' with its link graph), but past that the page is a list of product benefits, not one idea that sticks.)",
+      "at": "2026-12-04T04:02:51.981Z",
+      "reason": "Score 29/45 → review. Weakest: interaction 2 (The screens show only static captures of the editor and phone with no control, state change or feedback, and the long app image runs under the sticky header across two screens.); originality 2 (A familiar SaaS homepage: hero, big product screenshot, alternating feature text and a card grid, done cleanly but with nothing new for this kind of page.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
         "total": 29,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "olipop": {
@@ -3203,50 +3200,47 @@
       "by": "library re-score 2026-12-03"
     },
     "plausible": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 23,
+      "rubric": "product",
+      "band": "accept",
+      "total": 34,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 2,
-          "reason": "A standard SaaS pitch (headline, dashboard screenshot, feature grid); any analytics brand's logo could replace it without anything feeling off."
+        "clarity": {
+          "score": 5,
+          "reason": "The dashboard reads at once: one row of KPI tiles with the selected metric highlighted, a single visitors chart under it, then tabbed Sources and Entry Pages lists where a bar behind each row shows its share. The hero above has one solid main action next to a quieter demo button."
         },
         "craft": {
-          "score": 3,
-          "reason": "Clean, even spacing and a crisp real dashboard screenshot, but the type and components are competent defaults rather than refined detail."
-        },
-        "originality": {
-          "score": 2,
-          "reason": "A centred headline with a purple accent and two buttons, then a product shot and a checkmark feature grid: the template layout the benchmark names."
-        },
-        "hierarchy": {
           "score": 4,
-          "reason": "You know at once what it is and what to do, and the live dashboard screenshot backs up the copy."
+          "reason": "Small-caps labels, aligned number columns, consistent trend arrows, real source icons and soft bar fills are tidy throughout; the marketing blocks around the dashboard are neat but ordinary."
+        },
+        "interaction": {
+          "score": 3,
+          "reason": "Tabs, a filter, a date-range picker and expand icons are shown, and the tile highlight suggests it switches the chart, but no state change or feedback can be seen in static screens."
         },
         "consistency": {
           "score": 3,
-          "reason": "The indigo accent and the neutral sans run through all three screens, but as a generic system rather than a distinct voice."
+          "reason": "The same indigo, type and spacing run through all three screens, but the second and third are a stock checkmark feature grid and a testimonial heading rather than more product UI."
         },
         "learnability": {
-          "score": 2,
-          "reason": "The only takeaway is to show the real product dashboard as the hero; there is nothing else to learn from it."
+          "score": 4,
+          "reason": "Patterns a designer can reuse: a KPI strip whose selected tile drives the chart, and table rows with a bar behind each that shows its share, grouped under tabs like Channels / Sources / Campaigns."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar analytics dashboard layout done with unusual restraint and density; the page around it is a generic SaaS homepage."
         }
       },
-      "below": [
-        "concept",
-        "originality"
-      ],
-      "at": "2026-12-03T10:13:25.348Z",
-      "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A standard SaaS pitch (headline, dashboard screenshot, feature grid); any analytics brand's logo could replace it without anything feeling off.); originality 2 (A centred headline with a purple accent and two buttons, then a product shot and a checkmark feature grid: the template layout the benchmark names.)",
+      "at": "2026-12-04T04:05:33.318Z",
+      "reason": "Score 34/45 → accept. Weakest: interaction 3 (Tabs, a filter, a date-range picker and expand icons are shown, and the tile highlight suggests it switches the chart, but no state change or feedback can be seen in static screens.); consistency 3 (The same indigo, type and spacing run through all three screens, but the second and third are a stock checkmark feature grid and a testimonial heading rather than more product UI.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
-        "total": 24,
+        "total": 23,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "playdate": {
@@ -3361,41 +3355,48 @@
       "by": "library re-score 2026-12-03"
     },
     "posthog": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "accept",
-      "total": 35,
+      "total": 38,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "The whole site is a desktop operating system, with icons, a wallpaper and windows, and a product page opens as a windowed app; it is unmistakably PostHog and memorable."
+          "reason": "Inside the window the page is easy to scan: a big headline, one orange primary button with a white secondary, a section index on the left and a plain role-to-use table. The desktop icons down both sides and the cookie card covering body text add noise around it."
         },
         "craft": {
           "score": 4,
-          "reason": "The window chrome, sidebar navigation and hand-drawn hedgehog illustrations are carefully made, though the content inside the window is a plain docs-style table and plain text blocks."
+          "reason": "Type, table rules and the hairlines between feature rows are tidy, the sidebar icons match each other, and the embedded chart is the real product interface. The cookie card sits over the main copy on every screen."
         },
-        "originality": {
+        "interaction": {
           "score": 4,
-          "reason": "Few marketing sites present themselves as a desktop OS, and the illustrated mascots and tongue-in-cheek cookie banner make it more distinct."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The headline and the orange 'Get started' button stand out, but the desktop icons, top navigation, sidebar and banner all compete for attention."
+          "reason": "The section index highlights where you are as you scroll, and the 'How do I use it?' tabs (Editor/MCP, Insights, Dashboards) seem to play on their own, with a pause button and a progress mark under the active tab, so the walkthrough doesn't make you click."
         },
         "consistency": {
-          "score": 4,
-          "reason": "The window frame, sidebar, colours and type stay the same on all three screens."
+          "score": 5,
+          "reason": "All three screens use one system: the same window frame, sidebar, warm palette, button style and real product screenshots."
         },
         "learnability": {
           "score": 4,
-          "reason": "There are clear lessons to take: present a site as an OS with windows and icons, and use illustrated mascots and jokes in the copy to give a technical product a personality."
+          "reason": "A product page built like docs, with an index that follows your scroll and a tabbed how-to that plays by itself and can be paused, is a pattern you can name and reuse; so is the table that pairs each role with one job."
+        },
+        "originality": {
+          "score": 5,
+          "reason": "Showing a product page as a window on a playful desktop, with icons for apps, a trash can and a cartoon mascot, is a treatment we have not seen for a feature page."
         }
       },
-      "at": "2026-12-03T06:39:51.901Z",
-      "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The headline and the orange 'Get started' button stand out, but the desktop icons, top navigation, sidebar and banner all compete for attention.); concept 4 (The whole site is a desktop operating system, with icons, a wallpaper and windows, and a product page opens as a windowed app; it is unmistakably PostHog and memorable.)",
+      "at": "2026-12-04T04:05:01.779Z",
+      "reason": "Score 38/45 → accept. Weakest: clarity 4 (Inside the window the page is easy to scan: a big headline, one orange primary button with a white secondary, a section index on the left and a plain role-to-use table. The desktop icons down both sides and the cookie card covering body text add noise around it.); craft 4 (Type, table rules and the hairlines between feature rows are tidy, the sidebar icons match each other, and the embedded chart is the real product interface. The cookie card sits over the main copy on every screen.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03"
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "railway": {
       "rubric": "design",
@@ -3558,86 +3559,91 @@
       "by": "library re-score 2026-12-03"
     },
     "raycast-ios": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 36,
+      "rubric": "product",
+      "band": "review",
+      "total": 32,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "The phone is the main character: it starts as a glowing 3D render, then becomes a flat, working home screen surrounded by drifting command chips, which acts out 'your home away from home'."
+          "reason": "Each screen has one message (the hero line, then 'Your home away from home' with a short caption) and a large, centred phone mock of the real app home: search, four shortcut tiles, Favorites and an Ask Raycast AI bar, so the purpose is clear at once."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The dark type, the app icons and the phone UI are precise and consistent, but faded item cards sit behind and around the phone, and on the third screen they run under the sticky nav, which muddies the edges."
+        },
+        "interaction": {
+          "score": 3,
+          "reason": "The phone appears to stay in place while the faded command cards change around it as you scroll, and the 'pull to search' hint is stated, but the frames show no control states or feedback beyond the scroll reveal."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "All three screens share one dark system (the same nav, the same QR 'Scan to Download' card and matching type), and the app UI matches the hero render."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "A designer can take away the pinned device mock with the product's real items (notes, snippets, commands) laid out around it as context, but it is a known feature-page pattern."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar app feature page done with care: the glowing red 3D hero and the cloud of real commands are its own, not a template."
+        }
+      },
+      "at": "2026-12-04T04:17:01.661Z",
+      "reason": "Score 32/45 → review. Weakest: interaction 3 (The phone appears to stay in place while the faded command cards change around it as you scroll, and the 'pull to search' hint is stated, but the frames show no control states or feedback beyond the scroll reveal.); learnability 3 (A designer can take away the pinned device mock with the product's real items (notes, snippets, commands) laid out around it as context, but it is a known feature-page pattern.)",
+      "input": "fresh capture (site-capture.mjs, 3 screens)",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "raycast-pricing": {
+      "rubric": "product",
+      "band": "accept",
+      "total": 37,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "clarity": {
+          "score": 4,
+          "reason": "The Monthly/Yearly toggle and the three plan columns make the page's purpose obvious, the $0/$16/$20 prices are the largest text, and the recommended Pro+ card is raised with the only solid button; the long Pro+ feature list runs past the screen, so the columns are hard to compare at a glance."
         },
         "craft": {
           "score": 5,
-          "reason": "The red glow and lighting on the 3D hero are carefully judged, the phone UI is pixel-sharp, type sizes and weights are restrained, and the faded chips are layered with real control over depth."
+          "reason": "The cards share one dark system: mono price captions, struck-through annual prices, small 'New' tags, consistent check icons and an even rhythm of feature title plus grey description, all aligned across columns."
         },
-        "originality": {
-          "score": 3,
-          "reason": "The dark dev-tool look with a glowing product render is a familiar genre, though the floating ghosted commands around a live phone UI lift it above a template."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "The headline, short subline and a fixed QR 'Scan to Download' make both the product and the next step clear at once."
+          "reason": "A Pro / Plus / Max (and Free / Pro / Plus / Max for teams) switch inside each card sits next to the price it changes, with a billing toggle above and a 'Compare all features' link; the in-place change itself can't be seen in still screens."
         },
         "consistency": {
           "score": 4,
-          "reason": "The near-black palette, Raycast red accents and the same phone object carry through all three screens with no change in style."
+          "reason": "The Enterprise block on the third screen and the comparison-table header below it use the same cards, icons and type as the plan columns; the sticky nav slightly covers content as it scrolls."
         },
         "learnability": {
           "score": 4,
-          "reason": "Two techniques worth taking: a phone mock that stays in place while the content around it scrolls, and a fixed QR code that turns a desktop visit into a mobile download."
-        }
-      },
-      "at": "2026-12-03T08:45:51.381Z",
-      "reason": "Score 36/45 → accept. Weakest: originality 3 (The dark dev-tool look with a glowing product render is a familiar genre, though the floating ghosted commands around a live phone UI lift it above a template.); concept 4 (The phone is the main character: it starts as a glowing 3D render, then becomes a flat, working home screen surrounded by drifting command chips, which acts out 'your home away from home'.)",
-      "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03"
-    },
-    "raycast-pricing": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 29,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "Raycast's dark, red-glow look carries over from the brand, but there is no idea particular to this page beyond a well-styled three-tier comparison."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Large prices paired with monospace billing lines, a struck-through annual price, plan toggles inside each card and steady check-list spacing are carefully done and hold up close."
+          "reason": "A tier switch inside a plan card plus a one-line explanation under every feature is a pattern a designer can name and reuse to fold many plans into a few columns."
         },
         "originality": {
-          "score": 2,
-          "reason": "The layout is the familiar three-card pricing grid with a raised middle card and a Monthly/Yearly toggle; the plan toggles inside each card are the only new touch."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The raised Pro+ card, the big prices and one clear button per plan make it obvious at once what to compare and what to do."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The Enterprise panel and comparison table on the third screen use the same dark surfaces, icons and type as the cards above."
-        },
-        "learnability": {
           "score": 3,
-          "reason": "Putting the plan toggle inside each card, so one card covers several tiers, is a technique worth taking away; little else on the page is new."
+          "reason": "A familiar plan-column layout made distinctive by the per-card tier switches and the Enterprise block that splits admin controls from AI controls."
         }
       },
-      "below": [
-        "originality"
-      ],
-      "at": "2026-12-03T11:41:20.502Z",
-      "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (The layout is the familiar three-card pricing grid with a raised middle card and a Monthly/Yearly toggle; the plan toggles inside each card are the only new touch.); concept 3 (Raycast's dark, red-glow look carries over from the brand, but there is no idea particular to this page beyond a well-styled three-tier comparison.)",
+      "at": "2026-12-04T04:19:29.600Z",
+      "reason": "Score 37/45 → accept. Weakest: originality 3 (A familiar plan-column layout made distinctive by the per-card tier switches and the Enterprise block that splits admin controls from AI controls.); clarity 4 (The Monthly/Yearly toggle and the three plan columns make the page's purpose obvious, the $0/$16/$20 prices are the largest text, and the recommended Pro+ card is raised with the only solid button; the long Pro+ feature list runs past the screen, so the columns are hard to compare at a glance.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "reject",
-        "total": 27,
+        "total": 29,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "readwise": {
@@ -3801,49 +3807,47 @@
       "by": "library re-score 2026-12-03"
     },
     "screen-studio": {
-      "rubric": "design",
-      "band": "reject",
-      "total": 29,
+      "rubric": "product",
+      "band": "accept",
+      "total": 39,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The page shows the product working (a live recording being edited, with zooms and captions in the Screen Studio editor), but the idea stays inside the demo and does not shape the page itself."
+        "clarity": {
+          "score": 5,
+          "reason": "A clear headline, one purple Download button and then the real editor filling the screen, so you know at once what the product does and what to do next."
         },
         "craft": {
-          "score": 4,
-          "reason": "The dark UI is tidy, with consistent nav, careful type weights and a crisp, well-framed editor mock-up with timeline tracks that hold up close."
+          "score": 5,
+          "reason": "The dark interface is tight and deliberate: the timeline tracks, the wallpaper grid, the slider rows and the sticky nav all line up evenly and in one type system."
         },
-        "originality": {
-          "score": 2,
-          "reason": "It follows the standard dark SaaS pattern: a purple glowing app icon, a Product Hunt badge, a centred two-line headline with one purple button, then a product screenshot."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "You can tell at once what it is and what to do, and the headline, subhead and demo all say the same thing."
+          "reason": "Between screens two and three the playhead moves along the timeline while the frame zooms out from the Format menu to the full sheet, so the zoom track visibly drives the picture."
         },
         "consistency": {
           "score": 4,
-          "reason": "The black background, purple accent and Inter-style type carry through all three screens, and the sticky nav ties them together."
+          "reason": "The nav, buttons and dark editor chrome stay the same across all three screens, though the capture only reaches the hero and the demo."
         },
         "learnability": {
+          "score": 4,
+          "reason": "Instead of a static screenshot, the homepage plays the real editor with its timeline in step with the frame, a pattern any tool maker can reuse to let the product explain itself."
+        },
+        "originality": {
           "score": 3,
-          "reason": "One technique is worth taking away: the hero becomes a working editor demo as you scroll, so the product is its own illustration."
+          "reason": "The hero is a familiar dark SaaS layout; what stands out is the live editor demo with zoom and caption tracks, not new layout ideas."
         }
       },
-      "below": [
-        "originality"
-      ],
-      "at": "2026-12-03T11:40:25.425Z",
-      "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (It follows the standard dark SaaS pattern: a purple glowing app icon, a Product Hunt badge, a centred two-line headline with one purple button, then a product screenshot.); concept 3 (The page shows the product working (a live recording being edited, with zooms and captions in the Screen Studio editor), but the idea stays inside the demo and does not shape the page itself.)",
+      "at": "2026-12-04T04:18:07.361Z",
+      "reason": "Score 39/45 → accept. Weakest: originality 3 (The hero is a familiar dark SaaS layout; what stands out is the live editor demo with zoom and caption tracks, not new layout ideas.); interaction 4 (Between screens two and three the playhead moves along the timeline while the frame zooms out from the Format menu to the full sheet, so the zoom track visibly drives the picture.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
-        "band": "review",
-        "total": 31,
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "sentry": {
@@ -4167,41 +4171,48 @@
       }
     },
     "things": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "accept",
-      "total": 35,
+      "total": 37,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The app's own calm, tidy UI is the whole visual story (icon hero, then a giant tilted window, then real device screenshots), but it is a familiar Apple-app framing rather than a memorable single idea."
+        "clarity": {
+          "score": 5,
+          "reason": "One centred column of icon, name, one-line promise and a single blue action; the real app screens below have obvious grouping: sidebar lists, project headings and a Today view split into a dated block, tasks and This Evening."
         },
         "craft": {
           "score": 5,
-          "reason": "Precise type weights, generous even spacing, crisp high-resolution UI renders, and soft shadows on the tilted perspective window hold up close."
+          "reason": "Spacing is calm and even, type is consistent, and every list has its own small coloured icon; close up, the app screens still show care in the small things: tag pills, the date chip, the badge counts and the per-heading menus."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "The centred icon, title and blurb follow a standard Mac-app page pattern; the oversized, skewed UI fragment used as a section break is the one fresher move."
-        },
-        "hierarchy": {
-          "score": 5,
-          "reason": "Icon, name, one-sentence pitch and a single video link make it instantly clear what this is, and the screenshots show exactly what the copy promises."
+          "reason": "The app screens show useful patterns: an Evening section inside Today, headings inside a project, tag filters and a pie-shaped progress mark on each project. But the capture is static, so the only motion we can infer is the tilted perspective window, which reads as decoration."
         },
         "consistency": {
           "score": 4,
-          "reason": "The light grey palette, SF-style type and the app's own icon colours carry across all three screens, clearly by one hand."
+          "reason": "The hero, the tilted close-up and the Mac/iPhone screens share one icon set, palette and type, so it is clearly one hand; the oversized perspective close-up is the only part in a different register."
         },
         "learnability": {
           "score": 4,
-          "reason": "Two techniques worth taking: blowing up a skewed crop of the real interface as a hero-scale illustration, and letting product screenshots carry the page with minimal copy."
+          "reason": "There are reusable patterns a designer can name: a coloured icon for each sidebar list, a project page broken into headings with a progress pie, tag filter pills, and the Today / This Evening split."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar layout for a product homepage and a sidebar task app, done unusually well; the progress-pie project icons and the angled close-up are its own touches, but they are not a new kind of treatment."
         }
       },
-      "at": "2026-12-03T08:44:38.893Z",
-      "reason": "Score 35/45 → accept. Weakest: concept 3 (The app's own calm, tidy UI is the whole visual story (icon hero, then a giant tilted window, then real device screenshots), but it is a familiar Apple-app framing rather than a memorable single idea.); originality 3 (The centred icon, title and blurb follow a standard Mac-app page pattern; the oversized, skewed UI fragment used as a section break is the one fresher move.)",
+      "at": "2026-12-04T04:15:32.711Z",
+      "reason": "Score 37/45 → accept. Weakest: interaction 3 (The app screens show useful patterns: an Evening section inside Today, headings inside a project, tag filters and a pie-shaped progress mark on each project. But the capture is static, so the only motion we can infer is the tilted perspective window, which reads as decoration.); originality 3 (A familiar layout for a product homepage and a sidebar task app, done unusually well; the progress-pie project icons and the angled close-up are its own touches, but they are not a new kind of treatment.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03"
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "vercel": {
       "rubric": "design",
@@ -4241,46 +4252,47 @@
       "by": "library re-score 2026-12-03"
     },
     "vercel-pricing": {
-      "rubric": "design",
-      "band": "review",
-      "total": 32,
+      "rubric": "product",
+      "band": "accept",
+      "total": 39,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The headline 'control your costs' carries into the idle-time and spend-limit diagrams, but most of the page is a standard three-tier table and feature matrix."
+        "clarity": {
+          "score": 5,
+          "reason": "Three plan columns with large prices, an 'All Hobby features, plus' list that builds on the plan before it, and one solid 'Start a free trial' button make Pro the clear recommendation; the tax note and the comparison table follow in a sensible order."
         },
         "craft": {
-          "score": 4,
-          "reason": "Exact Geist type, monospace '/mo.' suffixes, hairline grid borders and even row spacing in the comparison table hold up close."
-        },
-        "originality": {
-          "score": 3,
-          "reason": "The three-card pricing layout is the usual SaaS pattern; the muted wireframe diagrams of idle bars and a LIMIT line are the only fresh touch."
-        },
-        "hierarchy": {
           "score": 5,
-          "reason": "Big prices, a single dark CTA on Pro, then the explainer cards and a searchable sticky-header matrix make it clear what to read first and what to do."
+          "reason": "The columns are unframed and split by hairline rules, line icons are consistent across all three plans, mono '/mo.' and illustration labels are used with restraint, and table rows, checkmarks and section headings line up exactly."
+        },
+        "interaction": {
+          "score": 4,
+          "reason": "The comparison header with plan names and a 'Search feature…' field stays pinned under the nav as the table scrolls, which helps scan a very long table; no in-place price switch or hover states are visible in the capture."
         },
         "consistency": {
           "score": 4,
-          "reason": "The monochrome palette, one type family and the hairline-border system run unchanged from the hero through the cards to the table."
+          "reason": "The plan columns, the Fluid Compute and Spend Management cards and the comparison table share one monochrome system, type scale and rule weight across all three screens."
         },
         "learnability": {
+          "score": 4,
+          "reason": "A pinned comparison header with its own feature search, and plan lists written as 'All X features, plus', are patterns a designer can name and reuse."
+        },
+        "originality": {
           "score": 3,
-          "reason": "Two takeaways: low-contrast schematic diagrams that explain billing ideas, and a comparison table with a search field and sticky plan headers."
+          "reason": "The plan-columns-plus-table layout is familiar, but the search field in the sticky header and the small diagrams of idle time and a spend limit are its own."
         }
       },
-      "at": "2026-12-03T11:41:45.393Z",
-      "reason": "Score 32/45 → review. Weakest: concept 3 (The headline 'control your costs' carries into the idle-time and spend-limit diagrams, but most of the page is a standard three-tier table and feature matrix.); originality 3 (The three-card pricing layout is the usual SaaS pattern; the muted wireframe diagrams of idle bars and a LIMIT line are the only fresh touch.)",
+      "at": "2026-12-04T04:20:01.482Z",
+      "reason": "Score 39/45 → accept. Weakest: originality 3 (The plan-columns-plus-table layout is familiar, but the search field in the sticky header and the small diagrams of idle time and a spend limit are its own.); interaction 4 (The comparison header with plan names and a 'Search feature…' field stays pinned under the nav as the table scrolls, which helps scan a very long table; no in-place price switch or hover states are visible in the capture.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
-        "band": "reject",
-        "total": 31,
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "vimeo-1249430057": {
@@ -4364,46 +4376,47 @@
       "by": "library re-score 2026-12-03"
     },
     "wiki": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "review",
-      "total": 31,
+      "total": 32,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "A clear message ('the wiki that redefines wiki') shown through a realistic Acme workspace, but past the hero it turns into standard SaaS proof sections (customer logos, G2 badges, testimonial)."
+        "clarity": {
+          "score": 4,
+          "reason": "A clear 'Wikis' eyebrow, headline and two CTAs, then a row of use-case tabs above a real Notion workspace showing a company wiki with grouped Policies/Company links and an AI answer panel, so the product's purpose reads at once; the third screen drifts into logo strips and G2 badges."
         },
         "craft": {
           "score": 4,
-          "reason": "Tight grotesk headlines, even spacing, a crisp product mock with a Hokusai-style cover image and a consistent card grid; the G2 card leaves a large empty area at the bottom."
+          "reason": "Tight type scale, consistent rounded grey cards, and a product shot that holds up close (sidebar teamspaces, breadcrumb, AI result with sources and Copy/Try again); the illustration style and badge art are less refined than the UI itself."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "Notion's hand-drawn black-line spot illustration and the fine-art cover image are distinctive, but the layout is a familiar SaaS pattern: headline with two buttons, feature chips, logo bar, cards."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "You can tell at once what it is and what to do: big headline, blue primary button, use-case chips, then a product shot that shows a real wiki in use."
+          "reason": "Use-case tabs (Company home selected, Brand guidelines, IT Hub, Employee onboarding) appear to swap the embedded workspace, but the static capture shows no state change or feedback beyond the selected-tab outline."
         },
         "consistency": {
           "score": 4,
-          "reason": "The same type, blue accent, warm-grey cards and sticky nav carry across all three screens, clearly by one hand."
+          "reason": "The same nav, grey card system, type and spacing carry through all three screens; only the G2 badge graphic feels imported from outside the system."
         },
         "learnability": {
           "score": 3,
-          "reason": "Worth taking away: show the product through a believable sample workspace with an AI answer panel, and pair the UI with a one-colour line illustration."
+          "reason": "Showing the real product populated with a plausible wiki, with use-case tabs that switch it, is a reusable feature-page pattern, though below the hero there is little else to take."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar SaaS feature-page layout (hero, tabbed product shot, logos, social proof) done well, and the hand-drawn illustration adds some character."
         }
       },
-      "at": "2026-12-03T10:11:57.613Z",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (A clear message ('the wiki that redefines wiki') shown through a realistic Acme workspace, but past the hero it turns into standard SaaS proof sections (customer logos, G2 badges, testimonial).); originality 3 (Notion's hand-drawn black-line spot illustration and the fine-art cover image are distinctive, but the layout is a familiar SaaS pattern: headline with two buttons, feature chips, logo bar, cards.)",
+      "at": "2026-12-04T04:02:18.864Z",
+      "reason": "Score 32/45 → review. Weakest: interaction 3 (Use-case tabs (Company home selected, Brand guidelines, IT Hub, Employee onboarding) appear to swap the embedded workspace, but the static capture shows no state change or feedback beyond the selected-tab outline.); learnability 3 (Showing the real product populated with a plausible wiki, with use-case tabs that switch it, is a reusable feature-page pattern, though below the hero there is little else to take.)",
       "input": "fresh capture (site-capture.mjs, 3 screens)",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
         "total": 31,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "wise": {
@@ -4481,46 +4494,47 @@
       "by": "library re-score 2026-12-03"
     },
     "x-24qwapp-741468": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "review",
-      "total": 32,
+      "total": 27,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "Widget packs presented as collectible foil booster packs you rip open by hand; one clear idea that ties the app to the collecting it is about."
+        "clarity": {
+          "score": 3,
+          "reason": "The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy."
         },
         "craft": {
           "score": 3,
-          "reason": "The pack's tilt, the drag-to-tear interaction and the sticker-like elements floating around it look deliberate, but the phone is filmed off-screen and blurry, so the type and spacing can't be checked up close."
+          "reason": "The playful sticker look holds together and the pill buttons are clean, but the frames are blurry phone footage and the small text and overlapping parts can't be judged up close."
+        },
+        "interaction": {
+          "score": 3,
+          "reason": "Dragging the pack with a finger seems to move it and the stickers around it, which makes the purchase feel physical, but no feedback or state change can be seen beyond that."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "One collage look runs across all the elements on this single screen; there is no second screen to compare."
+        },
+        "learnability": {
+          "score": 2,
+          "reason": "A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use."
         },
         "originality": {
           "score": 4,
-          "reason": "Magenta duotone pack art and loud retro-sticker graphics over a pale sky backdrop feel unlike a UI kit, even though pack-opening is a familiar idea from card games."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The pack is clearly the main thing to look at, with two pill buttons below; the small top copy and the counter badges are hard to read."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The pink-magenta pack, yellow and pink pills, and orange and blue tags read as one playful collectible system across every frame."
-        },
-        "learnability": {
-          "score": 3,
-          "reason": "A useful idea to take away: package a content drop as a physical pack the user drags to tear open, with the edition count (1989/10000) as part of the reward."
+          "reason": "A widget-pack store made as a tactile collectible pack with sticker clutter is an unusual take on an in-app purchase screen."
         }
       },
-      "at": "2026-12-03T10:22:58.961Z",
-      "reason": "Score 32/45 → review. Weakest: craft 3 (The pack's tilt, the drag-to-tear interaction and the sticker-like elements floating around it look deliberate, but the phone is filmed off-screen and blurry, so the type and spacing can't be checked up close.); hierarchy 3 (The pack is clearly the main thing to look at, with two pill buttons below; the small top copy and the counter badges are hard to read.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "at": "2026-12-04T04:08:17.046Z",
+      "reason": "Score 27/45 → review. Weakest: learnability 2 (A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use.); clarity 3 (The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
         "total": 32,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "x-adieldesign-146825": {
@@ -4561,83 +4575,91 @@
       "by": "library re-score 2026-12-03"
     },
     "x-aleksksaa-344552": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 37,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "One clear idea runs through every button: a small face whose expression changes with each state (blush when liked, sleepy when muted, happy when saved)."
+          "reason": "Each button reads at once: a one-word past-tense label (Copied, Sent, Saved, Liked) on its own tint confirms the action without a toast."
         },
         "craft": {
           "score": 4,
-          "reason": "The pastel tints for each state, the even padding and the faces sized to the type look deliberate, and the blur hand-off between states looks smooth."
+          "reason": "Tints, label colours and rounded pills are well matched, and the small faces sit in line with the label; the frames don't show enough to judge the motion closely."
+        },
+        "interaction": {
+          "score": 3,
+          "reason": "Success feedback on the button itself is useful, but the faces mostly add charm and don't make the action clearer; one frame catches a blurred in-between state."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "One system across all six: the same pill shape, a face plus a label, and a colour for each action, all clearly by the same hand."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "A designer can reuse confirming the action on the button, with a tint for each action; the faces themselves are more about brand voice than a pattern."
         },
         "originality": {
           "score": 4,
-          "reason": "Using a kaomoji-style face as a button's state indicator is a fresh, charming take on everyday UI feedback, nothing like a UI-kit default."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "Each button's label and face agree at once: the copy changes from the action to the result while the face shows the feeling."
-        },
-        "consistency": {
-          "score": 5,
-          "reason": "Every button shares one face style, one shape and one set of tint rules, so they read as a single system."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Two techniques to take away: a small expressive glyph as state feedback, and a state colour tied to each emotion (pink like, purple mute, green save)."
+          "reason": "Giving each confirmation state its own kaomoji-style expression (blush, heart eyes, wink) is a fresh take on a common button feedback state."
         }
       },
-      "at": "2026-12-03T06:56:08.776Z",
-      "reason": "Score 37/45 → accept. Weakest: concept 4 (One clear idea runs through every button: a small face whose expression changes with each state (blush when liked, sleepy when muted, happy when saved).); craft 4 (The pastel tints for each state, the even padding and the faces sized to the type look deliberate, and the blur hand-off between states looks smooth.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:08:02.288Z",
+      "reason": "Score 33/45 → review. Weakest: interaction 3 (Success feedback on the button itself is useful, but the faces mostly add charm and don't make the action clearer; one frame catches a blurred in-between state.); learnability 3 (A designer can reuse confirming the action on the button, with a tint for each action; the faces themselves are more about brand voice than a pattern.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-alexabraham-625417": {
-      "rubric": "design",
-      "band": "review",
-      "total": 32,
+      "rubric": "product",
+      "band": "accept",
+      "total": 35,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "A clear idea — a stock ticker pill on the timeline that opens into a chart you can scrub — but it is one component, not a memorable concept."
+        "clarity": {
+          "score": 4,
+          "reason": "The compact pill puts name, price and percent change in one line, and the expanded card follows a clear order: price, then change, then timestamp, then chart, with 'Now at' and the Trade action at the bottom."
         },
         "craft": {
           "score": 4,
-          "reason": "Careful details: digits roll with a blur as you scrub, the line after the cursor turns grey, the price colour flips green to red, and the pill-to-card resize looks smooth."
+          "reason": "Type sizes, muted secondary text, the green area fill under the line and the dashed reference line are all deliberate, and the price digits roll during the scrub; the 'Now at' line and the small broker icons are a bit faint and tight up close."
         },
-        "originality": {
-          "score": 3,
-          "reason": "The dark card with a green area chart and the scrubbing are familiar from Robinhood-style finance UI; the new part is collapsing it into an inline pill."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "Ticker, price and change read first; the date, the 'Now at' price and the Trade button sit quietly below."
+          "reason": "The pill expands into a full chart, and scrubbing updates the price, change and timestamp in place, turns the change red when it goes negative and dims the line after the cursor; the Trade button reveals broker icons."
         },
         "consistency": {
           "score": 4,
-          "reason": "The compact pill and the expanded card share type, colour and chart language, so the change between them feels continuous."
+          "reason": "The collapsed and expanded states share the same logo, type and colour logic, so the expansion reads as one component changing size."
         },
         "learnability": {
           "score": 4,
-          "reason": "Two techniques worth taking: rolling-digit prices while scrubbing, and greying the line past the cursor to show the selected point in time."
+          "reason": "These are nameable, reusable patterns: an inline embed card that expands from collapsed to detail, and a scrub that rewrites the header and dims the chart after the cursor."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Scrubbing a stock chart is a familiar pattern, but it is done well, and packing it into a pill that expands inside a timeline post is a fresh setting."
         }
       },
-      "at": "2026-12-03T10:38:12.093Z",
-      "reason": "Score 32/45 → review. Weakest: concept 3 (A clear idea — a stock ticker pill on the timeline that opens into a chart you can scrub — but it is one component, not a memorable concept.); originality 3 (The dark card with a green area chart and the scrubbing are familiar from Robinhood-style finance UI; the new part is collapsing it into an inline pill.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "at": "2026-12-04T04:11:59.995Z",
+      "reason": "Score 35/45 → accept. Weakest: originality 3 (Scrubbing a stock chart is a familiar pattern, but it is done well, and packing it into a pill that expands inside a timeline post is a fresh setting.); clarity 4 (The compact pill puts name, price and percent change in one line, and the expanded card follows a clear order: price, then change, then timestamp, then chart, with 'Now at' and the Trade action at the bottom.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
         "total": 32,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "x-anaarsonist-010370": {
@@ -5158,48 +5180,47 @@
       "by": "library re-score 2026-12-03"
     },
     "x-emilkowalski-406396160540738": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "accept",
-      "total": 35,
+      "total": 38,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "One clear idea runs through every clip: the same skeleton UI shown before and after, so the only thing that changes is how the gesture feels."
+          "reason": "Each pair puts a one-line prompt above a Before and an After phone wireframe, with a cursor dot marking the drag, so it's clear right away which gesture is being compared."
         },
         "craft": {
           "score": 4,
-          "reason": "Calm grey wireframes, matching phone frames, mono prompt lines and Before/After pills keep the eye on the motion, though the frames are deliberately plain."
+          "reason": "The grey wireframes, small Before/After pills and mono prompt line are spaced evenly and kept restrained in every pair; still frames can't show how smooth the motion is."
         },
-        "originality": {
-          "score": 3,
-          "reason": "Swipe-to-dismiss sheets, iOS-style corner snapping and rubber banding are familiar patterns; the side-by-side before-and-after framing is the fresh part."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "Each pair is labelled by its prompt and Before/After tags, so you can tell at once what is being compared."
+        "interaction": {
+          "score": 5,
+          "reason": "It shows real drag problems solved: swipe a bottom sheet to dismiss it, snap a video to the nearest corner the way iOS does, and make the sheet resist when dragged up past its limit."
         },
         "consistency": {
           "score": 4,
-          "reason": "All three demos share the same frames, skeleton language, palette and labels, clearly by one hand."
+          "reason": "All six pairs share one wireframe phone, one label style and one layout, so each comparison reads the same way."
         },
         "learnability": {
           "score": 5,
-          "reason": "Shows specific gesture techniques worth copying: drag momentum and dismiss, snapping to the nearest corner, and resistance when dragging past a limit."
+          "reason": "Rubber banding, swipe to dismiss and corner snapping are named, reusable gesture patterns a product designer can take straight into their own app."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "These are familiar iOS gestures and the frames are deliberately plain wireframes; what makes it worth keeping is the clear before-and-after teaching, not a new treatment."
         }
       },
-      "at": "2026-12-03T10:37:40.758Z",
-      "reason": "Score 35/45 → accept. Weakest: originality 3 (Swipe-to-dismiss sheets, iOS-style corner snapping and rubber banding are familiar patterns; the side-by-side before-and-after framing is the fresh part.); concept 4 (One clear idea runs through every clip: the same skeleton UI shown before and after, so the only thing that changes is how the gesture feels.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "at": "2026-12-04T04:10:15.579Z",
+      "reason": "Score 38/45 → accept. Weakest: originality 3 (These are familiar iOS gestures and the frames are deliberately plain wireframes; what makes it worth keeping is the clear before-and-after teaching, not a new treatment.); clarity 4 (Each pair puts a one-line prompt above a Before and an After phone wireframe, with a cursor dot marking the drag, so it's clear right away which gesture is being compared.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
-        "band": "reject",
-        "total": null,
-        "vetoes": [
-          "promo"
-        ],
-        "by": "library re-score 2026-12-03"
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "x-evilrabbit_-563665": {
@@ -5437,89 +5458,91 @@
       }
     },
     "x-heysatya_-378573": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "review",
-      "total": 31,
+      "total": 29,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "A step tracker whose daily total fills a gauge, with a week of flame streak icons; clear and pleasant but a familiar fitness-app idea without a memorable hook."
+        "clarity": {
+          "score": 4,
+          "reason": "The big step count, the goal line underneath and the week streak row make the screen readable at a glance, but a gauge that is not full at '244% goal passed' muddies what the arc actually measures."
         },
         "craft": {
-          "score": 4,
-          "reason": "Staggered load-in, digits that roll up per place, a soft glowing 3D gauge and tidy chip row; spacing and type weights hold up, though the tiny gauge labels are faint."
-        },
-        "originality": {
           "score": 3,
-          "reason": "The volumetric glowing arc and flame streak row add some character, but the layout follows the standard iOS health dashboard pattern."
+          "reason": "Type and spacing are clean and the flame streak icons are well made, but the gauge scale labels are tiny and barely legible, and the arc's fill doesn't match the stated goal, which looks unconsidered."
         },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The big step count in the gauge reads first, then the goal and 'goal passed' line, then the distance, kcal and share chips; you see at once what matters."
+        "interaction": {
+          "score": 3,
+          "reason": "The arc fills while the number counts up, then the goal-passed line and stat chips fade in one after another, which works as reveal choreography but doesn't solve any real usage problem."
         },
         "consistency": {
           "score": 4,
-          "reason": "Blue gauge, orange streak flames and one sans family stay coherent across every state of the animation."
+          "reason": "One coherent visual system of soft blue gauge, orange streak flames and pill chips across every state shown."
         },
         "learnability": {
           "score": 3,
-          "reason": "Worth taking away: the per-digit number roll and the timed sequence that brings in header, streak, gauge and then stats."
+          "reason": "A designer can take away the staggered reveal (count-up synced to the gauge, then secondary stats) and the weekly flame streak strip, though both are familiar fitness-app patterns."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "A semicircle step gauge with a week strip is the standard fitness-tracker layout, done tidily but with little of its own beyond the flame icons."
         }
       },
-      "at": "2026-12-03T10:25:05.531Z",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (A step tracker whose daily total fills a gauge, with a week of flame streak icons; clear and pleasant but a familiar fitness-app idea without a memorable hook.); originality 3 (The volumetric glowing arc and flame streak row add some character, but the layout follows the standard iOS health dashboard pattern.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "at": "2026-12-04T04:08:31.278Z",
+      "reason": "Score 29/45 → review. Weakest: originality 2 (A semicircle step gauge with a week strip is the standard fitness-tracker layout, done tidily but with little of its own beyond the flame icons.); craft 3 (Type and spacing are clean and the flame streak icons are well made, but the gauge scale labels are tiny and barely legible, and the arc's fill doesn't match the stated goal, which looks unconsidered.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
-        "band": "reject",
-        "total": 29,
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "x-hollysem-170792": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 36,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "Currencies and tokens become physical coins that spin, fan out and regroup as you move from Add money to cash to crypto, so the sheet's header shows what each step means."
+          "reason": "Each sheet does one job: 'Add money' gives two clearly labelled choices (cash from a bank, crypto from a wallet), and each step has a single dark primary button."
         },
         "craft": {
           "score": 4,
-          "reason": "Restrained monochrome sheets with neat type hierarchy, consistent list rows with stacked flag and token chips, and coin clusters that reshuffle smoothly between steps."
+          "reason": "Quiet type, even padding in the option cards, and small stacks of flag and token avatars with '+5' and '+24' counts look deliberate, though the very small grey subtext is faint at this size."
         },
-        "originality": {
-          "score": 4,
-          "reason": "A 3D coin carousel as the header of a fintech funding flow is an uncommon treatment, far from the usual static icon or illustration."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "Each sheet reads at once: animated coins, a bold title, a short description, then two clear choices or one black primary button."
+        "interaction": {
+          "score": 3,
+          "reason": "The bottom sheet moves from choosing a method to a paged explainer with back and close controls, and the spinning coin stack changes from flags to tokens. In still frames the coin animation reads as delight more than as an answer to a usage problem."
         },
         "consistency": {
           "score": 4,
-          "reason": "The same coin language, grey sheet system and button style carry through the cash and crypto branches."
+          "reason": "The same sheet, header, illustration, title and button system carries through the cash and crypto paths, all clearly by one hand."
         },
         "learnability": {
           "score": 4,
-          "reason": "Two techniques to take away: use the content itself (flags and tokens as coins) as the animated header, and reshuffle that cluster to mark each transition in a bottom-sheet flow."
+          "reason": "Two reusable patterns: method rows that preview supported currencies as an avatar stack with a '+N' count, and a hero illustration whose content shows the path you chose."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A familiar fintech add-money sheet, lifted by the rotating 3D coin stack that turns into flags or tokens depending on the path."
         }
       },
-      "at": "2026-12-03T10:37:16.251Z",
-      "reason": "Score 36/45 → accept. Weakest: concept 4 (Currencies and tokens become physical coins that spin, fan out and regroup as you move from Add money to cash to crypto, so the sheet's header shows what each step means.); craft 4 (Restrained monochrome sheets with neat type hierarchy, consistent list rows with stacked flag and token chips, and coin clusters that reshuffle smoothly between steps.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "at": "2026-12-04T04:09:16.332Z",
+      "reason": "Score 33/45 → review. Weakest: interaction 3 (The bottom sheet moves from choosing a method to a paged explainer with back and close controls, and the spinning coin stack changes from flags to tokens. In still frames the coin animation reads as delight more than as an answer to a usage problem.); originality 3 (A familiar fintech add-money sheet, lifted by the rotating 3D coin stack that turns into flags or tokens depending on the path.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
-        "band": "review",
-        "total": 32,
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "x-imharshin-519708": {
@@ -5677,41 +5700,48 @@
       }
     },
     "x-jh3yy-626150": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 36,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "A clear, witty idea: an 'effort' rotary dial where turning it up visibly supercharges a brain in a glass orb, from smooth pink at the bottom of the scale to a glowing, electric galaxy at the top."
+          "reason": "One knob with a label underneath (SMOOTH, MEDIUM, HIGH, MAX) and an orange tick arc that fills as you turn it, so the current effort level reads at a glance."
         },
         "craft": {
           "score": 4,
-          "reason": "The skeuomorphic knob is carefully built: a glossy glass dome, a tick ring that fills in red as it turns, small uppercase state labels and a soft drop shadow, all polished on a quiet grid backdrop."
+          "reason": "The dark knob body, fine tick ring and glossy inset with a small-caps label are well made and hold up close; the 'galaxy' burst gets a little loud."
         },
-        "originality": {
-          "score": 4,
-          "reason": "Putting a 3D brain inside a control knob, with each setting giving it a different look (smooth, low, high, max, galaxy), is a fresh take on a familiar dial component."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "There is a single control, and the tick ring, the label and the brain's look all say the same thing about the current level, so you read it at a glance."
+        "interaction": {
+          "score": 3,
+          "reason": "You drag to turn the knob, and both the arc and the brain picture change with each level, so you get clear feedback; much of the brain morphing is decoration rather than help."
         },
         "consistency": {
           "score": 4,
-          "reason": "Every state shares the same dark knob, red ticks and label style, and only the brain changes, so they read as one system."
+          "reason": "Every level keeps the same knob, ring and label; only the brain and the arc fill change, so it reads as one system."
         },
         "learnability": {
+          "score": 3,
+          "reason": "A reusable idea: a rotary picker for discrete levels where the picture itself grows with intensity. A designer can name it and take it, but it is narrow."
+        },
+        "originality": {
           "score": 4,
-          "reason": "Two takeaways: let a control's content show its value, not just its indicator, and use a tick ring that fills as the knob turns to signal intensity."
+          "reason": "A tactile, hardware-style knob with a picture that changes per level is a fresh take on an AI effort setting, which is usually a plain dropdown or a row of segments."
         }
       },
-      "at": "2026-12-03T07:05:27.901Z",
-      "reason": "Score 36/45 → accept. Weakest: concept 4 (A clear, witty idea: an 'effort' rotary dial where turning it up visibly supercharges a brain in a glass orb, from smooth pink at the bottom of the scale to a glowing, electric galaxy at the top.); craft 4 (The skeuomorphic knob is carefully built: a glossy glass dome, a tick ring that fills in red as it turns, small uppercase state labels and a soft drop shadow, all polished on a quiet grid backdrop.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:10:01.674Z",
+      "reason": "Score 33/45 → review. Weakest: interaction 3 (You drag to turn the knob, and both the arc and the brain picture change with each level, so you get clear feedback; much of the brain morphing is decoration rather than help.); learnability 3 (A reusable idea: a rotary picker for discrete levels where the picture itself grows with intensity. A designer can name it and take it, but it is narrow.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-johnphamous-040275": {
       "rubric": "design",
@@ -5794,78 +5824,92 @@
       }
     },
     "x-kaolti-471067": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 35,
+      "rubric": "product",
+      "band": "review",
+      "total": 32,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "One clear idea: each completed checkout step fuses into the next through a liquid neck, so progress reads as one growing blob of fluid."
+        "clarity": {
+          "score": 3,
+          "reason": "A three-step Payment / Review / Confirm stepper where finished steps turn into checks, but the pink label on the pink active pill is hard to read, and once a step shows only a check you can no longer see its name."
         },
         "craft": {
           "score": 4,
-          "reason": "The gooey bridges, glow and colour shifts from pink to violet to green look carefully tuned, but the labels are tiny and the cursor-driven demo is rough in places."
+          "reason": "The glossy liquid pills, the necks that join the steps and the colour shift from pink to violet are carefully rendered and evenly spaced; low label contrast on the filled state holds it back."
         },
-        "originality": {
+        "interaction": {
           "score": 4,
-          "reason": "Building a step indicator from metaball-style liquid joins is a fresh take on a standard component, not the usual dots and lines."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "Payment, Review and Confirm read clearly and the active step glows, but the small type and dark backdrop make it a mood piece more than a readable UI."
+          "reason": "The liquid stretches into the next step as you advance and drains back when you go back, so the motion shows the direction and state of progress rather than only decorating it."
         },
         "consistency": {
-          "score": 4,
-          "reason": "Every step uses the same material, glow and merge behaviour, so the whole stepper feels like one system."
+          "score": 3,
+          "reason": "Every frame keeps one pill shape, one fill and one check style, but there is only a single component to judge."
         },
         "learnability": {
-          "score": 4,
-          "reason": "Two takeaways: connect finished states with a fluid neck to show progress, and change colour per step to mark each stage."
-        }
-      },
-      "at": "2026-12-03T07:06:47.825Z",
-      "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Payment, Review and Confirm read clearly and the active step glows, but the small type and dark backdrop make it a mood piece more than a readable UI.); concept 4 (One clear idea: each completed checkout step fuses into the next through a liquid neck, so progress reads as one growing blob of fluid.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
-    },
-    "x-keviduk-256843": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 37,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "One idea runs through every frame: checkbox, toggle, stepper, segmented control and slider are a single shape that turns into each control."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Consistent radii, insets and token callouts (36×20 pt, r4, inset 2) with a clean accent green; it holds up close, though the frames can't show how the motion feels."
+          "score": 3,
+          "reason": "A designer can take the idea of a fill that joins and unjoins steps to show progress, though the glossy liquid look itself is hard to carry into most products."
         },
         "originality": {
           "score": 4,
-          "reason": "Showing a control set as one shape that keeps changing, with spec callouts that zoom in and out, is an unusual way to present UI components."
-        },
-        "hierarchy": {
+          "reason": "A gooey liquid bridge between stepper segments is a fresh take on a very common progress control."
+        }
+      },
+      "at": "2026-12-04T04:10:47.078Z",
+      "reason": "Score 32/45 → review. Weakest: clarity 3 (A three-step Payment / Review / Confirm stepper where finished steps turn into checks, but the pink label on the pink active pill is hard to read, and once a step shows only a check you can no longer see its name.); consistency 3 (Every frame keeps one pill shape, one fill and one check style, but there is only a single component to judge.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "x-keviduk-256843": {
+      "rubric": "product",
+      "band": "accept",
+      "total": 36,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "clarity": {
           "score": 4,
-          "reason": "Each frame centres one control on a plain canvas, so the active state and the spec labels read at once."
+          "reason": "Each control reads at a glance: one solid green fill for the active state against a muted grey track, with a clear value or label and the size and radius specs labelled beside it."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Shared 20pt height, r4 radius, inset 2, white knob and tick marks are applied the same way on every control, but in some frames the ticks look faint and the fill crops awkwardly at the frame edge."
+        },
+        "interaction": {
+          "score": 4,
+          "reason": "The toggle, stepper, segmented slider and chips share one knob-and-fill language, and the slider shows a big value label as you drag; the frames can't show whether the shape changes actually move smoothly."
         },
         "consistency": {
           "score": 5,
-          "reason": "Same green, same grey surface, same radius and the same annotation style on every control; clearly one system."
+          "reason": "Toggle, stepper, slider and chips are plainly one system with the same tokens (surface, muted, accent), radius, inset and knob, as the post says."
         },
         "learnability": {
           "score": 4,
-          "reason": "Two things to take away: build a control family from shared tokens (radius, inset, surface/muted/accent), and use morphing transitions so switching controls reads as one object."
+          "reason": "A designer can reuse the idea directly: build a control family from shared tokens (track, knob, fill, inset), so every input feels like one material."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Familiar controls, but treating them as one shape-shifting family, shown with spec labels next to each, is a considered take of its own."
         }
       },
-      "at": "2026-12-03T06:50:53.929Z",
-      "reason": "Score 37/45 → accept. Weakest: concept 4 (One idea runs through every frame: checkbox, toggle, stepper, segmented control and slider are a single shape that turns into each control.); craft 4 (Consistent radii, insets and token callouts (36×20 pt, r4, inset 2) with a clean accent green; it holds up close, though the frames can't show how the motion feels.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:06:56.728Z",
+      "reason": "Score 36/45 → accept. Weakest: originality 3 (Familiar controls, but treating them as one shape-shifting family, shown with spec labels next to each, is a considered take of its own.); clarity 4 (Each control reads at a glance: one solid green fill for the active state against a muted grey track, with a clear value or label and the size and radius specs labelled beside it.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-kraigdesigns-124137": {
       "rubric": "design",
@@ -5948,41 +5992,48 @@
       "by": "library re-score 2026-12-03"
     },
     "x-kushsolitary-495682": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 34,
+      "rubric": "product",
+      "band": "review",
+      "total": 30,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "One clear idea: a glass orb rises from the dock and stretches upward with an arrow, telling you to look up and away from the screen."
+        "clarity": {
+          "score": 3,
+          "reason": "One glass orb with an up arrow coming from the Dormer dock icon is easy to spot, but the frames alone don't say what it asks you to do (look away and rest your eyes?) without the post text."
         },
         "craft": {
           "score": 4,
-          "reason": "The glass refraction stays convincing as the orb grows from a dot into a pill and back, and the ripple ring on entry is subtle; the frames are too small to check the finest detail."
+          "reason": "The orb is carefully made: a refractive glass body, a faint ripple ring when it appears, a smooth squash-and-stretch as it rises out of the dock and a clean shrink to nothing."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "A neat combination, but by the author's own account it remixes known Apple treatments (Siri orb, Apple Music ripples) rather than inventing a new visual language."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "One element on an otherwise plain desktop, and the up arrow makes the meaning clear at once."
+          "reason": "Launching from the app's dock icon shows where the prompt comes from, but no control or response is visible, so the motion mostly carries mood rather than fixing a usage problem."
         },
         "consistency": {
-          "score": 4,
-          "reason": "The orb keeps the same dark glass material and white arrow through every state, from the first ripple to the moment it shrinks away."
+          "score": 3,
+          "reason": "One element in one material from start to finish, with too little shown to judge a wider system."
         },
         "learnability": {
+          "score": 3,
+          "reason": "A designer can take the idea of a gentle system-level nudge that grows out of its app's dock icon and goes away by itself, but it is a narrow pattern."
+        },
+        "originality": {
           "score": 4,
-          "reason": "Two techniques worth taking away: stretching the shape along the direction of the cue (circle to tall pill as it rises), and a ripple to mark where a system notification comes from."
+          "reason": "Mixing a Siri-like orb with ripple and stretch motion into a desktop look-away reminder is a fresh treatment for a break nudge."
         }
       },
-      "at": "2026-12-03T06:55:01.580Z",
-      "reason": "Score 34/45 → accept. Weakest: originality 3 (A neat combination, but by the author's own account it remixes known Apple treatments (Siri orb, Apple Music ripples) rather than inventing a new visual language.); concept 4 (One clear idea: a glass orb rises from the dock and stretches upward with an arrow, telling you to look up and away from the screen.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:07:24.646Z",
+      "reason": "Score 30/45 → review. Weakest: clarity 3 (One glass orb with an up arrow coming from the Dormer dock icon is easy to spot, but the frames alone don't say what it asks you to do (look away and rest your eyes?) without the post text.); interaction 3 (Launching from the app's dock icon shows where the prompt comes from, but no control or response is visible, so the motion mostly carries mood rather than fixing a usage problem.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-marinaanddesign-803975": {
       "rubric": "design",
@@ -6028,41 +6079,48 @@
       }
     },
     "x-michaelfilipiuk-855524": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 35,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "One clear idea runs through every frame: a sidebar is fixed by adjusting one spacing value at a time, each shown in its own colour and tied to a counter below."
+          "reason": "Each frame changes one spacing property, and both the chip and a tinted overlay on the wireframe show which one, so you always know what is being adjusted."
         },
         "craft": {
           "score": 4,
-          "reason": "The colour-coded overlays line up exactly with the wireframe, and the matching pill underneath is highlighted at each step, with restrained type and spacing throughout."
+          "reason": "The neutral wireframe and the coloured property chips (radius, inset, gap, row height, section spacing) are tidy and well aligned, and the final sidebar clearly has more even rhythm than the first."
         },
-        "originality": {
+        "interaction": {
           "score": 3,
-          "reason": "The colour-coded spacing overlays are a neat way to show the values, but the grey skeleton sidebar is a familiar explainer style."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The highlighted overlay and its active pill make it obvious which value is changing and what it changed to."
+          "reason": "This shows a design process rather than a working control; the overlays explain each change well, but no in-product state or feedback is shown."
         },
         "consistency": {
           "score": 4,
-          "reason": "Each spacing type keeps the same colour in the sidebar and in its pill from start to finish, ending back on the original as a before/after."
+          "reason": "One wireframe and one chip system stay the same across every step, and only the value being tuned changes."
         },
         "learnability": {
-          "score": 5,
-          "reason": "It teaches a method you can reuse: break a component into a few spacing values and tune each one alone (padding 4→12, item gap 22→18, section gap 2→20)."
+          "score": 4,
+          "reason": "A designer can reuse the method directly: fix the outer radius and inset, then the row height, then the section gap, with concrete values (12 / 8 / 32 / 20)."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The sidebar is a familiar pattern; what stands out is the step-by-step token overlay that turns a sidebar clean-up into a lesson."
         }
       },
-      "at": "2026-12-03T06:55:30.020Z",
-      "reason": "Score 35/45 → accept. Weakest: originality 3 (The colour-coded spacing overlays are a neat way to show the values, but the grey skeleton sidebar is a familiar explainer style.); concept 4 (One clear idea runs through every frame: a sidebar is fixed by adjusting one spacing value at a time, each shown in its own colour and tied to a counter below.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:07:39.117Z",
+      "reason": "Score 33/45 → review. Weakest: interaction 3 (This shows a design process rather than a working control; the overlays explain each change well, but no in-product state or feedback is shown.); originality 3 (The sidebar is a familiar pattern; what stands out is the step-by-step token overlay that turns a sidebar clean-up into a lesson.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-mschwaibold-494746": {
       "rubric": "design",
@@ -6108,41 +6166,48 @@
       }
     },
     "x-nicforey-535604": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 35,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "Rare-disease clusters drawn as topographic contour rings, with a cursor that turns into a data readout (similarity, shared count, ORPHA code), make the data feel like terrain you probe by hand."
+        "clarity": {
+          "score": 3,
+          "reason": "The hovered cluster lights up blue and the readout sits next to the cursor, but abbreviations like SIM, SHARED and ORPHA, plus unlabeled numbers, leave a viewer guessing what the screen is for and what the values mean."
         },
         "craft": {
           "score": 4,
-          "reason": "Fine grey contours with a soft blue halo on hover, and pill labels that dock tidily beside the cursor; the type is small and consistent, but the frames show only a narrow slice of the piece."
+          "reason": "The pill readouts are crisp, the blue tint on the hovered contour is restrained, and the type is tidy against quiet grey contours; one frame shows the ORPHA label fading out behind the value pills mid-transition."
         },
-        "originality": {
+        "interaction": {
           "score": 4,
-          "reason": "Turning the cursor into the label for a contour-map cluster view is a fresh take on data exploration, well beyond a stock tooltip."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The hovered cluster is clearly singled out by its blue glow, but it is hard to work out what the clusters and numbers mean without the post text."
+          "reason": "The cursor carries its own data readout and turns into a plus with an ORPHA ID over a node, and the hovered cluster lights up, so you can read the data in place without opening a panel."
         },
         "consistency": {
           "score": 4,
-          "reason": "Every state uses the same restrained grey and blue palette, ring language and pill system, from hover to the selected '+' state."
+          "reason": "The same pill system, blue accent and contour language hold across both cursor states and every cluster."
         },
         "learnability": {
+          "score": 3,
+          "reason": "A designer can take away a data readout attached to the cursor that changes with what is under it, but the frames show no wider product flow."
+        },
+        "originality": {
           "score": 4,
-          "reason": "Two takeaways: a cursor that carries a contextual data pill and grows into a select state, and contour halos that show cluster membership on hover."
+          "reason": "Contour-map clusters with a cursor that turns into a labeled data chip are an unusual treatment for a research data view."
         }
       },
-      "at": "2026-12-03T07:07:05.313Z",
-      "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The hovered cluster is clearly singled out by its blue glow, but it is hard to work out what the clusters and numbers mean without the post text.); concept 4 (Rare-disease clusters drawn as topographic contour rings, with a cursor that turns into a data readout (similarity, shared count, ORPHA code), make the data feel like terrain you probe by hand.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:11:02.996Z",
+      "reason": "Score 33/45 → review. Weakest: clarity 3 (The hovered cluster lights up blue and the readout sits next to the cursor, but abbreviations like SIM, SHARED and ORPHA, plus unlabeled numbers, leave a viewer guessing what the screen is for and what the values mean.); learnability 3 (A designer can take away a data readout attached to the cursor that changes with what is under it, but the frames show no wider product flow.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-nickbakeddesign-846645": {
       "rubric": "design",
@@ -6268,46 +6333,47 @@
       }
     },
     "x-nomandsign-484770": {
-      "rubric": "design",
-      "band": "review",
-      "total": 32,
+      "rubric": "product",
+      "band": "accept",
+      "total": 35,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "One clear idea: a prompt makes a skeleton spreadsheet bloom with colour and then settle into real rows, but it reads as a polished take on a common AI generation pattern rather than a memorable idea."
+        "clarity": {
+          "score": 4,
+          "reason": "One prompt box with one button whose label tells you the state (Generate, then Stop with a spinner, then Clear), sitting under skeleton rows that show where the result will land; you can't see the region, owner or close-date columns the prompt asks for in the frames shown."
         },
         "craft": {
           "score": 4,
-          "reason": "The Generate button turns into a Stop spinner and then a Clear button, a gradient glow rises from the input, and the rows come into focus out of a blur; the stage pills and number alignment are tidy and restrained."
+          "reason": "Calm type and even row rhythm, figures right-aligned, muted stage pills and a quiet prompt card, so it holds up close; the pink glow is the one loud element."
         },
-        "originality": {
-          "score": 3,
-          "reason": "Rows coming into focus inside a colour wash is a nice touch, but the pink-purple aurora as a sign that AI is working is a familiar look."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "The prompt card stays fixed at the bottom while the sheet above changes from placeholder to data, so what to look at and what is happening is clear at once."
+          "reason": "The one button changes between generate, stop and clear in the same place, and the skeleton grid fills into real rows behind a moving glow, so you see the generation happen in the sheet itself; the glow is part decoration."
         },
         "consistency": {
           "score": 4,
-          "reason": "The neutral greys, small type and soft card radii hold steady from the empty state to the filled sheet, with colour kept for the generation moment and the status pills."
+          "reason": "The prompt card, button and sheet keep the same shapes, colours and spacing through every state, clearly one system."
         },
         "learnability": {
           "score": 4,
-          "reason": "Worth taking away: a skeleton table becoming real data by blur and tint, a gradient bloom as the loading state, and the button changing in place from Generate to Stop to Clear."
+          "reason": "A pattern you can name and reuse: one control that changes from Generate to Stop to Clear, and AI output that fills a skeleton in place rather than appearing in a separate panel."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A prompt box over a data grid is familiar, but the glow that sweeps over the skeleton as rows appear gives it a treatment of its own."
         }
       },
-      "at": "2026-12-03T10:37:57.058Z",
-      "reason": "Score 32/45 → review. Weakest: concept 3 (One clear idea: a prompt makes a skeleton spreadsheet bloom with colour and then settle into real rows, but it reads as a polished take on a common AI generation pattern rather than a memorable idea.); originality 3 (Rows coming into focus inside a colour wash is a nice touch, but the pink-purple aurora as a sign that AI is working is a familiar look.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "at": "2026-12-04T04:11:41.700Z",
+      "reason": "Score 35/45 → accept. Weakest: originality 3 (A prompt box over a data grid is familiar, but the glow that sweeps over the skeleton as rows appear gives it a treatment of its own.); clarity 4 (One prompt box with one button whose label tells you the state (Generate, then Stop with a spinner, then Clear), sitting under skeleton rows that show where the result will land; you can't see the region, owner or close-date columns the prompt asks for in the frames shown.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
         "total": 32,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "x-notjignes-942538": {
@@ -6465,41 +6531,48 @@
       "by": "library re-score 2026-12-03"
     },
     "x-ozzyxs1a-389677": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 36,
+      "rubric": "product",
+      "band": "review",
+      "total": 33,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "One clear joke: push the effort slider past Max and it overflows into a 'Galaxy' tier, so the 'galaxy brain' meme becomes the interaction itself."
+          "reason": "Faster/Smarter end labels, the current level named in the header and a 'Recommended' tick under the track explain the control at a glance, though the small type and dark-on-dark contrast are faint."
         },
         "craft": {
           "score": 4,
-          "reason": "The brain thumb, the gradient fill that grows with each step, the label that scrambles into the next word and the sparkle burst on the thumb all look deliberate and consistent across the frames."
+          "reason": "The card, help icon, step dots and the brain thumb on a gradient fill look deliberate, and the level name blurs as it changes; the 'Recommended' caption sits slightly off its tick."
         },
-        "originality": {
-          "score": 4,
-          "reason": "An easter-egg overflow state where the smooth gradient track breaks into a pixelated, glittering one is a fresh take on a standard slider, even though the purple palette is a familiar one."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The Effort label, the Faster/Smarter ends and the Recommended marker make the control readable at once; the brain thumb tells you what to drag."
+        "interaction": {
+          "score": 3,
+          "reason": "The fill grows and the value label updates as the thumb moves through Medium, High and Max, but the Galaxy state's pixel trail and sparkle burst are a joke reward, not feedback that helps anyone choose."
         },
         "consistency": {
           "score": 4,
-          "reason": "The pink-to-violet colour ramp and the brain icon carry through from Low to Galaxy, so the escalation feels like one system."
+          "reason": "Every state uses the same card, labels and thumb, and even the Galaxy level keeps the layout and only changes the fill and the label colour."
         },
         "learnability": {
+          "score": 3,
+          "reason": "A designer can take the speed-versus-quality slider with named ends and a marked recommended step for an AI effort setting; the Galaxy easter egg is novelty."
+        },
+        "originality": {
           "score": 4,
-          "reason": "Two takeaways: a hidden tier past the end of a slider as a delight moment, and changing what the track is made of (gradient to pixel glitter) to mark that tier, with the label scrambling as it changes."
+          "reason": "A brain thumb and a pixel-galaxy over-max state is a fresh, playful treatment of an otherwise standard stepped slider."
         }
       },
-      "at": "2026-12-03T07:05:12.628Z",
-      "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear joke: push the effort slider past Max and it overflows into a 'Galaxy' tier, so the 'galaxy brain' meme becomes the interaction itself.); craft 4 (The brain thumb, the gradient fill that grows with each step, the label that scrambles into the next word and the sparkle burst on the thumb all look deliberate and consistent across the frames.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:09:46.295Z",
+      "reason": "Score 33/45 → review. Weakest: interaction 3 (The fill grows and the value label updates as the thumb moves through Medium, High and Max, but the Galaxy state's pixel trail and sparkle burst are a joke reward, not feedback that helps anyone choose.); learnability 3 (A designer can take the speed-versus-quality slider with named ends and a marked recommended step for an AI effort setting; the Galaxy easter egg is novelty.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-pmalay694-122583": {
       "rubric": "design",
@@ -6625,41 +6698,48 @@
       }
     },
     "x-pontusab-141433": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 34,
+      "rubric": "product",
+      "band": "review",
+      "total": 28,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "The Chladni-style sand patterns build up and dissolve behind a sign-in card, which echoes 'knowledge compounds' only loosely; it reads more as mood than as one carried idea."
+        "clarity": {
+          "score": 4,
+          "reason": "A single centred column with the app icon, a two-line value statement and one sign-in button, so the only action is obvious at once, though the legal text below is tiny and low in contrast."
         },
         "craft": {
           "score": 4,
-          "reason": "The grainy particle lines are fine and evenly spread, the dark vignette keeps the centred card readable, and the patterns change smoothly from frame to frame; the card itself is small and plain."
+          "reason": "The type is restrained, the column is tightly aligned, and a soft vignette keeps the particle field away from the text; the button and fine print look well made, but the frames are too small to check details up close."
         },
-        "originality": {
-          "score": 4,
-          "reason": "A cymatics or Chladni-plate particle simulation as a login background is an unusual treatment, even though the centred sign-in card is standard."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "The vignette pulls the eye straight to the logo, headline and one sign-in button, so the single action is clear at once."
+        "interaction": {
+          "score": 2,
+          "reason": "The only motion is the particle background re-forming into Chladni-like patterns; it is atmosphere, and no control, state or piece of feedback changes across the frames."
         },
         "consistency": {
-          "score": 4,
-          "reason": "The monochrome palette, grain and motion stay the same in every frame, though only one screen is shown."
+          "score": 3,
+          "reason": "One screen with one dark, monochrome language throughout, but that is too little to show a system across screens or states."
         },
         "learnability": {
-          "score": 4,
-          "reason": "Two things to take away: a physics-like particle pattern that keeps reforming as an ambient backdrop, and a radial dark vignette that keeps a busy background from competing with a small centred form."
+          "score": 2,
+          "reason": "Apart from keeping a sign-in screen to one action over an ambient background, there is little pattern a designer could name and reuse."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The sand-on-a-vibrating-plate particle field is a distinctive mood for an auth screen, around a sign-in layout that is otherwise standard."
         }
       },
-      "at": "2026-12-03T07:06:32.563Z",
-      "reason": "Score 34/45 → accept. Weakest: concept 3 (The Chladni-style sand patterns build up and dissolve behind a sign-in card, which echoes 'knowledge compounds' only loosely; it reads more as mood than as one carried idea.); craft 4 (The grainy particle lines are fine and evenly spread, the dark vignette keeps the centred card readable, and the patterns change smoothly from frame to frame; the card itself is small and plain.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:10:31.898Z",
+      "reason": "Score 28/45 → review. Weakest: interaction 2 (The only motion is the particle background re-forming into Chladni-like patterns; it is atmosphere, and no control, state or piece of feedback changes across the frames.); learnability 2 (Apart from keeping a sign-in screen to one action over an ambient background, there is little pattern a designer could name and reuse.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-prekesh-025951": {
       "rubric": "design",
@@ -6736,78 +6816,92 @@
       "by": "library re-score 2026-12-03"
     },
     "x-raminnasibov-596460": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 36,
+      "rubric": "product",
+      "band": "review",
+      "total": 30,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 5,
-          "reason": "One idea you can say in a sentence: the dachshund's body stretches as the password gets longer, so password strength literally becomes a long dog, with a payoff gag (a 'hot dog') that sticks."
+        "clarity": {
+          "score": 4,
+          "reason": "A single reset-password card with a title, one field, one solid primary button and a quiet Cancel; you know at once what it is for, though the strength line is tiny next to the dog."
         },
         "craft": {
           "score": 3,
-          "reason": "The dog's expressions move cleanly from grumpy to shocked to smug, but the strength label is tiny, the field border stays green even when the password is 'pathetic', and the card itself is a plain default modal."
+          "reason": "Type and button hierarchy are tidy, but the field border stays green even at 'pathetic', the strength caption is very small, and the stretched dog spills well past the card edges."
+        },
+        "interaction": {
+          "score": 3,
+          "reason": "The dachshund grows longer with each character, so strength is shown as length, a memorable piece of feedback, but it teaches that only length matters and gives no hint on how to make the password stronger."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "One illustration style and one copy voice carry through every state, from 'pathetic' to 'finally good enough', but the label colour changes while the border colour never does."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "A designer can take away the idea of a mascot that changes with input to make strength feedback stick, though it is more a novelty than a reusable pattern."
         },
         "originality": {
           "score": 4,
-          "reason": "Using a character's body length as the strength meter is a fresh take on the stock strength bar, although the cartoon style is generic clip-art."
-        },
-        "hierarchy": {
-          "score": 4,
-          "reason": "Title, field, illustration and button read at once, and the dog and the cheeky copy ('meh, longer', 'damn, solid') say the same thing."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The rude voice, the dog's moods and the label colours move from red to green together as one system across every state."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Two takeaways: map an input metric onto a character's physical form, and pair each threshold with a matching expression and line of copy."
+          "reason": "Showing password strength as a dog that literally grows longer, with sassy copy, is a fresh take on a standard meter."
         }
       },
-      "at": "2026-12-03T07:03:02.854Z",
-      "reason": "Score 36/45 → accept. Weakest: craft 3 (The dog's expressions move cleanly from grumpy to shocked to smug, but the strength label is tiny, the field border stays green even when the password is 'pathetic', and the card itself is a plain default modal.); originality 4 (Using a character's body length as the strength meter is a fresh take on the stock strength bar, although the cartoon style is generic clip-art.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:08:45.818Z",
+      "reason": "Score 30/45 → review. Weakest: craft 3 (Type and button hierarchy are tidy, but the field border stays green even at 'pathetic', the strength caption is very small, and the stretched dog spills well past the card edges.); interaction 3 (The dachshund grows longer with each character, so strength is shown as length, a memorable piece of feedback, but it teaches that only length matters and gives no hint on how to make the password stronger.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-raphaelsalaja-775318": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "accept",
-      "total": 35,
+      "total": 34,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
+        "clarity": {
           "score": 4,
-          "reason": "One clear idea: the macOS Genie minimise rebuilt as a web primitive, with windows pouring into a dock icon or a 'Target' anchor."
+          "reason": "Each frame shows one idea: a window folds into its dock icon, then a debug view draws the curved funnel and the 'Target' it narrows into."
         },
         "craft": {
           "score": 4,
-          "reason": "The bezier envelope, the sliced strips and the restore motion look smooth and deliberate, and the window chrome is clean and calm, though the mock content is basic."
+          "reason": "The window bends smoothly along the curve, the dock and window mockups are tidy and restrained, and the dotted guides and horizontal strips are drawn with care."
         },
-        "originality": {
-          "score": 3,
-          "reason": "It recreates a well-known Apple effect, so the treatment itself is not new; what is fresh is bringing it to the web and showing it with debug overlays."
-        },
-        "hierarchy": {
+        "interaction": {
           "score": 4,
-          "reason": "The demo goes from the dock in context to an isolated window and target, so you understand the interaction straight away."
+          "reason": "The minimise motion shows where the window went by pouring it into its dock icon. The debug frames show the bent strips following the path, so the effect reads as continuous."
         },
         "consistency": {
           "score": 4,
-          "reason": "The pastel windows, soft blue funnel and thin dotted guides stay one visual system from the dock demo to the debug view."
+          "reason": "The demo and debug views share one light palette, one mockup style and one line language. They are clearly by the same hand."
         },
         "learnability": {
-          "score": 5,
-          "reason": "The debug frames show the technique: the window is cut into horizontal strips, and each strip is warped along two bezier edges that narrow down to the target."
+          "score": 4,
+          "reason": "The debug frames teach the technique: slice the window into horizontal strips and map each one onto a curved funnel toward a target. A web designer can reuse that for any minimise-to-target transition."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "It is a faithful rebuild of Apple's well-known Genie effect. The author's own touches show mainly in the clear debug view, not in a new treatment."
         }
       },
-      "at": "2026-12-03T07:07:35.111Z",
-      "reason": "Score 35/45 → accept. Weakest: originality 3 (It recreates a well-known Apple effect, so the treatment itself is not new; what is fresh is bringing it to the web and showing it with debug overlays.); concept 4 (One clear idea: the macOS Genie minimise rebuilt as a web primitive, with windows pouring into a dock icon or a 'Target' anchor.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:11:19.763Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 2 (It is a faithful rebuild of Apple's well-known Genie effect. The author's own touches show mainly in the clear debug view, not in a new treatment.); clarity 4 (Each frame shows one idea: a window folds into its dock icon, then a debug view draws the curved funnel and the 'Target' it narrows into.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-samdape-374388": {
       "rubric": "design",
@@ -7124,84 +7218,92 @@
       "by": "library re-score 2026-12-03"
     },
     "x-val_soonafter-171837": {
-      "rubric": "design",
+      "rubric": "product",
       "band": "review",
-      "total": 33,
+      "total": 27,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "One clear idea: the 'Book a call' pill is a liquid that stretches toward the cursor and turns into a soft iridescent gradient on hover, which matches the 'liquid call' line."
+        "clarity": {
+          "score": 3,
+          "reason": "One clear 'Book a call' pill beside two icon buttons, but on hover the white label sits on a pale, shifting gradient and loses contrast."
         },
         "craft": {
           "score": 4,
-          "reason": "The blob stretches and pulls back smoothly, the glow and gradient are subtle, and the pill and icon buttons are evenly spaced; frames can't show easing timing in full."
+          "reason": "The blob deforms smoothly toward the cursor, stretches off as a droplet, and settles back into a clean pill with a soft coloured glow; the icon buttons are neatly matched."
         },
-        "originality": {
-          "score": 3,
-          "reason": "The gooey metaball effect on a cursor is a known technique, though the dark-to-iridescent colour change makes it the author's own."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The main call to action clearly leads over the secondary icon buttons, but it is one small component with little else to rank."
+        "interaction": {
+          "score": 2,
+          "reason": "The liquid stretch and colour shift are decoration on a plain hover; they give no feedback a user needs and fix no usage problem."
         },
         "consistency": {
-          "score": 4,
-          "reason": "The neutral pill and round icon buttons belong together, and the liquid behaviour stays the same across hover, drag and release."
+          "score": 3,
+          "reason": "The pill and the circular icon buttons share one simple system, but only the primary button gets the effect; the icons get a plain hover ring."
         },
         "learnability": {
+          "score": 2,
+          "reason": "A product designer takes away only a showy hover treatment, not a reusable usability pattern."
+        },
+        "originality": {
           "score": 4,
-          "reason": "Designers can take two techniques from it: a gooey shape that deforms toward the cursor, and a colour state that only appears while it deforms, so the main action feels tactile."
+          "reason": "A gooey, cursor-pulled blob with an iridescent glow on a CTA is a fresh take on a familiar button hover."
         }
       },
-      "at": "2026-12-03T10:22:27.396Z",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (The gooey metaball effect on a cursor is a known technique, though the dark-to-iridescent colour change makes it the author's own.); hierarchy 3 (The main call to action clearly leads over the secondary icon buttons, but it is one small component with little else to rank.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
+      "at": "2026-12-04T04:07:10.741Z",
+      "reason": "Score 27/45 → review. Weakest: interaction 2 (The liquid stretch and colour shift are decoration on a plain hover; they give no feedback a user needs and fix no usage problem.); learnability 2 (A product designer takes away only a showy hover treatment, not a reusable usability pattern.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
       "previous": {
+        "rubric": "design",
         "band": "review",
         "total": 33,
         "vetoes": [],
-        "by": "library re-score 2026-12-03"
+        "by": "library re-score 2026-12-03, calibrated rubric"
       }
     },
     "x-vanjek-116634": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 35,
+      "rubric": "product",
+      "band": "review",
+      "total": 27,
       "max": 45,
       "vetoes": [],
       "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "One clear idea: each 'vibe' option opens and closes the dropdown with a pixel-dissolve burst in its own colour (grey for Obsidian Omen, blue for Tidecaller, green for Verdant Sigil), so the choice changes how the control feels."
+        "clarity": {
+          "score": 3,
+          "reason": "A plain labelled select ('Vibe' plus the current value, with a checkmark on the selected row) that reads at once, but the pixel bursts pull attention away from the control itself."
         },
         "craft": {
           "score": 4,
-          "reason": "The base dropdown is restrained and tidy, with consistent padding, a check mark on the chosen item and a clear hover state, and the pixel dither reads as deliberate rather than noisy; small frames limit close inspection."
+          "reason": "The pill trigger, menu shadow, row hover and check state are tidy and evenly spaced, and the label scramble and pixel dissolve look deliberately built."
+        },
+        "interaction": {
+          "score": 2,
+          "reason": "The select works the usual way; the pixel spray and text scramble on change are decoration that adds nothing to usability and may slow down repeated use."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "Trigger and menu belong to one small system, and each option has its own colour of burst, but there is only one component to judge."
+        },
+        "learnability": {
+          "score": 2,
+          "reason": "The only takeaway is a decorative effect on selection, not a pattern that makes a screen clearer or easier to use."
         },
         "originality": {
           "score": 4,
-          "reason": "Opening and closing a plain select menu with a coloured, themed pixel disintegration is an unusual treatment for such a basic component."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "It is clear at once that this is a 'Vibe' select, but the effect briefly scrambles the option labels while it plays."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The same dither language, timing and neutral control carry across every vibe, and only the colour changes."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Worth taking away: a pixel-dither mask for opening and closing, and tying the transition colour to the selected value's meaning."
+          "reason": "A per-option pixel-particle dissolve with a scrambling label is an unusual treatment for an ordinary dropdown."
         }
       },
-      "at": "2026-12-03T07:04:56.298Z",
-      "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (It is clear at once that this is a 'Vibe' select, but the effect briefly scrambles the option labels while it plays.); concept 4 (One clear idea: each 'vibe' option opens and closes the dropdown with a pixel-dissolve burst in its own colour (grey for Obsidian Omen, blue for Tidecaller, green for Verdant Sigil), so the choice changes how the control feels.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
+      "at": "2026-12-04T04:09:32.058Z",
+      "reason": "Score 27/45 → review. Weakest: interaction 2 (The select works the usual way; the pixel spray and text scramble on change are decoration that adds nothing to usability and may slow down repeated use.); learnability 2 (The only takeaway is a decorative effect on selection, not a pattern that makes a screen clearer or easier to use.)",
+      "input": "6-frame contact sheet (x-media.json video) + post text",
+      "by": "product-UI re-score 2026-12-04 (product rubric)",
+      "previous": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "vetoes": [],
+        "by": "library re-score 2026-12-03"
+      }
     },
     "x-wheresryan22-846116": {
       "rubric": "design",
