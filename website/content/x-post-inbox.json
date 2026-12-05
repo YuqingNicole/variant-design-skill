@@ -1,8 +1,247 @@
 {
-  "updatedAt": "2026-12-04T14:25:17.844Z",
+  "updatedAt": "2026-12-05T01:02:02.942Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2128378214708076945",
+      "url": "https://x.com/RoxaHQ/status/2128378214708076945",
+      "handle": "RoxaHQ",
+      "author": "Roxa\n@RoxaHQ\n·\nDec 3",
+      "publishedAt": "2026-12-03T06:38:04.000Z",
+      "likes": 5726,
+      "views": 599553,
+      "capturedAt": "2026-12-05T01:00:23.496Z",
+      "query": "(from:JoshDaws OR from:RoxaHQ OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-28",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 26/40 → review. Weakest: idea 3 (A crew hunting a mermaid, with a hinted turn when a glowing webbed hand reaches the drowning man; the premise is clear, but the clickbait title promises more twist than the frames show.); completeness 3 (Someone cut and ordered the shots into a sequence (fight on deck, explosion, porthole, scream, sinking, the creature's hand), but the frames don't show whether it has a real ending.)",
+      "draft": {
+        "id": "x-roxahq-076945",
+        "name": "The Hunt for a Real Mermaid",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/RoxaHQ/status/2128378214708076945",
+        "source": "link-only",
+        "focus": {
+          "zh": "拖网渔船上船员争执、甲板爆炸，一名男子坠入深海，最后一只发着蓝光的蹼手抚上他的脸——猎人反成了被猎物的悬念。",
+          "en": "A trawler crew brawls, the deck explodes, and a man sinks into the deep, where a webbed hand with glowing blue veins touches his face: the hunter becomes the one being hunted."
+        },
+        "application": {
+          "zh": "用一个特写镜头让猎人与猎物身份反转",
+          "en": "Flip hunter and hunted with a single close-up reveal"
+        },
+        "publisher": "Roxa (@RoxaHQ)",
+        "kind": "social-post",
+        "designer": "Roxa",
+        "checkedAt": "2026-12-05",
+        "addedAt": "2026-12-05T01:02:02.942Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2128378214708076945",
+          "author": "Roxa",
+          "handle": "RoxaHQ",
+          "date": "2026-12-03",
+          "lang": "en",
+          "text": "The Hunt for a Real Mermaid Begins… But No One Was Ready for What Happened Next! 🧜‍♀️😱🌊",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A crew hunting a mermaid, with a hinted turn when a glowing webbed hand reaches the drowning man; the premise is clear, but the clickbait title promises more twist than the frames show."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Someone cut and ordered the shots into a sequence (fight on deck, explosion, porthole, scream, sinking, the creature's hand), but the frames don't show whether it has a real ending."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The lead looks the same from shot to shot, the stormy-deck lighting holds, and the underwater shots and glowing hand are cinematic, with no visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Original characters, but the moody trawler and mermaid look is close to stock cinematic AI output."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anyone gets a sea-monster thriller, but the frames don't show a payoff strong enough to make people share it."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-05T01:02:02.942Z"
+      },
+      "reviewedAt": "2026-12-05"
+    },
+    {
+      "id": "2118889916322947383",
+      "url": "https://x.com/99bubbls/status/2118889916322947383",
+      "handle": "99bubbls",
+      "author": "99bubbls",
+      "publishedAt": "2026-11-07",
+      "likes": 9,
+      "capturedAt": "2026-12-04T10:00:00.000Z",
+      "query": "manual batch 4 (2026-12-04, X search \"AI music video\", read by hand)",
+      "status": "published",
+      "entry": "x-99bubbls-947383",
+      "reviewedAt": "2026-12-04",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A cocky cat who does what it wants, until the forest: a one-line premise with an empty-bowl payoff."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A three-minute song with a beginning, the wolf and an ending at home."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The cat, owner and clay sets stay consistent across shots, with real plasticine texture."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters are the author’s own; the claymation look is a familiar AI style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anyone who has had a cat gets it; the ending is quietly sad rather than graphic."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 30/40 → accept. Weakest: originality 3 (The characters are the author’s own; the claymation look is a familiar AI style.); shareability 3 (Anyone who has had a cat gets it; the ending is quietly sad rather than graphic.)"
+      }
+    },
+    {
+      "id": "2122202889292857704",
+      "url": "https://x.com/piichanmanz/status/2122202889292857704",
+      "handle": "piichanmanz",
+      "author": "あかぎみつは",
+      "publishedAt": "2026-11-16",
+      "likes": 674,
+      "capturedAt": "2026-12-04T10:00:00.000Z",
+      "query": "manual batch 4 (2026-12-04, X search \"AIアニメ 短編\", read by hand; AI evidence: author bio \"experimenting with storytelling and visual expression using generative AI\")",
+      "status": "rejected",
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 27,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A son returns to his late father’s village and a water spirit watches over him: gentle, but a familiar homecoming story."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Three minutes with an arrival, the memory and a closing title."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The man and the water-spirit girl stay consistent and the light holds."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The look is close to a familiar anime-film style that AI models reproduce by default."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Pretty and calm; the story is told in hints that need the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 27/40 → review. Weakest: originality 2 (The look is close to a familiar anime-film style that AI models reproduce by default.); idea 3 (A son returns to his late father’s village and a water spirit watches over him: gentle, but a familiar homecoming story.)"
+      },
+      "reason": "Rejected by the owner from the review band: below the bar: one episode of a series, quiet, and the anime look is close to a model default. Screening said: no reason recorded",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2128390151860781327",
+      "url": "https://x.com/sumitXbravo/status/2128390151860781327",
+      "handle": "sumitXbravo",
+      "author": "sumit kumar",
+      "publishedAt": "2026-12-03",
+      "likes": 741,
+      "capturedAt": "2026-12-04T02:07:30.647Z",
+      "query": "maintainer add (2026-12-04)",
+      "status": "published",
+      "entry": "x-sumitxbravo-781327",
+      "reviewedAt": "2026-12-04",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each onboarding screen is easy to read: a small time-of-day label, a bold two-line headline, one supporting sentence, Skip at the top and Next at the bottom, but the body text loses contrast where it sits over the flowers."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The type scale, the glass blur over the garden and the colour grading from morning to night are deliberate, but the small grey body copy and the tiny progress dots are hard to read against the busy background."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Moving through the screens changes the light from morning to golden hour, dusk and night, and the last button turns into Get started, but the frames show nothing beyond a standard paged onboarding."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All the screens share one layout, one type system and one control set, and the dark night screen still reads as the same hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Using time of day as the onboarding progress, so the background tells you how far you are, is a reusable idea, though mostly an atmospheric one."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A live WebGPU flower field behind frosted glass that changes with the time of day is an unusual treatment for onboarding screens."
+          }
+        },
+        "at": "2026-12-04T07:25:54.227Z",
+        "reason": "Score 33/45 → review. Weakest: interaction 3 (Moving through the screens changes the light from morning to golden hour, dusk and night, and the last button turns into Get started, but the frames show nothing beyond a standard paged onboarding.); learnability 3 (Using time of day as the onboarding progress, so the background tells you how far you are, is a reusable idea, though mostly an atmospheric one.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "#412 follow-up 2026-12-04 (product rubric: a maker showing their own app is not promo)",
+        "previous": {
+          "rubric": "product",
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "product-UI re-score 2026-12-04 (product rubric)"
+        }
+      }
+    },
     {
       "id": "2127766783717466313",
       "url": "https://x.com/RoxaHQ/status/2127766783717466313",
@@ -135,6 +374,20 @@
       "reviewedAt": "2026-12-04"
     },
     {
+      "id": "1824122064535462079",
+      "url": "https://x.com/theresa_strolz/status/1824122064535462079",
+      "handle": "theresa_strolz",
+      "author": "Theresa Strolz",
+      "publishedAt": "2024-08-15",
+      "likes": 702,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 31/45): soap product shots made with Midjourney; good texture, but only three product photos",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
       "id": "1896398064765849842",
       "url": "https://x.com/notjerrywang/status/1896398064765849842",
       "handle": "notjerrywang",
@@ -159,6 +412,20 @@
       "status": "published",
       "entry": "x-grinkevych-900523-01",
       "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "1939264469848264740",
+      "url": "https://x.com/KoiGeorgi/status/1939264469848264740",
+      "handle": "KoiGeorgi",
+      "author": "Georgi",
+      "publishedAt": "2025-06-29",
+      "likes": 120,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 33/45): a portfolio project page illustrated with Midjourney; the Swiss-style layout is clean but common",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
     },
     {
       "id": "1980194213397676063",
@@ -200,6 +467,20 @@
       "reviewedAt": "2026-12-03"
     },
     {
+      "id": "2046161150459740482",
+      "url": "https://x.com/claireytee/status/2046161150459740482",
+      "handle": "claireytee",
+      "author": "Claire",
+      "publishedAt": "2026-04-20",
+      "likes": 586,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 33/45): a Claude Design music visualiser: horizontal pink, blue and ochre bands pulse on cream; a good palette, but only an abstract graphic",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
+    },
+    {
       "id": "2046913293097554124",
       "url": "https://x.com/iirfan/status/2046913293097554124",
       "handle": "iirfan",
@@ -237,6 +518,20 @@
       "status": "published",
       "entry": "x-the_sycomore-451004-01",
       "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "2049566835692245403",
+      "url": "https://x.com/GuptaSanskritii/status/2049566835692245403",
+      "handle": "GuptaSanskritii",
+      "author": "Sanskriti Gupta",
+      "publishedAt": "2026-04-29",
+      "likes": 189,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "rejected",
+      "reason": "owner 2026-12-04 (review band, 32/45): a task widget made with Claude, gradient header over beige cards; complete but common",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner"
     },
     {
       "id": "2074794417731297526",
@@ -278,19 +573,6 @@
       "reviewedAt": "2026-12-03"
     },
     {
-      "id": "2111864428010582082",
-      "url": "https://x.com/DilumSanjaya/status/2111864428010582082",
-      "handle": "DilumSanjaya",
-      "author": "Dilum Sanjaya",
-      "publishedAt": "2026-10-18",
-      "likes": 3453,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "published",
-      "entry": "x-dilumsanjaya-582082",
-      "reviewedAt": "2026-12-03"
-    },
-    {
       "id": "2108095076929085510",
       "url": "https://x.com/Guronnimo/status/2108095076929085510",
       "handle": "Guronnimo",
@@ -301,34 +583,6 @@
       "query": "hand-curated AI design batch 3 (2026-12-03)",
       "status": "published",
       "entry": "x-guronnimo-085510",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1939264469848264740",
-      "url": "https://x.com/KoiGeorgi/status/1939264469848264740",
-      "handle": "KoiGeorgi",
-      "author": "Georgi",
-      "publishedAt": "2025-06-29",
-      "likes": 120,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-04 (review band, 33/45): a portfolio project page illustrated with Midjourney; the Swiss-style layout is clean but common",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2046161150459740482",
-      "url": "https://x.com/claireytee/status/2046161150459740482",
-      "handle": "claireytee",
-      "author": "Claire",
-      "publishedAt": "2026-04-20",
-      "likes": 586,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-04 (review band, 33/45): a Claude Design music visualiser: horizontal pink, blue and ochre bands pulse on cream; a good palette, but only an abstract graphic",
       "reviewedAt": "2026-12-04",
       "decidedBy": "owner"
     },
@@ -347,6 +601,19 @@
       "decidedBy": "owner"
     },
     {
+      "id": "2111864428010582082",
+      "url": "https://x.com/DilumSanjaya/status/2111864428010582082",
+      "handle": "DilumSanjaya",
+      "author": "Dilum Sanjaya",
+      "publishedAt": "2026-10-18",
+      "likes": 3453,
+      "capturedAt": "2026-12-03T12:00:00.000Z",
+      "query": "hand-curated AI design batch 3 (2026-12-03)",
+      "status": "published",
+      "entry": "x-dilumsanjaya-582082",
+      "reviewedAt": "2026-12-03"
+    },
+    {
       "id": "2127874867366449265",
       "url": "https://x.com/pradeepXkapoor/status/2127874867366449265",
       "handle": "pradeepXkapoor",
@@ -357,34 +624,6 @@
       "query": "hand-curated AI design batch 3 (2026-12-03)",
       "status": "rejected",
       "reason": "owner 2026-12-04 (review band, 33/45): code-character particle animations (whale, horse, cathedral) written in Python with Opus 5.5; an \"AI can do this\" demo account whose replies keep promising the prompt later",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2049566835692245403",
-      "url": "https://x.com/GuptaSanskritii/status/2049566835692245403",
-      "handle": "GuptaSanskritii",
-      "author": "Sanskriti Gupta",
-      "publishedAt": "2026-04-29",
-      "likes": 189,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-04 (review band, 32/45): a task widget made with Claude, gradient header over beige cards; complete but common",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1824122064535462079",
-      "url": "https://x.com/theresa_strolz/status/1824122064535462079",
-      "handle": "theresa_strolz",
-      "author": "Theresa Strolz",
-      "publishedAt": "2024-08-15",
-      "likes": 702,
-      "capturedAt": "2026-12-03T12:00:00.000Z",
-      "query": "hand-curated AI design batch 3 (2026-12-03)",
-      "status": "rejected",
-      "reason": "owner 2026-12-04 (review band, 31/45): soap product shots made with Midjourney; good texture, but only three product photos",
       "reviewedAt": "2026-12-04",
       "decidedBy": "owner"
     },
@@ -12283,6 +12522,198 @@
       "reason": "A collage of model output without a product context"
     },
     {
+      "id": "2111490729101111518",
+      "url": "https://x.com/thenickpattison/status/2111490729101111518",
+      "handle": "thenickpattison",
+      "author": "Nick Pattison",
+      "publishedAt": "2026-10-17",
+      "capturedAt": "2026-11-11T08:20:00Z",
+      "query": "library entry x-thenickpattison-111518 (added 2026-11-11, via https://recent.design/i/s21xh1n-x-com; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 originality 2, learnability 2); library entry x-thenickpattison-111518 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Each mark has a small idea (Rye's swap arrows, Farcaster's arch, Atria's rabbit), but nothing ties the reel together beyond 'logos we made'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The wordmarks are clean and well spaced, symbol and type sit well together, and each mark is set on a considered colour field."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Most are the familiar startup formula of a geometric symbol beside a neutral grotesk (Paper, Frame, Talentium, onyx); only Kino and Heracles push their letterforms."
+          },
+          "extensibility": {
+            "score": 3,
+            "reason": "The marks are shown only as lockups on flat or grid backgrounds, so you cannot see how any of them carries into a wider system."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The presentation is uniform, but these are twelve separate brands with no shared language to judge."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from the Kino and Heracles letterforms, there is little to take away beyond 'tidy symbol plus sans'."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-03T10:40:53.248Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Most are the familiar startup formula of a geometric symbol beside a neutral grotesk (Paper, Frame, Talentium, onyx); only Kino and Heracles push their letterforms.); learnability 2 (Apart from the Kino and Heracles letterforms, there is little to take away beyond 'tidy symbol plus sans'.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": 20,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2116980955525022151",
+      "url": "https://x.com/ALCrego_/status/2116980955525022151",
+      "handle": "ALCrego_",
+      "author": "A. L. Crego",
+      "publishedAt": "2026-11-01",
+      "capturedAt": "2026-11-11T08:12:00Z",
+      "query": "library entry x-alcrego_-022151 (added 2026-11-11, via https://recent.design/i/tquycvu-light-motion-study; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): out-of-scope; The frames show a high-contrast black-and-white art clip of a crowd reaching toward a burst of light, a creative video with no type, interface, brand or other design subject.); library entry x-alcrego_-022151 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-03T10:39:34.049Z",
+        "reason": "Veto out-of-scope: The frames show a high-contrast black-and-white art clip of a crowd reaching toward a burst of light, a creative video with no type, interface, brand or other design subject.",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "out-of-scope"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2119779316238307719",
+      "url": "https://x.com/mamunrabbe/status/2119779316238307719",
+      "handle": "mamunrabbe",
+      "author": "Mamun",
+      "publishedAt": "2026-11-09",
+      "capturedAt": "2026-11-11T08:08:00Z",
+      "query": "library entry x-mamunrabbe-307719 (added 2026-11-11, via https://recent.design/i/gk72os6-kinetic-text-motion-studies; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 17/45 hierarchy 1, learnability 1); library entry x-mamunrabbe-307719 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 17,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The frames show declassified CIA pages cut together, with no visible design idea beyond the archival look."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The pages are raw low-resolution scans with blurred text, and the frames show no type, layout or framing added by the author."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Flashing redacted documents is a familiar found-footage look, and the frames show nothing the author made."
+          },
+          "hierarchy": {
+            "score": 1,
+            "reason": "Every frame is a full page of dense small text, so nothing stands out to look at first."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The black-and-white scans and redaction bars look the same throughout, but that comes from the source documents, not from a system the author built."
+          },
+          "learnability": {
+            "score": 1,
+            "reason": "From still frames there is no technique to take away beyond quick cuts between pages, possibly with some overlap."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
+        ],
+        "at": "2026-12-03T10:38:28.236Z",
+        "reason": "Score 17/45 → reject, below the floor on concept, craft, originality. Weakest: hierarchy 1 (Every frame is a full page of dense small text, so nothing stands out to look at first.); learnability 1 (From still frames there is no technique to take away beyond quick cuts between pages, possibly with some overlap.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "out-of-scope"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2119620961255514378",
+      "url": "https://x.com/tanglele0318/status/2119620961255514378",
+      "handle": "tanglele0318",
+      "author": "木渡川",
+      "publishedAt": "2026-11-09",
+      "capturedAt": "2026-11-09T04:50:00Z",
+      "query": "library entry x-tanglele0318-961255514378 (added 2026-11-09; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post's main purpose is to announce that the author has packaged this blueprint-style code-modelling demo as an open-source skill and to invite people to try it (\"封装成skill开源出来，欢迎体验\"), so the attractive Hangzhou landmark line drawings serve only as the launch demo.); library entry x-tanglele0318-961255514378 taken down",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-03T10:37:27.249Z",
+        "reason": "Veto promo: The post's main purpose is to announce that the author has packaged this blueprint-style code-modelling demo as an open-source skill and to invite people to try it (\"封装成skill开源出来，欢迎体验\"), so the attractive Hangzhou landmark line drawings serve only as the launch demo.",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "promo"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
       "id": "2114049200749175174",
       "url": "https://x.com/elayadesigns/status/2114049200749175174",
       "handle": "elayadesigns",
@@ -12356,118 +12787,6 @@
       "reason": "Reposted video; the original author could not be confirmed"
     },
     {
-      "id": "2113989522723893561",
-      "url": "https://x.com/visualatelier8/status/2113989522723893561",
-      "handle": "visualatelier8",
-      "author": "Visual Atelier 8",
-      "publishedAt": "2026-10-24",
-      "capturedAt": "2026-11-02T04:30:25.000Z",
-      "query": "maintainer add (2026-11-02, via recent.design)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-03 (library re-score): repost by a curation account: 'Bloom' is by Teknosis; library entry x-visualatelier8-893561 taken down",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2113814891475722437",
-      "url": "https://x.com/spottedinprod/status/2113814891475722437",
-      "handle": "spottedinprod",
-      "author": "SIP",
-      "publishedAt": "2026-10-24",
-      "capturedAt": "2026-11-02T03:41:08.000Z",
-      "query": "maintainer add (2026-11-02, via recent.design)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-03 (library re-score): repost by a curation account: a screen recording of X's Grok Bot upsell sheet, its designer not credited; library entry x-spottedinprod-722437 taken down",
-      "reviewedAt": "2026-12-03",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2114698829803200682",
-      "url": "https://x.com/Mike_Andreuzza/status/2114698829803200682",
-      "handle": "Mike_Andreuzza",
-      "author": "Michael Andreuzza",
-      "publishedAt": "2026-10-26",
-      "capturedAt": "2026-11-02T03:41:08.000Z",
-      "query": "maintainer add (2026-11-02, via recent.design)",
-      "status": "rejected",
-      "reason": "source deleted 2026-12-02: the post now 404s (deleted by its author); library entry x-mike_andreuzza-200682 (Halden app site) taken down",
-      "reviewedAt": "2026-12-02",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2116219986020880404",
-      "url": "https://x.com/theShaneLevine/status/2116219986020880404",
-      "handle": "theShaneLevine",
-      "author": "Shane Levine",
-      "publishedAt": "2026-10-30",
-      "capturedAt": "2026-11-02T03:41:08.000Z",
-      "query": "maintainer add (2026-11-02, via recent.design)",
-      "status": "published",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner",
-      "entry": "x-theshanelevine-880404",
-      "note": "owner re-add 2026-12-04: Shane Levine is the founder of @turbodesignco and posted the studio's detail shots of the project, so the identity is his studio's own work; the 2026-12-03 not-original takedown is reversed"
-    },
-    {
-      "id": "2128390151860781327",
-      "url": "https://x.com/sumitXbravo/status/2128390151860781327",
-      "handle": "sumitXbravo",
-      "author": "sumit kumar",
-      "publishedAt": "2026-12-03",
-      "likes": 741,
-      "capturedAt": "2026-12-04T02:07:30.647Z",
-      "query": "maintainer add (2026-12-04)",
-      "status": "published",
-      "entry": "x-sumitxbravo-781327",
-      "reviewedAt": "2026-12-04",
-      "libraryScore": {
-        "rubric": "product",
-        "band": "review",
-        "total": 33,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "clarity": {
-            "score": 4,
-            "reason": "Each onboarding screen is easy to read: a small time-of-day label, a bold two-line headline, one supporting sentence, Skip at the top and Next at the bottom, but the body text loses contrast where it sits over the flowers."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The type scale, the glass blur over the garden and the colour grading from morning to night are deliberate, but the small grey body copy and the tiny progress dots are hard to read against the busy background."
-          },
-          "interaction": {
-            "score": 3,
-            "reason": "Moving through the screens changes the light from morning to golden hour, dusk and night, and the last button turns into Get started, but the frames show nothing beyond a standard paged onboarding."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "All the screens share one layout, one type system and one control set, and the dark night screen still reads as the same hand."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Using time of day as the onboarding progress, so the background tells you how far you are, is a reusable idea, though mostly an atmospheric one."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A live WebGPU flower field behind frosted glass that changes with the time of day is an unusual treatment for onboarding screens."
-          }
-        },
-        "at": "2026-12-04T07:25:54.227Z",
-        "reason": "Score 33/45 → review. Weakest: interaction 3 (Moving through the screens changes the light from morning to golden hour, dusk and night, and the last button turns into Get started, but the frames show nothing beyond a standard paged onboarding.); learnability 3 (Using time of day as the onboarding progress, so the background tells you how far you are, is a reusable idea, though mostly an atmospheric one.)",
-        "input": "6-frame contact sheet (x-media.json video) + post text",
-        "by": "#412 follow-up 2026-12-04 (product rubric: a maker showing their own app is not promo)",
-        "previous": {
-          "rubric": "product",
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "product-UI re-score 2026-12-04 (product rubric)"
-        }
-      }
-    },
-    {
       "id": "2118039625952600400",
       "url": "https://x.com/LucieBajgart/status/2118039625952600400",
       "handle": "LucieBajgart",
@@ -12528,130 +12847,59 @@
       }
     },
     {
-      "id": "2116240216751247393",
-      "url": "https://x.com/seanaiux/status/2116240216751247393",
-      "handle": "seanaiux",
-      "author": "Sean Galt",
-      "publishedAt": "2026-10-30",
-      "capturedAt": "2026-10-31T20:44:22+08:00",
-      "query": "library entry paper-widgets (added 2026-10-31; row added at takedown)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post's hook is a prompt giveaway (\"Free prompt here ↓\"), and the card designs are there to promote the free prompt rather than to show the author's craft.); library entry paper-widgets taken down",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": null,
-        "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T10:20:38.864Z",
-        "reason": "Veto promo: The post's hook is a prompt giveaway (\"Free prompt here ↓\"), and the card designs are there to promote the free prompt rather than to show the author's craft.",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2112986857474585048",
-      "url": "https://x.com/benjitaylor/status/2112986857474585048",
-      "handle": "benjitaylor",
-      "author": "Benji Taylor",
-      "publishedAt": "2026-10-21",
-      "capturedAt": "2026-11-02T11:41:08+08:00",
-      "query": "library entry x-benjitaylor-585048 (added 2026-11-02, via https://recent.design/i/shqu5nd-ai-brand-bot-deck-generation; row added at takedown)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; A tool company's staff member shows what their own product (an in-house Grok brand bot) does for the team, so the work is only a demo of the tool: the point is fast, on-brand decks generated in seconds, not a design technique a designer can learn from.); library entry x-benjitaylor-585048 taken down",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": null,
-        "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-03T10:22:40.355Z",
-        "reason": "Veto promo: A tool company's staff member shows what their own product (an in-house Grok brand bot) does for the team, so the work is only a demo of the tool: the point is fast, on-brand decks generated in seconds, not a design technique a designer can learn from.",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "promo"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2113314443358859376",
-      "url": "https://x.com/JCKHLRY/status/2113314443358859376",
-      "handle": "JCKHLRY",
-      "author": "JACKⒿ",
-      "publishedAt": "2026-10-22",
+      "id": "2110643020890849625",
+      "url": "https://x.com/withAnimationUI/status/2110643020890849625",
+      "handle": "withAnimationUI",
+      "author": "withAnimation",
+      "publishedAt": "2026-10-15",
       "capturedAt": "2026-11-02T12:30:25+08:00",
-      "query": "library entry x-jckhlry-859376 (added 2026-11-02, via https://recent.design/i/sov8eea-art-input-shape-studies; row added at takedown)",
+      "query": "library entry x-withanimationui-849625 (added 2026-11-02, via https://recent.design/i/qnirxwz-action-wheel-interaction; row added at takedown)",
       "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 22/45 concept 2, originality 2); library entry x-jckhlry-859376 taken down",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry x-withanimationui-849625 taken down",
       "reviewedAt": "2026-12-04",
       "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
-        "total": 22,
+        "total": 29,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 2,
-            "reason": "Stock primitives (torus, cube, pyramid) rotating with a gradient shader; there is no idea beyond trying out a tool's shapes."
+            "score": 3,
+            "reason": "A plus button that opens into a ring of six actions is a clear, single idea, but it is a familiar pattern rather than one that stays with you."
           },
           "craft": {
-            "score": 3,
-            "reason": "The gradient shading is smooth and the bevelled edges are clean, but it is a plain rotation on black with nothing composed around it."
+            "score": 4,
+            "reason": "The buttons are evenly spaced and softly shadowed, the plus turns into a close mark, and the ring blurs and scatters on exit, so the motion looks deliberate."
           },
           "originality": {
             "score": 2,
-            "reason": "The purple-blue-orange gradient on default 3D primitives is a familiar stock look, and nothing in the treatment is new."
+            "reason": "This is the well-known radial FAB menu with standard glyph icons on soft white buttons, and the frames show little beyond the usual treatment."
           },
           "hierarchy": {
-            "score": 2,
-            "reason": "There is one centred object per frame with no context, so you can't tell what it is for."
+            "score": 4,
+            "reason": "The single plus button, then the ring around a central close button, make it obvious at once what to press and how to dismiss it."
           },
           "consistency": {
             "score": 4,
-            "reason": "The same palette and shading run across every shape."
+            "reason": "The monochrome icons, matching circular buttons and soft shadows form one tidy system throughout."
           },
           "learnability": {
-            "score": 2,
-            "reason": "Beyond 'gradient material on primitives' there is no technique to take away."
+            "score": 3,
+            "reason": "The blur-and-scatter exit and the plus-to-close swap are worth noting, but there is not much more to take away."
           }
         },
         "below": [
-          "concept",
           "originality"
         ],
-        "at": "2026-12-03T10:23:27.767Z",
-        "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 (Stock primitives (torus, cube, pyramid) rotating with a gradient shader; there is no idea beyond trying out a tool's shapes.); originality 2 (The purple-blue-orange gradient on default 3D primitives is a familiar stock look, and nothing in the treatment is new.)",
+        "at": "2026-12-03T10:36:42.173Z",
+        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (This is the well-known radial FAB menu with standard glyph icons on soft white buttons, and the frames show little beyond the usual treatment.); concept 3 (A plus button that opens into a ring of six actions is a clear, single idea, but it is a familiar pattern rather than one that stays with you.)",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03, calibrated rubric",
         "previous": {
           "band": "reject",
-          "total": 22,
+          "total": 23,
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
@@ -12718,74 +12966,75 @@
       }
     },
     {
-      "id": "2110643020890849625",
-      "url": "https://x.com/withAnimationUI/status/2110643020890849625",
-      "handle": "withAnimationUI",
-      "author": "withAnimation",
-      "publishedAt": "2026-10-15",
+      "id": "2113314443358859376",
+      "url": "https://x.com/JCKHLRY/status/2113314443358859376",
+      "handle": "JCKHLRY",
+      "author": "JACKⒿ",
+      "publishedAt": "2026-10-22",
       "capturedAt": "2026-11-02T12:30:25+08:00",
-      "query": "library entry x-withanimationui-849625 (added 2026-11-02, via https://recent.design/i/qnirxwz-action-wheel-interaction; row added at takedown)",
+      "query": "library entry x-jckhlry-859376 (added 2026-11-02, via https://recent.design/i/sov8eea-art-input-shape-studies; row added at takedown)",
       "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 29/45 originality 2, concept 3); library entry x-withanimationui-849625 taken down",
+      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 22/45 concept 2, originality 2); library entry x-jckhlry-859376 taken down",
       "reviewedAt": "2026-12-04",
       "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "reject",
-        "total": 29,
+        "total": 22,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 3,
-            "reason": "A plus button that opens into a ring of six actions is a clear, single idea, but it is a familiar pattern rather than one that stays with you."
+            "score": 2,
+            "reason": "Stock primitives (torus, cube, pyramid) rotating with a gradient shader; there is no idea beyond trying out a tool's shapes."
           },
           "craft": {
-            "score": 4,
-            "reason": "The buttons are evenly spaced and softly shadowed, the plus turns into a close mark, and the ring blurs and scatters on exit, so the motion looks deliberate."
+            "score": 3,
+            "reason": "The gradient shading is smooth and the bevelled edges are clean, but it is a plain rotation on black with nothing composed around it."
           },
           "originality": {
             "score": 2,
-            "reason": "This is the well-known radial FAB menu with standard glyph icons on soft white buttons, and the frames show little beyond the usual treatment."
+            "reason": "The purple-blue-orange gradient on default 3D primitives is a familiar stock look, and nothing in the treatment is new."
           },
           "hierarchy": {
-            "score": 4,
-            "reason": "The single plus button, then the ring around a central close button, make it obvious at once what to press and how to dismiss it."
+            "score": 2,
+            "reason": "There is one centred object per frame with no context, so you can't tell what it is for."
           },
           "consistency": {
             "score": 4,
-            "reason": "The monochrome icons, matching circular buttons and soft shadows form one tidy system throughout."
+            "reason": "The same palette and shading run across every shape."
           },
           "learnability": {
-            "score": 3,
-            "reason": "The blur-and-scatter exit and the plus-to-close swap are worth noting, but there is not much more to take away."
+            "score": 2,
+            "reason": "Beyond 'gradient material on primitives' there is no technique to take away."
           }
         },
         "below": [
+          "concept",
           "originality"
         ],
-        "at": "2026-12-03T10:36:42.173Z",
-        "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (This is the well-known radial FAB menu with standard glyph icons on soft white buttons, and the frames show little beyond the usual treatment.); concept 3 (A plus button that opens into a ring of six actions is a clear, single idea, but it is a familiar pattern rather than one that stays with you.)",
+        "at": "2026-12-03T10:23:27.767Z",
+        "reason": "Score 22/45 → reject, below the floor on concept, originality. Weakest: concept 2 (Stock primitives (torus, cube, pyramid) rotating with a gradient shader; there is no idea beyond trying out a tool's shapes.); originality 2 (The purple-blue-orange gradient on default 3D primitives is a familiar stock look, and nothing in the treatment is new.)",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03, calibrated rubric",
         "previous": {
           "band": "reject",
-          "total": 23,
+          "total": 22,
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
       }
     },
     {
-      "id": "2119620961255514378",
-      "url": "https://x.com/tanglele0318/status/2119620961255514378",
-      "handle": "tanglele0318",
-      "author": "木渡川",
-      "publishedAt": "2026-11-09",
-      "capturedAt": "2026-11-09T04:50:00Z",
-      "query": "library entry x-tanglele0318-961255514378 (added 2026-11-09; row added at takedown)",
+      "id": "2112986857474585048",
+      "url": "https://x.com/benjitaylor/status/2112986857474585048",
+      "handle": "benjitaylor",
+      "author": "Benji Taylor",
+      "publishedAt": "2026-10-21",
+      "capturedAt": "2026-11-02T11:41:08+08:00",
+      "query": "library entry x-benjitaylor-585048 (added 2026-11-02, via https://recent.design/i/shqu5nd-ai-brand-bot-deck-generation; row added at takedown)",
       "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post's main purpose is to announce that the author has packaged this blueprint-style code-modelling demo as an open-source skill and to invite people to try it (\"封装成skill开源出来，欢迎体验\"), so the attractive Hangzhou landmark line drawings serve only as the launch demo.); library entry x-tanglele0318-961255514378 taken down",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; A tool company's staff member shows what their own product (an in-house Grok brand bot) does for the team, so the work is only a demo of the tool: the point is fast, on-brand decks generated in seconds, not a design technique a designer can learn from.); library entry x-benjitaylor-585048 taken down",
       "reviewedAt": "2026-12-04",
       "decidedBy": "owner",
       "libraryScore": {
@@ -12797,8 +13046,8 @@
           "promo"
         ],
         "scores": {},
-        "at": "2026-12-03T10:37:27.249Z",
-        "reason": "Veto promo: The post's main purpose is to announce that the author has packaged this blueprint-style code-modelling demo as an open-source skill and to invite people to try it (\"封装成skill开源出来，欢迎体验\"), so the attractive Hangzhou landmark line drawings serve only as the launch demo.",
+        "at": "2026-12-03T10:22:40.355Z",
+        "reason": "Veto promo: A tool company's staff member shows what their own product (an in-house Grok brand bot) does for the team, so the work is only a demo of the tool: the point is fast, on-brand decks generated in seconds, not a design technique a designer can learn from.",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03, calibrated rubric",
         "previous": {
@@ -12812,78 +13061,68 @@
       }
     },
     {
-      "id": "2119779316238307719",
-      "url": "https://x.com/mamunrabbe/status/2119779316238307719",
-      "handle": "mamunrabbe",
-      "author": "Mamun",
-      "publishedAt": "2026-11-09",
-      "capturedAt": "2026-11-11T08:08:00Z",
-      "query": "library entry x-mamunrabbe-307719 (added 2026-11-11, via https://recent.design/i/gk72os6-kinetic-text-motion-studies; row added at takedown)",
+      "id": "2113989522723893561",
+      "url": "https://x.com/visualatelier8/status/2113989522723893561",
+      "handle": "visualatelier8",
+      "author": "Visual Atelier 8",
+      "publishedAt": "2026-10-24",
+      "capturedAt": "2026-11-02T04:30:25.000Z",
+      "query": "maintainer add (2026-11-02, via recent.design)",
       "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 17/45 hierarchy 1, learnability 1); library entry x-mamunrabbe-307719 taken down",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": 17,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 2,
-            "reason": "The frames show declassified CIA pages cut together, with no visible design idea beyond the archival look."
-          },
-          "craft": {
-            "score": 2,
-            "reason": "The pages are raw low-resolution scans with blurred text, and the frames show no type, layout or framing added by the author."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "Flashing redacted documents is a familiar found-footage look, and the frames show nothing the author made."
-          },
-          "hierarchy": {
-            "score": 1,
-            "reason": "Every frame is a full page of dense small text, so nothing stands out to look at first."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "The black-and-white scans and redaction bars look the same throughout, but that comes from the source documents, not from a system the author built."
-          },
-          "learnability": {
-            "score": 1,
-            "reason": "From still frames there is no technique to take away beyond quick cuts between pages, possibly with some overlap."
-          }
-        },
-        "below": [
-          "concept",
-          "craft",
-          "originality"
-        ],
-        "at": "2026-12-03T10:38:28.236Z",
-        "reason": "Score 17/45 → reject, below the floor on concept, craft, originality. Weakest: hierarchy 1 (Every frame is a full page of dense small text, so nothing stands out to look at first.); learnability 1 (From still frames there is no technique to take away beyond quick cuts between pages, possibly with some overlap.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": null,
-          "vetoes": [
-            "out-of-scope"
-          ],
-          "by": "library re-score 2026-12-03"
-        }
-      }
+      "reason": "owner takedown 2026-12-03 (library re-score): repost by a curation account: 'Bloom' is by Teknosis; library entry x-visualatelier8-893561 taken down",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
     },
     {
-      "id": "2116980955525022151",
-      "url": "https://x.com/ALCrego_/status/2116980955525022151",
-      "handle": "ALCrego_",
-      "author": "A. L. Crego",
-      "publishedAt": "2026-11-01",
-      "capturedAt": "2026-11-11T08:12:00Z",
-      "query": "library entry x-alcrego_-022151 (added 2026-11-11, via https://recent.design/i/tquycvu-light-motion-study; row added at takedown)",
+      "id": "2113814891475722437",
+      "url": "https://x.com/spottedinprod/status/2113814891475722437",
+      "handle": "spottedinprod",
+      "author": "SIP",
+      "publishedAt": "2026-10-24",
+      "capturedAt": "2026-11-02T03:41:08.000Z",
+      "query": "maintainer add (2026-11-02, via recent.design)",
       "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): out-of-scope; The frames show a high-contrast black-and-white art clip of a crowd reaching toward a burst of light, a creative video with no type, interface, brand or other design subject.); library entry x-alcrego_-022151 taken down",
+      "reason": "owner takedown 2026-12-03 (library re-score): repost by a curation account: a screen recording of X's Grok Bot upsell sheet, its designer not credited; library entry x-spottedinprod-722437 taken down",
+      "reviewedAt": "2026-12-03",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2114698829803200682",
+      "url": "https://x.com/Mike_Andreuzza/status/2114698829803200682",
+      "handle": "Mike_Andreuzza",
+      "author": "Michael Andreuzza",
+      "publishedAt": "2026-10-26",
+      "capturedAt": "2026-11-02T03:41:08.000Z",
+      "query": "maintainer add (2026-11-02, via recent.design)",
+      "status": "rejected",
+      "reason": "source deleted 2026-12-02: the post now 404s (deleted by its author); library entry x-mike_andreuzza-200682 (Halden app site) taken down",
+      "reviewedAt": "2026-12-02",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2116219986020880404",
+      "url": "https://x.com/theShaneLevine/status/2116219986020880404",
+      "handle": "theShaneLevine",
+      "author": "Shane Levine",
+      "publishedAt": "2026-10-30",
+      "capturedAt": "2026-11-02T03:41:08.000Z",
+      "query": "maintainer add (2026-11-02, via recent.design)",
+      "status": "published",
+      "reviewedAt": "2026-12-04",
+      "decidedBy": "owner",
+      "entry": "x-theshanelevine-880404",
+      "note": "owner re-add 2026-12-04: Shane Levine is the founder of @turbodesignco and posted the studio's detail shots of the project, so the identity is his studio's own work; the 2026-12-03 not-original takedown is reversed"
+    },
+    {
+      "id": "2116240216751247393",
+      "url": "https://x.com/seanaiux/status/2116240216751247393",
+      "handle": "seanaiux",
+      "author": "Sean Galt",
+      "publishedAt": "2026-10-30",
+      "capturedAt": "2026-10-31T20:44:22+08:00",
+      "query": "library entry paper-widgets (added 2026-10-31; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-04 (library score veto (2026-12-03 calibrated): promo; The post's hook is a prompt giveaway (\"Free prompt here ↓\"), and the card designs are there to promote the free prompt rather than to show the author's craft.); library entry paper-widgets taken down",
       "reviewedAt": "2026-12-04",
       "decidedBy": "owner",
       "libraryScore": {
@@ -12892,178 +13131,22 @@
         "total": null,
         "max": 45,
         "vetoes": [
-          "out-of-scope"
+          "promo"
         ],
         "scores": {},
-        "at": "2026-12-03T10:39:34.049Z",
-        "reason": "Veto out-of-scope: The frames show a high-contrast black-and-white art clip of a crowd reaching toward a burst of light, a creative video with no type, interface, brand or other design subject.",
+        "at": "2026-12-03T10:20:38.864Z",
+        "reason": "Veto promo: The post's hook is a prompt giveaway (\"Free prompt here ↓\"), and the card designs are there to promote the free prompt rather than to show the author's craft.",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03, calibrated rubric",
         "previous": {
           "band": "reject",
           "total": null,
           "vetoes": [
-            "out-of-scope"
+            "promo"
           ],
           "by": "library re-score 2026-12-03"
         }
       }
-    },
-    {
-      "id": "2111490729101111518",
-      "url": "https://x.com/thenickpattison/status/2111490729101111518",
-      "handle": "thenickpattison",
-      "author": "Nick Pattison",
-      "publishedAt": "2026-10-17",
-      "capturedAt": "2026-11-11T08:20:00Z",
-      "query": "library entry x-thenickpattison-111518 (added 2026-11-11, via https://recent.design/i/s21xh1n-x-com; row added at takedown)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-04 (library score below bar (2026-12-03 calibrated): 26/45 originality 2, learnability 2); library entry x-thenickpattison-111518 taken down",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": 26,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "Each mark has a small idea (Rye's swap arrows, Farcaster's arch, Atria's rabbit), but nothing ties the reel together beyond 'logos we made'."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The wordmarks are clean and well spaced, symbol and type sit well together, and each mark is set on a considered colour field."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "Most are the familiar startup formula of a geometric symbol beside a neutral grotesk (Paper, Frame, Talentium, onyx); only Kino and Heracles push their letterforms."
-          },
-          "extensibility": {
-            "score": 3,
-            "reason": "The marks are shown only as lockups on flat or grid backgrounds, so you cannot see how any of them carries into a wider system."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "The presentation is uniform, but these are twelve separate brands with no shared language to judge."
-          },
-          "learnability": {
-            "score": 2,
-            "reason": "Apart from the Kino and Heracles letterforms, there is little to take away beyond 'tidy symbol plus sans'."
-          }
-        },
-        "below": [
-          "originality"
-        ],
-        "at": "2026-12-03T10:40:53.248Z",
-        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Most are the familiar startup formula of a geometric symbol beside a neutral grotesk (Paper, Frame, Talentium, onyx); only Kino and Heracles push their letterforms.); learnability 2 (Apart from the Kino and Heracles letterforms, there is little to take away beyond 'tidy symbol plus sans'.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "reject",
-          "total": 20,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2118889916322947383",
-      "url": "https://x.com/99bubbls/status/2118889916322947383",
-      "handle": "99bubbls",
-      "author": "99bubbls",
-      "publishedAt": "2026-11-07",
-      "likes": 9,
-      "capturedAt": "2026-12-04T10:00:00.000Z",
-      "query": "manual batch 4 (2026-12-04, X search \"AI music video\", read by hand)",
-      "status": "published",
-      "entry": "x-99bubbls-947383",
-      "reviewedAt": "2026-12-04",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 30,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A cocky cat who does what it wants, until the forest: a one-line premise with an empty-bowl payoff."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "A three-minute song with a beginning, the wolf and an ending at home."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The cat, owner and clay sets stay consistent across shots, with real plasticine texture."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "The characters are the author’s own; the claymation look is a familiar AI style."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Anyone who has had a cat gets it; the ending is quietly sad rather than graphic."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-12-04T10:00:00.000Z",
-        "reason": "Score 30/40 → accept. Weakest: originality 3 (The characters are the author’s own; the claymation look is a familiar AI style.); shareability 3 (Anyone who has had a cat gets it; the ending is quietly sad rather than graphic.)"
-      }
-    },
-    {
-      "id": "2122202889292857704",
-      "url": "https://x.com/piichanmanz/status/2122202889292857704",
-      "handle": "piichanmanz",
-      "author": "あかぎみつは",
-      "publishedAt": "2026-11-16",
-      "likes": 674,
-      "capturedAt": "2026-12-04T10:00:00.000Z",
-      "query": "manual batch 4 (2026-12-04, X search \"AIアニメ 短編\", read by hand; AI evidence: author bio \"experimenting with storytelling and visual expression using generative AI\")",
-      "status": "rejected",
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 27,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A son returns to his late father’s village and a water spirit watches over him: gentle, but a familiar homecoming story."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Three minutes with an arrival, the memory and a closing title."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The man and the water-spirit girl stay consistent and the light holds."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "The look is close to a familiar anime-film style that AI models reproduce by default."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Pretty and calm; the story is told in hints that need the series."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-12-04T10:00:00.000Z",
-        "reason": "Score 27/40 → review. Weakest: originality 2 (The look is close to a familiar anime-film style that AI models reproduce by default.); idea 3 (A son returns to his late father’s village and a water spirit watches over him: gentle, but a familiar homecoming story.)"
-      },
-      "reason": "Rejected by the owner from the review band: below the bar: one episode of a series, quiet, and the anime look is close to a model default. Screening said: no reason recorded",
-      "reviewedAt": "2026-12-04",
-      "decidedBy": "owner"
     }
   ]
 }
