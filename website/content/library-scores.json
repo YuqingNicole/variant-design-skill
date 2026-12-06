@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T12:00:00.000Z",
+  "updatedAt": "2026-12-06T10:00:00.000Z",
   "about": "Benchmark scores (website/scripts/screening-rubric.mjs, owner-approved 2026-11-28) for published library entries that have no inbox row, from the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md). Entries with an inbox row keep the same record as that row's \"libraryScore\". Not shown on the site; scores never remove an entry by themselves. Entries below accept were re-scored the same day with the calibrated rubric (promo, not-original and platform-video AI evidence, owner 2026-12-03); those records carry \"previous\". \"takenDown\" keeps the score of an entry taken down that has no inbox to hold a rejected row (owner takedown 2026-12-04, docs/research/2026-12-04-library-takedown.md).",
   "entries": {
     "aesop": {
@@ -7808,6 +7808,234 @@
       "input": "12-frame contact sheet (Bilibili player, seeked)",
       "by": "manual batch 4 2026-12-04",
       "aiEvidence": "Description: made alone with AI, from script to images to generation (\"抽卡\"); tags AI短片, AI创作, AIGC; title \"世界AI电影节入围短片\""
+    },
+    "xiaohongshu-6b11675100000000160081f4": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 37,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 5,
+          "reason": "Dignity rented as a literal mask from a shop: a one-line premise with a reveal at the end."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "Three minutes from the shop to the family dinner and the masks on the table."
+        },
+        "craft": {
+          "score": 5,
+          "reason": "Faces, masks and rain-lit interiors hold across shots; the masked and unmasked men read as one story."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "A period setting and premise of its own, not a stock model look."
+        },
+        "shareability": {
+          "score": 5,
+          "reason": "Anyone who has hidden bad news from family gets it at once (62K likes on the post)."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-06T10:00:00.000Z",
+      "reason": "Score 37/40 → accept. Weakest: completeness 4 (Three minutes from the shop to the family dinner and the masks on the table.); originality 4 (A period setting and premise of its own, not a stock model look.)",
+      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+      "by": "manual batch 5 2026-12-06",
+      "aiEvidence": "Post: \"原创Ai短片《面子铺》\"; tag #AI原创短片; the maker says the film was copied and reposted by someone else and that they are its original author"
+    },
+    "bilibili-BV1aQWB6sEEM": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 35,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 5,
+          "reason": "A centuries-old vampire losing in love to an ordinary neighbour: a clear, funny premise."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "Four and a half minutes with the set-up, the anniversary card and a closing photo."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The flat drawn style and the faces stay on model from shot to shot."
+        },
+        "originality": {
+          "score": 5,
+          "reason": "A distinct illustration look and setting, far from a model default."
+        },
+        "shareability": {
+          "score": 4,
+          "reason": "Funny to anyone who knows Dracula and an old housing estate."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-06T10:00:00.000Z",
+      "reason": "Score 35/40 → accept. Weakest: completeness 4 (Four and a half minutes with the set-up, the anniversary card and a closing photo.); craft 4 (The flat drawn style and the faces stay on model from shot to shot.)",
+      "input": "12-frame contact sheet (Bilibili player, seeked)",
+      "by": "manual batch 5 2026-12-06",
+      "aiEvidence": "Description: \"全片由即梦AI制作\" (the whole film made with Jimeng AI); tag AI"
+    },
+    "xiaohongshu-69ac239f0000000015021934": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 34,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 4,
+          "reason": "Grief carried by one blue sweater: a quiet premise with a clear object at its centre."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "Seven minutes from the empty sofa to the knitted snowflake, cut as a short."
+        },
+        "craft": {
+          "score": 5,
+          "reason": "Felt and clay textures, the old man's face and the warm light hold across every shot."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "A handmade puppet look worked into its own world of yarn snow and sweaters."
+        },
+        "shareability": {
+          "score": 4,
+          "reason": "Moving without words for anyone who has lost someone."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-06T10:00:00.000Z",
+      "reason": "Score 34/40 → accept. Weakest: idea 4 (Grief carried by one blue sweater: a quiet premise with a clear object at its centre.); completeness 4 (Seven minutes from the empty sofa to the knitted snowflake, cut as a short.)",
+      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+      "by": "manual batch 5 2026-12-06",
+      "aiEvidence": "Title \"AI动画短片《未曾告别》\"; tags AI生成, AI动画; the maker describes storyboards, style tests and generating the shots"
+    },
+    "xiaohongshu-6ad12575000000000a01da25": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 35,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 5,
+          "reason": "Ten famous figures who each lost something sing to today's worn-out workers: a clear, warm turn on a cypher."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "A full song with verses for each figure and a closing line-up."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Faces, costumes and the tavern crowd hold across shots; the lip-sync reads as a performance."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Its own song and take on the figures, not a stock look."
+        },
+        "shareability": {
+          "score": 5,
+          "reason": "Very widely shared (100K+ likes and shares); every line lands for anyone with a job."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-06T10:00:00.000Z",
+      "reason": "Score 35/40 → accept. Weakest: completeness 4 (A full song with verses for each figure and a closing line-up.); craft 4 (Faces, costumes and the tavern crowd hold across shots; the lip-sync reads as a performance.)",
+      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+      "by": "manual batch 5 2026-12-06",
+      "aiEvidence": "Post: \"策划｜词曲｜AI制作：喆FILM\" (concept, lyrics and music, AI production); tag #ai说唱"
+    },
+    "xiaohongshu-6990980d000000000e03f6ff": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 34,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 5,
+          "reason": "The moon as an ordinary woman on a night shift: a fresh premise with a gentle reversal."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "Six minutes from the sofa to the lunar flare and the wish, with credits."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Clay characters and sets stay consistent; the town and the night sky share one look."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "A world and heroine of its own in a handmade clay look."
+        },
+        "shareability": {
+          "score": 4,
+          "reason": "Warm and easy to follow; the reveal lands for any viewer."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-06T10:00:00.000Z",
+      "reason": "Score 34/40 → accept. Weakest: completeness 4 (Six minutes from the sofa to the lunar flare and the wish, with credits.); craft 4 (Clay characters and sets stay consistent; the town and the night sky share one look.)",
+      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+      "by": "manual batch 5 2026-12-06",
+      "aiEvidence": "Title \"获奖AI短片《完美偏差》\"; tags AI动画, AIGC; the maker describes reworking images and keyframes, and the end card lists the AI toolchain"
+    },
+    "xiaohongshu-6aedd96700000000240304f0": {
+      "rubric": "video",
+      "band": "accept",
+      "total": 31,
+      "max": 40,
+      "vetoes": [],
+      "scores": {
+        "idea": {
+          "score": 4,
+          "reason": "A burnt-out worker and a reaper who also wants to go home: a clear premise with a turn."
+        },
+        "completeness": {
+          "score": 4,
+          "reason": "Six minutes from the office to \"time's up\", cut and subtitled in two languages."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The reaper, the ghost and the woman stay on model; night scenes keep one palette."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The reaper design is its own, but the glossy 3D cartoon look is familiar."
+        },
+        "shareability": {
+          "score": 4,
+          "reason": "Anyone who has worked late gets the joke and the ending."
+        }
+      },
+      "ai": {
+        "generated": true,
+        "humanChoices": true
+      },
+      "at": "2026-12-06T10:00:00.000Z",
+      "reason": "Score 31/40 → accept. Weakest: originality 3 (The reaper design is its own, but the glossy 3D cartoon look is familiar.); idea 4 (A burnt-out worker and a reaper who also wants to go home: a clear premise with a turn.)",
+      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+      "by": "manual batch 5 2026-12-06",
+      "aiEvidence": "Title \"原创AIGC动画短片《死神也下班》\"; tags AI动画, AI生成; the maker says it is their first original animation made with AI"
     }
   },
   "unscored": {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:25:17.732Z",
+  "updatedAt": "2026-12-06T10:00:00.000Z",
   "source": "Vimeo RSS feeds and oEmbed",
   "reviewPolicy": "Candidates reach the library only through vimeo-publish.mjs, which reads the poster Vimeo publishes in its oEmbed and the author's own description, and writes bilingual notes into the daily pull request. Nothing from a video is downloaded or kept.",
   "candidates": [
@@ -397,6 +397,394 @@
       "reason": "Rejected by the owner from the review band: the description reads as a studio commercial case study (scope, tools and pipeline), not an independent short. Screening said: no reason recorded",
       "reviewedAt": "2026-12-04",
       "decidedBy": "owner"
+    },
+    {
+      "id": "1226946140",
+      "url": "https://vimeo.com/1226946140",
+      "title": "Hold | AI Short Film",
+      "channel": "Mudit Tewari",
+      "channelUrl": "https://vimeo.com/user263123040",
+      "text": "An exhausted delivery rider in Seoul arrives at a luxury apartment with an ordinary order and slowly realises that the woman at the door may intend to harm herself with what he has brought. He does not try to counsel her or rescue her. He simply refuses to hand over the package and waits. HOLD began with a beautiful original story by Abhinav Nagar, written and set in Mumbai. When I decided to explore it as an AI short film … (description; title \"AI Short Film\")",
+      "seconds": 459,
+      "publishedAt": "2026-09-15T08:16:17.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2201054304-32bae65ac5f442969735742a5acb9d92b6e7f7182b804141e7a77e925948d766-d_640?region=us",
+        "width": 640,
+        "height": 360
+      },
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "feed": "manual",
+      "status": "review",
+      "query": "manual batch 5 2026-12-06 (Vimeo search \"AI short film\" / \"AI animated short\", read by hand)",
+      "draft": {
+        "id": "vimeo-1226946140",
+        "name": "HOLD: a delivery rider refuses to hand over the order",
+        "category": "practice",
+        "tag": "Live-action style",
+        "ai": true,
+        "url": "https://vimeo.com/1226946140",
+        "source": "link-only",
+        "focus": {
+          "zh": "首尔的雨夜：外卖骑手们在便利店门口等单，“盘浦 Belvian One”。一个疲惫的中年骑手走进豪华公寓的电梯，门口一个穿白衬衫的女人说“给我吧”。片名“HOLD 홀드”之后，他抱着头盔和外卖袋坐在走廊地上，笑着说起“她那时很开心”。女人隔着门缝看着他，最后她送他走出大堂，他戴上红色头盔走进雨里。作者的说明：骑手渐渐意识到女人可能想用他送来的东西伤害自己，他没有劝说，只是不交出包裹，坐下来等。",
+          "en": "A rainy night in Seoul: delivery riders wait outside a convenience store, \"Banpo Belvian One\". A tired middle-aged rider takes a luxury apartment's lift, and a woman in a white blouse at the door says \"give it to me\". After the title \"HOLD 홀드\", he sits on the corridor floor with his helmet and the bag, smiling as he says \"she was so happy\". The woman watches him through the gap in the door; at the end she walks him out through the lobby and he puts on his red helmet and heads into the rain. The author's synopsis: the rider realises she may mean to harm herself with what he brought; he does not counsel her, he just will not hand over the package, and waits."
+        },
+        "application": {
+          "zh": "用一个“不给”的动作代替所有劝说。",
+          "en": "Let one act of not handing something over stand in for every word of persuasion."
+        },
+        "publisher": "Mudit Tewari",
+        "kind": "platform-video",
+        "designer": "Mudit Tewari",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:30.000Z",
+        "verification": "public-video",
+        "mobile": "not-tested",
+        "video": {
+          "platform": "vimeo",
+          "id": "1226946140",
+          "channel": "Mudit Tewari",
+          "channelUrl": "https://vimeo.com/user263123040",
+          "date": "2026-09-15",
+          "seconds": 459,
+          "poster": {
+            "url": "https://i.vimeocdn.com/video/2201054304-32bae65ac5f442969735742a5acb9d92b6e7f7182b804141e7a77e925948d766-d_640?region=us",
+            "width": 640,
+            "height": 360
+          }
+        },
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 36,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "A rider who refuses to hand over an order: a small act with life at stake."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Seven and a half minutes with arrival, the wait and the walk out."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Faces, the lift, the corridor and the rain read as live action, with the rider and the woman consistent."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Rebuilt for Seoul from an original story; its own world and restraint."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Understood without explanation; quietly gripping."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 36/40 → accept. Weakest: completeness 4 (Seven and a half minutes with arrival, the wait and the walk out.); originality 4 (Rebuilt for Seoul from an original story; its own world and restraint.)"
+      },
+      "reason": "Held for the owner: held on scope: the strongest film found (37), but its subject is a woman who may mean to harm herself; the owner decides whether that belongs in the tab. Score 36/40 → accept. Weakest: completeness 4 (Seven and a half minutes with arrival, the wait and the walk out.); originality 4 (Rebuilt for Seoul from an original story; its own world and restraint.)"
+    },
+    {
+      "id": "1230371270",
+      "url": "https://vimeo.com/1230371270",
+      "title": "The Four Coats | AI Short Film",
+      "channel": "Mohamed khaled",
+      "channelUrl": "https://vimeo.com/mhmdkhaled",
+      "text": "THE FOUR COATS (2026) · Short Film · 10:33 · English \"Every house keeps its own rules.\" Four thieves in long coats take a job that looks routine: one house, one night, in and out. But the house is not empty, and it runs on rules nobody explained to them. … Made for the Higgsfield Global Film Festival 2026. MADE ENTIRELY WITH AI. …",
+      "seconds": 633,
+      "publishedAt": "2026-09-25T18:08:13.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2205269833-388458d0bcfe0e33b299fc4bf15e52dc904a08e9b485147e9b587b133b2d45bc-d_640?region=us",
+        "width": 640,
+        "height": 360
+      },
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "feed": "manual",
+      "status": "review",
+      "query": "manual batch 5 2026-12-06 (Vimeo search \"AI short film\" / \"AI animated short\", read by hand)",
+      "draft": {
+        "id": "vimeo-1230371270",
+        "name": "The Four Coats: a house with its own rules",
+        "category": "practice",
+        "tag": "Live-action style",
+        "ai": true,
+        "url": "https://vimeo.com/1230371270",
+        "source": "link-only",
+        "focus": {
+          "zh": "片头像人物卡：“DUTCH 打手”“MARCO 大脑”。四个穿长外套的人围着桌上的房屋图纸、手枪和钞票，夜里走近一栋维多利亚式老宅。屋里一台黄铜电扇在转，一个人脸上沾着酱汁，地下室里挂着一件睡袍的衣柜，一个穿条纹睡衣、戴眼镜的大胡子男人端来茶杯（“搅拌就交给我吧”）。最后四个人趴在桌上睡着了。作者的说明：四个贼接了一单看似寻常的活，可这栋房子并不空，而且有它自己的规矩。",
+          "en": "It opens like character cards: \"DUTCH the muscle\", \"MARCO the brain\". Four men in long coats gather round a house plan, pistols and cash, then approach a Victorian house at night. Inside, a brass fan turns, one man has sauce on his face, a wardrobe in the cellar holds a nightgown, and a bespectacled, moustached man in striped pyjamas brings a tray of teacups (\"I shall take charge of the stirring\"). At the end the four are asleep at the table. The author's premise: four thieves take a routine job, but the house is not empty, and it runs on its own rules."
+        },
+        "application": {
+          "zh": "让入室抢劫的人掉进一套没人解释过的家规里。",
+          "en": "Drop burglars into a house whose rules nobody explained."
+        },
+        "publisher": "Mohamed khaled",
+        "kind": "platform-video",
+        "designer": "Mohamed khaled",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:31.000Z",
+        "verification": "public-video",
+        "mobile": "not-tested",
+        "video": {
+          "platform": "vimeo",
+          "id": "1230371270",
+          "channel": "Mohamed khaled",
+          "channelUrl": "https://vimeo.com/mhmdkhaled",
+          "date": "2026-09-25",
+          "seconds": 633,
+          "poster": {
+            "url": "https://i.vimeocdn.com/video/2205269833-388458d0bcfe0e33b299fc4bf15e52dc904a08e9b485147e9b587b133b2d45bc-d_640?region=us",
+            "width": 640,
+            "height": 360
+          }
+        },
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "Thieves trapped by a house that runs on rules they were never told: a clear comic premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Ten minutes from the plan to the four asleep at the table."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The four coats, the house and the host stay consistent; dark interiors hold."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar heist-gone-wrong shape in a polished look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Fun, but long for a light joke."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 30/40 → accept. Weakest: originality 3 (A familiar heist-gone-wrong shape in a polished look.); shareability 3 (Fun, but long for a light joke.)"
+      },
+      "reason": "Held for the owner: held on scope: made for the Higgsfield Global Film Festival 2026, the same tool-company festival as INCUBUS and KILL THE SUN, so the owner decides the three together. Score 30/40 → accept. Weakest: originality 3 (A familiar heist-gone-wrong shape in a polished look.); shareability 3 (Fun, but long for a light joke.)"
+    },
+    {
+      "id": "1221851238",
+      "url": "https://vimeo.com/1221851238",
+      "title": "SILAS | AI Short Film",
+      "channel": "Rowan Wang",
+      "channelUrl": "https://vimeo.com/user247824182",
+      "text": "A wordless short film about an old man and a wounded sparrow. Fully AI-generated via Google Veo3 (text-to-video), scored with Suno. … Currently under review for 1BFS Dubai's semifinalist round.",
+      "seconds": 598,
+      "publishedAt": "2026-08-27T13:14:35.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2194674033-76617976b2e7eac87c6434a3b7f7e322ff83a4ade90b23576d8517ac2bd14537-d_640?region=us",
+        "width": 640,
+        "height": 267
+      },
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "feed": "manual",
+      "status": "review",
+      "query": "manual batch 5 2026-12-06 (Vimeo search \"AI short film\" / \"AI animated short\", read by hand)",
+      "draft": {
+        "id": "vimeo-1221851238",
+        "name": "SILAS: an old man and a wounded sparrow",
+        "category": "practice",
+        "tag": "Live-action style",
+        "ai": true,
+        "url": "https://vimeo.com/1221851238",
+        "source": "link-only",
+        "focus": {
+          "zh": "没有台词：一个大胡子男人躺在林中木屋的炉火边，桌上一封写着“To Silas”的信。雪原上的松林，一双粗糙的手捧起一只受伤的麻雀。他站在门口，一根羽毛上挂着水珠，炉火里的木头烧成炭，他走进雪地。屋里他打开一只木盒，麻雀窝在毛毯里，最后他提笔在纸上写字。",
+          "en": "Wordless: a bearded man lies by the fire in a forest cabin, and a letter on the table reads \"To Silas\". A pine forest under snow, rough hands cupping a wounded sparrow. He stands in the doorway, a drop of water hangs on a feather, logs burn down to embers, and he walks out into the snow. Inside he opens a wooden box, the sparrow nestles in a blanket, and at the end he puts pen to paper."
+        },
+        "application": {
+          "zh": "用手、羽毛和炉火的特写讲一个人慢慢解冻。",
+          "en": "Show a man thawing through close-ups of hands, feathers and fire."
+        },
+        "publisher": "Rowan Wang",
+        "kind": "platform-video",
+        "designer": "Rowan Wang",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:32.000Z",
+        "verification": "public-video",
+        "mobile": "not-tested",
+        "video": {
+          "platform": "vimeo",
+          "id": "1221851238",
+          "channel": "Rowan Wang",
+          "channelUrl": "https://vimeo.com/user247824182",
+          "date": "2026-08-27",
+          "seconds": 598,
+          "poster": {
+            "url": "https://i.vimeocdn.com/video/2194674033-76617976b2e7eac87c6434a3b7f7e322ff83a4ade90b23576d8517ac2bd14537-d_640?region=us",
+            "width": 640,
+            "height": 267
+          }
+        },
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 28,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "An old man thawed by a wounded sparrow: tender but familiar."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Ten minutes, wordless, from the letter to the writing at the end."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Snow, firelight and the sparrow read as live action; the man stays consistent."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A polished but common cinematic look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Calm and pretty, slow for most viewers."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 28/40 → review. Weakest: idea 3 (An old man thawed by a wounded sparrow: tender but familiar.); originality 3 (A polished but common cinematic look.)"
+      },
+      "reason": "Held for the owner: review band (28): beautifully shot, but a familiar lonely-man-and-bird story told slowly. Score 28/40 → review. Weakest: idea 3 (An old man thawed by a wounded sparrow: tender but familiar.); originality 3 (A polished but common cinematic look.)"
+    },
+    {
+      "id": "1231017557",
+      "url": "https://vimeo.com/1231017557",
+      "title": "ROBOBIRD (An AI Animated Short Film)",
+      "channel": "Santisteban Media",
+      "channelUrl": "https://vimeo.com/santistebanmedia",
+      "text": "A cinematic experiment. Written, Created & Directed by Ernesto Santisteban. Based on original RoboBird character illustrations created by the author. … Created through AI-assisted visual storytelling.",
+      "seconds": 129,
+      "publishedAt": "2026-09-28T13:38:41.000Z",
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2206110777-7d3c0e1c2a46daae2da5478b156344351098848a4776b6943580dedba9aa5e28-d_640?region=us",
+        "width": 640,
+        "height": 360
+      },
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "feed": "manual",
+      "status": "review",
+      "query": "manual batch 5 2026-12-06 (Vimeo search \"AI short film\" / \"AI animated short\", read by hand)",
+      "draft": {
+        "id": "vimeo-1231017557",
+        "name": "ROBOBIRD: a rusty robot and a yellow bird",
+        "category": "practice",
+        "tag": "Animation",
+        "ai": true,
+        "url": "https://vimeo.com/1231017557",
+        "source": "link-only",
+        "focus": {
+          "zh": "三维动画：灰暗的废墟城市边，一个锈迹斑斑、红眼睛的绿色机器人伸着机械手，一只胖胖的黄色小鸟停在上面。树上贴着一张机器人图纸，远处冒着黑烟，小鸟落在它头顶。雨里它独自站着，最后一个机器人的头埋在泥泞的荒地里，眼睛还亮着红光。作者说角色来自他自己画的 RoboBird 插画。",
+          "en": "3D animation: at the edge of a grey ruined city, a rusty green robot with red eyes holds out a mechanical hand, and a plump yellow bird perches on it. A robot diagram is pinned to a tree, black smoke rises in the distance, and the bird lands on its head. It stands alone in the rain, and at the end a robot head lies half-buried in muddy wasteland, its eyes still glowing red. The author says the characters come from his own RoboBird illustrations."
+        },
+        "application": {
+          "zh": "用一只小鸟衬出一台旧机器的孤独。",
+          "en": "Let a small bird show how lonely an old machine is."
+        },
+        "publisher": "Santisteban Media",
+        "kind": "platform-video",
+        "designer": "Santisteban Media",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:33.000Z",
+        "verification": "public-video",
+        "mobile": "not-tested",
+        "video": {
+          "platform": "vimeo",
+          "id": "1231017557",
+          "channel": "Santisteban Media",
+          "channelUrl": "https://vimeo.com/santistebanmedia",
+          "date": "2026-09-28",
+          "seconds": 129,
+          "poster": {
+            "url": "https://i.vimeocdn.com/video/2206110777-7d3c0e1c2a46daae2da5478b156344351098848a4776b6943580dedba9aa5e28-d_640?region=us",
+            "width": 640,
+            "height": 360
+          }
+        },
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A robot and a bird in a wasteland: a familiar premise."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Two minutes, more mood than story."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Robot, bird and stormy sky hold one rendered look."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Characters are the author's own, the world is familiar."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Pleasant, with little to pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 26/40 → review. Weakest: idea 3 (A robot and a bird in a wasteland: a familiar premise.); completeness 3 (Two minutes, more mood than story.)"
+      },
+      "reason": "Held for the owner: review band (26): a robot and a bird in a wasteland, a premise seen many times. Score 26/40 → review. Weakest: idea 3 (A robot and a bird in a wasteland: a familiar premise.); completeness 3 (Two minutes, more mood than story.)"
     }
   ]
 }
