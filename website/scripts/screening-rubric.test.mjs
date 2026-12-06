@@ -155,6 +155,10 @@ test('promo: crediting or explaining the AI in one\'s own work is not promotion;
   // The clause that vetoed them is gone from both rubrics; the Videos tab keeps model showcases and comparisons, and also says credits are fine.
   for (const t of [design, rubricBlock('video', { outOfScope: 'X' })]) assert.doesNotMatch(t, /main selling point is "made with model X"/);
   assert.match(PROMO_VIDEO, /model or tool showcase[\s\S]*model comparison[\s\S]*saying the short was made with AI, is not a promotion/);
+  // A maker's own festival entry is a film when the post is about the film (owner, 2026-12-06; the Higgsfield entries of AI video batch 5).
+  const festival = PROMO_VIDEO.slice(PROMO_VIDEO.indexOf("A maker's own entry"));
+  for (const q of ['This is the piece I submitted to the Higgsfield Talent Contest', 'Made for the Higgsfield Global Film Festival 2026', 'a story I carried in my head for eleven years']) assert.ok(festival.includes(q), q);
+  assert.match(festival, /promo only when the post mainly pushes the tool or the festival/);
   assert.ok(rubricBlock('video', { outOfScope: 'X' }).includes(`- promo: ${PROMO_VIDEO}`) && !rubricBlock('video', { outOfScope: 'X' }).includes(NOT_PROMO));
   // Mimo's four-tool comparison is the design calibration accept the old wording vetoed.
   assert.match(CALIBRATION.design[0].why, /not a promotion/);

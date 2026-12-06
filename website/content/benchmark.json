@@ -2814,6 +2814,227 @@
         "handle": "RoxaHQ",
         "likes": 5726
       }
+    },
+    {
+      "id": "vimeo-1226946140",
+      "rubric": "video",
+      "source": "vimeo",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 36/40) and decided by the owner: rejected, the theme is self-harm, which does not suit an inspiration library, whatever the craft",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "1226946140",
+        "url": "https://vimeo.com/1226946140",
+        "title": "HOLD",
+        "author": "Mudit Tewari"
+      }
+    },
+    {
+      "id": "x-2094500472539279433",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 33/40) and decided by the owner: accepted: a maker's own festival entry is not an ad when the post is about the film, not the tool (Higgsfield festival; the post tells the film's eleven-year-old premise and thanks the festival in one line)",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "2094500472539279433",
+        "url": "https://x.com/JulienPrevostFR/status/2094500472539279433",
+        "handle": "JulienPrevostFR",
+        "likes": 1611
+      }
+    },
+    {
+      "id": "x-2126172093297623444",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 31/40) and decided by the owner: accepted: a maker's own festival entry is not an ad when the post is about the film, not the tool (Higgsfield festival; the post names the contest once and then tells the story)",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "2126172093297623444",
+        "url": "https://x.com/muchu2922/status/2126172093297623444",
+        "handle": "muchu2922",
+        "likes": 19
+      }
+    },
+    {
+      "id": "vimeo-1230371270",
+      "rubric": "video",
+      "source": "vimeo",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 30/40) and decided by the owner: accepted: a maker's own festival entry is not an ad when the post is about the film, not the tool (Higgsfield festival; the post description is the film's logline and credits, with one line naming the festival)",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "1230371270",
+        "url": "https://vimeo.com/1230371270",
+        "title": "The Four Coats | AI Short Film",
+        "author": "Mohamed khaled"
+      }
+    },
+    {
+      "id": "x-2094341580190896255",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 33/40) and decided by the owner: rejected as shock: it ends on a nude, blood-covered Odysseus after the suitors are killed",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "expected": {
+        "vetoes": [
+          "shock"
+        ]
+      },
+      "candidate": {
+        "id": "2094341580190896255",
+        "url": "https://x.com/NemPerez/status/2094341580190896255",
+        "handle": "NemPerez",
+        "likes": 2796
+      }
+    },
+    {
+      "id": "x-2119456312123621834",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 29/40) and decided by the owner: rejected, below the bar: a stylish 48-second chase that is a scene, not a story",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "2119456312123621834",
+        "url": "https://x.com/MetacoGen/status/2119456312123621834",
+        "handle": "MetacoGen",
+        "likes": 230
+      }
+    },
+    {
+      "id": "vimeo-1221851238",
+      "rubric": "video",
+      "source": "vimeo",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 28/40) and decided by the owner: rejected, below the bar: well shot, but familiar and slow",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "1221851238",
+        "url": "https://vimeo.com/1221851238",
+        "title": "SILAS",
+        "author": "Rowan Wang"
+      }
+    },
+    {
+      "id": "vimeo-1231017557",
+      "rubric": "video",
+      "source": "vimeo",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 26/40) and decided by the owner: rejected, below the bar: a robot and a bird in a wasteland, a premise seen many times",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "1231017557",
+        "url": "https://vimeo.com/1231017557",
+        "title": "ROBOBIRD",
+        "author": "Santisteban Media"
+      }
+    },
+    {
+      "id": "bilibili-BV1bTxv61EXH",
+      "rubric": "video",
+      "source": "bilibili",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 29/40) and decided by the owner: rejected, below the bar: a single 61-second vignette, AI evidence only from the channel name and an event",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "BV1bTxv61EXH",
+        "url": "https://www.bilibili.com/video/BV1bTxv61EXH/",
+        "title": "【一间梦】醉梦",
+        "author": "见脚青AI"
+      }
+    },
+    {
+      "id": "bilibili-BV1j3hd6wE1w",
+      "rubric": "video",
+      "source": "bilibili",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 29/40) and decided by the owner: rejected, below the bar: episode 5 of a series that needs the earlier episodes",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "BV1j3hd6wE1w",
+        "url": "https://www.bilibili.com/video/BV1j3hd6wE1w/",
+        "title": "【立志成为恶兽】05",
+        "author": "立志成为恶兽"
+      }
+    },
+    {
+      "id": "bilibili-BV1r9n86gEnc",
+      "rubric": "video",
+      "source": "bilibili",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by AI video batch 5 (#422, 28/40) and decided by the owner: rejected, below the bar: a moving idea in a default Pixar-like look",
+      "labelSource": "owner 2026-12-06 (review band, AI video batch 5)",
+      "candidate": {
+        "id": "BV1r9n86gEnc",
+        "url": "https://www.bilibili.com/video/BV1r9n86gEnc/",
+        "title": "《换一种方式爱你》",
+        "author": "小安造梦局"
+      }
+    },
+    {
+      "id": "site-onepagelove-afterglow-place",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#423, 31/45) and rejected by the owner: an ambient toy with no stated purpose",
+      "labelSource": "owner 2026-12-06 (review band, #423)",
+      "candidate": {
+        "id": "onepagelove-afterglow-place",
+        "source": "onepagelove",
+        "sourceName": "One Page Love",
+        "url": "https://onepagelove.com/afterglow",
+        "link": "https://afterglow.place/site/",
+        "title": "Afterglow"
+      }
+    },
+    {
+      "id": "site-minimalgallery-aitormurillo-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#423, 33/45) and rejected by the owner: a familiar fixed-frame developer portfolio without project captions",
+      "labelSource": "owner 2026-12-06 (review band, #423)",
+      "candidate": {
+        "id": "minimalgallery-aitormurillo-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/aitor-murillo/",
+        "link": "https://aitormurillo.com/",
+        "title": "Aitor Murillo"
+      }
+    },
+    {
+      "id": "site-minimalgallery-ffforum-site",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#423, 31/45) and rejected by the owner: a familiar masonry studio grid",
+      "labelSource": "owner 2026-12-06 (review band, #423)",
+      "candidate": {
+        "id": "minimalgallery-ffforum-site",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/ffforum/",
+        "link": "https://ffforum.site/",
+        "title": "ffforum"
+      }
     }
   ]
 }

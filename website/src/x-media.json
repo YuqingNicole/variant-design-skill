@@ -1357,5 +1357,21 @@
     "height": 1080,
     "avatar": "https://pbs.twimg.com/profile_images/2106953393902407680/uUf0RH4w_bigger.jpg",
     "fetchedAt": "2026-12-06"
+  },
+  "x-julienprevostfr-279433": {
+    "video": "https://video.twimg.com/amplify_video/2094459959450767360/vid/avc1/1280x720/YhUXMsjSHGKLe8zL.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2094459959450767360/img/q32PM7DwUf8hZXc9.jpg",
+    "width": 2560,
+    "height": 1440,
+    "avatar": "https://pbs.twimg.com/profile_images/2094065764693151744/ExbhlPDf_bigger.jpg",
+    "fetchedAt": "2026-12-06"
+  },
+  "x-muchu2922-623444": {
+    "video": "https://video.twimg.com/amplify_video/2126171801764122624/vid/avc1/1280x720/UObz2agMgPeHJo73.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2126171801764122624/img/CRTAEvaZwqZwywDk.jpg",
+    "width": 1280,
+    "height": 720,
+    "avatar": "https://pbs.twimg.com/profile_images/2107772662017937408/mPpbw627_bigger.png",
+    "fetchedAt": "2026-12-06"
   }
 }
