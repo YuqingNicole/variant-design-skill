@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parsePostUrl, fromOembed, draftEntry } from './x-post.mjs';
 import { pickMedia, syndicationToken } from './x-media.mjs';
-import { rubricBlock, answerBlock, screen, record, reviewLines } from './screening-rubric.mjs';
+import { rubricBlock, answerBlock, screen, record, reviewLines, noteRule, NOTE_FIELDS } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/x-post-inbox.json');
@@ -42,7 +42,9 @@ export const SCOPE_REJECTS = `not made with generative AI, or no evidence that i
 export const IP_RULE = `Reject fan work: a video whose main characters are existing characters from someone else's franchise or IP, however good the craft. That covers games, anime, cartoons, comics, films, TV, toys and mascots, for example Five Nights at Freddy's animatronics (Freddy, Bonnie, Chica, Foxy), Sonic characters (Sonic, Tails, Shadow, Whisper the Wolf), Pokémon, Mario, Looney Tunes, Disney or Pixar characters, TUGS, Hazbin Hotel, anime heroes and Minecraft mobs. Fan art, fan animation, fan remakes, "my version of", redesigns, crossovers, cosplay, and an "OC" that is plainly a known character in another name all count. If a character looks like it might come from an existing franchise and you cannot tell it is the author's own, reject. Original characters in a familiar style or medium (a voxel world, a cartoon look, a furry or mascot suit) are fine when nothing ties them to an existing franchise. Also reject shots made for someone else's video, a commission or a client excerpt ("for @someone's video", "commissioned by", "my part in"): the finished work belongs to someone else.`;
 // The source's own `out-of-scope` veto and card fields for the material benchmark (screening-rubric.mjs); youtube-publish.mjs shares both.
 export const VIDEO_OUT_OF_SCOPE = `${SCOPE_REJECTS}; a montage of clips; a tutorial, workflow breakdown or "how to"; a model test or comparison; frames too unclear to describe`;
-export const VIDEO_CARD = `"name": "<short title, at most 60 characters>", "tag": "<one of ${TAGS.join(', ')}>", "focus": {"zh": "<what happens and what makes it fun or clever, one sentence, at most 300 characters>", "en": "<same, in English>"}, "application": {"zh": "<the idea worth borrowing, a short phrase>", "en": "<same, in English>"}`;
+// The note rule for a video (screening-rubric.mjs noteRule): the idea is what makes it fun, and the technique is a maker's move, not a model list.
+export const VIDEO_NOTES = `Card fields: the idea is what makes it fun or clever; the elements and the technique are what another maker can learn from it, not a list of models. ${noteRule({ elements: 'the characters, setting, materials or look, and what happens, as the pictures show them', focusMax: 400 })}`;
+export const VIDEO_CARD = `"name": "<short title, at most 60 characters>", "tag": "<one of ${TAGS.join(', ')}>", ${NOTE_FIELDS}`;
 const cjk = /[㐀-鿿]/, latin = /[A-Za-z]{3}/;
 
 // The library is a TS module of JSON literals: `export const inspirationItems = [ ... ];`.
@@ -85,7 +87,7 @@ ${IP_RULE}
 ${AI_RULE}
 ${rubricBlock('video', { outOfScope: VIDEO_OUT_OF_SCOPE })}
 
-Card fields: write notes on what makes it fun or clever, not on which model made it.
+${VIDEO_NOTES}
 ${TAG_GUIDE}
 Do not invent: no names, claims or tools the frames and the text do not show. Keep the author's own credit if the text gives one.
 
@@ -107,7 +109,7 @@ export function parseVerdict(output) {
   if (!text(v.name, 60)) throw new Error('"name" must be 1–60 characters');
   if (!TAGS.includes(v.tag)) throw new Error(`"tag" must be one of ${TAGS.join(', ')}`);
   if (typeof v.ai !== 'boolean') throw new Error('"ai" must be true or false');
-  for (const [key, max] of [['focus', 400], ['application', 160]]) {
+  for (const [key, max] of [['focus', 600], ['application', 240]]) {
     if (!text(v[key]?.zh, max) || !text(v[key]?.en, max)) throw new Error(`"${key}" needs zh and en text of at most ${max} characters`);
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
   }

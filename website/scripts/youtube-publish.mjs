@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, review, report } from './x-publish.mjs';
+import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, VIDEO_NOTES, review, report } from './x-publish.mjs';
 import { rubricBlock, answerBlock, screen, record } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -39,7 +39,7 @@ ${IP_RULE}
 ${AI_RULE}
 ${rubricBlock('video', { outOfScope: `${VIDEO_OUT_OF_SCOPE}; a course or tips list; a talk, interview, podcast, vlog, reaction or commentary; a compilation of other people's work (the not-original veto); pictures too unclear to describe` })}
 
-Card fields: write notes on what makes it fun or clever, not on which model made it.
+${VIDEO_NOTES}
 ${TAG_GUIDE}
 Do not invent: no names, claims or tools the pictures and the text do not show.
 

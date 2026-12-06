@@ -80,3 +80,9 @@ test('a poster that does not look AI-made is not out of scope when the author te
   assert.doesNotMatch(prompts.find(p => p.includes('lighthouse')), /AI evidence recorded/);
   assert.deepEqual(s.rejected.map(r => r[1]), [`Veto out-of-scope: ${(await import('./screening-rubric.mjs')).NOT_AI}`]);
 });
+
+const PROMPTS = () => [buildPrompt(cand(1), '/p.jpg')];
+test('the prompt asks for the three-part note (idea, elements, technique)', () => {
+  for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
+  assert.match(PROMPTS()[0], /素材：<the characters, setting/);
+});

@@ -177,6 +177,18 @@ const BARS = {
   video: '"a viewer enjoys it and wants to pass it on", not "the model rendered it cleanly"',
 };
 
+// How every card note is written (owner, 2026-12-06; docs/benchmark.md "笔记写法"), learned from a still-life studio that explains
+// each piece as idea → objects and materials → technique and comments a series frame by frame. The three parts map onto the two
+// card fields, so the detail page needs nothing new: "focus" (研究什么 / Study) carries the idea, the elements and the technique,
+// each led by its label; "application" (用在哪里 / Apply) is where it fits, then the one move a designer can take away.
+// `elements` is the source's own way to list what the piece is made of (a site walks its screens); `focusMax` its length limit.
+export const NOTE_LABELS = { zh: ['想法：', '素材：', '手法：'], en: ['Idea:', 'Elements:', 'Technique:'] };
+export function noteRule({ elements, focusMax, applicationMax = 160 }) {
+  return `Write the notes in three parts, as a studio explains its own piece: "focus" is "想法：<what it is trying to express or do, one sentence> 素材：<${elements}> 手法：<the concrete technique: how it is built, drawn, timed or laid out>" in Chinese, and "Idea: … Elements: … Technique: …" in English, the same three labels in that order, the two languages translations of each other. For AI-made work, the technique names the key prompt, model or workflow choice the maker shows (their own words or the frames); when they show none, describe the visible choice instead and never guess a model. For a series, carousel or multi-screen piece, when it adds something, give the elements a short line per frame or screen ("①… ②… ③…"). Keep "focus" within ${focusMax} characters per language. "application" is "<where it fits>: <one move a designer or maker can learn from it>", within ${applicationMax} characters, so it still reads after "use it for". Describe only what you were shown.`;
+}
+// The card fields in an answer shape, shared by every source.
+export const NOTE_FIELDS = `"focus": {"zh": "<想法：… 素材：… 手法：…>", "en": "<Idea: … Elements: … Technique: …>"}, "application": {"zh": "<适用场景：可以学的一招>", "en": "<where it fits: the move to learn>"}`;
+
 // The scoring part of a screening prompt. `outOfScope` is the source's own list of what the library does not collect. `still` marks
 // design work judged from one picture (STILL_INPUT).
 export function rubricBlock(kind, { outOfScope, aiEvidence = null, still = false }) {

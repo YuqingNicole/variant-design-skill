@@ -150,3 +150,9 @@ test('a listed AI maker\'s note goes into the prompt as evidence for the AI rule
   assert.match(buildPrompt(cand('1', 'Gossip_Goblin'), meta, '/s.jpg', note), /Post text: "Fishbowl Spartacus"\nAccount note:/);
   assert.doesNotMatch(buildPrompt(cand('1', 'other'), meta, '/s.jpg'), /Account note:/);
 });
+
+const PROMPTS = () => [buildPrompt({ handle: 'a', id: '1', likes: 1 }, { author: 'A', handle: 'a', date: '2026-12-06', text: 'AI short' }, '/s.jpg')];
+test('the prompt asks for the three-part note (idea, elements, technique)', () => {
+  for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
+  assert.match(PROMPTS()[0], /what makes it fun or clever[\s\S]*素材：<the characters, setting/);
+});
