@@ -152,7 +152,8 @@ export function planSearches(config, { groups, days, now = new Date(), inLibrary
     for (const batch of batchAuthors(handles, since, minLikes)) {
       const query = makeAuthorQuery(batch, since, minLikes);
       if (query.length > maxQuery) throw new Error(`authors: the search for @${batch[0]} alone is ${query.length} characters; X shows nothing past ${maxQuery}.`);
-      searches.push({ group: 'authors', screens: 2, query, kind: 'authors', label: `${batch.length} listed authors (@${batch[0]}…)`, handles: batch, url: searchUrl(query), minLikes, required: false });
+      // Four scrolls, not two: a batch is about twenty makers over 30 days, more posts than two screens show (readRows reads every screen).
+      searches.push({ group: 'authors', screens: 4, query, kind: 'authors', label: `${batch.length} listed authors (@${batch[0]}…)`, handles: batch, url: searchUrl(query), minLikes, required: false });
     }
   }
   for (const group of selectGroups(config, groups)) {
@@ -182,11 +183,16 @@ export function planSearches(config, { groups, days, now = new Date(), inLibrary
 const aiModels = 'fable|opus|sonnet|claude|gpt|chatgpt|gemini|grok|veo|sora|kling|midjourney|seedance|dreamina|higgsfield|magi|runway|hailuo|pika|wan';
 const fandomTags = 'fnaf|hazbinhotel|helluvaboss|alastor|deltarune|undertale|dandysworld|wemmbu|unstableuniverse|dreamsmp|smg4|mrpuzzles|tlok|looneytunes|wileroad|monsterhunter|deadlock|harrypotter|dracomalfoy';
 export const SKIP_TEXT = [
-  ['resource list', /\b\d+\s+(?:[\w-]+\s+){0,2}(?:repos?|repositories|tools|skills|prompts|resources|websites|plugins)\b|\bbookmark (?:this|these|it)\b|🧵/iu],
+  // Chinese and Japanese captions since the CN/JP keyword queries (2026-12-06): "13 个仓库", "20 个免费开源仓库", "30選".
+  ['resource list', /\b\d+\s+(?:[\w-]+\s+){0,2}(?:repos?|repositories|tools|skills|prompts|resources|websites|plugins)\b|\bbookmark (?:this|these|it)\b|🧵|\d+\s*个\s*(?:免费|开源|好用|宝藏)*\s*(?:仓库|项目|工具|网站|技能|插件|提示词)|\d+\s*選(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])/iu],
   ['repo or tool promotion', /\bgithub\b|\brepo\b|\bremotion\b|\bcomfyui\b|\bopen[- ]source\b/i],
-  ['repost', /\bwho made this\b|\bcredits?\s*(?::|to\b|goes\b)|\bvia\s+@|\bnot mine\b|(?:^|\s)(?:source|🎥|📹)\s*:|\binstagram\s*(?:🎥|📸|story|post|update|live)/iu],
-  ['income or growth claim', /\$\s?\d[\d,.]*\s*[km]?\s*(?:\/|per|a|in)\s*(?:month|mo|week|day)\b|\bpassive income\b|\bmake money\b|\bfollowers in \d+\s*(?:days|weeks)\b/i],
+  // "This AI animation is giving me goosebumps", "This AI video animation is better than Disney": reactions to someone else's video (dry run 2026-12-06).
+  ['repost', /\bthis ai (?:[\w-]+ ){0,2}is (?:giving me goosebumps|better than)\b|\bwho made this\b|\bcredits?\s*(?::|to\b|goes\b)|\bvia\s+@|\bnot mine\b|(?:^|\s)(?:source|🎥|📹)\s*:|\binstagram\s*(?:🎥|📸|story|post|update|live)/iu],
+  ['income or growth claim', /\$\s?\d[\d,.]*\s*[km]?\s*(?:\/|per|a|in)\s*(?:month|mo|week|day)\b|\bpassive income\b|\bmake money\b|\bfollowers in \d+\s*(?:days|weeks)\b|月入|印钞机|副業/iu],
   ['promotion', /\blink in bio\b|\buse code\b|\bpre-?order\b|\bkickstarter\b|\bgiveaway\b|\bsponsored\b|#ad\b|\bwishlist\b/i],
+  // Short-drama app funnels (keyword test 2026-12-06): serialised dramas posted with a link into DramaBox, NetShort or ReelShort
+  // ("link: short.inbeidou.ai/link/netshort/…"), and Chinese 短剧 platform tags. They answer "ai series" and AI短剧 searches daily.
+  ['short-drama app funnel', /inbeidou\.ai|\b(?:dramabox|netshort|reelshort|shortmax|flextv|goodshort)\b|(?:红果|禁果|橙果|黄果|成人|爽)短剧|#短剧推荐|完整版\s*[:：]\s*https?/iu],
   // AI-tool promotion (owner, 2026-12-01): five of the eight rejections in #381 were paid campaigns, three of them one Dreamina
   // "Drama Studio" launch. A tool name alone is a maker's credit ("made with Kling", "Made with: @higgsfield") and stays; what is
   // skipped is the campaign's own phrasing: a sign-up pitch, an offer, an affiliate or campaign link, or a tool name next to one.
@@ -208,8 +214,11 @@ export const SKIP_TEXT = [
   // ("Gemini 4 Argon vs Claude Opus 5.5", "MAGI-2 is the king of animation"), prompt bait ("Prompt in CS👇"), process threads,
   // creator-programme hashtags (#dreaminacpp) and the "this video is literally a masterpiece, made with seedance" template.
   ['AI model showcase or comparison', new RegExp(String.raw`\bearly access to @|\b(?:vs\.?|versus)\s+(?:@?[\w-]+\s+){0,2}[\w-]*\d|\bwhich (?:ai |video )?model\b|\b(?:this )?model (?:cooked|test|comparison)\b|\btesting (?:the new|out the)\b|\b(?:${aiModels})(?:[\s-]+[a-z]+)?[\s-]*[\d.]*\s+(?:is|just|hits|has)\s+(?:insane|crazy|wild|unreal|unfair|here|out|live|now|dropped|released|the king|better|cooked|different)\b`, 'i')],
-  ['prompt bait or tutorial', /\bprompts?\s+(?:in|below|👇)|\bprompt in cs\b|\bcomment\s+["'“]?\w+["'”]?\s+(?:and|to|for)\b|\bdm (?:me )?for (?:the )?prompts?\b|\bprompt (?:pack|guide|bundle|library)\b|\bhere'?s how (?:i|we|to)\b|\bhow (?:i|we) made\b|\bstep[- ]by[- ]step\b|\btutorial\b/iu],
-  ['creator programme or template post', /#\w+(?:cpp|ambassador)\b|\b(?:created|made) with [\w .-]{2,30} on @\w+|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/i],
+  ['prompt bait or tutorial', /\bprompts?\s+(?:in|below|👇)|\bprompt in cs\b|\bcomment\s+["'“]?\w+["'”]?\s+(?:and|to|for)\b|\bdm (?:me )?for (?:the )?prompts?\b|\bprompt (?:pack|guide|bundle|library)\b|\bhere'?s how (?:i|we|to)\b|\bhow (?:i|we) made\b|\bstep[- ]by[- ]step\b|\btutorial\b|(?:完整|全部)?提示词(?:在|放|见|已)?(?:评论|下方|置顶|分享|公开)|教程|保姆级|手把手|プロンプト(?:は|を|も)?(?:こちら|リプ|コメント|配布|公開|下に|全文|付き)|のやり方/iu],
+  // A video drawn by code says so ("not generative AI", or "動画生成AIは使っていません" next to three.js or JavaScript); the screening rejected three
+  // of these as out of scope in the 2026-12-06 dry run. Denying video generation alone is not enough: Midjourney stills animated by hand still count.
+  ['no generative AI in the pictures', new RegExp(String.raw`\bnot (?:using )?generative ai\b|生成AIではありません|^(?!.*\b(?:midjourney|niji|flux|gpt[- ]?image|seedream|imagen|nano banana|stable diffusion|dall-?e)\b)(?=.*(?:three\.?js|javascript|\bcode\b|コード|webgl|p5\.js|shader)).*(?:\bno (?:ai )?video generation\b|\bwithout (?:using )?(?:any )?(?:ai )?video[- ]generation\b|\bdidn['’]?t use any (?:ai )?video[- ]generation\b|動画生成AIは使って(?:い)?ません|動画生成(?:AI)?を使わず)`, 'iu')],
+  ['creator programme or template post', /#\w+(?:cpp|ambassador)\b|创作者成长计划|创作者计划|\b(?:created|made) with [\w .-]{2,30} on @\w+|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/iu],
 ];
 
 // Why a row from the results page is not worth screening, or null. `skipHandles` holds lowercased handles from the config;
@@ -256,14 +265,10 @@ async function readInbox(file) {
   }
 }
 
-async function readRows(page, url, screens = 0) {
-  await page.goto(url);
-  await page.waitForSelector('article', { timeout: 20000 });
-  for (let i = 0; i < screens; i++) {
-    await page.evaluate(() => window.scrollBy(0, window.innerHeight * 2));
-    await new Promise(resolve => setTimeout(resolve, 1800));
-  }
-  return page.evaluate(() => [...document.querySelectorAll('article')].map(article => {
+// X keeps only the posts near the viewport in the page (a virtualised timeline), so the rows are read after every scroll and
+// merged by link: read once at the end, a four-screen author batch had already dropped its top posts (dry run 2026-12-06).
+function articleRows() {
+  return [...document.querySelectorAll('article')].map(article => {
     const status = [...article.querySelectorAll('a[href*="/status/"]')]
       .map(a => a.href.split(/[?#]/)[0]).find(href => /\/status\/\d+$/.test(href));
     const group = article.querySelector('[role="group"]');
@@ -273,7 +278,24 @@ async function readRows(page, url, screens = 0) {
     const text = article.querySelector('[data-testid="tweetText"]')?.innerText ?? '';
     const quote = article.querySelectorAll('[data-testid="User-Name"]').length > 1;
     return status ? { url: status, metrics: group?.getAttribute('aria-label') ?? '', author, publishedAt, text, quote } : null;
-  }).filter(Boolean));
+  }).filter(Boolean);
+}
+
+export function mergeRows(rows, more) {
+  const seen = new Set(rows.map(row => row.url));
+  return rows.concat(more.filter(row => !seen.has(row.url) && seen.add(row.url)));
+}
+
+export async function readRows(page, url, screens = 0) {
+  await page.goto(url);
+  await page.waitForSelector('article', { timeout: 20000 });
+  let rows = await page.evaluate(articleRows);
+  for (let i = 0; i < screens; i++) {
+    await page.evaluate(() => window.scrollBy(0, window.innerHeight * 2));
+    await new Promise(resolve => setTimeout(resolve, 1800));
+    rows = mergeRows(rows, await page.evaluate(articleRows));
+  }
+  return rows;
 }
 
 // One new post per author, the one with the most likes: x-publish.mjs takes one video per author, so a second post by the
@@ -338,6 +360,22 @@ export function mergeCandidates(existing, found) {
   return { candidates, groups, qualifying: fresh.size, added: [...groups.values()].reduce((sum, tally) => sum + tally.added, 0) };
 }
 
+// Which Ego Lite profile the run opens its task space in. Without one, Ego Lite picked a profile that was not logged in to X
+// (2026-12-06: the 10:00 run read no posts while the default profile was logged in), so the run names it: `wanted` (a profile
+// id such as "Profile 1", or its exact name) or else the profile Ego Lite marks as default. `list` is what profiles() returns.
+export function pickProfile(list, wanted) {
+  if (!Array.isArray(list) || !list.length) {
+    if (wanted) throw new Error(`No Ego Lite profile "${wanted}": Ego Lite listed no profiles.`);
+    return undefined;
+  }
+  if (wanted) {
+    const found = list.find(profile => profile.id === wanted) ?? list.find(profile => profile.name === wanted);
+    if (!found) throw new Error(`No Ego Lite profile "${wanted}". Profiles: ${list.map(profile => `${profile.id} (${profile.name || 'no name'})`).join(', ')}.`);
+    return found.id;
+  }
+  return list.find(profile => profile.isDefault)?.id;
+}
+
 const noPosts = 'X returned no readable posts; the inbox was left unchanged. Open x.com in Ego Lite first and check that it is still logged in.';
 
 // Lowercased handles the library already has an entry by; x-publish.mjs collects one video per author.
@@ -349,8 +387,8 @@ export async function libraryHandles(file = dataPath) {
 // `groups` is a comma-separated list of group ids, "authors" or "all"; empty means the author list and the groups marked weekly.
 // `days` overrides each window. `limit` is how many new candidates the run aims for, the number x-publish.mjs screens:
 // listed authors come first and the keyword searches only fill what is left. `config`, `inbox`, `data` and `pause`
-// (milliseconds between searches) are there for the tests.
-export async function run({ groups, days, limit = 20, config = configPath, inbox: inboxFile = inboxPath, data = dataPath, pause = 3000 } = {}) {
+// (milliseconds between searches) are there for the tests. `profile` names the Ego Lite profile (see pickProfile).
+export async function run({ groups, days, limit = 20, profile, config = configPath, inbox: inboxFile = inboxPath, data = dataPath, pause = 3000 } = {}) {
   const now = new Date();
   const capturedAt = now.toISOString();
   const settings = await readConfig(config);
@@ -363,7 +401,8 @@ export async function run({ groups, days, limit = 20, config = configPath, inbox
   const slots = Number(limit);
   if (!wholeNumber(slots, 1, 1000)) throw new Error(`--limit must be a whole number from 1 to 1000, got ${JSON.stringify(limit)}.`);
   const skipped = new Map();
-  const task = await taskSpace(`X AI creative video discovery ${capturedAt.replace(/[:.]/g, '-')}`);
+  const profileId = pickProfile(typeof profiles === 'function' ? await profiles() : [], profile);
+  const task = await taskSpace(`X AI creative video discovery ${capturedAt.replace(/[:.]/g, '-')}`, ...(profileId ? [{ profileId }] : []));
   const page = task.page('p1');
 
   // A search marked `required` must read posts, or the run stops and the inbox is left unchanged. For any other search,

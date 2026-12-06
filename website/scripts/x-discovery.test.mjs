@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { run, SKIP_TEXT, skipReason, extractCandidates, makeAccountSearchUrl, makeSearchUrl, mergeCandidates, parseCount, planSearches, readConfig, selectGroups, validateConfig, batchAuthors, makeAuthorQuery, includesAuthors, fillSlots, onePerAuthor, applyCarried, saveCarried, loadCarried, libraryHandles } from './x-discovery.mjs';
+import { run, SKIP_TEXT, skipReason, extractCandidates, makeAccountSearchUrl, makeSearchUrl, mergeCandidates, parseCount, planSearches, readConfig, selectGroups, validateConfig, batchAuthors, makeAuthorQuery, includesAuthors, fillSlots, onePerAuthor, applyCarried, saveCarried, loadCarried, libraryHandles, pickProfile, readRows, mergeRows } from './x-discovery.mjs';
 
 const config = await readConfig();
 const now = new Date('2026-11-14T01:00:00.000Z');
@@ -59,10 +59,12 @@ test('the shipped config searches for AI creative videos posted by their makers,
     assert.ok(s.query.length <= 500, `${s.label} is ${s.query.length} characters`);
   }
   // Every weekly search names AI, and asks for a maker's own phrasing, a "made with" credit or a finished form (short, episode, music video).
+  // Since 2026-12-06 one of them is Japanese: JP makers caption AI anime in Japanese (AIアニメ, 作りました, 第1話).
   for (const s of weekly) {
-    assert.match(s.label, /"ai |#ai|\b(?:sora|veo|kling|seedance)\b/i, `${s.label} does not ask for AI work`);
-    assert.match(s.label, /"i made"|"made this"|"made with"|"short film"|episode/, `${s.label} has no maker or finished-work phrasing`);
+    assert.match(s.label, /"ai |#ai|\b(?:sora|veo|kling|seedance)\b|AI(?:アニメ|映画|短編|ショート)/i, `${s.label} does not ask for AI work`);
+    assert.match(s.label, /"i made"|"made this"|"made with"|"short film"|episode|作りました|第1話/, `${s.label} has no maker or finished-work phrasing`);
   }
+  assert.ok(weekly.some(s => /AIアニメ/.test(s.label)), 'a weekly search covers Japanese AI anime captions');
   for (const s of planSearches(config, { groups: 'all', now }).filter(s => s.kind !== 'authors')) {
     for (const term of ['-vs', '-prompt', '-tutorial', '-#dreaminacpp', '-masterpiece', '-fanmade']) assert.ok(s.query.includes(term), `${s.label} lacks ${term}`);
   }
@@ -140,6 +142,25 @@ test('posts the screening always rejected are skipped before they cost a model c
     ['use my discount code ANIM20 for 20% discount', 'AI tool promotion'],
     // The fifth (@Andrio_Rio) carried its Higgsfield sale banner only in the frames; the text marks the fan work.
     ['It looks like you guys need to watch from the beginning to understand the context of my Malfoy/Malfoid multiverse of madness 😂 Enjoy this episode! #malfoy #malfoid #harrypotter #dracomalfoy \n\nMade with : \n@higgsfield\n \nuse seedance 2.5 & Magi2', 'fan work'],
+    // Chinese and Japanese captions read in Ego Lite for the CN/JP keyword queries (2026-12-06).
+    ['这简直是一个金矿！！! 13 个仓库，把视频工作室的家底都凑齐了👇', 'resource list'],
+    ['正在用 Claude Code 做游戏的朋友，可以把这 20 个免费开源仓库直接丢给你的 Agent。', 'resource list'],
+    ['AIアニメ制作に使えるツール30選', 'resource list'],
+    ['卧槽！有人已经把 Claude 玩成了 YouTube 印钞机！ 不露脸，做动画科普，博主自曝月入9.7万美金！', 'income or growth claim'],
+    ['AI动画短片，完整提示词放评论区', 'prompt bait or tutorial'],
+    ['保姆级教程：一个人做 AI 短剧', 'prompt bait or tutorial'],
+    ['AIアニメのプロンプトはこちら', 'prompt bait or tutorial'],
+    ['🥵link： https:// short.inbeidou.ai/link/netshort/ serial/22mhpIDn/11 … 🫦His lost lover is the final boss', 'short-drama app funnel'],
+    ['🏳️‍🌈link： https:// short.inbeidou.ai/link/dramabox/ serial/2lDNl4TX/11 … Find the full series on the "DramaBox" app', 'short-drama app funnel'],
+    ['近水楼台先得月 #Ai短剧推荐 #橙果短剧 #原创短剧 #剧情短剧', 'short-drama app funnel'],
+    ['【神瞳觉醒】EP01 完整版： https:// 8y8gb.com（不用翻墙啦) #禁果短剧', 'short-drama app funnel'],
+    ['天降萌宝1 #AIGC #短剧 #萌宝全片由即梦短剧制作 #即梦AI创作者成长计划', 'creator programme or template post'],
+    // Rejected by the screening in the 2026-12-06 dry run; the wording is from the posts and the verdicts.
+    ['This Ai Animation is giving me goosebumps', 'repost'],
+    ['This AI video animation is better than Disney 😱', 'repost'],
+    ['桃太郎のアニメ。動画生成AIは使っていません。全部JavaScriptで描いています', 'no generative AI in the pictures'],
+    ['I made this with Claude Opus 5.5 × @threejs . I didn’t use any AI video generation tools.', 'no generative AI in the pictures'],
+    ['Momotaro, drawn entirely in code. This is not generative AI.', 'no generative AI in the pictures'],
   ];
   for (const [text, reason] of rejected) assert.equal(skipReason(row(text)), reason, text);
   const kept = [
@@ -177,6 +198,16 @@ test('posts the screening always rejected are skipped before they cost a model c
     'my dragon short, 50% hand-drawn, made in Dreamina',
     'Lupa sudah tamat, episode 3 made with Seedance',
     'My new AI short: a haunted discount store after closing. Made with Kling.',
+    '先看这条 1 分钟的短片《死神来了 · 名单先生》：一位面无表情的死神绅士拿着当天的名单准时出现',
+    'オリジナルAIアニメ「GOROGORO」第1話を公開しました',
+    // Near misses from the PR #421 review.
+    'オリジナルAIアニメ新作を公開。AIFF2026選出作品です',
+    'オリジナルAIアニメ新作。映像：Midjourney、プロンプト・編集：自分。',
+    'AI短片《偷太阳的女孩》，提示词：自己写的',
+    'All images made with Midjourney; no AI video generation, animated by hand in After Effects',
+    'No AI video generation here: Midjourney stills and a paper stop-motion rig',
+    'This AI short is my best work yet, made with Kling',
+    'Made with generative AI: a cooking battle anime with a one-turn kill',
   ];
   for (const text of kept) assert.equal(skipReason(row(text)), null, text);
   assert.equal(skipReason(row('I made this', { quote: true })), 'quote post');
@@ -293,13 +324,15 @@ async function runWith(pages, options = {}) {
     evaluate: async () => pages[Object.keys(pages).find(key => current.startsWith(key))],
   };
   const log = console.log;
-  globalThis.taskSpace = async () => ({ page: () => page, finish: async () => { finished = true; } });
+  let spaceArgs;
+  globalThis.taskSpace = async (...args) => { spaceArgs = args; return { page: () => page, finish: async () => { finished = true; } }; };
+  if (options.profiles) globalThis.profiles = async () => options.profiles;
   console.log = line => lines.push(line);
   let error;
-  try { await run({ groups: options.groups, limit: options.limit, config: configFile, inbox, data, pause: 0 }); } catch (caught) { error = caught; } finally { console.log = log; delete globalThis.taskSpace; }
+  try { await run({ groups: options.groups, limit: options.limit, profile: options.profile, config: configFile, inbox, data, pause: 0 }); } catch (caught) { error = caught; } finally { console.log = log; delete globalThis.taskSpace; delete globalThis.profiles; }
   const written = await fs.readFile(inbox, 'utf8').then(JSON.parse, () => null);
   await fs.rm(dir, { recursive: true });
-  return { visited, lines, error, written, finished };
+  return { visited, lines, error, written, finished, spaceArgs };
 }
 const post = (handle, id, likes) => ({ url: `https://x.com/${handle}/status/${id}`, metrics: `${likes} likes, 9,000 views`, author: handle, publishedAt: '2026-11-12' });
 
@@ -395,6 +428,14 @@ test('listed authors are searched first, in batches X still answers, without aut
   assert.deepEqual(shipped.flatMap(s => s.handles), config.authors.list.map(a => a.handle).filter(h => h !== 'Nexoxh'));
   for (const s of shipped) assert.ok(s.query.length <= 500, `${s.label} is ${s.query.length} characters`);
   for (const a of config.authors.list) assert.ok(!config.skipHandles.some(e => e.handle.toLowerCase() === a.handle.toLowerCase()), `@${a.handle} is listed and skipped`);
+  // Refilled 2026-12-06: the daily search had shrunk to three makers (the rest were already in the library). Most listed makers
+  // must be ones the library does not have yet, and each batch scrolls four screens so a quieter maker's post is not crowded out.
+  const library = new Set(['nexoxh', 'niceaunties', 'antrofrog', 'mxvdxn', 'henrydaubrez', 'kellyeld', 'lordofacca', 'anuragteewari', 'agonyframe', 'haileyailabs', 'jaiostds', 'artedeingenio', 'japan_nobunaga', '99bubbls']);
+  const searched = planSearches(config, { now, inLibrary: library }).filter(s => s.kind === 'authors');
+  assert.ok(searched.flatMap(s => s.handles).length >= 40, 'at least 40 listed makers are not in the library yet');
+  assert.ok(searched.every(s => s.screens === 4));
+  assert.ok(config.authors.days >= 14, 'listed makers post every week or two, so their window is longer than the keyword one');
+  for (const a of config.authors.list.filter(a => a.added === '2026-12-06')) assert.match(a.from, /followed by @|keyword test|known AI filmmaker/, `@${a.handle} says where it was found`);
 });
 
 test('an author list that says too little is refused with the reason', () => {
@@ -488,4 +529,36 @@ test('a run keeps one new post per author, the one with the most likes', async (
     design: [post('maker_one', '2120000000000000073', 5000), post('one', '2120000000000000074', 600)],
   }, { authors: authorsFixture, limit: 5 });
   assert.deepEqual(got.written.candidates.map(c => c.id).sort(), ['2120000000000000072', '2120000000000000074']);
+});
+
+// 2026-12-06: the 10:00 run opened its task space in a profile that was not logged in to X and read no posts.
+test('the run opens its task space in the named Ego Lite profile, or else the default one', async () => {
+  const list = [{ id: 'Profile 2', name: 'claude', isDefault: false }, { id: 'Profile 1', name: 'Nicole', isDefault: true }];
+  assert.equal(pickProfile(list), 'Profile 1');
+  assert.equal(pickProfile(list, 'Profile 2'), 'Profile 2');
+  assert.equal(pickProfile(list, 'claude'), 'Profile 2');
+  assert.throws(() => pickProfile(list, 'Claude'), /No Ego Lite profile "Claude"\. Profiles: Profile 2 \(claude\), Profile 1 \(Nicole\)/);
+  assert.equal(pickProfile([]), undefined);
+  assert.throws(() => pickProfile([], 'Profile 1'), /No Ego Lite profile "Profile 1": Ego Lite listed no profiles/);
+  assert.equal(pickProfile([{ id: 'Profile 3', name: 'AR' }]), undefined);
+  const pages = { design: [post('maker', '2120000000000000091', 500)] };
+  const byDefault = await runWith(pages, { profiles: list });
+  assert.deepEqual(byDefault.spaceArgs[1], { profileId: 'Profile 1' });
+  const named = await runWith(pages, { profiles: list, profile: 'claude' });
+  assert.deepEqual(named.spaceArgs[1], { profileId: 'Profile 2' });
+  const without = await runWith(pages);
+  assert.equal(without.spaceArgs.length, 1);
+});
+
+// X unmounts posts that scroll out of view. Reading once after the last scroll lost a batch's top posts (dry run 2026-12-06).
+test('a results page is read after every scroll, so the posts X unmounts on the way down are kept', async () => {
+  const windows = [['a', 'b', 'c'], ['c', 'd', 'e'], ['e', 'f'], ['f', 'g']].map(ids => ids.map(id => ({ url: `https://x.com/m/status/212000000000000000${id.charCodeAt(0) % 10}`, id })));
+  let shown = 0;
+  const page = {
+    goto: async () => {}, waitForSelector: async () => {},
+    evaluate: async fn => { if (/scrollBy/.test(String(fn))) { shown = Math.min(shown + 1, windows.length - 1); return; } return windows[shown]; },
+  };
+  const rows = await readRows(page, 'https://x.com/search?q=x', 3);
+  assert.deepEqual(rows.map(row => row.id), ['a', 'b', 'c', 'd', 'e', 'f', 'g']);
+  assert.deepEqual(mergeRows([{ url: 'u1' }], [{ url: 'u1' }, { url: 'u2' }, { url: 'u2' }]).map(row => row.url), ['u1', 'u2']);
 });

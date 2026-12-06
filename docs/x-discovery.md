@@ -6,12 +6,16 @@
 
 ## 一次运行做什么
 
-1. 读 `website/content/x-discovery.json` 的 `authors.list`，把名单里的账号拼成 `(from:a OR from:b …) -filter:replies -filter:quote filter:videos min_faves:<authors.minLikes> since:<authors.days 天前>`，每批不超过 X 能回答的 500 字。
+1. 读 `website/content/x-discovery.json` 的 `authors.list`，把名单里的账号拼成 `(from:a OR from:b …) -filter:replies -filter:quote filter:videos min_faves:<authors.minLikes> since:<authors.days 天前>`，每批不超过 X 能回答的 500 字。2026-12-06 起窗口 30 天、点赞下限 50（之前 7 天、100）：名单上多是每一两周才发一条成片、点赞几十到几百的人，7 天窗口经常一条都搜不到；同一条帖子靠收件箱和仓库外的拒收记录去重，不会每天重筛。
 2. **库里已经有这位作者的视频，就不搜**：`x-publish.mjs` 每位作者只收一条，搜到也会被直接拒掉，只会占名额。名单里现在有一半是库里的作者（作为找人的起点留在名单上），运行日志会写“N listed authors already have an entry in the library and were not searched”。要是以后放开“每位作者一条”，删掉 `planSearches` 里的 `inLibrary` 过滤即可。
 3. 名单搜到的新帖每位作者只留点赞最多的一条，带 `watched: true` 和 `group: "authors"` 进收件箱。
 4. 还差多少条才到 `--limit`（默认 20，就是 `x-publish.mjs` 每次筛的条数），关键词组（`weekly` 等）就补多少条，按点赞从高到低。名单已经凑满 20 条时，关键词搜索不跑。
 5. 预过滤（`SKIP_TEXT`、引用帖、`skipHandles`）、收件箱去重、20 条上限和模型筛选都没变；预过滤多挡一类“作者已在库里”，原因同第 2 条。
 6. `x-publish.mjs` 先筛名单来的候选（`watched`），再筛关键词来的，各自按点赞从高到低。
+
+## 用哪个 Ego Lite 配置
+
+Ego Lite 可以有多个配置（profile），只有一个登录了 X。2026-12-06 10:00 的定时任务没读到任何帖子：没指定配置时任务空间开在了没登录 X 的配置里（当天手动开的任务空间也一样）。现在 `x-discovery.mjs` 显式选配置：`run-x-discovery.sh --profile "Profile 1"` 或环境变量 `X_EGO_PROFILE`（配置 id 或准确的名字），都没给就用 Ego Lite 标为默认的那个。
 
 ## 没有新视频就不开 PR
 
@@ -73,3 +77,16 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 ## 跳过策展号（2026-12-03）
 
 库重打分（`docs/research/2026-12-03-library-scores.md`）后维护者撤下 5 条策展号或转发帖。其中 4 个是只发别人作品的策展号，进 `skipHandles`：@motionographer（转 Freek Freriks 的《Food Forest》）、@rebrandgallery（转 BR*Studio 的 Onest）、@spottedinprod（转录别家产品的界面，这次是 X 的 Grok 升级弹层）、@visualatelier8（转 Teknosis 的《Bloom》）。@theShaneLevine 是设计师本人，不进跳过名单；他是 @turbodesignco 的创始人，那条 2026-12-04 维护者改回收（工作室自己的作品）。
+
+## 名单补充和关键词刷新（2026-12-06）
+
+维护者 2026-12-05 要求“X 上定时的素材继续扫描”。最近几次每天只找到 3、3、3、1 条：名单上 17 人里 14 人库里已有作品（每位作者只收一条，所以不搜），实际只搜 3 人；关键词搜到的大多是推广和同人，预过滤挡掉。过程和数据见 `docs/research/2026-12-06-x-author-refill.md`。
+
+- **加 41 人**（在登录的 Ego Lite 里看过每人 6 月或 8 月以来的视频帖）：从库里 AI 作者的关注列表出发走了三轮（第一轮 18 个起点，第二、三轮用新入选的人和 Astana、Curious Refuge 两个影展账号），再加日文关键词测试里找到的 AI 动画作者和几位知名 AI 导演。每人的 `from` 写的是关注列表里实际出现的位置，`why` 写看到的具体作品和要注意的帖子类型。名单 57 人，44 人会被搜（3 批查询）。
+- **看过不收的 39 人进 `declined`**：同人（Malfoid/哈利·波特、漫威、蝙蝠侠、回到未来）、工具推广和创作者计划（Higgsfield 折扣、PixVerse 优惠码、SousakuAI 平台展示）、模型测试和对比、提示词诱饵、政治讽刺、血腥、性暗示。
+- 库里 Vimeo 作者：用 `from:dannysangra`、`from:DanielAtzil` 搜 6 月以来的视频帖，什么都没有（没确认这两个是不是他们本人的账号）。Bilibili 作者这次没去 X 上找。
+- **关键词**：每日组保留 `"ai short film"…"i made"`（必跑）和 `"made with" <模型>` 两条；`#aifilm` 标签和 `"ai music video"/"ai series"` 两条 7 天窗口里预过滤后都是 0 条，前者挪进新组 `ai-tags`，后者并入 `ai-music`（都不每天跑）。新加一条日文查询（AIアニメ、AIショートフィルム… × 作りました、第1話、受賞…），测试时找到了 @RatteSub、@hero_you__key 这样连载原创 AI 动画的人。中文查询试了三版，结果是政治新闻、AI 工具教程和“短剧”导流，没有放进每日组，留在 `cn-ai-short` 组手动跑；影展词（`ai-festivals`）14 天只有 1 条，也只手动跑。
+- **预过滤**：加“短剧 app 导流”（inbeidou.ai 链接、DramaBox、NetShort、ReelShort、红果/禁果/橙果短剧、“完整版：链接”），英文“ai series”、`"my film"` 这类查询每天都被它们占满；中文和日文的资源清单（“13 个仓库”“30選”）、收入诱饵（月入、印钞机、副業）、教程和提示词（教程、保姆级、提示词、プロンプト）、创作者计划（创作者成长计划）也照英文规则挡掉。干跑后又加了两条：自称“没用视频生成 AI”的代码动画（not generative AI、動画生成AIは使っていません），和“This AI animation is giving me goosebumps / better than Disney”这类转发感叹帖。筛选规则（`screening-rubric.mjs`、`IP_RULE`）没改。
+- **读主页媒体页而不是搜索**：没做。一位作者一个页面，名单 44 人就要 44 次页面加载；`from:` 搜索一批 20 人左右，3 次就够。这次补名单时连着搜了约 80 次，X 的搜索就开始返回“Something went wrong”，停了 15 分钟才恢复，所以每天的页面加载越少越好。
+- **每次滚动都读一遍结果页**：X 的时间线只在页面里保留视口附近的帖子，往下滚，上面的就卸载了。之前 `readRows` 滚完才读一次，读到的只是最后一屏；名单变长、窗口变 30 天之后这个问题明显了（干跑时一批 22 人的结果漏掉了一条 4.6K 赞的帖子）。现在每滚一次读一次、按链接合并，名单那几批改为滚 4 屏（同一次页面加载，不多搜）。关键词组的 `screens` 没改，但也受益。
+- @RoxaHQ 在同一天由维护者移出名单、加进 `skipHandles`（#420）。
