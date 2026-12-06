@@ -136,6 +136,20 @@
       "requireAiText": true,
       "added": "2026-12-01",
       "why": "TOTM made Date! (AI Short Film), whose description lists Midjourney, Kling and Hailuo; few uploads, one of them a music video for a commercial song that the fan-work rule turns away."
+    },
+    {
+      "id": "mudittewari",
+      "url": "https://vimeo.com/user263123040/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-06",
+      "why": "Mudit Tewari made HOLD (AI Short Film, a Seoul delivery rider; 36/40, held for the owner in AI video batch 5): restrained live-action-style drama with AI stated in the title; few uploads."
+    },
+    {
+      "id": "mhmdkhaled",
+      "url": "https://vimeo.com/mhmdkhaled/videos/rss",
+      "requireAiText": true,
+      "added": "2026-12-06",
+      "why": "Mohamed khaled made The Four Coats (AI Short Film, \"made entirely with AI\"; 30/40, held in AI video batch 5 because it was made for the Higgsfield festival): a heist comedy with its own world."
     }
   ],
   "skipText": [

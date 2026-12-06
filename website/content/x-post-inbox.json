@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T02:12:09.695Z",
+  "updatedAt": "2026-12-06T10:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -13115,6 +13115,394 @@
           "by": "library re-score 2026-12-03"
         }
       }
+    },
+    {
+      "id": "2125124936436224068",
+      "url": "https://x.com/YoheiFrame/status/2125124936436224068",
+      "handle": "YoheiFrame",
+      "author": "YOHEI SUDO",
+      "publishedAt": "2026-11-24",
+      "likes": 8,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @YoheiFrame from the #421 author list, read by hand; AI evidence: #AIMV #AI音楽 and the bio \"AIアニメ・映像制作\")",
+      "status": "published",
+      "entry": "x-yoheiframe-224068",
+      "reviewedAt": "2026-12-06",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A gang hunting an angelic kitten that turns out to be a tiger: a one-line premise with a payoff."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A three-and-a-half-minute song with the chase, the traps and the reveal."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The boss, the three henchmen and the kitten keep their masks and colours from shot to shot."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Characters and a noir-musical world of the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Fun to watch, but the story is told lightly and the post reached few people."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Fun to watch, but the story is told lightly and the post reached few people.); idea 4 (A gang hunting an angelic kitten that turns out to be a tiger: a one-line premise with a payoff.)"
+      }
+    },
+    {
+      "id": "2094500472539279433",
+      "url": "https://x.com/JulienPrevostFR/status/2094500472539279433",
+      "handle": "JulienPrevostFR",
+      "author": "Julien Prevost｜AI Filmmaker",
+      "publishedAt": "2026-08-31",
+      "likes": 1611,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @JulienPrevostFR from the #421 author list, read by hand)",
+      "status": "review",
+      "draft": {
+        "id": "x-julienprevostfr-279433",
+        "name": "INCUBUS: a man who lives inside other people",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/JulienPrevostFR/status/2094500472539279433",
+        "source": "link-only",
+        "focus": {
+          "zh": "一组人脸的特写：一个男人、一个红发女人、一个金发小女孩。字幕“有一天”“它就在我身边”。他坐在昏暗的桌前，接着出现在长长的会议桌边、工厂流水线上一个竖着大拇指的工人身上（“因为那不是我的”）。一片强光之后，病床上的老人流着泪，一个女人俯身贴近他（“但我还在这里”）。作者说这是他想了十一年的故事：一个能离开身体、住进别人身体里的人。",
+          "en": "Close-ups of faces: a man, a red-haired woman, a blonde little girl. Subtitles: \"one day\", \"it was all around me\". He sits at a dim desk, then appears at a long boardroom table and in a factory worker giving a thumbs-up (\"because it wasn't mine\"). After a burst of light, an old man weeps in a hospital bed as a woman leans close (\"but I'm still here\"). The author says it is a story he carried for eleven years: a man who can leave his body and live inside other people's."
+        },
+        "application": {
+          "zh": "用不同人的脸讲同一个人的一生。",
+          "en": "Tell one man's life through other people's faces."
+        },
+        "publisher": "Julien Prevost｜AI Filmmaker (@JulienPrevostFR)",
+        "kind": "social-post",
+        "designer": "Julien Prevost",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:20.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2094500472539279433",
+          "author": "Julien Prevost｜AI Filmmaker",
+          "handle": "JulienPrevostFR",
+          "date": "2026-08-31",
+          "lang": "en",
+          "text": "INCUBUS. A story I carried in my head for eleven years: a man who can leave his body and live inside other people's. Unfilmable, until now.\n\nThis film exists because of the festival Higgsfield launched! … #HiggsfieldGFF @higgsfield_ai",
+          "hasMedia": true
+        },
+        "ai": true,
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A man who lives inside other people's bodies: a strong premise told through faces."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Six minutes from the first jump to the hospital bed and the credits."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Faces, light and texture read as live action, with no visible warping in the frames seen."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own premise and treatment, not a stock look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Intense and moving, but abstract on first watch."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 33/40 → accept. Weakest: shareability 3 (Intense and moving, but abstract on first watch.); idea 4 (A man who lives inside other people's bodies: a strong premise told through faces.)"
+      },
+      "reason": "Held for the owner: held on scope: made for the Higgsfield Global Film Festival, whose badge is burned into every frame, and the post tags #HiggsfieldGFF and @higgsfield_ai. Score 33/40 → accept. Weakest: shareability 3 (Intense and moving, but abstract on first watch.); idea 4 (A man who lives inside other people's bodies: a strong premise told through faces.)"
+    },
+    {
+      "id": "2126172093297623444",
+      "url": "https://x.com/muchu2922/status/2126172093297623444",
+      "handle": "muchu2922",
+      "author": "muchu(むちゅ) AIクリエイター",
+      "publishedAt": "2026-11-27",
+      "likes": 19,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @muchu2922 from the #421 author list, read by hand)",
+      "status": "review",
+      "draft": {
+        "id": "x-muchu2922-623444",
+        "name": "KILL THE SUN: a girl who wants the night back",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/muchu2922/status/2126172093297623444",
+        "source": "link-only",
+        "focus": {
+          "zh": "粉色短发的女孩：监控画面里她低头坐在审讯桌前，开着一辆旧卡车，隔着窗户和一个老警卫说话（“哦，是吗？这在日程上吗……？”）。一根手指划过铁板上的刻度，她和打着手电的老人站在门口，一排监视器前摆着一只机械手。她爬上一圈环形走道，画面切到翻滚的太阳表面，最后是星空和银河。作者的说明：在人工太阳让黑夜消失的世界里，一个女孩冲动地想毁掉太阳。",
+          "en": "A girl with short pink hair: on a security camera she sits head down at an interrogation table, drives an old truck, and talks to an old guard through a window (\"oh, is that so? was that on the schedule…?\"). A finger runs along numbers on a steel plate, she stands at a door with the old man and his torch, and a mechanical arm sits before a bank of monitors. She climbs a ring-shaped walkway, the picture cuts to the boiling surface of the sun, and it ends on stars and the Milky Way. The author's premise: in a world where an artificial sun has ended night, a girl impulsively sets out to destroy it."
+        },
+        "application": {
+          "zh": "把“想看见夜晚”变成一次闯入太阳的行动。",
+          "en": "Turn wanting to see the night into a break-in at the sun."
+        },
+        "publisher": "muchu(むちゅ) AIクリエイター (@muchu2922)",
+        "kind": "social-post",
+        "designer": "muchu",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:21.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2126172093297623444",
+          "author": "muchu(むちゅ) AIクリエイター",
+          "handle": "muchu2922",
+          "date": "2026-11-27",
+          "lang": "ja",
+          "text": "higgsfieldタレントコンテストに提出した作品です。\n\n人工太阳によって、夜がなくなった世界で、衝動的に太陽を破壊しようとする女の子の話です。",
+          "hasMedia": true
+        },
+        "ai": true,
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A girl sets out to destroy an artificial sun to bring back the night: a clear, bold premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Six minutes with the arrest, the journey in and the stars at the end."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The girl and the old guard stay consistent; the retro film look holds."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A world and heroine of the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Striking but quiet, and the post reached few people."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Striking but quiet, and the post reached few people.); idea 4 (A girl sets out to destroy an artificial sun to bring back the night: a clear, bold premise.)"
+      },
+      "reason": "Held for the owner: held on scope: a Higgsfield Talent Contest entry with the contest badge burned into every frame. Score 31/40 → accept. Weakest: shareability 3 (Striking but quiet, and the post reached few people.); idea 4 (A girl sets out to destroy an artificial sun to bring back the night: a clear, bold premise.)"
+    },
+    {
+      "id": "2094341580190896255",
+      "url": "https://x.com/NemPerez/status/2094341580190896255",
+      "handle": "NemPerez",
+      "author": "Nem Perez",
+      "publishedAt": "2026-08-31",
+      "likes": 2796,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @NemPerez from the #421 author list, read by hand)",
+      "status": "review",
+      "draft": {
+        "id": "x-nemperez-896255",
+        "name": "The Odyssey, with Nausicaa put back",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/NemPerez/status/2094341580190896255",
+        "source": "link-only",
+        "focus": {
+          "zh": "暴风雨的海岸上，人们把一个男人从礁石上拖起来；宫殿里，他坐在士兵和一个黑衣少女之间，又和她靠得很近地说话。一个大胡子男人惊恐地睁大眼睛，一艘船在怪物缠绕的礁石边被巨浪掀起，两个人赤脚走在金色的沙滩上，一双含泪的眼睛。火把下他坐在大厅里，王座上坐着一个女人和一个少年，最后他浑身是血、赤着上身站在门口。作者说这是按荷马原诗讲的《奥德赛》，补回了瑙西卡公主和费埃克斯人。",
+          "en": "On a stormy shore people haul a man up from the rocks; in a palace he sits between a soldier and a young woman in black, then speaks with her face to face. A bearded man stares in terror, a ship is thrown by a wave beside a monster-wrapped rock, two people walk barefoot on a golden beach, a pair of eyes fill with tears. He sits in a torch-lit hall, a woman and a youth sit on thrones, and at the end he stands in a doorway, bare-chested and covered in blood. The author calls it The Odyssey as Homer told it, with Princess Nausicaa and the Phaeacians put back."
+        },
+        "application": {
+          "zh": "从原著里被删掉的一段重新讲一个人人知道的故事。",
+          "en": "Retell a story everyone knows from the part adaptations leave out."
+        },
+        "publisher": "Nem Perez (@NemPerez)",
+        "kind": "social-post",
+        "designer": "Nem Perez",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:22.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2094341580190896255",
+          "author": "Nem Perez",
+          "handle": "NemPerez",
+          "date": "2026-08-31",
+          "lang": "en",
+          "text": "This is \"The Odyssey\" as Homer intended. … What bothered me most about the recent adaptation was the omission of the Phaeacians and Princess Nausicaa … I used @imagine to animate and visualize every shot … @elonmusk",
+          "hasMedia": true
+        },
+        "ai": true,
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Five minutes from the shipwreck to the hall, a complete arc."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Faces, armour, sea and firelight read as live action across shots."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "An epic-film look close to what models produce for antiquity."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "An epic anyone knows, told with feeling."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 33/40 → accept. Weakest: originality 3 (An epic-film look close to what models produce for antiquity.); idea 4 (The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story.)"
+      },
+      "reason": "Held for the owner: held on taste: it ends on a bare-chested, blood-covered Odysseus after the slaughter of the suitors, and the post pitches itself against a current film adaptation and tags the model's owner. Score 33/40 → accept. Weakest: originality 3 (An epic-film look close to what models produce for antiquity.); idea 4 (The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story.)"
+    },
+    {
+      "id": "2119456312123621834",
+      "url": "https://x.com/MetacoGen/status/2119456312123621834",
+      "handle": "MetacoGen",
+      "author": "MΞTΛCO",
+      "publishedAt": "2026-11-08",
+      "likes": 230,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @MetacoGen from the #421 author list, read by hand)",
+      "status": "review",
+      "draft": {
+        "id": "x-metacogen-621834",
+        "name": "NOOK · Crash Test: a goggled cat and a hot rod",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/MetacoGen/status/2119456312123621834",
+        "source": "link-only",
+        "focus": {
+          "zh": "风格化的三维动画：车库聚光灯下停着一辆改装老爷车，穿风衣的瘦长角色站在车顶上指挥。车冲上街道、掠过大桥下的河道，城市从高空俯瞰。戴巨大夜视镜的黑猫咧嘴笑，一个穿紫色斑点外套的大块头坐着弹射座椅飞上天，最后一顶橙色降落伞飘在摩天楼之间。",
+          "en": "Stylised 3D animation: a souped-up vintage car under garage spotlights, with a lanky figure in a trench coat directing from its roof. The car tears down a street and along a river channel under a bridge, the city seen from high above. A black cat in huge night-vision goggles grins, a big figure in a purple spotted coat rides an ejector seat into the sky, and an orange parachute drifts between skyscrapers."
+        },
+        "application": {
+          "zh": "用夸张的角色设计和镜头速度撑起一场短追逐。",
+          "en": "Carry a short chase on bold character design and camera speed."
+        },
+        "publisher": "MΞTΛCO (@MetacoGen)",
+        "kind": "social-post",
+        "designer": "MΞTΛCO",
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T10:00:23.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2119456312123621834",
+          "author": "MΞTΛCO",
+          "handle": "MetacoGen",
+          "date": "2026-11-08",
+          "lang": "en",
+          "text": "Bring her back in one piece.\nNOOK · Crash Test",
+          "hasMedia": true
+        },
+        "ai": true,
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        }
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A crash-test run in a hot rod: a scene from a series more than a premise."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Forty-eight seconds, one sequence without a full arc."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Characters, cars and the city hold one strong stylised look."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A look and cast of the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Fun to watch, but needs the series to mean much."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 29/40 → review. Weakest: idea 3 (A crash-test run in a hot rod: a scene from a series more than a premise.); completeness 3 (Forty-eight seconds, one sequence without a full arc.)"
+      },
+      "reason": "Held for the owner: review band (29): stylish, but under a minute and more a scene than a story; the post itself says nothing about AI (the AI evidence is the author note in x-discovery.json). Score 29/40 → review. Weakest: idea 3 (A crash-test run in a hot rod: a scene from a series more than a premise.); completeness 3 (Forty-eight seconds, one sequence without a full arc.)"
     }
   ]
 }

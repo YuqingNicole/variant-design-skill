@@ -10448,6 +10448,296 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "xiaohongshu-6b11675100000000160081f4",
+    "name": "《面子铺》: rent a respectable face for a day",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6b11675100000000160081f4?xsec_token=ABilk2L7ZqZ-MqjFtXciKmRImEy2UayLzDSeMJFGugd48=&xsec_source=pc_feed",
+    "source": "link-only",
+    "focus": {
+      "zh": "一家挂满面具的“面子铺”，灯笼昏黄：穿西装的富态男人笑着收下礼物（“有钱就是养人啊”），家宴上有人劝“别为难他哥”，他在柜台前掏钱包，身后站着穿旗袍的女店员。后来他双手按着脸坐到一位老人身边；接着出现一个穿破外套的瘦削男人，雨夜里他和老人笑着并肩，桌上摆着两张笑脸面具。片尾一张女人的笑脸面具被递过来：“要不您戴上试试”。作者称这是原创 AI 短片，标题下写着“买不起体面，那就租一天”。",
+      "en": "A mask shop called the \"face shop\", lit by lanterns: a well-fed man in a suit laughs as he accepts a gift (\"money really does fatten you up\"), someone at a family dinner says \"don't make it hard for him\", and he pulls out a wallet at the counter with a woman in a qipao behind him. Later he sits beside an old man with both hands pressed to his face; then a thin man in a ragged coat appears, laughing next to the old man on a rainy night, with two smiling masks on the table. At the end a smiling woman's mask is held out: \"why not try it on?\" The author calls it an original AI short; the caption reads \"If you can't afford dignity, rent it for a day.\""
+    },
+    "application": {
+      "zh": "把“面子”做成一件能租的道具，抽象的人情压力就有了画面。",
+      "en": "Turn \"face\" into a prop you can rent, and an abstract social pressure gets a picture."
+    },
+    "publisher": "沙克星",
+    "kind": "platform-video",
+    "designer": "沙克星",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T10:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6b11675100000000160081f4",
+      "channel": "沙克星",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/6113f9410000000001009329",
+      "date": "2026-12-03",
+      "seconds": 177,
+      "poster": {
+        "url": "https://sns-img-qc.xhscdn.com/1040g2sg328am3o4fmedg5o8jv50g94p96rmt8k0?imageView2/2/w/640/format/jpg",
+        "width": 640,
+        "height": 480
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "bilibili-BV1aQWB6sEEM",
+    "name": "Dracula meets his first rival in love",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.bilibili.com/video/BV1aQWB6sEEM/",
+    "source": "link-only",
+    "focus": {
+      "zh": "平涂线描的二维动画，背景是北方的老小区：披斗篷的德古拉在垃圾桶旁拦住一个提着垃圾袋的男人，系围裙的女人在门口对拿着红盒子的男人说“那这事就拜托你了”，穿豹纹大衣的女人坐在沙发上嗑瓜子。桌上一张卡片写着“二十周年纪念日”。德古拉按着太阳穴催眠豹纹女人（“忘记刚才的一切”），后来又捧着一束玫瑰站在门口。最后是一对中年夫妻并肩站着，和一张黑白照片：系围裙的女人笑着从披斗篷的男人手里接过一枝玫瑰。作者的说明：活了几百年的德古拉，想不明白自己输给了老王哪儿。",
+      "en": "Flat, outlined 2D animation set in an old northern Chinese housing estate: Dracula in his cape stops a man carrying a rubbish bag by the bins, a woman in an apron tells a man holding a red box \"I'm counting on you for this\", and a woman in a leopard-print coat cracks sunflower seeds on the sofa. A card on the table reads \"20th anniversary\". Dracula presses his temple to hypnotise the leopard-print woman (\"forget everything that just happened\") and later stands at a door with a bunch of roses. It ends on a middle-aged couple side by side and a black-and-white photo of the woman in the apron laughing as a man in a cape hands her a rose. The author's line: a vampire who has lived for centuries cannot work out what he lost to Lao Wang."
+    },
+    "application": {
+      "zh": "把一个传说里的角色放进最日常的小区生活，反差本身就是笑点。",
+      "en": "Drop a legendary monster into everyday housing-estate life and let the contrast carry the jokes."
+    },
+    "publisher": "贰毛AI",
+    "kind": "platform-video",
+    "designer": "贰毛AI",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T10:00:01.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "bilibili",
+      "id": "BV1aQWB6sEEM",
+      "channel": "贰毛AI",
+      "channelUrl": "https://space.bilibili.com/38607286",
+      "date": "2026-11-13",
+      "seconds": 270,
+      "poster": {
+        "url": "https://i0.hdslb.com/bfs/archive/418abc5d502ba49ab88144713e0d99e1475264d4.jpg@640w_360h_1c.webp",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "xiaohongshu-69ac239f0000000015021934",
+    "name": "《未曾告别》 A blue sweater after she is gone",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/69ac239f0000000015021934?xsec_token=ABZNtfmrLWkHpLB2DLcCdsndNjrWtEnnPMWobg-LoMoZY=&xsec_source=pc_feed",
+    "source": "link-only",
+    "focus": {
+      "zh": "毛毡和黏土质感的定格风格：锅里煮着面条，秃顶的老人在阳台上晾一件蓝毛衣，沙发上坐着穿绿毛衣的女人，后来老人独自坐在同一张沙发上。橘猫蹲在空调外机上，老人在海上划着小船，叠好的蓝毛衣放在窗台，一团蓝毛线拖在地上，戴毛线帽的孩子坐在滑梯上。最后下雪了，老人的掌心里托着一片毛线织成的雪花。作者说短片讲的是妻子去世后，一件蓝毛衣让老人重新和世界产生联系。",
+      "en": "A felt-and-clay stop-motion look: noodles boil in a pot, a bald old man hangs a blue sweater on the balcony, a woman in a green sweater sits on the sofa, and later the old man sits alone on the same sofa. A ginger cat perches on an air-conditioner unit, the old man rows a small boat at sea, the folded blue sweater lies on a windowsill, a ball of blue yarn trails across the floor and a child in a knitted hat sits on a slide. At the end it snows, and the old man holds a snowflake knitted from yarn in his palm. The author says it is about a blue sweater that reconnects an old man with the world after his wife dies."
+    },
+    "application": {
+      "zh": "让一件旧毛衣和一团毛线承担全部情绪，不用台词也能讲完失去和重新开始。",
+      "en": "Let an old sweater and a ball of yarn carry the feeling, so loss and starting again need no dialogue."
+    },
+    "publisher": "北海的波特",
+    "kind": "platform-video",
+    "designer": "北海的波特",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T10:00:02.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "69ac239f0000000015021934",
+      "channel": "北海的波特",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/62bff50f0000000019029c5f",
+      "date": "2026-03-07",
+      "seconds": 423,
+      "poster": {
+        "url": "https://sns-img-qc.xhscdn.com/spectrum/1040g34o31tdhj2ml6e105olvuk7md72vugrcrfo?imageView2/2/w/640/format/jpg",
+        "width": 640,
+        "height": 853
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "xiaohongshu-6ad12575000000000a01da25",
+    "name": "The OGs: ten ancient figures take the mic",
+    "category": "practice",
+    "tag": "Music video",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6ad12575000000000a01da25?xsec_token=ABE6Qa1rCsLLXt41WgCf7r-NadWBKhftds7-oKNaKcztM=&xsec_source=pc_feed",
+    "source": "link-only",
+    "focus": {
+      "zh": "十个古人在一间烛光昏暗的酒馆里开麦，片头列出杜甫、苏轼、刘邦、项羽、勾践、孙悟空、曹操、李白、诸葛亮、司马懿。他们轮流握着老式话筒，唱给台下举着手机灯的观众；字幕里是今天的处境（“工牌挂在脖子上”“工资停了”“我没赢过谁”），也有“大风起兮云飞扬”这样的原句。最后十个人站成一排：“人生不是每句都是Punchline”“我不是来教你”。作者说策划、词曲和 AI 制作都由自己完成。",
+      "en": "Ten figures from Chinese history and legend take the mic in a candle-lit tavern; the opening card lists Du Fu, Su Shi, Liu Bang, Xiang Yu, Goujian, Sun Wukong, Cao Cao, Li Bai, Zhuge Liang and Sima Yi. One by one they sing into vintage microphones for a crowd holding up phone lights; the subtitles are about life now (\"a staff badge round my neck\", \"the pay stopped\", \"I never beat anyone\"), with lines from the old texts such as \"the great wind rises, the clouds fly\". At the end all ten stand in a row: \"not every line of life is a punchline\", \"I'm not here to lecture you\". The author says the concept, lyrics, music and AI production are all theirs."
+    },
+    "application": {
+      "zh": "让历史人物唱今天的烦恼，熟悉的名字和当下的处境一碰就有共鸣。",
+      "en": "Have historical figures sing today's worries, so familiar names and present troubles meet in one line."
+    },
+    "publisher": "喆FILM",
+    "kind": "platform-video",
+    "designer": "喆FILM",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T10:00:03.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6ad12575000000000a01da25",
+      "channel": "喆FILM",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/5af483e96b58b73b62549b6e",
+      "date": "2026-10-16",
+      "seconds": 281,
+      "poster": {
+        "url": "https://sns-img-qc.xhscdn.com/spectrum/1040g34o326brruhvk6104a57cm1uj6re9vhg0eo?imageView2/2/w/640/format/jpg",
+        "width": 640,
+        "height": 480
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "xiaohongshu-6990980d000000000e03f6ff",
+    "name": "《完美偏差》 What if the moon is just at work?",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6990980d000000000e03f6ff?xsec_token=ABC6ypjuJi9_WZjlKFNe8sG8_KzgOIT8F1MPhzwbfQNqY=&xsec_source=pc_feed",
+    "source": "link-only",
+    "focus": {
+      "zh": "黏土定格质感：一位卷发、穿紫色波点睡衣的胖胖女士躺在沙发上吃薯片，从粉色窗口向外望；街上的工人把斑马线画得“洁白无瑕，横平竖直，完美至极”，一群人围着她。夜里她走上楼梯，钟楼指向九点，一张票卡被递过来，一节缆车车厢悬在工厂上空。她被吊在夜空里（“三、二、一——亮！”），新闻主播报道“极其罕见的月球耀斑现象”，一个男孩闭着眼许愿。作者的说明：月亮会不会也只是一个在上班的普通人？",
+      "en": "A clay stop-motion look: a plump woman with curly hair in purple polka-dot pyjamas lies on the sofa eating crisps and looks out of a pink window; in the street, workers paint a zebra crossing \"so white and straight, absolutely perfect\" while a crowd gathers round her. At night she climbs a staircase, a clock tower shows nine, a ticket card is handed over and a cable car hangs above a factory. She is hoisted into the night sky (\"three, two, one — light up!\"), a news anchor reports \"an extremely rare lunar flare phenomenon\", and a boy makes a wish with his eyes closed. The author's idea: what if the moon is just an ordinary person going to work?"
+    },
+    "application": {
+      "zh": "把“月亮在上班”这个念头落在一个被嘲笑的小人物身上，让自卑的部分变成发光的部分。",
+      "en": "Put \"the moon has a day job\" on someone people laugh at, and the part they mock becomes the part that shines."
+    },
+    "publisher": "胖月亮工作室",
+    "kind": "platform-video",
+    "designer": "胖月亮工作室",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T10:00:04.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6990980d000000000e03f6ff",
+      "channel": "胖月亮工作室",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/6370c808000000001f01825e",
+      "date": "2026-02-14",
+      "seconds": 347,
+      "poster": {
+        "url": "https://sns-img-qc.xhscdn.com/spectrum/1040g34o31sisja4i5a005orgp047r0iuv3ajit8?imageView2/2/w/640/format/jpg",
+        "width": 640,
+        "height": 480
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "xiaohongshu-6aedd96700000000240304f0",
+    "name": "《死神也下班》 Death Clocks Out",
+    "category": "practice",
+    "tag": "Animation",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6aedd96700000000240304f0?xsec_token=ABqr6Pv9ElUpJE1m-AiDGNVBEAVSaPUH1SejuUnyWJ4X8=&xsec_source=pc_feed",
+    "source": "link-only",
+    "focus": {
+      "zh": "三维卡通：戴兜帽、白发、拿镰刀的小死神带着一只小幽灵，来到伏在办公桌上的女人身边，她的魂魄张开双臂浮起来。她回到家，看见戴眼镜的老人对着插了蜡烛的生日蛋糕打电话，字幕里有“我才刚死，你就找人取代我？”，死神一脸不耐烦（“行，我换个办法”）。夜里她和死神、幽灵走在空荡的街上，又在公园里看几个女人围着手机笑（“拍的真好”）。最后死神说“时间到了”，一个白发女人低头看着手机。作者的说明：加班到崩溃的打工人，遇上急着下班的死神。",
+      "en": "3D cartoon: a little hooded, white-haired reaper with a scythe and a small ghost come to a woman slumped over her office desk, and her spirit rises with arms spread. At home she sees a bespectacled old man on the phone beside a birthday cake with candles; one subtitle reads \"I'm barely dead and you've already replaced me?\", and the reaper looks fed up (\"fine, plan B\"). At night she walks an empty street with the reaper and the ghost, then watches women in a park laughing over a phone (\"that looks great\"). At last the reaper says \"time's up\", and a white-haired woman looks down at her phone. The author's line: an office worker pushed to breaking point meets a reaper in a hurry to clock off."
+    },
+    "application": {
+      "zh": "让死神也是个想下班的打工人，生死话题一下变得轻巧又亲近。",
+      "en": "Make Death another worker who wants to clock off, and a heavy subject turns light and close."
+    },
+    "publisher": "Afterframe",
+    "kind": "platform-video",
+    "designer": "Afterframe",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T10:00:05.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6aedd96700000000240304f0",
+      "channel": "Afterframe",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/6a6aef2e0000000013030c08",
+      "date": "2026-11-06",
+      "seconds": 373,
+      "poster": {
+        "url": "https://sns-img-qc.xhscdn.com/spectrum/1040g0k03277v85sj6g005qjatsn4u308qbjb3u8?imageView2/2/w/640/format/jpg",
+        "width": 640,
+        "height": 853
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-yoheiframe-224068",
+    "name": "Cat Tiger: a masked gang chases the wrong cat",
+    "category": "practice",
+    "tag": "Music video",
+    "url": "https://x.com/YoheiFrame/status/2125124936436224068",
+    "source": "link-only",
+    "focus": {
+      "zh": "雨夜的霓虹街：戴白色半面具和黑礼帽的老大格雷尔，带着三个戴面具的手下（红外套、绿外套、黄夹克），拿着项圈去抓一只蓬松的白色小猫。他们在台阶上、金色笼子里、白色餐盘前设下圈套，小猫却在红丝绒椅子上打盹。后来出现在他们面前的是一头白虎，最后那只猫眯着眼看着镜头。作者写的剧情：他们抓住的猫，其实是老虎。",
+      "en": "A neon street on a rainy night: Grail, a boss in a white half-mask and a black hat, leads three masked henchmen (red coat, green coat, yellow jacket) with a collar to catch a fluffy white kitten. They set traps on the steps, in a golden cage and with a white plate, while the kitten naps on a red velvet chair. Later a white tiger stands in front of them, and at the end the cat squints at the camera. The author's synopsis: the cat they caught was a tiger."
+    },
+    "application": {
+      "zh": "让一伙凶狠的反派追一只萌猫，反差在最后一刻翻转。",
+      "en": "Send a menacing gang after a cute cat and flip the contrast at the last moment."
+    },
+    "publisher": "YOHEI SUDO (@YoheiFrame)",
+    "kind": "social-post",
+    "designer": "YOHEI SUDO",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T10:00:06.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125124936436224068",
+      "author": "YOHEI SUDO",
+      "handle": "YoheiFrame",
+      "date": "2026-11-24",
+      "lang": "ja",
+      "text": "『Cat Tiger』MV\n\n首輪を手に、天使のような猫を追うグレールと手下達。\nだが、捕まえた猫は虎だった....\n\n【出演】\nコハク｜子猫／白虎\nグレール｜白い仮面のボス\nルーク｜赤いコート、白い縦線の仮面\nインク｜緑のコート、斜め二本線の仮面\nヴェイル｜黄色いジャケット、金の仮面\n\n#CatTiger #AIMV #AI音楽",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 
