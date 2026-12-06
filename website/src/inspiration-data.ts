@@ -10810,6 +10810,124 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://www.csswinner.com/details/humo/19608/"
+  },
+  {
+    "id": "x-julienprevostfr-279433",
+    "name": "INCUBUS: a man who lives inside other people",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/JulienPrevostFR/status/2094500472539279433",
+    "source": "link-only",
+    "focus": {
+      "zh": "一个能离开自己身体、住进别人身体里的男人，用别人的脸讲完他的一生。画面是一张张人脸的特写：男人、红发女人、金发小女孩；他坐在昏暗的桌前，又出现在长会议桌边、流水线上竖大拇指的工人身上，一片强光之后，病床上的老人流着泪，一个女人俯身贴近他。字幕只有几句：“有一天”“因为那不是我的”“但我还在这里”。手法是让同一个人始终由不同的脸来演，靠这几句字幕把六分钟串起来，光线和皮肤质感都像实拍。",
+      "en": "A man who can leave his body and live inside other people tells his whole life through their faces. The frames are close-ups of faces: a man, a red-haired woman, a blonde little girl; he sits at a dim desk, then turns up at a long boardroom table and in a factory worker giving a thumbs-up, and after a burst of light an old man weeps in a hospital bed as a woman leans close. The subtitles are a few lines only: \"one day\", \"because it wasn't mine\", \"but I'm still here\". The technique: one character always played by a different face, six minutes held together by those few lines, with light and skin that read as live action."
+    },
+    "application": {
+      "zh": "用不同人的脸讲同一个人的一生。",
+      "en": "Tell one man's life through other people's faces."
+    },
+    "publisher": "Julien Prevost｜AI Filmmaker (@JulienPrevostFR)",
+    "kind": "social-post",
+    "designer": "Julien Prevost",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T07:28:28.606Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2094500472539279433",
+      "author": "Julien Prevost｜AI Filmmaker",
+      "handle": "JulienPrevostFR",
+      "date": "2026-08-31",
+      "lang": "en",
+      "text": "INCUBUS. A story I carried in my head for eleven years: a man who can leave his body and live inside other people's. Unfilmable, until now.\n\nThis film exists because of the festival Higgsfield launched! … #HiggsfieldGFF @higgsfield_ai",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-muchu2922-623444",
+    "name": "KILL THE SUN: a girl who wants the night back",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/muchu2922/status/2126172093297623444",
+    "source": "link-only",
+    "focus": {
+      "zh": "人造太阳让黑夜消失的世界里，一个粉色短发的女孩冲动地要去毁掉太阳。监控画面里她低头坐在审讯桌前；她开着旧卡车，隔着窗户和打手电的老警卫说话，一排监视器前摆着一只机械手；她爬上一圈环形走道，画面切到翻滚的太阳表面，最后是星空和银河。手法是复古胶片质感的写实画面，女孩和老警卫在六分钟里样子不变，用监控镜头开场、用星空收尾，“想看见夜晚”落在最后一个画面上。",
+      "en": "In a world where an artificial sun has ended night, a girl with short pink hair impulsively sets out to destroy it. On a security camera she sits head down at an interrogation table; she drives an old truck and talks through a window to an old guard with a torch, and a mechanical arm sits before a bank of monitors; she climbs a ring-shaped walkway, the picture cuts to the boiling surface of the sun, and it ends on stars and the Milky Way. The technique: photoreal pictures with a retro film look, the girl and the guard consistent across six minutes, opening on a security camera and closing on the stars, so wanting to see the night lands in the last shot."
+    },
+    "application": {
+      "zh": "把“想看见夜晚”变成一次闯入太阳的行动。",
+      "en": "Turn wanting to see the night into a break-in at the sun."
+    },
+    "publisher": "muchu(むちゅ) AIクリエイター (@muchu2922)",
+    "kind": "social-post",
+    "designer": "muchu",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T07:28:28.764Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126172093297623444",
+      "author": "muchu(むちゅ) AIクリエイター",
+      "handle": "muchu2922",
+      "date": "2026-11-27",
+      "lang": "ja",
+      "text": "higgsfieldタレントコンテストに提出した作品です。\n\n人工太阳によって、夜がなくなった世界で、衝動的に太陽を破壊しようとする女の子の話です。",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "vimeo-1230371270",
+    "name": "The Four Coats: a house with its own rules",
+    "category": "practice",
+    "tag": "Live-action style",
+    "ai": true,
+    "url": "https://vimeo.com/1230371270",
+    "source": "link-only",
+    "focus": {
+      "zh": "四个贼接了一单看似寻常的入室活，可这栋房子并不空，而且有它自己的规矩。开场像人物卡（“DUTCH 打手”“MARCO 大脑”），四个穿长外套的人围着房屋图纸、手枪和钞票，夜里走近一栋维多利亚式老宅；屋里一台黄铜电扇在转，地下室的衣柜里挂着一件睡袍，一个穿条纹睡衣、戴眼镜的大胡子男人端来一盘茶杯（“搅拌就交给我吧”），最后四个人趴在桌上睡着了。手法是先用人物卡摆出抢劫片的套路，再交给一位客气的主人和一盘茶收场，十分钟里四件外套、老宅和暗调室内始终一致。",
+      "en": "Four thieves take a routine break-in, but the house is not empty, and it runs on its own rules. It opens like character cards (\"DUTCH the muscle\", \"MARCO the brain\"); four men in long coats gather round a house plan, pistols and cash, then approach a Victorian house at night. Inside, a brass fan turns, a wardrobe in the cellar holds a nightgown, a bespectacled, moustached man in striped pyjamas brings a tray of teacups (\"I shall take charge of the stirring\"), and at the end the four are asleep at the table. The technique: character cards set up the heist-film formula, then a polite host and a tray of tea end it, with the four coats, the house and the dark interiors consistent for ten minutes."
+    },
+    "application": {
+      "zh": "让入室抢劫的人掉进一套没人解释过的家规里。",
+      "en": "Drop burglars into a house whose rules nobody explained."
+    },
+    "publisher": "Mohamed khaled",
+    "kind": "platform-video",
+    "designer": "Mohamed khaled",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T07:28:29.012Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "vimeo",
+      "id": "1230371270",
+      "channel": "Mohamed khaled",
+      "channelUrl": "https://vimeo.com/mhmdkhaled",
+      "date": "2026-09-25",
+      "seconds": 633,
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2205269833-388458d0bcfe0e33b299fc4bf15e52dc904a08e9b485147e9b587b133b2d45bc-d_640?region=us",
+        "width": 640,
+        "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 

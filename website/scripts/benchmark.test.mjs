@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [75, 43, 51]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [78, 43, 62]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -39,12 +39,23 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // #419 review band (owner 2026-12-06): RoxaHQ's mermaid serial rejected, no veto, not a calibration item.
   const roxa = items.find(i => i.labelSource === 'owner 2026-12-06 (review band, #419)');
   assert.ok(roxa && roxa.candidate.handle === 'RoxaHQ' && roxa.label === 'reject' && roxa.labelStatus === 'confirmed' && !roxa.calibration && !roxa.expected);
+  // AI video batch 5 review band (#422, owner 2026-12-06): the three Higgsfield festival entries accepted (the posts are about the films),
+  // HOLD rejected on theme, The Odyssey as shock, the rest on quality.
+  const batch5 = items.filter(i => i.labelSource === 'owner 2026-12-06 (review band, AI video batch 5)');
+  assert.deepEqual(batch5.filter(i => i.label === 'accept').map(i => i.id), ['x-2094500472539279433', 'x-2126172093297623444', 'vimeo-1230371270']);
+  assert.deepEqual(['bilibili', 'vimeo', 'x'].map(s => batch5.filter(i => i.source === s).length), [3, 4, 4]);
+  assert.ok(batch5.every(i => i.rubric === 'video' && i.labelStatus === 'confirmed' && !i.calibration));
+  assert.deepEqual(batch5.filter(i => i.expected).map(i => [i.id, i.expected.vetoes]), [['x-2094341580190896255', ['shock']]]);
+  // #423 gallery review band (owner 2026-12-06): all three sites rejected on quality, no veto.
+  const r423 = items.filter(i => i.labelSource === 'owner 2026-12-06 (review band, #423)');
+  assert.deepEqual(r423.map(i => i.id), ['onepagelove-afterglow-place', 'minimalgallery-aitormurillo-com', 'minimalgallery-ffforum-site'].map(id => `site-${id}`));
+  assert.ok(r423.every(i => i.rubric === 'design' && i.label === 'reject' && i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
   // The 2026-11-29 takedowns (tests, demos, showcases, a tool promo) are confirmed rejects, the Beethoven test among them.
   const owner = items.filter(i => i.labelSource === 'owner 2026-11-29');
   assert.equal(owner.length, 11); assert.ok(owner.every(i => i.rubric === 'video' && i.label === 'reject' && i.labelStatus === 'confirmed'));
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
-  const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ']);
+  const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen']);
   for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.

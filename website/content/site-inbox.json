@@ -6154,41 +6154,7 @@
       "title": "Afterglow",
       "publishedAt": "2026-12-05T10:49:41.000Z",
       "foundAt": "2026-12-06T07:00:39.336Z",
-      "status": "review",
-      "reason": "Score 31/45 → review. Weakest: originality 3 (Presenting it like an instrument, with a keyboard-shortcut legend, is a nice touch, but a full-screen gradient behind a small control panel is a familiar ambient-toy format.); hierarchy 3 (The shortcut panel shows straight away what you can do (\"NEXT · CLICK\", \"HIDE UI · H\", \"COLOR · C\"), but nothing on screen says what the piece is for.)",
-      "draft": {
-        "id": "afterglow",
-        "name": "Afterglow",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://afterglow.place/site/",
-        "source": "link-only",
-        "focus": {
-          "zh": "全屏日落天空渐变，从灰紫过渡到铜褐，四角各放一个等宽小标签（\"AFTERGLOW\"、\"—\"、\"AUTUMN LEAVES\"、\"IMG\"）→ 居中深色面板列出快捷键，用点线引导连到方框键帽（\"NEXT · CLICK →\"、\"IMAGE · HOLD / IMG · I\"、\"PAUSE · P\"、\"HIDE UI · H\"、\"COLOR · C\"），底部署名 \"BY SANIA G →\" → 黑色细条 \"ACCEPT COOKIES? YES NO\"，沿用同一套字体。",
-          "en": "A full-bleed sunset-sky gradient from grey-violet to copper, with small monospaced labels in the four corners (\"AFTERGLOW\", \"—\", \"AUTUMN LEAVES\", \"IMG\") → a centred dark panel listing the keyboard shortcuts, dotted leaders running to boxed key caps (\"NEXT · CLICK →\", \"IMAGE · HOLD / IMG · I\", \"PAUSE · P\", \"HIDE UI · H\", \"COLOR · C\"), signed \"BY SANIA G →\" → a thin black \"ACCEPT COOKIES? YES NO\" bar in the same type."
-        },
-        "application": {
-          "zh": "氛围类互动作品、壁纸或色彩工具的极简快捷键引导界面",
-          "en": "Minimal keyboard-shortcut onboarding for ambient toys, wallpapers or colour tools"
-        },
-        "publisher": "Afterglow",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-06",
-        "addedAt": "2026-12-06T07:00:50.661Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://onepagelove.com/afterglow"
-      },
-      "draftPreview": {
-        "image": "https://afterglow.place/site/og-cover.jpg",
-        "title": "Afterglow",
-        "description": "Travel photos turned into light and colour fields.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-06"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -6223,7 +6189,9 @@
         },
         "at": "2026-12-06T07:00:50.661Z"
       },
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "reason": "Rejected by the owner from the review band: an ambient toy with no stated purpose (owner 2026-12-06). Screening said: Score 31/45 → review. Weakest: originality 3 (Presenting it like an instrument, with a keyboard-shortcut legend, is a nice touch, but a full-screen gradient behind a small control panel is a familiar ambient-toy format.); hierarchy 3 (The shortcut panel shows straight away what you can do (\"NEXT · CLICK\", \"HIDE UI · H\", \"COLOR · C\"), but nothing on screen says what the piece is for.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-aitormurillo-com",
@@ -6234,41 +6202,7 @@
       "title": "Aitor Murillo",
       "publishedAt": "2026-12-05T22:31:41.000Z",
       "foundAt": "2026-12-06T07:00:39.336Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (The blurred colour halo taken from each project behind its frame is a nice touch, but a fixed-frame showcase with a mono header is a known pattern in developer portfolios.); hierarchy 3 (The project frame clearly comes first and the header says who and what, but no project name or caption appears on the stage, so you cannot tell what you are looking at or how to open it.)",
-      "draft": {
-        "id": "aitormurillo",
-        "name": "Aitor Murillo",
-        "category": "landing",
-        "tag": "Developer",
-        "url": "https://aitormurillo.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "等宽字体页眉网格：\"AITOR MURILLO\"、\"Design-accurate frontend. Based in Barcelona, available worldwide.\"、Archive/About、EN ES CA 与实时时钟 → 固定居中画框原位切换客户网站：Razzmatazz 活动页 → 电影网站 \"BUMBUMPAPA\" → Walue \"SÚMATE AL CAMBIO\"；画框外背景随每个项目变为模糊的环境色光晕，作品本身就是整页的视觉。",
-          "en": "Monospace header grid: \"AITOR MURILLO\", \"Design-accurate frontend. Based in Barcelona, available worldwide.\", Archive/About, EN ES CA and a live clock → a fixed centred frame swaps client sites in place: Razzmatazz event page → film site \"BUMBUMPAPA\" → Walue \"SÚMATE AL CAMBIO\"; behind the frame the page takes on a blurred glow in each project's colours, so the work becomes the page's whole look."
-        },
-        "application": {
-          "zh": "开发者作品集、以客户网站为主的案例展示首页",
-          "en": "Developer portfolios and showcase homepages built around client sites"
-        },
-        "publisher": "Aitor Murillo",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-06",
-        "addedAt": "2026-12-06T07:00:50.661Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/aitor-murillo/"
-      },
-      "draftPreview": {
-        "image": "https://cdn.sanity.io/images/akyj99kb/production/11d7daa0037ce2e17a2d678653f14789575cf73c-1512x982.webp?rect=0,94,1512,794&w=1200&h=630&fm=jpg&q=85&fit=crop",
-        "title": "Aitor Murillo – Front-end developer in Barcelona",
-        "description": "Front-end developer in Barcelona. I build fast, design-accurate websites for design studios and designers worldwide.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-06"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -6303,7 +6237,9 @@
         },
         "at": "2026-12-06T07:00:50.661Z"
       },
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "reason": "Rejected by the owner from the review band: a familiar fixed-frame developer portfolio without project captions (owner 2026-12-06). Screening said: Score 33/45 → review. Weakest: originality 3 (The blurred colour halo taken from each project behind its frame is a nice touch, but a fixed-frame showcase with a mono header is a known pattern in developer portfolios.); hierarchy 3 (The project frame clearly comes first and the header says who and what, but no project name or caption appears on the stage, so you cannot tell what you are looking at or how to open it.)",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-obake-xsrv-jp",
@@ -6408,41 +6344,7 @@
       "title": "ffforum",
       "publishedAt": "2026-12-05T22:30:59.000Z",
       "foundAt": "2026-12-06T07:00:39.336Z",
-      "status": "review",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (A studio portfolio that lets the work speak: a full-bleed video hero for The North Face, then a grid of projects. The neutral grey frame has no idea of its own beyond staying out of the way.); originality 3 (A masonry project grid with a pill nav pinned at the bottom is a familiar portfolio pattern. The stacked-edge cards and the projects themselves are more distinctive than the layout.)",
-      "draft": {
-        "id": "ffforum",
-        "name": "ffforum",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://ffforum.site/",
-        "source": "link-only",
-        "focus": {
-          "zh": "全幅 The North Face 视频主图，顶部胶囊标题“A typographic system built around finding your own path” → 底部固定胶囊导航“fffforum / projects / studio”，当前项反色 → 三栏错落项目卡片：圆角图片配灰色标题条（“TITLES”“A zine between two identities”“Google DeepMind”“Antarctica Expedition System”），“soft love”卡片顶部露出叠层边缘，暗示一张卡里有多张图",
-          "en": "Full-bleed The North Face video hero with a caption pill 'A typographic system built around finding your own path' → fixed bottom pill nav 'ffforum / projects / studio' with the active item inverted → three-column staggered project cards: rounded images over grey caption bars ('TITLES', 'A zine between two identities', 'Google DeepMind', 'Antarctica Expedition System'); the 'soft love' card shows stacked edges hinting at several images"
-        },
-        "application": {
-          "zh": "设计工作室作品集首页与项目网格导航",
-          "en": "Design studio portfolio home pages and project grid navigation"
-        },
-        "publisher": "ffforum",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-06",
-        "addedAt": "2026-12-06T07:00:50.661Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/ffforum/"
-      },
-      "draftPreview": {
-        "image": "https://www.datocms-assets.com/167020/1782834602-profile.png?auto=format&fit=max&w=1200",
-        "title": "ffforum",
-        "description": "ffforum is a design studio combining technology, taste and the open exchange of ideas to create identity systems for a shifting visual landscape.",
-        "lang": "en",
-        "width": 1200,
-        "height": 1200,
-        "fetchedAt": "2026-12-06"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -6477,7 +6379,9 @@
         },
         "at": "2026-12-06T07:00:50.661Z"
       },
-      "reviewedAt": "2026-12-06"
+      "reviewedAt": "2026-12-06",
+      "reason": "Rejected by the owner from the review band: a familiar masonry studio grid (owner 2026-12-06). Screening said: Score 31/45 → review. Weakest: concept 3 (A studio portfolio that lets the work speak: a full-bleed video hero for The North Face, then a grid of projects. The neutral grey frame has no idea of its own beyond staying out of the way.); originality 3 (A masonry project grid with a pill nav pinned at the bottom is a familiar portfolio pattern. The stacked-edge cards and the projects themselves are more distinctive than the layout.)",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-drinkhumo-it",
@@ -6538,5 +6442,5 @@
       "status": "pending"
     }
   ],
-  "updatedAt": "2026-12-06T07:00:50.661Z"
+  "updatedAt": "2026-12-06T07:35:20.585Z"
 }

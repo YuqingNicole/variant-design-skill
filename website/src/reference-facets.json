@@ -334,5 +334,8 @@
   "xiaohongshu-6ad12575000000000a01da25": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","warm","dark"]},
   "xiaohongshu-6990980d000000000e03f6ff": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["texture","warm","playful"]},
   "xiaohongshu-6aedd96700000000240304f0": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["rendered-3d","dark","playful"]},
-  "x-yoheiframe-224068": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","dark"]}
+  "x-yoheiframe-224068": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","dark"]},
+  "x-julienprevostfr-279433": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","dark"]},
+  "x-muchu2922-623444": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","retro"]},
+  "vimeo-1230371270": {"status":"reviewed","reviewedAt":"2026-12-06","reviewedBy":"agent","industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["photographic","dark"]}
 }

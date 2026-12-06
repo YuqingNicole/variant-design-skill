@@ -97,6 +97,23 @@ Notes on judgment:
 | [【立志成为恶兽】05](https://www.bilibili.com/video/BV1j3hd6wE1w/) | Bilibili | 立志成为恶兽 | 4/3/4/3/4 = 29 | **Review band.** Episode 5 of a series: two creature mascots in a photoreal xianxia world (HiShorts × updream contest). It needs the earlier episodes. No inbox. |
 | [《换一种方式爱你》](https://www.bilibili.com/video/BV1r9n86gEnc/) | Bilibili | 小安造梦局 | 4/4/3/2/4 = 28 | **Review band.** A toddler who died comes back as her parents' next child. A moving idea in a default Pixar-like look. No inbox. |
 
+## Owner decisions (2026-12-06)
+
+The owner settled the held items the same day. Each decision is an owner-confirmed label in `website/content/benchmark.json` (`labelSource: "owner 2026-12-06 (review band, AI video batch 5)"`), except 《婚》, because the benchmark has no Xiaohongshu source.
+
+- **HOLD: rejected.** The theme is self-harm, which does not suit an inspiration library, whatever the craft.
+- **The three Higgsfield entries: accepted.** The owner's rule: a maker's own festival entry is not an ad when the post is about the film itself, not about selling the tool. Each post was read again in full on X (Profile 1) and on Vimeo:
+  - **INCUBUS:** the post is about the film: the eleven-year-old premise, "I didn't make this to prove what AI can do. I made it to reach you", and a request to watch and comment. The festival gets one line of thanks plus #HiggsfieldGFF and @higgsfield_ai. It is about the film, so it is accepted.
+  - **KILL THE SUN:** "This is the piece I submitted to the Higgsfield Talent Contest", then the story. About the film, so accepted.
+  - **The Four Coats:** the Vimeo description is the logline and credits, with one line, "Made for the Higgsfield Global Film Festival 2026". About the film, so accepted.
+  - All three went through `review-queue.mjs accept`. They are `ai: true`, tagged Live-action style (photoreal people and places shot like live action, with no song structure and nothing drawn, so not Music video or Animation), and have English notes marked draft.
+  - Their notes were rewritten in three parts from the frames: the idea, then the elements on screen, then the technique.
+  - `x-media.mjs` wrote the two X video records. Facets were reviewed by agent: medium `film`; styles `photographic` and `dark` for INCUBUS and The Four Coats, `photographic` and `retro` for KILL THE SUN.
+  - The rule is in `docs/benchmark.md` and in the not-promo part of `PROMO_VIDEO` (`screening-rubric.mjs`), with these three posts as examples.
+- **The Odyssey: rejected as `shock`.** It ends on a nude, blood-covered Odysseus.
+- **The rest of the review band: rejected, below the bar.** NOOK · Crash Test, SILAS, ROBOBIRD, 【一间梦】醉梦, 《婚》, 【立志成为恶兽】05 and 《换一种方式爱你》.
+- **Tag audit: unchanged.** The owner decided to leave `x-seiiiiiiiiiiru-880697`, `x-chetaslua-954771` and `bilibili-BV1a3th65EQb` as they are.
+
 ## Screened out
 
 Vetoed, or scored below the bar:
@@ -168,7 +185,7 @@ The audit applied the same ordered rule (Music video → VFX → Live-action sty
 
 - **VFX is still empty.** No candidate was real footage with an AI effect at the bar. The closest is the existing seiiiiiiiiiiru entry, which the audit flags.
 - **Platform spread: Xiaohongshu 5, Bilibili 1, X 1.** Xiaohongshu was the richest source this time. Its links ask logged-out visitors to log in.
-- **Three Higgsfield festival entries wait on one owner decision.**
+- **The three Higgsfield festival entries** were accepted by the owner on 2026-12-06 (see Owner decisions).
 
 ## Verification
 
