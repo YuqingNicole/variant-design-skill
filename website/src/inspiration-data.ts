@@ -11207,6 +11207,125 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "behance-259376003",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Anacapri Summer 27: sandals told by the ground",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259376003/Anacapri-Verao-27-AI-Still-Life-Campaign",
+    "focus": {
+      "zh": "想法：让地面讲鞋从哪里来，“The floor tells the story”。素材：城市、乡野、海边三双凉鞋分别放在混凝土、棕榈叶和马赛克石子路上，同一俯拍角度和斜光，等宽小字 01 CITY / 02 COUNTRYSIDE / 03 BEACH；同组还有装满蜡笔的红鞋盒。手法：作者写明产品是真的、场景用 AI 做，先生成空场景再放进真鞋，鞋不交给模型改。",
+      "en": "Idea: Let the ground say where a shoe comes from: “The floor tells the story”. Elements: sandals for city, countryside and beach on concrete, palm fronds and mosaic pavement, one overhead angle and raking light, mono captions 01 CITY / 02 COUNTRYSIDE / 03 BEACH; the series adds a red shoebox of wax crayons. Technique: the maker says the product is real and the scenes are AI-made, the empty set generated first and the real shoe placed in it, so the model never redraws it."
+    },
+    "application": {
+      "zh": "鞋履和配饰静物：用场景的材质讲产地或用途",
+      "en": "Footwear and accessory still life: let the set’s material say origin or use"
+    },
+    "publisher": "Yumi K",
+    "designer": "Yumi K",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259376003",
+      "maker": "Yumi K",
+      "makerUrl": "https://www.behance.net/yumik_",
+      "date": "2026-12-02",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/a64a48259376003.6b10657379697.png",
+        "width": 1400,
+        "height": 930
+      }
+    }
+  },
+  {
+    "id": "x-dari_designs-673329-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Herbal tea boxes carved like a folk woodcut",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "url": "https://x.com/Dari_Designs/status/1998776294490673329/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：手采草本茶的包装像一块民间木刻。素材：绿色纸盒开窗，窗里是左右对称的花卉，花瓣一层层凸起在刀痕清楚的黑色木底上；一款橙底、一款蓝底，各配一套撞色。手法：作者写明 Midjourney 出图、Nano Banana Pro 修改、Photoshop 收尾；盒型和窗口固定，换图案和底色就是新口味。",
+      "en": "Idea: Herbal tea packed like a folk woodcut. Elements: a window in a green card box frames a mirror-symmetric flower whose petals rise in layers off a gouged black ground; one box on orange, one on blue, each with its own colour clash. Technique: the maker lists Midjourney for the image, Nano Banana Pro for edits and Photoshop to finish; box and window stay fixed, so a new pattern and ground make a new flavour."
+    },
+    "application": {
+      "zh": "茶和手作食品包装：借一种传统工艺的质感撑起整个系列",
+      "en": "Tea and craft food packaging: let the texture of one traditional craft carry the range"
+    },
+    "publisher": "Daria_Surkova (@Dari_Designs)",
+    "kind": "social-post",
+    "designer": "Daria Surkova",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "1998776294490673329",
+      "author": "Daria_Surkova",
+      "handle": "Dari_Designs",
+      "date": "2025-12-11",
+      "lang": "en",
+      "text": "Design Concept of the Day\nPackaging for Hand-picked Herbal Tea\nInspired by woodcarving and folk motifs\n\nmade with\nMidjourney + Ps + NanoBanana Pro",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-dari_designs-652950-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Body care wrapped in fur",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "url": "https://x.com/Dari_Designs/status/2002420410856652950/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：“柔软”不写进文案，直接做成摸得到的绒毛包装。素材：精华瓶和盒子裹着绒面，蓝、绿剪纸状叶片铺满并绕过盒边；白色小标签只写 Warm Self Care、soft touch formula，品牌名 Purrr Furrr；绿墙粉台面，第二张换蓝底。手法：作者写明 Midjourney、Nano Banana Pro 和 Photoshop；近看瓶上小字发糊，是 AI 图还要手修的地方。",
+      "en": "Idea: Softness is not written in the copy but made into a fur you could touch. Elements: a serum bottle and box wrapped in pile, blue and green cut-paper leaves running over the box edges; a small white label with only Warm Self Care and soft touch formula, under the name Purrr Furrr; a green wall and pink top, blue in the second picture. Technique: the maker lists Midjourney, Nano Banana Pro and Photoshop; up close the small type on the bottle blurs, the part an AI image still needs fixed by hand."
+    },
+    "application": {
+      "zh": "身体护理和礼品包装：用材质替文案说话",
+      "en": "Body care and gift packaging: let the material do the talking"
+    },
+    "publisher": "Daria_Surkova (@Dari_Designs)",
+    "kind": "social-post",
+    "designer": "Daria Surkova",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2002420410856652950",
+      "author": "Daria_Surkova",
+      "handle": "Dari_Designs",
+      "date": "2025-12-21",
+      "lang": "en",
+      "text": "Design Concept of the Day\nFor soft cozy packaging \n\nMade with: Midjourney + NB Pro + Ps",
+      "hasMedia": true,
+      "photo": 1
+    }
   }
 ];
 

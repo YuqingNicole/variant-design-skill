@@ -114,6 +114,18 @@ export const collections: Collection[] = [
     short: { zh: '输入与表单', en: 'Inputs and forms' },
     title: { zh: '输入框与表单设计灵感', en: 'Input and form design inspiration' },
     intro: { zh: '输入框是用户亲手给产品数据的地方，出错最多，也最能看出细心。这一组有验证码、字数上限、搜索框和 AI 输入框，以及会随输入改变提示的选择器。看它们在什么时候提示、错误怎么说清楚还能做什么，以及能替用户填的地方有没有替他填。', en: 'An input is where people hand data to a product themselves, so it is where most errors happen and where care shows most. This collection has code inputs, length limits, search fields and AI prompt boxes, plus pickers whose suggestions change as you type. Notice when each one gives feedback, how an error says what you can still do, and whether it fills in what it could fill in for you.' } },
+  { slug: 'still-life', translations: enDraft, where: { styles: 'still-life' },
+    short: { zh: '静物陈列', en: 'Still life' },
+    title: { zh: '静物与产品陈列设计灵感', en: 'Still life and product staging inspiration' },
+    intro: { zh: '静物不只是把产品摆正拍清楚，而是让产品、道具和台面一起说一件事：凉鞋放在哪种地面上就说明它从哪里来，戒指插在海胆上就有了海妖的故事，草本茶盒做成木刻，护理品干脆裹一层绒毛。这一组多是设计师用 Midjourney、Nano Banana 等工具做的产品静物和包装陈列，作者都写明了用 AI。看每一张的主意落在哪件道具上、光和底色怎么让一整组成套，再留意作者在 AI 流程里守住了哪一步，比如先生成空场景、再放进真实的产品。', en: 'A still life is more than a product placed straight and shot clearly: the product, the props and the surface say one thing together. The ground under a sandal says where it comes from, a ring set on a sea urchin tells a siren story, a herbal tea box becomes a woodcut, and a body-care pack is simply wrapped in fur. Most of these are product still lifes and packaging sets that designers made with Midjourney, Nano Banana and similar tools, and every maker says AI was used. Notice which prop carries each idea and how light and ground make a whole series match, then look at which step of the AI workflow the maker kept control of, such as generating the empty set first and placing the real product in it.' } },
+  { slug: 'monochrome-design', translations: enDraft, where: { styles: 'monochrome' },
+    short: { zh: '黑白单色', en: 'Monochrome' },
+    title: { zh: '黑白与单色设计灵感', en: 'Black-and-white and monochrome design inspiration' },
+    intro: { zh: '拿掉颜色，剩下的只有明暗、形状和节奏，做得好不好一眼就看得出来。这一组横跨字体样张、标志测试、工作室官网、动效和短片，全部只用一种颜色或黑白灰。看它们靠什么分出层级：字号和字重、留白、照片的明暗，还是运动本身；再想想加回一个强调色时，该放在哪里。', en: 'Take colour away and what is left is value, shape and rhythm, so whether the work holds up shows at a glance. This collection spans type specimens, logo tests, studio sites, motion and short films, all in one colour or in black, white and grey. Notice what each relies on for hierarchy: size and weight, space, the light and dark of a photograph, or the motion itself; then ask where a single accent colour would go if you added one back.' } },
+  { slug: 'retro-design', translations: enDraft, where: { styles: 'retro' },
+    short: { zh: '复古', en: 'Retro' },
+    title: { zh: '复古风格设计灵感', en: 'Retro design inspiration' },
+    intro: { zh: '复古好看的前提是借得准：借一个年代的字体、颜色、印刷瑕疵或者老界面，再把它用在今天的内容上。这一组有像素游戏、旧 Mac 桌面式的个人网站、条纹色块的品牌、抖动网点的插画和八十年代新闻片式的短片。看它们借的是哪个年代的哪一样东西，哪里保留了现在的可用性，免得只剩怀旧。', en: 'Retro works when the borrowing is precise: the type, colour, print flaws or old interface of one era, applied to today’s content. This collection has pixel games, a personal site set on an old Mac desktop, a brand of striped colour bars, dithered illustration and a short film shot like an 80s news bulletin. Notice which thing from which decade each one borrows, and where it keeps present-day usability so it is more than nostalgia.' } },
 ];
 
 export const matches = (c: Collection, f: ReferenceFacets) => (Object.entries(c.where) as [FacetName, string][])

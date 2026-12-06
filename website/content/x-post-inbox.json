@@ -13385,6 +13385,108 @@
       "status": "rejected",
       "reason": "promo: a Firefly Boards brand campaign whose post ends in an 'unlimited image generations' offer link",
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "1998776294490673329",
+      "url": "https://x.com/Dari_Designs/status/1998776294490673329",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2025-12-11",
+      "likes": 909,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI still-life batch (2026-12-06)",
+      "status": "published",
+      "entry": "x-dari_designs-673329-01",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The woodcarving idea is clear: folk flowers stand in raised layers over a gouged black ground, as if cut from wood, and the motif fills a window framed by the green box."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The layered relief, the paper grain and the mirrored composition hold up close; the spaced-out 'U NIQUE' line and the pseudo-letter monogram are slightly loose."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Folk florals are familiar, but rendering them as stacked, carved relief layers with rainbow arches gives a tactile look that is not stock packaging."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The illustration clearly leads and the copy sits quietly in the corners; extensibility is scored here instead, and with only one box visible it is held at 3: the modular, symmetric motif looks like it would carry to other flavours but is not shown."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "A tight palette of green, orange, blue and pink is shared by the box, the flowers and the background, with one grotesque typeface throughout."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques worth taking: simulating carved relief by stacking flat colour layers over a textured dark ground, and framing a symmetrical folk motif inside a window in the box."
+          }
+        },
+        "at": "2026-12-06T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The illustration clearly leads and the copy sits quietly in the corners; extensibility is scored here instead, and with only one box visible it is held at 3: the modular, symmetric motif looks like it would carry to other flavours but is not shown.); concept 4 (The woodcarving idea is clear: folk flowers stand in raised layers over a gouged black ground, as if cut from wood, and the motif fills a window framed by the green box.)",
+        "input": "post photo 1 (design rubric, STILL_INPUT)",
+        "by": "AI still-life batch screening 2026-12-06"
+      }
+    },
+    {
+      "id": "2002420410856652950",
+      "url": "https://x.com/Dari_Designs/status/2002420410856652950",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2025-12-21",
+      "likes": 335,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI still-life batch (2026-12-06)",
+      "status": "published",
+      "entry": "x-dari_designs-652950-01",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: the packaging itself is plush and furry, so 'soft touch formula', 'Warm Self Care' and the Purrr Furrr name are something you feel as well as read."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The fur texture, the cut-out shapes wrapping the box edges and the small sans-serif labels are handled well, but the brand name on the bottle label comes out garbled and the fur blurs where it meets the frosted glass."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Flocked, furry packaging is a treatment you rarely see; it gives the familiar Matisse-style cut-out shapes a fresh tactile twist and avoids a stock AI look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The pair reads at once: the bottle's blue label block holds the product name, the box carries the pattern, and the small wordmark sits quietly at the bottom."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Blue, green and pale-pink fur, the same cut-out shapes and one sans-serif clearly tie the bottle and the box together, set against a complementary green and pink backdrop."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: give the material the texture the brand promises (a soft product in a soft pack), and run a bold pattern off the box edges so it reads as one continuous surface."
+          }
+        },
+        "at": "2026-12-06T09:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: craft 3 (The fur texture, the cut-out shapes wrapping the box edges and the small sans-serif labels are handled well, but the brand name on the bottle label comes out garbled and the fur blurs where it meets the frosted glass.); concept 4 (One clear idea: the packaging itself is plush and furry, so 'soft touch formula', 'Warm Self Care' and the Purrr Furrr name are something you feel as well as read.)",
+        "input": "post photo 1 (design rubric, STILL_INPUT)",
+        "by": "AI still-life batch screening 2026-12-06"
+      }
     }
   ]
 }
