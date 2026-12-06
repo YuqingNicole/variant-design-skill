@@ -77,7 +77,7 @@ Notes on judgment:
 - **《完美偏差》:** posted in February 2026, so it is older than the rest. The maker lists the festivals it won (CIAFF, Chroma bronze and others). The post links its series, but it is the finished short, not a trailer.
 - **Cat Tiger:** @YoheiFrame was already in the X author list (#421). The post has 8 likes, so the daily scan's likes gate would have skipped it.
 - **Xiaohongshu links:**
-  - They carry the `xsec_token` the site needs. A viewer who is not logged in, or who is outside China, is sent to a rednote login page.
+  - They were added with the `xsec_token` from the share link; on 2026-12-06 the owner had every token stripped (it belongs to the logged-in account and expires), so the records hold the plain `/explore/<note id>` address. A viewer who is not logged in, or who is outside China, is sent to a rednote login page.
   - The poster is the platform's unsigned image address (`sns-img-qc.xhscdn.com/<path>?imageView2/2/w/640/format/jpg`), which returns 200 without a signature or Referer.
 
 ## Held for review (owner decides; not published)

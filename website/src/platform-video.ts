@@ -9,6 +9,8 @@ export type Poster={url:string;width:number;height:number};
 export type PlatformVideo={platform:Platform;id:string;channel:string;channelUrl:string|null;date?:string;seconds?:number;poster?:Poster};
 type Spec={name:Localized;id:RegExp;page:RegExp;embed:((id:string)=>string)|null;vertical:boolean};
 // `page` is the address a record links to; it must carry the stored id, so an entry cannot point the player at another video.
+// A Xiaohongshu record stores the plain /explore/<id> address, never the share link's xsec_token (it belongs to the account that found the
+// note and expires); logged-out visitors meet a login wall there (owner, 2026-12-06; inspiration-data.test.mjs).
 // `embed` is the platform's documented player address, or null where the platform offers none.
 export const PLATFORMS:Record<Platform,Spec>={
  vimeo:{name:{zh:'Vimeo',en:'Vimeo'},id:/^\d{6,12}$/,page:/^https:\/\/vimeo\.com\/(\d{6,12})$/,embed:id=>`https://player.vimeo.com/video/${id}?dnt=1&autoplay=1`,vertical:false},

@@ -76,6 +76,16 @@ test('platform video entries hold their platform, id, credit and an address that
   }
 });
 
+// Xiaohongshu share links carry an xsec_token from the logged-in browser that found the note: it belongs to that account and expires,
+// so a record stores the plain note address only (owner, 2026-12-06). Logged-out visitors see a login wall either way.
+test('xiaohongshu links are stored without a token or any query string', () => {
+  for (const i of items) for (const value of [i.url, i.video?.channelUrl].filter(Boolean)) {
+    if (!/xiaohongshu\.com|rednote\.com|xhslink\.com/.test(value)) continue;
+    assert.ok(!/xsec_token|xsec_source/.test(value), `${i.id}: ${value}`);
+    assert.equal(new URL(value).search, '', `${i.id}: ${value}`);
+  }
+});
+
 test('the platform player refuses an address that does not carry the stored id', () => {
   assert.equal(platformEmbed({ platform: 'vimeo', id: '123456789', channel: 'a', channelUrl: null }, 'https://vimeo.com/123456789'), 'https://player.vimeo.com/video/123456789?dnt=1&autoplay=1');
   assert.equal(platformEmbed({ platform: 'vimeo', id: '123456789', channel: 'a', channelUrl: null }, 'https://vimeo.com/987654321'), null);
