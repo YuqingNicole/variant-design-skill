@@ -8008,8 +8008,8 @@ export const inspirationItems = [
     "url": "https://culturedcode.com/things/",
     "source": "link-only",
     "focus": {
-      "zh": "浅灰底居中一枚蓝色勾选框应用图标和「Things」，一段说明加一个蓝色「Watch Introduction Video」→ 斜放的大窗口特写：左侧 Inbox、Today（黄星）、Upcoming、Anytime、Someday 各带自己的彩色图标，右侧一条「Prepare Presentation」待办和手写感的说明 →「Simply Powerful」后 iPhone、Mac 窗口、iPad 和手表并排，同一份 Today 列表在每种屏幕上的排法",
-      "en": "A blue checkbox app icon and \"Things\" centred on light grey, one paragraph and a blue \"Watch Introduction Video\" → a tilted close-up of the window: Inbox, Today (yellow star), Upcoming, Anytime and Someday on the left, each with its own coloured icon, and one to-do, \"Prepare Presentation\", on the right → after \"Simply Powerful\", iPhone, a Mac window, iPad and a watch side by side, showing how the same Today list is laid out on each screen"
+      "zh": "想法：任务应用的首页让产品自己说话：先看清每个视图，再看同一份列表在各种屏幕上。素材：蓝色勾选框图标、“Watch Introduction Video”，斜放的窗口特写（Inbox、黄星 Today、Upcoming、Anytime、Someday）和“Prepare Presentation”，“Simply Powerful”后的 iPhone、Mac 和 iPad。手法：每个视图一个固定颜色的图标，同一份 Today 列表在每种屏幕上重排。",
+      "en": "Idea: A task app's homepage that lets the product speak: first each view, then one list on every screen. Elements: a blue checkbox icon, \"Watch Introduction Video\", a tilted window close-up (Inbox, Today with a yellow star, Upcoming, Anytime, Someday) and \"Prepare Presentation\", then iPhone, Mac and iPad after \"Simply Powerful\". Technique: one fixed-colour icon per view, and the same Today list relaid for each screen."
     },
     "application": {
       "zh": "任务和清单类应用：每个视图一个固定颜色的图标，用同一份列表展示它在各种屏幕上怎么排",
