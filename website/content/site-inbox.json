@@ -6144,7 +6144,399 @@
       },
       "reason": "Rejected by the owner from the review band: a polished product launch with no single idea to remember, in a familiar editorial-tech style. Screening said: Score 30/45 → review. Weakest: concept 3 (The 'built to act' line comes with a grainy dark orb, crosshair registration marks and floating agent labels ('Browsing Agent', 'Scheduled tasks', 'Deep research'), but it reads as a polished product launch rather than one idea you'd remember.); originality 3 (The noise-textured orb, the technical crosshair grid and the mono/grotesk pairing look fresh for a browser site, but they draw on a familiar editorial-tech style.)",
       "decidedBy": "owner"
+    },
+    {
+      "id": "onepagelove-afterglow-place",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/afterglow",
+      "link": "https://afterglow.place/site/",
+      "title": "Afterglow",
+      "publishedAt": "2026-12-05T10:49:41.000Z",
+      "foundAt": "2026-12-06T07:00:39.336Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: originality 3 (Presenting it like an instrument, with a keyboard-shortcut legend, is a nice touch, but a full-screen gradient behind a small control panel is a familiar ambient-toy format.); hierarchy 3 (The shortcut panel shows straight away what you can do (\"NEXT · CLICK\", \"HIDE UI · H\", \"COLOR · C\"), but nothing on screen says what the piece is for.)",
+      "draft": {
+        "id": "afterglow",
+        "name": "Afterglow",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://afterglow.place/site/",
+        "source": "link-only",
+        "focus": {
+          "zh": "全屏日落天空渐变，从灰紫过渡到铜褐，四角各放一个等宽小标签（\"AFTERGLOW\"、\"—\"、\"AUTUMN LEAVES\"、\"IMG\"）→ 居中深色面板列出快捷键，用点线引导连到方框键帽（\"NEXT · CLICK →\"、\"IMAGE · HOLD / IMG · I\"、\"PAUSE · P\"、\"HIDE UI · H\"、\"COLOR · C\"），底部署名 \"BY SANIA G →\" → 黑色细条 \"ACCEPT COOKIES? YES NO\"，沿用同一套字体。",
+          "en": "A full-bleed sunset-sky gradient from grey-violet to copper, with small monospaced labels in the four corners (\"AFTERGLOW\", \"—\", \"AUTUMN LEAVES\", \"IMG\") → a centred dark panel listing the keyboard shortcuts, dotted leaders running to boxed key caps (\"NEXT · CLICK →\", \"IMAGE · HOLD / IMG · I\", \"PAUSE · P\", \"HIDE UI · H\", \"COLOR · C\"), signed \"BY SANIA G →\" → a thin black \"ACCEPT COOKIES? YES NO\" bar in the same type."
+        },
+        "application": {
+          "zh": "氛围类互动作品、壁纸或色彩工具的极简快捷键引导界面",
+          "en": "Minimal keyboard-shortcut onboarding for ambient toys, wallpapers or colour tools"
+        },
+        "publisher": "Afterglow",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T07:00:50.661Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://onepagelove.com/afterglow"
+      },
+      "draftPreview": {
+        "image": "https://afterglow.place/site/og-cover.jpg",
+        "title": "Afterglow",
+        "description": "Travel photos turned into light and colour fields.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-06"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea, clear in a sentence: the whole page is a full-bleed sunset-sky gradient named like a mood (\"Autumn Leaves\"), and that idea is the name \"Afterglow\"."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The monospaced, widely spaced caps, the dotted leader lines and the boxed key caps in the dark panel are set with care, and the gradient bands blend smoothly with no visible steps."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Presenting it like an instrument, with a keyboard-shortcut legend, is a nice touch, but a full-screen gradient behind a small control panel is a familiar ambient-toy format."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The shortcut panel shows straight away what you can do (\"NEXT · CLICK\", \"HIDE UI · H\", \"COLOR · C\"), but nothing on screen says what the piece is for."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The type, the corner labels and the cookie bar all share one monospaced system; the capture confirms the page is a single fixed scene, so only one screen can be judged."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things to take away: a keyboard legend with leader dots and key caps as the onboarding, and UI pinned to the four corners so it barely covers the full-bleed visual."
+          }
+        },
+        "at": "2026-12-06T07:00:50.661Z"
+      },
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "minimalgallery-aitormurillo-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/aitor-murillo/",
+      "link": "https://aitormurillo.com/",
+      "title": "Aitor Murillo",
+      "publishedAt": "2026-12-05T22:31:41.000Z",
+      "foundAt": "2026-12-06T07:00:39.336Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (The blurred colour halo taken from each project behind its frame is a nice touch, but a fixed-frame showcase with a mono header is a known pattern in developer portfolios.); hierarchy 3 (The project frame clearly comes first and the header says who and what, but no project name or caption appears on the stage, so you cannot tell what you are looking at or how to open it.)",
+      "draft": {
+        "id": "aitormurillo",
+        "name": "Aitor Murillo",
+        "category": "landing",
+        "tag": "Developer",
+        "url": "https://aitormurillo.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "等宽字体页眉网格：\"AITOR MURILLO\"、\"Design-accurate frontend. Based in Barcelona, available worldwide.\"、Archive/About、EN ES CA 与实时时钟 → 固定居中画框原位切换客户网站：Razzmatazz 活动页 → 电影网站 \"BUMBUMPAPA\" → Walue \"SÚMATE AL CAMBIO\"；画框外背景随每个项目变为模糊的环境色光晕，作品本身就是整页的视觉。",
+          "en": "Monospace header grid: \"AITOR MURILLO\", \"Design-accurate frontend. Based in Barcelona, available worldwide.\", Archive/About, EN ES CA and a live clock → a fixed centred frame swaps client sites in place: Razzmatazz event page → film site \"BUMBUMPAPA\" → Walue \"SÚMATE AL CAMBIO\"; behind the frame the page takes on a blurred glow in each project's colours, so the work becomes the page's whole look."
+        },
+        "application": {
+          "zh": "开发者作品集、以客户网站为主的案例展示首页",
+          "en": "Developer portfolios and showcase homepages built around client sites"
+        },
+        "publisher": "Aitor Murillo",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T07:00:50.661Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/aitor-murillo/"
+      },
+      "draftPreview": {
+        "image": "https://cdn.sanity.io/images/akyj99kb/production/11d7daa0037ce2e17a2d678653f14789575cf73c-1512x982.webp?rect=0,94,1512,794&w=1200&h=630&fm=jpg&q=85&fit=crop",
+        "title": "Aitor Murillo – Front-end developer in Barcelona",
+        "description": "Front-end developer in Barcelona. I build fast, design-accurate websites for design studios and designers worldwide.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-06"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The page is one fixed stage: scrolling swaps a live client site (Razzmatazz, a film site, Walue) into a centred frame, so the work itself backs up the line \"Design-accurate frontend\"."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A tight monospace header on a column grid, with a live clock and EN/ES/CA switch, and evenly inset frames that hold steady from slide to slide; small type inside the frames is too small to judge up close."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The blurred colour halo taken from each project behind its frame is a nice touch, but a fixed-frame showcase with a mono header is a known pattern in developer portfolios."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The project frame clearly comes first and the header says who and what, but no project name or caption appears on the stage, so you cannot tell what you are looking at or how to open it."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The header, frame size and halo treatment stay the same across all three screens, and only the project and its ambient colour change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: tint the page background with a blurred glow from the current project, and swap work in place inside a fixed frame instead of scrolling a list."
+          }
+        },
+        "at": "2026-12-06T07:00:50.661Z"
+      },
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "csswinner-obake-xsrv-jp",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/miku-endo-portfolio/19609/",
+      "link": "https://obake.xsrv.jp/portfolio2/",
+      "title": "Miku Endo -- Portfolio",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "foundAt": "2026-12-06T07:00:39.336Z",
+      "status": "published",
+      "entry": "obake-xsrv",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The line \"I make things that glow\" runs through the page: a name built from \"3,000 chicks\", a glowing 3D carousel of works, and a thin line with glowing beads that connects the sections."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The pairing of serif, monospace and wide grotesk type is deliberate, and the small-caps labels and reflections are refined; a large empty band on the third screen weakens the pacing."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A wordmark made of thousands of chick emoji spheres with a mirror reflection and a tilted, spinnable card ring is a treatment you rarely see on portfolios."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The name, tagline and \"DRAG TO SPIN · CLICK A CARD\" make it clear what to do, but the empty stretch before the first case study makes the flow less clear."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The warm paper background, mono labels, soft pastel glows and the connecting line carry through all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: a particle wordmark built from playful objects, and a 3D card carousel with drag-to-spin and a caption that updates for each work."
+          }
+        },
+        "at": "2026-12-06T07:00:50.661Z"
+      },
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "onepagelove-gaspardcourrier-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/gaspard-courrier",
+      "link": "https://gaspardcourrier.com/",
+      "title": "Gaspard Courrier",
+      "publishedAt": "2026-12-04T10:30:22.000Z",
+      "foundAt": "2026-12-06T07:00:39.336Z",
+      "status": "published",
+      "entry": "gaspardcourrier",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A fixed six-tile grid works as the whole site: each section is a numbered, single-colour tile, and a huge grey pixel numeral cuts into each one, so the index is the brand."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The pixel display face, the small numerals and arrows in the corners, and the shadow-offset tile edges line up the same way on every tile; the tiny caption text on the C/M/T cards and the timeline is hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Giant blocky numerals carved out of flat neon colour fields, next to an animated greyscale collage tile, look nothing like a standard motion-reel portfolio."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Six numbered tiles make the sections obvious at a glance, but the designer's name appears only as a small logo, and the page does not show what he has made until you open a tile."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every tile repeats the same grey numeral cut-out, typeface, corner marks and colour logic; the greyscale work tile is the deliberate odd one out."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: turning section numbers into structural shapes that fill the layout, and a homepage that is a fixed grid of tiles with one live tile among them."
+          }
+        },
+        "at": "2026-12-06T07:00:50.661Z"
+      },
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "minimalgallery-ffforum-site",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/ffforum/",
+      "link": "https://ffforum.site/",
+      "title": "ffforum",
+      "publishedAt": "2026-12-05T22:30:59.000Z",
+      "foundAt": "2026-12-06T07:00:39.336Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: concept 3 (A studio portfolio that lets the work speak: a full-bleed video hero for The North Face, then a grid of projects. The neutral grey frame has no idea of its own beyond staying out of the way.); originality 3 (A masonry project grid with a pill nav pinned at the bottom is a familiar portfolio pattern. The stacked-edge cards and the projects themselves are more distinctive than the layout.)",
+      "draft": {
+        "id": "ffforum",
+        "name": "ffforum",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://ffforum.site/",
+        "source": "link-only",
+        "focus": {
+          "zh": "全幅 The North Face 视频主图，顶部胶囊标题“A typographic system built around finding your own path” → 底部固定胶囊导航“fffforum / projects / studio”，当前项反色 → 三栏错落项目卡片：圆角图片配灰色标题条（“TITLES”“A zine between two identities”“Google DeepMind”“Antarctica Expedition System”），“soft love”卡片顶部露出叠层边缘，暗示一张卡里有多张图",
+          "en": "Full-bleed The North Face video hero with a caption pill 'A typographic system built around finding your own path' → fixed bottom pill nav 'ffforum / projects / studio' with the active item inverted → three-column staggered project cards: rounded images over grey caption bars ('TITLES', 'A zine between two identities', 'Google DeepMind', 'Antarctica Expedition System'); the 'soft love' card shows stacked edges hinting at several images"
+        },
+        "application": {
+          "zh": "设计工作室作品集首页与项目网格导航",
+          "en": "Design studio portfolio home pages and project grid navigation"
+        },
+        "publisher": "ffforum",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-06",
+        "addedAt": "2026-12-06T07:00:50.661Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/ffforum/"
+      },
+      "draftPreview": {
+        "image": "https://www.datocms-assets.com/167020/1782834602-profile.png?auto=format&fit=max&w=1200",
+        "title": "ffforum",
+        "description": "ffforum is a design studio combining technology, taste and the open exchange of ideas to create identity systems for a shifting visual landscape.",
+        "lang": "en",
+        "width": 1200,
+        "height": 1200,
+        "fetchedAt": "2026-12-06"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A studio portfolio that lets the work speak: a full-bleed video hero for The North Face, then a grid of projects. The neutral grey frame has no idea of its own beyond staying out of the way."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Rounded cards, grey caption bars and pill navigation share the same radius and spacing throughout. The stacked card edges above 'soft love' are a careful touch, and the images are crisp."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A masonry project grid with a pill nav pinned at the bottom is a familiar portfolio pattern. The stacked-edge cards and the projects themselves are more distinctive than the layout."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The hero leads, its caption pill links to the case, and the bottom bar ('ffforum', 'projects', 'tags', 'studio') makes it clear how to move around."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The second screen keeps the hero's grey ground, radii and pill system. The third screen repeating is how the page is built, not a fault."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two things worth taking: a fixed bottom pill nav whose active state changes per view, and peeking stacked edges that hint a card holds several images."
+          }
+        },
+        "at": "2026-12-06T07:00:50.661Z"
+      },
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "csswinner-drinkhumo-it",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/humo/19608/",
+      "link": "https://drinkhumo.it/",
+      "title": "HUMO",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "foundAt": "2026-12-06T07:00:39.336Z",
+      "status": "published",
+      "entry": "drinkhumo",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea runs through the page: breaks taste sweet, \"HUMO NO.\" A savoury, umami drink is staged as the contrarian snack, and the puffy wordmark and tumbling bottle carry that cheeky tone."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The 3D bottle render, the visible orange layout grid and the heavy rounded display type are carefully tuned. Some layers collide mid-scroll, though: the bottle sticker covers \"BEVANDA\" and the sticky header sits over the headline."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The visible construction-grid lines work as part of the design, the giant puffy wordmark is cut through by a real bottle, and a smiley seal and bottle-shaped stickers are scattered around. It feels made for this product, not taken from a kit."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Brand name, bottle, then a short provocation, and then the product line \"LA NUOVA BEVANDA UMAMI, CON PROTEINE E COLLAGENE\" says plainly what it is. The single yellow \"Scopri di più\" button is the clear next step."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Orange and yellow on cream, one heavy display face and the same grid lines appear on every screen, and the bottle's label graphics match the site's sticker language."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: show the layout grid as a graphic element, and let a 3D product turn as you scroll so the label (front, then the ingredients side) tells the story section by section."
+          }
+        },
+        "at": "2026-12-06T07:00:50.661Z"
+      },
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "minimalgallery-chambresdamis-be",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/chambres-damis/",
+      "link": "https://chambresdamis.be/",
+      "title": "Chambres d’Amis",
+      "publishedAt": "2026-12-04T22:30:16.000Z",
+      "foundAt": "2026-12-06T07:00:39.336Z",
+      "status": "pending"
     }
   ],
-  "updatedAt": "2026-12-04T09:59:53.509Z"
+  "updatedAt": "2026-12-06T07:00:50.661Z"
 }
