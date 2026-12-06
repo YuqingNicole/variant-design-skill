@@ -10943,8 +10943,8 @@ export const inspirationItems = [
     "url": "https://www.xiaohongshu.com/explore/6af43061000000002b005285",
     "source": "link-only",
     "focus": {
-      "zh": "作者让 Fable 5.2 用代码把一个 AI 陪伴聊天应用的前端重画成构成主义版画：米白纸底、单一钴蓝和颗粒点刻，一只巨大的眼睛被飞鸟和月相环绕，导航沿一条轨道排开（Home、Chat、Hold、Listen）。翻到另一面是黑底上的螺旋阶梯；聊天页排成“测绘与来信”。作者在评论里说没用任何素材，每一笔都是 Fable 写的代码。",
-      "en": "The maker had Fable 5.2 redraw the front end of an AI-companion chat app as a constructivist print, all in code: an off-white paper ground, one cobalt blue and stippled grain, a huge eye circled by birds and moon phases, and navigation laid along an orbit (Home, Chat, Hold, Listen). The other side is a spiral staircase on black; the chat page is set like survey notes and letters. In the comments the maker says no assets were used: every stroke is Fable's code."
+      "zh": "想法：把一个 AI 陪伴聊天应用的前端重画成一张构成主义版画。素材：米白纸底、单一钴蓝、颗粒点刻；被飞鸟和月相环绕的巨大眼睛；沿轨道排开的导航（Home、Chat、Hold、Listen）；另一面黑底螺旋阶梯，聊天页排成“测绘与来信”。手法：作者让 Fable 5.2 用代码画出每一笔，评论里说没用任何素材。",
+      "en": "Idea: Redraw the front end of an AI-companion chat app as a constructivist print. Elements: an off-white paper ground, one cobalt blue, stippled grain; a huge eye circled by birds and moon phases; navigation along an orbit (Home, Chat, Hold, Listen); a spiral staircase on black on the other side, and a chat page set like survey notes and letters. Technique: the maker had Fable 5.2 draw every stroke in code and says in the comments that no assets were used."
     },
     "application": {
       "zh": "把界面当成一张版画：一种主色、一套颗粒肌理，导航沿轨道排布",
@@ -10980,12 +10980,12 @@ export const inspirationItems = [
     "url": "https://www.xiaohongshu.com/explore/6ad4f792000000001400c800",
     "source": "link-only",
     "focus": {
-      "zh": "在纽约读 ITP 的作者把作品集做成一个从上往下看的泳池：每个项目是漂在水面上的一个黏土图标，水纹焦散在池底点阵大字“Hi, I'm Kia”上晃动；访客留言变成云的影子飘过水面，还有夜间模式和“小黄鸭后面藏着 16 个小实验”。作者写明是用 three.js 和 Claude Code 做的。",
-      "en": "An NYU ITP student turned their portfolio into a pool seen from above: each project is a clay icon floating on the water, caustics wobble over a dot-matrix “Hi, I'm Kia” on the pool floor, visitor messages drift across as cloud shadows, and there is a night mode and sixteen small experiments hidden behind a rubber duck. The maker says it was built with three.js and Claude Code."
+      "zh": "想法：把作品集做成一个从上往下看的泳池。素材：漂在水面上的黏土图标（每个是一个项目），池底点阵大字“Hi, I'm Kia”，云影一样飘过的访客留言，夜间模式，小黄鸭后面藏着 16 个小实验。手法：焦散水纹在池底文字上晃动；作者写明是用 three.js 和 Claude Code 做的。",
+      "en": "Idea: A portfolio as a pool seen from above. Elements: clay icons floating on the water, one per project; a dot-matrix \"Hi, I'm Kia\" on the pool floor; visitor messages drifting across as cloud shadows; a night mode; sixteen small experiments behind a rubber duck. Technique: caustics wobble over the type on the floor; the maker says it was built with three.js and Claude Code."
     },
     "application": {
-      "zh": "把作品集变成一个场景：项目是水面上能点的漂浮物，留言变成天气",
-      "en": "Make the portfolio a scene: projects are floats you can click, messages become weather"
+      "zh": "个人作品集：把作品集变成一个场景，项目是水面上能点的漂浮物，留言变成天气",
+      "en": "Personal portfolios: make the portfolio a scene, with projects as floats you can click and messages as weather"
     },
     "publisher": "Kia",
     "kind": "platform-video",
@@ -11017,8 +11017,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "url": "https://www.behance.net/gallery/258499289/Tour-Posters-for-Artists-Who-Dont-Exist-%28Yet%29",
     "focus": {
-      "zh": "给五个虚构乐队做的巡演海报，每张借一种日常格式来排巡演日程：机场出发牌（Uncle June，带“ON TIME / SOLD OUT”状态列）、超市小票（Bodega Saints）、浮雕圣像的追思卡（Aurelia Mourn）、葬礼程序单（The Grave Choir）和寻人启事（The Saint）。每张配一页规格和色票。作者在工具里列了 Midjourney 和 Photoshop。",
-      "en": "Tour posters for five fictional acts, each setting its dates in an everyday format: an airport departures board (Uncle June, with an “ON TIME / SOLD OUT” status column), a shop receipt (Bodega Saints), a memorial card with an embossed icon (Aurelia Mourn), a funeral programme (The Grave Choir) and a missing-person notice (The Saint). Each comes with a spec page and swatches. The maker lists Midjourney and Photoshop as tools."
+      "zh": "想法：给五个还不存在的乐队做巡演海报，每张借一种日常格式来排日程。素材：①Uncle June 机场出发牌，带“ON TIME / SOLD OUT”状态列 ②Bodega Saints 超市小票 ③Aurelia Mourn 浮雕圣像追思卡 ④The Grave Choir 葬礼程序单 ⑤The Saint 寻人启事；每张配一页规格和色票。手法：格式本身决定版式和语气；作者在工具里列了 Midjourney 和 Photoshop。",
+      "en": "Idea: Tour posters for five acts that don't exist yet, each setting its dates in an everyday format. Elements: ① Uncle June, an airport departures board with an \"ON TIME / SOLD OUT\" status column ② Bodega Saints, a shop receipt ③ Aurelia Mourn, a memorial card with an embossed icon ④ The Grave Choir, a funeral programme ⑤ The Saint, a missing-person notice; each with a spec page and swatches. Technique: the borrowed format sets both the layout and the tone; the maker lists Midjourney and Photoshop as tools."
     },
     "application": {
       "zh": "巡演和活动海报：借一种人人认得的格式来排日期",
@@ -11058,12 +11058,12 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "url": "https://www.behance.net/gallery/254131395/ZHYTOMYR_ORIGIN-packaging-design-AI-campaign",
     "focus": {
-      "zh": "给 1935 年起就有的乌克兰袜子品牌 Zhytomyr Socks 做的概念包装：三双袜子装进可重复用的激光雕刻钢罐，罐身用等宽字体像工业规格单一样写着“ITEM: SOCKS / 3_PAIRS”“EST. 1935 / UKRAINE”、成分和洗涤说明。冷蓝灰的棚拍里，罐子被放大镜照着、架在实验支架上、拿在穿皮衣的人手里。作者写明照片是 AI 生成的（AI photo production）。",
-      "en": "A concept package for Zhytomyr Socks, a Ukrainian staple since 1935: three pairs go into a reusable laser-engraved steel tin whose monospaced label reads like an industrial spec sheet (“ITEM: SOCKS / 3_PAIRS”, “EST. 1935 / UKRAINE”, composition and care). In cold blue-grey studio shots the tin sits under a magnifier, on a lab stand and in the hands of a man in a leather coat. The maker credits the photography as AI photo production."
+      "zh": "想法：把 1935 年起就有的乌克兰袜子品牌 Zhytomyr Socks 的日用品做成收藏品。素材：装三双袜子的可重复用激光雕刻钢罐；等宽字体的工业规格单标签“ITEM: SOCKS / 3_PAIRS”“EST. 1935 / UKRAINE”、成分和洗涤说明；冷蓝灰棚拍里的放大镜、实验支架、穿皮衣的人。手法：标签按规格单写，场景按实验室拍；作者写明照片是 AI 生成的（AI photo production）。",
+      "en": "Idea: Turn a staple of Zhytomyr Socks, a Ukrainian brand since 1935, into a keepsake. Elements: a reusable laser-engraved steel tin holding three pairs; a monospaced spec-sheet label, \"ITEM: SOCKS / 3_PAIRS\", \"EST. 1935 / UKRAINE\", composition and care; a magnifier, a lab stand and a man in a leather coat in cold blue-grey studio shots. Technique: the label is written as a spec sheet and the scenes are shot like a lab; the maker credits the photography as AI photo production."
     },
     "application": {
-      "zh": "让日用品变成收藏品：换一个耐用的容器，标签写成规格单",
-      "en": "Turn a staple into a keepsake: a durable container and a label written like a spec sheet"
+      "zh": "日用品包装：换一个耐用的容器，标签写成规格单",
+      "en": "Packaging for everyday goods: a durable container and a label written like a spec sheet"
     },
     "publisher": "Daria Chaika",
     "designer": "Daria Chaika",
@@ -11099,12 +11099,12 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "url": "https://www.behance.net/gallery/256409125/Perfume-Packaging-Design-MYCELIUM-No03",
     "focus": {
-      "zh": "一款以真菌为灵感的概念小众香水：瓶盖铸成带菌褶的蘑菇伞，烟橄榄色玻璃，外盒是像泥土的压制纤维，配一组孢子印做的图形。宣传图里菌丝缠上瓶身、长满菌的蝉停在瓶上，最后香味落到人身上（“contact becomes growth”）。作者给项目打了“Ai Art”标签，工具列了 Photoshop、Illustrator 和 Figma。",
-      "en": "A conceptual niche fragrance drawn from fungi: the cap is cast as a gilled mushroom, the glass is smoky olive and the box is pressed fibre like soil, with a set of spore prints as its graphics. In the campaign, mycelium threads over the bottle and fungus-covered cicadas cling to it, until the scent reaches skin (“contact becomes growth”). The maker tags the project “Ai Art” and lists Photoshop, Illustrator and Figma."
+      "zh": "想法：一款从真菌长出来的概念小众香水。素材：铸成带菌褶蘑菇伞的瓶盖，烟橄榄色玻璃，像泥土的压制纤维外盒，孢子印图形；宣传图里缠上瓶身的菌丝和长满菌的蝉。手法：形状、材质和图形都取自同一种自然现象，宣传图一路长到香味落在皮肤上（“contact becomes growth”）；作者打了“Ai Art”标签，工具列了 Photoshop、Illustrator 和 Figma。",
+      "en": "Idea: A conceptual niche fragrance grown from fungi. Elements: a cap cast as a gilled mushroom, smoky olive glass, a box of soil-like pressed fibre, spore-print graphics; in the campaign, mycelium threading over the bottle and fungus-covered cicadas. Technique: shape, material and graphics all come from one natural phenomenon, and the campaign grows until the scent reaches skin (\"contact becomes growth\"); the maker tags it \"Ai Art\" and lists Photoshop, Illustrator and Figma."
     },
     "application": {
-      "zh": "从一种自然现象里同时取形状、材质和图形，做进包装",
-      "en": "Take shape, material and graphics from one natural phenomenon into the package"
+      "zh": "香水和美妆包装：从一种自然现象里同时取形状、材质和图形",
+      "en": "Fragrance and beauty packaging: take shape, material and graphics from one natural phenomenon"
     },
     "publisher": "Kateryna Romashchenko",
     "designer": "Kateryna Romashchenko",
@@ -11140,12 +11140,12 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "url": "https://www.behance.net/gallery/258637447/Astraethetic-Retro-Zodiac-AI-70s-Illustration-Series",
     "focus": {
-      "zh": "给占星品牌 astræthetic 画的十二星座插画，用 1970 年代海报的语言：雏菊、暖色和平面图形。每个星座的符号都长在一圈花冠里（公羊角、狮子鬃毛、射手弓后的扇形羽毛），对宫的两个星座放在同一个跨页上，成为一条轴的两端，一共六条轴。作者列了 Nano Banana 和 Figma，封面写着“AI ART DIRECTION”。",
-      "en": "Twelve zodiac illustrations for the brand astræthetic in the language of a 1970s poster: daisies, a warm palette and flat graphics. Each sign's emblem grows inside a flower corona (ram's horns, a lion's mane, a fan of feathers behind the archer's bow), and opposite signs share a spread as the two ends of one axis, six axes in all. The maker lists Nano Banana and Figma, and the cover says “AI ART DIRECTION”."
+      "zh": "想法：用 1970 年代海报的语言给占星品牌 astræthetic 画十二星座。素材：雏菊、暖色、平面图形；每个星座的符号长在一圈花冠里（公羊角、狮子鬃毛、射手弓后的扇形羽毛）；封面写着“AI ART DIRECTION”。手法：一个固定构图装下十二种变化，对宫的两个星座放在同一个跨页上，成为一条轴的两端，共六条轴；作者列了 Nano Banana 和 Figma。",
+      "en": "Idea: Twelve zodiac signs for the brand astræthetic in the language of a 1970s poster. Elements: daisies, a warm palette, flat graphics; each sign's emblem growing inside a flower corona (ram's horns, a lion's mane, a fan of feathers behind the archer's bow); \"AI ART DIRECTION\" on the cover. Technique: one fixed frame holds twelve variations, and opposite signs share a spread as the two ends of one axis, six axes in all; the maker lists Nano Banana and Figma."
     },
     "application": {
       "zh": "系列插画：一个固定构图装下十二种变化，成对的两张放在一起",
-      "en": "A series: one fixed frame holds twelve variations, with paired pieces shown together"
+      "en": "Illustration series: one fixed frame holds twelve variations, with paired pieces shown together"
     },
     "publisher": "Kseniya Kryukova",
     "designer": "Kseniya Kryukova",
@@ -11181,12 +11181,12 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "url": "https://www.behance.net/gallery/223684749/Biako-TAG-Series-AI-Texture-Experiments",
     "focus": {
-      "zh": "一个涂鸦签名“BIAKO.”被反复重做成不可能的材质：海绵、章鱼吸盘、苔藓、熔岩、玻璃、毛绒和气球一样的彩色塑料。手写签名序列和一排材质球放在一起，封面把几种材质切成条，拼成一个签名。作者说明这是用 AI 生成的视觉探索，工具列了 Firefly、Photoshop 和 Illustrator。",
-      "en": "One graffiti tag, “BIAKO.”, remade again and again in impossible materials: sponge, octopus suckers, moss, lava, glass, fur and balloon-like coloured plastic. The hand-drawn tag sequence sits beside a row of material swatches, and the cover slices several materials into strips to build a single tag. The maker describes the series as explorations generated with AI and lists Firefly, Photoshop and Illustrator."
+      "zh": "想法：同一个涂鸦签名“BIAKO.”，换上一种又一种不可能的材质。素材：海绵、章鱼吸盘、苔藓、熔岩、玻璃、毛绒和气球一样的彩色塑料；手写签名序列和一排材质球。手法：字形不动只换表面，封面把几种材质切成条拼成一个签名；作者说明这是 AI 生成的视觉探索，工具列了 Firefly、Photoshop 和 Illustrator。",
+      "en": "Idea: One graffiti tag, \"BIAKO.\", in one impossible material after another. Elements: sponge, octopus suckers, moss, lava, glass, fur and balloon-like coloured plastic; the hand-drawn tag sequence and a row of material swatches. Technique: the letterform stays and only the surface changes, and the cover slices several materials into strips to build one tag; the maker describes it as AI-generated explorations and lists Firefly, Photoshop and Illustrator."
     },
     "application": {
-      "zh": "给字标做一套材质库：字形不动，只换表面，看哪种性格对",
-      "en": "A material library for a wordmark: keep the letterform, change only the surface, see which character fits"
+      "zh": "字标和签名：给它做一套材质库，字形不动只换表面，看哪种性格对",
+      "en": "Wordmarks and tags: build a material library for one, keeping the letterform and changing only the surface to find its character"
     },
     "publisher": "Juan C. Fresno",
     "designer": "Juan C. Fresno",
