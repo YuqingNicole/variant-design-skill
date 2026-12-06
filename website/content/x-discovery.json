@@ -38,8 +38,8 @@
     { "handle": "RoxaHQ", "reason": "four appearances (12-01 gore war piece, 12-02 'Part 1' serial, 12-04 castaway 'Part 01', 12-05 mermaid), all clickbait serial AI dramas, none accepted; removed from the author list (owner 2026-12-06)" }
   ],
   "authors": {
-    "days": 7,
-    "minLikes": 100,
+    "days": 30,
+    "minLikes": 50,
     "list": [
       { "handle": "Nexoxh", "added": "2026-11-28", "from": "library: x-nexoxh-829066", "why": "AI felt stop-motion shorts with original characters; recent posts (2026-11-30) are mostly prompt shares and model comparisons, which the pre-filter and the promo veto catch. In the library, so not searched" },
       { "handle": "niceaunties", "added": "2026-11-30", "from": "library: x-niceaunties-685124", "why": "Auntieverse: surreal AI shorts starring their own aunties characters (Nice Shower). In the library, so not searched" },
@@ -56,7 +56,48 @@
       { "handle": "jaiostds", "added": "2026-11-30", "from": "following lists of @ICO_AIvideo, @AIGCxxx, @MarcoMagarioAI and @HaileyAILabs; Ego Lite 2026-11-30", "why": "Jacopo Zanetti (Jaiostudios), AI filmmaker: What's the Job?, a 10-minute bureaucratic fable that won Best Visual at the Astana AI Film Festival" },
       { "handle": "HaileyAILabs", "added": "2026-12-01", "from": "library: x-haileyailabs-007302", "why": "shorts that blend live-action footage with retro European paper-cut animation (The Girl Who Stole the Sun, The Girl on the Other Side of the Brush, 2026-11-29/30); also posts the method as an open skill, which the screening keeps out" },
       { "handle": "Artedeingenio", "added": "2026-12-01", "from": "library: x-artedeingenio-000564", "why": "whimsical stop-motion and paper-puppet AI shorts (The Little Cloud Mender, The Little Dog Who Unraveled the World, The Art of Being Alive); also posts Bruce Lee vs. game-character fights and Midjourney --sref style shares, which the screening rejects as fan work or prompts" },
-      { "handle": "99bubbls", "added": "2026-12-04", "from": "library: x-99bubbls-947383 (manual batch 4, X search \"AI music video\")", "why": "claymation AI music videos for songs they write (The Cat Does What It Wants, \"Made with AI\"); posts get few likes, so the minLikes gate rarely lets one through. In the library, so not searched" }
+      { "handle": "99bubbls", "added": "2026-12-04", "from": "library: x-99bubbls-947383 (manual batch 4, X search \"AI music video\")", "why": "claymation AI music videos for songs they write (The Cat Does What It Wants, \"Made with AI\"); posts get few likes, so the minLikes gate rarely lets one through. In the library, so not searched" },
+      { "handle": "KodogaAnimation", "added": "2026-12-06", "from": "followed by @antrofrog, @henrydaubrez and @Agonyframe; Ego Lite 2026-12-06", "why": "Kodoga Animation, a hybrid human-and-AI anime studio (@Agonyframe is its AI art director): original anime shorts such as GOROGORO (239) and The Konbini Girl; also posts studio news" },
+      { "handle": "fatboypink", "added": "2026-12-06", "from": "followed by @henrydaubrez and @Agonyframe; Ego Lite 2026-12-06", "why": "Crazy Rari, their own AI-and-3D character series (episodes and Fables shorts); some posts carry #dreamina creator tags or Showrunner ads, which the pre-filter and screening catch" },
+      { "handle": "JulienPrevostFR", "added": "2026-12-06", "from": "followed by @anuragteewari and @Artedeingenio; Ego Lite 2026-12-06", "why": "French director with 15 years on real sets: INCUBUS, a six-minute AI short film (teaser 202, final cut 1.6K); also posts essays on AI filmmaking" },
+      { "handle": "GlennHasABeard", "added": "2026-12-06", "from": "followed by @niceaunties; Ego Lite 2026-12-06", "why": "guitar builder who makes painterly AI shorts (a TTRPG-inspired animation, The Bakery); also posts upscaler tests and brand-brief spots, which screening rejects" },
+      { "handle": "NYXEN_77", "added": "2026-12-06", "from": "followed by @Lordofacca; Ego Lite 2026-12-06", "why": "two original AI mini-series, The Wonderings of Liz & Alice (genie-lamp episodes, 269) and Meg & Ed; Alice is their own character, not Carroll's; also posts film-trivia clips" },
+      { "handle": "byaiden_vu", "added": "2026-12-06", "from": "followed by @Agonyframe and @MarcoMagarioAI; Ego Lite 2026-12-06", "why": "writer-director of painterly AI micro-stories (Kind Man holds an old painter's hands for the last stroke, 710); many posts carry Higgsfield discount and cashback lines, which the promo veto catches" },
+      { "handle": "MarcoMagarioAI", "added": "2026-12-06", "from": "followed by @jaiostds and @DiDi_OKK; Ego Lite 2026-12-06", "why": "Er Loop, an AI short film retelling Plato's Myth of Er as a dark comedy, written, directed and scored by them (1.1K); posts rarely" },
+      { "handle": "minstorylab01", "added": "2026-12-06", "from": "followed by @Artedeingenio; Ego Lite 2026-12-06", "why": "AI animated shorts from Indian myth (Vasuki, Hanuman staying behind at the Sarayu, 2K) and small comedies (an Egyptian royal portrait session); some posts are Showrunner or ImagineArt credits" },
+      { "handle": "NVTDanh", "added": "2026-12-06", "from": "followed by @Artedeingenio; Ego Lite 2026-12-06", "why": "AI animation storyteller: Yudi and the dog who followed him (335), a fully AI-made narrated short (168); also runs a \"100 AI Styles in 100 Days\" style series, which screening reads as style tests" },
+      { "handle": "PJaccetturo", "added": "2026-12-06", "from": "followed by @antrofrog, @documenteray and @CharlieDFilm; Ego Lite 2026-12-06", "why": "PJ Ace (Genre.ai, an AI film studio): high-budget AI episodes of their own Nexus world (13.7K); many posts are lesson threads and Claude-skill giveaways, which the pre-filter and screening catch" },
+      { "handle": "documenteray", "added": "2026-12-06", "from": "followed by @henrydaubrez; Ego Lite 2026-12-06", "why": "Eray Balat, AI film director: a dark fable from a 13th-century manuscript that won the fal generative-media hackathon in Istanbul (140), Seljuk history scenes" },
+      { "handle": "NemPerez", "added": "2026-12-06", "from": "followed by @JoshDaws, @JulienPrevostFR and @MarcoMagarioAI; Ego Lite 2026-12-06", "why": "filmmaker and Head of Studio at Promise: The Odyssey, a five-minute AI retelling of Homer (2.8K), ad-award entries; also posts fan pieces (a Spider-Verse Batman), which IP_RULE rejects" },
+      { "handle": "JossMonzoni", "added": "2026-12-06", "from": "followed by @Artedeingenio; Ego Lite 2026-12-06", "why": "AI creative producer and director: THE FALL (complete film, 689) and Grimble & Wobbles, a two-mice comedy; also posts CapCut event news" },
+      { "handle": "RatteSub", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "Ceres Heart, an original AI anime series about Latte, a phone-dwelling AI (episodes 6-8, about 1K each); episode 7 was selected for the Mumbai Shorts film festival; also posts how-to and #PR posts, which the pre-filter catches" },
+      { "handle": "AI_Illust_000", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "absurd 15-second generative-AI gags with their own premises (a Z-grade shark film, 22.5K; a one-turn-kill cooking battle anime, 1.3K; a cat-shaped serving robot)" },
+      { "handle": "k_matsumaru", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "fully AI-generated anime shorts (ARK∀IVE; a monthly workflow-test animation, 1.5K); many posts are Seedance tests, which screening rejects" },
+      { "handle": "PUNPUNinuhime", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "Black Smoke Pompom and Pupun, their own dog-princess characters in short AI episodes (Dark Punpun: New York Infected); several posts are Pollo or TapNow credits" },
+      { "handle": "eizo_memo", "added": "2026-12-06", "from": "followed by @JulienPrevostFR; Ego Lite 2026-12-06", "why": "AI short dramas and documentaries (Grace/OKAGE, selected for the San Jose short film festival; Uzumasa Kaiko-roku; The Man Who Crosses by Cannon); Tokyo AI Film Festival 2026 finalist; posts get few likes" },
+      { "handle": "ChrisGwinnLA", "added": "2026-12-06", "from": "followed by @JossMonzoni and @byaiden_vu; Ego Lite 2026-12-06", "why": "Grindhouse Glitch: retro AI features and series of their own (Treasure of the Himalayas, an 8.5-minute 1960s Technicolor sci-fi part, 816; Javelina and the Haunted Forest, 1.3K; Wendy's Wonderful Dreamworld); also posts model comparisons" },
+      { "handle": "CharlieDFilm", "added": "2026-12-06", "from": "followed by @MarcoMagarioAI and @JossMonzoni; Ego Lite 2026-12-06", "why": "Tales of Grimwicke, Chapter I: 22 minutes of AI fantasy animation with anthropomorphic animals (6K)" },
+      { "handle": "xinxuai", "added": "2026-12-06", "from": "followed by @NemPerez; Ego Lite 2026-12-06", "why": "AI film director: films written as code by Claude (a clockwork robot gets its heart back; a domino run), and small stories (Every morning she still makes two cups); posts get few likes" },
+      { "handle": "akuai33", "added": "2026-12-06", "from": "followed by @JulienPrevostFR; Ego Lite 2026-12-06", "why": "JIN, lead creative director at an AI film company: AI music videos and the short The Witch and a Corner of the Flower Field (130); also posts workflow tests" },
+      { "handle": "MetacoGen", "added": "2026-12-06", "from": "followed by @MarcoMagarioAI; Ego Lite 2026-12-06", "why": "NOOK, an original AI action series with its own characters (Episode 1: Poppy is burned; Episode 2: Descent, 251; Crash Test, 230)" },
+      { "handle": "BGKuaci", "added": "2026-12-06", "from": "followed by @byaiden_vu; Ego Lite 2026-12-06", "why": "BrainGlitch: a prehistoric fantasy series with their own heroine Cantika and her fire sprite Ember (6.1K, 2.6K) and an orc-and-dinosaur arena fight (2.9K); some posts carry #dreaminacpp, which the promo veto catches" },
+      { "handle": "DiDi_OKK", "added": "2026-12-06", "from": "followed by @MarcoMagarioAI; Ego Lite 2026-12-06", "why": "AI short films with a premise (a world where hurting someone turns you into candy, 2.1K; Waste to Energy; a forgotten-cassette mystery)" },
+      { "handle": "karim_yourself", "added": "2026-12-06", "from": "followed by @MarcoMagarioAI; Ego Lite 2026-12-06", "why": "AI filmmaker (co-founder of LetzAI): DISHONORABLE, made in one weekend (1.1K), and a Future Vision XPRIZE film (2.1K); upscaler posts for their own tool are promotion and get rejected" },
+      { "handle": "rgaudetteai", "added": "2026-12-06", "from": "followed by @JulienPrevostFR and @DiDi_OKK; Ego Lite 2026-12-06", "why": "Robert Gaudette, Grand Prix winner of Runway's AI Film Festival 2026; A Face Only A Mother Could won Best AI Short at Lightbox; recent posts are mostly workflow notes, so finished shorts are rare" },
+      { "handle": "Kavanthekid", "added": "2026-12-06", "from": "followed by @CharlieDFilm and @CuriousRefuge; Ego Lite 2026-12-06", "why": "Kavan, co-founder of Phantom X: The Chronicles of Bone, a season of AI fantasy chapters (chapters 4-7, 113-339; commissioned as a Magnific Original Series, so screening checks each for promotion)" },
+      { "handle": "mikejmitch", "added": "2026-12-06", "from": "followed by @CharlieDFilm; Ego Lite 2026-12-06", "why": "Emmy-winning filmmaker (co-founder of Phantom X): The Sage, an AI series (episodes 6 and 8) and NY 2100; several episodes are made in sponsored tools (invideo Agent Two), which screening checks" },
+      { "handle": "cfryant", "added": "2026-12-06", "from": "followed by @DiDi_OKK; Ego Lite 2026-12-06", "why": "Christopher Fryant, 2D/3D artist turned AI filmmaker: Noise to Signal, a month-long short film (236), and Circadian Stories episodes (159); also posts model and LoRA tests, which screening rejects" },
+      { "handle": "Uncanny_Harry", "added": "2026-12-06", "from": "followed by @CuriousRefuge; Ego Lite 2026-12-06", "why": "AI creative director: original shorts (their first full Seedance short, 165; THE CATCH; Here Be Monsters); also posts camera-control tests, which screening rejects" },
+      { "handle": "Diesol", "added": "2026-12-06", "from": "followed by @CuriousRefuge; Ego Lite 2026-12-06", "why": "Dave Clark (DGA filmmaker, co-founder of Promise): animates their own pen drawings and monster shorts (30 Seconds, 376); also posts spec ads, which screening judges as ads" },
+      { "handle": "studio_oneroom", "added": "2026-12-06", "from": "followed by @eizo_memo; Ego Lite 2026-12-06", "why": "AI Studio Oneroom: AI anime with their own characters (Robo Crab, a 10-minute-plus anime in progress; a 20-minute drama); many posts share copy-paste prompts, which the pre-filter catches" },
+      { "handle": "hero_you__key", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "New Heroes, a monthly original AI anime (episode 8, A Kind Gift, 210; episode 4, 215); also posts personal updates such as games" },
+      { "handle": "Arata_Fukoe", "added": "2026-12-06", "from": "followed by @mxvdxn and @eizo_memo; Ego Lite 2026-12-06", "why": "video artist working on TOKYO NEWWAVE, an AI short-film project with a returning character (scene 02, a tatami-room train, 311); also posts 4DGS and matte-pulling tests" },
+      { "handle": "HashemGhaili", "added": "2026-12-06", "from": "known AI filmmaker, checked in Ego Lite 2026-12-06", "why": "Hashem Al-Ghaili, science filmmaker: AI short films with a premise (Introvert, a social-battery world; Mechanical Love, AI as relationship advisor); posts get modest likes" },
+      { "handle": "MetaPuppet", "added": "2026-12-06", "from": "followed by @CuriousRefuge; Ego Lite 2026-12-06", "why": "AI film director: THOMAS H8TE, Dante's Inferno reimagined as nine floors of a building, and a series they are directing; posts rarely" },
+      { "handle": "iloumiart", "added": "2026-12-06", "from": "followed by @eizo_memo; Ego Lite 2026-12-06", "why": "yokai and Heian-era AI shorts with their own characters (Running Through the Autumn Leaves, a crow-tengu boy; Beyond the Words, finalist at the Uzumasa historical AI short contest); posts get few likes" },
+      { "handle": "muchu2922", "added": "2026-12-06", "from": "followed by @eizo_memo; Ego Lite 2026-12-06", "why": "KILL THE SUN, a five-minute AI short about a girl who tries to destroy the sun (Higgsfield Talent Contest finalist); also posts three.js game experiments" },
+      { "handle": "YoheiFrame", "added": "2026-12-06", "from": "followed by @RatteSub; Ego Lite 2026-12-06", "why": "original AI music videos (Hunchback Blues, a cat singing in a Showa bar; What Floor Are You On?) and Mikan & Kuro cat shorts; posts get few likes" },
+      { "handle": "NavLotay", "added": "2026-12-06", "from": "followed by @CharlieDFilm; Ego Lite 2026-12-06", "why": "filmmaker with VFX credits (Wicked, Jurassic World): Locked & Stocked, a 20-minute AI action-adventure pilot (2026-12-02); posts rarely" }
     ],
     "declined": [
       { "handle": "ZunairaSaeedAi", "reason": "listed 2026-11-30, declined the same day by the owner: the recent post screened was promo (\"Prompt below\" bait carrying another account's \"AI Valor\" watermark), like most of the feed" },
@@ -119,7 +160,46 @@
       { "handle": "dustman_tips", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (countryside video and AR maker); the Videos tab collects AI creative video only (owner)" },
       { "handle": "studioNY3", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (VRChat game worlds built on one playful mechanic); the Videos tab collects AI creative video only (owner)" },
       { "handle": "tsumiki_room", "reason": "out of scope since 2026-11-30: human-made work, no generative AI (WebGL and TouchDesigner experiments); the Videos tab collects AI creative video only (owner)" },
-      { "handle": "seiiiiiiiiiiru", "reason": "suggested 2026-12-01 from library: x-seiiiiiiiiiiru-880697; recent posts (11-19 to 11-30) are an OpenArt contest promotion, a #DreaminaAI Seed Audio promo, contest tallies and Claude, Blender and Gaussian-splatting experiments, not finished AI shorts" }
+      { "handle": "seiiiiiiiiiiru", "reason": "suggested 2026-12-01 from library: x-seiiiiiiiiiiru-880697; recent posts (11-19 to 11-30) are an OpenArt contest promotion, a #DreaminaAI Seed Audio promo, contest tallies and Claude, Blender and Gaussian-splatting experiments, not finished AI shorts" },
+      { "handle": "MaxVOAO", "reason": "checked 2026-12-06: surreal clips (Voxel storm, 1.2K) whose links point to their own voao.co product pages" },
+      { "handle": "Goyart_studio", "reason": "checked 2026-12-06: Marvel fan films (Spider-Man vs Doom, Scarlet Witch), every recent post" },
+      { "handle": "Oxvinc3nzo", "reason": "checked 2026-12-06: Vivago and prmptbio credits and how-to posts, under 25 likes" },
+      { "handle": "RuthAl569", "reason": "checked 2026-12-06: AI ads, an AI twin, ChatGPT tutorials and a \"reply LAB\" course funnel" },
+      { "handle": "HERANAM381471", "reason": "checked 2026-12-06: model tests and comparisons (MAGI 2, Vivix, C-Dance), no finished shorts" },
+      { "handle": "VictorInFocus", "reason": "checked 2026-12-06: model tests and quote threads (Wan 3.0, MiniMax H3, a Walter White clip), prompts in the next post" },
+      { "handle": "hazemoriartyy", "reason": "checked 2026-12-06: Higgsfield partner posts with \"75% off\" cost lines and depth-map tutorials" },
+      { "handle": "NACHOS2D_", "reason": "checked 2026-12-06: #malfoid Harry Potter fan pieces and a crossover war" },
+      { "handle": "Sabitamago", "reason": "checked 2026-12-06: magical-girl clips made as entries to tool campaigns (TapNow, Topview Wan3 challenge, PolloAI discounts)" },
+      { "handle": "ToshiArte", "reason": "checked 2026-12-06: daily-challenge clips each \"powered by\" a sponsor tool (Pollo, OpenArt, CapCut)" },
+      { "handle": "BDFrankHoubre", "reason": "checked 2026-12-06: builds and promotes ScreenWeaver, an AI film tool; posts are product demos and industry news" },
+      { "handle": "SamJWasserman", "reason": "checked 2026-12-06: one film (The Miracle), otherwise promotion for their Imagination Studio platform" },
+      { "handle": "icantevenfilms", "reason": "checked 2026-12-06: AI political satire on current events (Epstein files, Kirk, Iran)" },
+      { "handle": "imagineFERA", "reason": "checked 2026-12-06: model tests (Vivix W1.2, MiniMax H3)" },
+      { "handle": "aidenguoai", "reason": "checked 2026-12-06: #Malfoid Harry Potter fan pieces (36.7K) and studio test clips" },
+      { "handle": "LuThe2nd", "reason": "checked 2026-12-06: fan videos (Back to the Future, Lord of the Rings, Malfoid) set to commercial songs" },
+      { "handle": "jordandchesney", "reason": "checked 2026-12-06: a CapCut-produced trailer, \"every single prompt free\" threads and event promotion" },
+      { "handle": "_YasirNFT", "reason": "checked 2026-12-06: comedy clips that each end in \"prompts below\"" },
+      { "handle": "vert_ink", "reason": "checked 2026-12-06: #pixversecpp creator-programme posts, every recent one" },
+      { "handle": "szounft", "reason": "checked 2026-12-06: showcases for the SousakuAI platform (GRAVITY TOKYO is made on it)" },
+      { "handle": "SOUTSULab", "reason": "checked 2026-12-06: \"Created with SousakuAI\" showcase clips, same platform as @szounft" },
+      { "handle": "lb1800", "reason": "checked 2026-12-06: AI-tool and YouTube-growth posts (stick-figure channel cloning), one MAGI-2 short" },
+      { "handle": "JeffSynthesized", "reason": "checked 2026-12-06: action and body-gore shorts (\"uncensored\"), shock content" },
+      { "handle": "emrealtayai", "reason": "checked 2026-12-06: #dreaminacpp posts and fan remakes (Road Runner and Coyote, Aladdin)" },
+      { "handle": "echadoings", "reason": "checked 2026-12-06: creator-programme posts (#openartcpp, #DreaminaCPP) and a Hogwarts parody" },
+      { "handle": "Framer_X", "reason": "checked 2026-12-06: model comparisons and \"Prompts 👇\" posts" },
+      { "handle": "JSFILMZ0412", "reason": "checked 2026-12-06: model tests with Topview affiliate links" },
+      { "handle": "Munna00_1", "reason": "checked 2026-12-06: $0-workflow threads and \"prompt in comments\" posts" },
+      { "handle": "voxelplot", "reason": "checked 2026-12-06: workflow series and anime fight tests, takes commissions" },
+      { "handle": "HarrysKomi", "reason": "checked 2026-12-06: Higgsfield discount and cashback posts" },
+      { "handle": "indystryfilms", "reason": "checked 2026-12-06: model comparisons (Seedance vs Pika vs Grok)" },
+      { "handle": "SparkfulArt", "reason": "checked 2026-12-06: PixVerse promo codes and prompt shares" },
+      { "handle": "Foyege24", "reason": "checked 2026-12-06: Malfoy fan series (37.9K) and paid-credit tutorials" },
+      { "handle": "ponzponz15", "reason": "checked 2026-12-06: sponsored tool demos (HitPaw, Flova, Topview) and how-to threads" },
+      { "handle": "TomLikesRobots", "reason": "checked 2026-12-06: tips and model tests" },
+      { "handle": "MarkLalonde68", "reason": "checked 2026-12-06: a Victorian Batman fan series (3.7K)" },
+      { "handle": "JasminaAi", "reason": "checked 2026-12-06: android-girl series whose captions dwell on her being examined and humiliated; suggestive" },
+      { "handle": "hedo_ist", "reason": "checked 2026-12-06: \"which is best\" model tests, Higgsfield CPP" },
+      { "handle": "iamneubert", "reason": "checked 2026-12-06: ads made for a price (\"this ad cost $9\") and memes" }
     ]
   },
   "groups": [
@@ -131,8 +211,7 @@
       "queries": [
         { "terms": "(\"ai short film\" OR \"ai film\" OR \"ai animated short\" OR \"ai short\" OR \"ai animation\") (\"i made\" OR \"my new\" OR \"made this\" OR \"we made\" OR \"our new\" OR \"finally finished\" OR \"took me\" OR \"my first\" OR episode)", "minLikes": 200, "required": true },
         { "terms": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode)", "minLikes": 300 },
-        { "terms": "(#aifilm OR #aishortfilm OR #aianimation OR #aicinema OR #aishort) (\"short film\" OR story OR episode OR skit OR \"music video\" OR short)", "minLikes": 300 },
-        { "terms": "(\"ai music video\" OR \"ai comedy\" OR \"ai skit\" OR \"ai sitcom\" OR \"ai series\") (\"i made\" OR \"my new\" OR \"we made\" OR \"my song\" OR episode OR \"made this\")", "minLikes": 300 }
+        { "terms": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト", "minLikes": 150 }
       ]
     },
     {
@@ -156,7 +235,32 @@
       "days": 30,
       "screens": 3,
       "queries": [
-        { "terms": "(\"ai music video\" OR \"my song\" OR \"i wrote this song\") (veo OR suno OR midjourney OR kling OR sora OR \"made with ai\")", "minLikes": 800 }
+        { "terms": "(\"ai music video\" OR \"my song\" OR \"i wrote this song\") (veo OR suno OR midjourney OR kling OR sora OR \"made with ai\")", "minLikes": 800 },
+        { "terms": "(\"ai music video\" OR \"ai comedy\" OR \"ai skit\" OR \"ai sitcom\" OR \"ai series\") (\"i made\" OR \"my new\" OR \"we made\" OR \"my song\" OR episode OR \"made this\")", "minLikes": 300 }
+      ]
+    },
+    {
+      "id": "ai-tags",
+      "days": 7,
+      "screens": 3,
+      "queries": [
+        { "terms": "(#aifilm OR #aishortfilm OR #aianimation OR #aicinema OR #aishort) (\"short film\" OR story OR episode OR skit OR \"music video\" OR short)", "minLikes": 300 }
+      ]
+    },
+    {
+      "id": "ai-festivals",
+      "days": 14,
+      "screens": 3,
+      "queries": [
+        { "terms": "(\"ai film festival\" OR AIFF OR \"curious refuge\" OR \"official selection\" OR \"chroma awards\" OR \"omni ai film\" OR \"project odyssey\" OR \"ai film awards\") (film OR short OR entry OR selected OR winner)", "minLikes": 30 }
+      ]
+    },
+    {
+      "id": "cn-ai-short",
+      "days": 14,
+      "screens": 3,
+      "queries": [
+        { "terms": "(AI短片 OR AI动画短片 OR AI微电影 OR AIGC短片 OR AI动画 OR AI电影) (原创 OR 我做的 OR 新作 OR 做完 OR 终于 OR 第一部) -短剧 -漫剧 -仓库 -开源 -教程 -提示词 -课程", "minLikes": 50 }
       ]
     }
   ]
