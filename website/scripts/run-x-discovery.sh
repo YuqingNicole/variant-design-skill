@@ -20,11 +20,12 @@ while (( $# )); do
     *) usage ;;
   esac
 done
-# These values are pasted into the JavaScript below, so only plain ids and digits are let through.
+# These values are pasted into the JavaScript below, so only plain ids and digits are let through; the profile name can be any
+# text (an exact Ego Lite name), so it goes in base64 and is decoded there.
 [[ "$X_DISCOVERY_GROUPS" =~ '^[a-z0-9,-]*$' ]] || usage
 [[ "$X_DISCOVERY_DAYS" =~ '^[0-9]*$' ]] || usage
 [[ "$X_DISCOVERY_LIMIT" =~ '^[0-9]+$' ]] || usage
-[[ "$X_DISCOVERY_PROFILE" =~ '^[A-Za-z0-9 _-]*$' ]] || usage
+X_DISCOVERY_PROFILE_B64="$(printf %s "$X_DISCOVERY_PROFILE" | base64 | tr -d '\n')"
 # Ego Lite installs its CLI per user; the path is not the same on every machine.
 EGO_BROWSER="${EGO_BROWSER:-$(command -v ego-browser || echo "$HOME/.local/bin/ego-browser")}"
-exec "$EGO_BROWSER" nodejs -e "const { run } = await import('file://$X_DISCOVERY_SCRIPT'); await run({ groups: '$X_DISCOVERY_GROUPS', days: '$X_DISCOVERY_DAYS', limit: $X_DISCOVERY_LIMIT, profile: '$X_DISCOVERY_PROFILE' });"
+exec "$EGO_BROWSER" nodejs -e "const { run } = await import('file://$X_DISCOVERY_SCRIPT'); await run({ groups: '$X_DISCOVERY_GROUPS', days: '$X_DISCOVERY_DAYS', limit: $X_DISCOVERY_LIMIT, profile: Buffer.from('$X_DISCOVERY_PROFILE_B64', 'base64').toString('utf8') });"

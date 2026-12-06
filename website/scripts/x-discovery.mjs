@@ -184,7 +184,7 @@ const aiModels = 'fable|opus|sonnet|claude|gpt|chatgpt|gemini|grok|veo|sora|klin
 const fandomTags = 'fnaf|hazbinhotel|helluvaboss|alastor|deltarune|undertale|dandysworld|wemmbu|unstableuniverse|dreamsmp|smg4|mrpuzzles|tlok|looneytunes|wileroad|monsterhunter|deadlock|harrypotter|dracomalfoy';
 export const SKIP_TEXT = [
   // Chinese and Japanese captions since the CN/JP keyword queries (2026-12-06): "13 个仓库", "20 个免费开源仓库", "30選".
-  ['resource list', /\b\d+\s+(?:[\w-]+\s+){0,2}(?:repos?|repositories|tools|skills|prompts|resources|websites|plugins)\b|\bbookmark (?:this|these|it)\b|🧵|\d+\s*个\s*(?:免费|开源|好用|宝藏)*\s*(?:仓库|项目|工具|网站|技能|插件|提示词)|\d+\s*選/iu],
+  ['resource list', /\b\d+\s+(?:[\w-]+\s+){0,2}(?:repos?|repositories|tools|skills|prompts|resources|websites|plugins)\b|\bbookmark (?:this|these|it)\b|🧵|\d+\s*个\s*(?:免费|开源|好用|宝藏)*\s*(?:仓库|项目|工具|网站|技能|插件|提示词)|\d+\s*選(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])/iu],
   ['repo or tool promotion', /\bgithub\b|\brepo\b|\bremotion\b|\bcomfyui\b|\bopen[- ]source\b/i],
   // "This AI animation is giving me goosebumps", "This AI video animation is better than Disney": reactions to someone else's video (dry run 2026-12-06).
   ['repost', /\bthis ai (?:[\w-]+ ){0,2}is (?:giving me goosebumps|better than)\b|\bwho made this\b|\bcredits?\s*(?::|to\b|goes\b)|\bvia\s+@|\bnot mine\b|(?:^|\s)(?:source|🎥|📹)\s*:|\binstagram\s*(?:🎥|📸|story|post|update|live)/iu],
@@ -214,10 +214,10 @@ export const SKIP_TEXT = [
   // ("Gemini 4 Argon vs Claude Opus 5.5", "MAGI-2 is the king of animation"), prompt bait ("Prompt in CS👇"), process threads,
   // creator-programme hashtags (#dreaminacpp) and the "this video is literally a masterpiece, made with seedance" template.
   ['AI model showcase or comparison', new RegExp(String.raw`\bearly access to @|\b(?:vs\.?|versus)\s+(?:@?[\w-]+\s+){0,2}[\w-]*\d|\bwhich (?:ai |video )?model\b|\b(?:this )?model (?:cooked|test|comparison)\b|\btesting (?:the new|out the)\b|\b(?:${aiModels})(?:[\s-]+[a-z]+)?[\s-]*[\d.]*\s+(?:is|just|hits|has)\s+(?:insane|crazy|wild|unreal|unfair|here|out|live|now|dropped|released|the king|better|cooked|different)\b`, 'i')],
-  ['prompt bait or tutorial', /\bprompts?\s+(?:in|below|👇)|\bprompt in cs\b|\bcomment\s+["'“]?\w+["'”]?\s+(?:and|to|for)\b|\bdm (?:me )?for (?:the )?prompts?\b|\bprompt (?:pack|guide|bundle|library)\b|\bhere'?s how (?:i|we|to)\b|\bhow (?:i|we) made\b|\bstep[- ]by[- ]step\b|\btutorial\b|提示词|教程|保姆级|手把手|プロンプト|やり方/iu],
-  // A video drawn by code says so ("not generative AI", "動画生成AIは使っていません"); the tab takes generative-AI pictures only, and the
-  // screening rejected three of these as out of scope in the 2026-12-06 dry run.
-  ['no generative AI in the pictures', /\bnot (?:using )?generative ai\b|\bno (?:ai )?(?:image or )?video generation\b|\bwithout (?:using )?(?:any )?(?:ai )?video[- ]generation\b|\bdidn['’]?t use any (?:ai )?video[- ]generation\b|動画生成AIは使って(?:い)?ません|動画生成(?:AI)?を使わず|生成AIではありません/iu],
+  ['prompt bait or tutorial', /\bprompts?\s+(?:in|below|👇)|\bprompt in cs\b|\bcomment\s+["'“]?\w+["'”]?\s+(?:and|to|for)\b|\bdm (?:me )?for (?:the )?prompts?\b|\bprompt (?:pack|guide|bundle|library)\b|\bhere'?s how (?:i|we|to)\b|\bhow (?:i|we) made\b|\bstep[- ]by[- ]step\b|\btutorial\b|(?:完整|全部)?提示词(?:在|放|见|已)?(?:评论|下方|置顶|分享|公开)|教程|保姆级|手把手|プロンプト(?:は|を|も)?(?:こちら|リプ|コメント|配布|公開|下に|全文|付き)|のやり方/iu],
+  // A video drawn by code says so ("not generative AI", or "動画生成AIは使っていません" next to three.js or JavaScript); the screening rejected three
+  // of these as out of scope in the 2026-12-06 dry run. Denying video generation alone is not enough: Midjourney stills animated by hand still count.
+  ['no generative AI in the pictures', new RegExp(String.raw`\bnot (?:using )?generative ai\b|生成AIではありません|^(?!.*\b(?:midjourney|niji|flux|gpt[- ]?image|seedream|imagen|nano banana|stable diffusion|dall-?e)\b)(?=.*(?:three\.?js|javascript|\bcode\b|コード|webgl|p5\.js|shader)).*(?:\bno (?:ai )?video generation\b|\bwithout (?:using )?(?:any )?(?:ai )?video[- ]generation\b|\bdidn['’]?t use any (?:ai )?video[- ]generation\b|動画生成AIは使って(?:い)?ません|動画生成(?:AI)?を使わず)`, 'iu')],
   ['creator programme or template post', /#\w+(?:cpp|ambassador)\b|创作者成长计划|创作者计划|\b(?:created|made) with [\w .-]{2,30} on @\w+|\bthis (?:ai )?(?:video|animation|film|short) is (?:literally |absolutely |nothing short of )?(?:a )?masterpiece\b|\bthanks to [@#]?\w+ for (?:giving me )?(?:early )?access\b/iu],
 ];
 
@@ -364,7 +364,10 @@ export function mergeCandidates(existing, found) {
 // (2026-12-06: the 10:00 run read no posts while the default profile was logged in), so the run names it: `wanted` (a profile
 // id such as "Profile 1", or its exact name) or else the profile Ego Lite marks as default. `list` is what profiles() returns.
 export function pickProfile(list, wanted) {
-  if (!Array.isArray(list) || !list.length) return undefined;
+  if (!Array.isArray(list) || !list.length) {
+    if (wanted) throw new Error(`No Ego Lite profile "${wanted}": Ego Lite listed no profiles.`);
+    return undefined;
+  }
   if (wanted) {
     const found = list.find(profile => profile.id === wanted) ?? list.find(profile => profile.name === wanted);
     if (!found) throw new Error(`No Ego Lite profile "${wanted}". Profiles: ${list.map(profile => `${profile.id} (${profile.name || 'no name'})`).join(', ')}.`);

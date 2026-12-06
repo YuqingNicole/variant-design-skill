@@ -200,6 +200,12 @@ test('posts the screening always rejected are skipped before they cost a model c
     'My new AI short: a haunted discount store after closing. Made with Kling.',
     '先看这条 1 分钟的短片《死神来了 · 名单先生》：一位面无表情的死神绅士拿着当天的名单准时出现',
     'オリジナルAIアニメ「GOROGORO」第1話を公開しました',
+    // Near misses from the PR #421 review.
+    'オリジナルAIアニメ新作を公開。AIFF2026選出作品です',
+    'オリジナルAIアニメ新作。映像：Midjourney、プロンプト・編集：自分。',
+    'AI短片《偷太阳的女孩》，提示词：自己写的',
+    'All images made with Midjourney; no AI video generation, animated by hand in After Effects',
+    'No AI video generation here: Midjourney stills and a paper stop-motion rig',
     'This AI short is my best work yet, made with Kling',
     'Made with generative AI: a cooking battle anime with a one-turn kill',
   ];
@@ -533,6 +539,7 @@ test('the run opens its task space in the named Ego Lite profile, or else the de
   assert.equal(pickProfile(list, 'claude'), 'Profile 2');
   assert.throws(() => pickProfile(list, 'Claude'), /No Ego Lite profile "Claude"\. Profiles: Profile 2 \(claude\), Profile 1 \(Nicole\)/);
   assert.equal(pickProfile([]), undefined);
+  assert.throws(() => pickProfile([], 'Profile 1'), /No Ego Lite profile "Profile 1": Ego Lite listed no profiles/);
   assert.equal(pickProfile([{ id: 'Profile 3', name: 'AR' }]), undefined);
   const pages = { design: [post('maker', '2120000000000000091', 500)] };
   const byDefault = await runWith(pages, { profiles: list });
