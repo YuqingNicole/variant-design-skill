@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor } from './screening-rubric.mjs';
+import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
@@ -249,4 +249,17 @@ test('rubricFor sends interface, functional pages and UI details to the product 
   assert.equal(r('practice', 'Interaction', { medium: 'web-app', components: ['carousel'] }), 'design');                        // a pop-up book of rooms
   assert.equal(r('practice', 'Interaction', { medium: 'website', components: ['card', 'chart'] }), 'product');
   assert.equal(r('practice', 'Branding', { medium: 'website', components: ['button'] }), 'design');
+});
+
+// The three-part note (owner, 2026-12-06): idea → elements → technique in "focus", where it fits and one move in "application".
+test('the note rule asks for idea, elements and technique, the AI workflow, per-frame lines and the limits', () => {
+  const rule = noteRule({ elements: 'the page top to bottom', focusMax: 450 });
+  const [zh, en] = [NOTE_LABELS.zh.join('[\\s\\S]*'), NOTE_LABELS.en.join('[\\s\\S]*')];
+  assert.match(rule, new RegExp(zh)); assert.match(rule, new RegExp(en.replace(/:/g, ':')));
+  assert.match(rule, /素材：<the page top to bottom>/);
+  assert.match(rule, /AI-made work, the technique names the key prompt, model or workflow choice the maker shows[\s\S]*never guess a model/);
+  assert.match(rule, /series, carousel or multi-screen piece[\s\S]*a short line per frame or screen/);
+  assert.match(rule, /within 450 characters per language[\s\S]*"application" is "<where it fits>: <one move[\s\S]*within 160 characters/);
+  assert.match(noteRule({ elements: 'x', focusMax: 400, applicationMax: 120 }), /within 400 characters[\s\S]*within 120 characters/);
+  assert.match(NOTE_FIELDS, /"focus": \{"zh": "<想法：… 素材：… 手法：…>", "en": "<Idea: … Elements: … Technique: …>"\}, "application"/);
 });

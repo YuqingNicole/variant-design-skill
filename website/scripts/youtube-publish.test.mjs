@@ -72,3 +72,9 @@ test('--url screens one video even when the inbox file does not exist yet', asyn
   const summary = await run({ inbox, data, io, only });
   assert.equal(summary.entries.length, 1); assert.equal(JSON.parse(await fs.readFile(inbox, 'utf8')).candidates[0].status, 'published');
 });
+
+const PROMPTS = () => [buildPrompt(cand(1), '/s.jpg')];
+test('the prompt asks for the three-part note (idea, elements, technique)', () => {
+  for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
+  assert.match(PROMPTS()[0], /素材：<the characters, setting/);
+});

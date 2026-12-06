@@ -7,12 +7,12 @@ export const inspirationItems = [
     "url": "https://linear.app/",
     "source": "link-only",
     "focus": {
-      "zh": "主张 → 产品界面 → 工作流程",
-      "en": "Proposition → interface → workflow"
+      "zh": "想法：让产品本身当首屏主角，不点就知道它长什么样。素材：“The product development system for teams and agents”，一整块界面（侧栏、Faster app launch 任务、代理面板），四段流程，Changelog。手法：标题之后不放按钮，直接放界面；首屏唯一实心按钮是页头 Sign up。",
+      "en": "Idea: The product is the hero: you see what it looks like without clicking. Elements: \"The product development system for teams and agents\", a whole window (sidebar, a Faster app launch issue, an agent panel), four workflow sections, a Changelog. Technique: no button after the headline, just the interface; the only solid button is Sign up in the header."
     },
     "application": {
-      "zh": "让交付物尽早出现",
-      "en": "Show deliverables early"
+      "zh": "SaaS 首页：标题之后直接放一块带具体任务的真实界面",
+      "en": "SaaS homepages: follow the headline with a real interface showing one specific task"
     },
     "publisher": "Linear",
     "kind": "official-site",
@@ -222,17 +222,17 @@ export const inspirationItems = [
     "url": "https://teenage.engineering/",
     "source": "link-only",
     "focus": {
-      "zh": "产品家族与配件的展示关系",
-      "en": "Product families and accessories"
+      "zh": "想法：产品线多而专业，导航本身就像说明书。素材：黑色页头 products、store、latest、finder，各配线性图标和三行小字；2026 年 12 月正文是白色浮雕方块的降临节日历。手法：每个入口直接列出下一层，不用下拉。",
+      "en": "Idea: A large specialist range whose navigation reads like a manual. Elements: a black header, products, store, latest, finder, each with a line icon and three small sub-links; in December 2026 the body is an advent calendar of white embossed tiles. Technique: each entry lists its next level right there, no dropdown."
     },
     "application": {
-      "zh": "用清楚的层级组织专业产品",
-      "en": "Organize specialist products clearly"
+      "zh": "产品线多的品牌站：页头每个入口直接写出下一层",
+      "en": "Brand sites with many product lines: have each header entry spell out its next level"
     },
     "publisher": "teenage engineering",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-10-07",
+    "checkedAt": "2026-12-06",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-10-07T20:39:49+08:00"
@@ -2672,12 +2672,12 @@ export const inspirationItems = [
     "url": "https://x.com/emilkowalski/status/2119406396160540738",
     "source": "link-only",
     "focus": {
-      "zh": "手势的手感：拖拽的速度支持、带惯性的滑动、越界时的橡皮筋回弹",
-      "en": "How gestures feel: velocity-aware dragging, drags that carry momentum, rubber banding past the edge"
+      "zh": "想法：/gestures 技能，让手势有好手感。素材：前后对比的手机线框，三条指令：拖动关闭底部弹层、视频吸附四角、上拖有阻力。手法：Before 不动，After 跟手、吸附、回弹；作者说里面是做 Sonner 和 Vaul 学到的橡皮筋、速度和惯性。我们没试过这个技能。",
+      "en": "Idea: A /gestures skill for gestures that feel right. Elements: before-and-after phone wireframes for three prompts: swipe a sheet to dismiss, snap a video to corners, resist an upward drag. Technique: Before stays put while After follows, snaps and bounces back; the author says it holds the rubber banding, velocity and momentum he learned building Sonner and Vaul. We have not tried it."
     },
     "application": {
-      "zh": "做抽屉、底部弹层、轮播和可拖动卡片的手势；技能本身我们没有试过，这条只是发布帖",
-      "en": "Build gestures for drawers, bottom sheets, carousels and draggable cards; we have not tried the skill itself, this is its announcement post"
+      "zh": "抽屉、底部弹层和可拖动卡片：越界时加阻力，松手按速度吸附",
+      "en": "Drawers, bottom sheets and draggable cards: add resistance past the edge and snap by velocity on release"
     },
     "publisher": "Emil Kowalski (@emilkowalski)",
     "kind": "social-post",
@@ -2803,12 +2803,12 @@ export const inspirationItems = [
     "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
     "source": "link-only",
     "focus": {
-      "zh": "把花费换算成工作小时，用柔和的光而不是红色数字表达，作者称要“诚实但不让人沮丧”",
-      "en": "Spending shown as hours of work, lit softly instead of in red numbers; the author wanted it “honest without being depressing”"
+      "zh": "想法：把花费换算成工作小时，诚实但不让人沮丧。素材：“155h Work hours spent”点阵圆环，Rent 52h、Books 8h、Subscriptions 9h 等分类卡。手法：滑动换分类，圆环对应段点亮成该色；不用红色数字，只用柔和的光。",
+      "en": "Idea: Spending shown as hours of work, honest without being depressing. Elements: a dotted ring, \"155h Work hours spent\", category cards such as Rent 52h, Books 8h, Subscriptions 9h. Technique: swiping changes category and lights its arc in its colour; no red numbers, only soft light."
     },
     "application": {
-      "zh": "金融和健康类应用里，用不制造焦虑的方式呈现数字",
-      "en": "Presenting numbers in finance and health apps without causing anxiety"
+      "zh": "金融和健康类应用：换一种单位呈现数字，用光代替警示红",
+      "en": "Finance and health apps: present numbers in a different unit, and use light instead of warning red"
     },
     "publisher": "Anton Savitskiy (@uxuisavitskiy)",
     "kind": "social-post",
@@ -3034,12 +3034,12 @@ export const inspirationItems = [
     "url": "https://x.com/jakejfried/status/2119215525662273610",
     "source": "link-only",
     "focus": {
-      "zh": "手绘墨线动画：手、烛火和一只眼睛，配高饱和的红黄蓝色块",
-      "en": "A hand-drawn ink animation of hands, candles and an eye, in saturated reds, yellows and blues"
+      "zh": "想法：像版画的墨线动画，镜头穿过一连串画面。素材：合十的手、眼睛、旧电脑、林中小兽、蜡烛、玻璃罐，黑底点刻，只用红蓝黄白。手法：镜头推进到铺满画面的眼睛，再从眼睛转进下一幕。",
+      "en": "Idea: An ink animation like a print, the camera travelling through linked scenes. Elements: praying hands, eyes, an old computer, forest animals, candles, a jar, stipple on black in red, blue, yellow and white. Technique: the camera pushes into an eye that fills the frame and turns it into the next scene."
     },
     "application": {
-      "zh": "插画驱动的专题页、封面和海报动效",
-      "en": "Motion for illustration-led feature pages, covers and posters"
+      "zh": "插画驱动的专题页、封面和海报动效：用画面里的一个物件把镜头带进下一幕",
+      "en": "Motion for illustration-led features, covers and posters: use one object in the picture to carry the camera into the next scene"
     },
     "publisher": "Jake Fried (@jakejfried)",
     "kind": "social-post",
@@ -3133,12 +3133,12 @@ export const inspirationItems = [
     "url": "https://x.com/ann_nnng/status/2112494977637126157",
     "source": "link-only",
     "focus": {
-      "zh": "把更新日志做成可以揉皱的纸张，每条更新是一张纸",
-      "en": "A changelog turned into sheets of paper you can crumple, one sheet per update"
+      "zh": "想法：把无聊的更新日志变成能揉皱的纸。素材：每条更新一张彩色海报纸（“TWO More Models”“TOOLBOX”），手写粗体字，刻度时间轴，“Play all updates”。手法：纸团展开成海报，翻下一条再揉回去；拖时间轴逐张播放。",
+      "en": "Idea: A boring changelog turned into paper you can crumple. Elements: one coloured poster sheet per update (\"TWO More Models\", \"TOOLBOX\"), bold hand lettering, a tick-mark timeline, \"Play all updates\". Technique: a paper ball unfolds into the poster and crumples back for the next; dragging the timeline plays them in turn."
     },
     "application": {
-      "zh": "更新记录和发布说明页",
-      "en": "Changelogs and release-notes pages"
+      "zh": "更新记录和发布说明：每条一张实物感的纸，用时间轴串起来",
+      "en": "Changelogs and release notes: one tactile sheet per update, strung on a timeline"
     },
     "publisher": "Ann Nguyen (@ann_nnng)",
     "kind": "social-post",
@@ -4220,12 +4220,12 @@ export const inspirationItems = [
     "url": "https://x.com/nono_ai_archive/status/2120448953074286698",
     "source": "link-only",
     "focus": {
-      "zh": "一个虚构生鲜店的网站：首屏是几团模糊的水果色块和一个大号「98」，随后桃子、煎蛋、葱和购物袋由虚化渐渐对焦；商品列表悬停时该行放大并浮出商品图，详情页只剩名字、一张大图、价格和「Add to cart」。作者说明布局是自己的，交互由 Claude（Opus 5.5）生成",
-      "en": "A website for a make-believe grocery: the first screen is a few blurred fruit-coloured blobs and a big “98”, then a peach, a fried egg, spring onions and a shopping bag come into focus; hovering a row of the product list enlarges it and floats the product image, and a detail page keeps only the name, one big picture, a price and “Add to cart”. The author says the layout is theirs and the interactions were generated by Claude (Opus 5.5)"
+      "zh": "想法：虚构的“柔软”生鲜店，商品先模糊，下单才对焦。素材：模糊水果色块、“Soft groceries, delivered.”、桃子、煎蛋、葱、商品表、“Add to cart”。手法：作者说布局是自己的闲置设计，交互交给 Claude（Opus 5.5）生成；悬停整行放大浮出商品图，图由虚到实。",
+      "en": "Idea: A make-believe \"soft\" grocery where products start blurred and focus as you order. Elements: blurred fruit blobs, \"Soft groceries, delivered.\", a peach, an egg, spring onions, a product list, \"Add to cart\". Technique: the author says the layout is a spare design of theirs and Claude (Opus 5.5) generated the interactions; a hovered row enlarges and floats its product, pictures go from blur to sharp."
     },
     "application": {
-      "zh": "小型电商的留白版式和虚化对焦的加载感",
-      "en": "White-space layouts and blur-to-focus loading for small shops"
+      "zh": "小型电商：留白排版加由虚到实的图片，让加载本身成为品牌",
+      "en": "Small shops: white-space layouts with blur-to-sharp pictures, so loading itself becomes the brand"
     },
     "publisher": "노노아카이브 (@nono_ai_archive)",
     "kind": "social-post",
@@ -4757,12 +4757,12 @@ export const inspirationItems = [
     "url": "https://x.com/egorvert/status/2118372794568450289",
     "source": "link-only",
     "focus": {
-      "zh": "把官网首屏做成一块会飘动的地毯：标题、说明和按钮都是真实的 HTML，用 canvas 印到 WebGL 模拟的织物上，鼠标掠过时布料卷起、抖动再铺平，绿色的卷草纹理一直在",
-      "en": "A homepage hero turned into a rug that moves: the headline, copy and button are real HTML printed through canvas onto WebGL-simulated fabric, which curls, shakes and settles as the pointer passes, the green scroll pattern staying put"
+      "zh": "想法：把首屏做成一块真的织物，鼠标碰到会动。素材：绿色卷草纹地毯，衬线标题“Simulate decisions that matter for you”和按钮。手法：作者用 HTML-in-canvas API 把真实 HTML 印到 WebGL 布料上，标题还能逐字打出；鼠标掠过时布料卷起、像窗帘被提起再落平。",
+      "en": "Idea: The hero as a real piece of fabric that moves when touched. Elements: a green scroll-pattern rug, a serif headline \"Simulate decisions that matter for you\" and a button. Technique: the author prints real HTML onto WebGL cloth through the HTML-in-canvas API, so the headline still types out; the pointer curls the cloth, lifts it like a curtain and lets it settle."
     },
     "application": {
-      "zh": "首屏的实体材质化处理",
-      "en": "Giving a first screen a physical material"
+      "zh": "首屏的材质化：把真实 HTML 印到物理模拟的材质上，文字仍然是活的",
+      "en": "Giving a first screen a material: print real HTML onto a simulated material, with the text still live"
     },
     "publisher": "Egor (@egorvert)",
     "kind": "social-post",
@@ -5335,12 +5335,12 @@ export const inspirationItems = [
     "url": "https://x.com/shuding/status/2115082810738479363",
     "source": "link-only",
     "focus": {
-      "zh": "看如何把 Dashboard 布局写成数学函数：padding 对 UI 的梯度箭头、页面高度随视口宽度跳变的断点图、用 sigmoid 平滑断点，以及卡片网格的完整公式表。",
-      "en": "Study how a dashboard layout is written as a math function: arrows for the gradient of the UI with respect to padding, page height jumping at viewport-width breakpoints, a sigmoid that smooths those breakpoints, and a full formula sheet for the card grid."
+      "zh": "想法：把 UI = f(props) 当真，把 Dashboard 组件编译成数学函数。素材：梯度曲面、梯度下降、可行区、最短路径、高度随视口跳变的曲线、等距卡片网格，结尾“The Calculus of Interfaces”。手法：每帧一张图配一行公式；作者说受 @_chenglou 的 Handwired 启发。",
+      "en": "Idea: Take UI = f(props) literally and compile a dashboard into a math function. Elements: a gradient surface, gradient descent, a feasible region, a shortest path, height jumping with viewport width, an isometric card grid, ending on \"The Calculus of Interfaces\". Technique: one chart and one formula per frame; the author credits @_chenglou's Handwired."
     },
     "application": {
-      "zh": "响应式布局与断点设计",
-      "en": "Responsive layout and breakpoint design"
+      "zh": "响应式布局和断点：把布局写成随视口变化的函数，就能画出跳变再抹平",
+      "en": "Responsive layout and breakpoints: write the layout as a function of the viewport, so its jumps can be plotted and smoothed"
     },
     "publisher": "Shu (@shuding)",
     "kind": "social-post",
@@ -5367,12 +5367,12 @@ export const inspirationItems = [
     "url": "https://x.com/kyleanthony/status/2115500002349121831",
     "source": "link-only",
     "focus": {
-      "zh": "Kyle Anthony Miller 团队为 Suhail 的新公司 Particle 打造的品牌识别：可研究斜线条纹球体标志，以及橙、绿、粉、青、黄等高饱和色带叠加的扫描故障感。系统配合衬线字标与等宽小字标注，并延展到网站首页、海报、作文本封面和徽章。",
-      "en": "Kyle Anthony Miller's team's identity for Suhail's new company, Particle. Study the diagonal-striped sphere mark and the stacked, glitch-like scanline bands in saturated orange, green, pink, cyan and yellow. The system pairs a serif wordmark with small monospace labels and carries across a website homepage, posters, composition-notebook covers and patches."
+      "zh": "想法：给推理公司 Particle 做一套像扫描信号的识别。素材：条纹球体标志、衬线字标、橙绿粉青黄色带、等宽小字；官网、作文本、徽章、海报。手法：条纹球和色带错位叠印出故障感，同一组元素从网页铺到周边。",
+      "en": "Idea: An identity for the inference company Particle that looks like a scanned signal. Elements: a striped sphere mark, a serif wordmark, orange, green, pink, cyan and yellow bands, mono labels; a website, notebooks, patches, a poster. Technique: sphere and bands overprinted out of register for a glitch, the same few elements carried from web to merchandise."
     },
     "application": {
-      "zh": "科技公司品牌系统与官网视觉",
-      "en": "Tech brand identity systems and website visuals"
+      "zh": "科技公司品牌系统：少数几个元素错位叠印，从网页一路延展到周边",
+      "en": "Tech brand systems: overprint a few elements out of register and carry them from the website to merchandise"
     },
     "publisher": "Kyle Anthony Miller (@kyleanthony)",
     "kind": "social-post",
@@ -5721,12 +5721,12 @@ export const inspirationItems = [
     "url": "https://geoform.co/",
     "source": "link-only",
     "focus": {
-      "zh": "整页只用超大黑色无衬线字铺满白底，3D 产品小渲染图（瓶、罐、袋、香蕉、笔记本）嵌在单词中间，把字拆开 → 开场句 \"Geoform® is a multi-disciplinary design studio. Twenty-six years of making the things people pick up, plug in, tap on and take home.\" → 服务清单用同样手法连排成一段：\"Package design. Interface design. … Copywriting.\" → \"Global clients.\" 段落接续，同一节奏贯穿全页",
-      "en": "Giant black sans type fills a white page, with small 3D product renders (bottles, jars, pouches, a banana, a laptop) set inside words, splitting them → intro \"Geoform® is a multi-disciplinary design studio. Twenty-six years of making the things people pick up, plug in, tap on and take home.\" → services run as one paragraph, same treatment: \"Package design. Interface design. … Copywriting.\" → \"Global clients.\" continues it"
+      "zh": "想法：工作室做“人们拿起、插上、带回家的东西”，就把这些东西塞进字里。素材：白底超大黑色无衬线字，瓶、罐、袋、香蕉、电脑的小 3D 渲染。手法：渲染图插在单词中间把字拆开，整页只用这一招。",
+      "en": "Idea: The studio makes \"the things people pick up, plug in and take home\", so it puts them inside the words. Elements: giant black sans on white, small 3D renders of bottles, jars, pouches, a banana, a laptop. Technique: renders sit inside words, splitting them, and that one move runs the whole page."
     },
     "application": {
-      "zh": "设计工作室首页，纯文字排版加产品图点缀",
-      "en": "Design studio homepages: type-only layout with product-render accents"
+      "zh": "设计工作室首页：纯文字排版里插入产品小图，一个手法用到底",
+      "en": "Studio homepages: set small product renders inside type-only paragraphs and use that one move throughout"
     },
     "publisher": "GEOFORM®",
     "kind": "official-site",
@@ -5769,12 +5769,12 @@ export const inspirationItems = [
     "url": "https://x.com/duckwhocodes/status/2124169434998939918",
     "source": "link-only",
     "focus": {
-      "zh": "一本立体书式的房间浏览：点左右箭头翻页，纸页沿折线展开成等距视角的房间（卧室、浴室、厨房、阳台），蓝色手绘描线加淡彩填色，底部用手写体标出房间名；翻到下一间时，上一间折回纸面，下一间从纸里立起来。",
-      "en": "A pop-up book of rooms: the left and right arrows turn the page, and the paper unfolds along its creases into an isometric room (bedroom, bathroom, kitchen, balcony) drawn in blue hand-drawn lines with soft colour fills and labelled in handwriting below; moving on folds one room flat as the next rises out of the page."
+      "zh": "想法：把看房间做成翻一本立体书。素材：①卧室 ②浴室 ③厨房 ④阳台，蓝色手绘线加淡彩，手写房间名。手法：翻页时纸沿折线立起成房间，上一间同时折回纸面。",
+      "en": "Idea: Browsing rooms becomes turning a pop-up book. Elements: ① bedroom ② bathroom ③ kitchen ④ balcony, in blue hand-drawn lines with soft fills, handwritten labels. Technique: turning the page raises the paper along its creases into the room as the last one folds flat."
     },
     "application": {
-      "zh": "用折叠和展开做分步浏览或空间介绍的转场",
-      "en": "Fold-and-unfold transitions for step-by-step browsing or presenting spaces"
+      "zh": "分步浏览或空间介绍：用折叠和展开做页与页之间的转场",
+      "en": "Step-by-step browsing or presenting spaces: use folding and unfolding as the transition between pages"
     },
     "publisher": "Dakshie (@duckwhocodes)",
     "kind": "social-post",
@@ -5897,12 +5897,12 @@ export const inspirationItems = [
     "url": "https://fojcikdominik.com/",
     "source": "link-only",
     "focus": {
-      "zh": "加载条走完后进入暗色 CRT 网格，像素化的人脸在网格里浮现，左侧“DOMINIK FOJCIK // PORTFOLIO”，右侧小号等宽字“Independent design engineer building stunning websites for ambitious startups and worldwide brands” → 向下滚动转入亮白的弧形隧道，左侧固定“SELECTED WORK”编号索引，圆点随滚动标出当前项目 → 每个案例装在一块弯曲、带扫描线和噪点的显像管屏幕里依次推进：“[01] Salesforce AI Trust Map”“[02] Triar”“[03] Catalogue”“[04] Revelium / Milkmaid”，屏幕之间有斜切的面板掠过。研究如何用一个 CRT 隐喻贯穿首屏和全部案例。",
-      "en": "After a loading bar, a dark CRT grid where a pixelated face resolves, \"DOMINIK FOJCIK // PORTFOLIO\" at left and small mono \"Independent design engineer building stunning websites for ambitious startups and worldwide brands\" at right → scrolling turns into a bright, curved white tunnel with a fixed \"SELECTED WORK\" numbered index whose bullet tracks the active project → each case advances inside a curved, scanlined, noisy CRT screen: \"[01] Salesforce AI Trust Map\", \"[02] Triar\", \"[03] Catalogue\", \"[04] Revelium / Milkmaid\", with slanted panels sweeping between them. Study how one CRT metaphor carries from the hero through every case."
+      "zh": "想法：用 CRT 显像管当隐喻，把首屏和全部案例串成一台设备。素材：CRT 网格里的像素人脸、“SELECTED WORK”编号索引、装在弯曲屏幕里的四个案例。手法：屏幕带扫描线和噪点，每滚一步推进一个案例，斜切面板掠过，索引圆点跟着走。",
+      "en": "Idea: A CRT screen as the metaphor that turns the hero and every case into one device. Elements: a pixelated face in a CRT grid, a \"SELECTED WORK\" numbered index, four cases inside curved screens. Technique: scanlines and noise on every screen, one case per scroll step with slanted panels sweeping past, and the index bullet follows."
     },
     "application": {
-      "zh": "设计师与开发者作品集的沉浸式案例展示",
-      "en": "Immersive case-study scrolling for designer and developer portfolios"
+      "zh": "设计师和开发者作品集：选一个物件当隐喻，让每个案例都装在它里面",
+      "en": "Designer and developer portfolios: pick one object as the metaphor and put every case inside it"
     },
     "publisher": "Dominik Fojcik",
     "kind": "official-site",
@@ -6026,12 +6026,12 @@ export const inspirationItems = [
     "url": "https://x.com/ayushsoni_io/status/2125586059727884760",
     "source": "link-only",
     "focus": {
-      "zh": "一个 6 秒的品牌整理视频，给个人 AI 模型「Second」做的识别：画面主体是粗笔刷画的天空、草坡和沙滩，几个小人在坡上散步、看书、放风筝；文字都是细的白色或黑色衬线体，一两行短句压在插画上或放在白卡片里，讲的是帮你开始做事、记住你的习惯和在意的东西。同一套画和字铺到海报、发布会邀请函、户外广告牌、黑色笔记本、带黑色火漆封口的白信封和黑色信封、徽章贴纸上；还有一页黑底上只刷了一道草地，配一句短标语。这条帖子引用了作者早 4 天发的深色版本：黑底上的手写日程、整幅绿色草地上的一句白字，以及铅笔、风筝、椅子、树等一组同样笔触的小图标。",
-      "en": "A 6-second roundup of an identity for “Second”, a personal AI model. The core is loose, brushy paintings of sky, grassy slopes and beach, with small figures walking, reading and flying a kite. Type is a thin serif in white or black: one or two short lines set over the paintings or on white cards, about getting started on things and remembering your habits and what you care about. The same paintings and type carry onto posters, a launch-party invite, a street billboard, a black notebook, a white envelope with a black wax seal and a black envelope, and pin badges; one frame is a single stroke of grass on black with a short tagline. The post quotes a dark-mode take the author shared four days before it: handwritten schedule notes on black, one white line over a full field of green, and a set of small icons (pencil, kite, chair, tree) in the same brushwork."
+      "zh": "想法：给个人 AI 模型“Second”做温和的识别：帮你开始、记住你在意的事。素材：笔刷画的天空、草坡和小人，细衬线短句；海报、邀请函、广告牌、笔记本、火漆信封、徽章。手法：一种笔触加一款细衬线撑起全部物料，一页黑底只刷一道草地配标语。",
+      "en": "Idea: A gentle identity for \"Second\", a personal AI model that helps you start and remembers what you care about. Elements: brushy skies, slopes and small figures, short thin-serif lines; posters, invites, a billboard, a notebook, wax-sealed envelopes, badges. Technique: one brushstroke and one thin serif carry everything; one frame is a single stroke of grass on black with a tagline."
     },
     "application": {
-      "zh": "让一种手绘笔触和一款细衬线字撑起整套品牌，从海报到信封都认得出来",
-      "en": "Letting one painted brushstroke and one thin serif carry a whole identity, recognisable from poster to envelope"
+      "zh": "品牌识别：一种手绘笔触加一款细衬线，从海报到信封都认得出来",
+      "en": "Brand identities: one painted brushstroke and one thin serif, recognisable from poster to envelope"
     },
     "publisher": "Ayush Soni (@ayushsoni_io)",
     "kind": "social-post",
@@ -6123,12 +6123,12 @@ export const inspirationItems = [
     "url": "https://x.com/aura_uniiiii/status/2126107363191234774",
     "source": "link-only",
     "focus": {
-      "zh": "一段 10 秒的横屏对比视频，画面竖着分成四栏，分别标着 Python、Motion Canvas、Three.js 和 Blender，四栏放的是同一个场景：一架驮着小纸箱的纸飞机掠过绿色山坡，天上有大朵的云，坡上有风车、小房子和蒲公英。Python 那栏像带颗粒的手绘水彩；Motion Canvas 那栏是描边的扁平插画，旁边浮着一张 easeOutElastic 缓动曲线小卡，还蹦出 WHOOSH! 这样的漫画字；Three.js 那栏是通透的实时 3D，飞机拖出一道蓝色光圈；Blender 那栏是完整渲染的 3D，云更厚、草更密，飞机拖着长长的白色烟迹。片尾四栏的分界消失，拼成一整片连续的风景。作者说视频是她用 Claude 做的，Blender 每次迭代要等三四十分钟。",
-      "en": "A 10-second landscape comparison split into four vertical panels labelled Python, Motion Canvas, Three.js and Blender, each showing the same scene: a paper plane carrying a small parcel over green hills, with big clouds, a windmill, a small house and dandelions. The Python panel looks like grainy hand-painted watercolour; the Motion Canvas panel is outlined flat illustration with a floating easeOutElastic easing-curve card and comic words like WHOOSH!; the Three.js panel is airy real-time 3D, the plane trailing a blue glowing ring; the Blender panel is fully rendered 3D with thicker clouds, denser grass and a long white smoke trail. At the end the panel borders vanish and the four strips join into one continuous landscape. The author says she made it with Claude, and that each Blender iteration took thirty to forty minutes to render."
+      "zh": "想法：同样用 Claude 做视频，为何有的像动画电影、有的像 PPT。素材：纸飞机掠过山坡的同一场景，四栏 ①Python 水彩 ②Motion Canvas 扁平描边 ③Three.js 实时 3D ④Blender 完整渲染。手法：作者让 Claude 在四种工具里做同一个镜头，并排播放，结尾拼成一幅；Blender 每次迭代要等三四十分钟。",
+      "en": "Idea: Why some Claude-made videos look like animated films and others like slides. Elements: one scene, a paper plane over hills, in four panels: ① Python watercolour ② Motion Canvas flat outlines ③ Three.js real-time 3D ④ Blender full render. Technique: the author had Claude build the same shot in four tools, played side by side and merged at the end; each Blender iteration took thirty to forty minutes."
     },
     "application": {
-      "zh": "让同一个镜头在四种工具里并排跑，再把分栏拼成一幅画，差别不用解释就看得出",
-      "en": "Running one shot side by side in four tools, then merging the panels into one picture, so the differences need no explanation"
+      "zh": "工具和风格对比：同一个镜头并排跑，再拼成一幅，差别不用解释",
+      "en": "Comparing tools or styles: run one shot side by side, then merge the panels, so the differences need no explanation"
     },
     "publisher": "Mimo🍀 (@aura_uniiiii)",
     "kind": "social-post",
@@ -6188,12 +6188,12 @@ export const inspirationItems = [
     "url": "https://uxcrunch.co.uk/",
     "source": "link-only",
     "focus": {
-      "zh": "首屏为橙红满版，左上角是品牌标志，右侧是巨大的黑色“100%”加载数字 → 黑底中央是胶囊式导航（Event、Idea、Values、Archive、About、Contact），当前项以橙色高亮；“(IDEA)”标签下是一段低对比度的大字宣言，其中“thinkers”“speakers”“leaders”分别着蓝、黄、红色 → 滚动后宣言转为高亮，字母围绕中心标志呈旋涡状散开、旋转，属于滚动驱动的动态排版。",
-      "en": "Full-bleed orange-red opener with the logo top left and a giant black \"100%\" loading counter → black section with a centred pill nav (Event, Idea, Values, Archive, About, Contact), the active item in orange; a dim oversized statement sits under an \"(IDEA)\" label, with \"thinkers\", \"speakers\" and \"leaders\" in blue, yellow and red → on scroll the statement lights up and its letters swirl around the central logo mark as scroll-driven kinetic type."
+      "zh": "想法：活动宣言，读着读着字被吸进标志。素材：橙红开场和“100%”加载数字，黑底胶囊导航，“(IDEA)”下低对比大字，三个关键词着蓝黄红。手法：滚动时宣言逐字点亮，字母再绕中心标志旋涡状散开。",
+      "en": "Idea: An event manifesto whose words get pulled into the logo as you read. Elements: an orange-red opener with a \"100%\" counter, a pill nav on black, a dim statement under \"(IDEA)\" with three words in blue, yellow and red. Technique: scrolling lights it word by word, then the letters swirl around the central mark."
     },
     "application": {
-      "zh": "活动或品牌官网的宣言区与滚动动态排版",
-      "en": "Manifesto sections and scroll-driven kinetic type for event or brand sites"
+      "zh": "活动和品牌站的宣言区：滚动驱动的逐字点亮和动态排版",
+      "en": "Manifesto sections for event and brand sites: scroll-driven word-by-word lighting and kinetic type"
     },
     "publisher": "UX Crunch",
     "kind": "official-site",
@@ -6284,12 +6284,12 @@ export const inspirationItems = [
     "url": "https://seeingdouble.beer/",
     "source": "link-only",
     "focus": {
-      "zh": "奶油色首屏：黑线与琥珀线错位叠印的眼睛插画和\"SEEING DOUBLE\"双层标题 → 泡沫波浪边进入琥珀色区块\"NOW POURING: IPA\"，\"EACH BEER HIDES ITS OWN COLOR.\"，插画只剩黑线 → 再一道波浪边进入黑色区块\"NOW POURING: STOUT\"，\"I HAVE NO IDEA WHAT THIS IS YET.\"，只剩琥珀线条的星星，右侧圆点导航随区块变色。",
-      "en": "Cream hero: an eye drawn in offset black and amber lines over a doubled \"SEEING DOUBLE\" title → foamy wave edge into amber \"NOW POURING: IPA\", \"EACH BEER HIDES ITS OWN COLOR.\", only the black lines remain → wave into black \"NOW POURING: STOUT\", \"I HAVE NO IDEA WHAT THIS IS YET.\", only amber stars remain; the side dot nav changes colour with each section."
+      "zh": "想法：品牌叫“Seeing Double”，一幅双色插画随滚动拆成两层。素材：奶油底，黑线和琥珀线叠印的眼睛；“NOW POURING: IPA”琥珀区，“STOUT”黑区。手法：泡沫波浪边分隔区块，每款酒只留一种颜色的线，圆点导航跟着变色。",
+      "en": "Idea: A brand called Seeing Double, so one two-ink illustration splits into layers as you scroll. Elements: an eye in offset black and amber lines on cream; an amber \"NOW POURING: IPA\" section, a black \"STOUT\" one. Technique: foamy wave edges between sections, one ink per beer, and the dot nav changes colour with it."
     },
     "application": {
-      "zh": "双色插画叙事、产品对比页、饮品与包装品牌站",
-      "en": "Two-ink illustration stories, product comparison pages, drink and packaging brand sites"
+      "zh": "饮品与包装品牌站、产品对比页：一幅双色插画按产品拆成单色",
+      "en": "Drink and packaging brand sites and product comparisons: split one two-ink illustration into a single ink per product"
     },
     "publisher": "Seeing Double",
     "kind": "official-site",
@@ -7596,12 +7596,12 @@ export const inspirationItems = [
     "url": "https://hemstacks.antikythera.org/",
     "source": "link-only",
     "focus": {
-      "zh": "左上固定黑卡：「antikythera journal / HEMISPHERICAL STACKS」、DOI 与「More Info」→ 全屏模糊三维城市，中部衬线摘要，右侧等宽作者 × 篇名索引只亮一行（「IRIS CARVER — THE TELOS PROJECT」）→ 每滚一步亮起下一行，整屏换成紫色、玫红色的另一座场景 → 底部箭头与「START READING」。",
-      "en": "A black card fixed top left: 'antikythera journal / HEMISPHERICAL STACKS', a DOI and 'More Info' → a full-screen blurred 3D city, a serif excerpt in the middle and a mono author × title index on the right with one row lit ('IRIS CARVER — THE TELOS PROJECT') → each scroll step lights the next row and swaps the screen to another scene in violet or rose → arrows and 'START READING' at the bottom."
+      "zh": "想法：期刊目录做成一次滚动，每篇一座场景。素材：固定黑卡“HEMISPHERICAL STACKS”、模糊三维城市、衬线摘要、等宽“作者 × 篇名”索引。手法：每滚一步亮起索引下一行，整屏换成紫色或玫红的另一座场景。",
+      "en": "Idea: A journal's contents as one scroll, a scene per paper. Elements: a fixed black \"HEMISPHERICAL STACKS\" card, a blurred 3D city, a serif excerpt, a mono author × title index. Technique: each scroll step lights the next index row and swaps the screen to another scene in violet or rose."
     },
     "application": {
-      "zh": "期刊与文集目录页、研究机构专题、多篇章叙事入口",
-      "en": "Journal and anthology contents pages, research features, entry pages for multi-chapter stories"
+      "zh": "期刊、文集和研究专题的目录页：滚动一步换一篇，索引和场景一起变",
+      "en": "Contents pages for journals, anthologies and research features: one paper per scroll step, the index and the scene changing together"
     },
     "publisher": "Hemispherical Stacks",
     "kind": "official-site",
@@ -7764,12 +7764,12 @@ export const inspirationItems = [
     "url": "https://gt-standard.com/",
     "source": "link-only",
     "focus": {
-      "zh": "整页信号橙红底，左上灰色文件夹式标签「standard」，右上「try / buy」→ 巨大黑色小写字标「gt standard」→「① design ② system ③ platform」三栏下各放一个小写 a：带贝塞尔锚点的轮廓、错位叠层的轮廓、完成的字形 →「about」：大号粗体「gt standard is a contemporary response to the pursuit of typographic standardization…」，下面两栏小字说明三种视觉尺寸、六种宽度和可变字体 → 黑色「design」标签页引出「Concept」段落。",
-      "en": "A signal red-orange page with a grey folder tab 'standard' top left and 'try / buy' top right → a huge black lowercase wordmark 'gt standard' → '① design ② system ③ platform', each above a lowercase a: an outline with bezier points, a layered offset outline, the finished glyph → 'about': large bold 'gt standard is a contemporary response to the pursuit of typographic standardization…' with two small columns on three optical sizes, six widths and variable fonts → a black 'design' tab opening the 'Concept' section."
+      "zh": "想法：用“设计、系统、平台”三步讲清一款字体怎么造。素材：信号橙红底、文件夹标签、巨大小写字标“gt standard”、三个小写 a。手法：同一个字母分三步：带锚点的轮廓、错位叠层、完成字形；文件夹标签当章节导航。",
+      "en": "Idea: Explain in three steps, design, system, platform, how a typeface is built. Elements: a signal red-orange page, folder tabs, a huge lowercase \"gt standard\", three lowercase a's. Technique: one letter in three stages, an outline with bezier points, layered offsets, the finished glyph; folder tabs are the section navigation."
     },
     "application": {
-      "zh": "字体发布小站、单一产品介绍页、用三步讲清构造的说明页",
-      "en": "Typeface launch minisites, single-product pages, three-step explainers"
+      "zh": "字体发布站和单品介绍页：用同一个对象分三步展示构造",
+      "en": "Typeface launch sites and single-product pages: show the construction in three stages of the same object"
     },
     "publisher": "GT Standard",
     "kind": "official-site",
@@ -7836,12 +7836,12 @@ export const inspirationItems = [
     "url": "https://waterworksproject.nl/",
     "source": "link-only",
     "focus": {
-      "zh": "点开「( ENTER )」后：整屏电光蓝底上一幅灰色日本地图，54 个录音地点画成白色圆圈，大小不一 → 左上「WATERWORKS ( ABOUT ) / JP」，右上「54 LOCATIONS」「( SEE ALL )」→ 左下半透明播放条：缩略图、正在播放的「夜の虫 INSECTS CHIRPING AT NIGHT」、「LINK」，下一行「PREV / PAUSE / 0:08 / 02:25 / NEXT」→ 右下点阵小地图标出当前视野，配指北、放大、缩小与「OFF」按钮。全站只有蓝、灰、白与一种等宽字体。",
-      "en": "After '( ENTER )': a grey map of Japan on an electric blue screen, 54 recording locations drawn as white circles of different sizes → 'WATERWORKS ( ABOUT ) / JP' top left, '54 LOCATIONS' and '( SEE ALL )' top right → a translucent player bottom left: a thumbnail, the recording now playing, '夜の虫 INSECTS CHIRPING AT NIGHT', and 'LINK', then 'PREV / PAUSE / 0:08 / 02:25 / NEXT' → a dot-grid minimap bottom right marking the current view, with north, zoom in, zoom out and 'OFF'. Only blue, grey, white and one mono face throughout."
+      "zh": "想法：地图就是声音档案的目录，边看地点边听。素材：电光蓝底灰色日本地图、54 个白色圆圈、左下播放条、右下点阵小地图。手法：圆圈大小标出录音点，全站只用蓝、灰、白和一种等宽字体，像仪器面板。",
+      "en": "Idea: The map is the index of a sound archive: look at places while you listen. Elements: a grey map of Japan on electric blue, 54 white circles, a player bottom left, a dot-grid minimap bottom right. Technique: circle sizes mark the recordings, and only blue, grey, white and one mono face are used, like an instrument panel."
     },
     "application": {
-      "zh": "声音与影像档案、以地图为索引的文化项目、录音与播客合集",
-      "en": "Sound and image archives, cultural projects indexed by a map, field-recording and podcast collections"
+      "zh": "声音、影像档案和以地图为索引的文化项目：地图当目录，播放器常驻",
+      "en": "Sound and image archives and map-indexed cultural projects: make the map the index and keep the player on screen"
     },
     "publisher": "Waterworks",
     "kind": "official-site",
@@ -8092,12 +8092,12 @@ export const inspirationItems = [
     "url": "https://linear.app/changelog",
     "source": "link-only",
     "focus": {
-      "zh": "黑底左上角一个大字「Now」，下面一行筛选：All、Changelog、Product launches、From the team、From the community、Press，右侧搜索框和订阅铃铛 → 每条更新左边一列小字日期（当前条前有红点），右边是标题、一张深色的产品图、几段说明 → 说明之后 Fixes、Improvements、Keyboard shortcuts、API、MCP server 各收成一行，可以展开 → 下一条照同样的格式排下去",
-      "en": "A big \"Now\" top left on black, with one row of filters below (All, Changelog, Product launches, From the team, From the community, Press) and a search field and subscribe bell on the right → each update has a narrow column of small dates on the left (a red dot on the current one) and on the right a title, one dark product image and a few paragraphs → after the text, Fixes, Improvements, Keyboard shortcuts, API and MCP server each fold into one expandable row → the next update repeats the same format"
+      "zh": "想法：很长的更新日志也能一眼扫完。素材：大字“Now”、一行筛选、左列日期（当前条红点）、右列标题、产品图和说明。手法：每条后面的 Fixes、Improvements、API 等各收成一行可展开，下一条重复同一格式。",
+      "en": "Idea: A very long changelog that still scans at a glance. Elements: a big \"Now\", a filter row, dates in a left column (a red dot on the current one), a title, product image and text on the right. Technique: Fixes, Improvements, API and the rest each fold into one expandable row, and every update repeats the format."
     },
     "application": {
-      "zh": "更新日志页：日期单独一列、正文一列，次要的修复和改进收成可展开的行，长页面也好扫读",
-      "en": "Changelog pages: dates in their own column, the story in another, and minor fixes and improvements folded into expandable rows so a long page stays scannable"
+      "zh": "更新日志页：日期单独一列，次要修复收成可展开的行",
+      "en": "Changelog pages: give dates their own column and fold minor fixes into expandable rows"
     },
     "publisher": "Linear",
     "kind": "official-site",
@@ -8120,12 +8120,12 @@ export const inspirationItems = [
     "url": "https://screen.studio/",
     "source": "link-only",
     "focus": {
-      "zh": "黑底居中渐变紫的应用图标和 Product Hunt「#1 Product of the Day」徽章，大标题「Beautiful screen recordings, in minutes.」，一句点出 zooms、motion、sound、framing 的说明和紫色「Download for Mac」→ 往下是编辑器本身：录下的表格操作画面带圆角人像画中画，底部一条黄色缩放轨和一条紫色剪辑轨，右侧面板是背景壁纸和边距滑块 → 播放时画面跟着光标放大，时间轴上的缩放段落和画面同步",
-      "en": "A violet gradient app icon and a Product Hunt \"#1 Product of the Day\" badge centred on black, the headline \"Beautiful screen recordings, in minutes.\", one line naming zooms, motion, sound and framing, and a violet \"Download for Mac\" → below, the editor itself: a recorded spreadsheet session with a rounded webcam bubble, a yellow zoom track and a violet clip track along the bottom, and a right panel of backdrop wallpapers and padding sliders → as it plays the frame zooms after the cursor, in step with the zoom segments on the timeline"
+      "zh": "想法：不列功能，让编辑器自己演示“几分钟做出好看的录屏”。素材：紫色图标、“Beautiful screen recordings, in minutes.”、录下的表格操作、人像画中画、黄色缩放轨。手法：首页嵌一段会播放的编辑器，画面跟着光标放大时，时间轴上的缩放段落同步走。",
+      "en": "Idea: Skip the feature list and let the editor show \"beautiful screen recordings, in minutes\". Elements: a violet icon, the headline, a recorded spreadsheet session, a webcam bubble, a yellow zoom track. Technique: the homepage embeds the editor playing, and as the frame zooms after the cursor the zoom segments on the timeline move in step."
     },
     "application": {
-      "zh": "编辑器类产品首页：直接放能播放的编辑器，让时间轴上的轨道和画面变化对得上",
-      "en": "Editor product homepages: show the editor playing, with the timeline tracks matching what happens in the frame"
+      "zh": "编辑器类产品首页：放一段能播放的编辑器，让时间轴和画面变化对得上",
+      "en": "Editor product homepages: embed the editor playing, with the timeline matching what happens in the frame"
     },
     "publisher": "Screen Studio",
     "kind": "official-site",
@@ -8232,12 +8232,12 @@ export const inspirationItems = [
     "url": "https://vercel.com/pricing",
     "source": "link-only",
     "focus": {
-      "zh": "浅灰底左对齐大标题「Scale your app, control your costs」→ 三列 Hobby $0、Pro $20（带「Popular」小标，背景是白色）、Enterprise Custom，每条功能前一个线性图标 → 对比表的吸顶表头里，方案名左边放了一个「Search feature...」搜索框，下面按 Vercel Network、Configurable Routing、Vercel Firewall 分组，用量写成具体数字和单价",
-      "en": "A left-aligned headline on light grey, \"Scale your app, control your costs\" → three columns, Hobby $0, Pro $20 (with a small \"Popular\" tag on a white background) and Enterprise Custom, each feature led by a line icon → in the sticky header of the comparison table, a \"Search feature...\" field sits left of the plan names; below, groups such as Vercel Network, Configurable Routing and Vercel Firewall, with usage written as exact numbers and unit prices"
+      "zh": "想法：功能很多的定价页也要马上找到自己那一行。素材：“Scale your app, control your costs”，Hobby / Pro（“Popular”）/ Enterprise 三列，按产品分组的对比表。手法：吸顶表头里放“Search feature...”搜索框，用量写成具体数字和单价。",
+      "en": "Idea: A pricing page with many features where you still find your row at once. Elements: \"Scale your app, control your costs\", Hobby / Pro (\"Popular\") / Enterprise columns, a comparison table grouped by product. Technique: a \"Search feature...\" field in the sticky header, and usage as exact numbers and unit prices."
     },
     "application": {
-      "zh": "功能项很多的对比表：把搜索框放进吸顶表头，按产品分组，用量写成具体数字",
-      "en": "Comparison tables with many rows: put a search field in the sticky header, group rows by product, and write usage as exact numbers"
+      "zh": "行数很多的对比表：把搜索框放进吸顶表头，按产品分组",
+      "en": "Comparison tables with many rows: put a search field in the sticky header and group rows by product"
     },
     "publisher": "Vercel",
     "kind": "official-site",
@@ -8344,12 +8344,12 @@ export const inspirationItems = [
     "url": "https://www.danielyesung.com/",
     "source": "link-only",
     "focus": {
-      "zh": "加载屏：柔和渐变背景上的白模等距地图，首尔→西雅图→奥斯汀→纽约串成一条路，下方写着“Building a small world of the cities I've lived in…” → 进入有完整材质的首尔小岛（宫殿、南山塔、“서울 SEOUL”牌匾）→ 介绍卡“Hi, I'm Daniel”，提示“Click anywhere to walk. The red pins are my work”，两个按钮“Look around / See my work” → 右上导航 About me / Work / Résumé，左下作品计数“0/14”。",
-      "en": "Loading screen: an untextured isometric map on a soft gradient, Seoul→Seattle→Austin→New York joined into one path, under \"Building a small world of the cities I've lived in…\" → the fully textured Seoul island (palace, Namsan tower, a \"서울 SEOUL\" sign) → intro card \"Hi, I'm Daniel\" with \"Click anywhere to walk. The red pins are my work\" and the buttons \"Look around / See my work\" → nav top right (About me / Work / Résumé) and a \"0/14\" pin counter bottom left."
+      "zh": "想法：把住过的城市做成一个能走进去的小世界，作品藏在里面。素材：首尔→西雅图→奥斯汀→纽约的等距地图，首尔小岛，“Hi, I'm Daniel”，左下“0/14”。手法：白模当加载过渡再上材质，红色图钉标作品，计数器提示还剩几件。",
+      "en": "Idea: The cities he has lived in become a small world to walk into, with the work hidden inside. Elements: an isometric map Seoul→Seattle→Austin→New York, a Seoul island, \"Hi, I'm Daniel\", \"0/14\" bottom left. Technique: the untextured model is the loader, red pins mark the work, and the counter shows how many are left."
     },
     "application": {
-      "zh": "把作品集做成可探索的世界：个人作品集、叙事型品牌网站",
-      "en": "Portfolios built as worlds to explore: personal portfolios and story-led brand sites"
+      "zh": "个人作品集和叙事型品牌站：把作品做成场景里可收集的点，用计数器引人看完",
+      "en": "Personal portfolios and story-led brand sites: turn the work into collectable points in a scene, with a counter that pulls people through"
     },
     "publisher": "Daniel In",
     "kind": "official-site",
@@ -8368,12 +8368,12 @@ export const inspirationItems = [
     "url": "https://pre-stealth.com/",
     "source": "link-only",
     "focus": {
-      "zh": "像素风街景主视觉，标题“One of these people just decided to start a company. Can you spot them?”配“Hover over anyone”提示 → 悬停某个路人，弹出“91%”提示卡，列出离职信号和“Likely to start a company in the next six months”，标题换成“We can. That’s pre-stealth.”（红色斜体） → 词典词条式排版：“pre-stealth / prē·stĕlth' adjective, noun”，释义“Has decided to start a company. Hasn’t told the world.”，右侧是像素风房间窗景。",
-      "en": "Pixel-art street hero with \"One of these people just decided to start a company. Can you spot them?\" and a \"Hover over anyone\" pill → hovering a passer-by opens a \"91%\" card listing signals and \"Likely to start a company in the next six months\"; the headline changes to \"We can. That's pre-stealth.\" in red italic → dictionary-entry layout \"pre-stealth / prē·stĕlth' adjective, noun\" with \"Has decided to start a company. Hasn't told the world.\" beside a pixel-art room with a window view."
+      "zh": "想法：让访客先猜谁要创业，再揭晓“我们看得出来”，讲清一个新词。素材：像素街景和路人，“Can you spot them?”，“91%”信号卡，词典词条“pre-stealth”。手法：悬停即揭晓，标题当场换成红色斜体“We can. That's pre-stealth.”，下一屏用词典排版下定义。",
+      "en": "Idea: Let visitors guess who is about to found a company, then reveal \"we can tell\", to explain a new word. Elements: a pixel-art street of passers-by, \"Can you spot them?\", a \"91%\" signal card, a dictionary entry for \"pre-stealth\". Technique: hovering is the reveal: the headline swaps to a red italic \"We can. That's pre-stealth.\", and the next screen defines it like a dictionary."
     },
     "application": {
-      "zh": "数据产品活动页、新概念造词微站、互动式主视觉",
-      "en": "Data-product campaign pages, microsites coining a term, interactive heroes"
+      "zh": "数据产品活动页、造词微站：先让访客猜，再用悬停揭晓答案",
+      "en": "Data-product campaigns and microsites that coin a term: let the visitor guess first, then reveal the answer on hover"
     },
     "publisher": "Pre-stealth",
     "kind": "official-site",
@@ -8928,12 +8928,12 @@ export const inspirationItems = [
     "url": "https://www.onceagain.au/",
     "source": "link-only",
     "focus": {
-      "zh": "模糊的钴蓝色“ONCE AGAIN”大字叠在空旷办公室中的蓝色沙发上，下方标注“99.1% Waste”与“plus 8 bolts and 56 screws” → 材料清单式文案“Fifty two t-shirts. 364 Ocean-bound PET bottles…”，在衬线与无衬线之间逐词切换 → “Waste, reimagined.”铺在回收毡特写背景上，配“Australian Made”等胶囊标签 → 横向材料卡片（Frame / Foam），用实物照片配等宽字体说明来源",
-      "en": "Blurred cobalt \"ONCE AGAIN\" over a blue sofa in an empty office, with \"99.1% Waste\" and \"plus 8 bolts and 56 screws\" below → a parts-list paragraph, \"Fifty two t-shirts. 364 Ocean-bound PET bottles…\", switching between serif and sans word by word → \"Waste, reimagined.\" on a recycled-felt close-up, with pill tags like \"Australian Made\" → a row of material cards (Frame / Foam) pairing real-material photos with mono captions"
+      "zh": "想法：沙发 99.1% 用废料做成，材料清单就是文案。素材：模糊钴蓝“ONCE AGAIN”和蓝沙发，“99.1% Waste”，“Fifty two t-shirts. 364 Ocean-bound PET bottles…”，Frame / Foam 材料卡。手法：清单逐词在衬线和无衬线间切换，材料卡用实物照片配等宽小字。",
+      "en": "Idea: A sofa of 99.1% waste, with the parts list as the copy. Elements: a blurred cobalt \"ONCE AGAIN\" over a blue sofa, \"99.1% Waste\", \"Fifty two t-shirts. 364 Ocean-bound PET bottles…\", Frame / Foam material cards. Technique: the list switches word by word between serif and sans, and the cards pair real photos with mono captions."
     },
     "application": {
-      "zh": "可持续产品发布页、材料溯源叙事",
-      "en": "Sustainable product launches and pages that tell a material's origin story"
+      "zh": "可持续产品发布和材料溯源：把材料清单写成主文案",
+      "en": "Sustainable product launches and material stories: make the parts list the main copy"
     },
     "publisher": "Once Again",
     "kind": "official-site",
@@ -8957,12 +8957,12 @@ export const inspirationItems = [
     "url": "https://x.com/pacocoursey/status/1428057307670323202",
     "source": "link-only",
     "focus": {
-      "zh": "一个开关让每个组件按自己的尺寸画出占位，数据回来时布局不跳。",
-      "en": "One switch makes every component draw a placeholder at its own size, so nothing jumps when data arrives."
+      "zh": "想法：组件自己负责加载态，不另画骨架屏。素材：一排深色控件，顶部“Placeholder / Disabled”切换。手法：打开 Placeholder，每个控件按自身尺寸变成灰块，关掉即恢复，布局不跳。",
+      "en": "Idea: Each component owns its loading state, no separate skeleton. Elements: a row of dark controls under a \"Placeholder / Disabled\" toggle. Technique: with Placeholder on, every control becomes a grey block at its own size; off, they return and nothing moves."
     },
     "application": {
-      "zh": "让组件自己负责加载态，骨架屏不用另画一套，也不会和真实布局对不上",
-      "en": "Let each component own its loading state, so the skeleton never drifts from the real layout"
+      "zh": "组件库的加载态：组件按自身尺寸画占位，骨架和真实布局不会对不上",
+      "en": "Loading states in a component library: each component draws a placeholder at its own size, so the skeleton never drifts from the layout"
     },
     "publisher": "Paco (@pacocoursey)",
     "kind": "social-post",
@@ -9179,12 +9179,12 @@ export const inspirationItems = [
     "url": "https://x.com/dev_ya/status/2119614657371738364",
     "source": "link-only",
     "focus": {
-      "zh": "验证码可从邮件一键填入；填错整排变红，写明还剩 2 次。",
-      "en": "The code fills from Mail in one tap; a wrong one turns the row red and says 2 attempts are left."
+      "zh": "想法：验证码从填错到通过，每步都说清现在怎样。素材：“Check your email”卡片、六格输入、“From Mail”胶囊、重发倒计时。手法：①一键从邮件填入 ②填错整排变红，写“2 attempts left” ③清空重填 ④通过变绿“Verified”。动画用 Motion。",
+      "en": "Idea: An OTP field from typo to verified, saying at each step what happened. Elements: a \"Check your email\" card, six boxes, a \"From Mail\" pill, a resend countdown. Technique: ① one tap fills from Mail ② a wrong code turns the row red with \"2 attempts left\" ③ it clears for a retry ④ success turns green, \"Verified\". Animated with Motion."
     },
     "application": {
-      "zh": "错误提示写剩几次和下一步，不只说“错了”；能代填的就给出来源",
-      "en": "An error should say how many tries remain and what to do next, not just that it failed; when the code can be filled for the user, show where it came from"
+      "zh": "登录和验证流程：错误提示写剩几次和下一步，代填的验证码标明来源",
+      "en": "Sign-in and verification flows: say how many tries remain and what to do next, and show where an auto-filled code came from"
     },
     "publisher": "Yanis Lebzar (@dev_ya)",
     "kind": "social-post",
@@ -9216,12 +9216,12 @@ export const inspirationItems = [
     "url": "https://x.com/obsdmd/status/2128198168366239950",
     "source": "link-only",
     "focus": {
-      "zh": "键盘区换成格式面板和方向键手柄，手机上移光标、选字、缩进不用离开拇指区。",
-      "en": "The keyboard area swaps to a format panel and a d-pad for moving, selecting and indenting on a phone."
+      "zh": "想法：手机上难的是选中和移动，不是打字。素材：Obsidian 移动端笔记、格式面板（H1–H5、列表）、方向键手柄、“Select all”。手法：键盘区就地换成格式面板或手柄，拇指不离原位就能移光标、选字、缩进。",
+      "en": "Idea: On a phone the hard part is selecting and moving, not typing. Elements: a note in Obsidian mobile, a format panel (H1–H5, lists), a d-pad, \"Select all\". Technique: the keyboard area swaps in place to the format panel or the d-pad, so the thumb moves, selects and indents without leaving its spot."
     },
     "application": {
-      "zh": "手机上难的是选中和移动，不是打字；把这些操作做成键盘位置的专用面板，拇指不用离开原处",
-      "en": "On a phone the hard part is selecting and moving, not typing; give those actions a panel where the keyboard sits so the thumb stays put"
+      "zh": "移动端编辑器：把选中和移动做成键盘位置的专用面板",
+      "en": "Mobile editors: give selecting and moving a dedicated panel where the keyboard sits"
     },
     "publisher": "Obsidian (@obsdmd)",
     "kind": "social-post",
@@ -9328,12 +9328,12 @@ export const inspirationItems = [
     "url": "https://x.com/mbarvian/status/1846234563695333605",
     "source": "link-only",
     "focus": {
-      "zh": "只滚动变了的那几位数字，格式交给 Intl.NumberFormat。",
-      "en": "Only the digits that change roll, and Intl.NumberFormat handles the formatting."
+      "zh": "想法：数字变化时让人看见哪几位变了、往哪边变。素材：步进器、股价涨跌徽章、滑块、点赞计数。手法：只滚动变化的那几位，涨往上、跌往下；格式交给 Intl.NumberFormat，动画用 Web Animations。",
+      "en": "Idea: When a number changes, show which digits moved and which way. Elements: a stepper, a price with a change badge, a slider, like counters. Technique: only the changed digits roll, up for a rise, down for a fall; Intl.NumberFormat formats and Web Animations moves them."
     },
     "application": {
-      "zh": "数字变化时让人看出哪几位变了、往哪个方向变，格式交给本地化规则",
-      "en": "When a number changes, show which digits moved and which way, and leave the formatting to the locale"
+      "zh": "计数、价格和仪表盘数字：只滚动变了的位，方向跟着涨跌走",
+      "en": "Counters, prices and dashboard figures: roll only the digits that changed, in the direction of the change"
     },
     "publisher": "Max Barvian (@mbarvian)",
     "kind": "social-post",

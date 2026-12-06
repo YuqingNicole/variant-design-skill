@@ -9,7 +9,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, review } from './x-publish.mjs';
+import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, VIDEO_NOTES, review } from './x-publish.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines } from './screening-rubric.mjs';
 import { paths, vimeoId, aiEvidence, validateConfig, libraryMakers, makerInLibrary, knownVideo, readJson, writeJson, oembed } from './vimeo-discovery.mjs';
 
@@ -30,7 +30,7 @@ ${IP_RULE}
 ${AI_RULE}
 ${rubricBlock('video', { outOfScope: `${VIDEO_OUT_OF_SCOPE}; a course or tips list; a talk, interview, podcast or vlog; a studio or agency reel or a client piece (the description offers a service, a client or a call to action); a compilation of other people's work (the not-original veto); a poster too unclear to describe`, aiEvidence: evidence ? `the author's description says ${JSON.stringify(evidence)}` : null })}
 
-Card fields: write notes on what makes it fun or clever, not on which model made it.
+${VIDEO_NOTES}
 ${TAG_GUIDE}
 Do not invent: no names, claims or tools the poster and the text do not show. Keep the author's own credit if the text gives one.
 

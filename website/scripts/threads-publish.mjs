@@ -16,7 +16,7 @@ import { parseMeta } from './link-preview.mjs';
 import { paletteFromFile } from './site-palette.mjs';
 import { fetchImageSize } from './image-size.mjs';
 import { captureScreens } from './site-capture.mjs';
-import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost } from './screening-rubric.mjs';
+import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost, noteRule, NOTE_FIELDS } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // Loaded only for a portfolio lead, so a run of ordinary sites never needs the TypeScript transpiler (run-sites-weekly.sh installs it later).
@@ -57,9 +57,9 @@ Its share preview title: ${JSON.stringify(preview.title)}
 A page whose screens repeat because it did not render past the first screen, or that shows only one screen of content, scores low on ${rubric === 'product' ? 'clarity' : 'hierarchy'} and consistency unless the capture says the page is built that way; a small cookie banner alone is not a fault.
 ${rubricBlock(rubric, { outOfScope: rubric === 'product' ? PRODUCT_OUT_OF_SCOPE : 'not a website for a real product, studio, person or project (a document, a store listing, a social profile, a link-in-bio page)' })}
 
-Card fields: write notes a designer can use: "focus" walks the page top to bottom with an arrow between sections, using only what the screens show (real copy in quotes), in at most 450 characters per language; "application" at most 100. Do not invent names, claims or tools.
+Card fields: write notes a designer can use. ${noteRule({ elements: 'the page top to bottom with an arrow between sections, real copy in quotes', focusMax: 450 })} Do not invent names, claims or tools.
 
-${answerBlock(rubric, `"name": "<the site's own name>", "tag": "<one of ${SITE_TAGS.join(', ')}>", "focus": {"zh": "<what to study>", "en": "<same, in English>"}, "application": {"zh": "<where it applies, a short phrase>", "en": "<same, in English>"}`)}`;
+${answerBlock(rubric, `"name": "<the site's own name>", "tag": "<one of ${SITE_TAGS.join(', ')}>", ${NOTE_FIELDS}`)}`;
 }
 
 const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/TODO/i.test(value);
@@ -75,7 +75,7 @@ export function parseVerdict(output, tags = SITE_TAGS) {
   if (v.accept !== true) throw new Error('"accept" must be true or false');
   if (!text(v.name, 60)) throw new Error('"name" must be 1–60 characters');
   if (!tags.includes(v.tag)) throw new Error(`"tag" must be one of ${tags.join(', ')}`);
-  for (const [key, max] of [['focus', 700], ['application', 160]]) {
+  for (const [key, max] of [['focus', 700], ['application', 240]]) {
     if (!text(v[key]?.zh, max) || !text(v[key]?.en, max)) throw new Error(`"${key}" needs zh and en text of at most ${max} characters`);
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
   }
@@ -125,9 +125,9 @@ It was posted by ${post.maker} (${post.makerUrl})${post.date ? ` on ${post.date}
 The maker's description: ${JSON.stringify(String(candidate.description ?? '').slice(0, 1500))}
 ${rubricBlock('design', { still: true, outOfScope: 'not design work its poster made: a photo dump, a UI kit, template, mockup or asset pack for sale or download, a free-resource giveaway, a job post or a "hire me" sheet, or a reupload of someone else\'s work' })}
 
-Card fields: write notes a designer can use: "focus" says what the cover shows and what the idea is, using only the cover and the description (real copy in quotes), in at most 450 characters per language; "application" at most 100. "ai" is true only when the description, title or listed tools say a generative model or tool (Midjourney, Nano Banana, Figma Make, Firefly, Stable Diffusion, an LLM...) made a substantial part of the work; a look alone is not evidence. Do not invent names, claims or tools.
+Card fields: write notes a designer can use. ${noteRule({ elements: 'what the cover shows (objects, materials, type, colour, real copy in quotes), plus what the description says the cover cannot show', focusMax: 450 })} "ai" is true only when the description, title or listed tools say a generative model or tool (Midjourney, Nano Banana, Figma Make, Firefly, Stable Diffusion, an LLM...) made a substantial part of the work; a look alone is not evidence. Do not invent names, claims or tools.
 
-${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, "focus": {"zh": "<what to study>", "en": "<same, in English>"}, "application": {"zh": "<where it applies, a short phrase>", "en": "<same, in English>"}`)}`;
+${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, ${NOTE_FIELDS}`)}`;
 }
 export function parsePortfolioVerdict(output) {
   const v = parseVerdict(output, PORTFOLIO_TAGS);

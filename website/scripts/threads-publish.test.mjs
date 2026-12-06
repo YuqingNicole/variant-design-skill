@@ -164,3 +164,9 @@ test('a held site with no share image keeps its colours in the draft and has no 
   const row = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates[0];
   assert.deepEqual([row.status, row.draft.palette, row.draftPreview], ['review', ['#ffffff', '#000000', '#3355ff'], undefined]);
 });
+
+const PROMPTS = () => [buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, '/s.png'), buildPortfolioPrompt({ link: 'https://www.behance.net/gallery/1234567/x', title: 'B', description: 'd' }, post('1234567'), '/c.png')];
+test('the prompt asks for the three-part note (idea, elements, technique)', () => {
+  for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
+  assert.match(PROMPTS()[0], /素材：<the page top to bottom with an arrow/); assert.match(PROMPTS()[1], /素材：<what the cover shows/);
+});
