@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T01:02:02.942Z",
+  "updatedAt": "2026-12-06T02:12:09.695Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -13,43 +13,9 @@
       "views": 599553,
       "capturedAt": "2026-12-05T01:00:23.496Z",
       "query": "(from:JoshDaws OR from:RoxaHQ OR from:Andrew_McGivern) -filter:replies -filter:quote filter:videos min_faves:100 since:2026-11-28",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (A crew hunting a mermaid, with a hinted turn when a glowing webbed hand reaches the drowning man; the premise is clear, but the clickbait title promises more twist than the frames show.); completeness 3 (Someone cut and ordered the shots into a sequence (fight on deck, explosion, porthole, scream, sinking, the creature's hand), but the frames don't show whether it has a real ending.)",
-      "draft": {
-        "id": "x-roxahq-076945",
-        "name": "The Hunt for a Real Mermaid",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/RoxaHQ/status/2128378214708076945",
-        "source": "link-only",
-        "focus": {
-          "zh": "拖网渔船上船员争执、甲板爆炸，一名男子坠入深海，最后一只发着蓝光的蹼手抚上他的脸——猎人反成了被猎物的悬念。",
-          "en": "A trawler crew brawls, the deck explodes, and a man sinks into the deep, where a webbed hand with glowing blue veins touches his face: the hunter becomes the one being hunted."
-        },
-        "application": {
-          "zh": "用一个特写镜头让猎人与猎物身份反转",
-          "en": "Flip hunter and hunted with a single close-up reveal"
-        },
-        "publisher": "Roxa (@RoxaHQ)",
-        "kind": "social-post",
-        "designer": "Roxa",
-        "checkedAt": "2026-12-05",
-        "addedAt": "2026-12-05T01:02:02.942Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2128378214708076945",
-          "author": "Roxa",
-          "handle": "RoxaHQ",
-          "date": "2026-12-03",
-          "lang": "en",
-          "text": "The Hunt for a Real Mermaid Begins… But No One Was Ready for What Happened Next! 🧜‍♀️😱🌊",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -84,7 +50,9 @@
         },
         "at": "2026-12-05T01:02:02.942Z"
       },
-      "reviewedAt": "2026-12-05"
+      "reviewedAt": "2026-12-06",
+      "reason": "Rejected by the owner from the review band: clickbait serial with no visible ending (owner 2026-12-06). Screening said: Score 26/40 → review. Weakest: idea 3 (A crew hunting a mermaid, with a hinted turn when a glowing webbed hand reaches the drowning man; the premise is clear, but the clickbait title promises more twist than the frames show.); completeness 3 (Someone cut and ordered the shots into a sequence (fight on deck, explosion, porthole, scream, sinking, the creature's hand), but the frames don't show whether it has a real ending.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2118889916322947383",

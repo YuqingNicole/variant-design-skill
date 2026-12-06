@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-06",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -2798,6 +2798,21 @@
         "url": "https://x.com/piichanmanz/status/2122202889292857704",
         "handle": "piichanmanz",
         "likes": 674
+      }
+    },
+    {
+      "id": "x-2128378214708076945",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run (#419, 26/40) and decided by the owner: rejected, a clickbait serial AI drama with no visible ending; @RoxaHQ is now in skipHandles",
+      "labelSource": "owner 2026-12-06 (review band, #419)",
+      "candidate": {
+        "id": "2128378214708076945",
+        "url": "https://x.com/RoxaHQ/status/2128378214708076945",
+        "handle": "RoxaHQ",
+        "likes": 5726
       }
     }
   ]
