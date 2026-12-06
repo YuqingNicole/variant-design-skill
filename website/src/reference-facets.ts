@@ -82,6 +82,8 @@ export const styles = {
   texture: { zh: '颗粒与肌理', en: 'Grain and texture' }, illustrated: { zh: '插画风', en: 'Illustrated' }, photographic: { zh: '摄影主导', en: 'Photographic' },
   'rendered-3d': { zh: '三维渲染', en: '3D rendered' }, monochrome: { zh: '单色', en: 'Monochrome' }, colorful: { zh: '高饱和多彩', en: 'Colourful' },
   warm: { zh: '温暖自然', en: 'Warm and natural' }, luxury: { zh: '高端质感', en: 'Luxury' },
+  // A staged arrangement of objects shot or rendered as a picture (product still life, set design, object metaphor), whatever the medium.
+  'still-life': { zh: '静物陈列', en: 'Still life' },
 } satisfies Vocabulary;
 
 export const facetVocabulary = { industry: industries, medium: media, pageTypes, patterns, components, techniques, styles } as const;

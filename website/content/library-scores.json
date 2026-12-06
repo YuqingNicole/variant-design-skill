@@ -8281,6 +8281,43 @@
       },
       "at": "2026-12-06T06:41:41.906Z",
       "reason": "Score 34/45 → accept. Weakest: originality 3 (Turning a hand tag into a texture library and slicing the cover into strips is fresh, but many of the inflated glossy and iridescent versions are the familiar AI balloon-type look.); concept 4 (One clear idea runs through the set: a single graffiti tag, BIAKO., recast again and again in impossible materials such as sponge, octopus suckers, moss, lava, glass and fur; the cover slices them into one composite tag.)"
+    },
+    "behance-259376003": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea you can say in a sentence: the surface under each sandal tells where it comes from (\"Three pairs, three places. The floor tells the story.\"), with concrete for the city, palm leaves for the countryside and mosaic sidewalk for the beach."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Top-down light and hard shadows match across all three frames, the real products look believable on the generated grounds, and the grid, mono captions and serif and italic headings are set with care."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Telling a story through the ground under the product is a known still-life device, done well here but not a new treatment; there is no stock AI gloss."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The title, then three numbered frames with place and material captions: it reads at once, and the words match the pictures."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "One shared camera angle, light, palette and caption system ties the three scenes into one set."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two things to take away: use the floor as a coded sign of place, and pair each image with a two-part caption (\"01 CITY\" / \"CONCRETE\") so the picture and the copy say the same thing."
+        }
+      },
+      "at": "2026-12-06T07:40:27.416Z",
+      "reason": "Score 34/45 → accept.",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06"
     }
   },
   "unscored": {
