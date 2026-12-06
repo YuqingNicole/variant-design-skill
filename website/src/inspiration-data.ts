@@ -10455,7 +10455,7 @@ export const inspirationItems = [
     "category": "practice",
     "tag": "Live-action style",
     "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/6b11675100000000160081f4?xsec_token=ABilk2L7ZqZ-MqjFtXciKmRImEy2UayLzDSeMJFGugd48=&xsec_source=pc_feed",
+    "url": "https://www.xiaohongshu.com/explore/6b11675100000000160081f4",
     "source": "link-only",
     "focus": {
       "zh": "一家挂满面具的“面子铺”，灯笼昏黄：穿西装的富态男人笑着收下礼物（“有钱就是养人啊”），家宴上有人劝“别为难他哥”，他在柜台前掏钱包，身后站着穿旗袍的女店员。后来他双手按着脸坐到一位老人身边；接着出现一个穿破外套的瘦削男人，雨夜里他和老人笑着并肩，桌上摆着两张笑脸面具。片尾一张女人的笑脸面具被递过来：“要不您戴上试试”。作者称这是原创 AI 短片，标题下写着“买不起体面，那就租一天”。",
@@ -10539,7 +10539,7 @@ export const inspirationItems = [
     "category": "practice",
     "tag": "Animation",
     "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/69ac239f0000000015021934?xsec_token=ABZNtfmrLWkHpLB2DLcCdsndNjrWtEnnPMWobg-LoMoZY=&xsec_source=pc_feed",
+    "url": "https://www.xiaohongshu.com/explore/69ac239f0000000015021934",
     "source": "link-only",
     "focus": {
       "zh": "毛毡和黏土质感的定格风格：锅里煮着面条，秃顶的老人在阳台上晾一件蓝毛衣，沙发上坐着穿绿毛衣的女人，后来老人独自坐在同一张沙发上。橘猫蹲在空调外机上，老人在海上划着小船，叠好的蓝毛衣放在窗台，一团蓝毛线拖在地上，戴毛线帽的孩子坐在滑梯上。最后下雪了，老人的掌心里托着一片毛线织成的雪花。作者说短片讲的是妻子去世后，一件蓝毛衣让老人重新和世界产生联系。",
@@ -10581,7 +10581,7 @@ export const inspirationItems = [
     "category": "practice",
     "tag": "Music video",
     "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/6ad12575000000000a01da25?xsec_token=ABE6Qa1rCsLLXt41WgCf7r-NadWBKhftds7-oKNaKcztM=&xsec_source=pc_feed",
+    "url": "https://www.xiaohongshu.com/explore/6ad12575000000000a01da25",
     "source": "link-only",
     "focus": {
       "zh": "十个古人在一间烛光昏暗的酒馆里开麦，片头列出杜甫、苏轼、刘邦、项羽、勾践、孙悟空、曹操、李白、诸葛亮、司马懿。他们轮流握着老式话筒，唱给台下举着手机灯的观众；字幕里是今天的处境（“工牌挂在脖子上”“工资停了”“我没赢过谁”），也有“大风起兮云飞扬”这样的原句。最后十个人站成一排：“人生不是每句都是Punchline”“我不是来教你”。作者说策划、词曲和 AI 制作都由自己完成。",
@@ -10623,7 +10623,7 @@ export const inspirationItems = [
     "category": "practice",
     "tag": "Animation",
     "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/6990980d000000000e03f6ff?xsec_token=ABC6ypjuJi9_WZjlKFNe8sG8_KzgOIT8F1MPhzwbfQNqY=&xsec_source=pc_feed",
+    "url": "https://www.xiaohongshu.com/explore/6990980d000000000e03f6ff",
     "source": "link-only",
     "focus": {
       "zh": "黏土定格质感：一位卷发、穿紫色波点睡衣的胖胖女士躺在沙发上吃薯片，从粉色窗口向外望；街上的工人把斑马线画得“洁白无瑕，横平竖直，完美至极”，一群人围着她。夜里她走上楼梯，钟楼指向九点，一张票卡被递过来，一节缆车车厢悬在工厂上空。她被吊在夜空里（“三、二、一——亮！”），新闻主播报道“极其罕见的月球耀斑现象”，一个男孩闭着眼许愿。作者的说明：月亮会不会也只是一个在上班的普通人？",
@@ -10665,7 +10665,7 @@ export const inspirationItems = [
     "category": "practice",
     "tag": "Animation",
     "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/6aedd96700000000240304f0?xsec_token=ABqr6Pv9ElUpJE1m-AiDGNVBEAVSaPUH1SejuUnyWJ4X8=&xsec_source=pc_feed",
+    "url": "https://www.xiaohongshu.com/explore/6aedd96700000000240304f0",
     "source": "link-only",
     "focus": {
       "zh": "三维卡通：戴兜帽、白发、拿镰刀的小死神带着一只小幽灵，来到伏在办公桌上的女人身边，她的魂魄张开双臂浮起来。她回到家，看见戴眼镜的老人对着插了蜡烛的生日蛋糕打电话，字幕里有“我才刚死，你就找人取代我？”，死神一脸不耐烦（“行，我换个办法”）。夜里她和死神、幽灵走在空荡的街上，又在公园里看几个女人围着手机笑（“拍的真好”）。最后死神说“时间到了”，一个白发女人低头看着手机。作者的说明：加班到崩溃的打工人，遇上急着下班的死神。",
@@ -10921,6 +10921,285 @@ export const inspirationItems = [
         "url": "https://i.vimeocdn.com/video/2205269833-388458d0bcfe0e33b299fc4bf15e52dc904a08e9b485147e9b587b133b2d45bc-d_640?region=us",
         "width": 640,
         "height": 360
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "xiaohongshu-6af43061000000002b005285",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A chat app drawn like a constructivist print",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6af43061000000002b005285",
+    "source": "link-only",
+    "focus": {
+      "zh": "作者让 Fable 5.2 用代码把一个 AI 陪伴聊天应用的前端重画成构成主义版画：米白纸底、单一钴蓝和颗粒点刻，一只巨大的眼睛被飞鸟和月相环绕，导航沿一条轨道排开（Home、Chat、Hold、Listen）。翻到另一面是黑底上的螺旋阶梯；聊天页排成“测绘与来信”。作者在评论里说没用任何素材，每一笔都是 Fable 写的代码。",
+      "en": "The maker had Fable 5.2 redraw the front end of an AI-companion chat app as a constructivist print, all in code: an off-white paper ground, one cobalt blue and stippled grain, a huge eye circled by birds and moon phases, and navigation laid along an orbit (Home, Chat, Hold, Listen). The other side is a spiral staircase on black; the chat page is set like survey notes and letters. In the comments the maker says no assets were used: every stroke is Fable's code."
+    },
+    "application": {
+      "zh": "把界面当成一张版画：一种主色、一套颗粒肌理，导航沿轨道排布",
+      "en": "Treat the interface as a print: one ink, one grain texture, navigation laid along an orbit"
+    },
+    "publisher": "396",
+    "kind": "platform-video",
+    "designer": "396",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6af43061000000002b005285",
+      "channel": "396",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/6a575675000000000e03b800",
+      "date": "2026-11-11",
+      "seconds": 53
+    }
+  },
+  {
+    "id": "xiaohongshu-6ad4f792000000001400c800",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A portfolio you look down into, like a pool",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6ad4f792000000001400c800",
+    "source": "link-only",
+    "focus": {
+      "zh": "在纽约读 ITP 的作者把作品集做成一个从上往下看的泳池：每个项目是漂在水面上的一个黏土图标，水纹焦散在池底点阵大字“Hi, I'm Kia”上晃动；访客留言变成云的影子飘过水面，还有夜间模式和“小黄鸭后面藏着 16 个小实验”。作者写明是用 three.js 和 Claude Code 做的。",
+      "en": "An NYU ITP student turned their portfolio into a pool seen from above: each project is a clay icon floating on the water, caustics wobble over a dot-matrix “Hi, I'm Kia” on the pool floor, visitor messages drift across as cloud shadows, and there is a night mode and sixteen small experiments hidden behind a rubber duck. The maker says it was built with three.js and Claude Code."
+    },
+    "application": {
+      "zh": "把作品集变成一个场景：项目是水面上能点的漂浮物，留言变成天气",
+      "en": "Make the portfolio a scene: projects are floats you can click, messages become weather"
+    },
+    "publisher": "Kia",
+    "kind": "platform-video",
+    "designer": "Kia",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6ad4f792000000001400c800",
+      "channel": "Kia",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/6535a8fa000000000d0056c6",
+      "date": "2026-10-19",
+      "seconds": 43
+    }
+  },
+  {
+    "id": "behance-258499289",
+    "name": "Tour Posters for Artists Who Don't Exist (Yet)",
+    "category": "practice",
+    "tag": "Poster",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258499289/Tour-Posters-for-Artists-Who-Dont-Exist-%28Yet%29",
+    "focus": {
+      "zh": "给五个虚构乐队做的巡演海报，每张借一种日常格式来排巡演日程：机场出发牌（Uncle June，带“ON TIME / SOLD OUT”状态列）、超市小票（Bodega Saints）、浮雕圣像的追思卡（Aurelia Mourn）、葬礼程序单（The Grave Choir）和寻人启事（The Saint）。每张配一页规格和色票。作者在工具里列了 Midjourney 和 Photoshop。",
+      "en": "Tour posters for five fictional acts, each setting its dates in an everyday format: an airport departures board (Uncle June, with an “ON TIME / SOLD OUT” status column), a shop receipt (Bodega Saints), a memorial card with an embossed icon (Aurelia Mourn), a funeral programme (The Grave Choir) and a missing-person notice (The Saint). Each comes with a spec page and swatches. The maker lists Midjourney and Photoshop as tools."
+    },
+    "application": {
+      "zh": "巡演和活动海报：借一种人人认得的格式来排日期",
+      "en": "Tour and event posters: borrow a format everyone knows to set the dates"
+    },
+    "publisher": "Valderia Vonne",
+    "designer": "Valderia Vonne",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258499289",
+      "maker": "Valderia Vonne",
+      "makerUrl": "https://www.behance.net/kendragriffin",
+      "date": "2026-11-15",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/8236fc258499289.6af89b0acf0ed.jpg",
+        "width": 1400,
+        "height": 1050
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-254131395",
+    "name": "ZHYTOMYR_ORIGIN",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/254131395/ZHYTOMYR_ORIGIN-packaging-design-AI-campaign",
+    "focus": {
+      "zh": "给 1935 年起就有的乌克兰袜子品牌 Zhytomyr Socks 做的概念包装：三双袜子装进可重复用的激光雕刻钢罐，罐身用等宽字体像工业规格单一样写着“ITEM: SOCKS / 3_PAIRS”“EST. 1935 / UKRAINE”、成分和洗涤说明。冷蓝灰的棚拍里，罐子被放大镜照着、架在实验支架上、拿在穿皮衣的人手里。作者写明照片是 AI 生成的（AI photo production）。",
+      "en": "A concept package for Zhytomyr Socks, a Ukrainian staple since 1935: three pairs go into a reusable laser-engraved steel tin whose monospaced label reads like an industrial spec sheet (“ITEM: SOCKS / 3_PAIRS”, “EST. 1935 / UKRAINE”, composition and care). In cold blue-grey studio shots the tin sits under a magnifier, on a lab stand and in the hands of a man in a leather coat. The maker credits the photography as AI photo production."
+    },
+    "application": {
+      "zh": "让日用品变成收藏品：换一个耐用的容器，标签写成规格单",
+      "en": "Turn a staple into a keepsake: a durable container and a label written like a spec sheet"
+    },
+    "publisher": "Daria Chaika",
+    "designer": "Daria Chaika",
+    "portfolio": {
+      "platform": "behance",
+      "id": "254131395",
+      "maker": "Daria Chaika",
+      "makerUrl": "https://www.behance.net/chaikadari",
+      "date": "2026-08-12",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/b5e3cb254131395.6a7b3c4056044.jpeg",
+        "width": 1400,
+        "height": 781
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-256409125",
+    "name": "MYCELIUM No.03",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/256409125/Perfume-Packaging-Design-MYCELIUM-No03",
+    "focus": {
+      "zh": "一款以真菌为灵感的概念小众香水：瓶盖铸成带菌褶的蘑菇伞，烟橄榄色玻璃，外盒是像泥土的压制纤维，配一组孢子印做的图形。宣传图里菌丝缠上瓶身、长满菌的蝉停在瓶上，最后香味落到人身上（“contact becomes growth”）。作者给项目打了“Ai Art”标签，工具列了 Photoshop、Illustrator 和 Figma。",
+      "en": "A conceptual niche fragrance drawn from fungi: the cap is cast as a gilled mushroom, the glass is smoky olive and the box is pressed fibre like soil, with a set of spore prints as its graphics. In the campaign, mycelium threads over the bottle and fungus-covered cicadas cling to it, until the scent reaches skin (“contact becomes growth”). The maker tags the project “Ai Art” and lists Photoshop, Illustrator and Figma."
+    },
+    "application": {
+      "zh": "从一种自然现象里同时取形状、材质和图形，做进包装",
+      "en": "Take shape, material and graphics from one natural phenomenon into the package"
+    },
+    "publisher": "Kateryna Romashchenko",
+    "designer": "Kateryna Romashchenko",
+    "portfolio": {
+      "platform": "behance",
+      "id": "256409125",
+      "maker": "Kateryna Romashchenko",
+      "makerUrl": "https://www.behance.net/kateroma",
+      "date": "2026-09-29",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/dd43e3256409125.6abbab6a58092.jpeg",
+        "width": 1400,
+        "height": 921
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258637447",
+    "name": "Astræthetic: a retro zodiac",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258637447/Astraethetic-Retro-Zodiac-AI-70s-Illustration-Series",
+    "focus": {
+      "zh": "给占星品牌 astræthetic 画的十二星座插画，用 1970 年代海报的语言：雏菊、暖色和平面图形。每个星座的符号都长在一圈花冠里（公羊角、狮子鬃毛、射手弓后的扇形羽毛），对宫的两个星座放在同一个跨页上，成为一条轴的两端，一共六条轴。作者列了 Nano Banana 和 Figma，封面写着“AI ART DIRECTION”。",
+      "en": "Twelve zodiac illustrations for the brand astræthetic in the language of a 1970s poster: daisies, a warm palette and flat graphics. Each sign's emblem grows inside a flower corona (ram's horns, a lion's mane, a fan of feathers behind the archer's bow), and opposite signs share a spread as the two ends of one axis, six axes in all. The maker lists Nano Banana and Figma, and the cover says “AI ART DIRECTION”."
+    },
+    "application": {
+      "zh": "系列插画：一个固定构图装下十二种变化，成对的两张放在一起",
+      "en": "A series: one fixed frame holds twelve variations, with paired pieces shown together"
+    },
+    "publisher": "Kseniya Kryukova",
+    "designer": "Kseniya Kryukova",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258637447",
+      "maker": "Kseniya Kryukova",
+      "makerUrl": "https://www.behance.net/kseniakryukova",
+      "date": "2026-11-18",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/6594af258637447.6afc85e23b406.jpg",
+        "width": 1400,
+        "height": 751
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-223684749",
+    "name": "Biako TAG textures",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/223684749/Biako-TAG-Series-AI-Texture-Experiments",
+    "focus": {
+      "zh": "一个涂鸦签名“BIAKO.”被反复重做成不可能的材质：海绵、章鱼吸盘、苔藓、熔岩、玻璃、毛绒和气球一样的彩色塑料。手写签名序列和一排材质球放在一起，封面把几种材质切成条，拼成一个签名。作者说明这是用 AI 生成的视觉探索，工具列了 Firefly、Photoshop 和 Illustrator。",
+      "en": "One graffiti tag, “BIAKO.”, remade again and again in impossible materials: sponge, octopus suckers, moss, lava, glass, fur and balloon-like coloured plastic. The hand-drawn tag sequence sits beside a row of material swatches, and the cover slices several materials into strips to build a single tag. The maker describes the series as explorations generated with AI and lists Firefly, Photoshop and Illustrator."
+    },
+    "application": {
+      "zh": "给字标做一套材质库：字形不动，只换表面，看哪种性格对",
+      "en": "A material library for a wordmark: keep the letterform, change only the surface, see which character fits"
+    },
+    "publisher": "Juan C. Fresno",
+    "designer": "Juan C. Fresno",
+    "portfolio": {
+      "platform": "behance",
+      "id": "223684749",
+      "maker": "Juan C. Fresno",
+      "makerUrl": "https://www.behance.net/JuanCFresno",
+      "date": "2025-04-15",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/40341c223684749.67fd778fe53f5.png",
+        "width": 1400,
+        "height": 749
       }
     },
     "translations": {

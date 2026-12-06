@@ -13359,6 +13359,32 @@
       "reason": "Rejected by the owner from the review band: below the bar: a stylish scene, not a story (owner 2026-12-06). Screening said: Held for the owner: review band (29): stylish, but under a minute and more a scene than a story; the post itself says nothing about AI (the AI evidence is the author note in x-discovery.json). Score 29/40 → review. Weakest: idea 3 (A crash-test run in a hot rod: a scene from a series more than a premise.); completeness 3 (Forty-eight seconds, one sequence without a full arc.)",
       "reviewedAt": "2026-12-06",
       "decidedBy": "owner"
+    },
+    {
+      "id": "1867300835740594290",
+      "url": "https://x.com/nickfloats/status/1867300835740594290",
+      "handle": "nickfloats",
+      "author": "Nick St. Pierre",
+      "publishedAt": "2024-12-12",
+      "likes": 404,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI design batch 4 (2026-12-06)",
+      "status": "rejected",
+      "reason": "23/45 on the design rubric (below the craft floor): a Midjourney watercolour icon set for a wellness client; scale, framing and backgrounds vary between icons and two subjects repeat, so it reads as raw generations rather than a finished set",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "1996261614379511858",
+      "url": "https://x.com/AllaAisling/status/1996261614379511858",
+      "handle": "AllaAisling",
+      "author": "Alexandra Aisling",
+      "publishedAt": "2025-12-03",
+      "likes": 83,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI design batch 4 (2026-12-06)",
+      "status": "rejected",
+      "reason": "promo: a Firefly Boards brand campaign whose post ends in an 'unlimited image generations' offer link",
+      "reviewedAt": "2026-12-06"
     }
   ]
 }
