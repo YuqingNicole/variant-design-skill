@@ -1252,5 +1252,32 @@
     "width": 1280,
     "height": 854,
     "fetchedAt": "2026-12-04"
+  },
+  "obake-xsrv": {
+    "image": "https://obake.xsrv.jp/portfolio2/img/og.jpg",
+    "title": "Miku Endo — Portfolio",
+    "description": "Portfolio of Miku Endo. Three thousand tiny chicks gather into the shape of each work, then turn into the real thing.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-06"
+  },
+  "gaspardcourrier": {
+    "image": "https://gaspardcourrier.com/og-image-3.png",
+    "title": "Gaspard Courrier - Motion Designer",
+    "description": "Paris-based 2D/3D motion designer.",
+    "lang": "en",
+    "width": 1200,
+    "height": 627,
+    "fetchedAt": "2026-12-06"
+  },
+  "drinkhumo": {
+    "image": "https://drinkhumo.it/og.png",
+    "title": "HUMO — la bevanda umami, salata e proteica",
+    "description": "HUMO è la nuova bevanda umami, con proteine e collagene. Acqua di pomodoro Datterino, fondo di pollo, zafferano e pepe Timut: buona prima, funzionale poi.",
+    "lang": "it",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-06"
   }
 }

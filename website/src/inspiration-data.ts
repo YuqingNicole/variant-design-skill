@@ -10738,6 +10738,78 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "obake-xsrv",
+    "name": "Miku Endo — Portfolio",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://obake.xsrv.jp/portfolio2/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏：由“3,000 chicks”小鸡表情球组成的“Miku Endo”字标，带镜面倒影，配衬线标语“I make things that glow, on screen and in your hand.”→ 作品区：倾斜的3D卡片环，标注“09 WORKS”，可“DRAG TO SPIN · CLICK A CARD TO JUMP TO IT”，下方说明随卡片切换 → 案例页：一条带发光圆珠的细线引入“Mawaru”，宽体大标题、等宽小标签，配像素马赛克图片。",
+      "en": "Hero: a \"Miku Endo\" wordmark made of \"3,000 chicks\" emoji spheres with a mirror reflection, and the serif line \"I make things that glow, on screen and in your hand.\" → Works: a tilted 3D card ring, \"09 WORKS\", \"DRAG TO SPIN · CLICK A CARD TO JUMP TO IT\", with a caption that changes per card → Case: a thin line with glowing beads leads into \"Mawaru\", a wide display title, mono labels and a pixel-mosaic image."
+    },
+    "application": {
+      "zh": "个人作品集、互动作品展示、趣味品牌首屏",
+      "en": "Personal portfolios, interactive work showcases, playful hero sections"
+    },
+    "publisher": "Miku Endo — Portfolio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T07:00:50.661Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/miku-endo-portfolio/19609/"
+  },
+  {
+    "id": "gaspardcourrier",
+    "name": "Gaspard Courrier Design",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://gaspardcourrier.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "固定六宫格首页，无滚动 → “01 WHO I AM”洋红底，灰色像素大数字切入 → “02 MY WORK”灰度拼贴人像，画面会变换（出现“6:00”） → “03 WHAT I DO”蓝底，C/M/T 三张卡片 → “04 MY JOURNEY”绿底，时间线“Code · NZ · LISAA · Gedeon” → “05 WHAT'S NEXT”橙底，“I'm willing to …” → “06 CONTACT”洋红灰棋盘格，“Say hello →”",
+      "en": "A fixed six-tile homepage that does not scroll → \"01 WHO I AM\" on magenta, with a giant grey pixel numeral cut into it → \"02 MY WORK\", a greyscale portrait collage that changes (a \"6:00\" appears) → \"03 WHAT I DO\" on blue, with three C/M/T cards → \"04 MY JOURNEY\" on green, with a timeline reading \"Code · NZ · LISAA · Gedeon\" → \"05 WHAT'S NEXT\" on orange, \"I'm willing to …\" → \"06 CONTACT\", a magenta and grey checkerboard with \"Say hello →\""
+    },
+    "application": {
+      "zh": "个人作品集首页、以编号分区的导航网格",
+      "en": "Personal portfolio homepages and navigation grids built from numbered sections"
+    },
+    "publisher": "Gaspard Courrier Design",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T07:00:50.661Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/gaspard-courrier"
+  },
+  {
+    "id": "drinkhumo",
+    "name": "HUMO",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://drinkhumo.it/",
+    "source": "link-only",
+    "focus": {
+      "zh": "首屏：巨大圆润橙色字标“HUMO”被真实瓶子遮断，橙色网格线外露 → 反差文案“LE PAUSE HANNO QUASI SEMPRE LO STESSO SAPORE. DOLCE.”接“HUMO NO.”，黄色胶囊按钮“Scopri di più” → 第二屏：瓶子转入左侧，瓶形贴纸压在大标题“LA NUOVA BEVANDA UMAMI, CON PROTEINE E COLLAGENE”上 → 第三屏：瓶子翻到成分面，配笑脸印章与成分大字“ACQUA DI POMODORO DATTERINO, FONDO DI POLLO…”。",
+      "en": "Hero: a huge puffy orange \"HUMO\" wordmark cut through by the real bottle, with orange grid lines left visible → contrarian copy \"LE PAUSE HANNO QUASI SEMPRE LO STESSO SAPORE. DOLCE.\" then \"HUMO NO.\" and a yellow \"Scopri di più\" pill → the bottle moves left as a bottle-shaped sticker overlaps \"LA NUOVA BEVANDA UMAMI, CON PROTEINE E COLLAGENE\" → the bottle turns to its ingredients side beside a smiley seal and \"ACQUA DI POMODORO DATTERINO…\""
+    },
+    "application": {
+      "zh": "食品饮料品牌落地页、滚动驱动的3D产品叙事",
+      "en": "Food & drink brand landing pages, scroll-driven 3D product storytelling"
+    },
+    "publisher": "HUMO",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-06",
+    "addedAt": "2026-12-06T07:00:50.661Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/humo/19608/"
   }
 ];
 
