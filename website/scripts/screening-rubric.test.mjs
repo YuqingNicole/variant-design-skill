@@ -277,7 +277,7 @@ test('the chinese veto is a video veto about the video\'s language, and parses t
 });
 
 test('mostlyChinese reads the caption language: Chinese yes; Japanese, Korean, English and short mixed lines no', () => {
-  for (const t of ['用 AI 把一个脑洞做成了动画：《偷太阳的女孩》', '用 Claude 做了一个能登山的个人网站：爬山、打僵尸、开宝箱', '《敕勒川》 the textbook poem 新编歌词']) assert.equal(mostlyChinese(t), true, t);
+  for (const t of ['新作《敕勒川》', '用 AI 把一个脑洞做成了动画：《偷太阳的女孩》', '用 Claude 做了一个能登山的个人网站：爬山、打僵尸、开宝箱', '《敕勒川》 the textbook poem 新编歌词']) assert.equal(mostlyChinese(t), true, t);
   for (const t of ['higgsfieldタレントコンテストに提出した作品です。人工太阳によって、夜がなくなった世界', 'AI로 만든 단편 애니메이션입니다 新作', 'My new AI short film, made with Veo', 'Made with 可灵 Kling and Veo for the festival', '', null, '#AI短片 #AIGC https://t.co/abc @某人']) assert.equal(mostlyChinese(t), false, String(t));
 });
 
@@ -287,6 +287,9 @@ test('an accept whose own text is mostly Chinese is held for review; other bands
   assert.equal(held.band, 'review'); assert.equal(held.chineseText, true); assert.match(held.reason, /^Score 34\/40 → review\. .*; the title or post text is mostly Chinese/);
   assert.equal(record('video', { ...held, total: 34, max: 40, vetoes: [], scores: {} }, 't').chineseText, true);
   assert.equal(holdChineseText(accept, 'My new AI short'), accept);
+  // Title and description are checked one by one: a long English description does not cancel a Chinese title.
+  assert.equal(holdChineseText(accept, '我用模型做动画', 'An original short film made with generative AI about a girl and her grandmother.').band, 'review');
+  assert.equal(holdChineseText(accept, 'Paper city', '', undefined), accept);
   const review = { band: 'review', reason: 'r' }, reject = { band: 'reject', reason: 'r' };
   assert.equal(holdChineseText(review, '我用 AI 做了一部动画短片，讲外婆的故事'), review); assert.equal(holdChineseText(reject, '我用 AI 做了一部动画短片'), reject);
   assert.equal('chineseText' in record('video', { band: 'accept', total: 34, max: 40, vetoes: [], scores: {} }, 't'), false);

@@ -115,7 +115,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         if (own) { reject(candidate, label, `The library already has a video from this channel (${own.id})`); continue; }
         const meta = await dep.oembed(candidate.id);
         if (!meta.title) { reject(candidate, label, `YouTube does not serve this video for embedding (HTTP ${meta.status ?? '?'})`); continue; }
-        const scored = holdChineseText(await screen(dep.ask, buildPrompt(candidate, await dep.sheet(candidate.id, dir)), dir, 'video', parseVerdict), `${candidate.title}\n${candidate.text ?? ''}`), screening = record('video', scored, stamp);
+        const scored = holdChineseText(await screen(dep.ask, buildPrompt(candidate, await dep.sheet(candidate.id, dir)), dir, 'video', parseVerdict), candidate.title, candidate.text), screening = record('video', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const entry = entryFor(candidate, scored.notes, stamp);
         if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }

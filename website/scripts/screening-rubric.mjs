@@ -276,19 +276,20 @@ function summarize(s) {
 // What the inbox row keeps (not shown on the site): enough to calibrate the standard later.
 export const record = (kind, s, at) => ({ rubric: kind, band: s.band, total: s.total, max: s.max, vetoes: s.vetoes, scores: s.scores, ...(s.ai ? { ai: s.ai } : {}), ...(s.below ? { below: s.below } : {}), ...(s.capped ? { capped: true } : {}), ...(s.chineseText ? { chineseText: true } : {}), at });
 
-// Whether a title, description or post text is mostly Chinese: Han characters outnumber the Latin words, and there is no kana
-// (Japanese) or Hangul. Links, @handles and #tags are not counted.
+// Whether a title, description or post text is mostly Chinese: at least two Han characters, more of them than Latin words, and no
+// kana (Japanese) or Hangul. Links, @handles and #tags are not counted. A short Chinese-only caption (新作《敕勒川》) counts.
 export function mostlyChinese(text) {
   const t = String(text ?? '').replace(/https?:\/\/\S+|[@#][\p{L}\p{N}_]+/gu, ' ');
   if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(t)) return false;
   const han = (t.match(/\p{Script=Han}/gu) ?? []).length, words = (t.match(/[A-Za-z]{2,}/g) ?? []).length;
-  return han >= 6 && han > words;
+  return han >= 2 && han > words;
 }
 // The frames show subtitles and title cards but not the sound, so a video whose own text is mostly Chinese cannot be accepted
 // unseen: it is held for review, where a person checks for Chinese voice-over or dialogue (the chinese veto, owner 2026-12-07).
 export const CHINESE_TEXT_HOLD = 'the title or post text is mostly Chinese, and the frames cannot show whether the sound is Chinese voice-over or dialogue (no Chinese-language videos, owner 2026-12-07)';
-export function holdChineseText(scored, text) {
-  if (scored.band !== 'accept' || !mostlyChinese(text)) return scored;
+// Each text (a title, a description, a post) is checked on its own, so an English description cannot outweigh a Chinese title.
+export function holdChineseText(scored, ...texts) {
+  if (scored.band !== 'accept' || !texts.some(mostlyChinese)) return scored;
   return { ...scored, band: 'review', chineseText: true, reason: `${scored.reason.replace('→ accept', '→ review')}; ${CHINESE_TEXT_HOLD}` };
 }
 

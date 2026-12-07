@@ -89,7 +89,7 @@ export async function run({ files = paths, limit = 10, dryRun = false, now = new
         const evidence = aiEvidence(config, `${candidate.title}\n${candidate.text}`);
         const scored = await screen(dep.ask, buildPrompt(candidate, await dep.poster(candidate, dir), evidence), dir, 'video', parseVerdict, { aiEvidence: evidence });
         if (scored.band === 'accept' && !evidence) Object.assign(scored, { band: 'review', reason: `${scored.reason.replace('→ accept', '→ review')}; ${NO_TEXT_EVIDENCE}` });
-        Object.assign(scored, holdChineseText(scored, `${candidate.title}\n${candidate.text ?? ''}`));
+        Object.assign(scored, holdChineseText(scored, candidate.title, candidate.text));
         const screening = record('video', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const entry = entryFor(candidate, scored.notes, stamp);
