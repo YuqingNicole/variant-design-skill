@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T07:28:29.550Z",
+  "updatedAt": "2026-12-07T09:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -13486,6 +13486,110 @@
         "reason": "Score 34/45 → accept. Weakest: craft 3 (The fur texture, the cut-out shapes wrapping the box edges and the small sans-serif labels are handled well, but the brand name on the bottle label comes out garbled and the fur blurs where it meets the frosted glass.); concept 4 (One clear idea: the packaging itself is plush and furry, so 'soft touch formula', 'Warm Self Care' and the Purrr Furrr name are something you feel as well as read.)",
         "input": "post photo 1 (design rubric, STILL_INPUT)",
         "by": "AI still-life batch screening 2026-12-06"
+      }
+    },
+    {
+      "id": "2117278213068181634",
+      "url": "https://x.com/valentingalmand/status/2117278213068181634",
+      "handle": "valentingalmand",
+      "author": "hey.Valentin 👋",
+      "publishedAt": "2026-11-02",
+      "likes": 655,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI design batch 4 (2026-12-06)",
+      "status": "published",
+      "entry": "x-valentingalmand-181634",
+      "reviewedAt": "2026-12-07",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 3,
+            "reason": "The splash is just the Snatch wordmark on lime with a small Sorare credit at the bottom, so it reads at once; but the card's first frame is the iOS App Library, not the work itself."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The redrawn wordmark is crisp, and the exit's stacked lime bands with a sparkle look deliberate and match the brand; the in-app screen behind it is tidy."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The animation loops until the server answers, then plays its exit, so the load wait is tied to a real event instead of a fixed timer."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The lime from the splash shows up again in the card value strips of the draft screen, but we see too few frames to judge the whole system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A clear, reusable pattern: a looping idle state while loading and a separate exit when data is ready, built as one Rive state machine."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "An animated splash is a familiar kind of screen; the banded exit has its own character but it is not a new idea."
+          }
+        },
+        "at": "2026-12-06T06:38:26.886Z",
+        "reason": "Score 32/45 → review. Weakest: clarity 3 (The splash is just the Snatch wordmark on lime with a small Sorare credit at the bottom, so it reads at once; but the card's first frame is the iOS App Library, not the work itself.); consistency 3 (The lime from the splash shows up again in the card value strips of the draft screen, but we see too few frames to judge the whole system.)",
+        "input": "five frames of the screen recording (product rubric)",
+        "by": "AI design batch 4 screening 2026-12-06",
+        "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+      }
+    },
+    {
+      "id": "2011455765970653268",
+      "url": "https://x.com/Dari_Designs/status/2011455765970653268",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2026-01-14",
+      "likes": 1600,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI still-life batch (2026-12-06)",
+      "status": "published",
+      "entry": "x-dari_designs-653268-02",
+      "reviewedAt": "2026-12-07",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "vetoes": [],
+        "total": 33,
+        "max": 45,
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: thick hand-painted blobs on a cream label, with the blue blobs picking up the cobalt glass so the label and the bottle read as one piece."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The impasto brush texture holds up close, the five shapes are balanced in the space and the small handwritten type sits neatly in two corners; only the type is a little weak next to the paint."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Naive painted-shape labels in a Matisse cut-out mood are a familiar craft-spirits trend; tying the palette to the glass helps, but the treatment is not new."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "A set of painted shapes in three colours could easily become new flavours, posters or a shipping box by rearranging the blobs."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The red, cobalt and black paint, the handwritten type and the cork-and-cream materials form one coherent system in this picture."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: echo the colour of the container in the label artwork, and let the handwritten type match the brush marks."
+          }
+        },
+        "reason": "Score 33/45 → review. Weakest: originality 3 (Naive painted-shape labels in a Matisse cut-out mood are a familiar craft-spirits trend; tying the palette to the glass helps, but the treatment is not new.); learnability 3 (Worth taking away: echo the colour of the container in the label artwork, and let the handwritten type match the brush marks.)",
+        "at": "2026-12-06T09:00:00.000Z",
+        "input": "post photo 2 (design rubric, STILL_INPUT); photo 1 scored 28",
+        "by": "AI still-life batch screening 2026-12-06",
+        "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
       }
     }
   ]

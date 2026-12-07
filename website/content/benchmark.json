@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -3034,6 +3034,246 @@
         "url": "https://minimal.gallery/ffforum/",
         "link": "https://ffforum.site/",
         "title": "ffforum"
+      }
+    },
+    {
+      "id": "behance-259179635",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 4 (#424, 33/45) and accepted by the owner: ÔBJEKT: a glass hair pin that brings its own case",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "259179635",
+        "url": "https://www.behance.net/gallery/259179635/OBJEKT-AI-Concept-Campaign-for-Glass-Hair-Objects",
+        "title": "ÔBJEKT: a glass hair pin that brings its own case",
+        "maker": "Iryna Myliavska"
+      }
+    },
+    {
+      "id": "behance-256664547",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 4 (#424, 33/45) and accepted by the owner: AMBR.: a label with windows onto the honey",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "256664547",
+        "url": "https://www.behance.net/gallery/256664547/Honey-Packaging-Design-Art-Direction-AI",
+        "title": "AMBR.: a label with windows onto the honey",
+        "maker": "Daria Sobol"
+      }
+    },
+    {
+      "id": "behance-258262949",
+      "rubric": "product",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 4 (#424, 32/45) and accepted by the owner: Chatty: a social skills app coached by a nervous dino",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "258262949",
+        "url": "https://www.behance.net/gallery/258262949/Chatty-Social-Skills-App-UIUX-%28AI-Figma%29",
+        "title": "Chatty: a social skills app coached by a nervous dino",
+        "maker": "Mahima Mahajan"
+      }
+    },
+    {
+      "id": "behance-255326957",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 4 (#424, 32/45) and accepted by the owner: kelpa.: the bottle's blurred shadow on its own box",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "255326957",
+        "url": "https://www.behance.net/gallery/255326957/kelpa-AI-Brand-Direction-Packaging",
+        "title": "kelpa.: the bottle's blurred shadow on its own box",
+        "maker": "Olha Moroz"
+      }
+    },
+    {
+      "id": "behance-255252905",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 4 (#424, 30/45) and accepted by the owner: LAVARIUM: a scent diffuser shaped like a lava lamp",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "255252905",
+        "url": "https://www.behance.net/gallery/255252905/LAVARIUM-AI-Product-Brand-Design",
+        "title": "LAVARIUM: a scent diffuser shaped like a lava lamp",
+        "maker": "Daria Revenko"
+      }
+    },
+    {
+      "id": "behance-256665951",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 4 (#424, 29/45) and accepted by the owner: AETHERIA: incense that doesn't promise calm",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "256665951",
+        "url": "https://www.behance.net/gallery/256665951/AETHERIA-AI-Generated-Incense-Brand-Concept",
+        "title": "AETHERIA: incense that doesn't promise calm",
+        "maker": "Katya Krutenko"
+      }
+    },
+    {
+      "id": "behance-257380855",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 33/45) and accepted by the owner: The Botanical Lie: flowers made of cosmetics and peel",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "257380855",
+        "url": "https://www.behance.net/gallery/257380855/The-Botanical-Lie-AI-Botanical-Sculptures",
+        "title": "The Botanical Lie: flowers made of cosmetics and peel",
+        "maker": "Roman Leone"
+      }
+    },
+    {
+      "id": "behance-257202579",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 33/45) and accepted by the owner: One Morning in the Porcelain Palace",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "257202579",
+        "url": "https://www.behance.net/gallery/257202579/AI-Surreal-Still-Life-Tableware-Porcelain-Palace",
+        "title": "One Morning in the Porcelain Palace",
+        "maker": "Olha Kowalik"
+      }
+    },
+    {
+      "id": "behance-258594849",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 32/45) and accepted by the owner: Appetite for Gold: jewelry served on a plate",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "258594849",
+        "url": "https://www.behance.net/gallery/258594849/Appetite-for-Gold-Conceptual-Jewelry-Campaign",
+        "title": "Appetite for Gold: jewelry served on a plate",
+        "maker": "Bohdana Ustynina"
+      }
+    },
+    {
+      "id": "behance-257891683",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 32/45) and accepted by the owner: Precious Margarita: a ring traced back to a kumquat",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "257891683",
+        "url": "https://www.behance.net/gallery/257891683/Precious-Margarita-AI-Jewelry-Visual-Study",
+        "title": "Precious Margarita: a ring traced back to a kumquat",
+        "maker": "Sasha Zhuravleva"
+      }
+    },
+    {
+      "id": "behance-258981255",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 31/45) and accepted by the owner: Kamakura: pink matcha tins in raw green powder",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "258981255",
+        "url": "https://www.behance.net/gallery/258981255/KAMAKURA-PACKAGING-DESIGN-ART-DIRECTION-AI",
+        "title": "Kamakura: pink matcha tins in raw green powder",
+        "maker": "Polina Shpak"
+      }
+    },
+    {
+      "id": "behance-259370847",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 30/45) and accepted by the owner: Rouge Absolu: a beetroot shot like a lipstick",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "259370847",
+        "url": "https://www.behance.net/gallery/259370847/Rouge-Absolu-Luxury-AI-Beetroot-Campaign",
+        "title": "Rouge Absolu: a beetroot shot like a lipstick",
+        "maker": "Mariia Brytova"
+      }
+    },
+    {
+      "id": "behance-257515239",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 30/45) and accepted by the owner: AirPods Kintsugi Trilogy",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "257515239",
+        "url": "https://www.behance.net/gallery/257515239/AirPods-Kintsugi-Trilogy-Connection-Repair-Memory",
+        "title": "AirPods Kintsugi Trilogy",
+        "maker": "Stellans F."
+      }
+    },
+    {
+      "id": "behance-259168673",
+      "rubric": "design",
+      "source": "behance",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 28/45) and accepted by the owner: VÄLI: Finnish body care built on the space between",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "259168673",
+        "url": "https://www.behance.net/gallery/259168673/VAELI-Brand-Identity-Packaging-Art-Direction",
+        "title": "VÄLI: Finnish body care built on the space between",
+        "maker": "Kai Solar"
+      }
+    },
+    {
+      "id": "x-2117278213068181634",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 4 (#424, 32/45) and accepted by the owner: Snatch splash screen: a loop that waits for the server",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "2117278213068181634",
+        "url": "https://x.com/valentingalmand/status/2117278213068181634",
+        "handle": "valentingalmand",
+        "likes": 655
+      }
+    },
+    {
+      "id": "x-2011455765970653268",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of the AI still-life batch (#427, 33/45) and accepted by the owner: Dry gin label painted to match the glass; photo 2 of the post",
+      "labelSource": "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)",
+      "candidate": {
+        "id": "2011455765970653268",
+        "url": "https://x.com/Dari_Designs/status/2011455765970653268",
+        "handle": "Dari_Designs",
+        "likes": 1600
       }
     }
   ]
