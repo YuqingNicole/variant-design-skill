@@ -70,6 +70,8 @@ test('Videos entries use the current tags, and the AI marker is a plain true, re
   // has the same scope gate (screening-rubric.mjs `aiOnly`), every entry in the tab carries the marker.
   for (const id of ['x-kuro_40-017411', 'x-worldofio-344364', 'x-kanizo_cg_vfx-634349', 'x-kanetaaaaa-263840', 'x-thomasma_labs-829114', 'x-beigesthetic_-342738', 'x-picassotrigger8-728741']) assert.ok(!refs.some(r => r.id === id), id);
   for (const r of videos) assert.equal(r.ai, true, `${r.id} is in Videos without the AI marker`);
+  // No Chinese-language videos (owner, 2026-12-07; docs/research/2026-12-07-chinese-video-takedown.md): the twenty taken down that day stay out.
+  for (const id of ['bilibili-BV19iLv6bEKh', 'bilibili-BV1KTwCzsEqR', 'bilibili-BV1grgf61Ejx', 'douyin-7636435487360634483', 'bilibili-BV1kBNm6nEVG', 'bilibili-BV1a3th65EQb', 'bilibili-BV1fZJ26mEiY', 'bilibili-BV1VKwSzJEhC', 'bilibili-BV1CTApzoEVd', 'bilibili-BV1tFApzYEPb', 'bilibili-BV1dGJQ69EfM', 'bilibili-BV19R1xz8ETr', 'bilibili-BV13Eeb6pET4', 'bilibili-BV1sWsH6YEW4', 'bilibili-BV1T317zZErt', 'bilibili-BV1aQWB6sEEM', 'xiaohongshu-6b11675100000000160081f4', 'xiaohongshu-6ad12575000000000a01da25', 'xiaohongshu-6990980d000000000e03f6ff', 'xiaohongshu-6aedd96700000000240304f0']) assert.ok(!refs.some(r => r.id === id), id);
 });
 
 test('a section with no reference has no tab and no page until one exists', () => {

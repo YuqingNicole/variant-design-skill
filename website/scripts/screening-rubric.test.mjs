@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS } from './screening-rubric.mjs';
+import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS, CHINESE_VIDEO, mostlyChinese, holdChineseText } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
@@ -262,4 +262,32 @@ test('the note rule asks for idea, elements and technique, the AI workflow, per-
   assert.match(rule, /within 450 characters per language[\s\S]*"application" is "<where it fits>: <one move[\s\S]*within 160 characters/);
   assert.match(noteRule({ elements: 'x', focusMax: 400, applicationMax: 120 }), /within 400 characters[\s\S]*within 120 characters/);
   assert.match(NOTE_FIELDS, /"focus": \{"zh": "<想法：… 素材：… 手法：…>", "en": "<Idea: … Elements: … Technique: …>"\}, "application"/);
+});
+
+// No Chinese-language videos (owner, 2026-12-07): judged by what the video says and shows, not by platform or maker.
+test('the chinese veto is a video veto about the video\'s language, and parses to a rejection', () => {
+  assert.deepEqual(VETOES.filter(v => v.code === 'chinese').map(v => v.kinds), [['video']]);
+  const video = rubricBlock('video', { outOfScope: 'X' }), design = rubricBlock('design', { outOfScope: 'X' });
+  assert.ok(video.includes(`- chinese: ${CHINESE_VIDEO}`)); assert.doesNotMatch(design, /- chinese: /);
+  for (const words of ['voice-over', 'dialogue', 'subtitles', 'title cards', 'Cantonese', 'A wordless video', 'Chinese maker', 'Japanese text', 'a Chinese caption alone is not this veto']) assert.ok(CHINESE_VIDEO.includes(words), words);
+  assert.ok(CALIBRATION.video.some(c => c.vetoes?.includes('chinese') && c.band === 'reject'));
+  const out = parseScreening(JSON.stringify({ vetoes: ['chinese'], reason: 'Chinese dialogue with Chinese subtitles throughout.' }), 'video', () => { throw new Error('no notes on a veto'); });
+  assert.deepEqual([out.band, out.vetoes], ['reject', ['chinese']]); assert.match(out.reason, /^Veto chinese: /);
+  assert.throws(() => parseScreening(JSON.stringify({ vetoes: ['chinese'], reason: 'x' }), 'design', () => ({})), /unknown veto chinese/);
+});
+
+test('mostlyChinese reads the caption language: Chinese yes; Japanese, Korean, English and short mixed lines no', () => {
+  for (const t of ['用 AI 把一个脑洞做成了动画：《偷太阳的女孩》', '用 Claude 做了一个能登山的个人网站：爬山、打僵尸、开宝箱', '《敕勒川》 the textbook poem 新编歌词']) assert.equal(mostlyChinese(t), true, t);
+  for (const t of ['higgsfieldタレントコンテストに提出した作品です。人工太阳によって、夜がなくなった世界', 'AI로 만든 단편 애니메이션입니다 新作', 'My new AI short film, made with Veo', 'Made with 可灵 Kling and Veo for the festival', '', null, '#AI短片 #AIGC https://t.co/abc @某人']) assert.equal(mostlyChinese(t), false, String(t));
+});
+
+test('an accept whose own text is mostly Chinese is held for review; other bands and other languages pass through', () => {
+  const accept = { band: 'accept', reason: 'Score 34/40 → accept. Weakest: idea 4 (x)' };
+  const held = holdChineseText(accept, '我用 AI 做了一部动画短片，讲外婆的故事');
+  assert.equal(held.band, 'review'); assert.equal(held.chineseText, true); assert.match(held.reason, /^Score 34\/40 → review\. .*; the title or post text is mostly Chinese/);
+  assert.equal(record('video', { ...held, total: 34, max: 40, vetoes: [], scores: {} }, 't').chineseText, true);
+  assert.equal(holdChineseText(accept, 'My new AI short'), accept);
+  const review = { band: 'review', reason: 'r' }, reject = { band: 'reject', reason: 'r' };
+  assert.equal(holdChineseText(review, '我用 AI 做了一部动画短片，讲外婆的故事'), review); assert.equal(holdChineseText(reject, '我用 AI 做了一部动画短片'), reject);
+  assert.equal('chineseText' in record('video', { band: 'accept', total: 34, max: 40, vetoes: [], scores: {} }, 't'), false);
 });

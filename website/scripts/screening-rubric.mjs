@@ -57,6 +57,9 @@ export const PROMO_VIDEO = `a tool or repo list, a money-making post, a course, 
 // designs" roundup is a true `not-original`; a maker's own carousel is not, however many pictures it has.
 export const NOT_ORIGINAL = 'a repost, a curation or aggregator account, or an original author you cannot confirm ("who made this", "via", "by @someone", credited to someone else, a reaction to someone else\'s work such as "this is truly insane", or pictures someone else made that the poster only animated, restyled or remixed, as in a quote post of another account\'s generated images). For a post with several pictures (a carousel or a set), ask whether the poster is the maker: a set the poster presents as their own (their explorations or project, "I designed", "my", process shots, one consistent hand) is original; a numbered roundup of uncredited pieces in many different hands with no claim of authorship ("20 landing page designs. Which one would you ship?") is not. Having many pictures is not by itself a reason';
 
+// No Chinese-language video on the Videos tab (owner, 2026-12-07). The rule is about what the video says and shows, not about the
+// platform or the maker: Bilibili, Douyin and Xiaohongshu stay sources, and a wordless piece by a Chinese maker is welcome.
+export const CHINESE_VIDEO = 'a video mainly in Chinese (Mandarin, Cantonese or another Chinese language): Chinese voice-over, narration, dialogue or sung lyrics, Chinese subtitles, or Chinese as the main on-screen text (title cards, captions, signs the story turns on). A wordless video, one whose only words are in another language, or one made by a Chinese maker whose pictures and sound carry no Chinese is not vetoed. Japanese text (kana mixed with kanji) is not Chinese. The title, description or post text is not the video: a Chinese caption alone is not this veto, but Chinese subtitles or title cards in the frames are';
 // Hit any veto and the candidate is rejected whatever it scores. Most are mistakes the library has already made once.
 export const VETOES = [
   { code: 'fan-work', kinds: ['video'], text: "the main characters are someone else's existing characters (the fan-work rule above spells it out)" },
@@ -64,6 +67,7 @@ export const VETOES = [
   { code: 'promo', kinds: ['design'], text: PROMO_DESIGN },
   { code: 'promo', kinds: ['video'], text: PROMO_VIDEO },
   { code: 'merch', kinds: ['video'], text: 'game assets or merchandise for sale: avatar, emote or animation packs (#robloxugc), commissions, pre-sales, shop links (an original effect made in the Roblox engine is not a game asset)' },
+  { code: 'chinese', kinds: ['video'], text: CHINESE_VIDEO },
   { code: 'news', kinds: ['video'], text: 'news, politics or sports broadcast footage' },
   { code: 'template', kinds: ['design'], text: "a template demo, theme showcase or link-in-bio page, or a site on a site-builder's subdomain (for example *.framer.website, *.webflow.io, *.sites.uprock.pro), rather than a real brand's or person's own site" },
   { code: 'shock', kinds: ['design', 'video'], text: 'sexual or suggestive, gory, or shock content (jumpscares, kill animations). Suggestive includes sexualised framing or innuendo without any nudity: an oiled, shirtless hero posed with a woman\'s hand on his chest under a double-entendre line ("Quit counting and keep swinging boy!") is vetoed however well made; the owner took exactly that short down on 2026-11-30' },
@@ -132,6 +136,7 @@ export const CALIBRATION = {
     { name: 'A "this model is the king of animation" reel of style tests', vetoes: ['promo'], band: 'reject', why: 'a model showcase, not a short' },
     { name: 'An AI short whose ending feeds a courtier to a shredding machine', vetoes: ['shock'], band: 'reject', why: 'a violent ending; the weekly X run rejected it' },
     { name: "A Five Nights at Freddy's purple rabbit animatronic", vetoes: ['fan-work'], band: 'reject', why: 'fan work of an existing franchise' },
+    { name: 'A Bilibili AI short with Chinese dialogue and Chinese subtitles (a myth retold in an office)', vetoes: ['chinese'], band: 'reject', why: 'mainly in Chinese; the owner took the Chinese-language videos down on 2026-12-07, whatever their craft' },
     { name: 'A crosswalk turns into a staircase in the sky (CG composited into filmed footage, no generative AI)', vetoes: ['out-of-scope'], band: 'reject', why: 'well made and once in the library, but not AI-made: out of scope since 2026-11-30, not a quality reject' },
   ],
 };
@@ -269,7 +274,23 @@ function summarize(s) {
 }
 
 // What the inbox row keeps (not shown on the site): enough to calibrate the standard later.
-export const record = (kind, s, at) => ({ rubric: kind, band: s.band, total: s.total, max: s.max, vetoes: s.vetoes, scores: s.scores, ...(s.ai ? { ai: s.ai } : {}), ...(s.below ? { below: s.below } : {}), ...(s.capped ? { capped: true } : {}), at });
+export const record = (kind, s, at) => ({ rubric: kind, band: s.band, total: s.total, max: s.max, vetoes: s.vetoes, scores: s.scores, ...(s.ai ? { ai: s.ai } : {}), ...(s.below ? { below: s.below } : {}), ...(s.capped ? { capped: true } : {}), ...(s.chineseText ? { chineseText: true } : {}), at });
+
+// Whether a title, description or post text is mostly Chinese: Han characters outnumber the Latin words, and there is no kana
+// (Japanese) or Hangul. Links, @handles and #tags are not counted.
+export function mostlyChinese(text) {
+  const t = String(text ?? '').replace(/https?:\/\/\S+|[@#][\p{L}\p{N}_]+/gu, ' ');
+  if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(t)) return false;
+  const han = (t.match(/\p{Script=Han}/gu) ?? []).length, words = (t.match(/[A-Za-z]{2,}/g) ?? []).length;
+  return han >= 6 && han > words;
+}
+// The frames show subtitles and title cards but not the sound, so a video whose own text is mostly Chinese cannot be accepted
+// unseen: it is held for review, where a person checks for Chinese voice-over or dialogue (the chinese veto, owner 2026-12-07).
+export const CHINESE_TEXT_HOLD = 'the title or post text is mostly Chinese, and the frames cannot show whether the sound is Chinese voice-over or dialogue (no Chinese-language videos, owner 2026-12-07)';
+export function holdChineseText(scored, text) {
+  if (scored.band !== 'accept' || !mostlyChinese(text)) return scored;
+  return { ...scored, band: 'review', chineseText: true, reason: `${scored.reason.replace('→ accept', '→ review')}; ${CHINESE_TEXT_HOLD}` };
+}
 
 // An answer that fails validation is sent back once with the reason, as the card validators already do.
 export async function screen(ask, prompt, dir, kind, parseNotes, options = {}) {

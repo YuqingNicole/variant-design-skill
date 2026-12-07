@@ -254,14 +254,6 @@
       "queries": [
         { "terms": "(\"ai film festival\" OR AIFF OR \"curious refuge\" OR \"official selection\" OR \"chroma awards\" OR \"omni ai film\" OR \"project odyssey\" OR \"ai film awards\") (film OR short OR entry OR selected OR winner)", "minLikes": 30 }
       ]
-    },
-    {
-      "id": "cn-ai-short",
-      "days": 14,
-      "screens": 3,
-      "queries": [
-        { "terms": "(AI短片 OR AI动画短片 OR AI微电影 OR AIGC短片 OR AI动画 OR AI电影) (原创 OR 我做的 OR 新作 OR 做完 OR 终于 OR 第一部) -短剧 -漫剧 -仓库 -开源 -教程 -提示词 -课程", "minLikes": 50 }
-      ]
     }
   ]
 }

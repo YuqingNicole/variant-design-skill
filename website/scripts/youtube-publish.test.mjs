@@ -78,3 +78,14 @@ test('the prompt asks for the three-part note (idea, elements, technique)', () =
   for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
   assert.match(PROMPTS()[0], /素材：<the characters, setting/);
 });
+
+// No Chinese-language videos (owner, 2026-12-07): frames cannot show the sound, so a mostly Chinese title is held for review, not accepted.
+test('a video whose title is mostly Chinese is held for review even when the model accepts it', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'yp-zh-')), inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand(1, { title: '我用 AI 做了一部动画短片，讲一个关于外婆的故事' }), cand(2, { title: 'AIで短編アニメを作りました' })] })); await fs.writeFile(data, source);
+  const io = { oembed: async () => ({ title: 'x' }), sheet: async () => '/s.jpg', ask: async () => scored(HIGH) };
+  const summary = await run({ inbox, data, io, now: new Date('2026-12-07T00:00:00Z') });
+  assert.deepEqual(summary.review.map(r => r[1]), [idOf(1)]); assert.deepEqual(summary.accepted.map(a => a[1]), [`yt-${idOf(2)}`]);
+  const row = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates.find(c => c.id === idOf(1));
+  assert.equal(row.status, 'review'); assert.equal(row.screening.chineseText, true); assert.match(row.reason, /→ review.*mostly Chinese/);
+});
