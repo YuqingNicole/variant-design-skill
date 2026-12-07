@@ -562,3 +562,14 @@ test('a results page is read after every scroll, so the posts X unmounts on the 
   assert.deepEqual(rows.map(row => row.id), ['a', 'b', 'c', 'd', 'e', 'f', 'g']);
   assert.deepEqual(mergeRows([{ url: 'u1' }], [{ url: 'u1' }, { url: 'u2' }, { url: 'u2' }]).map(row => row.url), ['u1', 'u2']);
 });
+
+// No Chinese-language videos (owner, 2026-12-07): the Chinese AI-short query (cn-ai-short) left the config, and no keyword search
+// may target Chinese captions again. Japanese searches stay; Chinese makers still arrive through the English queries and the author list.
+test('no keyword search targets Chinese-language posts', async () => {
+  const { mostlyChinese } = await import('./screening-rubric.mjs');
+  assert.ok(!config.groups.some(g => g.id === 'cn-ai-short'));
+  for (const s of planSearches(config, { groups: 'all', now }).filter(s => s.kind !== 'authors')) {
+    const words = s.label.replace(/(^|\s)-\S+/g, ' ');
+    assert.ok(!mostlyChinese(words) && !/AI短片|AI动画|AI微电影|AIGC短片|AI电影|我做的/.test(words), `${s.group}: ${s.label}`);
+  }
+});

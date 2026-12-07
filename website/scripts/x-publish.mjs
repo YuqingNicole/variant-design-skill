@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parsePostUrl, fromOembed, draftEntry } from './x-post.mjs';
 import { pickMedia, syndicationToken } from './x-media.mjs';
-import { rubricBlock, answerBlock, screen, record, reviewLines, noteRule, NOTE_FIELDS } from './screening-rubric.mjs';
+import { rubricBlock, answerBlock, screen, record, reviewLines, noteRule, NOTE_FIELDS, holdChineseText } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/x-post-inbox.json');
@@ -189,7 +189,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         if (!media) { decide(candidate, { status: 'rejected', reason: 'The post has no video the embed endpoint serves' }); summary.rejected.push([label, 'no video']); continue; }
         const meta = fromOembed(await dep.oembed(post), post);
         const prompt = buildPrompt(candidate, meta, await dep.sheet(media.video, dir), makerNote(config, candidate.handle));
-        const scored = await screen(dep.ask, prompt, dir, 'video', parseVerdict), screening = record('video', scored, now.toISOString());
+        const scored = holdChineseText(await screen(dep.ask, prompt, dir, 'video', parseVerdict), meta.text), screening = record('video', scored, now.toISOString());
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const entry = entryFor(candidate, meta, scored.notes, now.toISOString());
         if (items.some(i => i.id === entry.id) || added.some(i => i.id === entry.id)) throw new Error(`entry id ${entry.id} already exists`);

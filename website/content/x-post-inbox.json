@@ -4236,9 +4236,8 @@
       "likes": 512,
       "group": "manual",
       "query": "Ego Lite: (AI短片 OR AI动画 OR AI短剧) min_faves:300 filter:videos since:2026-08-01",
-      "status": "published",
+      "status": "rejected",
       "watched": true,
-      "entry": "x-haileyailabs-007302",
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -4273,7 +4272,9 @@
         },
         "at": "2026-11-30T10:00:03.746Z"
       },
-      "reviewedAt": "2026-11-30"
+      "reviewedAt": "2026-12-07",
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-07: no Chinese-language videos; the post text is Chinese (held as uncertain in #430, then taken down); library entry x-haileyailabs-007302 taken down"
     },
     {
       "id": "2066907375894688183",
@@ -7109,9 +7110,8 @@
       "likes": 2100,
       "capturedAt": "2026-11-27T06:48:41.238Z",
       "query": "maintainer request: original maker behind a @369Serena repost (2026-11-27)",
-      "status": "published",
-      "entry": "x-aura_uniiiii-234774",
-      "reviewedAt": "2026-11-27",
+      "status": "rejected",
+      "reviewedAt": "2026-12-07",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -7156,7 +7156,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-07: no Chinese-language videos; the post text is Chinese (held as uncertain in #430, then taken down); library entry x-aura_uniiiii-234774 taken down"
     },
     {
       "id": "2126161591502598253",

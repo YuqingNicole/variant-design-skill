@@ -315,324 +315,6 @@
         "by": "library re-score 2026-12-03"
       }
     },
-    "bilibili-BV19iLv6bEKh": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 31,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A clear dystopian premise, a world where nobody can die, told through office workers at the world's biggest company and a decaying underclass, with built-in contrast."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "A 7-minute narrative with dialogue subtitles, recurring locations and a story arc that moves from wasteland to corporate atrium to underworld; cut and ordered as a short."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The main man and red-haired woman stay consistent across shots in a coherent graphic-novel style; one rotting-face close-up is the only rough spot and fits the theme."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "Original characters and a distinctive retro-futurist corporate world with a red concentric motif; nothing ties it to an existing franchise."
-        },
-        "shareability": {
-          "score": 3,
-          "reason": "An intriguing sci-fi premise that general viewers can follow, though it is long and dialogue-heavy in Chinese."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:56:00.464Z",
-      "reason": "Score 31/40 → accept. Weakest: shareability 3 (An intriguing sci-fi premise that general viewers can follow, though it is long and dialogue-heavy in Chinese.); idea 4 (A clear dystopian premise, a world where nobody can die, told through office workers at the world's biggest company and a decaying underclass, with built-in contrast.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
-    "bilibili-BV1a3th65EQb": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 30,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A clear myth crossover: Sisyphus and the trapped Sun Wukong mock each other about waiting to be rescued, then the monk arrives and Wukong urges Sisyphus to keep trying."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "A cut, ordered dialogue story with subtitles that moves from meeting to rescue to a stormy finale with 'Push the rock back!'"
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Sisyphus, the monkey and the monk look the same from shot to shot, and the cinematic lighting holds; the small frames show no visible warping."
-        },
-        "originality": {
-          "score": 3,
-          "reason": "Public-domain myth figures in a fairly stock photoreal AI cinematic look; pairing them is the original part."
-        },
-        "shareability": {
-          "score": 3,
-          "reason": "Fun for anyone who knows both myths, but it relies on dialogue and the cultural reference to land."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:57:13.853Z",
-      "reason": "Score 30/40 → accept. Weakest: originality 3 (Public-domain myth figures in a fairly stock photoreal AI cinematic look; pairing them is the original part.); shareability 3 (Fun for anyone who knows both myths, but it relies on dialogue and the cultural reference to land.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
-    "bilibili-BV1CTApzoEVd": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 34,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "A care home run like a kindergarten, with robot teachers grading elderly residents' bowel movements, gives a sweet-and-sad breakout premise in one sentence."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "An eight-minute short with a setup, rising resistance (\"I'm not done yet\"), an escape through the door, and a closing statistic card about China's elderly population."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Cinematic, consistent lighting and colour across shots, the same PBOT robot design and elderly cast throughout, subtitled dialogue, and no visible warping in the frames."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "An original world with its own PBOT robot caretakers and a child-like care-home look, not a model's stock style or anyone's IP."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Anyone gets the absurd role reversal of old people treated like toddlers, and its emotional social point invites sharing."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:58:07.647Z",
-      "reason": "Score 34/40 → accept. Weakest: completeness 4 (An eight-minute short with a setup, rising resistance (\"I'm not done yet\"), an escape through the door, and a closing statistic card about China's elderly population.); craft 4 (Cinematic, consistent lighting and colour across shots, the same PBOT robot design and elderly cast throughout, subtitled dialogue, and no visible warping in the frames.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
-    "bilibili-BV1fZJ26mEiY": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 31,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "The classic physicists-playing-hide-and-seek joke told as a series of unit puns (Volta ÷ Ampère = Ohm, Newton × metre = Joule, Schrödinger hiding in the box), each with a punchline; the joke itself is an old internet one, not the author's."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Several setup-and-punchline scenes play out in order, moving from Einstein's search to a closing Schrödinger box gag, with subtitles and on-screen formulas showing deliberate editing."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Einstein and the other figures look the same from shot to shot, the golden-hour garden setting holds throughout, and no obvious warping shows in these frames, though the look is a fairly glossy AI default."
-        },
-        "originality": {
-          "score": 3,
-          "reason": "Real historical figures in a stock AI-realistic style, built on a joke the author borrowed; the formula overlays and choice of pairings are the author's own touches."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Anyone who did school physics gets the unit puns, and science fans would pass it on."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:57:31.304Z",
-      "reason": "Score 31/40 → accept. Weakest: originality 3 (Real historical figures in a stock AI-realistic style, built on a joke the author borrowed; the formula overlays and choice of pairings are the author's own touches.); idea 4 (The classic physicists-playing-hide-and-seek joke told as a series of unit puns (Volta ÷ Ampère = Ohm, Newton × metre = Joule, Schrödinger hiding in the box), each with a punchline; the joke itself is an old internet one, not the author's.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
-    "bilibili-BV1grgf61Ejx": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 31,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A clear premise with a twist: the folklore goddess of forgetting (Meng Po) becomes a clerk at a records-office window, taking forms from people who want memories erased, and the story builds to her own retirement."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "The frames follow an ordered story: the office opens, applicants come with their stories (cinema, a convenience store, a hospital), and it ends with the clerk crying among the archives, so it reads as a finished 6-minute short with subtitles."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The clerk and the young man look the same from shot to shot, and the warm archive lighting and cinematic framing hold throughout; there is no obvious warping in the small frames, though the realistic look is fairly standard."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "It recasts a public-domain folklore figure in the author's own modern bureaucratic world; the photoreal look is close to a model's default but the setting is the author's own."
-        },
-        "shareability": {
-          "score": 3,
-          "reason": "The emotional story about memory and loss works for a general audience, but it is melancholy rather than funny or amazing, and the Meng Po idea lands best with a Chinese audience."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:56:37.473Z",
-      "reason": "Score 31/40 → accept. Weakest: shareability 3 (The emotional story about memory and loss works for a general audience, but it is melancholy rather than funny or amazing, and the Meng Po idea lands best with a Chinese audience.); idea 4 (A clear premise with a twist: the folklore goddess of forgetting (Meng Po) becomes a clerk at a records-office window, taking forms from people who want memories erased, and the story builds to her own retirement.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
-    "bilibili-BV1kBNm6nEVG": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 30,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A pet shop full of food-animal hybrids where the takoyaki octopus fears the menu: a clear premise with a dark-comic twist."
-        },
-        "completeness": {
-          "score": 3,
-          "reason": "Subtitled dialogue moves through ordered scenes (scolding the strawberry rhinos, the avocado-cat stretcher, the skewers), but from the frames the arc reads more like a string of vignettes than a clear payoff."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The shop interior, lighting and hybrid creatures stay consistent from shot to shot, with no obvious warping in the frames."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "The shop and creatures are the author's own recurring series, though food-animal hybrids are a common AI trend."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Cute food creatures and the absurd menu-anxiety gag work for any viewer."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:56:55.132Z",
-      "reason": "Score 30/40 → accept. Weakest: completeness 3 (Subtitled dialogue moves through ordered scenes (scolding the strawberry rhinos, the avocado-cat stretcher, the skewers), but from the frames the arc reads more like a string of vignettes than a clear payoff.); idea 4 (A pet shop full of food-animal hybrids where the takoyaki octopus fears the menu: a clear premise with a dark-comic twist.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
-    "bilibili-BV1KTwCzsEqR": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 31,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A clear premise: a dad and daughter stargazing from a tent swap feeling against reasoning, and her imagination pops out in cutaways to aliens and germ creatures."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "It is a full six-minute story that opens on the tent at night and ends on the star and an end card, with shots ordered and cut on purpose."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The clay-like dad and daughter look the same in every shot, the warm tent lighting holds, and there is no visible warping in the frames."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "The characters and the cozy clay world are the author's own, though the soft stop-motion look is close to familiar AI styles."
-        },
-        "shareability": {
-          "score": 3,
-          "reason": "Anyone gets a warm parent-and-child story, but it relies on subtitled Chinese dialogue more than on a visual gag."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:56:18.812Z",
-      "reason": "Score 31/40 → accept. Weakest: shareability 3 (Anyone gets a warm parent-and-child story, but it relies on subtitled Chinese dialogue more than on a visual gag.); idea 4 (A clear premise: a dad and daughter stargazing from a tent swap feeling against reasoning, and her imagination pops out in cutaways to aliens and germ creatures.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
-    "bilibili-BV1tFApzYEPb": {
-      "rubric": "video",
-      "band": "reject",
-      "total": null,
-      "max": 40,
-      "vetoes": [
-        "not-original"
-      ],
-      "scores": {},
-      "at": "2026-12-03T10:00:24.134Z",
-      "reason": "Veto not-original: The frames look like the well-known live-action Malaysian short film \"Paper Phone\" (natural actors, iPhone 6-era props, real locations, a consistent cinematic grade), reposted with Chinese and English subtitles, and nothing shows that this uploader made it; the AI tags more likely refer to dubbing or subtitling than to generated pictures.",
-      "input": "12-frame contact sheet (Bilibili preview sprites) + recorded AI evidence",
-      "by": "library re-score 2026-12-03, calibrated rubric",
-      "previous": {
-        "band": "reject",
-        "total": null,
-        "vetoes": [
-          "out-of-scope"
-        ],
-        "by": "library re-score 2026-12-03"
-      }
-    },
-    "bilibili-BV1VKwSzJEhC": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 34,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "A father who has died takes leave from a heaven office to attend his daughter's wedding, a clear and moving premise with an emotional payoff."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "A 7.5-minute episode that runs from the heaven office through the sky elevator and Guangzhou street scenes to the wedding, flashbacks and credits; scenes are cut and ordered with subtitles."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The father's glasses, plaid shirt and halo stay consistent across shots, and the warm cartoon style holds from the cloud office to the teahouse and wedding hall; the frames are small, so finer flaws can't be checked."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "Original characters set in the author's own Cantonese, Guangzhou world of teahouses, dim sum and night streets; the soft chibi look is a little generic."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "A father-daughter wedding tearjerker that anyone can follow and share, no insider knowledge needed."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-03T08:57:49.273Z",
-      "reason": "Score 34/40 → accept. Weakest: completeness 4 (A 7.5-minute episode that runs from the heaven office through the sky elevator and Guangzhou street scenes to the wedding, flashbacks and credits; scenes are cut and ordered with subtitles.); craft 4 (The father's glasses, plaid shirt and halo stay consistent across shots, and the warm cartoon style holds from the cloud office to the teahouse and wedding hall; the frames are small, so finer flaws can't be checked.)",
-      "input": "12-frame contact sheet (Bilibili preview sprites)",
-      "by": "library re-score 2026-12-03"
-    },
     "buck": {
       "rubric": "design",
       "band": "review",
@@ -7619,494 +7301,6 @@
       "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
       "by": "portfolio-post screening 2026-12-04"
     },
-    "bilibili-BV1E8hi67EiZ": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 36,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "An earthquake as the one chance to win at a coin-pusher machine: a sentence-long, absurd premise with a payoff title card."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Two and a half minutes of build-up, ordered and cut toward the reveal at the end."
-        },
-        "craft": {
-          "score": 5,
-          "reason": "Reads as live-action Japanese cinema: consistent man, streets, light and texture, with no visible warping in the frames seen."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "A look and premise of its own, not a stock model look."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "The joke lands for anyone who has seen a coin-pusher; the visuals carry it."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-04T10:00:00.000Z",
-      "reason": "Score 36/40 → accept. Weakest: completeness 4 (Two and a half minutes of build-up, ordered and cut toward the reveal at the end.); originality 4 (A look and premise of its own, not a stock model look.)",
-      "input": "12-frame contact sheet (Bilibili player, seeked)",
-      "by": "manual batch 4 2026-12-04",
-      "aiEvidence": "Description: made with current AI technology (\"利用现有的 AI 技术\"); tags AI, AIGC; \"APPLE BOX A+I\" watermark"
-    },
-    "bilibili-BV19R1xz8ETr": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 33,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "A famous farewell poem reread as a host desperate for his guest to leave: a clear twist with a payoff in the farewell."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "A three-minute song with set-up, escalating bills and the send-off as its ending."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Li Bai, Wang Lun and the rabbit stay the same across shots; the calligraphy on the wall reads correctly."
-        },
-        "originality": {
-          "score": 3,
-          "reason": "The idea is its own, but the glossy 3D cartoon look is close to a model default."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Anyone who learned the poem at school gets it at once."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-04T10:00:00.000Z",
-      "reason": "Score 33/40 → accept. Weakest: originality 3 (The idea is its own, but the glossy 3D cartoon look is close to a model default.); completeness 4 (A three-minute song with set-up, escalating bills and the send-off as its ending.)",
-      "input": "12-frame contact sheet (Bilibili player, seeked)",
-      "by": "manual batch 4 2026-12-04",
-      "aiEvidence": "Title tags #AI动画 and #原创音乐"
-    },
-    "bilibili-BV13Eeb6pET4": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 32,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "Rivalry before a school track trial, sabotage and a false report: a story about growing up in grey, with contrast built in."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "A twelve-minute narrative with subtitles and a closing image; cut and ordered as a short."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The ponytailed girl and the flat monochrome style hold from shot to shot."
-        },
-        "originality": {
-          "score": 5,
-          "reason": "A strong graphic look of its own: flat black, white and grey with paper texture, far from a model default."
-        },
-        "shareability": {
-          "score": 3,
-          "reason": "Clear to general viewers, but long and quiet."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-04T10:00:00.000Z",
-      "reason": "Score 32/40 → accept. Weakest: shareability 3 (Clear to general viewers, but long and quiet.); idea 4 (Rivalry before a school track trial, sabotage and a false report: a story about growing up in grey, with contrast built in.)",
-      "input": "12-frame contact sheet (Bilibili player, seeked)",
-      "by": "manual batch 4 2026-12-04",
-      "aiEvidence": "Title \"AI动画风格短片\"; tags AI动画, AIGC; entered in the HiShorts! × updream AI短片大赛"
-    },
-    "bilibili-BV1sWsH6YEW4": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 31,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A textbook poem reread as a dying general’s lament: a clear premise with a strong turn."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "A full song that moves through a life and ends on the letter and the sources card."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Gao Huan, the armour, the riders and the night scenes keep one painterly look across the piece."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "The world and the take on history are the studio’s own; the look is cinematic rather than stock."
-        },
-        "shareability": {
-          "score": 3,
-          "reason": "Moving for anyone who learned the poem, though it leans on knowing the history."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-04T10:00:00.000Z",
-      "reason": "Score 31/40 → accept. Weakest: shareability 3 (Moving for anyone who learned the poem, though it leans on knowing the history.); idea 4 (A textbook poem reread as a dying general’s lament: a clear premise with a strong turn.)",
-      "input": "12-frame contact sheet (Bilibili player, seeked)",
-      "by": "manual batch 4 2026-12-04",
-      "aiEvidence": "Description: pictures and voice made by AI (\"画面与声音由 AI 生成\"), lists Suno, Seedance 2.0 and Jimeng 5; tag AI MV 大赛"
-    },
-    "bilibili-BV1T317zZErt": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 31,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A girl who wants to be Mulan finds there is no Mulan at the front: a clear what-if with a turn."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Ten minutes with a beginning at home, the war and an ending on the grassland; cut by an experienced editor."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The heroine, armour and warm battle light hold across shots; war wounds are shown, not dwelt on."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "Its own heroine and take on a public-domain legend, not a franchise."
-        },
-        "shareability": {
-          "score": 3,
-          "reason": "A legend everyone knows, but long and earnest."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-04T10:00:00.000Z",
-      "reason": "Score 31/40 → accept. Weakest: shareability 3 (A legend everyone knows, but long and earnest.); idea 4 (A girl who wants to be Mulan finds there is no Mulan at the front: a clear what-if with a turn.)",
-      "input": "12-frame contact sheet (Bilibili player, seeked)",
-      "by": "manual batch 4 2026-12-04",
-      "aiEvidence": "Description: made alone with AI, from script to images to generation (\"抽卡\"); tags AI短片, AI创作, AIGC; title \"世界AI电影节入围短片\""
-    },
-    "xiaohongshu-6b11675100000000160081f4": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 37,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "Dignity rented as a literal mask from a shop: a one-line premise with a reveal at the end."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Three minutes from the shop to the family dinner and the masks on the table."
-        },
-        "craft": {
-          "score": 5,
-          "reason": "Faces, masks and rain-lit interiors hold across shots; the masked and unmasked men read as one story."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "A period setting and premise of its own, not a stock model look."
-        },
-        "shareability": {
-          "score": 5,
-          "reason": "Anyone who has hidden bad news from family gets it at once (62K likes on the post)."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-06T10:00:00.000Z",
-      "reason": "Score 37/40 → accept. Weakest: completeness 4 (Three minutes from the shop to the family dinner and the masks on the table.); originality 4 (A period setting and premise of its own, not a stock model look.)",
-      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
-      "by": "manual batch 5 2026-12-06",
-      "aiEvidence": "Post: \"原创Ai短片《面子铺》\"; tag #AI原创短片; the maker says the film was copied and reposted by someone else and that they are its original author"
-    },
-    "bilibili-BV1aQWB6sEEM": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 35,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "A centuries-old vampire losing in love to an ordinary neighbour: a clear, funny premise."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Four and a half minutes with the set-up, the anniversary card and a closing photo."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The flat drawn style and the faces stay on model from shot to shot."
-        },
-        "originality": {
-          "score": 5,
-          "reason": "A distinct illustration look and setting, far from a model default."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Funny to anyone who knows Dracula and an old housing estate."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-06T10:00:00.000Z",
-      "reason": "Score 35/40 → accept. Weakest: completeness 4 (Four and a half minutes with the set-up, the anniversary card and a closing photo.); craft 4 (The flat drawn style and the faces stay on model from shot to shot.)",
-      "input": "12-frame contact sheet (Bilibili player, seeked)",
-      "by": "manual batch 5 2026-12-06",
-      "aiEvidence": "Description: \"全片由即梦AI制作\" (the whole film made with Jimeng AI); tag AI"
-    },
-    "xiaohongshu-69ac239f0000000015021934": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 34,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "Grief carried by one blue sweater: a quiet premise with a clear object at its centre."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Seven minutes from the empty sofa to the knitted snowflake, cut as a short."
-        },
-        "craft": {
-          "score": 5,
-          "reason": "Felt and clay textures, the old man's face and the warm light hold across every shot."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "A handmade puppet look worked into its own world of yarn snow and sweaters."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Moving without words for anyone who has lost someone."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-06T10:00:00.000Z",
-      "reason": "Score 34/40 → accept. Weakest: idea 4 (Grief carried by one blue sweater: a quiet premise with a clear object at its centre.); completeness 4 (Seven minutes from the empty sofa to the knitted snowflake, cut as a short.)",
-      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
-      "by": "manual batch 5 2026-12-06",
-      "aiEvidence": "Title \"AI动画短片《未曾告别》\"; tags AI生成, AI动画; the maker describes storyboards, style tests and generating the shots"
-    },
-    "xiaohongshu-6ad12575000000000a01da25": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 35,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "Ten famous figures who each lost something sing to today's worn-out workers: a clear, warm turn on a cypher."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "A full song with verses for each figure and a closing line-up."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Faces, costumes and the tavern crowd hold across shots; the lip-sync reads as a performance."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "Its own song and take on the figures, not a stock look."
-        },
-        "shareability": {
-          "score": 5,
-          "reason": "Very widely shared (100K+ likes and shares); every line lands for anyone with a job."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-06T10:00:00.000Z",
-      "reason": "Score 35/40 → accept. Weakest: completeness 4 (A full song with verses for each figure and a closing line-up.); craft 4 (Faces, costumes and the tavern crowd hold across shots; the lip-sync reads as a performance.)",
-      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
-      "by": "manual batch 5 2026-12-06",
-      "aiEvidence": "Post: \"策划｜词曲｜AI制作：喆FILM\" (concept, lyrics and music, AI production); tag #ai说唱"
-    },
-    "xiaohongshu-6990980d000000000e03f6ff": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 34,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "The moon as an ordinary woman on a night shift: a fresh premise with a gentle reversal."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Six minutes from the sofa to the lunar flare and the wish, with credits."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "Clay characters and sets stay consistent; the town and the night sky share one look."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "A world and heroine of its own in a handmade clay look."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Warm and easy to follow; the reveal lands for any viewer."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-06T10:00:00.000Z",
-      "reason": "Score 34/40 → accept. Weakest: completeness 4 (Six minutes from the sofa to the lunar flare and the wish, with credits.); craft 4 (Clay characters and sets stay consistent; the town and the night sky share one look.)",
-      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
-      "by": "manual batch 5 2026-12-06",
-      "aiEvidence": "Title \"获奖AI短片《完美偏差》\"; tags AI动画, AIGC; the maker describes reworking images and keyframes, and the end card lists the AI toolchain"
-    },
-    "xiaohongshu-6aedd96700000000240304f0": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 31,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "A burnt-out worker and a reaper who also wants to go home: a clear premise with a turn."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Six minutes from the office to \"time's up\", cut and subtitled in two languages."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The reaper, the ghost and the woman stay on model; night scenes keep one palette."
-        },
-        "originality": {
-          "score": 3,
-          "reason": "The reaper design is its own, but the glossy 3D cartoon look is familiar."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Anyone who has worked late gets the joke and the ending."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-06T10:00:00.000Z",
-      "reason": "Score 31/40 → accept. Weakest: originality 3 (The reaper design is its own, but the glossy 3D cartoon look is familiar.); idea 4 (A burnt-out worker and a reaper who also wants to go home: a clear premise with a turn.)",
-      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
-      "by": "manual batch 5 2026-12-06",
-      "aiEvidence": "Title \"原创AIGC动画短片《死神也下班》\"; tags AI动画, AI生成; the maker says it is their first original animation made with AI"
-    },
-    "xiaohongshu-6af43061000000002b005285": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 39,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 5,
-          "reason": "One idea runs through every screen: an inhuman eye that watches, built from swallows, moon phases, stairs and loops, turned into a surveyed chart of a human-AI bond. The menu items are planets strung on an orbit."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read."
-        },
-        "originality": {
-          "score": 5,
-          "reason": "A Constructivist-style survey drawing used as a phone UI, with orbital nav dots and a spiral-staircase record as the music player. It looks nothing like default AI frontend output."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The cream home screen, its inverted black half and the dark player screen share the cobalt accent, the swallow motif, the serif and the grain, so they read as one system."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Two techniques worth taking: nav items as celestial bodies on an orbit line, and a music player whose progress ring wraps a spiral-stair 'record', with lyrics shown as a fading three-line stack."
-        }
-      },
-      "at": "2026-12-06T06:37:52.850Z",
-      "reason": "Score 39/45 → accept. Weakest: hierarchy 3 (The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear.); craft 4 (The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read.)"
-    },
-    "xiaohongshu-6ad4f792000000001400c800": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 37,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 5,
-          "reason": "The whole portfolio is one idea you can say in a sentence: a swimming pool seen from above, where each project floats on the water as a clay toy and visitors' messages drift across it as cloud shadows."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "Using a pool as the site's navigation, with the welcome text under the water and the guestbook turned into cloud shadows, is a treatment we have not seen, even though chibi clay icons are now a common look."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The pool, the tile-grid deck around it and the clay floats form one world, and project pages open on the same grid with the pool docked at the side; the case-study content itself is more conventional."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Two techniques to take away: projects as physical objects in one 3D scene instead of a grid of cards, and a guestbook rendered as weather (cloud shadows) instead of a comment list."
-        }
-      },
-      "at": "2026-12-06T06:37:28.671Z",
-      "reason": "Score 37/45 → accept. Weakest: hierarchy 3 (The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is.); craft 4 (The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read.)"
-    },
     "behance-258499289": {
       "rubric": "design",
       "band": "accept",
@@ -8844,9 +8038,7 @@
       "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
     }
   },
-  "unscored": {
-    "douyin-7636435487360634483": "no frames or poster available for this platform record"
-  },
+  "unscored": {},
   "takenDown": {
     "bilibili-BV1yxr9B8EjY": {
       "name": "Night Watchman's Lullaby: who answers at night",
@@ -8875,6 +8067,980 @@
           ],
           "by": "library re-score 2026-12-03"
         }
+      }
+    },
+    "bilibili-BV19iLv6bEKh": {
+      "name": "Forever World: when nobody can die",
+      "url": "https://www.bilibili.com/video/BV19iLv6bEKh/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear dystopian premise, a world where nobody can die, told through office workers at the world's biggest company and a decaying underclass, with built-in contrast."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A 7-minute narrative with dialogue subtitles, recurring locations and a story arc that moves from wasteland to corporate atrium to underworld; cut and ordered as a short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The main man and red-haired woman stay consistent across shots in a coherent graphic-novel style; one rotting-face close-up is the only rough spot and fits the theme."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Original characters and a distinctive retro-futurist corporate world with a red concentric motif; nothing ties it to an existing franchise."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "An intriguing sci-fi premise that general viewers can follow, though it is long and dialogue-heavy in Chinese."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:56:00.464Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (An intriguing sci-fi premise that general viewers can follow, though it is long and dialogue-heavy in Chinese.); idea 4 (A clear dystopian premise, a world where nobody can die, told through office workers at the world's biggest company and a decaying underclass, with built-in contrast.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "bilibili-BV1KTwCzsEqR": {
+      "name": "One in Billions: a feeling dad, a reasoning daughter",
+      "url": "https://www.bilibili.com/video/BV1KTwCzsEqR/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear premise: a dad and daughter stargazing from a tent swap feeling against reasoning, and her imagination pops out in cutaways to aliens and germ creatures."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "It is a full six-minute story that opens on the tent at night and ends on the star and an end card, with shots ordered and cut on purpose."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The clay-like dad and daughter look the same in every shot, the warm tent lighting holds, and there is no visible warping in the frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The characters and the cozy clay world are the author's own, though the soft stop-motion look is close to familiar AI styles."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anyone gets a warm parent-and-child story, but it relies on subtitled Chinese dialogue more than on a visual gag."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:56:18.812Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Anyone gets a warm parent-and-child story, but it relies on subtitled Chinese dialogue more than on a visual gag.); idea 4 (A clear premise: a dad and daughter stargazing from a tent swap feeling against reasoning, and her imagination pops out in cutaways to aliens and germ creatures.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "bilibili-BV1grgf61Ejx": {
+      "name": "Little Meng: the goddess of forgetting retires",
+      "url": "https://www.bilibili.com/video/BV1grgf61Ejx/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear premise with a twist: the folklore goddess of forgetting (Meng Po) becomes a clerk at a records-office window, taking forms from people who want memories erased, and the story builds to her own retirement."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The frames follow an ordered story: the office opens, applicants come with their stories (cinema, a convenience store, a hospital), and it ends with the clerk crying among the archives, so it reads as a finished 6-minute short with subtitles."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The clerk and the young man look the same from shot to shot, and the warm archive lighting and cinematic framing hold throughout; there is no obvious warping in the small frames, though the realistic look is fairly standard."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "It recasts a public-domain folklore figure in the author's own modern bureaucratic world; the photoreal look is close to a model's default but the setting is the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The emotional story about memory and loss works for a general audience, but it is melancholy rather than funny or amazing, and the Meng Po idea lands best with a Chinese audience."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:56:37.473Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (The emotional story about memory and loss works for a general audience, but it is melancholy rather than funny or amazing, and the Meng Po idea lands best with a Chinese audience.); idea 4 (A clear premise with a twist: the folklore goddess of forgetting (Meng Po) becomes a clerk at a records-office window, taking forms from people who want memories erased, and the story builds to her own retirement.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "douyin-7636435487360634483": {
+      "name": "Lu You and his cat: a Song poet stays in",
+      "url": "https://www.douyin.com/video/7636435487360634483",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)"
+    },
+    "bilibili-BV1kBNm6nEVG": {
+      "name": "Odd Pet Shop: the takoyaki octopus fears the menu",
+      "url": "https://www.bilibili.com/video/BV1kBNm6nEVG/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A pet shop full of food-animal hybrids where the takoyaki octopus fears the menu: a clear premise with a dark-comic twist."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Subtitled dialogue moves through ordered scenes (scolding the strawberry rhinos, the avocado-cat stretcher, the skewers), but from the frames the arc reads more like a string of vignettes than a clear payoff."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The shop interior, lighting and hybrid creatures stay consistent from shot to shot, with no obvious warping in the frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The shop and creatures are the author's own recurring series, though food-animal hybrids are a common AI trend."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Cute food creatures and the absurd menu-anxiety gag work for any viewer."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:56:55.132Z",
+        "reason": "Score 30/40 → accept. Weakest: completeness 3 (Subtitled dialogue moves through ordered scenes (scolding the strawberry rhinos, the avocado-cat stretcher, the skewers), but from the frames the arc reads more like a string of vignettes than a clear payoff.); idea 4 (A pet shop full of food-animal hybrids where the takoyaki octopus fears the menu: a clear premise with a dark-comic twist.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "bilibili-BV1a3th65EQb": {
+      "name": "Sisyphus's boulder hatches Sun Wukong",
+      "url": "https://www.bilibili.com/video/BV1a3th65EQb/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear myth crossover: Sisyphus and the trapped Sun Wukong mock each other about waiting to be rescued, then the monk arrives and Wukong urges Sisyphus to keep trying."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A cut, ordered dialogue story with subtitles that moves from meeting to rescue to a stormy finale with 'Push the rock back!'"
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Sisyphus, the monkey and the monk look the same from shot to shot, and the cinematic lighting holds; the small frames show no visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Public-domain myth figures in a fairly stock photoreal AI cinematic look; pairing them is the original part."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Fun for anyone who knows both myths, but it relies on dialogue and the cultural reference to land."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:57:13.853Z",
+        "reason": "Score 30/40 → accept. Weakest: originality 3 (Public-domain myth figures in a fairly stock photoreal AI cinematic look; pairing them is the original part.); shareability 3 (Fun for anyone who knows both myths, but it relies on dialogue and the cultural reference to land.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "bilibili-BV1fZJ26mEiY": {
+      "name": "Physicists play hide-and-seek in units",
+      "url": "https://www.bilibili.com/video/BV1fZJ26mEiY/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The classic physicists-playing-hide-and-seek joke told as a series of unit puns (Volta ÷ Ampère = Ohm, Newton × metre = Joule, Schrödinger hiding in the box), each with a punchline; the joke itself is an old internet one, not the author's."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Several setup-and-punchline scenes play out in order, moving from Einstein's search to a closing Schrödinger box gag, with subtitles and on-screen formulas showing deliberate editing."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Einstein and the other figures look the same from shot to shot, the golden-hour garden setting holds throughout, and no obvious warping shows in these frames, though the look is a fairly glossy AI default."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Real historical figures in a stock AI-realistic style, built on a joke the author borrowed; the formula overlays and choice of pairings are the author's own touches."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone who did school physics gets the unit puns, and science fans would pass it on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:57:31.304Z",
+        "reason": "Score 31/40 → accept. Weakest: originality 3 (Real historical figures in a stock AI-realistic style, built on a joke the author borrowed; the formula overlays and choice of pairings are the author's own touches.); idea 4 (The classic physicists-playing-hide-and-seek joke told as a series of unit puns (Volta ÷ Ampère = Ohm, Newton × metre = Joule, Schrödinger hiding in the box), each with a punchline; the joke itself is an old internet one, not the author's.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "bilibili-BV1VKwSzJEhC": {
+      "name": "Heaven Affairs Office: leave to see her wed",
+      "url": "https://www.bilibili.com/video/BV1VKwSzJEhC/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "A father who has died takes leave from a heaven office to attend his daughter's wedding, a clear and moving premise with an emotional payoff."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A 7.5-minute episode that runs from the heaven office through the sky elevator and Guangzhou street scenes to the wedding, flashbacks and credits; scenes are cut and ordered with subtitles."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The father's glasses, plaid shirt and halo stay consistent across shots, and the warm cartoon style holds from the cloud office to the teahouse and wedding hall; the frames are small, so finer flaws can't be checked."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Original characters set in the author's own Cantonese, Guangzhou world of teahouses, dim sum and night streets; the soft chibi look is a little generic."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "A father-daughter wedding tearjerker that anyone can follow and share, no insider knowledge needed."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:57:49.273Z",
+        "reason": "Score 34/40 → accept. Weakest: completeness 4 (A 7.5-minute episode that runs from the heaven office through the sky elevator and Guangzhou street scenes to the wedding, flashbacks and credits; scenes are cut and ordered with subtitles.); craft 4 (The father's glasses, plaid shirt and halo stay consistent across shots, and the warm cartoon style holds from the cloud office to the teahouse and wedding hall; the frames are small, so finer flaws can't be checked.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "bilibili-BV1CTApzoEVd": {
+      "name": "Centenarian Kindergarten: a care-home breakout",
+      "url": "https://www.bilibili.com/video/BV1CTApzoEVd/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "A care home run like a kindergarten, with robot teachers grading elderly residents' bowel movements, gives a sweet-and-sad breakout premise in one sentence."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "An eight-minute short with a setup, rising resistance (\"I'm not done yet\"), an escape through the door, and a closing statistic card about China's elderly population."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Cinematic, consistent lighting and colour across shots, the same PBOT robot design and elderly cast throughout, subtitled dialogue, and no visible warping in the frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "An original world with its own PBOT robot caretakers and a child-like care-home look, not a model's stock style or anyone's IP."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone gets the absurd role reversal of old people treated like toddlers, and its emotional social point invites sharing."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-03T08:58:07.647Z",
+        "reason": "Score 34/40 → accept. Weakest: completeness 4 (An eight-minute short with a setup, rising resistance (\"I'm not done yet\"), an escape through the door, and a closing statistic card about China's elderly population.); craft 4 (Cinematic, consistent lighting and colour across shots, the same PBOT robot design and elderly cast throughout, subtitled dialogue, and no visible warping in the frames.)",
+        "input": "12-frame contact sheet (Bilibili preview sprites)",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    "bilibili-BV1tFApzYEPb": {
+      "name": "Paper Phone: a call to grandma",
+      "url": "https://www.bilibili.com/video/BV1tFApzYEPb/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-03T10:00:24.134Z",
+        "reason": "Veto not-original: The frames look like the well-known live-action Malaysian short film \"Paper Phone\" (natural actors, iPhone 6-era props, real locations, a consistent cinematic grade), reposted with Chinese and English subtitles, and nothing shows that this uploader made it; the AI tags more likely refer to dubbing or subtitling than to generated pictures.",
+        "input": "12-frame contact sheet (Bilibili preview sprites) + recorded AI evidence",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "reject",
+          "total": null,
+          "vetoes": [
+            "out-of-scope"
+          ],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    "bilibili-BV1dGJQ69EfM": {
+      "name": "A hilltop shop that holds a portfolio",
+      "url": "https://www.bilibili.com/video/BV1dGJQ69EfM/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)"
+    },
+    "bilibili-BV19R1xz8ETr": {
+      "name": "Li Bai won’t leave, and Wang Lun is going broke",
+      "url": "https://www.bilibili.com/video/BV19R1xz8ETr/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "A famous farewell poem reread as a host desperate for his guest to leave: a clear twist with a payoff in the farewell."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A three-minute song with set-up, escalating bills and the send-off as its ending."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Li Bai, Wang Lun and the rabbit stay the same across shots; the calligraphy on the wall reads correctly."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The idea is its own, but the glossy 3D cartoon look is close to a model default."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone who learned the poem at school gets it at once."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 33/40 → accept. Weakest: originality 3 (The idea is its own, but the glossy 3D cartoon look is close to a model default.); completeness 4 (A three-minute song with set-up, escalating bills and the send-off as its ending.)",
+        "input": "12-frame contact sheet (Bilibili player, seeked)",
+        "by": "manual batch 4 2026-12-04",
+        "aiEvidence": "Title tags #AI动画 and #原创音乐"
+      }
+    },
+    "bilibili-BV13Eeb6pET4": {
+      "name": "《屿安》 Grey adolescence, in black and white",
+      "url": "https://www.bilibili.com/video/BV13Eeb6pET4/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 32,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "Rivalry before a school track trial, sabotage and a false report: a story about growing up in grey, with contrast built in."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A twelve-minute narrative with subtitles and a closing image; cut and ordered as a short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The ponytailed girl and the flat monochrome style hold from shot to shot."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A strong graphic look of its own: flat black, white and grey with paper texture, far from a model default."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Clear to general viewers, but long and quiet."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 32/40 → accept. Weakest: shareability 3 (Clear to general viewers, but long and quiet.); idea 4 (Rivalry before a school track trial, sabotage and a false report: a story about growing up in grey, with contrast built in.)",
+        "input": "12-frame contact sheet (Bilibili player, seeked)",
+        "by": "manual batch 4 2026-12-04",
+        "aiEvidence": "Title \"AI动画风格短片\"; tags AI动画, AIGC; entered in the HiShorts! × updream AI短片大赛"
+      }
+    },
+    "bilibili-BV1sWsH6YEW4": {
+      "name": "《敕勒川》: the textbook poem as a defeated general’s lament",
+      "url": "https://www.bilibili.com/video/BV1sWsH6YEW4/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A textbook poem reread as a dying general’s lament: a clear premise with a strong turn."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A full song that moves through a life and ends on the letter and the sources card."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Gao Huan, the armour, the riders and the night scenes keep one painterly look across the piece."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The world and the take on history are the studio’s own; the look is cinematic rather than stock."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Moving for anyone who learned the poem, though it leans on knowing the history."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Moving for anyone who learned the poem, though it leans on knowing the history.); idea 4 (A textbook poem reread as a dying general’s lament: a clear premise with a strong turn.)",
+        "input": "12-frame contact sheet (Bilibili player, seeked)",
+        "by": "manual batch 4 2026-12-04",
+        "aiEvidence": "Description: pictures and voice made by AI (\"画面与声音由 AI 生成\"), lists Suno, Seedance 2.0 and Jimeng 5; tag AI MV 大赛"
+      }
+    },
+    "bilibili-BV1T317zZErt": {
+      "name": "《木兰无名》 There was never a Mulan",
+      "url": "https://www.bilibili.com/video/BV1T317zZErt/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A girl who wants to be Mulan finds there is no Mulan at the front: a clear what-if with a turn."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Ten minutes with a beginning at home, the war and an ending on the grassland; cut by an experienced editor."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The heroine, armour and warm battle light hold across shots; war wounds are shown, not dwelt on."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own heroine and take on a public-domain legend, not a franchise."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "A legend everyone knows, but long and earnest."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (A legend everyone knows, but long and earnest.); idea 4 (A girl who wants to be Mulan finds there is no Mulan at the front: a clear what-if with a turn.)",
+        "input": "12-frame contact sheet (Bilibili player, seeked)",
+        "by": "manual batch 4 2026-12-04",
+        "aiEvidence": "Description: made alone with AI, from script to images to generation (\"抽卡\"); tags AI短片, AI创作, AIGC; title \"世界AI电影节入围短片\""
+      }
+    },
+    "xiaohongshu-6b11675100000000160081f4": {
+      "name": "《面子铺》: rent a respectable face for a day",
+      "url": "https://www.xiaohongshu.com/explore/6b11675100000000160081f4",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 37,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "Dignity rented as a literal mask from a shop: a one-line premise with a reveal at the end."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Three minutes from the shop to the family dinner and the masks on the table."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Faces, masks and rain-lit interiors hold across shots; the masked and unmasked men read as one story."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A period setting and premise of its own, not a stock model look."
+          },
+          "shareability": {
+            "score": 5,
+            "reason": "Anyone who has hidden bad news from family gets it at once (62K likes on the post)."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 37/40 → accept. Weakest: completeness 4 (Three minutes from the shop to the family dinner and the masks on the table.); originality 4 (A period setting and premise of its own, not a stock model look.)",
+        "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+        "by": "manual batch 5 2026-12-06",
+        "aiEvidence": "Post: \"原创Ai短片《面子铺》\"; tag #AI原创短片; the maker says the film was copied and reposted by someone else and that they are its original author"
+      }
+    },
+    "bilibili-BV1aQWB6sEEM": {
+      "name": "Dracula meets his first rival in love",
+      "url": "https://www.bilibili.com/video/BV1aQWB6sEEM/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 35,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "A centuries-old vampire losing in love to an ordinary neighbour: a clear, funny premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Four and a half minutes with the set-up, the anniversary card and a closing photo."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The flat drawn style and the faces stay on model from shot to shot."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A distinct illustration look and setting, far from a model default."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Funny to anyone who knows Dracula and an old housing estate."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 35/40 → accept. Weakest: completeness 4 (Four and a half minutes with the set-up, the anniversary card and a closing photo.); craft 4 (The flat drawn style and the faces stay on model from shot to shot.)",
+        "input": "12-frame contact sheet (Bilibili player, seeked)",
+        "by": "manual batch 5 2026-12-06",
+        "aiEvidence": "Description: \"全片由即梦AI制作\" (the whole film made with Jimeng AI); tag AI"
+      }
+    },
+    "xiaohongshu-6ad12575000000000a01da25": {
+      "name": "The OGs: ten ancient figures take the mic",
+      "url": "https://www.xiaohongshu.com/explore/6ad12575000000000a01da25",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 35,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "Ten famous figures who each lost something sing to today's worn-out workers: a clear, warm turn on a cypher."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A full song with verses for each figure and a closing line-up."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Faces, costumes and the tavern crowd hold across shots; the lip-sync reads as a performance."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own song and take on the figures, not a stock look."
+          },
+          "shareability": {
+            "score": 5,
+            "reason": "Very widely shared (100K+ likes and shares); every line lands for anyone with a job."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 35/40 → accept. Weakest: completeness 4 (A full song with verses for each figure and a closing line-up.); craft 4 (Faces, costumes and the tavern crowd hold across shots; the lip-sync reads as a performance.)",
+        "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+        "by": "manual batch 5 2026-12-06",
+        "aiEvidence": "Post: \"策划｜词曲｜AI制作：喆FILM\" (concept, lyrics and music, AI production); tag #ai说唱"
+      }
+    },
+    "xiaohongshu-6990980d000000000e03f6ff": {
+      "name": "《完美偏差》 What if the moon is just at work?",
+      "url": "https://www.xiaohongshu.com/explore/6990980d000000000e03f6ff",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "The moon as an ordinary woman on a night shift: a fresh premise with a gentle reversal."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Six minutes from the sofa to the lunar flare and the wish, with credits."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clay characters and sets stay consistent; the town and the night sky share one look."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A world and heroine of its own in a handmade clay look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Warm and easy to follow; the reveal lands for any viewer."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 34/40 → accept. Weakest: completeness 4 (Six minutes from the sofa to the lunar flare and the wish, with credits.); craft 4 (Clay characters and sets stay consistent; the town and the night sky share one look.)",
+        "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+        "by": "manual batch 5 2026-12-06",
+        "aiEvidence": "Title \"获奖AI短片《完美偏差》\"; tags AI动画, AIGC; the maker describes reworking images and keyframes, and the end card lists the AI toolchain"
+      }
+    },
+    "xiaohongshu-6aedd96700000000240304f0": {
+      "name": "《死神也下班》 Death Clocks Out",
+      "url": "https://www.xiaohongshu.com/explore/6aedd96700000000240304f0",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos: Chinese dialogue, narration, lyrics, subtitles or title cards; docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A burnt-out worker and a reaper who also wants to go home: a clear premise with a turn."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Six minutes from the office to \"time's up\", cut and subtitled in two languages."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The reaper, the ghost and the woman stay on model; night scenes keep one palette."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The reaper design is its own, but the glossy 3D cartoon look is familiar."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone who has worked late gets the joke and the ending."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 31/40 → accept. Weakest: originality 3 (The reaper design is its own, but the glossy 3D cartoon look is familiar.); idea 4 (A burnt-out worker and a reaper who also wants to go home: a clear premise with a turn.)",
+        "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+        "by": "manual batch 5 2026-12-06",
+        "aiEvidence": "Title \"原创AIGC动画短片《死神也下班》\"; tags AI动画, AI生成; the maker says it is their first original animation made with AI"
+      }
+    },
+    "bilibili-BV1E8hi67EiZ": {
+      "name": "Waiting 30 seconds of earthquake to get rich",
+      "url": "https://www.bilibili.com/video/BV1E8hi67EiZ/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 36,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "An earthquake as the one chance to win at a coin-pusher machine: a sentence-long, absurd premise with a payoff title card."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Two and a half minutes of build-up, ordered and cut toward the reveal at the end."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Reads as live-action Japanese cinema: consistent man, streets, light and texture, with no visible warping in the frames seen."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A look and premise of its own, not a stock model look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The joke lands for anyone who has seen a coin-pusher; the visuals carry it."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 36/40 → accept. Weakest: completeness 4 (Two and a half minutes of build-up, ordered and cut toward the reveal at the end.); originality 4 (A look and premise of its own, not a stock model look.)",
+        "input": "12-frame contact sheet (Bilibili player, seeked)",
+        "by": "manual batch 4 2026-12-04",
+        "aiEvidence": "Description: made with current AI technology (\"利用现有的 AI 技术\"); tags AI, AIGC; \"APPLE BOX A+I\" watermark"
+      }
+    },
+    "xiaohongshu-69ac239f0000000015021934": {
+      "name": "《未曾告别》 A blue sweater after she is gone",
+      "url": "https://www.xiaohongshu.com/explore/69ac239f0000000015021934",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "Grief carried by one blue sweater: a quiet premise with a clear object at its centre."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Seven minutes from the empty sofa to the knitted snowflake, cut as a short."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Felt and clay textures, the old man's face and the warm light hold across every shot."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A handmade puppet look worked into its own world of yarn snow and sweaters."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Moving without words for anyone who has lost someone."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 34/40 → accept. Weakest: idea 4 (Grief carried by one blue sweater: a quiet premise with a clear object at its centre.); completeness 4 (Seven minutes from the empty sofa to the knitted snowflake, cut as a short.)",
+        "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+        "by": "manual batch 5 2026-12-06",
+        "aiEvidence": "Title \"AI动画短片《未曾告别》\"; tags AI生成, AI动画; the maker describes storyboards, style tests and generating the shots"
+      }
+    },
+    "xiaohongshu-6af43061000000002b005285": {
+      "name": "A chat app drawn like a constructivist print",
+      "url": "https://www.xiaohongshu.com/explore/6af43061000000002b005285",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea runs through every screen: an inhuman eye that watches, built from swallows, moon phases, stairs and loops, turned into a surveyed chart of a human-AI bond. The menu items are planets strung on an orbit."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A Constructivist-style survey drawing used as a phone UI, with orbital nav dots and a spiral-staircase record as the music player. It looks nothing like default AI frontend output."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The cream home screen, its inverted black half and the dark player screen share the cobalt accent, the swallow motif, the serif and the grain, so they read as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques worth taking: nav items as celestial bodies on an orbit line, and a music player whose progress ring wraps a spiral-stair 'record', with lyrics shown as a fading three-line stack."
+          }
+        },
+        "at": "2026-12-06T06:37:52.850Z",
+        "reason": "Score 39/45 → accept. Weakest: hierarchy 3 (The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear.); craft 4 (The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read.)"
+      }
+    },
+    "xiaohongshu-6ad4f792000000001400c800": {
+      "name": "A portfolio you look down into, like a pool",
+      "url": "https://www.xiaohongshu.com/explore/6ad4f792000000001400c800",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The whole portfolio is one idea you can say in a sentence: a swimming pool seen from above, where each project floats on the water as a clay toy and visitors' messages drift across it as cloud shadows."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using a pool as the site's navigation, with the welcome text under the water and the guestbook turned into cloud shadows, is a treatment we have not seen, even though chibi clay icons are now a common look."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The pool, the tile-grid deck around it and the clay floats form one world, and project pages open on the same grid with the pool docked at the side; the case-study content itself is more conventional."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: projects as physical objects in one 3D scene instead of a grid of cards, and a guestbook rendered as weather (cloud shadows) instead of a comment list."
+          }
+        },
+        "at": "2026-12-06T06:37:28.671Z",
+        "reason": "Score 37/45 → accept. Weakest: hierarchy 3 (The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is.); craft 4 (The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read.)"
       }
     }
   }

@@ -156,3 +156,21 @@ test('the prompt asks for the three-part note (idea, elements, technique)', () =
   for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
   assert.match(PROMPTS()[0], /what makes it fun or clever[\s\S]*素材：<the characters, setting/);
 });
+
+// No Chinese-language videos (owner, 2026-12-07). A Chinese caption alone is not the veto (a wordless short by a Chinese maker is
+// welcome), but the frames cannot show the sound, so a high score is held for review; the model's chinese veto rejects outright.
+test('a mostly Chinese post is held for review even at a high score, and the chinese veto rejects', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'xp-zh-')), inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('4000001', 'zhcap', 300), cand('4000002', 'zhsub', 200), cand('4000003', 'jacap', 100)] }));
+  await fs.writeFile(data, source);
+  const caption = { zhcap: '用 AI 把一个脑洞做成了动画：画里的小女孩把太阳撕了下来', zhsub: '新作 AI 短片，全片中文对白', jacap: 'AIで短編アニメを作りました。第1話です' };
+  const zhOembed = (handle, id) => ({ ...oembed(handle, id), html: oembed(handle, id).html.replace('<p lang="en" dir="ltr">Nice', `<p lang="zh" dir="ltr">${caption[handle]}`) });
+  const answers = { zhcap: scored(HIGH), zhsub: veto('chinese', 'Chinese dialogue with burned-in Chinese subtitles.'), jacap: scored(HIGH) };
+  const io = { oembed: post => zhOembed(post.handle, post.id), syndication: () => syndication, sheet: () => '/s.jpg', ask: prompt => answers[/@(\w+)\)/.exec(prompt)[1]] };
+  const result = await run({ inbox, data, io, now: new Date('2026-12-07T01:00:00Z') });
+  const stored = JSON.parse(await fs.readFile(inbox, 'utf8')), by = id => stored.candidates.find(c => c.id === id);
+  assert.equal(by('4000001').status, 'review'); assert.equal(by('4000001').screening.chineseText, true); assert.match(by('4000001').reason, /34\/40 → review.*mostly Chinese/);
+  assert.equal(by('4000002').status, 'rejected'); assert.match(by('4000002').reason, /^Veto chinese: /);
+  assert.equal(by('4000003').status, 'published', 'Japanese is not Chinese');
+  assert.deepEqual(result.accepted.map(a => a[1]), ['x-jacap-000003']);
+});

@@ -11,7 +11,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, VIDEO_NOTES, review, report } from './x-publish.mjs';
-import { rubricBlock, answerBlock, screen, record } from './screening-rubric.mjs';
+import { rubricBlock, answerBlock, screen, record, holdChineseText } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/youtube-video-inbox.json');
@@ -115,7 +115,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         if (own) { reject(candidate, label, `The library already has a video from this channel (${own.id})`); continue; }
         const meta = await dep.oembed(candidate.id);
         if (!meta.title) { reject(candidate, label, `YouTube does not serve this video for embedding (HTTP ${meta.status ?? '?'})`); continue; }
-        const scored = await screen(dep.ask, buildPrompt(candidate, await dep.sheet(candidate.id, dir)), dir, 'video', parseVerdict), screening = record('video', scored, stamp);
+        const scored = holdChineseText(await screen(dep.ask, buildPrompt(candidate, await dep.sheet(candidate.id, dir)), dir, 'video', parseVerdict), candidate.title, candidate.text), screening = record('video', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const entry = entryFor(candidate, scored.notes, stamp);
         if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }

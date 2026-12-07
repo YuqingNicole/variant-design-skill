@@ -1711,7 +1711,10 @@ const platformHosts=/^https:\/\/(?:i[0-2]\.hdslb\.com|i\.vimeocdn\.com|player\.b
 const platformPlayers={bilibili:id=>`https://player.bilibili.com/player.html?bvid=${id}&autoplay=1&high_quality=1`,vimeo:id=>`https://player.vimeo.com/video/${id}?dnt=1&autoplay=1`,douyin:id=>`https://open.douyin.com/player/video?vid=${id}&autoplay=1`};
 const platformNames={bilibili:'哔哩哔哩',vimeo:'Vimeo',douyin:'抖音'};
 for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: poster or text card, credit, and the official player only on press`,async({page})=>{
- const entry=readLibrary().items.find(i=>i.kind==='platform-video'&&i.video.platform===platform);expect(entry,`the library has a ${platform} video`).toBeTruthy();
+ const entry=readLibrary().items.find(i=>i.kind==='platform-video'&&i.video.platform===platform);
+ // The Bilibili and Douyin videos were Chinese-language and left with the 2026-12-07 takedown; both platforms stay sources, so their
+ // cases run again once a video from them is collected. Vimeo must always have one.
+ test.skip(!entry&&platform!=='vimeo',`no ${platform} video in the library since the 2026-12-07 Chinese-language takedown`);expect(entry,`the library has a ${platform} video`).toBeTruthy();
  const requests=[];page.on('request',r=>{if(platformHosts.test(r.url()))requests.push(r)});
  await page.route(platformHosts,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.fulfill({contentType:'text/html',body:'<!doctype html><title>official player</title>'}));
  await page.goto(sectionPageOf(entry.id));await hydrated(page);await pressLoadMore(page,{all:true});

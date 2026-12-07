@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, VIDEO_NOTES, review } from './x-publish.mjs';
-import { rubricBlock, answerBlock, screen, record, reviewLines } from './screening-rubric.mjs';
+import { rubricBlock, answerBlock, screen, record, reviewLines, holdChineseText } from './screening-rubric.mjs';
 import { paths, vimeoId, aiEvidence, validateConfig, libraryMakers, makerInLibrary, knownVideo, readJson, writeJson, oembed } from './vimeo-discovery.mjs';
 
 export const NO_TEXT_EVIDENCE = 'held for review: the model saw one poster, and the title and description do not say the film was made with generative AI';
@@ -89,6 +89,7 @@ export async function run({ files = paths, limit = 10, dryRun = false, now = new
         const evidence = aiEvidence(config, `${candidate.title}\n${candidate.text}`);
         const scored = await screen(dep.ask, buildPrompt(candidate, await dep.poster(candidate, dir), evidence), dir, 'video', parseVerdict, { aiEvidence: evidence });
         if (scored.band === 'accept' && !evidence) Object.assign(scored, { band: 'review', reason: `${scored.reason.replace('→ accept', '→ review')}; ${NO_TEXT_EVIDENCE}` });
+        Object.assign(scored, holdChineseText(scored, candidate.title, candidate.text));
         const screening = record('video', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const entry = entryFor(candidate, scored.notes, stamp);
