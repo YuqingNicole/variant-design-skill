@@ -11328,6 +11328,61 @@ export const inspirationItems = [
     }
   },
   {
+    "id": "leslie",
+    "name": "LESLIE.WORLD",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://leslie.world/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把个人网站做成一台复古显像管电视，滚动就像推近镜头、切换频道。素材：灰色渐变中央一台小电视，屏幕显示蓝白\"LESLIE\" → 电视放大占满画面，黄底深灰\"LESLIE\" → 换台成红底白字\"WORK\"。手法：拟物电视含曲面玻璃高光、扬声器网孔、INFO/CH/POWER 按键与片假名铭牌；滚动先把电视从小放大，再原位替换屏幕内容；粗体窄字被横向拉伸到撑满屏幕，每个频道换一种纯色。",
+      "en": "Idea: a personal site built as a retro CRT TV, where scrolling works like a camera push-in and a channel change. Elements: a tiny TV in the centre of a grey gradient showing a blue-and-white \"LESLIE\" → the TV zooms to fill the frame, dark \"LESLIE\" on yellow → the channel switches to white \"WORK\" on red. Technique: a skeuomorphic set with curved-glass glare, a speaker grille, INFO/CH/POWER keys and a katakana badge; scroll first scales the TV up, then swaps the screen content in place; bold condensed type is stretched to fill the screen, with one flat colour per channel."
+    },
+    "application": {
+      "zh": "作品集首页：用一个拟物设备当整站的框，滚动时先放大设备，再在屏幕里切换栏目",
+      "en": "Portfolio homepages: frame the site in one skeuomorphic device; scroll zooms into it, then switches sections on its screen"
+    },
+    "publisher": "LESLIE.WORLD",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T07:00:34.070Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/leslie-world/",
+    "palette": [
+      "#49494a",
+      "#fefefe",
+      "#020202",
+      "#ff0102",
+      "#ffff0b"
+    ]
+  },
+  {
+    "id": "abcb",
+    "name": "ABCB Studio",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://abcb.studio/en",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把家族经营的首饰品牌讲成一本家庭相册，每件首饰都是日常生活里的一个小物件。素材：巨大的窄体衬线字标“abcb studio”压在两张儿童旧照片上，照片上放着两枚圆环→“01.0 A focus on form”简介→“02.0 Rings”，两枚骰子点纹戒指放在手写铅笔字的纸上→“Stories, emotions, and life moments”标题下的编号戒指网格“E.01–E.04”，标价“E €260”。手法：灰调档案照片做产品背景；字标固定在顶部；右下角“ABCB alphabet 21/26”字母随屏幕变成不同的墨块字形；小型大写字母标签配编号分节。",
+      "en": "Idea: Tell a family-run jewellery brand as a family album, with each piece a small object from everyday life. Elements: a huge condensed serif wordmark \"abcb studio\" over two old photos of children with two rings laid on top → the \"01.0 A focus on form\" intro → \"02.0 Rings\", with two dice-dotted signet rings on paper covered in pencil handwriting → a numbered ring grid \"E.01–E.04\" priced \"E €260\" under \"Stories, emotions, and life moments\". Technique: greyscale archive photos used as product backgrounds; a sticky wordmark; a bottom-right \"ABCB alphabet 21/26\" mark whose ink-blob letter changes on each screen; small-caps labels with numbered sections."
+    },
+    "application": {
+      "zh": "首饰或手作品牌网站：把产品放在家庭旧照或手稿上拍摄，让每件作品自带故事。",
+      "en": "Jewellery or craft brand sites: shoot the product on family photos or handwritten notes so each piece carries a story."
+    },
+    "publisher": "ABCB Studio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T07:00:34.070Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/abcb-studio"
+  },
+  {
     "id": "behance-259179635",
     "name": "ÔBJEKT: a glass hair pin that brings its own case",
     "category": "practice",
