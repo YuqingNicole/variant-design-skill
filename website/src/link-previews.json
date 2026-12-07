@@ -1279,5 +1279,14 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-06"
+  },
+  "abcb": {
+    "image": "https://abcb.studio/media/images/m26ohj9p/production/b6c6ee3d1a50b203481f47dc6cd467310e3455cc-5480x7307.jpg?w=1200&fm=jpg&q=85&fit=max",
+    "title": "ABCB Studio",
+    "description": "ABCB Studio is a family-run project and our way of exploring form through jewelry. We think of each piece as a small object — sculptural, tactile, and quietly present in everyday life.",
+    "lang": "en",
+    "width": 1200,
+    "height": 1600,
+    "fetchedAt": "2026-12-07"
   }
 }

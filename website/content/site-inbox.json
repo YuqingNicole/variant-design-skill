@@ -6439,8 +6439,115 @@
       "title": "Chambres d’Amis",
       "publishedAt": "2026-12-04T22:30:16.000Z",
       "foundAt": "2026-12-06T07:00:39.336Z",
-      "status": "pending"
+      "status": "rejected",
+      "reason": "Veto broken: A large festive-season pop-up (\"Celebrate the festive season with Chambres d'Amis\") stays over the middle of all three screens and hides most of the page, so the site itself cannot be judged from this capture.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-07T07:00:34.070Z"
+      },
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "minimalgallery-leslie-world",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/leslie-world/",
+      "link": "https://leslie.world/",
+      "title": "Leslie World",
+      "publishedAt": "2026-12-06T22:30:43.000Z",
+      "foundAt": "2026-12-07T07:00:22.776Z",
+      "status": "published",
+      "entry": "leslie",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The whole site is one retro CRT TV whose screen 'changes channel' on scroll. It is an idea you can say in a sentence and it stays with you."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The skeuomorphic TV is convincing: the glossy curved glass, the speaker grille, the labelled buttons and the katakana badge all hold up close. The stretched condensed type fills each screen edge to edge."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Scrolling as zooming into a TV and then switching channels between flat colour cards is an unusual way to navigate a portfolio."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each screen shows one huge word, so the focus is clear. But no other navigation or copy is visible, so it is unclear what you can do beyond scrolling."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same TV body, gradient backdrop and stretched sans type carry through every screen, with only the channel colour changing."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "The scroll-driven zoom from a tiny object to a full-frame device, and the use of the screen itself as the navigation, are both moves worth taking away."
+          }
+        },
+        "at": "2026-12-07T07:00:34.070Z"
+      },
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "mindsparkle-abcb-studio",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/abcb-studio",
+      "link": "https://abcb.studio/en",
+      "title": "ABCB Studio",
+      "publishedAt": "2026-12-07T06:00:00.000Z",
+      "foundAt": "2026-12-07T07:00:22.776Z",
+      "status": "published",
+      "entry": "abcb",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A family-run jewellery project told through family material: rings photographed lying on old family snapshots and handwritten pencil notes, plus a corner mark called 'ABCB alphabet 21/26' that shows a different blob-shaped letter on each screen, so the pieces read as personal 'small objects'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A tall condensed serif wordmark, small-caps labels and numbered section markers (01.0, 02.0) are set with care against lots of white space; one flaw is the sticky wordmark sitting on top of the '02.0 rings' label on the third screen."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Rings placed over photos of children and over pencil notes, with a morphing alphabet mark in the corner, make it look like an archive or zine rather than a standard jewellery shop."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The wordmark and the category menu make clear what it is, but the products and prices ('E €260') only appear on the third screen, and the cryptic codes take a moment to decode."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The muted greyscale photos, the serif type and the corner alphabet mark carry from the hero through to the product grid."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: photograph the product on personal archive material to give it a story, and use a numbered set of letterforms as a corner mark that changes as you scroll."
+          }
+        },
+        "at": "2026-12-07T07:00:34.070Z"
+      },
+      "reviewedAt": "2026-12-07"
     }
   ],
-  "updatedAt": "2026-12-06T07:35:20.585Z"
+  "updatedAt": "2026-12-07T07:00:34.070Z"
 }
