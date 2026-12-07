@@ -11381,6 +11381,657 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://mindsparklemag.com/website/abcb-studio"
+  },
+  {
+    "id": "behance-259179635",
+    "name": "ÔBJEKT: a glass hair pin that brings its own case",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259179635/OBJEKT-AI-Concept-Campaign-for-Glass-Hair-Objects",
+    "focus": {
+      "zh": "想法：手工玻璃发簪会碎，所以包装成了物件的一部分，“A gesture, not an accessory”。素材：滴落形三齿玻璃簪，象牙色硬盒，压印字标的焦糖麂皮袋；薰衣草灰底、黑针织；四色可选袋“Same object. Different skin.”。手法：色板全取自产品本身的材料，同一个衬线字标按表面换工艺：印刷、刻在玻璃上、压在麂皮上；作者写明视觉在她的美术指导下由 AI 生成，工具列 Nano Banana。",
+      "en": "Idea: A handmade glass hair pin can break, so the packaging became part of the object: \"A gesture, not an accessory\". Elements: a dripping three-prong glass pin, an ivory rigid box, a caramel suede pouch with an embossed wordmark; lavender-grey grounds and black knitwear; four optional pouches, \"Same object. Different skin.\" Technique: the palette is taken from the product's own materials, and one serif wordmark changes finish with the surface: printed, engraved in glass, embossed in suede; the maker says the visuals were generated with AI under her art direction and lists Nano Banana."
+    },
+    "application": {
+      "zh": "易碎或小件饰品的包装：色板从材料里取，一个字标按表面换印刷、雕刻、压印",
+      "en": "Packaging for fragile or small accessories: take the palette from the materials and let one wordmark change finish with each surface"
+    },
+    "publisher": "Iryna Myliavska",
+    "designer": "Iryna Myliavska",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259179635",
+      "maker": "Iryna Myliavska",
+      "makerUrl": "https://www.behance.net/irynamyliavskabcn",
+      "date": "2026-12-01",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/d51e41259179635.6b0f25de0ce7d.png",
+        "width": 1400,
+        "height": 1627
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-256664547",
+    "name": "AMBR.: a label with windows onto the honey",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/256664547/Honey-Packaging-Design-Art-Direction-AI",
+    "focus": {
+      "zh": "想法：原蜜品牌 AMBR.，让蜂蜜本身当标签上的颜色。素材：多面切割的玻璃罐和软木塞，米色标签上挖出圆斑和方块形的窗，透出琥珀色蜂蜜；蜂巢、滴落的蜜、白衬衫模特；冷蓝灰的底和斜光。手法：标签图形是挖空而不是印色，冷色背景把暖色蜂蜜推到前面；作者写明 AI 用在创意和美术指导里，做出整套宣传图。",
+      "en": "Idea: AMBR., a raw honey brand that lets the honey be the label's colour. Elements: a faceted glass jar with a cork, a cream label cut with round spots and square windows that show the amber honey through it; honeycomb, dripping honey, a model in a white shirt; cool blue-grey grounds and raking light. Technique: the label graphics are cut out rather than printed, and the cool backdrop pushes the warm honey forward; the maker says AI was part of the creative and art direction process that built the campaign images."
+    },
+    "application": {
+      "zh": "透明容器的食品包装：在标签上挖窗，让内容物当图形的颜色",
+      "en": "Food packaging in clear containers: cut windows in the label so the contents become the graphic's colour"
+    },
+    "publisher": "Daria Sobol",
+    "designer": "Daria Sobol",
+    "portfolio": {
+      "platform": "behance",
+      "id": "256664547",
+      "maker": "Daria Sobol",
+      "makerUrl": "https://www.behance.net/b55736ab",
+      "date": "2026-10-05",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/7525ca256664547.6ac36be00369a.png",
+        "width": 1400,
+        "height": 788
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258262949",
+    "name": "Chatty: a social skills app coached by a nervous dino",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258262949/Chatty-Social-Skills-App-UIUX-%28AI-Figma%29",
+    "focus": {
+      "zh": "想法：社交练习 App 不打分，教练是一只和你一样紧张的小恐龙 Momo，“Small talk feels scary. So we built a friend who's nervous too.”。素材：每天 3 分钟的情景对话（咖啡店点单、约同事吃午饭），Momo 的十二种表情，聊天卡、连胜卡、XP 奖励和徽章，29 屏 iOS 界面。手法：答错只说“not quite”、不打红叉，对话中途给一句更好的说法，每课结束留一个现实小任务；作者在 Figma 里设计，工具列 ChatGPT 和 Claude，封面写“Directed in ChatGPT”。",
+      "en": "Idea: A social skills app that never grades you, coached by Momo, a tiny dino as nervous as you are: \"Small talk feels scary. So we built a friend who's nervous too.\" Elements: three-minute daily scenes (ordering at a café, asking a coworker to lunch), twelve Momo expressions, chat cards, a streak card, XP rewards and badges, 29 iOS screens. Technique: a wrong answer gets \"not quite\", never a red X, Momo offers one better line mid-chat, and each lesson ends with a small real-life mission; designed in Figma, with ChatGPT and Claude listed as tools and \"Directed in ChatGPT\" on the cover."
+    },
+    "application": {
+      "zh": "练习和学习类 App：用一个会紧张的角色代替评分，答错给提示不给红叉",
+      "en": "Practice and learning apps: replace grades with a character who gets nervous too, and answer mistakes with a hint instead of a red X"
+    },
+    "publisher": "Mahima Mahajan",
+    "designer": "Mahima Mahajan",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258262949",
+      "maker": "Mahima Mahajan",
+      "makerUrl": "https://www.behance.net/mahima",
+      "date": "2026-11-10",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/d28b63258262949.6af2286fee82c.jpg",
+        "width": 1400,
+        "height": 1512
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-255326957",
+    "name": "kelpa.: the bottle's blurred shadow on its own box",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/255326957/kelpa-AI-Brand-Direction-Packaging",
+    "focus": {
+      "zh": "想法：海洋生物科技护肤品牌 kelpa.，首款产品是洁面泡沫 Purifying Foam+。素材：蓝绿渐变瓶和钴蓝泵头，小写字标“kelpa.”；外盒上只印瓶子的一个模糊剪影；不锈钢托盘、乳胶手套、实验台，泡沫和水珠的近景。手法：盒面不放产品照片而放失焦的瓶影，实验室道具撑起“生物科技”；作者写明产品、实验室和棚拍图全部由 AI 生成。近看瓶上部分小字是 AI 乱码。",
+      "en": "Idea: kelpa., a marine biotech skincare brand whose first product is the cleanser Purifying Foam+. Elements: a teal-gradient bottle with a cobalt pump and a lowercase \"kelpa.\" wordmark; a box printed with nothing but a blurred silhouette of the bottle; steel trays, latex gloves, a lab bench, close-ups of foam and droplets. Technique: the box carries an out-of-focus shadow of the bottle instead of a product photo, and lab props carry the \"biotech\" claim; the maker says the product, lab and studio images are all AI-generated. Up close, some of the small type on the bottle is AI gibberish."
+    },
+    "application": {
+      "zh": "护肤和日化外盒：印产品的模糊剪影代替产品照片，配一套场景道具讲功效",
+      "en": "Skincare and personal-care boxes: print a blurred silhouette of the product instead of a photo, with one set of props to carry the claim"
+    },
+    "publisher": "Olha Moroz",
+    "designer": "Olha Moroz",
+    "portfolio": {
+      "platform": "behance",
+      "id": "255326957",
+      "maker": "Olha Moroz",
+      "makerUrl": "https://www.behance.net/helgamorro",
+      "date": "2026-09-06",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/1e5f8c255326957.6a9d6bccdffd9.jpeg",
+        "width": 1400,
+        "height": 781
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-255252905",
+    "name": "LAVARIUM: a scent diffuser shaped like a lava lamp",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/255252905/LAVARIUM-AI-Product-Brand-Design",
+    "focus": {
+      "zh": "想法：把熔岩灯做成香薰扩香器，“Scent shaped by form”。素材：玻璃灯罩里的红色蜡团、拉丝钢底座、插在顶上的藤条；拉丝金属铭牌写“MAGMA ■ / BLACK PEPPER · CEDARWOOD · AMBER”；深蓝烟雾里配黑胡椒、豆蔻和牛角。手法：每款香味配一个几何符号（这款是红方块），用作者说的包豪斯式平面、原色系统来区分；作者写明概念、指导和 AI 制作都由她完成，工具列 Midjourney 和 Nano Banana。展示里只看得到红方块这一款。",
+      "en": "Idea: A lava lamp turned into a fragrance diffuser: \"Scent shaped by form\". Elements: red wax blobs in a glass globe, a brushed-steel base, reeds standing in the top; a brushed-metal plate reading \"MAGMA ■ / BLACK PEPPER · CEDARWOOD · AMBER\"; black pepper, cardamom and a horn in dark-blue smoke. Technique: each scent gets a geometric sign (a red square here) in what the maker calls a Bauhaus system of flat planes and primary colour; she credits herself with concept, direction and AI production and lists Midjourney and Nano Banana. Only the red-square scent is shown."
+    },
+    "application": {
+      "zh": "家居香氛和小电器：借一个人人认得的旧物件形状，每款味道配一个几何符号",
+      "en": "Home fragrance and small appliances: borrow the shape of a familiar old object and give each variant a geometric sign"
+    },
+    "publisher": "Daria Revenko",
+    "designer": "Daria Revenko",
+    "portfolio": {
+      "platform": "behance",
+      "id": "255252905",
+      "maker": "Daria Revenko",
+      "makerUrl": "https://www.behance.net/daryarevenko1",
+      "date": "2026-09-04",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/1e2e48255252905.6a9ab96e147d0.jpg",
+        "width": 1400,
+        "height": 781
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-256665951",
+    "name": "AETHERIA: incense that doesn't promise calm",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/256665951/AETHERIA-AI-Generated-Incense-Brand-Concept",
+    "focus": {
+      "zh": "想法：线香不承诺平静，而是给愤怒、紧张、欲望和喜悦一个出口；标语“Forming the unseen”。素材：揉皱的金属方罐和小盖、磨砂半透明外盒、黑色香签、冰杯里的线香；黑白棚拍里湿发模特咬着香签和外盒。手法：全片只用黑、白、银，揉皱的金属表面做品牌质感，模特的表情替文案说情绪；标题写明是 AI 生成的品牌概念。罐子表面在不同图里不完全一致。",
+      "en": "Idea: Incense that doesn't promise calm but gives anger, tension, desire and joy a way out, under the line \"Forming the unseen\". Elements: a crumpled metal tube with a small cap, a frosted translucent sleeve, black incense sticks, sticks in a glass of ice; in black-and-white studio shots a wet-haired model bites the sticks and the sleeve. Technique: only black, white and silver, the crumpled metal as the brand's texture, and the model's expressions saying the emotion the copy would; the title calls it an AI-generated brand concept. The tube's surface is not quite the same from picture to picture."
+    },
+    "application": {
+      "zh": "香氛和身心类品牌：反着品类惯例定位，用材质和人物表情讲情绪",
+      "en": "Fragrance and wellbeing brands: position against the category's habits and let material and facial expression carry the emotion"
+    },
+    "publisher": "Katya Krutenko",
+    "designer": "Katya Krutenko",
+    "portfolio": {
+      "platform": "behance",
+      "id": "256665951",
+      "maker": "Katya Krutenko",
+      "makerUrl": "https://www.behance.net/krutenko",
+      "date": "2026-10-05",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/ba9f84256665951.6ac3735441fae.png",
+        "width": 1400,
+        "height": 788
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-257380855",
+    "name": "The Botanical Lie: flowers made of cosmetics and peel",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/257380855/The-Botanical-Lie-AI-Botanical-Sculptures",
+    "focus": {
+      "zh": "想法：如果自然开始模仿人造的东西？五朵常见的花用日常材料重做，“What if nature began imitating the things we create?”。素材：①假睫毛做的蒲公英 ②粉饼做的玫瑰插在化妆刷柄上 ③嘴唇形的红花 ④橘皮做的郁金香 ⑤白百合；作者列的材料还有牛奶盒、电线、羊毛和米。手法：纯白底、标本式居中，远看像真花，近看才露出材料；作者写明这些雕塑都不存在，由他的美术指导加生成式 AI 做出。",
+      "en": "Idea: What if nature began imitating the things we create? Five familiar flowers remade from everyday materials. Elements: ① a dandelion of false eyelashes ② a rose of pressed powder on a make-up brush handle ③ a red flower shaped like lips ④ a tulip of mandarin peel ⑤ a white lily; the maker's list also has milk cartons, cables, wool and rice. Technique: pure white grounds and specimen-style centring, so each reads as a real flower until you look closer; the maker says none of the sculptures exists and each came from his art direction and generative AI."
+    },
+    "application": {
+      "zh": "美妆和生活方式的概念视觉：用产品本身的材料重做一个自然物，白底标本式呈现",
+      "en": "Beauty and lifestyle concept images: rebuild a natural object from the product's own material and show it like a white-ground specimen"
+    },
+    "publisher": "Roman Leone",
+    "designer": "Roman Leone",
+    "portfolio": {
+      "platform": "behance",
+      "id": "257380855",
+      "maker": "Roman Leone",
+      "makerUrl": "https://www.behance.net/romanasafoff",
+      "date": "2026-10-20",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/46af76257380855.6ad7dfde495cf.jpg",
+        "width": 1400,
+        "height": 1875
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-257202579",
+    "name": "One Morning in the Porcelain Palace",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/257202579/AI-Surreal-Still-Life-Tableware-Porcelain-Palace",
+    "focus": {
+      "zh": "想法：一座没人赶时间的瓷宫里，每件平常东西都藏着一个小奇迹，“The unusual in the ordinary”。素材：一杯咖啡里有海和灯塔、黄油雕成的神殿、蛋壳里的海上升起蛋黄太阳；白瓷、塞夫勒蓝、代尔夫特蓝、古金和蜂蜜黄的色票，金缮、天鹅绒和大理石。手法：一帧只放一个奇迹，其余都衬它；六帧沿宫里的房间排成一个早晨；作者展示了从“像家具目录”的首版到修改后成片的迭代，工具列 Google Flow、Nano Banana Pro 和 2.1、Veo（两帧做成动态），Claude 当创意助手。",
+      "en": "Idea: In a porcelain palace where no one hurries, every ordinary thing hides a small wonder: \"The unusual in the ordinary\". Elements: a sea with a lighthouse in a coffee cup, a temple carved from butter, a yolk sun rising over a sea in an eggshell; swatches of white porcelain, Sèvres blue, Delft blue, antique gold and honey; kintsugi, velvet and marble. Technique: one wonder per frame and everything else in support, six frames walking through the rooms as one morning; the maker shows the first, furniture-catalogue generation beside the edited frame and lists Google Flow, Nano Banana Pro and 2.1, Veo (two frames animated) and Claude as creative assistant."
+    },
+    "application": {
+      "zh": "系列静物和社媒轮播：一帧只放一个奇迹，用一套色板和一条时间线串起来",
+      "en": "Still-life series and social carousels: one wonder per frame, tied together by one palette and one timeline"
+    },
+    "publisher": "Olha Kowalik",
+    "designer": "Olha Kowalik",
+    "portfolio": {
+      "platform": "behance",
+      "id": "257202579",
+      "maker": "Olha Kowalik",
+      "makerUrl": "https://www.behance.net/olgayanus",
+      "date": "2026-10-16",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/2bfb53257202579.6ad3ef85cc77a.jpg",
+        "width": 1400,
+        "height": 788
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258594849",
+    "name": "Appetite for Gold: jewelry served on a plate",
+    "category": "practice",
+    "tag": "Print",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258594849/Appetite-for-Gold-Conceptual-Jewelry-Campaign",
+    "focus": {
+      "zh": "想法：珠宝不是戴的，是端上桌的，“Jewelry is not worn. It is tasted.”。素材：标题页像杂志封面；第一章“The Table”里四枚金钻戒摆在金边餐盘上，配叉子、餐刀和揉皱的餐巾，金藤叶耳环戴在模特颈侧；橄榄绿底；后面还有“The Garden”“The Skin”两章。手法：借餐具语境换掉珠宝的惯常摆法，硬闪光、清楚的投影和胶片颗粒，橄榄绿把金色托出来；工具列 Midjourney 和 Photoshop。",
+      "en": "Idea: Jewelry isn't worn but served: \"Jewelry is not worn. It is tasted.\" Elements: a title page set like a magazine cover; in chapter one, \"The Table\", four gold diamond rings on a gold-rimmed plate with a fork, knife and crumpled napkin, and a gold vine earring on a model's neck; olive-green grounds; two more chapters, \"The Garden\" and \"The Skin\". Technique: dining props replace the usual way jewelry is staged, with hard flash, crisp shadows and film grain, and olive green setting off the gold; Midjourney and Photoshop are listed."
+    },
+    "application": {
+      "zh": "珠宝和奢侈品画册：借另一个场景的道具（餐桌）换掉惯常摆法，分章节讲",
+      "en": "Jewelry and luxury lookbooks: borrow the props of another setting (the dinner table) to replace the usual staging, told in chapters"
+    },
+    "publisher": "Bohdana Ustynina",
+    "designer": "Bohdana Ustynina",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258594849",
+      "maker": "Bohdana Ustynina",
+      "makerUrl": "https://www.behance.net/danchka",
+      "date": "2026-11-16",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/45bdf4258594849.6afb784ee180a.png",
+        "width": 1400,
+        "height": 1867
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-257891683",
+    "name": "Precious Margarita: a ring traced back to a kumquat",
+    "category": "practice",
+    "tag": "Print",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/257891683/Precious-Margarita-AI-Jewelry-Visual-Study",
+    "focus": {
+      "zh": "想法：这枚碧玺戒指是从一片真金橘的压痕铸出来的，就把它放回金橘里，并用玻璃讲“珍贵”。素材：①戒指扣在倒置的玻璃杯下 ②混在一盒金橘里 ③戴在贴着玻璃杯的手上；白底、硬光，编号 (01)(02)(03) 和简短的说明文字页。手法：两条线：用果实讲来源，用玻璃的透明和罩住讲保存；作者写明美术指导、概念和 AI 图都由她完成，工具列 Higgsfield。戒指是 Atelier Margaux Toussaint 的产品，作者注明是个人练习、非品牌委托。",
+      "en": "Idea: This tourmaline ring is cast from the imprint of a real kumquat slice, so it goes back among kumquats, and glass speaks for \"precious\". Elements: ① the ring under an upturned glass ② in a punnet of kumquats ③ on a hand pressed against a glass; white grounds, hard light, numbered (01)(02)(03) and a short text page. Technique: two threads, the fruit for origin and the glass's transparency and cover for preservation; the maker credits herself with art direction, concept and the AI images and lists Higgsfield. The ring is by Atelier Margaux Toussaint; she notes it is a personal study, not commissioned by the brand."
+    },
+    "application": {
+      "zh": "单品珠宝和配饰静物：从产品的来源里找一个道具，再用一种材料讲它的价值",
+      "en": "Single-piece jewelry and accessory stills: find a prop in the product's origin, then let one material speak for its value"
+    },
+    "publisher": "Sasha Zhuravleva",
+    "designer": "Sasha Zhuravleva",
+    "portfolio": {
+      "platform": "behance",
+      "id": "257891683",
+      "maker": "Sasha Zhuravleva",
+      "makerUrl": "https://www.behance.net/ura_sasha",
+      "date": "2026-11-01",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/e2663f257891683.6ae733b703803.png",
+        "width": 1400,
+        "height": 788
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258981255",
+    "name": "Kamakura: pink matcha tins in raw green powder",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258981255/KAMAKURA-PACKAGING-DESIGN-ART-DIRECTION-AI",
+    "focus": {
+      "zh": "想法：抹茶品牌 Kamakura，用意外的配色和粗粝质感重讲日本茶道。素材：淡紫粉色的罐子和方盒，细长衬线字标“kamakura”被罐边截断；一只蛾停在满罐抹茶上，沾满抹茶粉的手掀开盖子，罐子立在龟裂的抹茶色土地上，竹林和茶筅。手法：软的粉色包装对生的绿粉和泥土，字标放大到跑出罐面；作者在标题写明用了 AI，工具列 Midjourney 和 ChatGPT。封面罐子和粉底的颜色不太协调。",
+      "en": "Idea: Kamakura, a matcha brand that retells the Japanese tea ritual with unexpected colour and raw texture. Elements: lilac-pink tins and a square box, a tall thin serif \"kamakura\" wordmark cropped by the tin's edge; a moth resting on a full tin of matcha, a hand coated in green powder lifting the lid, a tin on cracked matcha-green earth, bamboo and a whisk. Technique: soft pink packaging against raw green powder and soil, with the wordmark enlarged until it runs off the tin; the title says AI was used, and Midjourney and ChatGPT are listed. On the cover the tin and the pink ground don't quite sit together."
+    },
+    "application": {
+      "zh": "茶和食品包装：用和内容物相反的颜色做包装，字标放大到被容器边截断",
+      "en": "Tea and food packaging: colour the pack against its contents and enlarge the wordmark until the container's edge crops it"
+    },
+    "publisher": "Polina Shpak",
+    "designer": "Polina Shpak",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258981255",
+      "maker": "Polina Shpak",
+      "makerUrl": "https://www.behance.net/itspolza",
+      "date": "2026-11-25",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/9c2341258981255.6b096fe9ae2c6.png",
+        "width": 1400,
+        "height": 850
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-259370847",
+    "name": "Rouge Absolu: a beetroot shot like a lipstick",
+    "category": "practice",
+    "tag": "Poster",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259370847/Rouge-Absolu-Luxury-AI-Beetroot-Campaign",
+    "focus": {
+      "zh": "想法：如果一根甜菜根被当成高定口红来拍？产品保持原样，只换光、布景和情绪。素材：三张竖幅，衬线标题“Rouge Absolu”各配一句：①“The original rouge.”甜菜根切面挨着口红 ②“Cut like a ruby. Born in the dirt.”黑丝绒上配放大镜、镊子和红宝石 ③“Dressed in my own colour.”躺在酒红缎子上。手法：照搬奢侈品美妆广告的道具和暗红布光，甜菜根的形状、颜色和纹理不动；工具列 Leonardo AI、Canva 和 CapCut。",
+      "en": "Idea: What if a humble beetroot were shot like a couture lipstick? The product stays itself; only light, set and mood change. Elements: three vertical frames, each a serif \"Rouge Absolu\" with one line: ① \"The original rouge.\" a cut beet beside lipsticks ② \"Cut like a ruby. Born in the dirt.\" on black velvet with a loupe, tweezers and rubies ③ \"Dressed in my own colour.\" lying on burgundy satin. Technique: the props and deep-red lighting of a luxury beauty ad, with the beet's shape, colour and texture left untouched; Leonardo AI, Canva and CapCut are listed."
+    },
+    "application": {
+      "zh": "食品和日用品的广告：照搬奢侈品广告的道具和布光，产品本身不改",
+      "en": "Food and everyday product ads: borrow a luxury ad's props and lighting and leave the product itself untouched"
+    },
+    "publisher": "Mariia Brytova",
+    "designer": "Mariia Brytova",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259370847",
+      "maker": "Mariia Brytova",
+      "makerUrl": "https://www.behance.net/5df3bd68",
+      "date": "2026-12-02",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/hd/5a4bb4259370847.6b104c280303e.png",
+        "width": 1080,
+        "height": 1920
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-257515239",
+    "name": "AirPods Kintsugi Trilogy",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/257515239/AirPods-Kintsugi-Trilogy-Connection-Repair-Memory",
+    "focus": {
+      "zh": "想法：用日本金缮讲连接、修补和记忆，对象换成一副无线耳机。素材：①两只带金色裂纹的耳机被一条金链和一个金结连在一起 ②空充电座里一道金缮裂痕，上方挂着同样的金结 ③合上的充电盒立在黑石上，倒影里有一道金线。手法：三张同一块粗糙黑石、同一束顶光，金色只出现在裂缝和连接处，三张合成一个小故事；作者标了“Ai Art”，工具栏只写“AI”。拍的是苹果的产品，作者自己的概念作品，非品牌委托。",
+      "en": "Idea: Connection, repair and memory told through Japanese kintsugi, with a pair of wireless earbuds as the object. Elements: ① two earbuds with gold-filled cracks joined by a gold chain and a gold knot ② an empty charging cradle with one kintsugi crack and the same knot hanging above ③ the closed case on black stone, a gold line in its reflection. Technique: one rough black stone and one top light across all three, with gold only in the cracks and links, so the three frames make one small story; the maker tags it \"Ai Art\" and lists only \"AI\" as a tool. The product is Apple's; this is the maker's own concept piece, not a brand commission."
+    },
+    "application": {
+      "zh": "产品概念图和系列海报：借一种传统修补工艺讲情感，三张同一布景排成一个故事",
+      "en": "Product concept images and poster series: borrow a traditional repair craft for the emotion, with three frames on one set telling one story"
+    },
+    "publisher": "Stellans F.",
+    "designer": "Stellans F.",
+    "portfolio": {
+      "platform": "behance",
+      "id": "257515239",
+      "maker": "Stellans F.",
+      "makerUrl": "https://www.behance.net/OfficinaQuieta",
+      "date": "2026-10-23",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/057baf257515239.6adb75be4687f.png",
+        "width": 1400,
+        "height": 1749
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-259168673",
+    "name": "VÄLI: Finnish body care built on the space between",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259168673/VAELI-Brand-Identity-Packaging-Art-Direction",
+    "focus": {
+      "zh": "想法：芬兰身体护理品牌，围绕一个词 väli：两样东西之间的空间，冷与热、皮肤与自然。素材：两人泡在雾中的冰湖、雪松林里石头上的一排瓶子；深酒红瓶身配木盖，产品名像一本芬兰小词典（LÖYLY、KIVI、TERVA、TUOHI）；字母 Ä 两点之间的距离做全套版式的间距单位。手法：瘦高的瓶子永远留出四周空白，“the gap is part of the form”；色板取自北方风景的染色纸。作者打了“ai”“artificial intelligence”标签，工具栏写 Photoshop 和“AI”，说明里没有写 AI 怎么用。",
+      "en": "Idea: A Finnish body care brand built on one word, väli: the space between two things, cold and warm, skin and nature. Elements: two people in a misty ice lake, a row of bottles on a rock in a snowy pine forest; deep burgundy bottles with wooden caps, product names like a small Finnish dictionary (LÖYLY, KIVI, TERVA, TUOHI); the distance between the two dots of Ä as the spacing unit of every layout. Technique: tall, thin bottles always stand with room around them, \"the gap is part of the form\", in a palette of dyed papers from the northern landscape. The makers tag it \"ai\" and \"artificial intelligence\" and list Photoshop and \"AI\"; the description doesn't say how AI was used."
+    },
+    "application": {
+      "zh": "护理和香氛品牌：从一个词里取出间距规则，让留白成为品牌的形状",
+      "en": "Body care and fragrance brands: take a spacing rule from one word and make empty space the brand's shape"
+    },
+    "publisher": "Kai Solar",
+    "designer": "Kai Solar",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259168673",
+      "maker": "Kai Solar",
+      "makerUrl": "https://www.behance.net/kaiesolar",
+      "date": "2026-11-28",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/9c454f259168673.6b0b2aac23fbf.png",
+        "width": 1400,
+        "height": 939
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-valentingalmand-181634",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Snatch splash screen: a loop that waits for the server",
+    "category": "practice",
+    "tag": "Motion",
+    "ai": true,
+    "url": "https://x.com/valentingalmand/status/2117278213068181634",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：启动动画不按固定时长播，而是一直循环到服务器加载完成，再播退场。素材：荧光绿底上重画的 SNATCH 字标，底部 Sorare 标识；退场时一层层绿白波带扫过、字标闪一下，过渡到球员卡选秀界面。手法：待机循环和退场分成两个状态，以数据就绪为切换信号；作者说是用 Rive CLI 做的，标志由 Claude 重画以便做动画。录屏第一帧是 iOS 资源库，作品本身只有一个启动画面。",
+      "en": "Idea: A splash animation that doesn't run for a fixed time but loops until the server has loaded, then plays its exit. Elements: a redrawn SNATCH wordmark on bright lime with a Sorare mark at the bottom; on exit, layered lime and white bands sweep across, the logo flashes, and the player-card draft screen appears. Technique: the idle loop and the exit are two states, switched when data is ready; the maker says it was made with the Rive CLI and that Claude redrew the logo for more flexibility. The recording opens on the iOS App Library, and the work is a single splash screen."
+    },
+    "application": {
+      "zh": "启动和加载动画：分成循环待机和退场两个状态，以数据就绪作为切换信号",
+      "en": "Launch and loading animations: split into an idle loop and an exit, switched when data is ready"
+    },
+    "publisher": "hey.Valentin (@valentingalmand)",
+    "kind": "social-post",
+    "designer": "Valentin Galmand",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2117278213068181634",
+      "author": "hey.Valentin 👋",
+      "handle": "valentingalmand",
+      "date": "2026-11-02",
+      "lang": "en",
+      "text": "New Snatch splash screen, made with the Rive CLI ✨\nClaude even redrew the logo to have more flexibility. It loops until the server loads, then plays the exit!",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-dari_designs-653268-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Dry gin label painted to match the glass",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "url": "https://x.com/Dari_Designs/status/2011455765970653268/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：标签上的颜料呼应瓶子的玻璃，让标签和瓶身读成一件东西。素材：钴蓝玻璃瓶和软木塞，奶油色标签上厚涂五块红、蓝、黑色块，角上手写“DRY GIN / SMALL BATCH”“LONDON DRY / 40% ALC/VOL”；暖米色底。手法：限定三色，蓝色色块接住玻璃的蓝，手写字配笔触的质感；作者写明 Midjourney 出图、Nano Banana Pro 修改。这是帖子的第 2 张，第 1 张是整只手绘瓶。",
+      "en": "Idea: The paint on the label echoes the glass, so label and bottle read as one object. Elements: a cobalt glass bottle with a cork, a cream label with five thick painted shapes in red, blue and black, hand-lettered \"DRY GIN / SMALL BATCH\" and \"LONDON DRY / 40% ALC/VOL\" in the corners; a warm beige ground. Technique: three colours only, the blue shapes picking up the blue of the glass and the hand lettering matching the brush texture; the maker gives Midjourney for the image and Nano Banana Pro for edits. This is the post's second picture; the first is a fully hand-painted bottle."
+    },
+    "application": {
+      "zh": "精酿烈酒和小批量饮品标签：让标签颜料呼应容器颜色，手写字配笔触",
+      "en": "Craft spirits and small-batch drink labels: let the label's paint echo the container's colour, with lettering that matches the brushwork"
+    },
+    "publisher": "Daria_Surkova (@Dari_Designs)",
+    "kind": "social-post",
+    "designer": "Daria Surkova",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2011455765970653268",
+      "author": "Daria_Surkova",
+      "handle": "Dari_Designs",
+      "date": "2026-01-14",
+      "lang": "en",
+      "text": "Packaging Design Concept for a Dry Gin\nMidjourney → Nana Banana Pro",
+      "hasMedia": true,
+      "photo": 2
+    }
   }
 ];
 

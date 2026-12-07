@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T10:00:00.000Z",
+  "updatedAt": "2026-12-07T09:00:00.000Z",
   "about": "Benchmark scores (website/scripts/screening-rubric.mjs, owner-approved 2026-11-28) for published library entries that have no inbox row, from the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md). Entries with an inbox row keep the same record as that row's \"libraryScore\". Not shown on the site; scores never remove an entry by themselves. Entries below accept were re-scored the same day with the calibrated rubric (promo, not-original and platform-video AI evidence, owner 2026-12-03); those records carry \"previous\". \"takenDown\" keeps the score of an entry taken down that has no inbox to hold a rejected row (owner takedown 2026-12-04, docs/research/2026-12-04-library-takedown.md).",
   "entries": {
     "aesop": {
@@ -8318,6 +8318,530 @@
       "reason": "Score 34/45 → accept.",
       "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
       "by": "AI still-life batch screening 2026-12-06"
+    },
+    "behance-259179635": {
+      "rubric": "design",
+      "band": "review",
+      "total": 33,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea runs through the set: the pin is treated as an object rather than an accessory, and because glass can break, the rigid box and suede pouch become part of the object."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Restrained serif wordmark, quiet Helvetica and a palette taken from the product are handled with care, and the box-label card cut into the cover photo is a neat touch; some AI-rendered small text on the pin is slightly garbled up close."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The dripping three-prong glass pin is distinctive, but the ivory box, caramel suede, embossed serif and clean studio portraits follow a familiar minimal-luxury formula."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "Extensibility: the wordmark carries from the box label to an engraving on glass, an emboss on suede and an overlay on the campaign photo with no loss of character."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Lavender-grey backgrounds, black knitwear, ivory, caramel and the same serif and sans pairing hold every frame together as one system."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "Two things to take away: the colour palette comes from the materials themselves, and one logotype changes its finish to suit each surface (print, engraving, emboss)."
+        }
+      },
+      "at": "2026-12-06T06:35:12.901Z",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (The dripping three-prong glass pin is distinctive, but the ivory box, caramel suede, embossed serif and clean studio portraits follow a familiar minimal-luxury formula.); learnability 3 (Two things to take away: the colour palette comes from the materials themselves, and one logotype changes its finish to suit each surface (print, engraving, emboss).)",
+      "input": "the cover and the first four project images, screening-rubric.mjs (design batch 4 scoring)",
+      "by": "AI design batch 4 screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-256664547": {
+      "rubric": "design",
+      "band": "review",
+      "total": 33,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea: the label's die-cut drop windows let the amber honey itself become the graphic, set against a cool blue-grey world."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The close-up holds up, with clean cutout edges, a textured paper stock and restrained sans type, though the campaign stills have a slightly glossy, generated smoothness."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Window cutouts on labels and dried-flower still lifes are familiar packaging moves, done well here but not new."
+        },
+        "extensibility": {
+          "score": 3,
+          "reason": "The modular blob-and-bar cutouts and wordmark carry onto a jar seal and a grey card, but little else is shown."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The amber-on-cool-gradient palette and soft directional light tie the packshot, macro and honeycomb campaign images into one world."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "You can take away two techniques: letting the product show through label cutouts as the pattern, and pairing a warm product with a cool backdrop for contrast."
+        }
+      },
+      "at": "2026-12-06T06:35:34.946Z",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (Window cutouts on labels and dried-flower still lifes are familiar packaging moves, done well here but not new.); extensibility 3 (The modular blob-and-bar cutouts and wordmark carry onto a jar seal and a grey card, but little else is shown.)",
+      "input": "the cover and the first four project images, screening-rubric.mjs (design batch 4 scoring)",
+      "by": "AI design batch 4 screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-258262949": {
+      "rubric": "product",
+      "band": "review",
+      "total": 32,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "clarity": {
+          "score": 4,
+          "reason": "Each screen has one clear job: the home screen shows '2 chats left for today' with play buttons, the scene brief splits into Who / Your goal / Good to know above one Start chat button, and the chat puts the hold-to-talk mic at the bottom."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Soft cards, pill tags, the coral action colour and the type are used the same way throughout, and the illustrated header scenes sit cleanly above the white content sheets; the tilted, small mockups make close inspection hard, though."
+        },
+        "interaction": {
+          "score": 3,
+          "reason": "Momo's tip appears inside the chat with a suggested line and a 'Try it' button, and there is a Talking/Typing switch and 'Hold to talk · Type instead', but these are static frames and no states or transitions are shown."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The path, home, brief and chat screens clearly share one system of colours, cards, tab bar and mascot, and the case-study boards match it."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "Two patterns are worth reusing: a coaching hint placed inline in the conversation with a one-tap 'Try it', and a pre-task brief laid out as who / goal / context. The rest is a familiar lesson path with a streak."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The lesson-path-plus-mascot format is familiar from language apps; framing the mascot as nervous too and using illustrated scene headers give it a character of its own, but half the boards are mascot sheets, not UI."
+        }
+      },
+      "at": "2026-12-06T06:37:07.618Z",
+      "reason": "Score 32/45 → review. Weakest: interaction 3 (Momo's tip appears inside the chat with a suggested line and a 'Try it' button, and there is a Talking/Typing switch and 'Hold to talk · Type instead', but these are static frames and no states or transitions are shown.); learnability 3 (Two patterns are worth reusing: a coaching hint placed inline in the conversation with a one-tap 'Try it', and a pre-task brief laid out as who / goal / context. The rest is a familiar lesson path with a streak.)",
+      "input": "the cover and the first four project images, screening-rubric.mjs (design batch 4 scoring)",
+      "by": "AI design batch 4 screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-255326957": {
+      "rubric": "design",
+      "band": "review",
+      "total": 32,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea runs through it: a marine-biotech brand shown as lab science, with steel trays, gloved hands and test tubes, and a box that shows its own bottle as a soft blue-to-teal blur, like a specimen."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "The type system is tidy, with a lowercase wordmark and ingredient labels set out in a row, but up close AI artefacts show: the ™ on the bottle is garbled, the back-label copy is unreadable, and the cover crops the wordmark half under foam."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Drawing the bottle on the box as a blurred silhouette is a nice move, but grainy blue-teal aura gradients and clinical minimal skincare are now a familiar look."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "As an identity it extends well: the wordmark, the gradient silhouette and the steel lab props carry across the bottle, the box and the studio and lab shots."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The palette of cobalt, teal and steel grey, one sans-serif and one lab art direction stay the same across every image, so it all reads as one hand."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two techniques to take away: print a blurred silhouette of the product on its own carton, and use a single lab prop world (steel tray, gloves, test tube) to show what the brand stands for."
+        }
+      },
+      "at": "2026-12-06T07:01:07.202Z",
+      "reason": "Score 32/45 → review. Weakest: craft 3 (The type system is tidy, with a lowercase wordmark and ingredient labels set out in a row, but up close AI artefacts show: the ™ on the bottle is garbled, the back-label copy is unreadable, and the cover crops the wordmark half under foam.); originality 3 (Drawing the bottle on the box as a blurred silhouette is a nice move, but grainy blue-teal aura gradients and clinical minimal skincare are now a familiar look.)",
+      "input": "the cover and the first four project images, screening-rubric.mjs (design batch 4 scoring)",
+      "by": "AI design batch 4 screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-255252905": {
+      "rubric": "design",
+      "band": "review",
+      "total": 30,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "A clear idea you can say in one sentence and remember: a reed diffuser built as a lava lamp, with the lava blobs as the scent's colour and the steel base carrying the label."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "The steel label is laid out neatly and the type is well spaced, but the cover just centres a thin wordmark over the photo, and the shots are generic dark-blue-with-smoke product renders with some softness and banding."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The product mash-up is fresh, but the visual treatment (smoky dark gradient, glossy liquid macro) is a familiar AI product-shot look, and the promised Bauhaus system appears only as one red square."
+        },
+        "extensibility": {
+          "score": 3,
+          "reason": "The wordmark, scent name, colour square and notes list could repeat across a range of scents, but these images show only one scent and one surface, so how far the system carries is unproven."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Red against cool blue and brushed steel, plus one geometric sans, hold steady across the cover, the label card, the hero shot and both close-ups."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "Worth taking away: tie each scent to one colour and one geometric sign, and let the product's own form (the lava) carry that colour."
+        }
+      },
+      "at": "2026-12-06T06:36:01.818Z",
+      "reason": "Score 30/45 → review. Weakest: craft 3 (The steel label is laid out neatly and the type is well spaced, but the cover just centres a thin wordmark over the photo, and the shots are generic dark-blue-with-smoke product renders with some softness and banding.); originality 3 (The product mash-up is fresh, but the visual treatment (smoky dark gradient, glossy liquid macro) is a familiar AI product-shot look, and the promised Bauhaus system appears only as one red square.)",
+      "input": "the cover and the first four project images, screening-rubric.mjs (design batch 4 scoring)",
+      "by": "AI design batch 4 screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-256665951": {
+      "rubric": "design",
+      "band": "review",
+      "total": 29,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "The brand says emotions should come out unsoftened, and the crumpled, dented metal tube and the snarling portrait make that idea physical, so this does not read like a calm wellness brand."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "The lighting and metal textures look good and the black-and-white palette holds, but the typography is little more than a small generic wide-grotesk logotype, and the tube's finish changes between shots (dark marbled in one, bright crumpled in another), which looks like render drift."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The crushed-metal tube and the anti-calm angle are fresh for incense, but the monochrome, spotlit luxury-render look is a familiar AI product-shot style."
+        },
+        "hierarchy": {
+          "score": 3,
+          "reason": "Extensibility: the crumpled-metal texture already carries from the tube to the holder and the frosted sleeve, but the identity beyond that texture is a thin logotype, so it is unclear how it would hold up on posters or interfaces."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "Palette, lighting and material form one mood, but the tube's surface and colour shift from image to image and the portrait is a different photographic style from the product shots."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "One lesson to take away: give a brand's emotional stance a physical form through the packaging material, here crushed metal standing for unsuppressed feeling."
+        }
+      },
+      "at": "2026-12-06T06:36:24.672Z",
+      "reason": "Score 29/45 → review. Weakest: craft 3 (The lighting and metal textures look good and the black-and-white palette holds, but the typography is little more than a small generic wide-grotesk logotype, and the tube's finish changes between shots (dark marbled in one, bright crumpled in another), which looks like render drift.); originality 3 (The crushed-metal tube and the anti-calm angle are fresh for incense, but the monochrome, spotlit luxury-render look is a familiar AI product-shot style.)",
+      "input": "the cover and the first four project images, screening-rubric.mjs (design batch 4 scoring)",
+      "by": "AI design batch 4 screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-257380855": {
+      "rubric": "design",
+      "band": "review",
+      "total": 33,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea, nature imitating man-made things: from a distance the lily reads as real, then the cut card edges, wool stamens and cable stem give it away."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The material cues hold up close: board thickness on the petal edges, pressed creases for veins, fuzzy wool filaments, faint print on the green cable. The lighting is soft and even and the white is clean."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Rebuilding an object from unexpected materials is a familiar move in AI art. The restrained specimen-photo treatment makes this one well judged, but it is not a new language."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "One object on pure white with nothing to compete with it. The flower reads first and the material clues come second, which is exactly the reveal the description promises."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The white petals, yellow anthers and green stem make a tight three-colour palette, and every part follows the same 'everyday material' logic."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "The technique to take away is material substitution where small giveaway details (raw cut edges, printed cable text) carry the concept. Beyond that, the cover teaches little."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-257202579": {
+      "rubric": "design",
+      "band": "review",
+      "total": 33,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea, a slow palace morning where ordinary tableware holds a small wonder, comes through in a blue-and-white cup that holds a stormy sea and a porcelain lighthouse."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The cover is cleanly composed: a fine serif headline, a small tracked gold kicker and a tidy credit line beside a well-lit image with believable kintsugi seams, steam and a gilded spoon."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Kintsugi and Delft-style clouds give it some character, but a miniature world inside a teacup with warm bokeh is a familiar AI-surreal trope with a glossy render look."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The headline reads first, then the subline and credit, then the image, and the words and the picture tell the same story."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The navy and gold of the type pick up the cobalt chair, the cup's painted clouds and the gilding, so the page and the image share one blue-and-gold system."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "Two things to take away: tying the layout's type colours to the photo's palette, and using kintsugi gold lines as a visual rhyme for the gilded setting."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-258594849": {
+      "rubric": "design",
+      "band": "review",
+      "total": 32,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea you can say in a sentence, jewelry served as food (\"Jewelry is not worn. It is tasted.\"), and the cover shows it plainly: rings laid out on a dinner plate with a fork, knife and napkin."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Hard direct flash, crisp cast shadows, film grain and a tight olive/gold/cream palette are well controlled; the blobby ring forms are slightly vague up close."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Precious objects served on tableware is a familiar still-life trope, and the hard-flash film-grain editorial look is common in current Midjourney work. It is well executed but not a new treatment."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The plate sits in the middle and the four rings read at once; the cutlery and napkin explain the dining metaphor with no copy needed."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "Palette and lighting are coherent within this frame, but the other chapters (The Garden, The Skin) can't be judged from one picture."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "Two takeaways: borrowed dining props reframe a product, and a muted olive ground makes gold stand out."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-257891683": {
+      "rubric": "design",
+      "band": "review",
+      "total": 32,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea in a sentence: the ring sits under an upturned glass, kept like a museum piece, which acts out the word \"precious\". The botanical side the description mentions is not visible on the cover."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The hard window light, the refraction on the glass rim, the textured gold and the fine grain all hold up close. The type panel is tidy but plain."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "A jewel under a glass dome on a warm neutral backdrop is a familiar still-life move, and the clean beige editorial look sits close to stock AI product imagery."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The eye goes straight to the emerald-cut stone in the middle of the glass. The bold \"PRECIOUS MARGARITA / TOURMALINE\" title in the side panel names it at once."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "The palette, light and sans type agree within this one frame, but a single cover cannot show whether they form a system."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "Two things to take away: using an everyday glass as a cloche to say \"value\", and splitting the frame into a photo plus a white type column."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-258981255": {
+      "rubric": "design",
+      "band": "review",
+      "total": 31,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear art-direction idea: a pale green moth the exact colour of the tea lands on the open matcha, so the product, nature and 'slowing down' read as one image that sticks."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "The high-contrast serif wordmark and the small all-caps line are set with care, but the lilac tin sits uneasily against the pink backdrop, the faint triangle pattern is barely legible, and the rendered tin and moth are only convincing at card size."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "A living insect colour-matched to the powder is a fresh hero for matcha; the pastel-pink-with-green pairing itself is already common in matcha branding."
+        },
+        "extensibility": {
+          "score": 3,
+          "reason": "The cover shows one tin, so you can't tell whether the wordmark, pattern and moth device carry onto other formats."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "The palette and type agree within this one shot, but the description's 'soft pink packaging' is lilac on the tin, and the rest of the system isn't visible."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "One technique to take away: pick a natural prop in the product's own colour and stage it on the product to make the hero shot."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-259370847": {
+      "rubric": "design",
+      "band": "review",
+      "total": 30,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea you can say in a sentence: a kitchen beetroot shot like a couture lipstick. The line \"The original rouge.\" links the beet's colour to the lipsticks and is easy to remember."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "The low-key lighting, the reflective black plinth and the ringed cross-section are well handled. But the lipstick tubes are generic, the centred serif title and italic tagline are plain, and the elongated beet sits awkwardly in the frame."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Putting a vegetable in the place of a cosmetic is a fresh idea. The look itself is the familiar dark burgundy luxury still life that AI product renders often produce."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "It reads at once: the name and tagline first, then the beet and lipsticks, and the words and picture say the same thing."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "The burgundy, black and gold palette ties the props and type together, but one cover cannot show whether the rest of the campaign holds as a system."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "One technique to take away: match the colour and rings of the cut beet to the lipstick bullets so a humble object borrows a luxury category's visual language."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-257515239": {
+      "rubric": "design",
+      "band": "review",
+      "total": 30,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "Wireless earbuds joined again by a gold-wire cord with a decorative knot, their shells cracked and mended with gold. 'Connection' and 'repair' read as one sentence without needing the caption."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "Good low-key lighting and convincing gold seams at the stems. The crack network and the polished dark-studio still life look like a generic render up close, and the stone texture is noisy."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Kintsugi on modern products is a common AI-image trend. The wire-and-knot tether that rewires a wireless pair is the one fresh twist."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The two earbuds and the knot between them are lit as the clear focal point against a near-black ground, so the image reads instantly."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "White ceramic, gold and charcoal hold together in this frame, but the rest of the trilogy can't be judged from one cover."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "One takeaway: give a familiar object a new meaning by adding one material detail (the gold wire and knot) rather than redesigning the object."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-259168673": {
+      "rubric": "design",
+      "band": "review",
+      "total": 28,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "The cover acts out the brand word: two bathers face each other in a frozen lake with a deliberate gap between them, which is the 'space or connection between two things' the description defines."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "The composition is calm and well balanced, with soft fog, grain and a muted palette, but no type, logo or packaging is visible, and the dark water reflections under the figures look slightly off when you look closely."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Misty Nordic cold-plunge imagery is a familiar look for wellness brands; the two figures standing in for the brand name is the only distinctive move."
+        },
+        "hierarchy": {
+          "score": 2,
+          "reason": "Scored as extensibility because this is an identity: the cover shows only a campaign image, with no mark, type or packaging, so you cannot tell whether the system carries onto other pieces."
+        },
+        "consistency": {
+          "score": 3,
+          "reason": "The cold blue-grey palette fits the 'northern landscape' idea, but one image cannot show a system."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "One technique to take away: show the brand's core word through the space between subjects in the art direction, not through a graphic device."
+        }
+      },
+      "at": "2026-12-06T07:38:43.746Z",
+      "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI still-life batch screening 2026-12-06",
+      "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
     }
   },
   "unscored": {

@@ -11,11 +11,11 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [78, 43, 62]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [92, 45, 62]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
-    assert.ok(['x', 'site', 'vimeo', 'bilibili'].includes(i.source) && i.candidate && i.basis, i.id);
+    assert.ok(['x', 'site', 'vimeo', 'bilibili', 'behance'].includes(i.source) && i.candidate && i.basis, i.id);
     for (const v of i.expected?.vetoes ?? []) assert.ok(VETOES.some(x => x.code === v && x.kinds.includes(familyOf(i.rubric))), `${i.id} ${v}`);
   }
   for (const kind of ['design', 'product', 'video']) {
@@ -122,6 +122,12 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual(kept.filter(i => i.calibration).map(i => i.id).sort(), ['site-library-linear-pricing', 'site-library-new-project', 'site-library-raycast-pricing', 'site-library-screen-studio']);
   const published = items.filter(i => /^published in the UI details batch \(#402/.test(i.basis));
   assert.ok(published.length === 15 && published.every(i => i.rubric === 'product' && i.label === 'accept' && i.labelStatus === 'draft'));
+  // The review bands of AI design batch 4 (#424) and the AI still-life batch (#427), owner 2026-12-07: all sixteen accepted
+  // (14 Behance projects, which no benchmark run can screen yet, and two X posts); Chatty and Snatch are product UI.
+  const b1207 = items.filter(i => i.labelSource === 'owner 2026-12-07 (review band, AI design batch 4 and AI still-life)');
+  assert.deepEqual(['behance', 'x'].map(s => b1207.filter(i => i.source === s).length), [14, 2]);
+  assert.ok(b1207.every(i => i.label === 'accept' && i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
+  assert.deepEqual(b1207.filter(i => i.rubric === 'product').map(i => i.id), ['behance-258262949', 'x-2117278213068181634']);
   assert.equal(CALIBRATION.product.length, items.filter(i => i.rubric === 'product' && i.calibration).length, 'every product calibration example is a benchmark item');
 });
 
