@@ -2,7 +2,6 @@
   "about": "References the owner added themselves (sent the link, or accepted from a review band): the default Curated order never ranks them below their section's median (scripts/library-rank.mjs, owner 2026-12-04). Inbox rows with decidedBy \"owner\" or a query starting \"maintainer\" count without being listed here. Seeded from docs/research/2026-12-03-library-scores.md, section (c) and the calibrated re-score: PRs #316, #340, #343, #346, #351, #379, #383, #390, #395.",
   "ids": [
     "x-duckwhocodes-939918",
-    "x-aura_uniiiii-234774",
     "x-ayushsoni_io-884760",
     "x-dari_designs-568987-02",
     "x-jaimintf-959134",

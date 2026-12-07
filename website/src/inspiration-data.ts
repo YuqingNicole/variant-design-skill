@@ -6115,39 +6115,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-aura_uniiiii-234774",
-    "name": "One scene made with Claude in Python, Motion Canvas, Three.js and Blender",
-    "category": "practice",
-    "tag": "Motion",
-    "ai": true,
-    "url": "https://x.com/aura_uniiiii/status/2126107363191234774",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：同样用 Claude 做视频，为何有的像动画电影、有的像 PPT。素材：纸飞机掠过山坡的同一场景，四栏 ①Python 水彩 ②Motion Canvas 扁平描边 ③Three.js 实时 3D ④Blender 完整渲染。手法：作者让 Claude 在四种工具里做同一个镜头，并排播放，结尾拼成一幅；Blender 每次迭代要等三四十分钟。",
-      "en": "Idea: Why some Claude-made videos look like animated films and others like slides. Elements: one scene, a paper plane over hills, in four panels: ① Python watercolour ② Motion Canvas flat outlines ③ Three.js real-time 3D ④ Blender full render. Technique: the author had Claude build the same shot in four tools, played side by side and merged at the end; each Blender iteration took thirty to forty minutes."
-    },
-    "application": {
-      "zh": "工具和风格对比：同一个镜头并排跑，再拼成一幅，差别不用解释",
-      "en": "Comparing tools or styles: run one shot side by side, then merge the panels, so the differences need no explanation"
-    },
-    "publisher": "Mimo🍀 (@aura_uniiiii)",
-    "kind": "social-post",
-    "designer": "Mimo",
-    "checkedAt": "2026-11-27",
-    "addedAt": "2026-11-27T06:48:41.238Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2126107363191234774",
-      "author": "Mimo🍀",
-      "handle": "aura_uniiiii",
-      "date": "2026-11-27",
-      "lang": "zh",
-      "text": "同样是用 Claude 做视频，为什么有人做出来像动画电影，有人做出来却像 PPT？🥹\n\n下面用同一个场景展示四种常见的制作方案，从左到右，效果差异一目了然👻\n\n1. Python：风格自由，可实现手绘质感，适合艺术动画、数学演示和数据可视化\n\n2. Motion Canvas：画面干净、动画流畅，适合知识科普和技术教程；同类的Remotion 基于 React，更适合批量生成模板化视频\n\n3. Three.js：网页实时渲染，擅长交互式 3D 场景和沉浸式视觉效果\n\n4. Blender：完整的 3D 建模与渲染能力，擅长电影级光影、运镜和产品展示，但渲染时间最长\n\n想让 Claude 做出真正惊艳的视频，除了提示词，选对工具也很重要！！\n\n你们最喜欢哪种风格呀？",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-jaimintf-959134",
     "name": "Ten Claude-made designs for one diary app, shown in one artifact",
     "category": "practice",
@@ -6797,39 +6764,6 @@ export const inspirationItems = [
       "date": "2026-11-06",
       "lang": "en",
       "text": "ŌMONO a short animation movie \n\nIt’s our brand new style, extremely happy with this short movie, enjoy it guys!\nWe are gonna do more animation with this style with @KodogaAnimation \n\nFeel free to check our other work: https://t.co/gGA9OxaeKg 🐟",
-      "hasMedia": true
-    },
-    "ai": true
-  },
-  {
-    "id": "x-haileyailabs-007302",
-    "name": "The Girl Who Stole the Sun",
-    "category": "practice",
-    "tag": "Animation",
-    "url": "https://x.com/HaileyAILabs/status/2126887400656007302",
-    "source": "link-only",
-    "focus": {
-      "zh": "纸上画的剪纸小女孩嫌太阳太热，把画里的太阳撕了下来，太阳滚出纸面，掉到真实的书桌上。她追着这团发光的纸太阳穿过夜色和树林，在下雨的窗边把它抱在怀里；最后那只握铅笔的手在桌上给她画出几朵花，窗外的雨天里挂着那轮太阳。",
-      "en": "A paper-cut girl in a drawing finds the sun too hot, tears it off the page, and it rolls out onto a real desk. She chases the glowing paper sun through night and woods and hugs it by a rainy window; in the end the hand holding the pencil draws her some flowers while the sun hangs over the rain outside."
-    },
-    "application": {
-      "zh": "让画里的角色和画画的那只手同处一个画面，打破纸面的边界",
-      "en": "Put the drawn character and the hand drawing it in one frame, and let things cross the edge of the page"
-    },
-    "publisher": "Hailey (@HaileyAILabs)",
-    "kind": "social-post",
-    "designer": "Hailey",
-    "checkedAt": "2026-11-30",
-    "addedAt": "2026-11-30T10:00:03.746Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2126887400656007302",
-      "author": "Hailey",
-      "handle": "HaileyAILabs",
-      "date": "2026-11-29",
-      "lang": "zh",
-      "text": "用 AI 把一个脑洞做成了动画：《偷太阳的女孩》☀️\n\n画里的小女孩嫌太阳太热，直接把太阳撕了下来，结果太阳竟然滚进了现实世界……\n\n这次尝试了真人实拍与二维剪纸动画融合的风格。\n\n很喜欢这种不遵循现实物理规则、有点离奇又有点治愈的艺术表达。\n\nAI… https://t.co/2TGt0Dhsh8",
       "hasMedia": true
     },
     "ai": true
@@ -9745,48 +9679,6 @@ export const inspirationItems = [
     ]
   },
   {
-    "id": "bilibili-BV1E8hi67EiZ",
-    "name": "Waiting 30 seconds of earthquake to get rich",
-    "category": "practice",
-    "tag": "Live-action style",
-    "ai": true,
-    "url": "https://www.bilibili.com/video/BV1E8hi67EiZ/",
-    "source": "link-only",
-    "focus": {
-      "zh": "日本小城的一个普通男人：散落的啤酒罐、电线杆下的街道、骑车过桥、新干线和晴空塔。镜头最后落到推币机里堆成塔的硬币上，片尾大字写着“地震的这30秒，是一攫千金的唯一机会”。日常的冷静镜头一路铺垫，到结尾才说出他等的是什么。整片像一部日本电影，作者说是用 AI 做的“日本电影风格”系列第三集。",
-      "en": "An ordinary man in a Japanese town: beer cans on the floor, streets under power lines, a bike ride over a bridge, a bullet train and the Skytree. The camera ends on a tower of coins in a coin-pusher machine, and the closing title reads \"These 30 seconds of earthquake are my one chance to strike it rich.\" Calm everyday shots build up to what he has been waiting for. It looks like a Japanese film; the author says it is the third in an AI \"Japanese film style\" series."
-    },
-    "application": {
-      "zh": "用最安静的日常镜头铺垫一个荒唐的念头，到最后一张字卡才揭晓。",
-      "en": "Build an absurd idea out of the quietest everyday shots and reveal it only on the last title card."
-    },
-    "publisher": "苹果箱AppleBoxFilm",
-    "kind": "platform-video",
-    "designer": "苹果箱AppleBoxFilm",
-    "checkedAt": "2026-12-04",
-    "addedAt": "2026-12-04T10:00:00.000Z",
-    "verification": "public-video",
-    "mobile": "not-tested",
-    "video": {
-      "platform": "bilibili",
-      "id": "BV1E8hi67EiZ",
-      "channel": "苹果箱AppleBoxFilm",
-      "channelUrl": "https://space.bilibili.com/23621427",
-      "date": "2026-09-21",
-      "seconds": 157,
-      "poster": {
-        "url": "https://i0.hdslb.com/bfs/archive/3d1cfb8bfcdbbcd7f59057692a71c44b655056d4.jpg@640w_360h_1c.webp",
-        "width": 640,
-        "height": 360
-      }
-    },
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
     "id": "x-99bubbls-947383",
     "name": "The Cat Does What It Wants: a claymation song",
     "category": "practice",
@@ -9818,48 +9710,6 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true,
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    }
-  },
-  {
-    "id": "xiaohongshu-69ac239f0000000015021934",
-    "name": "《未曾告别》 A blue sweater after she is gone",
-    "category": "practice",
-    "tag": "Animation",
-    "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/69ac239f0000000015021934",
-    "source": "link-only",
-    "focus": {
-      "zh": "毛毡和黏土质感的定格风格：锅里煮着面条，秃顶的老人在阳台上晾一件蓝毛衣，沙发上坐着穿绿毛衣的女人，后来老人独自坐在同一张沙发上。橘猫蹲在空调外机上，老人在海上划着小船，叠好的蓝毛衣放在窗台，一团蓝毛线拖在地上，戴毛线帽的孩子坐在滑梯上。最后下雪了，老人的掌心里托着一片毛线织成的雪花。作者说短片讲的是妻子去世后，一件蓝毛衣让老人重新和世界产生联系。",
-      "en": "A felt-and-clay stop-motion look: noodles boil in a pot, a bald old man hangs a blue sweater on the balcony, a woman in a green sweater sits on the sofa, and later the old man sits alone on the same sofa. A ginger cat perches on an air-conditioner unit, the old man rows a small boat at sea, the folded blue sweater lies on a windowsill, a ball of blue yarn trails across the floor and a child in a knitted hat sits on a slide. At the end it snows, and the old man holds a snowflake knitted from yarn in his palm. The author says it is about a blue sweater that reconnects an old man with the world after his wife dies."
-    },
-    "application": {
-      "zh": "让一件旧毛衣和一团毛线承担全部情绪，不用台词也能讲完失去和重新开始。",
-      "en": "Let an old sweater and a ball of yarn carry the feeling, so loss and starting again need no dialogue."
-    },
-    "publisher": "北海的波特",
-    "kind": "platform-video",
-    "designer": "北海的波特",
-    "checkedAt": "2026-12-06",
-    "addedAt": "2026-12-06T10:00:02.000Z",
-    "verification": "public-video",
-    "mobile": "not-tested",
-    "video": {
-      "platform": "xiaohongshu",
-      "id": "69ac239f0000000015021934",
-      "channel": "北海的波特",
-      "channelUrl": "https://www.xiaohongshu.com/user/profile/62bff50f0000000019029c5f",
-      "date": "2026-03-07",
-      "seconds": 423,
-      "poster": {
-        "url": "https://sns-img-qc.xhscdn.com/spectrum/1040g34o31tdhj2ml6e105olvuk7md72vugrcrfo?imageView2/2/w/640/format/jpg",
-        "width": 640,
-        "height": 853
-      }
-    },
     "translations": {
       "en": {
         "status": "draft"
@@ -10092,80 +9942,6 @@ export const inspirationItems = [
       "en": {
         "status": "draft"
       }
-    }
-  },
-  {
-    "id": "xiaohongshu-6af43061000000002b005285",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "A chat app drawn like a constructivist print",
-    "category": "practice",
-    "tag": "Interaction",
-    "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/6af43061000000002b005285",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：把一个 AI 陪伴聊天应用的前端重画成一张构成主义版画。素材：米白纸底、单一钴蓝、颗粒点刻；被飞鸟和月相环绕的巨大眼睛；沿轨道排开的导航（Home、Chat、Hold、Listen）；另一面黑底螺旋阶梯，聊天页排成“测绘与来信”。手法：作者让 Fable 5.2 用代码画出每一笔，评论里说没用任何素材。",
-      "en": "Idea: Redraw the front end of an AI-companion chat app as a constructivist print. Elements: an off-white paper ground, one cobalt blue, stippled grain; a huge eye circled by birds and moon phases; navigation along an orbit (Home, Chat, Hold, Listen); a spiral staircase on black on the other side, and a chat page set like survey notes and letters. Technique: the maker had Fable 5.2 draw every stroke in code and says in the comments that no assets were used."
-    },
-    "application": {
-      "zh": "把界面当成一张版画：一种主色、一套颗粒肌理，导航沿轨道排布",
-      "en": "Treat the interface as a print: one ink, one grain texture, navigation laid along an orbit"
-    },
-    "publisher": "396",
-    "kind": "platform-video",
-    "designer": "396",
-    "checkedAt": "2026-12-06",
-    "addedAt": "2026-12-06T09:00:00.000Z",
-    "verification": "public-video",
-    "mobile": "not-tested",
-    "video": {
-      "platform": "xiaohongshu",
-      "id": "6af43061000000002b005285",
-      "channel": "396",
-      "channelUrl": "https://www.xiaohongshu.com/user/profile/6a575675000000000e03b800",
-      "date": "2026-11-11",
-      "seconds": 53
-    }
-  },
-  {
-    "id": "xiaohongshu-6ad4f792000000001400c800",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "A portfolio you look down into, like a pool",
-    "category": "practice",
-    "tag": "Web",
-    "ai": true,
-    "url": "https://www.xiaohongshu.com/explore/6ad4f792000000001400c800",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：把作品集做成一个从上往下看的泳池。素材：漂在水面上的黏土图标（每个是一个项目），池底点阵大字“Hi, I'm Kia”，云影一样飘过的访客留言，夜间模式，小黄鸭后面藏着 16 个小实验。手法：焦散水纹在池底文字上晃动；作者写明是用 three.js 和 Claude Code 做的。",
-      "en": "Idea: A portfolio as a pool seen from above. Elements: clay icons floating on the water, one per project; a dot-matrix \"Hi, I'm Kia\" on the pool floor; visitor messages drifting across as cloud shadows; a night mode; sixteen small experiments behind a rubber duck. Technique: caustics wobble over the type on the floor; the maker says it was built with three.js and Claude Code."
-    },
-    "application": {
-      "zh": "个人作品集：把作品集变成一个场景，项目是水面上能点的漂浮物，留言变成天气",
-      "en": "Personal portfolios: make the portfolio a scene, with projects as floats you can click and messages as weather"
-    },
-    "publisher": "Kia",
-    "kind": "platform-video",
-    "designer": "Kia",
-    "checkedAt": "2026-12-06",
-    "addedAt": "2026-12-06T09:00:00.000Z",
-    "verification": "public-video",
-    "mobile": "not-tested",
-    "video": {
-      "platform": "xiaohongshu",
-      "id": "6ad4f792000000001400c800",
-      "channel": "Kia",
-      "channelUrl": "https://www.xiaohongshu.com/user/profile/6535a8fa000000000d0056c6",
-      "date": "2026-10-19",
-      "seconds": 43
     }
   },
   {

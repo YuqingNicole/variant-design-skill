@@ -286,7 +286,7 @@ export const guides: Guide[] = [
     sections: [
       { id: 'why', heading: { zh: '起因', en: 'Where this came from' },
         body: [{ zh: 'Mimo 发过一段四栏对比视频：同一个纸飞机掠过山坡的场景，用 Claude 分别在 Python、Motion Canvas、Three.js 和 Blender 里做，一栏像水彩，一栏像描边插画，一栏是通透的实时 3D，一栏是完整渲染的 3D。她的帖子里没有给出提示词，所以我们看不出差别有多少来自工具、多少来自写法，就自己跑了一遍。', en: 'Mimo posted a four-panel comparison: one scene, a paper plane over hills, made with Claude in Python, Motion Canvas, Three.js and Blender. One panel looks like watercolour, one like outlined illustration, one like airy real-time 3D, one like fully rendered 3D. Her post does not include the prompts, so we could not tell how much of the difference came from the tool and how much from the wording, and we ran it ourselves.' }],
-        link: { href: '/inspiration/x-aura_uniiiii-234774', label: { zh: '看 Mimo 的对比视频', en: 'See Mimo’s comparison video' } } },
+        link: { href: 'https://x.com/aura_uniiiii/status/2126107363191234774', label: { zh: '在 X 上看 Mimo 的对比视频', en: 'See Mimo’s comparison video on X' } } },
       { id: 'setup', heading: { zh: '1. 我们怎么跑的', en: '1. How we ran it' },
         body: [
           { zh: '一台 M2、8 GB 内存的 Mac mini，Claude Code 2.1.331，模型 Opus 5.5，无头运行。每个工具一个空目录，依赖事先装好：Python 带 numpy、matplotlib 和 Pillow，Motion Canvas 3.17.2，three 0.180.0，Blender 5.3.0；需要浏览器的用本机 Chrome。四次只换需求里写工具的那半句：', en: 'An M2 Mac mini with 8 GB of memory, Claude Code 2.1.331 with Opus 5.5, run headless. Each tool got an empty folder with its dependencies installed: Python with numpy, matplotlib and Pillow, Motion Canvas 3.17.2, three 0.180.0, Blender 5.3.0, and the local Chrome where a browser was needed. Only the half-sentence naming the tool changed between the four runs:' },

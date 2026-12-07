@@ -39,11 +39,11 @@
 | [《完美偏差》](https://www.xiaohongshu.com/explore/6990980d000000000e03f6ff) | 小红书 | 中文对白和新闻播报 |
 | [《死神也下班》 Death Clocks Out](https://www.xiaohongshu.com/explore/6aedd96700000000240304f0) | 小红书 | 中文字幕和对白（“我才刚死，你就找人取代我？”） |
 
-撤下之后平台视频剩 8 条：B 站 1、小红书 3、Vimeo 4。库里没有抖音视频了；`tests/landing.spec.mjs` 的抖音那一条在库里有抖音视频之前跳过，B 站和 Vimeo 仍要求有。
+## 后来也撤下的 6 条（拿不准的）
 
-## 拿不准、没删的 6 条
+这 6 条在 #430 第一版里列为拿不准、保留。维护者看过清单后决定同一天一起撤下。处理方式和上面 20 条一样：条目、facet 记录和 X 媒体记录删掉；平台视频的分数移到 `library-scores.json` 的 `takenDown`；两条 X 帖子在 `x-post-inbox.json` 里改成 `rejected`（`decidedBy: "owner"`，原有的 `libraryScore` 留着），以后发现时会跳过；Mimo 那条也从 `owner-picks.json` 去掉。
 
-| 条目 | 为什么拿不准 |
+| 条目 | 当时为什么拿不准 |
 |---|---|
 | [《地震的 30 秒是我此生暴富的唯一机会》](https://www.bilibili.com/video/BV1E8hi67EiZ/)（B 站，苹果箱AppleBoxFilm） | 日本电影风格，抽帧没看到字幕；结尾一张中文片名卡（“地震的这30秒，是一攫千金的唯一机会”）和中文的 AI 模型 / 配乐字卡。主要靠画面讲，只有结尾的点题是中文；声音没听 |
 | [《未曾告别》](https://www.xiaohongshu.com/explore/69ac239f0000000015021934)（小红书，北海的波特） | 毛毡黏土定格，笔记里没记对白，像是无对白；片名是中文。小红书页面打不开，没法确认 |
@@ -52,13 +52,21 @@
 | [The Girl Who Stole the Sun 《偷太阳的女孩》](https://x.com/HaileyAILabs/status/2126887400656007302)（X，Hailey） | 帖子正文是中文；抽了 8 帧，剪纸动画，画面里没有字。声音没转写 |
 | [One scene made with Claude in four tools](https://x.com/aura_uniiiii/status/2126107363191234774)（X，Mimo） | 帖子正文是中文（四种工具的对比说明）；画面只有英文工具名（Python、Motion Canvas、Three.js、Blender）。声音没转写。在 `owner-picks.json` 里，也是设计校准样本 |
 
+跟着改的地方：
+
+- 指南《让 AI 做动画，选 Python、Motion Canvas、Three.js 还是 Blender》原来链到库里 Mimo 那条，现在直接链到 X 上的原帖（中英两种语言一起改）。
+- @HaileyAILabs 原来在 X 作者名单里（因为这个账号在库里有作品才加的），现在移到 `declined`：这个账号的帖子都配中文正文，留在名单上只会每天搜出要进待审的帖子。
+- 没改的：Mimo 的帖子仍是设计标准的校准样本（`screening-rubric.mjs` 的 `CALIBRATION.design` 和 `benchmark.json` 的标签），那是对设计手艺的判断，和网站上放不放这条视频是两回事；`screening-rubric.test.mjs` 里用它的正文当“不算推广”的例子，也留着。
+
+撤完之后平台视频只剩 Vimeo 4 条，库里没有 B 站、抖音、小红书的视频了。三个平台仍然是来源，按内容语言筛。`tests/landing.spec.mjs` 的 B 站、抖音用例在库里重新有这两个平台的视频之前跳过，Vimeo 仍要求有。
+
 ## 以后不收
 
 - **否决**：`screening-rubric.mjs` 加视频否决 `chinese`（文字见 `CHINESE_VIDEO`），模型在帧里看到中文字幕、中文片名卡就拒；校准样本加一条“B 站中文对白中文字幕的 AI 短片 → 否决”。
 - **待审闸**：模型看不到声音，所以标题或帖子正文以中文为主（`mostlyChinese`：汉字多于拉丁词，没有假名和韩文；链接、@ 和 # 不算）的视频，分数够收也只进待审（`holdChineseText`，收件箱记 `chineseText: true`），由人确认。`x-publish.mjs`（X 正文）、`youtube-publish.mjs`（标题和简介）、`vimeo-publish.mjs`（标题和简介）都接了。
 - **搜索词**：X 的 `cn-ai-short` 组是专搜中文 AI 短片的，去掉了；日文查询保留。YouTube、Vimeo 的查询和订阅源都是英文的，没改。Threads 发现里的中文组（“网页设计”“设计灵感”）找的是网站，不是视频，没动。X 作者名单里没有专做中文内容的人。
 - **人工渠道**：B 站、抖音、小红书是人在 Ego Lite 里挑的，`docs/benchmark.md` 写明挑之前按同一条规则看字幕、片名卡和对白。
-- **测试**：`screening-rubric.test.mjs`（否决只对视频、进提示词、能解析；`mostlyChinese` 的中、日、韩、英例子；待审闸）、`x-publish.test.mjs` 和 `youtube-publish.test.mjs`（一次运行里中文正文的高分帖进待审、`chinese` 否决直接拒、日文帖照常收）、`x-discovery.test.mjs`（没有专找中文帖子的关键词查询）、`inspiration-sections.test.mjs`（撤下的 20 条不再回来）。
+- **测试**：`screening-rubric.test.mjs`（否决只对视频、进提示词、能解析；`mostlyChinese` 的中、日、韩、英例子；待审闸）、`x-publish.test.mjs` 和 `youtube-publish.test.mjs`（一次运行里中文正文的高分帖进待审、`chinese` 否决直接拒、日文帖照常收）、`x-discovery.test.mjs`（没有专找中文帖子的关键词查询）、`inspiration-sections.test.mjs`（撤下的 26 条不再回来）。
 
 ## 恢复
 

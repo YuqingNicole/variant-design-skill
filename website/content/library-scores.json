@@ -7301,152 +7301,6 @@
       "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
       "by": "portfolio-post screening 2026-12-04"
     },
-    "bilibili-BV1E8hi67EiZ": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 36,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 5,
-          "reason": "An earthquake as the one chance to win at a coin-pusher machine: a sentence-long, absurd premise with a payoff title card."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Two and a half minutes of build-up, ordered and cut toward the reveal at the end."
-        },
-        "craft": {
-          "score": 5,
-          "reason": "Reads as live-action Japanese cinema: consistent man, streets, light and texture, with no visible warping in the frames seen."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "A look and premise of its own, not a stock model look."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "The joke lands for anyone who has seen a coin-pusher; the visuals carry it."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-04T10:00:00.000Z",
-      "reason": "Score 36/40 → accept. Weakest: completeness 4 (Two and a half minutes of build-up, ordered and cut toward the reveal at the end.); originality 4 (A look and premise of its own, not a stock model look.)",
-      "input": "12-frame contact sheet (Bilibili player, seeked)",
-      "by": "manual batch 4 2026-12-04",
-      "aiEvidence": "Description: made with current AI technology (\"利用现有的 AI 技术\"); tags AI, AIGC; \"APPLE BOX A+I\" watermark"
-    },
-    "xiaohongshu-69ac239f0000000015021934": {
-      "rubric": "video",
-      "band": "accept",
-      "total": 34,
-      "max": 40,
-      "vetoes": [],
-      "scores": {
-        "idea": {
-          "score": 4,
-          "reason": "Grief carried by one blue sweater: a quiet premise with a clear object at its centre."
-        },
-        "completeness": {
-          "score": 4,
-          "reason": "Seven minutes from the empty sofa to the knitted snowflake, cut as a short."
-        },
-        "craft": {
-          "score": 5,
-          "reason": "Felt and clay textures, the old man's face and the warm light hold across every shot."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "A handmade puppet look worked into its own world of yarn snow and sweaters."
-        },
-        "shareability": {
-          "score": 4,
-          "reason": "Moving without words for anyone who has lost someone."
-        }
-      },
-      "ai": {
-        "generated": true,
-        "humanChoices": true
-      },
-      "at": "2026-12-06T10:00:00.000Z",
-      "reason": "Score 34/40 → accept. Weakest: idea 4 (Grief carried by one blue sweater: a quiet premise with a clear object at its centre.); completeness 4 (Seven minutes from the empty sofa to the knitted snowflake, cut as a short.)",
-      "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
-      "by": "manual batch 5 2026-12-06",
-      "aiEvidence": "Title \"AI动画短片《未曾告别》\"; tags AI生成, AI动画; the maker describes storyboards, style tests and generating the shots"
-    },
-    "xiaohongshu-6af43061000000002b005285": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 39,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 5,
-          "reason": "One idea runs through every screen: an inhuman eye that watches, built from swallows, moon phases, stairs and loops, turned into a surveyed chart of a human-AI bond. The menu items are planets strung on an orbit."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read."
-        },
-        "originality": {
-          "score": 5,
-          "reason": "A Constructivist-style survey drawing used as a phone UI, with orbital nav dots and a spiral-staircase record as the music player. It looks nothing like default AI frontend output."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The cream home screen, its inverted black half and the dark player screen share the cobalt accent, the swallow motif, the serif and the grain, so they read as one system."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Two techniques worth taking: nav items as celestial bodies on an orbit line, and a music player whose progress ring wraps a spiral-stair 'record', with lyrics shown as a fading three-line stack."
-        }
-      },
-      "at": "2026-12-06T06:37:52.850Z",
-      "reason": "Score 39/45 → accept. Weakest: hierarchy 3 (The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear.); craft 4 (The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read.)"
-    },
-    "xiaohongshu-6ad4f792000000001400c800": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 37,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 5,
-          "reason": "The whole portfolio is one idea you can say in a sentence: a swimming pool seen from above, where each project floats on the water as a clay toy and visitors' messages drift across it as cloud shadows."
-        },
-        "craft": {
-          "score": 4,
-          "reason": "The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "Using a pool as the site's navigation, with the welcome text under the water and the guestbook turned into cloud shadows, is a treatment we have not seen, even though chibi clay icons are now a common look."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is."
-        },
-        "consistency": {
-          "score": 4,
-          "reason": "The pool, the tile-grid deck around it and the clay floats form one world, and project pages open on the same grid with the pool docked at the side; the case-study content itself is more conventional."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Two techniques to take away: projects as physical objects in one 3D scene instead of a grid of cards, and a guestbook rendered as weather (cloud shadows) instead of a comment list."
-        }
-      },
-      "at": "2026-12-06T06:37:28.671Z",
-      "reason": "Score 37/45 → accept. Weakest: hierarchy 3 (The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is.); craft 4 (The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read.)"
-    },
     "behance-258499289": {
       "rubric": "design",
       "band": "accept",
@@ -9013,6 +8867,180 @@
         "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
         "by": "manual batch 5 2026-12-06",
         "aiEvidence": "Title \"原创AIGC动画短片《死神也下班》\"; tags AI动画, AI生成; the maker says it is their first original animation made with AI"
+      }
+    },
+    "bilibili-BV1E8hi67EiZ": {
+      "name": "Waiting 30 seconds of earthquake to get rich",
+      "url": "https://www.bilibili.com/video/BV1E8hi67EiZ/",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 36,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 5,
+            "reason": "An earthquake as the one chance to win at a coin-pusher machine: a sentence-long, absurd premise with a payoff title card."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Two and a half minutes of build-up, ordered and cut toward the reveal at the end."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Reads as live-action Japanese cinema: consistent man, streets, light and texture, with no visible warping in the frames seen."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A look and premise of its own, not a stock model look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "The joke lands for anyone who has seen a coin-pusher; the visuals carry it."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-04T10:00:00.000Z",
+        "reason": "Score 36/40 → accept. Weakest: completeness 4 (Two and a half minutes of build-up, ordered and cut toward the reveal at the end.); originality 4 (A look and premise of its own, not a stock model look.)",
+        "input": "12-frame contact sheet (Bilibili player, seeked)",
+        "by": "manual batch 4 2026-12-04",
+        "aiEvidence": "Description: made with current AI technology (\"利用现有的 AI 技术\"); tags AI, AIGC; \"APPLE BOX A+I\" watermark"
+      }
+    },
+    "xiaohongshu-69ac239f0000000015021934": {
+      "name": "《未曾告别》 A blue sweater after she is gone",
+      "url": "https://www.xiaohongshu.com/explore/69ac239f0000000015021934",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 34,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "Grief carried by one blue sweater: a quiet premise with a clear object at its centre."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Seven minutes from the empty sofa to the knitted snowflake, cut as a short."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Felt and clay textures, the old man's face and the warm light hold across every shot."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A handmade puppet look worked into its own world of yarn snow and sweaters."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Moving without words for anyone who has lost someone."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 34/40 → accept. Weakest: idea 4 (Grief carried by one blue sweater: a quiet premise with a clear object at its centre.); completeness 4 (Seven minutes from the empty sofa to the knitted snowflake, cut as a short.)",
+        "input": "12-frame contact sheet (Xiaohongshu video stream, read with ffmpeg)",
+        "by": "manual batch 5 2026-12-06",
+        "aiEvidence": "Title \"AI动画短片《未曾告别》\"; tags AI生成, AI动画; the maker describes storyboards, style tests and generating the shots"
+      }
+    },
+    "xiaohongshu-6af43061000000002b005285": {
+      "name": "A chat app drawn like a constructivist print",
+      "url": "https://www.xiaohongshu.com/explore/6af43061000000002b005285",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea runs through every screen: an inhuman eye that watches, built from swallows, moon phases, stairs and loops, turned into a surveyed chart of a human-AI bond. The menu items are planets strung on an orbit."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A Constructivist-style survey drawing used as a phone UI, with orbital nav dots and a spiral-staircase record as the music player. It looks nothing like default AI frontend output."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The cream home screen, its inverted black half and the dark player screen share the cobalt accent, the swallow motif, the serif and the grain, so they read as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques worth taking: nav items as celestial bodies on an orbit line, and a music player whose progress ring wraps a spiral-stair 'record', with lyrics shown as a fading three-line stack."
+          }
+        },
+        "at": "2026-12-06T06:37:52.850Z",
+        "reason": "Score 39/45 → accept. Weakest: hierarchy 3 (The eye grabs attention first and the blue orbit nav reads clearly once you find it. The dense linework competes with the labels, and the purpose of the numbered dots is unclear.); craft 4 (The stippled grain, pencil-line Gothic arches, a single cobalt blue and the small italic serif labels are handled with care. The busy hatching around the nav makes a few labels harder to read.)"
+      }
+    },
+    "xiaohongshu-6ad4f792000000001400c800": {
+      "name": "A portfolio you look down into, like a pool",
+      "url": "https://www.xiaohongshu.com/explore/6ad4f792000000001400c800",
+      "kind": "platform-video",
+      "takenDownAt": "2026-12-07",
+      "reason": "owner takedown 2026-12-07 (no Chinese-language videos; held as uncertain in #430, then taken down by the owner: docs/research/2026-12-07-chinese-video-takedown.md)",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The whole portfolio is one idea you can say in a sentence: a swimming pool seen from above, where each project floats on the water as a clay toy and visitors' messages drift across it as cloud shadows."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using a pool as the site's navigation, with the welcome text under the water and the guestbook turned into cloud shadows, is a treatment we have not seen, even though chibi clay icons are now a common look."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The pool, the tile-grid deck around it and the clay floats form one world, and project pages open on the same grid with the pool docked at the side; the case-study content itself is more conventional."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: projects as physical objects in one 3D scene instead of a grid of cards, and a guestbook rendered as weather (cloud shadows) instead of a comment list."
+          }
+        },
+        "at": "2026-12-06T06:37:28.671Z",
+        "reason": "Score 37/45 → accept. Weakest: hierarchy 3 (The underwater greeting reads first and the floats look clickable, but the labels under each float are tiny and you have to hover to find out what each project is.); craft 4 (The water caustics, the soft shadows under each float and the dot-matrix headline that seems to sit under the moving water all look deliberate; the clay avatar and icons are a bit generic and the small labels are hard to read.)"
       }
     }
   }
