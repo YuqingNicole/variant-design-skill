@@ -193,7 +193,8 @@ const mediaIds=new Set(Object.keys(JSON.parse(fs.readFileSync(new URL('../websit
 test('Videos: the first row of videos is on the first 1440x900 screen, and the rights line closes the page',async({page})=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');
  const first=page.locator('.insp-own .insp-card').first();await expect(first.locator('.insp-card-meta b')).toBeVisible();
- const box=await first.locator('.insp-card-meta b').boundingBox();expect(box.y+box.height).toBeLessThanOrEqual(900);
+ // Polled: the card is redrawn when its full record lands, and a box read in between is null.
+ await expect.poll(async()=>{const box=await first.locator('.insp-card-meta b').boundingBox();return box?box.y+box.height:Infinity}).toBeLessThanOrEqual(900);
  await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end .insp-end-rights')).toBeVisible();
  // the title row, the bar and the gallery share one left and right edge (the 1680px shell)
  const edges=await page.evaluate(()=>['.insp-head .insp-title','.insp-bar>.site-shell','.insp-own'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.right]}));
@@ -216,10 +217,12 @@ test('Videos: an empty search says so and offers a way out',async({page})=>{
 test('Videos: the screening room puts the stage beside the notes on desktop and above them on phones, with the three labelled notes',async({page})=>{
  const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
  await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);
+ await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveCount(3);
  const stage=await page.locator('.insp-stage').boundingBox(),notes=await page.locator('.insp-detail-notes').boundingBox();
  expect(stage.x+stage.width).toBeLessThanOrEqual(notes.x);expect(notes.width).toBeGreaterThanOrEqual(340);expect(notes.width).toBeLessThanOrEqual(420);
  await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveText(['想法','素材','手法']);
  await page.setViewportSize({width:390,height:844});await page.goto(`/zh/inspiration/${id}`);
+ await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveCount(3);
  const phoneStage=await page.locator('.insp-stage').boundingBox(),phoneNotes=await page.locator('.insp-detail-notes').boundingBox();
  expect(phoneStage.y).toBeLessThan(phoneNotes.y);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
 });
