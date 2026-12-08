@@ -31,13 +31,13 @@ test('mapping rules: landing is web, product and flow are interface, a video is 
   assert.equal(sectionOf({ category: 'product', tag: 'SaaS', kind: 'social-post' }), 'interface');
   // Inside a video section the type is the tag; an unknown design tag is a web video.
   for (const [tag, id] of [['Motion', 'motion'], ['Interaction', 'interaction'], ['Branding', 'branding'], ['Brand', 'branding'], ['Web', 'web'], ['Illustration', 'illustration'], ['Poster', 'posters'], ['Print', 'print'], ['Anything else', 'web'],
-    ['Animation', 'animation'], ['Live-action style', 'live-action-style'], ['Music video', 'music-video'], ['VFX', 'vfx'],
+    ['Animation', 'animation'], ['Live-action style', 'live-action-style'], ['Music video', 'music-video'], ['VFX', 'vfx'], ['Code to video', 'code-to-video'],
     // Tags retired on 2026-11-28 (Humor) and 2026-11-30 (the human-made media) land in the nearest current type.
     ['Craft', 'animation'], ['Generative', 'animation'], ['Real-time', 'animation'], ['Live action', 'live-action-style'], ['Humor', 'live-action-style']]) assert.equal(videoTypeOf({ tag }), id, tag);
   const types = id => sections.find(s => s.id === id).types.map(v => v.id).sort();
   assert.deepEqual(types('design-motion'), ['branding', 'illustration', 'interaction', 'motion', 'posters', 'print', 'web']);
   assert.deepEqual(designTypeIds.sort(), types('design-motion'));
-  assert.deepEqual(types('videos'), ['animation', 'live-action-style', 'music-video', 'vfx']);
+  assert.deepEqual(types('videos'), ['animation', 'code-to-video', 'live-action-style', 'music-video', 'vfx']);
   assert.equal(sections.find(s => s.id === 'web').types, undefined);
   assert.equal(sectionPath(''), '/'); assert.equal(sectionPath('web'), '/browse/web');
 });
@@ -45,15 +45,17 @@ test('mapping rules: landing is web, product and flow are interface, a video is 
 test('the publish scripts tag every accepted video with a creative type, so it lands in Videos', async () => {
   const { TAGS } = await import('./x-publish.mjs');
   for (const tag of TAGS) assert.equal(sectionOf({ category: 'practice', tag, kind: 'social-post' }), 'videos', tag);
+  const { CODE_TAG } = await import('./x-publish.mjs');
+  assert.equal(sectionOf({ category: 'practice', tag: CODE_TAG, kind: 'social-post' }), 'videos');
 });
 
 // Owner-approved tag review (2026-11-28): every published creative video carries a current tag, the AI marker is only ever
 // `true`, and the two fan-work videos taken down that day stay out. Since 2026-12-02 (owner) a design reference whose maker says
 // AI made it may carry the marker too: Videos must, other sections may.
 test('Videos entries use the current tags, and the AI marker is a plain true, required on creative videos and optional on design', async () => {
-  const { TAGS } = await import('./x-publish.mjs');
+  const { TAGS, CODE_TAG } = await import('./x-publish.mjs');
   const refs = loadReferences(), videos = refs.filter(r => sectionOf(r) === 'videos');
-  for (const r of videos) assert.ok(TAGS.includes(r.tag), `${r.id}: ${r.tag}`);
+  for (const r of videos) assert.ok([...TAGS, CODE_TAG].includes(r.tag), `${r.id}: ${r.tag}`);
   for (const r of refs.filter(r => 'ai' in r)) assert.equal(r.ai, true, r.id);
   // The 2026-12-02 AI design batch (#394), the two image posts accepted from its review band, and the earlier owner-added post.
   const aiDesign = ['x-yanliudesign-611902', 'x-soontiago-287739', 'x-saragordic-798589', 'x-oluwaphilemon1-018438', 'x-gaanasrini-859194', 'x-dari_designs-460083',

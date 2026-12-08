@@ -11058,6 +11058,461 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://www.csswinner.com/details/creative-intelligence-report-2026/19611/"
+  },
+  {
+    "id": "x-shfred0-236158",
+    "name": "Claude draws its own life in ink, from day 0",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/shfred0/status/2102495989194236158",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让 AI 用黑白连环画讲自己从诞生到现在的经历。 素材：一团墨点主角、书架长廊、围着它改稿的人影、第一句 “hello”、亮满星号的城市楼群。 手法：作者称没有视频模型和图片，每一帧都是 JavaScript 画出的笔触；左上角短标题推进时间线。",
+      "en": "Idea: An AI tells its own story, from day 0 to now, as a black-and-white comic. Elements: an ink-blot lead, a corridor of bookshelves, figures correcting it at a table, the first “hello”, city blocks lit with asterisks. Technique: the author says no video model or images, every frame is JavaScript drawing brush strokes; short captions in the corner move the timeline on."
+    },
+    "application": {
+      "zh": "成长史或品牌故事短片：用一个简单符号当主角，让它贯穿所有场景。",
+      "en": "Origin stories: make one simple mark the protagonist and carry it through every scene."
+    },
+    "publisher": "✯ (@shfred0)",
+    "kind": "social-post",
+    "designer": "✯",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:40.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2102495989194236158",
+      "author": "✯",
+      "handle": "shfred0",
+      "date": "2026-09-22",
+      "lang": "en",
+      "text": "Asked Claude Opus 5.5 to animate its own life, from day 0 to now\n\nNo video model. No images. Every frame is JavaScript drawing brush strokes 🤯 https://t.co/LGtvHitgUX",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-danielzambrini-313944",
+    "name": "The world in the eyes of a hummingbird",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/DanielZambrini/status/2124583559256313944",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用蜂鸟的第一视角飞过一片高山草甸。 素材：画面下方的长喙、红色管状花、挂露的蜘蛛网、薄雾山谷和远处的池塘。 手法：作者称全部是代码：Python 驱动无界面 Blender（Cycles）渲染；长喙固定在画面中线，靠急转和运动模糊表现飞行。",
+      "en": "Idea: Fly across a mountain meadow through a hummingbird’s eyes. Elements: the long bill at the bottom of frame, red tube flowers, a dewy spider web, a misty valley and a distant pond. Technique: the author says it is all code, Python driving headless Blender (Cycles); the bill stays on the centre line while hard turns and motion blur sell the flight."
+    },
+    "application": {
+      "zh": "第一视角短片：画面里固定一个身体部位，观众立刻知道自己是谁。",
+      "en": "POV pieces: fix one body part in frame so the viewer knows at once who they are."
+    },
+    "publisher": "Daniel Zambrini (@DanielZambrini)",
+    "kind": "social-post",
+    "designer": "Daniel Zambrini",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:41.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2124583559256313944",
+      "author": "Daniel Zambrini",
+      "handle": "DanielZambrini",
+      "date": "2026-11-22",
+      "lang": "en",
+      "text": "I believe I cracked something with Fable 5.2\n\nThis is another 100% code, photorealistic animation, with 0 pre generated assets.\n\n\"The world in the eyes of a hummingbird\"\n\nHow it achieved it:\n\n100% code, no gen-video: Written in Python using headless Blender (Cycles path tracing),…",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-whizz_xd-902311",
+    "name": "The badger stationmaster and the snow train",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/whizz_xD/status/2129110673883902311",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：雪夜小站里，獾站长刚点亮信号灯，就被进站列车铲起的雪埋成雪人。 素材：亮着暖窗的小木屋车站、铁轨、绿色信号灯、制服帽和红围巾的獾、除雪列车。 手法：作者称用 Claude Code 写 Python 生成角色、动画、雪雾和声音，Blender Cycles 渲染；远景铺垫后固定机位完成笑点。",
+      "en": "Idea: On a snowy night, a badger stationmaster lights the signal and the arriving train buries him in snow. Elements: a log station with warm windows, rails, a green signal lamp, a badger in a cap and red scarf, a snow-ploughing train. Technique: the author says Claude Code wrote the Python for characters, animation, snow, fog and sound, rendered in Blender Cycles; wide setup, then a locked shot for the gag."
+    },
+    "application": {
+      "zh": "节日短片或加载彩蛋：同一机位前后对照，笑点自己成立。",
+      "en": "Seasonal shorts: show before and after from the same camera and the joke lands by itself."
+    },
+    "publisher": "whizz (@whizz_xD)",
+    "kind": "social-post",
+    "designer": "whizz",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:42.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129110673883902311",
+      "author": "whizz",
+      "handle": "whizz_xD",
+      "date": "2026-12-05",
+      "lang": "en",
+      "text": "built with claude code (opus 5.5)\n\nno video-generation model was used\n\nthe entire animation was created programmatically:\n\n- python generated the character geometry, animation, snow, fog and sound\n- blender cycles rendered the 3d scenes\n- opencv, numpy, numba and scipy handled -…",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-redp314-550335",
+    "name": "A robot duck laid as a Roman mosaic",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/redp314/status/2105647218992550335",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把一只现代机器鸭做成两千年前的罗马马赛克。 素材：石块镶嵌、波浪纹边框、芦苇和睡莲、最后嵌上的眼睛。 手法：作者称 7878 块石片每块都是真实的 3D 石头，按镶嵌师的顺序逐行铺设，没有图像或视频模型；眼睛留到最后。",
+      "en": "Idea: Remake a modern robot duck as a two-thousand-year-old Roman mosaic. Elements: stone tiles, a wave-pattern border, reeds and water lilies, the eye set in last. Technique: the author says each of 7,878 tiles is a real 3D stone laid row by row as a mosaicist would, with no image or video model; the eye is saved for the end."
+    },
+    "application": {
+      "zh": "揭晓类动画：按手工顺序搭建画面，把眼睛这样的关键块留到最后。",
+      "en": "Reveals: build the picture in the order a craftsperson would and save the key piece, like the eye, for last."
+    },
+    "publisher": "Paolo Rosson (@redp314)",
+    "kind": "social-post",
+    "designer": "Paolo Rosson",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:43.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2105647218992550335",
+      "author": "Paolo Rosson",
+      "handle": "redp314",
+      "date": "2026-10-01",
+      "lang": "en",
+      "text": "Saw Opus 5.5 build a LEGO Microduck and wondered what the 2,000 year old version would look like.\nAsked Claude Code for a Roman mosaic instead. \n\nIt's 7,878 tiles, every one a real 3D stone, laid row by row the way a mosaicist would... \n\nno image model, no video model, just code…",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-imjustnewatai-097663",
+    "name": "The Long Way Out: quarks to the universe in one zoom",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/imjustnewatai/status/2106190594775097663",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一个镜头从质子里的三个夸克一直拉到可观测宇宙。 素材：夸克、碳原子、皮肤细胞、挥手的人、夜晚城市、地球、太阳系、银河和宇宙网。 手法：作者称 94 秒跨 42 个数量级，画面和音乐全由代码生成；左下角持续显示视野尺寸和一句说明，当作尺子。",
+      "en": "Idea: One unbroken zoom from three quarks inside a proton to the observable universe. Elements: quarks, a carbon atom, a skin cell, a waving person, a city at night, Earth, the solar system, the Milky Way and the cosmic web. Technique: the author says 94 seconds cover 42 powers of ten with visuals and music all from code; a running readout of the field of view and one line of text act as the ruler."
+    },
+    "application": {
+      "zh": "科普或数据叙事：给连续变化配一把一直在场的刻度尺。",
+      "en": "Explainers: give a continuous change a scale bar that never leaves the screen."
+    },
+    "publisher": "imjustnewatai (@imjustnewatai)",
+    "kind": "social-post",
+    "designer": "imjustnewatai",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:44.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2106190594775097663",
+      "author": "imjustnewatai",
+      "handle": "imjustnewatai",
+      "date": "2026-10-03",
+      "lang": "en",
+      "text": "I told Claude fable 5.5 to pick its own video idea, one that would make people say \"I didn't know AI could do that.\"\n\nIt made a single unbroken zoom from three quarks to the observable universe: 42 powers of ten in 94 seconds.\n\nNo video model. The visuals and the music are all…",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-blueemi99-619623",
+    "name": "A language model films what it is like to be one",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/blueemi99/status/2129053747099619623",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让语言模型用一部六分钟短片回答“当一个语言模型是什么感觉”。 素材：粒子云、分开的词元、层层网络、下一个词的概率分叉、深夜对话框、窗前打字的人和 “thank you”。 手法：作者称没有视频模型，全部是代码；粒子形体当主角，底部一行第一人称字幕串起全片。",
+      "en": "Idea: A language model answers how it feels to be one with a six-minute film. Elements: particle clouds, split tokens, stacked layers, branching next-word odds, a late-night chat window, a person typing by a window and “thank you”. Technique: the author says no video model, pure code; a particle form is the lead and one line of first-person subtitle ties the film together."
+    },
+    "application": {
+      "zh": "解释抽象机制：把过程画成可见的形体，再用第一人称旁白带着走。",
+      "en": "Explaining an abstract process: give it a visible body and let a first-person line lead."
+    },
+    "publisher": "bluedev (@blueemi99)",
+    "kind": "social-post",
+    "designer": "bluedev",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:45.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129053747099619623",
+      "author": "bluedev",
+      "handle": "blueemi99",
+      "date": "2026-12-05",
+      "lang": "en",
+      "text": "🚨 I asked Sonnet 5.6 (not out yet) how it feels to be a language model.\n\nHere's what it made: a 6-minute film. No video model, pure code. Holy shit!\n\n\"When you close this window, I won't be waiting. There's no dark. No cold. No missing you.\"\n\nThe end is shocking. Sound on.",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-chetaslua-799214",
+    "name": "A pelican’s side of the bicycle benchmark",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/chetaslua/status/2123051098730799214",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：拿来测模型的“鹈鹕骑自行车”，从鹈鹕自己的角度讲。 素材：戴红领巾的鹈鹕、钉满打叉草图的木屋墙、海边土路、画坏的同类和终点拱门。 手法：作者称全片是代码生成；复古绘本配色，把一次次失败的画稿做成真的在路上骑车的角色。",
+      "en": "Idea: The “pelican riding a bicycle” model test, told from the pelican’s side. Elements: a pelican in a red neckerchief, a cabin wall of crossed-out sketches, a seaside road, badly drawn fellow birds and a finish gate. Technique: the author says the video is pure code; vintage picture-book colours, with each failed drawing turned into a character riding the same road."
+    },
+    "application": {
+      "zh": "圈内梗短片：让被反复使用的对象自己当主角，把废稿也请上场。",
+      "en": "In-joke shorts: let the overused subject be the lead and bring its failed drafts on stage."
+    },
+    "publisher": "Chetaslua (@chetaslua)",
+    "kind": "social-post",
+    "designer": "Chetaslua",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:46.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2123051098730799214",
+      "author": "Chetaslua",
+      "handle": "chetaslua",
+      "date": "2026-11-18",
+      "lang": "en",
+      "text": "POV of pelican when they are abused as benchmark \n\nthis video is in pure code by Astra 6.2",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-chetaslua-553032",
+    "name": "Wingspan: a moth flashes its eyes at a bat",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/chetaslua/status/2129484154987553032",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：蝙蝠扑来时，树干上不起眼的蛾子张开翅膀，整片森林变成一双巨眼。 素材：月夜沼泽林、树皮色的蛾、大耳蝙蝠、荧光色的眼斑和片尾标题。 手法：作者称画面和声音全是代码；冷蓝夜色里突然切到高饱和橙紫，用颜色反差表现惊吓。",
+      "en": "Idea: As a bat closes in, a drab moth opens its wings and the whole forest turns into two giant eyes. Elements: a moonlit swamp forest, a bark-coloured moth, a long-eared bat, neon eyespots and an end title. Technique: the author says visuals and audio are all code; cold blue night snaps to saturated orange and violet so the scare is carried by colour."
+    },
+    "application": {
+      "zh": "反转瞬间：前面全部压在一个色调里，只在转折点放开颜色。",
+      "en": "Twist moments: hold everything in one tone and release the colour only at the turn."
+    },
+    "publisher": "Chetaslua (@chetaslua)",
+    "kind": "social-post",
+    "designer": "Chetaslua",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:47.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129484154987553032",
+      "author": "Chetaslua",
+      "handle": "chetaslua",
+      "date": "2026-12-06",
+      "lang": "en",
+      "text": "Sonnet Next made this in pure code\n\nvisuals , audio all is pure code , now tell me this look like slop ??\n\none shot took 3.15 hours ( 2 hours rendering +1.5 hour works)",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-chetaslua-182389",
+    "name": "Scarborough Fair, sung and drawn entirely in code",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/chetaslua/status/2124131378770182389",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让模型用自己合成的嗓音唱《Scarborough Fair》，并配上画面。 素材：黄昏小镇、披斗篷的旅人、四种香草、无缝的衬衫、海岸浪线和最后重逢的两个人影。 手法：作者称不用外部库、素材或语音合成接口，声音和画面都是代码；歌词逐句在底部点亮，一段歌配一个场景。",
+      "en": "Idea: A model sings “Scarborough Fair” in a voice it synthesised and draws the pictures too. Elements: a town at dusk, a cloaked traveller, the four herbs, a seamless shirt, a shoreline and two figures meeting at the end. Technique: the author says no external libraries, assets or TTS, with voice and visuals both in code; lyrics light up line by line, one scene per verse."
+    },
+    "application": {
+      "zh": "歌词视频：一段歌只给一个场景，用同一套淡彩把它们连起来。",
+      "en": "Lyric videos: one scene per verse, joined by a single washed palette."
+    },
+    "publisher": "Chetaslua (@chetaslua)",
+    "kind": "social-post",
+    "designer": "Chetaslua",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:48.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2124131378770182389",
+      "author": "Chetaslua",
+      "handle": "chetaslua",
+      "date": "2026-11-21",
+      "lang": "en",
+      "text": "I asked Gemini 4 Neon to sing his favourite music in his own voice and make the visuals too.\n\nThis is pure code. No external libraries, assets or TTS used.\n\nThis is my experiment to prove that code is enough to make image, video, music and voice.",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-jimosax-310270",
+    "name": "A koi swims through art styles and becomes a dragon",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/Jimosax/status/2127275816841310270",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一条黑鲤鱼逆流而上，每过一段画风就换一次，最后跃成金龙。 素材：水墨、像素、体素、软陶质感、熊和青蛙、瀑布与金龙，片尾是作者开源技能的署名。 手法：作者称每一帧都由代码画出，没有视频模型和 Blender；主角的黑身红顶保持不变，换画风也认得出。",
+      "en": "Idea: A black koi swims upstream, changing art style at each stretch, and leaps into a golden dragon. Elements: ink wash, pixel art, voxels, a clay look, a bear and a frog, a waterfall and the dragon, ending on the author’s open-source skill card. Technique: the author says every frame is drawn by code with no video model or Blender; the black body and red crown stay fixed so the fish reads in any style."
+    },
+    "application": {
+      "zh": "一镜多画风：锁定主角的两个识别色，其余随便换。",
+      "en": "Style-hopping: lock two identifying colours on the lead and change everything else."
+    },
+    "publisher": "James (@Jimosax)",
+    "kind": "social-post",
+    "designer": "James",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:49.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127275816841310270",
+      "author": "James",
+      "handle": "Jimosax",
+      "date": "2026-11-30",
+      "lang": "en",
+      "text": "Creativity has been democratized. Fable 5.2 + make-the-film made the video below.\n\nmake-the-film is now open source: a 57 line skill for making short films from scratch in pure code (No video models, no Blender).\n\nGive your coding agent a few sentences and let it handle the rest.",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-talsiach-210125",
+    "name": "Hope This Finds You Well: a sales rep’s love song",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/Talsiach/status/2105631873783210125",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把销售开发代表的跟进邮件唱成一首纠缠不休的情歌。 素材：邮件草稿框、“已接受”的好友邀请、23 封未回邮件、日历占位、戴耳麦的销售和被追的收件人。 手法：作者称给一首歌就生成 MV，没有视频模型，每帧都是代码；大字排版跟着歌词踩点，界面元素当道具。",
+      "en": "Idea: A sales rep’s follow-up emails sung as a clingy love song. Elements: an email draft, an accepted connection request, 23 unanswered emails, a calendar hold, a rep in a headset and the recipient being chased. Technique: the author says a song went in and a music video came out, with no video model and every frame in code; big type hits the lyrics and UI pieces serve as props."
+    },
+    "application": {
+      "zh": "职场段子 MV：把大家都认识的界面当舞台道具。",
+      "en": "Office-humour videos: use interfaces everyone recognises as stage props."
+    },
+    "publisher": "Tal Siach (@Talsiach)",
+    "kind": "social-post",
+    "designer": "Tal Siach",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:27:50.557Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2105631873783210125",
+      "author": "Tal Siach",
+      "handle": "Talsiach",
+      "date": "2026-10-01",
+      "lang": "en",
+      "text": "I built a skill that turns Opus 5.5 into a video studio.\n\nGave it a song. Got a music video.\n\n22+ visual styles. No video model. No animator. Every frame is code.\n\nHope this finds you well.\n\nIf I ever build an AI SDR, this is how I’d launch it.",
+      "hasMedia": true
+    },
+    "ai": true,
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "x-palakonweb-970544",
+    "name": "Dot-matrix posters that scatter under the cursor",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/Palakonweb/status/2130196331620970544",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让海报不只是看，光标一过画面就被拨开。 素材：四张点阵海报（蓝蝴蝶、粉色花枝、两条红鲤、青底白花），大号标题配几行小注。 手法：图形由小色点铺成，光标经过处的点向外散开、随后复原；标题和小字保持不动。",
+      "en": "Idea: a poster you can disturb: the picture parts wherever the cursor passes. Elements: four dot-matrix posters (a blue butterfly, a pink blossom branch, two red koi, white flowers on teal), a large headline and a few small notes. Technique: the art is a grid of small dots that scatter around the cursor and settle back, while headline and notes stay still."
+    },
+    "application": {
+      "zh": "活动页或品牌主视觉：只让图形对光标有反应，文字保持稳定可读。",
+      "en": "Hero art and event pages: let only the artwork react to the cursor and keep the type still and readable."
+    },
+    "publisher": "Palak (@Palakonweb)",
+    "kind": "social-post",
+    "designer": "Palak",
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T14:31:45.859Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130196331620970544",
+      "author": "Palak",
+      "handle": "Palakonweb",
+      "date": "2026-12-08",
+      "lang": "en",
+      "text": "I think I like poster designing too",
+      "hasMedia": true
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
   }
 ];
 
