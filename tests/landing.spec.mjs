@@ -1570,7 +1570,7 @@ test('the videos tab filters AI creative videos by form, with the data\'s own co
  await expect(page.locator('h1')).toHaveText('创意视频');
  // Videos is its own page: Inspiration's tabs are not on it, and it is not one of theirs.
  await expect(page.locator('.insp-pills')).toHaveCount(0);await expect(page.locator('.insp-bar .insp-types')).toHaveCount(1);
- const types=page.locator('.insp-types button'),creative=[['动画短片','animation'],['真人风格','live-action-style'],['音乐短片','music-video'],['特效合成','vfx']];
+ const types=page.locator('.insp-types button'),creative=[['动画短片','animation'],['真人风格','live-action-style'],['音乐短片','music-video'],['特效合成','vfx'],['代码成片','code-to-video']];
  const shown=creative.filter(([,key])=>libraryCounts.typeIn('videos',key));
  await expect(types).toHaveText([new RegExp(`^全部\\s*${libraryCounts.by('videos')}$`),...shown.map(([name,key])=>new RegExp(`^${name}\\s*${libraryCounts.typeIn('videos',key)}$`))]);
  for(const name of ['交互','动效','品牌'])await expect(types.filter({hasText:name})).toHaveCount(0);

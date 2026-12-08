@@ -25,6 +25,9 @@ const configPath = path.resolve(here, '../content/x-discovery.json');
 // the same, so they would have put every entry under one tag. Comedy is not a tag for the reason Humor left on 2026-11-28: it is
 // a tone, and most AI shorts in the library are funny, so it would hold nearly everything.
 export const TAGS = ['Animation', 'Live-action style', 'Music video', 'VFX'];
+// Added by hand only (owner, 2026-12-08): films rendered from code an AI wrote. It is not in TAGS, so the weekly screeners
+// neither offer it nor accept such videos (AI_RULE below still applies to them).
+export const CODE_TAG = 'Code to video';
 // Shared with youtube-publish.mjs, so both sources apply one definition of what belongs in the tab.
 export const SCOPE = `The Videos tab holds fun, creative short videos made with generative AI that have nothing to do with design: AI short films and animated shorts, skits and gags, music videos, and AI effects in the author's own footage, made by the person posting them. Human-made work with no generative AI, however good, is outside this tab. A viewer should enjoy it or want to share it.`;
 // One tag per video, by its form. The rules are checked in order and the first that fits wins, so a borderline video has one answer.

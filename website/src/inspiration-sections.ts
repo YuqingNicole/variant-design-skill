@@ -18,6 +18,8 @@ const designTypes: VideoType[] = [
 const creativeTypes: VideoType[] = [
   { id: 'animation', name: { zh: '动画短片', en: 'Animation' } }, { id: 'live-action-style', name: { zh: '真人风格', en: 'Live-action style' } },
   { id: 'music-video', name: { zh: '音乐短片', en: 'Music video' } }, { id: 'vfx', name: { zh: '特效合成', en: 'VFX' } },
+  // Films an AI rendered from code it wrote, with no image or video model (owner, 2026-12-08): x-publish.mjs CODE_TAG.
+  { id: 'code-to-video', name: { zh: '代码成片', en: 'Code to video' } },
 ];
 
 export const sections: Section[] = [
@@ -32,7 +34,7 @@ export const sections: Section[] = [
     intro: { zh: '来自 X、YouTube、Dribbble、Behance 和 Figma 社区的设计作品：交互、动效、品牌、插画、海报和印刷。多数是短视频，看它怎么动、怎么响应；也有图片作品，看构图、质感和品牌细节。', en: 'Design work from X, YouTube, Dribbble, Behance and Figma Community: interaction, motion, brand, illustration, poster and print. Most are short videos showing how the work moves and responds; some are still images of composition, texture and brand detail.' } },
   { id: 'videos', name: { zh: '视频', en: 'Videos' }, work: { zh: '创意视频', en: 'Creative video' }, videoGrid: true, types: creativeTypes, ownPage: true,
     title: { zh: '创意视频', en: 'Creative videos' },
-    intro: { zh: '来自 X、YouTube、Threads、哔哩哔哩、抖音和 Vimeo 的 AI 创意短视频，和设计无关：用生成式 AI 做出来的动画短片、段子和奇思妙想。', en: 'AI creative short videos from X, YouTube, Threads, Bilibili, Douyin and Vimeo that have nothing to do with design: animated shorts, gags and odd ideas made with generative AI.' } },
+    intro: { zh: '来自 X、YouTube、Threads、哔哩哔哩、抖音和 Vimeo 的 AI 创意短视频，和设计无关：用生成式 AI 做出来的动画短片、段子和奇思妙想，也有 AI 写代码渲染出来的片子。', en: 'AI creative short videos from X, YouTube, Threads, Bilibili, Douyin and Vimeo that have nothing to do with design: animated shorts, gags and odd ideas made with generative AI, plus films rendered from code that AI wrote.' } },
 ];
 
 // `landing` is a website; `product` and `flow` are interface work; a social post or a YouTube video is a video, creative when
@@ -42,7 +44,7 @@ export const sections: Section[] = [
 const designByTag: Record<string, string> = { motion: 'motion', interaction: 'interaction', branding: 'branding', brand: 'branding', illustration: 'illustration', poster: 'posters', posters: 'posters', print: 'print' };
 // Tags retired with the human-made videos (Humor on 2026-11-28; Craft, Generative, Real-time and Live action on 2026-11-30) still file
 // a record under Videos, in the nearest current type, so nothing that carries one is lost to design.
-const creativeByTag: Record<string, string> = { animation: 'animation', 'live-action style': 'live-action-style', 'music video': 'music-video', vfx: 'vfx',
+const creativeByTag: Record<string, string> = { animation: 'animation', 'live-action style': 'live-action-style', 'music video': 'music-video', vfx: 'vfx', 'code to video': 'code-to-video',
   craft: 'animation', generative: 'animation', 'real-time': 'animation', 'live action': 'live-action-style', humor: 'live-action-style' };
 export function sectionOf(item: { category: string; tag: string; kind?: string }): string {
   // A portfolio post (Dribbble, Behance, Figma Community; portfolio-post.ts) is a still of design work, never a creative video.
