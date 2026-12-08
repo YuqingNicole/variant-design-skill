@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T01:01:25.019Z",
+  "updatedAt": "2026-12-08T01:40:52.287Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -14522,6 +14522,58 @@
           ],
           "by": "library re-score 2026-12-03"
         }
+      }
+    },
+    {
+      "id": "2129927331359965620",
+      "url": "https://x.com/Lilygcod/status/2129927331359965620",
+      "handle": "Lilygcod",
+      "author": "リリ",
+      "publishedAt": "2026-12-07",
+      "likes": 42,
+      "capturedAt": "2026-12-07T15:42:19.000Z",
+      "query": "maintainer add (2026-12-07)",
+      "status": "published",
+      "entry": "x-lilygcod-965620",
+      "reviewedAt": "2026-12-07",
+      "decidedBy": "owner",
+      "note": "owner exception 2026-12-08 (维护者 2026-12-08 破例批准，不受 #430 中文规则约束): the post text, the Chinese film titles on the stubs and the plot text on their backs are Chinese, which the 2026-12-07 no-Chinese-video takedown would otherwise exclude; the owner kept it as a UI design reference",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea carries every screen: your watched films kept as stubs in a physical ticket binder, so collecting, browsing and recalling a film all happen as handling the binder."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Each ticket has its own grainy stamp-print illustration, serrated edges, a stub notch and careful ticket typography, and the binder has pebbled leather, gold rings and clear sleeves; the small type on the tickets in the grid is too small to read, and the back of a ticket is a dense block of text."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A custom illustrated stub per film, in one folk stamp-print language, is uncommon; skeuomorphic albums and fanned card carousels themselves are familiar."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The ticket front reads in order (picture, English title, Chinese title and year, then hall, seat, price, date and time), and the back separates plot, talking points and two actions; the long plot text slows the back down."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One ticket template, one print style and one colour per film across every stub, inside one binder material from opening to closing."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: give each record a physical form with real-world fields (hall, seat, price), and animate opening, pulling out and flipping the way the object moves."
+          }
+        },
+        "at": "2026-12-07T15:42:19.000Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (tiny type on the tickets in the grid, a dense back side); originality 4 (custom stubs per film inside a familiar album and fanned-carousel pattern).",
+        "input": "39-second screen recording (13 frames at 1 per 3 s plus 2 fps passes over the opening, the carousel and the closing) and the post's 4 screenshots",
+        "by": "maintainer add 2026-12-07, calibrated rubric"
       }
     }
   ]

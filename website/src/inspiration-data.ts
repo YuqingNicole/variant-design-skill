@@ -10973,6 +10973,43 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 2
     }
+  },
+  {
+    "id": "x-lilygcod-965620",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A pink ring binder of illustrated movie ticket stubs",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/Lilygcod/status/2129927331359965620",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把看过的电影收进一本能翻的实体票夹，每部片一张专门画的纪念票根。素材：一款手机 App（截图显示从 TestFlight 打开）。①粉色皮面活页夹打开，内袋插着“ADMIT TWO 票根 · 32 张”，金色活页环夹着透明插袋，一页四张；②点一张票，它抽出来放大成扇形一排，左右滑着看《爱乐之城》《寻梦环游记》等；③翻到背面是剧情、“能聊的”话题和“挂上”“聊这部”两个按钮；④合上露出烫金手写体封面。手法：每部片一种主色，配颗粒感的印章版画，用片中物件对称构图；票面有锯齿撕边和影厅、座位、票价、日期、时间字段；翻页、抽出、翻面都照实物的动作来做。",
+      "en": "Idea: Films you have seen, kept in a ring binder you can page through, each with its own illustrated ticket stub. Elements: a phone app (the screenshots show it opened from TestFlight). ① A pink leather binder opens on a pocket holding an \"ADMIT TWO · 32 stubs\" card and gold rings with clear sleeves, four tickets a page; ② tapping a ticket pulls it out into a fanned row you swipe through: La La Land, Coco and more; ③ its back holds the plot, talking points and two buttons, \"hang it up\" and \"talk about this one\"; ④ closed, the cover shows a gold script name. Technique: one main colour per film and a grainy stamp-print illustration built symmetrically from things in the film; serrated edges frame real ticket fields (hall, seat, price, date, time); turning, pulling out and flipping copy the physical object."
+    },
+    "application": {
+      "zh": "收藏和记录类 App：把每条记录做成一张有实物手感的票根，开合、抽出、翻面都照真东西来做",
+      "en": "Collection and logging apps: make each record a tactile ticket stub, and copy the real object for opening, pulling out and flipping"
+    },
+    "publisher": "リリ (@Lilygcod)",
+    "kind": "social-post",
+    "designer": "リリ",
+    "checkedAt": "2026-12-07",
+    "addedAt": "2026-12-07T15:42:19.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129927331359965620",
+      "author": "リリ",
+      "handle": "Lilygcod",
+      "date": "2026-12-07",
+      "lang": "zh",
+      "text": "前端电影票夹！",
+      "hasMedia": true
+    }
   }
 ];
 
