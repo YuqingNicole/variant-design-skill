@@ -1,8 +1,1414 @@
 {
-  "updatedAt": "2026-12-07T09:00:00.000Z",
+  "updatedAt": "2026-12-08T01:01:25.019Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2120202746121085321",
+      "url": "https://x.com/HashemGhaili/status/2120202746121085321",
+      "handle": "HashemGhaili",
+      "author": "Hashem Al-Ghaili\n@HashemGhaili\n·\nNov 11",
+      "publishedAt": "2026-11-10T17:11:40.000Z",
+      "likes": 1390,
+      "views": 84728,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: This is a screen recording of a webcam web app the author coded with Claude: a real-time 3D anatomy overlay with a settings panel. That makes it an app/UI demo, and code written by an AI that renders a scene does not count as generative-AI video, so it has no generative AI pictures and is out of scope.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2121185851141144766",
+      "url": "https://x.com/byaiden_vu/status/2121185851141144766",
+      "handle": "byaiden_vu",
+      "author": "Aiden Vu\n@byaiden_vu\n·\nNov 13",
+      "publishedAt": "2026-11-13T10:18:11.000Z",
+      "likes": 710,
+      "views": 24113,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 29/40 → review. Weakest: completeness 3 (The frames show a sequence of cut, ordered scenes (painting, close-up, festival night, exchanging a gift), but I cannot confirm the full arc or the last-stroke moment.); originality 3 (Kind Man is the author's own recurring character, but the polished 3D cartoon look is close to a model's stock style.)",
+      "draft": {
+        "id": "x-byaiden_vu-144766",
+        "name": "Kind Man and the Old Painter's Last Stroke",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/byaiden_vu/status/2121185851141144766",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：Kind Man扶稳老画家颤抖的双手，帮他完成最后一笔，讲一个关于善意与衰老的温情小故事。素材：白胡子老画家、绿衣小女孩、戴墨镜的Kind Man；一幅蓝肤神像画，节日灯火的庭院，结尾互赠礼物。手法：3D卡通风格，暖色调统一光线；用老人特写表现情绪，各镜头角色保持一致，按情节剪辑成短片。",
+          "en": "Idea: Kind Man steadies an old painter's shaking hands for the last stroke, a warm micro-story about kindness and old age. Elements: a white-bearded painter, a girl in green and Kind Man in sunglasses; a painting of a blue-skinned deity, a festival-lit courtyard and an exchange of gifts at the end. Technique: a 3D cartoon look with consistent warm light, close-ups on the old man's face for emotion, the same characters held across shots and edited into a story."
+        },
+        "application": {
+          "zh": "情感类短片：用一个反复出现的招牌角色串起温情小故事，靠人物特写传递情绪。",
+          "en": "Emotional micro-stories: use a recurring signature character and close-ups on faces to carry the feeling."
+        },
+        "publisher": "Aiden Vu (@byaiden_vu)",
+        "kind": "social-post",
+        "designer": "Aiden Vu",
+        "checkedAt": "2026-12-08",
+        "addedAt": "2026-12-08T01:01:25.019Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2121185851141144766",
+          "author": "Aiden Vu",
+          "handle": "byaiden_vu",
+          "date": "2026-11-13",
+          "lang": "en",
+          "text": "His hands couldn’t finish the painting anymore.\nSo Kind Man held them steady for the last stroke.\n\nDon’t tell anyone he cried.",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear, touching premise: Kind Man steadies an old painter's shaking hands so he can finish his painting, with a quiet emotional payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The frames show a sequence of cut, ordered scenes (painting, close-up, festival night, exchanging a gift), but I cannot confirm the full arc or the last-stroke moment."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The old man, the girl and Kind Man stay consistent from shot to shot under warm, consistent lighting, with no visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Kind Man is the author's own recurring character, but the polished 3D cartoon look is close to a model's stock style."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "A heartwarming story about kindness and old age that anyone can understand and want to share."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2121834058267156701",
+      "url": "https://x.com/ChrisGwinnLA/status/2121834058267156701",
+      "handle": "ChrisGwinnLA",
+      "author": "Christopher Gwinn | Grindhouse Glitch\n@ChrisGwinnLA\n·\nNov 15",
+      "publishedAt": "2026-11-15T05:13:55.000Z",
+      "likes": 819,
+      "views": 32289,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 29/40 → review. Weakest: idea 3 (A loving pastiche of a 1960s Technicolor adventure film made with AI is a clear, appealing concept, but the frames don't show a twist or payoff, only explorers, a mansion, a widow and a cave.); completeness 3 (An 8.5-minute cut of 'part one' with ordered scenes (mountain trek, library meeting, wake, carriage, cave collapse), but it is the first part of a planned feature, not a finished short.)",
+      "draft": {
+        "id": "x-chrisgwinnla-156701",
+        "name": "Treasure of the Himalayas, Part One",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/ChrisGwinnLA/status/2121834058267156701",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用 AI 做一部以假乱真的 1960 年代特艺七彩科幻冒险长片的第一部分。 素材：山林中奔跑的男孩与卡其装探险家；书房里轮椅上的老人与两名男子；哥特式厅堂中守灵的黑衣女子；马车中戴黑帽的女子与打瞌睡的大胡子男人；尘土弥漫的岩洞塌方。 手法：统一的胶片颗粒、高饱和特艺七彩色调和 60 年代服化道，让同一组角色贯穿多场戏；按片段剪成 8.5 分钟的连续叙事。",
+          "en": "Idea: The first part of a feature-length AI film that passes as a 1960s Technicolor sci-fi adventure. Elements: a boy running through mountain forest ahead of khaki-clad explorers; an old man in a wheelchair with two men in a library; a woman in black at a wake in a Gothic hall; the same woman in a black hat beside a dozing bearded man in a carriage; a cave collapsing in dust. Technique: consistent film grain, saturated Technicolor grading and 60s costume and set design carry one cast across many scenes, cut into an 8.5-minute continuous narrative."
+        },
+        "application": {
+          "zh": "复古风格 AI 短片：锁定一个具体年代的胶片质感与调色，让所有镜头统一在同一种'片源'里。",
+          "en": "Retro-styled AI films: lock every shot to one specific era's film stock and grade so the whole piece reads as a single source."
+        },
+        "publisher": "Christopher Gwinn | Grindhouse Glitch (@ChrisGwinnLA)",
+        "kind": "social-post",
+        "designer": "Christopher Gwinn | Grindhouse Glitch",
+        "checkedAt": "2026-12-08",
+        "addedAt": "2026-12-08T01:01:25.019Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2121834058267156701",
+          "author": "Christopher Gwinn | Grindhouse Glitch",
+          "handle": "ChrisGwinnLA",
+          "date": "2026-11-15",
+          "lang": "en",
+          "text": "The full 8.5 minute edit of part one of Treasure Of The Himalayas, a feature length, 1960s-style, Technicolor Sci-Fi Adventure AI film produced by @PeterHyoguchi and myself. \n\nWe are currently on the hunt for investors - hopefully we can make the entire film in 2027! \n\nMade with…",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A loving pastiche of a 1960s Technicolor adventure film made with AI is a clear, appealing concept, but the frames don't show a twist or payoff, only explorers, a mansion, a widow and a cave."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "An 8.5-minute cut of 'part one' with ordered scenes (mountain trek, library meeting, wake, carriage, cave collapse), but it is the first part of a planned feature, not a finished short."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The period look holds remarkably well: film grain, saturated Technicolor palette, 60s costumes and lighting, and recurring characters (the woman in the black hat, the burly bearded man) stay consistent with no visible warping."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The characters and story are the makers' own; the style deliberately borrows the 1960s studio-film look rather than a model's default output."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anyone can enjoy how convincingly it passes for a lost 60s film, but at 8.5 minutes as part one of a longer story it is a commitment rather than a quick share."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2121868688244838855",
+      "url": "https://x.com/RatteSub/status/2121868688244838855",
+      "handle": "RatteSub",
+      "author": "Ratte*【らて☕】🎬AI動画クリエイター\n@RatteSub\n·\nNov 15",
+      "publishedAt": "2026-11-15T07:31:32.000Z",
+      "likes": 811,
+      "views": 125184,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "pending",
+      "watched": true,
+      "group": "authors"
+    },
+    {
+      "id": "2122253728745140583",
+      "url": "https://x.com/k_matsumaru/status/2122253728745140583",
+      "handle": "k_matsumaru",
+      "author": "松丸 彗吾(keigo matsumaru)\n@k_matsumaru\n·\nNov 16",
+      "publishedAt": "2026-11-16T09:01:33.000Z",
+      "likes": 1549,
+      "views": 230909,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 26/40 → review. Weakest: idea 3 (A famous sorceress is welcomed at court and then faces an army alone with a huge spell. That's a clear premise, but a familiar fantasy beat with no visible twist.); completeness 3 (Cut, ordered scenes run from the throne room to the army to the spell's explosion, but the frames don't show whether the ending pays off.)",
+      "draft": {
+        "id": "x-k_matsumaru-140583",
+        "name": "The Famous Sorceress: full AI fantasy anime",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/k_matsumaru/status/2122253728745140583",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一位有名的魔女在宫廷被接见，然后独自对抗整支军队，放出一记大魔法。 素材：金发小公主坐在国王身旁；带角的将军和士兵站在红旗下；骑兵冲锋；草原上亮起橙色魔法阵，对面是军阵；远处炸开一团火球。 手法：作者为测试每月更新的工作流做的全AI动画，用AI配音的台词配英文字幕，镜头从近景对话切到大远景的魔法场面。",
+          "en": "Idea: A famous sorceress is received at court, then faces a whole army alone and casts a huge spell. Elements: A blonde princess sits beside the king; a horned general and soldiers stand under red banners; cavalry charges; an orange magic circle glows on a field across from the army; a fireball erupts in the distance. Technique: A full AI animation the author made to test their monthly workflow update, with AI-voiced dialogue and English subtitles, cutting from close-up dialogue to wide spell shots."
+        },
+        "application": {
+          "zh": "奇幻动画短片：先用近景对话铺垫角色，再切到大远景放出大场面",
+          "en": "Fantasy animated shorts: set up a character in close-up dialogue, then cut to a wide shot for the big spectacle"
+        },
+        "publisher": "松丸 彗吾(keigo matsumaru) (@k_matsumaru)",
+        "kind": "social-post",
+        "designer": "松丸 彗吾(keigo matsumaru)",
+        "checkedAt": "2026-12-08",
+        "addedAt": "2026-12-08T01:01:25.019Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2122253728745140583",
+          "author": "松丸 彗吾(keigo matsumaru)",
+          "handle": "k_matsumaru",
+          "date": "2026-11-16",
+          "lang": "ja",
+          "text": "ワークフローを一新した（毎月してる）ので、テストがてら作成したフルAIアニメーションです！！！！\n\n今回ぜひ見て欲しいのが、声がとても自然になっているところです。個人的にAIアニメ作る時の声の演技やイントネーションの不自然さはほぼ消えたかな？と思います。…",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A famous sorceress is welcomed at court and then faces an army alone with a huge spell. That's a clear premise, but a familiar fantasy beat with no visible twist."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Cut, ordered scenes run from the throne room to the army to the spell's explosion, but the frames don't show whether the ending pays off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The anime style, lighting and character designs hold across shots, and the English subtitles are clean. No visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters look like the author's own, but the look is a standard fantasy-anime style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anime fans will enjoy the big magic moment, but it's not a gag or a surprise that people outside the genre would pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2122432704322896284",
+      "url": "https://x.com/Uncanny_Harry/status/2122432704322896284",
+      "handle": "Uncanny_Harry",
+      "author": "Uncanny Harry AI\n@Uncanny_Harry\n·\nNov 17",
+      "publishedAt": "2026-11-16T20:52:44.000Z",
+      "likes": 69,
+      "views": 3616,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The post says \"COMING SOON\" and the frames end on a \"THE CATCH\" title card, so this is a teaser trailer for the author's upcoming AI short, not the finished film, and trailers are out of scope even though the black-and-white island fishing footage is well crafted.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2122464338439241910",
+      "url": "https://x.com/xinxuai/status/2122464338439241910",
+      "handle": "xinxuai",
+      "author": "Xin\n@xinxuai\n·\nNov 17",
+      "publishedAt": "2026-11-16T22:58:26.000Z",
+      "likes": 67,
+      "views": 5844,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The post says Claude wrote the film as code with no video model, and the frames show a code-rendered 3D clockwork-robot workshop; AI-written rendering code does not count as generative AI making the pictures, so the video is out of scope even though the account note lists the author as an AI filmmaker.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2122681990638187006",
+      "url": "https://x.com/AI_Illust_000/status/2122681990638187006",
+      "handle": "AI_Illust_000",
+      "author": "シトラス(柑橘系)\n@AI_Illust_000\n·\nNov 17",
+      "publishedAt": "2026-11-17T13:23:18.000Z",
+      "likes": 9579,
+      "views": 1836014,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "pending",
+      "watched": true,
+      "group": "authors"
+    },
+    {
+      "id": "2124847007646851243",
+      "url": "https://x.com/JoshDaws/status/2124847007646851243",
+      "handle": "JoshDaws",
+      "author": "Josh Daws\n@JoshDaws\n·\nNov 23",
+      "publishedAt": "2026-11-23T12:46:19.000Z",
+      "likes": 420,
+      "views": 12580,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 26/40 → review. Weakest: idea 3 (An episode of the author's own Mary Sue fantasy series, but the six frames do not show a clear premise, twist or payoff.); completeness 3 (Cut and ordered scenes from a series episode, though as one episode of a serial it may not stand alone as a short.)",
+      "draft": {
+        "id": "x-joshdaws-851243",
+        "name": "Mary Sue Episode 4: the forge",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/JoshDaws/status/2124847007646851243",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一部原创AI奇幻连续剧的一集，讲角色们在地下熔炉里的冒险。素材：熔化的金属流进石槽、熔岩河道、木结构的锻造平台；紫发女孩、银发老妇人、壮硕的大胡子男人和白须老巫师，站在熔岩格栅和石兽前。手法：3D动画风格，暖色熔岩光和冷青色阴影形成对比；角色造型跨镜头保持一致，剪辑先用环境镜头交代场景，再推进到角色。",
+          "en": "Idea: An episode of an original AI fantasy series, following its characters through an underground forge. Elements: molten metal pouring into a stone channel, a lava river, timber forge platforms; a purple-haired girl, a silver-haired old woman, a burly bearded man and a white-bearded old wizard, standing on a lava grate and before a stone beast. Technique: a 3D-animated look with warm lava light set against cool teal shadows; character designs stay consistent from shot to shot, and the edit opens on setting shots before moving to the characters."
+        },
+        "application": {
+          "zh": "AI连续剧：先用环境镜头交代场景再推进到角色，并统一冷暖光色调。",
+          "en": "AI series episodes: open on setting shots before cutting to characters, and hold one warm/cool light palette."
+        },
+        "publisher": "Josh Daws (@JoshDaws)",
+        "kind": "social-post",
+        "designer": "Josh Daws",
+        "checkedAt": "2026-12-08",
+        "addedAt": "2026-12-08T01:01:25.019Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2124847007646851243",
+          "author": "Josh Daws",
+          "handle": "JoshDaws",
+          "date": "2026-11-23",
+          "lang": "en",
+          "text": "Hollywood isn't going to lose to AI.\n\nIt's going to lose to people making movies for audiences it has neglected and telling stories it is afraid to tell.\n\nAI just gives us the tools we need.\n\nMary Sue Episode 5 drops this week. \nCatch up with Episode 4.",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "An episode of the author's own Mary Sue fantasy series, but the six frames do not show a clear premise, twist or payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Cut and ordered scenes from a series episode, though as one episode of a serial it may not stand alone as a short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The cast, the forge and the warm-and-teal lighting stay consistent across shots, with no visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters belong to the author's series, but the look stays close to a stock stylised 3D-feature style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Spectacular forge and lava shots, but without the earlier episodes a casual viewer may not follow the story."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2125144307703410690",
+      "url": "https://x.com/Diesol/status/2125144307703410690",
+      "handle": "Diesol",
+      "author": "Dave Clark\n@Diesol\n·\nNov 24",
+      "publishedAt": "2026-11-24T08:27:40.000Z",
+      "likes": 317,
+      "views": 35261,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post is mainly about the maker's workflow (Claude MCP driving DaVinci Resolve to cut the assembly by itself), and the frames look like a trailer-style sizzle of unconnected shots: robot feet in rain, a DeLorean, a blond man holding a trophy, a man in a suit against a neon skyline, a red HUD, headlights in the dark. They show no story a viewer could follow.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2125530221810237602",
+      "url": "https://x.com/studio_oneroom/status/2125530221810237602",
+      "handle": "studio_oneroom",
+      "author": "AIスタジオワンルーム（AIアニメ、動画、漫画）\n@studio_oneroom\n·\nNov 25",
+      "publishedAt": "2026-11-25T10:01:09.000Z",
+      "likes": 61,
+      "views": 2806,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post is a model test of niji8 with MAGI 2. It praises MAGI 2's output, cost and 1080p 30-second length and plans a comparison with Seedance 2.5. The frames show only a dance clip of two anime women on a club stage, with no story.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2125984855490171201",
+      "url": "https://x.com/cfryant/status/2125984855490171201",
+      "handle": "cfryant",
+      "author": "Christopher Fryant\n@cfryant\n·\nNov 27",
+      "publishedAt": "2026-11-26T16:07:43.000Z",
+      "likes": 1744,
+      "views": 32442,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto not-original: The base footage is a woman's hotel-safety TikTok in the 'The first thing I do at a hotel' format (door hanger, door latch, tape, ironing board wedged under the handle), and nothing shows it is the poster's own footage; he appears only to have put a turkey head on her and added his @CFRYANT watermark, which makes it a remix of someone else's video.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2127960953769848955",
+      "url": "https://x.com/NVTDanh/status/2127960953769848955",
+      "handle": "NVTDanh",
+      "author": "ToaiDanh\n@NVTDanh\n·\nDec 2",
+      "publishedAt": "2026-12-02T03:00:01.000Z",
+      "likes": 168,
+      "views": 7964,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The frames show a motion-graphics explainer about AI video companies' creator programmes (Higgsfield, Dreamina, ElevenLabs, MiniMax Hailuo): free credits, how views turn into cash, and which platform to build on. That makes it a money-making and tool-programme breakdown, and an infographic piece rather than a creative short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2128027111344791765",
+      "url": "https://x.com/AI_employee_/status/2128027111344791765",
+      "handle": "AI_employee_",
+      "author": "りょうせい@AI動画編集\n@AI_employee_\n·\nDec 2",
+      "publishedAt": "2026-12-02T07:22:54.000Z",
+      "likes": 1033,
+      "views": 122503,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-01",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo, out-of-scope: This is an animated explainer and workflow tip about having Claude Code hand over video edits as XML for Premiere Pro, not a creative AI-generated short, and its infographic frames are design work with no generative AI imagery.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo",
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2128054309581627765",
+      "url": "https://x.com/ai_daisakusen/status/2128054309581627765",
+      "handle": "ai_daisakusen",
+      "author": "AI大作戦【テレビ朝日公式】\n@ai_daisakusen\n·\nDec 2",
+      "publishedAt": "2026-12-02T09:10:59.000Z",
+      "likes": 1741,
+      "views": 97781,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-01",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto out-of-scope, promo: This is TV Asahi's official trailer for an episode of its variety show AI大作戦. The frames are studio footage of celebrities reacting, cut with only short glimpses of the AI videos the contestants made, under broadcast-time banners, so it is a promotion and a montage rather than a creator's own AI short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope",
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2129485875360977242",
+      "url": "https://x.com/LUCKYGET726623/status/2129485875360977242",
+      "handle": "LUCKYGET726623",
+      "author": "LUCKY GET\n@LUCKYGET726623\n·\nDec 6",
+      "publishedAt": "2026-12-06T07:59:31.000Z",
+      "likes": 3848,
+      "views": 645374,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-01",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work, not-original: The poster is reacting to someone else's AI parody (\"これはオモロそう！\", \"this looks fun\") and does not claim to have made it, and the frames show the Terminator franchise's character together with a look-alike of the Little House on the Prairie characters and setting, so the main characters belong to existing IP.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work",
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2129607554443468888",
+      "url": "https://x.com/MetacoGen/status/2129607554443468888",
+      "handle": "MetacoGen",
+      "author": "MΞTΛCO\n@MetacoGen\n·\nDec 7",
+      "publishedAt": "2026-12-06T16:03:01.000Z",
+      "likes": 918,
+      "views": 25976,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 26/40 → review. Weakest: idea 3 (A clear comic beat, the big tough bear getting nervous on the way down next to a smug wolf, but the frames show only the setup, not a payoff.); completeness 3 (Shots cut in order from the alley to the descent to a close two-shot read as one scene from an episode, but there is no clear ending.)",
+      "draft": {
+        "id": "x-metacogen-468888",
+        "name": "NOOK · Going Down: the bear starts to sweat",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/MetacoGen/status/2129607554443468888",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：剧组里最吓人的大块头，下楼还没到就先紧张起来了。素材：一头穿军绿外套的棕熊，和一只戴墨镜、穿紫色铆钉 NOOK 夹克的狼，从红光小巷走进一段狭窄的下行楼梯；狼一脸得意，熊越来越僵。手法：同一组角色和服装贯穿每个镜头；从远景切到狼的特写，再切到两人的近景，靠表情反差制造笑点；红蓝冷暖光营造氛围。",
+          "en": "Idea: The scariest guy in the crew gets nervous before they even reach the bottom. Elements: A brown bear in an olive jacket and a wolf in sunglasses and a purple studded NOOK jacket walk from a red-lit alley into a narrow stairway going down; the wolf looks smug while the bear stiffens. Technique: The same characters and costumes hold in every shot; cuts go from a wide shot to the wolf's close-up to a tight two-shot, and the gag comes from their contrasting faces; red and teal light sets the mood."
+        },
+        "application": {
+          "zh": "系列角色短片：让一个配角的得意表情去反衬主角的紧张，用表情反差撑起一个笑点。",
+          "en": "Character series shorts: play one character's smugness against the other's nerves to land a gag on expression alone."
+        },
+        "publisher": "MΞTΛCO (@MetacoGen)",
+        "kind": "social-post",
+        "designer": "MΞTΛCO",
+        "checkedAt": "2026-12-08",
+        "addedAt": "2026-12-08T01:01:25.019Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129607554443468888",
+          "author": "MΞTΛCO",
+          "handle": "MetacoGen",
+          "date": "2026-12-06",
+          "lang": "en",
+          "text": "Why is the scariest guy in the crew already sweating?\nNOOK · Going Down",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A clear comic beat, the big tough bear getting nervous on the way down next to a smug wolf, but the frames show only the setup, not a payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Shots cut in order from the alley to the descent to a close two-shot read as one scene from an episode, but there is no clear ending."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Both characters, the purple studded NOOK jacket and the red and teal lighting stay the same from shot to shot, with no visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The NOOK crew belongs to the author's series, but the stylised 3D animal-heist look is a familiar feature-animation style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The nervous tough-guy gag works for anyone, but on its own it feels like an excerpt from a series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2129608459419304267",
+      "url": "https://x.com/BGKuaci/status/2129608459419304267",
+      "handle": "BGKuaci",
+      "author": "BGKuaci\n@BGKuaci\n·\nDec 7",
+      "publishedAt": "2026-12-06T16:06:37.000Z",
+      "likes": 190,
+      "views": 37953,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 28/40 → review. Weakest: completeness 3 (The frames run in order from the fight on the log to the river to a closing campfire, but this is the final chapter of a series, so it may not work fully on its own.); originality 3 (The heroine and her sprite companion are the author's own recurring characters, but the prehistoric jungle look is close to a stock cinematic AI style.)",
+      "draft": {
+        "id": "x-bgkuaci-304267",
+        "name": "The Long-Armed Thief: Final Chapter",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/BGKuaci/status/2129608459419304267",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：偷走她的鱼和长矛的长臂猿怪，最后把她从河里救了出来，原来敌人只是饿了。素材：系列女主角 Cantika 身穿兽皮、戴着牙齿项链，肩上蹲着火精灵 Ember；一只橙毛巨猿在长满青苔的树干上和她抢长矛，她落入激流，最后的画面是一堆篝火。手法：沿用作者 BrainGlitch 系列里固定的角色设计，用逼真的电影感镜头剪成追逐、对抗、落水、获救到篝火的顺序；帖子注明用 AKOOL 生成。",
+          "en": "Idea: The long-armed beast that stole her fish and spear ends up saving her from the river, because the enemy was only hungry. Elements: The series heroine Cantika, in hide clothing and a tooth necklace, with her fire sprite Ember on her shoulder; an orange-furred giant ape fights her for the spear on a mossy log; she falls into the rapids; the last frame is a campfire. Technique: The author keeps the fixed character designs from their BrainGlitch series and cuts photoreal cinematic shots in order: chase, struggle, fall, rescue, campfire. The post says it was generated with AKOOL."
+        },
+        "application": {
+          "zh": "AI 系列短片：让固定的主角和伙伴在每一集里反复出现，再用反派的真实动机反转结尾",
+          "en": "AI series shorts: keep a fixed hero and sidekick across episodes, then end on a twist that shows the villain's real motive"
+        },
+        "publisher": "BGKuaci (@BGKuaci)",
+        "kind": "social-post",
+        "designer": "BGKuaci",
+        "checkedAt": "2026-12-08",
+        "addedAt": "2026-12-08T01:01:25.019Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129608459419304267",
+          "author": "BGKuaci",
+          "handle": "BGKuaci",
+          "date": "2026-12-06",
+          "lang": "en",
+          "text": "He stole her fish and her spear… then saved her from the river. 🔥🦍\nThe final chapter of The Long-Armed Thief: Cantika, Ember, and an enemy who was only hungry all along.\n\nCinematic AI video generated with @AkoolInc\n\nJoin the AKOOL AI FILM CHALLENGE! 🎬 Win your share of…",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 28,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear arc with a twist: the ape who stole her fish and spear ends up pulling her out of the river, and the enemy turns out to have only been hungry."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The frames run in order from the fight on the log to the river to a closing campfire, but this is the final chapter of a series, so it may not work fully on its own."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Photoreal and consistent: Cantika, the Ember sprite and the orange-furred ape look the same in every frame, with warm forest light and clean water and fire; no warping is visible."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The heroine and her sprite companion are the author's own recurring characters, but the prehistoric jungle look is close to a stock cinematic AI style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The enemy-turned-saviour story is easy to follow, but it is a series chapter and some of its payoff depends on the earlier parts."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2129674921718566930",
+      "url": "https://x.com/tunevostudios/status/2129674921718566930",
+      "handle": "tunevostudios",
+      "author": "Ahmed Ferhi | Tunevo Studios\n@tunevostudios\n·\nDec 7",
+      "publishedAt": "2026-12-06T20:30:43.000Z",
+      "likes": 504,
+      "views": 10449,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-01",
+      "status": "review",
+      "group": "weekly",
+      "reason": "Score 29/40 → review. Weakest: completeness 3 (A cut, ordered scene that ends on a studio card, but it is an excerpt of Episode 1 and the full story is elsewhere.); shareability 3 (The mystery hook works for anyone, but the clip stops before any payoff.)",
+      "draft": {
+        "id": "x-tunevostudios-566930",
+        "name": "Behind the Kin, Ep. 1: The Kitchen Photo",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/tunevostudios/status/2129674921718566930",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：英国心理惊悚剧集的一场戏，她在陌生人包里找到一张自家厨房的照片。素材：大理石台面上一张照片，照片里一个男孩坐在她家厨房，字幕\"Look.\"；夫妻在暖灯厨房对峙，她说\"I'm really losing my mind.\"，丈夫捧住她的脸；结尾是Tunevo Studios片尾卡。手法：用Seedance 2.5在Higgsfield生成；从照片特写切到同一厨房的全景，再切到两人近景，场景与人物保持一致，配英文字幕。",
+          "en": "Idea: A scene from a British psychological thriller series in which she finds a photo of her own kitchen in a stranger's bag. Elements: A photo on a marble counter shows a boy sitting in her kitchen, subtitled \"Look.\"; the couple face off in the warmly lit kitchen, she says \"I'm really losing my mind.\" and he cups her face; it ends on a Tunevo Studios card. Technique: Made with Seedance 2.5 on Higgsfield; it cuts from a close-up of the photo to a wide of the same kitchen, then to a two-shot, keeping the set and actors consistent, with English subtitles."
+        },
+        "application": {
+          "zh": "悬疑短片开场：用一张照片与现实场景互相印证，制造不安的钩子",
+          "en": "Mystery short openers: echo a photo in the real set to plant an uneasy hook"
+        },
+        "publisher": "Ahmed Ferhi | Tunevo Studios (@tunevostudios)",
+        "kind": "social-post",
+        "designer": "Ahmed Ferhi | Tunevo Studios",
+        "checkedAt": "2026-12-08",
+        "addedAt": "2026-12-08T01:01:25.019Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129674921718566930",
+          "author": "Ahmed Ferhi | Tunevo Studios",
+          "handle": "tunevostudios",
+          "date": "2026-12-06",
+          "lang": "en",
+          "text": "She found a photo of her own kitchen in a stranger's bag. 🎬\n\nFrom Behind the Kin, Episode 1 of my British psychological thriller series, made with Seedance 2.5 by ByteDance (@BytePlusGlobal) on @higgsfield_ai\n\nFull episode in my pinned post ↑",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear, eerie hook: a woman finds a photo of her own kitchen, with a boy in it, in a stranger's bag."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "A cut, ordered scene that ends on a studio card, but it is an excerpt of Episode 1 and the full story is elsewhere."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The kitchen, the lighting and both actors stay the same across insert, wide and close shots, and the subtitles are clean."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Original characters in a grounded British domestic-thriller setting, styled like real TV rather than a model's stock look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The mystery hook works for anyone, but the clip stops before any payoff."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2129770907183030533",
+      "url": "https://x.com/Zarnab_with_Ai/status/2129770907183030533",
+      "handle": "Zarnab_with_Ai",
+      "author": "Zarnab Ai\n@Zarnab_with_Ai\n·\n22h",
+      "publishedAt": "2026-12-07T02:52:08.000Z",
+      "likes": 478,
+      "views": 66110,
+      "capturedAt": "2026-12-08T01:00:21.756Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-01",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Score 20/40 → reject, below the floor on idea. Weakest: idea 2 (A stock melodrama beat (a tearful woman with a red, struck-looking cheek, then the man waking beside her, apparently from a bad dream) with no twist or payoff you can see beyond the prompt's own setup.); originality 2 (A default glossy 3D-cartoon look that any model would produce from a 'cinematic 3D animated' prompt; nothing marks it as the author's own world.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 20,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "A stock melodrama beat (a tearful woman with a red, struck-looking cheek, then the man waking beside her, apparently from a bad dream) with no twist or payoff you can see beyond the prompt's own setup."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The frames suggest a short arc from a crying woman to a waking man, but it reads as one prompt's scene list rendered in order, not an edited short."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The faces and lighting mostly hold, but the faces stay glossy and generic, and the woman's hair and outfit shift between the bedroom close-ups and the corner shot."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A default glossy 3D-cartoon look that any model would produce from a 'cinematic 3D animated' prompt; nothing marks it as the author's own world."
+          },
+          "shareability": {
+            "score": 2,
+            "reason": "It is a sad scene with an implied slap, posted mainly as a prompt share; there is little to laugh at or pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": false
+        },
+        "below": [
+          "idea"
+        ],
+        "at": "2026-12-08T01:01:25.019Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2094341580190896255",
+      "url": "https://x.com/NemPerez/status/2094341580190896255",
+      "handle": "NemPerez",
+      "author": "Nem Perez",
+      "publishedAt": "2026-08-31",
+      "likes": 2796,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @NemPerez from the #421 author list, read by hand)",
+      "status": "rejected",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Five minutes from the shipwreck to the hall, a complete arc."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Faces, armour, sea and firelight read as live action across shots."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "An epic-film look close to what models produce for antiquity."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "An epic anyone knows, told with feeling."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 33/40 → accept. Weakest: originality 3 (An epic-film look close to what models produce for antiquity.); idea 4 (The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story.)"
+      },
+      "reason": "Rejected by the owner from the review band: shock: it ends on a nude, blood-covered Odysseus (owner 2026-12-06). Screening said: Held for the owner: held on taste: it ends on a bare-chested, blood-covered Odysseus after the slaughter of the suitors, and the post pitches itself against a current film adaptation and tags the model's owner. Score 33/40 → accept. Weakest: originality 3 (An epic-film look close to what models produce for antiquity.); idea 4 (The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story.)",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2094500472539279433",
+      "url": "https://x.com/JulienPrevostFR/status/2094500472539279433",
+      "handle": "JulienPrevostFR",
+      "author": "Julien Prevost｜AI Filmmaker",
+      "publishedAt": "2026-08-31",
+      "likes": 1611,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @JulienPrevostFR from the #421 author list, read by hand)",
+      "status": "published",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 33,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A man who lives inside other people's bodies: a strong premise told through faces."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Six minutes from the first jump to the hospital bed and the credits."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Faces, light and texture read as live action, with no visible warping in the frames seen."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Its own premise and treatment, not a stock look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Intense and moving, but abstract on first watch."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 33/40 → accept. Weakest: shareability 3 (Intense and moving, but abstract on first watch.); idea 4 (A man who lives inside other people's bodies: a strong premise told through faces.)"
+      },
+      "entry": "x-julienprevostfr-279433",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2119456312123621834",
+      "url": "https://x.com/MetacoGen/status/2119456312123621834",
+      "handle": "MetacoGen",
+      "author": "MΞTΛCO",
+      "publishedAt": "2026-11-08",
+      "likes": 230,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @MetacoGen from the #421 author list, read by hand)",
+      "status": "rejected",
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A crash-test run in a hot rod: a scene from a series more than a premise."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Forty-eight seconds, one sequence without a full arc."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Characters, cars and the city hold one strong stylised look."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A look and cast of the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Fun to watch, but needs the series to mean much."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 29/40 → review. Weakest: idea 3 (A crash-test run in a hot rod: a scene from a series more than a premise.); completeness 3 (Forty-eight seconds, one sequence without a full arc.)"
+      },
+      "reason": "Rejected by the owner from the review band: below the bar: a stylish scene, not a story (owner 2026-12-06). Screening said: Held for the owner: review band (29): stylish, but under a minute and more a scene than a story; the post itself says nothing about AI (the AI evidence is the author note in x-discovery.json). Score 29/40 → review. Weakest: idea 3 (A crash-test run in a hot rod: a scene from a series more than a premise.); completeness 3 (Forty-eight seconds, one sequence without a full arc.)",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "2125124936436224068",
+      "url": "https://x.com/YoheiFrame/status/2125124936436224068",
+      "handle": "YoheiFrame",
+      "author": "YOHEI SUDO",
+      "publishedAt": "2026-11-24",
+      "likes": 8,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @YoheiFrame from the #421 author list, read by hand; AI evidence: #AIMV #AI音楽 and the bio \"AIアニメ・映像制作\")",
+      "status": "published",
+      "entry": "x-yoheiframe-224068",
+      "reviewedAt": "2026-12-06",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A gang hunting an angelic kitten that turns out to be a tiger: a one-line premise with a payoff."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "A three-and-a-half-minute song with the chase, the traps and the reveal."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The boss, the three henchmen and the kitten keep their masks and colours from shot to shot."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Characters and a noir-musical world of the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Fun to watch, but the story is told lightly and the post reached few people."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Fun to watch, but the story is told lightly and the post reached few people.); idea 4 (A gang hunting an angelic kitten that turns out to be a tiger: a one-line premise with a payoff.)"
+      }
+    },
+    {
+      "id": "2126172093297623444",
+      "url": "https://x.com/muchu2922/status/2126172093297623444",
+      "handle": "muchu2922",
+      "author": "muchu(むちゅ) AIクリエイター",
+      "publishedAt": "2026-11-27",
+      "likes": 19,
+      "capturedAt": "2026-12-06T10:00:00.000Z",
+      "query": "manual batch 5 (2026-12-06, timeline of @muchu2922 from the #421 author list, read by hand)",
+      "status": "published",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A girl sets out to destroy an artificial sun to bring back the night: a clear, bold premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Six minutes with the arrest, the journey in and the stars at the end."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The girl and the old guard stay consistent; the retro film look holds."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A world and heroine of the author's own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Striking but quiet, and the post reached few people."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-06T10:00:00.000Z",
+        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Striking but quiet, and the post reached few people.); idea 4 (A girl sets out to destroy an artificial sun to bring back the night: a clear, bold premise.)"
+      },
+      "entry": "x-muchu2922-623444",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "owner"
+    },
+    {
+      "id": "1867300835740594290",
+      "url": "https://x.com/nickfloats/status/1867300835740594290",
+      "handle": "nickfloats",
+      "author": "Nick St. Pierre",
+      "publishedAt": "2024-12-12",
+      "likes": 404,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI design batch 4 (2026-12-06)",
+      "status": "rejected",
+      "reason": "23/45 on the design rubric (below the craft floor): a Midjourney watercolour icon set for a wellness client; scale, framing and backgrounds vary between icons and two subjects repeat, so it reads as raw generations rather than a finished set",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "1996261614379511858",
+      "url": "https://x.com/AllaAisling/status/1996261614379511858",
+      "handle": "AllaAisling",
+      "author": "Alexandra Aisling",
+      "publishedAt": "2025-12-03",
+      "likes": 83,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI design batch 4 (2026-12-06)",
+      "status": "rejected",
+      "reason": "promo: a Firefly Boards brand campaign whose post ends in an 'unlimited image generations' offer link",
+      "reviewedAt": "2026-12-06"
+    },
+    {
+      "id": "1998776294490673329",
+      "url": "https://x.com/Dari_Designs/status/1998776294490673329",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2025-12-11",
+      "likes": 909,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI still-life batch (2026-12-06)",
+      "status": "published",
+      "entry": "x-dari_designs-673329-01",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The woodcarving idea is clear: folk flowers stand in raised layers over a gouged black ground, as if cut from wood, and the motif fills a window framed by the green box."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The layered relief, the paper grain and the mirrored composition hold up close; the spaced-out 'U NIQUE' line and the pseudo-letter monogram are slightly loose."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Folk florals are familiar, but rendering them as stacked, carved relief layers with rainbow arches gives a tactile look that is not stock packaging."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The illustration clearly leads and the copy sits quietly in the corners; extensibility is scored here instead, and with only one box visible it is held at 3: the modular, symmetric motif looks like it would carry to other flavours but is not shown."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "A tight palette of green, orange, blue and pink is shared by the box, the flowers and the background, with one grotesque typeface throughout."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques worth taking: simulating carved relief by stacking flat colour layers over a textured dark ground, and framing a symmetrical folk motif inside a window in the box."
+          }
+        },
+        "at": "2026-12-06T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The illustration clearly leads and the copy sits quietly in the corners; extensibility is scored here instead, and with only one box visible it is held at 3: the modular, symmetric motif looks like it would carry to other flavours but is not shown.); concept 4 (The woodcarving idea is clear: folk flowers stand in raised layers over a gouged black ground, as if cut from wood, and the motif fills a window framed by the green box.)",
+        "input": "post photo 1 (design rubric, STILL_INPUT)",
+        "by": "AI still-life batch screening 2026-12-06"
+      }
+    },
+    {
+      "id": "2002420410856652950",
+      "url": "https://x.com/Dari_Designs/status/2002420410856652950",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2025-12-21",
+      "likes": 335,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI still-life batch (2026-12-06)",
+      "status": "published",
+      "entry": "x-dari_designs-652950-01",
+      "reviewedAt": "2026-12-06",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: the packaging itself is plush and furry, so 'soft touch formula', 'Warm Self Care' and the Purrr Furrr name are something you feel as well as read."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The fur texture, the cut-out shapes wrapping the box edges and the small sans-serif labels are handled well, but the brand name on the bottle label comes out garbled and the fur blurs where it meets the frosted glass."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Flocked, furry packaging is a treatment you rarely see; it gives the familiar Matisse-style cut-out shapes a fresh tactile twist and avoids a stock AI look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The pair reads at once: the bottle's blue label block holds the product name, the box carries the pattern, and the small wordmark sits quietly at the bottom."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Blue, green and pale-pink fur, the same cut-out shapes and one sans-serif clearly tie the bottle and the box together, set against a complementary green and pink backdrop."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: give the material the texture the brand promises (a soft product in a soft pack), and run a bold pattern off the box edges so it reads as one continuous surface."
+          }
+        },
+        "at": "2026-12-06T09:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: craft 3 (The fur texture, the cut-out shapes wrapping the box edges and the small sans-serif labels are handled well, but the brand name on the bottle label comes out garbled and the fur blurs where it meets the frosted glass.); concept 4 (One clear idea: the packaging itself is plush and furry, so 'soft touch formula', 'Warm Self Care' and the Purrr Furrr name are something you feel as well as read.)",
+        "input": "post photo 1 (design rubric, STILL_INPUT)",
+        "by": "AI still-life batch screening 2026-12-06"
+      }
+    },
+    {
+      "id": "2011455765970653268",
+      "url": "https://x.com/Dari_Designs/status/2011455765970653268",
+      "handle": "Dari_Designs",
+      "author": "Daria_Surkova",
+      "publishedAt": "2026-01-14",
+      "likes": 1600,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI still-life batch (2026-12-06)",
+      "status": "published",
+      "entry": "x-dari_designs-653268-02",
+      "reviewedAt": "2026-12-07",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "vetoes": [],
+        "total": 33,
+        "max": 45,
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: thick hand-painted blobs on a cream label, with the blue blobs picking up the cobalt glass so the label and the bottle read as one piece."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The impasto brush texture holds up close, the five shapes are balanced in the space and the small handwritten type sits neatly in two corners; only the type is a little weak next to the paint."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Naive painted-shape labels in a Matisse cut-out mood are a familiar craft-spirits trend; tying the palette to the glass helps, but the treatment is not new."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "A set of painted shapes in three colours could easily become new flavours, posters or a shipping box by rearranging the blobs."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The red, cobalt and black paint, the handwritten type and the cork-and-cream materials form one coherent system in this picture."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: echo the colour of the container in the label artwork, and let the handwritten type match the brush marks."
+          }
+        },
+        "reason": "Score 33/45 → review. Weakest: originality 3 (Naive painted-shape labels in a Matisse cut-out mood are a familiar craft-spirits trend; tying the palette to the glass helps, but the treatment is not new.); learnability 3 (Worth taking away: echo the colour of the container in the label artwork, and let the handwritten type match the brush marks.)",
+        "at": "2026-12-06T09:00:00.000Z",
+        "input": "post photo 2 (design rubric, STILL_INPUT); photo 1 scored 28",
+        "by": "AI still-life batch screening 2026-12-06",
+        "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+      }
+    },
+    {
+      "id": "2117278213068181634",
+      "url": "https://x.com/valentingalmand/status/2117278213068181634",
+      "handle": "valentingalmand",
+      "author": "hey.Valentin 👋",
+      "publishedAt": "2026-11-02",
+      "likes": 655,
+      "capturedAt": "2026-12-06T09:00:00.000Z",
+      "query": "hand-curated AI design batch 4 (2026-12-06)",
+      "status": "published",
+      "entry": "x-valentingalmand-181634",
+      "reviewedAt": "2026-12-07",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 3,
+            "reason": "The splash is just the Snatch wordmark on lime with a small Sorare credit at the bottom, so it reads at once; but the card's first frame is the iOS App Library, not the work itself."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The redrawn wordmark is crisp, and the exit's stacked lime bands with a sparkle look deliberate and match the brand; the in-app screen behind it is tidy."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The animation loops until the server answers, then plays its exit, so the load wait is tied to a real event instead of a fixed timer."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The lime from the splash shows up again in the card value strips of the draft screen, but we see too few frames to judge the whole system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A clear, reusable pattern: a looping idle state while loading and a separate exit when data is ready, built as one Rive state machine."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "An animated splash is a familiar kind of screen; the banded exit has its own character but it is not a new idea."
+          }
+        },
+        "at": "2026-12-06T06:38:26.886Z",
+        "reason": "Score 32/45 → review. Weakest: clarity 3 (The splash is just the Snatch wordmark on lime with a small Sorare credit at the bottom, so it reads at once; but the card's first frame is the iOS App Library, not the work itself.); consistency 3 (The lime from the splash shows up again in the card value strips of the draft screen, but we see too few frames to judge the whole system.)",
+        "input": "five frames of the screen recording (product rubric)",
+        "by": "AI design batch 4 screening 2026-12-06",
+        "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+      }
+    },
     {
       "id": "2128378214708076945",
       "url": "https://x.com/RoxaHQ/status/2128378214708076945",
@@ -13116,482 +14522,6 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
-    },
-    {
-      "id": "2125124936436224068",
-      "url": "https://x.com/YoheiFrame/status/2125124936436224068",
-      "handle": "YoheiFrame",
-      "author": "YOHEI SUDO",
-      "publishedAt": "2026-11-24",
-      "likes": 8,
-      "capturedAt": "2026-12-06T10:00:00.000Z",
-      "query": "manual batch 5 (2026-12-06, timeline of @YoheiFrame from the #421 author list, read by hand; AI evidence: #AIMV #AI音楽 and the bio \"AIアニメ・映像制作\")",
-      "status": "published",
-      "entry": "x-yoheiframe-224068",
-      "reviewedAt": "2026-12-06",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 31,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A gang hunting an angelic kitten that turns out to be a tiger: a one-line premise with a payoff."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "A three-and-a-half-minute song with the chase, the traps and the reveal."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The boss, the three henchmen and the kitten keep their masks and colours from shot to shot."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Characters and a noir-musical world of the author's own."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Fun to watch, but the story is told lightly and the post reached few people."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-12-06T10:00:00.000Z",
-        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Fun to watch, but the story is told lightly and the post reached few people.); idea 4 (A gang hunting an angelic kitten that turns out to be a tiger: a one-line premise with a payoff.)"
-      }
-    },
-    {
-      "id": "2094500472539279433",
-      "url": "https://x.com/JulienPrevostFR/status/2094500472539279433",
-      "handle": "JulienPrevostFR",
-      "author": "Julien Prevost｜AI Filmmaker",
-      "publishedAt": "2026-08-31",
-      "likes": 1611,
-      "capturedAt": "2026-12-06T10:00:00.000Z",
-      "query": "manual batch 5 (2026-12-06, timeline of @JulienPrevostFR from the #421 author list, read by hand)",
-      "status": "published",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 33,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A man who lives inside other people's bodies: a strong premise told through faces."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Six minutes from the first jump to the hospital bed and the credits."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "Faces, light and texture read as live action, with no visible warping in the frames seen."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Its own premise and treatment, not a stock look."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Intense and moving, but abstract on first watch."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-12-06T10:00:00.000Z",
-        "reason": "Score 33/40 → accept. Weakest: shareability 3 (Intense and moving, but abstract on first watch.); idea 4 (A man who lives inside other people's bodies: a strong premise told through faces.)"
-      },
-      "entry": "x-julienprevostfr-279433",
-      "reviewedAt": "2026-12-06",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2126172093297623444",
-      "url": "https://x.com/muchu2922/status/2126172093297623444",
-      "handle": "muchu2922",
-      "author": "muchu(むちゅ) AIクリエイター",
-      "publishedAt": "2026-11-27",
-      "likes": 19,
-      "capturedAt": "2026-12-06T10:00:00.000Z",
-      "query": "manual batch 5 (2026-12-06, timeline of @muchu2922 from the #421 author list, read by hand)",
-      "status": "published",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 31,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "A girl sets out to destroy an artificial sun to bring back the night: a clear, bold premise."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Six minutes with the arrest, the journey in and the stars at the end."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The girl and the old guard stay consistent; the retro film look holds."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A world and heroine of the author's own."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Striking but quiet, and the post reached few people."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-12-06T10:00:00.000Z",
-        "reason": "Score 31/40 → accept. Weakest: shareability 3 (Striking but quiet, and the post reached few people.); idea 4 (A girl sets out to destroy an artificial sun to bring back the night: a clear, bold premise.)"
-      },
-      "entry": "x-muchu2922-623444",
-      "reviewedAt": "2026-12-06",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2094341580190896255",
-      "url": "https://x.com/NemPerez/status/2094341580190896255",
-      "handle": "NemPerez",
-      "author": "Nem Perez",
-      "publishedAt": "2026-08-31",
-      "likes": 2796,
-      "capturedAt": "2026-12-06T10:00:00.000Z",
-      "query": "manual batch 5 (2026-12-06, timeline of @NemPerez from the #421 author list, read by hand)",
-      "status": "rejected",
-      "screening": {
-        "rubric": "video",
-        "band": "accept",
-        "total": 33,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 4,
-            "reason": "The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story."
-          },
-          "completeness": {
-            "score": 4,
-            "reason": "Five minutes from the shipwreck to the hall, a complete arc."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "Faces, armour, sea and firelight read as live action across shots."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "An epic-film look close to what models produce for antiquity."
-          },
-          "shareability": {
-            "score": 4,
-            "reason": "An epic anyone knows, told with feeling."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-12-06T10:00:00.000Z",
-        "reason": "Score 33/40 → accept. Weakest: originality 3 (An epic-film look close to what models produce for antiquity.); idea 4 (The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story.)"
-      },
-      "reason": "Rejected by the owner from the review band: shock: it ends on a nude, blood-covered Odysseus (owner 2026-12-06). Screening said: Held for the owner: held on taste: it ends on a bare-chested, blood-covered Odysseus after the slaughter of the suitors, and the post pitches itself against a current film adaptation and tags the model's owner. Score 33/40 → accept. Weakest: originality 3 (An epic-film look close to what models produce for antiquity.); idea 4 (The Odyssey told from Nausicaa's court, the part adaptations drop: a clear angle on a known story.)",
-      "reviewedAt": "2026-12-06",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "2119456312123621834",
-      "url": "https://x.com/MetacoGen/status/2119456312123621834",
-      "handle": "MetacoGen",
-      "author": "MΞTΛCO",
-      "publishedAt": "2026-11-08",
-      "likes": 230,
-      "capturedAt": "2026-12-06T10:00:00.000Z",
-      "query": "manual batch 5 (2026-12-06, timeline of @MetacoGen from the #421 author list, read by hand)",
-      "status": "rejected",
-      "screening": {
-        "rubric": "video",
-        "band": "review",
-        "total": 29,
-        "max": 40,
-        "vetoes": [],
-        "scores": {
-          "idea": {
-            "score": 3,
-            "reason": "A crash-test run in a hot rod: a scene from a series more than a premise."
-          },
-          "completeness": {
-            "score": 3,
-            "reason": "Forty-eight seconds, one sequence without a full arc."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "Characters, cars and the city hold one strong stylised look."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A look and cast of the author's own."
-          },
-          "shareability": {
-            "score": 3,
-            "reason": "Fun to watch, but needs the series to mean much."
-          }
-        },
-        "ai": {
-          "generated": true,
-          "humanChoices": true
-        },
-        "at": "2026-12-06T10:00:00.000Z",
-        "reason": "Score 29/40 → review. Weakest: idea 3 (A crash-test run in a hot rod: a scene from a series more than a premise.); completeness 3 (Forty-eight seconds, one sequence without a full arc.)"
-      },
-      "reason": "Rejected by the owner from the review band: below the bar: a stylish scene, not a story (owner 2026-12-06). Screening said: Held for the owner: review band (29): stylish, but under a minute and more a scene than a story; the post itself says nothing about AI (the AI evidence is the author note in x-discovery.json). Score 29/40 → review. Weakest: idea 3 (A crash-test run in a hot rod: a scene from a series more than a premise.); completeness 3 (Forty-eight seconds, one sequence without a full arc.)",
-      "reviewedAt": "2026-12-06",
-      "decidedBy": "owner"
-    },
-    {
-      "id": "1867300835740594290",
-      "url": "https://x.com/nickfloats/status/1867300835740594290",
-      "handle": "nickfloats",
-      "author": "Nick St. Pierre",
-      "publishedAt": "2024-12-12",
-      "likes": 404,
-      "capturedAt": "2026-12-06T09:00:00.000Z",
-      "query": "hand-curated AI design batch 4 (2026-12-06)",
-      "status": "rejected",
-      "reason": "23/45 on the design rubric (below the craft floor): a Midjourney watercolour icon set for a wellness client; scale, framing and backgrounds vary between icons and two subjects repeat, so it reads as raw generations rather than a finished set",
-      "reviewedAt": "2026-12-06"
-    },
-    {
-      "id": "1996261614379511858",
-      "url": "https://x.com/AllaAisling/status/1996261614379511858",
-      "handle": "AllaAisling",
-      "author": "Alexandra Aisling",
-      "publishedAt": "2025-12-03",
-      "likes": 83,
-      "capturedAt": "2026-12-06T09:00:00.000Z",
-      "query": "hand-curated AI design batch 4 (2026-12-06)",
-      "status": "rejected",
-      "reason": "promo: a Firefly Boards brand campaign whose post ends in an 'unlimited image generations' offer link",
-      "reviewedAt": "2026-12-06"
-    },
-    {
-      "id": "1998776294490673329",
-      "url": "https://x.com/Dari_Designs/status/1998776294490673329",
-      "handle": "Dari_Designs",
-      "author": "Daria_Surkova",
-      "publishedAt": "2025-12-11",
-      "likes": 909,
-      "capturedAt": "2026-12-06T09:00:00.000Z",
-      "query": "hand-curated AI still-life batch (2026-12-06)",
-      "status": "published",
-      "entry": "x-dari_designs-673329-01",
-      "reviewedAt": "2026-12-06",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The woodcarving idea is clear: folk flowers stand in raised layers over a gouged black ground, as if cut from wood, and the motif fills a window framed by the green box."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The layered relief, the paper grain and the mirrored composition hold up close; the spaced-out 'U NIQUE' line and the pseudo-letter monogram are slightly loose."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Folk florals are familiar, but rendering them as stacked, carved relief layers with rainbow arches gives a tactile look that is not stock packaging."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The illustration clearly leads and the copy sits quietly in the corners; extensibility is scored here instead, and with only one box visible it is held at 3: the modular, symmetric motif looks like it would carry to other flavours but is not shown."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "A tight palette of green, orange, blue and pink is shared by the box, the flowers and the background, with one grotesque typeface throughout."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two techniques worth taking: simulating carved relief by stacking flat colour layers over a textured dark ground, and framing a symmetrical folk motif inside a window in the box."
-          }
-        },
-        "at": "2026-12-06T09:00:00.000Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The illustration clearly leads and the copy sits quietly in the corners; extensibility is scored here instead, and with only one box visible it is held at 3: the modular, symmetric motif looks like it would carry to other flavours but is not shown.); concept 4 (The woodcarving idea is clear: folk flowers stand in raised layers over a gouged black ground, as if cut from wood, and the motif fills a window framed by the green box.)",
-        "input": "post photo 1 (design rubric, STILL_INPUT)",
-        "by": "AI still-life batch screening 2026-12-06"
-      }
-    },
-    {
-      "id": "2002420410856652950",
-      "url": "https://x.com/Dari_Designs/status/2002420410856652950",
-      "handle": "Dari_Designs",
-      "author": "Daria_Surkova",
-      "publishedAt": "2025-12-21",
-      "likes": 335,
-      "capturedAt": "2026-12-06T09:00:00.000Z",
-      "query": "hand-curated AI still-life batch (2026-12-06)",
-      "status": "published",
-      "entry": "x-dari_designs-652950-01",
-      "reviewedAt": "2026-12-06",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 34,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea: the packaging itself is plush and furry, so 'soft touch formula', 'Warm Self Care' and the Purrr Furrr name are something you feel as well as read."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "The fur texture, the cut-out shapes wrapping the box edges and the small sans-serif labels are handled well, but the brand name on the bottle label comes out garbled and the fur blurs where it meets the frosted glass."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Flocked, furry packaging is a treatment you rarely see; it gives the familiar Matisse-style cut-out shapes a fresh tactile twist and avoids a stock AI look."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The pair reads at once: the bottle's blue label block holds the product name, the box carries the pattern, and the small wordmark sits quietly at the bottom."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Blue, green and pale-pink fur, the same cut-out shapes and one sans-serif clearly tie the bottle and the box together, set against a complementary green and pink backdrop."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two takeaways: give the material the texture the brand promises (a soft product in a soft pack), and run a bold pattern off the box edges so it reads as one continuous surface."
-          }
-        },
-        "at": "2026-12-06T09:00:00.000Z",
-        "reason": "Score 34/45 → accept. Weakest: craft 3 (The fur texture, the cut-out shapes wrapping the box edges and the small sans-serif labels are handled well, but the brand name on the bottle label comes out garbled and the fur blurs where it meets the frosted glass.); concept 4 (One clear idea: the packaging itself is plush and furry, so 'soft touch formula', 'Warm Self Care' and the Purrr Furrr name are something you feel as well as read.)",
-        "input": "post photo 1 (design rubric, STILL_INPUT)",
-        "by": "AI still-life batch screening 2026-12-06"
-      }
-    },
-    {
-      "id": "2117278213068181634",
-      "url": "https://x.com/valentingalmand/status/2117278213068181634",
-      "handle": "valentingalmand",
-      "author": "hey.Valentin 👋",
-      "publishedAt": "2026-11-02",
-      "likes": 655,
-      "capturedAt": "2026-12-06T09:00:00.000Z",
-      "query": "hand-curated AI design batch 4 (2026-12-06)",
-      "status": "published",
-      "entry": "x-valentingalmand-181634",
-      "reviewedAt": "2026-12-07",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "product",
-        "band": "review",
-        "total": 32,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "clarity": {
-            "score": 3,
-            "reason": "The splash is just the Snatch wordmark on lime with a small Sorare credit at the bottom, so it reads at once; but the card's first frame is the iOS App Library, not the work itself."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The redrawn wordmark is crisp, and the exit's stacked lime bands with a sparkle look deliberate and match the brand; the in-app screen behind it is tidy."
-          },
-          "interaction": {
-            "score": 4,
-            "reason": "The animation loops until the server answers, then plays its exit, so the load wait is tied to a real event instead of a fixed timer."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "The lime from the splash shows up again in the card value strips of the draft screen, but we see too few frames to judge the whole system."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "A clear, reusable pattern: a looping idle state while loading and a separate exit when data is ready, built as one Rive state machine."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "An animated splash is a familiar kind of screen; the banded exit has its own character but it is not a new idea."
-          }
-        },
-        "at": "2026-12-06T06:38:26.886Z",
-        "reason": "Score 32/45 → review. Weakest: clarity 3 (The splash is just the Snatch wordmark on lime with a small Sorare credit at the bottom, so it reads at once; but the card's first frame is the iOS App Library, not the work itself.); consistency 3 (The lime from the splash shows up again in the card value strips of the draft screen, but we see too few frames to judge the whole system.)",
-        "input": "five frames of the screen recording (product rubric)",
-        "by": "AI design batch 4 screening 2026-12-06",
-        "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
-      }
-    },
-    {
-      "id": "2011455765970653268",
-      "url": "https://x.com/Dari_Designs/status/2011455765970653268",
-      "handle": "Dari_Designs",
-      "author": "Daria_Surkova",
-      "publishedAt": "2026-01-14",
-      "likes": 1600,
-      "capturedAt": "2026-12-06T09:00:00.000Z",
-      "query": "hand-curated AI still-life batch (2026-12-06)",
-      "status": "published",
-      "entry": "x-dari_designs-653268-02",
-      "reviewedAt": "2026-12-07",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "vetoes": [],
-        "total": 33,
-        "max": 45,
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea: thick hand-painted blobs on a cream label, with the blue blobs picking up the cobalt glass so the label and the bottle read as one piece."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The impasto brush texture holds up close, the five shapes are balanced in the space and the small handwritten type sits neatly in two corners; only the type is a little weak next to the paint."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Naive painted-shape labels in a Matisse cut-out mood are a familiar craft-spirits trend; tying the palette to the glass helps, but the treatment is not new."
-          },
-          "extensibility": {
-            "score": 4,
-            "reason": "A set of painted shapes in three colours could easily become new flavours, posters or a shipping box by rearranging the blobs."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The red, cobalt and black paint, the handwritten type and the cork-and-cream materials form one coherent system in this picture."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Worth taking away: echo the colour of the container in the label artwork, and let the handwritten type match the brush marks."
-          }
-        },
-        "reason": "Score 33/45 → review. Weakest: originality 3 (Naive painted-shape labels in a Matisse cut-out mood are a familiar craft-spirits trend; tying the palette to the glass helps, but the treatment is not new.); learnability 3 (Worth taking away: echo the colour of the container in the label artwork, and let the handwritten type match the brush marks.)",
-        "at": "2026-12-06T09:00:00.000Z",
-        "input": "post photo 2 (design rubric, STILL_INPUT); photo 1 scored 28",
-        "by": "AI still-life batch screening 2026-12-06",
-        "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
       }
     }
   ]
