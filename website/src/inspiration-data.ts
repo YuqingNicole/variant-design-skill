@@ -11010,6 +11010,54 @@ export const inspirationItems = [
       "text": "前端电影票夹！",
       "hasMedia": true
     }
+  },
+  {
+    "id": "discarchive",
+    "name": "DISC™",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://discarchive.art/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把实体CD的收藏仪式搬进浏览器，按年份翻看3D光盘盒档案。素材：线框CD盒加载页“Calibrating bevel topology”与34%计数 → 弧形年份标尺2001–2019，“09 / 16 Murkrelay ARC-009”与大标题“Plastic Tide”，旁边是透明光盘盒 → 漂浮的光盘盒压在大号衬线文字“…the quiet ritual of holding a compact disc.”上，下方是“About author”按钮。手法：先用线框模型作加载，再换成写实的玻璃材质；弧形刻度尺当时间导航；等宽元数据配粗黑体标题；黑底单色，只用黄色奖章点缀。",
+      "en": "Idea: Bring the ritual of a physical CD collection into the browser as a 3D archive you browse by year. Elements: wireframe CD case loader with 'Calibrating bevel topology' and a 34% counter → curved year ruler 2001–2019, '09 / 16 Murkrelay ARC-009' and the big title 'Plastic Tide' beside a clear jewel case → floating cases over the large serif line '…the quiet ritual of holding a compact disc.' with an 'About author' button. Technique: a wireframe model as the loader, swapped for realistic glass; a curved tick ruler as the timeline; mono metadata with a heavy grotesk title; black and white with only a yellow badge as accent."
+    },
+    "application": {
+      "zh": "音乐或藏品档案站：用弧形年份刻度尺作导航，配写实3D实物，让浏览像翻实体收藏。",
+      "en": "Music or collection archives: use a curved year ruler as navigation with realistic 3D objects, so browsing feels like flipping through a real collection."
+    },
+    "publisher": "DISC™",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T07:10:25.423Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/disc-archive"
+  },
+  {
+    "id": "contralabs",
+    "name": "Creative Intelligence Report 2026 by Contra Labs",
+    "category": "landing",
+    "tag": "Knowledge",
+    "url": "https://contralabs.com/creative-intelligence-report-2026",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把一份关于AI与创意行业的调研报告，做成一段从花园走进星空的电影式开场。素材：①巨大衬线标题“Intelligence 2026”压在花丛与金色溪流的场景上 → ②金色粒子散成深绿色的星空 → ③导航栏出现，居中标题“The largest creative industry report on AI adoption”，下方是说明文字和左侧的进度圆点。手法：随滚动从有光的场景渐变为粒子再到纯色底，全程只用深绿和金色两种色调；纤细的大号衬线标题搭配小号无衬线导航和胶囊按钮。",
+      "en": "Idea: Turn a survey report on AI in the creative industry into a cinematic opening that moves from a garden into a starfield. Elements: ① a huge serif 'Intelligence 2026' over flowers and a glowing golden stream → ② the gold dissolves into a dark-green starfield → ③ the nav appears with the centred headline 'The largest creative industry report on AI adoption', a short intro and side progress dots. Technique: On scroll the lit scene fades to particles, then to a flat background, kept to dark green and gold throughout; a thin large serif headline sits against a small sans nav and pill buttons."
+    },
+    "application": {
+      "zh": "报告或活动的落地页：先用一段有氛围的场景随滚动溶解，再让一句标题在留白中出现",
+      "en": "Report or campaign landing pages: let an atmospheric scene dissolve on scroll, then bring in one headline surrounded by empty space"
+    },
+    "publisher": "Creative Intelligence Report 2026 by Contra Labs",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-08",
+    "addedAt": "2026-12-08T07:10:25.423Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/creative-intelligence-report-2026/19611/"
   }
 ];
 
