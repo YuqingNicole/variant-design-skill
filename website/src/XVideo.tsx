@@ -15,7 +15,17 @@ export const sizedPoster=(url:string)=>{try{const u=new URL(url);return u.hostna
 // video.twimg.com refuses requests carrying another site's referrer, and <video> has no per-element
 // referrerpolicy, so the document drops it before the first video loads (outbound links already use noreferrer).
 function dropReferrer(){if(document.querySelector('meta[name="referrer"]'))return;const m=document.createElement('meta');m.name='referrer';m.content='no-referrer';document.head.appendChild(m)}
-export function XVideo({media,fallback,controls=false}:{media:VideoMedia;fallback?:ReactNode;controls?:boolean}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
+// Autoplay is capped across the page: a feed of 30 cards must not decode 30 streams. Starting one more pauses the one started longest ago
+// (its poster and play glyph stay), and it resumes the next time its card is seen.
+// The cap counts cards on screen first: a card that is in view keeps playing, and only one that has scrolled away is paused to make room.
+const MAX_PLAYING=12;const playingNow=new Set<HTMLVideoElement>(),inView=new Set<HTMLVideoElement>();
+function claim(v:HTMLVideoElement){playingNow.delete(v);playingNow.add(v);for(const other of playingNow){if(playingNow.size<=MAX_PLAYING)break;if(other===v||inView.has(other))continue;playingNow.delete(other);other.pause()}}
+export function XVideo({media,fallback,controls=false,onFail,onReady}:{media:VideoMedia;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
+ // `playing` tells whether the file is moving; `still` is reduced motion; `stalled` is set when play() is refused for a reason other than a pause.
+ // The play glyph shows only where the file will not move on its own (reduced motion, or a refused autoplay): a card waiting its turn shows none.
+ const [playing,setPlaying]=useState(false),[stalled,setStalled]=useState(false),[still,setStill]=useState(false);
+ useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>setStill(m.matches);sync();m.addEventListener('change',sync);return()=>m.removeEventListener('change',sync)},[]);
+ const fail=()=>{setFailed(true);onFail?.()};
  // Poster sources in order: the image service resizing X's original (reachable where pbs.twimg.com is not), then X's own
  // small WebP directly; past the last one the fallback shows.
  const viaService=proxied(media.poster,640),direct=sizedPoster(media.poster);const sources=viaService===media.poster?[direct]:[viaService,direct];
@@ -23,24 +33,34 @@ export function XVideo({media,fallback,controls=false}:{media:VideoMedia;fallbac
  // The probe and the <img> can both fail on one source; either moves past it once, never twice.
  const next=()=>setTries(t=>t<=at?at+1:t);
  // <video poster> reports no load error, so each source is probed on its own (the browser reuses the response).
- useEffect(()=>{if(posterFailed)return;let live=true;const img=new Image();img.referrerPolicy='no-referrer';img.onerror=()=>{if(live)next()};img.src=poster;return()=>{live=false;img.onerror=null}},[poster,posterFailed]);
+ useEffect(()=>{if(posterFailed){onFail?.();return}let live=true;const img=new Image();img.referrerPolicy='no-referrer';img.onerror=()=>{if(live)next()};img.src=poster;return()=>{live=false;img.onerror=null}},[poster,posterFailed]);
  useEffect(()=>{const v=ref.current;if(!v)return;dropReferrer();
   if(typeof IntersectionObserver==='undefined')return;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');let visible=false;
   // Reduced motion stops automatic playback only: with controls the file is still attached, so the visitor can press play.
   if(controls&&motion.matches)v.src=media.video!;
   // Under reduced motion a video with controls is the visitor's to start and stop; the observers leave it alone.
-  const play=()=>{if(controls&&motion.matches)return;if(visible&&!motion.matches&&!document.hidden&&v.getAttribute('src'))v.play().catch(()=>{});else v.pause()};
+  const play=()=>{if(controls&&motion.matches)return;if(visible&&!motion.matches&&!document.hidden&&v.getAttribute('src')){claim(v);v.play().catch(err=>{// A pause that arrives first aborts the play on purpose; anything else is a refused autoplay the glyph has to show.
+    if(err?.name!=='AbortError'){console.warn(`Video play was refused: ${err?.name ?? 'unknown'}`);setStalled(true)}})}else{playingNow.delete(v);v.pause()}};
+  const release=()=>{playingNow.delete(v);v.pause();v.removeAttribute('src');v.load()};
   const attach=()=>{if(!motion.matches&&!v.getAttribute('src'))v.src=media.video!;play()};
-  const near=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!motion.matches)attach()},{rootMargin:'600px 0px'});near.observe(v);
-  const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.25;if(visible)attach();else play()},{threshold:[0,.25]});io.observe(v);
-  const preference=()=>{if(motion.matches){v.pause();if(!controls){v.removeAttribute('src');v.load()}}else{near.unobserve(v);near.observe(v);if(visible)attach()}};
-  motion.addEventListener('change',preference);document.addEventListener('visibilitychange',play);
-  return()=>{near.disconnect();io.disconnect();motion.removeEventListener('change',preference);document.removeEventListener('visibilitychange',play);v.pause();v.removeAttribute('src');v.load()}},[media.video,controls]);
+  // Far off screen (beyond the 600px margin) the file is released, so a long feed holds only the sources near the viewport.
+  const near=new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!motion.matches)attach()}else if(!visible&&!controls)release()},{rootMargin:'600px 0px'});near.observe(v);
+  const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.25;if(visible){inView.add(v);attach()}else{inView.delete(v);play()}},{threshold:[0,.25]});io.observe(v);
+  const preference=()=>{if(motion.matches){playingNow.delete(v);v.pause();if(!controls){v.removeAttribute('src');v.load()}}else{near.unobserve(v);near.observe(v);if(visible)attach()}};
+  const paused=()=>playingNow.delete(v);
+  motion.addEventListener('change',preference);document.addEventListener('visibilitychange',play);v.addEventListener('pause',paused);
+  return()=>{near.disconnect();io.disconnect();motion.removeEventListener('change',preference);document.removeEventListener('visibilitychange',play);v.removeEventListener('pause',paused);playingNow.delete(v);inView.delete(v);v.pause();v.removeAttribute('src');v.load()}},[media.video,controls]);
  if(posterFailed&&fallback)return <>{fallback}</>;
  // A <video> without its file yet lays out at the default 300×150, not at its width/height attributes, so the box would change
  // size once the file attaches and push everything below it (CLS). --ar carries the stored proportions, and it is in the
  // prerendered HTML; styles that size the element read it (the feed's masonry covers, the detail player).
  const ratio={'--ar':`${media.width}/${media.height}`} as CSSProperties;
+ // The glyph is decorative: the card is a link, and the visitor opens the work to play it with controls.
+ const glyph=media.video&&!controls&&!playing&&(still||stalled)?<span className="insp-vcard-play" aria-hidden="true"/>:null;
  return failed||!media.video?<img className="insp-vcard-media" style={ratio} src={poster} width={media.width} height={media.height} alt="" loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" onError={next}/>
-  :<video ref={ref} className="insp-vcard-media" style={ratio} poster={poster} width={media.width} height={media.height} muted loop playsInline controls={controls} preload="metadata" onError={()=>setFailed(true)}/>}
+  :<>
+   <video ref={ref} className="insp-vcard-media" style={ratio} poster={poster} width={media.width} height={media.height} muted loop playsInline controls={controls} preload="metadata" onLoadedData={()=>onReady?.()} onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEmptied={()=>setPlaying(false)} onError={fail}/>
+   {glyph}
+  </>;
+}

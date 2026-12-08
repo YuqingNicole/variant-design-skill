@@ -15,6 +15,7 @@ import "./capability-showcase.css";
 import "./expressive-directions.css";
 import "./content-pages.css";
 import "./inspiration.css";
+import "./videos.css";
 import "./library.css";
 import "./home.css";
 import "./paper-landing.css";

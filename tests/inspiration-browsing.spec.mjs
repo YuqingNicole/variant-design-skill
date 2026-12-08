@@ -185,3 +185,117 @@ for(const mode of ['modal','page'])test(`rapid detail arrows preserve every navi
  await arrows('ArrowLeft',2);await expect(page).toHaveURL(new RegExp(`/inspiration/${list[3].id}\\?`));
  await page.keyboard.press('Escape');await expect(page).toHaveURL(/\/browse\/web\?sort=curated$/);await expect(page.locator('.insp-feed')).toBeVisible();
 });
+
+// Videos (2026-12-08): the compact masthead, the wider gallery, the screening room, its copy and keyboard rules, and the phone search.
+const videoItems=items.filter(i=>pageOfItem(i)==='videos');
+const noteIds=videoItems.filter(i=>['想法：','素材：','手法：'].every(l=>i.focus.zh.includes(l))).map(i=>i.id);
+const mediaIds=new Set(Object.keys(JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json',import.meta.url),'utf8'))));
+test('Videos: the first row of videos is on the first 1440x900 screen, and the rights line closes the page',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');
+ const first=page.locator('.insp-own .insp-card').first();await expect(first.locator('.insp-card-meta b')).toBeVisible();
+ const box=await first.locator('.insp-card-meta b').boundingBox();expect(box.y+box.height).toBeLessThanOrEqual(900);
+ await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end .insp-end-rights')).toBeVisible();
+ // the title row, the bar and the gallery share one left and right edge (the 1680px shell)
+ const edges=await page.evaluate(()=>['.insp-head .insp-title','.insp-bar>.site-shell','.insp-own'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.right]}));
+ for(const [left,right] of edges){expect(Math.abs(left-edges[0][0])).toBeLessThan(1);expect(Math.abs(right-edges[0][1])).toBeLessThan(1)}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+});
+test('Videos: the gallery has four columns at 1440, five at 1920, two on phones and one at 320',async({page})=>{
+ // Columns are the distinct left edges of the cards on the first row (masonry keeps each card in its column).
+ const columns=async(width)=>{await page.setViewportSize({width,height:900});await page.goto('/zh/browse/videos');await expect(page.locator('.insp-own .insp-card').first()).toBeVisible();return page.locator('.insp-own .insp-card').evaluateAll(lis=>new Set(lis.map(li=>Math.round(li.getBoundingClientRect().left))).size)};
+ expect(await columns(1440)).toBe(4);expect(await columns(1920)).toBe(5);expect(await columns(390)).toBe(2);expect(await columns(320)).toBe(1);
+});
+test('Videos on phones: search and sort are reachable from the page',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/zh/browse/videos');
+ await expect(page.locator('.search-dock .insp-search-open')).toBeVisible();await expect(page.locator('.insp-result-select')).toBeVisible();
+});
+test('Videos: an empty search says so and offers a way out',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos?q=zzzzqqqq');
+ const empty=page.locator('.inspiration-empty');await expect(empty).toBeVisible();await expect(empty.locator('.insp-empty-title')).toContainText('zzzzqqqq');await expect(empty.getByRole('button',{name:'清除筛选'})).toBeVisible();await expect(empty.locator('.insp-empty-types button')).not.toHaveCount(0);
+});
+test('Videos: the screening room puts the stage beside the notes on desktop and above them on phones, with the three labelled notes',async({page})=>{
+ const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
+ await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);
+ const stage=await page.locator('.insp-stage').boundingBox(),notes=await page.locator('.insp-detail-notes').boundingBox();
+ expect(stage.x+stage.width).toBeLessThanOrEqual(notes.x);expect(notes.width).toBeGreaterThanOrEqual(340);expect(notes.width).toBeLessThanOrEqual(420);
+ await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveText(['想法','素材','手法']);
+ await page.setViewportSize({width:390,height:844});await page.goto(`/zh/inspiration/${id}`);
+ const phoneStage=await page.locator('.insp-stage').boundingBox(),phoneNotes=await page.locator('.insp-detail-notes').boundingBox();
+ expect(phoneStage.y).toBeLessThan(phoneNotes.y);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+});
+test('Videos: copy link confirms once per click and, when the clipboard refuses, offers the address to copy by hand',async({page,context})=>{
+ const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
+ await context.grantPermissions(['clipboard-read','clipboard-write']);await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);
+ await page.getByRole('button',{name:'复制链接'}).click();await page.getByRole('button',{name:'链接已复制'}).click();
+ await expect(page.getByRole('button',{name:'链接已复制'})).toBeVisible();
+ expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain(`/zh/inspiration/${id}`);
+ const refused=await context.newPage();
+ await refused.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('denied'))}})});
+ await refused.setViewportSize({width:1440,height:900});await refused.goto(`/zh/inspiration/${id}`);
+ await refused.getByRole('button',{name:'复制链接'}).click();await expect(refused.getByRole('alert')).toContainText('没能自动复制');
+ await expect(refused.locator('.insp-copy-fallback input')).toHaveValue(new RegExp(`/zh/inspiration/${id}$`));
+});
+test('Videos: arrow keys belong to a focused video and do not step to the next work',async({page})=>{
+ const id=noteIds.find(n=>mediaIds.has(n));test.skip(!id,'no video with a file carries the note labels');
+ await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);
+ const video=page.locator('.insp-stage video');await expect(video).toHaveCount(1);await video.focus();
+ await page.keyboard.press('ArrowRight');expect(new URL(page.url()).pathname).toBe(`/zh/inspiration/${id}`);
+});
+test('paging moves keyboard focus to the new page',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh');
+ const next=page.getByRole('button',{name:'第 2 页'});test.skip(await next.count()===0,'the home has one page');
+ await next.click();await expect(page.locator('.inspiration-count[tabindex="-1"]')).toBeFocused();
+});
+const enNoteIds=videoItems.filter(i=>['Idea','Elements','Technique'].every(l=>i.focus.en.includes(l))).map(i=>i.id);
+test('Videos: the English screening room labels its notes Idea, Elements and Technique, at 16px',async({page})=>{
+ const id=enNoteIds[0];test.skip(!id,'no video carries the three English note labels');
+ await page.setViewportSize({width:1440,height:900});await page.goto(`/en/inspiration/${id}`);
+ await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveText(['Idea','Elements','Technique']);
+ // The labels are one kind of heading: the first two are hidden visually but stay in the tree for screen readers.
+ await expect(page.locator('.insp-detail-notes dt').first()).toHaveClass(/insp-visually-hidden/);
+ expect(await page.locator('.insp-note p').first().evaluate(e=>getComputedStyle(e).fontSize)).toBe('16px');
+});
+test('Videos: dark mode keeps the screening room on an ink stage and the page without overflow',async({page})=>{
+ const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
+ await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);
+ await expect(page.locator('.insp-stage')).toBeVisible();
+ expect(await page.locator('.insp-stage').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(29, 31, 35)');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+});
+test('Videos: reduced motion shows the play glyph in place of autoplay and attaches no video file',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');
+ const cards=page.locator('.insp-own .insp-vcard');await expect(cards.first()).toBeVisible();
+ await expect(cards.locator('.insp-vcard-play').first()).toBeVisible();
+ expect(await cards.locator('video').evaluateAll(vs=>vs.filter(v=>v.getAttribute('src')||v.currentSrc).length)).toBe(0);
+});
+test('Videos: a failed section chunk says so and the retry loads the cards',async({page})=>{
+ let blocked=true;await page.route(/section-videos-[^/]*\.js/,r=>blocked?r.abort():r.continue());
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');
+ const alert=page.locator('.insp-state[role=alert]');await expect(alert).toBeVisible();
+ blocked=false;await alert.getByRole('button',{name:'重试'}).click();
+ await expect(page.locator('.insp-own .insp-card').first()).toBeVisible();
+});
+test('Videos: offline, a visited page opens from the service worker cache, with its query',async({browser})=>{
+ const context=await browser.newContext({serviceWorkers:'allow',baseURL:'http://127.0.0.1:4197'});
+ try{
+  const page=await context.newPage();await page.setViewportSize({width:1440,height:900});
+  await page.goto('/zh/browse/videos');
+  await page.waitForFunction(()=>navigator.serviceWorker.ready.then(()=>true));await page.reload();
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.goto('/zh/browse/videos?q=offline-check');
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+ }finally{await context.close()}
+});
+test('Videos: keyboard alone goes from filter to card, dialog, copy and back to the card',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');
+ const filter=page.locator('.insp-types button').nth(1);await filter.focus();await page.keyboard.press('Enter');
+ await expect(filter).toHaveAttribute('aria-pressed','true');
+ const card=page.locator('.insp-own .insp-card-open').first();await card.focus();await page.keyboard.press('Enter');
+ const dialog=page.locator('dialog.insp-dialog[open]');await expect(dialog).toBeVisible();
+ const copy=dialog.getByRole('button',{name:'复制链接'});await copy.focus();await page.keyboard.press('Enter');
+ await expect(dialog.getByRole('button',{name:'链接已复制'})).toBeVisible();
+ await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
+ await expect(card).toBeFocused();
+});
