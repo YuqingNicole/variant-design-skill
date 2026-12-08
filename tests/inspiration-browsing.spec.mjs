@@ -223,6 +223,18 @@ test('Videos: the screening room puts the stage beside the notes on desktop and 
  const phoneStage=await page.locator('.insp-stage').boundingBox(),phoneNotes=await page.locator('.insp-detail-notes').boundingBox();
  expect(phoneStage.y).toBeLessThan(phoneNotes.y);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
 });
+test('Videos on phones: the notes can be scrolled to, in the dialog and on the page of its own',async({page})=>{
+ const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
+ await page.setViewportSize({width:390,height:844});
+ // The dialog: the last note starts below the first screen and a reader's scroll brings it in.
+ await page.goto('/zh/browse/videos?type=code-to-video');await page.locator('.insp-own .insp-card-open').first().click();
+ const dialog=page.locator('dialog.insp-dialog[open]');await expect(dialog.locator('.insp-detail-notes dd').last()).toBeAttached();
+ await expect(dialog).toHaveCSS('overflow-y','auto');await dialog.locator('.insp-screen').hover();
+ await expect.poll(async()=>{await page.mouse.wheel(0,1200);return dialog.locator('.insp-detail-notes dd').last().evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight)}).toBe(true);
+ // The page: the screening room grows with its content instead of keeping the desktop height and spilling over the footer.
+ await page.goto(`/zh/inspiration/${id}`);await expect(page.locator('.insp-screen .insp-detail-notes')).toBeVisible();
+ expect(await page.locator('.insp-screen').evaluate(e=>e.scrollHeight-e.clientHeight)).toBeLessThanOrEqual(1);
+});
 test('Videos: copy link confirms once per click and, when the clipboard refuses, offers the address to copy by hand',async({page,context})=>{
  const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
  await context.grantPermissions(['clipboard-read','clipboard-write']);await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);
@@ -253,7 +265,7 @@ test('Videos: the English screening room labels its notes Idea, Elements and Tec
  await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveText(['Idea','Elements','Technique']);
  // The labels are one kind of heading: the first two are hidden visually but stay in the tree for screen readers.
  await expect(page.locator('.insp-detail-notes dt').first()).toHaveClass(/insp-visually-hidden/);
- expect(await page.locator('.insp-note p').first().evaluate(e=>getComputedStyle(e).fontSize)).toBe('16px');
+ await expect(page.locator('.insp-note p').first()).toHaveCSS('font-size','16px');
 });
 test('Videos: dark mode keeps the screening room on an ink stage and the page without overflow',async({page})=>{
  const id=noteIds[0];test.skip(!id,'no video carries the three note labels');

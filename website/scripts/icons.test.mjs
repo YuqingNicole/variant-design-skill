@@ -38,5 +38,5 @@ test('the manifest installs the site as its own app, and every shortcut points a
 test('the service worker keeps to its scope: same origin, GET only, no /api/, query strings are never stored, no stored redirects or errors', () => {
   const sw = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
   const flat = sw.replace(/\s+/g, ' ');
-  for (const guard of ["r.method !== 'GET'", 'u.origin !== location.origin', "u.pathname.startsWith('/api/')", 'if (!u.search && storable(response))', 'ignoreSearch: true', '!r.redirected', "r.ok && r.type === 'basic'"]) assert.ok(flat.includes(guard), guard);
+  for (const guard of ["r.method !== 'GET'", 'u.origin !== location.origin', "u.pathname.startsWith('/api/')", 'if (!u.search && storable(response))', "caches.match(e.request, { cacheName: PAGES, ignoreSearch: true })", '!r.redirected', "r.ok && r.type === 'basic'"]) assert.ok(flat.includes(guard), guard);
 });

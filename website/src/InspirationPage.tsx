@@ -410,7 +410,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${item.name}`}><Icon d={icons.save}/></button>}
     <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${item.name}`}><Icon d={icons.out}/></a>
    </li>})}</ul>
-   {missing&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>ensure(missing.split(' '))}>{t(screen.retry,language)}</button></div>
+   {missing&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
     :missing&&page?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}
    {visible<pageResults.length&&<div className="insp-more" ref={moreRef}><button type="button" onClick={()=>setVisible(v=>v+pageSize)}>{fl('loadMore')(pageResults.length-visible)}</button></div>}
    {pages>1&&<nav className="insp-pages" aria-label={l('pages')}>
