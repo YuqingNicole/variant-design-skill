@@ -1288,5 +1288,23 @@
     "width": 1200,
     "height": 1600,
     "fetchedAt": "2026-12-07"
+  },
+  "discarchive": {
+    "image": "https://discarchive.art/og-image.jpg",
+    "title": "DISC™ — Interactive 3D CD Archive",
+    "description": "An interactive 3D CD jewel-case archive celebrating the physical compact disc era — 16 AI-reimagined pressings in real-time WebGL.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-08"
+  },
+  "contralabs": {
+    "image": "https://framerusercontent.com/assets/oSI7dUGVE1UGkUJshFGUoOjBVvI.png",
+    "title": "Creative Intelligence Report by Contra Labs",
+    "description": "We surveyed 150k+ working creatives to explore how AI is changing creative work.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1350,
+    "fetchedAt": "2026-12-08"
   }
 }

@@ -6547,7 +6547,175 @@
         "at": "2026-12-07T07:00:34.070Z"
       },
       "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "onepagelove-notreal-media",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/notreal",
+      "link": "https://notreal.media/",
+      "title": "“NOTREAL”",
+      "publishedAt": "2026-12-07T13:28:35.000Z",
+      "foundAt": "2026-12-08T07:10:13.576Z",
+      "status": "rejected",
+      "reason": "Veto shock: The hero centres on a sexualised chrome female body with exaggerated buttocks under a \"NOTREAL BBL\" (butt-lift) headline, and the demo posts use innuendo like \"This butt for tech\", so the suggestive-content veto applies however well it is made.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-12-08T07:10:25.423Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "minimalgallery-lovably-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/lovably/",
+      "link": "https://lovably.com/",
+      "title": "Lovably",
+      "publishedAt": "2026-12-08T03:57:12.000Z",
+      "foundAt": "2026-12-08T07:10:13.576Z",
+      "status": "rejected",
+      "reason": "Score 29/45 → reject, below the floor on originality. Weakest: originality 2 (A white page, an intro statement pushed to the right half, and a four-column grid of project thumbnails with captions is a very familiar minimal studio portfolio layout.); concept 3 (The restraint suits the line \"Lovably makes brands easy to understand\", but past that there is no memorable idea, and another studio's name could go in without anything feeling off.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The restraint suits the line \"Lovably makes brands easy to understand\", but past that there is no memorable idea, and another studio's name could go in without anything feeling off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spacing is careful, the four-column grid is aligned exactly, images are crisp, and the small grey dates and \"Visit ↗\" links are handled evenly throughout."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A white page, an intro statement pushed to the right half, and a four-column grid of project thumbnails with captions is a very familiar minimal studio portfolio layout."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "It is clear at once that this is a brand studio: the one-line statement comes first, then the client list, then a grid of work you can scan."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same typeface, grey meta text, caption pattern and grid run unchanged from the first screen to the third."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Each caption opens with a short bold headline (\"Formality, with a flourish.\") before the plain description, which is a neat editorial move, but there is little else to take away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-08T07:10:25.423Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "mindsparkle-discarchive-art",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/disc-archive",
+      "link": "https://discarchive.art/",
+      "title": "DISC™ Archive",
+      "publishedAt": "2026-12-08T06:00:00.000Z",
+      "foundAt": "2026-12-08T07:10:13.576Z",
+      "status": "published",
+      "entry": "discarchive",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea, an archive of physical CD cases you browse in 3D by year, runs from the wireframe loader through the year timeline to the about statement on 'the quiet ritual of holding a compact disc'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The glass jewel-case renders are convincing, the mono metadata is tidy against the big grotesk title, and the nav is restrained; the about text, partly hidden behind floating cases, is hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A curved year ruler as the main navigation, with see-through 3D cases floating over a large serif statement, is a fresh way to lay out an archive."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The album title, index '09 / 16', year ruler and arrow controls make it clear what you are looking at and how to move; the Wave/Shelf toggle offers a second view."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black ground, white mono and grotesk type, and glassy cases carry across all three screens; the yellow FWA badge is the only accent."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A wireframe loader with a 'Calibrating bevel topology' status line, a curved timeline ruler for navigation, and 3D objects moving over a large serif statement are all moves a designer can take away."
+          }
+        },
+        "at": "2026-12-08T07:10:25.423Z"
+      },
+      "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "csswinner-contralabs-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/creative-intelligence-report-2026/19611/",
+      "link": "https://contralabs.com/creative-intelligence-report-2026",
+      "title": "Creative Intelligence Report 2026",
+      "publishedAt": "2026-11-26T00:00:00.000Z",
+      "foundAt": "2026-12-08T07:10:13.576Z",
+      "status": "published",
+      "entry": "contralabs",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A glowing golden stream through a lush garden thins into a field of stars before the report's claim appears, so 'creative intelligence' plays out as a cinematic journey."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The large light serif, the dark-green palette and the gold particles are handled with care, but the cropped hero headline and the long empty dark stretch weaken it a little."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "An industry report that opens like a film title sequence with a painterly floral render, far from the usual SaaS report landing page."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and the 'Get the report' button are clear, but you have to scroll through mostly empty atmosphere to reach them."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Deep green, gold sparkles and one serif carry from the hero through the starfield to the intro and the side progress dots."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "The scroll transition from a lit scene to dust to a quiet headline, and pairing an editorial serif with a small sans nav, are moves worth taking."
+          }
+        },
+        "at": "2026-12-08T07:10:25.423Z"
+      },
+      "reviewedAt": "2026-12-08"
     }
   ],
-  "updatedAt": "2026-12-07T07:00:34.070Z"
+  "updatedAt": "2026-12-08T07:10:25.423Z"
 }
