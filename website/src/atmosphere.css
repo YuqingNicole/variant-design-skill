@@ -31,7 +31,10 @@ html body :is(.content-page,.pricing-page,.paper-home) .site-nav-end :is(.site-a
    weight beats the 3-class shared finish in site-system.css and the pages' own button colours. */
 html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body :is(.content-page,.pricing-page,.paper-home) .pricing-card.is-accent .pricing-button{
  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):is(:hover,:active),html body :is(.content-page,.pricing-page,.paper-home) .pricing-card.is-accent .pricing-button:is(:hover,:active){background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}}
+/* Hover fills only where a pointer can hover. Pressing fills on every device, including touch, where :hover never applies.
+   Both are colour changes, so they stay under reduced motion (docs/design-system.md 第 6 节). */
+@media(hover:hover){html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):hover,html body :is(.content-page,.pricing-page,.paper-home) .pricing-card.is-accent .pricing-button:hover{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}}
+html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):active,html body :is(.content-page,.pricing-page,.paper-home) .pricing-card.is-accent .pricing-button:active{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
 
 /* The footer is an ink slab with its own tokens; its rules live in site-system.css. */
 
