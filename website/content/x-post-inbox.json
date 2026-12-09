@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:01:25.934Z",
+  "updatedAt": "2026-12-09T13:21:07.753Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -14988,6 +14988,234 @@
           "by": "library re-score 2026-12-03"
         }
       }
+    },
+    {
+      "id": "2129633847147155765",
+      "url": "https://x.com/bhushanpawar_ai/status/2129633847147155765",
+      "handle": "bhushanpawar_ai",
+      "author": "Bhushan Pawar",
+      "publishedAt": "2026-12-06",
+      "likes": 152,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "published",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "entry": "x-bhushanpawar_ai-155765",
+      "note": "Manual review 2026-12-09 (owner request), Code to video. Scored by Claude from 10 frames across the 60-second film and the post text; the post's one-line \"Try the skill: npx skills add\" is a footnote to a film that is the post's subject, so it is not treated as promo. Margin is one point over the accept line.",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The Mahabharata war of eighteen days squeezed into a minute of papercraft is a clear, memorable premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Chapter cards walk from the armies lining up through Ghatotkacha, Karna's wheel and the last duel to a closing title card."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The diorama look, lighting and chapter cards hold from shot to shot; the sampled frames show no warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The papercraft-diorama treatment is a recognisable look, though the characters and staging are the author's own."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone who likes the look or knows the epic follows it without context."
+          }
+        }
+      }
+    },
+    {
+      "id": "2127440116461535391",
+      "url": "https://x.com/kevin_t_ngo/status/2127440116461535391",
+      "handle": "kevin_t_ngo",
+      "author": "Kevin Ngo",
+      "publishedAt": "2026-11-30",
+      "likes": 118,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "published",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "entry": "x-kevin_t_ngo-535391",
+      "note": "Manual review 2026-12-09 (owner request), Code to video. Scored by Claude from 10 frames across the 29-second short and the post text. Margin is one point over the accept line; completeness was the closest call.",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A watermelon and a few ants make a plain, clear story premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Whole melon, then cut open, then ants gathered on the red flesh: a beginning and an end in 29 seconds."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Line weight, hatching and palette stay consistent across the sampled frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The author's own hand-drawn style, not a model's default look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Gentle and easy to get, but the payoff is small."
+          }
+        }
+      }
+    },
+    {
+      "id": "2129562797533270286",
+      "url": "https://x.com/kevin_t_ngo/status/2129562797533270286",
+      "handle": "kevin_t_ngo",
+      "author": "Kevin Ngo",
+      "publishedAt": "2026-12-06",
+      "likes": 250,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Code to video, 26/40 (review floor 24-29, not published). Idea 3, completeness 3, craft 4, originality 3, shareability 3: a pixel-art forest fight with no clear story arc."
+    },
+    {
+      "id": "2128679497385853375",
+      "url": "https://x.com/ishxsharma/status/2128679497385853375",
+      "handle": "ishxsharma",
+      "author": "Isha Sharma",
+      "publishedAt": "2026-12-04",
+      "likes": 374,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Design (Interaction), 31/45 by design rubric (review band 27-33, not published). Concept 4, craft 4, originality 3, hierarchy 3, consistency 4, learnability 2: the video shows a passive scene, not the interaction on the site."
+    },
+    {
+      "id": "2130204888982278342",
+      "url": "https://x.com/eduardbodak/status/2130204888982278342",
+      "handle": "eduardbodak",
+      "author": "Eduard Bodak",
+      "publishedAt": "2026-12-08",
+      "likes": 281,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Design (Interaction), 31/45 by design rubric (review band, not published). Concept 3, craft 4, originality 3, hierarchy 3, consistency 4, learnability 4: a slider-sync text effect that is well explained but a common pattern."
+    },
+    {
+      "id": "2130266941784739991",
+      "url": "https://x.com/srikanthbellary/status/2130266941784739991",
+      "handle": "srikanthbellary",
+      "author": "Srikanth Bellary",
+      "publishedAt": "2026-12-08",
+      "likes": 1672,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "AI creative video, 24/40 (review floor, not published). Four-minute HappyWan film; only 12 frames sampled, so the whole film was not watched. The post tags six tool and company accounts plus @elonmusk."
+    },
+    {
+      "id": "2125334916305231885",
+      "url": "https://x.com/anstapnever/status/2125334916305231885",
+      "handle": "anstapnever",
+      "author": "anstap",
+      "publishedAt": "2026-11-24",
+      "likes": 406,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. The post funnels to a paid-style \"complete Motion Design guide\" and a quoted \"Loop Lab ... prompt is below\" card, with full prompt and code offered in the comments. The 78-second three.js anime short itself was not scored."
+    },
+    {
+      "id": "2127077001861406746",
+      "url": "https://x.com/Aygramm_/status/2127077001861406746",
+      "handle": "Aygramm_",
+      "author": "Ayomide Adeji",
+      "publishedAt": "2026-11-29",
+      "likes": 752,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. \"Comment ROOM and I'll send you my workflow\" is a comment-to-get hook, the bait pattern the promo rule covers. The 60-second code-rendered horror short was not scored."
+    },
+    {
+      "id": "2128496526779728055",
+      "url": "https://x.com/teddyaisi/status/2128496526779728055",
+      "handle": "teddyaisi",
+      "author": "Teddy",
+      "publishedAt": "2026-12-03",
+      "likes": 112,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Code to video, 26/40 (review floor, not published). Idea 3, completeness 3, craft 4, originality 3, shareability 3: a dark J-horror corridor mood with no clear arc in the sampled frames; the post promises a breakdown later."
+    },
+    {
+      "id": "2127521037730357612",
+      "url": "https://x.com/ZAKEditing/status/2127521037730357612",
+      "handle": "ZAKEditing",
+      "author": "ZAK",
+      "publishedAt": "2026-11-30",
+      "likes": 205,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Estimated about 20/40 on the video rubric, not published. Generic app-style motion ad with a stock look; idea and originality are weak. Frames were read as a contact sheet, not scored dimension by dimension."
+    },
+    {
+      "id": "2128256082925556106",
+      "url": "https://x.com/ZAKEditing/status/2128256082925556106",
+      "handle": "ZAKEditing",
+      "author": "ZAK",
+      "publishedAt": "2026-12-02",
+      "likes": 290,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. The post pushes the author's own \"my skill\", and the frames recreate another brand's app interface. Not scored."
+    },
+    {
+      "id": "2128001542854688985",
+      "url": "https://x.com/Lionieio/status/2128001542854688985",
+      "handle": "Lionieio",
+      "author": "Lionie",
+      "publishedAt": "2026-12-02",
+      "likes": 150,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Client ad (Ridima account) with a cloned voice and a \"claude code x grok bot\" tool credit. Judged from the post text only, not framed; not published."
     }
   ]
 }
