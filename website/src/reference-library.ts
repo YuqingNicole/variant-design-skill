@@ -55,12 +55,17 @@ let version=0;
 export const subscribe=(fn:()=>void)=>{listeners.add(fn);return()=>{listeners.delete(fn)}};
 export const snapshot=()=>version;
 // A section is fetched once; a failed fetch is forgotten so the next request tries again, and nothing renders for its records until then.
-function load(section:string){let p=loading.get(section);if(!p){p=loadSection(section).then(part=>{take(part);version++;listeners.forEach(fn=>fn())},()=>{loading.delete(section)});loading.set(section,p)}return p}
+// The failure is kept in `failed` (the page shows it with a retry) and logged with the section name only: no record or URL.
+const failed=new Set<string>();
+function load(section:string){let p=loading.get(section);if(!p){p=loadSection(section).then(part=>{take(part);failed.delete(section);version++;listeners.forEach(fn=>fn())},()=>{loading.delete(section);failed.add(section);console.error(`Reference section failed to load: ${section}`);version++;listeners.forEach(fn=>fn())});loading.set(section,p)}return p}
+// True while some chunk the browser asked for has failed and not yet loaded on a retry.
+export const chunkFailed=()=>failed.size>0;
 // Resolves once every listed id that has a row has its record. A first-page card whose section is not otherwise asked for
 // fetches the first page's records (one small chunk) rather than its whole section.
 export function ensure(ids:Iterable<string>){const sections=new Set<string>(),first:Row[]=[];
  for(const id of ids){const row=rows.get(id);if(!row||store.has(id))continue;if(cards.has(id))first.push(row);else sections.add(sectionOf(row))}
  const covered=(r:Row)=>sections.has(sectionOf(r))||loading.has(sectionOf(r));
  if(first.every(covered))for(const r of first)sections.add(sectionOf(r));else sections.add('first');
- return Promise.all([...sections].map(load)).then(()=>{})}
+ // Failures resolve rather than reject: callers read `chunkFailed()` and the store re-renders, so no caller is left waiting on a rejected promise.
+ return Promise.all([...sections].map(load)).then(()=>{},()=>{})}
 export const ensureAll=()=>ensure(rows.keys());

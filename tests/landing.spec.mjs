@@ -1673,7 +1673,7 @@ test('a YouTube video shows its thumbnail, loads nothing from YouTube but that p
  await page.goto(sectionPageOf(entry.id));await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();await expect(card.locator('img.insp-vcard-media')).toHaveAttribute('src',new RegExp(`i\\.ytimg\\.com/vi/${entry.video.id}/`));
- await expect(card.locator('.insp-card-meta small')).toHaveText(entry.video.channel);
+ await expect(card.locator('.insp-card-meta small')).toContainText(entry.video.channel);// on Videos the All view adds the type after it (videos.css)
  expect([...hosts].some(h=>/youtube/.test(h)&&h!=='i.ytimg.com'),'only the thumbnail host before play').toBe(false);
  // The detail: the same thumbnail behind a play button; the iframe appears on press and on no earlier moment.
  await page.goto(`/zh/inspiration/${entry.id}`);await hydrated(page);
@@ -1720,7 +1720,7 @@ for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: po
  await page.goto(sectionPageOf(entry.id));await hydrated(page);await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
- await expect(card.locator('.insp-card-meta small')).toHaveText(`${entry.video.channel} · ${platformNames[platform]}`);
+ await expect(card.locator('.insp-card-meta small')).toContainText(`${entry.video.channel} · ${platformNames[platform]}`);
  if(entry.video.poster){const img=card.locator('img.insp-vcard-media');await expect(img).toHaveAttribute('src',entry.video.poster.url);await expect(img).toHaveAttribute('referrerpolicy','no-referrer');}
  else await expect(card.locator('img.insp-vcard-media')).toHaveCount(0);
  expect(requests.filter(r=>r.resourceType()!=='image').map(r=>r.url()),'no player before a press').toEqual([]);

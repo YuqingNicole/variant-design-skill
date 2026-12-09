@@ -39,6 +39,23 @@ const page: Promise<ReactNode> = route === "/lab/canvas" ? import("./LandingCanv
   : route === "/pricing" ? import("./pricing").then(m => <m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>)
   : import("./LibraryPage").then(m => route === "/cases" ? <m.LibraryPage view={{kind:"feed"}}/> : route.startsWith("/c/") ? <m.LibraryPage view={{kind:"category",id:route.slice(3)}}/>
     : route.startsWith("/d/") ? <m.LibraryPage key={route} view={{kind:"entry",slug:route.slice(3)}}/> : <m.LibraryPage view={{kind:"entry",slug:""}}/>);
-page.then(node => createRoot(document.getElementById("root")!).render(<StrictMode><LocaleProvider locale={parsed.locale} route={route}><LocaleNotice/>{node}</LocaleProvider></StrictMode>));
+// A page whose code chunk cannot be fetched (a deploy replaced the files while this tab was open, or the network dropped) used to
+// leave the blank page in place. It now shows a short message with a reload button, and a stale-chunk error reloads once.
+const zhPage = parsed.locale === "zh";
+function chunkFailure() {
+  return <main className="content-page chunk-failure" role="alert"><p>{zhPage ? "页面没有加载出来，可能是网络中断或刚刚更新过。" : "This page did not load. The network may have dropped or the site was just updated."}</p><button type="button" className="content-button" onClick={() => location.reload()}>{zhPage ? "重新加载" : "Reload"}</button></main>;
+}
+page.then(node => createRoot(document.getElementById("root")!).render(<StrictMode><LocaleProvider locale={parsed.locale} route={route}><LocaleNotice/>{node}</LocaleProvider></StrictMode>), () => createRoot(document.getElementById("root")!).render(chunkFailure()));
+// Vite reports a dynamic import or a preload that 404s (typically after a deploy) as vite:preloadError. The page reloads once to get the new
+// files; the sessionStorage stamp stops a reload loop if the new files fail too.
+addEventListener("vite:preloadError", event => {
+  // Without storage there is no loop guard, so no reload: the page-level message above is the recovery.
+  try {
+    if (Date.now() - Number(sessionStorage.getItem("vd-preload-reload") ?? 0) < 60_000) return;
+    sessionStorage.setItem("vd-preload-reload", String(Date.now()));
+  } catch { return }
+  event.preventDefault();
+  location.reload();
+});
 // Offline page and repeat-visit caching (public/sw.js). Production builds only; the worker never touches /api/ or sign-in callbacks.
 if ("serviceWorker" in navigator && import.meta.env.PROD) addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });

@@ -10,4 +10,5 @@ export const formatLength=(seconds?:number)=>seconds?`${Math.floor(seconds/60)}:
 // The card picture. A thumbnail that cannot load gives way to the caller's fallback instead of a broken image.
 export function YouTubeThumb({video,fallback}:{video:YouTubeVideo;fallback:React.ReactNode}){const [failed,setFailed]=useState(false);
  if(failed)return <>{fallback}</>;
- return <><img className="insp-vcard-media" style={{['--ar' as string]:'320/180'}} src={youtubeThumb(video.id)} width={320} height={180} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>{video.seconds&&<span className="insp-play" aria-hidden="true">{formatLength(video.seconds)}</span>}</>}
+ // The length sits on the picture itself: the frame is the positioned box, so the badge stays on the thumbnail, not under the card's text.
+ return <span className="insp-yt-frame"><img className="insp-vcard-media" style={{['--ar' as string]:'320/180'}} src={youtubeThumb(video.id)} width={320} height={180} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>{video.seconds&&<span className="insp-play" aria-hidden="true">{formatLength(video.seconds)}</span>}</span>}

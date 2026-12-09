@@ -1,6 +1,6 @@
 // Variant Design service worker. It does two things: shows an offline page when a navigation fails, and keeps hashed build files
-// so a repeat visit does not download them again. It never touches other origins, non-GET requests, /api/, or any address with a
-// query string (sign-in callbacks carry one), and it never stores a page that was redirected or answered with an error.
+// so a repeat visit does not download them again. It never touches other origins, non-GET requests or /api/, never stores an
+// address with a query string (sign-in callbacks carry one), and never stores a page that was redirected or answered with an error.
 const VERSION = 'v1', SHELL = `vd-shell-${VERSION}`, PAGES = `vd-pages-${VERSION}`, ASSETS = `vd-assets-${VERSION}`, OFFLINE = '/offline.html';
 
 const storable = r => r.ok && r.type === 'basic' && !r.redirected;
@@ -18,14 +18,17 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('vd-') && ![SHELL, PAGES, ASSETS].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-// The network answers first; the stored copy is only for when it cannot.
+// The network answers first; the stored copy is only for when it cannot. Addresses with a query string are answered too (an
+// offline visitor on /browse/videos?type=x still gets the offline page), but only query-free pages are stored, and the offline
+// fallback for those ignores the query, so a sign-in callback is never kept.
 async function navigate(e) {
+  const u = new URL(e.request.url);
   try {
     const response = await fetch(e.request);
-    if (storable(response)) e.waitUntil(keep(PAGES, e.request, response.clone(), 40));
+    if (!u.search && storable(response)) e.waitUntil(keep(PAGES, e.request, response.clone(), 40));
     return response;
   } catch {
-    return (await caches.match(e.request, { cacheName: PAGES })) || (await caches.match(OFFLINE, { cacheName: SHELL })) || Response.error();
+    return (await caches.match(e.request, { cacheName: PAGES, ignoreSearch: true })) || (await caches.match(OFFLINE, { cacheName: SHELL })) || Response.error();
   }
 }
 // Files under /assets/ have the build hash in their name, so a stored copy never goes stale.
@@ -40,6 +43,6 @@ async function hashed(e) {
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
-  if (r.mode === 'navigate') { if (!u.search) e.respondWith(navigate(e)); }
+  if (r.mode === 'navigate') e.respondWith(navigate(e));
   else if (u.pathname.startsWith('/assets/')) e.respondWith(hashed(e));
 });

@@ -15,7 +15,9 @@
 /* Unframed like the home feed: the cover is the card, the name sits under it in the display face. */
 .collection-card{display:flex;flex-direction:column;color:inherit;text-decoration:none;background:none}
 .collection-card:focus-visible{outline:2px solid var(--site-brand);outline-offset:3px}
-.collection-cover{display:block;overflow:hidden;border-radius:4px;background:var(--site-surface)}
+.collection-cover{display:block;position:relative;overflow:hidden;border-radius:4px;background:var(--site-surface)}
+/* The play glyph of a video cover (inspiration.css): the cover sizes its children to 100%, so the glyph keeps its own 44px here. */
+.collection-cover>.insp-vcard-play{width:26px;height:26px}
 .collection-cover>*{width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0}.collection-cover :is(img,video){width:100%;height:100%;object-fit:cover}
 .collection-title{padding:14px 0 0;font-size:16px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .collection-title b{display:block;margin-bottom:4px;font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em;color:var(--site-ink)}

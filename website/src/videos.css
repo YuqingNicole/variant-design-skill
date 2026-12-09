@@ -1,0 +1,119 @@
+/* Videos (/browse/videos): a compact masthead, a wider gallery, the empty search, and the detail as a screening room.
+   Every rule is scoped to .insp-videos-page (the page) or .insp-screen (the detail), so the other pages keep their rules.
+   The stage is the footer's dark value in both themes (docs/design-system.md §2, 12.13); its text is the footer's light ink. */
+.inspiration-page.insp-videos-page{--stage-ink:#1d1f23;--stage-text:#ece9e1}
+.inspiration-page.insp-videos-page .site-shell{width:min(1680px,calc(100% - 96px))}
+@media(max-width:800px){.inspiration-page.insp-videos-page .site-shell{width:calc(100% - 40px)}}
+@media(max-width:480px){.inspiration-page.insp-videos-page .site-shell{width:calc(100% - 32px)}}
+
+/* Masthead: the title alone (owner, 2026-12-09). The submission and rights links close the page. */
+.inspiration-page.insp-videos-page .insp-head{padding-block:var(--space-5) var(--space-4)}
+.inspiration-page.insp-videos-page .insp-title h1{font-size:48px;line-height:1.08;font-weight:200;letter-spacing:-.02em;text-wrap:balance}
+@media(max-width:650px){.inspiration-page.insp-videos-page .insp-title h1{font-size:32px;line-height:1.12}}
+.inspiration-page.insp-videos-page .insp-bar>.site-shell{gap:var(--space-4)}
+@media(max-width:650px){
+ .inspiration-page.insp-videos-page .insp-title{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--space-3)}
+ .inspiration-page.insp-videos-page .insp-title h1{grid-row:auto;font-size:32px;line-height:1.12}
+ .inspiration-page.insp-videos-page .insp-intro-block{grid-column:1;grid-row:auto}
+ /* Two lines of intro; the full text stays in the DOM and the toggle shows it (aria-expanded). */
+ .inspiration-page.insp-videos-page .insp-intro-block>.insp-intro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .inspiration-page.insp-videos-page .insp-intro-block>.insp-intro[data-open=true]{display:block;overflow:visible}
+ .inspiration-page.insp-videos-page .insp-intro-toggle{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--site-ink);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+}
+
+/* The type sits in the handle line only where it fits on one line: a desktop card, not a phone one (it truncated to "动…" there). */
+@media(max-width:650px){.inspiration-page.insp-videos-page .insp-card-kind{display:none}}
+/* Gallery: columns follow the width; the 1680px shell gives five on wide screens, four on a 1440 window. */
+.inspiration-page.insp-videos-page .inspiration-grid.insp-feed.insp-own{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:var(--space-4)}
+.inspiration-page.insp-videos-page .insp-card-meta small{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.inspiration-page.insp-videos-page .insp-card-meta>span:last-child{min-width:0}
+@media(max-width:650px){
+ .inspiration-page.insp-videos-page .inspiration-grid.insp-feed.insp-own{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-3)}
+ .inspiration-page.insp-videos-page .insp-card-meta b{-webkit-line-clamp:3}
+}
+/* 320px: one column, so a title is never cut to a single word beside its neighbour. */
+@media(max-width:360px){.inspiration-page.insp-videos-page .inspiration-grid.insp-feed.insp-own{grid-template-columns:minmax(0,1fr)}}
+
+/* Result line. Desktop sorts in the bar and keeps the count for screen readers (the type tabs carry the numbers); phones show the
+   count and one compact sort select on one row, and the chip gives way before the count does. */
+.inspiration-page.insp-videos-page .insp-result-sort,.inspiration-page.insp-videos-page .insp-result-select,.inspiration-page.insp-videos-page .insp-result-bar .insp-query-chip{display:none}
+@media(max-width:650px){
+ .inspiration-page.insp-videos-page .insp-result-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)}
+ .inspiration-page.insp-videos-page .insp-result-bar .inspiration-count{position:static;width:auto;height:auto;flex:none;margin:0;padding:0;overflow:visible;clip:auto;white-space:nowrap;font-size:14px;color:var(--site-muted)}
+ .inspiration-page.insp-videos-page .insp-result-bar .insp-query-chip{display:inline-flex;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .inspiration-page.insp-videos-page .insp-result-select{display:inline-flex;align-items:center;flex:none;gap:var(--space-2);height:44px;min-width:132px;padding:0 var(--space-3);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:16px;line-height:42px;white-space:nowrap}
+}
+
+/* Empty search: the term, the way out, and the types as the way onward; aligned to the grid's left edge. */
+.inspiration-page.insp-videos-page .inspiration-empty{display:grid;justify-items:start;gap:var(--space-3);padding:var(--space-6) 0 var(--space-7);margin:0;font-size:16px;line-height:1.6;color:var(--site-muted)}
+.inspiration-page.insp-videos-page .inspiration-empty p{margin:0}
+.inspiration-page.insp-videos-page .inspiration-empty .insp-empty-title{font-family:var(--font-display);font-weight:200;font-size:32px;line-height:1.15;color:var(--site-ink)}
+.inspiration-page.insp-videos-page .inspiration-empty button{margin:0;height:44px;padding:0 var(--space-4)}
+.inspiration-page.insp-videos-page .insp-empty-types{list-style:none;margin:var(--space-2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.inspiration-page.insp-videos-page .insp-empty-types button{display:inline-flex;align-items:center;gap:var(--space-2);height:44px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
+.inspiration-page.insp-videos-page .insp-empty-types small{font-size:12px;color:var(--site-muted);font-variant-numeric:tabular-nums}
+
+/* Page end: the submission link and the rights line, on every width. */
+.inspiration-page .insp-end-videos{display:grid}
+.inspiration-page .insp-end-videos .insp-end-links{display:flex}
+
+/* Screening room. Desktop: a full-height ink stage on the left (the video centred and as large as fits), and a side column with the
+   toolbar on top and the notes scrolling under it. Phones and tablets: toolbar in one row, then the stage edge to edge, then the notes. */
+dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,calc(100% - 48px));max-height:none;background:var(--site-paper)}
+.inspiration-page .insp-screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,400px);height:100%;min-height:0;align-items:stretch;gap:0}
+@media(min-width:1024px){.inspiration-page .insp-page-detail .insp-screen{height:max(560px,calc(100vh - 94px))}}
+.inspiration-page .insp-screen>.insp-stage-col{min-width:0;min-height:0;display:flex}
+.inspiration-page .insp-screen .insp-stage{position:relative;flex:1 1 auto;min-width:0;height:100%;background:var(--stage-ink);color:var(--stage-text);border-radius:0;overflow:hidden}
+.inspiration-page .insp-screen .insp-stage>.insp-vcard-media,.inspiration-page .insp-screen .insp-stage>.insp-yt-frame,.inspiration-page .insp-screen .insp-stage>.yt-embed,.inspiration-page .insp-screen .insp-stage>.pv-embed,.inspiration-page .insp-screen .insp-stage>.pf-shot,.inspiration-page .insp-screen .insp-stage>.x-post{position:absolute;inset:0;width:100%;height:100%}
+.inspiration-page .insp-screen .insp-stage video.insp-vcard-media,.inspiration-page .insp-screen .insp-stage img.insp-vcard-media{object-fit:contain;border-radius:0;background:var(--stage-ink);max-width:none;aspect-ratio:auto}
+.inspiration-page .insp-stage-note{position:absolute;left:var(--space-4);bottom:var(--space-4);right:var(--space-4);margin:0;font-size:14px;line-height:1.6;color:var(--stage-text)}
+.inspiration-page .insp-stage-note a{color:var(--stage-text);text-underline-offset:3px}
+.inspiration-page .insp-screen .insp-side{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;border-left:1px solid var(--site-line)}
+/* Close and previous/next never shrink; the row fits the 340px side column. */
+.inspiration-page .insp-screen .insp-screen-tools{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin:0;padding:var(--space-4);border-bottom:1px solid var(--site-line)}
+.inspiration-page .insp-screen .insp-tools-end{margin-left:auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:var(--space-2)}
+.inspiration-page .insp-screen .insp-tools-end>*{white-space:nowrap}
+.inspiration-page .insp-screen .insp-screen-tools :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);flex:none;height:40px;min-width:40px;margin:0;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+.inspiration-page .insp-screen .insp-screen-tools :is(.insp-copy>button,a){padding:0 var(--space-3)}
+@media(hover:hover){.inspiration-page .insp-screen .insp-screen-tools :is(button,a):hover{border-color:var(--site-ink)}}
+@media(prefers-reduced-motion:no-preference){.inspiration-page .insp-screen .insp-screen-tools :is(button,a):active{transform:scale(.96)}}
+.inspiration-page .insp-screen .insp-copy{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.inspiration-page .insp-screen .insp-copy-fallback{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;gap:var(--space-2);font-size:14px;color:var(--site-muted)}
+.inspiration-page .insp-screen .insp-copy-fallback input{width:min(100%,360px);height:32px;padding:0 var(--space-2);border:1px solid var(--site-line);border-radius:var(--radius-control);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:14px}
+.inspiration-page .insp-screen .insp-side-body{min-height:0;overflow-y:auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+.inspiration-page .insp-screen .insp-detail-notes{min-width:0;display:flex;flex-direction:column}
+.inspiration-page .insp-screen dl{margin:var(--space-4) 0 0;font-size:14px;line-height:1.6}
+.inspiration-page .insp-screen dt{margin-top:var(--space-4)}
+.inspiration-page .insp-screen dd{font-size:16px;line-height:1.6;margin:var(--space-1) 0 0}
+.inspiration-page .insp-note+.insp-note{margin-top:var(--space-5)}
+.inspiration-page .insp-note-label{display:block;font-size:13px;line-height:1.5;color:var(--site-muted)}
+.inspiration-page .insp-note p{margin:var(--space-1) 0 0;font-size:16px;line-height:1.6}
+.inspiration-page .insp-original{border-top:1px solid var(--site-line);padding-top:var(--space-4)}
+.inspiration-page .insp-original>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--site-ink);text-underline-offset:3px}
+.inspiration-page .insp-original[open]>summary{margin-bottom:var(--space-3)}
+.inspiration-page .insp-screen .insp-after:empty{display:none}
+@media(max-width:1023px){
+ dialog.insp-dialog:has(.insp-screen){width:100%;height:100%;border:0;border-radius:0;overflow-y:auto}
+ .inspiration-page .insp-screen{display:flex;flex-direction:column;height:auto}
+ .inspiration-page .insp-screen .insp-side{display:contents}
+ .inspiration-page .insp-screen .insp-screen-tools{order:0;padding:var(--space-3) var(--space-4);border-bottom:0}
+ .inspiration-page .insp-screen>.insp-stage-col{order:1;display:block;margin-inline:calc(var(--insp-edge,0px) * -1)}
+ .inspiration-page .insp-screen .insp-stage{height:auto;min-height:0;background:var(--stage-ink)}
+ .inspiration-page .insp-screen .insp-stage>.insp-vcard-media,.inspiration-page .insp-screen .insp-stage>.insp-yt-frame,.inspiration-page .insp-screen .insp-stage>.yt-embed,.inspiration-page .insp-screen .insp-stage>.pv-embed,.inspiration-page .insp-screen .insp-stage>.pf-shot,.inspiration-page .insp-screen .insp-stage>.x-post{position:static;height:auto}
+ .inspiration-page .insp-screen .insp-stage video.insp-vcard-media,.inspiration-page .insp-screen .insp-stage img.insp-vcard-media{width:100%;aspect-ratio:var(--ar,1.78);max-height:72vh;margin-inline:auto;object-fit:contain}
+ .inspiration-page .insp-screen .insp-side-body{order:2;overflow:visible;padding:var(--space-5) var(--space-4) var(--space-7)}
+ .inspiration-page .insp-stage-note{position:static;padding:var(--space-3) var(--space-4)}
+}
+@media(max-width:650px){
+ .inspiration-page .insp-page-detail{--insp-edge:16px}
+ .inspiration-page .insp-screen .insp-tools-end .insp-tools-visit-text,.inspiration-page .insp-screen .insp-copy-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .inspiration-page .insp-screen .insp-tools-end{gap:var(--space-1)}
+ .inspiration-page .insp-screen .insp-screen-tools :is(button,a){height:44px;min-width:44px}
+ .inspiration-page .insp-screen .insp-screen-tools :is(.insp-copy>button,a.insp-tools-visit){width:44px;padding:0}
+}
+
+/* The phone copy action is an icon; its name stays in the clipped text. */
+.inspiration-page .insp-screen .insp-copy-icon{display:none}
+@media(max-width:650px){.inspiration-page .insp-screen .insp-copy-icon{display:inline-flex}}
+/* One body size in the side column: the labelled parts and the "borrow" note under them. */
+.inspiration-page .insp-screen .insp-detail-notes dd{font-size:16px;line-height:1.6}
