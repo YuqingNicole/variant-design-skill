@@ -421,6 +421,23 @@ The moment data loads and skeleton is replaced by real content is the most commo
 
 ---
 
+## Wait Thresholds and Minimum Display
+
+Match the loading state to how long the wait is likely to be. Source: vibedesign.tips tip 017 (https://vibedesign.tips/017-loading-states/; Kubai, @kubai087; checked 2026-12-09).
+
+- **Under 300ms:** show no separate loader. A button's own icon that already means the action (sync, refresh) may turn from the press. If the change happens off-screen, confirm it with a short toast.
+- **300ms to 1s:** a spinner or a skeleton.
+- **1s to 10s:** a skeleton, or progress that says what is happening.
+- **Over 10s:** progress with the time remaining and a way out.
+- **Once shown, a loader stays for at least 500ms**, so it never flickers. Put this in one helper and use it everywhere.
+- **One indicator per wait.** Show nothing extra for background work.
+- **On refresh,** keep the old data visible with a subtle refresh state. Do not swap it for a skeleton.
+- **Failure messages stay where the failure happened.** Do not use a timed toast for them.
+- **Optimistic updates** (show the result, save in the background, roll back on failure) suit reversible actions only. Never use them for payments, permanent deletes, messages sent to other people, or anything that cannot be undone.
+- **AI answers:** show progress steps first, then stream the text with a short caret. Reserve the answer's space to avoid a shift, and aim for the first words within 1–2 seconds.
+
+This section's 300ms and 500ms thresholds differ from the 100ms spinner delay in "Default → Loading" above, which is for a button's own spinner. Both stay for now; reconcile them in a later edit.
+
 ## Choreography: Multi-Element Transitions
 
 When multiple elements transition together, sequencing matters.

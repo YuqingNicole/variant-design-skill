@@ -283,6 +283,17 @@ When user navigates back to a list, restore scroll position to where they were â
 
 ---
 
+## Web Apps on Phones
+
+Rules for a web app opened in a phone browser, on top of the touch and gesture rules above. Source: vibedesign.tips tip 023 (https://vibedesign.tips/023-mobile-web/; Kubai, @kubai087; checked 2026-12-09).
+
+- **Floating bottom bar:** inset 12px from the sides and the bottom edge plus the safe-area inset, 56px tall, for 2â€“5 equal items with 11px labels. The active indicator is a capsule that slides in about 320ms with an ease-out curve. Tapping the active item scrolls to the top; under reduced motion it jumps.
+- **Fold on scroll:** fold after 8px of downward scroll. Reopen after 8px upward, within 48px of the top, or on a tap. Ignore jumps larger than a screen, and wait for the 280ms animation to finish before the bar can reverse. Bars that must stay visible (checkout totals, a composer, a player) do not fold.
+- **Taps:** set `-webkit-tap-highlight-color: transparent` on `html`, and keep an `:active` feedback on every control. If pressed states do not appear on a phone, add one empty passive `touchstart` listener to the document.
+- **Hover:** wrap hover rules in `@media (hover: hover)`, keep `:focus-visible` and `:active` outside it, and make anything that appears only on hover reachable by tap. In scripts, branch on `pointerType`, not on a `:hover` check. Do not infer touch from width alone, because landscape tablets have a wide viewport and no hover.
+- **Safari status bar and toolbar (iOS 26+):** Safari ignores `theme-color` in favour of sampling the topmost fixed or sticky element at the top and bottom edges. A transparent full-screen layer freezes the sampled colour, so keep closed layers at `visibility: hidden`. Put a frosted bar's background on a `::before` and leave the bar itself transparent.
+- **Installable app:** keep the manifest `short_name` at 12 characters or fewer, supply a maskable icon with the mark inside the middle 80%, and give the apple-touch icon no transparency, or iOS fills it with black.
+
 ## Mobile-Specific Anti-Patterns
 
 | Pattern | Problem | Fix |

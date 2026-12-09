@@ -60,6 +60,19 @@ Right-aligning numbers is a hard rule, not a preference — it enables at-a-glan
 
 Always pair truncation with a tooltip showing the full value on hover. Never truncate numbers, dates, or status labels — these must be readable in full.
 
+### Text That Runs Out of Room
+
+Work through these in order before cutting anything. Source: vibedesign.tips tip 029 (https://vibedesign.tips/029-text-overflow/; Kubai, @kubai087; checked 2026-12-09).
+
+1. **Keep what tells similar strings apart.** For file versions or paths, keep the version label and extension, the trailing digits, or the last folder and file name. Use middle truncation only when neighbouring items look alike.
+2. **Codes read by eye** (account or card numbers): keep both ends and drop whole groups from the middle, never half a group.
+3. **Figures:** shrink the type to about 85% first, then switch to a compact format (€128,350 becomes €128.4k), and keep one scale down a column. Do not ellipsize a figure.
+4. **Scrollable edges** get a fade only while more content lies beyond them. Keep tabs whole and let the row scroll. Toolbars move overflow into a "More" menu instead of scrolling.
+5. **Simplify the component before truncating.** Secondary parts give way first: labels drop to icons, metric notes hide, status pills become coloured dots, titles wrap to two lines. Customer or record names are cut last. Use container queries so a component responds to its own width.
+6. **Other cases:** breadcrumbs keep the first level and the last two, and fold the middle into a menu. Avatar stacks show a few and a "+N" count.
+
+Any cut text must still be readable in full on hover, focus, touch and for screen readers.
+
 ---
 
 ## Sorting

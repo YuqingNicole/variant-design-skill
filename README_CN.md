@@ -346,6 +346,7 @@ react A                 → 导出 A 为 React，不自动选定
 | 文件 | 涵盖内容 |
 |---|---|
 | `references/design-system/typography.md` | 模块化字阶、流体排版、字体配对、OpenType 特性、垂直韵律 |
+| `references/design-system/typography-cjk.md` | 中文与中英混排：断行、两端对齐、中英间距、标题换行 |
 | `references/design-system/color-and-contrast.md` | OKLCH 色彩空间、染色中性灰、60-30-10 法则、暗色模式、WCAG 对比度 |
 | `references/design-system/spatial-design.md` | 4pt 网格、容器查询、眯眼测试、多维层级 |
 | `references/design-system/motion-design.md` | 100/300/500 规则、ease-out-expo、错开动画、减弱动效、感知性能 |

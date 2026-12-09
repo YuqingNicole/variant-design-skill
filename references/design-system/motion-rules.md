@@ -1,4 +1,4 @@
-<!-- Written for Variant Design. The ideas come from this repository's own motion audit of its website and from emilkowalski/skills (MIT); the text is original. -->
+<!-- Written for Variant Design. The ideas come from this repository's own motion audit of its website, from emilkowalski/skills (MIT), and from vibedesign.tips tips 011 (https://vibedesign.tips/011-easing-curves/) and 027 (https://vibedesign.tips/027-elastic-entrances/) by Kubai (@kubai087), checked 2026-12-09; the text is original. -->
 # Motion and Feedback Rules
 
 `motion-design.md` covers durations, easing curves, stagger, perceived performance and the reduced-motion basics. This file covers what it leaves out: whether an element should move at all, what a rule of thumb costs in practice, and a few failure modes that come from generated code. Read both when the task adds or changes motion.
@@ -22,11 +22,28 @@ Feedback is not the same as motion. A pressed state or a colour change tells the
 - Press feedback 100–160ms; tooltips and small popovers 125–200ms; dropdowns 150–250ms; dialogs and drawers 200–500ms.
 - Put the curve and the durations in tokens on `:root`, for example `--ease-out`, `--dur-press`, `--dur-fast`, `--dur-base`, `--dur-slow`, and use them everywhere. Define them on `:root` rather than on a page class, because view-transition pseudo-elements only inherit from the root. Hand-typed values drift: five curves that almost match are a finding in a review.
 
+### Curves by role
+
+Give each role one curve and use the browser's default `ease` nowhere it is left unset. This set is from vibedesign.tips tip 011 (https://vibedesign.tips/011-easing-curves/; Kubai, @kubai087; checked 2026-12-09):
+
+| Role | Curve | Use for |
+|---|---|---|
+| Entrance | `cubic-bezier(0, 0, .58, 1)` | toasts, menus, popovers, dialogs, drawers |
+| Settle after a click | `cubic-bezier(.22, 1, .36, 1)` | small parts that land after a press: an icon, a label, a selected pill |
+| Exit | `cubic-bezier(.42, 0, 1, 1)` | leaving only. Exits are shorter than entrances |
+| Move in place | `cubic-bezier(.42, 0, .58, 1)` | tab indicators, carousels, anchor scroll, items making room. Not for entrances: the slow start reads as lag |
+| Overshoot | `cubic-bezier(.34, 1.56, .64, 1)` | small confirmations only: a checkbox tick, a like, a badge. Never on dialogs, drawers, anything over about 64px, or actions people repeat all day |
+| Release after a drag | a spring seeded with the release velocity, or `linear()` where supported | gestures that end in a settle. Fall back to the settle curve |
+| Continuous | `linear` | spinners, progress bars, marquees |
+
+`design-system/motion-design.md` gives different values for the same roles, and `ux/interaction-transitions.md` has a third token set. Use one set per product; mixing them is the drift §2 warns about. This section does not reconcile the three.
+
 ## 3. Where a thing comes from
 
 - A popover, menu or tooltip grows from the element that opened it: set `transform-origin` to the trigger's edge. A dialog appears centred, and centre is correct for it.
 - Nothing appears from `scale(0)`. Start from `scale(0.95)`–`scale(0.98)` with `opacity: 0`. The only exception is an effect that grows from a physical point, such as a click ripple.
 - Press feedback: `:active { transform: scale(0.97) }` with a 100–160ms transition. Keep it between 0.94 and 0.98, and apply it only when `prefers-reduced-motion: no-preference`.
+- Bounce scales with size. A small element opened by a trigger (a menu, popover, chip) may overshoot by a few percent; a large window may move at most about 3%. Sheets, drawers and full pages do not bounce, text and backgrounds never bounce alone, and exits never bounce. `motion-design.md` advises against bounce in general, so treat this as opt-in for products whose tone allows it. Source: vibedesign.tips tip 027 (https://vibedesign.tips/027-elastic-entrances/; Kubai, @kubai087; checked 2026-12-09).
 
 ## 4. Make it interruptible
 
