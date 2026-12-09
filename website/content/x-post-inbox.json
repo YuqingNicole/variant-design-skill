@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:01:25.934Z",
+  "updatedAt": "2026-12-09T13:40:12.497Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -14988,6 +14988,562 @@
           "by": "library re-score 2026-12-03"
         }
       }
+    },
+    {
+      "id": "2129633847147155765",
+      "url": "https://x.com/bhushanpawar_ai/status/2129633847147155765",
+      "handle": "bhushanpawar_ai",
+      "author": "Bhushan Pawar",
+      "publishedAt": "2026-12-06",
+      "likes": 152,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "published",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "entry": "x-bhushanpawar_ai-155765",
+      "note": "Manual review 2026-12-09 (owner request), Code to video. Scored by Claude from 10 frames across the 60-second film and the post text; the post's one-line \"Try the skill: npx skills add\" is a footnote to a film that is the post's subject, so it is not treated as promo. Margin is one point over the accept line.",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "The Mahabharata war of eighteen days squeezed into a minute of papercraft is a clear, memorable premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Chapter cards walk from the armies lining up through Ghatotkacha, Karna's wheel and the last duel to a closing title card."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The diorama look, lighting and chapter cards hold from shot to shot; the sampled frames show no warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The papercraft-diorama treatment is a recognisable look, though the characters and staging are the author's own."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone who likes the look or knows the epic follows it without context."
+          }
+        }
+      }
+    },
+    {
+      "id": "2127440116461535391",
+      "url": "https://x.com/kevin_t_ngo/status/2127440116461535391",
+      "handle": "kevin_t_ngo",
+      "author": "Kevin Ngo",
+      "publishedAt": "2026-11-30",
+      "likes": 118,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "published",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "entry": "x-kevin_t_ngo-535391",
+      "note": "Manual review 2026-12-09 (owner request), Code to video. Scored by Claude from 10 frames across the 29-second short and the post text. Margin is one point over the accept line; completeness was the closest call.",
+      "libraryScore": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A watermelon and a few ants make a plain, clear story premise."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Whole melon, then cut open, then ants gathered on the red flesh: a beginning and an end in 29 seconds."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Line weight, hatching and palette stay consistent across the sampled frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The author's own hand-drawn style, not a model's default look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Gentle and easy to get, but the payoff is small."
+          }
+        }
+      }
+    },
+    {
+      "id": "2129562797533270286",
+      "url": "https://x.com/kevin_t_ngo/status/2129562797533270286",
+      "handle": "kevin_t_ngo",
+      "author": "Kevin Ngo",
+      "publishedAt": "2026-12-06",
+      "likes": 250,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Code to video, 26/40 (review floor 24-29, not published). Idea 3, completeness 3, craft 4, originality 3, shareability 3: a pixel-art forest fight with no clear story arc."
+    },
+    {
+      "id": "2128679497385853375",
+      "url": "https://x.com/ishxsharma/status/2128679497385853375",
+      "handle": "ishxsharma",
+      "author": "Isha Sharma",
+      "publishedAt": "2026-12-04",
+      "likes": 374,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Design (Interaction), 31/45 by design rubric (review band 27-33, not published). Concept 4, craft 4, originality 3, hierarchy 3, consistency 4, learnability 2: the video shows a passive scene, not the interaction on the site."
+    },
+    {
+      "id": "2130204888982278342",
+      "url": "https://x.com/eduardbodak/status/2130204888982278342",
+      "handle": "eduardbodak",
+      "author": "Eduard Bodak",
+      "publishedAt": "2026-12-08",
+      "likes": 281,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Design (Interaction), 31/45 by design rubric (review band, not published). Concept 3, craft 4, originality 3, hierarchy 3, consistency 4, learnability 4: a slider-sync text effect that is well explained but a common pattern."
+    },
+    {
+      "id": "2130266941784739991",
+      "url": "https://x.com/srikanthbellary/status/2130266941784739991",
+      "handle": "srikanthbellary",
+      "author": "Srikanth Bellary",
+      "publishedAt": "2026-12-08",
+      "likes": 1672,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "AI creative video, 24/40 (review floor, not published). Four-minute HappyWan film; only 12 frames sampled, so the whole film was not watched. The post tags six tool and company accounts plus @elonmusk."
+    },
+    {
+      "id": "2125334916305231885",
+      "url": "https://x.com/anstapnever/status/2125334916305231885",
+      "handle": "anstapnever",
+      "author": "anstap",
+      "publishedAt": "2026-11-24",
+      "likes": 406,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. The post funnels to a paid-style \"complete Motion Design guide\" and a quoted \"Loop Lab ... prompt is below\" card, with full prompt and code offered in the comments. The 78-second three.js anime short itself was not scored."
+    },
+    {
+      "id": "2127077001861406746",
+      "url": "https://x.com/Aygramm_/status/2127077001861406746",
+      "handle": "Aygramm_",
+      "author": "Ayomide Adeji",
+      "publishedAt": "2026-11-29",
+      "likes": 752,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. \"Comment ROOM and I'll send you my workflow\" is a comment-to-get hook, the bait pattern the promo rule covers. The 60-second code-rendered horror short was not scored."
+    },
+    {
+      "id": "2128496526779728055",
+      "url": "https://x.com/teddyaisi/status/2128496526779728055",
+      "handle": "teddyaisi",
+      "author": "Teddy",
+      "publishedAt": "2026-12-03",
+      "likes": 112,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Code to video, 26/40 (review floor, not published). Idea 3, completeness 3, craft 4, originality 3, shareability 3: a dark J-horror corridor mood with no clear arc in the sampled frames; the post promises a breakdown later."
+    },
+    {
+      "id": "2127521037730357612",
+      "url": "https://x.com/ZAKEditing/status/2127521037730357612",
+      "handle": "ZAKEditing",
+      "author": "ZAK",
+      "publishedAt": "2026-11-30",
+      "likes": 205,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Estimated about 20/40 on the video rubric, not published. Generic app-style motion ad with a stock look; idea and originality are weak. Frames were read as a contact sheet, not scored dimension by dimension."
+    },
+    {
+      "id": "2128256082925556106",
+      "url": "https://x.com/ZAKEditing/status/2128256082925556106",
+      "handle": "ZAKEditing",
+      "author": "ZAK",
+      "publishedAt": "2026-12-02",
+      "likes": 290,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. The post pushes the author's own \"my skill\", and the frames recreate another brand's app interface. Not scored."
+    },
+    {
+      "id": "2128001542854688985",
+      "url": "https://x.com/Lionieio/status/2128001542854688985",
+      "handle": "Lionieio",
+      "author": "Lionie",
+      "publishedAt": "2026-12-02",
+      "likes": 150,
+      "capturedAt": "2026-12-09T13:21:07.753Z",
+      "query": "manual review 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Client ad (Ridima account) with a cloned voice and a \"claude code x grok bot\" tool credit. Judged from the post text only, not framed; not published."
+    },
+    {
+      "id": "2128504525007048931",
+      "url": "https://x.com/alannnfx/status/2128504525007048931",
+      "handle": "alannnfx",
+      "author": "Alan",
+      "publishedAt": "2026-12-03",
+      "likes": 25,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "published",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "entry": "x-alannnfx-048931",
+      "note": "Design search 2026-12-09 (owner request), Design in motion / Interaction. Scored by Claude on the design rubric after opening the live page and operating it (cover open, spread 1 with pull tab and peek-inside, drag to orbit). Margin is two points over the accept line. The author credits the model used (MiniMax M4) and the site carries the \"Created by MiniMax Agent\" badge; the post is about the piece, so it is not treated as promo. Owner may disagree on that judgement.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The Little Prince as a pop-up book you open in a browser: one idea, and it stays after the tab closes."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Layered paper cutouts, soft shadows and the page geometry hold up close; the spreads are built, not flat."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Pull tabs, peek-inside boxes and hidden stars are specific to the pop-up form, not a template or UI kit."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The bottom caption and page counter say what to do next; the page captions carry the story."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One warm paper palette and one type voice across the cover and all spreads."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "The layered paper-diorama and pull-tab mechanics are reusable for other illustrated stories."
+          }
+        }
+      }
+    },
+    {
+      "id": "2128624928593522934",
+      "url": "https://x.com/davidhoang/status/2128624928593522934",
+      "handle": "davidhoang",
+      "author": "David Hoang",
+      "publishedAt": "2026-12-03",
+      "likes": 164,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. Six stills and an 8.7-second video of the author's own agents product UI (\"each one is a real part of the product\"). A product feature demo, not a design treatment."
+    },
+    {
+      "id": "2127741631298252907",
+      "url": "https://x.com/koppkev/status/2127741631298252907",
+      "handle": "koppkev",
+      "author": "kev",
+      "publishedAt": "2026-12-01",
+      "likes": 236,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article that teaches a workflow for building sites with AI (\"I'll walk you through exactly how I use it\"). The hero screens in the video are template-like. Tutorial, not a work to score."
+    },
+    {
+      "id": "2130196265342493068",
+      "url": "https://x.com/rubenhassid/status/2130196265342493068",
+      "handle": "rubenhassid",
+      "author": "Ruben Hassid",
+      "publishedAt": "2026-12-08",
+      "likes": 263,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article essay about prompting Claude. Text, no design work. Not scored."
+    },
+    {
+      "id": "2130080246032736764",
+      "url": "https://x.com/liambraus/status/2130080246032736764",
+      "handle": "liambraus",
+      "author": "liam.",
+      "publishedAt": "2026-12-07",
+      "likes": 206,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article guide to AI movie-scene prompting. Tutorial, promo-shaped. Not scored."
+    },
+    {
+      "id": "2129236948522836193",
+      "url": "https://x.com/draprints/status/2129236948522836193",
+      "handle": "draprints",
+      "author": "Dra",
+      "publishedAt": "2026-12-05",
+      "likes": 254,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. An X Article \"Full guide\" to a bot setup for outbound sales. Not a design work."
+    },
+    {
+      "id": "2129985343977877764",
+      "url": "https://x.com/knoxtwts/status/2129985343977877764",
+      "handle": "knoxtwts",
+      "author": "Christian",
+      "publishedAt": "2026-12-07",
+      "likes": 186,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article about running agents. Not scored."
+    },
+    {
+      "id": "2129342988807725062",
+      "url": "https://x.com/mvanhorn/status/2129342988807725062",
+      "handle": "mvanhorn",
+      "author": "Matt Van Horn",
+      "publishedAt": "2026-12-05",
+      "likes": 430,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an anecdote about an airline account and an AI assistant. Video is a screen recording; not scored."
+    },
+    {
+      "id": "2125435964311171520",
+      "url": "https://x.com/realchendahuang/status/2125435964311171520",
+      "handle": "realchendahuang",
+      "author": "陈大黄",
+      "publishedAt": "2026-11-25",
+      "likes": 889,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not verified as original: 26 images with no text and no maker statement. Looks like a collection of other people's work; not scored."
+    },
+    {
+      "id": "2130446706093543452",
+      "url": "https://x.com/egeozin/status/2130446706093543452",
+      "handle": "egeozin",
+      "author": "ege oz",
+      "publishedAt": "2026-12-08",
+      "likes": 334,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. A launch of the author's own open-source tool (GitHub link in the post). The scenes are a demo of the release."
+    },
+    {
+      "id": "2130346319638364227",
+      "url": "https://x.com/HeyToha/status/2130346319638364227",
+      "handle": "HeyToha",
+      "author": "Toha Khan",
+      "publishedAt": "2026-12-08",
+      "likes": 191,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. A platform showcase: \"Built with Step 5\", and the post links to the platform product page. Not scored."
+    },
+    {
+      "id": "2129931011421036586",
+      "url": "https://x.com/stijnnoorman/status/2129931011421036586",
+      "handle": "stijnnoorman",
+      "author": "Stijn Noorman",
+      "publishedAt": "2026-12-07",
+      "likes": 347,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article about scrolling and attention. Diagrams, not design work. Not scored."
+    },
+    {
+      "id": "2129250906252120196",
+      "url": "https://x.com/julscales/status/2129250906252120196",
+      "handle": "julscales",
+      "author": "jul",
+      "publishedAt": "2026-12-05",
+      "likes": 236,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article masterclass on hooks in slideshows. Not scored."
+    },
+    {
+      "id": "2127485381469933898",
+      "url": "https://x.com/Jayyanginspires/status/2127485381469933898",
+      "handle": "Jayyanginspires",
+      "author": "Jay Yang",
+      "publishedAt": "2026-11-30",
+      "likes": 371,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article \"FULL GUIDE\" on growing on X. Not scored."
+    },
+    {
+      "id": "2127787843997290755",
+      "url": "https://x.com/Manu_Sisti/status/2127787843997290755",
+      "handle": "Manu_Sisti",
+      "author": "Manu Sisti",
+      "publishedAt": "2026-12-01",
+      "likes": 249,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article about habits and friction. Not scored."
+    },
+    {
+      "id": "2129835160669446371",
+      "url": "https://x.com/finnardley/status/2129835160669446371",
+      "handle": "finnardley",
+      "author": "Finn",
+      "publishedAt": "2026-12-07",
+      "likes": 1623,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. The post sells a \"Claude skill + 50 prompt templates\" pack. Not scored."
+    },
+    {
+      "id": "2125278178646348158",
+      "url": "https://x.com/shaunmtn/status/2125278178646348158",
+      "handle": "shaunmtn",
+      "author": "shaun tan",
+      "publishedAt": "2026-11-24",
+      "likes": 537,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: an X Article on agent design; the motion graphic is a figure in the article. Not scored."
+    },
+    {
+      "id": "2130516372723490829",
+      "url": "https://x.com/aduwaye77/status/2130516372723490829",
+      "handle": "aduwaye77",
+      "author": "Adu",
+      "publishedAt": "2026-12-09",
+      "likes": 295,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: a commentary video on dynamic pricing. Not scored."
+    },
+    {
+      "id": "2129820133178896551",
+      "url": "https://x.com/MengTo/status/2129820133178896551",
+      "handle": "MengTo",
+      "author": "Meng To",
+      "publishedAt": "2026-12-08",
+      "likes": 544,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Vetoed: promo. \"I shared the skills behind\" four landing pages, with a product link. Not framed."
+    },
+    {
+      "id": "2125937729200685569",
+      "url": "https://x.com/eglitisX/status/2125937729200685569",
+      "handle": "eglitisX",
+      "author": "Eglitis",
+      "publishedAt": "2026-11-26",
+      "likes": 436,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: a post about short-video trial reels. Not scored."
+    },
+    {
+      "id": "2130079456899252582",
+      "url": "https://x.com/PaulKlayVC/status/2130079456899252582",
+      "handle": "PaulKlayVC",
+      "author": "Paul Klay",
+      "publishedAt": "2026-12-07",
+      "likes": 3148,
+      "capturedAt": "2026-12-09T13:40:12.497Z",
+      "query": "design search 2026-12-09 (owner request)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-09",
+      "decidedBy": "owner",
+      "reason": "Not design work: a single still from a VC account. Not scored."
     }
   ]
 }
