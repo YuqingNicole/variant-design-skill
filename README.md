@@ -349,6 +349,7 @@ Design principles the routes load when a step needs them. Seven of these files a
 | File | Covers |
 |---|---|
 | `references/design-system/typography.md` | Modular scale, fluid type, font pairing, OpenType features, vertical rhythm |
+| `references/design-system/typography-cjk.md` | Chinese and mixed Chinese–Latin text: line breaks, justification, CJK spacing, headings |
 | `references/design-system/color-and-contrast.md` | OKLCH color space, tinted neutrals, 60-30-10 rule, dark mode, WCAG contrast |
 | `references/design-system/spatial-design.md` | 4pt grid, container queries, squint test, hierarchy through multiple dimensions |
 | `references/design-system/motion-design.md` | 100/300/500 rule, ease-out-expo, stagger, reduced motion, perceived performance |

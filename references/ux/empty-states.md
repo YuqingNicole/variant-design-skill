@@ -253,6 +253,19 @@ Vertical padding: 24px for embedded/panel states
 
 ---
 
+## Sizing by Space
+
+Size an empty state by the room it has, not by the kind of state. A first-use message in a sidebar card is card-sized. Source: vibedesign.tips tip 022 (https://vibedesign.tips/022-empty-states/; Kubai, @kubai087; checked 2026-12-09).
+
+- **Page:** a 48px icon or a wireframe of two or three objects, a title, one line of description, and at most one primary button plus one secondary.
+- **Card:** a 40×40 tile holding a 22px icon, a title and a ghost button. No description.
+- **Row:** faint grey text at the row's own height, with one link or ghost button.
+- **Menu or picker:** one faint grey line, with no picture and no button.
+- **Hidden areas** that simply collapse need no empty state. Use one empty state per area.
+- **Failed load:** show the state only inside the area that failed. Show a skeleton in the content's own shape while loading, then swap to the empty state at the same size. Use an alert icon, not a wireframe, and a "Try again" button whose icon turns while the retry runs.
+- **Never show raw server or network errors.** Say what failed, whether data was lost and what to do next, in plain words.
+- Fade the state in over about 300ms with a 6px rise, and out over about 180ms when content arrives. Under reduced motion keep the fade and drop the rise.
+
 ## Common Mistakes
 
 | Mistake | Why it fails | Fix |

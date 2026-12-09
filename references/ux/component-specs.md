@@ -116,6 +116,36 @@ Motion (motion.dev), Rive or Lottie only when the project already uses them or t
 
 ---
 
+## Layout Stability
+
+Nothing should move when content arrives, a label changes or a field shows a message. Source: vibedesign.tips tip 028 (https://vibedesign.tips/028-layout-shift/; Kubai, @kubai087; checked 2026-12-09).
+
+- Reserve the space before the content: width and height, or an aspect ratio, on media. Show a skeleton or blurred preview inside the reserved frame, then fade the real asset in. Avatars and logos keep their size when they fall back to initials or an icon.
+- Reserve one line under each form field for a hint or an error, and keep that line's height when it is empty. Counters and strength meters claim their space from the start.
+- Do not pre-size a button to its longest label. While a request runs, lock the button to the width it had when clicked and show a centred spinner; when the result arrives, ease the width to the new label over about 240ms and cross-fade the text. Frequently flipped toggles (play/pause, like) use labels of similar length, or change only icon and colour.
+- A selected tab must not change the outer width. Reserve bold width with a hidden bold copy of the label, or show the selection with colour or an indicator. Hover and focus use outline or box-shadow, never an added padding or border.
+- Use tabular figures for any number that changes, and a `min-width` in `ch` for the longest value where the digit count can grow.
+- Use `scrollbar-gutter: stable` so that locking scroll does not shift the page sideways.
+- Target a Cumulative Layout Shift below 0.1. The metric ignores shifts within about half a second of a click or key press, so check those by hand. Test on a throttled network and CPU, with the longest translation and a narrow phone width.
+
+---
+
+## Choosing a Control
+
+Count the options first, then ask whether the change saves on its own. Source: vibedesign.tips tip 020 (https://vibedesign.tips/020-choice-controls/; Kubai, @kubai087; checked 2026-12-09).
+
+- **2–5 short options that switch the view of the same content:** a segmented control.
+- **2–5 options that each need a line of explanation:** radio buttons, stacked vertically.
+- **6 or more options, or a list whose labels or count may change:** a select. Use a searchable select for very long lists such as countries or time zones.
+- **A single on/off setting:** one switch, not two radio options. A switch applies its change at once and has no Save button.
+- **A choice inside a form that is submitted:** a checkbox or radio, which takes effect on Save or Submit.
+- **Radio groups that allow "none":** add an explicit neutral option such as "Not sure", or use checkboxes.
+- **A select holds a value** and shows it in the field. **A dropdown menu holds actions** that run on click, and its button keeps its own label.
+- **Tabs** switch to different content without setting a value; **a segmented control** sets a value or switches the view of the same content.
+- Defaults must be safe. Do not pre-tick anything that signs the user up for something.
+
+---
+
 ## Form Inputs
 
 ### Input States
@@ -341,6 +371,12 @@ When open: trigger visually "active" / indented. Dropdown panel appears below (o
 - Max width: 200–280px (wraps text)
 - Content: description only — no interactive elements (links, buttons) inside a tooltip
 - If you need interactive content: use a popover instead
+- Warm-up within a group: the first hover in a toolbar, avatar group or dock waits 300–500ms. After one tooltip has shown, its neighbours in the same group show at once (0ms), until the pointer has been away from the group for about 400ms.
+- Grace on exit: a hover overlay the pointer must enter (a dropdown, a hover card) needs an invisible bridge across the gap and should stay open 150–300ms after the pointer leaves (about 400ms for large previews).
+- Delay scales with the overlay's size: one-line hints 300–500ms; profile cards 500–700ms; large previews or rich media 700–900ms. Actions and choice menus open on click, not hover.
+- Keyboard focus shows a label at once. Touch uses long press or tap instead of hover.
+
+Source: vibedesign.tips tips 025 (https://vibedesign.tips/025-hover-timing/) and 009 (https://vibedesign.tips/009-overlays/) by Kubai (@kubai087), checked 2026-12-09.
 
 ### Placement Priority
 
@@ -351,6 +387,28 @@ When open: trigger visually "active" / indented. Dropdown panel appears below (o
 4. Left
 Flip automatically if space unavailable in preferred direction
 ```
+
+### Room and Fixed Bars
+
+- Keep every overlay at least 16px inside the viewport, and open a menu or tooltip 8px from its trigger.
+- When the preferred side is short of room, flip to the other side, then shift along the edge. If a menu is still too tall, cap its height and scroll inside it, with a fade on the cut edge.
+- Non-modal overlays (tooltips, menus, toasts) must not cover a sticky header or a bottom bar. Toasts sit 16px above a bottom bar. Modal dialogs are the exception and cover the bars.
+- Cap a dialog at the viewport height minus 16px. Keep its title and action rows fixed and scroll only the middle; show a divider under the title once content scrolls beneath it.
+- If the page scrolls while the pointer is outside an open menu, close the menu at once.
+
+Source: vibedesign.tips tip 026 (https://vibedesign.tips/026-overlay-avoidance/; Kubai, @kubai087; checked 2026-12-09).
+
+### Choosing an Overlay
+
+- **Tooltip:** text only, for a truncated label, an icon-only button or a disabled control.
+- **Popover:** when the overlay needs clickable content.
+- **Popconfirm:** one irreversible action on one item the user owns, anchored to the button that started it, so the rest of the page is not blocked.
+- **Dialog:** a high-impact or bulk action, one that affects other people, or one that depends on a decision. Name the confirm verb (Delete 3 files), not "OK".
+- **Drawer:** a long form that needs the page in view, or one that benefits from width. Never a destructive confirmation.
+- **Dedicated page:** a primary workflow, or anything that needs a shareable URL that survives a reload.
+- Unsaved edits prompt before a dialog closes, a drawer is dismissed or the user navigates away.
+
+Source: vibedesign.tips tip 009 (https://vibedesign.tips/009-overlays/; Kubai, @kubai087; checked 2026-12-09).
 
 ### Accessibility
 
