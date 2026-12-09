@@ -1306,5 +1306,23 @@
     "width": 2400,
     "height": 1350,
     "fetchedAt": "2026-12-08"
+  },
+  "portresearch": {
+    "image": "https://c-p.rmcdn.net/6ab174a8c6ac0ce7b396a2fd/Image-5c44ec47-6d6a-493e-ba3e-3f28d89716b3.png",
+    "title": "Port Research | Original Research for B2B SaaS - Erin Balsa",
+    "description": "Erin Balsa's research studio helps B2B SaaS marketing teams field surveys, publish original research reports, and activate the findings across channels.",
+    "lang": "",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-09"
+  },
+  "grillitype": {
+    "image": "https://cdn.sanity.io/images/tbwz6awp/production/d755e410b0e0bcc7223acfa14eb537b79738fbc7-1200x630.png?w=1200&h=630&fm=jpg&q=80",
+    "title": "Grilli Type",
+    "description": "Grilli Type offers original retail and custom typefaces with a contemporary aesthetic in the Swiss tradition.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-09"
   }
 }
