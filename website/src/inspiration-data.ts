@@ -11594,6 +11594,120 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://mindsparklemag.com/website/grilli-type"
+  },
+  {
+    "id": "x-bhushanpawar_ai-155765",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Paper Mahabharat",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/bhushanpawar_ai/status/2129633847147155765",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把摩诃婆罗多里十八天的库鲁克谢特拉大战，压成一分钟的纸雕立体短片。素材：沙色战场上列阵的两军，纸质战车与大象，阿周那放下弓，同心圆的主阵（Chakravyuha），巨人加多托卡（Ghatotkacha），迦尔纳陷进泥里的车轮，最后的决斗，结尾是 MAHABHARAT 字卡。手法：每一章用字卡标出“DAY 14 · NIGHT”之类的时间和章节名，镜头从高空俯拍推到近景；作者称每个士兵和战车都由 Claude 写的代码画出，没有图像或视频模型。",
+      "en": "Idea: The 18-day Kurukshetra war from the Mahabharata, cut into a one-minute pop-up paper film. Elements: armies facing off on a sand-coloured field, paper chariots and elephants, Arjuna lowering his bow, the concentric Chakravyuha formation, the giant Ghatotkacha, Karna's wheel stuck in the mud, the last duel, and a closing MAHABHARAT title card. Technique: each chapter opens on a caption card (\"DAY 14 · NIGHT\", \"The war begins\"), and the camera moves from a high overhead view to close-ups. The author says Claude wrote the three.js code that draws every soldier and chariot; no image or video model."
+    },
+    "application": {
+      "zh": "神话或史诗题材的短片：用纸雕式的群像和章节字卡，把长故事压进一分钟。",
+      "en": "Myth or epic retellings: use a paper-diorama crowd and chapter cards to fit a long story into one minute."
+    },
+    "publisher": "Bhushan Pawar (@bhushanpawar_ai)",
+    "kind": "social-post",
+    "designer": "Bhushan Pawar",
+    "checkedAt": "2026-12-09",
+    "addedAt": "2026-12-09T13:21:07.753Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129633847147155765",
+      "author": "Bhushan Pawar",
+      "handle": "bhushanpawar_ai",
+      "date": "2026-12-06",
+      "lang": "en",
+      "text": "Paper Mahabharat\n\nClaude Fable 5.2 + three.js + papercraft\n\nThe 18-day Kurukshetra war as a 60-sec pop-up paper film. Every soldier, chariot and arrow is drawn in code. No image or video model.\n\nTry the skill: npx skills add xikhar/papercraft",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-kevin_t_ngo-535391",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A short story about ants and a watermelon",
+    "category": "practice",
+    "tag": "Code to video",
+    "url": "https://x.com/kevin_t_ngo/status/2127440116461535391",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一只蚂蚁和一块西瓜的小故事，用手绘线稿从整颗西瓜讲到蚂蚁聚在切开的红瓤上。素材：整颗条纹西瓜、切开后的红瓤和黑籽、爬上来的棕色蚂蚁、草地、一朵黄花和一轮暖黄的太阳。手法：作者称每一帧都由 Claude 用 JavaScript 画出；线条带排线阴影，配色只用西瓜的红绿、草地的黄绿和太阳的暖黄。",
+      "en": "Idea: A short story about ants and a watermelon, told in hand-drawn linework from a whole melon to ants gathered on its cut red flesh. Elements: a striped watermelon, cut open with black seeds, brown ants crossing the grass, a yellow flower and a warm sun. Technique: the author says Claude drew every frame with JavaScript. Hatching gives the linework its texture, and the palette stays to the watermelon's reds and greens, the grass and the sun's warm yellow."
+    },
+    "application": {
+      "zh": "食物或自然题材的小故事动画：用一个日常对象和几只小角色，讲完从开头到结尾的一段。",
+      "en": "Food or nature stories: use one everyday object and a few small characters to carry a beginning-to-end story."
+    },
+    "publisher": "Kevin Ngo (@kevin_t_ngo)",
+    "kind": "social-post",
+    "designer": "Kevin Ngo",
+    "checkedAt": "2026-12-09",
+    "addedAt": "2026-12-09T13:21:07.753Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127440116461535391",
+      "author": "Kevin Ngo",
+      "handle": "kevin_t_ngo",
+      "date": "2026-11-30",
+      "lang": "en",
+      "text": "A short story about ants and a watermelon.\n\nEvery frame drawn with JavaScript by Claude.",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-alannnfx-048931",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "The Little Prince as a pop-up book in the browser",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/alannnfx/status/2128504525007048931",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把《小王子》做成能在浏览器里翻开的立体纸雕书，每一页都能拉、能翻、能看。素材：封面上的小王子和小行星，沙漠里的飞机与小王子，可以抽出的纸板箱，页面里藏着的五颗金星，以及底部的页码和操作提示。手法：3D 场景里分层的纸片带有柔和阴影；拉纸舌（Peek inside）打开箱子，点击飞机和羊可以触发，拖动可以转动整本书的视角；文字是手写体旁白，可切换中英文。作者说用 MiniMax M4 早期版本做的，站内标注 Created by MiniMax Agent。",
+      "en": "Idea: The Little Prince made into a pop-up book you open in the browser, where every page can be pulled, turned and looked into. Elements: the cover prince on his asteroid, the desert plane and prince, a cardboard box that slides out, five hidden golden stars, and a page counter with a short instruction bar. Technique: layered paper cutouts in a 3D scene with soft shadows; pull the tab (Peek inside) to open the box, tap the plane or sheep to trigger it, and drag to orbit the whole book. Handwritten narration switches between Chinese and English. The author says it was built with early access to MiniMax M4; the site is labelled Created by MiniMax Agent."
+    },
+    "application": {
+      "zh": "童书、教育和故事类网页：用可拉可翻的纸雕结构讲一个线性故事，让阅读本身成为操作。",
+      "en": "Children's books, education and story sites: use pull tabs and layered paper to tell a linear story, so that reading is the interaction."
+    },
+    "publisher": "Alan (@alannnfx)",
+    "kind": "social-post",
+    "designer": "Alan",
+    "checkedAt": "2026-12-09",
+    "addedAt": "2026-12-09T13:40:12.497Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128504525007048931",
+      "author": "Alan",
+      "handle": "alannnfx",
+      "date": "2026-12-03",
+      "lang": "en",
+      "text": "What if The Little Prince was an interactive pop-up book you could open in your browser?\n\nBuilt this with early access to MiniMax M4 and I'm kind of obsessed with how it turned out.\n\n- the little paper cutouts\n- page turning interactions\n- hidden stars\n- even the pull tabs\n\nIt actually feels like playing with a real pop up book.",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
