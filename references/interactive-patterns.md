@@ -393,6 +393,18 @@ function getDragAfterElement(container, y) {
 
 ---
 
+### Ripple Displacement While Reordering
+
+When an item is dropped into a new slot, push its neighbours out of the way in a ripple rather than all at once. Source: vibedesign.tips tip 005 (https://vibedesign.tips/005-drag-ripple/; Kubai, @kubai087; checked 2026-12-09).
+
+- Show a thin drop line in the gap (about 15% of the text colour). It grows out from its midpoint and glides between gaps; it never appears over the dragged item's original slot.
+- Items on both sides move away from the line by `A × 0.7^n`, where `n` is the distance in slots from the line (0 for the item touching it) and `A` is about 10px for icons and 8px for cards. That gives roughly 10px, 7px and 5px for the first three.
+- Start each step 24ms after the previous one, so the push ripples outward. Each displacement settles on a quick spring that barely overshoots, in about 0.25s.
+- Animate transforms only. Escape or a drop outside the list cancels the move, and everything springs back.
+- Under reduced motion keep only the drop line. Keyboard reordering must keep working.
+
+---
+
 ## 4. Forms & Input Interactions
 
 ### Multi-Step Form with Progress
@@ -886,6 +898,34 @@ function countdown(el, targetDate) {
   30% { transform: translateY(-6px); opacity: 1; }
 }
 ```
+
+---
+
+## 8. Menus & Overlays
+
+### Cascading Menu with a Safe Triangle
+
+A submenu should stay open while the pointer travels diagonally toward it. Read the pointer's path instead of reacting to every row it crosses. Source: vibedesign.tips tip 002 (https://vibedesign.tips/002-cascade-menu/; Kubai, @kubai087; checked 2026-12-09).
+
+- **Triangle:** the apex is the pointer's earlier position (the older of the last two move samples). The base is the near edge of the open submenu, from its top corner to its bottom corner. Rebuild it on every pointer move.
+- **Rows crossed inside the triangle** get no highlight and do not open their own submenu. Highlights come from component state, not CSS `:hover`, so crossed rows stay quiet.
+- **Timers:** open a submenu after about 220ms on the row (about 420ms while dragging over a folder row; touch acts at once). Inside the triangle, re-check every 80ms and switch once the pointer leaves it or 1200ms have passed. Close about 360ms after the pointer leaves every level and the triangle. Entering the open submenu ends the protection at once; a click outside closes the menu at once.
+- **Layout:** submenus open to the right, overlapping the parent by 8px, and flip to the left when there is no room. Mirror the triangle when they flip.
+
+```javascript
+// True when point p lies inside triangle (apex, nearTop, nearBottom).
+const sign = (a, b, c) => (a.x - c.x) * (b.y - c.y) - (b.x - c.x) * (a.y - c.y);
+function inSafeTriangle(p, apex, nearTop, nearBottom) {
+  const d1 = sign(p, apex, nearTop);
+  const d2 = sign(p, nearTop, nearBottom);
+  const d3 = sign(p, nearBottom, apex);
+  const hasNeg = d1 < 0 || d2 < 0 || d3 < 0;
+  const hasPos = d1 > 0 || d2 > 0 || d3 > 0;
+  return !(hasNeg && hasPos);
+}
+```
+
+If the project already has a menu component, add the triangle to it and keep its keyboard support and accessible roles.
 
 ---
 

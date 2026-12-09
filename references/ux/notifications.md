@@ -19,6 +19,19 @@ Notifications are the interface talking back. Done well, they're brief, timely, 
 
 ---
 
+## Who Triggered the Event Decides the Pattern
+
+Choose by who caused the event, before choosing a placement. Source: vibedesign.tips tip 016 (https://vibedesign.tips/016-toast-or-notification/; Kubai, @kubai087; checked 2026-12-09).
+
+- **The user's own action succeeded:** a toast. It confirms and leaves on its own.
+- **The user's action is reversible:** act first and offer Undo in the toast. Keep the toast at least 5 seconds, with a countdown on the Undo. Do not block with a confirmation first.
+- **The user's action failed and needs a fix:** keep the message on the item until it is resolved. A timed toast is too easy to miss.
+- **A form field is wrong:** show the error inline, next to the field.
+- **An irreversible action:** confirm before it runs, not after.
+- **Someone else or the system caused it:** a notification. It stays until the user handles or closes it, and its count appears on the bell and in the page title.
+- **A decision is required (security, payment):** keep the item in the list even after it has left the screen.
+- **Long work:** show progress in one card. When the work finishes, morph the same card into the result in place, and keep it until the user opens or closes it.
+
 ## Toast (Snackbar)
 
 A brief, floating notification that appears in response to a user action or async operation result. Auto-dismisses. Does not require a response.
