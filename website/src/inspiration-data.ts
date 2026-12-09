@@ -11513,6 +11513,39 @@ export const inspirationItems = [
         "status": "draft"
       }
     }
+  },
+  {
+    "id": "x-ai_illust_000-187006",
+    "name": "The Purple Lips Torii Fridge",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/AI_Illust_000/status/2122681990638187006",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把一台莫名其妙的冰箱当成神圣产品郑重发布，越认真越荒诞。素材：顶着黄色鸟居、长着红唇的紫色冰箱；爆炸登场、门里摆满寿司、手转侧面轮子、放射光背景、西装男与小学生在宇宙中敬礼、和室里的男人站在冰箱后。手法：仿照广告的镜头顺序，同一道具贯穿全片，照片级的画面配上不合逻辑的元素。",
+      "en": "Idea: A nonsensical fridge is launched like a sacred product, and the more serious it gets, the more absurd it is. Elements: A purple fridge with red lips and a yellow torii on top; an explosive entrance, sushi filling the inside, a hand turning a side wheel, a sunburst backdrop, a suited man and schoolchildren saluting in space, a man standing behind it in a tatami room. Technique: Ad-style shot order, one prop kept consistent throughout, photoreal frames full of illogical elements."
+    },
+    "application": {
+      "zh": "荒诞短片：用正经广告的镜头语言包装一个毫无意义的物件",
+      "en": "Absurd shorts: wrap a meaningless object in straight-faced ad shot language"
+    },
+    "publisher": "シトラス(柑橘系) (@AI_Illust_000)",
+    "kind": "social-post",
+    "designer": "シトラス(柑橘系)",
+    "checkedAt": "2026-12-09",
+    "addedAt": "2026-12-09T01:01:25.934Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2122681990638187006",
+      "author": "シトラス(柑橘系)",
+      "handle": "AI_Illust_000",
+      "date": "2026-11-17",
+      "lang": "ja",
+      "text": "生成AIに「なんかわけのわからない動画作ってよ」とお願いして作ったのがコレ",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 

@@ -1,8 +1,385 @@
 {
-  "updatedAt": "2026-12-08T01:40:52.287Z",
+  "updatedAt": "2026-12-09T01:01:25.934Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2120962121315803514",
+      "url": "https://x.com/JoshDaws/status/2120962121315803514",
+      "handle": "JoshDaws",
+      "author": "Josh Daws\n@JoshDaws\n·\nNov 13",
+      "publishedAt": "2026-11-12T19:29:09.000Z",
+      "likes": 63,
+      "views": 2383,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post is a sponsored model showcase (\"Seedance 2.5 4K is gorgeous\", CapCut partnering with the author), and all six frames show one generated close-up of a molten-gold dragon-like eye rather than a finished short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2122263829946278036",
+      "url": "https://x.com/byaiden_vu/status/2122263829946278036",
+      "handle": "byaiden_vu",
+      "author": "Aiden Vu\n@byaiden_vu\n·\nNov 16",
+      "publishedAt": "2026-11-16T09:41:41.000Z",
+      "likes": 79,
+      "views": 1685,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "pending",
+      "watched": true,
+      "group": "authors"
+    },
+    {
+      "id": "2122429489804460498",
+      "url": "https://x.com/PJaccetturo/status/2122429489804460498",
+      "handle": "PJaccetturo",
+      "author": "PJ Ace\n@PJaccetturo\n·\nNov 17",
+      "publishedAt": "2026-11-16T20:39:57.000Z",
+      "likes": 124,
+      "views": 13913,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The frames show filmed footage of the author unboxing a Leica Q3 camera and a case at home, with no generative AI visible; it is a personal vlog about his career rather than an AI short, despite the account note.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2124302846472696051",
+      "url": "https://x.com/Diesol/status/2124302846472696051",
+      "handle": "Diesol",
+      "author": "Dave Clark\n@Diesol\n·\nNov 22",
+      "publishedAt": "2026-11-22T00:44:00.000Z",
+      "likes": 212,
+      "views": 10492,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: A moody concept-car reel framed as a test of the model (\"Burning through thousands of Seedance 4K credits so you don't have to\", \"Seedance 2.5 in native 4K, sheesh\"): the point is the model's 4K output, not a story, and it reads like a car spec ad.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2125516971068551417",
+      "url": "https://x.com/k_matsumaru/status/2125516971068551417",
+      "handle": "k_matsumaru",
+      "author": "松丸 彗吾(keigo matsumaru)\n@k_matsumaru\n·\nNov 25",
+      "publishedAt": "2026-11-25T09:08:30.000Z",
+      "likes": 432,
+      "views": 35517,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "pending",
+      "watched": true,
+      "group": "authors"
+    },
+    {
+      "id": "2128109717688025525",
+      "url": "https://x.com/RatteSub/status/2128109717688025525",
+      "handle": "RatteSub",
+      "author": "Ratte*【らて☕】🎬AI動画クリエイター\n@RatteSub\n·\nDec 2",
+      "publishedAt": "2026-12-02T12:51:09.000Z",
+      "likes": 325,
+      "views": 24510,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: All six frames show the same award-announcement card: a static key visual of the Ceres Heart characters beside Japanese text and festival-winner laurels, not the short itself, so there is no story, animation or edit to judge.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2128772573999894802",
+      "url": "https://x.com/__ramu0e__/status/2128772573999894802",
+      "handle": "__ramu0e__",
+      "author": "ynn\n@__ramu0e__\n·\nDec 4",
+      "publishedAt": "2026-12-04T08:45:06.000Z",
+      "likes": 721,
+      "views": 52183,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-02",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: A product demo for the company's full-duplex LLM 'Haru-122B' (its name is watermarked on every frame and the post promotes the API so anyone can build characters), showing a single talking avatar in one static shot rather than a creative short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2129286600064405651",
+      "url": "https://x.com/cfryant/status/2129286600064405651",
+      "handle": "cfryant",
+      "author": "Christopher Fryant\n@cfryant\n·\nDec 6",
+      "publishedAt": "2026-12-05T18:47:40.000Z",
+      "likes": 357,
+      "views": 37884,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post is about which model is behind \"Black Falcon\" (\"Black Falcon is Wan 4.0\"). The frames show a monster-in-the-city clip with the \"Black Falcon\" model label on every frame, so it is a model test, not a short with a story.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2129562781808730346",
+      "url": "https://x.com/bakechau/status/2129562781808730346",
+      "handle": "bakechau",
+      "author": "ばけちゃう\n@bakechau\n·\nDec 6",
+      "publishedAt": "2026-12-06T13:05:07.000Z",
+      "likes": 171,
+      "views": 11415,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-02",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto out-of-scope: By the poster's own words this is a one-shot raw generation (ポン出し) they made to try out AI Minecraft animation after seeing other posts: a single clip of a voxel avatar reacting to a mouse cursor poking it, so it is a model test with no story, cuts or ending, not a finished short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2129720703692030396",
+      "url": "https://x.com/ChrisGwinnLA/status/2129720703692030396",
+      "handle": "ChrisGwinnLA",
+      "author": "Christopher Gwinn | Grindhouse Glitch\n@ChrisGwinnLA\n·\nDec 7",
+      "publishedAt": "2026-12-06T23:32:38.000Z",
+      "likes": 79,
+      "views": 2398,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 26/40 → review. Weakest: idea 3 (A homage to 1960s–70s Westerns: a schoolteacher hires a gunslinger and his wisecracking sidekick to get back stolen money. It's a clear premise, but the frames show no twist or payoff.); completeness 3 (Cut shot-reverse-shot dialogue and an establishing shot of three riders suggest an edited scene. The post's synopsis reads like the setup of a longer feature, so it may be an excerpt or a trailer.)",
+      "draft": {
+        "id": "x-chrisgwinnla-030396",
+        "name": "Welcome To California...Now Hands Up!!",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/ChrisGwinnLA/status/2129720703692030396",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用生成式AI重现60–70年代的复古西部片，讲一位年轻女教师雇用传奇枪手夺回被抢的建校款。 素材：戴宽檐草帽、留八字胡的墨西哥装束男子，身穿褐色扣领裙装、笑容灿烂的女教师，满脸胡须、戴牛仔帽的枪手；背景是巨石嶙峋的沙漠，结尾是三名骑手在岩石间穿行的远景。 手法：人物站在低角度的蓝天下，用中近景正反打切出对话；画面统一为褪色的特艺彩色胶片质感，再接一个远景交代环境，让整段像一部老电影。",
+          "en": "Idea: Generative AI recreates a 1960s–70s retro Western in which a young schoolteacher hires a legendary gunslinger to get back the stolen schoolhouse money. Elements: a moustached man in a wide straw sombrero, a beaming teacher in a buttoned brown dress and a bearded gunslinger in a cowboy hat, set among desert boulders, ending on a wide shot of three riders crossing the rocks. Technique: shot-reverse-shot dialogue in medium close-ups against a low-angle blue sky, one faded Technicolor film grade across every shot, and a wide establishing shot that frames the scene like an old movie."
+        },
+        "application": {
+          "zh": "复古类型片短剧：全片统一一种胶片调色，配合经典正反打剪辑，让AI镜头读起来像真正的老电影",
+          "en": "Retro genre shorts: hold one film-stock grade and classic shot-reverse-shot cutting so AI shots read as a real vintage movie"
+        },
+        "publisher": "Christopher Gwinn | Grindhouse Glitch (@ChrisGwinnLA)",
+        "kind": "social-post",
+        "designer": "Christopher Gwinn | Grindhouse Glitch",
+        "checkedAt": "2026-12-09",
+        "addedAt": "2026-12-09T01:01:25.934Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129720703692030396",
+          "author": "Christopher Gwinn | Grindhouse Glitch",
+          "handle": "ChrisGwinnLA",
+          "date": "2026-12-06",
+          "lang": "en",
+          "text": "Welcome To California...Now Hands Up!!\nBright-eyed young schoolteacher Clara Jones was helpless when Wayne Parkins' and his gang stole the money she collected for the new schoolhouse - but now she's hired legendary gunslinger Reid Winter and his wisecracking sidekick Javi to get…",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A homage to 1960s–70s Westerns: a schoolteacher hires a gunslinger and his wisecracking sidekick to get back stolen money. It's a clear premise, but the frames show no twist or payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Cut shot-reverse-shot dialogue and an establishing shot of three riders suggest an edited scene. The post's synopsis reads like the setup of a longer feature, so it may be an excerpt or a trailer."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The faded Technicolor film look and the rocky desert hold from shot to shot, and the bandit, the teacher and the bearded gunslinger stay consistent. No visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters are the author's own, but the look closely follows the stock vintage spaghetti-Western style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Fans of retro Westerns will enjoy the pastiche, but the frames show no gag that would land with a general audience."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2130149441449660572",
+      "url": "https://x.com/studio_oneroom/status/2130149441449660572",
+      "handle": "studio_oneroom",
+      "author": "AIスタジオワンルーム（AIアニメ、動画、漫画）\n@studio_oneroom\n·\n21h",
+      "publishedAt": "2026-12-08T03:56:17.000Z",
+      "likes": 69,
+      "views": 3599,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post is a test of the HappyWan model. Its text lists what the author learned about the model (45-second single generation, how reference images behave, t2v quality), and every frame carries a Higgsfield HAPPY WAN watermark, so the point is the tool, not a story.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2130225875572404675",
+      "url": "https://x.com/lmlm1523/status/2130225875572404675",
+      "handle": "lmlm1523",
+      "author": "西本将人｜ゴリマンNo.2\n@lmlm1523\n·\n16h",
+      "publishedAt": "2026-12-08T09:00:01.000Z",
+      "likes": 185,
+      "views": 38056,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-02",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: The post advertises sign-ups for the fourth intake of the author's paid course (オフスク第4期募集開始) and promises to teach whether creators can survive the AI era, so it is a course promotion, not a creative short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "2130295918205206860",
+      "url": "https://x.com/SarcasticAnnabe/status/2130295918205206860",
+      "handle": "SarcasticAnnabe",
+      "author": "Sarcastic Annabelle\n@SarcasticAnnabe\n·\n11h",
+      "publishedAt": "2026-12-08T13:38:20.000Z",
+      "likes": 303,
+      "views": 7537,
+      "capturedAt": "2026-12-09T01:00:28.646Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-02",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work: The frames show Plants vs. Zombies characters (an angry green Squash, potted Peashooters, a Sunflower, a Chomper-like plant, and a bearded gardener who looks like Crazy Dave), so this is a live-action-style fan remake of someone else's game, and the post compares it to The Walking Dead.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
     {
       "id": "2120202746121085321",
       "url": "https://x.com/HashemGhaili/status/2120202746121085321",
@@ -357,9 +734,45 @@
       "views": 1836014,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "pending",
+      "status": "published",
       "watched": true,
-      "group": "authors"
+      "group": "authors",
+      "entry": "x-ai_illust_000-187006",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A deliberately nonsensical object, a purple fridge with lips and a torii on top, treated as if it were a sacred product launch, is a clear absurdist gag."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The frames show ordered shots from an explosion reveal through the sushi inside to a cosmic salute and a tatami-room close, but the payoff can't be confirmed from stills."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The fridge stays the same in every shot, the photoreal look holds, and I see no visible warping."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The lipped torii fridge and its odd ceremony are the author's own invention and not a model's stock look."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Pure visual absurdity anyone can laugh at without knowing anything about AI."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-09T01:01:25.934Z"
+      },
+      "reviewedAt": "2026-12-09"
     },
     {
       "id": "2124847007646851243",
@@ -932,6 +1345,58 @@
         "at": "2026-12-08T01:01:25.019Z"
       },
       "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "2129927331359965620",
+      "url": "https://x.com/Lilygcod/status/2129927331359965620",
+      "handle": "Lilygcod",
+      "author": "リリ",
+      "publishedAt": "2026-12-07",
+      "likes": 42,
+      "capturedAt": "2026-12-07T15:42:19.000Z",
+      "query": "maintainer add (2026-12-07)",
+      "status": "published",
+      "entry": "x-lilygcod-965620",
+      "reviewedAt": "2026-12-07",
+      "decidedBy": "owner",
+      "note": "owner exception 2026-12-08 (维护者 2026-12-08 破例批准，不受 #430 中文规则约束): the post text, the Chinese film titles on the stubs and the plot text on their backs are Chinese, which the 2026-12-07 no-Chinese-video takedown would otherwise exclude; the owner kept it as a UI design reference",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea carries every screen: your watched films kept as stubs in a physical ticket binder, so collecting, browsing and recalling a film all happen as handling the binder."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Each ticket has its own grainy stamp-print illustration, serrated edges, a stub notch and careful ticket typography, and the binder has pebbled leather, gold rings and clear sleeves; the small type on the tickets in the grid is too small to read, and the back of a ticket is a dense block of text."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A custom illustrated stub per film, in one folk stamp-print language, is uncommon; skeuomorphic albums and fanned card carousels themselves are familiar."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The ticket front reads in order (picture, English title, Chinese title and year, then hall, seat, price, date and time), and the back separates plot, talking points and two actions; the long plot text slows the back down."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One ticket template, one print style and one colour per film across every stub, inside one binder material from opening to closing."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: give each record a physical form with real-world fields (hall, seat, price), and animate opening, pulling out and flipping the way the object moves."
+          }
+        },
+        "at": "2026-12-07T15:42:19.000Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (tiny type on the tickets in the grid, a dense back side); originality 4 (custom stubs per film inside a familiar album and fanned-carousel pattern).",
+        "input": "39-second screen recording (13 frames at 1 per 3 s plus 2 fps passes over the opening, the carousel and the closing) and the post's 4 screenshots",
+        "by": "maintainer add 2026-12-07, calibrated rubric"
+      }
     },
     {
       "id": "2094341580190896255",
@@ -14522,58 +14987,6 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
-    },
-    {
-      "id": "2129927331359965620",
-      "url": "https://x.com/Lilygcod/status/2129927331359965620",
-      "handle": "Lilygcod",
-      "author": "リリ",
-      "publishedAt": "2026-12-07",
-      "likes": 42,
-      "capturedAt": "2026-12-07T15:42:19.000Z",
-      "query": "maintainer add (2026-12-07)",
-      "status": "published",
-      "entry": "x-lilygcod-965620",
-      "reviewedAt": "2026-12-07",
-      "decidedBy": "owner",
-      "note": "owner exception 2026-12-08 (维护者 2026-12-08 破例批准，不受 #430 中文规则约束): the post text, the Chinese film titles on the stubs and the plot text on their backs are Chinese, which the 2026-12-07 no-Chinese-video takedown would otherwise exclude; the owner kept it as a UI design reference",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 39,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "One idea carries every screen: your watched films kept as stubs in a physical ticket binder, so collecting, browsing and recalling a film all happen as handling the binder."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Each ticket has its own grainy stamp-print illustration, serrated edges, a stub notch and careful ticket typography, and the binder has pebbled leather, gold rings and clear sleeves; the small type on the tickets in the grid is too small to read, and the back of a ticket is a dense block of text."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A custom illustrated stub per film, in one folk stamp-print language, is uncommon; skeuomorphic albums and fanned card carousels themselves are familiar."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The ticket front reads in order (picture, English title, Chinese title and year, then hall, seat, price, date and time), and the back separates plot, talking points and two actions; the long plot text slows the back down."
-          },
-          "consistency": {
-            "score": 5,
-            "reason": "One ticket template, one print style and one colour per film across every stub, inside one binder material from opening to closing."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two takeaways: give each record a physical form with real-world fields (hall, seat, price), and animate opening, pulling out and flipping the way the object moves."
-          }
-        },
-        "at": "2026-12-07T15:42:19.000Z",
-        "reason": "Score 39/45 → accept. Weakest: craft 4 (tiny type on the tickets in the grid, a dense back side); originality 4 (custom stubs per film inside a familiar album and fanned-carousel pattern).",
-        "input": "39-second screen recording (13 frames at 1 per 3 s plus 2 fps passes over the opening, the carousel and the closing) and the post's 4 screenshots",
-        "by": "maintainer add 2026-12-07, calibrated rubric"
       }
     }
   ]
