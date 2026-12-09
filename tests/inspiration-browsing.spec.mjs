@@ -195,7 +195,7 @@ test('Videos: the first row of videos is on the first 1440x900 screen, and the r
  const first=page.locator('.insp-own .insp-card').first();await expect(first.locator('.insp-card-meta b')).toBeVisible();
  // Polled: the card is redrawn when its full record lands, and a box read in between is null.
  await expect.poll(async()=>{const box=await first.locator('.insp-card-meta b').boundingBox();return box?box.y+box.height:Infinity}).toBeLessThanOrEqual(900);
- await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end .insp-end-rights')).toBeVisible();
+ await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-head p')).toHaveCount(0);await expect(page.locator('.insp-end .insp-end-links a[href="/zh/submit"]')).toBeVisible();await expect(page.locator('.insp-end .insp-end-rights')).toBeVisible();
  // the title row, the bar and the gallery share one left and right edge (the 1680px shell)
  const edges=await page.evaluate(()=>['.insp-head .insp-title','.insp-bar>.site-shell','.insp-own'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.right]}));
  for(const [left,right] of edges){expect(Math.abs(left-edges[0][0])).toBeLessThan(1);expect(Math.abs(right-edges[0][1])).toBeLessThan(1)}

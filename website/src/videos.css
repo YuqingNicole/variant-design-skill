@@ -6,14 +6,10 @@
 @media(max-width:800px){.inspiration-page.insp-videos-page .site-shell{width:calc(100% - 40px)}}
 @media(max-width:480px){.inspiration-page.insp-videos-page .site-shell{width:calc(100% - 32px)}}
 
-/* Masthead: the title and the intro block share a row, aligned on the baseline of the intro's last line (the submission link). */
+/* Masthead: the title alone (owner, 2026-12-09). The submission and rights links close the page. */
 .inspiration-page.insp-videos-page .insp-head{padding-block:var(--space-5) var(--space-4)}
-.inspiration-page.insp-videos-page .insp-title{grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:last baseline;gap:var(--space-2) var(--space-6)}
-.inspiration-page.insp-videos-page .insp-title h1{grid-column:1;grid-row:1;font-size:48px;line-height:1.08;font-weight:200;letter-spacing:-.02em;text-wrap:balance}
-.inspiration-page.insp-videos-page .insp-intro-block{grid-column:2;grid-row:1;min-width:0}
-.inspiration-page.insp-videos-page .insp-intro-block>p{margin:0;max-width:none;font-size:16px;line-height:1.6}
-.inspiration-page.insp-videos-page .insp-intro-block .insp-links{margin:var(--space-2) 0 0}
-.inspiration-page.insp-videos-page .insp-intro-toggle{display:none}
+.inspiration-page.insp-videos-page .insp-title h1{font-size:48px;line-height:1.08;font-weight:200;letter-spacing:-.02em;text-wrap:balance}
+@media(max-width:650px){.inspiration-page.insp-videos-page .insp-title h1{font-size:32px;line-height:1.12}}
 .inspiration-page.insp-videos-page .insp-bar>.site-shell{gap:var(--space-4)}
 @media(max-width:650px){
  .inspiration-page.insp-videos-page .insp-title{grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--space-3)}
@@ -57,10 +53,9 @@
 .inspiration-page.insp-videos-page .insp-empty-types button{display:inline-flex;align-items:center;gap:var(--space-2);height:44px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
 .inspiration-page.insp-videos-page .insp-empty-types small{font-size:12px;color:var(--site-muted);font-variant-numeric:tabular-nums}
 
-/* Footer rights line: on Videos it closes the page on every width; the links show there on phones only (they sit in the header on desktop). */
+/* Page end: the submission link and the rights line, on every width. */
 .inspiration-page .insp-end-videos{display:grid}
-.inspiration-page .insp-end-videos .insp-end-links{display:none}
-@media(max-width:650px){.inspiration-page .insp-end-videos .insp-end-links{display:flex}}
+.inspiration-page .insp-end-videos .insp-end-links{display:flex}
 
 /* Screening room. Desktop: a full-height ink stage on the left (the video centred and as large as fits), and a side column with the
    toolbar on top and the notes scrolling under it. Phones and tablets: toolbar in one row, then the stage edge to edge, then the notes. */
