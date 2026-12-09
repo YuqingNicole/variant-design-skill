@@ -575,3 +575,5 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 /* A YouTube picture is framed so its length badge sits on the picture, not on the card's text below it. */
 .insp-yt-frame{position:relative;display:block}
 .insp-yt-frame>.insp-vcard-media{display:block;width:100%;height:auto;aspect-ratio:var(--ar,16/9);object-fit:cover}
+/* Phone detail toolbar: labels stay on one line and the row wraps, instead of squeezing "All references" into two lines. */
+@media(max-width:650px){.inspiration-page .insp-detail-tools{flex-wrap:wrap;row-gap:var(--space-2)}.inspiration-page .insp-detail-tools :is(a,button){white-space:nowrap;flex:none}}
