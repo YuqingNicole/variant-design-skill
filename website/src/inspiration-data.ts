@@ -11670,6 +11670,44 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-alannnfx-048931",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "The Little Prince as a pop-up book in the browser",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/alannnfx/status/2128504525007048931",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把《小王子》做成能在浏览器里翻开的立体纸雕书，每一页都能拉、能翻、能看。素材：封面上的小王子和小行星，沙漠里的飞机与小王子，可以抽出的纸板箱，页面里藏着的五颗金星，以及底部的页码和操作提示。手法：3D 场景里分层的纸片带有柔和阴影；拉纸舌（Peek inside）打开箱子，点击飞机和羊可以触发，拖动可以转动整本书的视角；文字是手写体旁白，可切换中英文。作者说用 MiniMax M4 早期版本做的，站内标注 Created by MiniMax Agent。",
+      "en": "Idea: The Little Prince made into a pop-up book you open in the browser, where every page can be pulled, turned and looked into. Elements: the cover prince on his asteroid, the desert plane and prince, a cardboard box that slides out, five hidden golden stars, and a page counter with a short instruction bar. Technique: layered paper cutouts in a 3D scene with soft shadows; pull the tab (Peek inside) to open the box, tap the plane or sheep to trigger it, and drag to orbit the whole book. Handwritten narration switches between Chinese and English. The author says it was built with early access to MiniMax M4; the site is labelled Created by MiniMax Agent."
+    },
+    "application": {
+      "zh": "童书、教育和故事类网页：用可拉可翻的纸雕结构讲一个线性故事，让阅读本身成为操作。",
+      "en": "Children's books, education and story sites: use pull tabs and layered paper to tell a linear story, so that reading is the interaction."
+    },
+    "publisher": "Alan (@alannnfx)",
+    "kind": "social-post",
+    "designer": "Alan",
+    "checkedAt": "2026-12-09",
+    "addedAt": "2026-12-09T13:40:12.497Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128504525007048931",
+      "author": "Alan",
+      "handle": "alannnfx",
+      "date": "2026-12-03",
+      "lang": "en",
+      "text": "What if The Little Prince was an interactive pop-up book you could open in your browser?\n\nBuilt this with early access to MiniMax M4 and I'm kind of obsessed with how it turned out.\n\n- the little paper cutouts\n- page turning interactions\n- hidden stars\n- even the pull tabs\n\nIt actually feels like playing with a real pop up book.",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
