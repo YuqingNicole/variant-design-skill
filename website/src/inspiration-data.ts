@@ -11546,6 +11546,54 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "portresearch",
+    "name": "P.O.R.T.",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://portresearch.co/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用叼着报告的信鸽，讲研究让观点“传出去”。素材：①舞台红幕，两只打领带的鸽子划火柴，“SCROLL” ②深色底，鸽子叼图表信飞过虚线轨道，“The research studio B2B companies call when they need their point of view to travel”，“Book a call” ③实心与描边交替的客户名跑马灯 → 粉底问句“Do you have a strong point of view…”配“NO / YES”岔路。手法：手绘纸感插画配粗黑体，关键词换成斜体衬线“travel”；同一行问句里用浅粉色突出重点词；荧光绿胶囊按钮统一页面上所有能点的地方。",
+      "en": "Idea: Carrier pigeons with reports show research that makes a point of view travel. Elements: ① red stage curtain, two pigeons in ties striking matches, \"SCROLL\" ② dark ground, a pigeon carries a chart along dotted orbits, \"The research studio B2B companies call when they need their point of view to travel\", \"Book a call\" ③ marquee of client names, solid and outlined → pink question \"Do you have a strong point of view…\" with a \"NO / YES\" fork. Technique: textured hand-painted illustration with a heavy grotesque, the key word swapped to an italic serif \"travel\"; pale pink picks out the key words inside one question; lime pill buttons mark everything you can click."
+    },
+    "application": {
+      "zh": "B2B服务或工作室官网：用一个反复出现的插画角色把抽象服务讲成故事，再用 YES/NO 问题给访客分流",
+      "en": "B2B service or studio sites: turn an abstract service into a story with one recurring illustrated character, then split visitors with a yes/no question"
+    },
+    "publisher": "P.O.R.T.",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-09",
+    "addedAt": "2026-12-09T07:00:37.485Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/port-research"
+  },
+  {
+    "id": "grillitype",
+    "name": "Grilli Type",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://www.grillitype.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让字体自己当主角，每款字体像一张海报一样被展示。素材：halftone剪刀剪断“Grand Opening”大标题 → “Latest release / Shop Mechanik” → 薄荷底上GT Mechanik逐字打出“91.2 – MCN” → “Featured families”四格：橙底“design/system/platform”、灰底“GRAVITY”配奔马照片、蓝底徽章与扑克牌、彩色“a.lp ina”字母。手法：网点拼贴图压在字上制造被剪断的错觉；等宽字逐行递增模拟打字；统一的大号无衬线导航与细线分区，网格中每格配独立底色。",
+      "en": "Idea: Let the typefaces be the stars, each shown like a poster. Elements: halftone scissors cutting the \"Grand Opening\" headline → \"Latest release / Shop Mechanik\" → GT Mechanik typing \"91.2 – MCN\" on mint → \"Featured families\" grid: orange \"design/system/platform\", grey \"GRAVITY\" with a galloping-horse photo, blue badge and playing card, multicolour \"a.lp ina\" letters. Technique: a halftone collage laid over the type so it looks cut; monospace rows growing step by step to mimic typing; one large grotesk nav and hairline section rules, with each grid tile in its own background colour."
+    },
+    "application": {
+      "zh": "字体或品牌官网：用网点拼贴图压住大标题，制造剪断错觉。",
+      "en": "Foundry or brand homepages: overlay a halftone cut-out on a giant headline so the image seems to cut the type."
+    },
+    "publisher": "Grilli Type",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-09",
+    "addedAt": "2026-12-09T07:00:37.485Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/grilli-type"
   }
 ];
 

@@ -6715,7 +6715,176 @@
         "at": "2026-12-08T07:10:25.423Z"
       },
       "reviewedAt": "2026-12-08"
+    },
+    {
+      "id": "onepagelove-portresearch-co",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/port-research",
+      "link": "https://portresearch.co/",
+      "title": "Port Research",
+      "publishedAt": "2026-12-08T10:19:12.000Z",
+      "foundAt": "2026-12-09T07:00:18.444Z",
+      "status": "published",
+      "entry": "portresearch",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "Carrier pigeons carrying reports stand for 'a point of view that travels', and the idea runs from the stage-curtain opening through to the fork in the road."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Textured hand-painted illustration, a heavy grotesque with an italic serif accent and tidy pill buttons all look deliberate, though the feathers overlap the headline a little."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A theatrical, storybook illustration world is a rare choice for a B2B research studio and looks nothing like a SaaS template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline says what the studio is and 'Book a call' sits right beside it; the curtain opener puts the offer off by one screen."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Coral, pink, near-black and lime green, with one illustration hand and one type pairing, hold across all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away the outlined and solid client-name marquee and the NO/YES quiz that splits the visitor's path."
+          }
+        },
+        "at": "2026-12-09T07:00:37.485Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "minimalgallery-burbia-studio",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/burbia/",
+      "link": "https://burbia.studio/",
+      "title": "Burbia",
+      "publishedAt": "2026-12-09T03:57:09.000Z",
+      "foundAt": "2026-12-09T07:00:18.444Z",
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: hierarchy 2 (The logo draws the eye, but nothing says what the studio does; you have to guess from the nav labels.); consistency 3 (Black ground, grey tag buttons and a white clock line are one restrained system, but only one scene is shown.)",
+      "draft": {
+        "id": "burbia",
+        "name": "Burbia",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://burbia.studio/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把工作室的名字做成一件发光的立体物件，让标志本身就是首页。素材：左上角灰色标签导航“Showcase / Gallery / Library / People / Shop”，右上角“Information” → 黑屏中央的霓虹管“BURBIA”字标，外面包着弯曲的线框网格 → 底部一行日期加伦敦和纽约时间。手法：首页固定不滚动；字标用发光灯管笔画，网格外壳沿弧面弯曲，加冷蓝色辉光；四周只用极小的灰底标签和白色细字，把注意力全留给中间的物件。",
+          "en": "Idea: turn the studio's name into a glowing 3D object so the logo itself is the homepage. Elements: grey tag nav \"Showcase / Gallery / Library / People / Shop\" top left and \"Information\" top right → a neon-tube \"BURBIA\" wordmark at the centre of a black screen, wrapped in a curved wireframe mesh → one line at the foot with the date and LDN and NYC times. Technique: the homepage stays fixed and does not scroll; the letters are drawn as glowing tubes inside a mesh shell that bends around a curved surface, with a cold blue glow; everything else is tiny grey tags and small white text, so all attention stays on the object."
+        },
+        "application": {
+          "zh": "工作室首页：把字标做成线框包裹的发光立体物件，四周只留极小的标签导航",
+          "en": "Studio homepage: make the wordmark a glowing wireframe-wrapped 3D object and keep everything around it to tiny tag-style navigation"
+        },
+        "publisher": "Burbia",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-09",
+        "addedAt": "2026-12-09T07:00:37.485Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/burbia/",
+        "palette": [
+          "#000000",
+          "#9c9c9c"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The whole homepage is the wordmark as an object: BURBIA in glowing neon tubing inside a curved wireframe shell, alone on black, hard to forget."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The neon glow, the wireframe that bends with the letters and the small grey nav tags look deliberate, but one scene is too little to judge detail up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A wireframe-wrapped neon logo used as the whole landing page is far from template or stock AI looks."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The logo draws the eye, but nothing says what the studio does; you have to guess from the nav labels."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Black ground, grey tag buttons and a white clock line are one restrained system, but only one scene is shown."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One technique to take away: a 3D wordmark wrapped in a wireframe mesh as the hero, with only small labels around it."
+          }
+        },
+        "at": "2026-12-09T07:00:37.485Z"
+      },
+      "reviewedAt": "2026-12-09"
+    },
+    {
+      "id": "mindsparkle-grillitype-com",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/grilli-type",
+      "link": "https://www.grillitype.com/",
+      "title": "Grilli Type",
+      "publishedAt": "2026-12-09T06:00:00.000Z",
+      "foundAt": "2026-12-09T07:00:18.444Z",
+      "status": "published",
+      "entry": "grillitype",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The foundry lets its typefaces do the talking: a halftone pair of scissors cuts through \"Grand Opening\", the Mechanik numbers type themselves out, and each family tile is a small poster in its own voice."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The large grotesk nav, small grey utility links, hairline rules and the even gutters of the tile grid all line up exactly, and the specimens are set with care."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The halftone collage cutting the headline and the specimen that types out character by character are unusual treatments for a foundry homepage."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "A huge headline, then clear section labels (\"Latest release\", \"Featured families\") with grey arrow links, make the order of reading and the next action obvious."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The nav, hairline section headers and white margins stay the same on every screen while each tile gets its own colour, so the page still reads as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves worth taking: a cut-out photo collage that breaks into the headline type, and a specimen shown as text being typed in rows rather than a static alphabet."
+          }
+        },
+        "at": "2026-12-09T07:00:37.485Z"
+      },
+      "reviewedAt": "2026-12-09"
     }
   ],
-  "updatedAt": "2026-12-08T07:10:25.423Z"
+  "updatedAt": "2026-12-09T07:00:37.485Z"
 }
