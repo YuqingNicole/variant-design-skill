@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T06:46:18.808Z",
+  "updatedAt": "2026-12-10T08:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -15894,6 +15894,58 @@
         "at": "2026-12-10T03:17:36.778Z",
         "reason": "Score 37/45 → accept. Weakest: concept 4 (the beam does not visibly drive the CI checks); craft 4 (the tagline is briefly covered by the beam).",
         "input": "12-second video at 1080x1528 (frames at 1 per second plus close crops at 0.4 s, 2.3 s, 4.5 s and 5.2 s); no audio track",
+        "by": "maintainer add 2026-12-10, calibrated rubric"
+      }
+    },
+    {
+      "id": "2130705280988061976",
+      "url": "https://x.com/nickch/status/2130705280988061976",
+      "handle": "nickch",
+      "author": "Nick",
+      "publishedAt": "2026-12-09",
+      "likes": 442,
+      "capturedAt": "2026-12-10T08:00:00.000Z",
+      "query": "maintainer add (2026-12-10)",
+      "status": "published",
+      "entry": "x-nickch-061976",
+      "reviewedAt": "2026-12-10",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-10. Nick's own post with three Jog re-design loops (torch beam over a code card, a bench seascape, a resting figure under trees). It is not the lighthouse video in x-kubai087-411669: that one is Nick's later reply \"had to do the lighthouse version!\", which Kubai quoted, so both entries stay. Human-made motion design with English text and no audio track, so design-motion, not the Videos tab; no sign of generative AI, so no ai flag.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Each loop puts one calm human moment next to the product line (a hiker lighting the way, a pause on a bench, rest under trees), which fits \"leave CI to Jog\"; only the first ties the picture to the product UI."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grainy beam, the coloured-pencil seascape with its day-to-dusk light and the brushy tree shadows are well made; the small body copy in the second loop is hard to read at card size."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Painted scenes on developer-tool promos are less common than gradients, but the style follows Jog's existing paint look, as Nick says."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Wordmark, picture and line read in one order in each loop, with the illustration framing the text."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All three share the wordmark, the type and the painted texture while trying three different scenes."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable move: confine an illustration to one shape or corner and let the product line sit on a flat ground."
+          }
+        },
+        "at": "2026-12-10T08:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (the paint style comes from Jog's own brand).",
+        "input": "three 12-second videos at 1080x1528 (frames at 1 per second, close crops at 3.5 s and 6 s); no audio tracks",
         "by": "maintainer add 2026-12-10, calibrated rubric"
       }
     }
