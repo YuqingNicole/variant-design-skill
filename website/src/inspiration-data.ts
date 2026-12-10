@@ -11872,6 +11872,43 @@ export const inspirationItems = [
       "text": "congrats on YC Matt!\n\nstarting the next round of unsolicited re-designs\nthese explorations were fun",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-basit_designs-609481",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Liquid-glass 3D card carousels: six portfolio loops",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/basit_designs/status/2130680254985609481",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把一组海报和网页卡片排进三维空间里循环展示，用一层流动的玻璃折射给静态作品加上质感和速度。素材：①白底上一圈竖版海报卡绕中轴旋转，上下边缘各有一道带色散的玻璃光带；②三张卡片横向滑过，经过两侧时被玻璃弧面拉伸变形；③浅灰底上一条扭转的卡片带像丝带一样翻动，边缘泛彩虹色；④三排卡片组成弯曲的墙面向一侧缓慢平移。手法：卡片本身保持平面不变，动的是排列（圆柱、丝带、弧墙）和镜头；折射只出现在画面边缘和卡片转到侧面时，中心的卡片始终清晰可读；浅底配饱和渐变卡，循环无缝衔接。",
+      "en": "Idea: Loop a set of poster and web cards in 3D space, with flowing glass refraction that adds texture and speed. Elements: ① on white, a ring of portrait cards turns on a central axis between two glass bands with colour dispersion; ② three cards slide sideways and stretch as they pass curved glass at either side; ③ on grey, a strip of cards twists like a ribbon with rainbow edges; ④ three rows of cards form a curved wall that pans slowly. Technique: the cards stay flat; only the arrangement (cylinder, ribbon, curved wall) and the camera move. Refraction stays at the frame edges and on cards turned side-on, so the centre card stays readable; light grounds, saturated gradient cards, seamless loops."
+    },
+    "application": {
+      "zh": "作品集和品牌展示的动效：把一组静态卡片排成三维轮播，用边缘的玻璃折射制造动感",
+      "en": "Motion for portfolios and brand showcases: arrange still cards in a 3D carousel and use glass refraction at the edges for movement"
+    },
+    "publisher": "Basit A. Khan (@basit_designs)",
+    "kind": "social-post",
+    "designer": "Basit A. Khan (@basit_designs)",
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130680254985609481",
+      "author": "Basit A. Khan",
+      "handle": "basit_designs",
+      "date": "2026-12-09",
+      "lang": "en",
+      "text": "These Two stacks are enough to create these liquid glass bangers.\nhttps://t.co/8FFlySAUX2\nhttps://t.co/3aXZ6TIZEC https://t.co/GHSeB2GJOd",
+      "hasMedia": true
+    }
   }
 ];
 

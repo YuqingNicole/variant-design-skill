@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:00:00.000Z",
+  "updatedAt": "2026-12-10T10:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -15946,6 +15946,41 @@
         "at": "2026-12-10T08:00:00.000Z",
         "reason": "Score 35/45 → accept. Weakest: originality 3 (the paint style comes from Jog's own brand).",
         "input": "three 12-second videos at 1080x1528 (frames at 1 per second, close crops at 3.5 s and 6 s); no audio tracks",
+        "by": "maintainer add 2026-12-10, calibrated rubric"
+      }
+    },
+    {
+      "id": "2130680254985609481",
+      "url": "https://x.com/basit_designs/status/2130680254985609481",
+      "handle": "basit_designs",
+      "author": "Basit A. Khan",
+      "publishedAt": "2026-12-09",
+      "likes": 359,
+      "capturedAt": "2026-12-10T10:00:00.000Z",
+      "query": "maintainer add (2026-12-10)",
+      "status": "published",
+      "entry": "x-basit_designs-609481",
+      "reviewedAt": "2026-12-10",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-10 that overrides a promo veto. The post links two products Basit runs (a gradient library and a paid 3D motion-template tool in launch week), and the six loops show that tool's templates, so screening would veto it as promo; the owner added it anyway for the liquid-glass 3D carousel technique. Do not treat this row as evidence that tool launches pass: it is an owner override, not an accept. English text, no audio track in any of the six videos, no sign of generative AI, so design-motion with no ai flag; the note describes the technique and does not name the tools.",
+      "ownerOverride": {
+        "veto": "promo",
+        "decidedBy": "owner",
+        "at": "2026-12-10",
+        "reason": "The owner added the post for its liquid-glass 3D card carousels although the post promotes the author's own tools."
+      },
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-10T10:00:00.000Z",
+        "reason": "Veto promo: the post presents the author's own products (\"These Two stacks are enough to create these liquid glass bangers.\" with links to both), and the six loops demo templates of one of them, which is in its launch week. Kept in the library only by the owner override recorded in ownerOverride.",
+        "input": "six videos (24 s, 15 s, 12 s, 48 s, 7 s, 15 s; frames every 2 s and the six posters); no audio tracks",
         "by": "maintainer add 2026-12-10, calibrated rubric"
       }
     }
