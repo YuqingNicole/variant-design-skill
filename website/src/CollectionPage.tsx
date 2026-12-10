@@ -5,7 +5,7 @@ import { locales } from './i18n/locales';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
 import { isDraft, showDrafts, type Translations } from './i18n/translations';
-import { references, referencesFor, referenceOf, mediaOf, ensure, subscribe, snapshot } from './reference-library';
+import { references, referencesFor, referenceOf, mediaOf, ensure, loadIndex, subscribe, snapshot } from './reference-library';
 import { ReferenceCover } from './InspirationPage';
 import { proxied } from './image-proxy';
 import { visibleCollections, collectionBySlug, collectionState, minimumReviewed, indexTranslations } from './collections';
@@ -32,7 +32,8 @@ const reviewedCount = { zh: (n: number) => `${n} 条已核对，满 ${minimumRev
 // Before the first render: the full records of the collection's members (the SSR build has them all).
 // The index shows each collection's first member as its cover.
 export function prepare(slug: string) { const c = collectionBySlug(slug), topic = shownTopic(slug);
-  return ensure(topic ? topic.examples.map(e => e.id) : c ? collectionState(c, facets, references).members : visibleCollections(facets, references, showDrafts).flatMap(x => x.items.slice(0, 1))); }
+  // The membership is read from the index, so it comes first.
+  return loadIndex().then(() => ensure(topic ? topic.examples.map(e => e.id) : c ? collectionState(c, facets, references).members : visibleCollections(facets, references, showDrafts).flatMap(x => x.items.slice(0, 1))), () => {}); }
 // A decision topic shares the /collections address space. Production shows only one a person marked ready (the prerender has
 // already refused a ready topic that fails the gate, so the status is enough here); previews show drafts too.
 const shownTopic = (slug: string) => { const topic = topicBySlug(slug); return topic && (showDrafts || topic.status === 'ready') ? topic : undefined; };

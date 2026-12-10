@@ -23,8 +23,18 @@ export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 
 export const cardLocales = { zh: ['zh'], en: ['en', 'zh'] };
 export const cardOf = (r, locale) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, r[k]]])), focus: { zh: cardLocales[locale].map(l => r.focus[l]).find(Boolean) } });
 // The index ships as columns, one array per row field, which gzips smaller than an object per row; `indexSource` rebuilds the rows.
-export const indexSource = (index, topics) => `const c=${JSON.stringify(rowFields.map(k => index.map(r => r[k] ?? null)))},k=${JSON.stringify(rowFields)};export const index=c[0].map((_,i)=>{const r={};k.forEach((f,j)=>{if(c[j][i]!==null)r[f]=c[j][i]});return r});export const topics=${JSON.stringify(topics)};`;
+// It is the one part of the browser's library that grows by a row per reference, so the home does not load it to render
+// (2026-12-10): it arrives with the reader's first interaction, or before the first render of any other view that lists rows.
+export const indexSource = index => `const c=${JSON.stringify(rowFields.map(k => index.map(r => r[k] ?? null)))},k=${JSON.stringify(rowFields)};export const index=c[0].map((_,i)=>{const r={};k.forEach((f,j)=>{if(c[j][i]!==null)r[f]=c[j][i]});return r});`;
+// What the home draws before the index arrives, the same for 100 references or 10,000: its first page's rows in order, how many
+// references it lists, how many each tab holds (the tabs are the sections with any), and how many the library has in all. The topics are hand-written and few.
+export const homeSummary = (index, first, sectionOf, onHome) => { const listed = index.filter(onHome), counts = {};
+  for (const r of listed) counts[sectionOf(r)] = (counts[sectionOf(r)] ?? 0) + 1;
+  const row = new Map(index.map(r => [r.id, r]));
+  return { first: first.items.map(r => row.get(r.id)), total: listed.length, counts, all: index.length }; };
+export const homeSource = (summary, topics, ssr = false) => `${ssr ? `export{index}from${JSON.stringify(`${prefix}rows`)};` : 'export const index=null;'}export const loadIndex=()=>import(${JSON.stringify(`${prefix}rows`)});export const home=${JSON.stringify(summary)};export const topics=${JSON.stringify(topics)};`;
 const empty = { items: [], previews: {}, media: {} };
+const prefix = 'virtual:inspiration/', resolved = '\0' + prefix;
 
 const block = (source, name) => { const start = source.indexOf(`export const ${name} = `); if (start < 0) throw new Error(`${name} is not in inspiration-data.ts`); const from = source.indexOf('[', start); return JSON.parse(source.slice(from, source.indexOf('\n];', from) + 2)); };
 export const libraryFiles = ['inspiration-data.ts', 'link-previews.json', 'x-media.json'].map(f => path.join(src, f));
@@ -49,14 +59,13 @@ export function splitReferences(items, sectionOf, { previews = {}, media = {}, o
   };
 }
 
-const prefix = 'virtual:inspiration/', resolved = '\0' + prefix;
 export const moduleSource = part => `export const items=${JSON.stringify(part.items)};export const previews=${JSON.stringify(part.previews)};export const media=${JSON.stringify(part.media)};`;
 // A card's link preview is its picture and size; the title, description and date are for the detail, which has the full record.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
 export const cardsSource = (part, locale) => moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale)), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) });
 export function inspirationPlugin() {
   let cache;
-  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(); return { ...splitReferences(lib.items, sectionOf, { ...lib, onHome: r => !pageOf(r) }), topics: lib.topics, sectionOf }; })();
+  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), onHome = r => !pageOf(r), split = splitReferences(lib.items, sectionOf, { ...lib, onHome }); return { ...split, summary: homeSummary(split.index, split.first, sectionOf, onHome), topics: lib.topics, sectionOf }; })();
   return {
     name: 'variant-inspiration-split',
     resolveId(id) { if (id.startsWith(prefix)) return '\0' + id; },
@@ -65,7 +74,9 @@ export function inspirationPlugin() {
       if (!id.startsWith(resolved)) return;
       for (const f of libraryFiles) this.addWatchFile(f);
       const what = id.slice(resolved.length), s = await data();
-      if (what === 'index') return indexSource(s.index, s.topics);
+      // `home` is in every page's script; `rows`, the index, is its own chunk in the browser and part of `home` in the SSR build.
+      if (what === 'home') return homeSource(s.summary, s.topics, options?.ssr);
+      if (what === 'rows') return indexSource(s.index);
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.

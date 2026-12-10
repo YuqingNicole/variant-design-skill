@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardOf, cardsSource, indexSource, inspirationPlugin, moduleSource, pageSize, readLibrary, rowFields, splitReferences } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, moduleSource, pageSize, readLibrary, rowFields, splitReferences } from './inspiration-split.mjs';
 
-const { sectionOf, sections, pageOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
+const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const library = readLibrary(), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 const gzipKb = text => zlib.gzipSync(Buffer.from(text)).length / 1024;
 
@@ -52,13 +52,32 @@ test('the browser gets cards for the first page and the SSR build the whole libr
   for (const section of Object.keys(split.sections)) assert.ok(loader.includes(`import("virtual:inspiration/section-${section}")`), section);
   assert.ok(loader.includes('"first":()=>import("virtual:inspiration/first")'));
   assert.ok(!Object.keys(split.sections).includes('first'), 'no section may be called first');
-  assert.equal(await load('index'), indexSource(split.index, library.topics));
+  const summary = homeSummary(split.index, split.first, sectionOf, r => !pageOf(r));
+  assert.equal(await load('rows'), indexSource(split.index));
+  assert.equal(await load('home'), homeSource(summary, library.topics));
+  assert.ok(!(await load('home')).includes(JSON.stringify(split.index.at(-1).name)) || split.first.items.some(r => r.id === split.index.at(-1).id), 'the browser\'s home module has no index');
+  assert.equal(await load('home', true), homeSource(summary, library.topics, true));
+  assert.ok((await load('home', true)).startsWith('export{index}from"virtual:inspiration/rows";'), 'the SSR build has the index from the start');
   assert.equal(plugin.resolveId('./inspiration-data'), undefined);
 });
 
 test('the index module rebuilds exactly the rows it was given', async () => {
-  const url = 'data:text/javascript,' + encodeURIComponent(indexSource(split.index, library.topics)), mod = await import(url);
+  const url = 'data:text/javascript,' + encodeURIComponent(indexSource(split.index)), mod = await import(url);
   assert.deepEqual(mod.index, JSON.parse(JSON.stringify(split.index)));
+});
+
+// The home renders from the summary until the index arrives (reference-library.ts), so the summary must say what the index would.
+test('the home summary gives the first page, the counts and the tabs the full index gives', async () => {
+  const listed = split.index.filter(r => !pageOf(r)), summary = homeSummary(split.index, split.first, sectionOf, r => !pageOf(r));
+  assert.deepEqual(summary.first.map(r => r.id), split.first.items.map(r => r.id));
+  for (const r of summary.first) assert.deepEqual(r, split.index.find(x => x.id === r.id));
+  assert.equal(summary.total, listed.length);
+  assert.equal(summary.all, split.index.length);
+  for (const s of sections) assert.equal(summary.counts[s.id] ?? 0, listed.filter(r => sectionOf(r) === s.id).length, s.id);
+  assert.deepEqual(sections.filter(s => summary.counts[s.id]).map(s => s.id), activeSections(listed).map(s => s.id));
+  const mod = await import('data:text/javascript,' + encodeURIComponent(homeSource(summary, library.topics).replace(/export const loadIndex=[^;]*;/, '')));
+  assert.equal(mod.index, null);
+  assert.deepEqual(mod.home, JSON.parse(JSON.stringify(summary)));
   assert.deepEqual(mod.topics, library.topics);
 });
 
@@ -70,16 +89,29 @@ test('a card carries its link, its post or video and the focus line in one langu
   }
 });
 
-// The point of the split: what the home script carries no longer grows with the library (TODO §6), nor with a long note.
-const homeKb = (lib, locale) => { const parts = splitReferences(lib.items, sectionOf, { ...lib, onHome: r => !pageOf(r) }); return gzipKb(indexSource(parts.index, lib.topics)) + gzipKb(cardsSource(parts.first, locale)); };
-// 24 (2026-12-03; was 20, then 22): the index keeps one row per reference, about 0.03 KB each, so it grows with the library by
-// design, and gzip on CI's x64 runners comes out about 0.35 KB larger than on arm64 Macs. The Playwright home budget (125 KB) is the real guard.
-test('the home script carries a small index and one page of cards, not the library', () => {
-  for (const locale of Object.keys(cardLocales)) { const kb = homeKb(library, locale); assert.ok(kb < 24, `${locale} ${kb.toFixed(3)} KB`); }
+// The point of the split: what the home script carries does not grow with the library (TODO §6), nor with a long note.
+// Since 2026-12-10 that includes the index: the home ships a fixed summary and one page of cards, and the index loads later.
+const homeKb = (lib, locale) => { const onHome = r => !pageOf(r), parts = splitReferences(lib.items, sectionOf, { ...lib, onHome });
+  return gzipKb(homeSource(homeSummary(parts.index, parts.first, sectionOf, onHome), lib.topics)) + gzipKb(cardsSource(parts.first, locale)); };
+// 16: measured 11.6 (en) and 12.5 (zh) KB at 384 references; gzip on CI's x64 runners comes out about 0.35 KB larger than on
+// arm64 Macs. The line was 24 while the index shipped with the home. The Playwright home budget is the real guard.
+test('the home script carries a fixed summary and one page of cards, not the library', () => {
+  for (const locale of Object.keys(cardLocales)) { const kb = homeKb(library, locale); assert.ok(kb < 16, `${locale} ${kb.toFixed(3)} KB`); }
   assert.ok(gzipKb(moduleSource(split.all)) > 40, 'the whole library is what the split keeps out');
+  assert.ok(gzipKb(indexSource(split.index)) > 8, 'the index is what the summary keeps out');
 });
 
-test('a new reference with long notes adds its row and one focus line to the home, not its notes', () => {
+// A thousand more references (copies of today's, under new ids and names) would have added about 30 KB of index to the home.
+test('the home script does not grow with the number of references', () => {
+  const more = Array.from({ length: 1000 }, (_, i) => { const r = library.items[i % library.items.length]; return { ...r, id: `${r.id}-copy-${i}`, name: `${r.name} copy ${i}`, addedAt: '2020-01-01T00:00:00.000Z' }; });
+  const grown = { ...library, items: [...library.items, ...more] };
+  for (const locale of Object.keys(cardLocales)) {
+    const by = homeKb(grown, locale) - homeKb(library, locale);
+    assert.ok(Math.abs(by) < 1, `${locale}: ${by.toFixed(2)} KB for 1,000 more references`);
+  }
+});
+
+test('a new reference with long notes adds at most one focus line to the home, not its notes', () => {
   const long = 'A long note about this reference that repeats a careful observation. '.repeat(40), base = split.first.items[0];
   const entry = { ...base, id: 'long-note-fixture', name: 'Long note fixture', addedAt: new Date(Date.parse(base.addedAt) + 1000).toISOString(),
     focus: { zh: '一句话的焦点。', en: 'A one-line focus.' }, application: { zh: long, en: long }, analysis: { structure: { zh: long, en: long } } };
