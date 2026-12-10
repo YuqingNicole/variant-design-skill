@@ -45,7 +45,8 @@
     { "handle": "AI_employee_", "reason": "1 of 1 vetoed as promo and out of scope: a Claude Code to Premiere Pro workflow explainer (12-08) (owner 2026-12-10)" },
     { "handle": "__ramu0e__", "reason": "1 of 1 vetoed as promo: a product demo of the company's own LLM Haru-122B (12-09) (owner 2026-12-10)" },
     { "handle": "lmlm1523", "reason": "1 of 1 vetoed as promo: sign-ups for the author's paid course, オフスク第4期 (12-09) (owner 2026-12-10)" },
-    { "handle": "FlowMinds_AI", "reason": "1 of 1 vetoed as promo: a release announcement for the author's desktop app FlowMinds://AI 1.1.0 (12-10) (owner 2026-12-10)" }
+    { "handle": "FlowMinds_AI", "reason": "1 of 1 vetoed as promo: a release announcement for the author's desktop app FlowMinds://AI 1.1.0 (12-10) (owner 2026-12-10)" },
+    { "handle": "RatteSub", "reason": "3 of 3 posts rejected: a #PR prompt how-to (promo 12-10), an award card (out-of-scope 12-09) and Ceres Heart Ep. 6, accepted on 12-10 and taken down the same day as a serial episode that does not stand alone; removed from the author list (owner 2026-12-10)" }
   ],
   "authors": {
     "days": 30,
@@ -77,7 +78,6 @@
       { "handle": "documenteray", "added": "2026-12-06", "from": "followed by @henrydaubrez; Ego Lite 2026-12-06", "why": "Eray Balat, AI film director: a dark fable from a 13th-century manuscript that won the fal generative-media hackathon in Istanbul (140), Seljuk history scenes" },
       { "handle": "NemPerez", "added": "2026-12-06", "from": "followed by @JoshDaws, @JulienPrevostFR and @MarcoMagarioAI; Ego Lite 2026-12-06", "why": "filmmaker and Head of Studio at Promise: The Odyssey, a five-minute AI retelling of Homer (2.8K), ad-award entries; also posts fan pieces (a Spider-Verse Batman), which IP_RULE rejects" },
       { "handle": "JossMonzoni", "added": "2026-12-06", "from": "followed by @Artedeingenio; Ego Lite 2026-12-06", "why": "AI creative producer and director: THE FALL (complete film, 689) and Grimble & Wobbles, a two-mice comedy; also posts CapCut event news" },
-      { "handle": "RatteSub", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "Ceres Heart, an original AI anime series about Latte, a phone-dwelling AI (episodes 6-8, about 1K each); episode 7 was selected for the Mumbai Shorts film festival; also posts how-to and #PR posts, which the pre-filter catches. Kept on 2026-12-10 when the owner cut promo accounts: 2 of 3 posts vetoed (a #PR prompt how-to, an award card), but Ep. 6 was accepted (x-rattesub-838855), so it is in the library and no longer searched" },
       { "handle": "AI_Illust_000", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "absurd 15-second generative-AI gags with their own premises (a Z-grade shark film, 22.5K; a one-turn-kill cooking battle anime, 1.3K; a cat-shaped serving robot)" },
       { "handle": "k_matsumaru", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "fully AI-generated anime shorts (ARK∀IVE; a monthly workflow-test animation, 1.5K); many posts are Seedance tests, which screening rejects" },
       { "handle": "PUNPUNinuhime", "added": "2026-12-06", "from": "JP keyword test 2026-12-06 (\"AIアニメ\")", "why": "Black Smoke Pompom and Pupun, their own dog-princess characters in short AI episodes (Dark Punpun: New York Infected); several posts are Pollo or TapNow credits" },
