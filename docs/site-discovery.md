@@ -10,14 +10,19 @@
 | Minimal Gallery | 条目截图的文件名就是域名（`studioplato.co_.jpg` → `studioplato.co`）；这是推测，只有该网站自己的标题里含条目名才保留 | 每天约 2 条，页面和 RSS 都没有网站链接 |
 | Mindsparkle Mag（2026-11-23 加） | 条目页的“Visit website”按钮；只取 `/website/` 下的条目（`/designs/` 是品牌项目）。按钮有时指向做网站的工作室而不是网站本身（OpenTrade → shoreditchdesign.com），所以域名和条目网址的 slug 对不上就丢弃（`confirm: "slug"`） | 编辑撰写的网站专题，每周约 2–3 条 |
 | CSS Winner（2026-11-23 加） | 条目页标题里以条目名为文字的外链（`<h1><a href="https://m0r1m1ch1.com">MORIMICHI</a></h1>`） | 网页设计奖的提名和每日之选，每周约 6 条；RSS 是 ISO-8859-1 编码，按响应头的字符集解码；RSS 日期比页面上的晚几天 |
+| Siiimple（2026-12-10 加） | 条目页的“Visit website”按钮（排在前面；下面“相关网站”的按钮标签写的是那些网站自己的名字，不会被误选） | 极简风格的网站图库，每天约 6–8 条，质量参差（也收牙科诊所、律所、教练这类小生意网站），靠筛选把关；RSS 只有最近约 12 条，所以周跑只看得到最近一两天 |
+| Best Website Gallery（2026-12-10 加，`bestwebsite.gallery`） | 条目页上以条目名为文字的外链（`<a href="https://moneyincheck.org/">Money in check</a>`），和 CSS Winner 同一种解析 | 每日之选，但更新慢，每月约 2–4 条，所以 `days` 设 60；多是知名产品站（Sketch、Mistral） |
+| Hoverstat.es（2026-12-10 加） | 条目页署名下面以网站自己地址为文字的链接（`<a href="https://www.softlabor.biz/">www.softlabor.biz</a>`，`resolve: "domain-link"`）；工作室署名和页脚链接的文字不是地址，不会匹配 | 专收“另类网页设计”，编辑挑选、质量高，但成批更新（2026-05 末到 07-21 有十几条，之后没有新条目），`days` 设 60；它不更新时这一源每次是 0 条 |
 
-2026-11-23 又核对过、没有接入的：Awwwards（robots.txt 禁止 `/feed`）、Godly（已并入 recent.design，没有订阅源，`/websites` 页的数据是内部序列化格式，且 robots.txt 明确拒绝 Anthropic 的爬虫，不接）、Typewolf Site of the Day（RSS 可读，但最新一条是 2025-12，已停更；站点链接走 robots 禁止的 `/go/`）、Web Design Inspiration（RSS 可读，但混有文章和 SaaS/工具类条目，网站地址藏在 base64 属性里，不解码绕开）、Httpster（没有订阅源，首页最新日期是 2023 年）、Brutalist Websites（没有订阅源，条目多是 2016–2018 年）、Hoverstates（没有订阅源）、CSS Design Awards（502）、SiteSee（订阅源跳到 robots 禁止的 `/api`）、Maxibestof、Land-book、Lapa Ninja（仍然 403）、SiteInspire（条目页仍然 403）。
+2026-12-10 再核对过、没有接入的（维护者要求每周多一些候选，见下面的试跑）：Awwwards（robots.txt 仍禁止 `/feed`；作品列表页 robots 允许，但服务条款写明未经授权不得使用其内容，不读列表页绕开）、The FWA（`/feed/winners.xml` 可读、两三天一条，质量高，但条目页的网站地址只能从 robots 禁止的 `/api` 取，不接）、SiteInspire、Godly、Codrops、Orpetron（robots.txt 明确拒绝 ClaudeBot / anthropic-ai，不接；Orpetron 也混有很多 SaaS 和工具站）、Land-book、Lapa Ninja、Maxibestof、Landing Love（订阅源 403）、Httpster、Brutalist Websites（仍然没有订阅源，也没有新条目）、Ecomm.design（订阅源是文章和 Shopify 应用测评）、Web Design Museum（订阅源是旧网站存档）、Dark Mode Design、Web Guru Awards、Design Nominees（没有订阅源，条目多是 SaaS 产品站）、Fonts In Use（没有网站类的订阅源）、CSS Design Awards（仍然 502）。
+
+2026-11-23 又核对过、没有接入的：Awwwards（robots.txt 禁止 `/feed`）、Godly（已并入 recent.design，没有订阅源，`/websites` 页的数据是内部序列化格式，且 robots.txt 明确拒绝 Anthropic 的爬虫，不接）、Typewolf Site of the Day（RSS 可读，但最新一条是 2025-12，已停更；站点链接走 robots 禁止的 `/go/`）、Web Design Inspiration（RSS 可读，但混有文章和 SaaS/工具类条目，网站地址藏在 base64 属性里，不解码绕开）、Httpster（没有订阅源，首页最新日期是 2023 年）、Brutalist Websites（没有订阅源，条目多是 2016–2018 年）、Hoverstates（当时没找到订阅源；2026-12-10 发现首页声明了 `/rss.xml`，已接入）、CSS Design Awards（502）、SiteSee（订阅源跳到 robots 禁止的 `/api`）、Maxibestof、Land-book、Lapa Ninja（仍然 403）、SiteInspire（条目页仍然 403）。
 
 2026-11-22 核对过、没有接入的：SiteInspire（RSS 可读，但条目页对自动请求返回 403，RSS 里没有网站地址）、Awwwards、Land-book、Lapa Ninja、CodePen、Are.na、Bluesky（自动请求 403 或没有订阅源）、Httpster、It's Nice That（订阅源 404）、Product Hunt 和 Hacker News Show HN（能读，但多是 SaaS 新品和代码仓库，筛选成本高）。拒绝自动访问的站点不绕开。Vimeo Staff Picks 的 RSS 可读、内容适合视频分区，但网站还没有 Vimeo 播放器，留到下一步。
 
 ## 流程
 
-- `node website/scripts/site-discovery.mjs [--sources a,b|all] [--days n] [--dry-run]`：读各图库最近 `days` 天的条目，解析出网站地址；库里已有的站点（按域名）、收件箱里已有的条目和本次已从别的图库收到的同一站点跳过；每个图库每次最多加 `max` 个（现在都是 3）。写进 `website/content/site-inbox.json` 时各图库轮流排（每个图库第一条，再每个图库第二条……），状态 `pending`。筛选按收件箱顺序取前 `--limit` 条，所以一周不会被一个图库占满（2026-11-22 那次 10 条全来自 One Page Love）。
+- `node website/scripts/site-discovery.mjs [--sources a,b|all] [--days n] [--dry-run]`：读各图库最近 `days` 天的条目，解析出网站地址；库里已有的站点（按域名）、收件箱里已有的条目和本次已从别的图库收到的同一站点跳过；每个图库每次最多加 `max` 个（现在都是 3），`days` 一般是 14，更新慢的 Best Website Gallery 和 Hoverstat.es 是 60。写进 `website/content/site-inbox.json` 时各图库轮流排（每个图库第一条，再每个图库第二条……），状态 `pending`。筛选按收件箱顺序取前 `--limit` 条，所以一周不会被一个图库占满（2026-11-22 那次 10 条全来自 One Page Love）。
 - `node website/scripts/threads-publish.mjs --inbox website/content/site-inbox.json [--limit n] [--dry-run]`：和 Threads 同一套筛选。打开网站一次（无界面 Chrome，1280×800，前三屏一张图，截法见下面“截图”），读分享预览，交给模型（`claude -p`）按素材识别标准打分（设计六维、一票否决，`docs/benchmark.md`），代码算加权分定收、待审或拒，收的写中英文笔记；提示词写明“图库收录只是线索，不代表质量”，拿不准的维度往低打。待审的不上线，留在收件箱（`review`），PR 描述最后一节一条一行，维护者回“收”或“拒”后用 `node website/scripts/review-queue.mjs accept|reject <id>` 处理。分数和理由存在收件箱那一行的 `screening` 里。读不到的留在 `pending`。
 - `website/scripts/run-sites-weekly.sh [--sources a,b|all] [--limit n]`：整条流程，开 `codex/sites-weekly-<日期>` 的 PR，CI 通过后自动合并（`merge-weekly-pr.sh`，失败重跑一次，仍失败就留给人）。不需要账号或 API 密钥。
 - 跳过一次运行（`website/scripts/weekly-guard.mjs`，X 和 Threads 的周任务也用）：上一个 `codex/sites-weekly-*` PR 还开着就不跑（#347 和没合并的 #342 有 8 条重复）；内存不够（压力等级到 critical、空闲内存低于 10%，或 swap 超过 12 GB）就每 10 分钟再看一次，三次都不够就不跑（#347 那次 swap 约 28 GB，10 条全是 Chrome 起不来）；筛完后一条都没定下来，或一半以上留在 `pending`，就不开 PR，候选留到下一次。每种情况日志里有一行原因，不推分支、不开 PR。
@@ -44,6 +49,12 @@
 ## 试跑（2026-11-23，四个图库，`--dry-run`，没有写入）
 
 加入 10 条：One Page Love 2、Minimal Gallery 2、Mindsparkle Mag 3、CSS Winner 3。One Page Love 和 Minimal Gallery 其余条目都已在收件箱；CSS Winner 有 1 条超过每次 3 个的上限；Minimal Gallery 1 条、Mindsparkle 1 条（OpenTrade，按钮指向工作室）没有网站地址。没有跑筛选。
+
+## 试跑（2026-12-10，七个图库，`--dry-run`，没有写入）
+
+加新图库前，原有四个图库最近 14 天的条目全部已在收件箱或库里，这一周一条新候选都没有：One Page Love 10 条全在收件箱；Minimal Gallery 8 条在收件箱，1 条库里已有（Gaspard Courrier），1 条没有网站地址（Oblik Studio）；Mindsparkle 4 条、CSS Winner 1 条都在收件箱。
+
+新图库（把每源上限临时放到 10，看实际能给多少）：Siiimple 订阅源里 12 条，前 10 条都是新的、都解析到网站，没有和库或收件箱重复；按每次 3 个的上限，每周加 3 条。Best Website Gallery 60 天内 2 条：1 条新的（Money in check），1 条网站已在收件箱（Sketch）；放宽到一年看，另有 1 条库里已有（Mistral）。Hoverstat.es 60 天内 0 条（订阅源里 12 条都不晚于 2026-07-21）；放宽到一年、按每次 3 个的上限试跑，3 条都解析到网站（Soft Labor、XK Studio、Tiger Dingsun）。没有跑筛选，收不收由每周的定时任务决定。
 
 ## 尚未做
 

@@ -23,9 +23,11 @@ const agent = 'Mozilla/5.0 (compatible; VariantDesignDiscovery/1.0; +https://var
 // How a gallery item becomes a site address. `visit-link`: the item page links the site with a "Visit"/"Launch" link.
 // `image-domain`: the feed's screenshot file is named after the site's domain (studioplato.co_.jpg); the guess is kept
 // only when that site's own title contains the item's name. `named-link`: the item page links the site with the item's
-// name as the link text (CSS Winner's heading). `confirm: "slug"` keeps a site only when its domain and the item page's
-// slug name the same thing (Mindsparkle's Visit link sometimes points at the studio that made the site, not the site).
-const resolvers = ['visit-link', 'image-domain', 'named-link'];
+// name as the link text (CSS Winner's heading). `domain-link`: the item page links the site with its own address as the
+// link text (Hoverstat.es: <a href="https://www.softlabor.biz/">www.softlabor.biz</a>). `confirm: "slug"` keeps a site
+// only when its domain and the item page's slug name the same thing (Mindsparkle's Visit link sometimes points at the
+// studio that made the site, not the site).
+const resolvers = ['visit-link', 'image-domain', 'named-link', 'domain-link'];
 const idPattern = /^[a-z0-9][a-z0-9-]*$/;
 export function validateConfig(config) {
   const fail = message => { throw new Error(`site-discovery.json: ${message}`); };
@@ -81,6 +83,19 @@ export function namedLink(html, galleryHost, name) {
   }
   return null;
 }
+// The external link whose visible text is its own address, as galleries print the site under its credits. Credit links
+// to the studio ("Other Means") and footer links have other text, so they never match.
+export function domainLink(html, galleryHost) {
+  for (const m of html.matchAll(/<a\b([^>]*)>([^<]{3,120})<\/a>/gi)) {
+    const href = (m[1].match(/href="([^"]+)"/i) || [])[1];
+    if (!href || !/^https?:\/\//.test(href)) continue;
+    try {
+      const url = new URL(href), text = decode(m[2]).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
+      if (!url.hostname.endsWith(galleryHost) && text === `${url.hostname.replace(/^www\./, '')}${url.pathname.replace(/\/$/, '')}`) return url.href;
+    } catch { continue; }
+  }
+  return null;
+}
 // mindsparklemag.com/website/study-hall-agency-website and studyhall.design name the same thing; …/website/opentrade and
 // shoreditchdesign.com do not. Compares the domain's first label with the slug, letters only.
 export function slugMatches(page, link) {
@@ -110,11 +125,11 @@ async function get(url) {
 }
 
 export async function resolveSite(source, item, fetchPage = get) {
-  if (source.resolve === 'visit-link' || source.resolve === 'named-link') {
+  if (source.resolve !== 'image-domain') {
     const page = await fetchPage(item.page);
     if (!page.text) throw new Error(`gallery page answered HTTP ${page.status}`);
     const host = new URL(source.feed).hostname.replace(/^www\./, '');
-    const link = source.resolve === 'visit-link' ? visitLink(page.text, host, item.name) : namedLink(page.text, host, item.name);
+    const link = source.resolve === 'visit-link' ? visitLink(page.text, host, item.name) : source.resolve === 'named-link' ? namedLink(page.text, host, item.name) : domainLink(page.text, host);
     return link && source.confirm === 'slug' && !slugMatches(item.page, link) ? null : link;
   }
   const domain = imageDomain(item.raw);
