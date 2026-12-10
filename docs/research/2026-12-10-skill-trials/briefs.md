@@ -1,6 +1,6 @@
 # 任务描述原文
 
-四类任务的英文原文。有技能的运行在前面加 `Use the <技能名> skill.`，所有运行末尾加同一句无人值守说明（见 [README](README.md)）。
+四类任务的英文原文。有技能的运行在前面加 `Use the <技能名> skill.`（jakubkrehel/skills 改为 `Use the installed better-* skills where they apply.`），所有运行末尾加同一句无人值守说明（见 [README](README.md)）。
 
 ## 落地页（L）
 

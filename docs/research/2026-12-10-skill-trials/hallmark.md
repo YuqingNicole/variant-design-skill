@@ -19,7 +19,7 @@ npx -y skills add nutlope/hallmark -a claude-code -y   # 项目级，装到 .cla
 
 安装正常。agent 调用了 `hallmark` 技能，用 `theme.mjs deal` 抽到 `formwork` 主题和 editorial 类型，从随附照片库挑了三张 Wikimedia Commons 照片，用 `scaffold` 生成 tokens，再跑 `sloplint --render` 检查并修改了几轮。渲染检查需要 puppeteer-core：agent 没有全局安装，而是装进了它自己的临时目录（`npm i puppeteer-core@23`），试跑结束后已删除。
 
-用量：2.59 美元，41 轮，472 秒，是这批里最贵、最慢的。
+用量：2.59 美元，41 轮，472 秒，在这批里仅次于 taste-skill。
 
 ## 结果
 

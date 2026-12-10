@@ -16,12 +16,12 @@
 
   `--setting-sources project,local` 让本机全局装的技能（包括 impeccable）不参与；`--strict-mcp-config` 关掉本机的 MCP 服务。每次运行都核对了日志里的 `init` 事件：技能列表里只有 Claude Code 自带的技能和被测技能。
 - **对照组。** 同一份任务描述，不装任何第三方技能再跑一次，也就是开箱即用的 Claude Code（带自带技能）。四类任务各一个对照：落地页（L）、幻灯片（S）、架构图（D）、打磨已有页面（P）。
-- **指令。** 有技能的运行在任务描述前加一句 `Use the <技能名> skill.`，所有运行末尾都加同一句无人值守说明：
+- **指令。** 有技能的运行在任务描述前加一句 `Use the <技能名> skill.`（jakubkrehel/skills 是一组技能，改为 `Use the installed better-* skills where they apply.`），所有运行末尾都加同一句无人值守说明：
 
   > You are running unattended: make sensible choices yourself instead of asking questions, and do not leave a long-running server behind.
 
   四份任务描述原文见 [`briefs.md`](briefs.md)。
-- **截图。** 由我们另外用 Playwright 驱动本机 Chrome 打开产出的文件截取：落地页和设置页是 1440 宽整页加 390 宽首屏，幻灯片按方向键翻页截第 1、2、5、8 页，架构图是 1440 宽整页。截图时页面都没有控制台报错。
+- **截图。** 由我们另外用 Playwright 驱动本机 Chrome 打开产出的文件截取：落地页和设置页是 1440 宽整页加 390 宽首屏，幻灯片按方向键翻页截第 1、2、5、8 页，架构图是 1440 宽整页。除 taste-skill 外，截图时页面都没有控制台报错；taste-skill 从本地文件打开时有 4 条报错（JS 模块被 file:// 跨域规则拦下），我们另外用本地服务器截了一次，没有报错，详见 [taste-skill.md](taste-skill.md)。
 - **判定。** 通过 = 按 README 能装上、做到它宣称的事、并且结果比对照组**明显更好**。对照组本身质量就不低（见下方截图），所以"差不多"或"细节更好但看不出来"都判为不通过。每个技能只跑了一次，这是单样本的判断，记录里写明了理由，方便复核。
 
 ## 结果
