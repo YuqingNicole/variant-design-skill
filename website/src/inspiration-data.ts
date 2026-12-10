@@ -10898,6 +10898,498 @@ export const inspirationItems = [
     }
   },
   {
+    "id": "behance-256091545",
+    "name": "HG26: an hourglass typeface whose sand follows the cursor",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/256091545/HG26-Experimental-typeface",
+    "focus": {
+      "zh": "想法：把沙漏变成字体——字形是容器，粒子是填充其中的沙，由光标而非重力驱动。 素材：①沙漏单元在辅助网格上的推演：Hourglass→3×3、5×5、10×10 的「H」；②三种网格密度下的 A–Z、0–9 与标点全套，白点黑底。作者称粒子的吸引、排斥与漂移只在浏览器可视化中可见，静图无法呈现。 手法：圆点之间以收腰的沙漏颈相连，网格越密，笔画越细碎。作者用 Claude 协助编写参数化工具，网格、字重、宽度、粗细同时作用于所有字形，另有色轮调配色。",
+      "en": "Idea: Turn the hourglass into a typeface: letterforms are vessels and particles are sand, moved by the cursor instead of gravity. Elements: ① the hourglass module worked out on a guide grid: Hourglass → 'H' at 3×3, 5×5 and 10×10; ② full A–Z, 0–9 and punctuation at three grid densities, white dots on black. The maker says the particles' attract, repel and drift behaviour only shows in the browser visualizer, not in stills. Technique: Dots are joined by pinched hourglass necks, and denser grids make finer strokes. With Claude as coding partner, the maker built a parametric tool where grid, weight, width and thickness change every glyph at once, plus a colour wheel for palettes."
+    },
+    "application": {
+      "zh": "实验字体与动态标识：从一个有寓意的单元形出发，用参数化工具同时驱动全部字形。",
+      "en": "Experimental type and dynamic identities: grow every glyph from one meaningful module shape and drive them all with a parametric tool."
+    },
+    "publisher": "Roger Oddone",
+    "designer": "Roger Oddone",
+    "portfolio": {
+      "platform": "behance",
+      "id": "256091545",
+      "maker": "Roger Oddone",
+      "makerUrl": "https://www.behance.net/rogeroddone",
+      "date": "2026-09-23",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/9dafc5256091545.6ab2a4bb8b77c.jpg",
+        "width": 1400,
+        "height": 1114
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-257581863",
+    "name": "House Rules: a portfolio site's design system in twelve rules",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/257581863/House-Rules-the-design-system-of-my-own-website",
+    "focus": {
+      "zh": "想法：把个人网站的设计系统写成十二条“家规”，每条只管一件事。素材：封面用作品截图拼贴，叠上大号压缩无衬线体“ANDRII SINHALEVYCH”（钴蓝），层级标签“1 · COLLAGE / 3 · BLUR + TINT / 5 · HALFTONE / 8 · NAME ON TOP”；长图列出“ONE ACCENT, ONE JOB”“THE CURSOR IS AN EYE”“EVERY PRICE HAS A SCOPE”等规则、手机版和“ELEVEN VERSIONS, THREE MONTHS”。作者称用 Claude Code 搭建。手法：首屏是八层叠加，作品截图经模糊、着色、半调处理后压在名字下面；每条规则配大号编号、短标题和示意组件。",
+      "en": "Idea: A personal site's design system written as twelve 'House Rules', each with one job. Elements: The cover is a collage of project screenshots under a huge condensed sans 'ANDRII SINHALEVYCH' in cobalt, with layer tags '1 · COLLAGE / 3 · BLUR + TINT / 5 · HALFTONE / 8 · NAME ON TOP'. The long sheet lists rules such as 'ONE ACCENT, ONE JOB', 'THE CURSOR IS AN EYE' and 'EVERY PRICE HAS A SCOPE', plus phone views and 'ELEVEN VERSIONS, THREE MONTHS'. The maker says it was built with Claude Code. Technique: The hero stacks eight layers: work screenshots blurred, tinted and halftoned under the name. Each rule gets a big numeral, a short title and a sample component."
+    },
+    "application": {
+      "zh": "作品集与设计系统案例：把规范写成一条一事的短规则，首屏用自己作品截图模糊、着色、半调后垫在名字下面。",
+      "en": "Portfolio and design-system case studies: write the rules short, one job each, and blur, tint and halftone your own work behind your name."
+    },
+    "publisher": "Andrii Sinhalevych",
+    "designer": "Andrii Sinhalevych",
+    "portfolio": {
+      "platform": "behance",
+      "id": "257581863",
+      "maker": "Andrii Sinhalevych",
+      "makerUrl": "https://www.behance.net/sinhalevych",
+      "date": "2026-10-25",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/projects/max_808/47820e257581863.Y3JvcCwxNjE2LDEyNjQsMCww.png",
+        "width": 808,
+        "height": 632
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258366085",
+    "name": "NOVA: one imagined sports dress, from sketch to campaign",
+    "category": "practice",
+    "tag": "Print",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258366085/NOVA-AI-Product-Visualization",
+    "focus": {
+      "zh": "想法：把一件想象中的运动连衣裙，从线稿一路做成完整的品牌与广告视觉。素材：①线稿、模特与单品并列，标题“AI DRESS VISUALIZATION” ②荧光绿NOVA标志压在面料上 ③正、侧、背四视图 ④网眼背片、拉链拉环、滚边特写。手法：以Midjourney、Firefly、Photoshop生成并修图；先定下网眼、非对称拉链袋、对比滚边等细节，要求每个视图都一致；裙身拼色的斜线延伸为版面的斜色带。",
+      "en": "Idea: Take one imagined sports dress from a flat sketch to a full brand and campaign look. Elements: ① sketch, model and product side by side under \"AI DRESS VISUALIZATION\" ② a neon-lime NOVA logo over fabric ③ front, side and back views ④ close-ups of the mesh back, zip pull and piping. Technique: Generated and retouched in Midjourney, Firefly and Photoshop; mesh, asymmetric zip pocket and contrast piping are fixed so they hold in every view; the dress's diagonal panels extend into the layout's bands."
+    },
+    "application": {
+      "zh": "AI服装或产品视觉：先列出必须保持一致的细节，再让版面的斜线顺着产品的拼接线走。",
+      "en": "AI apparel or product campaigns: fix a list of must-keep details first, then let the layout's angles follow the product's own seams."
+    },
+    "publisher": "Marina Pritz",
+    "designer": "Marina Pritz",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258366085",
+      "maker": "Marina Pritz",
+      "makerUrl": "https://www.behance.net/marina-dsgn",
+      "date": "2026-11-12",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/e1782e258366085.6af4ca2eb1f11.jpg",
+        "width": 1400,
+        "height": 1076
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258371463",
+    "name": "Kalsang: a ramen site where you build the bowl",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258371463/Kalsang-An-Interactive-Ramen-Website-Concept",
+    "focus": {
+      "zh": "想法：把浏览菜单变成在餐桌上亲手配一碗拉面，让Kalsang的个性住进网站。素材：①笔记本里的首页：红底芥末黄大字“GOOD MOOD. BIG NOODLES.”，两侧Q版贴纸人物，韩文小标签 ②“OVERVIEW”超窄大字配说明 ③餐厅实拍与“The Idea”文字 ④筷子从碗里夹起面条盖过标题，下方“BUILD YOUR HAPPY BOWL.”，木质转盘配料、“KALSANG NOODLE CLUB”小票。作者说有逼真动画和实时价格，静帧看不到。手法：转盘可拖动或滚动旋转，点小碗加减配料，右侧小票实时累计价格；工具列Figma、Codex（标签“vibe coding”）、Premiere。",
+      "en": "Idea: Turn reading a menu into building a ramen bowl at the table, so Kalsang's personality lives in the site. Elements: ① home on a laptop: red and mustard, huge \"GOOD MOOD. BIG NOODLES.\", chibi stickers, Korean tags ② ultra-condensed \"OVERVIEW\" with copy ③ restaurant photo and \"The Idea\" ④ chopsticks lift noodles over the headline; \"BUILD YOUR HAPPY BOWL.\", wooden topping tray, \"KALSANG NOODLE CLUB\" receipt. The maker cites realistic animations and live pricing that stills can't show. Technique: drag or scroll to spin the tray, tap a bowl to add or remove a topping, and the receipt totals the price live; tools listed are Figma, Codex (tagged \"vibe coding\") and Premiere."
+    },
+    "application": {
+      "zh": "餐饮点单与产品定制页：用可旋转的转盘做选择器，配一张实时累加的小票当订单摘要。",
+      "en": "Food ordering and product builders: use a spinning tray as the picker and a live receipt as the order summary."
+    },
+    "publisher": "Nishhita Singh",
+    "designer": "Nishhita Singh",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258371463",
+      "maker": "Nishhita Singh",
+      "makerUrl": "https://www.behance.net/nishhitasingh",
+      "date": "2026-11-12",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/749291258371463.6af4eeafd9bbe.png",
+        "width": 1400,
+        "height": 788
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258633421",
+    "name": "Vasilisa: Bilibin's book borders turned into the room around a plate",
+    "category": "practice",
+    "tag": "Poster",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258633421/vasilisa-AI-fotoserija-dlja-farfora",
+    "focus": {
+      "zh": "想法：为“反脆弱”品牌“Быль-небыль”系列的瓷盘《Василиса》拍一组广告图，口号“Сказка, с которой живут”（与之共同生活的童话）。系列本身取自伊万·比利宾的童话插画，作者把他书页上的装饰手法搬进现代家里。素材：①封面：蓝白瓷盘立在深蓝橱柜上，大号衬线标题“Василиса” ②“01/ О проекте”：盘子特写、红漆托盘、绿墙餐室 ③“02/ Идея”：红色雕花镜框、雕花搁板、钴蓝/漆红/木色/金四色色票 ④“03/ Столовая”：瓷砖饰带下的圆桌餐厅。手法：比利宾的雕花边框变成镜框和搁板，装饰边带变成瓷砖腰线，红蓝金变成家具色；所有画面用低角度暖侧光；作者在工具和标签里写了 Midjourney 和 Seedream。",
+      "en": "Idea: An ad series for the 'Vasilisa' plate from Antikhrupkost's Byl-Nebyl collection, 'a fairy tale you live with'. The collection draws on Ivan Bilibin's fairy-tale illustrations, and the maker moves his page devices into a modern home. Elements: ① cover: the blue-and-white plate on a navy dresser under a large serif 'Vasilisa' ② 'About': plate close-up, a red lacquer tray, a green dining room ③ 'Idea': a carved red mirror, a carved shelf, cobalt / lacquer red / wood / gold swatches ④ 'Dining room': a round table under a tiled frieze. Technique: Bilibin's carved frame becomes the mirror and shelf, his border a tiled frieze, his red, blue and gold the furniture; every frame has low, warm side light. The maker lists Midjourney and Seedream."
+    },
+    "application": {
+      "zh": "器物与家居产品图：把产品图案的来源作品拆成边框、饰带和色板，再一一做成真实的室内元素",
+      "en": "Tableware and home product imagery: break the product's source artwork into frame, border and palette, then turn each into a real interior element"
+    },
+    "publisher": "Светлана Власова",
+    "designer": "Светлана Власова",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258633421",
+      "maker": "Светлана Власова",
+      "makerUrl": "https://www.behance.net/svetlana71",
+      "date": "2026-11-18",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/31e065258633421.6afc72b1ad1a7.png",
+        "width": 1400,
+        "height": 788
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258648347",
+    "name": "TAANTIA: shea body care that keeps the tree's name",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258648347/TAANTIA-Shea-Body-Care-Brand-and-Packaging",
+    "focus": {
+      "zh": "想法：北加纳的乳木果大多被当作无名原料卖掉，概念品牌 TAANTIA 要把产地留在包装上。名字在达戈巴尼语里是“一棵乳木果树”。素材：①主视觉：琥珀瓶、白罐、深盖罐和润唇盒，背后是红黑白锯齿与菱形彩绘土墙 ②简报“Shea is one of the world's great skin ingredients. It is usually sold without a name.” ③数据页“A slow tree, a women's craft, a northern place.”：10–15 年才结果、能结 200 年、Tama-yile ④名字页：没有横杠的 A 做成土红三角标志。手法：字标的 A 和标志都取自墙上图案的三角，瓶颈和罐身套同一条纹带；用斜体衬线配小号宽距大写；页脚写明品牌是虚构的、数据有出处，并提醒名字要请达戈巴尼语母语者确认。作者写明图像用 Adobe Firefly 生成。",
+      "en": "Idea: Most shea leaves northern Ghana as a nameless raw material; the concept brand TAANTIA ('a single shea tree' in Dagbani) keeps the origin on the pack. Elements: ① hero: amber bottle, white tub, dark-lid jar and lip tin against a painted earth wall of red, black and white zigzags ② brief: 'Shea is one of the world's great skin ingredients. It is usually sold without a name.' ③ facts: 10–15 years to fruit, 200 years bearing ④ name page: crossbar-less A's and an earth-red triangle mark. Technique: the A and the mark come from the wall pattern's triangle, and one band wraps every neck and tub; italic serif with small wide-spaced caps; footers say the brand is fictional, the facts sourced, and the name needs a Dagbani speaker's check. Imagery made in Adobe Firefly, the maker says."
+    },
+    "application": {
+      "zh": "产地型护理和食品品牌：从当地图案里切出字母和标志，用有出处的数据讲产地",
+      "en": "Origin-led care and food brands: cut the letters and mark from local pattern geometry, and tell the origin with sourced facts"
+    },
+    "publisher": "Faisal Agai",
+    "designer": "Faisal Agai",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258648347",
+      "maker": "Faisal Agai",
+      "makerUrl": "https://www.behance.net/faisalagai1",
+      "date": "2026-11-18",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/6c43d1258648347.6afcbfc0869db.jpg",
+        "width": 1400,
+        "height": 875
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258709271",
+    "name": "We were never closer: Arabic kinetic type for a 37-second spot",
+    "category": "practice",
+    "tag": "Motion",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258709271/AI-Motion-Graphics-with-Claude",
+    "focus": {
+      "zh": "想法：一支 37 秒、16 个镜头的埃及阿拉伯语动态图形短片，讲一个悖论：“عمرنا ما كنا قريبين”（我们从没这么近过），可人人低头看手机、彼此越来越远。素材：①分镜表“STORYBOARD 16 SCENES · 37S”，黑白人群、手机、两只手指将触未触，红色大字“تليفون”（电话）②过程页：三版迭代和档案馆式开场印章 ③色板：黑 #111111、纸白 #EFE8DA、红 #D7262B、青 #1FB5C9，比例 46/36/12/6，青色只给人群里那一个人 ④字体页：Zain 显示字体和印章、强调、涂黑三种用法。手法：用阿拉伯文的 kashida 把字拉长来强调；关键词套红色椭圆印章或涂黑条；每个字在旁白说出后 0.1 秒出现。工具写了 ChatGPT、Claude、ElevenLabs，标签有 Claude Code。",
+      "en": "Idea: A 37-second, 16-shot motion piece in Egyptian Arabic about a paradox: 'we were never closer', while everyone looks down at a phone and drifts apart. Elements: ① storyboard '16 SCENES · 37S': black-and-white crowds, phones, two fingers about to touch, a big red 'telephone' ② process page: three iterations and an archive-style opening stamp ③ palette: black #111111, paper #EFE8DA, red #D7262B, cyan #1FB5C9 at 46/36/12/6, with cyan kept for the one person in the crowd ④ type page: the Zain display face, used as stamp, accent and redaction. Technique: kashida stretches Arabic words for emphasis; key words get a red oval stamp or a redaction bar; each word appears 0.1 s after the voiceover says it. Tools listed are ChatGPT, Claude and ElevenLabs, tagged Claude Code."
+    },
+    "application": {
+      "zh": "阿拉伯文动态字幕和公益短片：用字形拉伸做强调，给关键词定一套印章、强调、涂黑的规则",
+      "en": "Arabic kinetic captions and public-service spots: use letter stretching for emphasis and give key words a stamp, accent and redaction grammar"
+    },
+    "publisher": "Habiba Rabie",
+    "designer": "Habiba Rabie",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258709271",
+      "maker": "Habiba Rabie",
+      "makerUrl": "https://www.behance.net/habibarabie899",
+      "date": "2026-11-19",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/bb68dd258709271.6afe45dbb40f3.png",
+        "width": 1400,
+        "height": 1340
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-258915737",
+    "name": "Firstflake: a snowflake with one arm still falling",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/258915737/Firstflake-Brand-Identity-Social-Packaging",
+    "focus": {
+      "zh": "想法：为一家只靠私信卖货的冬季家居品牌，做一片仍在下落的雪花，把十五件商品收成一个家。素材：①封面：衬线大字“The first flake.”与社媒卡片 ②简报：“A winter house that sells in one DM.” ③标志：六臂雪花，下臂加长，下方一颗余烬橙点 ④八色色板（Night ink 至 Ember）、十五款图案、Literata 与 Onest 两套字体。手法：标志画在六边形网格上，下落的臂长为 1.375 倍，34u 的橙点落在臂下 16u 处；每款图案只用两种墨色、一支圆头笔，并在角落藏一片小雪花；Literata 管标题，Onest 管说明。",
+      "en": "Idea: for a winter house that sells only through DMs, a snowflake still falling ties fifteen products into one home. Elements: ① cover with big serif \"The first flake.\" and social cards ② brief: \"A winter house that sells in one DM.\" ③ mark: six-arm flake, lower arm longer, an ember dot below ④ eight-colour palette (Night ink to Ember), 15 patterns, Literata + Onest. Technique: the mark sits on a hex grid, with the falling arm 1.375× long and a 34u ember dot 16u below it; each pattern uses two inks and one round brush, with a tiny snowflake hidden in a corner; Literata takes headlines, Onest explains."
+    },
+    "application": {
+      "zh": "小型季节品牌识别：让标志的一处几何偏差讲出品牌故事，再用统一的图案规则把多款商品串成一个系统",
+      "en": "Small seasonal brand identities: let one geometric deviation in the mark tell the story, then tie many products together with one pattern rule"
+    },
+    "publisher": "Aleksa Nemet",
+    "designer": "Aleksa Nemet",
+    "portfolio": {
+      "platform": "behance",
+      "id": "258915737",
+      "maker": "Aleksa Nemet",
+      "makerUrl": "https://www.behance.net/n_ux",
+      "date": "2026-11-24",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/178291258915737.6b04742c05a2e.png",
+        "width": 1400,
+        "height": 1322
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-259176163",
+    "name": "UMBER: a lamp gallery where every lamp comes with a record",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259176163/UMBER-Lamp-Gallery-Brand-Identity-AI",
+    "focus": {
+      "zh": "想法：虚构的限量灯具画廊 UMBER，每盏灯配一张专属黑胶，一句话收住：“Touch it. Listen to it. Watch it glow.”素材：①广告：女人伸手触碰一盏蛋形石材台灯，暗处暖光，下方椭圆字标和口号 ②挂在钢管椅上的压印吊牌“No. 03 of 5, hand assembled”配流苏 ③说明卡：“UMBER is a fictional brand concept and AI-driven creative campaign”，每批只做五盏，灯罩用生物材料 ④“LAMP GALLERY SESSIONS”唱片盒：盲压灯罩轮廓，嵌一块铜色灯座，旁边是琥珀色唱片。手法：U-M-B-E-R 在椭圆里高低错落组成标志；米白卡纸、棕铜色和压印贯穿每个物件；整组用低调暖光。作者写明概念与艺术指导由本人完成，图像由 AI 生成，工具 Midjourney、Magnific、Photoshop。",
+      "en": "Idea: UMBER, a fictional limited lamp gallery where each lamp comes with its own record: 'Touch it. Listen to it. Watch it glow.' Elements: ① ad: a woman reaches for an egg-shaped stone lamp in warm low light, oval wordmark and line below ② an embossed tag 'No. 03 of 5, hand assembled' with a tassel on a tubular chair ③ about card: five lamps per collection, shades from biomaterials ④ a 'LAMP GALLERY SESSIONS' record box with a blind-embossed shade and an inset bronze base. Technique: U-M-B-E-R steps up and down inside an oval to form the monogram; cream stock, umber and bronze, and embossing run through every piece. The card credits concept and art direction to the maker and calls it an 'AI-driven creative campaign'; tools are Midjourney, Magnific and Photoshop."
+    },
+    "application": {
+      "zh": "限量家居和灯具品牌：给产品配一件伴随物讲故事，用盲压把产品轮廓直接画在自己的盒子上",
+      "en": "Limited home and lighting brands: pair the product with a companion object to tell the story, and blind-emboss the product's outline onto its own box"
+    },
+    "publisher": "Nadiia Martyniuk",
+    "designer": "Nadiia Martyniuk",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259176163",
+      "maker": "Nadiia Martyniuk",
+      "makerUrl": "https://www.behance.net/nadiiamartyniuk3",
+      "date": "2026-11-30",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/c30a64259176163.6b0b2a6ced4e8.png",
+        "width": 1400,
+        "height": 790
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-259279617",
+    "name": "SOYUZ 017 Tube: selling a microphone you can't hear",
+    "category": "practice",
+    "tag": "Web",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259279617/SOYUZ-017-Tube-Promo-Website-AI-Visuals",
+    "focus": {
+      "zh": "想法：麦克风靠耳朵买，网页只能给人看，于是用一套视觉语言回答“页面如何让人信任一件听不到的乐器”。素材：①桌面首屏，大标题“017 tube hand-crafted, ready to mix”，配试听播放器和“Start a week test”按钮；②手机页“Made in Tula, every part of it”；③海报“wish you could hear”“manufacture”“the heirloom instrument”；④奶白配金色的管身，复古录音棚里暖琥珀色的光；作者称另有5秒无缝动效。手法：严格瑞士网格配单一字体；图像由Nano Banana、Seedream、GPT Image生成和修改，动效用Seedance、Kling，Claude协助文案；动效只保留缓慢的光线变化，在剪辑中完成循环。",
+      "en": "Idea: A mic is bought by ear but a site can only show it, so one visual language answers how a page earns trust in an instrument you can't hear. Elements: ① desktop hero '017 tube hand-crafted, ready to mix' with a sample player and 'Start a week test'; ② phone page 'Made in Tula, every part of it'; ③ posters 'wish you could hear', 'manufacture', 'the heirloom instrument'; ④ cream-and-gold body in amber vintage studios; maker cites a 5s seamless loop. Technique: Strict Swiss grid, one typeface; images made and edited in Nano Banana, Seedream and GPT Image, motion in Seedance and Kling, copy helped by Claude; motion cut to a slow light shift, looped in the edit."
+    },
+    "application": {
+      "zh": "高端硬件产品落地页：首屏放一个不自动播放的试听器，文案只写能核实的事实，用克制来换取信任。",
+      "en": "Premium hardware landings: put a sample player in the hero that never autoplays, and write only claims you can back up so restraint earns trust."
+    },
+    "publisher": "Vladimir Milchakov",
+    "designer": "Vladimir Milchakov",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259279617",
+      "maker": "Vladimir Milchakov",
+      "makerUrl": "https://www.behance.net/vladimir_milch",
+      "date": "2026-12-01",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/fff2e9259279617.6b0e45c5957b3.jpg",
+        "width": 1400,
+        "height": 1943
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-259574733",
+    "name": "Pomidor: a dandy in love with a tomato",
+    "category": "practice",
+    "tag": "Illustration",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259574733/pomidor-AI-Character-Project",
+    "focus": {
+      "zh": "想法：作者说这是一次关于最爱的蔬菜的“思考”，把熟悉的东西变成一个不存在的宇宙里古怪又傻气的形象：一个爱上番茄的花花公子。素材：①封面：粉紫与棕的棋盘格底，充气感的黄色巴洛克画框，红发八字胡男人举着番茄，绿色鼓起的俄文大字“помидор” ②淡紫底手写俄文小诗 ③脸上贴满番茄贴纸的肖像，和穿粉绿菱格毛衣、淡紫灯笼裤的全身像 ④米色底上一片卡通番茄。手法：番茄的红、粉和叶绿直接变成头发、毛衣和贴纸的颜色；画框和标题都做成充气的立体；同一个角色在肖像、全身和封面里保持一致。工具写了 Midjourney、Photoshop、DaVinci Resolve、Figma，标签有 AI video。",
+      "en": "Idea: The maker calls it a reflection on a favourite vegetable, a familiar thing turned into goofy figures from a universe that doesn't exist: a dandy in love with a tomato. Elements: ① cover: a lilac-and-brown checkerboard, an inflated yellow Baroque frame, a red-haired man with a moustache holding a tomato, puffy green lettering 'pomidor' ② a handwritten Russian verse on lilac ③ a portrait with tomato stickers worn like freckles, and a full-length figure in a pink-and-green argyle sweater and lilac bloomers ④ cartoon tomatoes on cream. Technique: the tomato's red, pink and leaf green become hair, sweater and stickers; frame and title are inflated 3D; the character stays the same across every shot. Tools: Midjourney, Photoshop, DaVinci Resolve, Figma."
+    },
+    "application": {
+      "zh": "角色和品牌形象：从一个物件里取出服装、场景和字体的全部颜色，再把标题做成同一种材质",
+      "en": "Characters and brand mascots: take the costume, set and type colours from one object, then make the title in the same material"
+    },
+    "publisher": "Elina Alt",
+    "designer": "Elina Alt",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259574733",
+      "maker": "Elina Alt",
+      "makerUrl": "https://www.behance.net/elinazavgorudko",
+      "date": "2026-12-07",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/a25666259574733.6b166dbc2cca4.png",
+        "width": 1400,
+        "height": 826
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "id": "behance-259619757",
+    "name": "Misoo: a miso patisserie drawn as one squeezed line",
+    "category": "practice",
+    "tag": "Branding",
+    "ai": true,
+    "source": "link-only",
+    "kind": "portfolio-post",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "url": "https://www.behance.net/gallery/259619757/Misoo-Brand-Design",
+    "focus": {
+      "zh": "想法：作者在咖啡馆喝到一杯加了味噌焦糖的饮品，回家做了味噌焦糖橙皮巧克力塔，朋友想买，于是设想围绕这只塔开一家甜品店 Misoo，口号“sweets with an umami side”。素材：①棕盒上的橙色单线字标，旁边是格纹包装纸上的一角塔 ②贴纸、味噌焦糖罐 ③纸袋和遮阳棚门店，墙面贴同一图案的瓷砖 ④门垫、杯盖、菜单、员工头巾和 T 恤。手法：字标照“从软管里挤出的一条味噌”来画，m 和 s 的弯连成一笔；图案取自日本艺术和木版印刷，半蓝半棕的圆放在粗网格上，能直接做成瓷砖和马赛克；颜色取味噌的土棕和味噌包装上的橘红。作者写明先在 Figma 做平面样机，配光线和情绪参考，再用 ChatGPT、Nano Banana 和 Magnific 生成最终图像。",
+      "en": "Idea: After a miso caramel drink at a café, the maker baked a miso caramel and orange chocolate tart, friends wanted slices, and so came a patisserie built around it: Misoo, 'sweets with an umami side'. Elements: ① orange monoline wordmark on a brown box beside a tart slice on patterned wrap ② sticker, caramel jars ③ paper bag and an awninged storefront tiled in the pattern ④ doormat, cup lid, menu, headband and tee. Technique: the wordmark is 'a ribbon of miso paste squeezed from a tube'; the pattern, from Japanese art and block printing, sets half-blue, half-brown circles on a coarse grid that turns straight into tiles; colours are miso brown and packaging red-orange. Flat Figma mockups plus light and mood references became the final images via ChatGPT, Nano Banana and Magnific."
+    },
+    "application": {
+      "zh": "小店和甜品品牌：用一条单线字标配一套能直接做成瓷砖的粗网格图案，覆盖从包装到门店的所有物件",
+      "en": "Small shop and dessert brands: pair a monoline wordmark with a coarse-grid pattern that becomes tiles, and carry both from packaging to storefront"
+    },
+    "publisher": "Sofia Queiroga Zeltser",
+    "designer": "Sofia Queiroga Zeltser",
+    "portfolio": {
+      "platform": "behance",
+      "id": "259619757",
+      "maker": "Sofia Queiroga Zeltser",
+      "makerUrl": "https://www.behance.net/sofiazeltser",
+      "date": "2026-12-08",
+      "cover": {
+        "url": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/5a2f60259619757.6b19bab930035.png",
+        "width": 1400,
+        "height": 931
+      }
+    },
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    }
+  },
+  {
     "id": "x-valentingalmand-181634",
     "translations": {
       "en": {

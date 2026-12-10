@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T10:00:00.000Z",
+  "updatedAt": "2026-12-11T09:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -15983,6 +15983,97 @@
         "input": "six videos (24 s, 15 s, 12 s, 48 s, 7 s, 15 s; frames every 2 s and the six posters); no audio tracks",
         "by": "maintainer add 2026-12-10, calibrated rubric"
       }
+    },
+    {
+      "id": "2130951249252294861",
+      "url": "https://x.com/helloshinko/status/2130951249252294861",
+      "handle": "helloshinko",
+      "author": "Shin Ko",
+      "publishedAt": "2026-12-10",
+      "likes": 1,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 32/45 on the design rubric: Midjourney v9 historiated initials (A–E) in a copperplate-engraving look; the scenes are inventive but the treatment is a pastiche of 17th–18th-century engraved initials, and B and E take a while to read as letters",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through the set: a historiated alphabet where figures, foliage and small scenes live inside and on the strokes of each capital."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The copperplate hatching, acanthus scrolls and aged paper look convincing up close, but some letters lose their shape in the ornament, especially E and the tail of B."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "This is a skilled pastiche of an existing genre, 17th–18th-century engraved initials. The scenes are inventive, but the treatment itself is not new."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "A, C and D read as letters straight away; on E and B you have to look a while before the letter comes out of the ornament."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All five use the same ink-black engraving on cream paper and the same scale and centred placement, so they read as one alphabet by one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One thing to take away: let figures sit on, climb or stand inside the counters so each letter holds a small scene. Little else is shown."
+          }
+        },
+        "at": "2026-12-11T08:00:00.000Z",
+        "reason": "Score 32/45 → review. Weakest: originality 3 (This is a skilled pastiche of an existing genre, 17th–18th-century engraved initials. The scenes are inventive, but the treatment itself is not new.); hierarchy 3 (A, C and D read as letters straight away; on E and B you have to look a while before the letter comes out of the ornament.)"
+      }
+    },
+    {
+      "id": "2110348455814058346",
+      "url": "https://x.com/khalil__ghalem/status/2110348455814058346",
+      "handle": "khalil__ghalem",
+      "author": "Khalil Ghalem",
+      "publishedAt": "2026-10-14",
+      "likes": 2,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "rejected",
+      "reason": "not scored: a 107-screen Figma file generated with Claude Opus in three hours, shown as a zoomed-out canvas; the post is about speed, and the screens are generic app templates",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent"
+    },
+    {
+      "id": "2115219978735505622",
+      "url": "https://x.com/RashedatJ/status/2115219978735505622",
+      "handle": "RashedatJ",
+      "author": "Engr. Rashedat",
+      "publishedAt": "2026-10-27",
+      "likes": 394,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "rejected",
+      "reason": "not scored: a work-in-progress app 'fully designed with Claude'; default gradient cards and stock layouts, unfinished",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent"
+    },
+    {
+      "id": "2129189309018460508",
+      "url": "https://x.com/TonmoyD62313245/status/2129189309018460508",
+      "handle": "TonmoyD62313245",
+      "author": "Tonmoy Das | AI Product Designer",
+      "publishedAt": "2026-12-05",
+      "likes": 23,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "rejected",
+      "reason": "not scored: a generic 'AI app builder' UI animation (prompt box, glowing gradient, cards) animated with Claude; the default AI-product look",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent"
     }
   ]
 }
