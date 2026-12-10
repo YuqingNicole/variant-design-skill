@@ -1,0 +1,53 @@
+// A decision topic (src/topics.ts) in the collection page's style: the approaches to choose between, the examples sorted under
+// them with when to use and avoid each, a table of design observations, a brief to copy, and related guides.
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { SiteHeader, SiteFooter } from './SiteChrome';
+import { t, type Localized } from './i18n/localized';
+import { localePath } from './i18n/locale-route';
+import { useLocale } from './i18n/LocaleProvider';
+import { isDraft, showDrafts } from './i18n/translations';
+import { referenceOf, subscribe, snapshot } from './reference-library';
+import { locales } from './i18n/locales';
+import { ReferenceCover } from './InspirationPage';
+import { guides } from './guides-content';
+import { docsArticles } from './docs-articles';
+import type { Topic } from './topics';
+const m = {
+  draft: { zh: '预览：这一页是初稿，正式站不会显示，也不会被搜索引擎收录。', en: 'Preview: this page is a draft. The live site does not show it and search engines do not index it.' },
+  intent: { zh: '这一页帮你决定', en: 'The decision' }, approaches: { zh: '有哪几种做法', en: 'The approaches' }, examples: { zh: '案例', en: 'Examples' },
+  use: { zh: '适合', en: 'Use when' }, avoid: { zh: '别用', en: 'Avoid when' }, compare: { zh: '设计观察对比', en: 'Design observations compared' },
+  page: { zh: '页面', en: 'Page' }, brief: { zh: '可以直接用的需求', en: 'A brief to copy' },
+  briefNote: { zh: '复制给你的 agent，让 variant-design 技能在你自己的项目里做出三个可比较的方向。', en: 'Copy it to your agent and the variant-design skill builds three comparable directions in your own project.' },
+  copy: { zh: '复制需求', en: 'Copy brief' }, copied: { zh: '已复制', en: 'Copied' }, copyFailed: { zh: '无法访问剪贴板，请选中上面的文字手动复制。', en: 'Clipboard unavailable. Select the text above and copy it by hand.' },
+  guides: { zh: '相关指南', en: 'Related guides' },
+} satisfies Record<string, Localized>;
+const guideTitles = new Map<string, Localized>([...guides.map(g => [`/guides/${g.slug}`, g.title] as const), ...docsArticles.map(g => [`${g.base ?? '/docs'}/${g.slug}`, g.title] as const)]);
+const count = { zh: (n: number) => `${n} 个案例`, en: (n: number) => `${n} ${n === 1 ? 'example' : 'examples'}` };
+
+export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
+  const language = useLocale(), [notice, setNotice] = useState(''); useSyncExternalStore(subscribe, snapshot, snapshot);
+  // Unreviewed English falls back to Chinese where drafts are hidden, as the collection pages do.
+  const at = showDrafts || !isDraft(topic, language) ? language : 'zh';
+  const l = (k: keyof typeof m) => t(m[k], language), c = (v: Localized) => t(v, at), brief = c(topic.brief);
+  async function copy() { try { if (!navigator.clipboard) throw new Error('no clipboard'); await navigator.clipboard.writeText(brief); setNotice(l('copied')); } catch { setNotice(l('copyFailed')); } }
+  const nameOf = (id: string) => referenceOf(id)?.name ?? id, title = `${c(topic.title)} — Variant Design`;
+  useEffect(() => { document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
+  return <main className="content-page collection-page topic-page" lang={at === language ? undefined : 'zh-CN'}><SiteHeader language={language}/>
+    <header className="content-hero site-shell collection-hero"><h1>{c(topic.title)}</h1><p className="collection-intro is-open">{c(topic.intro)}</p></header>
+    {!ready && <div className="site-shell"><p className="collection-draft" role="note">{l('draft')}</p></div>}
+    <section className="site-shell topic-section"><h2>{l('intent')}</h2><p className="topic-lede">{c(topic.intent)}</p>
+      <h3>{l('approaches')}</h3><ol className="topic-approaches">{topic.approaches.map(a => <li key={a.id}><a href={`#${a.id}`}><b>{c(a.name)}</b></a> <span>{c(a.summary)}</span> <small>{t(count, language)(topic.examples.filter(e => e.approach === a.id).length)}</small></li>)}</ol></section>
+    <section className="site-shell topic-section"><h2>{l('examples')}</h2>
+      {topic.approaches.map(a => { const list = topic.examples.filter(e => e.approach === a.id); return list.length ? <div key={a.id} id={a.id} className="topic-approach">
+        <h3>{c(a.name)}</h3><ul className="collection-feed topic-feed">{list.map(e => { const r = referenceOf(e.id); return r ? <li key={e.id}>
+          <a className="collection-card" href={localePath(`/inspiration/${e.id}`, language)}><span className="collection-cover" style={{ aspectRatio: 1200 / 630 }}><ReferenceCover item={r} locale={language}/></span>
+            <span className="collection-title"><b>{r.name}</b></span></a>
+          <dl className="topic-when"><dt>{l('use')}</dt><dd>{c(e.useWhen)}</dd><dt>{l('avoid')}</dt><dd>{c(e.avoidWhen)}</dd></dl></li> : null; })}</ul></div> : null; })}</section>
+    <section className="site-shell topic-section"><h2>{l('compare')}</h2><p className="topic-note">{c(topic.comparison.note)}</p>
+      <div className="topic-table" tabIndex={0} role="region" aria-label={l('compare')}><table><thead><tr><th scope="col">{l('page')}</th>{topic.comparison.columns.map(col => <th key={col.key} scope="col">{c(col.label)}</th>)}</tr></thead>
+        <tbody>{topic.comparison.rows.map(row => <tr key={row.id}><th scope="row"><a href={localePath(`/inspiration/${row.id}`, language)}>{nameOf(row.id)}</a></th>{topic.comparison.columns.map(col => <td key={col.key}>{c(row.cells[col.key])}</td>)}</tr>)}</tbody></table></div></section>
+    <section className="site-shell topic-section"><h2>{l('brief')}</h2><p className="topic-note">{l('briefNote')}</p>
+      <pre className="guide-code topic-brief">{brief}</pre><button type="button" className="topic-copy" onClick={copy}>{l('copy')}</button><p className="topic-notice" role="status" aria-live="polite">{notice}</p></section>
+    {topic.guides.length > 0 && <section className="site-shell topic-section collection-yours"><h2>{l('guides')}</h2><ul className="topic-guides">{topic.guides.map(g => { const title = guideTitles.get(g); return title ? <li key={g}><a href={localePath(g, language)}>{t(title, language)}</a></li> : null; })}</ul></section>}
+    <SiteFooter language={language}/></main>;
+}

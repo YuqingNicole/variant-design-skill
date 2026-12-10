@@ -27,6 +27,7 @@ import { SkillsPage } from './SkillsPage';
 import { SponsorPage } from './SponsorPage';
 import { CollectionPage } from './CollectionPage';
 import { collections } from './collections';
+import { topics } from './topics';
 import { SubmitPage } from './SubmitPage';
 
 // Modules the browser loads on demand render into the HTML as they did before they were split off (2026-11-28).
@@ -39,6 +40,7 @@ const standalone: Record<string, ReactNode> = {
   ...Object.fromEntries(guides.map(g => [`/guides/${g.slug}`, <GuidesPage slug={g.slug}/>])),
   // Every defined collection renders; the prerender decides which ones a build publishes (src/collections.ts).
   '/collections': <CollectionPage/>, ...Object.fromEntries(collections.map(c => [`/collections/${c.slug}`, <CollectionPage slug={c.slug}/>])),
+  ...Object.fromEntries(topics.map(tp => [`/collections/${tp.slug}`, <CollectionPage slug={tp.slug}/>])),
   '/docs': <GuidesPage base="/docs"/>, ...Object.fromEntries(docsArticles.map(g => [`/docs/${g.slug}`, <GuidesPage base="/docs" slug={g.slug}/>])),
 };
 const library: Record<string, ReactNode> = {

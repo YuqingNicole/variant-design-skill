@@ -128,7 +128,7 @@ export const collections: Collection[] = [
     intro: { zh: '复古好看的前提是借得准：借一个年代的字体、颜色、印刷瑕疵或者老界面，再把它用在今天的内容上。这一组有像素游戏、旧 Mac 桌面式的个人网站、条纹色块的品牌、抖动网点的插画和八十年代新闻片式的短片。看它们借的是哪个年代的哪一样东西，哪里保留了现在的可用性，免得只剩怀旧。', en: 'Retro works when the borrowing is precise: the type, colour, print flaws or old interface of one era, applied to today’s content. This collection has pixel games, a personal site set on an old Mac desktop, a brand of striped colour bars, dithered illustration and a short film shot like an 80s news bulletin. Notice which thing from which decade each one borrows, and where it keeps present-day usability so it is more than nostalgia.' } },
 ];
 
-export const matches = (c: Collection, f: ReferenceFacets) => (Object.entries(c.where) as [FacetName, string][])
+export const matches = (c: Pick<Collection, 'where'>, f: ReferenceFacets) => (Object.entries(c.where) as [FacetName, string][])
   .every(([facet, value]) => Array.isArray(f[facet]) ? (f[facet] as string[]).includes(value) : f[facet] === value);
 // Members in the default Curated order (src/curated-order.ts), as the home and section pages list them, split by review status.
 export function collectionState(c: Collection, facets: Record<string, ReferenceFacets>, rows: Row[]) {

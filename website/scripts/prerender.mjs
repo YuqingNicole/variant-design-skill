@@ -168,11 +168,11 @@ function guideData(g, site, lang = 'zh') {
 export const shareCard = { src: '/share-card.png', width: 1200, height: 630 };
 // The card's own text is English, so the alt text is too in both languages.
 const shareAlt = { zh: 'Variant Design: the best design inspiration. Every reference comes with its source and our notes.', en: 'Variant Design: the best design inspiration. Every reference comes with its source and our notes.' };
-function page(template, { site, route, title, description, image: own, type = 'website', body = '', data, lang = 'zh', translated = false }) {
+function page(template, { site, route, title, description, image: own, type = 'website', body = '', data, lang = 'zh', translated = false, canonical = true }) {
   const url = site + pathIn(route, lang), image = own ?? { ...shareCard, alt: shareAlt[lang === 'en' ? 'en' : 'zh'] };
   // Every version names all versions including itself; x-default is the unprefixed address (RFC-005 §3.4).
   const versions = translated ? [['zh-CN', 'zh'], ['en', 'en'], ['x-default', 'en']].map(([tag, l]) => `<link rel="alternate" hreflang="${tag}" href="${escape(site + pathIn(route, l))}">`) : [];
-  const meta = [`<link rel="canonical" href="${escape(url)}">`, ...versions, `<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'zh_CN'}">`, `<meta property="og:type" content="${type}">`, `<meta property="og:site_name" content="Variant Design">`,
+  const meta = [...(canonical ? [`<link rel="canonical" href="${escape(url)}">`] : []), ...versions, `<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'zh_CN'}">`, `<meta property="og:type" content="${type}">`, `<meta property="og:site_name" content="Variant Design">`,
     `<meta property="og:title" content="${escape(title)}">`, `<meta property="og:description" content="${escape(description)}">`, `<meta property="og:url" content="${escape(url)}">`,
     `<meta property="og:image" content="${escape(site + image.src)}">`, `<meta property="og:image:width" content="${image.width}">`, `<meta property="og:image:height" content="${image.height}">`, `<meta property="og:image:alt" content="${escape(image.alt)}">`,
     `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${escape(site + image.src)}">`,
@@ -207,12 +207,23 @@ export function collectionData(c, names, site, lang) {
     { '@type': 'CollectionPage', name: c.title[lang], description: c.intro[lang], url, inLanguage: en ? 'en' : 'zh-CN', isPartOf: { '@id': `${site}/#website` },
       mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length, itemListElement: c.items.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${id}`, lang), name: names.get(id) ?? id })) } }] };
 }
+// A topic page: a CollectionPage whose ItemList is its examples, in the order the page shows them.
+export function topicData(tp, names, site, lang) {
+  const en = lang === 'en', url = site + pathIn(`/collections/${tp.slug}`, lang), ids = tp.approaches.flatMap(a => tp.examples.filter(e => e.approach === a.id).map(e => e.id));
+  return { '@type': 'CollectionPage', name: tp.title[lang], description: tp.intent[lang], url, inLanguage: en ? 'en' : 'zh-CN', isPartOf: { '@id': `${site}/#website` },
+    mainEntity: { '@type': 'ItemList', numberOfItems: ids.length, itemListElement: ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${id}`, lang), name: names.get(id) ?? id })) } };
+}
+// What the topic gate checks against (src/topics.ts): the published ids, facets, whether a reference has a picture, the site's routes.
+export function topicContext(references, facets, guides, previews) {
+  return { ids: new Set(references.map(r => r.id)), facets, routes: new Set(guides.map(guideRoute)),
+    hasCover: id => { const r = references.find(x => x.id === id); return !!(r && (previews[id]?.image || r.video || r.post || r.thread || r.portfolio)); } };
+}
 export function collectionIndexData(list, site, lang) {
   const en = lang === 'en';
   return { '@type': 'CollectionPage', name: en ? 'Design collections' : '设计合集', url: site + pathIn('/collections', lang), inLanguage: en ? 'en' : 'zh-CN',
     mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/collections/${c.slug}`, lang), name: c.title[lang] })) } };
 }
-export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [] } = {}) {
+export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [], topics = [] } = {}) {
   const sorted = order(entries), pages = new Map();
   const zhPage = options => page(template, { site, translated: !!english[options.route], ...options });
   const enPage = options => { if (english[options.route]) pages.set(enKey(options.route), page(template, { site, lang: 'en', translated: true, body: english[options.route], ...options })); };
@@ -242,6 +253,12 @@ export function renderSite(entries, template, site = defaultSite, references = [
     collectionPage(lang, '/collections', lang === 'en' ? 'Design collections — Variant Design' : '设计合集 — Variant Design', lang === 'en' ? 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' : '按行业、页面模式、交互技法和视觉风格整理的参考合集，每一条都附出处和我们的笔记。', collectionIndexData(collections, site, lang), anyReady);
     for (const c of collections) collectionPage(lang, `/collections/${c.slug}`, `${c.title[lang]} — Variant Design`, c.intro[lang], collectionData(c, names, site, lang), c.ready);
   }
+  // Decision topics (src/topics.ts): only a ready one gets a canonical link and stays indexable (so it reaches the sitemap);
+  // a draft is built only in previews, noindex, with no canonical.
+  for (const tp of topics) for (const lang of ['zh', 'en']) { const route = `/collections/${tp.slug}`;
+    if (lang === 'en' && !english[route]) continue;
+    const html = page(template, { site, route, lang, title: `${tp.title[lang]} — Variant Design`, description: tp.intent[lang], data: topicData(tp, names, site, lang), translated: !!english[route], canonical: tp.ready, body: (lang === 'en' ? english : rendered)[route] ?? '' });
+    pages.set(lang === 'en' ? enKey(route) : route, tp.ready ? html : withNoindex(html)); }
 
   // English exists only where it rendered in full; a page without it stays Chinese-only and unlisted in hreflang.
   const enLibrary = 'Variant Design direction library', enCategories = { landing: 'Landing pages', product: 'Product UI', data: 'Data', brand: 'Brand', component: 'Components' };
@@ -460,10 +477,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   // Production publishes only collections with enough reviewed references; previews build them all, noindex (src/collections.ts).
   const { visibleCollections, englishDraftRoutes } = await importTs(path.join(here, '../src/collections.ts')), { readFacets } = await import('./reference-facets.mjs');
   const collections = visibleCollections(readFacets(), references, process.env.VERCEL_ENV !== 'production');
-  const collectionDrafts = process.env.VERCEL_ENV === 'production' ? englishDraftRoutes(collections) : [];
+  const { visibleTopics, assertReadyTopics } = await importTs(path.join(here, '../src/topics.ts'));
+  const topicCheck = topicContext(references, readFacets(), guides, JSON.parse(fs.readFileSync(path.join(here, '../src/link-previews.json'), 'utf8')));
+  assertReadyTopics(topicCheck);
+  const topics = visibleTopics(topicCheck, process.env.VERCEL_ENV !== 'production');
+  for (const tp of topics) console.log(`Topic ${tp.slug}: ${tp.status}, gate ${tp.gate.ok ? 'passes' : `fails (${tp.gate.problems.join('; ')})`}, ${tp.ready ? 'published' : 'preview-only (noindex, no canonical)'}.`);
+  const collectionDrafts = process.env.VERCEL_ENV === 'production' ? englishDraftRoutes([...collections, ...topics]) : [];
   if (collectionDrafts.length) console.log(`Draft English left out of production: ${collectionDrafts.join(', ')}`);
   console.log(`Collections: ${collections.filter(c => c.ready).length} public, ${collections.filter(c => !c.ready).length} preview-only (noindex).`);
-  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections });
+  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, topics });
   if (hideCases) withoutCases(pages);
   for (const [route, html] of pages) {
     const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route.slice(1), 'index.html');
