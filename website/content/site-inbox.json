@@ -6914,37 +6914,7 @@
       "title": "Niall Hodson",
       "publishedAt": "2026-12-10T03:58:26.000Z",
       "foundAt": "2026-12-10T07:00:22.152Z",
-      "status": "review",
-      "reason": "Score 30/45 → review. Weakest: concept 3 (A clear two-door idea (Commissioned vs Personal) plus a name whose letters tumble into place, but the page is mostly a neutral frame for the photos.); originality 3 (The scattered, rotated serif letters of the name are a distinctive touch, but a white page with a two-image split is a familiar photographer layout.)",
-      "draft": {
-        "id": "niallhodsonphotography",
-        "name": "Niall Hodson",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://niallhodsonphotography.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：摄影师作品集把首页简化成一道二选一的门，让照片本身说话。素材：左上角名字从\"N I\"散开成错落旋转的\"NIALL HODSON\"字母，右上角\"Menu\" → 两张并排的竖幅照片，分别标为\"Commissioned\"和\"Personal\" → 右下角 Instagram 图标与\"Contact\"。手法：单屏固定布局，不滚动；两张照片同尺寸对齐、间距对称，下方配小号衬线居中标签；名字的每个字母各自旋转、错位排列，加载时逐个出现，成为唯一的动态元素。",
-          "en": "Idea: a photographer's portfolio cuts the homepage down to one either/or door and lets the photos do the talking. Elements: top-left name that spreads from \"N I\" into scattered, rotated \"NIALL HODSON\" letters, \"Menu\" top right → two side-by-side portrait photos labelled \"Commissioned\" and \"Personal\" → Instagram icon and \"Contact\" bottom right. Technique: a fixed single screen with no scroll; two same-size images with symmetrical gaps and small centred serif captions; each letter of the name is rotated and offset on its own and appears in sequence on load, the page's only motion."
-        },
-        "application": {
-          "zh": "摄影或创意作品集首页：把入口压缩成两张图的二选一，只让名字字母散落动画来体现个性",
-          "en": "Photo or creative portfolio homepages: reduce entry to a two-image choice and let a scattered-letter name animation carry the personality"
-        },
-        "publisher": "Niall Hodson",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-10",
-        "addedAt": "2026-12-10T07:00:32.167Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/niall-hodson/",
-        "palette": [
-          "#ffffff",
-          "#050305",
-          "#e4d4b4"
-        ]
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -6979,7 +6949,9 @@
         },
         "at": "2026-12-10T07:00:32.167Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 30/45 → review. Weakest: concept 3 (A clear two-door idea (Commissioned vs Personal) plus a name whose letters tumble into place, but the page is mostly a neutral frame for the photos.); originality 3 (The scattered, rotated serif letters of the name are a distinctive touch, but a white page with a two-image split is a familiar photographer layout.)",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-unhued-4wide-jp",
@@ -6990,41 +6962,7 @@
       "title": "Unhued",
       "publishedAt": "2026-12-02T00:00:00.000Z",
       "foundAt": "2026-12-10T07:00:22.152Z",
-      "status": "review",
-      "reason": "Score 28/45 → review. Weakest: hierarchy 2 (We only see the loader and the quality chooser; the name and the next step are clear, but nothing says what Unhued is.); concept 3 (A colourless, misty forest seen from above fits the name \"Unhued\", but the capture stops at the intro, so we can't tell whether the idea carries through the rest of the site.)",
-      "draft": {
-        "id": "unhued-4wide",
-        "name": "Unhued",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://unhued.4wide.jp/en/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用一片褪去颜色、雾气弥漫的森林，把“Unhued（无色）”这个名字变成进场的氛围。素材：①纯黑屏上一个微弱的绿色光点与“90%”加载数字 → ②俯视的灰调森林，“Unhued”字标以碎片形态渐显，下方“Choose quality”与“High / Best visuals”“Low / Lighter” → ③字标完整显现，画面停在这一屏。手法：全屏绘画质感的单色树林场景压暗中心形成暗角；大号衬线字标以溶解遮罩逐步显形；画质选项做成带细下划线的文字链接，主词与灰色小注两级字号。",
-          "en": "Idea: Turn the name \"Unhued\" into an entrance mood: a misty forest drained of colour. Elements: ① a black screen with one faint green dot and a \"90%\" loading count → ② a top-down grey forest, the \"Unhued\" wordmark appearing in fragments, with \"Choose quality\" and \"High / Best visuals\" and \"Low / Lighter\" below → ③ the wordmark complete; the page stays on this screen. Technique: a full-screen, painterly greyscale tree scene darkened at the centre like a vignette; a large serif wordmark revealed through a dissolve mask; the quality options set as thin underlined text links in two sizes, a main word plus a grey note."
-        },
-        "application": {
-          "zh": "沉浸式WebGL站点的开场：把画质选择做成两级字号的细下划线文字链接，让技术选项也融入氛围",
-          "en": "Intros for immersive WebGL sites: set the quality choice as thin underlined text links in two sizes so even a technical option keeps the mood"
-        },
-        "publisher": "Unhued",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-10",
-        "addedAt": "2026-12-10T07:00:32.167Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/unhued/19621/"
-      },
-      "draftPreview": {
-        "image": "https://unhued.4wide.jp/og.jpg",
-        "title": "Unhued",
-        "description": "One day, the colours vanished from a peaceful forest. As a small light given a name, seek out the companions who closed their hearts, and bring colour back to the forest. An interactive forest experience in your browser.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-10"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -7059,8 +6997,10 @@
         },
         "at": "2026-12-10T07:00:32.167Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band: decided on what was captured, which showed only the loader and the intro. Screening said: Score 28/45 → review. Weakest: hierarchy 2 (We only see the loader and the quality chooser; the name and the next step are clear, but nothing says what Unhued is.); concept 3 (A colourless, misty forest seen from above fits the name \"Unhued\", but the capture stops at the intro, so we can't tell whether the idea carries through the rest of the site.)",
+      "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-10T07:00:32.167Z"
+  "updatedAt": "2026-12-10T07:43:47.490Z"
 }

@@ -3522,6 +3522,40 @@
         "handle": "byaiden_vu",
         "likes": 79
       }
+    },
+    {
+      "id": "site-minimalgallery-niallhodsonphotography-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#450, 30/45) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, #450 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-niallhodsonphotography-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/niall-hodson/",
+        "link": "https://niallhodsonphotography.com/",
+        "title": "Niall Hodson"
+      }
+    },
+    {
+      "id": "site-csswinner-unhued-4wide-jp",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#450, 28/45) and rejected by the owner on what was captured: the capture showed only the loader and the intro, not the experience past the quality chooser",
+      "labelSource": "owner 2026-12-10 (review band, #450 gallery run)",
+      "candidate": {
+        "id": "csswinner-unhued-4wide-jp",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/unhued/19621/",
+        "link": "https://unhued.4wide.jp/en/",
+        "title": "Unhued"
+      }
     }
   ]
 }

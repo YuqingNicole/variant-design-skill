@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [93, 45, 77]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [95, 45, 77]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -33,6 +33,10 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual(['label', 'labelSource'].map(k => by('x-2121868688244838855')[k]), ['reject', 'owner 2026-12-10 (takedown: serial episode)']);
   assert.equal(by('x-2121868688244838855').expected, undefined);
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, re-screen after the video English note cap)').map(i => i.candidate.handle), ['k_matsumaru', 'byaiden_vu']);
+  // #450 gallery run review band (owner 2026-12-10): Niall Hodson and Unhued rejected; Unhued on what was captured (loader and intro only).
+  const g450 = items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, #450 gallery run)');
+  assert.deepEqual(g450.map(i => [i.candidate.title, i.label, i.labelStatus]), [['Niall Hodson', 'reject', 'confirmed'], ['Unhued', 'reject', 'confirmed']]);
+  assert.match(by('site-csswinner-unhued-4wide-jp').basis, /on what was captured/);
   // Nova Pharmaceuticals (#413 review band, owner 2026-12-04): well made, but the concept is only hinted and the hero is a familiar agency layout.
   assert.deepEqual(['label', 'labelStatus', 'labelSource'].map(k => by('site-csswinner-novapharm-com-au')[k]), ['reject', 'confirmed', 'owner 2026-12-04 (review band)']);
   // #415 text-card re-screen review band (owner 2026-12-04): LORD and KAAN Architecten accepted, the other four rejected.
