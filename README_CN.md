@@ -153,6 +153,8 @@ Claude Code 或其他本地 agent 同样需要完整目录；可以安装到对�
 - 设计系统检查分别报告实际检查的配对与未验证项。生成的颜色使用明确配对或底色注释；只有通过 `--brand` 指定的品牌文件沿用旧命名。组件 token 只引用语义 token。DTCG 默认仍按类型分组，可用 `--group-by layer` 按层导出；两种格式都不代表渲染后的无障碍验收。
 - 优先级：用户约束 → 产品任务和已有设计系统 → 可访问性 → 风格建议。无法解决的可访问性冲突要明确报告。品牌锁定保留字体和 tokens，自由探索允许变化；取消动效数量配额。
 
+**Live Mode：** 已有 A/B/C 后，在编程 Agent 中输入 `live mode`。打开返回的本地比较页，点选标记区域，发起三个备选版本。Agent 在准备好的候选目录中生成；预览期间原文件不变，接受后才写入，并可用一次撤销恢复，最终方向选择保持不变。支持 HTML 与可移植 React，React 复用项目的 Vite。需要本地服务和持续轮询的 Agent；沙箱无法绑定端口时继续用静态比较页与聊天命令。[配置、恢复与限制](references/workflow/live-mode.md)。
+
 实现与验证：[预览](references/workflow/preview.md)、[历史](references/workflow/history.md)、[导出与接入](skills/shared/export.md)、[上下文结构](references/workflow/project-context.md)、[回归测试](tests/README.md)。保留 route-first 路由、局部变体和 Product Integrity Gate。
 
 ---

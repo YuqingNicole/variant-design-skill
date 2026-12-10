@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-29",
+  "fixture": "bakery project prepared by evals/run.mjs; host-seeded registered HTML directions for a focused Live worker test",
+  "request": "live-61e192a6-6bfb-4885-898d-756fadd3e1cd",
+  "status": "accepted",
+  "acceptedChoice": 2,
+  "secondsQueueToReady": 51.753,
+  "worker": {
+    "agent": "codex",
+    "exit": 0,
+    "commandExecutions": 13,
+    "usage": {
+      "input_tokens": 305697,
+      "cached_input_tokens": 271616,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2072,
+      "reasoning_output_tokens": 6
+    },
+    "candidateDistinctHashes": [
+      "f45a44c5ce00e676a6ee66ea9c8ebba6819ca8e3b8ad5a9d5f526fbab822f29f",
+      "4ceb8212300226360cdc6007fb2e6475364c8c80b327d7b0355eddf7e7576fc0",
+      "4ceb32504580a8c2cae4e866ec44183390e7dcde943508d565a9b6637f723abe"
+    ]
+  },
+  "browser": {
+    "tool": "ego-browser",
+    "acceptedVersion": 2,
+    "undoVersion": 3,
+    "selectedVariant": null
+  },
+  "originalFilesRestored": {
+    "A.html": true,
+    "B.html": true,
+    "C.html": true
+  },
+  "originalBusinessSourceUnchanged": true,
+  "history": {
+    "apply": 1,
+    "undo": 1,
+    "undoStack": 0
+  },
+  "limits": [
+    "One focused worker request; not the standard bakery generation eval or its grader.",
+    "No A/B comparison against another product; no model quality or speed improvement claim.",
+    "Only HTML used in the real model run; React covered separately with real browser/host-generated candidate regression."
+  ],
+  "helperDigests": {
+    "scripts/live-mode.mjs": "1d611921dfcfeefed55c261c522686eee2abd3c7b2c8890d3d9e101aecd0cf09",
+    "scripts/live-browser.mjs": "bfcd965e4333ec5d8ea699619362e3b2f54b0178b061e55076c5505672d34f92",
+    "scripts/variant-history.mjs": "b60d6f08e3fde32e159bd293ccb7c472f67caa59d4299ffc8f7c4ef5a6cf4553",
+    "references/workflow/live-mode.md": "6b5ee1cd8d925547c1db8a8809e82983e9ccc0415c613b0b7f137e510a643294"
+  }
+}

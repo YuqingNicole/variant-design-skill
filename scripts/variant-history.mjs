@@ -201,7 +201,7 @@ function alignedTokens(state, change, project) {
   }
   return tokens;
 }
-function applyUnlocked(root, id, candidate, change, adoptSystem = false) {
+function inspectCandidate(root, id, candidate, change, adoptSystem = false) {
   const state = readContext(root), files = owned(state, id), variant = state.variants[id];
   if (!change.summary) throw new Error('Change summary required.');
   if (change.request !== undefined && (typeof change.request !== 'string' || !change.request)) throw new Error('Change request must be a non-empty string.');
@@ -227,6 +227,15 @@ function applyUnlocked(root, id, candidate, change, adoptSystem = false) {
   if (!adoptSystem && state.designSystem?.confirmed && change.tokens && JSON.stringify(change.tokens) !== JSON.stringify(variant.tokens)) {
     throw new Error('Locked design tokens cannot change during variation.');
   }
+  return { state, files, variant, project, before, after };
+}
+// Live previews use exactly the apply checks without writing source or creating an undo.
+export const validateCandidate = (root, id, candidate, change) => withLock(root, () => {
+  const { files, after } = inspectCandidate(root, id, candidate, change);
+  return Object.fromEntries(files.map(file => [file, digest(Buffer.from(after[file], 'base64'))]));
+});
+function applyUnlocked(root, id, candidate, change, adoptSystem = false) {
+  const { state, variant, project, before, after } = inspectCandidate(root, id, candidate, change, adoptSystem);
   // Recheck immediately before snapshot/commit; external editors do not honor our lock.
   const latest = readContext(root);
   verifyBaseline(root, id, candidate, latest);
