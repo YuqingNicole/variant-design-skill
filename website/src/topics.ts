@@ -34,7 +34,7 @@ const enDraft: Translations = { en: { status: 'draft' } };
 const checked = '2026-12-10';
 
 export const topics: Topic[] = [
-  { slug: 'saas-pricing-page-examples', status: 'draft', translations: enDraft, where: { pageTypes: 'pricing' },
+  { slug: 'saas-pricing-page-examples', status: 'ready', translations: enDraft, where: { pageTypes: 'pricing' },
     keywords: ['saas pricing page examples', 'saas pricing page', 'pricing page examples', 'pricing page design', 'pricing page inspiration', 'SaaS 定价页', '定价页设计', '定价页案例', '价格页设计'],
     short: { zh: 'SaaS 定价页', en: 'SaaS pricing pages' },
     title: { zh: 'SaaS 定价页怎么做：四种信息结构和六个真实案例', en: 'SaaS pricing page examples: four information structures, six real pages' },
