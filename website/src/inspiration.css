@@ -380,6 +380,8 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-related ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .insp-related small{opacity:.7}
 .insp-related a,.insp-yours a{text-decoration:underline;text-underline-offset:3px}
+/* The decision topic link stands on its own line: a 44px target on a phone, longer titles still wrap. */
+@media(max-width:650px){.insp-topic a{display:inline-flex;align-items:center;min-height:44px}}
 .insp-yours p{margin:0}
 
 .insp-analysis{display:grid;gap:var(--space-1);margin-top:var(--space-3)}

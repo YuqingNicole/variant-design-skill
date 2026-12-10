@@ -94,7 +94,7 @@ function FacetCollectionPage({ slug }: { slug: string }) {
         : <p className="site-shell">{l('empty')}</p>}
       {/* Decision topics published in this language (previews list drafts too, tagged): linked from here and from nowhere else in the feed. */}
       {listedTopics.length > 0 && <section className="site-shell collection-topics" aria-labelledby="collection-topics"><h2 id="collection-topics">{l('topics')}</h2><p>{l('topicsIntro')}</p>
-        <ul>{listedTopics.map(tp => <li key={tp.slug}><a href={localePath(`/collections/${tp.slug}`, language)}>{copy(tp, tp.title)}</a>{tp.status !== 'ready' && <em>{l('draftTag')}</em>}</li>)}</ul></section>}
+        <ul>{listedTopics.map(tp => <li key={tp.slug}><a href={localePath(`/collections/${tp.slug}`, language)}>{copy(tp, tp.title)}</a>{(tp.status !== 'ready' || isDraft(tp, language)) && <em>{l('draftTag')}</em>}</li>)}</ul></section>}
     </>}
     <SiteFooter language={language}/></main>;
 }

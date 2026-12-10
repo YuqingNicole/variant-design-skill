@@ -1515,6 +1515,10 @@ test('the collections index and two of its example entries link to the published
  await page.goto('/zh/collections');await hydrated(page);await expect(page.locator(`.collection-topics ${href}`)).toHaveText(/SaaS 定价页怎么做/);
  for(const id of ['linear-pricing','vercel-pricing']){await page.goto(`/zh/inspiration/${id}`);await hydrated(page);await expect(page.locator(`.insp-detail ${href}`)).toHaveCount(1)}
  await page.goto('/zh/inspiration/figma-pricing');await hydrated(page);await expect(page.locator(href)).toHaveCount(0);
+ // On a phone each topic link is a 44px target.
+ await page.setViewportSize({width:390,height:844});await page.goto('/zh/inspiration/linear-pricing');await hydrated(page);
+ expect((await page.locator(`.insp-detail ${href}`).boundingBox()).height).toBeGreaterThanOrEqual(44);
+ await page.goto('/zh/collections');await hydrated(page);expect((await page.locator(`.collection-topics ${href}`).boundingBox()).height).toBeGreaterThanOrEqual(44);
 });
 
 // Opening an X post's detail loads nothing from X's widget host: the stored text and the video file are enough to read and watch it.
