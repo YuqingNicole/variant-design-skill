@@ -11811,6 +11811,30 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "rebarbizops",
+    "name": "Rebar",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://www.rebarbizops.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把老板脱身经营变成看得见的画面：混乱的办公室碎成像素，老板抱着文件跑开。素材：深色首屏“Run your business without you running it.”加凌乱办公室插画和像素方块 → “Companies We Set Free”客户标志 → “If you walk out, would it work out?” → 模糊的“An Hour?”变清晰的“Barely Any?”，旁边是奔跑的人。手法：方块网格逐格溶解插画；问句从模糊到清晰；藏青、淡黄、灰蓝三色贯穿插画与按钮。",
+      "en": "Idea: Turn running a business without the owner into a picture: a messy office breaks into pixels, the owner runs off with files. Elements: dark hero 'Run your business without you running it.' over an office scene and pixel tiles → 'Companies We Set Free' logos → 'If you walk out, would it work out?' → blurred 'An Hour?' sharpening to 'Barely Any?' beside a running man. Technique: a square grid dissolves the art; questions blur into focus; navy, pale yellow, blue-grey run through art and buttons."
+    },
+    "application": {
+      "zh": "B2B服务落地页：用方块像素溶解首屏插画，把抽象的混乱画出来",
+      "en": "B2B service landing pages: dissolve the hero illustration with pixel tiles to show abstract chaos"
+    },
+    "publisher": "Rebar",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T07:00:32.167Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/rebar"
   }
 ];
 
