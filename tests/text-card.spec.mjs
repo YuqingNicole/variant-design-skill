@@ -28,8 +28,12 @@ test.describe('text card', () => {
       for (const path of ['/zh?sort=added', '/zh/browse/web?sort=added']) {
         await page.goto(path);
         const card = page.locator(`.insp-card:has(a[href="/zh/inspiration/${site.id}"]) div.insp-thumb-text`);
-        // The feed hydrates and may redraw its cards once, so the scroll is retried until the card holds still in view.
-        await expect(async () => { await card.scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(card).toBeInViewport({ timeout: 1000 }); }).toPass();
+        // The feed hydrates and may redraw its cards once, so the scroll is retried until the card holds still in view. Newer
+        // entries can push the site past the first page of 30, so "load more" is pressed until its card is in the feed.
+        await expect(async () => {
+          if (!await card.count()) await page.locator('.insp-more button').click({ timeout: 1000 }).catch(() => {});
+          await card.scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(card).toBeInViewport({ timeout: 1000 });
+        }).toPass();
         const seen = await read(card);
         expect(seen.name).toBe(site.name); expect(seen.font, 'the display serif').toMatch(/Newsreader/); expect(seen.tag).toBe(host(site.url));
         expect(seen.swatches).toEqual(site.palette.map(rgb)); expect(seen.images).toBe(0); expect(seen.inside, `${path} nothing spills out of the card`).toBe(true);

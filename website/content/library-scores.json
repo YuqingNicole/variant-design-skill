@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T09:00:00.000Z",
+  "updatedAt": "2026-12-11T09:00:00.000Z",
   "about": "Benchmark scores (website/scripts/screening-rubric.mjs, owner-approved 2026-11-28) for published library entries that have no inbox row, from the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md). Entries with an inbox row keep the same record as that row's \"libraryScore\". Not shown on the site; scores never remove an entry by themselves. Entries below accept were re-scored the same day with the calibrated rubric (promo, not-original and platform-video AI evidence, owner 2026-12-03); those records carry \"previous\". \"takenDown\" keeps the score of an entry taken down that has no inbox to hold a rejected row (owner takedown 2026-12-04, docs/research/2026-12-04-library-takedown.md).",
   "entries": {
     "aesop": {
@@ -8036,6 +8036,450 @@
       "input": "the platform cover (portfolio-post.ts) and the maker's description, threads-publish.mjs buildPortfolioPrompt",
       "by": "AI still-life batch screening 2026-12-06",
       "decision": "Held in the review band; accepted by the owner 2026-12-07 (all of the #424 and #427 review lists)."
+    },
+    "behance-256091545": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 36,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea, the hourglass as vessel, runs from the first module sketch through all three grid sizes of the alphabet. The cursor-driven particle 'sand' is described but cannot be seen in these stills."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The construction grids are clean and consistent, and the full A–Z, 0–9 set holds together in all three sizes. A few 3×3 glyphs (the lowercase-like a, e, x) are hard to read at that coarsest size."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Joining circles with pinched hourglass necks moves the familiar dot-matrix face somewhere fresh. Dot-grid type in general is well-trodden."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The sheets read in order at once: module, then H at 3×3, 5×5 and 10×10, then full character sets labelled by grid size on black."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Every frame uses the same white-on-black language, grid logic and labelling, and the 3×3, 5×5 and 10×10 sizes are clearly one system."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two takeaways: derive a whole typeface from one meaningful shape on a grid, and build a parametric tool so grid and weight change every glyph at once instead of redrawing."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea, the hourglass as vessel, runs from the first module sketch through all three grid sizes of the alphabet. The cursor-driven particle 'sand' is described but cannot be seen in these stills.); craft 4 (The construction grids are clean and consistent, and the full A–Z, 0–9 set holds together in all three sizes. A few 3×3 glyphs (the lowercase-like a, e, x) are hard to read at that coarsest size.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-257581863": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "The design system is set out as twelve numbered 'House Rules', from 'One accent, one job' to 'The cursor is an eye'. Each rule gets its own section, so the case study reads as a list of decisions, not a spec dump."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "On the cover, the heavy condensed grotesk, the mono labels and the one cobalt accent are spaced and set with care, and the layered hero holds up. The long sheet is too small at this size to check closely."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The rules framing and the 'hero made of the work' are fresh. The dark ground, condensed caps, one blue accent and a hero with two buttons are a familiar portfolio look."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "Huge numerals with a short caps title per rule tell you at once where you are. The cover's 'ONE HERO, 8 LAYERS' says exactly what the frame is."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Black, white and cobalt, the same condensed headings and mono tags carry through every rule section, the phone screens and the eleven-version timeline."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: the hero built from layered project screenshots (collage, blur and tint, halftone, name on top), and writing a design system as short rules with one job each."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 3 (The rules framing and the 'hero made of the work' are fresh. The dark ground, condensed caps, one blue accent and a hero with two buttons are a familiar portfolio look.); concept 4 (The design system is set out as twelve numbered 'House Rules', from 'One accent, one job' to 'The cursor is an eye'. Each rule gets its own section, so the case study reads as a list of decisions, not a spec dump.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-258366085": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea, a single imagined dress taken from a flat sketch to a whole campaign, runs through every frame, and the dress's diagonal colour panels become the layout's diagonal bands."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The panels, piping, zip pull and mesh stay the same across the 360° views and close-ups, and the type and margins are tidy; some body copy breaks into awkward short lines."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The presentation follows a familiar AI product-campaign format, but turning the garment's cut lines into the page geometry gives it a look of its own."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The large headline, then the sketch, model and product left to right, read at once, and short headings guide each later frame."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The orange, neon lime and slate palette, the squared display type and the angled bands carry through the cover, logo, views and detail grid."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: lift the layout geometry from the product's own seams, and fix a list of details that must stay the same across every AI-generated view."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 3 (The presentation follows a familiar AI product-campaign format, but turning the garment's cut lines into the page geometry gives it a look of its own.); concept 4 (One idea, a single imagined dress taken from a flat sketch to a whole campaign, runs through every frame, and the dress's diagonal colour panels become the layout's diagonal bands.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-258371463": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea you can say in a sentence: turn the menu into a table where you build your own bowl, with a rotating wooden tray of toppings, a bowl in the centre and a running 'Noodle Club' receipt."
+        },
+        "craft": {
+          "score": 3,
+          "reason": "The condensed display type, red-and-yellow bands and receipt card are confident, but chibi stickers, a photoreal bowl and tiny unreadable labels don't fully blend, and the small details can't be checked up close."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "A lazy-susan topping tray you drag to spin and a live receipt as the order summary is a fresh way to build an order; the red-gold noodle-shop palette itself is familiar."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The 'Good Mood. Big Noodles.' hero and then 'Build your happy bowl.' with a one-line instruction make it clear at once what to look at and what to do."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Red and mustard, the condensed caps, Korean sticker tags and the wave motif carry from the site into the case-study frames."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: a spinning tray as the picker, and a receipt that updates the price as you add toppings; a third is the chopsticks lifting noodles out of the hero."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: craft 3 (The condensed display type, red-and-yellow bands and receipt card are confident, but chibi stickers, a photoreal bowl and tiny unreadable labels don't fully blend, and the small details can't be checked up close.); concept 4 (One idea you can say in a sentence: turn the menu into a table where you build your own bowl, with a rotating wooden tray of toppings, a bowl in the centre and a running 'Noodle Club' receipt.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-258633421": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea you can say in a sentence: bring Bilibin's book-illustration devices into a modern home, so the carved frame becomes a carved mirror and shelf, the ornamental border becomes a tiled frieze, and his red, blue and gold become the furniture."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Low, warm side light and the cobalt/lacquer-red/wood/gold palette hold across every frame, and the deck around them has a tidy serif-and-small-caps grid, though the plate is small in most interiors and its painting is hard to check from frame to frame."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The Bilibin-to-interior translation is specific to this product, but warm golden-hour AI interiors are a familiar look, so the treatment itself is not new."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "Each slide reads at once: a large serif title with a numbered section, short copy on the left, the images on the right, and a running footer with the slide number."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The palette, light direction, deck layout and footer system repeat across all four slides, so they are clearly by the same hand."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "You can take away the method: list the source artwork's graphic devices (frame, border, palette) and turn each into a real interior element for product scenes, then show the mapping with palette swatches."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 3 (The Bilibin-to-interior translation is specific to this product, but warm golden-hour AI interiors are a familiar look, so the treatment itself is not new.); concept 4 (One idea you can say in a sentence: bring Bilibin's book-illustration devices into a modern home, so the carved frame becomes a carved mirror and shelf, the ornamental border becomes a tiled frieze, and his red, blue and gold become the furniture.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-258648347": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea runs through every frame: keep shea's origin on the pack. The name means 'a single shea tree' in Dagbani, the triangle mark grows out of the wall motif, and a brief backed by sourced facts makes the point that shea is usually sold without a name."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The custom wordmark with crossbar-less As is consistent, the labels pair an italic serif with small spaced caps, and the extended grotesk headlines and sourced stat columns are laid out with care. The packshot renders are a little soft up close."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The A-as-triangle wordmark is a good find, but zigzag and diamond bands lifted straight from painted walls onto pack collars is a familiar move in African-inspired packaging."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "Scored as extensibility: one triangle-and-band language already covers an amber bottle, a tub, a dark-lid jar, a lip tin and deck pages in cream, black and ochre."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The palette of earth red, black, cream and ochre, the same type pairing and the triangle motif hold from the hero render through the brief, source and name slides."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: cut the logo's letterforms from the region's own pattern geometry, and build the case on sourced numbers, with the fiction disclosed openly ('TAANTIA is fictional; the facts are real')."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 3 (The A-as-triangle wordmark is a good find, but zigzag and diamond bands lifted straight from painted walls onto pack collars is a familiar move in African-inspired packaging.); concept 4 (One clear idea runs through every frame: keep shea's origin on the pack. The name means 'a single shea tree' in Dagbani, the triangle mark grows out of the wall motif, and a brief backed by sourced facts makes the point that shea is usually sold without a name.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-258709271": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 35,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear paradox, 'we were never closer' set against people pulled apart by phones, is carried by a broadcast-archive case-file framing and a single cyan figure lost in grey crowds."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Stretched Zain headlines, mono HUD labels and red reticle stamps sit on a steady grid across the board, palette and type sheets; a few frames pile type on busy halftone photos and get muddy at thumbnail size."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Arabic kinetic type built on extreme kashida stretches, oval stamps and redaction bars over grainy black-and-white crowds is far from the stock AI motion look."
+        },
+        "hierarchy": {
+          "score": 3,
+          "reason": "Each frame leads with one large red or paper-white Arabic word, but the 16-frame storyboard grid takes a careful read to follow the story."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The 46/36/12/6 black/paper/red/cyan ratio, one display face and the same surveillance HUD hold across every frame and every sheet shown."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Three moves to take away: kashida stretch used as emphasis, a stamp/accent/redact grammar for key words, and each on-screen word appearing 0.1s after the voiceover speaks it."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each frame leads with one large red or paper-white Arabic word, but the 16-frame storyboard grid takes a careful read to follow the story.); concept 4 (One clear paradox, 'we were never closer' set against people pulled apart by phones, is carried by a broadcast-archive case-file framing and a single cyan figure lost in grey crowds.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-258915737": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea you can say in a sentence: a snowflake with one longer arm, still falling, and an ember dot where it lands (the fire inside the house); it also drives the line 'Cold outside, warm inside'."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The mark is built on a hexagonal grid with stated ratios (1.375× falling arm, 34u ember, 17u stroke), and the Literata/Onest pairing and spacing are deliberate; the generic lifestyle photos and the hand-drawn ellipse on the cover are weaker."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The falling-arm twist on a snowflake is fresh, but the navy-cream-ember holiday palette, the simple pattern tiles and the rounded-card case-study layout are familiar."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "Extensibility: the mark, the 15 patterns, the social cards, the mug label and the profile avatar all share one language, and the system clearly carries onto packaging and feed posts."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Eight named colours, two typefaces with set roles and the numbered section headers hold steady across every board."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: a mark whose story is written into its geometry (one longer arm plus a landing dot), and a pattern rule (two inks, one round brush, a hidden snowflake in every tile) that ties 15 products into one house."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 3 (The falling-arm twist on a snowflake is fresh, but the navy-cream-ember holiday palette, the simple pattern tiles and the rounded-card case-study layout are familiar.); concept 4 (One idea you can say in a sentence: a snowflake with one longer arm, still falling, and an ember dot where it lands (the fire inside the house); it also drives the line 'Cold outside, warm inside'.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-259176163": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 36,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea you can say in a sentence: each limited lamp comes with its own pressed record, summed up in the line \"Touch it. Listen to it. Watch it glow.\" and carried from the ad to the box."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The embossing is crisp, the oval monogram is well balanced and the warm amber light holds together, but the about card mixes a serif, a grotesque and a mono without much care, and the small box copy is hard to read."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The UMBER letters step up and down inside the oval, and the box pairs a blind-embossed lamp shade with a bronze base inset: neither is a default AI look, though the warm moody lighting is familiar."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "Extensibility: the monogram and the 'LAMP GALLERY' lockup work as an ad sign-off, a blind-embossed hang tag, a card and a record box, so the language carries well onto print and packaging."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Cream stock, umber and bronze tones, embossing and the 'No. 03 of 5' numbering repeat on every frame, so they read as one system."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: letters stepping inside an oval to make a monogram, and a blind-embossed shade with a metallic base inset that draws the product on its own box."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 36/45 → accept. Weakest: concept 4 (One idea you can say in a sentence: each limited lamp comes with its own pressed record, summed up in the line \"Touch it. Listen to it. Watch it glow.\" and carried from the ad to the box.); craft 4 (The embossing is crisp, the oval monogram is well balanced and the warm amber light holds together, but the about card mixes a serif, a grotesque and a mono without much care, and the small box copy is hard to read.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-259279617": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear question drives the whole set, how a page can build trust in a microphone you cannot hear, and it shows up as a hero with a sample player, restrained, checkable copy and the 'wish you could hear' poster."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Tight Swiss grid, one sans in a few weights, and steady warm lighting across the AI shots of the mic; the hero is clean but the small type and the logo on the product are only as sharp as the generations allow."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Big left headline, CTA on the right and a dark photo hero is a familiar Behance landing pattern; the cosmonaut-and-cathedral warm-gold styling of the product lifts it, but the layout isn't new."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "The headline '017 tube hand-crafted, ready to mix' and one 'Start a week test' button read at once, and the photo, sample player and copy all say the same thing."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The landing page, phone screen, four posters and book cover share one grid, one typeface, cream and gold, and the same amber room light, so they all clearly come from one hand."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "You can take away a hero sample player that never autoplays, copy that only makes claims it can back up, and a smooth AI loop made by cutting motion down to a slow shift of light and closing the loop in the edit."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 3 (Big left headline, CTA on the right and a dark photo hero is a familiar Behance landing pattern; the cosmonaut-and-cathedral warm-gold styling of the product lifts it, but the layout isn't new.); concept 4 (One clear question drives the whole set, how a page can build trust in a microphone you cannot hear, and it shows up as a hero with a sample player, restrained, checkable copy and the 'wish you could hear' poster.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-259574733": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear, funny idea runs through every frame: a dandy who has fallen for a tomato, with the tomato's red, pink and leaf-green carried into his hair, argyle sweater and stickers."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The character stays the same across portrait, full-body and cover shots, and the inflated yellow frame and green puffy lettering are well finished; the text slides are plain but neat."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Fuzzy argyle knit, a Baroque frame turned into an inflatable, and tomato stickers worn like freckles make a playful world of its own, not the stock glossy AI look."
+        },
+        "hierarchy": {
+          "score": 3,
+          "reason": "The cover reads straight away (character, tomato, title), but the handwritten Russian verse slides are pale and only add mood."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Tomato red, sage green, pink and lilac form one palette across the cover, the portraits and the illustrated tomato slide."
+        },
+        "learnability": {
+          "score": 3,
+          "reason": "Pulling a costume and set palette straight from the subject object, and making the type and frame inflated 3D, are both worth taking away."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: hierarchy 3 (The cover reads straight away (character, tomato, title), but the handwritten Russian verse slides are pale and only add mood.); learnability 3 (Pulling a costume and set palette straight from the subject object, and making the type and frame inflated 3D, are both worth taking away.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "behance-259619757": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 36,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "A wordmark drawn as one continuous looping line, plus a split-circle pattern in caramel brown, miso blue and orange, gives the shop one warm, retro voice that is hard to mistake for another brand."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The line weight of the wordmark stays even on every surface, the pattern repeats cleanly at every scale, and the restrained serif and sans copy is set with care; the small menu and label text is too soft to check up close."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Pairing a single-line script with a bold geometric repeat is a familiar move in café branding; the palette and the half-blue, half-brown circles keep it from looking generic but do not make it new."
+        },
+        "hierarchy": {
+          "score": 5,
+          "reason": "Extensibility: the same wordmark and pattern carry onto a box, wrapping paper, a seal sticker, jar labels, a paper bag, an awning, wall tiles, a mosaic doormat, a cup lid, a menu, a headscarf and a tee without losing their shape."
+        },
+        "consistency": {
+          "score": 5,
+          "reason": "Four colours, one wordmark, one pattern and the line \"sweets with an umami side\" form one system in every frame, and the photo art direction stays in the same warm orange-tile world."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two takeaways: a pattern built on a coarse grid that turns straight into tiles and mosaic, and a monoline wordmark that sits on any ground in one colour."
+        }
+      },
+      "at": "2026-12-11T08:00:00.000Z",
+      "reason": "Score 36/45 → accept. Weakest: originality 3 (Pairing a single-line script with a bold geometric repeat is a familiar move in café branding; the palette and the half-blue, half-brown circles keep it from looking generic but do not make it new.); concept 4 (A wordmark drawn as one continuous looping line, plus a split-circle pattern in caramel brown, miso blue and orange, gives the shop one warm, retro voice that is hard to mistake for another brand.)",
+      "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11"
     }
   },
   "unscored": {},
