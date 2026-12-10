@@ -11741,6 +11741,43 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-kubai087-411669",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Jog lighthouse: a grainy beam that turns to ASCII",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/Kubai087/status/2130860282201411669",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：灯塔的光扫过一张 CI 配置卡，配标语“Leave CI to Jog.”。素材：深橄榄底、Jog 字标、ci.yml 代码卡（各行逐个打勾），右下钢笔淡彩灯塔。手法：光束是带颗粒的紫绿极光渐变，扫过代码卡和字标时碎成 ASCII 字符；12 秒循环，Nick 给 Jog 做的非委托品牌探索。",
+      "en": "Idea: A lighthouse beam sweeps a CI config card under the line \"Leave CI to Jog.\" Elements: the Jog wordmark, a ci.yml code card whose lines tick off one by one, a pen-and-wash lighthouse. Technique: the beam is a grainy purple-green gradient that breaks into ASCII where it crosses the card; a 12-second loop, Nick's unsolicited brand study for Jog."
+    },
+    "application": {
+      "zh": "品牌动效和产品宣传图：让有肌理的渐变扫过界面时变成 ASCII 字符，把手绘质感和终端质感接在一起",
+      "en": "Brand motion and product promos: let a textured gradient turn into ASCII characters where it crosses the UI, joining a hand-painted feel to a terminal one"
+    },
+    "publisher": "枯白 Kubai (@Kubai087)",
+    "kind": "social-post",
+    "designer": "Nick (@nickch)",
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T03:17:36.778Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130860282201411669",
+      "author": "枯白 Kubai",
+      "handle": "Kubai087",
+      "date": "2026-12-10",
+      "lang": "zh",
+      "text": "今天看到最惊艳的效果\n\n把肌理渐变和 ASCII 结合的非常好，作者是 @nickch",
+      "hasMedia": true
+    }
   }
 ];
 

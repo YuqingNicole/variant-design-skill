@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T01:01:23.038Z",
+  "updatedAt": "2026-12-10T03:17:36.778Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -16083,6 +16083,58 @@
           ],
           "by": "library re-score 2026-12-03"
         }
+      }
+    },
+    {
+      "id": "2130860282201411669",
+      "url": "https://x.com/Kubai087/status/2130860282201411669",
+      "handle": "Kubai087",
+      "author": "枯白 Kubai",
+      "publishedAt": "2026-12-10",
+      "likes": 9,
+      "capturedAt": "2026-12-10T03:17:36.778Z",
+      "query": "maintainer add (2026-12-10)",
+      "status": "published",
+      "entry": "x-kubai087-411669",
+      "reviewedAt": "2026-12-10",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-10 (加入web 后合并). Kubai quotes the video from Nick (@nickch), who posted it as 'had to do the lighthouse version!' in a thread of unsolicited Jog re-designs, so Nick is the designer. The caption is Chinese; the video has no audio track and its on-screen text is English, and it is human-made motion design, so it goes to the design-motion section, not the Videos tab.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One image carries the piece: a lighthouse that keeps looking ahead while its light passes over the CI config, matching the line \"Leave CI to Jog\"; the beam does not visibly cause the check marks, so the link between light and CI stays loose."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grainy aurora gradient, the clean code card and the pen-and-wash lighthouse are each well made and the ASCII break-up is tidy; the end card text is briefly covered by the beam."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Joining a painterly textured gradient with ASCII rendering on product UI is uncommon; ASCII effects and code-card promos on their own are familiar."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Wordmark, code card and tagline read top to bottom, and the beam leads the eye from the lighthouse up to the card."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One palette of olive, purple and green and one grain across the gradient, the ASCII and the illustration; a single 12-second loop, so there is little to compare."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A clear, reusable move: a textured gradient that becomes ASCII where it crosses interface elements, to bridge illustration and a developer-tool look."
+          }
+        },
+        "at": "2026-12-10T03:17:36.778Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (the beam does not visibly drive the CI checks); craft 4 (the tagline is briefly covered by the beam).",
+        "input": "12-second video at 1080x1528 (frames at 1 per second plus close crops at 0.4 s, 2.3 s, 4.5 s and 5.2 s); no audio track",
+        "by": "maintainer add 2026-12-10, calibrated rubric"
       }
     }
   ]
