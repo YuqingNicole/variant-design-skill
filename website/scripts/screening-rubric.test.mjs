@@ -261,6 +261,7 @@ test('the note rule asks for idea, elements and technique, the AI workflow, per-
   assert.match(rule, /series, carousel or multi-screen piece[\s\S]*a short line per frame or screen/);
   assert.match(rule, /within 450 characters per language[\s\S]*"application" is "<where it fits>: <one move[\s\S]*within 160 characters/);
   assert.match(noteRule({ elements: 'x', focusMax: 400, applicationMax: 120 }), /within 400 characters[\s\S]*within 120 characters/);
+  assert.match(noteRule({ elements: 'x', focusMax: 400, focusMaxEn: 600 }), /within 400 characters in Chinese and 600 in English/);
   assert.match(NOTE_FIELDS, /"focus": \{"zh": "<想法：… 素材：… 手法：…>", "en": "<Idea: … Elements: … Technique: …>"\}, "application"/);
 });
 

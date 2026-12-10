@@ -6772,36 +6772,7 @@
       "title": "Burbia",
       "publishedAt": "2026-12-09T03:57:09.000Z",
       "foundAt": "2026-12-09T07:00:18.444Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: hierarchy 2 (The logo draws the eye, but nothing says what the studio does; you have to guess from the nav labels.); consistency 3 (Black ground, grey tag buttons and a white clock line are one restrained system, but only one scene is shown.)",
-      "draft": {
-        "id": "burbia",
-        "name": "Burbia",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://burbia.studio/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把工作室的名字做成一件发光的立体物件，让标志本身就是首页。素材：左上角灰色标签导航“Showcase / Gallery / Library / People / Shop”，右上角“Information” → 黑屏中央的霓虹管“BURBIA”字标，外面包着弯曲的线框网格 → 底部一行日期加伦敦和纽约时间。手法：首页固定不滚动；字标用发光灯管笔画，网格外壳沿弧面弯曲，加冷蓝色辉光；四周只用极小的灰底标签和白色细字，把注意力全留给中间的物件。",
-          "en": "Idea: turn the studio's name into a glowing 3D object so the logo itself is the homepage. Elements: grey tag nav \"Showcase / Gallery / Library / People / Shop\" top left and \"Information\" top right → a neon-tube \"BURBIA\" wordmark at the centre of a black screen, wrapped in a curved wireframe mesh → one line at the foot with the date and LDN and NYC times. Technique: the homepage stays fixed and does not scroll; the letters are drawn as glowing tubes inside a mesh shell that bends around a curved surface, with a cold blue glow; everything else is tiny grey tags and small white text, so all attention stays on the object."
-        },
-        "application": {
-          "zh": "工作室首页：把字标做成线框包裹的发光立体物件，四周只留极小的标签导航",
-          "en": "Studio homepage: make the wordmark a glowing wireframe-wrapped 3D object and keep everything around it to tiny tag-style navigation"
-        },
-        "publisher": "Burbia",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-09",
-        "addedAt": "2026-12-09T07:00:37.485Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/burbia/",
-        "palette": [
-          "#000000",
-          "#9c9c9c"
-        ]
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -6836,7 +6807,9 @@
         },
         "at": "2026-12-09T07:00:37.485Z"
       },
-      "reviewedAt": "2026-12-09"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 32/45 → review. Weakest: hierarchy 2 (The logo draws the eye, but nothing says what the studio does; you have to guess from the nav labels.); consistency 3 (Black ground, grey tag buttons and a white clock line are one restrained system, but only one scene is shown.)",
+      "decidedBy": "owner"
     },
     {
       "id": "mindsparkle-grillitype-com",
@@ -6886,5 +6859,5 @@
       "reviewedAt": "2026-12-09"
     }
   ],
-  "updatedAt": "2026-12-09T07:00:37.485Z"
+  "updatedAt": "2026-12-10T03:56:37.652Z"
 }

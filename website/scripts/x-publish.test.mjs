@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { appendItems, readItems, parseVerdict, buildPrompt, run, report, authorInLibrary, screeningOrder, makerNote, TAGS } from './x-publish.mjs';
+import { appendItems, readItems, parseVerdict, buildPrompt, run, report, authorInLibrary, screeningOrder, makerNote, TAGS, VIDEO_NOTES } from './x-publish.mjs';
 
 const good = { accept: true, name: 'Clay chase', tag: 'Animation', ai: true, focus: { zh: '黏土小人在桌面上追一颗滚动的豆子', en: 'A clay figure chases a rolling bean across a desk' }, application: { zh: '用日常物件讲小故事', en: 'Small stories told with everyday objects' } };
 // Scored answers in the material-benchmark shape (screening-rubric.mjs): 34/40 collects, 27/40 is held for review, 22/40 is rejected.
@@ -34,6 +34,16 @@ test('parseVerdict accepts a complete answer, even inside prose, and rejects any
     { ...good, tag: 'Humor' }, { ...good, tag: 'Craft' }, { ...good, tag: 'Real-time' }, { ...good, tag: 'Comedy' }, { ...good, ai: undefined }, { ...good, ai: 'yes' },
   ];
   for (const b of bad) assert.throws(() => parseVerdict(typeof b === 'string' ? b : JSON.stringify(b)), undefined, JSON.stringify(b));
+});
+
+// Every daily run from 2026-12-08 left three posts pending: the three-part English notes came in at 606–717 characters against
+// one 600 cap for both languages, and the retry did not say which language was long or by how much.
+test('parseVerdict caps the focus per language and names the long one, so the retry can shorten it', () => {
+  const three = n => `Idea: a clay chase. Elements: a desk, a bean. Technique: ${'one take '.repeat(n)}`.slice(0, n);
+  assert.equal(parseVerdict(JSON.stringify({ ...good, focus: { zh: good.focus.zh, en: three(720) } })).focus.en.length, 720);
+  assert.throws(() => parseVerdict(JSON.stringify({ ...good, focus: { zh: good.focus.zh, en: three(801) } })), /"focus" en is 801 characters; shorten it to at most 800/);
+  assert.throws(() => parseVerdict(JSON.stringify({ ...good, focus: { zh: '想'.repeat(601), en: good.focus.en } })), /"focus" zh is 601 characters; shorten it to at most 600/);
+  assert.match(VIDEO_NOTES, /Keep "focus" within 400 characters in Chinese and 600 in English/);
 });
 
 test('the prompt carries the rules, the sheet and the tag list, and quotes the post text as data', () => {

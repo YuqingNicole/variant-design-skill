@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [92, 45, 62]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [93, 45, 74]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -26,6 +26,9 @@ test('the benchmark set holds labelled design and video items, with draft labels
   const by = id => items.find(i => i.id === id);
   assert.equal(by('site-csswinner-snapa-sites-uprock-pro').label, 'reject'); assert.equal(by('x-2125370608468775114').label, 'reject');
   assert.equal(by('x-2126107363191234774').label, 'accept');
+  // The 2026-12-10 review band (two X accepts, nine X and one site rejects) and the Javelina takedown as a trailer.
+  assert.deepEqual(['label', 'labelStatus'].map(k => by('x-2121834058267156701')[k]), ['accept', 'confirmed']);
+  assert.deepEqual(by('x-2123595377198915877').expected.vetoes, ['out-of-scope']);
   // Nova Pharmaceuticals (#413 review band, owner 2026-12-04): well made, but the concept is only hinted and the hero is a familiar agency layout.
   assert.deepEqual(['label', 'labelStatus', 'labelSource'].map(k => by('site-csswinner-novapharm-com-au')[k]), ['reject', 'confirmed', 'owner 2026-12-04 (review band)']);
   // #415 text-card re-screen review band (owner 2026-12-04): LORD and KAAN Architecten accepted, the other four rejected.
@@ -55,7 +58,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.equal(owner.length, 11); assert.ok(owner.every(i => i.rubric === 'video' && i.label === 'reject' && i.labelStatus === 'confirmed'));
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
-  const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen']);
+  const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen',
+    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime']);
   for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.

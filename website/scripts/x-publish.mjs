@@ -46,7 +46,7 @@ export const IP_RULE = `Reject fan work: a video whose main characters are exist
 // The source's own `out-of-scope` veto and card fields for the material benchmark (screening-rubric.mjs); youtube-publish.mjs shares both.
 export const VIDEO_OUT_OF_SCOPE = `${SCOPE_REJECTS}; a montage of clips; a tutorial, workflow breakdown or "how to"; a model test or comparison; frames too unclear to describe`;
 // The note rule for a video (screening-rubric.mjs noteRule): the idea is what makes it fun, and the technique is a maker's move, not a model list.
-export const VIDEO_NOTES = `Card fields: the idea is what makes it fun or clever; the elements and the technique are what another maker can learn from it, not a list of models. ${noteRule({ elements: 'the characters, setting, materials or look, and what happens, as the pictures show them', focusMax: 400 })}`;
+export const VIDEO_NOTES = `Card fields: the idea is what makes it fun or clever; the elements and the technique are what another maker can learn from it, not a list of models. ${noteRule({ elements: 'the characters, setting, materials or look, and what happens, as the pictures show them', focusMax: 400, focusMaxEn: 600 })}`;
 export const VIDEO_CARD = `"name": "<short title, at most 60 characters>", "tag": "<one of ${TAGS.join(', ')}>", ${NOTE_FIELDS}`;
 const cjk = /[㐀-鿿]/, latin = /[A-Za-z]{3}/;
 
@@ -112,8 +112,15 @@ export function parseVerdict(output) {
   if (!text(v.name, 60)) throw new Error('"name" must be 1–60 characters');
   if (!TAGS.includes(v.tag)) throw new Error(`"tag" must be one of ${TAGS.join(', ')}`);
   if (typeof v.ai !== 'boolean') throw new Error('"ai" must be true or false');
-  for (const [key, max] of [['focus', 600], ['application', 240]]) {
-    if (!text(v[key]?.zh, max) || !text(v[key]?.en, max)) throw new Error(`"${key}" needs zh and en text of at most ${max} characters`);
+  // The three-part notes (#425) run 560–720 characters in English against 170–240 in Chinese, so English gets its own cap. Video
+  // cards never ride in the home script (they list on the Videos page), so a longer English line does not touch the home budgets.
+  for (const [key, max] of [['focus', { zh: 600, en: 800 }], ['application', { zh: 240, en: 240 }]]) {
+    for (const lang of ['zh', 'en']) {
+      const value = v[key]?.[lang];
+      if (!text(value, max[lang])) throw new Error(typeof value === 'string' && value.trim().length > max[lang]
+        ? `"${key}" ${lang} is ${value.trim().length} characters; shorten it to at most ${max[lang]}, keeping the three parts`
+        : `"${key}" needs zh and en text of at most ${max.zh} and ${max.en} characters`);
+    }
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
   }
   return { accept: true, name: v.name.trim(), tag: v.tag, ai: v.ai, focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };

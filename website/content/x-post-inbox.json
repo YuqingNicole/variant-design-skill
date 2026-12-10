@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:17:36.778Z",
+  "updatedAt": "2026-12-10T04:03:58.636Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -40,43 +40,9 @@
       "views": 6072,
       "capturedAt": "2026-12-10T01:00:21.737Z",
       "query": "(from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-10",
-      "status": "review",
+      "status": "published",
       "watched": true,
       "group": "authors",
-      "reason": "Score 29/40 → review. Weakest: idea 3 (An emotional drama with no spaceships or guns: a fisherman, a graveyard, a night at sea and a tender scene with a woman suggest a story of love and loss, but the frames don't show a clear twist or payoff.); shareability 3 (Anyone can follow a moving human drama, but it lacks a hook that would make someone pass it on right away.)",
-      "draft": {
-        "id": "x-uncanny_harry-809962",
-        "name": "A fisherman's story: an AI drama without guns or spaceships",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/Uncanny_Harry/status/2123029861769809962",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：回应“不拍飞船和枪”的挑战，用AI拍一部以情感取胜的短片。素材：黑白画面里，一位满脸胡须的渔夫站在海边山坡的墓地中；从网底仰拍的渔网；昏暗屋内的独白；夜里提灯照着的帆船甲板；他和一位年轻女子温柔相视；最后是他含泪的特写。手法：全片统一的高反差黑白调色，用同一张主角脸串起各场景，在宽景（墓地、船）和人物脸部特写之间交替推进情绪。",
-          "en": "Idea: Answering a challenge to make an AI film without spaceships or guns, a short built on emotion. Elements: In black and white, a bearded fisherman stands in a hillside graveyard by the sea; a fishing net shot from below; a monologue in a dim room; a sailboat deck at night lit by a lantern; a tender moment with a young woman; a closing close-up of him in tears. Technique: A single high-contrast black-and-white grade, one consistent lead face carrying every scene, and cuts that alternate wide settings (graveyard, boat) with intimate face close-ups to build emotion."
-        },
-        "application": {
-          "zh": "AI剧情短片：用统一的黑白调色和同一张主角脸，把零散的生成镜头连成一个有情感的故事",
-          "en": "AI drama shorts: use one monochrome grade and a consistent lead face to tie generated shots into a single emotional story"
-        },
-        "publisher": "Uncanny Harry AI (@Uncanny_Harry)",
-        "kind": "social-post",
-        "designer": "Uncanny Harry AI",
-        "checkedAt": "2026-12-10",
-        "addedAt": "2026-12-10T01:01:23.038Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2123029861769809962",
-          "author": "Uncanny Harry AI",
-          "handle": "Uncanny_Harry",
-          "date": "2026-11-18",
-          "lang": "en",
-          "text": "My mate Diane Laidlaw recently challenged fellow AI filmmakers to make something without a spaceships or guns, I decided to take her take her up on it. With this film I wanted to make something that provoked the emotions, something that's not the typical subject matter of AI…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -111,7 +77,9 @@
         },
         "at": "2026-12-10T01:01:23.038Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "entry": "x-uncanny_harry-809962",
+      "decidedBy": "owner"
     },
     {
       "id": "2123595377198915877",
@@ -123,10 +91,9 @@
       "views": 1853,
       "capturedAt": "2026-12-10T01:00:21.737Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm OR from:xinxuai) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-10",
-      "status": "published",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "entry": "x-chrisgwinnla-915877",
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -161,7 +128,9 @@
         },
         "at": "2026-12-10T01:01:23.038Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "owner takedown 2026-12-10: a trailer, not a finished short. The 1:15 cut is about 25 quick shots from different scenes, with the title card at the start and the end and a synopsis that stops at \"Only one will reach it in time\" (checked in Ego Lite and on a 25-frame sheet); the post also carries #DreaminaCPP. Library entry x-chrisgwinnla-915877 taken down",
+      "decidedBy": "owner"
     },
     {
       "id": "2125074501016900066",
@@ -254,43 +223,9 @@
       "views": 4872,
       "capturedAt": "2026-12-10T01:00:21.737Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm OR from:xinxuai) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-10",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (A small mechanical butterfly with a broken wing looks for its lost piece and flies off at sunset: a clear, gentle premise, but the payoff is the expected one.); completeness 3 (The frames follow an arc from the damaged butterfly through a search among gears and a glowing wing in a vault to the final flight, though how well a 30-second runtime lands can't be judged from stills.)",
-      "draft": {
-        "id": "x-punpuninuhime-777534",
-        "name": "THE LAST PIECE: a clockwork butterfly's missing wing",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/PUNPUNinuhime/status/2125775156190777534",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一只失去翅膀的小机械蝴蝶寻找最后一块拼图，找回后重新飞翔。素材：玻璃与金属齿轮构成的机械蝴蝶，一侧翅膀残缺；昏暗工坊中的齿轮与零件；圆形金属舱里发光的翅膀；结尾在山间夕阳下展开完整双翼飞起。手法：作者标注全片由 Higgsfield 的 MAGI-2 生成；以微距浅景深与暗调暖光贯穿，从黑暗机械空间一路剪到开阔暖色日落，用光线变化完成情绪弧线。",
-          "en": "Idea: A small mechanical butterfly that has lost a wing searches for the last piece and flies again once it finds it. Elements: A glass-and-gear butterfly with one broken wing; gears and parts in a dark workshop; a glowing wing inside a round metal vault; at the end it spreads its full wings over mountains at sunset. Technique: The author credits the whole film to MAGI-2 on Higgsfield; macro shallow depth of field and warm light in the dark run through every shot, cutting from dark machinery to an open, warm sunset so the light change carries the emotional arc."
-        },
-        "application": {
-          "zh": "短篇微距叙事：用从暗到亮的光线与场景转换承载角色的情绪弧线",
-          "en": "Short macro-scale stories: carry a character's emotional arc through a shift from dark, enclosed shots to open, warm light"
-        },
-        "publisher": "🐶ぷんぷん犬姫🐶｜AI Video & Art (@PUNPUNinuhime)",
-        "kind": "social-post",
-        "designer": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
-        "checkedAt": "2026-12-10",
-        "addedAt": "2026-12-10T01:01:23.038Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2125775156190777534",
-          "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
-          "handle": "PUNPUNinuhime",
-          "date": "2026-11-26",
-          "lang": "ja",
-          "text": "🦋THE LAST PIECE🦋\n          ― 最後のピース ―\n\nCreated entirely with MAGI-2 on Higgsfield \n\n失われた翼を小さな生命が探し求めた、その先にあるものとは🦋\n\n今回は、HiggsfieldのMAGI-2を使用して、30秒のオリジナル短編映画を制作しました🎬✨…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -325,7 +260,9 @@
         },
         "at": "2026-12-10T01:01:23.038Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (A small mechanical butterfly with a broken wing looks for its lost piece and flies off at sunset: a clear, gentle premise, but the payoff is the expected one.); completeness 3 (The frames follow an arc from the damaged butterfly through a search among gears and a glowing wing in a vault to the final flight, though how well a 30-second runtime lands can't be judged from stills.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2126095530178879613",
@@ -337,43 +274,9 @@
       "views": 3240,
       "capturedAt": "2026-12-10T01:00:21.737Z",
       "query": "(from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-10",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (A girl in a back alley closes her eyes, water rises around her until the whole town sinks under the sea, and she comes back to the alley. It's a dreamy daydream, but the frames show no clear twist or punchline.); completeness 3 (The shots go in order (alley, rising droplets, waterfalls, underwater, sunken town, back to the alley) and the return makes a loop, but the author calls it a 'mysterious video' made on a whim.)",
-      "draft": {
-        "id": "x-studio_oneroom-879613",
-        "name": "The Alley That Became the Sea",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/studio_oneroom/status/2126095530178879613",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把小巷里的一次闭眼走神，变成整座小镇沉入海底的白日梦。素材：短发女孩背着帆布袋站在阳光小巷，水珠从地面升起，墙边涌出瀑布，她在水中漂浮，镇子沉在海底，鳐鱼游过，最后她回到小巷，伸手去碰水珠。手法：用niji8出图、Higgsfield做动画，由同一角色的几组镜头串起来，从现实进入水下再回到现实，首尾都在同一条小巷，形成一个闭环。",
-          "en": "Idea: A girl closes her eyes for a moment in an alley and drifts into a daydream where the whole town sinks into the sea. Elements: A short-haired girl with a tote bag stands in a sunlit alley. Droplets rise from the ground, waterfalls pour down the walls, she floats underwater, the town lies on the seabed with a ray swimming past, and then she is back in the alley, reaching for a droplet. Technique: Images from niji8 animated in Higgsfield. Shots of one consistent character run from the real world to underwater and back, opening and closing in the same alley to make a loop."
-        },
-        "application": {
-          "zh": "短篇氛围动画：开头和结尾用同一个场景，把一段幻想包在中间，形成闭环。",
-          "en": "Mood-piece shorts: open and close on the same location so the fantasy in between reads as a daydream loop."
-        },
-        "publisher": "AIスタジオワンルーム（AIアニメ、動画、漫画） (@studio_oneroom)",
-        "kind": "social-post",
-        "designer": "AIスタジオワンルーム（AIアニメ、動画、漫画）",
-        "checkedAt": "2026-12-10",
-        "addedAt": "2026-12-10T01:01:23.038Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2126095530178879613",
-          "author": "AIスタジオワンルーム（AIアニメ、動画、漫画）",
-          "handle": "studio_oneroom",
-          "date": "2026-11-26",
-          "lang": "ja",
-          "text": "朝から謎の動画を作ってしまった\nniji8の絵が綺麗だったのでここで供養させてください🤣\n\nMade in Higgsfield",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -408,7 +311,9 @@
         },
         "at": "2026-12-10T01:01:23.038Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (A girl in a back alley closes her eyes, water rises around her until the whole town sinks under the sea, and she comes back to the alley. It's a dreamy daydream, but the frames show no clear twist or punchline.); completeness 3 (The shots go in order (alley, rising droplets, waterfalls, underwater, sunken town, back to the alley) and the return makes a loop, but the author calls it a 'mysterious video' made on a whim.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2128383181695144144",
@@ -1136,9 +1041,78 @@
       "views": 1685,
       "capturedAt": "2026-12-09T01:00:28.646Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
-      "status": "pending",
+      "status": "review",
       "watched": true,
-      "group": "authors"
+      "group": "authors",
+      "reason": "Score 29/40 → review. Weakest: originality 2 (The look is a stock Pixar-style 3D cartoon, and the hero looks like a caricature of a real racer, so the story and character may be borrowed from real motorsport history rather than invented.); shareability 3 (The race and the bike kiss work for anyone, but the 'switch' payoff mostly lands with motorcycle racing fans.)",
+      "draft": {
+        "id": "x-byaiden_vu-278036",
+        "name": "The Crazy Switch",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/byaiden_vu/status/2122263829946278036",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把一位车手换队后证明自己的故事，拍成一部动画赛车短片。素材：卷发、穿蓝白赛车服的车手露出自信的笑；起跑灯下一红一蓝两辆摩托并排；红衣车队成员抱臂旁观；压弯擦出火花追赶红车；车手第一视角的仪表盘；夕阳逆光中车手俯身亲吻蓝色赛车。手法：作者注明用 Higgsfield 里的 Seedance 2.5 制作；整片统一 3D 卡通画风和金色夕阳光，红蓝两色区分对手阵营，镜头在特写、低机位、旁观反应和第一视角之间切换。",
+          "en": "Idea: Tell a rider's change of team, and his proving himself, as an animated racing short. Elements: A curly-haired rider in blue-and-white leathers gives a confident smile; a red bike and a blue bike line up under the start lights; a red-suited team watches with arms folded; the bike leans into a corner, throwing sparks as it chases the red one; a first-person view over the dash; in sunset backlight the rider bends to kiss his blue bike. Technique: The author credits Seedance 2.5 in Higgsfield; one 3D cartoon style and golden sunset light hold across the shots, red and blue mark the rival camps, and the cut moves between close-ups, low angles, onlooker reactions and a first-person view."
+        },
+        "application": {
+          "zh": "体育题材短片：用红蓝两色区分阵营，并以一个亲吻赛车的动作收尾。",
+          "en": "Sports story shorts: use team colours to set up the rivalry, and end on one emotional gesture such as kissing the bike."
+        },
+        "publisher": "Aiden Vu (@byaiden_vu)",
+        "kind": "social-post",
+        "designer": "Aiden Vu",
+        "checkedAt": "2026-12-10",
+        "addedAt": "2026-12-10T04:00:37.774Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2122263829946278036",
+          "author": "Aiden Vu",
+          "handle": "byaiden_vu",
+          "date": "2026-11-16",
+          "lang": "en",
+          "text": "The Crazy Switch\n\nMade with Seedance 2.5 in @higgsfield_ai",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear underdog story: a curly-haired rider on a blue bike races a red rival while a red-suited team watches, and it ends with him kissing his bike; it seems to retell a real rider's famous team switch (the title is \"The Crazy Switch\")."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The frames follow an order: a character close-up, the start lights, the rival team watching, the chase, the rider's-eye view and a closing moment with the bike, so shots were cut and ordered as a short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The rider, both bikes, the team colours and the sunset light stay the same from shot to shot, with no visible warping; the dash readout is small and hard to read."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The look is a stock Pixar-style 3D cartoon, and the hero looks like a caricature of a real racer, so the story and character may be borrowed from real motorsport history rather than invented."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The race and the bike kiss work for anyone, but the 'switch' payoff mostly lands with motorcycle racing fans."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-10T04:00:37.774Z"
+      },
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "2122429489804460498",
@@ -1204,9 +1178,78 @@
       "views": 35517,
       "capturedAt": "2026-12-09T01:00:28.646Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
-      "status": "pending",
+      "status": "review",
       "watched": true,
-      "group": "authors"
+      "group": "authors",
+      "reason": "Score 28/40 → review. Weakest: idea 3 (The frames hint at a love story that reaches back to childhood, with a strange glass-like sea creature, but the six stills don't show the premise or a twist clearly enough to say in one sentence.); originality 3 (The characters look like the author's own, but the glowing-sunset anime look is close to a familiar polished default. The translucent creature is the most distinctive touch.)",
+      "draft": {
+        "id": "x-k_matsumaru-551417",
+        "name": "ARK∀IVE",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/k_matsumaru/status/2125516971068551417",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一部全AI制作的7分钟动画短片，讲述跨越童年与成年的情感故事。 素材：①草地上的青年对人说\"我很担心你\" ②黄昏山坡上手握小物的青年 ③海边夕阳下牵手的剪影 ④逆光中低头的长发女孩 ⑤戴眼镜男孩与双马尾女孩的童年笑脸 ⑥深色背景中漂浮的透明水母状生物。 手法：作者自述画面、视频、声音全部由AI个人制作；全片保持统一的日系动画风格与暖色逆光，并用童年闪回和奇幻生物段落切换叙事层次，配英文字幕。",
+          "en": "Idea: A fully AI-made 7-minute anime short telling an emotional story that spans childhood and adulthood. Elements: ① a young man on the grass saying \"I was worried about you\" ② the same man on a dusk hillside holding a small object ③ a couple's silhouette holding hands at a seaside sunset ④ a long-haired girl looking down against backlight ⑤ a boy in glasses and a girl with pigtails laughing as children ⑥ translucent jellyfish-like creatures floating against a dark background. Technique: The maker says the images, video and audio were all made with AI by one person; the film keeps one consistent Japanese-anime look with warm backlighting, switches between a childhood flashback and a fantasy-creature sequence to layer the story, and carries English subtitles."
+        },
+        "application": {
+          "zh": "长篇AI动画叙事：用统一的光色风格串起不同时间线，让童年闪回与现在无缝衔接",
+          "en": "Long-form AI animated storytelling: use one consistent light and color treatment to tie separate timelines together, so childhood flashbacks cut cleanly into the present"
+        },
+        "publisher": "松丸 彗吾(keigo matsumaru) (@k_matsumaru)",
+        "kind": "social-post",
+        "designer": "松丸 彗吾(keigo matsumaru)",
+        "checkedAt": "2026-12-10",
+        "addedAt": "2026-12-10T04:00:37.774Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2125516971068551417",
+          "author": "松丸 彗吾(keigo matsumaru)",
+          "handle": "k_matsumaru",
+          "date": "2026-11-25",
+          "lang": "ja",
+          "text": "Higgsdfield Talent Contest へ応募した、フルAIアニメ作品です！！\n\n『ARK∀IVE』#HiggsfieldTalentContest\n\n長さは7分。ぜひ音声が流せる環境で観てみてください！！！\n\n今回も画像動画音声など全てフルAIで個人制作です。\n画像生成と動画生成のコストがおよそ9万円ほど。…",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 28,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "The frames hint at a love story that reaches back to childhood, with a strange glass-like sea creature, but the six stills don't show the premise or a twist clearly enough to say in one sentence."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "It's a finished 7-minute short entered in a contest, and the frames show chosen, ordered scenes (dialogue, a sunset meeting, a childhood flashback, a dreamlike creature sequence)."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The anime style, warm backlighting and character design hold across shots, the English subtitles are clean, and there's no visible warping. Sound can't be judged from stills."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters look like the author's own, but the glowing-sunset anime look is close to a familiar polished default. The translucent creature is the most distinctive touch."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Pretty, emotional anime that general viewers can enjoy, but nothing in the frames shows a hook that would make someone pass it on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-10T04:00:37.774Z"
+      },
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "2128109717688025525",
@@ -1324,43 +1367,9 @@
       "views": 2398,
       "capturedAt": "2026-12-09T01:00:28.646Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (A homage to 1960s–70s Westerns: a schoolteacher hires a gunslinger and his wisecracking sidekick to get back stolen money. It's a clear premise, but the frames show no twist or payoff.); completeness 3 (Cut shot-reverse-shot dialogue and an establishing shot of three riders suggest an edited scene. The post's synopsis reads like the setup of a longer feature, so it may be an excerpt or a trailer.)",
-      "draft": {
-        "id": "x-chrisgwinnla-030396",
-        "name": "Welcome To California...Now Hands Up!!",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/ChrisGwinnLA/status/2129720703692030396",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用生成式AI重现60–70年代的复古西部片，讲一位年轻女教师雇用传奇枪手夺回被抢的建校款。 素材：戴宽檐草帽、留八字胡的墨西哥装束男子，身穿褐色扣领裙装、笑容灿烂的女教师，满脸胡须、戴牛仔帽的枪手；背景是巨石嶙峋的沙漠，结尾是三名骑手在岩石间穿行的远景。 手法：人物站在低角度的蓝天下，用中近景正反打切出对话；画面统一为褪色的特艺彩色胶片质感，再接一个远景交代环境，让整段像一部老电影。",
-          "en": "Idea: Generative AI recreates a 1960s–70s retro Western in which a young schoolteacher hires a legendary gunslinger to get back the stolen schoolhouse money. Elements: a moustached man in a wide straw sombrero, a beaming teacher in a buttoned brown dress and a bearded gunslinger in a cowboy hat, set among desert boulders, ending on a wide shot of three riders crossing the rocks. Technique: shot-reverse-shot dialogue in medium close-ups against a low-angle blue sky, one faded Technicolor film grade across every shot, and a wide establishing shot that frames the scene like an old movie."
-        },
-        "application": {
-          "zh": "复古类型片短剧：全片统一一种胶片调色，配合经典正反打剪辑，让AI镜头读起来像真正的老电影",
-          "en": "Retro genre shorts: hold one film-stock grade and classic shot-reverse-shot cutting so AI shots read as a real vintage movie"
-        },
-        "publisher": "Christopher Gwinn | Grindhouse Glitch (@ChrisGwinnLA)",
-        "kind": "social-post",
-        "designer": "Christopher Gwinn | Grindhouse Glitch",
-        "checkedAt": "2026-12-09",
-        "addedAt": "2026-12-09T01:01:25.934Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2129720703692030396",
-          "author": "Christopher Gwinn | Grindhouse Glitch",
-          "handle": "ChrisGwinnLA",
-          "date": "2026-12-06",
-          "lang": "en",
-          "text": "Welcome To California...Now Hands Up!!\nBright-eyed young schoolteacher Clara Jones was helpless when Wayne Parkins' and his gang stole the money she collected for the new schoolhouse - but now she's hired legendary gunslinger Reid Winter and his wisecracking sidekick Javi to get…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -1395,7 +1404,9 @@
         },
         "at": "2026-12-09T01:01:25.934Z"
       },
-      "reviewedAt": "2026-12-09"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (A homage to 1960s–70s Westerns: a schoolteacher hires a gunslinger and his wisecracking sidekick to get back stolen money. It's a clear premise, but the frames show no twist or payoff.); completeness 3 (Cut shot-reverse-shot dialogue and an establishing shot of three riders suggest an edited scene. The post's synopsis reads like the setup of a longer feature, so it may be an excerpt or a trailer.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2130149441449660572",
@@ -1513,43 +1524,9 @@
       "views": 24113,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 29/40 → review. Weakest: completeness 3 (The frames show a sequence of cut, ordered scenes (painting, close-up, festival night, exchanging a gift), but I cannot confirm the full arc or the last-stroke moment.); originality 3 (Kind Man is the author's own recurring character, but the polished 3D cartoon look is close to a model's stock style.)",
-      "draft": {
-        "id": "x-byaiden_vu-144766",
-        "name": "Kind Man and the Old Painter's Last Stroke",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/byaiden_vu/status/2121185851141144766",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：Kind Man扶稳老画家颤抖的双手，帮他完成最后一笔，讲一个关于善意与衰老的温情小故事。素材：白胡子老画家、绿衣小女孩、戴墨镜的Kind Man；一幅蓝肤神像画，节日灯火的庭院，结尾互赠礼物。手法：3D卡通风格，暖色调统一光线；用老人特写表现情绪，各镜头角色保持一致，按情节剪辑成短片。",
-          "en": "Idea: Kind Man steadies an old painter's shaking hands for the last stroke, a warm micro-story about kindness and old age. Elements: a white-bearded painter, a girl in green and Kind Man in sunglasses; a painting of a blue-skinned deity, a festival-lit courtyard and an exchange of gifts at the end. Technique: a 3D cartoon look with consistent warm light, close-ups on the old man's face for emotion, the same characters held across shots and edited into a story."
-        },
-        "application": {
-          "zh": "情感类短片：用一个反复出现的招牌角色串起温情小故事，靠人物特写传递情绪。",
-          "en": "Emotional micro-stories: use a recurring signature character and close-ups on faces to carry the feeling."
-        },
-        "publisher": "Aiden Vu (@byaiden_vu)",
-        "kind": "social-post",
-        "designer": "Aiden Vu",
-        "checkedAt": "2026-12-08",
-        "addedAt": "2026-12-08T01:01:25.019Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2121185851141144766",
-          "author": "Aiden Vu",
-          "handle": "byaiden_vu",
-          "date": "2026-11-13",
-          "lang": "en",
-          "text": "His hands couldn’t finish the painting anymore.\nSo Kind Man held them steady for the last stroke.\n\nDon’t tell anyone he cried.",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -1584,7 +1561,9 @@
         },
         "at": "2026-12-08T01:01:25.019Z"
       },
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 29/40 → review. Weakest: completeness 3 (The frames show a sequence of cut, ordered scenes (painting, close-up, festival night, exchanging a gift), but I cannot confirm the full arc or the last-stroke moment.); originality 3 (Kind Man is the author's own recurring character, but the polished 3D cartoon look is close to a model's stock style.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2121834058267156701",
@@ -1596,43 +1575,9 @@
       "views": 32289,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "review",
+      "status": "published",
       "watched": true,
       "group": "authors",
-      "reason": "Score 29/40 → review. Weakest: idea 3 (A loving pastiche of a 1960s Technicolor adventure film made with AI is a clear, appealing concept, but the frames don't show a twist or payoff, only explorers, a mansion, a widow and a cave.); completeness 3 (An 8.5-minute cut of 'part one' with ordered scenes (mountain trek, library meeting, wake, carriage, cave collapse), but it is the first part of a planned feature, not a finished short.)",
-      "draft": {
-        "id": "x-chrisgwinnla-156701",
-        "name": "Treasure of the Himalayas, Part One",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/ChrisGwinnLA/status/2121834058267156701",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用 AI 做一部以假乱真的 1960 年代特艺七彩科幻冒险长片的第一部分。 素材：山林中奔跑的男孩与卡其装探险家；书房里轮椅上的老人与两名男子；哥特式厅堂中守灵的黑衣女子；马车中戴黑帽的女子与打瞌睡的大胡子男人；尘土弥漫的岩洞塌方。 手法：统一的胶片颗粒、高饱和特艺七彩色调和 60 年代服化道，让同一组角色贯穿多场戏；按片段剪成 8.5 分钟的连续叙事。",
-          "en": "Idea: The first part of a feature-length AI film that passes as a 1960s Technicolor sci-fi adventure. Elements: a boy running through mountain forest ahead of khaki-clad explorers; an old man in a wheelchair with two men in a library; a woman in black at a wake in a Gothic hall; the same woman in a black hat beside a dozing bearded man in a carriage; a cave collapsing in dust. Technique: consistent film grain, saturated Technicolor grading and 60s costume and set design carry one cast across many scenes, cut into an 8.5-minute continuous narrative."
-        },
-        "application": {
-          "zh": "复古风格 AI 短片：锁定一个具体年代的胶片质感与调色，让所有镜头统一在同一种'片源'里。",
-          "en": "Retro-styled AI films: lock every shot to one specific era's film stock and grade so the whole piece reads as a single source."
-        },
-        "publisher": "Christopher Gwinn | Grindhouse Glitch (@ChrisGwinnLA)",
-        "kind": "social-post",
-        "designer": "Christopher Gwinn | Grindhouse Glitch",
-        "checkedAt": "2026-12-08",
-        "addedAt": "2026-12-08T01:01:25.019Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2121834058267156701",
-          "author": "Christopher Gwinn | Grindhouse Glitch",
-          "handle": "ChrisGwinnLA",
-          "date": "2026-11-15",
-          "lang": "en",
-          "text": "The full 8.5 minute edit of part one of Treasure Of The Himalayas, a feature length, 1960s-style, Technicolor Sci-Fi Adventure AI film produced by @PeterHyoguchi and myself. \n\nWe are currently on the hunt for investors - hopefully we can make the entire film in 2027! \n\nMade with…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -1667,7 +1612,9 @@
         },
         "at": "2026-12-08T01:01:25.019Z"
       },
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-10",
+      "entry": "x-chrisgwinnla-156701",
+      "decidedBy": "owner"
     },
     {
       "id": "2121868688244838855",
@@ -1679,9 +1626,45 @@
       "views": 125184,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "pending",
+      "status": "published",
       "watched": true,
-      "group": "authors"
+      "group": "authors",
+      "entry": "x-rattesub-838855",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "An angel who always forgives having her colours stolen finally snaps when her mirror self reaches for her friend Pii, which gives the episode a clear emotional turn."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "An ordered episode with a title card, a grey flashback, a transformation, a clash and a closing stage song; it is cut as a finished part of a series."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Latte, Pii and the fairy look the same from shot to shot, the series logo and episode card stay in place, and the colour shifts (grey to rainbow, red against purple) fit the story; no visible warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The angel, the cloud creature and the series world are the author's own, but the glossy anime look stays close to a model's stock anime output."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "A cute magical-girl episode that appeals beyond AI circles, though it works best for people following the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-10T04:00:37.774Z"
+      },
+      "reviewedAt": "2026-12-10"
     },
     {
       "id": "2122253728745140583",
@@ -1693,43 +1676,9 @@
       "views": 230909,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (A famous sorceress is welcomed at court and then faces an army alone with a huge spell. That's a clear premise, but a familiar fantasy beat with no visible twist.); completeness 3 (Cut, ordered scenes run from the throne room to the army to the spell's explosion, but the frames don't show whether the ending pays off.)",
-      "draft": {
-        "id": "x-k_matsumaru-140583",
-        "name": "The Famous Sorceress: full AI fantasy anime",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/k_matsumaru/status/2122253728745140583",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一位有名的魔女在宫廷被接见，然后独自对抗整支军队，放出一记大魔法。 素材：金发小公主坐在国王身旁；带角的将军和士兵站在红旗下；骑兵冲锋；草原上亮起橙色魔法阵，对面是军阵；远处炸开一团火球。 手法：作者为测试每月更新的工作流做的全AI动画，用AI配音的台词配英文字幕，镜头从近景对话切到大远景的魔法场面。",
-          "en": "Idea: A famous sorceress is received at court, then faces a whole army alone and casts a huge spell. Elements: A blonde princess sits beside the king; a horned general and soldiers stand under red banners; cavalry charges; an orange magic circle glows on a field across from the army; a fireball erupts in the distance. Technique: A full AI animation the author made to test their monthly workflow update, with AI-voiced dialogue and English subtitles, cutting from close-up dialogue to wide spell shots."
-        },
-        "application": {
-          "zh": "奇幻动画短片：先用近景对话铺垫角色，再切到大远景放出大场面",
-          "en": "Fantasy animated shorts: set up a character in close-up dialogue, then cut to a wide shot for the big spectacle"
-        },
-        "publisher": "松丸 彗吾(keigo matsumaru) (@k_matsumaru)",
-        "kind": "social-post",
-        "designer": "松丸 彗吾(keigo matsumaru)",
-        "checkedAt": "2026-12-08",
-        "addedAt": "2026-12-08T01:01:25.019Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122253728745140583",
-          "author": "松丸 彗吾(keigo matsumaru)",
-          "handle": "k_matsumaru",
-          "date": "2026-11-16",
-          "lang": "ja",
-          "text": "ワークフローを一新した（毎月してる）ので、テストがてら作成したフルAIアニメーションです！！！！\n\n今回ぜひ見て欲しいのが、声がとても自然になっているところです。個人的にAIアニメ作る時の声の演技やイントネーションの不自然さはほぼ消えたかな？と思います。…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -1764,7 +1713,9 @@
         },
         "at": "2026-12-08T01:01:25.019Z"
       },
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (A famous sorceress is welcomed at court and then faces an army alone with a huge spell. That's a clear premise, but a familiar fantasy beat with no visible twist.); completeness 3 (Cut, ordered scenes run from the throne room to the army to the spell's explosion, but the frames don't show whether the ending pays off.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2122432704322896284",
@@ -1880,43 +1831,9 @@
       "views": 12580,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (An episode of the author's own Mary Sue fantasy series, but the six frames do not show a clear premise, twist or payoff.); completeness 3 (Cut and ordered scenes from a series episode, though as one episode of a serial it may not stand alone as a short.)",
-      "draft": {
-        "id": "x-joshdaws-851243",
-        "name": "Mary Sue Episode 4: the forge",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/JoshDaws/status/2124847007646851243",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一部原创AI奇幻连续剧的一集，讲角色们在地下熔炉里的冒险。素材：熔化的金属流进石槽、熔岩河道、木结构的锻造平台；紫发女孩、银发老妇人、壮硕的大胡子男人和白须老巫师，站在熔岩格栅和石兽前。手法：3D动画风格，暖色熔岩光和冷青色阴影形成对比；角色造型跨镜头保持一致，剪辑先用环境镜头交代场景，再推进到角色。",
-          "en": "Idea: An episode of an original AI fantasy series, following its characters through an underground forge. Elements: molten metal pouring into a stone channel, a lava river, timber forge platforms; a purple-haired girl, a silver-haired old woman, a burly bearded man and a white-bearded old wizard, standing on a lava grate and before a stone beast. Technique: a 3D-animated look with warm lava light set against cool teal shadows; character designs stay consistent from shot to shot, and the edit opens on setting shots before moving to the characters."
-        },
-        "application": {
-          "zh": "AI连续剧：先用环境镜头交代场景再推进到角色，并统一冷暖光色调。",
-          "en": "AI series episodes: open on setting shots before cutting to characters, and hold one warm/cool light palette."
-        },
-        "publisher": "Josh Daws (@JoshDaws)",
-        "kind": "social-post",
-        "designer": "Josh Daws",
-        "checkedAt": "2026-12-08",
-        "addedAt": "2026-12-08T01:01:25.019Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2124847007646851243",
-          "author": "Josh Daws",
-          "handle": "JoshDaws",
-          "date": "2026-11-23",
-          "lang": "en",
-          "text": "Hollywood isn't going to lose to AI.\n\nIt's going to lose to people making movies for audiences it has neglected and telling stories it is afraid to tell.\n\nAI just gives us the tools we need.\n\nMary Sue Episode 5 drops this week. \nCatch up with Episode 4.",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -1951,7 +1868,9 @@
         },
         "at": "2026-12-08T01:01:25.019Z"
       },
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (An episode of the author's own Mary Sue fantasy series, but the six frames do not show a clear premise, twist or payoff.); completeness 3 (Cut and ordered scenes from a series episode, though as one episode of a serial it may not stand alone as a short.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2125144307703410690",
@@ -2152,43 +2071,9 @@
       "views": 25976,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (A clear comic beat, the big tough bear getting nervous on the way down next to a smug wolf, but the frames show only the setup, not a payoff.); completeness 3 (Shots cut in order from the alley to the descent to a close two-shot read as one scene from an episode, but there is no clear ending.)",
-      "draft": {
-        "id": "x-metacogen-468888",
-        "name": "NOOK · Going Down: the bear starts to sweat",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/MetacoGen/status/2129607554443468888",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：剧组里最吓人的大块头，下楼还没到就先紧张起来了。素材：一头穿军绿外套的棕熊，和一只戴墨镜、穿紫色铆钉 NOOK 夹克的狼，从红光小巷走进一段狭窄的下行楼梯；狼一脸得意，熊越来越僵。手法：同一组角色和服装贯穿每个镜头；从远景切到狼的特写，再切到两人的近景，靠表情反差制造笑点；红蓝冷暖光营造氛围。",
-          "en": "Idea: The scariest guy in the crew gets nervous before they even reach the bottom. Elements: A brown bear in an olive jacket and a wolf in sunglasses and a purple studded NOOK jacket walk from a red-lit alley into a narrow stairway going down; the wolf looks smug while the bear stiffens. Technique: The same characters and costumes hold in every shot; cuts go from a wide shot to the wolf's close-up to a tight two-shot, and the gag comes from their contrasting faces; red and teal light sets the mood."
-        },
-        "application": {
-          "zh": "系列角色短片：让一个配角的得意表情去反衬主角的紧张，用表情反差撑起一个笑点。",
-          "en": "Character series shorts: play one character's smugness against the other's nerves to land a gag on expression alone."
-        },
-        "publisher": "MΞTΛCO (@MetacoGen)",
-        "kind": "social-post",
-        "designer": "MΞTΛCO",
-        "checkedAt": "2026-12-08",
-        "addedAt": "2026-12-08T01:01:25.019Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2129607554443468888",
-          "author": "MΞTΛCO",
-          "handle": "MetacoGen",
-          "date": "2026-12-06",
-          "lang": "en",
-          "text": "Why is the scariest guy in the crew already sweating?\nNOOK · Going Down",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -2223,7 +2108,9 @@
         },
         "at": "2026-12-08T01:01:25.019Z"
       },
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (A clear comic beat, the big tough bear getting nervous on the way down next to a smug wolf, but the frames show only the setup, not a payoff.); completeness 3 (Shots cut in order from the alley to the descent to a close two-shot read as one scene from an episode, but there is no clear ending.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2129608459419304267",
@@ -2235,43 +2122,9 @@
       "views": 37953,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:BGKuaci OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:cfryant OR from:Uncanny_Harry OR from:Diesol OR from:studio_oneroom OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 28/40 → review. Weakest: completeness 3 (The frames run in order from the fight on the log to the river to a closing campfire, but this is the final chapter of a series, so it may not work fully on its own.); originality 3 (The heroine and her sprite companion are the author's own recurring characters, but the prehistoric jungle look is close to a stock cinematic AI style.)",
-      "draft": {
-        "id": "x-bgkuaci-304267",
-        "name": "The Long-Armed Thief: Final Chapter",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/BGKuaci/status/2129608459419304267",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：偷走她的鱼和长矛的长臂猿怪，最后把她从河里救了出来，原来敌人只是饿了。素材：系列女主角 Cantika 身穿兽皮、戴着牙齿项链，肩上蹲着火精灵 Ember；一只橙毛巨猿在长满青苔的树干上和她抢长矛，她落入激流，最后的画面是一堆篝火。手法：沿用作者 BrainGlitch 系列里固定的角色设计，用逼真的电影感镜头剪成追逐、对抗、落水、获救到篝火的顺序；帖子注明用 AKOOL 生成。",
-          "en": "Idea: The long-armed beast that stole her fish and spear ends up saving her from the river, because the enemy was only hungry. Elements: The series heroine Cantika, in hide clothing and a tooth necklace, with her fire sprite Ember on her shoulder; an orange-furred giant ape fights her for the spear on a mossy log; she falls into the rapids; the last frame is a campfire. Technique: The author keeps the fixed character designs from their BrainGlitch series and cuts photoreal cinematic shots in order: chase, struggle, fall, rescue, campfire. The post says it was generated with AKOOL."
-        },
-        "application": {
-          "zh": "AI 系列短片：让固定的主角和伙伴在每一集里反复出现，再用反派的真实动机反转结尾",
-          "en": "AI series shorts: keep a fixed hero and sidekick across episodes, then end on a twist that shows the villain's real motive"
-        },
-        "publisher": "BGKuaci (@BGKuaci)",
-        "kind": "social-post",
-        "designer": "BGKuaci",
-        "checkedAt": "2026-12-08",
-        "addedAt": "2026-12-08T01:01:25.019Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2129608459419304267",
-          "author": "BGKuaci",
-          "handle": "BGKuaci",
-          "date": "2026-12-06",
-          "lang": "en",
-          "text": "He stole her fish and her spear… then saved her from the river. 🔥🦍\nThe final chapter of The Long-Armed Thief: Cantika, Ember, and an enemy who was only hungry all along.\n\nCinematic AI video generated with @AkoolInc\n\nJoin the AKOOL AI FILM CHALLENGE! 🎬 Win your share of…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -2306,7 +2159,9 @@
         },
         "at": "2026-12-08T01:01:25.019Z"
       },
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 28/40 → review. Weakest: completeness 3 (The frames run in order from the fight on the log to the river to a closing campfire, but this is the final chapter of a series, so it may not work fully on its own.); originality 3 (The heroine and her sprite companion are the author's own recurring characters, but the prehistoric jungle look is close to a stock cinematic AI style.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2129674921718566930",
@@ -2318,42 +2173,8 @@
       "views": 10449,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-01",
-      "status": "review",
+      "status": "rejected",
       "group": "weekly",
-      "reason": "Score 29/40 → review. Weakest: completeness 3 (A cut, ordered scene that ends on a studio card, but it is an excerpt of Episode 1 and the full story is elsewhere.); shareability 3 (The mystery hook works for anyone, but the clip stops before any payoff.)",
-      "draft": {
-        "id": "x-tunevostudios-566930",
-        "name": "Behind the Kin, Ep. 1: The Kitchen Photo",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/tunevostudios/status/2129674921718566930",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：英国心理惊悚剧集的一场戏，她在陌生人包里找到一张自家厨房的照片。素材：大理石台面上一张照片，照片里一个男孩坐在她家厨房，字幕\"Look.\"；夫妻在暖灯厨房对峙，她说\"I'm really losing my mind.\"，丈夫捧住她的脸；结尾是Tunevo Studios片尾卡。手法：用Seedance 2.5在Higgsfield生成；从照片特写切到同一厨房的全景，再切到两人近景，场景与人物保持一致，配英文字幕。",
-          "en": "Idea: A scene from a British psychological thriller series in which she finds a photo of her own kitchen in a stranger's bag. Elements: A photo on a marble counter shows a boy sitting in her kitchen, subtitled \"Look.\"; the couple face off in the warmly lit kitchen, she says \"I'm really losing my mind.\" and he cups her face; it ends on a Tunevo Studios card. Technique: Made with Seedance 2.5 on Higgsfield; it cuts from a close-up of the photo to a wide of the same kitchen, then to a two-shot, keeping the set and actors consistent, with English subtitles."
-        },
-        "application": {
-          "zh": "悬疑短片开场：用一张照片与现实场景互相印证，制造不安的钩子",
-          "en": "Mystery short openers: echo a photo in the real set to plant an uneasy hook"
-        },
-        "publisher": "Ahmed Ferhi | Tunevo Studios (@tunevostudios)",
-        "kind": "social-post",
-        "designer": "Ahmed Ferhi | Tunevo Studios",
-        "checkedAt": "2026-12-08",
-        "addedAt": "2026-12-08T01:01:25.019Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2129674921718566930",
-          "author": "Ahmed Ferhi | Tunevo Studios",
-          "handle": "tunevostudios",
-          "date": "2026-12-06",
-          "lang": "en",
-          "text": "She found a photo of her own kitchen in a stranger's bag. 🎬\n\nFrom Behind the Kin, Episode 1 of my British psychological thriller series, made with Seedance 2.5 by ByteDance (@BytePlusGlobal) on @higgsfield_ai\n\nFull episode in my pinned post ↑",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -2388,7 +2209,9 @@
         },
         "at": "2026-12-08T01:01:25.019Z"
       },
-      "reviewedAt": "2026-12-08"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 29/40 → review. Weakest: completeness 3 (A cut, ordered scene that ends on a studio card, but it is an excerpt of Episode 1 and the full story is elsewhere.); shareability 3 (The mystery hook works for anyone, but the clip stops before any payoff.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2129770907183030533",

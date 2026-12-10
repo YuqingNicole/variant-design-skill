@@ -1523,20 +1523,36 @@
     "avatar": "https://pbs.twimg.com/profile_images/2119978536295669760/p8g3YQSM_bigger.jpg",
     "fetchedAt": "2026-12-09"
   },
-  "x-chrisgwinnla-915877": {
-    "video": "https://video.twimg.com/amplify_video/2123594806572224512/vid/avc1/1280x720/KPbNT71pX_bdAC7e.mp4",
-    "poster": "https://pbs.twimg.com/media/HXiSW89bQAALJIV.jpg",
-    "width": 2048,
-    "height": 1152,
-    "avatar": "https://pbs.twimg.com/profile_images/1991268386366717952/qFRnbINM_bigger.jpg",
-    "fetchedAt": "2026-12-10"
-  },
   "x-kubai087-411669": {
     "video": "https://video.twimg.com/amplify_video/2130847693941637120/vid/avc1/720x1018/gLaKdJ99nmrcc9u3.mp4",
     "poster": "https://pbs.twimg.com/amplify_video_thumb/2130847693941637120/img/YbTtwMA1DxeVjxad.jpg",
     "width": 1080,
     "height": 1528,
     "avatar": "https://pbs.twimg.com/profile_images/2036148968900665346/DblPsR4p_bigger.jpg",
+    "fetchedAt": "2026-12-10"
+  },
+  "x-chrisgwinnla-156701": {
+    "video": "https://video.twimg.com/amplify_video/2121832466164174848/vid/avc1/1280x720/yqQ8sjhn11Abt5xQ.mp4",
+    "poster": "https://pbs.twimg.com/media/HXJE-IxasAA3O3r.jpg",
+    "width": 2560,
+    "height": 1440,
+    "avatar": "https://pbs.twimg.com/profile_images/1991268386366717952/qFRnbINM_bigger.jpg",
+    "fetchedAt": "2026-12-10"
+  },
+  "x-uncanny_harry-809962": {
+    "video": "https://video.twimg.com/amplify_video/2123027242930286592/vid/avc1/1678x720/RgIpSMDIo7ObmD_g.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2123027242930286592/img/lb7n1H9ciRhR4dT4.jpg",
+    "width": 3840,
+    "height": 1646,
+    "avatar": "https://pbs.twimg.com/profile_images/1611682696744390659/exx5XnE5_bigger.jpg",
+    "fetchedAt": "2026-12-10"
+  },
+  "x-rattesub-838855": {
+    "video": "https://video.twimg.com/amplify_video/2121867916505501696/vid/avc1/1280x720/9SGSh5DDGPlIhoz5.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2121867916505501696/img/gOFA0sQ05YZIpkmh.jpg",
+    "width": 2560,
+    "height": 1440,
+    "avatar": "https://pbs.twimg.com/profile_images/2118519857226690561/UZWiI3I7_bigger.jpg",
     "fetchedAt": "2026-12-10"
   }
 }
