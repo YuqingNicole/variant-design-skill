@@ -1475,7 +1475,7 @@ test('a collection page on a phone shows its own channel in the strip', async ({
  await ctx.close();
 });
 
-// A decision topic (website/src/topics.ts) in a preview build: approaches, examples with use / avoid, the observations table,
+// A decision topic (website/src/topics.ts) in a preview build: approaches, examples with diagrams and use / avoid, the observations table,
 // a brief that copies, related guides; noindex with no canonical, and no sideways scroll on a phone.
 test('a draft decision topic renders its approaches, examples, table and copyable brief, and stays out of search', async ({browser})=>{
  for(const width of [1440,390]){
@@ -1485,6 +1485,10 @@ test('a draft decision topic renders its approaches, examples, table and copyabl
   await expect(page.locator('h1')).toContainText('SaaS 定价页');await expect(page.locator('.collection-draft')).toBeVisible();
   await expect(page.locator('.topic-approaches > li')).toHaveCount(4);
   await expect(page.locator('.topic-feed .collection-card')).toHaveCount(6);await expect(page.locator('.topic-when dt')).toHaveCount(12);
+  // Each example is pictured by our own structure diagram, inline SVG labelled as ours, not a share image or screenshot.
+  await expect(page.locator('.topic-feed .topic-diagram svg[role="img"]')).toHaveCount(6);await expect(page.locator('.topic-feed .topic-diagram-tag').first()).toHaveText('示意图');
+  expect(await page.locator('.topic-feed .collection-cover img').count()).toBe(0);
+  expect(await page.locator('.topic-feed svg[aria-label^="我们画的"]').count()).toBe(6);
   await expect(page.locator('.topic-table tbody tr')).toHaveCount(6);await expect(page.locator('.topic-table')).toContainText('Search feature');
   await expect(page.locator('.topic-guides a')).toHaveCount(3);
   expect(await page.locator('meta[name="robots"]').getAttribute('content')).toBe('noindex');await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
