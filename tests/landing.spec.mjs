@@ -314,10 +314,12 @@ test('skills page lists only tried skills with records and a verified install co
  // The title set in the browser must be the prerendered one, in both languages, on the two pages whose titles name the agents.
  for(const [route,title] of [['/zh/skills','Claude Code 和 Codex 的前端设计技能 — Variant Design'],['/skills','Frontend design skills for Claude Code and Codex — Variant Design'],['/zh/docs/install','在 Claude Code 和 Codex 里安装设计技能 — Variant Design'],['/docs/install','Install the design skill in Claude Code and Codex — Variant Design']]){expect(await(await request.get(route)).text(),route).toContain(`<title>${title}</title>`);await page.goto(route);await expect(page,route).toHaveTitle(title);}
  await page.goto('/zh');await page.locator('.site-nav a[href="/zh/skills"]').click();await expect(page).toHaveURL(/\/skills$/);
- await expect(page.locator('.skills-entry')).toHaveCount(1);await expect(page.locator('.skills-entry h2')).toContainText('variant-design');
- await expect(page.locator('.skills-entry code')).toHaveText('npx skills add YuqingNicole/variant-design-skill -a claude-code -a codex');
- await expect(page.locator('.skills-records a')).toHaveCount(3);
- for(const href of await page.locator('.skills-records a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))))expect(href).toMatch(/\/blob\/master\/docs\/research\/2026-10-2[67]-[a-z-]+\.md$/);
+ // Third-party skills are listed only after a trial against a no-skill baseline (docs/research/2026-12-10-skill-trials).
+ await expect(page.locator('.skills-entry h2')).toHaveText([/^variant-design/,/^hallmark/,/^frontend-slides/,/^diagram-design/]);
+ await expect(page.locator('.skills-entry code')).toHaveText(['npx skills add YuqingNicole/variant-design-skill -a claude-code -a codex','npx skills add nutlope/hallmark -g','git clone https://github.com/zarazhangrui/frontend-slides.git ~/.claude/skills/frontend-slides','npx skills add cathrynlavery/diagram-design']);
+ await expect(page.locator('.skills-entry').first().locator('.skills-records a')).toHaveCount(3);
+ for(const entry of await page.locator('.skills-entry').all())await expect(entry.locator('.skills-records a').first()).toBeVisible();
+ for(const href of await page.locator('.skills-records a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))))expect(href).toMatch(/\/blob\/master\/docs\/research\/(2026-10-2[67]-[a-z-]+|2026-12-10-skill-trials\/[a-z-]+|2026-12-10-skill-trials\/README)\.md$/);
  for(const url of ['/zh/skills','/','/zh/d/pulse']){await page.goto(url);for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}}
 });
 
@@ -987,7 +989,7 @@ test('headings, primary buttons and filters share one scale and one look across 
   await page.goto('/zh/skills');await hydrated(page);
   const [main, aside] = await page.evaluate(() => ['.skills-main', '.skills-aside'].map(q => document.querySelector(q).getBoundingClientRect()).map(r => ({ left: r.left, top: r.top })));
   expect(aside.left).toBeGreaterThan(main.left + 400); expect(Math.abs(aside.top - main.top)).toBeLessThan(40);
-  expect(await page.locator('.skills-entry code').evaluate(c => c.scrollWidth <= c.clientWidth)).toBe(true);
+  expect(await page.locator('.skills-entry code').evaluateAll(cs => cs.every(c => c.scrollWidth <= c.clientWidth))).toBe(true);
   // Wait for hydration before reading styles through an element handle: before it, React can replace the prerendered
   // node under the handle and getComputedStyle on the detached element returns '' (seen once in CI on 2026-11-13).
   await page.goto('/zh/pricing');await hydrated(page);
