@@ -11811,39 +11811,6 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
-  },
-  {
-    "id": "x-rattesub-838855",
-    "name": "Ceres Heart Ep. 6: The Angel Snaps for the First Time",
-    "category": "practice",
-    "tag": "Animation",
-    "url": "https://x.com/RatteSub/status/2121868688244838855",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：一直笑着原谅别人拿走自己颜色的天使 Latte，在镜中的自己把手伸向好友 Pii时第一次爆发。素材：①银发双马尾天使在彩虹云海中伸手，字幕“飞吧，Ceres Heart！” ②灰色闪回中的人影 ③光芒中变身 ④红色与紫色两个 Latte以剑交锋，各持一颗心 ⑤玫瑰丛前的云朵生物 Pii与小仙子 ⑥星空舞台上的结尾歌曲。手法：作者说本集大量使用Claude Fable；固定的系列标志、集数卡和Ratte签名，用颜色区分情绪（失色的灰、对峙的红紫、舞台的彩光）。",
-      "en": "Idea: Latte, an angel who has always smiled and forgiven others for taking her colours, snaps for the first time when her mirror self reaches for her friend Pii. Elements: ① a silver-haired angel with twin tails reaches out over a rainbow sea of clouds, captioned \"Fly, Ceres Heart!\" ② a figure in a grey flashback ③ a transformation in a burst of light ④ a red Latte and a purple Latte clash with swords, each holding a heart ⑤ Pii, a cloud creature, with a small fairy in front of roses ⑥ a closing song on a starry stage. Technique: the author says the episode makes heavy use of Claude Fable; the series logo, episode card and Ratte signature stay fixed, and colour carries the mood (drained grey, a red-against-purple standoff, colourful stage lights)."
-    },
-    "application": {
-      "zh": "AI动画连载：用固定的标志、集数卡和配色规则把每一集串成同一个系列",
-      "en": "AI animated series: keep a fixed logo, an episode card and colour rules for each mood so every episode reads as the same series"
-    },
-    "publisher": "Ratte*【らて☕】🎬AI動画クリエイター (@RatteSub)",
-    "kind": "social-post",
-    "designer": "Ratte*【らて☕】🎬AI動画クリエイター",
-    "checkedAt": "2026-12-10",
-    "addedAt": "2026-12-10T04:00:37.774Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2121868688244838855",
-      "author": "Ratte*【らて☕】🎬AI動画クリエイター",
-      "handle": "RatteSub",
-      "date": "2026-11-15",
-      "lang": "ja",
-      "text": "🌈第6話　天使、はじめてブチギレる。🌈\n\n今回は、いま話題の「Claude Fable」をがっつり使って作ったよ🤖\n\n色を取られても、いつも笑って許してきた、らて・・・\nでも、鏡のらての手が、ついにピィにまで伸びて・・・？！\n果たして、らては本当の気持ちをぶつけられるのか？！…",
-      "hasMedia": true
-    },
-    "ai": true
   }
 ];
 

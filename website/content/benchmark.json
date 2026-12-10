@@ -3477,6 +3477,51 @@
           "out-of-scope"
         ]
       }
+    },
+    {
+      "id": "x-2121868688244838855",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-10: a serial episode that does not stand alone (Ceres Heart Ep. 6: The Angel Snaps for the First Time, published by #448 after the re-screen accepted it at 30/40)",
+      "labelSource": "owner 2026-12-10 (takedown: serial episode)",
+      "candidate": {
+        "id": "2121868688244838855",
+        "url": "https://x.com/RatteSub/status/2121868688244838855",
+        "handle": "RatteSub",
+        "likes": 811
+      }
+    },
+    {
+      "id": "x-2125516971068551417",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the #448 re-screen (28/40) and rejected by the owner, no reason given: ARK∀IVE",
+      "labelSource": "owner 2026-12-10 (review band, re-screen after the video English note cap)",
+      "candidate": {
+        "id": "2125516971068551417",
+        "url": "https://x.com/k_matsumaru/status/2125516971068551417",
+        "handle": "k_matsumaru",
+        "likes": 432
+      }
+    },
+    {
+      "id": "x-2122263829946278036",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the #448 re-screen (29/40) and rejected by the owner, no reason given: The Crazy Switch",
+      "labelSource": "owner 2026-12-10 (review band, re-screen after the video English note cap)",
+      "candidate": {
+        "id": "2122263829946278036",
+        "url": "https://x.com/byaiden_vu/status/2122263829946278036",
+        "handle": "byaiden_vu",
+        "likes": 79
+      }
     }
   ]
 }

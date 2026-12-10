@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T04:03:58.636Z",
+  "updatedAt": "2026-12-10T06:46:18.808Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -1041,43 +1041,9 @@
       "views": 1685,
       "capturedAt": "2026-12-09T01:00:28.646Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 29/40 → review. Weakest: originality 2 (The look is a stock Pixar-style 3D cartoon, and the hero looks like a caricature of a real racer, so the story and character may be borrowed from real motorsport history rather than invented.); shareability 3 (The race and the bike kiss work for anyone, but the 'switch' payoff mostly lands with motorcycle racing fans.)",
-      "draft": {
-        "id": "x-byaiden_vu-278036",
-        "name": "The Crazy Switch",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/byaiden_vu/status/2122263829946278036",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把一位车手换队后证明自己的故事，拍成一部动画赛车短片。素材：卷发、穿蓝白赛车服的车手露出自信的笑；起跑灯下一红一蓝两辆摩托并排；红衣车队成员抱臂旁观；压弯擦出火花追赶红车；车手第一视角的仪表盘；夕阳逆光中车手俯身亲吻蓝色赛车。手法：作者注明用 Higgsfield 里的 Seedance 2.5 制作；整片统一 3D 卡通画风和金色夕阳光，红蓝两色区分对手阵营，镜头在特写、低机位、旁观反应和第一视角之间切换。",
-          "en": "Idea: Tell a rider's change of team, and his proving himself, as an animated racing short. Elements: A curly-haired rider in blue-and-white leathers gives a confident smile; a red bike and a blue bike line up under the start lights; a red-suited team watches with arms folded; the bike leans into a corner, throwing sparks as it chases the red one; a first-person view over the dash; in sunset backlight the rider bends to kiss his blue bike. Technique: The author credits Seedance 2.5 in Higgsfield; one 3D cartoon style and golden sunset light hold across the shots, red and blue mark the rival camps, and the cut moves between close-ups, low angles, onlooker reactions and a first-person view."
-        },
-        "application": {
-          "zh": "体育题材短片：用红蓝两色区分阵营，并以一个亲吻赛车的动作收尾。",
-          "en": "Sports story shorts: use team colours to set up the rivalry, and end on one emotional gesture such as kissing the bike."
-        },
-        "publisher": "Aiden Vu (@byaiden_vu)",
-        "kind": "social-post",
-        "designer": "Aiden Vu",
-        "checkedAt": "2026-12-10",
-        "addedAt": "2026-12-10T04:00:37.774Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122263829946278036",
-          "author": "Aiden Vu",
-          "handle": "byaiden_vu",
-          "date": "2026-11-16",
-          "lang": "en",
-          "text": "The Crazy Switch\n\nMade with Seedance 2.5 in @higgsfield_ai",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -1112,7 +1078,9 @@
         },
         "at": "2026-12-10T04:00:37.774Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 29/40 → review. Weakest: originality 2 (The look is a stock Pixar-style 3D cartoon, and the hero looks like a caricature of a real racer, so the story and character may be borrowed from real motorsport history rather than invented.); shareability 3 (The race and the bike kiss work for anyone, but the 'switch' payoff mostly lands with motorcycle racing fans.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2122429489804460498",
@@ -1178,43 +1146,9 @@
       "views": 35517,
       "capturedAt": "2026-12-09T01:00:28.646Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-09",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 28/40 → review. Weakest: idea 3 (The frames hint at a love story that reaches back to childhood, with a strange glass-like sea creature, but the six stills don't show the premise or a twist clearly enough to say in one sentence.); originality 3 (The characters look like the author's own, but the glowing-sunset anime look is close to a familiar polished default. The translucent creature is the most distinctive touch.)",
-      "draft": {
-        "id": "x-k_matsumaru-551417",
-        "name": "ARK∀IVE",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/k_matsumaru/status/2125516971068551417",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一部全AI制作的7分钟动画短片，讲述跨越童年与成年的情感故事。 素材：①草地上的青年对人说\"我很担心你\" ②黄昏山坡上手握小物的青年 ③海边夕阳下牵手的剪影 ④逆光中低头的长发女孩 ⑤戴眼镜男孩与双马尾女孩的童年笑脸 ⑥深色背景中漂浮的透明水母状生物。 手法：作者自述画面、视频、声音全部由AI个人制作；全片保持统一的日系动画风格与暖色逆光，并用童年闪回和奇幻生物段落切换叙事层次，配英文字幕。",
-          "en": "Idea: A fully AI-made 7-minute anime short telling an emotional story that spans childhood and adulthood. Elements: ① a young man on the grass saying \"I was worried about you\" ② the same man on a dusk hillside holding a small object ③ a couple's silhouette holding hands at a seaside sunset ④ a long-haired girl looking down against backlight ⑤ a boy in glasses and a girl with pigtails laughing as children ⑥ translucent jellyfish-like creatures floating against a dark background. Technique: The maker says the images, video and audio were all made with AI by one person; the film keeps one consistent Japanese-anime look with warm backlighting, switches between a childhood flashback and a fantasy-creature sequence to layer the story, and carries English subtitles."
-        },
-        "application": {
-          "zh": "长篇AI动画叙事：用统一的光色风格串起不同时间线，让童年闪回与现在无缝衔接",
-          "en": "Long-form AI animated storytelling: use one consistent light and color treatment to tie separate timelines together, so childhood flashbacks cut cleanly into the present"
-        },
-        "publisher": "松丸 彗吾(keigo matsumaru) (@k_matsumaru)",
-        "kind": "social-post",
-        "designer": "松丸 彗吾(keigo matsumaru)",
-        "checkedAt": "2026-12-10",
-        "addedAt": "2026-12-10T04:00:37.774Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2125516971068551417",
-          "author": "松丸 彗吾(keigo matsumaru)",
-          "handle": "k_matsumaru",
-          "date": "2026-11-25",
-          "lang": "ja",
-          "text": "Higgsdfield Talent Contest へ応募した、フルAIアニメ作品です！！\n\n『ARK∀IVE』#HiggsfieldTalentContest\n\n長さは7分。ぜひ音声が流せる環境で観てみてください！！！\n\n今回も画像動画音声など全てフルAIで個人制作です。\n画像生成と動画生成のコストがおよそ9万円ほど。…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -1249,7 +1183,9 @@
         },
         "at": "2026-12-10T04:00:37.774Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 28/40 → review. Weakest: idea 3 (The frames hint at a love story that reaches back to childhood, with a strange glass-like sea creature, but the six stills don't show the premise or a twist clearly enough to say in one sentence.); originality 3 (The characters look like the author's own, but the glowing-sunset anime look is close to a familiar polished default. The translucent creature is the most distinctive touch.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2128109717688025525",
@@ -1626,10 +1562,9 @@
       "views": 125184,
       "capturedAt": "2026-12-08T01:00:21.756Z",
       "query": "(from:JoshDaws OR from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:NVTDanh OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:RatteSub OR from:AI_Illust_000 OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:ChrisGwinnLA OR from:CharlieDFilm) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-08",
-      "status": "published",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "entry": "x-rattesub-838855",
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -1664,7 +1599,9 @@
         },
         "at": "2026-12-10T04:00:37.774Z"
       },
-      "reviewedAt": "2026-12-10"
+      "reviewedAt": "2026-12-10",
+      "reason": "serial episode, does not stand alone (owner, 2026-12-10)",
+      "decidedBy": "owner"
     },
     {
       "id": "2122253728745140583",

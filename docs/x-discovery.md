@@ -107,3 +107,4 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 - **只进 `skipHandles`（4 个，本来就不在名单里，从关键词搜索进来）**：@AI_employee_（Claude Code 导 Premiere 的工作流讲解）、@__ramu0e__（自家 LLM 的产品演示）、@lmlm1523（付费课程招生）、@FlowMinds_AI（自家桌面应用发版），各 1 条，都是 `promo`。
 - **留下（1 个）**：@RatteSub，3 条里 2 条被否（#PR 提示词教程、获奖字卡），但《Ceres Heart》第 6 集这次重筛被收（`x-rattesub-838855`）。配置里没有降权的字段；它进了库，名单搜索和预过滤本来就跳过库里的作者，等于不再搜它。
 
+维护者 2026-12-10 当天稍后把《Ceres Heart》第 6 集（`x-rattesub-838855`）下架：连载中的一集，单看不成立。@RatteSub 的 3 条因此全部被否，没有收进库的作品，名单搜索不会再因为“已在库里”而跳过它，所以移出名单、进 `skipHandles`。
