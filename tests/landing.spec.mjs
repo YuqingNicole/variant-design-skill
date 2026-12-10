@@ -1411,19 +1411,26 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
   // references should not move it: if it does, the split leaks. It still crept to 129.9 by 323 entries (full first-page notes
   // in both languages, the account dialog, the detail's media); since 2026-11-28 the first page ships as cards in one language
   // and those load on demand, measured 112.9 (en) and 113.5 (zh) at 323, so the line came down to 125. Each new reference adds
-  // about 25 B of index row; its notes do not count (inspiration-split.test.mjs).
-  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(125);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(95)}
+  // about 25 B of index row; its notes do not count (inspiration-split.test.mjs). It had reached 124.6 by 384 entries, 12.6 of
+  // that the index, so since 2026-12-10 the index is not part of it either: the home renders from a fixed summary and fetches the index on the
+  // reader's first interaction (counted in `kbAfter`). Measured 114.0 (en) and 114.9 (zh) at 384, and a new reference adds
+  // nothing; the line came down to 120.
+  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(120);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(95)}
  }
 });
 
-// The home script carries a light row per reference and the records of its first page; the rest of the library arrives one
-// section chunk at a time, each fetched once, only when the reader asks for it (TODO §6, 2026-11-13). The prerendered HTML is
-// unchanged, and a page whose first render needs more waits for it rather than replacing that HTML with a gap.
-test('the home fetches the rest of the library per section, once, only when scrolled, searched, sorted or opened',async({page})=>{
- const chunks=[];page.on('request',r=>{const m=new URL(r.url()).pathname.match(/\/assets\/section-([a-z-]+?)-[\w-]{8}\.js$/);if(m)chunks.push(m[1])});
+// The home script carries a fixed summary and its first page's cards; the index (a light row per reference, 2026-12-10) arrives
+// with the reader's first interaction, and the rest of the library one section chunk at a time, each fetched once, only when the
+// reader asks for it (TODO §6, 2026-11-13). The prerendered HTML is unchanged, and a page whose first render needs more waits
+// for it rather than replacing that HTML with a gap.
+test('the home fetches the index on the first interaction and the rest of the library per section, once, only when scrolled, searched, sorted or opened',async({page})=>{
+ const chunks=[],rows=[];page.on('request',r=>{const path=new URL(r.url()).pathname,m=path.match(/\/assets\/section-([a-z-]+?)-[\w-]{8}\.js$/);if(m)chunks.push(m[1]);if(/\/assets\/rows-[\w-]{8}\.js$/.test(path))rows.push(path)});
  await page.goto('/zh');await hydrated(page);
  const cards=page.locator('.inspiration-grid .insp-card');await expect(cards).toHaveCount(30);expect(chunks).toEqual([]);
- await pressLoadMore(page);await expect(cards).toHaveCount(60);expect(chunks.length).toBeGreaterThan(0);
+ await page.waitForTimeout(500);expect(rows,'the index waits for the reader').toEqual([]);
+ const count=page.locator('.inspiration-count').first(),before=await count.textContent();
+ await pressLoadMore(page);await expect(cards).toHaveCount(60);expect(chunks.length).toBeGreaterThan(0);expect(rows).toHaveLength(1);
+ await expect(count,'the summary counted what the index counts').toHaveText(before);
  // A query matches the notes, so it asks for every section it does not have yet; a section is never fetched twice.
  await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(chunks)).toEqual(beyondFirstPage);
  await expect(cards.filter({has:page.locator('a[href="/zh/inspiration/linear"]')})).toHaveCount(1);expect(chunks.length).toBe(beyondFirstPage.size);

@@ -13,7 +13,12 @@ const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 export const pageSize = 30;
 // What the tabs, counts, sort orders, topics, pack and prev/next order need without the record itself.
 // `rank`, `by` and `gallery` are the default Curated order's inputs, computed here at build time (scripts/library-rank.mjs).
-export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'rank', 'by', 'gallery'];
+// `translations` keeps only the languages whose text is a draft (RFC-005 §3.5), so the browser can leave those references
+// out where drafts are hidden; a published or reviewed translation needs nothing.
+export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'rank', 'by', 'gallery', 'translations'];
+const draftsOf = r => { const d = Object.entries(r.translations ?? {}).filter(([, v]) => v?.status === 'draft'); return d.length ? Object.fromEntries(d.map(([l]) => [l, { status: 'draft' }])) : undefined; };
+// Whether a page in `locale` lists a reference: a draft translation only where drafts show (src/i18n/translations.ts isDraft).
+export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'zh' || r.translations?.[locale]?.status !== 'draft';
 const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, the made-with-AI flag its corner label reads, and a text card's colour swatches (`palette`, a site with no share image). The notes, the other language and the rest of the
@@ -23,8 +28,20 @@ export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 
 export const cardLocales = { zh: ['zh'], en: ['en', 'zh'] };
 export const cardOf = (r, locale) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, r[k]]])), focus: { zh: cardLocales[locale].map(l => r.focus[l]).find(Boolean) } });
 // The index ships as columns, one array per row field, which gzips smaller than an object per row; `indexSource` rebuilds the rows.
-export const indexSource = (index, topics) => `const c=${JSON.stringify(rowFields.map(k => index.map(r => r[k] ?? null)))},k=${JSON.stringify(rowFields)};export const index=c[0].map((_,i)=>{const r={};k.forEach((f,j)=>{if(c[j][i]!==null)r[f]=c[j][i]});return r});export const topics=${JSON.stringify(topics)};`;
+// It is the one part of the browser's library that grows by a row per reference, so the home does not load it to render
+// (2026-12-10): it arrives with the reader's first interaction, or before the first render of any other view that lists rows.
+export const indexSource = index => `const c=${JSON.stringify(rowFields.map(k => index.map(r => r[k] ?? null)))},k=${JSON.stringify(rowFields)};export const index=c[0].map((_,i)=>{const r={};k.forEach((f,j)=>{if(c[j][i]!==null)r[f]=c[j][i]});return r});`;
+// What the home draws before the index arrives, the same for 100 references or 10,000: its first page's rows in order, how many
+// references it lists and how many each tab holds (the tabs are the sections with any). It depends on the language (a draft
+// translation is not listed where drafts are hidden), so it ships in that language's cards chunk, which the home loads anyway.
+export const homeSummary = (index, first, sectionOf, listed) => { const rows = index.filter(listed), counts = {};
+  for (const r of rows) counts[sectionOf(r)] = (counts[sectionOf(r)] ?? 0) + 1;
+  const row = new Map(index.map(r => [r.id, r]));
+  return { first: first.items.map(r => row.get(r.id)), total: rows.length, counts }; };
+// `all` is how many references the library has; the topics are hand-written and few.
+export const homeSource = (all, topics, ssr = false) => `${ssr ? `export{index}from${JSON.stringify(`${prefix}rows`)};` : 'export const index=null;'}export const loadIndex=()=>import(${JSON.stringify(`${prefix}rows`)});export const all=${all};export const topics=${JSON.stringify(topics)};`;
 const empty = { items: [], previews: {}, media: {} };
+const prefix = 'virtual:inspiration/', resolved = '\0' + prefix;
 
 const block = (source, name) => { const start = source.indexOf(`export const ${name} = `); if (start < 0) throw new Error(`${name} is not in inspiration-data.ts`); const from = source.indexOf('[', start); return JSON.parse(source.slice(from, source.indexOf('\n];', from) + 2)); };
 export const libraryFiles = ['inspiration-data.ts', 'link-previews.json', 'x-media.json'].map(f => path.join(src, f));
@@ -33,30 +50,36 @@ export function readLibrary(dir = src) {
   return { items: block(source, 'inspirationItems'), topics: block(source, 'inspirationTopics'), previews: json('link-previews.json'), media: json('x-media.json') };
 }
 
-// `first` is the home's default order (Curated, src/curated-order.ts, as InspirationPage sorts) cut at one page,
-// leaving out what the home does not list (`onHome`: an own-page section such as Videos);
+// `firsts` is each language's home in its default order (Curated, src/curated-order.ts, as InspirationPage sorts) cut at one
+// page, leaving out what the home does not list (`onHome`: an own-page section such as Videos; `listed`: a draft translation
+// where drafts are hidden); `first` is those pages together, for a card opened before its section is here;
 // each section chunk keeps file order and carries its own link previews and X media, so nothing per reference ships twice
 // except the first page, which its section repeats.
-export function splitReferences(items, sectionOf, { previews = {}, media = {}, onHome = () => true, ranks = rankLibrary(items, sectionOf, readScores()) } = {}) {
+export function splitReferences(items, sectionOf, { previews = {}, media = {}, onHome = () => true, listed = {}, ranks = rankLibrary(items, sectionOf, readScores()) } = {}) {
   const part = list => ({ items: list, previews: Object.fromEntries(list.flatMap(r => previews[r.id] ? [[r.id, previews[r.id]]] : [])), media: Object.fromEntries(list.flatMap(r => media[r.id] ? [[r.id, media[r.id]]] : [])) });
-  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
+  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
   for (const r of items) (sections[sectionOf(r)] ??= []).push(r);
+  const firsts = Object.fromEntries(Object.keys(cardLocales).map(l => [l, curatedOrder(index.filter(r => onHome(r) && (listed[l] ?? (() => true))(r)), sectionOf).slice(0, pageSize).map(r => record.get(r.id))]));
   return {
     index,
-    first: part(curatedOrder(index.filter(onHome), sectionOf).slice(0, pageSize).map(r => record.get(r.id))),
+    first: part([...new Set(Object.values(firsts).flat())]),
+    firsts: Object.fromEntries(Object.entries(firsts).map(([l, list]) => [l, part(list)])),
     sections: Object.fromEntries(Object.entries(sections).map(([id, list]) => [id, part(list)])),
     all: part(items),
   };
 }
 
-const prefix = 'virtual:inspiration/', resolved = '\0' + prefix;
 export const moduleSource = part => `export const items=${JSON.stringify(part.items)};export const previews=${JSON.stringify(part.previews)};export const media=${JSON.stringify(part.media)};`;
 // A card's link preview is its picture and size; the title, description and date are for the detail, which has the full record.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
-export const cardsSource = (part, locale) => moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale)), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) });
-export function inspirationPlugin() {
+export const cardsSource = (part, locale, summary = null) => moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale)), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) }) + `export const summary=${JSON.stringify(summary)};`;
+// `showDrafts` is the build's (vite.config.ts): production leaves draft translations off the home's first page and counts.
+export const libraryOptions = (pageOf, showDrafts) => { const onHome = r => !pageOf(r); return { onHome, listed: Object.fromEntries(Object.keys(cardLocales).map(l => [l, listedIn(l, showDrafts)])) }; };
+export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
-  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(); return { ...splitReferences(lib.items, sectionOf, { ...lib, onHome: r => !pageOf(r) }), topics: lib.topics, sectionOf }; })();
+  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
+    const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
+    return { ...split, summaries, topics: lib.topics, sectionOf }; })();
   return {
     name: 'variant-inspiration-split',
     resolveId(id) { if (id.startsWith(prefix)) return '\0' + id; },
@@ -65,13 +88,16 @@ export function inspirationPlugin() {
       if (!id.startsWith(resolved)) return;
       for (const f of libraryFiles) this.addWatchFile(f);
       const what = id.slice(resolved.length), s = await data();
-      if (what === 'index') return indexSource(s.index, s.topics);
+      // `home` is in every page's script; `rows`, the index, is its own chunk in the browser and part of `home` in the SSR build.
+      if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
+      if (what === 'rows') return indexSource(s.index);
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.
       if (what === 'initial') return moduleSource(options?.ssr ? s.all : empty);
       if (what === 'cards') return `export const loadCards=l=>({${Object.keys(cardLocales).map(l => `${JSON.stringify(l)}:()=>import(${JSON.stringify(`${prefix}cards-${l}`)})`).join(',')}})[l]?.()??Promise.resolve(${JSON.stringify(empty)});`;
-      if (what.startsWith('cards-')) return cardsSource(options?.ssr ? empty : s.first, what.slice(6));
+      // A language's cards carry its home summary too; the SSR build has the whole index instead.
+      if (what.startsWith('cards-')) { const l = what.slice(6); return options?.ssr ? cardsSource(empty, l) : cardsSource(s.firsts[l] ?? empty, l, s.summaries[l] ?? null); }
       // `first` is the first page's full records, for a card opened before its section is here; sections are named by id.
       if (what === 'loader') return `export const loadSection=id=>({${[...Object.keys(s.sections), 'first'].map(k => `${JSON.stringify(k)}:()=>import(${JSON.stringify(prefix + (k === 'first' ? k : `section-${k}`))})`).join(',')}})[id]?.()??Promise.resolve(${JSON.stringify(empty)});`;
       if (what === 'first') return moduleSource(s.first);

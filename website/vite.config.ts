@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
     if (env[key]) process.env[key] = env[key];
   }
   return {
-    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin()],
+    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' })],
     // RFC-005 §3.5: draft translations stay out of production and show everywhere else.
     define: { __SHOW_TRANSLATION_DRAFTS__: JSON.stringify(process.env.VERCEL_ENV !== 'production'), __SHOW_CASES__: JSON.stringify(process.env.VERCEL_ENV !== 'production'),
       // The footer's © year is the year the site was built, so the prerendered HTML and the hydrated page agree.

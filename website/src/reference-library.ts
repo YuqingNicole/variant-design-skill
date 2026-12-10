@@ -1,11 +1,15 @@
 // The reference library as the browser sees it (TODO §6, 2026-11-13). `references` is a light row per published reference:
-// enough for the tabs, counts, sort orders, topics, the pack and the prev/next order. Full records sit in a store that fills
+// enough for the tabs, counts, sort orders, topics, the pack and the prev/next order. Those rows (the index) are the one part
+// that grows with the library, so the home renders without them (2026-12-10): until `loadIndex()` brings them, `references`
+// holds only the home's first page and `homeSummary` has the counts and tabs, both from the page's cards chunk (they depend on
+// the language: a draft translation is not listed where drafts are hidden); the reader's first interaction, `ensure()` and
+// every view that lists rows load the index first. The SSR build has it from the start. Full records sit in a store that fills
 // one section at a time from hashed chunks (every record is there from the start in the SSR build, so the prerendered HTML is
 // complete). The home's first page arrives first as cards: a row plus what its card draws, in the page's language
 // (`useCards`, 2026-11-28); a card's full record, notes included, comes when it is opened or searched.
 // scripts/inspiration-split.mjs serves all of it from inspiration-data.ts.
 import type { inspirationItems as links, inspirationTopics as topicList } from './inspiration-data';
-import { index, topics } from 'virtual:inspiration/index';
+import { index as ssrIndex, loadIndex as importIndex, all as libraryTotal, topics } from 'virtual:inspiration/home';
 import * as initial from 'virtual:inspiration/initial';
 import { loadSection } from 'virtual:inspiration/loader';
 import { loadCards } from 'virtual:inspiration/cards';
@@ -28,10 +32,18 @@ export const inspirationTopics:typeof topicList=topics;
 // The SSR build checks the registry (a bad record fails the build); the browser trusts the file that check passed, so the
 // home's script does not carry the checker (2026-11-28).
 const registry=import.meta.env.SSR?parseRegistry(records):records as RegistryRecord[];
-const ids=new Set(index.map(r=>r.id));for(const r of registry){if(ids.has(r.id))throw new Error(`Reference id already exists: ${r.id}`);ids.add(r.id)}
 export const authorizedReferences=registry.filter((r):r is Authorized=>r.status==='published');
 export const withdrawnReferences=registry.filter((r):r is Withdrawn=>r.status==='withdrawn');
-export const references:Row[]=[...index,...authorizedReferences];
+const withIndex=(index:Row[])=>{const ids=new Set(index.map(r=>r.id));for(const r of registry){if(ids.has(r.id))throw new Error(`Reference id already exists: ${r.id}`);ids.add(r.id)}return [...index,...authorizedReferences]};
+// The home's first render without the index: its first page's rows in order, how many references it lists and how many each tab holds.
+export type HomeSummary={first:Row[];total:number;counts:Record<string,number>};
+export let homeSummary:HomeSummary={first:[],total:0,counts:{}};
+export let references:Row[]=ssrIndex?withIndex(ssrIndex):[...authorizedReferences];
+let ready=Boolean(ssrIndex);
+// False only in the browser before the index arrives; then `references` is the home's first page, nothing more.
+export const indexReady=()=>ready;
+// How many references the library has, without the index.
+export const referenceCount=()=>ready?references.length:libraryTotal+authorizedReferences.length;
 export const referencesFor=(locale:Locale)=>references.filter(r=>showDrafts||!isDraft(r,locale));
 export const permissionOf=(item:{source:string})=>item.source==='permission'?(item as Authorized):undefined;
 
@@ -45,13 +57,17 @@ export const cardOf=(id:string):Reference|Card|undefined=>store.get(id)??cards.g
 // The home's first page as cards, fetched once; main.tsx starts it beside the page's script so it is not a second round trip.
 let cardsLoading:Promise<void>|undefined;
 // A card's preview is only its picture (scripts/inspiration-split.mjs), so it never replaces one a full record brought.
-export const useCards=(locale:Locale)=>cardsLoading??=loadCards(locale).then(part=>{for(const c of part.items as unknown as Card[]){const row=rows.get(c.id);if(row)cards.set(c.id,{...row,...c});if(store.has(c.id))continue;if(part.previews[c.id])previews[c.id]=part.previews[c.id];if(part.media[c.id])media[c.id]=part.media[c.id]}version++;listeners.forEach(fn=>fn())},()=>{cardsLoading=undefined});
+// Without the index, the cards bring the home's rows and summary first; a failed fetch falls back to the index.
+export const useCards=(locale:Locale)=>cardsLoading??=loadCards(locale).then(part=>{const summary=(part as {summary?:HomeSummary|null}).summary;if(summary&&!ready){homeSummary=summary;references=[...summary.first,...authorizedReferences];rows=new Map(references.map(r=>[r.id,r]))}for(const c of part.items as unknown as Card[]){const row=rows.get(c.id);if(row)cards.set(c.id,{...row,...c});if(store.has(c.id))continue;if(part.previews[c.id])previews[c.id]=part.previews[c.id];if(part.media[c.id])media[c.id]=part.media[c.id]}version++;listeners.forEach(fn=>fn())},()=>{cardsLoading=undefined;return loadIndex().catch(()=>{})});
 export const previewOf=(id:string):Preview|undefined=>previews[id];
 export const mediaOf=(id:string):XMedia|undefined=>media[id];
 export const loadedReferences=()=>references.flatMap(r=>store.get(r.id)??[]);
 export const loaded=(ids:Iterable<string>)=>{for(const id of ids)if(rows.has(id)&&!store.has(id))return false;return true};
-const rows=new Map(references.map(r=>[r.id,r])),loading=new Map<string,Promise<void>>(),listeners=new Set<()=>void>();
+let rows=new Map(references.map(r=>[r.id,r]));const loading=new Map<string,Promise<void>>(),listeners=new Set<()=>void>();
 let version=0;
+// Fetched once; a failure is forgotten so the next call tries again, and shows as a failed chunk until then.
+let indexLoading:Promise<void>|undefined;
+export const loadIndex=():Promise<void>=>ready?Promise.resolve():indexLoading??=importIndex().then(m=>{references=withIndex(m.index);rows=new Map(references.map(r=>[r.id,r]));ready=true;failed.delete('index');version++;listeners.forEach(fn=>fn())},error=>{indexLoading=undefined;failed.add('index');console.error('Reference index failed to load');version++;listeners.forEach(fn=>fn());throw error});
 export const subscribe=(fn:()=>void)=>{listeners.add(fn);return()=>{listeners.delete(fn)}};
 export const snapshot=()=>version;
 // A section is fetched once; a failed fetch is forgotten so the next request tries again, and nothing renders for its records until then.
@@ -62,10 +78,10 @@ function load(section:string){let p=loading.get(section);if(!p){p=loadSection(se
 export const chunkFailed=()=>failed.size>0;
 // Resolves once every listed id that has a row has its record. A first-page card whose section is not otherwise asked for
 // fetches the first page's records (one small chunk) rather than its whole section.
-export function ensure(ids:Iterable<string>){const sections=new Set<string>(),first:Row[]=[];
+export function ensure(ids:Iterable<string>):Promise<void>{if(!ready){const list=[...ids];return loadIndex().then(()=>ensure(list),()=>{})}const sections=new Set<string>(),first:Row[]=[];
  for(const id of ids){const row=rows.get(id);if(!row||store.has(id))continue;if(cards.has(id))first.push(row);else sections.add(sectionOf(row))}
  const covered=(r:Row)=>sections.has(sectionOf(r))||loading.has(sectionOf(r));
  if(first.every(covered))for(const r of first)sections.add(sectionOf(r));else sections.add('first');
  // Failures resolve rather than reject: callers read `chunkFailed()` and the store re-renders, so no caller is left waiting on a rejected promise.
  return Promise.all([...sections].map(load)).then(()=>{},()=>{})}
-export const ensureAll=()=>ensure(rows.keys());
+export const ensureAll=():Promise<void>=>ready?ensure(rows.keys()):loadIndex().then(ensureAll,()=>{});
