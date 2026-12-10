@@ -432,7 +432,11 @@ test('listed authors are searched first, in batches X still answers, without aut
   // must be ones the library does not have yet, and each batch scrolls four screens so a quieter maker's post is not crowded out.
   const library = new Set(['nexoxh', 'niceaunties', 'antrofrog', 'mxvdxn', 'henrydaubrez', 'kellyeld', 'lordofacca', 'anuragteewari', 'agonyframe', 'haileyailabs', 'jaiostds', 'artedeingenio', 'japan_nobunaga', '99bubbls']);
   const searched = planSearches(config, { now, inLibrary: library }).filter(s => s.kind === 'authors');
-  assert.ok(searched.flatMap(s => s.handles).length >= 40, 'at least 40 listed makers are not in the library yet');
+  // 2026-12-10 the owner cut six listed makers whose posts were mostly model tests and sponsored showcases (37 left).
+  assert.ok(searched.flatMap(s => s.handles).length >= 35, 'at least 35 listed makers are not in the library yet');
+  for (const handle of ['Diesol', 'cfryant', 'studio_oneroom', 'JoshDaws', 'BGKuaci', 'NVTDanh', 'AI_employee_', '__ramu0e__', 'lmlm1523', 'FlowMinds_AI'])
+    assert.match(config.skipHandles.find(e => e.handle === handle)?.reason ?? '', /owner 2026-12-10/, handle);
+  assert.ok(config.authors.list.some(a => a.handle === 'RatteSub'), 'RatteSub stays: one of its posts was accepted');
   assert.ok(searched.every(s => s.screens === 4));
   assert.ok(config.authors.days >= 14, 'listed makers post every week or two, so their window is longer than the keyword one');
   for (const a of config.authors.list.filter(a => a.added === '2026-12-06')) assert.match(a.from, /followed by @|keyword test|known AI filmmaker/, `@${a.handle} says where it was found`);

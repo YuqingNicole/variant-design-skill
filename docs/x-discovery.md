@@ -98,3 +98,12 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 ## 代码成片（2026-12-08）
 
 维护者 2026-12-08 要求视频页收一批 X 上的 code-to-video 作品：AI 写代码渲染出来、不用图像或视频模型的片子。这一类用单独的标签 `Code to video`（页面上叫“代码成片”），首批 11 条手工挑选。它只手工添加：标签不在 `x-publish.mjs` 的 `TAGS` 里（单列为 `CODE_TAG`），周扫描的筛选规则没改，仍把纯代码渲染的视频挡在外面。挑选时沿用原有规则：不收同人 IP、不收中文视频、不收仓库合集和教程帖。要不要让周扫描也收这一类，另行决定。
+
+## 去掉模型测试和推广账号（2026-12-10）
+
+维护者 2026-12-10 点名 11 个账号：12 月 8 日到 10 日的每日跑里它们的帖子大多被按模型测试、赞助展示、教程或产品推广否决。按 `x-post-inbox.json` 里的记录逐个看：
+
+- **移出名单并进 `skipHandles`（6 个）**：@Diesol（3 条全是 `promo`：HappyWan 测试、Seedance 4K 额度测试、Claude MCP 剪辑工作流）、@cfryant（3 条全拒：Wan 4.0 模型帖、拿别人 TikTok 做底的 `not-original`、21/40 的特效测试）、@studio_oneroom（2 条模型测试 `promo`，1 条维护者从待审拒）、@JoshDaws（4 条全拒：CapCut 出品的剧集、第 5 集预告、Seedance 赞助展示、维护者拒的第 4 集）、@BGKuaci（2 条：CapCut 里的 Seedance 推广，维护者拒的系列终章）、@NVTDanh（1 条：讲 AI 公司创作者计划的科普动画）。都没有被收过的作品。
+- **只进 `skipHandles`（4 个，本来就不在名单里，从关键词搜索进来）**：@AI_employee_（Claude Code 导 Premiere 的工作流讲解）、@__ramu0e__（自家 LLM 的产品演示）、@lmlm1523（付费课程招生）、@FlowMinds_AI（自家桌面应用发版），各 1 条，都是 `promo`。
+- **留下（1 个）**：@RatteSub，3 条里 2 条被否（#PR 提示词教程、获奖字卡），但《Ceres Heart》第 6 集这次重筛被收（`x-rattesub-838855`）。配置里没有降权的字段；它进了库，名单搜索和预过滤本来就跳过库里的作者，等于不再搜它。
+

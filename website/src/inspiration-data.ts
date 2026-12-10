@@ -11710,39 +11710,6 @@ export const inspirationItems = [
     "ai": true
   },
   {
-    "id": "x-chrisgwinnla-915877",
-    "name": "Javelina – Quest of the Shadow Realm",
-    "category": "practice",
-    "tag": "Live-action style",
-    "url": "https://x.com/ChrisGwinnLA/status/2123595377198915877",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：用AI重造一部80年代剑与魔法B级片，两位女蛮族战士争夺巫师的活水晶。素材：洋红色片名字卡、火把照亮的城寨、长矛抵喉的对峙、举火把穿越洞穴的女战士、石墙边的搏斗，结尾女战士持矛立于紫色天空下的尖塔与骷髅堆上。手法：统一的胶片颗粒和暖火光对冷蓝夜色的调色，复古片名字体，按预告片节奏剪辑镜头，让整部作品像一部老片。",
-      "en": "Idea: An AI-made 80s sword-and-sorcery B-movie in which two barbarian women race for a wizard's living crystal. Elements: a magenta title card, a torchlit stronghold, a spear held to a throat, a warrior crossing a cave with a torch, a fight by a stone wall, and an ending with her holding a spear on a skull pile under spires and a purple sky. Technique: consistent film grain, warm torchlight against cool blue night, a retro title font and trailer-paced cuts make it read as an old film."
-    },
-    "application": {
-      "zh": "复古类型片短片：统一颗粒、调色和片名字体，让AI镜头读起来像同一部老电影。",
-      "en": "Retro genre shorts: keep one grain, grade and title font so AI shots read as a single vintage film."
-    },
-    "publisher": "Christopher Gwinn | Grindhouse Glitch (@ChrisGwinnLA)",
-    "kind": "social-post",
-    "designer": "Christopher Gwinn | Grindhouse Glitch",
-    "checkedAt": "2026-12-10",
-    "addedAt": "2026-12-10T01:01:23.038Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2123595377198915877",
-      "author": "Christopher Gwinn | Grindhouse Glitch",
-      "handle": "ChrisGwinnLA",
-      "date": "2026-11-20",
-      "lang": "en",
-      "text": "Javelina - Quest of the Shadow Realm: In a savage age of steel and sorcery, two lady barbarian warriors race to the fortress of the wizard Durnoc; Javelina, to destroy the living crystal that could enslave the world, and Vanta, to steal its power and conquer all. Only one will…",
-      "hasMedia": true
-    },
-    "ai": true
-  },
-  {
     "id": "x-kubai087-411669",
     "translations": {
       "en": {
@@ -11778,6 +11745,105 @@ export const inspirationItems = [
       "text": "今天看到最惊艳的效果\n\n把肌理渐变和 ASCII 结合的非常好，作者是 @nickch",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-chrisgwinnla-156701",
+    "name": "Treasure of the Himalayas, Part One",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/ChrisGwinnLA/status/2121834058267156701",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用 AI 做一部以假乱真的 1960 年代特艺七彩科幻冒险长片的第一部分。 素材：山林中奔跑的男孩与卡其装探险家；书房里轮椅上的老人与两名男子；哥特式厅堂中守灵的黑衣女子；马车中戴黑帽的女子与打瞌睡的大胡子男人；尘土弥漫的岩洞塌方。 手法：统一的胶片颗粒、高饱和特艺七彩色调和 60 年代服化道，让同一组角色贯穿多场戏；按片段剪成 8.5 分钟的连续叙事。",
+      "en": "Idea: The first part of a feature-length AI film that passes as a 1960s Technicolor sci-fi adventure. Elements: a boy running through mountain forest ahead of khaki-clad explorers; an old man in a wheelchair with two men in a library; a woman in black at a wake in a Gothic hall; the same woman in a black hat beside a dozing bearded man in a carriage; a cave collapsing in dust. Technique: consistent film grain, saturated Technicolor grading and 60s costume and set design carry one cast across many scenes, cut into an 8.5-minute continuous narrative."
+    },
+    "application": {
+      "zh": "复古风格 AI 短片：锁定一个具体年代的胶片质感与调色，让所有镜头统一在同一种'片源'里。",
+      "en": "Retro-styled AI films: lock every shot to one specific era's film stock and grade so the whole piece reads as a single source."
+    },
+    "publisher": "Christopher Gwinn | Grindhouse Glitch (@ChrisGwinnLA)",
+    "kind": "social-post",
+    "designer": "Christopher Gwinn | Grindhouse Glitch",
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T03:56:36.352Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121834058267156701",
+      "author": "Christopher Gwinn | Grindhouse Glitch",
+      "handle": "ChrisGwinnLA",
+      "date": "2026-11-15",
+      "lang": "en",
+      "text": "The full 8.5 minute edit of part one of Treasure Of The Himalayas, a feature length, 1960s-style, Technicolor Sci-Fi Adventure AI film produced by @PeterHyoguchi and myself. \n\nWe are currently on the hunt for investors - hopefully we can make the entire film in 2027! \n\nMade with…",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-uncanny_harry-809962",
+    "name": "A fisherman's story: an AI drama without guns or spaceships",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/Uncanny_Harry/status/2123029861769809962",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：回应“不拍飞船和枪”的挑战，用AI拍一部以情感取胜的短片。素材：黑白画面里，一位满脸胡须的渔夫站在海边山坡的墓地中；从网底仰拍的渔网；昏暗屋内的独白；夜里提灯照着的帆船甲板；他和一位年轻女子温柔相视；最后是他含泪的特写。手法：全片统一的高反差黑白调色，用同一张主角脸串起各场景，在宽景（墓地、船）和人物脸部特写之间交替推进情绪。",
+      "en": "Idea: Answering a challenge to make an AI film without spaceships or guns, a short built on emotion. Elements: In black and white, a bearded fisherman stands in a hillside graveyard by the sea; a fishing net shot from below; a monologue in a dim room; a sailboat deck at night lit by a lantern; a tender moment with a young woman; a closing close-up of him in tears. Technique: A single high-contrast black-and-white grade, one consistent lead face carrying every scene, and cuts that alternate wide settings (graveyard, boat) with intimate face close-ups to build emotion."
+    },
+    "application": {
+      "zh": "AI剧情短片：用统一的黑白调色和同一张主角脸，把零散的生成镜头连成一个有情感的故事",
+      "en": "AI drama shorts: use one monochrome grade and a consistent lead face to tie generated shots into a single emotional story"
+    },
+    "publisher": "Uncanny Harry AI (@Uncanny_Harry)",
+    "kind": "social-post",
+    "designer": "Uncanny Harry AI",
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T03:56:36.477Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2123029861769809962",
+      "author": "Uncanny Harry AI",
+      "handle": "Uncanny_Harry",
+      "date": "2026-11-18",
+      "lang": "en",
+      "text": "My mate Diane Laidlaw recently challenged fellow AI filmmakers to make something without a spaceships or guns, I decided to take her take her up on it. With this film I wanted to make something that provoked the emotions, something that's not the typical subject matter of AI…",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-rattesub-838855",
+    "name": "Ceres Heart Ep. 6: The Angel Snaps for the First Time",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/RatteSub/status/2121868688244838855",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一直笑着原谅别人拿走自己颜色的天使 Latte，在镜中的自己把手伸向好友 Pii时第一次爆发。素材：①银发双马尾天使在彩虹云海中伸手，字幕“飞吧，Ceres Heart！” ②灰色闪回中的人影 ③光芒中变身 ④红色与紫色两个 Latte以剑交锋，各持一颗心 ⑤玫瑰丛前的云朵生物 Pii与小仙子 ⑥星空舞台上的结尾歌曲。手法：作者说本集大量使用Claude Fable；固定的系列标志、集数卡和Ratte签名，用颜色区分情绪（失色的灰、对峙的红紫、舞台的彩光）。",
+      "en": "Idea: Latte, an angel who has always smiled and forgiven others for taking her colours, snaps for the first time when her mirror self reaches for her friend Pii. Elements: ① a silver-haired angel with twin tails reaches out over a rainbow sea of clouds, captioned \"Fly, Ceres Heart!\" ② a figure in a grey flashback ③ a transformation in a burst of light ④ a red Latte and a purple Latte clash with swords, each holding a heart ⑤ Pii, a cloud creature, with a small fairy in front of roses ⑥ a closing song on a starry stage. Technique: the author says the episode makes heavy use of Claude Fable; the series logo, episode card and Ratte signature stay fixed, and colour carries the mood (drained grey, a red-against-purple standoff, colourful stage lights)."
+    },
+    "application": {
+      "zh": "AI动画连载：用固定的标志、集数卡和配色规则把每一集串成同一个系列",
+      "en": "AI animated series: keep a fixed logo, an episode card and colour rules for each mood so every episode reads as the same series"
+    },
+    "publisher": "Ratte*【らて☕】🎬AI動画クリエイター (@RatteSub)",
+    "kind": "social-post",
+    "designer": "Ratte*【らて☕】🎬AI動画クリエイター",
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T04:00:37.774Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121868688244838855",
+      "author": "Ratte*【らて☕】🎬AI動画クリエイター",
+      "handle": "RatteSub",
+      "date": "2026-11-15",
+      "lang": "ja",
+      "text": "🌈第6話　天使、はじめてブチギレる。🌈\n\n今回は、いま話題の「Claude Fable」をがっつり使って作ったよ🤖\n\n色を取られても、いつも笑って許してきた、らて・・・\nでも、鏡のらての手が、ついにピィにまで伸びて・・・？！\n果たして、らては本当の気持ちをぶつけられるのか？！…",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
