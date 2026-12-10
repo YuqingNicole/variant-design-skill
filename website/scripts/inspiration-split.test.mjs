@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, moduleSource, pageSize, readLibrary, rowFields, splitReferences } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, splitReferences } from './inspiration-split.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const library = readLibrary(), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
@@ -45,18 +45,20 @@ test('the browser gets cards for the first page and the SSR build the whole libr
   const context = { addWatchFile() {} }, load = (name, ssr = false) => plugin.load.call(context, '\0virtual:inspiration/' + name, { ssr });
   assert.equal(await load('initial'), moduleSource({ items: [], previews: {}, media: {} }));
   assert.equal(await load('initial', true), moduleSource(split.all));
-  for (const locale of Object.keys(cardLocales)) assert.equal(await load(`cards-${locale}`), cardsSource(split.first, locale), locale);
+  for (const locale of Object.keys(cardLocales)) {
+    assert.equal(await load(`cards-${locale}`), cardsSource(split.firsts[locale], locale, homeSummary(split.index, split.firsts[locale], sectionOf, r => !pageOf(r))), locale);
+    assert.equal(await load(`cards-${locale}`, true), cardsSource({ items: [], previews: {}, media: {} }, locale), `${locale} SSR`);
+  }
   assert.ok((await load('cards')).includes('import("virtual:inspiration/cards-zh")'));
   assert.equal(await load('first'), moduleSource(split.first));
   const loader = await load('loader');
   for (const section of Object.keys(split.sections)) assert.ok(loader.includes(`import("virtual:inspiration/section-${section}")`), section);
   assert.ok(loader.includes('"first":()=>import("virtual:inspiration/first")'));
   assert.ok(!Object.keys(split.sections).includes('first'), 'no section may be called first');
-  const summary = homeSummary(split.index, split.first, sectionOf, r => !pageOf(r));
   assert.equal(await load('rows'), indexSource(split.index));
-  assert.equal(await load('home'), homeSource(summary, library.topics));
-  assert.ok(!(await load('home')).includes(JSON.stringify(split.index.at(-1).name)) || split.first.items.some(r => r.id === split.index.at(-1).id), 'the browser\'s home module has no index');
-  assert.equal(await load('home', true), homeSource(summary, library.topics, true));
+  assert.equal(await load('home'), homeSource(split.index.length, library.topics));
+  assert.ok(!(await load('home')).includes(JSON.stringify(split.index.at(-1).id)), 'the browser\'s home module has no index');
+  assert.equal(await load('home', true), homeSource(split.index.length, library.topics, true));
   assert.ok((await load('home', true)).startsWith('export{index}from"virtual:inspiration/rows";'), 'the SSR build has the index from the start');
   assert.equal(plugin.resolveId('./inspiration-data'), undefined);
 });
@@ -68,17 +70,33 @@ test('the index module rebuilds exactly the rows it was given', async () => {
 
 // The home renders from the summary until the index arrives (reference-library.ts), so the summary must say what the index would.
 test('the home summary gives the first page, the counts and the tabs the full index gives', async () => {
-  const listed = split.index.filter(r => !pageOf(r)), summary = homeSummary(split.index, split.first, sectionOf, r => !pageOf(r));
+  const listed = split.index.filter(r => !pageOf(r)), summary = homeSummary(split.index, split.firsts.en, sectionOf, r => !pageOf(r));
   assert.deepEqual(summary.first.map(r => r.id), split.first.items.map(r => r.id));
   for (const r of summary.first) assert.deepEqual(r, split.index.find(x => x.id === r.id));
   assert.equal(summary.total, listed.length);
-  assert.equal(summary.all, split.index.length);
   for (const s of sections) assert.equal(summary.counts[s.id] ?? 0, listed.filter(r => sectionOf(r) === s.id).length, s.id);
   assert.deepEqual(sections.filter(s => summary.counts[s.id]).map(s => s.id), activeSections(listed).map(s => s.id));
-  const mod = await import('data:text/javascript,' + encodeURIComponent(homeSource(summary, library.topics).replace(/export const loadIndex=[^;]*;/, '')));
+  const mod = await import('data:text/javascript,' + encodeURIComponent(homeSource(split.index.length, library.topics).replace(/export const loadIndex=[^;]*;/, '')));
   assert.equal(mod.index, null);
-  assert.deepEqual(mod.home, JSON.parse(JSON.stringify(summary)));
+  assert.equal(mod.all, split.index.length);
   assert.deepEqual(mod.topics, library.topics);
+  const cards = await import('data:text/javascript,' + encodeURIComponent(cardsSource(split.firsts.en, 'en', summary)));
+  assert.deepEqual(cards.summary, JSON.parse(JSON.stringify(summary)));
+});
+
+// Production hides draft translations (RFC-005 §3.5): the rows say which, and an English home's first page, counts and tabs
+// leave them out, as referencesFor does once the index is here. Chinese lists everything; previews list drafts too.
+test('a draft translation is flagged in its row and left off that language\'s home where drafts are hidden', () => {
+  const drafts = library.items.filter(r => r.translations?.en?.status === 'draft');
+  for (const r of split.index) assert.deepEqual(r.translations, drafts.some(d => d.id === r.id) ? { en: { status: 'draft' } } : undefined, r.id);
+  const options = libraryOptions(pageOf, false), prod = splitReferences(library.items, sectionOf, { ...library, ...options });
+  const shown = r => !pageOf(r) && !drafts.some(d => d.id === r.id), en = homeSummary(prod.index, prod.firsts.en, sectionOf, r => options.onHome(r) && options.listed.en(r));
+  assert.deepEqual(prod.firsts.en.items.map(r => r.id), curatedOrder(prod.index.filter(shown), sectionOf).slice(0, pageSize).map(r => r.id));
+  assert.equal(en.total, prod.index.filter(shown).length);
+  for (const s of sections) assert.equal(en.counts[s.id] ?? 0, prod.index.filter(r => shown(r) && sectionOf(r) === s.id).length, s.id);
+  assert.deepEqual(prod.firsts.zh.items.map(r => r.id), split.first.items.map(r => r.id));
+  for (const id of [...prod.firsts.zh.items, ...prod.firsts.en.items].map(r => r.id)) assert.ok(prod.first.items.some(r => r.id === id), `${id} is in the first chunk`);
+  assert.ok(listedIn('en', true)(drafts[0] ?? {}), 'previews list drafts');
 });
 
 test('a card carries its link, its post or video and the focus line in one language, nothing else', () => {
@@ -92,7 +110,7 @@ test('a card carries its link, its post or video and the focus line in one langu
 // The point of the split: what the home script carries does not grow with the library (TODO §6), nor with a long note.
 // Since 2026-12-10 that includes the index: the home ships a fixed summary and one page of cards, and the index loads later.
 const homeKb = (lib, locale) => { const onHome = r => !pageOf(r), parts = splitReferences(lib.items, sectionOf, { ...lib, onHome });
-  return gzipKb(homeSource(homeSummary(parts.index, parts.first, sectionOf, onHome), lib.topics)) + gzipKb(cardsSource(parts.first, locale)); };
+  return gzipKb(homeSource(parts.index.length, lib.topics)) + gzipKb(cardsSource(parts.firsts[locale], locale, homeSummary(parts.index, parts.firsts[locale], sectionOf, onHome))); };
 // 16: measured 11.6 (en) and 12.5 (zh) KB at 384 references; gzip on CI's x64 runners comes out about 0.35 KB larger than on
 // arm64 Macs. The line was 24 while the index shipped with the home. The Playwright home budget is the real guard.
 test('the home script carries a fixed summary and one page of cards, not the library', () => {

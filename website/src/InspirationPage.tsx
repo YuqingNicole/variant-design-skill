@@ -235,6 +235,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // grid on a tall screen that asks for a second page by itself. Until the index is here that view shows the first page's rows.
  const pastDefault=sort!=='default'||Boolean(query||topic||type)||pageNo>1||visible>pageSize||Object.keys(selection).length>0;
  useEffect(()=>{if(pending&&pastDefault)void loadIndex().catch(()=>{})},[pending,pastDefault]);
+ // A render that came without `prepare` (no summary yet) has nothing to show until the index is here.
+ useEffect(()=>{if(pending&&!homeSummary.total)void loadIndex().catch(()=>{})},[]);
  function useReference(item:Item){setNotice('');setPrompt(fl('useReference')(item))}
  async function copy(){try{await navigator.clipboard.writeText(prompt);setNotice(l('copied'))}catch{setNotice(l('copyManually'))}}
  useEffect(()=>{if(detail&&!withdrawn&&!all.some(i=>i.id===detail))history.replaceState(null,'',localePath('/',language)+location.search)},[detail]);
