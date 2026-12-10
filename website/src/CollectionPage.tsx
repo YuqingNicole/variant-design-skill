@@ -11,6 +11,8 @@ import { proxied } from './image-proxy';
 import { visibleCollections, collectionBySlug, collectionState, minimumReviewed, indexTranslations } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
+import { topicBySlug } from './topics';
+import { TopicPage } from './TopicPage';
 import './content-pages.css';
 import './collections.css';
 const facets = facetData as Record<string, ReferenceFacets>;
@@ -29,8 +31,11 @@ const reviewedCount = { zh: (n: number) => `${n} 条已核对，满 ${minimumRev
 
 // Before the first render: the full records of the collection's members (the SSR build has them all).
 // The index shows each collection's first member as its cover.
-export function prepare(slug: string) { const c = collectionBySlug(slug);
-  return ensure(c ? collectionState(c, facets, references).members : visibleCollections(facets, references, showDrafts).flatMap(x => x.items.slice(0, 1))); }
+export function prepare(slug: string) { const c = collectionBySlug(slug), topic = shownTopic(slug);
+  return ensure(topic ? topic.examples.map(e => e.id) : c ? collectionState(c, facets, references).members : visibleCollections(facets, references, showDrafts).flatMap(x => x.items.slice(0, 1))); }
+// A decision topic shares the /collections address space. Production shows only one a person marked ready (the prerender has
+// already refused a ready topic that fails the gate, so the status is enough here); previews show drafts too.
+const shownTopic = (slug: string) => { const topic = topicBySlug(slug); return topic && (showDrafts || topic.status === 'ready') ? topic : undefined; };
 
 // Covers keep the shape of their media, clamped between 3:4 and 4:3, so the two-column feed staggers like a notes app;
 // a site preview or analysis card is 4:3. Runtime-derived, hence inline.
@@ -43,6 +48,10 @@ function Avatar({ id, label }: { id: string; label: string }) {
 }
 
 export function CollectionPage({ slug = '' }: { slug?: string }) {
+  const topic = shownTopic(slug);
+  return topic ? <TopicPage topic={topic} ready={topic.status === 'ready'}/> : <FacetCollectionPage slug={slug}/>;
+}
+function FacetCollectionPage({ slug }: { slug: string }) {
   const language = useLocale(); useSyncExternalStore(subscribe, snapshot, snapshot);
   const l = (k: keyof typeof m) => t(m[k], language), rows = referencesFor(language), [expanded, setExpanded] = useState(false);
   // Collection copy whose English is an unreviewed draft falls back to Chinese where drafts are hidden (production), as the

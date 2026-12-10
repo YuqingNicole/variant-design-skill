@@ -40,3 +40,18 @@
   .collection-title{padding-top:8px;font-size:14px}.collection-title b{font-size:17px;margin-bottom:2px}.collection-foot{font-size:12px}
   .collection-yours{padding-block:56px 64px}.collection-yours h2{font-size:32px}
 }
+/* Decision topics (TopicPage.tsx): the collection page's type and cards, plus sections, a "use / avoid" list under each card,
+   a table of observations that scrolls sideways on a phone, and the copyable brief. */
+.topic-section{padding-bottom:72px}.topic-section h2{font-size:32px;margin:0 0 var(--space-4)}.topic-section h3{font-size:24px;margin:var(--space-5) 0 var(--space-3)}
+.topic-lede{font-size:18px;line-height:1.7;max-width:680px;margin:0}.topic-note{color:var(--site-muted);line-height:1.75;max-width:680px;margin:0 0 var(--space-4)}
+.topic-approaches{margin:0;padding-left:1.4em;max-width:760px}.topic-approaches li{margin:0 0 var(--space-2);line-height:1.7;color:var(--site-muted)}.topic-approaches b{font-weight:500;color:var(--site-ink)}.topic-approaches small{white-space:nowrap}
+.topic-feed{columns:3;padding-bottom:0}
+.topic-when{margin:var(--space-2) 0 0;font-size:14px;line-height:1.65;color:var(--site-muted)}.topic-when dt{color:var(--site-ink);font-weight:500;margin-top:var(--space-2)}.topic-when dd{margin:0}
+.topic-table{overflow-x:auto;border-top:1px solid var(--site-line)}.topic-table table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.6}
+.topic-table :is(th,td){text-align:left;vertical-align:top;padding:var(--space-2) var(--space-3) var(--space-2) 0;border-bottom:1px solid var(--site-line)}.topic-table thead th{font-weight:500;color:var(--site-muted)}.topic-table tbody th{font-weight:500;white-space:nowrap}.topic-table td{color:var(--site-muted)}
+.topic-brief{max-width:760px;font-size:15px;line-height:1.75}
+.topic-copy{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font-size:16px;font-weight:500}
+.topic-notice{min-height:1.6em;font-size:13px;color:var(--site-muted)}
+.topic-guides{margin:0;padding-left:1.2em}.topic-guides li{margin:var(--space-2) 0;line-height:1.7}
+@media(max-width:1100px){.topic-feed{columns:2}}
+@media(max-width:600px){.topic-section{padding-bottom:48px}.topic-section h2{font-size:26px}.topic-page .topic-feed{columns:1}.topic-table table{min-width:640px}}
