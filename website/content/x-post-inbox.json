@@ -15995,6 +15995,45 @@
       "query": "hand-curated AI design batch 5 (2026-12-11)",
       "status": "review",
       "reason": "held for review, 32/45 on the design rubric: Midjourney v9 historiated initials (A–E) in a copperplate-engraving look; the scenes are inventive but the treatment is a pastiche of 17th–18th-century engraved initials, and B and E take a while to read as letters",
+      "draft": {
+        "id": "x-helloshinko-294861-01",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Engraved storybook initials made with Midjourney v9",
+        "category": "practice",
+        "tag": "Illustration",
+        "ai": true,
+        "url": "https://x.com/helloshinko/status/2130951249252294861/photo/1",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用版画风格的人物装饰首字母，让每个大写字母都容纳一个小故事。素材：①A：枝叶构成笔画，横画上站着一名水手，下方是海岸、帆船和一位女子 ②B：巫师坐在竖画顶端，侏儒蹲在碗形里 ③C：持剑女子立在字中，周围是骷髅和士兵 ④D：飞翔的天使和茛苕卷叶 ⑤E：恶魔与有翼人物攀附在卷叶上。手法：作者称用 Midjourney v9 生成；墨黑排线模仿铜版画，底色是做旧的米色纸，每个字母居中、大小一致。",
+          "en": "Idea: Engraving-style historiated initials, each capital holding a small story. Elements: ① A: foliage strokes, a sailor on the crossbar, a shore, a ship and a woman below ② B: a wizard on the stem, a gnome in the bowl ③ C: a woman with a sword, skulls, soldiers ④ D: flying angels and acanthus ⑤ E: devils and winged figures on scrolls. Technique: the maker says Midjourney v9; black copperplate-style hatching on aged cream paper, each letter centred at the same size."
+        },
+        "application": {
+          "zh": "首字母、书籍封面或品牌字标：让人物站在、坐在或攀附于笔画和字腔上，把一个字母变成一个场景。",
+          "en": "Drop caps, book covers or wordmarks: have figures stand, sit or climb on strokes and counters so one letter becomes a scene."
+        },
+        "publisher": "Shin Ko (@helloshinko)",
+        "kind": "social-post",
+        "designer": "Shin Ko",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2130951249252294861",
+          "author": "Shin Ko",
+          "handle": "helloshinko",
+          "date": "2026-12-10",
+          "lang": "en",
+          "text": "Generating custom lettering with midjourney v9. This is getting addicting.",
+          "hasMedia": true,
+          "photo": 1
+        }
+      },
       "reviewedAt": "2026-12-11",
       "decidedBy": "agent",
       "libraryScore": {
