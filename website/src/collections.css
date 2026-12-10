@@ -61,3 +61,7 @@
 .topic-guides{margin:0;padding-left:1.2em}.topic-guides li{margin:var(--space-2) 0;line-height:1.7}
 @media(max-width:1100px){.topic-feed{columns:2}}
 @media(max-width:600px){.topic-section{padding-bottom:48px}.topic-section h2{font-size:26px}.topic-page .topic-feed{columns:1}.topic-table table{min-width:640px}}
+/* The index's list of decision topics: plain links under the feed, one per line. */
+.collection-topics{border-top:1px solid var(--site-line);padding-block:var(--space-6)}.collection-topics h2{font-size:32px;margin:0 0 var(--space-3)}.collection-topics p{color:var(--site-muted);line-height:1.75;max-width:640px;margin:0 0 var(--space-3)}
+.collection-topics ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}.collection-topics a{font-size:18px;text-decoration:underline;text-underline-offset:4px}.collection-topics em{margin-left:var(--space-2);color:var(--site-muted);font-size:13px;font-style:normal}
+@media(max-width:600px){.collection-topics a{display:inline-flex;align-items:center;min-height:44px}}

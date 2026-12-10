@@ -11,7 +11,7 @@ import { proxied } from './image-proxy';
 import { visibleCollections, collectionBySlug, collectionState, minimumReviewed, indexTranslations } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
-import { topicBySlug } from './topics';
+import { topics, topicBySlug } from './topics';
 import { TopicPage } from './TopicPage';
 import './content-pages.css';
 import './collections.css';
@@ -22,6 +22,7 @@ const m = {
   all: { zh: '全部', en: 'All' }, more: { zh: '展开', en: 'More' }, less: { zh: '收起', en: 'Less' },
   draft: { zh: '预览：这一页的属性还是初稿，没有人打开作品核对过，正式站不会显示这一页。', en: 'Preview: the attributes on this page are drafts nobody has checked against the work yet. The live site does not show this page.' },
   yours: { zh: '做出你的版本', en: 'Make your version' }, yoursNote: { zh: '挑几条加入参考包，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。', en: 'Pick a few for your reference pack and let the variant-design skill generate three A/B/C directions in your own project.' },
+  topics: { zh: '设计决策', en: 'Design decisions' }, topicsIntro: { zh: '一个设计决策一页：几种做法、各自适合什么情况，用真实页面对照。', en: 'One design decision per page: the approaches, when each fits, compared on real pages.' },
   draftTag: { zh: '初稿', en: 'draft' }, install: { zh: '安装技能', en: 'Install the skill' }, empty: { zh: '还没有可以公开的合集。', en: 'No collections are public yet.' },
 } satisfies Record<string, Localized>;
 // Who published it: the X handle for a post, the channel for a video, the host for a site.
@@ -60,6 +61,7 @@ function FacetCollectionPage({ slug }: { slug: string }) {
   const copyIn = (item: { translations?: Translations }) => showDrafts || !isDraft(item, language) ? language : 'zh';
   const copy = (item: { translations?: Translations }, value: Localized) => { const at = copyIn(item); return at === language ? t(value, at) : <span lang="zh-CN">{t(value, at)}</span>; };
   const indexItem = { translations: indexTranslations };
+  const listedTopics = topics.filter(tp => showDrafts || (tp.status === 'ready' && !isDraft(tp, language)));
   const list = visibleCollections(facets, rows, showDrafts), current = list.find(c => c.slug === slug);
   const title = current ? `${t(current.title, copyIn(current))} — Variant Design` : t(m.indexTitle, copyIn(indexItem));
   useEffect(() => { document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
@@ -90,6 +92,9 @@ function FacetCollectionPage({ slug }: { slug: string }) {
           <span className="collection-title"><b>{copy(c, c.title)}</b></span>
           <span className="collection-foot"><span>{t(count, language)(c.items.length)}</span>{!c.ready && <em>{l('draftTag')}</em>}</span></a></li>; })}</ul></>
         : <p className="site-shell">{l('empty')}</p>}
+      {/* Decision topics published in this language (previews list drafts too, tagged): linked from here and from nowhere else in the feed. */}
+      {listedTopics.length > 0 && <section className="site-shell collection-topics" aria-labelledby="collection-topics"><h2 id="collection-topics">{l('topics')}</h2><p>{l('topicsIntro')}</p>
+        <ul>{listedTopics.map(tp => <li key={tp.slug}><a href={localePath(`/collections/${tp.slug}`, language)}>{copy(tp, tp.title)}</a>{(tp.status !== 'ready' || isDraft(tp, language)) && <em>{l('draftTag')}</em>}</li>)}</ul></section>}
     </>}
     <SiteFooter language={language}/></main>;
 }

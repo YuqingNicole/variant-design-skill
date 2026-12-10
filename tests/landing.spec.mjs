@@ -1484,14 +1484,14 @@ test('a collection page on a phone shows its own channel in the strip', async ({
  await ctx.close();
 });
 
-// A decision topic (website/src/topics.ts) in a preview build: approaches, examples with diagrams and use / avoid, the observations table,
-// a brief that copies, related guides; noindex with no canonical, and no sideways scroll on a phone.
-test('a draft decision topic renders its approaches, examples, table and copyable brief, and stays out of search', async ({browser})=>{
+// A published decision topic (website/src/topics.ts, approved in Chinese 2026-12-10): approaches, examples with diagrams and use / avoid,
+// the observations table, a brief that copies, related guides; indexable with a self canonical, and no sideways scroll on a phone.
+test('a ready decision topic renders its approaches, examples, table and copyable brief, with a self canonical', async ({browser})=>{
  for(const width of [1440,390]){
   const ctx=await browser.newContext({viewport:{width,height:900}}),page=await ctx.newPage();
   await ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(test.info().project.use.baseURL).origin});
   await page.goto('/zh/collections/saas-pricing-page-examples');await hydrated(page);
-  await expect(page.locator('h1')).toContainText('SaaS 定价页');await expect(page.locator('.collection-draft')).toBeVisible();
+  await expect(page.locator('h1')).toContainText('SaaS 定价页');await expect(page.locator('.collection-draft')).toHaveCount(0);
   await expect(page.locator('.topic-approaches > li')).toHaveCount(4);
   await expect(page.locator('.topic-feed .collection-card')).toHaveCount(6);await expect(page.locator('.topic-when dt')).toHaveCount(12);
   // Each example is pictured by our own structure diagram, inline SVG labelled as ours, not a share image or screenshot.
@@ -1500,13 +1500,25 @@ test('a draft decision topic renders its approaches, examples, table and copyabl
   expect(await page.locator('.topic-feed svg[aria-label^="我们画的"]').count()).toBe(6);
   await expect(page.locator('.topic-table tbody tr')).toHaveCount(6);await expect(page.locator('.topic-table')).toContainText('Search feature');
   await expect(page.locator('.topic-guides a')).toHaveCount(3);
-  expect(await page.locator('meta[name="robots"]').getAttribute('content')).toBe('noindex');await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',/\/zh\/collections\/saas-pricing-page-examples$/);
   await expect(page.locator('.collection-channels a[href$="saas-pricing-page-examples"]')).toHaveCount(0);
   await page.locator('.topic-copy').click();await expect(page.locator('.topic-notice')).toHaveText('已复制');
   expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe(await page.locator('.topic-brief').textContent());
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await ctx.close();
  }
+});
+
+// Where the published topic is linked from: the collections index, and two of the entries it uses (not every pricing entry).
+test('the collections index and two of its example entries link to the published topic', async ({page})=>{
+ const href='a[href="/zh/collections/saas-pricing-page-examples"]';
+ await page.goto('/zh/collections');await hydrated(page);await expect(page.locator(`.collection-topics ${href}`)).toHaveText(/SaaS 定价页怎么做/);
+ for(const id of ['linear-pricing','vercel-pricing']){await page.goto(`/zh/inspiration/${id}`);await hydrated(page);await expect(page.locator(`.insp-detail ${href}`)).toHaveCount(1)}
+ await page.goto('/zh/inspiration/figma-pricing');await hydrated(page);await expect(page.locator(href)).toHaveCount(0);
+ // On a phone each topic link is a 44px target.
+ await page.setViewportSize({width:390,height:844});await page.goto('/zh/inspiration/linear-pricing');await hydrated(page);
+ expect((await page.locator(`.insp-detail ${href}`).boundingBox()).height).toBeGreaterThanOrEqual(44);
+ await page.goto('/zh/collections');await hydrated(page);expect((await page.locator(`.collection-topics ${href}`).boundingBox()).height).toBeGreaterThanOrEqual(44);
 });
 
 // Opening an X post's detail loads nothing from X's widget host: the stored text and the video file are enough to read and watch it.
