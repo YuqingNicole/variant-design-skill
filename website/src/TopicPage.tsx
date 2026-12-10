@@ -1,5 +1,5 @@
 // A decision topic (src/topics.ts) in the collection page's style: the approaches to choose between, the examples sorted under
-// them with when to use and avoid each, a table of design observations, a brief to copy, and related guides.
+// them (each pictured by our structure diagram, TopicDiagram.tsx) with when to use and avoid each, a table of design observations, a brief to copy, and related guides.
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { t, type Localized } from './i18n/localized';
@@ -8,13 +8,14 @@ import { useLocale } from './i18n/LocaleProvider';
 import { isDraft, showDrafts } from './i18n/translations';
 import { referenceOf, subscribe, snapshot } from './reference-library';
 import { locales } from './i18n/locales';
-import { ReferenceCover } from './InspirationPage';
+import { TopicDiagram } from './TopicDiagram';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
 import type { Topic } from './topics';
 const m = {
   draft: { zh: '预览：这一页是初稿，正式站不会显示，也不会被搜索引擎收录。', en: 'Preview: this page is a draft. The live site does not show it and search engines do not index it.' },
   intent: { zh: '这一页帮你决定', en: 'The decision' }, approaches: { zh: '有哪几种做法', en: 'The approaches' }, examples: { zh: '案例', en: 'Examples' },
+  diagrams: { zh: '每张图是我们按原页结构画的示意图，不是截图：价格画成色条、功能画成短线，只保留方案名和标签原文。原页的样子以链接为准。', en: 'Each picture is our own diagram of the page’s structure, not a screenshot: prices are bars, features are lines, and only plan names and badges keep their original words. Follow the link for the page itself.' },
   use: { zh: '适合', en: 'Use when' }, avoid: { zh: '别用', en: 'Avoid when' }, compare: { zh: '设计观察对比', en: 'Design observations compared' },
   page: { zh: '页面', en: 'Page' }, brief: { zh: '可以直接用的需求', en: 'A brief to copy' },
   briefNote: { zh: '复制给你的 agent，让 variant-design 技能在你自己的项目里做出三个可比较的方向。', en: 'Copy it to your agent and the variant-design skill builds three comparable directions in your own project.' },
@@ -37,10 +38,10 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
     {!ready && <div className="site-shell"><p className="collection-draft" role="note">{l('draft')}</p></div>}
     <section className="site-shell topic-section"><h2>{l('intent')}</h2><p className="topic-lede">{c(topic.intent)}</p>
       <h3>{l('approaches')}</h3><ol className="topic-approaches">{topic.approaches.map(a => <li key={a.id}><a href={`#${a.id}`}><b>{c(a.name)}</b></a> <span>{c(a.summary)}</span> <small>{t(count, language)(topic.examples.filter(e => e.approach === a.id).length)}</small></li>)}</ol></section>
-    <section className="site-shell topic-section"><h2>{l('examples')}</h2>
+    <section className="site-shell topic-section"><h2>{l('examples')}</h2><p className="topic-note">{l('diagrams')}</p>
       {topic.approaches.map(a => { const list = topic.examples.filter(e => e.approach === a.id); return list.length ? <div key={a.id} id={a.id} className="topic-approach">
         <h3>{c(a.name)}</h3><ul className="collection-feed topic-feed">{list.map(e => { const r = referenceOf(e.id); return r ? <li key={e.id}>
-          <a className="collection-card" href={localePath(`/inspiration/${e.id}`, language)}><span className="collection-cover" style={{ aspectRatio: 1200 / 630 }}><ReferenceCover item={r} locale={language}/></span>
+          <a className="collection-card" href={localePath(`/inspiration/${e.id}`, language)}><span className="collection-cover" style={{ aspectRatio: 1200 / 630 }}><TopicDiagram diagram={e.diagram} locale={language} alt={c(e.diagram.alt)}/></span>
             <span className="collection-title"><b>{r.name}</b></span></a>
           <dl className="topic-when"><dt>{l('use')}</dt><dd>{c(e.useWhen)}</dd><dt>{l('avoid')}</dt><dd>{c(e.avoidWhen)}</dd></dl></li> : null; })}</ul></div> : null; })}</section>
     <section className="site-shell topic-section"><h2>{l('compare')}</h2><p className="topic-note">{c(topic.comparison.note)}</p>

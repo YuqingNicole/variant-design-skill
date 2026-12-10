@@ -37,6 +37,8 @@ test('the gate refuses thin or broken topics', () => {
   assert.match(problems({ brief: { zh: ' ', en: 'x' } }), /brief is missing/);
   assert.match(problems({ guides: ['/guides/no-such-guide'] }), /does not resolve/);
   assert.match(topicGate(pricing, { ...real, hasCover: id => id !== 'figma-pricing' }).problems.join('\n'), /figma-pricing: has no cover image/);
+  assert.match(problems({ examples: pricing.examples.map(e => e.id === 'notion-pricing' ? { ...e, diagram: undefined } : e) }), /notion-pricing: has no structure diagram/);
+  assert.match(problems({ examples: pricing.examples.map(e => e.id === 'vercel-pricing' ? { ...e, diagram: { ...e.diagram, alt: { zh: '', en: 'x' } } } : e) }), /vercel-pricing: has no structure diagram/);
   assert.match(topicGate(pricing, { ...real, facets: { ...real.facets, 'attio-pricing': { ...real.facets['attio-pricing'], status: 'draft' } } }).problems.join('\n'), /attio-pricing: facets not reviewed/);
 });
 
@@ -47,6 +49,17 @@ test('production builds only ready topics that pass; previews build drafts; a re
   try { assert.deepEqual(visibleTopics(real, false).map(t => [t.slug, t.ready]), [['saas-pricing-page-examples', true]]); assertReadyTopics(real); } finally { restore(); }
   restore = withTopics([{ ...pricing, status: 'ready', examples: pricing.examples.slice(0, 3) }]);
   try { assert.deepEqual(visibleTopics(real, false), []); assert.throws(() => assertReadyTopics(real), /saas-pricing-page-examples: 3 valid examples/); } finally { restore(); }
+});
+
+// The pictures are our structure diagrams (RFC-008 §5: no third-party screenshots), dated, described as ours in both languages,
+// and the table no longer has blank "not in our notes" cells.
+test('every pricing example carries a dated diagram that says it is ours, and every comparison cell is filled', () => {
+  for (const e of pricing.examples) {
+    assert.match(e.diagram.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(e.diagram.alt.zh.startsWith('我们画的') && e.diagram.alt.en.startsWith('Our diagram'), e.id);
+    assert.ok(e.diagram.plans.length >= 3, e.id);
+  }
+  for (const r of pricing.comparison.rows) for (const c of Object.values(r.cells)) assert.ok(!/笔记未记录|Not in our notes/.test(c.zh + c.en), r.id);
 });
 
 test('near-duplicate keywords share one topic, and topics never take a collection address', () => {

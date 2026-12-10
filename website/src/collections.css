@@ -46,6 +46,12 @@
 .topic-lede{font-size:18px;line-height:1.7;max-width:680px;margin:0}.topic-note{color:var(--site-muted);line-height:1.75;max-width:680px;margin:0 0 var(--space-4)}
 .topic-approaches{margin:0;padding-left:1.4em;max-width:760px}.topic-approaches li{margin:0 0 var(--space-2);line-height:1.7;color:var(--site-muted)}.topic-approaches b{font-weight:500;color:var(--site-ink)}.topic-approaches small{white-space:nowrap}
 .topic-feed{columns:3;padding-bottom:0}
+/* An example's structure diagram (TopicDiagram.tsx): drawn in the page's tokens so it follows light and dark mode; the corner tag says it is ours. */
+.topic-diagram{position:relative;display:block;background:var(--site-card)}.ts{display:block;width:100%;height:100%;font-family:var(--font-serif)}
+.ts .k{fill:var(--site-ink)}.ts .m{fill:var(--site-muted);opacity:.55}.ts .s{fill:var(--site-surface)}.ts .p{fill:var(--site-card)}
+.ts .l{fill:none;stroke:var(--site-line);stroke-width:3}.ts .l.s{fill:var(--site-surface)}.ts .o{fill:none;stroke:var(--site-ink);stroke-width:3}.ts .thick{stroke-width:5}.ts .o.s{fill:var(--site-surface)}.ts .o.p{fill:var(--site-card);stroke-width:2}.ts .dash{stroke-dasharray:6 6}
+.ts .raised{stroke:var(--site-line);stroke-width:3}.ts .mt{fill:var(--site-muted)}
+.topic-diagram-tag{position:absolute;left:var(--space-2);bottom:var(--space-2);padding:0 var(--space-2);border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-muted);font-size:12px;line-height:1.5}
 .topic-when{margin:var(--space-2) 0 0;font-size:14px;line-height:1.65;color:var(--site-muted)}.topic-when dt{color:var(--site-ink);font-weight:500;margin-top:var(--space-2)}.topic-when dd{margin:0}
 .topic-table{overflow-x:auto;border-top:1px solid var(--site-line)}.topic-table table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px;line-height:1.6}
 .topic-table :is(th,td){text-align:left;vertical-align:top;padding:var(--space-2) var(--space-3) var(--space-2) 0;border-bottom:1px solid var(--site-line)}.topic-table thead th{font-weight:500;color:var(--site-muted)}.topic-table tbody th{font-weight:500;white-space:nowrap}.topic-table td{color:var(--site-muted)}
