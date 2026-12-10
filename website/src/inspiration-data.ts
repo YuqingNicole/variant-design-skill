@@ -11708,6 +11708,39 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-chrisgwinnla-915877",
+    "name": "Javelina – Quest of the Shadow Realm",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/ChrisGwinnLA/status/2123595377198915877",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用AI重造一部80年代剑与魔法B级片，两位女蛮族战士争夺巫师的活水晶。素材：洋红色片名字卡、火把照亮的城寨、长矛抵喉的对峙、举火把穿越洞穴的女战士、石墙边的搏斗，结尾女战士持矛立于紫色天空下的尖塔与骷髅堆上。手法：统一的胶片颗粒和暖火光对冷蓝夜色的调色，复古片名字体，按预告片节奏剪辑镜头，让整部作品像一部老片。",
+      "en": "Idea: An AI-made 80s sword-and-sorcery B-movie in which two barbarian women race for a wizard's living crystal. Elements: a magenta title card, a torchlit stronghold, a spear held to a throat, a warrior crossing a cave with a torch, a fight by a stone wall, and an ending with her holding a spear on a skull pile under spires and a purple sky. Technique: consistent film grain, warm torchlight against cool blue night, a retro title font and trailer-paced cuts make it read as an old film."
+    },
+    "application": {
+      "zh": "复古类型片短片：统一颗粒、调色和片名字体，让AI镜头读起来像同一部老电影。",
+      "en": "Retro genre shorts: keep one grain, grade and title font so AI shots read as a single vintage film."
+    },
+    "publisher": "Christopher Gwinn | Grindhouse Glitch (@ChrisGwinnLA)",
+    "kind": "social-post",
+    "designer": "Christopher Gwinn | Grindhouse Glitch",
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T01:01:23.038Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2123595377198915877",
+      "author": "Christopher Gwinn | Grindhouse Glitch",
+      "handle": "ChrisGwinnLA",
+      "date": "2026-11-20",
+      "lang": "en",
+      "text": "Javelina - Quest of the Shadow Realm: In a savage age of steel and sorcery, two lady barbarian warriors race to the fortress of the wizard Durnoc; Javelina, to destroy the living crystal that could enslave the world, and Vanta, to steal its power and conquer all. Only one will…",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
