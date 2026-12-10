@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { validateConfig, parseFeed, visitLink, namedLink, slugMatches, imageDomain, nameMatches, run } from './site-discovery.mjs';
+import { validateConfig, parseFeed, visitLink, namedLink, domainLink, slugMatches, imageDomain, nameMatches, run } from './site-discovery.mjs';
 import { buildPrompt } from './threads-publish.mjs';
 
 const feed = items => `<?xml version="1.0"?><rss><channel><title>G</title>${items.map(i => `<item><title><![CDATA[${i.title}]]></title><link>${i.page}</link><pubDate>${i.date}</pubDate>${i.extra ?? ''}</item>`).join('')}</channel></rss>`;
@@ -60,6 +60,17 @@ test('a gallery page resolves to the site its own Visit link names, without trac
   assert.equal(visitLink(html, 'g.test', 'Soma'), 'https://www.soma.test/');
   assert.equal(visitLink(html, 'g.test', ''), 'https://other.test/');
   assert.equal(visitLink('<a href="https://x.test/">About</a>', 'g.test', 'X'), null);
+});
+
+test('a link printed as its own address resolves the site; credit and footer links do not', () => {
+  // Hoverstat.es feature page: the site under its credits, then the studio and a footer link.
+  const html = `<a href="https://hoverstat.es/features">Features</a><a href="https://www.softlabor.biz/" class="link truncate">www.softlabor.biz</a><a href="https://othermeans.us/">Other Means</a><a href="https://www.iubenda.com/privacy-policy/1" class="btn">Privacy Policy</a>`;
+  assert.equal(domainLink(html, 'hoverstat.es'), 'https://www.softlabor.biz/');
+  assert.equal(domainLink('<a href="https://plastic.audio/clips">plastic.audio/clips</a>', 'g.test'), 'https://plastic.audio/clips');
+  assert.equal(domainLink('<a href="https://hoverstat.es/x">hoverstat.es/x</a><a href="https://othermeans.us/">Other Means</a>', 'hoverstat.es'), null);
+  // Siiimple: the item's own "Visit website" button comes first; the related sites below name themselves, not the item.
+  const siiimple = `<a class="button" href="https://rainbowlobster.maart.agency/" rel="noopener nofollow">Visit website </a><a class="visit-icon" href="https://zgraya.digital/" aria-label="Visit Zgraya Digital (opens in a new tab)"></a>`;
+  assert.equal(visitLink(siiimple, 'siiimple.com', 'Rainbow Lobster'), 'https://rainbowlobster.maart.agency/');
 });
 
 test('a screenshot file name gives a domain guess that the site title must confirm', () => {
