@@ -11835,6 +11835,43 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/rebar"
+  },
+  {
+    "id": "x-nickch-061976",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Jog re-designs: three painted 12-second CI promo loops",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/nickch/status/2130705280988061976",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给 CI 服务 Jog 做的三支非委托品牌短片，每支用一个安静的画面说“CI 交给 Jog”。素材：①深色底上登山者举手电，紫绿极光般的颗粒光束扫过 ci.yml 代码卡，各行逐个打勾；②彩铅海景里有人坐在红长椅上用电脑，天色由晨到暮再回来；③俯视树荫下草地上休息的人，配“LEARN MORE”按钮。手法：沿用 Jog 的手绘风，插画只占画面一角或一块形状，字标和标语留在平静的底色上；12 秒循环。",
+      "en": "Idea: Three unsolicited brand loops for the CI service Jog, each saying \"leave CI to Jog\" with one calm picture. Elements: ① on a dark ground a hiker raises a torch whose grainy purple-green beam sweeps a ci.yml code card as its lines tick off; ② a coloured-pencil seascape with someone on a red bench at a laptop while the sky goes from morning to dusk and back; ③ a top-down patch of grass under trees with a person resting, plus a LEARN MORE button. Technique: Jog's own painted style, kept to one corner or one shape so the wordmark and line sit on a quiet ground; 12-second loops."
+    },
+    "application": {
+      "zh": "开发者工具的品牌动效：让一块手绘插画承载情绪，界面和标语放在平静的底色上",
+      "en": "Brand motion for developer tools: let one painted scene carry the mood and keep the UI and line on a quiet ground"
+    },
+    "publisher": "Nick (@nickch)",
+    "kind": "social-post",
+    "designer": "Nick (@nickch)",
+    "checkedAt": "2026-12-10",
+    "addedAt": "2026-12-10T08:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130705280988061976",
+      "author": "Nick",
+      "handle": "nickch",
+      "date": "2026-12-09",
+      "lang": "en",
+      "text": "congrats on YC Matt!\n\nstarting the next round of unsolicited re-designs\nthese explorations were fun",
+      "hasMedia": true
+    }
   }
 ];
 
