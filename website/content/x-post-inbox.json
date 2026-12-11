@@ -1,8 +1,650 @@
 {
-  "updatedAt": "2026-12-11T09:00:00.000Z",
+  "updatedAt": "2026-12-11T01:01:19.394Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2110348455814058346",
+      "url": "https://x.com/khalil__ghalem/status/2110348455814058346",
+      "handle": "khalil__ghalem",
+      "author": "Khalil Ghalem",
+      "publishedAt": "2026-10-14",
+      "likes": 2,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "rejected",
+      "reason": "not scored: a 107-screen Figma file generated with Claude Opus in three hours, shown as a zoomed-out canvas; the post is about speed, and the screens are generic app templates",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent"
+    },
+    {
+      "id": "2115219978735505622",
+      "url": "https://x.com/RashedatJ/status/2115219978735505622",
+      "handle": "RashedatJ",
+      "author": "Engr. Rashedat",
+      "publishedAt": "2026-10-27",
+      "likes": 394,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "rejected",
+      "reason": "not scored: a work-in-progress app 'fully designed with Claude'; default gradient cards and stock layouts, unfinished",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent"
+    },
+    {
+      "id": "2129189309018460508",
+      "url": "https://x.com/TonmoyD62313245/status/2129189309018460508",
+      "handle": "TonmoyD62313245",
+      "author": "Tonmoy Das | AI Product Designer",
+      "publishedAt": "2026-12-05",
+      "likes": 23,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "rejected",
+      "reason": "not scored: a generic 'AI app builder' UI animation (prompt box, glowing gradient, cards) animated with Claude; the default AI-product look",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent"
+    },
+    {
+      "id": "2130951249252294861",
+      "url": "https://x.com/helloshinko/status/2130951249252294861",
+      "handle": "helloshinko",
+      "author": "Shin Ko",
+      "publishedAt": "2026-12-10",
+      "likes": 1,
+      "capturedAt": "2026-12-11T09:00:00.000Z",
+      "query": "hand-curated AI design batch 5 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 32/45 on the design rubric: Midjourney v9 historiated initials (A–E) in a copperplate-engraving look; the scenes are inventive but the treatment is a pastiche of 17th–18th-century engraved initials, and B and E take a while to read as letters",
+      "draft": {
+        "id": "x-helloshinko-294861-01",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Engraved storybook initials made with Midjourney v9",
+        "category": "practice",
+        "tag": "Illustration",
+        "ai": true,
+        "url": "https://x.com/helloshinko/status/2130951249252294861/photo/1",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用版画风格的人物装饰首字母，让每个大写字母都容纳一个小故事。素材：①A：枝叶构成笔画，横画上站着一名水手，下方是海岸、帆船和一位女子 ②B：巫师坐在竖画顶端，侏儒蹲在碗形里 ③C：持剑女子立在字中，周围是骷髅和士兵 ④D：飞翔的天使和茛苕卷叶 ⑤E：恶魔与有翼人物攀附在卷叶上。手法：作者称用 Midjourney v9 生成；墨黑排线模仿铜版画，底色是做旧的米色纸，每个字母居中、大小一致。",
+          "en": "Idea: Engraving-style historiated initials, each capital holding a small story. Elements: ① A: foliage strokes, a sailor on the crossbar, a shore, a ship and a woman below ② B: a wizard on the stem, a gnome in the bowl ③ C: a woman with a sword, skulls, soldiers ④ D: flying angels and acanthus ⑤ E: devils and winged figures on scrolls. Technique: the maker says Midjourney v9; black copperplate-style hatching on aged cream paper, each letter centred at the same size."
+        },
+        "application": {
+          "zh": "首字母、书籍封面或品牌字标：让人物站在、坐在或攀附于笔画和字腔上，把一个字母变成一个场景。",
+          "en": "Drop caps, book covers or wordmarks: have figures stand, sit or climb on strokes and counters so one letter becomes a scene."
+        },
+        "publisher": "Shin Ko (@helloshinko)",
+        "kind": "social-post",
+        "designer": "Shin Ko",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2130951249252294861",
+          "author": "Shin Ko",
+          "handle": "helloshinko",
+          "date": "2026-12-10",
+          "lang": "en",
+          "text": "Generating custom lettering with midjourney v9. This is getting addicting.",
+          "hasMedia": true,
+          "photo": 1
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through the set: a historiated alphabet where figures, foliage and small scenes live inside and on the strokes of each capital."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The copperplate hatching, acanthus scrolls and aged paper look convincing up close, but some letters lose their shape in the ornament, especially E and the tail of B."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "This is a skilled pastiche of an existing genre, 17th–18th-century engraved initials. The scenes are inventive, but the treatment itself is not new."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "A, C and D read as letters straight away; on E and B you have to look a while before the letter comes out of the ornament."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All five use the same ink-black engraving on cream paper and the same scale and centred placement, so they read as one alphabet by one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One thing to take away: let figures sit on, climb or stand inside the counters so each letter holds a small scene. Little else is shown."
+          }
+        },
+        "at": "2026-12-11T08:00:00.000Z",
+        "reason": "Score 32/45 → review. Weakest: originality 3 (This is a skilled pastiche of an existing genre, 17th–18th-century engraved initials. The scenes are inventive, but the treatment itself is not new.); hierarchy 3 (A, C and D read as letters straight away; on E and B you have to look a while before the letter comes out of the ornament.)"
+      }
+    },
+    {
+      "id": "2121436410276380752",
+      "url": "https://x.com/minstorylab01/status/2121436410276380752",
+      "handle": "minstorylab01",
+      "author": "Min Story Lab\n@minstorylab01\n·\nNov 14",
+      "publishedAt": "2026-11-14T02:53:49.000Z",
+      "likes": 2077,
+      "views": 118444,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
+      "status": "published",
+      "watched": true,
+      "group": "authors",
+      "entry": "x-minstorylab01-380752",
+      "screening": {
+        "rubric": "video",
+        "band": "accept",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear, moving premise you can say in one sentence: everyone follows Ram into the Sarayu and only Hanuman stays behind, ending alone at night among lamps, murmuring 'Ram… Ram…'."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The shots are cut and ordered from the crowd walking into the river at sunset, through the farewell and the hand clasp, to Hanuman alone at night, so it has a clear beginning and end."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Hanuman, Ram and the ghat setting look the same in every shot, the light moves from golden sunset to a lamp-lit night, and no warping is visible."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The figures come from traditional myth, not a franchise, but the glossy 3D feature-cartoon look is close to a model's stock style."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The devotional farewell has emotional pull and is easy to share among people who know the story, but less so for viewers outside it."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2121530192594391166",
+      "url": "https://x.com/PUNPUNinuhime/status/2121530192594391166",
+      "handle": "PUNPUNinuhime",
+      "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art\n@PUNPUNinuhime\n·\nNov 14",
+      "publishedAt": "2026-11-14T09:06:28.000Z",
+      "likes": 82,
+      "views": 9000,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post announces the author's start in GlobalGPT's creator partner programme (CPP), names GlobalGPT's Seed 2.5 as the tool, and runs GlobalGPT watermark bands along the top and bottom of every frame, so it is a sponsored creator-programme post rather than a standalone short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2124135871293329809",
+      "url": "https://x.com/HashemGhaili/status/2124135871293329809",
+      "handle": "HashemGhaili",
+      "author": "Hashem Al-Ghaili\n@HashemGhaili\n·\nNov 21",
+      "publishedAt": "2026-11-21T13:40:30.000Z",
+      "likes": 72,
+      "views": 3679,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: This is a demo of a webcam music app the author built with Claude: the frames show filmed webcam footage with a hand-tracking interface laid over it and a GitHub repo link, so the pictures were not made by generative AI (code written by AI doesn't count), and an app or interface showcase is out of scope for this tab.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2124254024090128480",
+      "url": "https://x.com/hero_you__key/status/2124254024090128480",
+      "handle": "hero_you__key",
+      "author": "HERO\n@hero_you__key\n·\nNov 22",
+      "publishedAt": "2026-11-21T21:30:00.000Z",
+      "likes": 340,
+      "views": 4474,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The frames are recorded Fortnite gameplay: a One Piece Going Merry battle bus, Japanese game HUD, building fights and a Victory Royale screen, with no generative AI visible and a post about playing the game, so the account note does not apply.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2125427557881479307",
+      "url": "https://x.com/Arata_Fukoe/status/2125427557881479307",
+      "handle": "Arata_Fukoe",
+      "author": "Arata Fukoe\n@Arata_Fukoe\n·\nNov 25",
+      "publishedAt": "2026-11-25T03:13:12.000Z",
+      "likes": 64,
+      "views": 4570,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The post calls itself a test of a pipeline: Codex automates a 4D Gaussian Splatting workflow, with SAM3.1 cutting the people out of 18-GoPro capture footage. The frames show the captured dancers placed in a grid test scene, so this is a technical capture and workflow test, not a generative-AI short, and the filmed footage is not AI-generated.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2127976468512944466",
+      "url": "https://x.com/Andrew_McGivern/status/2127976468512944466",
+      "handle": "Andrew_McGivern",
+      "author": "Andrew McGivern\n@Andrew_McGivern\n·\nDec 2",
+      "publishedAt": "2026-12-02T04:01:40.000Z",
+      "likes": 5989,
+      "views": 115189,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 27/40 → review. Weakest: idea 3 (A tongue-in-cheek premise that turns conspiracy-theory lore (Tartarians, Pleiadians, Watchers) into a sci-fi drama, but the frames show only a tense dialogue scene with no visible twist or payoff.); completeness 3 (Cut and ordered shot-reverse-shot coverage of one scene, but it is an excerpt from Episode V rather than a self-contained short with its own ending.)",
+      "draft": {
+        "id": "x-andrew_mcgivern-944466",
+        "name": "Conspiracy Ep. V: The Pleiadian Time Teaser",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/Andrew_McGivern/status/2127976468512944466",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把塔塔利亚旧世界人、昴宿星人、守望者等阴谋论传说当作一部正经科幻剧来拍，让荒诞设定在严肃的表演中显得好笑。 素材：秘密空间站内，一个身穿镶紫边深蓝礼服大衣的男子站在地球舷窗前提出请求；坐在六边形灯框中、身着紧身蓝制服的光头“时间挑逗者”闭目作答。 手法：电视剧式的正反打剪辑，在宽景、面部特写和背影转身之间切换；两个角色的造型和冷灰色布景在各个镜头之间保持一致，作为系列剧集的一个片段来连载。",
+          "en": "Idea: Shoot conspiracy-theory lore (Tartarian Old-Worlders, Pleiadians, Watchers) as a straight sci-fi drama, so the absurd premise gets funny through serious performances. Elements: On a covert space station, a man in a purple-trimmed navy frock coat stands before an Earth porthole and makes a request; a bald 'Time Teaser' in a fitted blue uniform, seated in a hexagonal light frame, answers with his eyes closed. Technique: TV-style shot-reverse-shot editing that cuts between wide shots, facial close-ups and a turn away from camera; both characters' looks and the cool grey set stay consistent from shot to shot, released as one installment of a serialized episode."
+        },
+        "application": {
+          "zh": "系列AI剧集：先固定角色造型和一个标志性布景，用正反打剪辑撑起对话戏。",
+          "en": "Serialized AI drama: lock each character's look and one signature set, then carry dialogue scenes with shot-reverse-shot cuts."
+        },
+        "publisher": "Andrew McGivern (@Andrew_McGivern)",
+        "kind": "social-post",
+        "designer": "Andrew McGivern",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T01:01:19.394Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2127976468512944466",
+          "author": "Andrew McGivern",
+          "handle": "Andrew_McGivern",
+          "date": "2026-12-02",
+          "lang": "en",
+          "text": "Aboard a covert space station, a Tartarian Old-Worlder makes a pivotal request of the Pleiadian Time Teaser to locate a hidden Watcher. But every timeline shift comes with a price. \n\nFrom Episode V of \"Conspiracy.\"",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 27,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A tongue-in-cheek premise that turns conspiracy-theory lore (Tartarians, Pleiadians, Watchers) into a sci-fi drama, but the frames show only a tense dialogue scene with no visible twist or payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Cut and ordered shot-reverse-shot coverage of one scene, but it is an excerpt from Episode V rather than a self-contained short with its own ending."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Both characters, their costumes and the station set with its hexagonal light frame and Earth porthole stay consistent across all six frames, with no warping visible."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Original ensemble characters in the author's own ongoing series, though the sleek sci-fi interior is close to a stock generated look."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The conspiracy-lore mashup will amuse people who know the references, but without that context the frames read as a straight sci-fi drama."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2130123685948526623",
+      "url": "https://x.com/suisui_d_esign/status/2130123685948526623",
+      "handle": "suisui_d_esign",
+      "author": "すい｜夜な夜なデザイン\n@suisui_d_esign\n·\nDec 8",
+      "publishedAt": "2026-12-08T02:13:57.000Z",
+      "likes": 231,
+      "views": 21865,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-04",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto out-of-scope: This is a scroll-through of a landing page the author designed for a fictional seminar event, \"Design Shift Next\". It is design work, and nothing in the post or the frames shows that generative AI made the video.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2130286789307027506",
+      "url": "https://x.com/aidoga_lab/status/2130286789307027506",
+      "handle": "aidoga_lab",
+      "author": "AI動画ラボ | AI contents director\n@aidoga_lab\n·\nDec 8",
+      "publishedAt": "2026-12-08T13:02:04.000Z",
+      "likes": 174,
+      "views": 6988,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-04",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: This is a test of the author's own recolouring tool, not a short: it shows the original AI clip and the recoloured one side by side under a 'recolour test in progress' (塗り替えテスト中) label, with a percentage meter and colour swatches for the hair, which makes it a tool showcase and workflow demo with no story.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2130668094179905568",
+      "url": "https://x.com/Touno_Yuzuru/status/2130668094179905568",
+      "handle": "Touno_Yuzuru",
+      "author": "灯野ユヅル＠モヤモヤに、定義を\n@Touno_Yuzuru\n·\nDec 9",
+      "publishedAt": "2026-12-09T14:17:14.000Z",
+      "likes": 295,
+      "views": 34510,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-04",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo, shock: The post shows off a local video model and walks through the workflow (\"使用モデル、ワークフロー紹介\", calling it today's progress), so it is a model test and tutorial rather than a short, and the frames show one generated clip of an anime girl framed from a low angle that puts her chest at the centre, which is sexualised framing.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo",
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2130965593805435209",
+      "url": "https://x.com/yukino_stella/status/2130965593805435209",
+      "handle": "yukino_stella",
+      "author": "雪乃\n@yukino_stella\n·\n15h",
+      "publishedAt": "2026-12-10T09:59:23.000Z",
+      "likes": 249,
+      "views": 4747,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-04",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto out-of-scope: An original anime-style opening for the author's own character Koharu, with Japanese lyrics, but neither the post text nor the frames show any sign of generative AI (no AI mention, model name or watermark), and a polished anime look alone is not evidence.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2131082768700621026",
+      "url": "https://x.com/Kavanthekid/status/2131082768700621026",
+      "handle": "Kavanthekid",
+      "author": "Kavan\n@Kavanthekid\n·\n7h",
+      "publishedAt": "2026-12-10T17:45:00.000Z",
+      "likes": 97,
+      "views": 6599,
+      "capturedAt": "2026-12-11T01:00:21.948Z",
+      "query": "(from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:HashemGhaili OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto shock: The frames show gore: a man lying with his face covered in blood, and a winged figure with blood running down its back from the base of the wings. On top of that, the post is a commissioned Magnific Original Series episode that says it was 'created entirely with the tools inside @magnific', which leans toward promotion.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-12-11T01:01:19.394Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "2130680254985609481",
+      "url": "https://x.com/basit_designs/status/2130680254985609481",
+      "handle": "basit_designs",
+      "author": "Basit A. Khan",
+      "publishedAt": "2026-12-09",
+      "likes": 359,
+      "capturedAt": "2026-12-10T10:00:00.000Z",
+      "query": "maintainer add (2026-12-10)",
+      "status": "published",
+      "entry": "x-basit_designs-609481",
+      "reviewedAt": "2026-12-10",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-10 that overrides a promo veto. The post links two products Basit runs (a gradient library and a paid 3D motion-template tool in launch week), and the six loops show that tool's templates, so screening would veto it as promo; the owner added it anyway for the liquid-glass 3D carousel technique. Do not treat this row as evidence that tool launches pass: it is an owner override, not an accept. English text, no audio track in any of the six videos, no sign of generative AI, so design-motion with no ai flag; the note describes the technique and does not name the tools.",
+      "ownerOverride": {
+        "veto": "promo",
+        "decidedBy": "owner",
+        "at": "2026-12-10",
+        "reason": "The owner added the post for its liquid-glass 3D card carousels although the post promotes the author's own tools."
+      },
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-10T10:00:00.000Z",
+        "reason": "Veto promo: the post presents the author's own products (\"These Two stacks are enough to create these liquid glass bangers.\" with links to both), and the six loops demo templates of one of them, which is in its launch week. Kept in the library only by the owner override recorded in ownerOverride.",
+        "input": "six videos (24 s, 15 s, 12 s, 48 s, 7 s, 15 s; frames every 2 s and the six posters); no audio tracks",
+        "by": "maintainer add 2026-12-10, calibrated rubric"
+      }
+    },
+    {
+      "id": "2130705280988061976",
+      "url": "https://x.com/nickch/status/2130705280988061976",
+      "handle": "nickch",
+      "author": "Nick",
+      "publishedAt": "2026-12-09",
+      "likes": 442,
+      "capturedAt": "2026-12-10T08:00:00.000Z",
+      "query": "maintainer add (2026-12-10)",
+      "status": "published",
+      "entry": "x-nickch-061976",
+      "reviewedAt": "2026-12-10",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-10. Nick's own post with three Jog re-design loops (torch beam over a code card, a bench seascape, a resting figure under trees). It is not the lighthouse video in x-kubai087-411669: that one is Nick's later reply \"had to do the lighthouse version!\", which Kubai quoted, so both entries stay. Human-made motion design with English text and no audio track, so design-motion, not the Videos tab; no sign of generative AI, so no ai flag.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Each loop puts one calm human moment next to the product line (a hiker lighting the way, a pause on a bench, rest under trees), which fits \"leave CI to Jog\"; only the first ties the picture to the product UI."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grainy beam, the coloured-pencil seascape with its day-to-dusk light and the brushy tree shadows are well made; the small body copy in the second loop is hard to read at card size."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Painted scenes on developer-tool promos are less common than gradients, but the style follows Jog's existing paint look, as Nick says."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Wordmark, picture and line read in one order in each loop, with the illustration framing the text."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All three share the wordmark, the type and the painted texture while trying three different scenes."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable move: confine an illustration to one shape or corner and let the product line sit on a flat ground."
+          }
+        },
+        "at": "2026-12-10T08:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (the paint style comes from Jog's own brand).",
+        "input": "three 12-second videos at 1080x1528 (frames at 1 per second, close crops at 3.5 s and 6 s); no audio tracks",
+        "by": "maintainer add 2026-12-10, calibrated rubric"
+      }
+    },
+    {
+      "id": "2130860282201411669",
+      "url": "https://x.com/Kubai087/status/2130860282201411669",
+      "handle": "Kubai087",
+      "author": "枯白 Kubai",
+      "publishedAt": "2026-12-10",
+      "likes": 9,
+      "capturedAt": "2026-12-10T03:17:36.778Z",
+      "query": "maintainer add (2026-12-10)",
+      "status": "published",
+      "entry": "x-kubai087-411669",
+      "reviewedAt": "2026-12-10",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-10 (加入web 后合并). Kubai quotes the video from Nick (@nickch), who posted it as 'had to do the lighthouse version!' in a thread of unsolicited Jog re-designs, so Nick is the designer. The caption is Chinese; the video has no audio track and its on-screen text is English, and it is human-made motion design, so it goes to the design-motion section, not the Videos tab.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One image carries the piece: a lighthouse that keeps looking ahead while its light passes over the CI config, matching the line \"Leave CI to Jog\"; the beam does not visibly cause the check marks, so the link between light and CI stays loose."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grainy aurora gradient, the clean code card and the pen-and-wash lighthouse are each well made and the ASCII break-up is tidy; the end card text is briefly covered by the beam."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Joining a painterly textured gradient with ASCII rendering on product UI is uncommon; ASCII effects and code-card promos on their own are familiar."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Wordmark, code card and tagline read top to bottom, and the beam leads the eye from the lighthouse up to the card."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One palette of olive, purple and green and one grain across the gradient, the ASCII and the illustration; a single 12-second loop, so there is little to compare."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "A clear, reusable move: a textured gradient that becomes ASCII where it crosses interface elements, to bridge illustration and a developer-tool look."
+          }
+        },
+        "at": "2026-12-10T03:17:36.778Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (the beam does not visibly drive the CI checks); craft 4 (the tagline is briefly covered by the beam).",
+        "input": "12-second video at 1080x1528 (frames at 1 per second plus close crops at 0.4 s, 2.3 s, 4.5 s and 5.2 s); no audio track",
+        "by": "maintainer add 2026-12-10, calibrated rubric"
+      }
+    },
     {
       "id": "2122703909303312782",
       "url": "https://x.com/BGKuaci/status/2122703909303312782",
@@ -15844,275 +16486,6 @@
           "by": "library re-score 2026-12-03"
         }
       }
-    },
-    {
-      "id": "2130860282201411669",
-      "url": "https://x.com/Kubai087/status/2130860282201411669",
-      "handle": "Kubai087",
-      "author": "枯白 Kubai",
-      "publishedAt": "2026-12-10",
-      "likes": 9,
-      "capturedAt": "2026-12-10T03:17:36.778Z",
-      "query": "maintainer add (2026-12-10)",
-      "status": "published",
-      "entry": "x-kubai087-411669",
-      "reviewedAt": "2026-12-10",
-      "decidedBy": "owner",
-      "note": "owner pick 2026-12-10 (加入web 后合并). Kubai quotes the video from Nick (@nickch), who posted it as 'had to do the lighthouse version!' in a thread of unsolicited Jog re-designs, so Nick is the designer. The caption is Chinese; the video has no audio track and its on-screen text is English, and it is human-made motion design, so it goes to the design-motion section, not the Videos tab.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 37,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One image carries the piece: a lighthouse that keeps looking ahead while its light passes over the CI config, matching the line \"Leave CI to Jog\"; the beam does not visibly cause the check marks, so the link between light and CI stays loose."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The grainy aurora gradient, the clean code card and the pen-and-wash lighthouse are each well made and the ASCII break-up is tidy; the end card text is briefly covered by the beam."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Joining a painterly textured gradient with ASCII rendering on product UI is uncommon; ASCII effects and code-card promos on their own are familiar."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Wordmark, code card and tagline read top to bottom, and the beam leads the eye from the lighthouse up to the card."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "One palette of olive, purple and green and one grain across the gradient, the ASCII and the illustration; a single 12-second loop, so there is little to compare."
-          },
-          "learnability": {
-            "score": 5,
-            "reason": "A clear, reusable move: a textured gradient that becomes ASCII where it crosses interface elements, to bridge illustration and a developer-tool look."
-          }
-        },
-        "at": "2026-12-10T03:17:36.778Z",
-        "reason": "Score 37/45 → accept. Weakest: concept 4 (the beam does not visibly drive the CI checks); craft 4 (the tagline is briefly covered by the beam).",
-        "input": "12-second video at 1080x1528 (frames at 1 per second plus close crops at 0.4 s, 2.3 s, 4.5 s and 5.2 s); no audio track",
-        "by": "maintainer add 2026-12-10, calibrated rubric"
-      }
-    },
-    {
-      "id": "2130705280988061976",
-      "url": "https://x.com/nickch/status/2130705280988061976",
-      "handle": "nickch",
-      "author": "Nick",
-      "publishedAt": "2026-12-09",
-      "likes": 442,
-      "capturedAt": "2026-12-10T08:00:00.000Z",
-      "query": "maintainer add (2026-12-10)",
-      "status": "published",
-      "entry": "x-nickch-061976",
-      "reviewedAt": "2026-12-10",
-      "decidedBy": "owner",
-      "note": "owner pick 2026-12-10. Nick's own post with three Jog re-design loops (torch beam over a code card, a bench seascape, a resting figure under trees). It is not the lighthouse video in x-kubai087-411669: that one is Nick's later reply \"had to do the lighthouse version!\", which Kubai quoted, so both entries stay. Human-made motion design with English text and no audio track, so design-motion, not the Videos tab; no sign of generative AI, so no ai flag.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "Each loop puts one calm human moment next to the product line (a hiker lighting the way, a pause on a bench, rest under trees), which fits \"leave CI to Jog\"; only the first ties the picture to the product UI."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The grainy beam, the coloured-pencil seascape with its day-to-dusk light and the brushy tree shadows are well made; the small body copy in the second loop is hard to read at card size."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Painted scenes on developer-tool promos are less common than gradients, but the style follows Jog's existing paint look, as Nick says."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Wordmark, picture and line read in one order in each loop, with the illustration framing the text."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "All three share the wordmark, the type and the painted texture while trying three different scenes."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "A reusable move: confine an illustration to one shape or corner and let the product line sit on a flat ground."
-          }
-        },
-        "at": "2026-12-10T08:00:00.000Z",
-        "reason": "Score 35/45 → accept. Weakest: originality 3 (the paint style comes from Jog's own brand).",
-        "input": "three 12-second videos at 1080x1528 (frames at 1 per second, close crops at 3.5 s and 6 s); no audio tracks",
-        "by": "maintainer add 2026-12-10, calibrated rubric"
-      }
-    },
-    {
-      "id": "2130680254985609481",
-      "url": "https://x.com/basit_designs/status/2130680254985609481",
-      "handle": "basit_designs",
-      "author": "Basit A. Khan",
-      "publishedAt": "2026-12-09",
-      "likes": 359,
-      "capturedAt": "2026-12-10T10:00:00.000Z",
-      "query": "maintainer add (2026-12-10)",
-      "status": "published",
-      "entry": "x-basit_designs-609481",
-      "reviewedAt": "2026-12-10",
-      "decidedBy": "owner",
-      "note": "owner pick 2026-12-10 that overrides a promo veto. The post links two products Basit runs (a gradient library and a paid 3D motion-template tool in launch week), and the six loops show that tool's templates, so screening would veto it as promo; the owner added it anyway for the liquid-glass 3D carousel technique. Do not treat this row as evidence that tool launches pass: it is an owner override, not an accept. English text, no audio track in any of the six videos, no sign of generative AI, so design-motion with no ai flag; the note describes the technique and does not name the tools.",
-      "ownerOverride": {
-        "veto": "promo",
-        "decidedBy": "owner",
-        "at": "2026-12-10",
-        "reason": "The owner added the post for its liquid-glass 3D card carousels although the post promotes the author's own tools."
-      },
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": null,
-        "max": 45,
-        "vetoes": [
-          "promo"
-        ],
-        "scores": {},
-        "at": "2026-12-10T10:00:00.000Z",
-        "reason": "Veto promo: the post presents the author's own products (\"These Two stacks are enough to create these liquid glass bangers.\" with links to both), and the six loops demo templates of one of them, which is in its launch week. Kept in the library only by the owner override recorded in ownerOverride.",
-        "input": "six videos (24 s, 15 s, 12 s, 48 s, 7 s, 15 s; frames every 2 s and the six posters); no audio tracks",
-        "by": "maintainer add 2026-12-10, calibrated rubric"
-      }
-    },
-    {
-      "id": "2130951249252294861",
-      "url": "https://x.com/helloshinko/status/2130951249252294861",
-      "handle": "helloshinko",
-      "author": "Shin Ko",
-      "publishedAt": "2026-12-10",
-      "likes": 1,
-      "capturedAt": "2026-12-11T09:00:00.000Z",
-      "query": "hand-curated AI design batch 5 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 32/45 on the design rubric: Midjourney v9 historiated initials (A–E) in a copperplate-engraving look; the scenes are inventive but the treatment is a pastiche of 17th–18th-century engraved initials, and B and E take a while to read as letters",
-      "draft": {
-        "id": "x-helloshinko-294861-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Engraved storybook initials made with Midjourney v9",
-        "category": "practice",
-        "tag": "Illustration",
-        "ai": true,
-        "url": "https://x.com/helloshinko/status/2130951249252294861/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用版画风格的人物装饰首字母，让每个大写字母都容纳一个小故事。素材：①A：枝叶构成笔画，横画上站着一名水手，下方是海岸、帆船和一位女子 ②B：巫师坐在竖画顶端，侏儒蹲在碗形里 ③C：持剑女子立在字中，周围是骷髅和士兵 ④D：飞翔的天使和茛苕卷叶 ⑤E：恶魔与有翼人物攀附在卷叶上。手法：作者称用 Midjourney v9 生成；墨黑排线模仿铜版画，底色是做旧的米色纸，每个字母居中、大小一致。",
-          "en": "Idea: Engraving-style historiated initials, each capital holding a small story. Elements: ① A: foliage strokes, a sailor on the crossbar, a shore, a ship and a woman below ② B: a wizard on the stem, a gnome in the bowl ③ C: a woman with a sword, skulls, soldiers ④ D: flying angels and acanthus ⑤ E: devils and winged figures on scrolls. Technique: the maker says Midjourney v9; black copperplate-style hatching on aged cream paper, each letter centred at the same size."
-        },
-        "application": {
-          "zh": "首字母、书籍封面或品牌字标：让人物站在、坐在或攀附于笔画和字腔上，把一个字母变成一个场景。",
-          "en": "Drop caps, book covers or wordmarks: have figures stand, sit or climb on strokes and counters so one letter becomes a scene."
-        },
-        "publisher": "Shin Ko (@helloshinko)",
-        "kind": "social-post",
-        "designer": "Shin Ko",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T09:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130951249252294861",
-          "author": "Shin Ko",
-          "handle": "helloshinko",
-          "date": "2026-12-10",
-          "lang": "en",
-          "text": "Generating custom lettering with midjourney v9. This is getting addicting.",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
-      "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 32,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea runs through the set: a historiated alphabet where figures, foliage and small scenes live inside and on the strokes of each capital."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The copperplate hatching, acanthus scrolls and aged paper look convincing up close, but some letters lose their shape in the ornament, especially E and the tail of B."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "This is a skilled pastiche of an existing genre, 17th–18th-century engraved initials. The scenes are inventive, but the treatment itself is not new."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "A, C and D read as letters straight away; on E and B you have to look a while before the letter comes out of the ornament."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "All five use the same ink-black engraving on cream paper and the same scale and centred placement, so they read as one alphabet by one hand."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "One thing to take away: let figures sit on, climb or stand inside the counters so each letter holds a small scene. Little else is shown."
-          }
-        },
-        "at": "2026-12-11T08:00:00.000Z",
-        "reason": "Score 32/45 → review. Weakest: originality 3 (This is a skilled pastiche of an existing genre, 17th–18th-century engraved initials. The scenes are inventive, but the treatment itself is not new.); hierarchy 3 (A, C and D read as letters straight away; on E and B you have to look a while before the letter comes out of the ornament.)"
-      }
-    },
-    {
-      "id": "2110348455814058346",
-      "url": "https://x.com/khalil__ghalem/status/2110348455814058346",
-      "handle": "khalil__ghalem",
-      "author": "Khalil Ghalem",
-      "publishedAt": "2026-10-14",
-      "likes": 2,
-      "capturedAt": "2026-12-11T09:00:00.000Z",
-      "query": "hand-curated AI design batch 5 (2026-12-11)",
-      "status": "rejected",
-      "reason": "not scored: a 107-screen Figma file generated with Claude Opus in three hours, shown as a zoomed-out canvas; the post is about speed, and the screens are generic app templates",
-      "reviewedAt": "2026-12-11",
-      "decidedBy": "agent"
-    },
-    {
-      "id": "2115219978735505622",
-      "url": "https://x.com/RashedatJ/status/2115219978735505622",
-      "handle": "RashedatJ",
-      "author": "Engr. Rashedat",
-      "publishedAt": "2026-10-27",
-      "likes": 394,
-      "capturedAt": "2026-12-11T09:00:00.000Z",
-      "query": "hand-curated AI design batch 5 (2026-12-11)",
-      "status": "rejected",
-      "reason": "not scored: a work-in-progress app 'fully designed with Claude'; default gradient cards and stock layouts, unfinished",
-      "reviewedAt": "2026-12-11",
-      "decidedBy": "agent"
-    },
-    {
-      "id": "2129189309018460508",
-      "url": "https://x.com/TonmoyD62313245/status/2129189309018460508",
-      "handle": "TonmoyD62313245",
-      "author": "Tonmoy Das | AI Product Designer",
-      "publishedAt": "2026-12-05",
-      "likes": 23,
-      "capturedAt": "2026-12-11T09:00:00.000Z",
-      "query": "hand-curated AI design batch 5 (2026-12-11)",
-      "status": "rejected",
-      "reason": "not scored: a generic 'AI app builder' UI animation (prompt box, glowing gradient, cards) animated with Claude; the default AI-product look",
-      "reviewedAt": "2026-12-11",
-      "decidedBy": "agent"
     }
   ]
 }
