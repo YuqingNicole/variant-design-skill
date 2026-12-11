@@ -13376,6 +13376,78 @@ export const inspirationItems = [
         "height": 360
       }
     }
+  },
+  {
+    "id": "brik",
+    "name": "Brik",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://brik.space/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用页面上能直接操作的工具来证明“设计任何东西，画布归你”。素材：首屏大标题“Design anything. Build the way you make it”+提示输入框、蓝色大按钮与彩色用途标签 → “Chroma Block Ascii”三维像素模型配参数滑块面板 → 灰字逐渐变黑的宣言“Other design tools stop at export…” → “USE CASES”列表配实景图；右侧常驻社区作品栏。手法：细线网格、等宽小标签、高饱和色块点缀，滚动时文字由灰变黑。",
+      "en": "Idea: prove 'design anything, the canvas is yours' with a tool you can operate on the page. Elements: hero 'Design anything. Build the way you make it' + prompt box, big blue button, colour use-case chips → 'Chroma Block Ascii' voxel model with a slider panel → grey-to-black statement 'Other design tools stop at export…' → 'USE CASES' list with a photo; a fixed community rail on the right. Technique: hairline grid, mono labels, saturated accents, scroll-filled text."
+    },
+    "application": {
+      "zh": "工具类产品官网：用带真实参数滑块的可操作演示代替产品截图",
+      "en": "Tool product homepages: swap the product screenshot for a working demo with real parameter sliders"
+    },
+    "publisher": "Brik",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T07:00:51.865Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/brikspace"
+  },
+  {
+    "id": "cielia",
+    "name": "CIELIA COMPASS",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://www.cielia.com/m/special/compass/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把找房子讲成用指南针寻找属于自己的生活方向，用来安抚第一次找房的不安。素材：①云天水彩背景上的粗糙窄体衬线大字“CIELIA COMPASS” → ②导航栏出现，一对插画男女坐在大指南针上，女生拿望远镜，男生拿笔记本电脑 → ③指南针移到左边，右侧标题“To look for a home is to set out toward days not yet lived.”，下面是几段短句正文。手法：随滚动分段的固定场景，同一张插画从居中移到左侧，为文字让位；背景压印浅浮雕指南针，呼应主题。",
+      "en": "Idea: Frame house-hunting as using a compass to find your own way of living, easing the unease of a first search. Elements: ① a rough condensed serif 'CIELIA COMPASS' over a watercolour sky → ② the nav appears and an illustrated couple sits on a large compass, she with binoculars, he with a laptop → ③ the compass moves left, with the heading 'To look for a home is to set out toward days not yet lived.' and short prose on the right. Technique: A pinned scene staged by scroll; the same illustration moves from centre to left to make room for the text, and a faint embossed compass in the background echoes the theme."
+    },
+    "application": {
+      "zh": "服务或品牌故事页：让一张主插画在滚动中换位，为文字让位，用同一个场景讲完整段叙事。",
+      "en": "Service or brand story pages: move one hero illustration across scroll stages to make room for copy, so one scene carries the whole story."
+    },
+    "publisher": "CIELIA COMPASS",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T07:00:51.865Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/cielia-compass/19618/"
+  },
+  {
+    "id": "moneyincheck",
+    "name": "Money in Check",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://moneyincheck.org/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把金钱比作一盘棋，人们不懂规则就入了局。素材：顶部导航“Intro / The book / About the Author / Buy it now! $3.99”→ 主视觉：绿色巨型衬线“MONEY IN CHECK”，中间压着一枚裹满美元卷的国际象棋马，周围是手写棋谱 → 宣言段落“Most people enter adulthood as if they were sitting down at a chessboard…” → “But money has its own logic…”。手法：浅灰底铺棋盘网格，散落手写走法；正文用超大窄体衬线，段落中嵌入小幅钢笔人物插画；文字随滚动由灰变黑；美元纸币剪贴图漂浮在版面上。",
+      "en": "Idea: Money as a chess game that people join without knowing the rules. Elements: nav 'Intro / The book / About the Author / Buy it now! $3.99' → hero: giant green serif 'MONEY IN CHECK' with a chess knight wrapped in rolled dollar bills breaking through it, handwritten chess notation around → manifesto 'Most people enter adulthood as if they were sitting down at a chessboard…' → 'But money has its own logic…'. Technique: a faint chessboard grid on light grey with scattered handwritten moves; huge condensed serif body text with small ink figure drawings set inline among the words; text turns from grey to black as you scroll; cut-out dollar bills float over the layout."
+    },
+    "application": {
+      "zh": "书籍或宣言类落地页：在超大正文里嵌入小幅墨线插画，并让文字随滚动由灰变黑",
+      "en": "Book or manifesto landing pages: set tiny ink drawings inline in oversized body text and reveal words grey-to-black on scroll"
+    },
+    "publisher": "Money in Check",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T07:00:51.865Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://bestwebsite.gallery/sites/sotd/2026/10/29/money-in-check"
   }
 ];
 
