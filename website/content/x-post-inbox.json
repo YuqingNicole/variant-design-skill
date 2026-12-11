@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T01:55:02.237Z",
+  "updatedAt": "2026-12-11T10:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -16415,6 +16415,1869 @@
           ],
           "by": "library re-score 2026-12-03"
         }
+      }
+    },
+    {
+      "id": "2120156682630074543",
+      "url": "https://x.com/uncle_nebo/status/2120156682630074543",
+      "handle": "uncle_nebo",
+      "author": "Uncle 𝐍𝐄𝐁𝐎.",
+      "publishedAt": "2026-11-10",
+      "likes": 762,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-uncle_nebo-074543",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One idea runs through every frame: the shapes of African blades and shields become glyphs, so each letter has a weapon it comes from."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The flared, blade-like terminals stay even across caps, figures and symbols, and the type, layout and two lion marks are carefully spaced. The motion can only be judged from frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The video pairs each weapon with the glyph made from it, a type-specimen treatment we have rarely seen. The infinity sign and the naira-style crossbar on the A are fresh details."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The giant wordmark comes first, then 'An African Display Typeface', then the specimens, all held in place by the vertical name bar in the video."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same brown and gold palette, lion emblem, side bar and footer copy ('For Africans / From Africa / For Culture') appear in both the video and the posters."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two moves to take away: cut between a real artefact and the glyph drawn from it, and show a font's personality with picked words like 'Quirk Waken Blade'."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 40/45 → accept. Weakest: craft 4 (The flared, blade-like terminals stay even across caps, figures and symbols, and the type, layout and two lion marks are carefully spaced. The motion can only be judged from frames.); originality 4 (The video pairs each weapon with the glyph made from it, a type-specimen treatment we have rarely seen. The infinity sign and the naira-style crossbar on the A are fresh details.)",
+        "input": "nine frames of the 7-second video (3×3 sheet) and the post's 3 picture(s)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2126981604832948475",
+      "url": "https://x.com/kado_jp/status/2126981604832948475",
+      "handle": "kado_jp",
+      "author": "Kado",
+      "publishedAt": "2026-11-29",
+      "likes": 209,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-kado_jp-948475",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "note": "Personal motion R&D: a tube man printed with the Windows blue-screen text. A parody of an error screen, not a Microsoft commission or ad; no sign of generative AI (Octane, Cinema 4D).",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "A Windows blue screen of death turned into a deflating inflatable tube man: a crash you can see as a body flopping over, a joke you get in one look and remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The cloth sim, glowing fabric with text printed on it, the backlit base and the dark blue grade all hold up in the close-ups, though the staging is a plain studio setup."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Putting a UI error screen onto a physical inflatable character is a fresh pairing, not a stock render look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The single glowing figure on a dark ground is read at once, and the sad face and error copy name the reference straight away."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The video and both stills use one blue palette, one material and one lighting system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to make a UI state physical through material and motion, with cloth dynamics timed to read as collapse and recovery."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (The cloth sim, glowing fabric with text printed on it, the backlit base and the dark blue grade all hold up in the close-ups, though the staging is a plain studio setup.); originality 4 (Putting a UI error screen onto a physical inflatable character is a fresh pairing, not a stock render look.)",
+        "input": "nine frames of the 10-second video (3×3 sheet) and the post's 2 picture(s)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2125071428500553759",
+      "url": "https://x.com/Temaca333/status/2125071428500553759",
+      "handle": "Temaca333",
+      "author": "TEMACA✉️",
+      "publishedAt": "2026-11-24",
+      "likes": 7564,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-temaca333-553759",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "note": "The WIP of the student film \"Seed\" (2125794172099498421, held in review): the wireframe passes show how the layers are built, which the finished film does not. One entry per maker in this batch.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A clear story: a girl stops in front of a glowing shop window called \"Seed\" while passers-by blur past, and the plant blooms into a light-filled world."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Depth-of-field silhouettes, soft backlight and iridescent leaves are well judged, and the After Effects layer overlay shows careful rigging of each layer."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Showing each beat twice, as the finished frame and as the After Effects layer, bounding-box and path view, is an unusual way to present the work."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The backlit window and the plant are always the focal point, and the dark silhouettes frame them."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "A violet, white and holographic palette and one soft lighting language run through every shot."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "The wireframe passes show how a 2D illustration is split into layers and keyed for parallax, blur and the bloom transition."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 38/45 → accept. Weakest: concept 4 (A clear story: a girl stops in front of a glowing shop window called \"Seed\" while passers-by blur past, and the plant blooms into a light-filled world.); craft 4 (Depth-of-field silhouettes, soft backlight and iridescent leaves are well judged, and the After Effects layer overlay shows careful rigging of each layer.)",
+        "input": "nine frames of the 13-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2119724633138045433",
+      "url": "https://x.com/VadimCarazan/status/2119724633138045433",
+      "handle": "VadimCarazan",
+      "author": "Vadim Carazan",
+      "publishedAt": "2026-11-09",
+      "likes": 115,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-vadimcarazan-045433",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea runs through every frame: a block of vertical bars that thins out into a solid shape, standing for moving from one chapter of life to the next."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The wordmark, grotesk type and colour fields are set with care, and the bar motif scales cleanly from logo to poster grid. The frames cannot show the timing."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using the stepped bars as a 'transition' device is a fresh, warm choice for a law firm, set in bold green, yellow, cyan and plum instead of navy and serif."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Every frame leads with one thing: the mark, a photo or a headline, with the OUTSET LAW lockup anchored at the bottom."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Palette, bar motif, type and lockup clearly belong to one system across the posters, the photo crops and the full identity sheet."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take: build the logo device from bars that grow or shrink so it can carry the motion, and animate from the designer's own artboards plus a direction note for each frame."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (One idea runs through every frame: a block of vertical bars that thins out into a solid shape, standing for moving from one chapter of life to the next.); craft 4 (The wordmark, grotesk type and colour fields are set with care, and the bar motif scales cleanly from logo to poster grid. The frames cannot show the timing.)",
+        "input": "nine frames of the 30-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2114658309286301871",
+      "url": "https://x.com/greglalle/status/2114658309286301871",
+      "handle": "greglalle",
+      "author": "greg",
+      "publishedAt": "2026-10-26",
+      "likes": 366,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-greglalle-301871",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "note": "Tagged Branding, not Interaction: the piece is the brand system's type generator, scored on the design rubric.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A tool that bends any short word into the brand's slanted, perspective-skewed wordmark style, so the team can make assets without breaking the type signature."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The skewed condensed letters stay crisp at every angle, and the panel is tidy, with small caps labels, angle icons, a validation message and a full-width download button."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Packing the brand's typographic distortion into six angle presets for a word of 3–6 letters is a fresh way to deliver a brand system, beyond a static guidelines PDF."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The big preview dominates and the controls read top to bottom: type text, choose angle, choose color, download."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Burgundy, red and cream with one condensed display face run through the preview, the UI and the logo."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to turn a type treatment into a few constrained parameters (angle preset, colour pair, length limit) that non-designers can't misuse."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (A tool that bends any short word into the brand's slanted, perspective-skewed wordmark style, so the team can make assets without breaking the type signature.); craft 4 (The skewed condensed letters stay crisp at every angle, and the panel is tidy, with small caps labels, angle icons, a validation message and a full-width download button.)",
+        "input": "nine frames of the 8-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129969183903383617",
+      "url": "https://x.com/janhebein/status/2129969183903383617",
+      "handle": "janhebein",
+      "author": "Jan",
+      "publishedAt": "2026-12-07",
+      "likes": 762,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-janhebein-383617",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A single idea carries the film: one chair, ARC, followed from pinned sketches through raw timber, milled parts and shearling to a printed catalogue spread, all built around its bent arc arm."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Material renders hold up close (charred bark, wood grain, shearling pile, leather), the lighting stays soft and even on a grey studio sweep, and the credit typography is restrained."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Product-story CG is a known genre, but here the making process is the narrative, with a technical drawing laid over the finished render, so it is more than a hero turntable."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each frame isolates one subject on a plain backdrop so it reads at once, though nothing in the frames explains the chair beyond the visuals."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same grey gradient, the same warm oak and dark grey pairing and the same soft light run through every stage, from sketch to book."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: structure a product film as its making story (sketch, raw material, parts, assembly, catalogue), and fade dimensioned linework over the photoreal render."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: hierarchy 3 (Each frame isolates one subject on a plain backdrop so it reads at once, though nothing in the frames explains the chair beyond the visuals.); concept 4 (A single idea carries the film: one chair, ARC, followed from pinned sketches through raw timber, milled parts and shearling to a printed catalogue spread, all built around its bent arc arm.)",
+        "input": "nine frames of the 26-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2122014156698103925",
+      "url": "https://x.com/connorhpbrn/status/2122014156698103925",
+      "handle": "connorhpbrn",
+      "author": "Connor",
+      "publishedAt": "2026-11-15",
+      "likes": 300,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-connorhpbrn-103925",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: a 35 mm prime explained as an optical diagram, with light rays entering the lens elements and splitting into a spectrum."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Fine linework, a quiet grid, a restrained cream and ochre palette and tidy callout leaders; the ray timing builds and resolves cleanly."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Turns a technical lens diagram into an editorial motion piece, with banded light swatches and film-grain photos as specimens, not a stock product animation."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Headline first, then the lens diagram, then the photo and gradient callouts that show its effect; reads at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Grid, line weight, palette and type stay one system in every frame, and the loop returns to its starting state."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Staggered rays drawing through a diagram and fanning into a colour spectrum is a reusable way to animate how a product works."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: a 35 mm prime explained as an optical diagram, with light rays entering the lens elements and splitting into a spectrum.); craft 4 (Fine linework, a quiet grid, a restrained cream and ochre palette and tidy callout leaders; the ray timing builds and resolves cleanly.)",
+        "input": "nine frames of the 5-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2105650261566030314",
+      "url": "https://x.com/art_akshat/status/2105650261566030314",
+      "handle": "art_akshat",
+      "author": "akshat agarwal.",
+      "publishedAt": "2026-10-01",
+      "likes": 870,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-art_akshat-030314",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "note": "An interactive type toy, scored on the design rubric; facets list no UI control so rubricFor keeps it there (as HG26 in batch 5).",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea you can say in a sentence: typing makes roses bloom and vines grow around the letters, so the text turns into a living, overgrown poster."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The rose and vine illustration style is consistent, the serif type stays readable through the growth, and the palettes are tuned per preset, though the flowers sometimes bury the glyphs."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Flat, hand-drawn rose illustrations growing from live input is a fresh type treatment, far from generic generative-type looks."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The typed line is always the subject, the flowers frame it, and the side panel of colour presets makes clear what you can change."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same rose motif, serif face and flat colour carry across the black, green, pink and red variants as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away two things: growth tied to typing that wraps illustration around the letterforms, and swappable three-colour palettes that turn one engine into a set of posters."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One idea you can say in a sentence: typing makes roses bloom and vines grow around the letters, so the text turns into a living, overgrown poster.); craft 4 (The rose and vine illustration style is consistent, the serif type stays readable through the growth, and the palettes are tuned per preset, though the flowers sometimes bury the glyphs.)",
+        "input": "nine frames of the 40-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128051551679795306",
+      "url": "https://x.com/DmitryLepisov/status/2128051551679795306",
+      "handle": "DmitryLepisov",
+      "author": "Dmitry Lepisov",
+      "publishedAt": "2026-12-02",
+      "likes": 179,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-dmitrylepisov-795306",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: the R's bowl is a shaded die face with pips, and 'Rolling the dice' turns those pips into the whole graphic system."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Heavy grotesk, light caption type and tiny UI chips sit on a tight left-aligned grid; the gradient shading on the die corner is handled carefully, though small text blurs in the frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Building the logo animation from die pips and random dot fields, then using them as on/off and odd/even UI micrographics, is a fresh take on a monogram."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The pip grid, toggles and buttons already reach into interface parts, and a final cube turn shows the layout on a box face, so the system carries well beyond the mark."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One acid green, one near-black and one dot language hold from the first R to the closing cube and back to the R."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Shows how to grow micrographics (dot fields, toggles, random/odd/even chips) from one detail of a logo, and how to open and close a reveal on the monogram."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: the R's bowl is a shaded die face with pips, and 'Rolling the dice' turns those pips into the whole graphic system.); craft 4 (Heavy grotesk, light caption type and tiny UI chips sit on a tight left-aligned grid; the gradient shading on the die corner is handled carefully, though small text blurs in the frames.)",
+        "input": "nine frames of the 5-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127508838139969641",
+      "url": "https://x.com/kanayouzo/status/2127508838139969641",
+      "handle": "kanayouzo",
+      "author": "KANAYOUZO™",
+      "publishedAt": "2026-11-30",
+      "likes": 391,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-kanayouzo-969641-01",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through it: the fish is built into the type, with gill-like curved notches cut into each letter's stem and a fish-scale pattern covering every surface."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A tight yellow-and-navy wordmark with a deliberate offset shadow, a fine serif for the descriptor and halftone fish that sit cleanly on the cans; the 3D renders are a bit mock-up-glossy."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Turning gill slits into letterform detail is a fresh take on a western, slab-display style, and it lifts the piece above usual tinned-fish nostalgia."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Scored as extensibility: the wordmark, scale pattern and halftone fish carry from a flat logo onto corrugated shipping boxes and printed cans, in two colourways."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same wordmark, scale texture, serif and engraved fish repeat across the boxes and tins, so the set clearly comes from one hand; the photo of the scale reads as a mood reference, not part of the system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: cut a motif from the product (gills) into the letter stems, and turn the product's own skin (scales) into a repeat pattern that covers the whole pack."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea runs through it: the fish is built into the type, with gill-like curved notches cut into each letter's stem and a fish-scale pattern covering every surface.); craft 4 (A tight yellow-and-navy wordmark with a deliberate offset shadow, a fine serif for the descriptor and halftone fish that sit cleanly on the cans; the 3D renders are a bit mock-up-glossy.)",
+        "input": "the post's 4 of 9 pictures at X's medium size",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2120492064391508078",
+      "url": "https://x.com/mr_ameji/status/2120492064391508078",
+      "handle": "mr_ameji",
+      "author": "Tony Ameji",
+      "publishedAt": "2026-11-11",
+      "likes": 263,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-mr_ameji-508078-02",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea runs through all four: real orbital and star data drawn as particles and paths, so the fund's thesis reads as sky charts."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The monospaced corner captions sit on a tight margin grid, and the stippled particle fields hold up close; the justified text leaves some rivers."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Data-plotted orbits, a stippled comet and a galaxy shaped like an S make a scientific-chart language that is far from stock space imagery."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "One large plotted image leads each poster, with small corner data blocks and the wordmark coming second."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Two black posters and two in flat yellow and red share the same corner captions, particle rendering and wordmark, so all four read as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: plot real astronomical data as the image, and frame it with caption blocks set like a catalogue."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One idea runs through all four: real orbital and star data drawn as particles and paths, so the fund's thesis reads as sky charts.); craft 4 (The monospaced corner captions sit on a tight margin grid, and the stippled particle fields hold up close; the justified text leaves some rivers.)",
+        "input": "the post's 4 of 4 pictures at X's medium size",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2104479203995594961",
+      "url": "https://x.com/je__noir/status/2104479203995594961",
+      "handle": "je__noir",
+      "author": "jena 🍒",
+      "publishedAt": "2026-09-28",
+      "likes": 408,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-je__noir-594961-01",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A DIY photocopy zine idea runs through the whole poster: the band's swirly hand-lettered name, the singer's two cats, a safety pin, buttons and teardrops, all printed as rough ink stamps."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "About eight clashing typefaces sit on one centred column and still feel planned; the grainy stamp texture is even across every element, and a one-colour version is made to survive photocopying."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Each act's name is set in its own type (button-letter discs, ransom-note blocks, wood-type caps) over a harlequin ground with stamped cats, a mix that feels nothing like a gig-poster template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The huge hand-lettered title comes first, then the headliner in ransom-note type, then the lineup in button-letter discs, with date, time and venue anchored at the bottom."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The pink harlequin version and the black-and-white photocopy version share every element, and the wild-pasted copies on the brick wall keep the same voice."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two lessons: give each level of information its own typeface, and draw the art as one-colour stamps so it survives cheap photocopying."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A DIY photocopy zine idea runs through the whole poster: the band's swirly hand-lettered name, the singer's two cats, a safety pin, buttons and teardrops, all printed as rough ink stamps.); craft 4 (About eight clashing typefaces sit on one centred column and still feel planned; the grainy stamp texture is even across every element, and a one-colour version is made to survive photocopying.)",
+        "input": "the post's 3 of 3 pictures at X's medium size",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130725702614098119",
+      "url": "https://x.com/benmingo/status/2130725702614098119",
+      "handle": "benmingo",
+      "author": "___________",
+      "publishedAt": "2026-12-09",
+      "likes": 197,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-benmingo-098119",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A tightly set editorial serif and nature photography carry one idea, climate told as culture, across the wordmark, the social grid and the motion."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tight negative tracking, the stacked centred names that overlap as they scroll and the clean grid spacing look deliberate, though nine frames can't show the transitions up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Stacking the wordmark vertically, adding a dotted 'biome' sub-mark and treating credit lists as moving type sets it apart from stock eco branding."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Extensibility, scored for a brand identity: the same type and photo language carries onto social posts, episode covers, quote cards and print-style citation pages."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every tile and the video share the black-and-white serif and the documentary photography, so the whole set reads as one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: names stacked tight enough to collide as they scroll, and one serif split between display and fine-print citation sizes."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A tightly set editorial serif and nature photography carry one idea, climate told as culture, across the wordmark, the social grid and the motion.); craft 4 (The tight negative tracking, the stacked centred names that overlap as they scroll and the clean grid spacing look deliberate, though nine frames can't show the transitions up close.)",
+        "input": "nine frames of the 7-second video (3×3 sheet) and the post's 2 picture(s)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2121033474643574881",
+      "url": "https://x.com/soba_louis/status/2121033474643574881",
+      "handle": "soba_louis",
+      "author": "soba",
+      "publishedAt": "2026-11-13",
+      "likes": 4620,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "published",
+      "entry": "x-soba_louis-574881-01",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Each poster turns its event into one image you remember: a candle for the Fête des Lumières, a Scrabble board for a games festival, object silhouettes around a block title for Design Parade."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Type is set with care throughout: the split 'FÊTE DES LUMIÈRES' wordmark, a believable tile-and-board render, and tight stacked lineups. Some small credits get crowded."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Fresh moves: event details spelled out as a Scrabble game, a candle's glow drawn as a jagged outline, and a ripped calligraphic ticket laid over a giant stacked serif."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The title or main image reads first in every piece, and dates and venues sit in clear secondary blocks."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The set is clearly one designer's recap, but each poster uses its own system, so there is no shared visual language."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: let a familiar object such as a game board or candle carry the whole layout, and split a headline around a central image."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: consistency 3 (The set is clearly one designer's recap, but each poster uses its own system, so there is no shared visual language.); concept 4 (Each poster turns its event into one image you remember: a candle for the Fête des Lumières, a Scrabble board for a games festival, object silhouettes around a block title for Design Parade.)",
+        "input": "the post's 4 of 8 pictures at X's medium size",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127758546511274228",
+      "url": "https://x.com/PaulEsteves28/status/2127758546511274228",
+      "handle": "PaulEsteves28",
+      "author": "Paul Esteves",
+      "publishedAt": "2026-12-01",
+      "likes": 128,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: accept-scored, but the post is four rendered 3D styleframes: a single picture must carry a still tag (Branding, Illustration, Poster, Print) and none fits, while the whole post as Motion gets no cover and shows as a text card; the owner decides",
+      "draft": {
+        "id": "x-paulesteves28-274228",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Abstract wooden chess set advert styleframes",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/PaulEsteves28/status/2127758546511274228",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用流动的木材与雕塑般的造型，设想一支抽象、电影感的国际象棋广告。素材：①胡桃木薄片丝带在暗棕背景中卷曲交叠 ②深浅两色木方块在空中盘旋成漩涡 ③骑士、车、兵从散开的方格间浮现 ④白王被木丝带缠绕，悬在棋盘之上。手法：用Houdini建模、Redshift渲染；暖色侧光掠过木纹，浅景深加大块前景虚化；从抽象材质到具体棋子逐帧推进，作为动画前的风格帧。",
+          "en": "Idea: an abstract, cinematic chess set advert built from flowing wooden forms and sculptural shapes. Elements: ① walnut veneer ribbons curl and overlap on dark brown ② light and dark wood tiles swirl in mid-air ③ knight, rook and pawns emerge among the scattered squares ④ a maple king wrapped in a veneer ribbon floats above the board. Technique: built in Houdini, rendered in Redshift; warm side light rakes across the grain, with shallow depth of field and heavy foreground blur; the frames move from abstract material to concrete pieces, as styleframes ahead of animation."
+        },
+        "application": {
+          "zh": "产品广告风格帧：先用抽象材质镜头铺垫，再让同一种材质缠绕、引出产品本身。",
+          "en": "Product advert styleframes: open on abstract shots of the material, then let that same material wrap around the product to reveal it."
+        },
+        "publisher": "Paul Esteves (@PaulEsteves28)",
+        "kind": "social-post",
+        "designer": "Paul Esteves",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2127758546511274228",
+          "author": "Paul Esteves",
+          "handle": "PaulEsteves28",
+          "date": "2026-12-01",
+          "lang": "en",
+          "text": "I've been learning chess to play with my son, and that got me thinking... What would an abstract, cinematic chess set advert look like?\n\nExploring flowing wooden forms, sculptural shapes and dramatic lighting. Styleframes for now, animation to come, maybe.#Houdini #Redshift",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: a chess set becomes a cinematic material story, with veneer ribbons and flying squares that pull together into pieces and a board."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The wood-grain shading, warm raking light and shallow depth of field are controlled and hold up close; a few blurred foreground tiles feel slightly muddy."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Exploding tiles and floating hero objects are familiar CGI-advert moves, but the veneer ribbon wrapping the king gives the set its own touch."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each frame has one hero (ribbon, tile swarm, knight, king), set off by light and focus."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One palette of walnut and maple, one lighting setup and one lens language across all four frames."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "The frames move from abstract material to object, a sequence you can reuse, and they show how a material ribbon can tie a product to its abstract shots."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (Exploding tiles and floating hero objects are familiar CGI-advert moves, but the veneer ribbon wrapping the king gives the set its own touch.); concept 4 (One clear idea: a chess set becomes a cinematic material story, with veneer ribbons and flying squares that pull together into pieces and a board.)",
+        "input": "the post's 4 of 5 pictures at X's medium size",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2109024841290654186",
+      "url": "https://x.com/premiumtantan/status/2109024841290654186",
+      "handle": "premiumtantan",
+      "author": "Tân Tân Nguyễn",
+      "publishedAt": "2026-10-10",
+      "likes": 773,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 36/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; the bag photographs on the spreads look sourced rather than shot for the book",
+      "draft": {
+        "id": "x-premiumtantan-654186",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "The Architecture of the Second Skin: flip book",
+        "category": "practice",
+        "tag": "Interaction",
+        "ai": true,
+        "url": "https://x.com/premiumtantan/status/2109024841290654186",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把在校时做的时尚主题字体排印书重新做成可翻阅的数字书，保留纸本的触感。素材：深色封面与版权页“The Architecture of the Second Skin”、“Design by Tan Tan Nguyen”；章节页“The Deconstruction & The Trace”配模糊人像；跨页“The Past & The Present”以黑白两只手袋对照、棕色皮具照片，引语“The second skin is not a site of dissolution…”；书放在暗色桌面上。手法：作者称翻页交互与纹理由 Opus 5.5 加入；翻起的书页呈半透明，透出下一页；窄体衬线大标题配等宽小字注释，加纸张颗粒与阴影。",
+          "en": "Idea: A typography school book on fashion rebuilt as a digital book you page through, keeping the feel of paper. Elements: Dark colophon \"The Architecture of the Second Skin\", \"Design by Tan Tan Nguyen\"; chapter opener \"The Deconstruction & The Trace\" over a blurred figure; spread \"The Past & The Present\" pairing a black and a white handbag over brown leather photos, quote \"The second skin is not a site of dissolution…\"; the book lies on a dark desk. Technique: The author says Opus 5.5 added the flipping and texture; the lifted page turns translucent to show the next; condensed serif display over monospace captions, with paper grain and shadow."
+        },
+        "application": {
+          "zh": "作品集或数字刊物：翻页时让书页半透明并加纸张颗粒，把印刷版式的质感带到屏幕上",
+          "en": "Portfolios and digital editions: turn pages that go translucent and add paper grain so a print layout keeps its feel on screen"
+        },
+        "publisher": "Tân Tân Nguyễn (@premiumtantan)",
+        "kind": "social-post",
+        "designer": "Tân Tân Nguyễn",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2109024841290654186",
+          "author": "Tân Tân Nguyễn",
+          "handle": "premiumtantan",
+          "date": "2026-10-10",
+          "lang": "en",
+          "text": "Revisiting a book design I made when I was in school for typography. Flipping interactions & texture added with Opus 5.5.",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A typography school book on fashion's 'second skin' brought back as a digital book you page through: the bag, the leather and the paper texture all serve that one theme."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed serif display set against small monospace captions, the measured margins and the page curl with its translucent page all look deliberate; the body text is too small to check close up."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "An editorial spread with a physical page turn and paper grain on a desk scene goes well past a flat PDF viewer."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Big serif chapter titles and pull quotes lead, then the images, then the columns of text; the cursor makes it clear you can turn the page."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The muted palette, the serif-and-mono pairing and the grid stay the same from the cover through the chapter openers and spreads to the colophon."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: a page turn where the lifted page goes see-through, and a print layout carried to screen with its grain and shadow intact."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A typography school book on fashion's 'second skin' brought back as a digital book you page through: the bag, the leather and the paper texture all serve that one theme.); craft 4 (The condensed serif display set against small monospace captions, the measured margins and the page curl with its translucent page all look deliberate; the body text is too small to check close up.)",
+        "input": "nine frames of the 10-second video (3×3 sheet) and the post's 1 picture(s)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128489438338855204",
+      "url": "https://x.com/julianocavila/status/2128489438338855204",
+      "handle": "julianocavila",
+      "author": "Juliano C. Avila",
+      "publishedAt": "2026-12-03",
+      "likes": 287,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; one strong kinetic-type loop for an exhibition, little beyond it",
+      "draft": {
+        "id": "x-julianocavila-855204",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Bahguncamag Expo — sheared type-stack loop",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/julianocavila/status/2128489438338855204",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把展览名堆叠成一道斜向倾斜的文字阶梯，把杂志名里的“bagunça”（混乱）变成有秩序的字母堆。素材：深棕底色；“BAHGUNÇAMAG”“EXPO”大号无衬线字，放在荧光绿、青色和炭灰色的色带上；等宽小字“05.12 SÁBADO A PARTIR DAS 11”“NO NERO BAR EM GARIBALDI”由洋红色细引线连到字带上；字带沿对角线持续滚动循环。手法：每条字带都做等轴斜切，阶梯式错位堆叠，形成伪 3D 台阶；色带交替着色，营造节奏；活动信息用细线挂在每级台阶上并重复出现，让整个循环无缝衔接。",
+          "en": "Idea: The exhibition name is stacked into a sheared staircase of type, so the 'bagunça' (mess) in the magazine's name becomes an ordered pile of letters. Elements: A deep brown ground; big grotesk 'BAHGUNÇAMAG' and 'EXPO' on lime, cyan and charcoal bands; small mono 'NO NERO BAR EM GARIBALDI' and '05.12 SÁBADO A PARTIR DAS 11' tied on by thin magenta leader lines; the bands scroll diagonally in a loop. Technique: Each band is sheared isometrically and stepped to fake 3D stairs. Alternating band colours set the rhythm. The event details hang off each step on hairlines and repeat, so the loop tiles without a seam."
+        },
+        "application": {
+          "zh": "活动海报与社媒动态：把重复的字标斜切成阶梯堆叠，并用细引线挂上活动信息。",
+          "en": "Event posters and social loops: shear a repeating wordmark into a stepped stack and hang the event details off it on hairline leaders."
+        },
+        "publisher": "Juliano C. Avila (@julianocavila)",
+        "kind": "social-post",
+        "designer": "Juliano C. Avila",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2128489438338855204",
+          "author": "Juliano C. Avila",
+          "handle": "julianocavila",
+          "date": "2026-12-03",
+          "lang": "pt",
+          "text": "ᴘᴛ Motion & design feitos por mim pra exposição da bahguncamag neste sábado!\n\nᴇɴ Motion & design I made for the bahguncamag exhibition this Saturday!#motiondesign #graphicdesign",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The event name runs as a diagonal staircase of type bands, so the exhibition's 'bagunça' (mess) is shown as an ordered pile-up of letters."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The skewed bands stack tightly and the mono info lines sit on magenta leader rules, though small text gets cropped at the edges in some frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "An isometric shear of stacked wordmark bands in brown, lime, cyan and charcoal is a fresh, non-template take on an event loop."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The giant EXPO and BAHGUNÇAMAG read first, but the date and venue are small and repeated, so they take some hunting."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Four colours, one grotesk and one monospace hold steady in every frame, with a single shearing motion throughout."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take two things away: shear a repeating wordmark into a stepped, scrolling stack, and tie the small details to it with leader lines."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The giant EXPO and BAHGUNÇAMAG read first, but the date and venue are small and repeated, so they take some hunting.); concept 4 (The event name runs as a diagonal staircase of type bands, so the exhibition's 'bagunça' (mess) is shown as an ordered pile-up of letters.)",
+        "input": "nine frames of the 6-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2120404468781171005",
+      "url": "https://x.com/theajdesign/status/2120404468781171005",
+      "handle": "theajdesign",
+      "author": "Ajay Kumar Mahato",
+      "publishedAt": "2026-11-11",
+      "likes": 117,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; a type list animated well, close to a common kinetic-type exercise",
+      "draft": {
+        "id": "x-theajdesign-171005",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Observation Series: kinetic attention word list",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/theajdesign/status/2120404468781171005",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把“注意力”拆成一串观看动词，让文字自己表演看的过程。素材：深炭灰底上白色无衬线大写词表“LOOK / SCAN / GLANCE / SCROLL / SKIM / READ … LOOK AGAIN / SEE”，左侧有绿、蓝、粉、黄、橙小方块；配套海报为线框地球上散布同色方块，标题“AN IN DEPTH STUDY OF DESIGN, ART AND CULTURE”，另有“Observation Series Vol. 01”和1989–1993的网络年表。手法：逐词改变字距，字母时而拉开、散落整行，时而收拢成可读的词，彩色方块随之亮灭，像目光扫过；海报沿用同一套色块和网格细线。",
+          "en": "Idea: break attention into a list of looking verbs and let the type act out the looking. Elements: white sans caps on charcoal, \"LOOK / SCAN / GLANCE / SCROLL / SKIM / READ … LOOK AGAIN / SEE\", with small green, blue, pink, yellow and orange squares on the left; a matching poster scatters the same squares over a wireframe globe, titled \"AN IN DEPTH STUDY OF DESIGN, ART AND CULTURE\", with \"Observation Series Vol. 01\" and a 1989–1993 Web timeline. Technique: tracking changes word by word, so letters spread across the line and then close up into readable words, while the colour squares switch on and off like a moving gaze; the poster reuses the same squares and thin grid rules."
+        },
+        "application": {
+          "zh": "动态排版与系列海报：用字距的拉开与收拢表达词义，再用几个色块把动态和印刷串成一套。",
+          "en": "Kinetic type and poster series: let tracking act out each word's meaning, and use a few colour squares to tie motion and print together."
+        },
+        "publisher": "Ajay Kumar Mahato (@theajdesign)",
+        "kind": "social-post",
+        "designer": "Ajay Kumar Mahato",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2120404468781171005",
+          "author": "Ajay Kumar Mahato",
+          "handle": "theajdesign",
+          "date": "2026-11-11",
+          "lang": "fr",
+          "text": "motion exploration",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea, attention as a word list, runs through the piece: verbs of looking stretch, scatter and settle, so the type acts out the act of looking."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean grotesk caps on charcoal, small square markers in four tidy colours, and letter-spacing that varies with care; the poster's grid and rules are exact."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Kinetic tracking used as meaning (letters spread apart as the eye scans, then snap back to read) is a fresh, restrained take on type in motion."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The list reads clearly from top to bottom, but the colour coding is never explained and the video gives no single place to look first."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same four marker colours, typeface and dark ground link the video list and the wireframe-globe poster into one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: let tracking carry the meaning of the word, and use colour squares as a light code that ties motion to print."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The list reads clearly from top to bottom, but the colour coding is never explained and the video gives no single place to look first.); concept 4 (One idea, attention as a word list, runs through the piece: verbs of looking stretch, scatter and settle, so the type acts out the act of looking.)",
+        "input": "nine frames of the 12-second video (3×3 sheet) and the post's 1 picture(s)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130110174744506732",
+      "url": "https://x.com/kimrebeccaa/status/2130110174744506732",
+      "handle": "kimrebeccaa",
+      "author": "Rebecca Kim",
+      "publishedAt": "2026-12-08",
+      "likes": 421,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the product rubric: accept-scored on the product rubric, held over the batch target of 10–15 so the owner picks; a student capstone with familiar components",
+      "draft": {
+        "id": "x-kimrebeccaa-506732",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Conversate: motion details for a speaking-confidence app",
+        "category": "practice",
+        "tag": "Interaction",
+        "url": "https://x.com/kimrebeccaa/status/2130110174744506732",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一个帮助提升对话自信的学生毕业项目，把录音复盘中的每个反馈都做成清楚的动效细节。素材：①转录文本中给“um”加下划线，并弹出“Complex Word”标签 ②“How did you feel about it?”与“Rate your content quality”两个分段滑块，从 Bad 到 Great ③当前词放大显示（“talking”“company”“chili”），下方配波形刻度 ④Weekly/Monthly 进度卡，含日期条和 practice/community 圆点 ⑤同心圆 logo 收拢成“Conversate”字标。手法：粉紫渐变底配浅灰小字，统一的胶囊形控件；滑块按刻度吸附，当前词随语音逐个替换，进度卡在周与月之间切换。",
+          "en": "Idea: A senior capstone app for conversational confidence; each piece of feedback on a recorded talk becomes a clear motion detail. Elements: ① transcript with 'um' underlined and a 'Complex Word' tag popping in ② 'How did you feel about it?' and 'Rate your content quality' segmented sliders, Bad to Great ③ the live word shown large ('talking', 'company', 'chili') over a waveform scrubber ④ Weekly/Monthly progress cards with a date strip and practice/community dots ⑤ concentric-ring logo resolving into the 'Conversate' wordmark. Technique: pink-lavender gradient, light grey type, one pill shape for controls; sliders snap to stops, the word swaps with speech, progress toggles week and month."
+        },
+        "application": {
+          "zh": "语音或学习类应用：在转录文本里直接标注口头禅和难词，并把当前词放大显示在波形上。",
+          "en": "Speech or learning apps: tag filler words and hard words inline in the transcript, and show the current word large over a waveform."
+        },
+        "publisher": "Rebecca Kim (@kimrebeccaa)",
+        "kind": "social-post",
+        "designer": "Rebecca Kim",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2130110174744506732",
+          "author": "Rebecca Kim",
+          "handle": "kimrebeccaa",
+          "date": "2026-12-08",
+          "lang": "en",
+          "text": "hi designers! be kind to my first post on x :)\n\nft. my motion design details from my senior capstone project for improving conversational confidence",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each tile shows one thing (transcript with filler words underlined, a rating slider, a word-by-word caption, weekly progress), so the purpose of each detail is quick to read."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One soft pink-lavender palette, light grey type and pill controls held across every tile; the small tags such as 'Complex Word' sit neatly on the transcript lines."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The rating thumb snaps between labelled stops from Bad to Great, the transcript flags 'um' and hard words as you read, and the caption shows the live word large with a waveform scrubber, so feedback is tied to speech."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The logo, slider, transcript, caption and Weekly/Monthly progress cards share one type system, one palette and one pill shape; clearly one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Reusable patterns: inline tags on a speech transcript, a segmented rating slider that snaps, and the current word enlarged over a waveform."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Familiar components, but applying them to conversational confidence, with filler words marked in the transcript, gives it its own angle."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (Familiar components, but applying them to conversational confidence, with filler words marked in the transcript, gives it its own angle.); clarity 4 (Each tile shows one thing (transcript with filler words underlined, a rating slider, a word-by-word caption, weekly progress), so the purpose of each detail is quick to read.)",
+        "input": "nine frames of the 19-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2124565402126868695",
+      "url": "https://x.com/Pinckus102xz/status/2124565402126868695",
+      "handle": "Pinckus102xz",
+      "author": "Pinckus",
+      "publishedAt": "2026-11-22",
+      "likes": 1655,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; post text is Chinese (fine for design-motion) and the video carries music credits for someone else's track",
+      "draft": {
+        "id": "x-pinckus102xz-868695",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Dreamlike retro-futurist city built in After Effects",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/Pinckus102xz/status/2124565402126868695",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：只用After Effects搭出一座梦幻的复古未来城市，用二维图层营造出三维空间的纵深。素材：①昏暗的紫红色夜景中，一个白衣人物站在悬空平台上，远处是红色高塔与同心圆标靶；②橙红天空下，巨大的环形穹顶压在由方块拼成的城市天际线上，前景是模糊的彩色块面；③收尾是淡青色背景里两层白色飞碟状建筑，配有署名“VideoDesign Pinckus”和“Music 梅井美咲 - soq”。手法：扁平矢量形体分层排布，前景用模糊色块条做视差推移，叠加镜头光晕、圆形散景与细线轨道制造空气感，整体用暖色调统一，最后一镜切换为冷色收束。",
+          "en": "Idea: A dreamlike retro-futurist city built only in After Effects, using 2D layers to fake 3D depth. Elements: ① a dim violet-red night where a white-clad figure stands on a floating platform before a red tower and a concentric target; ② under an orange-red sky, huge ring-shaped domes loom over a skyline of stacked blocks, with blurred colour blocks in front; ③ a closing pale-teal scene of two tiers of white saucer buildings, credited \"VideoDesign Pinckus\" and \"Music 梅井美咲 - soq\". Technique: flat vector forms on separate planes, blurred foreground strips sliding for parallax, lens flares, round bokeh and thin orbit lines for atmosphere, one warm grade, then a cool final shot to close."
+        },
+        "application": {
+          "zh": "音乐视觉与品牌片头：用模糊前景色块加镜头光晕，让扁平二维图层产生纵深与视差。",
+          "en": "Music visuals and title sequences: blur foreground colour strips and add flares so flat 2D layers gain depth and parallax."
+        },
+        "publisher": "Pinckus (@Pinckus102xz)",
+        "kind": "social-post",
+        "designer": "Pinckus",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2124565402126868695",
+          "author": "Pinckus",
+          "handle": "Pinckus102xz",
+          "date": "2026-11-22",
+          "lang": "zh",
+          "text": "完全使用After Effects搭建的梦幻motion graphics场景",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One retro-futurist dreamscape of ring-shaped domes over a block-built city runs through every frame, ending on a calm white-saucer finale."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Lens flares, layered haze and parallax planes are carefully balanced, and the credit type is set cleanly, though some frames get soft and busy."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A flat-vector, mid-century sci-fi look built entirely in After Effects, far from the usual glossy 3D or AI render style."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each shot has a clear subject, a dome or a figure, but the stacked glows and flares sometimes compete with it."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Warm red-orange grading, the same rounded architecture and one flare language hold the shots together, and the cool final scene still fits."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to fake depth in a 2D compositor by layering flat shapes, flares and blurred foreground strips for parallax."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each shot has a clear subject, a dome or a figure, but the stacked glows and flares sometimes compete with it.); concept 4 (One retro-futurist dreamscape of ring-shaped domes over a block-built city runs through every frame, ending on a calm white-saucer finale.)",
+        "input": "nine frames of the 8-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130421644518646191",
+      "url": "https://x.com/bushisterine/status/2130421644518646191",
+      "handle": "bushisterine",
+      "author": "merin @RE:CB",
+      "publishedAt": "2026-12-08",
+      "likes": 228,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; a three-second type study, very short",
+      "draft": {
+        "id": "x-bushisterine-646191",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "想いを捨てられ: bounding-box kinetic type study",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/bushisterine/status/2130421644518646191",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把排版工具里的选框和缩放手柄变成动画本身，让一行字像在编辑器里被一个个拖拽、拉伸后落位。素材：浅灰底上的浅灰窄体字，日文“想いを捨てられ”接英文“in first scene”；每个字符外有细蓝色选框和端点手柄；字符先被纵向或横向拉得很长（如竖长的“想”、横扁的“れ”、垂到基线下的“s”、高高立起的“e”），再缩回正常比例。手法：逐字依次入场，每个字符都在自己的选框里变形，然后吸附到统一基线；落位后选框消失，最后几帧整行静止，以留白收尾。",
+          "en": "Idea: turn a type tool's selection boxes and scale handles into the animation itself, so the line seems to be dragged and stretched into place one glyph at a time in an editor. Elements: pale grey condensed type on a light grey ground, Japanese \"想いを捨てられ\" running into English \"in first scene\"; each glyph wears a thin blue bounding box with end handles; glyphs arrive overstretched (a tall thin 想, a wide flat れ, an s hanging below the baseline, a towering e) before shrinking to normal proportions. Technique: glyphs enter in sequence, each deforming inside its own box before snapping to a shared baseline; the boxes drop away once a glyph lands, and the finished line holds still in empty space for the last frames."
+        },
+        "application": {
+          "zh": "标题动画、品牌开场：给每个字符配上可见的变形框，先过度拉伸再吸附到基线",
+          "en": "Title sequences and brand intros: give each glyph a visible transform box, overstretch it, then snap it to the baseline"
+        },
+        "publisher": "merin @RE:CB (@bushisterine)",
+        "kind": "social-post",
+        "designer": "merin @RE:CB",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2130421644518646191",
+          "author": "merin @RE:CB",
+          "handle": "bushisterine",
+          "date": "2026-12-08",
+          "lang": "en",
+          "text": "motion study",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs the whole piece: the line sets itself letter by letter as if each glyph were being dragged and scaled with design-tool handles."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed Japanese and Latin glyphs share one baseline and one grey, and the thin blue boxes line up exactly with each stretched glyph; the frames cannot show the easing, so not a 5."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using editor selection boxes and resize handles as the visual language of kinetic type is an unusual treatment, not a preset."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each new glyph is the obvious focus, but the near-white grey on grey keeps contrast low and the full line only reads at the end."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One palette of grey and thin blue, and one move (stretch inside a box, then snap into place) for every glyph from 想 to the final e."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: show a glyph's transform box while it moves, and let each glyph enter overstretched on one axis, then settle into the baseline."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each new glyph is the obvious focus, but the near-white grey on grey keeps contrast low and the full line only reads at the end.); concept 4 (One clear idea runs the whole piece: the line sets itself letter by letter as if each glyph were being dragged and scaled with design-tool handles.)",
+        "input": "nine frames of the 3-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2126548692987769318",
+      "url": "https://x.com/gane0wav/status/2126548692987769318",
+      "handle": "gane0wav",
+      "author": "gane.wav",
+      "publishedAt": "2026-11-28",
+      "likes": 290,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 34/45 on the design rubric: accept-scored at the threshold, held over the batch target of 10–15 so the owner picks; giant cropped letters and glitch cuts are familiar moves",
+      "draft": {
+        "id": "x-gane0wav-769318",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "heaven or hell — kinetic typography",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/gane0wav/status/2126548692987769318",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用一个词的对立「heaven or hell」做动态字体，靠明暗与红色切割表现天堂与地狱的拉扯。素材：米白、黑、红三色；巨大的压缩无衬线「OR」「HELL」「HEAVEN」被裁出画面；小号字距拉开的「HEAVEN」「or」「HELL」标签、时间码；沿圆形与曲线排布的小字；红色斜切三角穿过字母；满屏重复的「HELL」字墙；故障风过渡；上下红条夹着「HEAVEN」。手法：把超大字母当作画面结构裁切，用斜向色块把一个词一分为二，正负形反转切换天堂与地狱，用路径文字和网格字墙做纹理层，节奏上在极简留白与密集故障之间切换。",
+          "en": "Idea: Kinetic type on the phrase \"heaven or hell\", with light and dark and a red cut acting out the pull between the two. Elements: Cream, black and red; huge condensed \"OR\", \"HELL\" and \"HEAVEN\" cropped off the frame; small tracked labels and timecodes; tiny text along circles and curves; a red diagonal wedge through the letters; a wall of repeated \"HELL\"; glitch transitions; red bands around \"HEAVEN\". Technique: Oversized letters cropped as layout, a diagonal colour wedge splitting a word, positive and negative swaps for heaven and hell, path text and word walls as texture, pacing between sparse space and dense glitch."
+        },
+        "application": {
+          "zh": "动态字体与标题片头：用斜向色块切开超大字母，再反转正负形来表现一组对立",
+          "en": "Kinetic type and title openers: split oversized letters with a diagonal colour wedge and swap positive and negative space to show opposites"
+        },
+        "publisher": "gane.wav (@gane0wav)",
+        "kind": "social-post",
+        "designer": "gane.wav",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2126548692987769318",
+          "author": "gane.wav",
+          "handle": "gane0wav",
+          "date": "2026-11-28",
+          "lang": "ja",
+          "text": "遊びながら作ってみたり。。\n\nheaven or hell\nmotion / kinetic typography",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The heaven/hell split carries the whole piece: cream and black, HEAVEN against HELL, a red wedge cutting through the giant letters."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed grotesk, small tracked labels, timecodes and circular text paths sit deliberately; the glitch frame is noisier than the rest."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Well executed, but giant cropped letters, repeated word fields and glitch transitions are familiar kinetic-type moves."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Every frame has one dominant word or letter, with small labels and timecodes clearly in the background."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "A cream, black and red palette and one type family hold all nine frames together."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away the giant letters cropped as frames, the diagonal colour wedge that splits a word, and text running along circles and curves."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (Well executed, but giant cropped letters, repeated word fields and glitch transitions are familiar kinetic-type moves.); concept 4 (The heaven/hell split carries the whole piece: cream and black, HEAVEN against HELL, a red wedge cutting through the giant letters.)",
+        "input": "nine frames of the 21-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127417160658190820",
+      "url": "https://x.com/tdeser/status/2127417160658190820",
+      "handle": "tdeser",
+      "author": "Serge",
+      "publishedAt": "2026-11-30",
+      "likes": 1475,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 34/45 on the design rubric: accept-scored at the threshold, held over the batch target of 10–15 so the owner picks; the posters show off the RADAR typeface, which may be a retail font (not checked)",
+      "draft": {
+        "id": "x-tdeser-190820",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "RADAR typeface design warmups: personal AI posters",
+        "category": "practice",
+        "tag": "Poster",
+        "url": "https://x.com/tdeser/status/2127417160658190820",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用RADAR方正字体做一组设计热身海报，把“个人本地AI”设想成一家虚构实验室发布的硬件档案。素材：①浅灰蓝底，大字“THE LAST HUMAN INVENTION”，上面压着带时间戳的系统日志和放射细线 ②深紫底电路板线稿，芯片居中，“INTELLIGENCE / MADE PERSONAL” ③黑底大字“YOUR PERSONAL MODEL RUNNING LOCALLY”，只把“PERSONAL”标成橙色，配参数表 ④蓝紫绿竖条模糊渐变，“NEW HUMAN ERA”带拖影。手法：巨型展示字做主体，四角放小号等宽或无衬线元数据和日期，用颗粒、色差和虚焦营造印刷与屏幕的质感，一张海报只用一个强调手段。",
+          "en": "Idea: A set of design-warmup posters in the squared RADAR typeface that imagines personal, locally run AI as hardware files issued by a fictional lab. Elements: ① pale blue-grey ground, giant 'THE LAST HUMAN INVENTION' overprinted by timestamped system logs and fine radiating lines ② circuit-board line drawing on deep purple with a central chip, 'INTELLIGENCE / MADE PERSONAL' ③ black ground, 'YOUR PERSONAL MODEL RUNNING LOCALLY' with only 'PERSONAL' in orange, beside a spec table ④ blurred blue-purple-green vertical streaks with smeared 'NEW HUMAN ERA'. Technique: Huge display type carries each poster; small mono or grotesk metadata and dates sit in the corners; grain, chromatic fringing and soft focus give a print-meets-screen texture; each poster uses one accent move."
+        },
+        "application": {
+          "zh": "科技或AI主题海报、字体样张：用一款展示字体配小号虚构数据，搭出一整个世界观",
+          "en": "Tech or AI posters and type specimens: pair one display face with small fictional system data to build a whole world"
+        },
+        "publisher": "Serge (@tdeser)",
+        "kind": "social-post",
+        "designer": "Serge",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2127417160658190820",
+          "author": "Serge",
+          "handle": "tdeser",
+          "date": "2026-11-30",
+          "lang": "en",
+          "text": "Recent design warmups featuring the RADAR typeface",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through all four posters: a fictional intelligence lab's personal-AI hardware, told through big RADAR headlines and fake system data, with copy and imagery saying the same thing."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Display type, small mono and grotesk captions, corner registration marks and rules are placed with care, and the grain and chromatic fringing are kept under control, though the deliberate overprint on 'LAST' makes poster 1 harder to read."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The techno-HUD, sci-fi poster look with data tables and glitch grain is familiar; the fresh part is how the squared RADAR letterforms carry each piece."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "On every poster the huge headline reads first, then a secondary line, then the small data blocks along the edges."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The colourways change (pale blue, circuit purple, black with orange, holographic gradient), but the typeface, margins, corner metadata and grain make them clearly one series by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away pairing a geometric display face with tiny made-up system data to build a world, and using one accent colour or blur to set the headline's rhythm."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (The techno-HUD, sci-fi poster look with data tables and glitch grain is familiar; the fresh part is how the squared RADAR letterforms carry each piece.); concept 4 (One clear idea runs through all four posters: a fictional intelligence lab's personal-AI hardware, told through big RADAR headlines and fake system data, with copy and imagery saying the same thing.)",
+        "input": "the post's 4 of 5 pictures at X's medium size",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128111944766726572",
+      "url": "https://x.com/bolteau/status/2128111944766726572",
+      "handle": "bolteau",
+      "author": "ⓢ",
+      "publishedAt": "2026-12-02",
+      "likes": 375,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 31/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-bolteau-726572",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "NineOne brand identity in motion",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/bolteau/status/2128111944766726572",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用一个橙色竖条标志和一套黑白橙体系，为一家营收与销售咨询公司搭建冷静、工程化的品牌。素材：①橙色双竖条加“Nine”字标，带构造标记 ②“Aa Bb Cc”和“Adapter PE”字体样张 ③黑底上的白色八边形网格图案 ④文档封面“Vous n'avez pas besoin d'une nouvelle ressource.”、橙色会议卡“Diagnostiquer votre système.”和社交主页 ⑤黑色网站首屏“La vente se pilote. Le revenu s'orchestre.”和笔记本里的团队页 ⑥收尾字标“NineOne”。手法：先展示标志的构造网格再进入应用；用八边形重复成可平铺的图案；全部应用只用黑、白、一种橙和一款无衬线体，并以硬切和推移转场串联。",
+          "en": "Idea: A calm, engineered brand for a revenue and sales consultancy, built from an orange bar mark and a black, white and orange system. Elements: ① orange double-bar mark with the 'Nine' wordmark and construction marks ② 'Aa Bb Cc' and 'Adapter PE' type specimens ③ white octagon grid on black ④ doc cover 'Vous n'avez pas besoin d'une nouvelle ressource.', orange conference card 'Diagnostiquer votre système.', social profile ⑤ black site hero 'La vente se pilote. Le revenu s'orchestre.' and a team page on a laptop ⑥ closing 'NineOne' wordmark. Technique: shows the mark's construction grid before the applications; repeats an octagon into a tileable pattern; every application uses only black, white, one orange and one grotesk, linked by hard cuts and slides."
+        },
+        "application": {
+          "zh": "品牌提案视频：先展示标志的构造网格，再用同一套颜色和字体推到各种应用上",
+          "en": "Brand reveal videos: show the mark's construction grid first, then carry one colour and one typeface across every application"
+        },
+        "publisher": "ⓢ (@bolteau)",
+        "kind": "social-post",
+        "designer": "ⓢ",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2128111944766726572",
+          "author": "ⓢ",
+          "handle": "bolteau",
+          "date": "2026-12-02",
+          "lang": "en",
+          "text": "a new brand identity in motion",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The orange bar mark that types out 'Nine' then 'NineOne' and the octagon pattern give it a thread, but the idea is not strong enough to stick once the video ends."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean type specimen, tight grid on the deck and social cards, and a careful laptop mockup of the site; the logo construction marks show it was built with precision."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Well made, but orange on black, a grotesk wordmark and the usual identity reel order (logo, type, pattern, applications) are familiar ground."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The bar mark, octagon pattern and orange carry onto a document cover, a conference card, a social profile and a website."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black, white and one orange with a single grotesk hold every frame together as one system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Showing the logo's construction grid and a looped octagon pattern tile are useful moves, but there is little beyond standard identity-reel structure."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (The orange bar mark that types out 'Nine' then 'NineOne' and the octagon pattern give it a thread, but the idea is not strong enough to stick once the video ends.); originality 3 (Well made, but orange on black, a grotesk wordmark and the usual identity reel order (logo, type, pattern, applications) are familiar ground.)",
+        "input": "nine frames of the 30-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128157252410622089",
+      "url": "https://x.com/juliachaigneau/status/2128157252410622089",
+      "handle": "juliachaigneau",
+      "author": "Julia Chaigneau",
+      "publishedAt": "2026-12-02",
+      "likes": 324,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 33/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-juliachaigneau-622089",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Astrobase rocket engine CGI and website",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/juliachaigneau/status/2128157252410622089",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让火箭发动机这一个产品贯穿技术传播、3D渲染和网站，讲出“帮助文明在太空繁荣”的叙事。素材：①白色影棚中的发动机 ②黑色整流罩剪影 ③火星红色地貌 ④月面灰色地形 ⑤带彩色骨架的3D工作界面 ⑥洁净厂房实拍配深色侧栏 ⑦铜色晶格喷管特写 ⑧⑨黑底发动机与粗体大写标题“HELPING CIVILIZATION THRIVE IN SPACE”，底光逐渐照亮。手法：同一模型反复出现，从白底过渡到黑底；用剖面与晶格特写解释工程结构；首屏用居中产品配短标题，靠灯光渐亮完成揭示。",
+          "en": "Idea: Make one rocket engine carry the technical communication, the 3D and the website, telling the story \"helping civilization thrive in space\". Elements: ① engine in a white studio ② black fairing silhouette ③ red Mars terrain ④ grey lunar terrain ⑤ 3D viewport with a coloured rig ⑥ clean-room footage beside a dark sidebar ⑦ copper lattice nozzle close-up ⑧⑨ engine on black under the bold caps \"HELPING CIVILIZATION THRIVE IN SPACE\", lit up from below. Technique: The same model recurs throughout, moving from white to black; cutaway and lattice close-ups explain the engineering; the hero centres the product under a short headline and reveals it by slowly bringing up the light."
+        },
+        "application": {
+          "zh": "硬件或航天品牌官网：用同一产品模型串起渲染与网页，首屏靠灯光渐亮揭示产品。",
+          "en": "Hardware or aerospace sites: let one product model link renders and pages, and reveal the hero by slowly raising the light."
+        },
+        "publisher": "Julia Chaigneau (@juliachaigneau)",
+        "kind": "social-post",
+        "designer": "Julia Chaigneau",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2128157252410622089",
+          "author": "Julia Chaigneau",
+          "handle": "juliachaigneau",
+          "date": "2026-12-02",
+          "lang": "en",
+          "text": "Compilation of the work done for @astrobase_space. \nTechnical communication, 3D and CGI, product visualisation, website design and dev, brand startegy and narrative, motion and interaction design.\n\nFull case study here https://t.co/fCm4VGXxhV",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The rocket engine is the hero of every frame, on studio white, on Mars and Moon terrain, and finally lit on black behind \"HELPING CIVILIZATION THRIVE IN SPACE\"."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The renders are clean, with careful rim lighting and a close-up of the copper lattice, and the web frames keep tight dark layouts, but the type is too small in the frames to judge closely."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A dark, cinematic engine render is a familiar aerospace look; the terrain shots and the cutaway detail add something, but the language is not new."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The hero frame is clear (engine centred under a bold headline), but the cut between process, terrain and site frames makes the order of the piece harder to follow."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The monochrome palette with copper accents and the same engine model link the 3D, the site and the facility pages into one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how one product model can run from technical render to website hero, and how a lattice cutaway explains the engineering."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 33/45 → review. Weakest: originality 3 (A dark, cinematic engine render is a familiar aerospace look; the terrain shots and the cutaway detail add something, but the language is not new.); hierarchy 3 (The hero frame is clear (engine centred under a bold headline), but the cut between process, terrain and site frames makes the order of the piece harder to follow.)",
+        "input": "nine frames of the 13-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2125794172099498421",
+      "url": "https://x.com/Temaca333/status/2125794172099498421",
+      "handle": "Temaca333",
+      "author": "TEMACA✉️",
+      "publishedAt": "2026-11-26",
+      "likes": 1642,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 33/45 on the design rubric: review band; the same maker's WIP of this film (2125071428500553759) is published",
+      "draft": {
+        "id": "x-temaca333-498421",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Seed: crystalline plant motion short",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/Temaca333/status/2125794172099498421",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一颗晶体般的种子从展柜里的展品长成宇宙尺度的植物，最后化作少年身处的温室。素材：①剪影人物在展柜前看发光的叶片 ②中心发光的棱镜花 ③多面晶球 ④星球地平线上的日出 ⑤黑底上抽出的玻璃嫩芽 ⑥⑦⑧少年背影、漂浮的叶片、拱门温室和盆栽 ⑨片尾字幕“Advisor Prof.”“Special Thanks”。紫、蓝、粉的虹彩配白色辉光。手法：在 After Effects 里把叶片做成像彩色玻璃一样的分面渐变形状，加上辉光、镜头光晕和景深虚化；镜头在微观的种子和宏观的星球之间匹配剪辑，最后回到人物身上。",
+          "en": "Idea: A crystalline seed grows from a museum exhibit into a cosmic-scale plant and ends as a greenhouse the boy stands in. Elements: ①silhouetted visitors at a display case of glowing leaves ②a radiant prismatic flower ③a faceted glass orb ④sunrise over a planet's horizon ⑤a glass sprout unfurling on black ⑥⑦⑧the boy from behind, drifting leaves, an arched greenhouse with potted plants ⑨end credits \"Advisor Prof.\" and \"Special Thanks\". Iridescent violet, blue and pink with white bloom. Technique: Leaves built in After Effects as faceted, stained-glass gradient shapes with glow, lens flares and depth-of-field blur; match cuts move between the micro seed and the macro planet before coming back to the figure."
+        },
+        "application": {
+          "zh": "叙事短片与品牌片：用一种贯穿全片的虹彩分面材质，在微观和宏观尺度之间匹配剪辑。",
+          "en": "Narrative shorts and brand films: carry one iridescent faceted material throughout and match-cut between micro and macro scale."
+        },
+        "publisher": "TEMACA✉️ (@Temaca333)",
+        "kind": "social-post",
+        "designer": "TEMACA✉️",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2125794172099498421",
+          "author": "TEMACA✉️",
+          "handle": "Temaca333",
+          "date": "2026-11-26",
+          "lang": "en",
+          "text": "\"Seed\" | motion graphics#AfterEffects #motiongraphics #motiondesign",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear story runs through it: a crystalline seed seen behind museum glass grows into a planet-scale plant and then a greenhouse the boy stands in."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Faceted, glassy leaves with soft bloom, lens flares and depth-of-field blur are handled cleanly, and the silhouetted figures sit well in the light."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The stained-glass, prismatic leaf language is distinctive, but the violet-blue glow palette and anime-style figures are familiar."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each frame centres one subject (seed, bloom, sprout, boy), so it is easy to read; only the end credits carry any text."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The palette, the faceted-glass material and the light behaviour stay the same from the opening museum scene to the final greenhouse."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: iridescent faceted shapes as one recurring material, and match cuts that scale a seed up to a planet and back to a room."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 33/45 → review. Weakest: originality 3 (The stained-glass, prismatic leaf language is distinctive, but the violet-blue glow palette and anime-style figures are familiar.); hierarchy 3 (Each frame centres one subject (seed, bloom, sprout, boy), so it is easy to read; only the end credits carry any text.)",
+        "input": "nine frames of the 85-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2084627412457845178",
+      "url": "https://x.com/alanomrv/status/2084627412457845178",
+      "handle": "alanomrv",
+      "author": "Alan",
+      "publishedAt": "2026-08-04",
+      "likes": 263,
+      "capturedAt": "2026-12-11T10:00:00.000Z",
+      "query": "hand-curated design and motion batch 6 (2026-12-11)",
+      "status": "review",
+      "reason": "held for review, 31/45 on the product rubric: review band",
+      "draft": {
+        "id": "x-alanomrv-845178",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Smartwatch navigation concept in Rive",
+        "category": "practice",
+        "tag": "Interaction",
+        "url": "https://x.com/alanomrv/status/2084627412457845178",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：在很小的手表屏上，从路线总览平滑过渡到“下一步怎么走”，让佩戴者一眼看懂。 素材：圆角方形的玻璃质感表盘，深色街道地图，表盘内缘有一圈白色虚线；青绿色发光路线从顶部画到底部，中央是白色三角定位点，外面套着一圈半透明圆环；随后地图压暗、定位点移到下方，顶部出现青绿左转箭头、小字“Turn left”和粗体“120m”。 手法：在 Rive 中做成一段状态过渡，先让路线描线出现，再平移地图跟随定位点，接着降低地图亮度，把转向指令以最大字号放在顶部，层级由颜色和亮度来区分。",
+          "en": "Idea: On a tiny watch screen, glide from a route overview to \"what to do next\" so the wearer gets it at a glance. Elements: A rounded-square glass watch face over a dark street map, with a dashed white inner edge; a glowing teal route draws from top to bottom, with a white triangle position puck in a translucent ring at the centre; then the map dims, the puck moves down, and a teal left-turn arrow appears at the top with small \"Turn left\" and bold \"120m\". Technique: Built in Rive as one state transition: the route line draws on, the map pans to follow the puck, then the map dims and the turn instruction takes the top at the largest type size, with colour and brightness setting the hierarchy."
+        },
+        "application": {
+          "zh": "手表或小屏导航：开始导航后压暗地图，把下一步转向和距离提到最上方，用最大字号显示",
+          "en": "Watch or small-screen navigation: once guidance starts, dim the map and lift the next turn and its distance to the top in the largest type"
+        },
+        "publisher": "Alan (@alanomrv)",
+        "kind": "social-post",
+        "designer": "Alan",
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T10:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2084627412457845178",
+          "author": "Alan",
+          "handle": "alanomrv",
+          "date": "2026-08-04",
+          "lang": "en",
+          "text": "Lots of character animation lately. Time to mix in some UI.\n\nNavigation concept for smart watch, made in Rive.",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The end state is easy to read: a large turn arrow with \"Turn left 120m\" sits above a dimmed map, and the bright teal route and position puck stand out clearly against it."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The glassy rounded-square watch face, the glowing route line and the white puck in a soft ring work together, and the type is tight, but the scene is filmed tilted inside the editor, so small details are hard to judge."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "The route draws in, the map pans to follow the puck, and the map fades as the instruction appears, so the motion explains the step from overview to next turn; but this is one scripted sequence with no input or other states shown."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Map, route and instruction share one teal and glass language, but only a single screen and transition are shown."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The reusable idea is to dim the map and promote the next manoeuvre to the top once navigation starts; useful, but a familiar navigation pattern."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The glass watch body with a dashed inner edge and glowing route gives a familiar turn-by-turn screen its own look."
+          }
+        },
+        "at": "2026-12-11T09:00:00.000Z",
+        "reason": "Score 31/45 → review. Weakest: interaction 3 (The route draws in, the map pans to follow the puck, and the map fades as the instruction appears, so the motion explains the step from overview to next turn; but this is one scripted sequence with no input or other states shown.); consistency 3 (Map, route and instruction share one teal and glass language, but only a single screen and transition are shown.)",
+        "input": "nine frames of the 5-second video (3×3 sheet)",
+        "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
       }
     }
   ]

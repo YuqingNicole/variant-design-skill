@@ -12475,6 +12475,530 @@ export const inspirationItems = [
       "date": "2026-11-11",
       "seconds": 20
     }
+  },
+  {
+    "id": "x-uncle_nebo-074543",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Ogaranya — African display serif inspired by weapons",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/uncle_nebo/status/2120156682630074543",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把非洲古王国武士的兵器转化为一款展示衬线字体，让每个字形都能找到它的兵器来源。素材：视频中深褐底上，银质双刃剑、弯刀、金色匕首组、蛇纹圆盾，与字形\"!\"\"?\"\"J\"\"O\"\"I\"交替出现；右侧深色竖条写着橙金色\"Ogaranya\"与\"Introducing an African Display Serif by Nebo Ikechukwu\"及双狮徽记。海报：①大字标题与\"An African Display Typeface Nov. 2026\"；②\"ABCD *%&∞ 123→67 ₳I.CO!\"；③\"Quirk Waken Blade\"。手法：兵器与字形硬切对照，让刀刃的轮廓直接读成笔画；喇叭形刀刃式衬线贯穿全套；单一褐金配色加对称双狮徽记统一视频与海报。",
+      "en": "Idea: Turn the weapons of ancient African warriors into a display serif, so every glyph traces back to a blade or shield. Elements: In the video, a silver twin sword, a sickle blade, a set of gold daggers and a serpent-ringed shield alternate with the glyphs \"!\", \"?\", \"J\", \"O\" and \"I\" on deep brown. A dark side bar carries a gold \"Ogaranya\", \"Introducing an African Display Serif by Nebo Ikechukwu\" and a twin-lion emblem. Posters: ① the name with \"An African Display Typeface Nov. 2026\"; ② \"ABCD *%&∞ 123→67 ₳I.CO!\"; ③ \"Quirk Waken Blade\". Technique: Hard cuts set each weapon against its glyph, so blade outlines read as strokes. Flared, blade-like serifs run through the whole set, and one brown-and-gold palette with the mirrored lions ties video and posters together."
+    },
+    "application": {
+      "zh": "字体发布与品牌字形展示：用实物与字形硬切对照，讲清字形的来源。",
+      "en": "Type launches and specimen reels: hard-cut each real object against the glyph drawn from it to show where the letterforms come from."
+    },
+    "publisher": "Uncle 𝐍𝐄𝐁𝐎. (@uncle_nebo)",
+    "kind": "social-post",
+    "designer": "Uncle 𝐍𝐄𝐁𝐎.",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2120156682630074543",
+      "author": "Uncle 𝐍𝐄𝐁𝐎.",
+      "handle": "uncle_nebo",
+      "date": "2026-11-10",
+      "lang": "en",
+      "text": "I am finally ready to share the typeface that I've been building for the past two months.\n\nIntroducing OGARANYA — a typeface inspired by the richness of African heritage, the authority of ancient kingdoms, and the weapons of warriors who conquered empires.\n\nThe first of many… https://t.co/UDZIDEGqqJ",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kado_jp-948475",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Tube Man BSOD: Inflatable Blue Screen Motion R&D",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/kado_jp/status/2126981604832948475",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把电脑蓝屏死机做成一个泄气又重新鼓起的充气人偶，让“崩溃”成为看得见的肢体动作。素材：发光的蓝色布料管人，身上印着蓝屏的哭脸“:(”和文字“Your PC ran into a problem that it couldn't handle, and now it needs to restart.”，底部有 Windows 标志和带红色指示灯的黑色鼓风底座，背景是暗蓝色影棚；人偶垂下、折弯、甩动手臂，最后重新立起。手法：在 Cinema 4D 里做布料动力学，用 Octane 渲染，布料内部发光、表面印有文字；两张特写靠浅景深和侧逆光突出织物纹理和褶皱里的文字。",
+      "en": "Idea: A Windows blue screen of death becomes an inflatable tube man that deflates and reinflates, so a crash reads as body language. Elements: a glowing blue fabric tube man printed with the BSOD sad face \":(\" and \"Your PC ran into a problem that it couldn't handle, and now it needs to restart.\", a Windows logo above a black blower base with a red light, a dark blue studio; the figure droops, folds, flails its arms and stands back up. Technique: cloth dynamics in Cinema 4D rendered in Octane, with fabric lit from inside and printed text; the two stills use shallow depth of field and rim light to show the weave and the text caught in the folds."
+    },
+    "application": {
+      "zh": "品牌或界面状态动效：把一个界面状态（错误、加载）做成实物，用材质和布料动力学讲故事。",
+      "en": "Brand or UI-state motion: turn an interface state (error, loading) into a physical object and tell it with material and cloth dynamics."
+    },
+    "publisher": "Kado (@kado_jp)",
+    "kind": "social-post",
+    "designer": "Kado",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126981604832948475",
+      "author": "Kado",
+      "handle": "kado_jp",
+      "date": "2026-11-29",
+      "lang": "en",
+      "text": "tube manのmotion rnd👤👤👤#octane #cinema4d",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-temaca333-553759",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Seed: Shop-Window Bloom (WIP)",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/Temaca333/status/2125071428500553759",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一个人在人流里驻足于名为\"Seed\"的发光橱窗前，植物绽放，整个空间被光吞没。素材：①前景路人的剪影被虚化后划过画面 ②短发女孩背着包停下 ③橱窗里瓷碗中的植物长着彩虹镭射质感的叶片，两侧挂着叶纹旗帜，标牌写着\"Seed\" ④结尾光线炸开，场景化成白紫色的光域。每个镜头都配一张After Effects图层、边界框与路径的线框视图。手法：把2D插画拆成前、中、后多层，用虚化剪影做前景擦除转场，靠逆光和景深引导视线；结尾用光晕扩张过渡到抽象空间；把成片和线框交替展示，公开绑定与关键帧结构。",
+      "en": "Idea: In a passing crowd, one person stops at a glowing shop window called \"Seed\"; the plant blooms and light swallows the space. Elements: ① blurred silhouettes of passers-by sweep across the foreground ② a short-haired girl with a backpack stops ③ a plant with iridescent leaves sits in a bowl in the window, between leaf-pattern banners and a \"Seed\" sign ④ the light bursts and the scene turns into a white-violet field. Each beat is paired with an After Effects layer, bounding-box and path wireframe. Technique: the 2D illustration is split into foreground, midground and background layers; blurred silhouettes act as wipe transitions; backlight and depth of field guide the eye; a bloom of light carries it into abstraction."
+    },
+    "application": {
+      "zh": "插画动画与品牌短片：把插画分层，用前景虚化剪影做擦除转场，用逆光引导视线。",
+      "en": "Illustrated motion and brand shorts: split the illustration into layers, use blurred foreground silhouettes as wipes, and guide the eye with backlight."
+    },
+    "publisher": "TEMACA✉️ (@Temaca333)",
+    "kind": "social-post",
+    "designer": "TEMACA",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125071428500553759",
+      "author": "TEMACA✉️",
+      "handle": "Temaca333",
+      "date": "2026-11-24",
+      "lang": "en",
+      "text": "WIP#AfterEffects #motiongraphics #motiondesign",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-vadimcarazan-045433",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Outset Law identity in motion",
+    "category": "practice",
+    "tag": "Motion",
+    "ai": true,
+    "url": "https://x.com/VadimCarazan/status/2119724633138045433",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把律所品牌做成一个以“过渡”为核心的系统，动态在设计之初就已存在。素材：OUTSET▮▮▮LAW 字标；由粗细递变的竖条推向实心方块的图形；深绿、亮黄、青蓝、荧光绿、紫红色块；人物照片；文案“Legal clarity for life’s hardest transitions.”“Your next chapter starts here.”“outsetlaw.ca”；紫底橙色四分之一圆网格；每帧旁都摆着完整的品牌规范页。手法：作者把 Illustrator 画板逐帧附上方向说明交给 Claude，迭代 8 轮做成动画；竖条的节奏作为转场与遮罩，在单张海报与总览页之间来回切换。",
+      "en": "Idea: A law firm identity built as one system around 'transition', with the motion planned from the start. Elements: the OUTSET▮▮▮LAW wordmark; bars that step from thin to a solid block; deep green, yellow, cyan, neon green and plum fields; portrait photos; copy 'Legal clarity for life's hardest transitions.', 'Your next chapter starts here.', 'outsetlaw.ca'; a plum grid of orange quarter circles; the full identity sheet beside each frame. Technique: the designer gave Claude their Illustrator artboards with a direction note for each frame and refined it over 8 rounds; the bar rhythm works as wipe and mask, cutting between single posters and the overview sheet."
+    },
+    "application": {
+      "zh": "品牌动态：把标志图形设计成可伸缩的条纹节奏，直接当作转场和遮罩使用",
+      "en": "Brand motion: build the logo device from scalable bars so the same rhythm works as transitions and masks"
+    },
+    "publisher": "Vadim Carazan (@VadimCarazan)",
+    "kind": "social-post",
+    "designer": "Vadim Carazan",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2119724633138045433",
+      "author": "Vadim Carazan",
+      "handle": "VadimCarazan",
+      "date": "2026-11-09",
+      "lang": "en",
+      "text": "the motion existed before the video did. i designed outset law’s identity as a system with it already in my head.\n\ni just didn’t have the tools to bring it to life myself. so i gave claude my illustrator artboards with a direction note for each frame, then went through 8 rounds…",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-greglalle-301871",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Carnilove expressive typography generator",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/greglalle/status/2114658309286301871",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把 Carnilove 倾斜透视的字标风格做成生成器，让团队自己产出素材而不偏离品牌字体气质。 素材：左侧大字预览，红色粗压缩字“RAW”“SPIRIT”在深酒红或米白底上倾斜；右侧酒红面板，含 CARNILOVE 标志、TYPE TEXT 输入框、六个角度图标、三个颜色方块、DOWNLOAD .SVG 按钮，并提示“Input must be 3–6 characters long”。 手法：把字形的透视扭曲参数化为六档角度预设，颜色限定为品牌配色组合，字数限制保证版式成立；切换角度时字母整体倾斜过渡，导出矢量文件。",
+      "en": "Idea: Turn Carnilove's slanted, perspective-skewed wordmark style into a generator so the team can make its own assets without losing the brand's type signature. Elements: A large preview of red condensed type, \"RAW\" and \"SPIRIT\", skewed on deep burgundy or cream; a burgundy side panel with the CARNILOVE logo, a TYPE TEXT field, six angle icons, three colour swatches and a DOWNLOAD .SVG button, plus the message \"Input must be 3–6 characters long\". Technique: The perspective distortion is reduced to six angle presets, colour to brand pairs, and length to 3–6 letters so every result holds up. Switching angles re-skews the whole word, and the result exports as a vector file."
+    },
+    "application": {
+      "zh": "品牌系统交付：把标志性字体扭曲做成少量预设参数的生成器，让非设计师也能做出合规素材",
+      "en": "Brand system delivery: turn a signature type distortion into a generator with a few presets so non-designers make on-brand assets"
+    },
+    "publisher": "greg (@greglalle)",
+    "kind": "social-post",
+    "designer": "greg",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2114658309286301871",
+      "author": "greg",
+      "handle": "greglalle",
+      "date": "2026-10-26",
+      "lang": "en",
+      "text": "Alongside the Carnilove website, we extended the brand system with an expressive typography generator, allowing the team to create their own assets while preserving the brand’s distinctive typographic signature across all touchpoints.\n\nDesign by Gaétan Pautler, for @ashfallstudio",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-janhebein-383617",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "ARC: a chair's journey from sketch to catalogue",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/janhebein/status/2129969183903383617",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一把名为 ARC 的椅子，讲完它从草图到成品目录的整个诞生过程。素材：①软木板上钉着椅子草图 ②一截焦黑树皮的原木 ③切出的木构件，表面有圆形打磨痕迹 ④深灰色羊羔绒坐垫的特写 ⑤弯曲的橡木弧形扶手 ⑥成品椅叠加尺寸线框 ⑦坐垫与木构件平铺排开 ⑧翻开的画册内页展示椅子 ⑨结尾署名“Jan Hebein | MENURA”。手法：全片统一放在灰色渐变的无缝背景上，打柔和的影棚光；镜头贴近材质做微距推移，用技术线稿与写实渲染叠化，把工艺和设计意图同时交代出来。",
+      "en": "Idea: Use one chair, called ARC, to tell the whole story of how it comes to be, from sketch to finished catalogue. Elements: ① chair sketches pinned on a corkboard ② a log with charred bark ③ milled wood parts with circular sanding marks ④ a close-up of a dark grey shearling cushion ⑤ the bent oak arc arm ⑥ the finished chair overlaid with dimension linework ⑦ cushions and wood parts laid flat ⑧ an open printed book showing the chair ⑨ end credit \"Jan Hebein | MENURA\". Technique: Every shot sits on the same seamless grey gradient under soft studio light. The camera drifts in close on each material, and technical linework dissolves over the photoreal render, so the craft and the design intent are shown together."
+    },
+    "application": {
+      "zh": "产品发布片：按草图→原料→部件→组装→画册的制作顺序讲故事，并在写实渲染上叠加尺寸线稿",
+      "en": "Product launch films: tell the story in making order (sketch, raw material, parts, assembly, catalogue) and lay dimension linework over the photoreal render"
+    },
+    "publisher": "Jan (@janhebein)",
+    "kind": "social-post",
+    "designer": "Jan",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129969183903383617",
+      "author": "Jan",
+      "handle": "janhebein",
+      "date": "2026-12-07",
+      "lang": "en",
+      "text": "ARC. \nA personal motion exploration from August, finally finished.\n\nSound by Menura Studio.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-connorhpbrn-103925",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Squint: The 35 mm prime, motion exploration",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/connorhpbrn/status/2122014156698103925",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把一支35mm定焦镜头的光学原理做成一张会动的技术图解，让光线\"穿过\"镜头。素材：米白底和淡网格，左上\"Squint\"标识与标题\"The 35 mm prime.\"；三片椭圆线框镜片套住一块赭黄矩形；右上是横条纹的暖色光晕色块，左下是带星芒的胶片颗粒照片，都用细引线连到图上；带刻度的标尺和角标。手法：灰色细光线从左侧逐条画入、汇聚进镜片，出射后按红、橙、黄、绿、蓝散开成光谱，然后从左往右收回，循环回到起始空图；线宽、配色和字体始终不变。",
+      "en": "Idea: Turn the optics of a 35 mm prime lens into a moving technical diagram, with light passing through the glass. Elements: Cream ground with a faint grid, a \"Squint\" mark and the headline \"The 35 mm prime.\"; three outlined elliptical lens elements around an ochre block; a banded warm light swatch top right and a grainy star-burst photo bottom left, both tied to the diagram by thin leaders; tick scales and corner marks. Technique: Grey rays draw in from the left one by one and converge into the lens, fan out the other side as a red-to-blue spectrum, then retract left to right so the loop ends on the empty diagram; line weight, palette and type never change."
+    },
+    "application": {
+      "zh": "产品原理动画或品牌说明页：用逐条绘入的细线光路配一张图解，把\"它怎么工作\"讲得安静又清楚。",
+      "en": "Product explainers or brand pages: draw staggered hairline rays through a calm diagram to show how something works."
+    },
+    "publisher": "Connor (@connorhpbrn)",
+    "kind": "social-post",
+    "designer": "Connor",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2122014156698103925",
+      "author": "Connor",
+      "handle": "connorhpbrn",
+      "date": "2026-11-15",
+      "lang": "fr",
+      "text": "Squint / Motion Exploration",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-art_akshat-030314",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "In Bloom: interactive flower-blooming type tool",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "url": "https://x.com/art_akshat/status/2105650261566030314",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让打字本身变成一场开花，文字一边输入，玫瑰和藤蔓一边在字母周围生长，最后成为一张动态海报。 素材：黑底白色衬线字\"doubt is a part of creative process\"，光标一路输入；红色线描玫瑰和钴蓝藤叶沿基线蔓延；小白蝴蝶在字间飞；侧边面板提供多组配色预设；\"in bloom\"分别以墨绿底橙花、粉底酒红花、正红底白花黑藤呈现。 手法：花朵跟着输入和光标生成，盖住或缠绕字形；扁平的手绘玫瑰元件按大小随机组合；每个预设只用底色、花色、叶色三色，一套引擎就能换出不同调性的海报。作者说明代码由 Claude 编写。",
+      "en": "Idea: Turn typing into blooming: as each letter is typed, roses and vines grow around it until the line becomes a motion poster. Elements: White serif \"doubt is a part of creative process\" typed on black with a live cursor; red line-drawn roses and cobalt vines spreading along the baseline; small white butterflies drifting between words; a side panel of colour presets; \"in bloom\" shown as orange roses on deep green, wine roses on pink, and white blooms with black vines on red. Technique: Flowers spawn from the input and the cursor, overlapping and wrapping the glyphs; flat hand-drawn rose sprites are randomised in scale and cluster; each preset limits itself to ground, bloom and leaf colours, so one engine produces posters in distinct moods. The author says Claude wrote the code."
+    },
+    "application": {
+      "zh": "互动字体海报与品牌动效：让插画元素随输入实时生长在字形周围，再用三色预设一键换调性",
+      "en": "Interactive type posters and brand motion: grow illustrated sprites around glyphs as you type, then switch mood with three-colour presets"
+    },
+    "publisher": "akshat agarwal. (@art_akshat)",
+    "kind": "social-post",
+    "designer": "akshat agarwal.",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2105650261566030314",
+      "author": "akshat agarwal.",
+      "handle": "art_akshat",
+      "date": "2026-10-01",
+      "lang": "en",
+      "text": "making an interactive type tool to create these fascinating flower blooming effect as you type. The flowers follows your cursor and on click you can butterflies to visit you. You can also make motion type posters for yourself. Sharing the live project soon.\n\nused @claude to code…",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-dmitrylepisov-795306",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Roll — dice logo with animated micrographics",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/DmitryLepisov/status/2128051551679795306",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把骰子做进字标，让\"掷骰子\"的随机感变成整套品牌的动态语言。素材：酸性绿底配近黑色；R 的字碗被做成带渐变阴影的骰子角，上面有点数；\"Roll\"粗黑体逐字出现，下面是\"ROLLING THE DICE\"的细体和粗体两版，配点阵、ON/OFF 开关、RANDOM / ODD / EVEN 按钮和一小段说明文字；最后版面贴到一个立方体上转过去，只剩一个大 R，再缩回单独的 R 标。手法：字母先排出来，点阵像掷骰子一样随机闪动着填满；排版从字标一步步长成一个左对齐的小界面，再用立方体翻转转场收回到单字母标，首尾呼应。",
+      "en": "Idea: Build a die into the wordmark so the chance of 'rolling the dice' becomes the brand's whole motion language. Elements: Acid green with near-black; the bowl of the R is a die corner with pips and gradient shading; 'Roll' in a heavy grotesk builds letter by letter, with 'ROLLING THE DICE' in light and then bold versions below, plus dot fields, ON/OFF toggles, RANDOM / ODD / EVEN buttons and a short line of body copy; finally the layout wraps onto a turning cube, which leaves a single large R that shrinks back to the lone R mark. Technique: The letters type on while dot grids flicker in at random like a roll of dice; the layout grows step by step from wordmark to a small left-aligned interface, then a cube turn brings it back to the monogram, so the piece ends where it began."
+    },
+    "application": {
+      "zh": "品牌动态与 UI 识别：从标志的一个细节（骰子点数）长出点阵、开关、按钮等微图形",
+      "en": "Brand motion and UI identity: grow dot fields, toggles and buttons out of one detail of the logo (the die pips)"
+    },
+    "publisher": "Dmitry Lepisov (@DmitryLepisov)",
+    "kind": "social-post",
+    "designer": "Dmitry Lepisov",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128051551679795306",
+      "author": "Dmitry Lepisov",
+      "handle": "DmitryLepisov",
+      "date": "2026-12-02",
+      "lang": "en",
+      "text": "Playing with a mix of logo animation and animated micrographics.\n\nAn unused concept from our recent branding project.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kanayouzo-969641-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Kote horse mackerel identity and packaging",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/kanayouzo/status/2127508838139969641/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让鱼本身成为字体和包装，给竹荚鱼罐头一个复古又好记的形象。素材：①海军蓝描边、黄色的粗衬线字标「KOTE」，每个字母竖笔上都切出鳃状弧形缺口，下方是「PREMIUM HORSE MACKREL」 ②橙色瓦楞纸箱，铺满鱼鳞纹，侧面是网点印刷的竹荚鱼，标着「120g x 12」 ③蓝黄配色的易拉罐，标「PREMIUM HORSE MACKAREL FILLETS」 ④一台蓝绿色老式弹簧秤，作为陈列道具。手法：把鳃的弧线刻进字母，加一层错位的阴影做出立体感；把鱼鳞做成可平铺的底纹，配上半调版画风格的鱼；同一套元素在橙蓝、蓝黄两组配色之间切换。",
+      "en": "Idea: make the fish itself the type and the pack, giving a horse mackerel tin a retro, memorable face. Elements: ① a yellow slab-serif \"KOTE\" wordmark outlined in navy, with gill-like curved notches cut into each letter's stem, over \"PREMIUM HORSE MACKREL\" ② orange corrugated shipping boxes covered in a fish-scale pattern, halftone mackerel on the sides and \"120g x 12\" ③ blue-and-yellow ring-pull tins reading \"PREMIUM HORSE MACKAREL FILLETS\" ④ a teal vintage spring scale used as a prop. Technique: gill curves cut into the letterforms, with an offset navy shadow for depth; scales drawn as a tiling ground under halftone, engraving-style fish; the same kit swapped between an orange-and-navy and a blue-and-yellow colourway."
+    },
+    "application": {
+      "zh": "食品包装与字标：把产品本身的特征（鳃、鳞）直接刻进字母和底纹",
+      "en": "Food packaging and wordmarks: cut the product's own features, like gills and scales, into the letters and the background pattern"
+    },
+    "publisher": "KANAYOUZO™ (@kanayouzo)",
+    "kind": "social-post",
+    "designer": "KANAYOUZO™",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127508838139969641",
+      "author": "KANAYOUZO™",
+      "handle": "kanayouzo",
+      "date": "2026-11-30",
+      "lang": "en",
+      "text": "Identify and packaging design for Kote",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-mr_ameji-508078-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "SpaceFund poster series: Orbital Migrations",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/mr_ameji/status/2120492064391508078/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把真实的天文数据画成海报，让一家航天投资基金看起来像一份星图档案。素材：①黑底上的宇航员，带水平拖影 ②水星、金星、火星和太阳的地心轨迹，用虚线编织成团，配文“SKY OVER IBADAN” ③黄底上的点状彗星，标注“ION TAIL”“DUST TAIL”“NUCLEUS” ④红底上用粒子拼成的S形星系，下方是巨大的“SpaceFund”字标。手法：四角放等宽大写的说明块，内容是坐标、时间、依巴谷星表；主图用粒子点阵和数据曲线生成；黑、黄、红三种纯色做系列变体。",
+      "en": "Idea: Draw real astronomical data as posters, so a space fund looks like a star-chart archive. Elements: ① an astronaut on black with horizontal motion smear ② the geocentric paths of Mercury, Venus, Mars and the Sun woven into a cluster of dotted lines, \"SKY OVER IBADAN\" ③ a stippled comet on yellow labelled \"ION TAIL\", \"DUST TAIL\", \"NUCLEUS\" ④ a galaxy of particles shaped like an S on red, over a huge \"SpaceFund\" wordmark. Technique: Monospaced caps caption blocks in the four corners give coordinates, times and the Hipparcos catalogue; the main images are particle stipple and plotted data curves; black, yellow and red flat grounds make the series variants."
+    },
+    "application": {
+      "zh": "科技或研究品牌海报：用真实数据画成主图，四角放上目录式的说明文字",
+      "en": "Tech or research brand posters: draw real data as the main image and frame it with catalogue-style corner captions"
+    },
+    "publisher": "Tony Ameji (@mr_ameji)",
+    "kind": "social-post",
+    "designer": "Tony Ameji",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2120492064391508078",
+      "author": "Tony Ameji",
+      "handle": "mr_ameji",
+      "date": "2026-11-11",
+      "lang": "en",
+      "text": "Poster series for SpaceFund.",
+      "hasMedia": true,
+      "photo": 2
+    }
+  },
+  {
+    "id": "x-je__noir-594961-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "girl.lamenting EP launch gig poster",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/je__noir/status/2104479203995594961/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：为朋友 cristeen 的 EP《girl.lamenting》发布演出做一张 DIY 朋克 zine 感的海报，主角是她的两只猫。素材：①粉白菱格纹底上，深棕色手写卷曲字“girl lamenting”，安全别针、纽扣、泪滴和两只星星眼黑猫，阵容表用圆形纽扣字母排出，“Sept 24 7PM Mow's Bar”用木活字粗体；②同一版式的黑白版本，专为复印准备；③复印件斜贴满一面砖墙。手法：每一层信息各用一种字体（手写、勒索信拼贴、纽扣字母、木活字），统一在居中竖栏里；所有图形都处理成带颗粒的单色印章质感，所以复印后依然成立。",
+      "en": "Idea: A DIY punk-zine poster for the launch of a friend's EP, cristeen's girl.lamenting, starring her two cats. Elements: ① On a pink-and-cream harlequin ground, curly dark-brown hand lettering reads \"girl lamenting\", with a safety pin, buttons, teardrops and two star-eyed black cats; the lineup is set in round button-shaped letters and \"Sept 24 7PM Mow's Bar\" in chunky wood type. ② A black-and-white version of the same layout, made for photocopying. ③ The copies wild-pasted at angles across a brick wall. Technique: Each level of information gets its own typeface (hand lettering, ransom-note blocks, button letters, wood type), all held in one centred column. Every graphic is a grainy one-colour stamp, so the poster still works after photocopying."
+    },
+    "application": {
+      "zh": "演出与活动海报：每层信息用一种字体，图形做成单色印章质感，便宜复印也能用",
+      "en": "Gig and event posters: give each level of information its own typeface and draw art as one-colour stamps so cheap copies still work"
+    },
+    "publisher": "jena 🍒 (@je__noir)",
+    "kind": "social-post",
+    "designer": "jena 🍒",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2104479203995594961",
+      "author": "jena 🍒",
+      "handle": "je__noir",
+      "date": "2026-09-28",
+      "lang": "en",
+      "text": "girl.lamenting gig poster for my good friend cristeen :)🐈‍⬛🩸🤎🕸️\n\nsuper happy w this design!!! featuring cristeen's 2 cats (meteor and asteroid) and all the fun typefaces i cud combine in one layout <33 my friends and i also photocopied these, pasted and gave posters away in mows",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-benmingo-098119",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Atmos visual identity and social system",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/benmingo/status/2130725702614098119",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：为气候与文化媒体 Atmos 打造编辑感身份，让自然议题读起来像文化杂志。素材：①视频：黑底白色窄距衬线人名（\"Tom Johnson\"\"Bjarke Ingels\"\"Robin Wall Kimmerer\"等）居中逐行堆叠、滚动、互相压叠；②竖排 ATMOS 字标置于米白底；③社交网格：甲虫、松果、鲸鱼、蜂鸟、人像与地貌摄影，配点阵\"biome\"副标、\"Coevolve\"\"Growth Is a Spiral\"重复字阵、引文卡与学术引用页。手法：一款高对比衬线以极紧字距横跨字标、标题与小字，用纪录片式自然摄影定调；动态里人名行距压到几乎重叠，随滚动累积成密集名单。",
+      "en": "Idea: An editorial identity for Atmos, a climate and culture outlet, so nature stories read like a culture magazine. Elements: ① Video: tightly tracked white serif names (\"Tom Johnson\", \"Bjarke Ingels\", \"Robin Wall Kimmerer\") stack centred on black, scroll and overlap. ② A vertical ATMOS wordmark on off-white. ③ Social grid: photos of beetles, pinecones, whales, a hummingbird, portraits and landscapes, with a dotted \"biome\" sub-mark, repeated \"Coevolve\" and \"Growth Is a Spiral\" lines, quote cards and citation pages. Technique: one high-contrast serif with very tight tracking runs from wordmark to headlines to fine print, set against documentary nature photos; in motion, line spacing shrinks until the names nearly collide and build into a dense roll."
+    },
+    "application": {
+      "zh": "编辑或媒体品牌：用一款紧字距衬线贯穿字标与正文，人名紧密堆叠滚动成动态名单",
+      "en": "Editorial or media brands: run one tightly tracked serif from wordmark to body, and stack names so they scroll into a moving roll"
+    },
+    "publisher": "___________ (@benmingo)",
+    "kind": "social-post",
+    "designer": "benmingo",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130725702614098119",
+      "author": "___________",
+      "handle": "benmingo",
+      "date": "2026-12-09",
+      "lang": "en",
+      "text": "Visual identity, brand strategy, motion and social systems for Atmos — shaping a new conversation around climate and culture.  🌱🌎\nsee more:https://t.co/8doCnm1lVN",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-soba_louis-574881-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "soba — recent festival poster recap",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/soba_louis/status/2121033474643574881/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：为每个活动找到一个物件或游戏，用它承载全部信息。素材：①里昂灯光节：粉红渐变蜡烛，火焰外绕米色锯齿光晕线，标题“FÊTE DES LUMIÈRES”被拆分于底部 ②Design Parade：灰色块状粗体标题，周围环绕编号的家具黑色剪影 ③戛纳游戏节：Scrabble棋盘，字母牌拼出“FESTIVAL”“CANNES”“GRATUIT”等日期与票务 ④Motocultor：巨大竖排衬线字，绿色高亮阵容表，橙色撕边书法票券。手法：把信息嵌入物件结构（棋盘格、蜡烛体），标题左右分裂让位给主图，叠层与纸张撕边增加质感。",
+      "en": "Idea: Give each event one object or game that carries all its information. Elements: ① Lyon Fête des Lumières: a pink-to-red candle, its flame ringed by a jagged cream outline, with 'FÊTE DES LUMIÈRES' split along the base ② Design Parade: a grey block-letter title ringed by numbered black furniture silhouettes ③ Cannes games festival: a Scrabble board whose tiles spell 'FESTIVAL', 'CANNES', 'GRATUIT', dates and ticket info ④ Motocultor: a giant stacked serif, a green-highlighted lineup and a torn orange calligraphy ticket. Technique: Information fits the object's structure, titles split to make room for the central image, torn-paper layers add texture."
+    },
+    "application": {
+      "zh": "活动海报：把日期和地点放进一个熟悉的物件结构里，比如棋盘格或蜡烛身。",
+      "en": "Event posters: put dates and venues inside a familiar object's structure, such as a game board's grid or a candle's body."
+    },
+    "publisher": "soba (@soba_louis)",
+    "kind": "social-post",
+    "designer": "soba",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121033474643574881",
+      "author": "soba",
+      "handle": "soba_louis",
+      "date": "2026-11-13",
+      "lang": "en",
+      "text": "recent poster design recap",
+      "hasMedia": true,
+      "photo": 1
+    }
   }
 ];
 
