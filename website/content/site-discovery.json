@@ -4,7 +4,7 @@
     { "id": "minimalgallery", "name": "Minimal Gallery", "feed": "https://minimal.gallery/feed/", "resolve": "image-domain", "days": 14, "max": 3 },
     { "id": "mindsparkle", "name": "Mindsparkle Mag", "feed": "https://mindsparklemag.com/feed/", "resolve": "visit-link", "pathPrefix": "https://mindsparklemag.com/website/", "confirm": "slug", "days": 14, "max": 3 },
     { "id": "csswinner", "name": "CSS Winner", "feed": "https://www.csswinner.com/feed", "resolve": "named-link", "days": 14, "max": 3 },
-    { "id": "siiimple", "name": "Siiimple", "feed": "https://siiimple.com/feed/", "resolve": "visit-link", "days": 14, "max": 3 },
+    { "id": "siiimple", "name": "Siiimple", "feed": "https://siiimple.com/feed/", "resolve": "visit-link", "days": 14, "max": 1 },
     { "id": "bestwebsitegallery", "name": "Best Website Gallery", "feed": "https://bestwebsite.gallery/sites/rss.xml", "resolve": "named-link", "days": 60, "max": 3 },
     { "id": "hoverstates", "name": "Hoverstat.es", "feed": "https://www.hoverstat.es/rss.xml", "resolve": "domain-link", "days": 60, "max": 3 }
   ]

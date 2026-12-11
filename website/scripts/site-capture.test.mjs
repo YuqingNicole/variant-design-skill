@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { captureScreens, decodePng, drawn, launch, moved, sheetHtml, sheetHeight, VIEWPORT, GAP } from './site-capture.mjs';
+import { captureScreens, decodePng, drawn, ink, launch, loaderOnly, moved, sheetHtml, sheetHeight, VIEWPORT, GAP } from './site-capture.mjs';
 
 const chrome = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium']
   .find(file => file && existsSync(file));
@@ -42,10 +42,11 @@ test('each screen is one viewport, reached by scrolling, after scroll reveals ra
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
   try {
-    const { file, offsets, gate, canvas } = await captureScreens(`http://127.0.0.1:${server.address().port}/`, path.join(dir, 'site.png'), { chrome, settle: 600, intro: 300, args: sandbox });
+    const { file, offsets, gate, canvas, loader } = await captureScreens(`http://127.0.0.1:${server.address().port}/`, path.join(dir, 'site.png'), { chrome, settle: 600, intro: 300, args: sandbox });
     assert.deepEqual(offsets, [0, 800, 1600]);
     assert.equal(gate, null, 'a button on a page that scrolls is not an entry gate');
     assert.equal(canvas, null);
+    assert.equal(loader, null, 'a flat hero with a few words is not a loader');
     const png = decodePng(await fs.readFile(file));
     assert.deepEqual([png.width, png.height], [1280, sheetHeight(3)]);
     const middle = screen => png.at(640, screen * (VIEWPORT.height + GAP) + 400);
@@ -179,5 +180,42 @@ for (const [id, colour] of [['loud', 'rgb(255,255,0)'], ['quiet', 'rgb(255,0,0)'
     const png = decodePng(await fs.readFile(file));
     assert.deepEqual(png.at(640, 400), [255, 0, 0], 'the hero behind the gate, entered without sound');
     assert.deepEqual(png.at(640, 2 * (VIEWPORT.height + GAP) + 400), [0, 0, 255]);
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('a capture counts as loader-only on a loader layer or a blank page that is nearly one colour', () => {
+  const image = (w, h, colour) => ({ width: w, height: h, at: (x, y) => colour(x, y) });
+  assert.equal(ink(image(10, 10, () => [0, 0, 0])), 0);
+  assert.equal(ink(image(10, 10, x => (x < 5 ? [255, 0, 0] : [0, 0, 0]))), 0.5);
+  const flat = 0.002, busy = 0.4;
+  assert.equal(loaderOnly({ overlay: true, progress: false, empty: false }, flat), true, 'a ring loader on a flat field');
+  assert.equal(loaderOnly({ overlay: true, progress: true, empty: false }, busy), true, 'a loader showing a progress count over imagery');
+  assert.equal(loaderOnly({ overlay: true, progress: false, empty: false }, busy), false, 'an "intro" layer that shows the site');
+  assert.equal(loaderOnly({ overlay: false, progress: false, empty: true }, flat), true, 'a blank page');
+  assert.equal(loaderOnly({ overlay: false, progress: false, empty: false }, flat), false, 'a flat hero with words is a design');
+  assert.equal(loaderOnly(null, flat), false, 'unknown is never a loader');
+  assert.equal(loaderOnly({ overlay: true, progress: true, empty: false }, null), false);
+});
+
+// Benoît Nihant (#467) showed only a copper ring on charcoal on all three screens and was scored 9/45 on that. A loader that
+// outlasts the first wait gets one longer wait; the site behind it is then shot.
+const preloaded = after => page.replace('<script>', `<div id="preloader" class="site-preloader" style="position:fixed;inset:0;background:rgb(40,40,40);display:flex;align-items:center;justify-content:center">
+<div style="width:40px;height:40px;border:2px solid rgb(184,115,51);border-radius:50%"></div></div>
+${after == null ? '' : `<script>setTimeout(() => document.getElementById('preloader').remove(), ${after});</script>`}<script>`).replace('<button style="margin:20px">Explore</button>', '<h1>Benoit</h1><p>Chocolatier in Liege since 1993</p>');
+test('a loader that outlasts the first wait is waited out once, then the site is shot', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(preloaded(3000)); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { file, loader } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 4000, idle: 1000 });
+    assert.equal(loader, 'cleared');
+    assert.deepEqual(decodePng(await fs.readFile(file)).at(640, 600), [255, 0, 0], 'the hero, not the loader');
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});
+test('a loader that never ends is reported as stuck', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(preloaded(null)); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { loader } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 500, idle: 500 });
+    assert.equal(loader, 'stuck');
   } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
 });
