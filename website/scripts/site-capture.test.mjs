@@ -101,7 +101,9 @@ test('closing Chrome stops its helpers and leaves no profile behind', { skip: !c
 // Protip Marketing was rejected as "never scrolled" from the scheduled run but scrolls fine when the machine is idle: a wheel
 // pass that arrives before the page is ready must not end the capture's attempt to move.
 test('a page that ignores the first wheel pass is scrolled by the second', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
-  const late = page.replace('<script>', `<script>document.documentElement.style.overflow = 'hidden'; setTimeout(() => document.documentElement.style.overflow = '', 1800);`);
+  // The page unlocks 900 ms after the first wheel event: after that pass (four steps, ~0.5 s) and before the next one, which
+  // follows the settle time. A fixed delay from load raced the capture's own first-screen checks.
+  const late = page.replace('<script>', `<script>document.documentElement.style.overflow = 'hidden'; addEventListener('wheel', () => setTimeout(() => document.documentElement.style.overflow = '', 900), { once: true });`);
   const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(late); });
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
   try {
