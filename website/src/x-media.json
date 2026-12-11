@@ -1562,5 +1562,13 @@
     "height": 1152,
     "avatar": "https://pbs.twimg.com/profile_images/2035703029631201280/MiiHz_yG_bigger.jpg",
     "fetchedAt": "2026-12-10"
+  },
+  "x-minstorylab01-380752": {
+    "video": "https://video.twimg.com/amplify_video/2121435744623611904/vid/avc1/1280x720/yxuEuPcsrlVJDfY9.mp4",
+    "poster": "https://pbs.twimg.com/amplify_video_thumb/2121435744623611904/img/DmQ6sywk1rvVi_pF.jpg",
+    "width": 3840,
+    "height": 2160,
+    "avatar": "https://pbs.twimg.com/profile_images/2085716367563739136/jyU890kv_bigger.jpg",
+    "fetchedAt": "2026-12-11"
   }
 }

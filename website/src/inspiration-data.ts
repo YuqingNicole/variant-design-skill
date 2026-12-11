@@ -12401,6 +12401,39 @@ export const inspirationItems = [
       "text": "These Two stacks are enough to create these liquid glass bangers.\nhttps://t.co/8FFlySAUX2\nhttps://t.co/3aXZ6TIZEC https://t.co/GHSeB2GJOd",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-minstorylab01-380752",
+    "name": "Where Your Name Is Sung: Hanuman Stays Behind",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/minstorylab01/status/2121436410276380752",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：所有人随罗摩走入萨拉尤河，只有哈奴曼留下，守在一切呼唤罗摩之名的地方。 素材：日落时阿约提亚众人走下石阶入河；罗摩回望双手合十的哈奴曼；两人手相握；哈奴曼跪在台阶上目送；入夜后河面满是灯火，他独坐低语“Ram… Ram…”。 手法：用 3D 卡通风格的生成画面，画面带 CapCut Seedance 2.5 水印；镜头从金色日落剪到夜色灯火，用光线的变化表现离别和时间流逝，配英文字幕。",
+      "en": "Idea: All of Ayodhya follows Ram into the Sarayu, and only Hanuman stays behind to remain wherever Ram's name is sung. Elements: at sunset the crowd walks down the ghat steps into the river; Ram looks back at Hanuman, whose palms are joined; their hands clasp; Hanuman kneels on the steps watching; at night the river is full of lamps and he sits alone murmuring 'Ram… Ram…'. Technique: generated 3D-cartoon footage carrying a CapCut Seedance 2.5 watermark; the edit cuts from golden sunset to a lamp-lit night, so the change of light carries the farewell and the passing of time, with English subtitles."
+    },
+    "application": {
+      "zh": "短篇神话叙事：用同一场景从日落到夜晚的光线变化，表现离别与时间流逝。",
+      "en": "Short myth retellings: keep one setting and shift its light from sunset to night so the change itself shows the farewell and time passing."
+    },
+    "publisher": "Min Story Lab (@minstorylab01)",
+    "kind": "social-post",
+    "designer": "Min Story Lab",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T01:01:19.394Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121436410276380752",
+      "author": "Min Story Lab",
+      "handle": "minstorylab01",
+      "date": "2026-11-14",
+      "lang": "en",
+      "text": "When Shri Ram returned to Vaikuntha, all of Ayodhya followed Him into the Sarayu. Only one devotee stayed behind.\n\nHanuman didn’t ask for heaven. He asked to remain wherever Ram’s name is sung, so that not one prayer would go unheard. 🙏\n\nWHERE YOUR NAME IS SUNG\n\nYou can now…",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
