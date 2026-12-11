@@ -53,7 +53,7 @@
 
 2026-11-25 起标题由 Libre Caslon Display（只有一个字重）换成 Newsreader：它有 200 的细字重、斜体和光学尺寸，能做出「大而轻」的标题。Newsreader 正体和斜体各打包一个可变文件（拉丁 132KB / 147KB，按 `unicode-range` 分片，斜体只在用到时下载），不走 Google Fonts。中文标题用苹方的细字重（200），在 Windows 上微软雅黑最细是 Light（300），Android 取决于系统字体，标题会更粗，这是已知差异。
 
-2026-12-11 起：每页预载 Hanken Grotesk 拉丁文件（34KB）；两款字体在栈里各跟一个按度量调好的本机替身（`site-system.css` 开头的 `Hanken Fallback`：Arial/Helvetica；`Newsreader Fallback`：Georgia，`Newsreader Fallback Times`：Times New Roman），宽度和上下高度对齐网页字体，只覆盖拉丁字符。字体加载完之前用它，加载完后不会再用到，所以换字体时文字不跳（CLS），加载后的样子不变。
+2026-12-11 起：每页预载 Hanken Grotesk 拉丁文件（34KB）；两款字体在栈里各跟一个按度量调好的本机替身（`site-system.css` 开头的 `Hanken Fallback`：Arial/Helvetica；`Newsreader Fallback`：Georgia，`Newsreader Fallback Times`：Times New Roman），宽度和上下高度对齐网页字体，只覆盖拉丁字符。字体加载完之前用它，加载完后不会再用到，加载后的样子不变。它对齐的是平均宽度和行高，不是每个字符串：换字体时的布局偏移小得多，但个别一行的宽度仍会略有不同（短标题、大写多的字符串差得最多），所以不能说完全不移动。
 
 2026-11-12 起不再使用霞鹜新致宋，页脚的 IPA 授权说明和「改用 IPA 原版字体」开关一并删除。`/fonts/LICENSES.txt` 仍保留，列出打包字体的 OFL 授权。
 

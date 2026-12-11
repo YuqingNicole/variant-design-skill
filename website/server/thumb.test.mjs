@@ -33,9 +33,23 @@ test('it is not an open proxy: an address that is not a stored preview is refuse
 
 test('a response that is not a raster image, or is too large, is refused', async () => {
   const u = `/api/thumb?u=${encodeURIComponent(source)}`;
-  for (const fetcher of [image('text/html'), image('image/svg+xml'), async () => new Response('', { status: 404, headers: { 'content-type': 'image/png' } }),
+  for (const fetcher of [image('text/html'), image('image/svg+xml'), image('image/SVG+xml; charset=utf-8'), image('image/x-icon'), async () => new Response('', { status: 404, headers: { 'content-type': 'image/png' } }),
     image('image/png', 8, { 'content-length': String(16 * 1024 * 1024) }), async () => { throw new Error('offline'); }])
     assert.equal((await call(u, { fetcher })).status, 502);
+  // A repeated header (`image/png, image/png`, sent by one stored preview's host) and a parameter are read as the type itself.
+  for (const type of ['image/png, image/png', 'IMAGE/JPEG; q=1']) assert.equal((await call(u, { fetcher: image(type) })).status, 200, type);
+});
+
+test('a redirect is not followed, so a listed address cannot lead the route to another host', async () => {
+  const r = await call(`/api/thumb?u=${encodeURIComponent(source)}`, { fetcher: async () => new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data' } }) });
+  assert.equal(r.status, 502); assert.equal(r.calls.length, 1); assert.equal(r.calls[0][1].redirect, 'manual');
+});
+
+test('the size limit holds while reading a response that states no length', async () => {
+  let pulled = 0, cancelled = false;
+  const stream = new ReadableStream({ pull(c) { pulled += 1; c.enqueue(new Uint8Array(1024 * 1024)); }, cancel() { cancelled = true; } });
+  const r = await call(`/api/thumb?u=${encodeURIComponent(source)}`, { fetcher: async () => new Response(stream, { headers: { 'content-type': 'image/png' } }) });
+  assert.equal(r.status, 502); assert.ok(pulled <= 17, `read ${pulled} MB before stopping`); assert.ok(cancelled);
 });
 
 test('the allowed set is the https images of link-previews.json, including the hosts past the remotePatterns cap', () => {
