@@ -61,7 +61,9 @@ export async function screenItem(item, dep, dir) {
     const page = await dep.page(c.link);
     if (!page.html) throw new Error(`the site answered HTTP ${page.status}`);
     const preview = parsePreview(page.html, page.url) ?? { title: '' };
-    return screen(dep.ask, tp.buildPrompt(c, preview, await dep.screenshot(c.link, dir), { rubric: item.rubric }), dir, item.rubric, tp.parseVerdict);
+    const shot = await dep.screenshot(c.link, dir);
+    if (shot?.loader === 'stuck') throw new Error('the capture showed only a loader, an intro or a blank page');
+    return screen(dep.ask, tp.buildPrompt(c, preview, shot, { rubric: item.rubric }), dir, item.rubric, tp.parseVerdict);
   }
   throw new Error(`unknown source ${item.source}`);
 }

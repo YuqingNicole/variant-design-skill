@@ -161,16 +161,51 @@ export function decodePng(buf) {
   return { width, height, at: (x, y) => [...pixels.subarray(y * stride + x * channels, y * stride + x * channels + 3)] };
 }
 
-// Whether an image has been drawn on: more than 1% of its pixels fall outside its most common colour (coarsely binned). A WebGL
-// scene that is still loading shows one flat colour, usually black.
-export function drawn(png) {
+// The share of an image's pixels outside its most common colour (coarsely binned). A WebGL scene that is still loading, a blank
+// page or a thin loader ring on a flat field leaves almost all of them in one colour.
+export function ink(png) {
   const bins = new Map();
   for (let y = 0; y < png.height; y++) for (let x = 0; x < png.width; x++) {
     const [r, g, b] = png.at(x, y), key = (r >> 5) << 6 | (g >> 5) << 3 | b >> 5;
     bins.set(key, (bins.get(key) ?? 0) + 1);
   }
   const total = png.width * png.height;
-  return total - Math.max(0, ...bins.values()) > total / 100;
+  return total ? (total - Math.max(0, ...bins.values())) / total : 0;
+}
+// Whether an image has been drawn on: more than 1% of its pixels fall outside its most common colour.
+export const drawn = png => ink(png) > 0.01;
+
+// A capture that shows only a loader, an intro or nothing (Unhued, #450; Benoît Nihant, #467: a copper ring on charcoal on all
+// three screens) says nothing about the site and was scored as if it did. `veil` reads the page: a layer covering the window
+// whose id or class names a loader or intro, or whose short text is a progress count, and whether the page has any text or
+// media at all. With the share of `ink` on the first screen, `loaderOnly` decides.
+const veil = `(() => {
+  const vw = innerWidth, vh = innerHeight, word = /(^|[^a-z])(pre-?loader|loader|loading|splash|intro)([^a-z]|$)/i, count = /loading|\\d{1,3}\\s*%|加载|読み込み/i;
+  // checkVisibility also sees an ancestor at opacity 0 or hidden, which the element's own style does not.
+  const shown = el => { const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0.5 && (el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true); };
+  let overlay = false, progress = false;
+  for (const el of [...document.querySelectorAll('body *')].slice(0, 5000)) {
+    const s = getComputedStyle(el);
+    if (!['fixed', 'absolute'].includes(s.position)) continue;
+    const r = el.getBoundingClientRect();
+    // It must cover the window now: a dismissed loader moved off-screen (translateY(-100%)) keeps its size but not its place.
+    if (r.width < vw * 0.9 || r.height < vh * 0.9 || r.top > vh * 0.05 || r.left > vw * 0.05 || r.bottom < vh * 0.95 || r.right < vw * 0.95 || !shown(el)) continue;
+    const name = el.id + ' ' + (el.getAttribute('class') ?? ''), text = (el.innerText || '').replace(/\\s+/g, ' ').trim();
+    if (word.test(name)) overlay = true;
+    if (text && text.length <= 40 && count.test(text)) overlay = progress = true;
+  }
+  const text = (document.body?.innerText || '').replace(/\\s+/g, '').length;
+  const media = [...document.querySelectorAll('img, video, canvas, svg, iframe')].some(el => { const r = el.getBoundingClientRect(); return r.width * r.height >= vw * vh * 0.05 && r.bottom > 0 && r.top < vh && shown(el); });
+  return { overlay, progress, empty: text === 0 && !media };
+})()`;
+export const SPARSE = 0.04;
+// `dom`: what `veil` returned; `share`: `ink` of the first screen. Unknown (either missing) is never a loader. A loader layer
+// counts when the screen is nearly one colour or the layer shows a progress count; a page with no text or media at all, when
+// it is nearly one colour (a flat hero with a few words is a design, not a blank).
+export function loaderOnly(dom, share) {
+  if (!dom || typeof share !== 'number') return false;
+  const sparse = share < SPARSE;
+  return Boolean((dom.overlay && (sparse || dom.progress)) || (dom.empty && sparse));
 }
 
 // The largest visible canvas covering at least a quarter of the window, as a screenshot clip, or null.
@@ -209,11 +244,15 @@ const gate = `(() => {
 // `startup`: how long Chrome may take to open its DevTools port, per attempt (see launch).
 // `gate`: the text of the entry-gate button clicked once before the first screen, or null. `canvas`: for a page whose first
 // screen is mostly a canvas, whether it had drawn when shot ('drawn', or 'blank' when `paint` ms ran out), else null.
-export async function captureScreens(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000 } = {}) {
+// `loader`: null when the first screen showed the site; when it showed only a loader, an intro or nothing (`loaderOnly`), the
+// capture waits for the network to go idle (up to `idle` ms), moves the mouse and waits `linger` ms more, once, on top of the
+// budget (`retry` ms at most), then looks again: 'cleared' if the site came through, 'stuck' if not. A stuck capture is not
+// scored (threads-publish.mjs keeps the row pending with `needsCapture`).
+export async function captureScreens(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000 } = {}) {
   sweep();
   const browser = await launch({ chrome, viewport, args, startup });
   let client, timer, late = false;
-  const deadline = Date.now() + timeout, left = () => deadline - Date.now();
+  let deadline = Date.now() + timeout; const left = () => deadline - Date.now();
   const budget = ms => { const rest = Math.max(0, Math.min(ms, left())); if (rest < ms) late = true; return rest; };
   const wait = ms => sleep(budget(ms));
   const work = (async () => {
@@ -243,6 +282,20 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     const pageDown = async () => {
       for (const type of ['keyDown', 'keyUp']) await input('Input.dispatchKeyEvent', { type, key: 'PageDown', code: 'PageDown', windowsVirtualKeyCode: 34 });
     };
+    const looksLoading = async () => {
+      const dom = await measure(veil);
+      const shot = await within(page.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, ...viewport, scale: 0.25 } }).catch(() => null), 5000);
+      let share = null;
+      try { if (shot?.data) share = ink(decodePng(Buffer.from(shot.data, 'base64'))); } catch {}
+      return dom && typeof share === 'number' ? loaderOnly(dom, share) : null; // null: the page did not answer, so unknown
+    };
+    let loader = null;
+    if (await looksLoading()) {
+      deadline = Math.max(deadline, Date.now()) + retry;
+      await input('Input.dispatchMouseEvent', { type: 'mouseMoved', x: center.x, y: center.y + 40 });
+      await page.quiet(1500, budget(idle)); await within(page.evaluate(settled), budget(4000)); await wait(linger);
+      loader = (await looksLoading()) === false ? 'cleared' : 'stuck';
+    }
     // An entry gate is clicked once, at its centre with real mouse input, and the page gets the intro time again.
     const door = await measure(gate);
     if (door) {
@@ -263,6 +316,9 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       }
       if (canvas === 'drawn') await wait(Math.min(intro, 1500)); // let the first frames fade in
     }
+    // A loader can end on an entry gate (Unhued's quality chooser) or during the canvas wait; what the first screen shows decides.
+    // An inconclusive look (null) keeps what was known.
+    if (loader === 'stuck' && (await looksLoading()) === false) loader = 'cleared';
     const rest = async () => { await wait(settle); await page.quiet(400, budget(3000)); await within(page.evaluate(settled), budget(3500)); };
     const shots = [], offsets = [], went = [];
     let here = await where();
@@ -288,10 +344,10 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     await sheet.evaluate(`Promise.all([...document.images].map(i => i.decode()))`);
     const { data } = await sheet.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     await fs.writeFile(file, Buffer.from(data, 'base64'));
-    return { file, offsets, moved: went, late, gate: door?.text ?? null, canvas };
+    return { file, offsets, moved: went, late, gate: door?.text ?? null, canvas, loader };
   })();
   try {
-    return await Promise.race([work, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Chrome stopped answering (capture ran past ${(timeout + hang) / 1000}s)`)), timeout + hang); })]);
+    return await Promise.race([work, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Chrome stopped answering (capture ran past ${(timeout + retry + hang) / 1000}s)`)), timeout + retry + hang); })]);
   } finally {
     clearTimeout(timer); client?.close();
     work.catch(() => {});

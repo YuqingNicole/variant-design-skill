@@ -94,7 +94,7 @@ export function entryFor(candidate, verdict, id, at, palette) {
 
 // `draft` and `draftPreview` are what a review-band row would publish (review-queue.mjs); a new decision replaces them.
 export function review(candidate, patch, today) {
-  const { reason, entry, draft, draftPreview, ...rest } = candidate;
+  const { reason, entry, draft, draftPreview, needsCapture, ...rest } = candidate;
   return { ...rest, ...patch, reviewedAt: today };
 }
 
@@ -168,6 +168,12 @@ export async function fetchPage(url) {
 // capture of a site with no share image; the capture stays in the run's temporary folder and is deleted with it.
 const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover, palette: shot => paletteFromFile(typeof shot === 'string' ? shot : shot.file) };
 
+// A capture that still showed only a loader, an intro or a blank page after its one longer wait (site-capture.mjs `loader`) is
+// not scored: Unhued (#450) and Benoît Nihant (#467) were rejected on a loader screen. The row stays `pending`, marked
+// `needsCapture`, and later runs try it again after the rows that were never tried, the longest-waiting first. The report counts it
+// apart ("awaiting recapture"): the site, not the machine, failed, so weekly-guard.mjs does not count it as unread.
+export const LOADER_ONLY = 'The capture showed only a loader, an intro or a blank page, even after a longer wait; not scored, left for a later capture';
+
 // A candidate that cannot be read this time (network, Chrome, the model) stays `pending`; only a decision changes it.
 export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
   const dep = { ...defaults, ...io };
@@ -175,8 +181,9 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
   let source = await fs.readFile(dataFile, 'utf8');
   const items = readItems(source), today = now.toISOString().slice(0, 10), stamp = now.toISOString();
   const previews = JSON.parse(await fs.readFile(previewsFile, 'utf8')), newPreviews = {};
-  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [] };
-  const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).slice(0, limit);
+  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [], recapture: [] };
+  const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).sort((a, b) => Boolean(a.needsCapture) - Boolean(b.needsCapture) || String(a.needsCapture?.at ?? '').localeCompare(String(b.needsCapture?.at ?? ''))).slice(0, limit);
+  let marked = 0;
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'threads-publish-'));
   const decide = (candidate, patch) => { inbox.candidates[inbox.candidates.indexOf(candidate)] = review(candidate, patch, today); };
   const reject = (candidate, label, reason) => { decide(candidate, { status: 'rejected', reason }); summary.rejected.push([label, reason]); };
@@ -209,6 +216,10 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         const meta = parseMeta(page.html, page.url), preview = meta.image ? meta : null;
         if (siteInLibrary([...items, ...added], page.url)) { reject(candidate, label, 'The link redirects to a site the library already has'); continue; }
         const shot = await dep.screenshot(candidate.link, dir);
+        if (shot?.loader === 'stuck') {
+          inbox.candidates[inbox.candidates.indexOf(candidate)] = { ...candidate, status: 'pending', needsCapture: { at: stamp, attempts: (candidate.needsCapture?.attempts ?? 0) + 1 } };
+          marked++; summary.recapture.push([label, LOADER_ONLY]); continue;
+        }
         const prompt = buildPrompt(candidate, meta, shot);
         const scored = await screen(dep.ask, prompt, dir, 'design', parseVerdict), screening = record('design', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
@@ -222,7 +233,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
       } catch (error) { summary.kept.push([label, error.message]); }
     }
   } finally { await fs.rm(dir, { recursive: true, force: true }); }
-  if (!dryRun && (added.length || summary.rejected.length || summary.review.length)) {
+  if (!dryRun && (added.length || summary.rejected.length || summary.review.length || marked)) {
     await fs.writeFile(dataFile, appendItems(source, added));
     if (added.length) await fs.writeFile(previewsFile, `${JSON.stringify({ ...previews, ...newPreviews }, null, 2)}\n`);
     inbox.updatedAt = stamp;
