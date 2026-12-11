@@ -450,8 +450,9 @@ test('privacy page is prerendered, linked from the footer and states what is kep
  await page.goto('/zh/sponsor');
  await page.locator('.site-footer a[href="/zh/privacy"]').click();await expect(page).toHaveURL(/\/zh\/privacy$/);await expect(page).toHaveTitle('隐私说明 — Variant Design');
  await expect(page.locator('h1')).toHaveText('隐私说明');await expect(page.locator('.privacy-page .sponsor-section')).toHaveCount(5);
- await expect(page.locator('#account')).toContainText('删除账号');await expect(page.locator('#tracking')).toContainText('不向赞助方提供读者的个人数据');
+ await expect(page.locator('#account')).toContainText('删除账号');await expect(page.locator('#account')).toContainText('最近的搜索词（最多 20 个，只有文字）');await expect(page.locator('#browser')).toContainText('variant-design:search-history');await expect(page.locator('#tracking')).toContainText('不向赞助方提供读者的个人数据');
  await page.locator('.site-language').click();await expect(page.locator('h1')).toHaveText('Privacy');await expect(page).toHaveTitle('Privacy — Variant Design');await expect(page.locator('.site-footer a[href="/privacy"]')).toHaveCount(1);
+ await expect(page.locator('#account')).toContainText('your recent searches (at most 20, text only)');
 });
 
 test('the header Connect button opens a dialog with the install command for Claude Code and Codex, in both languages', async ({page,context})=>{
