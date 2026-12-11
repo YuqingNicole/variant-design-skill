@@ -7000,7 +7000,526 @@
       "reviewedAt": "2026-12-10",
       "reason": "Rejected by the owner from the review band: decided on what was captured, which showed only the loader and the intro. Screening said: Score 28/45 → review. Weakest: hierarchy 2 (We only see the loader and the quality chooser; the name and the next step are clear, but nothing says what Unhued is.); concept 3 (A colourless, misty forest seen from above fits the name \"Unhued\", but the capture stops at the intro, so we can't tell whether the idea carries through the rest of the site.)",
       "decidedBy": "owner"
+    },
+    {
+      "id": "onepagelove-kyryloorlov-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/kyrylo-orlov",
+      "link": "https://www.kyryloorlov.com/",
+      "title": "Kyrylo Orlov",
+      "publishedAt": "2026-12-10T10:20:07.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "rejected",
+      "reason": "Score 20/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A bare four-column project table (Name, Studio, Role, Industry) on black is a common minimal portfolio format with no idea of its own you could say in a sentence, and any name could replace this one.); originality 2 (A small-type list or table index on a dark ground is a familiar format for design-engineer portfolios, and nothing in the layout, type or imagery stands apart from it.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 20,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A bare four-column project table (Name, Studio, Role, Industry) on black is a common minimal portfolio format with no idea of its own you could say in a sentence, and any name could replace this one."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The columns line up cleanly with header nav and footer links, and grey labels sit over white values in one small grotesk, but nothing visible goes beyond tidy defaults and no hover or transition can be seen."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A small-type list or table index on a dark ground is a familiar format for design-engineer portfolios, and nothing in the layout, type or imagery stands apart from it."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "All three screens are identical: one static table that shows no work, so you have to read every row to learn what the person does, and the capture does not say the page is built as a single screen."
+          },
+          "consistency": {
+            "score": 2,
+            "reason": "The page never scrolled past the first screen, so there is no second screen to compare and consistency cannot be shown beyond one view."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only thing to take away is the general pattern of using a data table as a portfolio index, which is already well known."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "minimalgallery-blond-cc",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/blond/",
+      "link": "https://blond.cc/",
+      "title": "BLOND",
+      "publishedAt": "2026-12-11T03:58:14.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (A full-bleed wordmark over a hero image and a two-up project grid are common studio patterns. The office footage and the acid-lime accent give it some character, but the layout is not new.); learnability 3 (Two moves worth taking: a viewport-wide wordmark set over real office footage, and a filter bar that shows how many projects are curated against the full archive.)",
+      "draft": {
+        "id": "blond",
+        "name": "BLOND",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://blond.cc/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：先让人看到真实的工作室和团队，再用一张张安静的产品图让作品自己说话。素材：①办公室俯拍画面＋\"We are BLOND. We make things better.\"标签＋占满宽度的荧光黄\"BLOND\"字标 → ②Work 吸顶栏（Selected 30 / All 124 / Office）＋两列项目卡：Fussy 补充装除臭剂、Midea E-PRO Series → ③Chipolo Loop & Card、Luminate Lily Helmet。手法：字标横跨整个视口，压在实景画面下半部；项目卡用浅灰或纯黑底配影棚光渲染图，左上角的小胶囊标签写着\"客户 · 产品 →\"；筛选栏用分段按钮并标出数量。",
+          "en": "Idea: show the real studio and team first, then let quiet product shots speak for the work. Elements: ① overhead office shot + \"We are BLOND. We make things better.\" tag + viewport-wide lime \"BLOND\" wordmark → ② sticky Work bar (Selected 30 / All 124 / Office) + two-column cards: Fussy Refillable Deodorant, Midea E-PRO Series → ③ Chipolo Loop & Card, Luminate Lily Helmet. Technique: the wordmark spans the full viewport across the lower half of the live footage; cards pair light-grey or black grounds with studio-lit renders and a small \"Client · Product →\" pill top left; the filter is a segmented control with counts."
+        },
+        "application": {
+          "zh": "设计工作室作品集：把占满整屏的字标压在真实办公画面上，筛选栏同时标出精选数和全部数。",
+          "en": "Studio portfolios: set a full-width wordmark over real office footage and show both curated and total project counts in the filter."
+        },
+        "publisher": "BLOND",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T07:00:51.865Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/blond/"
+      },
+      "draftPreview": {
+        "image": "https://cdn.sanity.io/images/ozzlcma6/production/70b77d6e9fc4aaf8b0e38afab2f13e90d0641db1-1200x630.jpg?auto=format&q=100&w=1200&format=png",
+        "title": "BLOND — Industrial Design and Product Design",
+        "description": "London Industrial Design agency BLOND. Design Consulting, Branding, UX UI, Packaging. Ranked top product design consultancy Red Dot Awards.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-11"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The site opens on its real studio office with a huge lime BLOND wordmark over it, then goes straight to the products: people first, then the work."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Product renders are clean and evenly lit, the two-column grid and pill labels sit on a steady margin, and the segmented Selected 30 / All 124 filter is neat. The only thing that looks less finished is the default-style cookie panel."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A full-bleed wordmark over a hero image and a two-up project grid are common studio patterns. The office footage and the acid-lime accent give it some character, but the layout is not new."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The name and the line \"We make things better\" read first. The sticky Work bar with Selected/All counts then makes it clear right away that you can browse projects."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The second and third screens use the same pill labels, soft grey backgrounds, studio-lit renders and the lime-plus-neutral palette, so they are clearly by the same hand as the hero."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves worth taking: a viewport-wide wordmark set over real office footage, and a filter bar that shows how many projects are curated against the full archive."
+          }
+        },
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "mindsparkle-brik-space",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/brikspace",
+      "link": "https://brik.space/",
+      "title": "brik.space",
+      "publishedAt": "2026-12-10T06:00:00.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "published",
+      "entry": "brik",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 'design anything, yours to keep' promise is shown, not told: a live ASCII tool with its own slider panel sits on the page as proof."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight hairline grid, mono micro-labels, a strong display grotesk and a grey-to-black text reveal are all handled with care."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The prompt-box hero with chips is the common AI-tool pattern, but the live tool, the loud colour tags and the community rail give it some voice."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, prompt field and big blue submit block make the first action obvious; the sections after it are clearly labelled."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Off-white canvas, hairline rules, mono tags and saturated accents carry through all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Worth taking away: the scroll-filled grey-to-black statement and a working tool demo with real parameter sliders in place of a screenshot."
+          }
+        },
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "csswinner-cielia-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/cielia-compass/19618/",
+      "link": "https://www.cielia.com/m/special/compass/",
+      "title": "CIELIA COMPASS",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "published",
+      "entry": "cielia",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea, a compass for finding your own way of living, runs through the page: the illustrated couple sits on a compass, and the copy says 'Like a compass, we hope to mark the way ahead'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tall rough-edged serif, watercolour sky, hand-drawn figures and quiet text column are set with care; the dissolving Japanese tagline looks mid-transition."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A housing salon told as a picture book (painted sky, a grainy condensed wordmark, two people with a laptop and binoculars on a compass), far from a stock real-estate template."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The wordmark and the illustration lead clearly, but what the salon offers and how to act only show in the third screen's prose and a small CONTACT pill."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same sky, palette and illustration carry from the title screen through the compass scene to the copy, with the compass moving left to make room for the text."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away the illustration that travels across scroll stages and the faint embossed compass echoed behind the body text."
+          }
+        },
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "siiimple-henrikeschenk-com",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/henrike-schenk/",
+      "link": "https://henrikeschenk.com/",
+      "title": "Henrike Schenk",
+      "publishedAt": "2026-12-11T01:33:09.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "rejected",
+      "reason": "Score 25/45 → reject, below the floor on originality. Weakest: originality 2 (A three-photo hero, a centred intro with a script tagline and one button, then a full-bleed photo with a large serif-italic mix: recognisably the standard Showit/Squarespace photographer template look.); learnability 2 (Apart from pairing a roman serif with italics inside one headline, there is little technique to take away beyond a pleasant mood.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Warm sun-bleached photos and the line \"Rooted in quiet awe & wonder\" set a calm travel-and-interiors mood, but it is the usual lifestyle-photographer feel, not one idea you remember."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The condensed serif, script subtitle and cream background are applied neatly, but the nav links are spaced unevenly, the intro is set in plain small body text and the pale button looks like a default."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A three-photo hero, a centred intro with a script tagline and one button, then a full-bleed photo with a large serif-italic mix: recognisably the standard Showit/Squarespace photographer template look."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "It is clear at once that this is a photographer's portfolio with a licensing offer, but the split navigation and the long welcome paragraph weaken where to look first."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The cream ground, brown serif and script accents carry through all three screens, so they read as one hand."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from pairing a roman serif with italics inside one headline, there is little technique to take away beyond a pleasant mood."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "bestwebsitegallery-viget-com",
+      "source": "bestwebsitegallery",
+      "sourceName": "Best Website Gallery",
+      "url": "https://bestwebsite.gallery/sites/sotd/2026/12/10/viget",
+      "link": "https://www.viget.com/",
+      "title": "Viget",
+      "publishedAt": "2026-12-10T11:13:00.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "rejected",
+      "reason": "The site answered HTTP 429",
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "minimalgallery-unfiltrdstudio-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/unfiltrd-studio/",
+      "link": "https://unfiltrdstudio.com/",
+      "title": "Unfiltrd Studio",
+      "publishedAt": "2026-12-11T03:57:05.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "review",
+      "reason": "Score 30/45 → review. Weakest: concept 3 (An 'unfiltered' film-photo archive set on a grainy brown ground shows the name's idea, but the page is mostly a grid of projects and never carries a stronger idea of its own.); originality 3 (Grain, a warm brown ground and a pill bar with a 2/3/4 column switch and a sound toggle add character, but a three-column masonry portfolio is a familiar layout.)",
+      "draft": {
+        "id": "unfiltrdstudio",
+        "name": "Unfiltrd Studio",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://unfiltrdstudio.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把影像、品牌和网站作品放进同一层颗粒质感的暖棕底色里，像翻一本未经修饰的胶片档案。素材：左上“Unfiltrd Studio”与右上“Belgium 08:06 CET · Available Worldwide” → 三列瀑布流作品墙（“STRAFF Shoot”“London // Low Shutter”“Berlin Marathon”“Het Archief”“Lunair”“Surf Haven”），每张配衬线标题与年份 → 底部悬浮胶囊导航“About / Contact / Filter / 2 [3] 4 / Sound [off]”，滚到底后作品循环出现。手法：全屏胶片颗粒叠加统一不同来源的图像；作品间留棕色细缝，标题与年份左右对齐；列数切换和声音开关收进同一条导航。",
+          "en": "Idea: put film, branding and web work on one grainy warm-brown ground, so the portfolio reads like an untouched film archive. Elements: top-left \"Unfiltrd Studio\" and top-right \"Belgium 08:06 CET · Available Worldwide\" → a three-column masonry wall (\"STRAFF Shoot\", \"London // Low Shutter\", \"Berlin Marathon\", \"Het Archief\", \"Lunair\", \"Surf Haven\"), each with a serif title and year → a floating pill bar \"About / Contact / Filter / 2 [3] 4 / Sound [off]\", and the work loops on scroll. Technique: a full-page film-grain overlay unifies images from different sources; thin brown gutters with the title left and the year right; the column switch and sound toggle sit in the same bar."
+        },
+        "application": {
+          "zh": "摄影或影像工作室作品集：用全局胶片颗粒与单一底色统一不同来源的作品，并把列数切换放进导航。",
+          "en": "Photo or film studio portfolios: unify mixed work with a global grain overlay and one ground colour, and put a column switch in the navigation."
+        },
+        "publisher": "Unfiltrd Studio",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-11",
+        "addedAt": "2026-12-11T07:00:51.865Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/unfiltrd-studio/"
+      },
+      "draftPreview": {
+        "image": "https://framerusercontent.com/assets/A0tU0GVfYo166WFQnt73HQ.png",
+        "title": "Unfiltrd Studio | Film, Photo, Branding and Websites",
+        "description": "Independent creative studio by Jari Viaene. Cinematic film, photography, branding and websites for brands that refuse to be boring. Available worldwide.",
+        "lang": "en",
+        "width": 1466,
+        "height": 832,
+        "fetchedAt": "2026-12-11"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "An 'unfiltered' film-photo archive set on a grainy brown ground shows the name's idea, but the page is mostly a grid of projects and never carries a stronger idea of its own."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The photography is strong, the gutters are even and each tile has a small serif caption with a year; the site name collides with the first caption ('Solarize') in the top corner."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Grain, a warm brown ground and a pill bar with a 2/3/4 column switch and a sound toggle add character, but a three-column masonry portfolio is a familiar layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The work clearly comes first and the navigation sits in one floating pill, but there is no statement of what the studio does on the first screen."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The grain, the brown ground, the caption style and the fixed pill stay the same on all three screens; the third screen loops back to 'ALL LOVE'."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Worth taking away: a single film-grain overlay that ties mixed work into one archive, and a column-count control built into the navigation."
+          }
+        },
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "siiimple-larsengroup-co",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/larsen-denver-builders/",
+      "link": "https://larsengroup.co/",
+      "title": "Larsen",
+      "publishedAt": "2026-12-11T00:56:00.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "rejected",
+      "reason": "Score 17/45 → reject, below the floor on concept, craft, originality. Weakest: originality 1 (It reads like a stock site-builder layout: centred all-caps headings, a carousel with a thumbnail strip, three video cards in a row and four photo cards below.); learnability 1 (There is no technique worth taking away beyond large, well-shot architectural photography.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 17,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A standard luxury home-builder brochure (photo slideshow, \"Build with Confidence\" copy, video tiles) with no idea of its own; any builder's logo could replace Larsen's without anything feeling off."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The layout is uneven: the slideshow sits off-centre with a grey strip on the right, the dividers and video and photo rows run past the right edge while starting at a left margin, and long centred paragraphs of light grey text are hard to read."
+          },
+          "originality": {
+            "score": 1,
+            "reason": "It reads like a stock site-builder layout: centred all-caps headings, a carousel with a thumbnail strip, three video cards in a row and four photo cards below."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The stacked headings and the hero house photo make it clear at once that this is a luxury custom-home builder, but three heading levels compete and the copy blocks are dense."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The black-and-white palette and the geometric all-caps headings hold across all three screens, though nothing ties the sections together beyond the thin rules."
+          },
+          "learnability": {
+            "score": 1,
+            "reason": "There is no technique worth taking away beyond large, well-shot architectural photography."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
+        ],
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "bestwebsitegallery-moneyincheck-org",
+      "source": "bestwebsitegallery",
+      "sourceName": "Best Website Gallery",
+      "url": "https://bestwebsite.gallery/sites/sotd/2026/10/29/money-in-check",
+      "link": "https://moneyincheck.org/",
+      "title": "Money in check",
+      "publishedAt": "2026-10-29T14:29:00.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "published",
+      "entry": "moneyincheck",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "Money as a chess game runs through every element: a knight wrapped in rolled dollar bills, handwritten chess moves (Nf3, Bc4, 0-0) scattered over a faint board grid, and copy that talks about pieces and rules."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Big green high-contrast serif and condensed text serif are set with care, the grey-to-black reading reveal is controlled, and the ink figures sit neatly inline; floating bills partly cover words in places."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Small inline ink drawings set inside giant display text, chess notation as background texture and a photo-collage knight are a treatment you rarely see on a book site."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The title, subtitle 'The Invisible Rules of Wealth' and 'A novel by Óscar Pérez' say at once what it is, and 'Buy it now!' sits clearly in the corner."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The grid, scattered notation, bill cut-outs, ink figures and serif type carry from the hero into the manifesto screens without a change of hand."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two moves to take away: inline spot illustrations used as words inside display copy, and a scroll-driven grey-to-black word reveal that sets the reading pace."
+          }
+        },
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "siiimple-benoitnihant-be",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/benoit-nihant-chocolatier/",
+      "link": "https://benoitnihant.be/en",
+      "title": "Benoît Nihant",
+      "publishedAt": "2026-12-10T23:20:31.000Z",
+      "foundAt": "2026-12-11T07:00:28.308Z",
+      "status": "rejected",
+      "reason": "Score 9/45 → reject, below the floor on concept, craft, originality. Weakest: concept 1 (All three screens show only a thin copper loading ring on a flat charcoal field, so there is no idea to judge.); craft 1 (Apart from one neatly centred ring loader, no type, imagery, spacing or transitions are visible.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 9,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 1,
+            "reason": "All three screens show only a thin copper loading ring on a flat charcoal field, so there is no idea to judge."
+          },
+          "craft": {
+            "score": 1,
+            "reason": "Apart from one neatly centred ring loader, no type, imagery, spacing or transitions are visible."
+          },
+          "originality": {
+            "score": 1,
+            "reason": "A centred ring loader on a dark background is a stock pattern, and nothing else rendered."
+          },
+          "hierarchy": {
+            "score": 1,
+            "reason": "No name, copy, navigation or product is visible, so you cannot tell what the site is or what to do."
+          },
+          "consistency": {
+            "score": 1,
+            "reason": "The three screens repeat the same loader, so there is no system to check beyond one colour pair."
+          },
+          "learnability": {
+            "score": 1,
+            "reason": "The capture shows no technique worth taking away beyond a generic loader."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
+        ],
+        "at": "2026-12-11T07:00:51.865Z"
+      },
+      "reviewedAt": "2026-12-11"
     }
   ],
-  "updatedAt": "2026-12-10T07:43:47.490Z"
+  "updatedAt": "2026-12-11T07:00:51.865Z"
 }

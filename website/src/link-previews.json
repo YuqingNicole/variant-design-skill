@@ -1333,5 +1333,32 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-10"
+  },
+  "brik": {
+    "image": "https://brik.space/images/og/og-home.jpg",
+    "title": "AI Design Platform & Design Tools for Designers | Brik",
+    "description": "Brik is an AI design platform. Create motion, 3D, graphic and interactive design on a contextual canvas with 1,000+ tools, or have Brik build the one you need.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-11"
+  },
+  "cielia": {
+    "image": "https://www.cielia.com/m/special/compass/img/og-image.png",
+    "title": "CIELIA COMPASS｜自分らしい暮らしに出会う、住まいのサロン",
+    "description": "自分らしい暮らしに出会う、住まいのサロン「CIELIA COMPASS」。ご希望やライフスタイルをお聞きしながら、住まい探しをサポートします。",
+    "lang": "ja",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-11"
+  },
+  "moneyincheck": {
+    "image": "https://moneyincheck.org/og-image.png",
+    "title": "Money in Check — A novel by Óscar Pérez",
+    "description": "Not a finance textbook. Not just a novel. A story that teaches you how money really works.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-11"
   }
 }
