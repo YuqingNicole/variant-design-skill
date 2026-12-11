@@ -12520,7 +12520,7 @@ export const inspirationItems = [
         "status": "draft"
       }
     },
-    "name": "Tube Man BSOD: Inflatable Blue Screen Motion R&D",
+    "name": "Tube Man BSOD: inflatable blue screen motion R&D",
     "category": "practice",
     "tag": "Motion",
     "url": "https://x.com/kado_jp/status/2126981604832948475",
@@ -12557,7 +12557,7 @@ export const inspirationItems = [
         "status": "draft"
       }
     },
-    "name": "Seed: Shop-Window Bloom (WIP)",
+    "name": "Seed: shop-window bloom (WIP)",
     "category": "practice",
     "tag": "Motion",
     "url": "https://x.com/Temaca333/status/2125071428500553759",
@@ -12706,7 +12706,7 @@ export const inspirationItems = [
         "status": "draft"
       }
     },
-    "name": "Squint: The 35 mm prime, motion exploration",
+    "name": "Squint: the 35 mm prime, motion exploration",
     "category": "practice",
     "tag": "Motion",
     "url": "https://x.com/connorhpbrn/status/2122014156698103925",
@@ -12731,7 +12731,7 @@ export const inspirationItems = [
       "author": "Connor",
       "handle": "connorhpbrn",
       "date": "2026-11-15",
-      "lang": "fr",
+      "lang": "en",
       "text": "Squint / Motion Exploration",
       "hasMedia": true
     }
