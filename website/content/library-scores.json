@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T09:00:00.000Z",
+  "updatedAt": "2026-12-11T06:09:37.164Z",
   "about": "Benchmark scores (website/scripts/screening-rubric.mjs, owner-approved 2026-11-28) for published library entries that have no inbox row, from the library re-score of 2026-12-03 (docs/research/2026-12-03-library-scores.md). Entries with an inbox row keep the same record as that row's \"libraryScore\". Not shown on the site; scores never remove an entry by themselves. Entries below accept were re-scored the same day with the calibrated rubric (promo, not-original and platform-video AI evidence, owner 2026-12-03); those records carry \"previous\". \"takenDown\" keeps the score of an entry taken down that has no inbox to hold a rejected row (owner takedown 2026-12-04, docs/research/2026-12-04-library-takedown.md).",
   "entries": {
     "aesop": {
@@ -8556,6 +8556,43 @@
       "input": "video frames taken in Ego Lite (one every few seconds) plus the post text and the maker's comment replies, threads-publish.mjs buildPortfolioPrompt",
       "by": "AI design batch 5 screening 2026-12-11 (#460)",
       "decision": "Held at an accept score only for its Chinese text (holdChineseText); published by the owner 2026-12-11: the no-Chinese rule is for the Videos tab, design work is fine."
+    },
+    "vimeo-1231622682": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 37,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 5,
+          "reason": "One idea you can say in a sentence: sixty daily clips, each opening on the last two seconds of the one before, chained into one unbroken film, a visual shiritori."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Grain-textured gradients, clean isometric cubes, a ribbed 3D figure-eight and crisp vector pencils all hold up; from stills alone the two-second handoffs can't be checked."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The relay format is fresh, and the flat-meets-3D grainy illustration language, from a waveform to a torn-paper face to stacked red spheres, avoids stock motion presets."
+        },
+        "hierarchy": {
+          "score": 3,
+          "reason": "Each frame has one clear focal object on a flat field, but as a 60-part abstract chain it does not show a reading order beyond that."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "A shared red, cobalt, cream and deep-green palette and the same grain texture tie very different scenes together as one hand."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: a fixed handoff rule (start from the last two seconds) that turns daily posts into one film, and animating to a score written first."
+        }
+      },
+      "at": "2026-12-11T06:09:37.164Z",
+      "reason": "Score 37/45 → accept. Weakest: hierarchy 3 (Each frame has one clear focal object on a flat field, but as a 60-part abstract chain it does not show a reading order beyond that.); craft 4 (Grain-textured gradients, clean isometric cubes, a ribbed 3D figure-eight and crisp vector pencils all hold up; from stills alone the two-second handoffs can't be checked.)",
+      "input": "nine frames of the 129-second video (3×3 sheet) and the Vimeo description",
+      "by": "owner decisions on design-motion batch 6, 2026-12-11: re-screened because batch 6 (#464) kept only the total (37/45) of its screening (claude -p, screening-rubric.mjs design rubric)"
     }
   },
   "unscored": {},

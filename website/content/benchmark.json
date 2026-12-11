@@ -3901,6 +3901,230 @@
         "handle": "Andrew_McGivern",
         "likes": 5989
       }
+    },
+    {
+      "id": "x-2109024841290654186",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: The Architecture of the Second Skin",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2109024841290654186",
+        "url": "https://x.com/premiumtantan/status/2109024841290654186",
+        "handle": "premiumtantan",
+        "likes": 773
+      }
+    },
+    {
+      "id": "x-2128489438338855204",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: Bahguncamag Expo",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2128489438338855204",
+        "url": "https://x.com/julianocavila/status/2128489438338855204",
+        "handle": "julianocavila",
+        "likes": 287
+      }
+    },
+    {
+      "id": "x-2120404468781171005",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: Observation Series",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2120404468781171005",
+        "url": "https://x.com/theajdesign/status/2120404468781171005",
+        "handle": "theajdesign",
+        "likes": 117
+      }
+    },
+    {
+      "id": "x-2130110174744506732",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45, product rubric) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: Conversate",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2130110174744506732",
+        "url": "https://x.com/kimrebeccaa/status/2130110174744506732",
+        "handle": "kimrebeccaa",
+        "likes": 421
+      }
+    },
+    {
+      "id": "x-2124565402126868695",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: retro-futurist city",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2124565402126868695",
+        "url": "https://x.com/Pinckus102xz/status/2124565402126868695",
+        "handle": "Pinckus102xz",
+        "likes": 1655
+      }
+    },
+    {
+      "id": "x-2130421644518646191",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: 想いを捨てられ",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2130421644518646191",
+        "url": "https://x.com/bushisterine/status/2130421644518646191",
+        "handle": "bushisterine",
+        "likes": 228
+      }
+    },
+    {
+      "id": "x-2127758546511274228",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) over its tag: a post of rendered 3D styleframes that fit no still tag; published by the owner as one picture (the fourth) tagged Illustration: Abstract wooden chess set",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2127758546511274228",
+        "url": "https://x.com/PaulEsteves28/status/2127758546511274228",
+        "handle": "PaulEsteves28",
+        "likes": 128
+      }
+    },
+    {
+      "id": "x-2126548692987769318",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: heaven or hell",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2126548692987769318",
+        "url": "https://x.com/gane0wav/status/2126548692987769318",
+        "handle": "gane0wav",
+        "likes": 290
+      }
+    },
+    {
+      "id": "x-2127417160658190820",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: RADAR poster",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2127417160658190820",
+        "url": "https://x.com/tdeser/status/2127417160658190820",
+        "handle": "tdeser",
+        "likes": 1475
+      }
+    },
+    {
+      "id": "x-2128157252410622089",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 33/45) and rejected by the owner with the whole band, no reason given: juliachaigneau",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2128157252410622089",
+        "url": "https://x.com/juliachaigneau/status/2128157252410622089",
+        "handle": "juliachaigneau",
+        "likes": 324
+      }
+    },
+    {
+      "id": "x-2125794172099498421",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 33/45) and rejected by the owner with the whole band, no reason given: Temaca333",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2125794172099498421",
+        "url": "https://x.com/Temaca333/status/2125794172099498421",
+        "handle": "Temaca333",
+        "likes": 1642
+      }
+    },
+    {
+      "id": "x-2128111944766726572",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 31/45) and rejected by the owner with the whole band, no reason given: bolteau",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2128111944766726572",
+        "url": "https://x.com/bolteau/status/2128111944766726572",
+        "handle": "bolteau",
+        "likes": 375
+      }
+    },
+    {
+      "id": "x-2084627412457845178",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 31/45, product rubric) and rejected by the owner with the whole band, no reason given: alanomrv",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2084627412457845178",
+        "url": "https://x.com/alanomrv/status/2084627412457845178",
+        "handle": "alanomrv",
+        "likes": 263
+      }
+    },
+    {
+      "id": "behance-254653363",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 30/45; no inbox row) and rejected by the owner with the whole band, no reason given: The Power of Tape",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "254653363",
+        "url": "https://www.behance.net/gallery/254653363",
+        "title": "The Power of Tape"
+      }
+    },
+    {
+      "id": "vimeo-1231622682",
+      "rubric": "design",
+      "source": "vimeo",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held by design-motion batch 6 (#464) at 37/45 only because a platform-video entry had to be AI-made; published by the owner in Design in motion once human-made motion from video platforms was allowed there (the Videos tab stays AI only): shiritori, a Vimeo Staff Pick",
+      "labelSource": "owner 2026-12-11 (human-made platform video, design-motion batch 6)",
+      "candidate": {
+        "id": "1231622682",
+        "url": "https://vimeo.com/1231622682",
+        "title": "shiritori",
+        "author": "Hitoshi Morita"
+      }
     }
   ]
 }

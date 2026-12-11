@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T10:00:00.000Z",
+  "updatedAt": "2026-12-11T06:07:22.918Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -17144,47 +17144,9 @@
       "likes": 128,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: accept-scored, but the post is four rendered 3D styleframes: a single picture must carry a still tag (Branding, Illustration, Poster, Print) and none fits, while the whole post as Motion gets no cover and shows as a text card; the owner decides",
-      "draft": {
-        "id": "x-paulesteves28-274228",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Abstract wooden chess set advert styleframes",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/PaulEsteves28/status/2127758546511274228",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用流动的木材与雕塑般的造型，设想一支抽象、电影感的国际象棋广告。素材：①胡桃木薄片丝带在暗棕背景中卷曲交叠 ②深浅两色木方块在空中盘旋成漩涡 ③骑士、车、兵从散开的方格间浮现 ④白王被木丝带缠绕，悬在棋盘之上。手法：用Houdini建模、Redshift渲染；暖色侧光掠过木纹，浅景深加大块前景虚化；从抽象材质到具体棋子逐帧推进，作为动画前的风格帧。",
-          "en": "Idea: an abstract, cinematic chess set advert built from flowing wooden forms and sculptural shapes. Elements: ① walnut veneer ribbons curl and overlap on dark brown ② light and dark wood tiles swirl in mid-air ③ knight, rook and pawns emerge among the scattered squares ④ a maple king wrapped in a veneer ribbon floats above the board. Technique: built in Houdini, rendered in Redshift; warm side light rakes across the grain, with shallow depth of field and heavy foreground blur; the frames move from abstract material to concrete pieces, as styleframes ahead of animation."
-        },
-        "application": {
-          "zh": "产品广告风格帧：先用抽象材质镜头铺垫，再让同一种材质缠绕、引出产品本身。",
-          "en": "Product advert styleframes: open on abstract shots of the material, then let that same material wrap around the product to reveal it."
-        },
-        "publisher": "Paul Esteves (@PaulEsteves28)",
-        "kind": "social-post",
-        "designer": "Paul Esteves",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2127758546511274228",
-          "author": "Paul Esteves",
-          "handle": "PaulEsteves28",
-          "date": "2026-12-01",
-          "lang": "en",
-          "text": "I've been learning chess to play with my son, and that got me thinking... What would an abstract, cinematic chess set advert look like?\n\nExploring flowing wooden forms, sculptural shapes and dramatic lighting. Styleframes for now, animation to come, maybe.#Houdini #Redshift",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17221,7 +17183,8 @@
         "reason": "Score 35/45 → accept. Weakest: originality 3 (Exploding tiles and floating hero objects are familiar CGI-advert moves, but the veneer ribbon wrapping the king gives the set its own touch.); concept 4 (One clear idea: a chess set becomes a cinematic material story, with veneer ribbons and flying squares that pull together into pieces and a board.)",
         "input": "the post's 4 of 5 pictures at X's medium size",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-paulesteves28-274228-04"
     },
     {
       "id": "2109024841290654186",
@@ -17232,48 +17195,9 @@
       "likes": 773,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 36/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; the bag photographs on the spreads look sourced rather than shot for the book",
-      "draft": {
-        "id": "x-premiumtantan-654186",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "The Architecture of the Second Skin: flip book",
-        "category": "practice",
-        "tag": "Interaction",
-        "ai": true,
-        "url": "https://x.com/premiumtantan/status/2109024841290654186",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把在校时做的时尚主题字体排印书重新做成可翻阅的数字书，保留纸本的触感。素材：深色封面与版权页“The Architecture of the Second Skin”、“Design by Tan Tan Nguyen”；章节页“The Deconstruction & The Trace”配模糊人像；跨页“The Past & The Present”以黑白两只手袋对照、棕色皮具照片，引语“The second skin is not a site of dissolution…”；书放在暗色桌面上。手法：作者称翻页交互与纹理由 Opus 5.5 加入；翻起的书页呈半透明，透出下一页；窄体衬线大标题配等宽小字注释，加纸张颗粒与阴影。",
-          "en": "Idea: A typography school book on fashion rebuilt as a digital book you page through, keeping the feel of paper. Elements: Dark colophon \"The Architecture of the Second Skin\", \"Design by Tan Tan Nguyen\"; chapter opener \"The Deconstruction & The Trace\" over a blurred figure; spread \"The Past & The Present\" pairing a black and a white handbag over brown leather photos, quote \"The second skin is not a site of dissolution…\"; the book lies on a dark desk. Technique: The author says Opus 5.5 added the flipping and texture; the lifted page turns translucent to show the next; condensed serif display over monospace captions, with paper grain and shadow."
-        },
-        "application": {
-          "zh": "作品集或数字刊物：翻页时让书页半透明并加纸张颗粒，把印刷版式的质感带到屏幕上",
-          "en": "Portfolios and digital editions: turn pages that go translucent and add paper grain so a print layout keeps its feel on screen"
-        },
-        "publisher": "Tân Tân Nguyễn (@premiumtantan)",
-        "kind": "social-post",
-        "designer": "Tân Tân Nguyễn",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2109024841290654186",
-          "author": "Tân Tân Nguyễn",
-          "handle": "premiumtantan",
-          "date": "2026-10-10",
-          "lang": "en",
-          "text": "Revisiting a book design I made when I was in school for typography. Flipping interactions & texture added with Opus 5.5.",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17310,7 +17234,8 @@
         "reason": "Score 36/45 → accept. Weakest: concept 4 (A typography school book on fashion's 'second skin' brought back as a digital book you page through: the bag, the leather and the paper texture all serve that one theme.); craft 4 (The condensed serif display set against small monospace captions, the measured margins and the page curl with its translucent page all look deliberate; the body text is too small to check close up.)",
         "input": "nine frames of the 10-second video (3×3 sheet) and the post's 1 picture(s)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-premiumtantan-654186"
     },
     {
       "id": "2128489438338855204",
@@ -17321,47 +17246,9 @@
       "likes": 287,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; one strong kinetic-type loop for an exhibition, little beyond it",
-      "draft": {
-        "id": "x-julianocavila-855204",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Bahguncamag Expo — sheared type-stack loop",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/julianocavila/status/2128489438338855204",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把展览名堆叠成一道斜向倾斜的文字阶梯，把杂志名里的“bagunça”（混乱）变成有秩序的字母堆。素材：深棕底色；“BAHGUNÇAMAG”“EXPO”大号无衬线字，放在荧光绿、青色和炭灰色的色带上；等宽小字“05.12 SÁBADO A PARTIR DAS 11”“NO NERO BAR EM GARIBALDI”由洋红色细引线连到字带上；字带沿对角线持续滚动循环。手法：每条字带都做等轴斜切，阶梯式错位堆叠，形成伪 3D 台阶；色带交替着色，营造节奏；活动信息用细线挂在每级台阶上并重复出现，让整个循环无缝衔接。",
-          "en": "Idea: The exhibition name is stacked into a sheared staircase of type, so the 'bagunça' (mess) in the magazine's name becomes an ordered pile of letters. Elements: A deep brown ground; big grotesk 'BAHGUNÇAMAG' and 'EXPO' on lime, cyan and charcoal bands; small mono 'NO NERO BAR EM GARIBALDI' and '05.12 SÁBADO A PARTIR DAS 11' tied on by thin magenta leader lines; the bands scroll diagonally in a loop. Technique: Each band is sheared isometrically and stepped to fake 3D stairs. Alternating band colours set the rhythm. The event details hang off each step on hairlines and repeat, so the loop tiles without a seam."
-        },
-        "application": {
-          "zh": "活动海报与社媒动态：把重复的字标斜切成阶梯堆叠，并用细引线挂上活动信息。",
-          "en": "Event posters and social loops: shear a repeating wordmark into a stepped stack and hang the event details off it on hairline leaders."
-        },
-        "publisher": "Juliano C. Avila (@julianocavila)",
-        "kind": "social-post",
-        "designer": "Juliano C. Avila",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2128489438338855204",
-          "author": "Juliano C. Avila",
-          "handle": "julianocavila",
-          "date": "2026-12-03",
-          "lang": "pt",
-          "text": "ᴘᴛ Motion & design feitos por mim pra exposição da bahguncamag neste sábado!\n\nᴇɴ Motion & design I made for the bahguncamag exhibition this Saturday!#motiondesign #graphicdesign",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17398,7 +17285,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The giant EXPO and BAHGUNÇAMAG read first, but the date and venue are small and repeated, so they take some hunting.); concept 4 (The event name runs as a diagonal staircase of type bands, so the exhibition's 'bagunça' (mess) is shown as an ordered pile-up of letters.)",
         "input": "nine frames of the 6-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-julianocavila-855204"
     },
     {
       "id": "2120404468781171005",
@@ -17409,47 +17297,9 @@
       "likes": 117,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; a type list animated well, close to a common kinetic-type exercise",
-      "draft": {
-        "id": "x-theajdesign-171005",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Observation Series: kinetic attention word list",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/theajdesign/status/2120404468781171005",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把“注意力”拆成一串观看动词，让文字自己表演看的过程。素材：深炭灰底上白色无衬线大写词表“LOOK / SCAN / GLANCE / SCROLL / SKIM / READ … LOOK AGAIN / SEE”，左侧有绿、蓝、粉、黄、橙小方块；配套海报为线框地球上散布同色方块，标题“AN IN DEPTH STUDY OF DESIGN, ART AND CULTURE”，另有“Observation Series Vol. 01”和1989–1993的网络年表。手法：逐词改变字距，字母时而拉开、散落整行，时而收拢成可读的词，彩色方块随之亮灭，像目光扫过；海报沿用同一套色块和网格细线。",
-          "en": "Idea: break attention into a list of looking verbs and let the type act out the looking. Elements: white sans caps on charcoal, \"LOOK / SCAN / GLANCE / SCROLL / SKIM / READ … LOOK AGAIN / SEE\", with small green, blue, pink, yellow and orange squares on the left; a matching poster scatters the same squares over a wireframe globe, titled \"AN IN DEPTH STUDY OF DESIGN, ART AND CULTURE\", with \"Observation Series Vol. 01\" and a 1989–1993 Web timeline. Technique: tracking changes word by word, so letters spread across the line and then close up into readable words, while the colour squares switch on and off like a moving gaze; the poster reuses the same squares and thin grid rules."
-        },
-        "application": {
-          "zh": "动态排版与系列海报：用字距的拉开与收拢表达词义，再用几个色块把动态和印刷串成一套。",
-          "en": "Kinetic type and poster series: let tracking act out each word's meaning, and use a few colour squares to tie motion and print together."
-        },
-        "publisher": "Ajay Kumar Mahato (@theajdesign)",
-        "kind": "social-post",
-        "designer": "Ajay Kumar Mahato",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2120404468781171005",
-          "author": "Ajay Kumar Mahato",
-          "handle": "theajdesign",
-          "date": "2026-11-11",
-          "lang": "en",
-          "text": "motion exploration",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17486,7 +17336,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The list reads clearly from top to bottom, but the colour coding is never explained and the video gives no single place to look first.); concept 4 (One idea, attention as a word list, runs through the piece: verbs of looking stretch, scatter and settle, so the type acts out the act of looking.)",
         "input": "nine frames of the 12-second video (3×3 sheet) and the post's 1 picture(s)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-theajdesign-171005"
     },
     {
       "id": "2130110174744506732",
@@ -17497,47 +17348,9 @@
       "likes": 421,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the product rubric: accept-scored on the product rubric, held over the batch target of 10–15 so the owner picks; a student capstone with familiar components",
-      "draft": {
-        "id": "x-kimrebeccaa-506732",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Conversate: motion details for a speaking-confidence app",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/kimrebeccaa/status/2130110174744506732",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一个帮助提升对话自信的学生毕业项目，把录音复盘中的每个反馈都做成清楚的动效细节。素材：①转录文本中给“um”加下划线，并弹出“Complex Word”标签 ②“How did you feel about it?”与“Rate your content quality”两个分段滑块，从 Bad 到 Great ③当前词放大显示（“talking”“company”“chili”），下方配波形刻度 ④Weekly/Monthly 进度卡，含日期条和 practice/community 圆点 ⑤同心圆 logo 收拢成“Conversate”字标。手法：粉紫渐变底配浅灰小字，统一的胶囊形控件；滑块按刻度吸附，当前词随语音逐个替换，进度卡在周与月之间切换。",
-          "en": "Idea: A senior capstone app for conversational confidence; each piece of feedback on a recorded talk becomes a clear motion detail. Elements: ① transcript with 'um' underlined and a 'Complex Word' tag popping in ② 'How did you feel about it?' and 'Rate your content quality' segmented sliders, Bad to Great ③ the live word shown large ('talking', 'company', 'chili') over a waveform scrubber ④ Weekly/Monthly progress cards with a date strip and practice/community dots ⑤ concentric-ring logo resolving into the 'Conversate' wordmark. Technique: pink-lavender gradient, light grey type, one pill shape for controls; sliders snap to stops, the word swaps with speech, progress toggles week and month."
-        },
-        "application": {
-          "zh": "语音或学习类应用：在转录文本里直接标注口头禅和难词，并把当前词放大显示在波形上。",
-          "en": "Speech or learning apps: tag filler words and hard words inline in the transcript, and show the current word large over a waveform."
-        },
-        "publisher": "Rebecca Kim (@kimrebeccaa)",
-        "kind": "social-post",
-        "designer": "Rebecca Kim",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130110174744506732",
-          "author": "Rebecca Kim",
-          "handle": "kimrebeccaa",
-          "date": "2026-12-08",
-          "lang": "en",
-          "text": "hi designers! be kind to my first post on x :)\n\nft. my motion design details from my senior capstone project for improving conversational confidence",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "product",
         "band": "accept",
@@ -17574,7 +17387,8 @@
         "reason": "Score 35/45 → accept. Weakest: originality 3 (Familiar components, but applying them to conversational confidence, with filler words marked in the transcript, gives it its own angle.); clarity 4 (Each tile shows one thing (transcript with filler words underlined, a rating slider, a word-by-word caption, weekly progress), so the purpose of each detail is quick to read.)",
         "input": "nine frames of the 19-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-kimrebeccaa-506732"
     },
     {
       "id": "2124565402126868695",
@@ -17585,47 +17399,9 @@
       "likes": 1655,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; post text is Chinese (fine for design-motion) and the video carries music credits for someone else's track",
-      "draft": {
-        "id": "x-pinckus102xz-868695",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Dreamlike retro-futurist city built in After Effects",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/Pinckus102xz/status/2124565402126868695",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：只用After Effects搭出一座梦幻的复古未来城市，用二维图层营造出三维空间的纵深。素材：①昏暗的紫红色夜景中，一个白衣人物站在悬空平台上，远处是红色高塔与同心圆标靶；②橙红天空下，巨大的环形穹顶压在由方块拼成的城市天际线上，前景是模糊的彩色块面；③收尾是淡青色背景里两层白色飞碟状建筑，配有署名“VideoDesign Pinckus”和“Music 梅井美咲 - soq”。手法：扁平矢量形体分层排布，前景用模糊色块条做视差推移，叠加镜头光晕、圆形散景与细线轨道制造空气感，整体用暖色调统一，最后一镜切换为冷色收束。",
-          "en": "Idea: A dreamlike retro-futurist city built only in After Effects, using 2D layers to fake 3D depth. Elements: ① a dim violet-red night where a white-clad figure stands on a floating platform before a red tower and a concentric target; ② under an orange-red sky, huge ring-shaped domes loom over a skyline of stacked blocks, with blurred colour blocks in front; ③ a closing pale-teal scene of two tiers of white saucer buildings, credited \"VideoDesign Pinckus\" and \"Music 梅井美咲 - soq\". Technique: flat vector forms on separate planes, blurred foreground strips sliding for parallax, lens flares, round bokeh and thin orbit lines for atmosphere, one warm grade, then a cool final shot to close."
-        },
-        "application": {
-          "zh": "音乐视觉与品牌片头：用模糊前景色块加镜头光晕，让扁平二维图层产生纵深与视差。",
-          "en": "Music visuals and title sequences: blur foreground colour strips and add flares so flat 2D layers gain depth and parallax."
-        },
-        "publisher": "Pinckus (@Pinckus102xz)",
-        "kind": "social-post",
-        "designer": "Pinckus",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2124565402126868695",
-          "author": "Pinckus",
-          "handle": "Pinckus102xz",
-          "date": "2026-11-22",
-          "lang": "zh",
-          "text": "完全使用After Effects搭建的梦幻motion graphics场景",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17662,7 +17438,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each shot has a clear subject, a dome or a figure, but the stacked glows and flares sometimes compete with it.); concept 4 (One retro-futurist dreamscape of ring-shaped domes over a block-built city runs through every frame, ending on a calm white-saucer finale.)",
         "input": "nine frames of the 8-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-pinckus102xz-868695"
     },
     {
       "id": "2130421644518646191",
@@ -17673,47 +17450,9 @@
       "likes": 228,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: accept-scored, held over the batch target of 10–15 so the owner picks; a three-second type study, very short",
-      "draft": {
-        "id": "x-bushisterine-646191",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "想いを捨てられ: bounding-box kinetic type study",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/bushisterine/status/2130421644518646191",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把排版工具里的选框和缩放手柄变成动画本身，让一行字像在编辑器里被一个个拖拽、拉伸后落位。素材：浅灰底上的浅灰窄体字，日文“想いを捨てられ”接英文“in first scene”；每个字符外有细蓝色选框和端点手柄；字符先被纵向或横向拉得很长（如竖长的“想”、横扁的“れ”、垂到基线下的“s”、高高立起的“e”），再缩回正常比例。手法：逐字依次入场，每个字符都在自己的选框里变形，然后吸附到统一基线；落位后选框消失，最后几帧整行静止，以留白收尾。",
-          "en": "Idea: turn a type tool's selection boxes and scale handles into the animation itself, so the line seems to be dragged and stretched into place one glyph at a time in an editor. Elements: pale grey condensed type on a light grey ground, Japanese \"想いを捨てられ\" running into English \"in first scene\"; each glyph wears a thin blue bounding box with end handles; glyphs arrive overstretched (a tall thin 想, a wide flat れ, an s hanging below the baseline, a towering e) before shrinking to normal proportions. Technique: glyphs enter in sequence, each deforming inside its own box before snapping to a shared baseline; the boxes drop away once a glyph lands, and the finished line holds still in empty space for the last frames."
-        },
-        "application": {
-          "zh": "标题动画、品牌开场：给每个字符配上可见的变形框，先过度拉伸再吸附到基线",
-          "en": "Title sequences and brand intros: give each glyph a visible transform box, overstretch it, then snap it to the baseline"
-        },
-        "publisher": "merin @RE:CB (@bushisterine)",
-        "kind": "social-post",
-        "designer": "merin @RE:CB",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130421644518646191",
-          "author": "merin @RE:CB",
-          "handle": "bushisterine",
-          "date": "2026-12-08",
-          "lang": "en",
-          "text": "motion study",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17750,7 +17489,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each new glyph is the obvious focus, but the near-white grey on grey keeps contrast low and the full line only reads at the end.); concept 4 (One clear idea runs the whole piece: the line sets itself letter by letter as if each glyph were being dragged and scaled with design-tool handles.)",
         "input": "nine frames of the 3-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-bushisterine-646191"
     },
     {
       "id": "2126548692987769318",
@@ -17761,47 +17501,9 @@
       "likes": 290,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 34/45 on the design rubric: accept-scored at the threshold, held over the batch target of 10–15 so the owner picks; giant cropped letters and glitch cuts are familiar moves",
-      "draft": {
-        "id": "x-gane0wav-769318",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "heaven or hell — kinetic typography",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/gane0wav/status/2126548692987769318",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用一个词的对立「heaven or hell」做动态字体，靠明暗与红色切割表现天堂与地狱的拉扯。素材：米白、黑、红三色；巨大的压缩无衬线「OR」「HELL」「HEAVEN」被裁出画面；小号字距拉开的「HEAVEN」「or」「HELL」标签、时间码；沿圆形与曲线排布的小字；红色斜切三角穿过字母；满屏重复的「HELL」字墙；故障风过渡；上下红条夹着「HEAVEN」。手法：把超大字母当作画面结构裁切，用斜向色块把一个词一分为二，正负形反转切换天堂与地狱，用路径文字和网格字墙做纹理层，节奏上在极简留白与密集故障之间切换。",
-          "en": "Idea: Kinetic type on the phrase \"heaven or hell\", with light and dark and a red cut acting out the pull between the two. Elements: Cream, black and red; huge condensed \"OR\", \"HELL\" and \"HEAVEN\" cropped off the frame; small tracked labels and timecodes; tiny text along circles and curves; a red diagonal wedge through the letters; a wall of repeated \"HELL\"; glitch transitions; red bands around \"HEAVEN\". Technique: Oversized letters cropped as layout, a diagonal colour wedge splitting a word, positive and negative swaps for heaven and hell, path text and word walls as texture, pacing between sparse space and dense glitch."
-        },
-        "application": {
-          "zh": "动态字体与标题片头：用斜向色块切开超大字母，再反转正负形来表现一组对立",
-          "en": "Kinetic type and title openers: split oversized letters with a diagonal colour wedge and swap positive and negative space to show opposites"
-        },
-        "publisher": "gane.wav (@gane0wav)",
-        "kind": "social-post",
-        "designer": "gane.wav",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2126548692987769318",
-          "author": "gane.wav",
-          "handle": "gane0wav",
-          "date": "2026-11-28",
-          "lang": "ja",
-          "text": "遊びながら作ってみたり。。\n\nheaven or hell\nmotion / kinetic typography",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17838,7 +17540,8 @@
         "reason": "Score 34/45 → accept. Weakest: originality 3 (Well executed, but giant cropped letters, repeated word fields and glitch transitions are familiar kinetic-type moves.); concept 4 (The heaven/hell split carries the whole piece: cream and black, HEAVEN against HELL, a red wedge cutting through the giant letters.)",
         "input": "nine frames of the 21-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-gane0wav-769318"
     },
     {
       "id": "2127417160658190820",
@@ -17849,48 +17552,9 @@
       "likes": 1475,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 34/45 on the design rubric: accept-scored at the threshold, held over the batch target of 10–15 so the owner picks; the posters show off the RADAR typeface, which may be a retail font (not checked)",
-      "draft": {
-        "id": "x-tdeser-190820-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "RADAR typeface design warmups: personal AI posters",
-        "category": "practice",
-        "tag": "Poster",
-        "url": "https://x.com/tdeser/status/2127417160658190820/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用RADAR方正字体做一组设计热身海报，把“个人本地AI”设想成一家虚构实验室发布的硬件档案。素材：①浅灰蓝底，大字“THE LAST HUMAN INVENTION”，上面压着带时间戳的系统日志和放射细线 ②深紫底电路板线稿，芯片居中，“INTELLIGENCE / MADE PERSONAL” ③黑底大字“YOUR PERSONAL MODEL RUNNING LOCALLY”，只把“PERSONAL”标成橙色，配参数表 ④蓝紫绿竖条模糊渐变，“NEW HUMAN ERA”带拖影。手法：巨型展示字做主体，四角放小号等宽或无衬线元数据和日期，用颗粒、色差和虚焦营造印刷与屏幕的质感，一张海报只用一个强调手段。",
-          "en": "Idea: A set of design-warmup posters in the squared RADAR typeface that imagines personal, locally run AI as hardware files issued by a fictional lab. Elements: ① pale blue-grey ground, giant 'THE LAST HUMAN INVENTION' overprinted by timestamped system logs and fine radiating lines ② circuit-board line drawing on deep purple with a central chip, 'INTELLIGENCE / MADE PERSONAL' ③ black ground, 'YOUR PERSONAL MODEL RUNNING LOCALLY' with only 'PERSONAL' in orange, beside a spec table ④ blurred blue-purple-green vertical streaks with smeared 'NEW HUMAN ERA'. Technique: Huge display type carries each poster; small mono or grotesk metadata and dates sit in the corners; grain, chromatic fringing and soft focus give a print-meets-screen texture; each poster uses one accent move."
-        },
-        "application": {
-          "zh": "科技或AI主题海报、字体样张：用一款展示字体配小号虚构数据，搭出一整个世界观",
-          "en": "Tech or AI posters and type specimens: pair one display face with small fictional system data to build a whole world"
-        },
-        "publisher": "Serge (@tdeser)",
-        "kind": "social-post",
-        "designer": "Serge",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2127417160658190820",
-          "author": "Serge",
-          "handle": "tdeser",
-          "date": "2026-11-30",
-          "lang": "en",
-          "text": "Recent design warmups featuring the RADAR typeface",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -17927,7 +17591,8 @@
         "reason": "Score 34/45 → accept. Weakest: originality 3 (The techno-HUD, sci-fi poster look with data tables and glitch grain is familiar; the fresh part is how the squared RADAR letterforms carry each piece.); concept 4 (One clear idea runs through all four posters: a fictional intelligence lab's personal-AI hardware, told through big RADAR headlines and fake system data, with copy and imagery saying the same thing.)",
         "input": "the post's 4 of 5 pictures at X's medium size",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-tdeser-190820-01"
     },
     {
       "id": "2128111944766726572",
@@ -17938,47 +17603,9 @@
       "likes": 375,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 31/45 on the design rubric: review band",
-      "draft": {
-        "id": "x-bolteau-726572",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "NineOne brand identity in motion",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/bolteau/status/2128111944766726572",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用一个橙色竖条标志和一套黑白橙体系，为一家营收与销售咨询公司搭建冷静、工程化的品牌。素材：①橙色双竖条加“Nine”字标，带构造标记 ②“Aa Bb Cc”和“Adapter PE”字体样张 ③黑底上的白色八边形网格图案 ④文档封面“Vous n'avez pas besoin d'une nouvelle ressource.”、橙色会议卡“Diagnostiquer votre système.”和社交主页 ⑤黑色网站首屏“La vente se pilote. Le revenu s'orchestre.”和笔记本里的团队页 ⑥收尾字标“NineOne”。手法：先展示标志的构造网格再进入应用；用八边形重复成可平铺的图案；全部应用只用黑、白、一种橙和一款无衬线体，并以硬切和推移转场串联。",
-          "en": "Idea: A calm, engineered brand for a revenue and sales consultancy, built from an orange bar mark and a black, white and orange system. Elements: ① orange double-bar mark with the 'Nine' wordmark and construction marks ② 'Aa Bb Cc' and 'Adapter PE' type specimens ③ white octagon grid on black ④ doc cover 'Vous n'avez pas besoin d'une nouvelle ressource.', orange conference card 'Diagnostiquer votre système.', social profile ⑤ black site hero 'La vente se pilote. Le revenu s'orchestre.' and a team page on a laptop ⑥ closing 'NineOne' wordmark. Technique: shows the mark's construction grid before the applications; repeats an octagon into a tileable pattern; every application uses only black, white, one orange and one grotesk, linked by hard cuts and slides."
-        },
-        "application": {
-          "zh": "品牌提案视频：先展示标志的构造网格，再用同一套颜色和字体推到各种应用上",
-          "en": "Brand reveal videos: show the mark's construction grid first, then carry one colour and one typeface across every application"
-        },
-        "publisher": "ⓢ (@bolteau)",
-        "kind": "social-post",
-        "designer": "ⓢ",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2128111944766726572",
-          "author": "ⓢ",
-          "handle": "bolteau",
-          "date": "2026-12-02",
-          "lang": "en",
-          "text": "a new brand identity in motion",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -18015,7 +17642,8 @@
         "reason": "Score 31/45 → review. Weakest: concept 3 (The orange bar mark that types out 'Nine' then 'NineOne' and the octagon pattern give it a thread, but the idea is not strong enough to stick once the video ends.); originality 3 (Well made, but orange on black, a grotesk wordmark and the usual identity reel order (logo, type, pattern, applications) are familiar ground.)",
         "input": "nine frames of the 30-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: owner decision 2026-12-11 on design-motion batch 6. Screening said: held for review, 31/45 on the design rubric: review band"
     },
     {
       "id": "2128157252410622089",
@@ -18026,47 +17654,9 @@
       "likes": 324,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 33/45 on the design rubric: review band",
-      "draft": {
-        "id": "x-juliachaigneau-622089",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Astrobase rocket engine CGI and website",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/juliachaigneau/status/2128157252410622089",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让火箭发动机这一个产品贯穿技术传播、3D渲染和网站，讲出“帮助文明在太空繁荣”的叙事。素材：①白色影棚中的发动机 ②黑色整流罩剪影 ③火星红色地貌 ④月面灰色地形 ⑤带彩色骨架的3D工作界面 ⑥洁净厂房实拍配深色侧栏 ⑦铜色晶格喷管特写 ⑧⑨黑底发动机与粗体大写标题“HELPING CIVILIZATION THRIVE IN SPACE”，底光逐渐照亮。手法：同一模型反复出现，从白底过渡到黑底；用剖面与晶格特写解释工程结构；首屏用居中产品配短标题，靠灯光渐亮完成揭示。",
-          "en": "Idea: Make one rocket engine carry the technical communication, the 3D and the website, telling the story \"helping civilization thrive in space\". Elements: ① engine in a white studio ② black fairing silhouette ③ red Mars terrain ④ grey lunar terrain ⑤ 3D viewport with a coloured rig ⑥ clean-room footage beside a dark sidebar ⑦ copper lattice nozzle close-up ⑧⑨ engine on black under the bold caps \"HELPING CIVILIZATION THRIVE IN SPACE\", lit up from below. Technique: The same model recurs throughout, moving from white to black; cutaway and lattice close-ups explain the engineering; the hero centres the product under a short headline and reveals it by slowly bringing up the light."
-        },
-        "application": {
-          "zh": "硬件或航天品牌官网：用同一产品模型串起渲染与网页，首屏靠灯光渐亮揭示产品。",
-          "en": "Hardware or aerospace sites: let one product model link renders and pages, and reveal the hero by slowly raising the light."
-        },
-        "publisher": "Julia Chaigneau (@juliachaigneau)",
-        "kind": "social-post",
-        "designer": "Julia Chaigneau",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2128157252410622089",
-          "author": "Julia Chaigneau",
-          "handle": "juliachaigneau",
-          "date": "2026-12-02",
-          "lang": "en",
-          "text": "Compilation of the work done for @astrobase_space. \nTechnical communication, 3D and CGI, product visualisation, website design and dev, brand startegy and narrative, motion and interaction design.\n\nFull case study here https://t.co/fCm4VGXxhV",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -18103,7 +17693,8 @@
         "reason": "Score 33/45 → review. Weakest: originality 3 (A dark, cinematic engine render is a familiar aerospace look; the terrain shots and the cutaway detail add something, but the language is not new.); hierarchy 3 (The hero frame is clear (engine centred under a bold headline), but the cut between process, terrain and site frames makes the order of the piece harder to follow.)",
         "input": "nine frames of the 13-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: owner decision 2026-12-11 on design-motion batch 6. Screening said: held for review, 33/45 on the design rubric: review band"
     },
     {
       "id": "2125794172099498421",
@@ -18114,47 +17705,9 @@
       "likes": 1642,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 33/45 on the design rubric: review band; the same maker's WIP of this film (2125071428500553759) is published",
-      "draft": {
-        "id": "x-temaca333-498421",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Seed: crystalline plant motion short",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/Temaca333/status/2125794172099498421",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一颗晶体般的种子从展柜里的展品长成宇宙尺度的植物，最后化作少年身处的温室。素材：①剪影人物在展柜前看发光的叶片 ②中心发光的棱镜花 ③多面晶球 ④星球地平线上的日出 ⑤黑底上抽出的玻璃嫩芽 ⑥⑦⑧少年背影、漂浮的叶片、拱门温室和盆栽 ⑨片尾字幕“Advisor Prof.”“Special Thanks”。紫、蓝、粉的虹彩配白色辉光。手法：在 After Effects 里把叶片做成像彩色玻璃一样的分面渐变形状，加上辉光、镜头光晕和景深虚化；镜头在微观的种子和宏观的星球之间匹配剪辑，最后回到人物身上。",
-          "en": "Idea: A crystalline seed grows from a museum exhibit into a cosmic-scale plant and ends as a greenhouse the boy stands in. Elements: ①silhouetted visitors at a display case of glowing leaves ②a radiant prismatic flower ③a faceted glass orb ④sunrise over a planet's horizon ⑤a glass sprout unfurling on black ⑥⑦⑧the boy from behind, drifting leaves, an arched greenhouse with potted plants ⑨end credits \"Advisor Prof.\" and \"Special Thanks\". Iridescent violet, blue and pink with white bloom. Technique: Leaves built in After Effects as faceted, stained-glass gradient shapes with glow, lens flares and depth-of-field blur; match cuts move between the micro seed and the macro planet before coming back to the figure."
-        },
-        "application": {
-          "zh": "叙事短片与品牌片：用一种贯穿全片的虹彩分面材质，在微观和宏观尺度之间匹配剪辑。",
-          "en": "Narrative shorts and brand films: carry one iridescent faceted material throughout and match-cut between micro and macro scale."
-        },
-        "publisher": "TEMACA✉️ (@Temaca333)",
-        "kind": "social-post",
-        "designer": "TEMACA✉️",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2125794172099498421",
-          "author": "TEMACA✉️",
-          "handle": "Temaca333",
-          "date": "2026-11-26",
-          "lang": "en",
-          "text": "\"Seed\" | motion graphics#AfterEffects #motiongraphics #motiondesign",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -18191,7 +17744,8 @@
         "reason": "Score 33/45 → review. Weakest: originality 3 (The stained-glass, prismatic leaf language is distinctive, but the violet-blue glow palette and anime-style figures are familiar.); hierarchy 3 (Each frame centres one subject (seed, bloom, sprout, boy), so it is easy to read; only the end credits carry any text.)",
         "input": "nine frames of the 85-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: owner decision 2026-12-11 on design-motion batch 6; the same maker's WIP of this film is published. Screening said: held for review, 33/45 on the design rubric: review band; the same maker's WIP of this film (2125071428500553759) is published"
     },
     {
       "id": "2084627412457845178",
@@ -18202,47 +17756,9 @@
       "likes": 263,
       "capturedAt": "2026-12-11T10:00:00.000Z",
       "query": "hand-curated design and motion batch 6 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 31/45 on the product rubric: review band",
-      "draft": {
-        "id": "x-alanomrv-845178",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Smartwatch navigation concept in Rive",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/alanomrv/status/2084627412457845178",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：在很小的手表屏上，从路线总览平滑过渡到“下一步怎么走”，让佩戴者一眼看懂。 素材：圆角方形的玻璃质感表盘，深色街道地图，表盘内缘有一圈白色虚线；青绿色发光路线从顶部画到底部，中央是白色三角定位点，外面套着一圈半透明圆环；随后地图压暗、定位点移到下方，顶部出现青绿左转箭头、小字“Turn left”和粗体“120m”。 手法：在 Rive 中做成一段状态过渡，先让路线描线出现，再平移地图跟随定位点，接着降低地图亮度，把转向指令以最大字号放在顶部，层级由颜色和亮度来区分。",
-          "en": "Idea: On a tiny watch screen, glide from a route overview to \"what to do next\" so the wearer gets it at a glance. Elements: A rounded-square glass watch face over a dark street map, with a dashed white inner edge; a glowing teal route draws from top to bottom, with a white triangle position puck in a translucent ring at the centre; then the map dims, the puck moves down, and a teal left-turn arrow appears at the top with small \"Turn left\" and bold \"120m\". Technique: Built in Rive as one state transition: the route line draws on, the map pans to follow the puck, then the map dims and the turn instruction takes the top at the largest type size, with colour and brightness setting the hierarchy."
-        },
-        "application": {
-          "zh": "手表或小屏导航：开始导航后压暗地图，把下一步转向和距离提到最上方，用最大字号显示",
-          "en": "Watch or small-screen navigation: once guidance starts, dim the map and lift the next turn and its distance to the top in the largest type"
-        },
-        "publisher": "Alan (@alanomrv)",
-        "kind": "social-post",
-        "designer": "Alan",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T10:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2084627412457845178",
-          "author": "Alan",
-          "handle": "alanomrv",
-          "date": "2026-08-04",
-          "lang": "en",
-          "text": "Lots of character animation lately. Time to mix in some UI.\n\nNavigation concept for smart watch, made in Rive.",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "product",
         "band": "review",
@@ -18279,7 +17795,8 @@
         "reason": "Score 31/45 → review. Weakest: interaction 3 (The route draws in, the map pans to follow the puck, and the map fades as the instruction appears, so the motion explains the step from overview to next turn; but this is one scripted sequence with no input or other states shown.); consistency 3 (Map, route and instruction share one teal and glass language, but only a single screen and transition are shown.)",
         "input": "nine frames of the 5-second video (3×3 sheet)",
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: owner decision 2026-12-11 on design-motion batch 6. Screening said: held for review, 31/45 on the product rubric: review band"
     }
   ]
 }
