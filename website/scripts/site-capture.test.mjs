@@ -230,3 +230,14 @@ test('a loader moved off-screen no longer counts', { skip: !chrome && 'no Chrome
     assert.equal(loader, null);
   } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
 });
+
+// A preloader inside a wrapper faded to opacity 0 has its own opacity at 1; it is hidden all the same.
+test('a loader hidden by a faded wrapper does not count', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const faded = preloaded(null).replace('<div id="preloader"', '<div style="opacity:0"><div id="preloader"').replace('border-radius:50%"></div></div>', 'border-radius:50%"></div></div></div>');
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(faded); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { loader } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 500, idle: 500 });
+    assert.equal(loader, null);
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});

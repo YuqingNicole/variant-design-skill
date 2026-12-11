@@ -181,7 +181,8 @@ export const drawn = png => ink(png) > 0.01;
 // media at all. With the share of `ink` on the first screen, `loaderOnly` decides.
 const veil = `(() => {
   const vw = innerWidth, vh = innerHeight, word = /(^|[^a-z])(pre-?loader|loader|loading|splash|intro)([^a-z]|$)/i, count = /loading|\\d{1,3}\\s*%|加载|読み込み/i;
-  const shown = el => { const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0.5; };
+  // checkVisibility also sees an ancestor at opacity 0 or hidden, which the element's own style does not.
+  const shown = el => { const s = getComputedStyle(el); return s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0.5 && (el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true); };
   let overlay = false, progress = false;
   for (const el of [...document.querySelectorAll('body *')].slice(0, 5000)) {
     const s = getComputedStyle(el);
@@ -286,14 +287,14 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       const shot = await within(page.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, ...viewport, scale: 0.25 } }).catch(() => null), 5000);
       let share = null;
       try { if (shot?.data) share = ink(decodePng(Buffer.from(shot.data, 'base64'))); } catch {}
-      return loaderOnly(dom, share);
+      return dom && typeof share === 'number' ? loaderOnly(dom, share) : null; // null: the page did not answer, so unknown
     };
     let loader = null;
     if (await looksLoading()) {
       deadline = Math.max(deadline, Date.now()) + retry;
       await input('Input.dispatchMouseEvent', { type: 'mouseMoved', x: center.x, y: center.y + 40 });
       await page.quiet(1500, budget(idle)); await within(page.evaluate(settled), budget(4000)); await wait(linger);
-      loader = (await looksLoading()) ? 'stuck' : 'cleared';
+      loader = (await looksLoading()) === false ? 'cleared' : 'stuck';
     }
     // An entry gate is clicked once, at its centre with real mouse input, and the page gets the intro time again.
     const door = await measure(gate);
@@ -316,7 +317,8 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       if (canvas === 'drawn') await wait(Math.min(intro, 1500)); // let the first frames fade in
     }
     // A loader can end on an entry gate (Unhued's quality chooser) or during the canvas wait; what the first screen shows decides.
-    if (loader === 'stuck') loader = (await looksLoading()) ? 'stuck' : 'cleared';
+    // An inconclusive look (null) keeps what was known.
+    if (loader === 'stuck' && (await looksLoading()) === false) loader = 'cleared';
     const rest = async () => { await wait(settle); await page.quiet(400, budget(3000)); await within(page.evaluate(settled), budget(3500)); };
     const shots = [], offsets = [], went = [];
     let here = await where();
