@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T01:01:19.394Z",
+  "updatedAt": "2026-12-11T01:55:02.237Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -54,49 +54,9 @@
       "likes": 1,
       "capturedAt": "2026-12-11T09:00:00.000Z",
       "query": "hand-curated AI design batch 5 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 32/45 on the design rubric: Midjourney v9 historiated initials (A–E) in a copperplate-engraving look; the scenes are inventive but the treatment is a pastiche of 17th–18th-century engraved initials, and B and E take a while to read as letters",
-      "draft": {
-        "id": "x-helloshinko-294861-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Engraved storybook initials made with Midjourney v9",
-        "category": "practice",
-        "tag": "Illustration",
-        "ai": true,
-        "url": "https://x.com/helloshinko/status/2130951249252294861/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用版画风格的人物装饰首字母，让每个大写字母都容纳一个小故事。素材：①A：枝叶构成笔画，横画上站着一名水手，下方是海岸、帆船和一位女子 ②B：巫师坐在竖画顶端，侏儒蹲在碗形里 ③C：持剑女子立在字中，周围是骷髅和士兵 ④D：飞翔的天使和茛苕卷叶 ⑤E：恶魔与有翼人物攀附在卷叶上。手法：作者称用 Midjourney v9 生成；墨黑排线模仿铜版画，底色是做旧的米色纸，每个字母居中、大小一致。",
-          "en": "Idea: Engraving-style historiated initials, each capital holding a small story. Elements: ① A: foliage strokes, a sailor on the crossbar, a shore, a ship and a woman below ② B: a wizard on the stem, a gnome in the bowl ③ C: a woman with a sword, skulls, soldiers ④ D: flying angels and acanthus ⑤ E: devils and winged figures on scrolls. Technique: the maker says Midjourney v9; black copperplate-style hatching on aged cream paper, each letter centred at the same size."
-        },
-        "application": {
-          "zh": "首字母、书籍封面或品牌字标：让人物站在、坐在或攀附于笔画和字腔上，把一个字母变成一个场景。",
-          "en": "Drop caps, book covers or wordmarks: have figures stand, sit or climb on strokes and counters so one letter becomes a scene."
-        },
-        "publisher": "Shin Ko (@helloshinko)",
-        "kind": "social-post",
-        "designer": "Shin Ko",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T09:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130951249252294861",
-          "author": "Shin Ko",
-          "handle": "helloshinko",
-          "date": "2026-12-10",
-          "lang": "en",
-          "text": "Generating custom lettering with midjourney v9. This is getting addicting.",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -131,7 +91,8 @@
         },
         "at": "2026-12-11T08:00:00.000Z",
         "reason": "Score 32/45 → review. Weakest: originality 3 (This is a skilled pastiche of an existing genre, 17th–18th-century engraved initials. The scenes are inventive, but the treatment itself is not new.); hierarchy 3 (A, C and D read as letters straight away; on E and B you have to look a while before the letter comes out of the ornament.)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: AI design batch 5 review band, rejected with all sixteen rows (owner, 2026-12-11). Screening said: held for review, 32/45 on the design rubric: Midjourney v9 historiated initials (A–E) in a copperplate-engraving look; the scenes are inventive but the treatment is a pastiche of 17th–18th-century engraved initials, and B and E take a while to read as letters"
     },
     {
       "id": "2121436410276380752",
@@ -143,10 +104,9 @@
       "views": 118444,
       "capturedAt": "2026-12-11T01:00:21.948Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
-      "status": "published",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "entry": "x-minstorylab01-380752",
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -181,7 +141,9 @@
         },
         "at": "2026-12-11T01:01:19.394Z"
       },
-      "reviewedAt": "2026-12-11"
+      "reviewedAt": "2026-12-11",
+      "reason": "Taken down by the owner 2026-12-11: CapCut creator-programme content. The post ends with a CapCut plug (\"You can now create 4K videos with Seedance 2.5 directly in @capcutapp\"), every frame carries the CapCut Seedance 2.5 watermark, and the account bio lists CapCut among its creator partner programmes (CPP: Topview, Capcut, OpenArt, Dreamina, Cuddler.ai, ImagineArt); its other recent posts are labelled paid partnerships. Same case as @BGKuaci.",
+      "decidedBy": "owner"
     },
     {
       "id": "2121530192594391166",
@@ -301,43 +263,9 @@
       "views": 115189,
       "capturedAt": "2026-12-11T01:00:21.948Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:minstorylab01 OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-11",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 27/40 → review. Weakest: idea 3 (A tongue-in-cheek premise that turns conspiracy-theory lore (Tartarians, Pleiadians, Watchers) into a sci-fi drama, but the frames show only a tense dialogue scene with no visible twist or payoff.); completeness 3 (Cut and ordered shot-reverse-shot coverage of one scene, but it is an excerpt from Episode V rather than a self-contained short with its own ending.)",
-      "draft": {
-        "id": "x-andrew_mcgivern-944466",
-        "name": "Conspiracy Ep. V: The Pleiadian Time Teaser",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/Andrew_McGivern/status/2127976468512944466",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把塔塔利亚旧世界人、昴宿星人、守望者等阴谋论传说当作一部正经科幻剧来拍，让荒诞设定在严肃的表演中显得好笑。 素材：秘密空间站内，一个身穿镶紫边深蓝礼服大衣的男子站在地球舷窗前提出请求；坐在六边形灯框中、身着紧身蓝制服的光头“时间挑逗者”闭目作答。 手法：电视剧式的正反打剪辑，在宽景、面部特写和背影转身之间切换；两个角色的造型和冷灰色布景在各个镜头之间保持一致，作为系列剧集的一个片段来连载。",
-          "en": "Idea: Shoot conspiracy-theory lore (Tartarian Old-Worlders, Pleiadians, Watchers) as a straight sci-fi drama, so the absurd premise gets funny through serious performances. Elements: On a covert space station, a man in a purple-trimmed navy frock coat stands before an Earth porthole and makes a request; a bald 'Time Teaser' in a fitted blue uniform, seated in a hexagonal light frame, answers with his eyes closed. Technique: TV-style shot-reverse-shot editing that cuts between wide shots, facial close-ups and a turn away from camera; both characters' looks and the cool grey set stay consistent from shot to shot, released as one installment of a serialized episode."
-        },
-        "application": {
-          "zh": "系列AI剧集：先固定角色造型和一个标志性布景，用正反打剪辑撑起对话戏。",
-          "en": "Serialized AI drama: lock each character's look and one signature set, then carry dialogue scenes with shot-reverse-shot cuts."
-        },
-        "publisher": "Andrew McGivern (@Andrew_McGivern)",
-        "kind": "social-post",
-        "designer": "Andrew McGivern",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T01:01:19.394Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2127976468512944466",
-          "author": "Andrew McGivern",
-          "handle": "Andrew_McGivern",
-          "date": "2026-12-02",
-          "lang": "en",
-          "text": "Aboard a covert space station, a Tartarian Old-Worlder makes a pivotal request of the Pleiadian Time Teaser to locate a hidden Watcher. But every timeline shift comes with a price. \n\nFrom Episode V of \"Conspiracy.\"",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -372,7 +300,9 @@
         },
         "at": "2026-12-11T01:01:19.394Z"
       },
-      "reviewedAt": "2026-12-11"
+      "reviewedAt": "2026-12-11",
+      "reason": "Rejected by the owner from the review band: a serial episode excerpt (Conspiracy Ep. V teaser), not a self-contained short (owner, 2026-12-11). Screening said: Score 27/40 → review. Weakest: idea 3 (A tongue-in-cheek premise that turns conspiracy-theory lore (Tartarians, Pleiadians, Watchers) into a sci-fi drama, but the frames show only a tense dialogue scene with no visible twist or payoff.); completeness 3 (Cut and ordered shot-reverse-shot coverage of one scene, but it is an excerpt from Episode V rather than a self-contained short with its own ending.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2130123685948526623",

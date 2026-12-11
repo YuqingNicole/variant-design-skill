@@ -1,6 +1,6 @@
 {
-  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-10",
+  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
+  "updatedAt": "2026-12-11",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -3555,6 +3555,351 @@
         "url": "https://www.csswinner.com/details/unhued/19621/",
         "link": "https://unhued.4wide.jp/en/",
         "title": "Unhued"
+      }
+    },
+    {
+      "id": "xiaohongshu-6af818f8000000002501cced",
+      "rubric": "design",
+      "source": "xiaohongshu",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by AI design batch 5 (#460) only because the video and post are in Chinese, and published by the owner: the no-Chinese rule is for the Videos tab, design work is fine (owner 2026-12-11)",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "candidate": {
+        "id": "6af818f8000000002501cced",
+        "url": "https://www.xiaohongshu.com/explore/6af818f8000000002501cced",
+        "title": "A 3D study you walk through as a personal site",
+        "author": "Voyager"
+      }
+    },
+    {
+      "id": "xiaohongshu-6af4295a000000002b0268a9",
+      "rubric": "design",
+      "source": "xiaohongshu",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by AI design batch 5 (#460) for its mostly Chinese post text (holdChineseText), and published by the owner: the no-Chinese rule is for the Videos tab, design work is fine (owner 2026-12-11)",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "candidate": {
+        "id": "6af4295a000000002b0268a9",
+        "url": "https://www.xiaohongshu.com/explore/6af4295a000000002b0268a9",
+        "title": "AI Creative Open Day: a mixed-weight kinetic poster",
+        "author": "UntitledProject未命名计划"
+      }
+    },
+    {
+      "id": "behance-259561393",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by AI design batch 5 (#460) and rejected by the owner: the only AI evidence is an \"AI\" tool tag, which may be Adobe Illustrator: émffos reed diffuser identity",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "expected": {
+        "vetoes": [
+          "out-of-scope"
+        ]
+      },
+      "candidate": {
+        "id": "259561393",
+        "url": "https://www.behance.net/gallery/259561393/mffos-Reed-Diffuser-Brand-Identity-Packaging",
+        "title": "émffos reed diffuser identity",
+        "maker": "Julia Tretyak"
+      }
+    },
+    {
+      "id": "behance-258024125",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by AI design batch 5 (#460) and rejected by the owner: the maker says some images were made from other brands' and creators' Pinterest images whose authors could not all be traced: CHAMÉ Matcha x Yerba Mate",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "258024125",
+        "url": "https://www.behance.net/gallery/258024125/CHAME-Matcha-x-Yerba-Mate",
+        "title": "CHAMÉ Matcha x Yerba Mate",
+        "maker": "Renata Faustina"
+      }
+    },
+    {
+      "id": "xiaohongshu-6a5f25a400000000010000b0",
+      "rubric": "product",
+      "source": "xiaohongshu",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "6a5f25a400000000010000b0",
+        "url": "https://www.xiaohongshu.com/explore/6a5f25a400000000010000b0",
+        "title": "An app that turns small objects into creatures",
+        "author": "isChow"
+      }
+    },
+    {
+      "id": "behance-259647059",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given: TERRÉN",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259647059",
+        "url": "https://www.behance.net/gallery/259647059/TERREN-Wellness-Branding-Supplement-Package-Design",
+        "title": "TERRÉN",
+        "maker": "Adeliia Sharipova"
+      }
+    },
+    {
+      "id": "behance-258747647",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given: Yerde 3.1 AI product teaser",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258747647",
+        "url": "https://www.behance.net/gallery/258747647/Yerde-31-AI-product-teaser",
+        "title": "Yerde 3.1 AI product teaser",
+        "maker": "Kate Andrievskikh"
+      }
+    },
+    {
+      "id": "behance-257364563",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given: Here I Am",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "257364563",
+        "url": "https://www.behance.net/gallery/257364563/Here-I-Am",
+        "title": "Here I Am",
+        "maker": "Catherine Ashlock"
+      }
+    },
+    {
+      "id": "behance-244919381",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: AI 3D Typography",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "244919381",
+        "url": "https://www.behance.net/gallery/244919381/AI-3D-Typography",
+        "title": "AI 3D Typography",
+        "maker": "Julia Pronina"
+      }
+    },
+    {
+      "id": "behance-251531135",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: Lag BaOmer Calligraphy Collection",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "251531135",
+        "url": "https://www.behance.net/gallery/251531135/Lag-BaOmer-Calligraphy-Collection",
+        "title": "Lag BaOmer Calligraphy Collection",
+        "maker": "Sari Orange"
+      }
+    },
+    {
+      "id": "behance-258059533",
+      "rubric": "product",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: E-bikes simulator",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258059533",
+        "url": "https://www.behance.net/gallery/258059533/E-bikes-simulator",
+        "title": "E-bikes simulator",
+        "maker": "Renato Foan82"
+      }
+    },
+    {
+      "id": "behance-259608641",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: Treasures of the Cellar",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259608641",
+        "url": "https://www.behance.net/gallery/259608641/Treasures-of-the-Cellar-The-Only-Pearl-You-Need",
+        "title": "Treasures of the Cellar",
+        "maker": "Mariia Brytova"
+      }
+    },
+    {
+      "id": "behance-253064661",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 31/45) and rejected by the owner with the whole band, no reason given: I, Robot: Documented Encounter",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "253064661",
+        "url": "https://www.behance.net/gallery/253064661/I-Robot-Documented-Encounter",
+        "title": "I, Robot: Documented Encounter",
+        "maker": "Anton Kosheliuk"
+      }
+    },
+    {
+      "id": "behance-259297851",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 31/45) and rejected by the owner with the whole band, no reason given: Portfolio 26",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259297851",
+        "url": "https://www.behance.net/gallery/259297851/Portfolio-26-Designed-by-me-built-with-Claude-Code",
+        "title": "Portfolio 26",
+        "maker": "Jithin Raj P R"
+      }
+    },
+    {
+      "id": "behance-258756157",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 29/45) and rejected by the owner with the whole band, no reason given: INPULSE",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258756157",
+        "url": "https://www.behance.net/gallery/258756157/INPULSE-Editorial-Poster-Series",
+        "title": "INPULSE",
+        "maker": "Hripsime Lalayan"
+      }
+    },
+    {
+      "id": "behance-259619845",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 29/45) and rejected by the owner with the whole band, no reason given: Static Fest",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259619845",
+        "url": "https://www.behance.net/gallery/259619845/Static-Fest-A-full-campaign-in-five-days",
+        "title": "Static Fest",
+        "maker": "Bruno Trevisan"
+      }
+    },
+    {
+      "id": "behance-258966105",
+      "rubric": "product",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 28/45) and rejected by the owner with the whole band, no reason given: ONLY DND",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258966105",
+        "url": "https://www.behance.net/gallery/258966105/ONLY-DND-Virtual-Tabletop-Campaign-Tools",
+        "title": "ONLY DND",
+        "maker": "Samet Kılıç"
+      }
+    },
+    {
+      "id": "behance-259646433",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 28/45) and rejected by the owner with the whole band, no reason given: GOAT / 2027",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259646433",
+        "url": "https://www.behance.net/gallery/259646433/GOAT-2027-Russian-Folk-Reimagined",
+        "title": "GOAT / 2027",
+        "maker": "Екатерина Шитикова"
+      }
+    },
+    {
+      "id": "x-2130951249252294861",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: Midjourney v9 engraved initials",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "2130951249252294861",
+        "url": "https://x.com/helloshinko/status/2130951249252294861",
+        "handle": "helloshinko",
+        "likes": 1
+      }
+    },
+    {
+      "id": "xiaohongshu-6a4c4216000000001700b99d",
+      "rubric": "design",
+      "source": "xiaohongshu",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 28/45) and rejected by the owner with the whole band, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "6a4c4216000000001700b99d",
+        "url": "https://www.xiaohongshu.com/explore/6a4c4216000000001700b99d",
+        "title": "A portfolio rebuilt with Claude Code",
+        "author": "JING."
+      }
+    },
+    {
+      "id": "x-2121436410276380752",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-11: CapCut creator-programme content (a Seedance 2.5 in CapCut plug in the post, CapCut on the account's CPP list, a CapCut Seedance watermark on every frame), published by #461 at 30/40: Where Your Name Is Sung: Hanuman Stays Behind",
+      "labelSource": "owner 2026-12-11 (takedown: creator programme)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2121436410276380752",
+        "url": "https://x.com/minstorylab01/status/2121436410276380752",
+        "handle": "minstorylab01",
+        "likes": 2077
+      }
+    },
+    {
+      "id": "x-2127976468512944466",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (#461, 27/40) and rejected by the owner: a serial episode excerpt (Conspiracy Ep. V teaser)",
+      "labelSource": "owner 2026-12-11 (review band, #461 X run)",
+      "candidate": {
+        "id": "2127976468512944466",
+        "url": "https://x.com/Andrew_McGivern/status/2127976468512944466",
+        "handle": "Andrew_McGivern",
+        "likes": 5989
       }
     }
   ]

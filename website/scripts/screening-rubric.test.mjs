@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS, CHINESE_VIDEO, mostlyChinese, holdChineseText } from './screening-rubric.mjs';
+import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS, CHINESE_VIDEO, mostlyChinese, holdChineseText, VIDEOS_TAB_TAGS, onVideosTab } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
@@ -283,7 +283,7 @@ test('mostlyChinese reads the caption language: Chinese yes; Japanese, Korean, E
 });
 
 test('an accept whose own text is mostly Chinese is held for review; other bands and other languages pass through', () => {
-  const accept = { band: 'accept', reason: 'Score 34/40 → accept. Weakest: idea 4 (x)' };
+  const accept = { band: 'accept', reason: 'Score 34/40 → accept. Weakest: idea 4 (x)', notes: { tag: 'Animation' } };
   const held = holdChineseText(accept, '我用 AI 做了一部动画短片，讲外婆的故事');
   assert.equal(held.band, 'review'); assert.equal(held.chineseText, true); assert.match(held.reason, /^Score 34\/40 → review\. .*; the title or post text is mostly Chinese/);
   assert.equal(record('video', { ...held, total: 34, max: 40, vetoes: [], scores: {} }, 't').chineseText, true);
@@ -294,4 +294,21 @@ test('an accept whose own text is mostly Chinese is held for review; other bands
   const review = { band: 'review', reason: 'r' }, reject = { band: 'reject', reason: 'r' };
   assert.equal(holdChineseText(review, '我用 AI 做了一部动画短片，讲外婆的故事'), review); assert.equal(holdChineseText(reject, '我用 AI 做了一部动画短片'), reject);
   assert.equal('chineseText' in record('video', { band: 'accept', total: 34, max: 40, vetoes: [], scores: {} }, 't'), false);
+});
+
+// Owner, 2026-12-11: no Chinese-language videos is a Videos-tab rule. Design work with Chinese text (a Xiaohongshu poster, a site) keeps its band.
+test('the Chinese-text hold applies only to cards that file under the Videos tab', async () => {
+  const zh = '用 AI 做了个字体混排动效海报';
+  for (const tag of ['Animation', 'Live-action style', 'Music video', 'VFX', 'Code to video']) assert.equal(holdChineseText({ band: 'accept', reason: 'Score 34/40 → accept.', notes: { tag } }, zh).band, 'review', tag);
+  for (const tag of ['Motion', 'Poster', 'Web', 'Branding', 'Interaction', 'Illustration', 'Print']) {
+    const design = { band: 'accept', reason: 'Score 34/45 → accept.', notes: { tag } };
+    assert.equal(holdChineseText(design, zh), design, tag);
+  }
+  const noCard = { band: 'accept', reason: 'Score 35/45 → accept.' };
+  assert.equal(holdChineseText(noCard, '用 Claude 做了个 3D 个人网站'), noCard);
+  // The list matches where the site files a video: every Videos tag lands on the Videos tab, a design tag on Design in motion.
+  const { importTs } = await import('./ts-module.mjs');
+  const { sectionOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
+  for (const tag of VIDEOS_TAB_TAGS) assert.equal(sectionOf({ category: 'practice', tag, kind: 'platform-video' }), 'videos', tag);
+  for (const tag of ['Motion', 'Poster', 'Web']) { assert.equal(onVideosTab(tag), false); assert.equal(sectionOf({ category: 'practice', tag, kind: 'platform-video' }), 'design-motion', tag); }
 });

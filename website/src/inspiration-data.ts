@@ -12403,37 +12403,78 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-minstorylab01-380752",
-    "name": "Where Your Name Is Sung: Hanuman Stays Behind",
+    "id": "xiaohongshu-6af818f8000000002501cced",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "A 3D study you walk through as a personal site",
     "category": "practice",
-    "tag": "Animation",
-    "url": "https://x.com/minstorylab01/status/2121436410276380752",
+    "tag": "Web",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6af818f8000000002501cced",
     "source": "link-only",
     "focus": {
-      "zh": "想法：所有人随罗摩走入萨拉尤河，只有哈奴曼留下，守在一切呼唤罗摩之名的地方。 素材：日落时阿约提亚众人走下石阶入河；罗摩回望双手合十的哈奴曼；两人手相握；哈奴曼跪在台阶上目送；入夜后河面满是灯火，他独坐低语“Ram… Ram…”。 手法：用 3D 卡通风格的生成画面，画面带 CapCut Seedance 2.5 水印；镜头从金色日落剪到夜色灯火，用光线的变化表现离别和时间流逝，配英文字幕。",
-      "en": "Idea: All of Ayodhya follows Ram into the Sarayu, and only Hanuman stays behind to remain wherever Ram's name is sung. Elements: at sunset the crowd walks down the ghat steps into the river; Ram looks back at Hanuman, whose palms are joined; their hands clasp; Hanuman kneels on the steps watching; at night the river is full of lamps and he sits alone murmuring 'Ram… Ram…'. Technique: generated 3D-cartoon footage carrying a CapCut Seedance 2.5 watermark; the edit cuts from golden sunset to a lamp-lit night, so the change of light carries the farewell and the passing of time, with English subtitles."
+      "zh": "想法：把个人网站做成一间温暖的 3D 书房，每件能点的物件代表一个作品，浏览就是在房间里翻找。 素材：①白底模板页淡出成褐色暗角的书房；②窗景木桌全景，底部是 About、Research、Projects 等导航；③书架打开 Research，抽屉拉出 Projects 卡片，收纳盒和相框打开项目详情；④上一版（Fable 5 的暗色图书馆）和现在（Opus 5.5 + Fable 5.2）并排对比；⑤467 次提交的统计图和结尾字卡“启动时间 28 秒 → 7 秒，每帧耗时 18 毫秒 → 8 毫秒”。 手法：Blender 建模、Three.js 整合，作者主要用 Opus 5.5 做了两个月、1000 多轮对话；专门打磨了一个做材质的 skill；高画质模式按实测帧率和稳定性开关；让 Claude 开局域网服务器，每次优化同时在手机、Mac、Linux、Windows 上测。",
+      "en": "Idea: A personal site as a warm 3D study: every clickable object is one project, so browsing is rummaging through a room. Elements: ① a white template page fading into a sepia study; ② the desk under a valley window, with About, Research and Projects along the bottom; ③ the bookshelf opens Research, drawers slide out project cards, a box and framed photos open details; ④ the old version (a dark library, Fable 5) beside the new (Opus 5.5 + Fable 5.2); ⑤ a 467-commit chart and a card: start-up 28 s → 7 s, frame time 18 ms → 8 ms. Technique: Blender models assembled in Three.js, built mostly with Opus 5.5 over two months and 1,000+ chats; a dedicated materials skill; high quality switches on from measured frame rate; Claude ran a LAN server to test each optimisation on four devices at once."
     },
     "application": {
-      "zh": "短篇神话叙事：用同一场景从日落到夜晚的光线变化，表现离别与时间流逝。",
-      "en": "Short myth retellings: keep one setting and shift its light from sunset to night so the change itself shows the farewell and time passing."
+      "zh": "3D 作品集网站：用房间里的实物（书架、抽屉、盒子、相框）承载每类作品，并在多台设备上同时测性能。",
+      "en": "3D portfolio sites: let objects in a room (shelf, drawers, box, frames) hold each kind of work, and test performance on several devices at once."
     },
-    "publisher": "Min Story Lab (@minstorylab01)",
-    "kind": "social-post",
-    "designer": "Min Story Lab",
+    "publisher": "Voyager",
+    "kind": "platform-video",
+    "designer": "Voyager",
     "checkedAt": "2026-12-11",
-    "addedAt": "2026-12-11T01:01:19.394Z",
-    "verification": "public-post",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-video",
     "mobile": "not-tested",
-    "post": {
-      "id": "2121436410276380752",
-      "author": "Min Story Lab",
-      "handle": "minstorylab01",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6af818f8000000002501cced",
+      "channel": "Voyager",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/606188c10000000001001335",
       "date": "2026-11-14",
-      "lang": "en",
-      "text": "When Shri Ram returned to Vaikuntha, all of Ayodhya followed Him into the Sarayu. Only one devotee stayed behind.\n\nHanuman didn’t ask for heaven. He asked to remain wherever Ram’s name is sung, so that not one prayer would go unheard. 🙏\n\nWHERE YOUR NAME IS SUNG\n\nYou can now…",
-      "hasMedia": true
+      "seconds": 173
+    }
+  },
+  {
+    "id": "xiaohongshu-6af4295a000000002b0268a9",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
     },
-    "ai": true
+    "name": "AI Creative Open Day: a mixed-weight kinetic poster",
+    "category": "practice",
+    "tag": "Poster",
+    "ai": true,
+    "url": "https://www.xiaohongshu.com/explore/6af4295a000000002b0268a9",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一场把艺术家、设计师和技术人凑到一起的 AI 开放日，海报的字也由不同字体拼成，每个字母换一种字形和字重。 素材：①黑底上的“AI CREATIVE OPEN DAY”，单个字母底下垫橙、粉、紫、青色块；②上下两条斜着滚动的蓝、黄字带（AI Creative Open Day / By UntitledProject）；③按顺序切换的标题卡：CREATOR OPEN STAGE BY、TALKS FEATURING、WORKSHOPS LED BY，人名放在米色标签里；④打字光标逐字打出“NOVEMBER 14, 2026 SHANGHAI”。 手法：字母在不同字体间跳换，但大写高度和基线锁住，所以拼贴感强却不乱；色块故意偏离字母一点；标题加名字槽的卡片可以套进整份嘉宾名单。帖子写明视觉设计 Zhihan Qian，字体工具 Mixweight，标签 vibecoding。",
+      "en": "Idea: An AI open day that mixes artists, designers and technologists, on a poster that mixes type the same way: every letter changes typeface and weight. Elements: ① 'AI CREATIVE OPEN DAY' on black, single letters backed by orange, pink, violet and teal blocks; ② tilted blue and yellow tickers (AI Creative Open Day / By UntitledProject); ③ title cards in turn: CREATOR OPEN STAGE BY, TALKS FEATURING, WORKSHOPS LED BY, each name in a cream label; ④ a cursor typing 'NOVEMBER 14, 2026 SHANGHAI'. Technique: Letters jump between faces while cap height and baseline stay locked, so the collage is loud but not messy; blocks sit slightly off their letters on purpose. The post credits design to Zhihan Qian and the type tool Mixweight, tagged vibecoding."
+    },
+    "application": {
+      "zh": "活动视觉与嘉宾公告：每个字母换字体但锁住大写高度和基线，再用“标题 + 名字槽”的卡片排完整份名单。",
+      "en": "Event identities and speaker announcements: change the typeface on every letter but lock cap height and baseline, then run the whole line-up through one headline-plus-name-slot card."
+    },
+    "publisher": "UntitledProject未命名计划",
+    "kind": "platform-video",
+    "designer": "Zhihan Qian",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T09:00:00.000Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "xiaohongshu",
+      "id": "6af4295a000000002b0268a9",
+      "channel": "UntitledProject未命名计划",
+      "channelUrl": "https://www.xiaohongshu.com/user/profile/612f32e6000000000201fb22",
+      "date": "2026-11-11",
+      "seconds": 20
+    }
   }
 ];
 

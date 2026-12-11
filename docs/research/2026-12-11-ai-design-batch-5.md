@@ -88,3 +88,18 @@
 ## 检查
 
 见 PR 说明。
+
+## 维护者决定（2026-12-11）
+
+1. **中文规则只管视频页**（维护者 2026-12-07 定的“不收中文视频”指视频页）。设计分区的作品有中文文字没关系。`holdChineseText` 原来只看分数和正文语言，现在只在卡片标签归到视频页时才把中文正文的收改成待审（`VIDEOS_TAB_TAGS`：Animation、Live-action style、Music video、VFX、Code to video，以及旧标签）；设计标签（Web、Poster、Motion 等）或没有卡片的照常按分数收。`screening-rubric.test.mjs` 两种情况都测了，并对照 `inspiration-sections.ts` 的 `sectionOf` 确认这些标签确实落在视频页。上面待审表里“按 `holdChineseText` 只能进待审”的判断是把这一步用错了地方。
+2. **小红书两条发布到动态设计分区**（`platform-video`，标签 Web 和 Poster，不进视频页；链接是不带参数的 `/explore/<id>`）。我在 Ego Lite（Profile 1，从搜索结果点进笔记）重新看了视频和原文，按三段式重写了笔记，英文标 `draft`：
+   - `xiaohongshu-6af818f8000000002501cced` Voyager 的 3D 书房个人网站（35/45，173 秒，2026-11-14）：Blender 建模、Three.js 整合，主要用 Opus 5.5 做了两个月；书架、抽屉、收纳盒、相框分别打开 Research、Projects 和项目详情；结尾是上一版对比和 467 次提交、启动 28 秒 → 7 秒。
+   - `xiaohongshu-6af4295a000000002b0268a9` AI Creative Open Day 动态海报（34/45，20 秒，2026-11-11）：每个字母换字体和字重、锁住大写高度和基线，配斜向滚动字带和“标题 + 名字槽”嘉宾卡。帖子署名视觉设计 Zhihan Qian（发在 UntitledProject未命名计划 账号上），字体工具 Mixweight，标签 vibecoding。画面里有 MiniMax 等嘉宾名，这是活动海报的内容，不是商品推广。
+   - 分数用这批打分时存下的原始结果（`library-scores.json`），没有改分。
+3. **émffos、CHAMÉ 不收**：émffos 的 AI 证据只有工具栏里一个“AI”；CHAMÉ 有些图参照了别的作者的图、没找全出处。`benchmark.json` 里分别记 `out-of-scope` 和 `not-original`。
+4. **待审 16 条全部拒**。只有 helloshinko 在收件箱里，用 `review-queue.mjs reject` 处理；其余 15 条（Behance 13、小红书 2）没有收件箱行，直接记进 `benchmark.json`（`owner 2026-12-11 (review band, AI design batch 5)`）。
+
+同一天 #461 的 X 视频：
+
+5. **《Where Your Name Is Sung: Hanuman Stays Behind》（`x-minstorylab01-380752`）下架**。在 Ego Lite Profile 1 看了帖子和账号：帖子没有 X 的 “Paid partnership” 标，但正文最后一句是 “You can now create 4K videos with Seedance 2.5 directly in @capcutapp”；账号简介写 “CPP: Topview, Capcut, OpenArt, Dreamina, Cuddler.ai, ImagineArt”（创作者合作计划）；最近的帖子多数标了 Paid partnership（Cuddler #ad、Higgsfield HappyWan）。加上每帧的 CapCut Seedance 2.5 水印，按 @BGKuaci 的先例算 CapCut 创作者计划内容。条目和视频记录删掉，收件箱行改 `rejected`（写明理由），@minstorylab01 移出名单、进 `skipHandles`，基准集记 `promo`。
+6. **《Conspiracy Ep. V》预告（@Andrew_McGivern，27/40）拒**：连载剧集的片段。用 `review-queue.mjs reject`。
