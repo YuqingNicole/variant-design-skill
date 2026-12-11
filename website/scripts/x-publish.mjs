@@ -224,10 +224,11 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
 // The first line is what weekly-guard.mjs reads; the review band gets its own section, one line per candidate.
 export function report(summary) {
   const review = summary.review ?? [];
-  const lines = [`Accepted ${summary.accepted.length}, rejected ${summary.rejected.length}, left pending ${summary.kept.length}, held for review ${review.length}.`];
+  const lines = [`Accepted ${summary.accepted.length}, rejected ${summary.rejected.length}, left pending ${summary.kept.length}, held for review ${review.length}${summary.recapture?.length ? `, awaiting recapture ${summary.recapture.length}` : ''}.`];
   for (const [label, id, tag, name, s] of summary.accepted) lines.push(`+ ${label} → ${id} (${tag}) ${name}${s ? ` [${s.total}/${s.max}]` : ''}`);
   for (const [label, reason] of summary.rejected) lines.push(`- ${label}: ${reason}`);
   for (const [label, reason] of summary.kept) lines.push(`? ${label}: ${reason}`);
+  for (const [label, reason] of summary.recapture ?? []) lines.push(`↻ ${label}: ${reason}`);
   return [...lines, ...reviewLines(review)].join('\n');
 }
 

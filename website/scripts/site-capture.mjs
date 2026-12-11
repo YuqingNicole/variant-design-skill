@@ -187,7 +187,8 @@ const veil = `(() => {
     const s = getComputedStyle(el);
     if (!['fixed', 'absolute'].includes(s.position)) continue;
     const r = el.getBoundingClientRect();
-    if (r.width < vw * 0.9 || r.height < vh * 0.9 || r.top > vh * 0.05 || r.left > vw * 0.05 || !shown(el)) continue;
+    // It must cover the window now: a dismissed loader moved off-screen (translateY(-100%)) keeps its size but not its place.
+    if (r.width < vw * 0.9 || r.height < vh * 0.9 || r.top > vh * 0.05 || r.left > vw * 0.05 || r.bottom < vh * 0.95 || r.right < vw * 0.95 || !shown(el)) continue;
     const name = el.id + ' ' + (el.getAttribute('class') ?? ''), text = (el.innerText || '').replace(/\\s+/g, ' ').trim();
     if (word.test(name)) overlay = true;
     if (text && text.length <= 40 && count.test(text)) overlay = progress = true;
@@ -301,8 +302,6 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       for (const type of ['mousePressed', 'mouseReleased']) await input('Input.dispatchMouseEvent', { type, x: door.x, y: door.y, button: 'left', clickCount: 1 });
       await page.quiet(500, budget(4000)); await within(page.evaluate(settled), budget(3000)); await wait(intro);
     }
-    // A loader can end on an entry gate (Unhued's quality chooser); once it is clicked, the page behind it decides.
-    if (loader === 'stuck' && door) loader = (await looksLoading()) ? 'stuck' : 'cleared';
     // A canvas scene (WebGL on SwiftShader is slow) is shot once it shows more than one flat colour, within `paint` ms.
     const area = await measure(bigCanvas);
     let canvas = null;
@@ -316,6 +315,8 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       }
       if (canvas === 'drawn') await wait(Math.min(intro, 1500)); // let the first frames fade in
     }
+    // A loader can end on an entry gate (Unhued's quality chooser) or during the canvas wait; what the first screen shows decides.
+    if (loader === 'stuck') loader = (await looksLoading()) ? 'stuck' : 'cleared';
     const rest = async () => { await wait(settle); await page.quiet(400, budget(3000)); await within(page.evaluate(settled), budget(3500)); };
     const shots = [], offsets = [], went = [];
     let here = await where();

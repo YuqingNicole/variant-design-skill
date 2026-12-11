@@ -181,7 +181,8 @@ test('a capture stuck on a loader is not scored and stays pending behind fresh r
   const io = (loader) => ({ page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', moved: [null, true, true], loader: url.includes('loader') ? loader : null }; }, ask: () => { asked.push(1); return scored(HIGH); }, size: async () => null });
   const first = await run({ inbox, data, previews, io: io('stuck'), limit: 1, now: new Date('2026-12-11T01:00:00Z') });
   assert.equal(asked.length, 0, 'the model is not asked');
-  assert.match(first.kept[0][1], /only a loader/);
+  assert.match(first.recapture[0][1], /only a loader/);
+  assert.match(report(first), /^Accepted 0, rejected 0, left pending 0, held for review 0, awaiting recapture 1\.\n↻ /);
   let rows = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
   assert.deepEqual([rows[0].status, rows[0].needsCapture, rows[0].screening], ['pending', { at: '2026-12-11T01:00:00.000Z', attempts: 1 }, undefined]);
   order.length = 0;
@@ -190,4 +191,15 @@ test('a capture stuck on a loader is not scored and stays pending behind fresh r
   rows = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
   assert.equal(rows[0].status, 'published');
   assert.equal(rows[0].needsCapture, undefined, 'a decision clears the mark');
+});
+
+test('rows waiting for a recapture take turns, the longest-waiting first', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('a', 'https://a.example/', { needsCapture: { at: '2026-12-18T01:00:00.000Z', attempts: 2 } }), cand('b', 'https://b.example/', { needsCapture: { at: '2026-12-11T01:00:00.000Z', attempts: 1 } })] }));
+  await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const order = [], io = { page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', loader: 'stuck' }; }, ask: () => scored(HIGH), size: async () => null };
+  await run({ inbox, data, previews, io, limit: 1, now: new Date('2026-12-25T01:00:00Z') });
+  await run({ inbox, data, previews, io, limit: 1, now: new Date('2027-01-01T01:00:00Z') });
+  assert.deepEqual(order, ['https://b.example/', 'https://a.example/']);
 });

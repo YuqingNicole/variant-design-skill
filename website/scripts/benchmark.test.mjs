@@ -252,3 +252,11 @@ test('a product item is screened on the product rubric, for X posts and sites al
   for (const p of asked) { assert.match(p, /This is product UI/); assert.match(p, /- interaction \(interaction and usability/); assert.doesNotMatch(p, /extensibility instead of hierarchy/); }
   assert.match(asked[1], /scores low on clarity and consistency/);
 });
+
+// A site capture stuck on a loader (site-capture.mjs) is not scored: the item counts as an error, and the model is not asked.
+test('a site capture stuck on a loader is an error, not a score', async () => {
+  const asked = [];
+  const dep = { page: async url => ({ status: 200, url, html: '<title>Loader</title>' }), screenshot: async () => ({ file: '/s.png', moved: [null, false, false], loader: 'stuck' }), ask: async () => { asked.push(1); return '{}'; } };
+  await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, dep, '/tmp'), /only a loader/);
+  assert.equal(asked.length, 0);
+});

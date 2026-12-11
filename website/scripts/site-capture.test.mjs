@@ -219,3 +219,14 @@ test('a loader that never ends is reported as stuck', { skip: !chrome && 'no Chr
     assert.equal(loader, 'stuck');
   } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
 });
+
+// A preloader slid off-screen (translateY(-100%)) keeps its size; it is gone, and a flat hero behind it is not a loader.
+test('a loader moved off-screen no longer counts', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const gone = preloaded(null).replace('id="preloader" class="site-preloader" style="', 'id="preloader" class="site-preloader" style="transform:translateY(-100%);');
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(gone); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { loader } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 500, idle: 500 });
+    assert.equal(loader, null);
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});

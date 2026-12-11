@@ -170,7 +170,8 @@ const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fet
 
 // A capture that still showed only a loader, an intro or a blank page after its one longer wait (site-capture.mjs `loader`) is
 // not scored: Unhued (#450) and Benoît Nihant (#467) were rejected on a loader screen. The row stays `pending`, marked
-// `needsCapture`, and later runs try it again after the rows that were never tried.
+// `needsCapture`, and later runs try it again after the rows that were never tried, the longest-waiting first. The report counts it
+// apart ("awaiting recapture"): the site, not the machine, failed, so weekly-guard.mjs does not count it as unread.
 export const LOADER_ONLY = 'The capture showed only a loader, an intro or a blank page, even after a longer wait; not scored, left for a later capture';
 
 // A candidate that cannot be read this time (network, Chrome, the model) stays `pending`; only a decision changes it.
@@ -180,8 +181,8 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
   let source = await fs.readFile(dataFile, 'utf8');
   const items = readItems(source), today = now.toISOString().slice(0, 10), stamp = now.toISOString();
   const previews = JSON.parse(await fs.readFile(previewsFile, 'utf8')), newPreviews = {};
-  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [] };
-  const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).sort((a, b) => Boolean(a.needsCapture) - Boolean(b.needsCapture)).slice(0, limit);
+  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [], recapture: [] };
+  const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).sort((a, b) => Boolean(a.needsCapture) - Boolean(b.needsCapture) || String(a.needsCapture?.at ?? '').localeCompare(String(b.needsCapture?.at ?? ''))).slice(0, limit);
   let marked = 0;
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'threads-publish-'));
   const decide = (candidate, patch) => { inbox.candidates[inbox.candidates.indexOf(candidate)] = review(candidate, patch, today); };
@@ -217,7 +218,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         const shot = await dep.screenshot(candidate.link, dir);
         if (shot?.loader === 'stuck') {
           inbox.candidates[inbox.candidates.indexOf(candidate)] = { ...candidate, status: 'pending', needsCapture: { at: stamp, attempts: (candidate.needsCapture?.attempts ?? 0) + 1 } };
-          marked++; summary.kept.push([label, LOADER_ONLY]); continue;
+          marked++; summary.recapture.push([label, LOADER_ONLY]); continue;
         }
         const prompt = buildPrompt(candidate, meta, shot);
         const scored = await screen(dep.ask, prompt, dir, 'design', parseVerdict), screening = record('design', scored, stamp);
