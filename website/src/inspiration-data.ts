@@ -13450,6 +13450,43 @@ export const inspirationItems = [
     "via": "https://bestwebsite.gallery/sites/sotd/2026/10/29/money-in-check"
   },
   {
+    "id": "x-10xshivam-965733",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Mobile navbar: the page blurs and the contents come into focus",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/10xshivam/status/2131041749350965733",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：手机导航不拉出抽屉，而是让页面原地虚化，目录直接浮在上面。素材：Gustavo 个人站 craft.gustavofior.com 的文章页“Image Outlines”；顶栏是汉堡图标和“Craft”；目录有 Index、GOATs、Resources，以及 Craft、Typography、Color、Layout、Motion、Sound 等分组，每组配一个彩色小图标，当前文章前有红点。手法：点开后汉堡变成 ×，正文模糊淡出，目录同时从模糊中变清晰，两层交叉虚化；目录可以滚动，部分条目置灰；关闭时同样的动作倒放回正文。9 秒录屏，无声。",
+      "en": "Idea: A mobile nav with no drawer: the page blurs in place and the table of contents appears on top of it. Elements: the article page \"Image Outlines\" on Gustavo's own site, craft.gustavofior.com; a top bar with a hamburger and \"Craft\"; a contents list with Index, GOATs and Resources, then groups such as Craft, Typography, Color, Layout, Motion and Sound, each with a small coloured icon, and a red dot on the current article. Technique: on tap the hamburger turns into an ×, the article blurs and fades while the list comes into focus out of a blur, so the two layers cross-blur; the list scrolls, some entries are greyed, and closing plays the same move back. A 9-second screen recording with no sound."
+    },
+    "application": {
+      "zh": "内容站和文档站的移动端导航：用原地虚化代替侧滑抽屉，读者打开目录时仍能看到自己在读哪篇",
+      "en": "Mobile navigation for content and docs sites: blur the page in place instead of sliding in a drawer, so readers still see which article they are on"
+    },
+    "publisher": "shivam (@10xshivam)",
+    "kind": "social-post",
+    "designer": "Gustavo (@heyimgustavo)",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:30:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131041749350965733",
+      "author": "shivam",
+      "handle": "10xshivam",
+      "date": "2026-12-10",
+      "lang": "en",
+      "text": "mobile navbars should look like this https://t.co/osFL2KH9vc",
+      "hasMedia": true
+    }
+  },
+  {
     "id": "x-tonasy99-825399",
     "translations": {
       "en": {

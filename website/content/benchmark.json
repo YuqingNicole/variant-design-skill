@@ -4125,6 +4125,40 @@
         "title": "shiritori",
         "author": "Hitoshi Morita"
       }
+    },
+    {
+      "id": "site-minimalgallery-blond-cc",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#467, 33/45) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, #467 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-blond-cc",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/blond/",
+        "link": "https://blond.cc/",
+        "title": "BLOND"
+      }
+    },
+    {
+      "id": "site-minimalgallery-unfiltrdstudio-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#467, 30/45) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, #467 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-unfiltrdstudio-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/unfiltrd-studio/",
+        "link": "https://unfiltrdstudio.com/",
+        "title": "Unfiltrd Studio"
+      }
     }
   ]
 }

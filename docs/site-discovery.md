@@ -22,8 +22,8 @@
 
 ## 流程
 
-- `node website/scripts/site-discovery.mjs [--sources a,b|all] [--days n] [--dry-run]`：读各图库最近 `days` 天的条目，解析出网站地址；库里已有的站点（按域名）、收件箱里已有的条目和本次已从别的图库收到的同一站点跳过；每个图库每次最多加 `max` 个（现在都是 3），`days` 一般是 14，更新慢的 Best Website Gallery 和 Hoverstat.es 是 60。写进 `website/content/site-inbox.json` 时各图库轮流排（每个图库第一条，再每个图库第二条……），状态 `pending`。筛选按收件箱顺序取前 `--limit` 条，所以一周不会被一个图库占满（2026-11-22 那次 10 条全来自 One Page Love）。
-- `node website/scripts/threads-publish.mjs --inbox website/content/site-inbox.json [--limit n] [--dry-run]`：和 Threads 同一套筛选。打开网站一次（无界面 Chrome，1280×800，前三屏一张图，截法见下面“截图”），读分享预览，交给模型（`claude -p`）按素材识别标准打分（设计六维、一票否决，`docs/benchmark.md`），代码算加权分定收、待审或拒，收的写中英文笔记；提示词写明“图库收录只是线索，不代表质量”，拿不准的维度往低打。待审的不上线，留在收件箱（`review`），PR 描述最后一节一条一行，维护者回“收”或“拒”后用 `node website/scripts/review-queue.mjs accept|reject <id>` 处理。分数和理由存在收件箱那一行的 `screening` 里。读不到的留在 `pending`。
+- `node website/scripts/site-discovery.mjs [--sources a,b|all] [--days n] [--dry-run]`：读各图库最近 `days` 天的条目，解析出网站地址；库里已有的站点（按域名）、收件箱里已有的条目和本次已从别的图库收到的同一站点跳过；每个图库每次最多加 `max` 个（一般是 3；Siiimple 从 2026-12-11 起是 1，因为 #467 里它的 3 条分别只打了 25、17、9 分），`days` 一般是 14，更新慢的 Best Website Gallery 和 Hoverstat.es 是 60。写进 `website/content/site-inbox.json` 时各图库轮流排（每个图库第一条，再每个图库第二条……），状态 `pending`。筛选按收件箱顺序取前 `--limit` 条，所以一周不会被一个图库占满（2026-11-22 那次 10 条全来自 One Page Love）。
+- `node website/scripts/threads-publish.mjs --inbox website/content/site-inbox.json [--limit n] [--dry-run]`：和 Threads 同一套筛选。打开网站一次（无界面 Chrome，1280×800，前三屏一张图，截法见下面“截图”），读分享预览，交给模型（`claude -p`）按素材识别标准打分（设计六维、一票否决，`docs/benchmark.md`），代码算加权分定收、待审或拒，收的写中英文笔记；提示词写明“图库收录只是线索，不代表质量”，拿不准的维度往低打。待审的不上线，留在收件箱（`review`），PR 描述最后一节一条一行，维护者回“收”或“拒”后用 `node website/scripts/review-queue.mjs accept|reject <id>` 处理。分数和理由存在收件箱那一行的 `screening` 里。读不到的留在 `pending`；截图只截到加载圈、片头或空白页的也不打分，留在 `pending` 并标 `needsCapture`（见“截图”）。
 - `website/scripts/run-sites-weekly.sh [--sources a,b|all] [--limit n]`：整条流程，开 `codex/sites-weekly-<日期>` 的 PR，CI 通过后自动合并（`merge-weekly-pr.sh`，失败重跑一次，仍失败就留给人）。不需要账号或 API 密钥。
 - 跳过一次运行（`website/scripts/weekly-guard.mjs`，X 和 Threads 的周任务也用）：上一个 `codex/sites-weekly-*` PR 还开着就不跑（#347 和没合并的 #342 有 8 条重复）；内存不够（压力等级到 critical、空闲内存低于 10%，或 swap 超过 12 GB）就每 10 分钟再看一次，三次都不够就不跑（#347 那次 swap 约 28 GB，10 条全是 Chrome 起不来）；筛完后一条都没定下来，或一半以上留在 `pending`，就不开 PR，候选留到下一次。每种情况日志里有一行原因，不推分支、不开 PR。
 
@@ -39,6 +39,10 @@
 - 入口页：整屏的“Enter with sound / Without”“Skip intro”“Explore”之类入口会挡住每一屏（Rinat Seif）。截第一屏前找这样的按钮：文字只有入口词，在一个盖住整个窗口的 fixed/absolute 层里（或页面还滚不动），周围可点的东西不超过 8 个，不指向别的页面；优先点静音或不带声音的选项，用真实鼠标点一次，再等入场时间。提示词会告诉模型点了哪个按钮。收拒标准没改。
 
 同日对比（同样的调用方式，没有写入）：Rinat Seif 旧图三屏都是入口页，新图点了“WITHOUT”后是完整作品集，模型收；MORIMICHI 旧图全黑，新图点了“ENTER”，是 3D 显示器和蓝屏多语言问候，收；Study Hall 旧图首屏只有字标、第二屏空白（主视觉是 canvas，没画出来），新图首屏是滑雪照片拼贴，收；A DAY 旧图是 WebGL 报错，新图 WebGL 能画了，但 75 秒内页面还停在加载计数（28→40），模型按“没渲染出来”拒，这个站在预算内加载不完，没再放宽。SLOWRAT、Manna 两个普通站新旧截图一样，仍收；普通站没有触发入口点击。
+
+2026-12-11 补了加载页（维护者要求）：Unhued（#450）三屏只有加载圈和片头，Benoît Nihant（#467）三屏只有一个铜色细圈，都按这样的截图被打了低分。现在截第一屏前先看一眼：页面上有没有此刻盖住整个窗口（移出屏幕的不算）、id 或 class 里带 loader、preloader、loading、splash、intro，或者文字只是加载进度（“Loading”“45%”）的层；页面有没有任何文字或图片、视频、canvas。再截一张缩略图，算除了最多的那种颜色以外的像素占比。加载层加上画面几乎一色（低于 4%），或带进度文字，或者整页没有文字也没有媒体、画面几乎一色，就算“只有加载页”。这时多等一次：等网络空闲（最多 15 秒），移一下鼠标，再等 8 秒，再看；这次多出的时间另算，不占 75 秒预算（最多多 30 秒）。之后如果出现入口按钮，照常点一次；截第一屏前再看一次。还是加载页的，`captureScreens` 返回 `loader: 'stuck'`，`threads-publish.mjs` 不交给模型，这一行留在 `pending`，加上 `needsCapture: { at, attempts }`，报告第一行单独计数（“awaiting recapture n”，每行以 ↻ 开头）；这是网站的问题，不是机器的问题，所以 `weekly-guard.mjs` 不把它算作“没读到”。下次跑时排在没试过的行后面再截，等得最久的先截。等过之后好了的是 `loader: 'cleared'`，照常打分。基准（`benchmark.mjs`）遇到卡在加载页的网站记为出错，不算分。
+
+同日复查 Benoît Nihant：用逐 0.4 秒检测的脚本（CPU 限速 6 倍）看到它先是空白页，再是只有铜色细圈的加载层（像素占比 0.2%），这两段都被判为加载页；视频出来后占比到 0.77，不再算。按新截图（这次没有卡在加载页，`loader: null`）重新筛选一次、不写入：29/45，待审区（概念 4，其余 3：上下两段视频分别讲产地和成品，但满屏视频开场加居中标题和“GO”是常见做法，截图里只有这一屏）。低于 34，按维护者的要求不上线，收件箱里仍是原来的拒绝记录。
 
 请求带 `VariantDesignDiscovery/1.0` 的 User-Agent 和隐私页地址。
 

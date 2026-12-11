@@ -170,3 +170,36 @@ test('the prompt asks for the three-part note (idea, elements, technique)', () =
   for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
   assert.match(PROMPTS()[0], /素材：<the page top to bottom with an arrow/); assert.match(PROMPTS()[1], /素材：<what the cover shows/);
 });
+
+// Benoît Nihant (#467) was rejected at 9/45 on three screens of a loading ring. A capture still stuck on a loader is not scored:
+// the row stays pending, marked needsCapture, and goes behind rows never tried; a later capture that clears is scored as usual.
+test('a capture stuck on a loader is not scored and stays pending behind fresh rows', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://loader.example/'), cand('2', 'https://fresh.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const asked = [], order = [];
+  const io = (loader) => ({ page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', moved: [null, true, true], loader: url.includes('loader') ? loader : null }; }, ask: () => { asked.push(1); return scored(HIGH); }, size: async () => null });
+  const first = await run({ inbox, data, previews, io: io('stuck'), limit: 1, now: new Date('2026-12-11T01:00:00Z') });
+  assert.equal(asked.length, 0, 'the model is not asked');
+  assert.match(first.recapture[0][1], /only a loader/);
+  assert.match(report(first), /^Accepted 0, rejected 0, left pending 0, held for review 0, awaiting recapture 1\.\n↻ /);
+  let rows = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.deepEqual([rows[0].status, rows[0].needsCapture, rows[0].screening], ['pending', { at: '2026-12-11T01:00:00.000Z', attempts: 1 }, undefined]);
+  order.length = 0;
+  await run({ inbox, data, previews, io: io('cleared'), now: new Date('2026-12-18T01:00:00Z') });
+  assert.deepEqual(order, ['https://fresh.example/', 'https://loader.example/'], 'the row never tried goes first');
+  rows = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.equal(rows[0].status, 'published');
+  assert.equal(rows[0].needsCapture, undefined, 'a decision clears the mark');
+});
+
+test('rows waiting for a recapture take turns, the longest-waiting first', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('a', 'https://a.example/', { needsCapture: { at: '2026-12-18T01:00:00.000Z', attempts: 2 } }), cand('b', 'https://b.example/', { needsCapture: { at: '2026-12-11T01:00:00.000Z', attempts: 1 } })] }));
+  await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const order = [], io = { page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', loader: 'stuck' }; }, ask: () => scored(HIGH), size: async () => null };
+  await run({ inbox, data, previews, io, limit: 1, now: new Date('2026-12-25T01:00:00Z') });
+  await run({ inbox, data, previews, io, limit: 1, now: new Date('2027-01-01T01:00:00Z') });
+  assert.deepEqual(order, ['https://b.example/', 'https://a.example/']);
+});

@@ -84,8 +84,8 @@
 
 ## 检查
 
-- `npm test --prefix website`：318 个全过。第一次跑有 1 个没过：首页单元预算（`inspiration-split.test.mjs`，16 KB）中文是 17.1 KB。原因是 11 条新的 X 帖子排进了中文首页第一页，每张卡片带着帖子原文和整段中文笔记。我把这 11 条的中英笔记都压短（中文从 200–320 字压到约 130–170 字），降到 15.50 KB（master 是 14.28 KB）。测试注释说 CI 的 x64 机器上 gzip 大约多 0.35 KB，算下来约 15.85，离线很近。
-- `npm run build --prefix website`：通过，预渲染 1033 个路由。
+- `npm test --prefix website`：318 个全过；合进最新 master（#468、#469）后 326 个全过，首页单元仍是 15.50 KB，首页位置不变。第一次跑有 1 个没过：首页单元预算（`inspiration-split.test.mjs`，16 KB）中文是 17.1 KB。原因是 11 条新的 X 帖子排进了中文首页第一页，每张卡片带着帖子原文和整段中文笔记。我把这 11 条的中英笔记都压短（中文从 200–320 字压到约 130–170 字），降到 15.50 KB（master 是 14.28 KB）。测试注释说 CI 的 x64 机器上 gzip 大约多 0.35 KB，算下来约 15.85，离线很近。
+- `npm run build --prefix website`：通过，预渲染 1033 个路由（合进 master 后 1035 个）。
 - `PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`（含 `text-card.spec.mjs` 和首页 120 KB 预算）：153 个通过，2 个跳过。
 - 署名：noisivy 和 David Rudnick 的 X 显示名是装饰字符和藏文字母，条目的 `publisher`、`designer` 改成他们的名字，`post.author` 保留原样。
 - 下载的帧图、原图只在临时目录，没有进仓库。

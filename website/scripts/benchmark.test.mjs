@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [125, 50, 79]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [127, 50, 79]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -33,6 +33,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual(['label', 'labelSource'].map(k => by('x-2121868688244838855')[k]), ['reject', 'owner 2026-12-10 (takedown: serial episode)']);
   assert.equal(by('x-2121868688244838855').expected, undefined);
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, re-screen after the video English note cap)').map(i => i.candidate.handle), ['k_matsumaru', 'byaiden_vu']);
+  // #467 gallery run review band (owner 2026-12-11): BLOND and Unfiltrd Studio rejected, no reason given.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, #467 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus]), [['BLOND', 'reject', 'confirmed'], ['Unfiltrd Studio', 'reject', 'confirmed']]);
   // #450 gallery run review band (owner 2026-12-10): Niall Hodson and Unhued rejected; Unhued on what was captured (loader and intro only).
   const g450 = items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, #450 gallery run)');
   assert.deepEqual(g450.map(i => [i.candidate.title, i.label, i.labelStatus]), [['Niall Hodson', 'reject', 'confirmed'], ['Unhued', 'reject', 'confirmed']]);
@@ -249,4 +251,17 @@ test('a product item is screened on the product rubric, for X posts and sites al
   for (const r of [post, site]) assert.deepEqual([r.band, r.total, r.max], ['accept', 37, 45]);
   for (const p of asked) { assert.match(p, /This is product UI/); assert.match(p, /- interaction \(interaction and usability/); assert.doesNotMatch(p, /extensibility instead of hierarchy/); }
   assert.match(asked[1], /scores low on clarity and consistency/);
+});
+
+// A site capture stuck on a loader (site-capture.mjs) is not scored: the item counts as an error, and the model is not asked.
+test('a site capture stuck on a loader is an error, not a score', async () => {
+  const asked = [];
+  const dep = { page: async url => ({ status: 200, url, html: '<title>Loader</title>' }), screenshot: async () => ({ file: '/s.png', moved: [null, false, false], loader: 'stuck' }), ask: async () => { asked.push(1); return '{}'; } };
+  await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, dep, '/tmp'), /only a loader/);
+  assert.equal(asked.length, 0);
+  // The control: a capture whose loader cleared is screened as usual.
+  const cleared = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: 'cleared' }), ask: async () => { asked.push(1); return JSON.stringify({ vetoes: [], scores: Object.fromEntries(['concept', 'craft', 'originality', 'hierarchy', 'consistency', 'learnability'].map(k => [k, { score: 4, reason: `${k} line` }])), accept: true, name: 'Loader', tag: 'Studio', focus: { zh: '想法：一页讲完', en: 'Idea: one page' }, application: { zh: '工作室首页', en: 'Studio homepages' } }); } };
+  const done = await screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, cleared, '/tmp');
+  assert.equal(asked.length, 1);
+  assert.ok(Number.isFinite(done.total));
 });
