@@ -91,3 +91,19 @@
 - `npm run build --prefix website`：通过，预渲染 977 个路由。
 - `PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`（含 `text-card.spec.mjs`、首页 120 KB 预算）：146 个通过，2 个跳过。4197 端口被别的工作区占着，我先用了临时的 4297 配置，有 2 个没过：这两个测试把 4197 写死在代码里。端口空出来后，用原配置单独重跑这 2 个，都通过了。
 - 下载的帧图、原图、Behance 数据都在临时目录，已删。
+
+## 维护者拍板（2026-12-11）
+
+1. **只因超目标留下的 9 条全部收下**，都用 `review-queue.mjs accept`，卡片就是待审时的草稿：premiumtantan 36、julianocavila 35、theajdesign 35、kimrebeccaa 35（产品界面标准）、Pinckus102xz 35、bushisterine 35、PaulEsteves28 35、gane0wav 34、tdeser 34。三段式中英笔记、属性（`reference-facets.json`，`reviewedBy: "agent"`，看封面和笔记核对）、`libraryScore`（收件箱行里原有的）、`x-media.json` 记录都补齐，英文仍是 `draft`。
+   - **Paul Esteves 的风格帧**：帖子其实有 5 张渲染图（打分时看了前 4 张）。按单张图收第 4 张（白王被木丝带缠绕），条目 `x-paulesteves28-274228-04`，标 **Illustration**：三维渲染的静帧最接近“插画”，Branding、Poster、Print 都不对；没有新增标签。笔记补了第 5 张，并注明展示的是第 4 张。
+   - **作者数**：2026-12-10 以来加的 44 条里（含第五、六批）没有哪个作者超过 1 条；这 10 个作者在整个库里都只有这一条。
+2. **按分数待审的 5 条全部拒**：juliachaigneau 33、Temaca333《Seed》成片 33、bolteau 31、alanomrv 31 用 `review-queue.mjs reject`；Behance《The Power of Tape》30 没有收件箱行，只进 `benchmark.json`（Behance 页对脚本返回 403，作者名没记，只有标题和地址）。
+3. **人做的平台视频可以进动态设计分区**：`inspiration-data.test.mjs` 原来要求每条 `platform-video` 都带 `ai: true`，现在只要求标签归到视频页（`sectionOf` 为 `videos`）的才带；新测试两头都测（视频页的标签要 AI、设计标签不要，库里人做的平台视频都在动态设计分区），并确认把《shiritori》改成 Animation 时测试会失败。视频页照旧只收 AI、不收中文；`vimeo-publish.mjs` 的每日发现不变（它只给视频页找 AI 短片）。动态设计分区的介绍加了 Vimeo（中英）。
+   - **《shiritori》**（`vimeo-1231622682`，森田仁，Vimeo Staff Pick，129 秒）收进动态设计，标 Motion，不带 `ai`。第六批只留下了总分 37，没存各项分数，所以用同一套设计标准（`rubricBlock` / `answerBlock` / `parseScreening`，`claude -p`，9 帧 3×3 帧图加 Vimeo 简介）重打了一次，仍是 37/45（概念 5、手艺 4、原创 4、层级 3、一致 4、可学 4），记在 `library-scores.json`。笔记按帧图改了一处（第 5 帧是几何碎片间露出一只眼睛的人脸，不是“撕开的脸”）。
+4. **kado_jp《Tube Man BSOD》保留**，不改。
+
+`benchmark.json` 加 15 条确认标签（239 → 254；设计 125、产品界面 50、视频 79）：9 条收（`owner 2026-12-11 (held accepts, design-motion batch 6)`），5 条拒、不带否决（`owner 2026-12-11 (review band, design-motion batch 6)`），《shiritori》收（`owner 2026-12-11 (human-made platform video, design-motion batch 6)`，基准测试筛不了 Vimeo，跑的时候跳过）。
+
+**首页**：本地生产构建的中文首页前 30 里，新加的只有《shiritori》，在第 24 位；9 条 X 帖子都在翻页之后。第六批原来的 5 条位置不变（第 1、4、9、21、22）。
+
+**检查**：`npm test --prefix website` 309 个全过（含首页单元 16 KB 预算）；`npm run build --prefix website` 通过，预渲染 997 个路由，《shiritori》在 `browse/design-motion`、不在 `browse/videos`；`PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`（含首页 120 KB 预算）148 个通过、2 个跳过。

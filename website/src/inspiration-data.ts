@@ -12999,6 +12999,383 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 1
     }
+  },
+  {
+    "id": "x-premiumtantan-654186",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "The Architecture of the Second Skin: flip book",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "url": "https://x.com/premiumtantan/status/2109024841290654186",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把在校时做的时尚主题字体排印书重新做成可翻阅的数字书，保留纸本的触感。素材：深色封面与版权页“The Architecture of the Second Skin”、“Design by Tan Tan Nguyen”；章节页“The Deconstruction & The Trace”配模糊人像；跨页“The Past & The Present”以黑白两只手袋对照、棕色皮具照片，引语“The second skin is not a site of dissolution…”；书放在暗色桌面上。手法：作者称翻页交互与纹理由 Opus 5.5 加入；翻起的书页呈半透明，透出下一页；窄体衬线大标题配等宽小字注释，加纸张颗粒与阴影。",
+      "en": "Idea: A typography school book on fashion rebuilt as a digital book you page through, keeping the feel of paper. Elements: Dark colophon \"The Architecture of the Second Skin\", \"Design by Tan Tan Nguyen\"; chapter opener \"The Deconstruction & The Trace\" over a blurred figure; spread \"The Past & The Present\" pairing a black and a white handbag over brown leather photos, quote \"The second skin is not a site of dissolution…\"; the book lies on a dark desk. Technique: The author says Opus 5.5 added the flipping and texture; the lifted page turns translucent to show the next; condensed serif display over monospace captions, with paper grain and shadow."
+    },
+    "application": {
+      "zh": "作品集或数字刊物：翻页时让书页半透明并加纸张颗粒，把印刷版式的质感带到屏幕上",
+      "en": "Portfolios and digital editions: turn pages that go translucent and add paper grain so a print layout keeps its feel on screen"
+    },
+    "publisher": "Tân Tân Nguyễn (@premiumtantan)",
+    "kind": "social-post",
+    "designer": "Tân Tân Nguyễn",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:21.433Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2109024841290654186",
+      "author": "Tân Tân Nguyễn",
+      "handle": "premiumtantan",
+      "date": "2026-10-10",
+      "lang": "en",
+      "text": "Revisiting a book design I made when I was in school for typography. Flipping interactions & texture added with Opus 5.5.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-julianocavila-855204",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Bahguncamag Expo — sheared type-stack loop",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/julianocavila/status/2128489438338855204",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把展览名堆叠成一道斜向倾斜的文字阶梯，把杂志名里的“bagunça”（混乱）变成有秩序的字母堆。素材：深棕底色；“BAHGUNÇAMAG”“EXPO”大号无衬线字，放在荧光绿、青色和炭灰色的色带上；等宽小字“05.12 SÁBADO A PARTIR DAS 11”“NO NERO BAR EM GARIBALDI”由洋红色细引线连到字带上；字带沿对角线持续滚动循环。手法：每条字带都做等轴斜切，阶梯式错位堆叠，形成伪 3D 台阶；色带交替着色，营造节奏；活动信息用细线挂在每级台阶上并重复出现，让整个循环无缝衔接。",
+      "en": "Idea: The exhibition name is stacked into a sheared staircase of type, so the 'bagunça' (mess) in the magazine's name becomes an ordered pile of letters. Elements: A deep brown ground; big grotesk 'BAHGUNÇAMAG' and 'EXPO' on lime, cyan and charcoal bands; small mono 'NO NERO BAR EM GARIBALDI' and '05.12 SÁBADO A PARTIR DAS 11' tied on by thin magenta leader lines; the bands scroll diagonally in a loop. Technique: Each band is sheared isometrically and stepped to fake 3D stairs. Alternating band colours set the rhythm. The event details hang off each step on hairlines and repeat, so the loop tiles without a seam."
+    },
+    "application": {
+      "zh": "活动海报与社媒动态：把重复的字标斜切成阶梯堆叠，并用细引线挂上活动信息。",
+      "en": "Event posters and social loops: shear a repeating wordmark into a stepped stack and hang the event details off it on hairline leaders."
+    },
+    "publisher": "Juliano C. Avila (@julianocavila)",
+    "kind": "social-post",
+    "designer": "Juliano C. Avila",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:21.566Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128489438338855204",
+      "author": "Juliano C. Avila",
+      "handle": "julianocavila",
+      "date": "2026-12-03",
+      "lang": "pt",
+      "text": "ᴘᴛ Motion & design feitos por mim pra exposição da bahguncamag neste sábado!\n\nᴇɴ Motion & design I made for the bahguncamag exhibition this Saturday!#motiondesign #graphicdesign",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-theajdesign-171005",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Observation Series: kinetic attention word list",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/theajdesign/status/2120404468781171005",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“注意力”拆成一串观看动词，让文字自己表演看的过程。素材：深炭灰底上白色无衬线大写词表“LOOK / SCAN / GLANCE / SCROLL / SKIM / READ … LOOK AGAIN / SEE”，左侧有绿、蓝、粉、黄、橙小方块；配套海报为线框地球上散布同色方块，标题“AN IN DEPTH STUDY OF DESIGN, ART AND CULTURE”，另有“Observation Series Vol. 01”和1989–1993的网络年表。手法：逐词改变字距，字母时而拉开、散落整行，时而收拢成可读的词，彩色方块随之亮灭，像目光扫过；海报沿用同一套色块和网格细线。",
+      "en": "Idea: break attention into a list of looking verbs and let the type act out the looking. Elements: white sans caps on charcoal, \"LOOK / SCAN / GLANCE / SCROLL / SKIM / READ … LOOK AGAIN / SEE\", with small green, blue, pink, yellow and orange squares on the left; a matching poster scatters the same squares over a wireframe globe, titled \"AN IN DEPTH STUDY OF DESIGN, ART AND CULTURE\", with \"Observation Series Vol. 01\" and a 1989–1993 Web timeline. Technique: tracking changes word by word, so letters spread across the line and then close up into readable words, while the colour squares switch on and off like a moving gaze; the poster reuses the same squares and thin grid rules."
+    },
+    "application": {
+      "zh": "动态排版与系列海报：用字距的拉开与收拢表达词义，再用几个色块把动态和印刷串成一套。",
+      "en": "Kinetic type and poster series: let tracking act out each word's meaning, and use a few colour squares to tie motion and print together."
+    },
+    "publisher": "Ajay Kumar Mahato (@theajdesign)",
+    "kind": "social-post",
+    "designer": "Ajay Kumar Mahato",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:21.691Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2120404468781171005",
+      "author": "Ajay Kumar Mahato",
+      "handle": "theajdesign",
+      "date": "2026-11-11",
+      "lang": "en",
+      "text": "motion exploration",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kimrebeccaa-506732",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Conversate: motion details for a speaking-confidence app",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/kimrebeccaa/status/2130110174744506732",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一个帮助提升对话自信的学生毕业项目，把录音复盘中的每个反馈都做成清楚的动效细节。素材：①转录文本中给“um”加下划线，并弹出“Complex Word”标签 ②“How did you feel about it?”与“Rate your content quality”两个分段滑块，从 Bad 到 Great ③当前词放大显示（“talking”“company”“chili”），下方配波形刻度 ④Weekly/Monthly 进度卡，含日期条和 practice/community 圆点 ⑤同心圆 logo 收拢成“Conversate”字标。手法：粉紫渐变底配浅灰小字，统一的胶囊形控件；滑块按刻度吸附，当前词随语音逐个替换，进度卡在周与月之间切换。",
+      "en": "Idea: A senior capstone app for conversational confidence; each piece of feedback on a recorded talk becomes a clear motion detail. Elements: ① transcript with 'um' underlined and a 'Complex Word' tag popping in ② 'How did you feel about it?' and 'Rate your content quality' segmented sliders, Bad to Great ③ the live word shown large ('talking', 'company', 'chili') over a waveform scrubber ④ Weekly/Monthly progress cards with a date strip and practice/community dots ⑤ concentric-ring logo resolving into the 'Conversate' wordmark. Technique: pink-lavender gradient, light grey type, one pill shape for controls; sliders snap to stops, the word swaps with speech, progress toggles week and month."
+    },
+    "application": {
+      "zh": "语音或学习类应用：在转录文本里直接标注口头禅和难词，并把当前词放大显示在波形上。",
+      "en": "Speech or learning apps: tag filler words and hard words inline in the transcript, and show the current word large over a waveform."
+    },
+    "publisher": "Rebecca Kim (@kimrebeccaa)",
+    "kind": "social-post",
+    "designer": "Rebecca Kim",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:21.815Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130110174744506732",
+      "author": "Rebecca Kim",
+      "handle": "kimrebeccaa",
+      "date": "2026-12-08",
+      "lang": "en",
+      "text": "hi designers! be kind to my first post on x :)\n\nft. my motion design details from my senior capstone project for improving conversational confidence",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-pinckus102xz-868695",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Dreamlike retro-futurist city built in After Effects",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/Pinckus102xz/status/2124565402126868695",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：只用After Effects搭出一座梦幻的复古未来城市，用二维图层营造出三维空间的纵深。素材：①昏暗的紫红色夜景中，一个白衣人物站在悬空平台上，远处是红色高塔与同心圆标靶；②橙红天空下，巨大的环形穹顶压在由方块拼成的城市天际线上，前景是模糊的彩色块面；③收尾是淡青色背景里两层白色飞碟状建筑，配有署名“VideoDesign Pinckus”和“Music 梅井美咲 - soq”。手法：扁平矢量形体分层排布，前景用模糊色块条做视差推移，叠加镜头光晕、圆形散景与细线轨道制造空气感，整体用暖色调统一，最后一镜切换为冷色收束。",
+      "en": "Idea: A dreamlike retro-futurist city built only in After Effects, using 2D layers to fake 3D depth. Elements: ① a dim violet-red night where a white-clad figure stands on a floating platform before a red tower and a concentric target; ② under an orange-red sky, huge ring-shaped domes loom over a skyline of stacked blocks, with blurred colour blocks in front; ③ a closing pale-teal scene of two tiers of white saucer buildings, credited \"VideoDesign Pinckus\" and \"Music 梅井美咲 - soq\". Technique: flat vector forms on separate planes, blurred foreground strips sliding for parallax, lens flares, round bokeh and thin orbit lines for atmosphere, one warm grade, then a cool final shot to close."
+    },
+    "application": {
+      "zh": "音乐视觉与品牌片头：用模糊前景色块加镜头光晕，让扁平二维图层产生纵深与视差。",
+      "en": "Music visuals and title sequences: blur foreground colour strips and add flares so flat 2D layers gain depth and parallax."
+    },
+    "publisher": "Pinckus (@Pinckus102xz)",
+    "kind": "social-post",
+    "designer": "Pinckus",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:21.939Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2124565402126868695",
+      "author": "Pinckus",
+      "handle": "Pinckus102xz",
+      "date": "2026-11-22",
+      "lang": "zh",
+      "text": "完全使用After Effects搭建的梦幻motion graphics场景",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-bushisterine-646191",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "想いを捨てられ: bounding-box kinetic type study",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/bushisterine/status/2130421644518646191",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把排版工具里的选框和缩放手柄变成动画本身，让一行字像在编辑器里被一个个拖拽、拉伸后落位。素材：浅灰底上的浅灰窄体字，日文“想いを捨てられ”接英文“in first scene”；每个字符外有细蓝色选框和端点手柄；字符先被纵向或横向拉得很长（如竖长的“想”、横扁的“れ”、垂到基线下的“s”、高高立起的“e”），再缩回正常比例。手法：逐字依次入场，每个字符都在自己的选框里变形，然后吸附到统一基线；落位后选框消失，最后几帧整行静止，以留白收尾。",
+      "en": "Idea: turn a type tool's selection boxes and scale handles into the animation itself, so the line seems to be dragged and stretched into place one glyph at a time in an editor. Elements: pale grey condensed type on a light grey ground, Japanese \"想いを捨てられ\" running into English \"in first scene\"; each glyph wears a thin blue bounding box with end handles; glyphs arrive overstretched (a tall thin 想, a wide flat れ, an s hanging below the baseline, a towering e) before shrinking to normal proportions. Technique: glyphs enter in sequence, each deforming inside its own box before snapping to a shared baseline; the boxes drop away once a glyph lands, and the finished line holds still in empty space for the last frames."
+    },
+    "application": {
+      "zh": "标题动画、品牌开场：给每个字符配上可见的变形框，先过度拉伸再吸附到基线",
+      "en": "Title sequences and brand intros: give each glyph a visible transform box, overstretch it, then snap it to the baseline"
+    },
+    "publisher": "merin @RE:CB (@bushisterine)",
+    "kind": "social-post",
+    "designer": "merin @RE:CB",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:22.077Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130421644518646191",
+      "author": "merin @RE:CB",
+      "handle": "bushisterine",
+      "date": "2026-12-08",
+      "lang": "en",
+      "text": "motion study",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-paulesteves28-274228-04",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Abstract wooden chess set advert styleframes",
+    "category": "practice",
+    "tag": "Illustration",
+    "url": "https://x.com/PaulEsteves28/status/2127758546511274228/photo/4",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用流动的木材与雕塑般的造型，设想一支抽象、电影感的国际象棋广告。素材：①胡桃木薄片丝带在暗棕背景中卷曲交叠 ②深浅两色木方块在空中盘旋成漩涡 ③骑士、车、兵从散开的方格间浮现 ④白王被木丝带缠绕，悬在棋盘之上 ⑤胡桃木骑士以同样方式被丝带缠绕。手法：用Houdini建模、Redshift渲染；暖色侧光掠过木纹，浅景深加大块前景虚化；从抽象材质到具体棋子逐帧推进，作为动画前的风格帧；这里展示第四张。",
+      "en": "Idea: an abstract, cinematic chess set advert built from flowing wooden forms and sculptural shapes. Elements: ① walnut veneer ribbons curl and overlap on dark brown ② light and dark wood tiles swirl in mid-air ③ knight, rook and pawns emerge among the scattered squares ④ a maple king wrapped in a veneer ribbon floats above the board ⑤ a walnut knight wrapped the same way. Technique: built in Houdini, rendered in Redshift; warm side light rakes across the grain, with shallow depth of field and heavy foreground blur; the frames move from abstract material to concrete pieces, as styleframes ahead of animation; this entry shows the fourth."
+    },
+    "application": {
+      "zh": "产品广告风格帧：先用抽象材质镜头铺垫，再让同一种材质缠绕、引出产品本身。",
+      "en": "Product advert styleframes: open on abstract shots of the material, then let that same material wrap around the product to reveal it."
+    },
+    "publisher": "Paul Esteves (@PaulEsteves28)",
+    "kind": "social-post",
+    "designer": "Paul Esteves",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:22.207Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127758546511274228",
+      "author": "Paul Esteves",
+      "handle": "PaulEsteves28",
+      "date": "2026-12-01",
+      "lang": "en",
+      "text": "I've been learning chess to play with my son, and that got me thinking... What would an abstract, cinematic chess set advert look like?\n\nExploring flowing wooden forms, sculptural shapes and dramatic lighting. Styleframes for now, animation to come, maybe.#Houdini #Redshift",
+      "hasMedia": true,
+      "photo": 4
+    }
+  },
+  {
+    "id": "x-gane0wav-769318",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "heaven or hell — kinetic typography",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/gane0wav/status/2126548692987769318",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一个词的对立「heaven or hell」做动态字体，靠明暗与红色切割表现天堂与地狱的拉扯。素材：米白、黑、红三色；巨大的压缩无衬线「OR」「HELL」「HEAVEN」被裁出画面；小号字距拉开的「HEAVEN」「or」「HELL」标签、时间码；沿圆形与曲线排布的小字；红色斜切三角穿过字母；满屏重复的「HELL」字墙；故障风过渡；上下红条夹着「HEAVEN」。手法：把超大字母当作画面结构裁切，用斜向色块把一个词一分为二，正负形反转切换天堂与地狱，用路径文字和网格字墙做纹理层，节奏上在极简留白与密集故障之间切换。",
+      "en": "Idea: Kinetic type on the phrase \"heaven or hell\", with light and dark and a red cut acting out the pull between the two. Elements: Cream, black and red; huge condensed \"OR\", \"HELL\" and \"HEAVEN\" cropped off the frame; small tracked labels and timecodes; tiny text along circles and curves; a red diagonal wedge through the letters; a wall of repeated \"HELL\"; glitch transitions; red bands around \"HEAVEN\". Technique: Oversized letters cropped as layout, a diagonal colour wedge splitting a word, positive and negative swaps for heaven and hell, path text and word walls as texture, pacing between sparse space and dense glitch."
+    },
+    "application": {
+      "zh": "动态字体与标题片头：用斜向色块切开超大字母，再反转正负形来表现一组对立",
+      "en": "Kinetic type and title openers: split oversized letters with a diagonal colour wedge and swap positive and negative space to show opposites"
+    },
+    "publisher": "gane.wav (@gane0wav)",
+    "kind": "social-post",
+    "designer": "gane.wav",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:22.330Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2126548692987769318",
+      "author": "gane.wav",
+      "handle": "gane0wav",
+      "date": "2026-11-28",
+      "lang": "ja",
+      "text": "遊びながら作ってみたり。。\n\nheaven or hell\nmotion / kinetic typography",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-tdeser-190820-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "RADAR typeface design warmups: personal AI posters",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/tdeser/status/2127417160658190820/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用RADAR方正字体做一组设计热身海报，把“个人本地AI”设想成一家虚构实验室发布的硬件档案。素材：①浅灰蓝底，大字“THE LAST HUMAN INVENTION”，上面压着带时间戳的系统日志和放射细线 ②深紫底电路板线稿，芯片居中，“INTELLIGENCE / MADE PERSONAL” ③黑底大字“YOUR PERSONAL MODEL RUNNING LOCALLY”，只把“PERSONAL”标成橙色，配参数表 ④蓝紫绿竖条模糊渐变，“NEW HUMAN ERA”带拖影。手法：巨型展示字做主体，四角放小号等宽或无衬线元数据和日期，用颗粒、色差和虚焦营造印刷与屏幕的质感，一张海报只用一个强调手段。",
+      "en": "Idea: A set of design-warmup posters in the squared RADAR typeface that imagines personal, locally run AI as hardware files issued by a fictional lab. Elements: ① pale blue-grey ground, giant 'THE LAST HUMAN INVENTION' overprinted by timestamped system logs and fine radiating lines ② circuit-board line drawing on deep purple with a central chip, 'INTELLIGENCE / MADE PERSONAL' ③ black ground, 'YOUR PERSONAL MODEL RUNNING LOCALLY' with only 'PERSONAL' in orange, beside a spec table ④ blurred blue-purple-green vertical streaks with smeared 'NEW HUMAN ERA'. Technique: Huge display type carries each poster; small mono or grotesk metadata and dates sit in the corners; grain, chromatic fringing and soft focus give a print-meets-screen texture; each poster uses one accent move."
+    },
+    "application": {
+      "zh": "科技或AI主题海报、字体样张：用一款展示字体配小号虚构数据，搭出一整个世界观",
+      "en": "Tech or AI posters and type specimens: pair one display face with small fictional system data to build a whole world"
+    },
+    "publisher": "Serge (@tdeser)",
+    "kind": "social-post",
+    "designer": "Serge",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:07:22.453Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127417160658190820",
+      "author": "Serge",
+      "handle": "tdeser",
+      "date": "2026-11-30",
+      "lang": "en",
+      "text": "Recent design warmups featuring the RADAR typeface",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "vimeo-1231622682",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "shiritori: sixty two-second relays as one film",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://vimeo.com/1231622682",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：六十天每天发一段，每段以上一段的最后两秒开头，连起来成为一部不间断的影片，像用运动玩的接龙。素材：①深绿底上奶油色与红蓝相叠的声波 ②黑底上一排等距小方块 ③奶白底上带肋纹的红色立体8字环 ④蓝天下的大日轮与层叠红色纸面 ⑤倾斜白纸上，几何碎片间露出一只眼睛的人脸 ⑥紫底上沿折线移动的两支铅笔 ⑦–⑨白色光带、粉色云团与螺旋柱、四颗红球。手法：先写好两分钟的完整配乐，再每次按两秒节奏去动画；用统一的红、钴蓝、奶油色调和颗粒质感，把平面与3D场景串成一个系统。",
+      "en": "Idea: Sixty clips posted over sixty days, each opening on the last two seconds of the one before, joined into one unbroken film, a shiritori made of movement. Elements: ① a cream, red and blue waveform on deep green ② a row of isometric cubes on black ③ a ribbed red 3D figure-eight on off-white ④ a large sun over stacked red paper planes ⑤ a face with one eye glimpsed through geometric fragments on a tilted white sheet ⑥ two pencils tracing a stepped line on violet ⑦–⑨ a white light streak, pink clouds with coiled columns, four red spheres. Technique: A two-minute score was written first, then animated to two seconds at a time; one red, cobalt and cream palette with a shared grain texture ties the flat and 3D scenes into one system."
+    },
+    "application": {
+      "zh": "系列内容与品牌动态：给连载定一条交接规则（每段从上一段结尾开始），让零散的日更最终拼成一部完整作品",
+      "en": "Serialised social content and brand motion: set one handoff rule (each piece starts where the last ended) so daily posts add up to one complete film"
+    },
+    "publisher": "Hitoshi Morita",
+    "kind": "platform-video",
+    "designer": "Hitoshi Morita",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T06:10:14.215Z",
+    "verification": "public-video",
+    "mobile": "not-tested",
+    "video": {
+      "platform": "vimeo",
+      "id": "1231622682",
+      "channel": "Hitoshi Morita",
+      "channelUrl": "https://vimeo.com/hitoshimorita",
+      "date": "2026-09-30",
+      "seconds": 129,
+      "poster": {
+        "url": "https://i.vimeocdn.com/video/2206835087-a83f89276c3a8819dd9ed7ccf212b11c1278dc7a8208b87fe01c621bb7f399e1-d_640?region=us",
+        "width": 640,
+        "height": 360
+      }
+    }
   }
 ];
 

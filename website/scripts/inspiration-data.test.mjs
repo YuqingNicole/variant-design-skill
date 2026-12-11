@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { importTs } from './ts-module.mjs';
 const { PLATFORMS, isPlatformVideo, platformEmbed } = await importTs(new URL('../src/platform-video.ts', import.meta.url).pathname);
+const { sectionOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { PORTFOLIO_PLATFORMS, isPortfolioPost, portfolioMatches, portfolioCard, portfolioLarge } = await importTs(new URL('../src/portfolio-post.ts', import.meta.url).pathname);
 // The data module is plain JSON literals, so CI on Node 22 can read it without a TS loader.
 const source = fs.readFileSync(new URL('../src/inspiration-data.ts', import.meta.url), 'utf8');
@@ -63,11 +64,23 @@ test('Threads video entries retain an original public post identity and no X or 
  }
 });
 
+// The Videos tab is AI creative work only (owner, 2026-11-30), so a platform video filed there must carry `ai: true`. A human-made
+// motion piece from a video platform (Vimeo and the like) may sit in Design in motion with a design tag (owner, 2026-12-11).
+const platformVideoNeedsAi = i => sectionOf(i) === 'videos';
+test('a platform video needs ai: true only when its tag files it under the Videos tab', () => {
+  const v = tag => ({ kind: 'platform-video', category: 'practice', tag });
+  for (const tag of ['Animation', 'Live-action style', 'Music video', 'VFX', 'Code to video']) assert.equal(platformVideoNeedsAi(v(tag)), true, tag);
+  for (const tag of ['Motion', 'Interaction', 'Branding', 'Poster', 'Web']) assert.equal(platformVideoNeedsAi(v(tag)), false, tag);
+  const human = items.filter(i => i.kind === 'platform-video' && !i.ai);
+  assert.ok(human.length >= 1 && human.every(i => sectionOf(i) === 'design-motion'), 'human-made platform videos sit in Design in motion');
+});
+
 // A video on another platform (platform-video.ts): the link is that platform's page for the stored id, so the official player can only
 // load that video; a poster, when stored, is the platform's own HTTPS address with its real size. Nothing is hosted here.
 test('platform video entries hold their platform, id, credit and an address that matches them', () => {
   for (const i of items.filter(i => i.kind === 'platform-video')) {
-    assert.ok(isPlatformVideo(i.video), i.id); assert.ok(!i.post && !i.thread, i.id); assert.equal(i.category, 'practice', i.id); assert.equal(i.ai, true, i.id);
+    assert.ok(isPlatformVideo(i.video), i.id); assert.ok(!i.post && !i.thread, i.id); assert.equal(i.category, 'practice', i.id);
+    if (platformVideoNeedsAi(i)) assert.equal(i.ai, true, `${i.id}: a platform video on the Videos tab is AI-made`);
     const v = i.video, spec = PLATFORMS[v.platform]; assert.equal(spec.page.exec(i.url)?.[1], v.id, i.id); assert.equal(i.id, `${v.platform}-${v.id}`, i.id);
     if (spec.embed) assert.ok(platformEmbed(v, i.url), i.id); else assert.equal(platformEmbed(v, i.url), null, i.id);
     assert.ok(v.channel?.trim(), i.id); if (v.channelUrl) assert.equal(new URL(v.channelUrl).protocol, 'https:', i.id);

@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [112, 48, 79]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [125, 50, 79]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -37,6 +37,16 @@ test('the benchmark set holds labelled design and video items, with draft labels
   const g450 = items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, #450 gallery run)');
   assert.deepEqual(g450.map(i => [i.candidate.title, i.label, i.labelStatus]), [['Niall Hodson', 'reject', 'confirmed'], ['Unhued', 'reject', 'confirmed']]);
   assert.match(by('site-csswinner-unhued-4wide-jp').basis, /on what was captured/);
+  // Design-motion batch 6 (#464, owner 2026-12-11): the nine accept-scored posts held only over the batch target published (Paul Esteves's
+  // styleframes as one Illustration picture), the five review-band rows rejected with no reason, and shiritori, a human-made Vimeo piece,
+  // published in Design in motion once such videos were allowed there.
+  const held6 = items.filter(i => i.labelSource === 'owner 2026-12-11 (held accepts, design-motion batch 6)');
+  assert.deepEqual([held6.length, held6.filter(i => i.rubric === 'product').map(i => i.candidate.handle)], [9, ['kimrebeccaa']]);
+  assert.ok(held6.every(i => i.label === 'accept' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
+  const band6 = items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, design-motion batch 6)');
+  assert.deepEqual(band6.map(i => i.candidate.handle ?? i.candidate.title), ['juliachaigneau', 'Temaca333', 'bolteau', 'alanomrv', 'The Power of Tape']);
+  assert.ok(band6.every(i => i.label === 'reject' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
+  assert.deepEqual(['rubric', 'source', 'label'].map(k => by('vimeo-1231622682')[k]), ['design', 'vimeo', 'accept']);
   // AI design batch 5 (#460, owner 2026-12-11): the two Xiaohongshu holds published (the no-Chinese rule is for the Videos tab), émffos
   // (only an "AI" tool tag) and CHAMÉ (untraced reference images) rejected, and all sixteen review-band rows rejected, none a veto.
   const held5 = items.filter(i => i.labelSource === 'owner 2026-12-11 (held accepts, AI design batch 5)');
