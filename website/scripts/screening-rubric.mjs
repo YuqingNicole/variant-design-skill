@@ -288,9 +288,14 @@ export function mostlyChinese(text) {
 // The frames show subtitles and title cards but not the sound, so a video whose own text is mostly Chinese cannot be accepted
 // unseen: it is held for review, where a person checks for Chinese voice-over or dialogue (the chinese veto, owner 2026-12-07).
 export const CHINESE_TEXT_HOLD = 'the title or post text is mostly Chinese, and the frames cannot show whether the sound is Chinese voice-over or dialogue (no Chinese-language videos, owner 2026-12-07)';
+// The rule is for the Videos tab only (owner, 2026-12-11): design work with Chinese text, a Xiaohongshu poster or site among
+// it, is fine. A card files under Videos by its tag; these are the tags that do (inspiration-sections.ts creativeByTag, retired
+// tags included), so a card with a design tag (Motion, Web, Poster…) or no card at all is never held for its language.
+export const VIDEOS_TAB_TAGS = ['animation', 'live-action style', 'music video', 'vfx', 'code to video', 'craft', 'generative', 'real-time', 'live action', 'humor'];
+export const onVideosTab = tag => VIDEOS_TAB_TAGS.includes(String(tag ?? '').toLowerCase());
 // Each text (a title, a description, a post) is checked on its own, so an English description cannot outweigh a Chinese title.
 export function holdChineseText(scored, ...texts) {
-  if (scored.band !== 'accept' || !texts.some(mostlyChinese)) return scored;
+  if (scored.band !== 'accept' || !onVideosTab(scored.notes?.tag) || !texts.some(mostlyChinese)) return scored;
   return { ...scored, band: 'review', chineseText: true, reason: `${scored.reason.replace('→ accept', '→ review')}; ${CHINESE_TEXT_HOLD}` };
 }
 

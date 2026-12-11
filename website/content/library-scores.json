@@ -8480,6 +8480,82 @@
       "reason": "Score 36/45 → accept. Weakest: originality 3 (Pairing a single-line script with a bold geometric repeat is a familiar move in café branding; the palette and the half-blue, half-brown circles keep it from looking generic but do not make it new.); concept 4 (A wordmark drawn as one continuous looping line, plus a split-circle pattern in caramel brown, miso blue and orange, gives the shop one warm, retro voice that is hard to mistake for another brand.)",
       "input": "the cover and up to 4 project images plus the maker's description and tools, scored with screening-rubric.mjs rubricBlock('design') in a batch script modelled on threads-publish.mjs buildPortfolioPrompt",
       "by": "AI design batch 5 screening 2026-12-11"
+    },
+    "xiaohongshu-6af818f8000000002501cced": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 35,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One clear idea: the personal site is a warm 3D study where each object you can touch stands for one project (\"可交互物体，每个物体代表一个作品\")."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "Wood grain, sage wall panels, paper and box materials and the window light are carefully worked and hold up close; the UI overlays are small and hard to judge in the frames."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "A desk with drawers, a keepsake box and an open folio as the navigation is a portfolio treatment you rarely see, far from a stock AI look."
+        },
+        "hierarchy": {
+          "score": 3,
+          "reason": "The desk and its objects pull the eye first, but how you move through the work is only partly visible from the stills."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "Warm wood, cream paper and muted greens stay the same across the room, the drawers, the box and the folio."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "You can take away the objects-as-projects metaphor, the dedicated materials skill and testing every optimisation on four devices over a LAN server."
+        }
+      },
+      "at": "2026-12-11T09:00:00.000Z",
+      "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The desk and its objects pull the eye first, but how you move through the work is only partly visible from the stills.); concept 4 (One clear idea: the personal site is a warm 3D study where each object you can touch stands for one project (\"可交互物体，每个物体代表一个作品\").)",
+      "input": "video frames taken in Ego Lite (one every few seconds) plus the post text and the maker's comment replies, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11 (#460)",
+      "decision": "Held at an accept score only for its Chinese text (holdChineseText); published by the owner 2026-12-11: the no-Chinese rule is for the Videos tab, design work is fine."
+    },
+    "xiaohongshu-6af4295a000000002b0268a9": {
+      "rubric": "design",
+      "band": "accept",
+      "total": 34,
+      "max": 45,
+      "vetoes": [],
+      "scores": {
+        "concept": {
+          "score": 4,
+          "reason": "One idea you can say in a sentence: every letter is set in a different typeface and weight, a ransom-note collage that stands for an open day mixing artists, designers and technologists. It runs through each title card, from the speaker cards to the end frame."
+        },
+        "craft": {
+          "score": 4,
+          "reason": "The swapped letters keep a shared cap height and baseline, the colour blocks sit just off the letters on purpose, and the tilted ticker bands and cream speaker labels repeat exactly from card to card. Up close, a few letter joins still look rough."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Ransom-note and mixed-font collage type is a familiar look. A letter-by-letter weight-mixing system and the speaker-card structure make it fresher, but it is not a new language."
+        },
+        "hierarchy": {
+          "score": 4,
+          "reason": "Each card reads big headline first ('TALKS FEATURING', 'WORKSHOPS LED BY'), then the speaker in a cream box, with the event name on the tickers. It is clear at a glance."
+        },
+        "consistency": {
+          "score": 4,
+          "reason": "The palette (orange, pink, violet, teal, grey on black), the blue and yellow tickers and the same mixed-type rule hold across every card and the logo end frame."
+        },
+        "learnability": {
+          "score": 4,
+          "reason": "Two moves to take away: swap the typeface on each letter but lock cap height and baseline, and set coloured rectangles behind single letters. Plus a reusable headline-plus-name-slot card system for event line-ups."
+        }
+      },
+      "at": "2026-12-11T09:00:00.000Z",
+      "reason": "Score 34/45 → accept. Weakest: originality 3 (Ransom-note and mixed-font collage type is a familiar look. A letter-by-letter weight-mixing system and the speaker-card structure make it fresher, but it is not a new language.); concept 4 (One idea you can say in a sentence: every letter is set in a different typeface and weight, a ransom-note collage that stands for an open day mixing artists, designers and technologists. It runs through each title card, from the speaker cards to the end frame.)",
+      "input": "video frames taken in Ego Lite (one every few seconds) plus the post text and the maker's comment replies, threads-publish.mjs buildPortfolioPrompt",
+      "by": "AI design batch 5 screening 2026-12-11 (#460)",
+      "decision": "Held at an accept score only for its Chinese text (holdChineseText); published by the owner 2026-12-11: the no-Chinese rule is for the Videos tab, design work is fine."
     }
   },
   "unscored": {},

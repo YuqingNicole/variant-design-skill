@@ -108,3 +108,5 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 - **留下（1 个）**：@RatteSub，3 条里 2 条被否（#PR 提示词教程、获奖字卡），但《Ceres Heart》第 6 集这次重筛被收（`x-rattesub-838855`）。配置里没有降权的字段；它进了库，名单搜索和预过滤本来就跳过库里的作者，等于不再搜它。
 
 维护者 2026-12-10 当天稍后把《Ceres Heart》第 6 集（`x-rattesub-838855`）下架：连载中的一集，单看不成立。@RatteSub 的 3 条因此全部被否，没有收进库的作品，名单搜索不会再因为“已在库里”而跳过它，所以移出名单、进 `skipHandles`。
+
+维护者 2026-12-11：#461 收进来的《Where Your Name Is Sung: Hanuman Stays Behind》（`x-minstorylab01-380752`）下架。帖子没有 X 的“Paid partnership”标，但正文末尾是 CapCut 的推广句（“You can now create 4K videos with Seedance 2.5 directly in @capcutapp”），每帧都有 CapCut Seedance 2.5 水印，账号简介写着 “CPP: Topview, Capcut, OpenArt, Dreamina, Cuddler.ai, ImagineArt”（创作者合作计划），最近的帖子多数标了 Paid partnership（Cuddler、Higgsfield HappyWan）。按 @BGKuaci 的先例算创作者计划内容，@minstorylab01 移出名单、进 `skipHandles`。

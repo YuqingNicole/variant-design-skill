@@ -11,11 +11,11 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [95, 45, 77]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [112, 48, 79]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
-    assert.ok(['x', 'site', 'vimeo', 'bilibili', 'behance'].includes(i.source) && i.candidate && i.basis, i.id);
+    assert.ok(['x', 'site', 'vimeo', 'bilibili', 'behance', 'xiaohongshu'].includes(i.source) && i.candidate && i.basis, i.id);
     for (const v of i.expected?.vetoes ?? []) assert.ok(VETOES.some(x => x.code === v && x.kinds.includes(familyOf(i.rubric))), `${i.id} ${v}`);
   }
   for (const kind of ['design', 'product', 'video']) {
@@ -37,6 +37,19 @@ test('the benchmark set holds labelled design and video items, with draft labels
   const g450 = items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, #450 gallery run)');
   assert.deepEqual(g450.map(i => [i.candidate.title, i.label, i.labelStatus]), [['Niall Hodson', 'reject', 'confirmed'], ['Unhued', 'reject', 'confirmed']]);
   assert.match(by('site-csswinner-unhued-4wide-jp').basis, /on what was captured/);
+  // AI design batch 5 (#460, owner 2026-12-11): the two Xiaohongshu holds published (the no-Chinese rule is for the Videos tab), émffos
+  // (only an "AI" tool tag) and CHAMÉ (untraced reference images) rejected, and all sixteen review-band rows rejected, none a veto.
+  const held5 = items.filter(i => i.labelSource === 'owner 2026-12-11 (held accepts, AI design batch 5)');
+  assert.deepEqual(held5.map(i => [i.id, i.label]), [['xiaohongshu-6af818f8000000002501cced', 'accept'], ['xiaohongshu-6af4295a000000002b0268a9', 'accept'], ['behance-259561393', 'reject'], ['behance-258024125', 'reject']]);
+  assert.deepEqual(held5.map(i => i.expected?.vetoes), [undefined, undefined, ['out-of-scope'], ['not-original']]);
+  const band5 = items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, AI design batch 5)');
+  assert.deepEqual(['behance', 'xiaohongshu', 'x'].map(s => band5.filter(i => i.source === s).length), [13, 2, 1]);
+  assert.ok(band5.every(i => i.label === 'reject' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
+  assert.deepEqual(band5.filter(i => i.rubric === 'product').map(i => i.candidate.title), ['An app that turns small objects into creatures', 'E-bikes simulator', 'ONLY DND']);
+  // #461 X run (owner 2026-12-11): Hanuman taken down as CapCut creator-programme content (like @BGKuaci), the Conspiracy Ep. V teaser rejected as a serial excerpt.
+  assert.deepEqual(['label', 'labelSource'].map(k => by('x-2121436410276380752')[k]), ['reject', 'owner 2026-12-11 (takedown: creator programme)']);
+  assert.deepEqual(by('x-2121436410276380752').expected.vetoes, ['promo']);
+  assert.match(by('x-2127976468512944466').basis, /serial episode excerpt/); assert.equal(by('x-2127976468512944466').expected, undefined);
   // Nova Pharmaceuticals (#413 review band, owner 2026-12-04): well made, but the concept is only hinted and the hero is a familiar agency layout.
   assert.deepEqual(['label', 'labelStatus', 'labelSource'].map(k => by('site-csswinner-novapharm-com-au')[k]), ['reject', 'confirmed', 'owner 2026-12-04 (review band)']);
   // #415 text-card re-screen review band (owner 2026-12-04): LORD and KAAN Architecten accepted, the other four rejected.
@@ -67,7 +80,7 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
   const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen',
-    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub']);
+    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern']);
   for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.
