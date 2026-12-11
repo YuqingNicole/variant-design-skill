@@ -10,26 +10,27 @@ import { localePath } from './i18n/locale-route';
 import { showDrafts } from './i18n/translations';
 import type { Locale } from './i18n/locales';
 import { sectionById, sectionPath } from './inspiration-sections';
-import { excerpt, facetHits, groupHits, guideDoc, marks, searchGuides, searchReferences, sectionHit, type GuideDoc, type SearchDoc } from './global-search';
-import { loadSearchIndex } from './global-search-index';
+import { excerpt, facetHits, groupHits, guideDoc, marks, searchFilterValues, searchGuides, searchReferences, sectionHit, type FilterDoc, type GuideDoc, type SearchDoc } from './global-search';
+import { loadSearchFilters, loadSearchIndex } from './global-search-index';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
 
 const m = {
   dialog: { zh: '搜索全站', en: 'Search the site' }, placeholder: { zh: '搜索素材、作者、平台、标签或指南', en: 'Search references, makers, platforms, tags or guides' },
   close: { zh: '关闭', en: 'Close' }, loading: { zh: '正在载入索引…', en: 'Loading the index…' }, failed: { zh: '索引没有载入，请检查网络后重试。', en: 'The index did not load. Check the connection and try again.' },
-  retry: { zh: '重试', en: 'Retry' }, guides: { zh: '指南与文章', en: 'Guides and articles' }, try: { zh: '试试搜索', en: 'Try' },
+  retry: { zh: '重试', en: 'Retry' }, guides: { zh: '指南与文章', en: 'Guides and articles' }, filters: { zh: '筛选标签', en: 'Filters' }, try: { zh: '试试搜索', en: 'Try' },
   hint: { zh: '素材可按名称、作者、来源平台、标签和笔记搜索；指南按标题和正文。中英文都可以。', en: 'Find references by name, maker, platform, tag or notes, and guides by title or text, in English or Chinese.' },
   none: { zh: '没有找到相关的素材或文章', en: 'Nothing matches' }, noneHint: { zh: '换个更短的词，或者换成英文 / 中文再试。', en: 'Try a shorter word, or the same idea in Chinese or English.' },
   keys: { zh: '↑↓ 选择 · ↵ 打开 · Esc 关闭', en: '↑↓ to move · ↵ to open · Esc to close' },
 } satisfies Record<string, Localized>;
 const examples: Localized<string[]> = { zh: ['深色', '定价页', '微交互', 'Linear', 'Behance', '撤回'], en: ['Dark', 'Pricing', 'Micro-interaction', 'Linear', 'Behance', 'Undo'] };
-const perGroup = 5;
+const perGroup = 5, perFilters = 4;
 const count = (n: number, language: Locale) => language === 'zh' ? `${n} 条结果` : `${n} result${n === 1 ? '' : 's'}`;
+const tagged = (n: number, language: Locale) => language === 'zh' ? `${n} 条素材` : `${n} reference${n === 1 ? '' : 's'}`;
 const more = (n: number, language: Locale) => language === 'zh' ? `在该分区查看全部 ${n} 条` : `See all ${n} in this section`;
 const guideList: GuideDoc[] = [...guides, ...docsArticles].map(guideDoc);
 
-type Option = { key: string; href: string; group: string; kind: 'reference' | 'guide' | 'more'; title: string; meta?: string; text?: string };
+type Option = { key: string; href: string; group: string; kind: 'reference' | 'guide' | 'more' | 'filter'; title: string; meta?: string; text?: string };
 const Marked = ({ text, query }: { text: string; query: string }) => <>{marks(text, query).map((part, i) => i % 2 ? <mark key={i}>{part}</mark> : part)}</>;
 const Glyph = ({ d }: { d: string }) => <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
 
@@ -39,7 +40,8 @@ export { loadSearchIndex } from './global-search-index';
 export function GlobalSearch({ language, onClose }: { language: Locale; onClose: () => void }) {
   const l = (k: keyof typeof m) => t(m[k], language), input = useRef<HTMLInputElement>(null), root = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(''), query = useDeferredValue(value.trim()), [docs, setDocs] = useState<SearchDoc[] | null>(null), [failed, setFailed] = useState(false), [active, setActive] = useState(0);
-  const load = () => { setFailed(false); loadSearchIndex().then(setDocs, () => setFailed(true)); };
+  const [filters, setFilters] = useState<FilterDoc[]>([]);
+  const load = () => { setFailed(false); loadSearchIndex().then(setDocs, () => setFailed(true)); loadSearchFilters().then(setFilters, () => {}); };
   useEffect(load, []);
   const other = language === 'zh' ? 'en' : 'zh';
   const { groups, options, total } = useMemo(() => {
@@ -48,6 +50,12 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
     const refs = groupHits(searchReferences(docs ?? [], query, { locale: language, drafts: showDrafts }), d => d.s, perGroup);
     const found = groupHits(searchGuides(guideList, query, { locale: language, drafts: showDrafts }), () => 'guides', perGroup);
     let total = 0;
+    // A filter value named like the query comes first: it opens Inspiration filtered by it, e.g. every reference tagged Light.
+    const values = searchFilterValues(filters, query).slice(0, perFilters);
+    if (values.length) {
+      const rows: Option[] = values.map(({ item: f }) => ({ key: 'f:' + f.code, href: localePath('/', language) + '?' + new URLSearchParams({ f: f.code }), group: 'filters', kind: 'filter', title: t(f.label, language), meta: `${t(f.group, language)} · ${tagged(f.n, language)}` }));
+      total += rows.length; options.push(...rows); groups.push({ id: 'filters', label: l('filters'), options: rows });
+    }
     for (const g of [...refs, ...found].sort((a, b) => b.best - a.best)) {
       const isGuide = g.id === 'guides', label = isGuide ? l('guides') : t(sectionById(g.id)?.name ?? { zh: g.id, en: g.id }, language), rows: Option[] = [];
       total += g.total;
@@ -65,7 +73,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
       groups.push({ id: g.id, label, options: rows });
     }
     return { groups, options, total };
-  }, [query, docs, language]);
+  }, [query, docs, filters, language]);
   useEffect(() => setActive(0), [query]);
   // Keep the highlighted row in view while the arrows move through a long list.
   useEffect(() => { list.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' }); }, [active, options]);

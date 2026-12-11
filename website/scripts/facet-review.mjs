@@ -38,7 +38,7 @@ function state() {
     return { slug: c.slug, short: c.short, title: c.title, members: s.members, reviewed: s.reviewed.length }; });
   const items = Object.fromEntries(rows.map(r => [r.id, { id: r.id, name: r.name, url: r.url, tag: r.tag, section: sectionsModule.sectionOf(r), focus: r.focus, application: r.application,
     post: r.post?.text ?? null, cover: media[r.id]?.poster ?? previews[r.id]?.image ?? null, facets: facets[r.id] }]));
-  return { vocab, collections, items, minimum: collectionsModule.minimumReviewed, limit: facetsModule.facetLimit };
+  return { vocab, collections, items, minimum: collectionsModule.minimumReviewed, limit: facetsModule.facetLimit, styleGroup: Object.fromEntries(Object.keys(facetsModule.styles).map(v => [v, facetsModule.styleGroupOf(v)])) };
 }
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
 
@@ -80,7 +80,7 @@ main{padding:16px 24px 80px;max-width:1100px}.toolbar{display:flex;gap:12px;alig
 @media(max-width:800px){body{grid-template-columns:1fr}aside{position:static;height:auto}.card{grid-template-columns:1fr}.cover{width:100%}}
 </style></head><body><aside><h1>核对参考属性</h1><p>打开原站，改对属性值，再点“确认已核对”。每个合集核对满 <b id="min"></b> 条，下次部署就会上线。</p><nav id="nav"></nav></aside><main><div class="toolbar"><label><input type="checkbox" id="hide"> 隐藏已核对</label><span id="count"></span></div><div id="list"></div></main>
 <script>
-const names={industry:'行业（单选，可空）',medium:'作品是什么（单选）',pageTypes:'页面类型',patterns:'页面模式',components:'组件',techniques:'交互技法',styles:'视觉风格'};
+const names={industry:'行业（单选，可空）',medium:'作品是什么（单选）',pageTypes:'页面类型',patterns:'页面模式',components:'组件',techniques:'交互技法',styles:'视觉风格（风格、色调、画面各最多 3 个）'};
 const multi=['pageTypes','patterns','components','techniques','styles'];let S,current=null;
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);for(const k of kids)e.append(k);return e};
 async function load(){S=await (await fetch('/api/state')).json();document.getElementById('min').textContent=S.minimum;if(!current)current=S.collections[0].slug;render()}
@@ -97,7 +97,7 @@ function card(id){const it=S.items[id],f=structuredClone(it.facets),done=f.statu
  // Which values the small local model judged, and how sure it was (scripts/jev-facets.mjs); only 'dark' is asked today.
  const jevNote=f.draftedBy==='jev'&&f.jev?el('span',{className:'jev',title:'本地小模型 OneJev-0.8B 的判断；概率 ≥ 95% 才写进初稿',textContent:'Jev 判断 · '+Object.entries(f.jev).map(([k,p])=>(k==='dark'?'深色':k)+' '+Math.round(p*100)+'%'+(p>=0.95?' → 已标':'')).join(' · ')}):null;
  const editor=el('div');const draw=()=>{editor.replaceChildren(...Object.keys(names).map(k=>{const isMulti=multi.includes(k),vals=isMulti?f[k]:[f[k]];
-  const chips=S.vocab[k].map(v=>el('button',{type:'button',textContent:v.label.zh,title:v.label.en+' · '+v.value,ariaPressed:String(vals.includes(v.value)),disabled:isMulti&&!vals.includes(v.value)&&vals.length>=S.limit,
+  const chips=S.vocab[k].map(v=>el('button',{type:'button',textContent:v.label.zh,title:v.label.en+' · '+v.value,ariaPressed:String(vals.includes(v.value)),disabled:isMulti&&!vals.includes(v.value)&&(k==='styles'?vals.filter(x=>S.styleGroup[x]===S.styleGroup[v.value]).length:vals.length)>=S.limit,
    onclick:()=>{if(isMulti)f[k]=vals.includes(v.value)?vals.filter(x=>x!==v.value):[...vals,v.value];else f[k]=k==='industry'&&f[k]===v.value?null:v.value;draw()}}));
   return el('div',{className:'facet'},el('span',{textContent:names[k]}),el('div',{className:'chips'},...chips))}))};draw();
  const fail=t=>{status.className='status err';status.textContent=t};

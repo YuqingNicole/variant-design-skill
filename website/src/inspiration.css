@@ -579,3 +579,41 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-yt-frame>.insp-vcard-media{display:block;width:100%;height:auto;aspect-ratio:var(--ar,16/9);object-fit:cover}
 /* Phone detail toolbar: labels stay on one line and the row wraps, instead of squeezing "All references" into two lines. */
 @media(max-width:650px){.inspiration-page .insp-detail-tools{flex-wrap:wrap;row-gap:var(--space-2)}.inspiration-page .insp-detail-tools :is(a,button){white-space:nowrap;flex:none}}
+/* Filter panel (FilterPanel.tsx, 2026-12-12): every facet group as a row of values with counts. It reuses the bar's sizes and
+   colours (16px labels, 14px values, 13px counts, ink and muted, pill radius) so the style budget holds; targets stay 44px on phones.
+   Desktop: it opens under the bar, in the flow. Phones: a full-screen sheet like the search sheet, with a "show results" button. */
+.insp-filter-open{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 var(--space-2);border:0;background:none;color:var(--site-muted);font:inherit;font-size:16px;cursor:pointer}
+.insp-filter-open[aria-expanded=true],.insp-filter-open:has(small){color:var(--site-ink)}
+.insp-filter-open small{font-size:13px;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-filter-open:hover{color:var(--site-ink)}}
+.filter-panel{margin-bottom:var(--space-5);padding-bottom:var(--space-4);border-bottom:1px solid var(--site-line)}
+.filter-panel-head{display:flex;align-items:center;gap:var(--space-3)}
+.filter-panel-head h2{margin:0;margin-right:auto;font-size:16px;font-weight:500}
+.filter-panel-head h2:focus{outline:none}
+.filter-panel-clear,.filter-chips-clear{min-height:32px;padding:0;border:0;background:none;color:var(--site-muted);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.filter-panel-close{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--site-ink);cursor:pointer}
+.filter-panel-note{margin:var(--space-1) 0 var(--space-3);font-size:13px;color:var(--site-muted)}
+.filter-group{display:grid;grid-template-columns:8em minmax(0,1fr);gap:var(--space-3);align-items:baseline;padding-block:var(--space-2)}
+.filter-group h3{margin:0;font-size:14px;font-weight:500;color:var(--site-muted)}
+.filter-values{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.filter-values button,.filter-chips button:not(.filter-chips-clear){display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
+.filter-values small{font-size:13px;color:var(--site-muted);font-variant-numeric:tabular-nums}
+.filter-values [aria-pressed=true]{border-color:var(--site-ink);box-shadow:inset 0 0 0 .5px var(--site-ink)}
+.filter-values .filter-more{border-style:dashed;color:var(--site-muted)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.filter-values button:hover,.filter-chips button:hover{border-color:var(--site-ink)}}
+.filter-panel-foot{display:none}
+.filter-chips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
+.filter-chip-group{color:var(--site-muted)}
+.filter-chip-group::after{content:'·';margin-left:4px}
+@media(max-width:650px){
+ .inspiration-page .insp-bar>.site-shell{grid-template-columns:minmax(0,1fr) auto}
+ .inspiration-page .insp-bar .insp-filter-open{grid-column:2;grid-row:1;height:44px;padding-inline:8px 0}
+ .filter-panel{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;margin:0;padding:env(safe-area-inset-top) 0 0;border:0;background:var(--site-paper);color:var(--site-ink)}
+ .filter-panel-head{padding:4px 4px 4px 16px;border-bottom:1px solid var(--site-line)}
+ .filter-panel-clear,.filter-panel-close,.filter-chips-clear{min-height:44px}.filter-panel-close{width:44px;height:44px}
+ .filter-panel-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 16px}
+ .filter-group{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+ .filter-values button,.filter-chips button:not(.filter-chips-clear){min-height:44px}
+ .filter-panel-foot{display:block;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--site-line)}
+ .filter-panel-foot button{width:100%;min-height:44px;border:1px solid var(--site-ink);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:16px;cursor:pointer}
+}

@@ -15,6 +15,8 @@ export type SearchDoc = {
   d?: Copy; a?: Copy; x?: string;
   dr?: string[];
 };
+// A value of the feed's filter panel (reference-filters.ts): its code, group and labels, and how many Inspiration references carry it.
+export type FilterDoc = { code: string; group: Copy; label: Copy; n: number };
 export type GuideDoc = { href: string; title: Copy; answer: Copy; sections: { id: string; heading: Copy; text: Copy }[]; draft?: string[] };
 
 const cjk = /[㐀-鿿豈-﫿]/;
@@ -105,6 +107,20 @@ export function searchGuides(list: GuideDoc[], query: string, { locale = 'zh', d
 export function sectionHit(g: GuideDoc, query: string) {
   const ws = words(query);
   return g.sections.find(s => ws.some(w => wordMatch(join(s.heading.zh, s.heading.en, s.text.zh, s.text.en), w) >= 1));
+}
+
+// Filter values whose name (or group name) holds every word of the query, so "深色" or "pricing table" offers the filtered feed.
+const filterFields = (f: FilterDoc): Field[] => {
+  let out = prepared.get(f);
+  if (!out) prepared.set(f, out = [{ text: join(f.label.zh, f.label.en), weight: 10, key: true }, { text: join(f.group.zh, f.group.en), weight: 3, key: false }]);
+  return out;
+};
+export function searchFilterValues(list: FilterDoc[], query: string): Hit<FilterDoc>[] {
+  const ws = words(query);
+  if (!ws.length) return [];
+  const hits: Hit<FilterDoc>[] = [];
+  for (const f of list) { const score = scoreFields(filterFields(f), ws); if (score) hits.push({ item: f, score: score + Math.min(f.n, 50) / 100 }); }
+  return hits.sort((a, b) => b.score - a.score);
 }
 
 // Groups in the order their best result ranks, each cut to `limit`; `total` keeps the full count.
