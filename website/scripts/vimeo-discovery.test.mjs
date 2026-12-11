@@ -105,3 +105,15 @@ test('a run writes the inbox only when something is new, and carried rejections 
   assert.equal(await loadCarried(carry, files.inbox), 1); assert.equal(await loadCarried(carry, files.inbox), 0);
   assert.equal(JSON.parse(await fs.readFile(files.inbox, 'utf8')).candidates[0].status, 'rejected');
 });
+
+test('the daily job leaves Vimeo off unless --vimeo or VIMEO_DISCOVERY=1 turns it on (owner, 2026-12-11)', async () => {
+  const lines = (await fs.readFile(new URL('./run-x-weekly.sh', import.meta.url), 'utf8')).split('\n');
+  assert.ok(lines.some(l => l.includes('VIMEO="${VIMEO_DISCOVERY:-0}"')), 'Vimeo defaults to off');
+  assert.ok(lines.some(l => /--vimeo\) VIMEO=1/.test(l)), '--vimeo turns it on');
+  let gated = false;
+  for (const l of lines) {
+    if (/^if \(\( VIMEO \)\); then/.test(l)) gated = true;
+    else if (gated && /^fi\b/.test(l)) gated = false;
+    else if (/node website\/scripts\/vimeo-|rm -f "\$VCARRY"/.test(l)) assert.ok(gated || l.includes('(( VIMEO ))'), `ungated Vimeo step: ${l}`);
+  }
+});

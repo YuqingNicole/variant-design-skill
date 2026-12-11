@@ -1,5 +1,11 @@
 # Vimeo 每日发现
 
+> **2026-12-11 起默认关闭**（维护者决定）：12-01 到 12-11 每天跑，30 天只出 2 条候选、0 条能收，量太小。每日任务 `run-x-weekly.sh` 不再读 Vimeo feed、不再筛 Vimeo、每日 PR 里也不再有「Vimeo」一节；X 照常跑。脚本（`vimeo-discovery.mjs`、`vimeo-publish.mjs`）、feed 列表 `vimeo-discovery.json`、收件箱 `vimeo-video-inbox.json` 和它们的测试都留着，库里已收的 Vimeo 视频不动，`review-queue.mjs` 仍认 Vimeo 收件箱。
+>
+> **重新打开**：手动跑一次 `website/scripts/run-x-weekly.sh --vimeo`（或 `VIMEO_DISCOVERY=1 website/scripts/run-x-weekly.sh`）。要让每日定时任务也跑，把仓库外 `~/Library/Application Support/variant-design/weekly.sh` 里 `x)` 那一行改成 `zsh website/scripts/run-x-weekly.sh --vimeo`，或者把 `run-x-weekly.sh` 里的默认值 `VIMEO="${VIMEO_DISCOVERY:-0}"` 改成 `1`。关闭期间存下的拒收记录（`vimeo-inbox-carry.json`）不会被删，重开时照常放回收件箱。只跑 Vimeo、不碰 X：`node website/scripts/vimeo-discovery.mjs && node website/scripts/vimeo-publish.mjs --limit 10 --dry-run`。
+>
+> 下面是关闭前的说明，重开时照旧适用。
+
 视频 tab（2026-11-30 起只收 AI 创意视频）的 Vimeo 来源。2026-12-01 维护者批准，按 `docs/research/2026-11-30-video-sources.md` 的 Phase D 实现。和 X 在同一个每日任务里跑（`run-x-weekly.sh`，定时任务 `xyz.variantdesign.x-weekly`，由 `weekly.sh` 加锁），结果写在同一个每日 PR 的「Vimeo」一节。
 
 ## 只用官方允许的入口

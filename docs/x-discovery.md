@@ -2,7 +2,7 @@
 
 视频 tab 的 X 候选每天由 `website/scripts/run-x-weekly.sh` 找（定时任务 `xyz.variantdesign.x-weekly`，每天 10:00）。2026-11-28 起先读**作者名单**里的人最近发的视频，关键词搜索只补剩下的名额（维护者 2026-11-28 批准）。原因：#336、#337、#344、#350 四次只收了 4/18、1/3、0/6、0/8，大多数候选是别人 IP 的同人作品，正文里带作品名、不带同人标签，关键词搜索绕不开。筛选规则（`IP_RULE`，#338）和预过滤（#345）都起了作用，问题出在候选池。
 
-2026-12-01 起同一个每日任务还跑 Vimeo（RSS 和 oEmbed，见 `docs/vimeo-discovery.md`），结果写在同一个 PR 的「Vimeo」一节。
+2026-12-01 起同一个每日任务还跑 Vimeo（RSS 和 oEmbed，见 `docs/vimeo-discovery.md`），结果写在同一个 PR 的「Vimeo」一节；2026-12-11 起 Vimeo 默认关闭（30 天 2 条候选、0 条能收），加 `--vimeo` 或 `VIMEO_DISCOVERY=1` 才跑，X 不受影响。
 
 ## 一次运行做什么
 
