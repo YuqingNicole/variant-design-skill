@@ -44,7 +44,7 @@ const empty = { items: [], previews: {}, media: {} };
 const prefix = 'virtual:inspiration/', resolved = '\0' + prefix;
 
 const block = (source, name) => { const start = source.indexOf(`export const ${name} = `); if (start < 0) throw new Error(`${name} is not in inspiration-data.ts`); const from = source.indexOf('[', start); return JSON.parse(source.slice(from, source.indexOf('\n];', from) + 2)); };
-export const libraryFiles = ['inspiration-data.ts', 'link-previews.json', 'x-media.json'].map(f => path.join(src, f));
+export const libraryFiles = ['inspiration-data.ts', 'link-previews.json', 'x-media.json', 'reference-facets.json', 'global-search.ts', 'reference-facets.ts'].map(f => path.join(src, f));
 export function readLibrary(dir = src) {
   const source = fs.readFileSync(path.join(dir, 'inspiration-data.ts'), 'utf8'), json = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
   return { items: block(source, 'inspirationItems'), topics: block(source, 'inspirationTopics'), previews: json('link-previews.json'), media: json('x-media.json') };
@@ -75,11 +75,18 @@ const cardPreview = ({ image, width, height }) => ({ image, ...(width && height 
 export const cardsSource = (part, locale, summary = null) => moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale)), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) }) + `export const summary=${JSON.stringify(summary)};`;
 // `showDrafts` is the build's (vite.config.ts): production leaves draft translations off the home's first page and counts.
 export const libraryOptions = (pageOf, showDrafts) => { const onHome = r => !pageOf(r); return { onHome, listed: Object.fromEntries(Object.keys(cardLocales).map(l => [l, listedIn(l, showDrafts)])) }; };
+// The site-wide search index (src/global-search.ts, GlobalSearch.tsx): one compact record per reference with the text search
+// reads (names, makers, platform, reviewed facets, both languages' notes). Its own chunk, fetched when the search dialog first opens.
+export async function searchIndex(items, sectionOf) {
+  const { searchDoc } = await importTs(path.join(src, 'global-search.ts')), { facetVocabulary } = await importTs(path.join(src, 'reference-facets.ts'));
+  const facets = JSON.parse(fs.readFileSync(path.join(src, 'reference-facets.json'), 'utf8'));
+  return items.map(r => searchDoc(r, sectionOf, facets, facetVocabulary));
+}
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
-    return { ...split, summaries, topics: lib.topics, sectionOf }; })();
+    return { ...split, summaries, topics: lib.topics, items: lib.items, sectionOf }; })();
   return {
     name: 'variant-inspiration-split',
     resolveId(id) { if (id.startsWith(prefix)) return '\0' + id; },
@@ -91,6 +98,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       // `home` is in every page's script; `rows`, the index, is its own chunk in the browser and part of `home` in the SSR build.
       if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
       if (what === 'rows') return indexSource(s.index);
+      if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};`;
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.

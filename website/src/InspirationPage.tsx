@@ -69,7 +69,7 @@ const m={originalPost:{zh:'原帖正文',en:'Original post'},withdrawnPack:{zh:'
  colours:{zh:'主要颜色',en:'Main colours'},
  rights:{zh:'作品版权归原作者；仅链接的参考与作者授权的媒体分别注明来源和权限。',en:'The work belongs to its owners; link-only references and author-permission media each state their source and rights.'},rightsMore:{zh:'展示方式与数据来源',en:'How media is shown and where data comes from'},
 
- refType:{zh:'参考类型',en:'Reference type'},videoType:{zh:'视频类型',en:'Video type'},all:{zh:'全部',en:'All'},search:{zh:'搜索参考',en:'Search references'},searching:{zh:'搜索',en:'Search'},searchPlaceholder:{zh:'搜索作品、风格或品牌',en:'Search work, styles or brands'},clearSearch:{zh:'清除搜索',en:'Clear search'},searchHint:{zh:'搜索 ⌘K',en:'Search ⌘K'},
+ refType:{zh:'参考类型',en:'Reference type'},videoType:{zh:'视频类型',en:'Video type'},all:{zh:'全部',en:'All'},search:{zh:'搜索参考',en:'Search references'},searching:{zh:'搜索',en:'Search'},searchPlaceholder:{zh:'搜索作品、风格或品牌',en:'Search work, styles or brands'},clearSearch:{zh:'清除搜索',en:'Clear search'},searchHint:{zh:'筛选 /',en:'Filter /'},
  sort:{zh:'排序',en:'Sort'},curated:{zh:'精选',en:'Curated'},added:{zh:'最近收录',en:'Recently added'},original:{zh:'编辑顺序',en:'Editorial order'},recent:{zh:'最近核对',en:'Recently checked'},byName:{zh:'按名称',en:'By name'},references:{zh:'个参考',en:'references'},openOnX:{zh:'在 X 上打开',en:'Open on X'},
  openSource:{zh:'打开来源',en:'Open source'},noMatches:{zh:'没有匹配结果。试试其他关键词或专题。',en:'No matches. Try another query or topic.'},clear:{zh:'清除筛选',en:'Clear filters'},
  closing:{zh:'看过之后，做出自己的版本。',en:'After looking, make your own version.'},install:{zh:'安装并开始',en:'Install & start'},studies:{zh:'查看我们的 A/B/C 案例',en:'See our A/B/C cases'},
@@ -286,7 +286,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const pillsRef=useRef<HTMLElement>(null),prefetched=useRef(new Set<string>());
  const prefetch=(e:{currentTarget:HTMLAnchorElement})=>{const href=e.currentTarget.getAttribute('href')??'';if(!href||prefetched.current.has(href))return;prefetched.current.add(href);const link=document.createElement('link');link.rel='prefetch';link.href=href;link.as='document';document.head.append(link)};
  useEffect(()=>{const row=pillsRef.current,tab=row?.querySelector<HTMLElement>('[aria-current=page]');if(row&&tab)row.scrollLeft=tab.offsetLeft-(row.clientWidth-tab.offsetWidth)/2},[section]);
- useEffect(()=>{const onKey=(e:KeyboardEvent)=>{const k=e.key.toLowerCase(),typing=e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable],dialog[open]');if((e.metaKey||e.ctrlKey)&&k==='k'||k==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!typing){e.preventDefault();searchRef.current?.focus()}};addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[]);
+ // / focuses this feed's own field; ⌘K / Ctrl+K opens the site-wide search (SiteChrome.tsx SearchButton).
+ useEffect(()=>{const onKey=(e:KeyboardEvent)=>{const k=e.key.toLowerCase(),typing=e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable],dialog[open],[role=dialog]');if(k==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!typing&&searchRef.current?.offsetParent){e.preventDefault();searchRef.current.focus()}};addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[]);
  // The feed is one horizontal strip: arrows and a progress line stand in for the page scrollbar.
  // The feed is a vertical grid on every screen (maintainer, 2026-11-22: scrolling down is what visitors expect; the desktop
  // three-row sideways strip is gone). The next page loads when the sentinel under the grid nears the screen.

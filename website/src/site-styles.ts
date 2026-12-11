@@ -26,3 +26,4 @@ import "./account.css";
 import "./connect.css";
 import "./connect-button.css";
 import "./collections.css";
+import "./global-search.css";

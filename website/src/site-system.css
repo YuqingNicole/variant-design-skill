@@ -74,3 +74,13 @@ a.site-language{display:inline-flex;align-items:center;justify-content:center;te
 body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-card.is-accent .pricing-button){box-shadow:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 /* Installed as an app (or on a phone in landscape) the page runs under the notch and home bar: keep content inside the safe area. */
 @supports (padding: max(0px)) { body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); } }
+/* Site-wide search button (SiteChrome.tsx SearchButton): a filled pill with its shortcut, no outline, so Connect stays the one
+   outlined header button. Phones show the magnifier alone, at a 44px target. */
+.site-search{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 14px;border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-muted);font:inherit;font-size:14px;cursor:pointer;transition:background-color var(--dur-fast,.15s) ease,color var(--dur-fast,.15s) ease}
+.site-search:hover{color:var(--site-ink);background:var(--site-wash)}
+.site-search:focus-visible{outline:2px solid var(--site-brand);outline-offset:3px}
+.site-search svg{flex:none}
+.site-search-label{min-width:56px;text-align:left}
+.site-search kbd{font:inherit;font-size:inherit;line-height:1;padding:3px 8px;border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-muted)}
+@media(max-width:800px){.site-search-label{min-width:0}}
+@media(max-width:650px){.site-search{width:44px;min-height:44px;padding:0;justify-content:center;background:none;color:var(--site-ink)}.site-search-label,.site-search kbd{display:none}}
