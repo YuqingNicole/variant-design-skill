@@ -379,5 +379,6 @@
   "x-paulesteves28-274228-04": {"status":"reviewed","reviewedAt":"2026-12-11","reviewedBy":"agent","industry":null,"medium":"3d","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["rendered-3d","warm","still-life"]},
   "x-gane0wav-769318": {"status":"reviewed","reviewedAt":"2026-12-11","reviewedBy":"agent","industry":null,"medium":"motion-graphics","pageTypes":[],"patterns":["editorial-type"],"components":["text"],"techniques":["kinetic-type","transition"],"styles":["brutalist","editorial"]},
   "x-tdeser-190820-01": {"status":"reviewed","reviewedAt":"2026-12-11","reviewedBy":"agent","industry":null,"medium":"poster","pageTypes":[],"patterns":["editorial-type"],"components":[],"techniques":[],"styles":["technical","texture"]},
-  "vimeo-1231622682": {"status":"reviewed","reviewedAt":"2026-12-11","reviewedBy":"agent","industry":null,"medium":"motion-graphics","pageTypes":[],"patterns":[],"components":[],"techniques":["transition"],"styles":["colorful","texture","illustrated"]}
+  "vimeo-1231622682": {"status":"reviewed","reviewedAt":"2026-12-11","reviewedBy":"agent","industry":null,"medium":"motion-graphics","pageTypes":[],"patterns":[],"components":[],"techniques":["transition"],"styles":["colorful","texture","illustrated"]},
+  "x-10xshivam-965733": {"status":"reviewed","reviewedAt":"2026-12-11","reviewedBy":"agent","industry":null,"medium":"website","pageTypes":["blog"],"patterns":[],"components":["navigation","list"],"techniques":["transition"],"styles":["minimal"]}
 }

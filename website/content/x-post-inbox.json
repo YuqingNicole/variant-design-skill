@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T06:07:22.918Z",
+  "updatedAt": "2026-12-11T15:30:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -17797,6 +17797,58 @@
         "by": "design and motion batch 6 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
       },
       "reason": "Rejected by the owner from the review band: owner decision 2026-12-11 on design-motion batch 6. Screening said: held for review, 31/45 on the product rubric: review band"
+    },
+    {
+      "id": "2131041749350965733",
+      "url": "https://x.com/10xshivam/status/2131041749350965733",
+      "handle": "10xshivam",
+      "author": "shivam",
+      "publishedAt": "2026-12-10",
+      "likes": 68,
+      "capturedAt": "2026-12-11T15:30:00.000Z",
+      "query": "maintainer add (2026-12-11)",
+      "status": "published",
+      "entry": "x-10xshivam-965733",
+      "reviewedAt": "2026-12-11",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-11 (stored without the ?a=…&s=20 share parameters). shivam reposts the video: X labels it \"From Gustavo\", and its source is Gustavo's own post https://x.com/heyimgustavo/status/2128456022503424218 (\"mobile navbar\", 2026-12-03), recording the menu of his own site craft.gustavofior.com, so Gustavo is the designer, as with Kubai and Nick in x-kubai087-411669. Human-made interface motion with English text and no audio track, so design-motion, not the Videos tab; no sign of generative AI, so no ai flag. Not a tool or product ad.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: open the menu by blurring the page in place instead of covering it with a drawer, so the reader never loses the article behind the contents."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The cross-blur is smooth and the hamburger-to-× change is in step with it; the greyed entries are very faint and hard to read at card size."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Blurred overlays and full-screen menus are familiar; making the blur the transition itself, with the list focusing out of it, is a fresh small turn."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Group headings with coloured icons, plain entries below and a red dot on the current article make the list easy to scan."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Opening and closing use the same move, and the type, spacing and icons match the article page."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Easy to reuse on any content site: a backdrop blur plus an opacity and blur change on the list, with the current page marked."
+          }
+        },
+        "at": "2026-12-11T15:30:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: originality 3 (blurred overlay menus are common); craft 4 (greyed entries are very faint).",
+        "input": "9-second video at 1080x1080 (frames at 2 per second plus 6 per second over the opening, 1.2–2.2 s); no audio track",
+        "by": "maintainer add 2026-12-11, calibrated rubric"
+      }
     }
   ]
 }
