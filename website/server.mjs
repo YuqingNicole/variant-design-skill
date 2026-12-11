@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApi } from "./server/api-handler.mjs";
+import { handleThumb } from "./server/thumb.mjs";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const envPath = join(projectRoot, ".env");
@@ -29,12 +30,13 @@ const clientRoutes = new Set((vercel.rewrites ?? []).filter(r => r.destination =
 const mime = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".txt": "text/plain", ".xml": "application/xml" };
 
 createServer(async (request, response) => {
-  if (await handleApi(request, response)) return;
+  if (await handleThumb(request, response) || await handleApi(request, response)) return;
   const pathname = decodeURIComponent(new URL(request.url || "/", "http://localhost").pathname);
-  // Vercel resizes remote previews at /_vercel/image; locally the original is served instead.
+  // Vercel resizes remote previews at /_vercel/image; locally the original is served instead. A local source (/api/thumb,
+  // server/thumb.mjs) is served by this server.
   if (pathname === "/_vercel/image") {
-    const source = new URL(request.url, "http://localhost").searchParams.get("url") || "";
-    response.writeHead(source.startsWith("https://") ? 302 : 400, source.startsWith("https://") ? { location: source } : {});
+    const source = new URL(request.url, "http://localhost").searchParams.get("url") || "", ok = source.startsWith("https://") || /^\/(?!\/)/.test(source);
+    response.writeHead(ok ? 302 : 400, ok ? { location: source } : {});
     return response.end();
   }
   const moved = redirectFor(pathname, new URL(request.url || "/", "http://localhost").search);
