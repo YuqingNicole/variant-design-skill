@@ -13448,6 +13448,568 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://bestwebsite.gallery/sites/sotd/2026/10/29/money-in-check"
+  },
+  {
+    "id": "x-tonasy99-825399",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Drumtype: a variable-font drum machine",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/TONASY99/status/2103409304061825399",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：鼓机每打一下，就出现那个声音的字，节奏直接驱动字形。素材：米白、橙、荧光黄绿、钴蓝平涂底，巨大的“HAT”“SNARE”“CRASH”“KICK”，底部是 16 步网格。手法：DOM 加可变字体，由 Web Audio 触发；HAT 收窄、SNARE 倾斜、KICK 横向拉出画面，每个节奏型一套色板。",
+      "en": "Idea: each drum-machine hit shows its own word, so the rhythm drives the letterforms. Elements: flat cream, orange, chartreuse and cobalt grounds; huge \"HAT\", \"SNARE\", \"CRASH\", \"KICK\"; a 16-step grid below. Technique: DOM and a variable font driven by Web Audio; HAT narrows, SNARE tilts, KICK stretches off the frame, and each pattern has its own palette."
+    },
+    "application": {
+      "zh": "音乐或交互网页：把音频事件绑定到可变字体的轴上，让每个声音有自己的变形方式。",
+      "en": "Music or interactive web pages: bind audio events to variable-font axes so each sound gets its own way of deforming the type."
+    },
+    "publisher": "とな┇Web Creator ⧉ (@TONASY99)",
+    "kind": "social-post",
+    "designer": "とな┇Web Creator ⧉",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2103409304061825399",
+      "author": "とな┇Web Creator ⧉",
+      "handle": "TONASY99",
+      "date": "2026-09-25",
+      "lang": "ja",
+      "text": "[自主制作] Motion Pieces - 007\n\nDrumtype\n\nドラムマシンとリズムに合わせたモーションを作ってみました🥁\nリズムは4パターン用意しており、自分で打ち込みもできます。\nぜひ音ありでどうぞ！\n\n(DOM / Variable Font / Web Audio / TypeScript)\n▸ https://t.co/sVVKuZHxdt",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-inc_bullet-144031-04",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "富然 Fuzen sake packaging",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/inc_bullet/status/2124778619256144031/photo/4",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：隔着瓶身看〈富然〉二字，让它像立山连峰一样在眼前展开。素材：透明蓝瓶上的白色毛笔字“富然”，配“FUZEN”“暁”；白色长盒内衬由白渐变到海蓝；作为原型的雪山与海面。手法：书法丝印在透明玻璃上，笔画与背后的远景重叠；盒内衬印海天渐变，瓶放进去就成了一幅风景。展示的是第 4 张图。",
+      "en": "Idea: seen through the bottle, the name 富然 spreads out like the Tateyama range. Elements: a white brushed \"富然\" with \"FUZEN\" and \"暁\" on clear blue glass; a long white box whose lining shades from white to sea blue; the source view of snowy peaks over the sea. Technique: calligraphy screen-printed on clear glass so its strokes overlap the scene behind, and a sea-to-sky gradient on the lining, so the bottle becomes a landscape once boxed. The card shows picture 4."
+    },
+    "application": {
+      "zh": "酒类与礼盒包装：把字印在透明容器上，与背后的图景叠成一幅风景",
+      "en": "Drinks and gift packaging: print type on a clear vessel so it merges with the scene behind into a landscape"
+    },
+    "publisher": "小玉 文 / Aya Codama (@inc_bullet)",
+    "kind": "social-post",
+    "designer": "Aya Codama",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2124778619256144031",
+      "author": "小玉 文 / Aya Codama",
+      "handle": "inc_bullet",
+      "date": "2026-11-23",
+      "lang": "ja",
+      "text": "富然〈ふうぜん〉\n\n日本酒〈富然〉のパッケージデザインが\n日本タイポグラフィ年鑑2027 パッケージ部門\nベストワークを受賞しました！\n\n瓶の向こう側に見える〈富然〉の文字が、立山連峰のように、大きく広がって見えます。",
+      "hasMedia": true,
+      "photo": 4
+    }
+  },
+  {
+    "id": "x-aaronjbecker-248033",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "One Ocean, One Year: Spilhaus current map",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/AaronJBecker/status/2123516459410248033",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用 Spilhaus 投影切开大陆，让全球海水连成一整片，看一年的表层洋流在里面流动。素材：深墨底上成千上万条细流线，标题“One Ocean, One Year”和逐帧推进的日期。手法：图框和标注全部不动，只换日期和流场；颜色表示温度、亮度表示流速，环南极流和湾流的涡旋随季节明暗变化。",
+      "en": "Idea: the Spilhaus projection splits the continents so the world's seawater reads as one body, and a year of surface currents moves through it. Elements: thousands of fine flow lines on dark ink, the title \"One Ocean, One Year\" and a date that steps on. Technique: frame and labels stay fixed while only the date and flow field change; colour is temperature and brightness is speed, so the Antarctic band and Gulf Stream eddies brighten and fade with the seasons."
+    },
+    "application": {
+      "zh": "数据可视化与海报：图框固定，用颜色表示一个变量、亮度表示另一个，只让数据本身动。",
+      "en": "Data-viz motion and posters: keep the frame fixed, show one variable in colour and another in brightness, and let only the data move."
+    },
+    "publisher": "Aaron Becker (@AaronJBecker)",
+    "kind": "social-post",
+    "designer": "Aaron Becker",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2123516459410248033",
+      "author": "Aaron Becker",
+      "handle": "AaronJBecker",
+      "date": "2026-11-19",
+      "lang": "en",
+      "text": "Most maps cut the ocean apart to keep the land whole. The Spilhaus projection splits the continents instead, so all of Earth's seawater reads as one body.\n\nA year of surface currents, colored by sea temperature. Now also a print.#ocean #dataviz",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-david_rudnick-615492",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Rocastle: blackletter typeface for the Arsenal identity",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/David_Rudnick/status/2123750833250615492",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：从俱乐部历史里提炼出一款哥特体字族，作为阿森纳识别系统的第三套字体，让队徽、名字和号码说同一种语言。素材：红底巨幅白色字形、“Arsenal”字标、花饰大写 A、“N7”“1886”、刺绣的 A。手法：同一副哥特骨架分出实心和内描线两版，斜切笔端让传统字形更干净；红黑白快切，从图案用到刺绣。",
+      "en": "Idea: a blackletter family drawn from the club's history, the third typeface in Arsenal's identity, so crest, names and numbers speak one language. Elements: a huge cropped white letterform on red, the \"Arsenal\" wordmark, a swash A, \"N7\" and \"1886\", an embroidered A. Technique: one blackletter skeleton in solid and inline versions, with angled terminals that clean up the traditional form; fast red, black and white cuts take it from pattern to embroidery."
+    },
+    "application": {
+      "zh": "体育或文化品牌字体：同一字形骨架做实心和内描线两版，一套字覆盖队徽、图案、号码与名字",
+      "en": "Sports or heritage brand type: give one letter skeleton a solid and an inline cut so one family covers crest, pattern, numbers and names"
+    },
+    "publisher": "David Rudnick (@David_Rudnick)",
+    "kind": "social-post",
+    "designer": "David Rudnick",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2123750833250615492",
+      "author": "ཊལབསརངཧ",
+      "handle": "David_Rudnick",
+      "date": "2026-11-20",
+      "lang": "en",
+      "text": "new work: Rocastle.\n\nThe third typeface family in the @Arsenal identity system. Designed in terrain by David Rudnick with Léa Bruneau.\n\nBuilt from our history, designed for our future.\n\naudio by the immortal @Soulwax\nvideo by the legend @CharlieLMDK",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-toarukanshiin-999378",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "KATAKATA",
+    "category": "practice",
+    "tag": "Motion",
+    "ai": true,
+    "url": "https://x.com/Toarukanshiin/status/2120415920761999378",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：「描いたら、立つ。」（画出来，就立起来），圆、方、三角在纸上的平面和立体之间来回。素材：米色纸纹底，红、藏青、芥黄、青绿四色形状，最后用积木拼出汉字「立」。手法：作者写明用 Claude Opus 5.5、AE 和 Blender；3D 形体保留抖动墨线和网点阴影，像孔版印刷；折、叠、压三种动作踩着拍子在 2D 和 3D 之间转换。",
+      "en": "Idea: 'once drawn, it stands': circles, squares and triangles move between flat print and solid form. Elements: cream paper grain; shapes in red, navy, mustard and teal; at the end the kanji 立 built from blocks. Technique: the maker credits Claude Opus 5.5, AE and Blender; the 3D forms keep wobbly ink outlines and halftone shadows like a risograph, and folding, stacking and squashing switch between 2D and 3D on the beat."
+    },
+    "application": {
+      "zh": "品牌动态或片头：给 3D 形体加手绘墨线和网点阴影，让立体画面保留印刷质感",
+      "en": "Brand motion or title sequences: give 3D forms hand-inked outlines and halftone shadows so they keep a printed, flat feel"
+    },
+    "publisher": "とある / ago (@Toarukanshiin)",
+    "kind": "social-post",
+    "designer": "とある / ago",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2120415920761999378",
+      "author": "とある / ago",
+      "handle": "Toarukanshiin",
+      "date": "2026-11-11",
+      "lang": "ja",
+      "text": "ジャンル/秒数：3D/2Dシェイプのモーショングラフィックス（自主制作「KATAKATA」）/37秒\n制作：Claude Opus5.5+AE+blender\n概要：「描いたら、立つ。」まる・しかく・さんかくが、紙に刷った平らな形と立体のあいだを、畳む・積む・潰すで行き来します。一枚ずつ描いて、曲の拍に合わせて描きました。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-julianleiss-879113",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Poema de los dones — a Borges poem as data forms",
+    "category": "practice",
+    "tag": "Motion",
+    "ai": true,
+    "url": "https://x.com/julianleiss/status/2118406663434879113",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把博尔赫斯的一首诗当数据读，让同一段文字长出句法树、图表和三维形态。素材：纯黑白，Dinamo 的 Areal 字体；句法树、逐词表格、柱状“城市”和等轴测折线。手法：每个场景把一项语言指标映射成几何，用反白的当前词把每个视图连回原文。作者写明用 Paper 和 Opus 5.5。",
+      "en": "Idea: read one Borges poem as data and let the same text grow into parse trees, charts and 3D forms. Elements: black and white only, set in Dinamo's Areal; a parse tree, a word table, a bar 'city' and isometric traces. Technique: each scene maps one linguistic metric to geometry, and a reversed-out current word ties every view back to the text. The maker names Paper and Opus 5.5."
+    },
+    "application": {
+      "zh": "数据可视化与字体动态：把文本的一项语言指标映射成几何形态，并用反白的当前词把每个视图连回原文",
+      "en": "Data viz and kinetic type: map one linguistic metric of a text to geometry, and use a reversed-out current word to link each view back to the source"
+    },
+    "publisher": "Julián Leiss (@julianleiss)",
+    "kind": "social-post",
+    "designer": "Julián Leiss",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2118406663434879113",
+      "author": "Julián Leiss",
+      "handle": "julianleiss",
+      "date": "2026-11-05",
+      "lang": "en",
+      "text": "A new tiny experiment.\n\nExploring forms that emerge from a single text. An exercise on motion graphics and data visualization. \n\nText: “Poema de los dones” — Jorge Luis Borges\nFont: Areal by Dinamo\nStack: @paper + Opus 5.5",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-nagasawa_item-900725",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Move by Hand",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/nagasawa_item/status/2129172036773900725",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：磨砂玻璃后的一只手亲手把网页推上去，把滚动变成触摸。素材：灰白底，大号全大写标题“SLOW AFTERNOON”“(STILL)”“QUIET WINDOW”和小标签；手离玻璃越近越清晰。手法：Three.js 里的 WebXR 手，皮肤按到玻璃的距离分 9 层模糊；指腹贴住玻璃时内容才动，滚轮一格正好一屏。",
+      "en": "Idea: a hand behind frosted glass pushes the page up, turning scrolling into touch. Elements: grey-white ground, big all-caps titles \"SLOW AFTERNOON\", \"(STILL)\", \"QUIET WINDOW\" and small tags; the hand sharpens as it nears the glass. Technique: a WebXR hand in Three.js, its skin blurred in 9 layers by distance to the glass; content moves only while the finger pads touch, and one wheel step is one screen."
+    },
+    "application": {
+      "zh": "实验性滚动网站：用景深模糊和接触触发，让一个实体动作驱动翻页",
+      "en": "Experimental scroll sites: drive paging with a physical gesture using depth-layered blur and contact-gated motion"
+    },
+    "publisher": "nagasawa | ITEM | Web Developer (@nagasawa_item)",
+    "kind": "social-post",
+    "designer": "nagasawa | ITEM | Web Developer",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129172036773900725",
+      "author": "nagasawa | ITEM | Web Developer",
+      "handle": "nagasawa_item",
+      "date": "2026-12-05",
+      "lang": "en",
+      "text": "「Move by Hand」\n・Rigged WebXR hand, Loop-subdivided to 18k verts\n・Frosted-glass blur: skin split into 9 layers by distance to glass, light cut by exp(−σ·t)\n・Glass moves only while finger pads touch it\n・1 wheel = 1 slide of 100vh, 0 px snap error, endless#threejs #webgl",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-funnysandwich1-859777",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Houses that grow while you stand there",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/funnysandwich1/status/2121158743190859777",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把观众停留的时间变成形状，站得越久，小房子长得越高。素材：深蓝夜里亮着黄窗的小屋，被线描铁架托高，再拉成扭曲的长柱；人走后又落回几座。手法：作者说是在 Processing 里手写代码、没用 AI；固定的等轴测视角和程序化线描，停留时长分阶段驱动房子、高脚架、高塔，两套双色调轮换。",
+      "en": "Idea: turn how long a viewer stays into form: the longer you stand, the higher the little houses grow. Elements: small houses with yellow windows on night blue, lifted on line-drawn stilts, then stretched into warped columns; they thin out when you leave. Technique: hand-coded in Processing with no AI, the maker says; one axonometric angle and procedural line drawing, dwell time driving house, stilts and tower in stages, across two duotone palettes."
+    },
+    "application": {
+      "zh": "互动装置与生成艺术：用一个可量化的观众行为（停留时长）驱动单一图形元素逐级生长。",
+      "en": "Interactive installations: let one measurable viewer behaviour (dwell time) drive a single drawn element to grow in stages."
+    },
+    "publisher": "funnysandwich (@funnysandwich1)",
+    "kind": "social-post",
+    "designer": "funnysandwich",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121158743190859777",
+      "author": "funnysandwich",
+      "handle": "funnysandwich1",
+      "date": "2026-11-13",
+      "lang": "en",
+      "text": "Hand-coded in Processing, no AI. The longer you stand there, the higher the little houses grow. 🏠⤴️\n\nFree entry at Guan Shanyue Art Museum, Shenzhen (Nov 6–Dec 11, closed Mon).#creativecoding #generativeart #processing #codeart #interactiveart",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-n0isivy-780648-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Jakazid – Sunset Selections CD packaging",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/n0isivy/status/2115443971161780648/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把混音合辑做成夕阳赛车游戏的界面，整套 CD 读起来像一条赛道。素材：深海军蓝底上橙红的折线赛道块，箭头、刻度、棋盘格，粗描边字标“SUNSET SELECTIONS”。手法：同一张赛道大插画在每个载体上换角度裁切，圆形光盘和窄书脊都看得出同一条赛道；箭头和刻度当作 HUD 部件反复出现。",
+      "en": "Idea: package a remix compilation as a sunset racing-game HUD, so the whole CD reads as one track. Elements: angular orange-red track shapes on deep navy, arrows, tick rulers and checkers, an outlined \"SUNSET SELECTIONS\" wordmark. Technique: one large track illustration cropped at a new angle for each format, so even the round disc and narrow spine show the same track; arrows and rulers repeat as HUD parts."
+    },
+    "application": {
+      "zh": "专辑与周边包装：用一张大插画在各载体上换裁切，再配一套小HUD部件统一全套。",
+      "en": "Album and merch packaging: re-crop one big illustration for each format and tie the set together with a small kit of HUD parts."
+    },
+    "publisher": "noisivy (@n0isivy)",
+    "kind": "social-post",
+    "designer": "noisivy",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2115443971161780648",
+      "author": "𝗻𝗼𝗶𝘀𝗶𝘃𝘆 :: COMMISSIONS OPEN",
+      "handle": "n0isivy",
+      "date": "2026-10-28",
+      "lang": "en",
+      "text": "Had the pleasure of working alongside Jakazid to design his new album cover and CD jewel case! \nReally grateful for the opportunity! ❤️",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-dn0t_-555159",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Yosegi — a patchwork of words",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/dn0t_/status/2128431549280555159",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把日语接龙（しりとり）做成寄木细工式的拼花，每个词是一块木片。素材：黑底白色竖排明朝体词条，如「真空包装（しんくうほうそう）」「太陽中心説」，括号注读音，细虚线框住每一块，当前字反白。手法：递归切分矩形，每格放一个接上一个词尾音的词条，字号随格子缩小；逐字打出，拼满后清屏重来。",
+      "en": "Idea: shiritori, the Japanese word-chain game, laid out as yosegi marquetry, each word a tile. Elements: white vertical Mincho dictionary entries on black, such as 「真空包装（しんくうほうそう）」 and 「太陽中心説」, readings in brackets, thin dotted frames, the current character in reverse. Technique: recursive rectangle subdivision, each cell holding a word that starts on the last sound of the one before, type shrinking to fit; entries type out character by character and the screen clears when full."
+    },
+    "application": {
+      "zh": "生成式排版、文字动效：用一条游戏规则推动递归切格，让文字内容决定版面如何生长",
+      "en": "Generative type and text motion: let a word-game rule drive recursive subdivision, so the content decides how the layout grows"
+    },
+    "publisher": "ayat (@dn0t_)",
+    "kind": "social-post",
+    "designer": "ayat",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128431549280555159",
+      "author": "ayat",
+      "handle": "dn0t_",
+      "date": "2026-12-03",
+      "lang": "en",
+      "text": "Yosegi — a patchwork of words.https://t.co/MKgC19VL8I#shiritori #creativecoding",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-javpixel_art-110195",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Train of Thoughts",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/javpixel_art/status/2119885068894110195",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一列高架列车载着乘客各自的心事穿城而过，每节车厢是一个小故事。素材：灰白单色等距城市，剖开的车厢里，乘客举着笑脸牌，旁边是等宽字的心事对话框。手法：作者用 Anatomy 创意编码流程把城市搭成程序化 3D，渲染成等线宽的等距线稿，只用一种灰。",
+      "en": "Idea: an elevated train carries each passenger's private thoughts through the city, every carriage a small story. Elements: a grey-white isometric city; cut-away carriages where riders hold smiley signs beside mono-type thought bubbles. Technique: the maker builds the city as procedural 3D in the Anatomy creative-coding workflow, rendered as even-weight isometric line art in one grey."
+    },
+    "application": {
+      "zh": "生成式插画与品牌动态：把程序化 3D 渲染成单色等距线稿，再用小对话卡片加入叙事",
+      "en": "Generative illustration and brand motion: render procedural 3D as monochrome isometric line art and add tiny dialogue cards for narrative"
+    },
+    "publisher": "Jav (@javpixel_art)",
+    "kind": "social-post",
+    "designer": "Jav",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2119885068894110195",
+      "author": "Jav",
+      "handle": "javpixel_art",
+      "date": "2026-11-09",
+      "lang": "en",
+      "text": "\"Train of Thoughts\" is one of my fav pieces from 2026. \n\nHere's a closer look at how it was made:\n\n1) I used Anatomy as the creative coding workflow to develop the isometric visual style and build the train, tracks, buildings, bridges and street details as procedural 3D geometry.…",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-tamio-164950-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "TM NETWORK – QUANTUM album packaging",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/Tamio/status/2129551680006164950/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“量子”画成模糊、不稳定的色场，再用像素般的硬块切开它。素材：①盒装版：绿、红、蓝涂抹渐变，上压粗体白字“QUANTUM / TMNETWORK”；②外盒、内册与折页：一个巨大的白色 Q 横跨中缝，左侧镜像排出“MUTNAUQ”，右侧排出“UANTUM”，并标有“TOUR2026”；③CD 盒：同一色场，配小号字标。手法：柔和的绘画式模糊被硬边矩形色块打断，形成故障感；全套只用一款粗黑体，Q 的尾巴被定制成破框；折页以 Q 为轴镜像标题，打开时字形恰好合拢。",
+      "en": "Idea: Show a quantum state as blurred, unstable colour fields cut by pixel-like hard blocks. Elements: ① box set: a green, red and blue smeared gradient under bold white \"QUANTUM / TMNETWORK\" ② slipcase, booklet and gatefold: a giant white Q spans the spine, with \"MUTNAUQ\" mirrored on the left, \"UANTUM\" on the right and \"TOUR2026\" ③ CD jewel case: the same field with a small logotype. Technique: soft, painterly blur broken by hard rectangular blocks for a glitch feel; one heavy grotesk across the set, with a custom Q whose tail breaks out; the gatefold mirrors the title around the Q, so the letter closes up when opened."
+    },
+    "application": {
+      "zh": "唱片与套装包装：让一个超大字母横跨折页，标题绕它镜像排开",
+      "en": "Album and box-set packaging: run one oversized letter across the fold and mirror the title around it"
+    },
+    "publisher": "GraphersRock (@Tamio)",
+    "kind": "social-post",
+    "designer": "GraphersRock",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129551680006164950",
+      "author": "GraphersRock",
+      "handle": "Tamio",
+      "date": "2026-12-06",
+      "lang": "en",
+      "text": "Album Cover Design for \nTMNETWORK - \"QUANTUM\"",
+      "hasMedia": true,
+      "photo": 2
+    }
+  },
+  {
+    "id": "x-wadada_kr-734004-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "RESCENE 'Glow Up' WE ver. album packaging",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/wadada_kr/status/2122648650744734004/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把迷你专辑做成少女的手作收藏盒，像蕾丝、缝制标签和香皂一样可触摸。素材：①封面：淡蓝蕾丝点纹底，粉色刺绣感“RESCENE 2nd Mini Album”布标、“Let's glow up!”标签、蕾丝杯垫框住的“glow up”字标、曲目布标；②盒体抽屉：叠放拍立得、带别针和细绳的吊牌；③内容物：蓝色蕾丝CD、心形卡、香皂质感压印“rescene”和“SS”贴纸、拍立得与小卡；④组件总览：各物件尺寸标注排在浅紫点纹底上。手法：把字做成缝线布标和手写体标签，并分层贴在图案底上；字标变成实物（香皂压印、吊牌）；全套统一用蓝、粉配色和蕾丝纹理。",
+      "en": "Idea: Turn the mini album into a girl's handmade keepsake box that feels like lace, sewn labels and soap. Elements: ① cover: pale blue lace dot pattern, pink stitched 'RESCENE 2nd Mini Album' label, a 'Let's glow up!' tag, a 'glow up' wordmark framed by a doily, a tracklist label; ② box with drawer: stacked polaroids, a hang tag with a safety pin and string; ③ contents: a lace-blue CD, a heart card, soap-like embossed 'rescene' and 'SS' stickers, polaroids and photocards; ④ component sheet with sizes on a lilac dot ground. Technique: lettering made as stitched fabric labels and script tags, layered over the pattern; the wordmark turned into objects (soap emboss, hang tag); blue, pink and lace texture across every piece."
+    },
+    "application": {
+      "zh": "专辑与包装设计：把字做成缝线布标、把标志做成香皂压印，让印刷品有手作的触感",
+      "en": "Album and packaging design: set type as stitched fabric labels and emboss the logo like soap so print feels handmade"
+    },
+    "publisher": "WADADA (@wadada_kr)",
+    "kind": "social-post",
+    "designer": "WADADA",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2122648650744734004",
+      "author": "WADADA",
+      "handle": "wadada_kr",
+      "date": "2026-11-17",
+      "lang": "en",
+      "text": "Album Identity Design, Album Art Direction, Physical Album & Packshoot Design for RESCENE 2nd MINI ALBUM <Glow Up> - WE ver. 𖤐\n\nProject Scope\nAlbum Identity Design, Physical Album Design, Promotion design, Graphics. ˋˏᰔᩚˎˊ˗",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-kogisorio-539408-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "感情をサボらない CD packaging for おとなりにぎんが計画",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/kogisorio/status/2124807118964539408/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一束彩虹光的彗星撞进一颗心，把EP标题「感情をサボらない」变成“情绪全力击中”的画面。素材：①封面：棕色底上一颗薄荷绿与粉色手绘心，镭射彗星穿过，白星四散，右下角写着“おとなりにぎんが計画” ②钴蓝色光盘：镭射心形、爆炸星形和音符贴纸，碟片边缘排着罗马字团名 ③封底：镭射光束与四芒星 ④内托：星点填满的淡紫色心形 ⑤侧标（obi）与歌词本：天蓝色星空底，歌词页上点缀浅色的心和彗星。手法：哑光手绘颜料肌理配局部镭射烫印，只把彗星和星星做成镭射；一颗心、一种星形、一道光轨在所有部件里反复出现，文字保持小而克制。",
+      "en": "Idea: A rainbow foil comet smashes into a heart, turning the EP title 感情をサボらない (\"not slacking on feelings\") into feeling hitting full force. Elements: ① cover: a mint-and-pink painted heart on brown, pierced by a holographic comet that scatters white stars, with \"おとなりにぎんが計画\" bottom right ② cobalt disc: foil hearts, starbursts and a music-note heart, with the band name in romaji around the rim ③ back: foil beams and four-point stars ④ tray: a lilac heart filled with stars ⑤ obi and booklet: sky-blue starfield, lyric pages with faint hearts and comets. Technique: matte painted texture plus selective holographic foil, used only on the comet and stars; one heart, one star and one light trail repeat on every part, and the type stays small."
+    },
+    "application": {
+      "zh": "音乐包装、实体周边：在多个部件里重复一个母题，镭射只用在叙事的核心元素上",
+      "en": "Music packaging and merch: repeat one motif on every part, and save the foil for the element that carries the story"
+    },
+    "publisher": "𝗄𝗈𝗀𝗂𝗌𝗈𝗋𝗂𝗈 (@kogisorio)",
+    "kind": "social-post",
+    "designer": "𝗄𝗈𝗀𝗂𝗌𝗈𝗋𝗂𝗈",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2124807118964539408",
+      "author": "𝗄𝗈𝗀𝗂𝗌𝗈𝗋𝗂𝗈",
+      "handle": "kogisorio",
+      "date": "2026-11-23",
+      "lang": "ja",
+      "text": "【work】\nおとなりにぎんが計画(@otnr2gng )3rd EP\n“感情をサボらない”のCDパッケージデザインをしました。",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-maximeheckel-787474",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Procedural painting shader",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/MaximeHeckel/status/2128146667853787474",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一年反复打磨的着色器，把照片与三维场景实时转成笔触有厚度、会受光的油画。素材：①②绿树与云天由大块色斑堆成；③④蓝底上的一个整橙和一个半橙，边缘带绿色笔触光晕；⑤⑥蓝天下白色浪花般的笔触斜向铺开；⑦青绿水面上的黄色花枝；⑧湖岸远山风景，画布边缘呈撕裂状；⑨彩色笔触从中心爆散的抽象漩涡。手法：笔触全部程序生成并分层叠加，从大色块到细点逐层细化，方向随形体走；笔触带厚涂法线，会与光照互动产生颜料肌理；画面边缘用不规则遮罩做出撕边画布。",
+      "en": "Idea: A shader, refined over a year, that turns photos and 3D scenes into oil paint whose strokes have body and catch light. Elements: ①② green trees and cloudy sky built from big daubs; ③④ a whole and a halved orange on blue, edged in green strokes; ⑤⑥ white surf-like strokes sweep diagonally under blue sky; ⑦ yellow blossoms over teal water; ⑧ lakeside hills on a torn-edge canvas; ⑨ an abstract swirl of coloured strokes bursting from the centre. Technique: All strokes are procedural and layered, from broad patches down to fine dabs, angled along the forms; impasto normals let them react to light for paint texture; an irregular mask tears the canvas edges."
+    },
+    "application": {
+      "zh": "生成艺术与品牌视觉：按尺度分层铺笔触，再给笔触加法线受光，营造真实颜料质感",
+      "en": "Generative art and brand visuals: layer strokes by scale, then give them normals that catch light for real paint texture"
+    },
+    "publisher": "Maxime (@MaximeHeckel)",
+    "kind": "social-post",
+    "designer": "Maxime",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128146667853787474",
+      "author": "Maxime",
+      "handle": "MaximeHeckel",
+      "date": "2026-12-02",
+      "lang": "en",
+      "text": "after a year working on this on and off and never being happy with it, my painting shader finally feels right!\n\nall brushstrokes are procedural, layered, and interact with light giving the paint a lovely texturehttps://t.co/ZOjKVSZWT1",
+      "hasMedia": true
+    }
   }
 ];
 
