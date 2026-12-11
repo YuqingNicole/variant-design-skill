@@ -11,6 +11,7 @@ import { showDrafts } from './i18n/translations';
 import type { Locale } from './i18n/locales';
 import { sectionById, sectionPath } from './inspiration-sections';
 import { excerpt, facetHits, groupHits, guideDoc, marks, searchGuides, searchReferences, sectionHit, type GuideDoc, type SearchDoc } from './global-search';
+import { loadSearchIndex } from './global-search-index';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
 
@@ -32,9 +33,8 @@ type Option = { key: string; href: string; group: string; kind: 'reference' | 'g
 const Marked = ({ text, query }: { text: string; query: string }) => <>{marks(text, query).map((part, i) => i % 2 ? <mark key={i}>{part}</mark> : part)}</>;
 const Glyph = ({ d }: { d: string }) => <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
 
-let indexLoading: Promise<SearchDoc[]> | undefined;
-// Fetched once; a failure is forgotten so Retry fetches again.
-export const loadSearchIndex = () => indexLoading ??= import('virtual:inspiration/search').then(m => m.docs, error => { indexLoading = undefined; throw error; });
+
+export { loadSearchIndex } from './global-search-index';
 
 export function GlobalSearch({ language, onClose }: { language: Locale; onClose: () => void }) {
   const l = (k: keyof typeof m) => t(m[k], language), input = useRef<HTMLInputElement>(null), root = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
@@ -60,7 +60,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
           rows.push({ key: 'r:' + doc.id, href: localePath(`/inspiration/${doc.id}`, language), group: g.id, kind: 'reference', title: doc.n, meta: [doc.t, doc.by?.[0] ?? doc.p, doc.pl, ...facetHits(doc, query, language).slice(0, 2)].filter(Boolean).join(' · '), text: note && excerpt(note, query) });
         }
       }
-      if (!isGuide && g.total > g.hits.length) rows.push({ key: 'm:' + g.id, href: localePath(sectionPath(g.id), language) + '?q=' + encodeURIComponent(query), group: g.id, kind: 'more', title: more(g.total, language) });
+      if (!isGuide && g.total > g.hits.length) rows.push({ key: 'm:' + g.id, href: localePath(sectionPath(g.id), language) + '?' + new URLSearchParams({ q: query, search: 'global' }), group: g.id, kind: 'more', title: more(g.total, language) });
       options.push(...rows);
       groups.push({ id: g.id, label, options: rows });
     }

@@ -163,7 +163,7 @@ function noteBlocks(text:string,locale:Locale):{label:string;body:string}[]|null
  if(found.some((h,i)=>i>0&&h.at<=found[i-1].at))return null;
  const blocks=found.map((h,i)=>({label:h.label,body:text.slice(h.start,found[i+1]?found[i+1].at:undefined).trim()}));
  return blocks.every(b=>b.body)?blocks:null}
-export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search);if(p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1)return ensureAll();
+export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search);if(p.get('search')==='global'&&p.get('q'))return loadIndex().catch(()=>{});if(p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1)return ensureAll();
  if(route.startsWith('/browse/'))return loadIndex().then(()=>ensure(references.filter(r=>sectionOf(r)===route.slice(8)).map(r=>r.id)),()=>{});if(route.startsWith('/inspiration/'))return Promise.all([ensure([route.slice(13)]),loadDetailMedia()]).then(()=>{});
  // The home renders from its summary (reference-library.ts) unless the first render lists more: a saved pack, or an authorized submission the summary does not order.
  let saved=false;try{saved=Boolean(localStorage.getItem(packKey))}catch{/* no storage, no pack */}
@@ -177,7 +177,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // counts and tabs come from the summary, so this render is the prerendered one.
  const pending=!indexReady();
  const rows=all.filter(r=>pageOf(r)===page),total=pending?homeSummary.total:rows.length,count=(c:string)=>pending?homeSummary.counts[c]??0:rows.filter(i=>sectionOf(i)===c).length,tabs=pending?sections.filter(s=>homeSummary.counts[s.id]):activeSections(rows),withdrawn=withdrawnReferences.find(r=>r.id===detail);const l=(k:keyof typeof m)=>t(m[k],language),fl=<K extends keyof typeof f>(k:K)=>t(f[k] as Localized<(typeof f)[K]['zh']>,language);// A section is the page's own address (/browse/<id>); a detail opened from one keeps it in `in` so Esc and the arrows stay inside it.
- const [section]=useState(()=>{const id=sectionProp||(detail?new URLSearchParams(location.search).get('in')??'':'');return tabs.some(s=>s.id===id)?id:page});const sectionInfo=sectionById(section);const [query,setQuery]=useState(()=>new URLSearchParams(location.search).get('q')??'');const [prompt,setPrompt]=useState('');const [notice,setNotice]=useState('');const [topic,setTopic]=useState(()=>{const id=new URLSearchParams(location.search).get('topic');return inspirationTopics.some(t=>t.id===id)?id!:''});const activeTopic=inspirationTopics.find(t=>t.id===topic);const [type,setType]=useState(()=>{const id=new URLSearchParams(location.search).get('type');return (sectionInfo?.types??[]).some(v=>v.id===id)?id!:''});const [sort,setSort]=useState(()=>{const s=new URLSearchParams(location.search).get('sort');return sortOf(s)});const [visible,setVisible]=useState(pageSize);
+ const [section]=useState(()=>{const id=sectionProp||(detail?new URLSearchParams(location.search).get('in')??'':'');return tabs.some(s=>s.id===id)||(sectionProp&&new URLSearchParams(location.search).get('search')==='global'&&sectionById(id))?id:page});const sectionInfo=sectionById(section);const [query,setQuery]=useState(()=>new URLSearchParams(location.search).get('q')??'');const [globalScope,setGlobalScope]=useState(()=>new URLSearchParams(location.search).get('search')==='global');const [prompt,setPrompt]=useState('');const [notice,setNotice]=useState('');const [topic,setTopic]=useState(()=>{const id=new URLSearchParams(location.search).get('topic');return inspirationTopics.some(t=>t.id===id)?id!:''});const activeTopic=inspirationTopics.find(t=>t.id===topic);const [type,setType]=useState(()=>{const id=new URLSearchParams(location.search).get('type');return (sectionInfo?.types??[]).some(v=>v.id===id)?id!:''});const [sort,setSort]=useState(()=>{const s=new URLSearchParams(location.search).get('sort');return sortOf(s)});const [visible,setVisible]=useState(pageSize);
  // `page` is a detail opened by its own address; `modal` is one opened from the grid over it.
  const [open,setOpen]=useState<{id:string;mode:'page'|'modal'}|null>(()=>rows.some(i=>i.id===detail)?{id:detail,mode:'page'}:null);
  const requestedOpen=useRef(open);
@@ -216,20 +216,31 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // The default is Curated (src/curated-order.ts: library score, freshness, no long runs of one section, tag, author or gallery);
  // Recently added sorts by the commit that first collected each reference, not its later review date. `?sort=curated` is the
  // editorial (file) order, as it always was, so old links keep working.
- // A query matches the notes too, so it asks for every record; until they arrive only the name and tag of an unfetched reference count.
+ // A global handoff matches the compact index, not the local page filter; load full records only for cards we show.
+ const globalQuery=globalScope?query.trim():'';
+ const [findGlobal,setFindGlobal]=useState<((query:string,locale:Locale)=>Set<string>)|null>(null),[globalFailed,setGlobalFailed]=useState(false);
+ useEffect(()=>{if(!globalQuery||findGlobal)return;let live=true;
+  Promise.all([import('./global-search-index').then(m=>m.loadSearchIndex()),import('./global-search'),loadIndex()]).then(([docs,m])=>{
+   if(live)setFindGlobal(()=>(query:string,locale:Locale)=>new Set(m.searchReferences(docs,query,{locale,drafts:showDrafts}).map(h=>h.item.id)));
+  },()=>{if(live)setGlobalFailed(true)});
+  return()=>{live=false};
+ },[Boolean(globalQuery),findGlobal]);
+ const globalIds=useMemo(()=>globalQuery&&findGlobal?findGlobal(globalQuery,language):null,[globalQuery,findGlobal,language]);
+ const globalWaiting=Boolean(globalQuery&&(!globalIds||pending));
+ // A local query also searches full notes, so it still uses the existing full-record path.
  const q=query.trim().toLowerCase(),text=(r:Row)=>{const full=referenceOf(r.id);return (full?[full.name,full.tag,full.publisher,...Object.values(full.focus),...Object.values(full.application)]:[r.name,r.tag]).join(' ').toLowerCase()};
- const matches=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(!q||text(r).includes(q)));
+ const matches=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(globalQuery?Boolean(globalIds?.has(r.id)):!q||text(r).includes(q)));
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
  const results=useMemo(()=>pending?matches:sort==='checked'?[...matches].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)):sort==='name'?[...matches].sort((a,b)=>a.name.localeCompare(b.name)):sort==='curated'?matches:sort==='added'?[...matches].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)):curatedOrder(matches,sectionOf),[matches.map(r=>r.id).join(' '),sort,pending]);
  // Cards render from records or first-page cards; the rows on screen with neither ask for their section, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
- const counted=pending&&matches.length===rows.length?total:results.length;
- const pages=Math.max(1,Math.ceil(counted/perPage)),pageAt=Math.min(pageNo,pages),pageResults=results.slice((pageAt-1)*perPage,pageAt*perPage);
+ const counted=globalWaiting?0:pending&&matches.length===rows.length?total:results.length;
+ const pages=Math.max(1,Math.ceil(counted/perPage)),pageAt=globalWaiting?pageNo:Math.min(pageNo,pages),pageResults=results.slice((pageAt-1)*perPage,pageAt*perPage);
  const pageLength=pending?Math.max(0,Math.min(perPage,counted-(pageAt-1)*perPage)):pageResults.length;
  const shown=pageResults.slice(0,visible),cards=shown.flatMap(r=>cardOf(r.id)??[]),missing=shown.filter(r=>!cardOf(r.id)).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
  useEffect(()=>{if(missing&&open?.mode!=='page')ensure(missing.split(' '))},[missing,open?.mode]);
- useEffect(()=>{if(q)ensureAll()},[q]);
+ useEffect(()=>{if(q&&!globalQuery)ensureAll()},[q,globalQuery]);
  // The reader's first touch, key, focus or scroll fetches the index (once), so whatever they do next has every row.
  useEffect(()=>{if(indexReady())return;const intents=['pointerdown','keydown','touchstart','focusin','scroll','wheel'],go=()=>{stop();void loadIndex().catch(()=>{})},stop=()=>intents.forEach(e=>removeEventListener(e,go,true));
   intents.forEach(e=>addEventListener(e,go,{capture:true,passive:true}));return stop},[]);
@@ -243,7 +254,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  async function copy(){try{await navigator.clipboard.writeText(prompt);setNotice(l('copied'))}catch{setNotice(l('copyManually'))}}
  useEffect(()=>{if(detail&&!withdrawn&&!all.some(i=>i.id===detail))history.replaceState(null,'',localePath('/',language)+location.search)},[detail]);
  // A section with no reference has no page; its address falls back to the feed instead of showing the feed twice.
- useEffect(()=>{if(sectionProp&&!tabs.some(s=>s.id===sectionProp))history.replaceState(null,'',localePath('/',language)+location.search)},[]);
+ useEffect(()=>{if(sectionProp&&!globalQuery&&!tabs.some(s=>s.id===sectionProp))history.replaceState(null,'',localePath('/',language)+location.search)},[]);
  const pushed=useRef(false),returnTo=useRef<{x:number;y:number;opener:HTMLElement|null}|null>(null),afterClose=useRef<(()=>void)|null>(null);
  const fromGrid=useRef(!detail),dialogRef=useRef<HTMLDialogElement>(null);
  const remember=()=>{returnTo.current={x:scrollX,y:scrollY,opener:document.activeElement instanceof HTMLElement?document.activeElement:null}};
@@ -251,11 +262,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   const valid=referencesFor(language).some(i=>i.id===id&&pageOf(i)===page);if(valid&&fromGrid.current&&!returnTo.current)remember();
   const next=valid?{id,mode:fromGrid.current?'modal' as const:'page' as const}:null;requestedOpen.current=next;
   const apply=()=>transition(()=>{setOpen(next&&referenceOf(next.id)?next:null);
-   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setSort(sortOf(s));setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
+   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setGlobalScope(params.get('search')==='global');setSort(sortOf(s));setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
   // Whatever happens to the fetch, the visitor's Back press is answered: a detail whose record never arrives leaves the grid in place.
   if(next&&!(referenceOf(next.id)&&detailMedia()))Promise.all([ensure([next.id]),loadDetailMedia()]).then(()=>{if(requestedOpen.current===next)apply()},()=>{if(requestedOpen.current===next)apply()});else apply();
  };addEventListener('popstate',onPop);return()=>removeEventListener('popstate',onPop)},[]);
- useEffect(()=>{const url=new URL(location.href);for(const [key,value] of Object.entries({topic,type:sectionInfo?.types?type:'',q:query,sort:sort==='default'?'':sort,page:pageAt>1?String(pageAt):''})){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(history.state,'',url.pathname+url.search+url.hash)},[topic,type,query,sort,pageAt]);
+ useEffect(()=>{const url=new URL(location.href);for(const [key,value] of Object.entries({topic,type:sectionInfo?.types?type:'',q:query,search:globalQuery?'global':'',sort:sort==='default'?'':sort,page:pageAt>1?String(pageAt):''})){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(history.state,'',url.pathname+url.search+url.hash)},[topic,type,query,globalQuery,sort,pageAt]);
  const inQuery=(drop=false)=>{const p=new URLSearchParams(location.search);if(drop||!section)p.delete('in');else p.set('in',section);const q=p.toString();return q?'?'+q:''};
  // A pointer over a card or focus on it starts fetching what its detail needs, so opening it seldom waits.
  const prefetchDetail=(id:string)=>{void ensure([id]);void loadDetailMedia()};
@@ -393,7 +404,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // On its own page (Videos) the types are the page's only categories, in the place of the Inspiration tabs.
  const countLine=<p className="inspiration-count" role="status" ref={countRef} tabIndex={-1}>{counted} {l('references')}</p>;
  const sortOptions=<><option value="default">{l('curated')}</option><option value="added">{l('added')}</option><option value="curated">{l('original')}</option><option value="checked">{l('recent')}</option><option value="name">{l('byName')}</option></>;
- const clearAll=()=>filter(()=>{setTopic('');setType('');setQuery('')});
+ const clearQuery=()=>{setQuery('');setGlobalScope(false)};
+ const clearAll=()=>filter(()=>{setTopic('');setType('');clearQuery()});
  const typeRow=<div className={`insp-types${page?' insp-types-main':''}`} role="group" aria-label={l('videoType')}>{[{id:'',name:{zh:'全部',en:'All'}},...(sectionInfo?.types??[]).filter(v=>rows.some(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id))].map(v=><button key={v.id||'all'} type="button" aria-pressed={type===v.id} onClick={()=>{scrollTo({top:0,behavior:'instant'});filter(()=>setType(v.id))}}>{t(v.name,language)} <small aria-hidden="true">{rows.filter(r=>sectionOf(r)===section&&(!v.id||videoTypeOf(r)===v.id)).length}</small></button>)}</div>;
  // On Videos the handle line names the type too, but only in the All view (the type tabs already filter the rest).
  const typeNameOf=(item:Drawn)=>page&&!type?sectionInfo?.types?.find(v=>v.id===videoTypeOf(item))?.name:undefined;
@@ -412,19 +424,20 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   <div className="insp-bar"><div className="site-shell">
    {page?typeRow:<nav className="insp-pills" aria-label={l('refType')} ref={pillsRef}>{[{id:'',name:{zh:'全部',en:'All'}},...tabs].map(c=><a key={c.id||'all'} href={localePath(sectionPath(c.id),language)} aria-current={section===c.id?'page':undefined} onPointerEnter={prefetch} onFocus={prefetch} onTouchStart={prefetch}>{t(c.name,language)} <small aria-hidden="true">{c.id?count(c.id):total}</small></a>)}</nav>}
    
-   <label className="insp-search"><Icon d={icons.search}/><span className="insp-visually-hidden">{l('search')}</span><input ref={searchRef} type="search" value={query} onChange={e=>{setQuery(e.target.value);setVisible(pageSize);setPageNo(1)}} placeholder={l('searchHint')}/></label>
+   <label className="insp-search"><Icon d={icons.search}/><span className="insp-visually-hidden">{l('search')}</span><input ref={searchRef} type="search" value={query} onChange={e=>{setQuery(e.target.value);if(!e.target.value.trim())setGlobalScope(false);setVisible(pageSize);setPageNo(1)}} placeholder={l('searchHint')}/></label>
    <select aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>
   </div>{sectionInfo?.types&&!page&&<div className="site-shell">{typeRow}</div>}</div>
   <section className="site-shell insp-body">
    {/* Phones: results of a search or topic get the query chip and the sort as text tabs, as a notes app's results page does; desktop keeps both in the bar. */}
    {(query||activeTopic||page)&&<div className="insp-result-bar">
-    {query&&<button type="button" className="insp-query-chip" aria-label={`${l('clearSearch')}：${query}`} onClick={()=>filter(()=>setQuery(''))}>{l('searching')}：{query}<Icon d={icons.close}/></button>}
-    {page&&countLine}
+    {query&&<button type="button" className="insp-query-chip" aria-label={`${l('clearSearch')}：${query}`} onClick={()=>filter(clearQuery)}>{l('searching')}：{query}<Icon d={icons.close}/></button>}
+    {page&&!globalWaiting&&countLine}
     <div className="insp-result-sort" role="radiogroup" aria-label={l('sort')}>{([['default','curated'],['added','added'],['curated','original'],['checked','recent'],['name','byName']] as const).map(([value,key])=><button key={value} type="button" role="radio" aria-checked={sort===value} onClick={()=>filter(()=>setSort(value))}>{l(key)}</button>)}</div>
     {page&&<select className="insp-result-select" aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>}
    </div>}
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
-   {!page&&countLine}
+   {!page&&!globalWaiting&&countLine}
+   {globalWaiting&&(globalFailed?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}
    <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':''}`}>{cards.map(item=>{const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),authorized=permissionOf(item);return <li key={item.id} className={`insp-card${media?' insp-vcard':''}`} data-added-at={item.addedAt}>
     <a className={`insp-card-open${media||yt||pv?.poster||pf?' insp-vcard-open':''}${fills(media)||yt||fills(pv?.poster)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} style={{viewTransitionName:open?.mode==='modal'&&open.id===item.id?'none':`ref-${item.id}`}} aria-label={`${item.name}：${t(item.focus,language)}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
      <ReferenceCover item={item} locale={language}/>{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
@@ -441,11 +454,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     {pageList.map((n,i)=><span key={n} className="insp-page-slot">{i>0&&n-pageList[i-1]>1&&<span className="insp-page-gap" aria-hidden="true">…</span>}<button type="button" aria-label={fl('pageN')(n)} aria-current={n===pageAt?'page':undefined} onClick={()=>goToPage(n)}>{n}</button></span>)}
     <button type="button" disabled={pageAt>=pages} onClick={()=>goToPage(pageAt+1)}><span>{l('pageNext')}</span><Icon d={icons.next}/></button>
    </nav>}
-   {counted===0&&!page&&<p className="inspiration-empty">{l('noMatches')} <button type="button" onClick={clearAll}>{l('clear')}</button></p>}
-   {counted===0&&page&&<div className="inspiration-empty" role="status">
+   {!globalWaiting&&counted===0&&!page&&<p className="inspiration-empty">{l('noMatches')} <button type="button" onClick={clearAll}>{l('clear')}</button></p>}
+   {!globalWaiting&&counted===0&&page&&<div className="inspiration-empty" role="status">
     <p className="insp-empty-title">{query?fl('noMatch')(query):l('noMatches')}</p><p>{t(screen.emptyHint,language)}</p>
     
-    <ul className="insp-empty-types">{(sectionInfo?.types??[]).filter(v=>rows.some(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id)).map(v=><li key={v.id}><button type="button" onClick={()=>filter(()=>{setQuery('');setType(v.id)})}>{t(v.name,language)} <small>{rows.filter(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id).length}</small></button></li>)}</ul><div className="insp-empty-actions"><button type="button" onClick={clearAll}>{l('clear')}</button></div>
+    <ul className="insp-empty-types">{(sectionInfo?.types??[]).filter(v=>rows.some(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id)).map(v=><li key={v.id}><button type="button" onClick={()=>filter(()=>{clearQuery();setType(v.id)})}>{t(v.name,language)} <small>{rows.filter(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id).length}</small></button></li>)}</ul><div className="insp-empty-actions"><button type="button" onClick={clearAll}>{l('clear')}</button></div>
    </div>}
    {tail}
    <section className="content-closing"><h2>{l('closing')}</h2><a className="content-button" href={localePath('/docs',language)}>{l('install')}</a>{showCases&&<a className="content-secondary" href={localePath('/cases',language)}>{l('studies')}</a>}<p className="inspiration-count">{l('checked')}</p></section>
@@ -454,6 +467,6 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   <dialog ref={dialogRef} className="insp-dialog" aria-label={openItem?.name} onCancel={e=>{e.preventDefault();close()}} onKeyDown={e=>{if(e.target instanceof HTMLTextAreaElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof Element&&e.target.closest('video,iframe'))return;if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}}} onClick={e=>{if(e.target===e.currentTarget)close()}}>{open?.mode==='modal'&&openItem&&detailView(openItem,false)}</dialog>
   {docked&&createPortal(<div className="search-dock content-page"><button type="button" className="insp-search-open" aria-haspopup="dialog" aria-label={query?`${l('search')}：${query}`:l('search')} onClick={openSearch}><Icon d={icons.search}/><span className={query?'':'search-dock-placeholder'}>{query||l('searchPlaceholder')}</span></button></div>,document.body)}
   {searching&&Sheet&&<Sheet language={language} query={query} topics={page?[]:inspirationTopics}
-   onSearch={q=>fromSheet(()=>{setQuery(q);setTopic('')})} onTopic={id=>fromSheet(()=>{setTopic(id);setQuery('')})} onClose={()=>setSearching(false)}/>}
+   onSearch={q=>fromSheet(()=>{setGlobalScope(false);setQuery(q);setTopic('')})} onTopic={id=>fromSheet(()=>{setTopic(id);clearQuery()})} onClose={()=>setSearching(false)}/>}
   <SiteFooter language={language}/></main>
 }

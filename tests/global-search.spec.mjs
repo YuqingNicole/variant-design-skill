@@ -74,3 +74,25 @@ test('on a phone the search is a 44px icon in the header and opens over the whol
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
  await page.getByRole('button',{name:'关闭'}).click();await expect(panel).toHaveCount(0);
 });
+
+test('show all uses the same bilingual match set in the section, even after reload',async({page})=>{
+ const {importTs}=await import('../website/scripts/ts-module.mjs');
+ const {readLibrary,searchIndex}=await import('../website/scripts/inspiration-split.mjs');
+ const src=new URL('../website/src/',import.meta.url).pathname;
+ const [{searchReferences},{sectionOf}]=await Promise.all([importTs(src+'global-search.ts'),importTs(src+'inspiration-sections.ts')]);
+ const query='深色web',docs=await searchIndex(readLibrary().items,sectionOf);
+ const expected=searchReferences(docs,query,{locale:'zh',drafts:false}).filter(h=>h.item.s==='interface').map(h=>'/zh/inspiration/'+h.item.id).sort();
+ expect(expected.length).toBeGreaterThan(5);
+ expect(expected.length).toBeLessThanOrEqual(30);
+ await page.goto('/zh');await hydrated(page);await page.getByRole('button',{name:'搜索全站'}).click();
+ await page.getByRole('combobox',{name:'搜索全站'}).fill(query);
+ const more=page.locator('a.gs-more[href^="/zh/browse/interface?"]');
+ await expect(more).toHaveText('在该分区查看全部 '+expected.length+' 条');
+ await more.click();
+ await expect(page).toHaveURL(/\/zh\/browse\/interface\?.*search=global/);
+ const links=page.locator('.insp-card-open');
+ const sameIds=async()=>expect.poll(async()=>links.evaluateAll(a=>a.map(x=>x.getAttribute('href')).sort())).toEqual(expected);
+ await sameIds();await page.reload();await sameIds();
+ await page.locator('.insp-search input').fill('');
+ await expect(page).not.toHaveURL(/search=global/);
+});
