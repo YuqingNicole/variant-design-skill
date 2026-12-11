@@ -259,4 +259,9 @@ test('a site capture stuck on a loader is an error, not a score', async () => {
   const dep = { page: async url => ({ status: 200, url, html: '<title>Loader</title>' }), screenshot: async () => ({ file: '/s.png', moved: [null, false, false], loader: 'stuck' }), ask: async () => { asked.push(1); return '{}'; } };
   await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, dep, '/tmp'), /only a loader/);
   assert.equal(asked.length, 0);
+  // The control: a capture whose loader cleared is screened as usual.
+  const cleared = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: 'cleared' }), ask: async () => { asked.push(1); return JSON.stringify({ vetoes: [], scores: Object.fromEntries(['concept', 'craft', 'originality', 'hierarchy', 'consistency', 'learnability'].map(k => [k, { score: 4, reason: `${k} line` }])), accept: true, name: 'Loader', tag: 'Studio', focus: { zh: '想法：一页讲完', en: 'Idea: one page' }, application: { zh: '工作室首页', en: 'Studio homepages' } }); } };
+  const done = await screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, cleared, '/tmp');
+  assert.equal(asked.length, 1);
+  assert.ok(Number.isFinite(done.total));
 });
