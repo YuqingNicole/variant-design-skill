@@ -1,0 +1,50 @@
+/* Site-wide search dialog (GlobalSearch.tsx). One quiet sheet over a dimmed page: a large field, results in labelled groups,
+   names in the display serif and details in small sans. Listed in site-styles.ts like every stylesheet; the dialog code loads on demand. */
+.gs-layer.content-page{position:fixed;inset:0;z-index:60;min-height:0;padding:min(12vh,120px) 16px 16px;display:flex;justify-content:center;align-items:flex-start;background:var(--site-scrim);animation:gs-fade .16s ease-out}
+.gs-panel{display:flex;flex-direction:column;width:min(720px,100%);max-height:min(680px,calc(100dvh - 2 * min(12vh,120px)));background:var(--site-paper);color:var(--site-ink);border-radius:var(--radius-panel);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.18);animation:gs-rise .2s cubic-bezier(.2,.8,.2,1)}
+.gs-field{display:flex;align-items:center;gap:12px;padding:0 12px 0 20px;border-bottom:1px solid var(--site-line);color:var(--site-muted)}
+.gs-field svg{flex:none}
+.gs-field input{flex:1;min-width:0;height:64px;border:0;background:none;color:var(--site-ink);font:inherit;font-size:20px;letter-spacing:-.01em}
+.gs-field input:focus{outline:none}
+.gs-field input::placeholder{color:var(--site-muted)}
+.gs-field input::-webkit-search-cancel-button{display:none}
+.gs-close{flex:none;min-width:44px;min-height:44px;border:0;border-radius:var(--radius-control);background:none;color:var(--site-muted);font-family:var(--font-mono);font-size:11px;cursor:pointer}
+.gs-close span{padding:4px 6px;border-radius:4px;background:var(--site-surface)}
+.gs-close:hover{color:var(--site-ink)}
+:is(.gs-close,.gs-chips button,.gs-retry,.gs-option):focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
+.gs-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 8px 12px}
+.gs-start{padding:16px 12px 8px}
+.gs-start>p:first-child{margin:0 0 20px;color:var(--site-muted);font-size:14px;line-height:1.6}
+.gs-label{margin:0;padding:14px 12px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--site-muted)}
+.gs-start .gs-label{padding:0 0 10px}
+.gs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gs-chips button{min-height:36px;padding:0 14px;border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
+.gs-chips button:hover{background:var(--site-wash)}
+.gs-option{display:grid;gap:2px;padding:10px 12px;border-radius:var(--radius-card);color:var(--site-ink);text-decoration:none;scroll-margin:8px}
+.gs-option[aria-selected=true]{background:var(--site-surface)}
+.gs-title{font-family:var(--font-display);font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.gs-meta{font-size:13px;color:var(--site-muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gs-text{font-size:13px;line-height:1.5;color:var(--site-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gs-option mark{background:none;color:var(--site-ink);font-weight:600}
+.gs-more .gs-title{font-family:inherit;font-size:14px;color:var(--site-muted)}
+.gs-more .gs-title::after{content:" →"}
+.gs-more[aria-selected=true] .gs-title{color:var(--site-ink)}
+.gs-note{margin:0;padding:20px 12px;color:var(--site-muted);font-size:14px}
+.gs-retry{margin-left:8px;min-height:36px;padding:0 12px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;cursor:pointer}
+.gs-empty{padding:32px 12px 24px;text-align:center;color:var(--site-muted);font-size:14px}
+.gs-empty p{margin:0}
+.gs-empty .gs-empty-title{margin-bottom:6px;font-family:var(--font-display);font-size:20px;color:var(--site-ink)}
+.gs-foot{margin:0;padding:10px 20px;border-top:1px solid var(--site-line);font-size:12px;color:var(--site-muted)}
+.gs-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes gs-fade{from{opacity:0}}
+@keyframes gs-rise{from{opacity:0;transform:translateY(-8px) scale(.99)}}
+@media(prefers-reduced-motion:reduce){.gs-layer,.gs-panel{animation:none}}
+/* Phones: the dialog is the whole screen, the field at the top, keyboard hints dropped. */
+@media(max-width:650px){
+ .gs-layer.content-page{padding:0;background:var(--site-paper)}
+ .gs-panel{width:100%;max-height:none;height:100dvh;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
+ .gs-field{padding-left:16px}
+ .gs-field input{height:56px;font-size:17px}
+ .gs-foot{display:none}
+ .gs-title{font-size:18px}
+}

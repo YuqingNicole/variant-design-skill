@@ -94,6 +94,8 @@ test('integrated B keeps a mobile action, navigation, brief on language change, 
   await page.goto('/workbench');
   await page.locator('.site-wordmark').focus();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Search the site' })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Connect' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Switch to Chinese' })).toBeFocused();
