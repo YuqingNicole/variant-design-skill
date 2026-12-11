@@ -1801,7 +1801,8 @@ test('a portfolio post: the platform cover on the card, credit and a link out on
  const names={behance:'Behance',dribbble:'Dribbble','figma-community':'Figma 社区'},entry=entries[0],p=entry.portfolio;
  for(const colorScheme of ['light','dark'])for(const width of [1440,390]){
   await page.emulateMedia({colorScheme});await page.setViewportSize({width,height:width>800?900:844});
-  await page.goto('/zh/browse/design-motion?type=branding');await hydrated(page);
+  // The Branding type outgrows one page of 30 (batch 7, 2026-12-12), so every card is mounted before the post is looked for.
+  await page.goto('/zh/browse/design-motion?type=branding');await pressLoadMore(page,{all:true});
   const card=page.locator('.insp-card',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
   await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
   await expect(card.locator('.insp-card-meta small')).toHaveText(`${p.maker} · ${names[p.platform]}`);
