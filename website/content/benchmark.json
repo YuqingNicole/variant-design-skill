@@ -4204,6 +4204,62 @@
         "handle": "byaiden_vu",
         "likes": 160
       }
+    },
+    {
+      "id": "x-2119720404960903540",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a blurry handheld phone recording of a screen, no finished design or motion piece (Spending as work hours, in the library since 2026-11-11; the 2026-12-03 re-score accepted it at 39/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2119720404960903540",
+        "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
+        "handle": "uxuisavitskiy"
+      }
+    },
+    {
+      "id": "x-2112507370496741468",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a blurry handheld phone recording of an app, filmed outdoors, posted as work in progress (\"wip core pack\") (Core Pack widgets, in the library since 2026-11-02; library score 27/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2112507370496741468",
+        "url": "https://x.com/24QWapp/status/2112507370496741468",
+        "handle": "24QWapp"
+      }
+    },
+    {
+      "id": "x-2055889315801018438",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a laptop screen filmed at an angle, washed out under a caption overlay; the site itself cannot be seen up close (Silencio: an agency site of 3D shelf products, built with Claude, in the library since 2026-12-02; library score 35/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2055889315801018438",
+        "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
+        "handle": "Oluwaphilemon1"
+      }
+    },
+    {
+      "id": "x-2112573858754494746",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a handheld phone recording of a shader experiment, not a finished piece (Procedural grass, in the library since 2026-11-02; library score 27/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2112573858754494746",
+        "url": "https://x.com/MSchwaibold/status/2112573858754494746",
+        "handle": "MSchwaibold"
+      }
     }
   ]
 }

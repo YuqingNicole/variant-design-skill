@@ -58,7 +58,8 @@ test('Videos entries use the current tags, and the AI marker is a plain true, re
   for (const r of videos) assert.ok([...TAGS, CODE_TAG].includes(r.tag), `${r.id}: ${r.tag}`);
   for (const r of refs.filter(r => 'ai' in r)) assert.equal(r.ai, true, r.id);
   // The 2026-12-02 AI design batch (#394), the two image posts accepted from its review band, and the earlier owner-added post.
-  const aiDesign = ['x-yanliudesign-611902', 'x-soontiago-287739', 'x-saragordic-798589', 'x-oluwaphilemon1-018438', 'x-gaanasrini-859194', 'x-dari_designs-460083',
+  // Silencio (x-oluwaphilemon1-018438) left the batch on 2026-12-12, taken down as a laptop screen filmed at an angle.
+  const aiDesign = ['x-yanliudesign-611902', 'x-soontiago-287739', 'x-saragordic-798589', 'x-gaanasrini-859194', 'x-dari_designs-460083',
     'x-emishonowayi-284884', 'x-dari_designs-568987-02', 'x-jameygannon-101747-03', 'x-jaimintf-959134'];
   for (const id of aiDesign) { const r = refs.find(r => r.id === id); assert.ok(r, id); assert.equal(r.ai, true, id); assert.notEqual(sectionOf(r), 'videos', id); }
   // Second's post only documents the brand of an AI product and never says AI made it, so it stays unmarked.
