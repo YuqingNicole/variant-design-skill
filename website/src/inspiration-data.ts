@@ -14324,8 +14324,8 @@ export const inspirationItems = [
     "url": "https://x.com/glamgraph_d/status/2122315677625454963/photo/2",
     "source": "link-only",
     "focus": {
-      "zh": "想法：作字作品集，收语源有趣的日语词，让字形演出词义或来历。素材：灰纸黑墨，“超ド級”“髑髏”“破天荒”“曼珠沙華”等大字撑满版面，旁边是竖排小号语源注释。手法：粗黑作字占满页面，注释排成统一窄栏。展示的是第 2 张图。",
-      "en": "Idea: a book of custom lettering for Japanese words with curious etymologies, each drawn to act out its meaning or origin. Elements: black ink on grey paper; big words such as \"超ド級\", \"髑髏\", \"破天荒\" and \"曼珠沙華\" fill the pages beside small vertical etymology notes. Technique: heavy lettering takes the page and the notes sit in one narrow, fixed column. The card shows picture 2."
+      "zh": "想法：作字作品集，让每个日语词的字形演出它的语源。素材：灰纸黑墨，“超ド級”“髑髏”等大字配竖排小注。手法：粗黑作字占满页面，注释排成统一窄栏。展示第 2 张图。",
+      "en": "Idea: a lettering book where each Japanese word acts out its etymology. Elements: black ink on grey paper; words like \"超ド級\" and \"髑髏\" beside small vertical notes. Technique: heavy lettering fills the page; notes keep one narrow column. Shows picture 2."
     },
     "application": {
       "zh": "编辑设计与标题作字：让笔画从词义或语源来，再配一栏格式统一的小号注释",
@@ -14362,8 +14362,8 @@ export const inspirationItems = [
     "url": "https://x.com/__i_hinata/status/2130610416296526171/photo/1",
     "source": "link-only",
     "focus": {
-      "zh": "想法：让文字在水流里漂散、重排，做成一台看得见的文字循环装置。素材：A2 亚克力水槽、蓝光下漂浮的假名汉字、墙上三张 A2 成品。手法：字印在水溶纸上放进水槽，纸纤维散开后字迹随水流重排，再用纸把字转印下来。展示的是第 1 张图。",
-      "en": "Idea: let text drift and regroup in flowing water, as a type circulation device you can watch. Elements: an A2 acrylic tank; kana and kanji floating under blue light; three finished A2 sheets on the wall. Technique: text printed on water-soluble paper goes into the tank, the fibres dissolve, the characters rearrange in the current, and paper laid on the water takes them back off. The card shows picture 1."
+      "zh": "想法：让文字在水流里漂散、重排的装置。素材：A2 水槽、水中的假名汉字、A2 成品。手法：字印在水溶纸上，纸在水里散开后字迹随水流重排，再用纸转印下来。展示第 1 张图。",
+      "en": "Idea: a device where text drifts and regroups in flowing water. Elements: an A2 tank, kana and kanji in the water, finished A2 sheets. Technique: type on water-soluble paper dissolves loose in the tank, drifts, and is lifted off onto fresh paper. Shows picture 1."
     },
     "application": {
       "zh": "实验排版与展览：用水流这样的物理过程代替网格来排字，再把结果转印成成品",
@@ -14400,8 +14400,8 @@ export const inspirationItems = [
     "url": "https://x.com/aosorayuri24/status/2129500831213130101",
     "source": "link-only",
     "focus": {
-      "zh": "想法：把画集做成只能“隔窗观察”的箱庭，呼应封面的“FOR OBSERVATION ONLY”。素材：白底三叶草封面；内页中间开窗，露出下一页的小天使；硫酸纸衬页。手法：作者写明用了烫箔、空押、8 处刀模开窗和硫酸纸，开窗对准下一页的画，翻页就是一次窥看。",
-      "en": "Idea: an artbook made as a box garden you may only look into, matching \"FOR OBSERVATION ONLY\" on the cover. Elements: a white clover cover; pages with a window onto a small angel on the next page; tracing-paper interleaves. Technique: the maker lists foil, blind embossing, eight die-cut windows and tracing paper; each window lines up with the next spread, so a page turn is a peek."
+      "zh": "想法：只能“隔窗观察”的画集，呼应封面的“FOR OBSERVATION ONLY”。素材：三叶草封面，开窗露出下一页的小天使，硫酸纸衬页。手法：烫箔、空押和 8 处刀模开窗，窗口对准下一页的画。",
+      "en": "Idea: an artbook you may only look into, as its cover says: \"FOR OBSERVATION ONLY\". Elements: a clover cover, windows onto angels on the next page, tracing-paper leaves. Technique: foil, blind embossing and eight die-cut windows lined up with the next spread."
     },
     "application": {
       "zh": "画集与独立出版：用刀模开窗对准下一页的画，让翻页变成窥看和揭晓",
@@ -14437,8 +14437,8 @@ export const inspirationItems = [
     "url": "https://x.com/takemeout/status/2128103445026808073/photo/1",
     "source": "link-only",
     "focus": {
-      "zh": "想法：葡萄牙语词的手写字明信片，荧光粉和绿两色孔版印刷，近看网点和套印就是看点。素材：“Dengo”等线描花体和粗体泡泡字。手法：粉叠绿，重叠处成了深色描边；浅粉用网点；绿色错位当投影；字身留纸白做高光。展示的是第 1 张图。",
-      "en": "Idea: lettering postcards of Portuguese words in fluorescent pink and green riso, where the dots and overprints up close are the point. Elements: monoline flourishes such as \"Dengo\" and bold bubble letters. Technique: pink over green makes a dark outline where they overlap; halftone gives the light pink; an offset green makes the shadow; paper-white gaps act as highlights. The card shows picture 1."
+      "zh": "想法：荧光粉和绿两色孔版的手写字明信片，看点是网点和套印。素材：“Dengo”等花体和泡泡字。手法：粉叠绿成了深色描边；浅粉用网点；绿色错位当投影。展示第 1 张图。",
+      "en": "Idea: lettering postcards in pink and green riso, where dots and overprints are the point. Elements: script like \"Dengo\" and bubble letters. Technique: pink over green makes a dark outline; halftone gives light pink; offset green makes the shadow. Shows picture 1."
     },
     "application": {
       "zh": "双色孔版与字体印刷品：让两色叠印处当第三色和描边，用网点做浅色",
@@ -14475,8 +14475,8 @@ export const inspirationItems = [
     "url": "https://x.com/mynameis_bean_/status/2125610497278103955/photo/3",
     "source": "link-only",
     "focus": {
-      "zh": "想法：把写真集封面上的“愛花”写成像缎带一样飘的字。素材：铅笔草稿、单线骨架、标出正反面的上色稿，和用粉白黄三色真缎带摆出的成品照片。手法：先写连笔单线，再把每一笔加宽成会在转折处翻面、打圈的带子，最后用真缎带摆出来拍。展示的是第 3 张图。",
-      "en": "Idea: \"愛花\" on a photobook cover, written as lettering that flutters like ribbon. Elements: a pencil sketch, a single-line skeleton, a colour pass marking front and back faces, and a photo of the letters laid out in real pink, white and yellow ribbon. Technique: write a connected single line, widen each stroke into a band that flips and loops at the turns, then build it in real ribbon and photograph it. The card shows picture 3."
+      "zh": "想法：把写真集封面上的“愛花”写成飘动的缎带。素材：铅笔草稿、单线骨架、标出正反面的上色稿、真缎带摆拍。手法：把连笔单线加宽成在转折处翻面的带子，再用粉白黄真缎带摆出来拍。展示第 3 张图。",
+      "en": "Idea: \"愛花\" for a photobook cover, written as fluttering ribbon. Elements: a sketch, a single-line skeleton, a front-and-back colour pass, a photo in real ribbon. Technique: widen one line into a band that flips at the turns, then build it in pink, white and yellow ribbon. Shows picture 3."
     },
     "application": {
       "zh": "封面与标题字：先写单线骨架，再加宽成会翻面的带子，最后用实物摆出来拍",
