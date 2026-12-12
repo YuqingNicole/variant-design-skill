@@ -4175,50 +4175,6 @@
       "input": "fresh capture (site-capture.mjs, 3 screens)",
       "by": "library re-score 2026-12-03"
     },
-    "x-24qwapp-741468": {
-      "rubric": "product",
-      "band": "review",
-      "total": 27,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "clarity": {
-          "score": 3,
-          "reason": "The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy."
-        },
-        "craft": {
-          "score": 3,
-          "reason": "The playful sticker look holds together and the pill buttons are clean, but the frames are blurry phone footage and the small text and overlapping parts can't be judged up close."
-        },
-        "interaction": {
-          "score": 3,
-          "reason": "Dragging the pack with a finger seems to move it and the stickers around it, which makes the purchase feel physical, but no feedback or state change can be seen beyond that."
-        },
-        "consistency": {
-          "score": 3,
-          "reason": "One collage look runs across all the elements on this single screen; there is no second screen to compare."
-        },
-        "learnability": {
-          "score": 2,
-          "reason": "A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use."
-        },
-        "originality": {
-          "score": 4,
-          "reason": "A widget-pack store made as a tactile collectible pack with sticker clutter is an unusual take on an in-app purchase screen."
-        }
-      },
-      "at": "2026-12-04T04:08:17.046Z",
-      "reason": "Score 27/45 → review. Weakest: learnability 2 (A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use.); clarity 3 (The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy.)",
-      "input": "6-frame contact sheet (x-media.json video) + post text",
-      "by": "product-UI re-score 2026-12-04 (product rubric)",
-      "previous": {
-        "rubric": "design",
-        "band": "review",
-        "total": 32,
-        "vetoes": [],
-        "by": "library re-score 2026-12-03, calibrated rubric"
-      }
-    },
     "x-adieldesign-146825": {
       "rubric": "design",
       "band": "accept",
@@ -5800,49 +5756,6 @@
         "rubric": "design",
         "band": "accept",
         "total": 35,
-        "vetoes": [],
-        "by": "library re-score 2026-12-03"
-      }
-    },
-    "x-mschwaibold-494746": {
-      "rubric": "design",
-      "band": "review",
-      "total": 27,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 3,
-          "reason": "One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it."
-        },
-        "craft": {
-          "score": 3,
-          "reason": "The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame."
-        },
-        "originality": {
-          "score": 3,
-          "reason": "Realistic grass shaders are familiar in creative coding; running one live on a phone with a tactile wind control is a fresher setting but not a new treatment."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The full-bleed field puts the eye on the grass first, with a single 'Wind' control and a thumbnail picker for presets, though the small labels are hard to read."
-        },
-        "consistency": {
-          "score": 3,
-          "reason": "Presets and live views share one rounded-card frame and a single green palette, but the variant grid and the final view feel like separate experiments."
-        },
-        "learnability": {
-          "score": 3,
-          "reason": "Shows how procedural noise and clumping can fake real grass, and how one parameter (wind) turns a shader into a toy you can touch."
-        }
-      },
-      "at": "2026-12-03T10:24:44.858Z",
-      "reason": "Score 27/45 → review. Weakest: concept 3 (One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it.); craft 3 (The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03, calibrated rubric",
-      "previous": {
-        "band": "review",
-        "total": 27,
         "vetoes": [],
         "by": "library re-score 2026-12-03"
       }

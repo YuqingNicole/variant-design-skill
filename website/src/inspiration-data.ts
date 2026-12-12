@@ -1738,39 +1738,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T11:41:08+08:00"
   },
   {
-    "id": "x-24qwapp-741468",
-    "name": "Core Pack widgets",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/24QWapp/status/2112507370496741468",
-    "source": "link-only",
-    "focus": {
-      "zh": "把一包小组件做成可以撕开的卡包，带限量编号和价格",
-      "en": "A bundle of widgets sold as a pack you tear open, with a limited serial count and price"
-    },
-    "application": {
-      "zh": "应用内售卖内容包、贴纸包、主题包",
-      "en": "Selling content, sticker or theme packs inside an app"
-    },
-    "publisher": "24:QW ✧ cute widget app (@24QWapp)",
-    "kind": "social-post",
-    "designer": "24:QW ✧ cute widget app",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/gtvrrld-core-pack-widget-store",
-    "post": {
-      "id": "2112507370496741468",
-      "author": "24:QW ✧ cute widget app",
-      "handle": "24QWapp",
-      "date": "2026-10-20",
-      "lang": "en",
-      "text": "🚧 wip core pack",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T11:41:08+08:00"
-  },
-  {
     "id": "x-notjignes-942538",
     "name": "Illustrated aerial maps",
     "category": "practice",
@@ -2097,40 +2064,6 @@ export const inspirationItems = [
       "date": "2026-10-12",
       "lang": "en",
       "text": "after several years... i have a new portfolio 👀",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T12:30:25+08:00"
-  },
-  {
-    "id": "x-mschwaibold-494746",
-    "name": "Procedural grass",
-    "category": "practice",
-    "tag": "Interaction",
-    "ai": true,
-    "url": "https://x.com/MSchwaibold/status/2112573858754494746",
-    "source": "link-only",
-    "focus": {
-      "zh": "手机上生成逼真的草地纹理，左右滑动切换不同的草",
-      "en": "Realistic procedural grass on a phone, swiping between kinds of grass"
-    },
-    "application": {
-      "zh": "生成式纹理、壁纸或背景工具",
-      "en": "Generative texture, wallpaper or background tools"
-    },
-    "publisher": "Marvin Schwaibold (@MSchwaibold)",
-    "kind": "social-post",
-    "designer": "Marvin Schwaibold",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/3v0fr0t-procedural-grass-shader",
-    "post": {
-      "id": "2112573858754494746",
-      "author": "Marvin Schwaibold",
-      "handle": "MSchwaibold",
-      "date": "2026-10-20",
-      "lang": "en",
-      "text": "Had fun teaching AI how to make grass look real using procedural shaders.",
       "hasMedia": true
     },
     "addedAt": "2026-11-02T12:30:25+08:00"
@@ -8019,44 +7952,6 @@ export const inspirationItems = [
       "date": "2025-08-22",
       "lang": "en",
       "text": "Packaging Design Animation\n\nMidjourney → Photoshop → Seedance https://t.co/l0qxjekr7o",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-oluwaphilemon1-018438",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "Silencio: an agency site of 3D shelf products, built with Claude",
-    "category": "practice",
-    "tag": "Web",
-    "ai": true,
-    "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
-    "source": "link-only",
-    "focus": {
-      "zh": "作者让 Claude 设计一个设计工作室网站，把每项服务做成超市包装：白底上漂浮的饮料罐、软袋、牙膏管，滚动后逐个停在编号框里，配条码和侧边竖排小字。帖子附了提示词，并说包装在 Blender 建模，用 Three.js 实时渲染。",
-      "en": "The maker asked Claude for a studio site that presents each service as supermarket packaging: cans, pouches and tubes float on white, then stop one by one in numbered frames with barcodes and vertical side labels. The post shares the prompt; packaging was modelled in Blender and rendered live with Three.js."
-    },
-    "application": {
-      "zh": "提示词里给一个具体隐喻，再说清建模和渲染各用什么",
-      "en": "Give the prompt one concrete metaphor and name the modelling and rendering tools"
-    },
-    "publisher": "FHILY👑 (@Oluwaphilemon1)",
-    "kind": "social-post",
-    "designer": "FHILY",
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T09:09:49.820Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2055889315801018438",
-      "author": "FHILY👑",
-      "handle": "Oluwaphilemon1",
-      "date": "2026-05-17",
-      "lang": "en",
-      "text": "How I built with Claude 👇\n\nPrompt: \"Design an agency site where services are presented as supermarket product packaging in 3D\"\n\nUse Three.js with WebGL to render all products in real time in the browser\n\nUse Blender to model the packaging then export as GLTF to load in Three.js https://t.co/0iXjgFDCOe",
       "hasMedia": true
     }
   },

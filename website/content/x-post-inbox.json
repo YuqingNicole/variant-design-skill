@@ -9050,9 +9050,8 @@
       "likes": 596,
       "capturedAt": "2026-12-02T09:09:49.820Z",
       "query": "hand-curated AI design batch (2026-12-02)",
-      "status": "published",
-      "entry": "x-oluwaphilemon1-018438",
-      "reviewedAt": "2026-12-02",
+      "status": "rejected",
+      "reviewedAt": "2026-12-12",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -9097,7 +9096,9 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-12: a laptop screen filmed at an angle, washed out under a caption overlay; the site itself cannot be seen up close; library entry x-oluwaphilemon1-018438 taken down"
     },
     {
       "id": "2056625294078079350",
@@ -19619,6 +19620,119 @@
         "reason": "Score 39/45 → accept. Weakest: craft 4 (Colour-coded glowing cards, large hour numbers with the euro amount small underneath, and a carousel that lights up the matching part of the dot ring all look deliberate, though the phone recording is too soft to check fine spacing.); originality 4 (Measuring spending in hours of work, shown with a ring of dots instead of red bars or a pie chart, is not something banking apps usually do.)",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03"
+      }
+    },
+    {
+      "id": "2112507370496741468",
+      "url": "https://x.com/24QWapp/status/2112507370496741468",
+      "handle": "24QWapp",
+      "author": "24:QW ✧ cute widget app",
+      "publishedAt": "2026-10-20",
+      "capturedAt": "2026-11-02T11:41:08+08:00",
+      "query": "library entry x-24qwapp-741468 (added 2026-11-02; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-12: a blurry handheld phone recording of an app, filmed outdoors, posted as work in progress (\"wip core pack\"); library entry x-24qwapp-741468 taken down",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 3,
+            "reason": "The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The playful sticker look holds together and the pill buttons are clean, but the frames are blurry phone footage and the small text and overlapping parts can't be judged up close."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Dragging the pack with a finger seems to move it and the stickers around it, which makes the purchase feel physical, but no feedback or state change can be seen beyond that."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "One collage look runs across all the elements on this single screen; there is no second screen to compare."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A widget-pack store made as a tactile collectible pack with sticker clutter is an unusual take on an in-app purchase screen."
+          }
+        },
+        "at": "2026-12-04T04:08:17.046Z",
+        "reason": "Score 27/45 → review. Weakest: learnability 2 (A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use.); clarity 3 (The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
+        "previous": {
+          "rubric": "design",
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03, calibrated rubric"
+        }
+      }
+    },
+    {
+      "id": "2112573858754494746",
+      "url": "https://x.com/MSchwaibold/status/2112573858754494746",
+      "handle": "MSchwaibold",
+      "author": "Marvin Schwaibold",
+      "publishedAt": "2026-10-20",
+      "capturedAt": "2026-11-02T12:30:25+08:00",
+      "query": "library entry x-mschwaibold-494746 (added 2026-11-02; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-12: a handheld phone recording of a shader experiment, not a finished piece; library entry x-mschwaibold-494746 taken down",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Realistic grass shaders are familiar in creative coding; running one live on a phone with a tactile wind control is a fresher setting but not a new treatment."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The full-bleed field puts the eye on the grass first, with a single 'Wind' control and a thumbnail picker for presets, though the small labels are hard to read."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Presets and live views share one rounded-card frame and a single green palette, but the variant grid and the final view feel like separate experiments."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Shows how procedural noise and clumping can fake real grass, and how one parameter (wind) turns a shader into a toy you can touch."
+          }
+        },
+        "at": "2026-12-03T10:24:44.858Z",
+        "reason": "Score 27/45 → review. Weakest: concept 3 (One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it.); craft 3 (The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
       }
     }
   ]
