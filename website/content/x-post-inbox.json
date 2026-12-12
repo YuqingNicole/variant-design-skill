@@ -442,47 +442,9 @@
       "likes": 139,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published; a 12-second variable-font test",
-      "draft": {
-        "id": "x-fukajihiromasa-127976",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Variable Font Animation Experiment poster",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/fukajihiromasa/status/2099484123199127976",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让可变字体的轴在一张字体样张海报上“呼吸”，让每个字自己演出“variable”的含义。素材：白底黑字竖版海报，自上而下为“月火水木金土日 days”、点阵片假名“ハローグッバイ”、超大“variable”、像素汉字一行、“GOOD morning”，底部是“families”；每个字母分别在细与粗、窄与宽之间变化，点阵字在实心与空心之间切换。手法：用CSS的font-variation-settings逐字控制字重和字宽轴，在DOM里做动画；各字错开时间，行宽在网格内保持稳定。",
-          "en": "Idea: Let a variable font's axes breathe across a type-specimen poster, so each glyph acts out the word 'variable'. Elements: A portrait poster, black on white. Rows from top: '月火水木金土日 days', dot-matrix katakana 'ハローグッバイ', a huge 'variable', a row of pixel kanji, 'GOOD morning' and 'families' at the foot. Each letter swings between thin and heavy and between narrow and wide; dot glyphs switch between solid and hollow. Technique: font-variation-settings is driven per character in the DOM, with weight and width axes offset in time while each row's width holds the grid."
-        },
-        "application": {
-          "zh": "字体海报与动态排版：逐字错开驱动可变字体轴，让一行字自己呼吸起来",
-          "en": "Type posters and kinetic web type: offset variable-font axes per glyph so one line ripples with weight and width"
-        },
-        "publisher": "深地宏昌@DIGRAPH (@fukajihiromasa)",
-        "kind": "social-post",
-        "designer": "深地宏昌@DIGRAPH",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2099484123199127976",
-          "author": "深地宏昌@DIGRAPH",
-          "handle": "fukajihiromasa",
-          "date": "2026-09-14",
-          "lang": "ja",
-          "text": "Variable Font Animation Experiment\nバリアブルフォントを使ったモーショングラフィック実験\n\nCSSプロパティ（font-variation-settings）を制御し、DOMでアニメーションを実装。",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -519,7 +481,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The large 'variable' line anchors the poster, but the other rows compete for attention and the small credits can't be read.); concept 4 (A type-specimen poster where every letter breathes through its own weight and width axes, so the word 'variable' acts out its meaning.)",
         "input": "nine frames of the 12-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-fukajihiromasa-127976"
     },
     {
       "id": "2103409304061825399",
@@ -582,47 +545,9 @@
       "likes": 17769,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 36/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published; the box is charming but the post is a 7-second phone clip of it in the greenhouse",
-      "draft": {
-        "id": "x-____foxy____-366332",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Amaou strawberry box with retro bunny mascot",
-        "category": "practice",
-        "tag": "Branding",
-        "url": "https://x.com/____foxy____/status/2112066426060366332",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：为当地种植甜王草莓的农户设计草莓箱，用复古可爱的兔子角色，把普通的运输纸箱变成让人想留下来的包装。素材：①长边：白色瓦楞纸上印着圆润的红色手写体“STRAWBERRY”；②短边：兔子抱着草莓的线描插画，绿色“ABふぁーむ”加红色“いちご”，放在两个提手孔之间，两端各有一只兔子。视频中一只手在草莓大棚里转动纸箱，从长边转到短边。手法：只用红、绿两个专色，线稿插画适合瓦楞纸印刷；长边用一个英文大字做远看的识别，短边放角色和品牌，围绕提手孔左右对称排版。",
-          "en": "Idea: A strawberry box for a local Amaou farm, where a retro kawaii bunny turns a plain shipping tray into packaging people want to keep. Elements: ① Long side: a rounded red hand-lettered 'STRAWBERRY' on white corrugated board. ② Short end: a bunny hugging a strawberry in line art, green 'ABふぁーむ' over red 'いちご' between the handle holes, a bunny at each end. In the video a hand turns the box inside a strawberry greenhouse, from the long side to the end. Technique: Only two spot colours, red and green, with line art suited to flexo printing on corrugated board. The long side carries one big English word that reads from a distance; the end carries the character and the brand, laid out symmetrically around the handle holes."
-        },
-        "application": {
-          "zh": "农产品包装：只用两个专色，长边放一个大字，短边放角色和品牌",
-          "en": "Produce packaging: use two spot colours, one big word on the long side, and the character plus the brand on the short end"
-        },
-        "publisher": "foxy illustrations (@____foxy____)",
-        "kind": "social-post",
-        "designer": "foxy illustrations",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2112066426060366332",
-          "author": "foxy illustrations",
-          "handle": "____foxy____",
-          "date": "2026-10-19",
-          "lang": "ja",
-          "text": "𝕊𝕋ℝ𝔸𝕎𝔹𝔼ℝℝ𝕐 𝔽𝕀𝔼𝕃𝔻𝕊 𝔽𝕆ℝ𝔼𝕍𝔼ℝ🍓🐇\n\n地元であまおうを育てているいちご農家さんにいちご用の箱のデザインをしました。\nこのパッケージで発売されるのがとっても楽しみです🍓🍓🍓",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -659,7 +584,8 @@
         "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: a retro Showa-style bunny hugging a strawberry turns a plain farm shipping tray into something charming you would keep.); craft 4 (Two-colour line art and the hand-drawn lettering print cleanly on white corrugated board, and the mascots sit neatly around the handle holes.)",
         "input": "nine frames of the 7-second video (3×3 sheet) and the post's 2 picture(s)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-____foxy____-366332"
     },
     {
       "id": "2114161307494789256",
@@ -670,48 +596,9 @@
       "likes": 261,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 36/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published",
-      "draft": {
-        "id": "x-_zuji-789256-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "K0-1 wordmark concept",
-        "category": "practice",
-        "tag": "Branding",
-        "url": "https://x.com/_zuji/status/2114161307494789256/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把硬件产品名K0-1做成一枚像零件一样的字标，让品牌读起来像设备本身。素材：①黑底上的浅紫白实心字标，右侧等宽字体规格表：\"MCU: nRF54H20\"、\"LENGTH: 116mm\"等，背景有放大的六边形线框 ②竖版海报，顶部大字\"Dimensions\"，带十字定位标记、一小段紫色色条和分隔线，底部是出血的字标 ③细线轮廓版，标注\"30°\"\"120°\"\"6.11\"构造线。手法：0画成内嵌十字准星的六边形，1画成箭头形折角，K、-、1共用30°/120°斜切和圆角；字形部件放大成背景线框和定位十字，再配上等宽规格文字，做出工程图纸的气质。",
-          "en": "Idea: Turn the hardware product name K0-1 into a wordmark built like a machined part, so the brand reads as the device itself. Elements: ① solid lilac-white mark on near-black beside a mono spec sheet (\"MCU: nRF54H20\", \"LENGTH: 116mm\") over an enlarged hexagon outline; ② vertical \"Dimensions\" poster with crosshair markers, a short purple bar, rules and the mark bleeding off the bottom; ③ hairline outline version with \"30°\", \"120°\" and \"6.11\" construction lines. Technique: the 0 is a hexagon with a crosshair cut in, the 1 is a chevron, and every glyph uses the same 30°/120° cuts and rounded corners; parts of the glyphs come back as background line art and registration marks, paired with mono spec type."
-        },
-        "application": {
-          "zh": "硬件或科技品牌字标：用几个固定角度造字，再把字形部件拆成版面辅助图形。",
-          "en": "Hardware or tech wordmarks: build glyphs from a few fixed angles, then reuse their parts as layout graphics and markers."
-        },
-        "publisher": "ivor (@_zuji)",
-        "kind": "social-post",
-        "designer": "ivor",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2114161307494789256",
-          "author": "ivor",
-          "handle": "_zuji",
-          "date": "2026-10-25",
-          "lang": "en",
-          "text": "K0-1\nwordmark concept",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -748,7 +635,8 @@
         "reason": "Score 36/45 → accept. Weakest: concept 4 (K0-1 is drawn as a piece of hardware: a hexagon with a crosshair as the 0 and a chevron as the 1, with the device's spec sheet set beside the mark.); craft 4 (Stroke widths, rounded cuts and 30°/120° angles are consistent, the construction sheet shows the geometry, and the mono spec type is set with care.)",
         "input": "the post's 3 of 3 pictures at X's medium size",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-_zuji-789256-01"
     },
     {
       "id": "2114587457421533407",
@@ -759,47 +647,9 @@
       "likes": 386,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published; a generative-art study more than design",
-      "draft": {
-        "id": "x-rettuce-533407",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "SDF Phase Diagram",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/rettuce/status/2114587457421533407",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把有机融合的 SDF 球当作材料相图来呈现，让生成运动读起来像科学测绘。素材：灰绿底上的圆形网格；黑色融合团块分裂又合并，外围套多层细等高线，其中一条为红线；标题“SDF PHASE BOUNDARY ANALYSIS”、角落小号等宽注释、图例，以及从团块边缘引向右上角的引线。手法：SDF 球按 simplex 噪声漂移，标量场平滑融合，用 fwidth 抗锯齿等值线在多个阈值上提取边界，形成套叠轮廓；再套用技术图纸式的网格、标注与引线，把着色器输出包装成图表。",
-          "en": "Idea: present drifting, merging SDF spheres as a material phase diagram, so generative motion reads like scientific plotting. Elements: a circle grid on grey-green; black metaball masses that split and rejoin, ringed by thin stacked contour lines with one in red; the title \"SDF PHASE BOUNDARY ANALYSIS\", small monospace corner notes, a legend, and leader lines running from the mass edge to the top right. Technique: SDF spheres drift on simplex noise and blend smoothly in a scalar field; fwidth anti-aliased isolines pull boundaries at several thresholds into nested contours; a technical-drawing frame of grid, labels and leaders turns shader output into a chart."
-        },
-        "application": {
-          "zh": "生成式视觉与数据风动效：用多阈值 fwidth 等值线配合图纸式标注，把着色器效果包装成“科学图表”。",
-          "en": "Generative visuals and data-styled motion: stack fwidth isolines at several thresholds and add plot-style callouts so a shader reads as a chart."
-        },
-        "publisher": "you tanaka (@rettuce)",
-        "kind": "social-post",
-        "designer": "you tanaka",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2114587457421533407",
-          "author": "you tanaka",
-          "handle": "rettuce",
-          "date": "2026-10-26",
-          "lang": "ja",
-          "text": "SDF Phase Diagram\n\nSDF球がsimplexドリフトで有機的に動き、スカラー場の融合境界を marching-squares 相当の等高線（fwidth アイソライン）として多段に抽出する材料相図。#boucle #fridaydebugview #creativecoding",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -836,7 +686,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The black mass is clearly the subject; the corner annotations add flavour but cannot be read at this size.); concept 4 (One clear idea throughout: merging metaballs presented as a scientific phase diagram, with technical-drawing annotations framing generative motion as material analysis.)",
         "input": "nine frames of the 18-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-rettuce-533407"
     },
     {
       "id": "2114728296034226583",
@@ -847,47 +698,9 @@
       "likes": 3319,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 37/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published",
-      "draft": {
-        "id": "x-__rockbiter-226583",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Procedural Human Eye in Three.js",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/__rockbiter/status/2114728296034226583",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：不用贴图、模型或照片，只用数学、光线和约400个参数，在 Three.js 里做出一只逼真的人眼。素材：一块悬浮的弯曲皮肤片上嵌着一只眼睛，背景是暖棕色；镜头从远景推到虹膜特写；虹膜依次变成黄绿、浅蓝、灰、琥珀；睫毛、毛孔、角膜高光清晰可见；四角有细线 HUD、准星和小号文字，光标在画面上操作。手法：完全程序化着色，虹膜纹理和皮肤细节都由参数生成；用柔和的侧光和暖色单色背景衬托材质；细线 HUD 给有机渲染加上一层技术感的取景框；同一个模型靠换虹膜颜色和机位做出变化。",
-          "en": "Idea: A realistic human eye built in Three.js with no textures, models or photos, only math, light and ~400 parameters. Elements: An eye set in a floating, curved slab of skin on a warm brown field; the camera moves from wide shots to iris close-ups; the iris turns yellow-green, pale blue, grey, then amber; lashes, pores and corneal highlights are sharp; a thin-line HUD with crosshairs and tiny type sits in the corners while a cursor drives it. Technique: Fully procedural shading generates the iris fibres and skin detail from parameters; soft side light and a warm single-colour backdrop show off the materials; the thin HUD frames the organic render; one model varies only through iris colour and camera."
-        },
-        "application": {
-          "zh": "WebGL 主视觉和产品页：用单色暖背景加细线 HUD 包住一个程序化生成的有机物体，让技术细节成为卖点",
-          "en": "WebGL hero visuals: frame one procedural organic object with a warm single-colour field and a thin HUD so the detail is the show"
-        },
-        "publisher": "Gianluca Lomarco (@__rockbiter)",
-        "kind": "social-post",
-        "designer": "Gianluca Lomarco",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2114728296034226583",
-          "author": "Gianluca Lomarco",
-          "handle": "__rockbiter",
-          "date": "2026-10-26",
-          "lang": "en",
-          "text": "Everyone's using Claude Opus 5.5 to build entire worlds in #threejs.\n\nI spent 7 days on a single human eye.\n\nNo textures. No 3D models. No photos. Just math, light and ~400 parameters.\n\nSound on 🔊 Link below 👇",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -924,7 +737,8 @@
         "reason": "Score 37/45 → accept. Weakest: hierarchy 3 (The eye always takes the focus, but the tiny HUD text and controls are hard to read in the frames.); concept 4 (A clear, memorable idea: put seven days into one realistic human eye, made entirely in code, instead of building a whole world.)",
         "input": "nine frames of the 78-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-__rockbiter-226583"
     },
     {
       "id": "2115443971161780648",
@@ -986,47 +800,9 @@
       "likes": 597,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published; one shader state on a sign-up page",
-      "draft": {
-        "id": "x-adityafinal_psd-974821",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Bloom Sun: a stateful gradient shader for Sol",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/adityafinal_psd/status/2118374027592974821",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用一轮会呼吸的柔光太阳表达注册流程的各个状态，渐变像融化一样晕开成光。 素材：半圆形太阳，下缘呈波浪状凹陷；黄色、粉紫、蓝色横向色带，外圈有橙红光晕；底部胶囊切换栏写着\"Rise\"\"Response\"\"Loading\"\"Approved\"\"Dusk\"\"Set\"；Approved 时蓝紫褪去，只剩暖黄橙；Dusk、Set 切到深色背景，色带变得更饱和、轮廓更清楚。 手法：自定义着色器把分层的横向渐变和强高斯模糊式的 bloom 叠在一起；每个状态对应一组色带比例和模糊程度，切换时平滑插值；日落阶段把背景反转为深色，让光晕从柔雾变成发光体。",
-          "en": "Idea: a breathing, blurred sun that stands for each state of a sign-up flow, its gradients melting into bloom. Elements: a half-disc sun with a wavy, dipped lower edge; horizontal bands of yellow, pink-violet and blue inside an orange-red halo; a pill switcher reading \"Rise\" \"Response\" \"Loading\" \"Approved\" \"Dusk\" \"Set\"; at Approved the cool bands fade to warm yellow-orange; Dusk and Set flip to a dark background with richer, sharper bands. Technique: a custom shader layers banded gradients under a heavy blur-like bloom; each state sets the band mix and the blur, and the shader blends smoothly between states; the dark sunset turns the soft haze into a glowing object."
-        },
-        "application": {
-          "zh": "注册与加载状态：用同一个渐变形体的色带和模糊变化代替转圈图标，表达等待、成功等状态",
-          "en": "Sign-up and loading states: change one gradient shape's colour bands and blur to show waiting and success instead of using a spinner"
-        },
-        "publisher": "aditya (@adityafinal_psd)",
-        "kind": "social-post",
-        "designer": "aditya",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2118374027592974821",
-          "author": "aditya",
-          "handle": "adityafinal_psd",
-          "date": "2026-11-05",
-          "lang": "en",
-          "text": "had so much fun with this custom shader for the Sol's website. it's a quiet play on how gradients melt into bloom.\n\nwe call it the bloom sun. it breathes on its own, and reacts when you sign up on https://t.co/AaDXyaLDYs",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -1063,7 +839,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The sun is clearly the subject, but frames alone don't show how it sits in the real sign-up form.); concept 4 (One clear idea, a blurred sun that stands for each sign-up state, runs from Rise to Set.)",
         "input": "nine frames of the 20-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-adityafinal_psd-974821"
     },
     {
       "id": "2118406663434879113",
@@ -1126,47 +903,9 @@
       "likes": 504,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published; a generative-art study more than design",
-      "draft": {
-        "id": "x-_unshift-110052",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Fractal Flames: a million particles as ink on paper",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/_unshift/status/2118488467479110052",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用 Fractal Flames 技法绘制 100 万个粒子，让三维形体看起来像墨水渗进纸里。素材：米白纸色背景上，单个居中的有机团块不断变化：黄色同心环里有蓝黑色对称纹样，赭石色纤维团，粉绿色飘带，蓝色毛刺团，黑红色墨团，红黑色块，黄橙粉的星爆加青色射线，红蓝色的环形丝带；边缘像毛笔飞白或洇开的墨迹。手法：用 three.js 把迭代函数系统（fractal flame）产生的粒子放进三维空间渲染；颜色按纸上墨水的方式叠加，粒子越密颜色越深，而不是越亮；配色和变换函数不断切换，生成一系列各不相同的形体。",
-          "en": "Idea: draw a million particles with the Fractal Flames technique so a 3D form looks like ink soaking into paper. Elements: one centred organic mass that keeps changing on a cream paper ground: blue-black symmetrical marks inside yellow concentric rings, an ochre fibrous cloud, pink and green ribbons, a spiky blue cluster, a black-and-red ink blot, a red-black mass, a yellow-orange-pink starburst with cyan rays, looping red and blue ribbons; the edges look like dry-brush strokes or bleeding ink. Technique: particles from an iterated function system (a fractal flame) are rendered in 3D space with three.js; colour builds up the way ink does on paper, so denser areas get darker instead of brighter; the palette and transform functions keep changing to produce a series of distinct forms."
-        },
-        "application": {
-          "zh": "生成式视觉与品牌动态：把粒子密度渲染成纸上洇开的深色墨迹，而不是发光，让三维效果带上手作的质感。",
-          "en": "Generative visuals and brand motion: render particle density as darkening ink on paper instead of glow, so 3D work feels handmade."
-        },
-        "publisher": "Takumi HASEGAWA (unshift Inc.) (@_unshift)",
-        "kind": "social-post",
-        "designer": "Takumi HASEGAWA (unshift Inc.)",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2118488467479110052",
-          "author": "Takumi HASEGAWA (unshift Inc.)",
-          "handle": "_unshift",
-          "date": "2026-11-05",
-          "lang": "ja",
-          "text": "100万個のパーティクルをFractal Flamesという技法で描いてみたら、3Dでありつつ紙にインクが染み込むような表現のようになった。https://t.co/FlAQLyoWrI#creativecoding #threejs",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -1203,7 +942,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (One centred form per frame is easy to read, but it is a study with no wider structure.); concept 4 (One clear idea runs through every frame: a million 3D particles drawn as fractal flames so they read like ink soaking into paper.)",
         "input": "nine frames of the 78-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-_unshift-110052"
     },
     {
       "id": "2119885068894110195",
@@ -1370,47 +1110,9 @@
       "likes": 978,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 31/45 on the design rubric: review band; lorem-ipsum page, the effect is all there is",
-      "draft": {
-        "id": "x-saintdsgn-524262",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Iridescent shader page transition",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/saintdsgn/status/2122389933327524262",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用一道虹彩着色器波把一个页面“冲刷”成下一个，让页面切换本身成为体验。 素材：①粉紫青色的全息渐变带从顶部扫过白底页面 ②深色底上居中的正文段落与一颗胶囊按钮，文字随波弯曲成弧 ③浅灰、白、深炭三种页面状态 ④左侧“Shader Inspector”参数面板，含颜色色块、预设按钮和一排滑块，底部有“Play/Copy”按钮。 手法：转场不是交叉淡化，而是让着色器在过渡中同时扭曲、拉伸并模糊实时文字，彩带过后再还原成清晰排版；明暗两套主题共用同一道光带；用可调参数面板实时校准速度、强度与色彩。",
-          "en": "Idea: An iridescent shader wave washes one page into the next, so the page change itself becomes the experience. Elements: ① a pink-violet-cyan holographic band sweeping down over a white page ② a centred body text block and a pill button on dark, with the text bending into an arc as the wave passes ③ light grey, white and charcoal page states ④ a 'Shader Inspector' panel on the left with colour swatches, preset buttons, a stack of sliders and 'Play/Copy' buttons. Technique: Instead of a cross-fade, the shader warps, stretches and blurs the live text during the transition, then lets it settle back into crisp type once the band has passed; light and dark themes share the same light band; a live parameter panel tunes speed, intensity and colour."
-        },
-        "application": {
-          "zh": "网站页面或主题切换：让转场着色器扭曲并模糊实时文字后再还原，取代平淡的淡入淡出。",
-          "en": "Site page or theme switches: let a transition shader warp and blur the live text, then resolve it, instead of a plain fade."
-        },
-        "publisher": "saint (@saintdsgn)",
-        "kind": "social-post",
-        "designer": "saint",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122389933327524262",
-          "author": "saint",
-          "handle": "saintdsgn",
-          "date": "2026-11-16",
-          "lang": "en",
-          "text": "Brutally clean shader transition I made yesterday 😶‍🌫️",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -1447,7 +1149,8 @@
         "reason": "Score 31/45 → review. Weakest: concept 3 (A clear single idea, an iridescent shader wave that carries one page into the next, but the content is lorem ipsum, so the effect is all there is to remember.); originality 3 (Holographic pastel gradients are familiar, but using one as a page transition that warps the live type is less common.)",
         "input": "nine frames of the 15-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: owner declined the batch 7 review band, 2026-12-12. Screening said: held for review, 31/45 on the design rubric: review band; lorem-ipsum page, the effect is all there is"
     },
     {
       "id": "2122648650744734004",
@@ -1510,47 +1213,9 @@
       "likes": 276,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 33/45 on the design rubric: review band",
-      "draft": {
-        "id": "x-_pwd_-635088",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Kelp: Codevember 2026 Day 17",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/_pwd_/status/2122691983680635088",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用实时 WebGPU 场景，从上方俯看一条锦鲤游过的溪流，水下长满随水流摆动的海藻。素材：密集的荧光绿海藻丝成片朝同一方向倒伏；明暗不一的光斑和深蓝色水面交替；红、白、金、蓝色的锦鲤在草间穿行；水面漂着白色碎屑和小花；左上角小标签写着「CODEVEMBER 2026」「Kelp」，底部有一排小药丸按钮。手法：three.js + TSL 着色器，把海藻做成大量细丝，按同一股水流场摆动；成片的亮绿色与深色水面形成光影；镜头缓慢漂移，全片配色保持统一。",
-          "en": "Idea: a real-time WebGPU scene looking down into a koi stream, its bed covered in kelp that sways with the current. Elements: dense fluorescent-green kelp strands bending in one direction; patches of light and shadow alternating with deep-blue water; red, white, gold and blue koi swimming through the strands; white debris and small blossoms floating on the surface; a small top-left label reading \"CODEVEMBER 2026\" and \"Kelp\", with a row of small pill buttons at the bottom. Technique: three.js with TSL shaders; the kelp is built from many fine strands that all bend with one shared current; broad bright-green patches against dark water create light and shade; the camera drifts slowly and the palette stays the same throughout."
-        },
-        "application": {
-          "zh": "生成式背景或沉浸式网页首屏：让大量细丝随同一股水流摆动，再用大块光斑和暗部给俯视画面加上纵深",
-          "en": "Generative hero backgrounds or immersive scenes: bend many strands with one shared current, and add depth with large light patches over dark gaps"
-        },
-        "publisher": "Frank Reitberger (@_pwd_)",
-        "kind": "social-post",
-        "designer": "Frank Reitberger",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122691983680635088",
-          "author": "Frank Reitberger",
-          "handle": "_pwd_",
-          "date": "2026-11-17",
-          "lang": "en",
-          "text": "Codevember 2026 / 17 / Kelp #threejs     \n\nLive: https://t.co/MTZU03aSII \n\n...sound on!#indiedev #creativecoding #shaders #webgpu #tsl #gamedev",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -1587,7 +1252,8 @@
         "reason": "Score 33/45 → review. Weakest: originality 3 (Top-down koi ponds are a familiar creative-coding subject; the dense, backlit kelp field is the part that sets it apart.); hierarchy 3 (The scene fills the frame and a small top-left label (\"CODEVEMBER 2026\", \"Kelp\") names it, but the pill controls at the bottom are too small to read in the frames.)",
         "input": "nine frames of the 84-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: owner declined the batch 7 review band, 2026-12-12. Screening said: held for review, 33/45 on the design rubric: review band"
     },
     {
       "id": "2123437162821763476",
@@ -1598,47 +1264,9 @@
       "likes": 514,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 33/45 on the design rubric: review band",
-      "draft": {
-        "id": "x-rathniley-763476",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Enter the Spectrum — WebGL gradient journey",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/rathniley/status/2123437162821763476",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一场没有尽头的色彩旅程，颜色、流体和声音都随用户的每个动作变化。素材：每一帧中央都有一颗发光的球体，周围是模糊的流体漩涡，配色依次是青绿、桃粉、冰蓝、紫罗兰和熔橙；左侧小字等宽读数“CURRENT STATE”下列出当前状态名；底部一行写着速度、光谱深度、颜色采样等参数和“EXPERIMENT BY NATHAN RILEY”；右上角是声音开关。手法：用 WebGL 渲染柔焦渐变流体，光标拖动时把颜色卷成漩涡；每套配色都作为一个有名字的状态显示在读数里；极简等宽 HUD 贴在画面四角，把抽象的着色器包装成一台仪器。",
-          "en": "Idea: An endless trip through colour, where colour, fluid and sound respond to every move. Elements: A glowing orb in soft fluid swirls in each frame, in teal, peach-pink, ice-blue, violet and molten orange. A small mono readout on the left shows \"CURRENT STATE\" and the state's name. A bottom bar lists velocity, spectrum depth and colour samples, plus \"EXPERIMENT BY NATHAN RILEY\". A sound toggle sits top right. Technique: WebGL renders soft-focus gradient fluid that the cursor drags into vortices. Each palette is a named state in the readout, and a minimal mono HUD at the corners turns an abstract shader into an instrument."
-        },
-        "application": {
-          "zh": "交互实验与品牌氛围页：给每套配色起名，作为“状态”显示在实时读数里，再用等宽小字 HUD 包住着色器",
-          "en": "Interactive experiments and mood pages: name each palette as a live state and frame the shader with a small mono HUD"
-        },
-        "publisher": "Nathan Riley (@rathniley)",
-        "kind": "social-post",
-        "designer": "Nathan Riley",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2123437162821763476",
-          "author": "Nathan Riley",
-          "handle": "rathniley",
-          "date": "2026-11-19",
-          "lang": "en",
-          "text": "Enter the Spectrum 🌀\n\nAn endless journey through WebGL gradients, where colour, fluid and sound respond to every move you make.\n\nLink below 👇",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -1675,7 +1303,8 @@
         "reason": "Score 33/45 → review. Weakest: originality 3 (Soft WebGL gradient blobs are a familiar look; the named colour states and the instrument-style HUD give it some character but not a new treatment.); hierarchy 3 (The glowing orb draws the eye first and the HUD stays out of the way, but the frames show little about what a visitor can actually do.)",
         "input": "nine frames of the 28-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: owner declined the batch 7 review band, 2026-12-12. Screening said: held for review, 33/45 on the design rubric: review band"
     },
     {
       "id": "2123516459410248033",
@@ -1738,47 +1367,9 @@
       "likes": 874,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published; a Codevember sketch, little to take for design work",
-      "draft": {
-        "id": "x-grgrdvrt-650431",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Membrane — Codevember day 9 cell rupture",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/grgrdvrt/status/2123708110942650431",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用代码模拟一个单细胞生物的细胞膜从完整、游动到变形、破裂、溶散的过程。素材：灰白玻片背景上一个洋红色细胞，深紫色细胞核，内部有纤维和细胞器，边缘是一圈灰色串珠状双层膜，外缘布满纤毛；画面四周散落碎屑和细丝。前几帧细胞平移、旋转，随后一侧鼓出，膜被撕开成一条条带状碎片，细胞质铺开变淡，细胞核漂向中心。手法：把柔体轮廓做成一圈串珠环，先让它形变，再断成松散的条带；用组织切片染色的配色和半透明叠加的纹理，让实时生成的画面像显微镜下的标本。",
-          "en": "Idea: A coded simulation of a single-celled organism whose membrane goes from whole and swimming to deformed, torn and dissolved. Elements: A magenta cell on an off-white slide, with a dark purple nucleus, fibres and organelles inside, a grey beaded double membrane at the edge and cilia fringing the outside; debris and thin filaments are scattered around the frame. In the first frames the cell drifts and turns; then one side bulges, the membrane rips into ribbon-like strips, the cytoplasm spreads and fades, and the nucleus floats toward the centre. Technique: The soft-body outline is built as a ring of beads that first deforms and then breaks into loose strips; a histology-stain palette and translucent layered textures make the real-time render look like a specimen under a microscope."
-        },
-        "application": {
-          "zh": "生成艺术与科普动效：借用标本染色的配色和质感，让程序化画面显得可触、可信",
-          "en": "Generative art and science motion: borrow specimen-stain colour and texture so procedural visuals feel tactile and believable"
-        },
-        "publisher": "grgrdvrt (@grgrdvrt)",
-        "kind": "social-post",
-        "designer": "grgrdvrt",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2123708110942650431",
-          "author": "grgrdvrt",
-          "handle": "grgrdvrt",
-          "date": "2026-11-20",
-          "lang": "en",
-          "text": "#codevember day 9 - Membrane",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -1815,7 +1406,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The cell is always the clear subject in the centre and the background stays quiet, but the piece has no other information layer.); concept 4 (The title 'Membrane' carries one clear idea: a single-celled organism drifts, its membrane deforms and tears, and the cell spills apart, so the 29 seconds tell one complete story.)",
         "input": "nine frames of the 29-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-grgrdvrt-650431"
     },
     {
       "id": "2123750833250615492",
@@ -1982,47 +1574,9 @@
       "likes": 3279,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 41/45 on the design rubric: not sure it belongs: the main title sequence for the series Blade Runner 2099, posted by its title designer; real film IP with an actor in the opening shot. Owner to decide",
-      "draft": {
-        "id": "x-raoulmarks-573134",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Blade Runner 2099 Title Sequence",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/raoulmarks/status/2126145472662573134",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把复制人的起源比作微观世界里的化学谜团，让蛋白链和合成有机物的光，慢慢变成城市的灯火。素材：大片黑底上的红绿色散光晕；蓝红色晶体状的微距纹理条；像建筑立面一样的金色光带；一个闪着橙色余光的“BLADE RUNNER”标志；很小的白色衬线演职员字，例如“Executive Producers Ridley Scott”和“Directed By Ariel Kleiman”。手法：用失焦的光和色散做出抽象的微观形态，再与真人镜头交替剪辑；字幕放在画面亮处旁边的暗区，字号小、字距宽；光带在横向上拉长，把化学质感过渡到城市灯光。",
-          "en": "Idea: Treat replicant origins as a microscopic chemical mystery, with the glow of protein strands and synthetic chemistry slowly turning into city light. Elements: red and green chromatic light blooms on a deep black field; blue and red crystalline macro textures in vertical bands; golden light strips that read like building facades; a glowing orange 'BLADE RUNNER' logo; tiny white serif credits such as 'Executive Producers Ridley Scott' and 'Directed By Ariel Kleiman'. Technique: defocused light and chromatic aberration build abstract micro forms, cut against live-action shots; credits sit small and widely spaced in the dark area beside the light; light is stretched sideways so the chemical textures turn into city light."
-        },
-        "application": {
-          "zh": "片头与品牌动态：用微距光效做主体，小号衬线字幕放在旁边的暗处",
-          "en": "Title sequences and brand motion: let macro light lead, with small serif credits set in the dark space beside it"
-        },
-        "publisher": "raoulmarks (@raoulmarks)",
-        "kind": "social-post",
-        "designer": "raoulmarks",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2126145472662573134",
-          "author": "raoulmarks",
-          "handle": "raoulmarks",
-          "date": "2026-11-27",
-          "lang": "en",
-          "text": "Bladerunner 2099. a lifelong dream come true. Here is our title sequence for the new 8 part series. Set to the gloriously evocative tones of Leopold Ross. \"pure chemical mystery. Down in the microscopic realm of protein strands and synthetic organic chemistry, analogue acid\"",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -2059,7 +1613,8 @@
         "reason": "Score 41/45 → accept. Weakest: originality 4 (Abstract macro chemistry stands in for the expected neon cityscape, a fresh angle on a franchise known for its look.); hierarchy 4 (Credits stay small and offset from the busiest part of each image, so the picture leads and the names still read clearly.)",
         "input": "nine frames of the 90-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: real film and series IP (Blade Runner 2099), actor in the opening shot; owner declined 2026-12-12. Screening said: held for review, 41/45 on the design rubric: not sure it belongs: the main title sequence for the series Blade Runner 2099, posted by its title designer; real film IP with an actor in the opening shot. Owner to decide"
     },
     {
       "id": "2128146667853787474",
@@ -2275,47 +1830,9 @@
       "likes": 726,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: over the batch target of 10–15; scores at the line but below the fifteen published; the post text (\"flat color shaders\") does not say what the film opener is for",
-      "draft": {
-        "id": "x-cosamcreations-385286",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Rêvélateurs film — flat-colour shader logo reveal",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/COSAMCREATIONS/status/2130633875093385286",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：为「Rêvélateurs film」做一段片头标志揭示，把暗房冲印的过程演出来，让片名像相片一样被显影出来。素材：一双手按在蓝色显影盘上，桌上散落着相片、颜料瓶和写着“film”的盒子；镜头拉远到花园，再到晾衣绳上挂着的相片、袜子、牛仔裤和内裤，背景是蓝天白云；一张相片上写着“Rêvélateurs”；最后收在米色底的字标上，配手绘云朵和手写体“film”。手法：作者称之为“flat color shaders”（平涂着色器），把 3D 场景渲染成粗墨线加无明暗平涂色块，只用少数几种颜色；镜头在每个场景里连续运动；从挂起的相片匹配剪辑到字标。",
-          "en": "Idea: A logo reveal for \"Rêvélateurs film\" that acts out darkroom printing, so the film's name develops like a photo. Elements: hands at a blue developing tray on a table cluttered with prints, paint bottles and boxes marked \"film\"; the camera pulls back to a garden, then to a washing line hung with prints, socks, jeans and briefs under blue sky and clouds; one print reads \"Rêvélateurs\"; it ends on a wordmark on cream with a hand-drawn cloud and a script \"film\". Technique: what the author calls \"flat color shaders\" render the 3D scenes as thick ink outlines over unshaded flat fills in a few colours; the camera moves continuously through each scene; a match cut goes from the hung print to the wordmark."
-        },
-        "application": {
-          "zh": "片头与标志动画：用平涂着色器把 3D 渲染成插画质感，让画面里的一个物件直接变成标志。",
-          "en": "Title sequences and logo reveals: shade 3D flat to look illustrated, and let an object in the scene become the logo."
-        },
-        "publisher": "maaaaaaaaax (@COSAMCREATIONS)",
-        "kind": "social-post",
-        "designer": "maaaaaaaaax",
-        "checkedAt": "2026-12-11",
-        "addedAt": "2026-12-11T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130633875093385286",
-          "author": "maaaaaaaaax",
-          "handle": "COSAMCREATIONS",
-          "date": "2026-12-09",
-          "lang": "en",
-          "text": "flat color shaders",
-          "hasMedia": true
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-11",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -2352,7 +1869,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The camera leads the eye clearly from the tray to the line to the name, but the busy table makes the opening frames hard to read.); concept 4 (The darkroom idea runs all the way through: a tray, prints drying on a washing line, then the name 'Rêvélateurs' (French for photo developers) comes up on a print and becomes the logo.)",
         "input": "nine frames of the 12-second video (3×3 sheet)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-cosamcreations-385286"
     },
     {
       "id": "2084627412457845178",

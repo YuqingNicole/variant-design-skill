@@ -89,3 +89,25 @@
 - `PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`（含 `text-card.spec.mjs` 和首页 120 KB 预算）：153 个通过，2 个跳过。
 - 署名：noisivy 和 David Rudnick 的 X 显示名是装饰字符和藏文字母，条目的 `publisher`、`designer` 改成他们的名字，`post.author` 保留原样。
 - 下载的帧图、原图只在临时目录，没有进仓库。
+
+## 主人的决定（2026-12-12）
+
+维护者 2026-12-12：待审里够线、只因超过 15 条目标没发布的 9 条全部收；Blade Runner 2099 片头（真实影视 IP）和按分数待审的 3 条（Kelp、Enter the Spectrum、彩虹着色器转场）不收。用 `review-queue.mjs accept` / `reject` 执行，13 行都记 `decidedBy: "owner"`；`x-media.mjs` 补了 9 条的视频和图片记录，属性写进 `reference-facets.json`（`reviewedBy: "agent"`）。
+
+收之前把 9 条草稿笔记逐条对照原帖和视频帧（每段视频 12 帧）、原图核对，改了这些：
+
+- **程序化人眼**（@__rockbiter）：页面左上写着“RANDOM-EYES is the eye configurator nobody asked for”，菜单是换虹膜、换肤色、换取景、调焦、拍快照；页脚写着“made with Three.js and Opus 5.5”，所以标 `ai: true`，名字改成 Random-Eyes。草稿里虹膜颜色的顺序是编的，改成列举。
+- **草莓箱**（@____foxy____）：草稿把两面写反了：“STRAWBERRY”在短边，农场名“ABふぁーむ / いちご”和两只兔子在带提手孔的长边。另外删掉没有依据的“柔版印刷”。
+- **K0-1 字标**（@_zuji）：基本准确；背景是放大的 0 字轮廓，第二张图的字标横贯底部而不是出血。
+- **可变字体**（@fukajihiromasa）：帖子有 4 段视频，草稿只写了第一段海报；补上另外三段（“sayyes”拼出杯子、沙漏、瓶子，满屏“ok”的字重波，字重拼出 A、N、U）。名字去掉“poster”。卡片只放第一段。
+- **Fractal Flames**（@_unshift）：“粒子越密越深”是从画面看出来的，帖子没写，措辞改成看到的效果；“变换函数不断切换”删掉。
+- **SDF Phase Diagram**（@rettuce）：画面标题下写着东京的大气相场（温度-湿度、Open-Meteo 预报），草稿没提；帖子没说气象数据是否驱动形状，笔记照实写。
+- **Bloom Sun**（@adityafinal_psd）：和画面一致，没改笔记。
+- **Rêvélateurs 片头**（@COSAMCREATIONS）：字标是“Rêvélateurs films”（不是 film）；片名不是写在一张相片上，而是两只手举起一张白纸，字在纸上显影，镜头再推进到字标。改了名字和这一段。
+- **Membrane**（@grgrdvrt）：画面里有手形光标在拖细胞核，补上；细胞是紫红色。
+
+Bloom Sun 的属性一开始写了 `loader` 组件，这会让 `rubricFor` 把一条 Interaction 改按产品标准算，和打分时不一致（`library-rank.test.mjs` 拦下了），去掉了。
+
+**首页位置**：本地生产构建，中文首页默认排序（Curated）。9 条都没进前 30：人眼第 41，K0-1 第 79，草莓箱第 81，Membrane 第 136，Rêvélateurs 第 139，Bloom Sun 第 142，SDF 第 145，Fractal Flames 第 146，可变字体第 148。中文首页单元 15.49 KB，和收之前一样（第一页没变）。
+
+**测试**：`review-queue.test.mjs` 加了一条用真实数据的检查：每个 published 行的条目都在库里，主人拒绝的行不留草稿，主人拒绝的 X 帖子不会从别的行进库。`landing.spec.mjs` 里作品集帖子那条测试原来假定 Behance 条目在品牌分类第一页，新收的两条品牌把它挤到第 31 位，改成先加载全部卡片再找。
