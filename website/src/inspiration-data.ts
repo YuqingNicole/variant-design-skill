@@ -14448,6 +14448,496 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-glamgraph_d-454963-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "作字林 SAKUJIRIN",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/glamgraph_d/status/2122315677625454963/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：作字作品集，收语源有趣的日语词，让字形演出词义或来历。素材：灰纸黑墨，“超ド級”“髑髏”“破天荒”“曼珠沙華”等大字撑满版面，旁边是竖排小号语源注释。手法：粗黑作字占满页面，注释排成统一窄栏。展示的是第 2 张图。",
+      "en": "Idea: a book of custom lettering for Japanese words with curious etymologies, each drawn to act out its meaning or origin. Elements: black ink on grey paper; big words such as \"超ド級\", \"髑髏\", \"破天荒\" and \"曼珠沙華\" fill the pages beside small vertical etymology notes. Technique: heavy lettering takes the page and the notes sit in one narrow, fixed column. The card shows picture 2."
+    },
+    "application": {
+      "zh": "编辑设计与标题作字：让笔画从词义或语源来，再配一栏格式统一的小号注释",
+      "en": "Editorial and headline lettering: let the strokes come from the word's meaning or origin, beside a small note in one fixed format"
+    },
+    "publisher": "林 こうき (@glamgraph_d)",
+    "kind": "social-post",
+    "designer": "林 こうき",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2122315677625454963",
+      "author": "林 こうき",
+      "handle": "glamgraph_d",
+      "date": "2026-11-16",
+      "lang": "ja",
+      "text": "日本タイポグラフィ年鑑2027で入選しました！\n面白い語源の日本語をたくさん載せた作字作品集です。\n在庫あるのでどこかで売らねば…",
+      "hasMedia": true,
+      "photo": 2
+    }
+  },
+  {
+    "id": "x-__i_hinata-526171-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Typographic Wavy Noise",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/__i_hinata/status/2130610416296526171/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让文字在水流里漂散、重排，做成一台看得见的文字循环装置。素材：A2 亚克力水槽、蓝光下漂浮的假名汉字、墙上三张 A2 成品。手法：字印在水溶纸上放进水槽，纸纤维散开后字迹随水流重排，再用纸把字转印下来。展示的是第 1 张图。",
+      "en": "Idea: let text drift and regroup in flowing water, as a type circulation device you can watch. Elements: an A2 acrylic tank; kana and kanji floating under blue light; three finished A2 sheets on the wall. Technique: text printed on water-soluble paper goes into the tank, the fibres dissolve, the characters rearrange in the current, and paper laid on the water takes them back off. The card shows picture 1."
+    },
+    "application": {
+      "zh": "实验排版与展览：用水流这样的物理过程代替网格来排字，再把结果转印成成品",
+      "en": "Experimental typography and exhibitions: let a physical process such as water flow set the type instead of a grid, then transfer the result"
+    },
+    "publisher": "日向曖 (@__i_hinata)",
+    "kind": "social-post",
+    "designer": "日向曖",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130610416296526171",
+      "author": "日向曖",
+      "handle": "__i_hinata",
+      "date": "2026-12-09",
+      "lang": "ja",
+      "text": "￣￣￣\n日本タイポグラフィ年鑑2027入選作品\n\n水流を用いることばの循環装置を制作しました。",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-aosorayuri24-130101",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "天使たちの白い箱庭",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/aosorayuri24/status/2129500831213130101",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把画集做成只能“隔窗观察”的箱庭，呼应封面的“FOR OBSERVATION ONLY”。素材：白底三叶草封面；内页中间开窗，露出下一页的小天使；硫酸纸衬页。手法：作者写明用了烫箔、空押、8 处刀模开窗和硫酸纸，开窗对准下一页的画，翻页就是一次窥看。",
+      "en": "Idea: an artbook made as a box garden you may only look into, matching \"FOR OBSERVATION ONLY\" on the cover. Elements: a white clover cover; pages with a window onto a small angel on the next page; tracing-paper interleaves. Technique: the maker lists foil, blind embossing, eight die-cut windows and tracing paper; each window lines up with the next spread, so a page turn is a peek."
+    },
+    "application": {
+      "zh": "画集与独立出版：用刀模开窗对准下一页的画，让翻页变成窥看和揭晓",
+      "en": "Artbooks and self-publishing: line die-cut windows up with the next spread so a page turn becomes a peek, then a reveal"
+    },
+    "publisher": "れい亜 (@aosorayuri24)",
+    "kind": "social-post",
+    "designer": "れい亜",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129500831213130101",
+      "author": "れい亜✧コミティア158【ろ65b】",
+      "handle": "aosorayuri24",
+      "date": "2026-12-06",
+      "lang": "ja",
+      "text": "やったーーーー！！！\n箔押し・空押し・本文カット加工（トムソン加工／窓抜き）8か所・トレぺ遊び紙・無線綴じ・フルカラー・カレイド印刷。\n加工盛り盛りのイカレ装丁本ができました！✨#COMITIA158　#コミティア158",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-takemeout-808073-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Lettering postcards in risograph",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/takemeout/status/2128103445026808073/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：葡萄牙语词的手写字明信片，荧光粉和绿两色孔版印刷，近看网点和套印就是看点。素材：“Dengo”等线描花体和粗体泡泡字。手法：粉叠绿，重叠处成了深色描边；浅粉用网点；绿色错位当投影；字身留纸白做高光。展示的是第 1 张图。",
+      "en": "Idea: lettering postcards of Portuguese words in fluorescent pink and green riso, where the dots and overprints up close are the point. Elements: monoline flourishes such as \"Dengo\" and bold bubble letters. Technique: pink over green makes a dark outline where they overlap; halftone gives the light pink; an offset green makes the shadow; paper-white gaps act as highlights. The card shows picture 1."
+    },
+    "application": {
+      "zh": "双色孔版与字体印刷品：让两色叠印处当第三色和描边，用网点做浅色",
+      "en": "Two-colour riso and lettering prints: let the overprint act as a third colour and outline, and use halftone for tints"
+    },
+    "publisher": "Paula Cruz (@takemeout)",
+    "kind": "social-post",
+    "designer": "Paula Cruz",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128103445026808073",
+      "author": "𝕻𝖆𝖚𝖑𝖆 𝕮𝖗𝖚𝖟",
+      "handle": "takemeout",
+      "date": "2026-12-02",
+      "lang": "pt",
+      "text": "Só no closinho 👁👁\n\nPost de apreciação das retículas em risografia do meu set de postais de lettering",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-mynameis_bean_-103955-03",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "愛花 ribbon lettering",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/mynameis_bean_/status/2125610497278103955/photo/3",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把写真集封面上的“愛花”写成像缎带一样飘的字。素材：铅笔草稿、单线骨架、标出正反面的上色稿，和用粉白黄三色真缎带摆出的成品照片。手法：先写连笔单线，再把每一笔加宽成会在转折处翻面、打圈的带子，最后用真缎带摆出来拍。展示的是第 3 张图。",
+      "en": "Idea: \"愛花\" on a photobook cover, written as lettering that flutters like ribbon. Elements: a pencil sketch, a single-line skeleton, a colour pass marking front and back faces, and a photo of the letters laid out in real pink, white and yellow ribbon. Technique: write a connected single line, widen each stroke into a band that flips and loops at the turns, then build it in real ribbon and photograph it. The card shows picture 3."
+    },
+    "application": {
+      "zh": "封面与标题字：先写单线骨架，再加宽成会翻面的带子，最后用实物摆出来拍",
+      "en": "Cover and title lettering: write a single-line skeleton, widen it into a band that flips, then build it in real material and photograph it"
+    },
+    "publisher": "콩 (@mynameis_bean_)",
+    "kind": "social-post",
+    "designer": "콩",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125610497278103955",
+      "author": "콩",
+      "handle": "mynameis_bean_",
+      "date": "2026-11-25",
+      "lang": "ko",
+      "text": "헉 공개됐다!!!! 리본처럼 나풀나풀한 레터링 제작하는 게 너무 재밌었음!!!! 요즘 참 표지 많이 하는 거 같다ㅎㅎ",
+      "hasMedia": true,
+      "photo": 3
+    }
+  },
+  {
+    "id": "x-hiroquazu-007708-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "パンパ 3 and three more print pieces",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/HiroQuazu/status/2121477594462007708/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：每本小册子、每张传单都靠一个图形撑起整张脸。素材：①短歌志《パンパ 3》，蓝封面上一块黄色圆角形，细线把它分成扇面，作者名竖排在线之间 ②武藏美编辑设计课的合订本，荧光红和灰绿纸 ③“GHOST”工作坊传单，字母由线描物件拼成 ④《音信 32》，米色封面散点，腰封是肌理色块。手法：大色块和留白在前，文字退后。展示的是第 1 张图。",
+      "en": "Idea: each booklet and flyer stands on one shape that gives it a face. Elements: ① the tanka zine パンパ 3: a rounded yellow shape on a blue cover, split into a fan by thin lines with the poets' names set vertically between them ② a bound set for a Musabi editorial-design course, in neon red and sage stock ③ a \"GHOST\" workshop flyer whose letters are built from drawn objects ④ 音信 32: dots on a beige cover and a band of textured colour shapes. Technique: big colour shapes and white space lead and the text steps back. The card shows picture 1."
+    },
+    "application": {
+      "zh": "小册子封面与活动传单：用细线把一个色块分成几格，把名字竖排在格线之间",
+      "en": "Booklet covers and flyers: split one colour shape with thin lines and set the names vertically between them"
+    },
+    "publisher": "Hirokazu Matsuda (@HiroQuazu)",
+    "kind": "social-post",
+    "designer": "Hirokazu Matsuda",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2121477594462007708",
+      "author": "Hirokazu Matsuda｜松田洋和",
+      "handle": "HiroQuazu",
+      "date": "2026-11-14",
+      "lang": "ja",
+      "text": "#works\nパンパ3 @pampa_tanka \n武蔵美基礎デ エディトリアルデザイン演習のための合本\nGhost ワークショップチラシ @chofu_zaidan\n音信32 @onnshinn",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-6hpmplp6-142692",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Taisho University centenary identity motion",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/6HPMPLP6/status/2130618474284142692",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：大正大学百年新 CI，一个方块分成四块，缝隙里透出光，讲“相遇时光就生出来”。素材：深紫方块；竖排文案“わたしがなりたいわたしは、”“光が生まれる。”；散开的像素纹样；方块阵列里透出淡紫十字光，再织成满版格纹；最后收回标志和“MAKE YOUR UNIVERSE.”。手法：只用一个方形模块和它的负形做分裂、散布、平铺、编织；白底紫底交替，竖排小字大留白。",
+      "en": "Idea: Taisho University's centenary identity: one square splits into four and light shows through the gaps, saying light is born where people meet. Elements: a deep purple square; vertical copy such as \"わたしがなりたいわたしは、\" and \"光が生まれる。\"; a scattered pixel pattern; lilac cross-light between tiled squares that weaves into a full lattice; a close on the mark and \"MAKE YOUR UNIVERSE.\" Technique: one square module and its negative space split, scatter, tile and weave; white and purple fields alternate; small vertical type with lots of space."
+    },
+    "application": {
+      "zh": "品牌识别动态：把标志自己的缝隙当光源，长成纹样系统，再收回标志",
+      "en": "Identity motion: use the gaps in the mark as the light source, grow them into a pattern system, then close on the mark"
+    },
+    "publisher": "大橋史 (@6HPMPLP6)",
+    "kind": "social-post",
+    "designer": "大橋史",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130618474284142692",
+      "author": "大橋史｜おおはしし😀",
+      "handle": "6HPMPLP6",
+      "date": "2026-12-09",
+      "lang": "ja",
+      "text": "開校100周年を迎えた大正大学の新しいCIのモーショングラフィックスを制作しました。\n\nシンプルなベクターグラフィックスを動かす仕事は、私にとって瞑想的な時間です。この仕事をしている最中、とても心が安らぎました。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-sarialumut-630451-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Geotech data posters",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/SarialUmut/status/2128819136805630451/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给一家岩土科技初创做的数据可视化海报，把土芯、岩石样本放进满版的钻孔读数里。素材：①黑底上的圆柱土芯和白色深度数列，少数格子点成橙、红 ②米色底上的褶皱岩石 ③苔绿底上的方块土层剖面 ④灰底上滴水的土块。手法：满版等宽数字网格，用字重、底色和单格点色画出形状，中间留出负形框住抠图样本。展示的是第 1 张图。",
+      "en": "Idea: data-visualisation posters for a geotech startup that set soil cores and rock samples inside full-bleed borehole readings. Elements: ① a cylindrical core on black with white depth columns and a few cells in orange and red ② folded rock on cream ③ a cube of soil layers on moss green ④ a dripping soil block on grey. Technique: a full-bleed monospace number grid where weight, cell fills and single coloured cells draw the shapes, with a negative-space window around the cut-out sample. The card shows picture 1."
+    },
+    "application": {
+      "zh": "科技和数据类品牌海报：在满版数字网格里用字重和色格画形状，中间留空框住主体",
+      "en": "Tech and data brand posters: draw shapes in a full-bleed number grid with weight and cell colour, leaving a window around the subject"
+    },
+    "publisher": "Umut (@SarialUmut)",
+    "kind": "social-post",
+    "designer": "Umut",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128819136805630451",
+      "author": "Umut",
+      "handle": "SarialUmut",
+      "date": "2026-12-04",
+      "lang": "en",
+      "text": "data visualization poster exploration for a geotech startup 🪱",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-min_the_-623987-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Zoom! display typeface",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/Min_the_/status/2122590822000623987/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：作者的第一款字体，围绕 o、c、e 宽大的字腔，让圆形字母重叠出像镜头推近的节奏。素材：浅灰蓝底上的“Zoom! ZOOM! is a Display Typeface”；大小写全字符，OO、OOO 连成 ∞；fi、fl、ff、ft 连字；三栏词表。手法：高对比发丝线字形，把圆形字母画成可以相交的连字替代字。日本字体年鉴 2027 入选。展示的是第 1 张图。",
+      "en": "Idea: the maker's first typeface, built on the wide counters of o, c and e so round letters overlap in a zoom-like rhythm. Elements: \"Zoom! ZOOM! is a Display Typeface\" on pale blue-grey; the full upper and lower case, with OO and OOO chaining into ∞; fi, fl, ff and ft ligatures; a three-column word list. Technique: hairline high-contrast letterforms, with the round letters drawn as alternate ligatures that intersect. Selected for the Japan Typography Annual 2027. The card shows picture 1."
+    },
+    "application": {
+      "zh": "字体与标题设计：把字体的核心想法做成连字替代字，让重复的圆形字母自动交叠",
+      "en": "Type and headline design: build the typeface's idea into ligature alternates so repeated round letters overlap by themselves"
+    },
+    "publisher": "min (@Min_the_)",
+    "kind": "social-post",
+    "designer": "min",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2122590822000623987",
+      "author": "min",
+      "handle": "Min_the_",
+      "date": "2026-11-17",
+      "lang": "ja",
+      "text": "日本タイポグラフィ年鑑2027に\n人生始めて作ったタイプフェイス「zoom」\nで、入選させていただきました。\n\n自分にとって意味のある作品が入選できて\nとても嬉しいです！……🫪🥹",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-luruke-341388",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Penna: a pen that writes in the browser",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/luruke/status/2125380470569341388",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：浏览器里一支写实的笔替你逐笔手写，每一笔都由模型实时预测。素材：横线纸，印着“LURUKE”的橙色针管笔和它的投影，蓝、红、黑三色写出的“luigi”“hello”“code”，底部一排极简图标。手法：Three.js 渲染笔和纸；一个 600 万参数的模型在 CPU 上预测下一笔（作者注明模型来自 PenGPT），笔尖跟着轨迹走，每个词换一种墨色。",
+      "en": "Idea: a realistic pen hand-writes for you in the browser, each stroke predicted live by a model. Elements: lined paper; an orange felt-tip marked \"LURUKE\" with its cast shadow; \"luigi\", \"hello\" and \"code\" in blue, red and black; a row of minimal icons at the bottom. Technique: Three.js renders the pen and paper; a 6M-parameter model on the CPU predicts the next stroke (credited to PenGPT), the nib follows the path, and each word gets its own ink."
+    },
+    "application": {
+      "zh": "生成式交互演示：让一件真实的工具把模型的输出一笔笔画出来，输出就成了手势",
+      "en": "Generative demos: have a real-looking tool draw the model's output stroke by stroke, so the output reads as a gesture"
+    },
+    "publisher": "Luigi De Rosa (@luruke)",
+    "kind": "social-post",
+    "designer": "Luigi De Rosa",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125380470569341388",
+      "author": "Luigi De Rosa",
+      "handle": "luruke",
+      "date": "2026-11-25",
+      "lang": "en",
+      "text": "https://t.co/H1BsfW2ttP\n\nIt runs a 6M-parameter model fully on the CPU, in your browser, that predicts the next pen movement.\n\nCredits to @samgreydanus for his work on PenGPT.#webgl #threejs",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-prettyoddtype-329402-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "TWS \"Call My Name\" title lettering",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/Prettyoddtype/status/2117196199493329402/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给 TWS 单曲《내 이름을 불러줘 Call My Name》做的标题字，韩文和英文沿同一条斜线往上走，像喊出一个名字。素材：天蓝纸底，白色韩文竖向堆叠，旁边是连笔英文“Call My Name”，右下角小号作词作曲署名。手法：两种文字用同样的尖刺收笔、粗细对比和倾斜角度，再叠一层干刷颗粒，读起来像同一只手写的。",
+      "en": "Idea: title lettering for TWS's single \"내 이름을 불러줘 Call My Name\": the Korean and English rise on one diagonal, like a name being called. Elements: a sky-blue paper ground; white Korean stacked vertically beside the script \"Call My Name\"; small lyric and composer credits bottom right. Technique: both scripts share spiky terminals, stroke contrast and slant, under a dry-brush grain, so they read as one hand."
+    },
+    "application": {
+      "zh": "双语标题字：让韩文和拉丁字母共用收笔、倾斜和质感，合成一个字标",
+      "en": "Bilingual title lettering: give Hangul and Latin the same terminals, slant and texture so they lock up as one mark"
+    },
+    "publisher": "팟 (@Prettyoddtype)",
+    "kind": "social-post",
+    "designer": "팟",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2117196199493329402",
+      "author": "팟",
+      "handle": "Prettyoddtype",
+      "date": "2026-11-02",
+      "lang": "ko",
+      "text": "TWS @TWS_PLEDIS  2nd Single Album ‘TO US’의 타이틀 곡 ‘내 이름을 불러줘 Call My Name’ 레터링 작업을 했습니다.",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-catelloo_-999321",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Parametric rim generator",
+    "category": "practice",
+    "tag": "Motion",
+    "ai": true,
+    "url": "https://x.com/catelloo_/status/2125683741590999321",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：作者给 Cinema 4D 写了一个参数化轮毂插件，再用它来设计，各款轮毂在同一个物体上连续变形。素材：黑到灰渐变上的镜面铬轮毂；浅灰的技术图纸画面，带尺寸线、数据条和“Ø”标注；辐条变形的特写。手法：辐条数、弧度、开孔都是可以打关键帧的参数，拖时间线就能来回变形并直接渲染。作者写明代码用 Claude 写，美术和设计决定是自己的。",
+      "en": "Idea: the maker wrote a parametric rim plugin for Cinema 4D and then designed with it, so every rim style morphs into the next on one object. Elements: chrome rims on a black-to-grey gradient; a light-grey spec-sheet view with dimension lines, data bars and \"Ø\" callouts; close-ups of spokes deforming. Technique: spoke count, curvature and cut-outs are keyframeable parameters, so scrubbing the timeline morphs and renders them. The maker says Claude wrote the code and the art direction and design calls are theirs."
+    },
+    "application": {
+      "zh": "产品 CGI 和系列展示：把设计变量做成可打关键帧的参数，一个物体在镜头里变出整个系列",
+      "en": "Product CGI and range reveals: make the design variables keyframeable so one object morphs through the whole range on camera"
+    },
+    "publisher": "catelloo (@catelloo_)",
+    "kind": "social-post",
+    "designer": "catelloo",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125683741590999321",
+      "author": "catelloo",
+      "handle": "catelloo_",
+      "date": "2026-11-25",
+      "lang": "en",
+      "text": "I built my own rim generator for Cinema 4D. Then I designed with it.\n\nOne parametric plugin. Every rim type morphs into the next — keyframe it, scrub it, render it. No rebuilds, no restarts.\n\nArt direction and every design call: me.\nCode: written with Claude, broken by me.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-motionigor-230357",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Drink Water",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/motionigor/status/2118769478100230357",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把喝水记录做成两张卡片：先定一杯有多大，再一下下点加号，目标换算成“还剩几杯”。素材：Hydration 卡上的大号百分比、刻度尺进度条、“Goal 4 L”；Glass 卡上的“500 ml”、刻度尺选择器、−/+ 圆钮；记一杯后文案变成“6 glasses of 500 ml left”。手法：拨刻度时数字带模糊滚动；进度条和选择器用同一套竖线刻度；每点一次填充条前进、数字滚动，颜色从墨黑变蓝。",
+      "en": "Idea: water logging as two cards: set how big one glass is, tap + for each one, and see the goal as glasses left. Elements: a large percentage, a tick-ruler progress bar and \"Goal 4 L\" on the Hydration card; \"500 ml\", a ruler picker and −/+ buttons on the Glass card; after a tap, \"6 glasses of 500 ml left\". Technique: digits roll with motion blur as the ruler moves; the bar and the picker share one tick language; each tap pushes the fill and rolls the number, shifting from ink to blue."
+    },
+    "application": {
+      "zh": "习惯和健康记录：先让用户定一份有多大，再把目标换算成“还剩几份”，刻度和数字一起动",
+      "en": "Habit and health trackers: let people set one serving, then show the goal as servings left, with ticks and digits moving together"
+    },
+    "publisher": "Igor (@motionigor)",
+    "kind": "social-post",
+    "designer": "Igor",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T15:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2118769478100230357",
+      "author": "Igor",
+      "handle": "motionigor",
+      "date": "2026-11-06",
+      "lang": "en",
+      "text": "Drink Water. #uxmotion #MotionDesign #UI",
+      "hasMedia": true
+    }
   }
 ];
 
