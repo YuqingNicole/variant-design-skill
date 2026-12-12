@@ -75,8 +75,15 @@ export function parseVerdict(output, tags = SITE_TAGS) {
   if (v.accept !== true) throw new Error('"accept" must be true or false');
   if (!text(v.name, 60)) throw new Error('"name" must be 1–60 characters');
   if (!tags.includes(v.tag)) throw new Error(`"tag" must be one of ${tags.join(', ')}`);
+  // An over-long note says how long and asks for a shorter one, so screen()'s one retry can fix it (as x-publish.mjs does); with
+  // only "needs ... at most 700" the model rewrote Candela Office at the same length twice and the row was left pending (#479).
   for (const [key, max] of [['focus', 700], ['application', 240]]) {
-    if (!text(v[key]?.zh, max) || !text(v[key]?.en, max)) throw new Error(`"${key}" needs zh and en text of at most ${max} characters`);
+    for (const lang of ['zh', 'en']) {
+      const value = v[key]?.[lang];
+      if (!text(value, max)) throw new Error(typeof value === 'string' && value.trim().length > max
+        ? `"${key}" ${lang} is ${value.trim().length} characters; shorten it to under ${max} characters, keeping the three parts`
+        : `"${key}" needs zh and en text of at most ${max} characters`);
+    }
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
   }
   return { accept: true, name: v.name.trim(), tag: v.tag, focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };
