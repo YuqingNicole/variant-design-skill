@@ -1738,39 +1738,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T11:41:08+08:00"
   },
   {
-    "id": "x-24qwapp-741468",
-    "name": "Core Pack widgets",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/24QWapp/status/2112507370496741468",
-    "source": "link-only",
-    "focus": {
-      "zh": "把一包小组件做成可以撕开的卡包，带限量编号和价格",
-      "en": "A bundle of widgets sold as a pack you tear open, with a limited serial count and price"
-    },
-    "application": {
-      "zh": "应用内售卖内容包、贴纸包、主题包",
-      "en": "Selling content, sticker or theme packs inside an app"
-    },
-    "publisher": "24:QW ✧ cute widget app (@24QWapp)",
-    "kind": "social-post",
-    "designer": "24:QW ✧ cute widget app",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/gtvrrld-core-pack-widget-store",
-    "post": {
-      "id": "2112507370496741468",
-      "author": "24:QW ✧ cute widget app",
-      "handle": "24QWapp",
-      "date": "2026-10-20",
-      "lang": "en",
-      "text": "🚧 wip core pack",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T11:41:08+08:00"
-  },
-  {
     "id": "x-notjignes-942538",
     "name": "Illustrated aerial maps",
     "category": "practice",
@@ -2097,40 +2064,6 @@ export const inspirationItems = [
       "date": "2026-10-12",
       "lang": "en",
       "text": "after several years... i have a new portfolio 👀",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T12:30:25+08:00"
-  },
-  {
-    "id": "x-mschwaibold-494746",
-    "name": "Procedural grass",
-    "category": "practice",
-    "tag": "Interaction",
-    "ai": true,
-    "url": "https://x.com/MSchwaibold/status/2112573858754494746",
-    "source": "link-only",
-    "focus": {
-      "zh": "手机上生成逼真的草地纹理，左右滑动切换不同的草",
-      "en": "Realistic procedural grass on a phone, swiping between kinds of grass"
-    },
-    "application": {
-      "zh": "生成式纹理、壁纸或背景工具",
-      "en": "Generative texture, wallpaper or background tools"
-    },
-    "publisher": "Marvin Schwaibold (@MSchwaibold)",
-    "kind": "social-post",
-    "designer": "Marvin Schwaibold",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/3v0fr0t-procedural-grass-shader",
-    "post": {
-      "id": "2112573858754494746",
-      "author": "Marvin Schwaibold",
-      "handle": "MSchwaibold",
-      "date": "2026-10-20",
-      "lang": "en",
-      "text": "Had fun teaching AI how to make grass look real using procedural shaders.",
       "hasMedia": true
     },
     "addedAt": "2026-11-02T12:30:25+08:00"
@@ -2792,39 +2725,6 @@ export const inspirationItems = [
       "date": "2026-11-09",
       "lang": "en",
       "text": "playing with interactive cursors in my research project about rare disease clusters",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-uxuisavitskiy-903540",
-    "name": "Spending as work hours",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：把花费换算成工作小时，诚实但不让人沮丧。素材：“155h Work hours spent”点阵圆环，Rent 52h、Books 8h、Subscriptions 9h 等分类卡。手法：滑动换分类，圆环对应段点亮成该色；不用红色数字，只用柔和的光。",
-      "en": "Idea: Spending shown as hours of work, honest without being depressing. Elements: a dotted ring, \"155h Work hours spent\", category cards such as Rent 52h, Books 8h, Subscriptions 9h. Technique: swiping changes category and lights its arc in its colour; no red numbers, only soft light."
-    },
-    "application": {
-      "zh": "金融和健康类应用：换一种单位呈现数字，用光代替警示红",
-      "en": "Finance and health apps: present numbers in a different unit, and use light instead of warning red"
-    },
-    "publisher": "Anton Savitskiy (@uxuisavitskiy)",
-    "kind": "social-post",
-    "designer": "Anton Savitskiy",
-    "checkedAt": "2026-11-11",
-    "addedAt": "2026-11-11T08:04:00Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/xj080k0-banking-app-work-hours",
-    "post": {
-      "id": "2119720404960903540",
-      "author": "Anton Savitskiy",
-      "handle": "uxuisavitskiy",
-      "date": "2026-11-09",
-      "lang": "en",
-      "text": "My weekend experiment: what if a banking app showed your spending not only in euros, but in the hours of work it took to earn it?\n\nThe tricky part was making it honest without making it depressing  😅😅😅  So: no guilt, no red numbers. Just your hours, softly lit, one category at",
       "hasMedia": true
     }
   },
@@ -8052,44 +7952,6 @@ export const inspirationItems = [
       "date": "2025-08-22",
       "lang": "en",
       "text": "Packaging Design Animation\n\nMidjourney → Photoshop → Seedance https://t.co/l0qxjekr7o",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-oluwaphilemon1-018438",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "Silencio: an agency site of 3D shelf products, built with Claude",
-    "category": "practice",
-    "tag": "Web",
-    "ai": true,
-    "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
-    "source": "link-only",
-    "focus": {
-      "zh": "作者让 Claude 设计一个设计工作室网站，把每项服务做成超市包装：白底上漂浮的饮料罐、软袋、牙膏管，滚动后逐个停在编号框里，配条码和侧边竖排小字。帖子附了提示词，并说包装在 Blender 建模，用 Three.js 实时渲染。",
-      "en": "The maker asked Claude for a studio site that presents each service as supermarket packaging: cans, pouches and tubes float on white, then stop one by one in numbered frames with barcodes and vertical side labels. The post shares the prompt; packaging was modelled in Blender and rendered live with Three.js."
-    },
-    "application": {
-      "zh": "提示词里给一个具体隐喻，再说清建模和渲染各用什么",
-      "en": "Give the prompt one concrete metaphor and name the modelling and rendering tools"
-    },
-    "publisher": "FHILY👑 (@Oluwaphilemon1)",
-    "kind": "social-post",
-    "designer": "FHILY",
-    "checkedAt": "2026-12-02",
-    "addedAt": "2026-12-02T09:09:49.820Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2055889315801018438",
-      "author": "FHILY👑",
-      "handle": "Oluwaphilemon1",
-      "date": "2026-05-17",
-      "lang": "en",
-      "text": "How I built with Claude 👇\n\nPrompt: \"Design an agency site where services are presented as supermarket product packaging in 3D\"\n\nUse Three.js with WebGL to render all products in real time in the browser\n\nUse Blender to model the packaging then export as GLTF to load in Three.js https://t.co/0iXjgFDCOe",
       "hasMedia": true
     }
   },
