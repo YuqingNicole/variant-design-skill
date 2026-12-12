@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [127, 50, 79]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [127, 50, 82]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -35,6 +35,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, re-screen after the video English note cap)').map(i => i.candidate.handle), ['k_matsumaru', 'byaiden_vu']);
   // #467 gallery run review band (owner 2026-12-11): BLOND and Unfiltrd Studio rejected, no reason given.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, #467 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus]), [['BLOND', 'reject', 'confirmed'], ['Unfiltrd Studio', 'reject', 'confirmed']]);
+  // #475 weekly X run review band (owner 2026-12-12): Going, Going, Gone accepted; the Conspiracy Ep. V origin excerpt and Jesus Heals the Leper rejected, no reasons given.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-12 (review band, #475 X run)').map(i => [i.candidate.handle, i.label, i.labelStatus, !!i.expected]), [['fatboypink', 'accept', 'confirmed', false], ['Andrew_McGivern', 'reject', 'confirmed', false], ['byaiden_vu', 'reject', 'confirmed', false]]);
   // #450 gallery run review band (owner 2026-12-10): Niall Hodson and Unhued rejected; Unhued on what was captured (loader and intro only).
   const g450 = items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, #450 gallery run)');
   assert.deepEqual(g450.map(i => [i.candidate.title, i.label, i.labelStatus]), [['Niall Hodson', 'reject', 'confirmed'], ['Unhued', 'reject', 'confirmed']]);
@@ -92,7 +94,7 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
   const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen',
-    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern']);
+    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern', 'fatboypink']);
   for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.

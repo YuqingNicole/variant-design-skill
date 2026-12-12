@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T01:01:23.870Z",
+  "updatedAt": "2026-12-12T01:48:24.011Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -13,43 +13,9 @@
       "views": 100595,
       "capturedAt": "2026-12-12T01:00:24.906Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-12",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 27/40 → review. Weakest: idea 3 (A clear origin-story arc for an original inventor character (student, graduate, workshop invention, photo shoot, then shadowy figures), but the frames show no twist or payoff, so it reads as setup for a bigger series.); completeness 3 (The shots are cut and ordered as a chronological origin scene, but it is a one-minute excerpt from a 30-minute episode rather than a self-contained short.)",
-      "draft": {
-        "id": "x-andrew_mcgivern-718044",
-        "name": "Conspiracy Ep. V: Bob Tinkerman's Origin",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/Andrew_McGivern/status/2122555609719718044",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用一分钟交代 AI 连续剧《Conspiracy》里天才发明家 Bob Tinkerman 的出身。素材：①深夜台灯下穿 MIT T 恤的年轻人伏案写字 ②站在毕业证书前微笑的特写 ③在堆满仪器的工作间里组装一个发蓝光的头戴装置 ④拿着装置面对相机拍照 ⑤壁炉旁皮椅上端着威士忌、穿维多利亚式礼服的大胡子男人 ⑥西装男人在门口与拿平板的发明家交谈。手法：用写实电影式光线按时间顺序剪辑，同一人物的眼镜、胡子和格子衬衫贯穿各个镜头，结尾转向神秘人物，为整集埋下伏笔。",
-          "en": "Idea: A one-minute origin scene for genius inventor Bob Tinkerman in the AI series \"Conspiracy.\" Elements: ① a young man in an MIT T-shirt writing at a desk under a lamp at night ② a smiling close-up in front of a diploma ③ assembling a glowing blue headset in a cluttered electronics workshop ④ holding the device for a camera at a photo shoot ⑤ a bearded man in Victorian dress in a leather chair by a fireplace, holding whiskey ⑥ a man in a suit at a doorway with the inventor, who holds a tablet. Technique: Photoreal, cinematically lit shots cut in chronological order; the same glasses, beard and checked shirt carry the character across the shots, and the scene ends by turning to shadowy figures that set up the episode."
-        },
-        "application": {
-          "zh": "系列剧角色介绍：用几个按时间排序的生活片段交代人物，再以神秘人物收尾留悬念。",
-          "en": "Series character intros: tell a character's backstory in a few time-ordered life moments, then end on a mysterious figure as a hook."
-        },
-        "publisher": "Andrew McGivern (@Andrew_McGivern)",
-        "kind": "social-post",
-        "designer": "Andrew McGivern",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T01:01:23.870Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122555609719718044",
-          "author": "Andrew McGivern",
-          "handle": "Andrew_McGivern",
-          "date": "2026-11-17",
-          "lang": "en",
-          "text": "Genius inventor Bob Tinkerman's 1-minute origin scene is from Episode V of my ensemble AI series \"Conspiracy.\"\n\nThe full 30-minute episode is pinned on my profile to watch free:",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -84,7 +50,9 @@
         },
         "at": "2026-12-12T01:01:23.870Z"
       },
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-12",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 27/40 → review. Weakest: idea 3 (A clear origin-story arc for an original inventor character (student, graduate, workshop invention, photo shoot, then shadowy figures), but the frames show no twist or payoff, so it reads as setup for a bigger series.); completeness 3 (The shots are cut and ordered as a chronological origin scene, but it is a one-minute excerpt from a 30-minute episode rather than a self-contained short.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2122606745822564574",
@@ -96,43 +64,9 @@
       "views": 7536,
       "capturedAt": "2026-12-12T01:00:24.906Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-12",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 28/40 → review. Weakest: idea 3 (A straight, sincere retelling of the gospel healing of a leper; clear but with no twist of its own beyond the familiar story.); originality 3 (Cohesive art direction, but the glossy 3D-cartoon look is close to a stock AI style, and the story is a well-known one.)",
-      "draft": {
-        "id": "x-byaiden_vu-564574",
-        "name": "Jesus Heals the Leper",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/byaiden_vu/status/2122606745822564574",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用温暖的动画短片重述耶稣医治麻风病人的福音故事，突出触碰带来的接纳。 素材：惊恐掩口的村民、跪在夕阳土路上的蒙面病人、伸手走近的耶稣与门徒、耶稣面部特写，随后耶稣与痊愈的年轻人相拥大笑，最后他在石砌村口与人握手、重回人群。 手法：全片统一在金色逆光的日落色调里，从群众反应镜头切到远景对峙，再推到面部特写，最后用拥抱和村落远景收尾；角色造型在各镜头间保持一致。",
-          "en": "Idea: A warm animated retelling of the gospel story of Jesus healing a leper, centred on the touch that brings him back into the community. Elements: Villagers covering their mouths in shock, a veiled sick man kneeling on a sunset dirt road, Jesus and his disciples stepping forward with outstretched hands, a close-up of Jesus' face, then Jesus and the healed young man embracing and laughing, and finally the man shaking hands at a stone village gate as he rejoins the crowd. Technique: The whole piece sits in one golden backlit sunset palette. It cuts from crowd reaction to a wide standoff, pushes in to facial close-ups, and closes on the embrace and a village wide shot, with character designs held consistent across shots."
-        },
-        "application": {
-          "zh": "宗教或经典故事短片：用统一的逆光色调和“反应—远景—特写—回归”的镜头顺序讲清一次转变。",
-          "en": "Retelling a classic story: hold one backlit palette and cut reaction → wide → close-up → return to show a turning point."
-        },
-        "publisher": "Aiden Vu (@byaiden_vu)",
-        "kind": "social-post",
-        "designer": "Aiden Vu",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T01:01:23.870Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122606745822564574",
-          "author": "Aiden Vu",
-          "handle": "byaiden_vu",
-          "date": "2026-11-17",
-          "lang": "en",
-          "text": "Jesus heals the leper.",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -167,7 +101,9 @@
         },
         "at": "2026-12-12T01:01:23.870Z"
       },
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-12",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 28/40 → review. Weakest: idea 3 (A straight, sincere retelling of the gospel healing of a leper; clear but with no twist of its own beyond the familiar story.); originality 3 (Cohesive art direction, but the glossy 3D-cartoon look is close to a stock AI style, and the story is a well-known one.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2129511599665033579",
@@ -258,43 +194,9 @@
       "views": 5066,
       "capturedAt": "2026-12-12T01:00:24.906Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:fatboypink OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-12",
-      "status": "review",
+      "status": "published",
       "watched": true,
       "group": "authors",
-      "reason": "Score 29/40 → review. Weakest: completeness 3 (Cut, ordered scenes run from the sales pitch to the people reacting and a girl reliving a memory, but the frames don't show how it ends.); shareability 3 (The shopping-channel parody lands with anyone, though the memory story may need the full watch to pay off.)",
-      "draft": {
-        "id": "x-fatboypink-784981",
-        "name": "Going, Going, Gone: a used memory android for sale",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/fatboypink/status/2131040106236784981",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用电视购物直播的腔调来卖二手记忆，把推销闹剧接进一个关于记忆转手的科幻故事。 素材：①一名紫西装主播在直播间叫卖“二手记忆机器人”，价格“免费”，配有聊天框、价签和热线 1-800-GO-GO-GONE ②一位老妇人和一名连帽衫男子的反应 ③一块砖头的慢镜头 ④一个眼睛里闪着绿色数码光的女孩说“This memory…this is…”。 手法：用 Seedance 2.5 和 HappyWan 生成（作者在帖子里写明），叠了一层完整的假直播界面（聊天、商品卡、滚动免责声明），全片统一用霓虹粉紫调色。",
-          "en": "Idea: A shopping-channel livestream sells second-hand memories, and the sales gag turns into a sci-fi story about memories changing hands. Elements: ① a host in a purple suit pitches a 'Pre-Owned Memory Android' for free, with chat, a price box and the 1-800-GO-GO-GONE hotline ② an old woman and a man in a hoodie react ③ a brick in slow motion ④ a girl with glowing green digital eyes says 'This memory…this is…'. Technique: Made with Seedance 2.5 and HappyWan (credited by the author), with a full fake stream overlay (chat, product card, scrolling disclaimer) and one neon pink-purple grade across every shot."
-        },
-        "application": {
-          "zh": "AI 短片开场：用一层逼真的假广播界面把观众带进故事世界，再切进剧情。",
-          "en": "AI short openers: use a convincing fake broadcast overlay to set up the story world, then cut into the plot."
-        },
-        "publisher": "abokalypsis (@fatboypink)",
-        "kind": "social-post",
-        "designer": "abokalypsis",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T01:01:23.870Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2131040106236784981",
-          "author": "abokalypsis",
-          "handle": "fatboypink",
-          "date": "2026-12-10",
-          "lang": "en",
-          "text": "going, going, gone \n\nmade in @higgsfield | Contest entry\nModels: Seedance 2.5, HappyWan (Black Falcon)",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -329,7 +231,9 @@
         },
         "at": "2026-12-12T01:01:23.870Z"
       },
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-12",
+      "entry": "x-fatboypink-784981",
+      "decidedBy": "owner"
     },
     {
       "id": "2131426929312211382",
