@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { importTs } from './ts-module.mjs';
 import { readLibrary, splitReferences, searchFilters } from './inspiration-split.mjs';
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
-const f = await importTs(path.join(src, 'reference-filters.ts')), match = await importTs(path.join(src, 'filter-match.ts'));
+const f = await importTs(path.join(src, 'reference-filters.ts')), match = { ...await importTs(path.join(src, 'filter-match.ts')), ...await importTs(path.join(src, 'filter-counts.ts')) };
 const facets = await importTs(path.join(src, 'reference-facets.ts')), { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts'));
 const reviewed = over => ({ status: 'reviewed', reviewedAt: '2026-12-12', reviewedBy: 'agent', industry: null, medium: 'website', pageTypes: [], patterns: [], components: [], techniques: [], styles: [], ...over });
 

@@ -25,7 +25,7 @@ import { localePath, parseLocale } from './i18n/locale-route';
 import { showCases } from './case-visibility';
 import { packKey, parsePack, mergePacks, createPackWriter, type Intent, type Pack } from './pack';
 import { curatedOrder } from './curated-order';
-import { parseFilters, serializeFilters, byGroup, passes } from './filter-match';
+import { parseFilters, serializeFilters } from './filter-url';
 import { topicLinks } from './topic-links';
 import { isDraft, showDrafts } from './i18n/translations';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
@@ -233,7 +233,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const q=query.trim().toLowerCase(),text=(r:Row)=>{const full=referenceOf(r.id);return (full?[full.name,full.tag,full.publisher,...Object.values(full.focus),...Object.values(full.application)]:[r.name,r.tag]).join(' ').toLowerCase()};
  // `scoped` is everything but the facet filters: the panel counts over it, so each value says what choosing it would show.
  const scoped=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(globalQuery?Boolean(globalIds?.has(r.id)):!q||text(r).includes(q)));
- const chosenGroups=useMemo(()=>byGroup(filters),[filters.join(',')]),matches=filters.length?scoped.filter(r=>passes(r.fx,chosenGroups)):scoped;
+ // The panel module carries the matching too; until it arrives a filtered feed is empty, as it is until the index brings `fx`.
+ const [Panel,setPanel]=useState<null|typeof import('./FilterPanel')>(null),[filtering,setFiltering]=useState(false);
+ const keep=useMemo(()=>filters.length&&Panel?Panel.matcher(filters):null,[filters.join(','),Panel]),matches=filters.length?keep?scoped.filter(r=>keep(r.fx)):[]:scoped;
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
  const results=useMemo(()=>pending?matches:sort==='checked'?[...matches].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)):sort==='name'?[...matches].sort((a,b)=>a.name.localeCompare(b.name)):sort==='curated'?matches:sort==='added'?[...matches].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)):curatedOrder(matches,sectionOf),[matches.map(r=>r.id).join(' '),sort,pending]);
  // Cards render from records or first-page cards; the rows on screen with neither ask for their section, and the store re-renders the page when it lands.
@@ -294,8 +296,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const [Sheet,setSheet]=useState<null|typeof import('./SearchSheet').SearchSheet>(null),[searching,setSearching]=useState(false);
  const openSearch=()=>Promise.all([import('./SearchSheet'),loadIndex().catch(()=>{})]).then(([mod])=>{setSheet(()=>mod.SearchSheet);setSearching(true)});
  // The filter panel (FilterPanel.tsx) loads the first time it opens or a link carries `?f=`; it needs the index for its counts.
- const [Panel,setPanel]=useState<null|typeof import('./FilterPanel')>(null),[filtering,setFiltering]=useState(false);
- const loadPanel=()=>import('./FilterPanel').then(mod=>setPanel(mod));
+  const loadPanel=()=>import('./FilterPanel').then(mod=>setPanel(mod));
  useEffect(()=>{if(filters.length&&!Panel)void loadPanel()},[filters.length>0]);
  const openFilters=()=>{if(filtering){setFiltering(false);return}void Promise.all([loadPanel(),loadIndex().catch(()=>{})]).then(()=>setFiltering(true))};
  const changeFilters=(next:string[])=>filter(()=>setFilters(next));

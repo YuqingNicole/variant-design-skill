@@ -5,7 +5,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { t, type Localized } from './i18n/localized';
 import type { Locale } from './i18n/locales';
-import { filterCounts } from './filter-match';
+import { filterCounts } from './filter-counts';
+import { byGroup, passes } from './filter-match';
 import { filterGroups, knownFilters, labelOf, groupById } from './reference-filters';
 
 const m = {
@@ -13,6 +14,8 @@ const m = {
   more: { zh: '更多', en: 'More' }, less: { zh: '收起', en: 'Less' }, remove: { zh: '去掉筛选', en: 'Remove filter' },
   note: { zh: '同一组里多选是“或”，不同组之间是“且”。数字是选上后会显示的条数。', en: 'Values in one group widen the list; values in different groups narrow it. Numbers are what each choice would show.' },
 } satisfies Record<string, Localized>;
+// The feed's test for a reference's codes, handed over with the panel so the feed's own script does not carry the matching.
+export const matcher = (chosen: readonly string[]) => { const groups = byGroup(chosen); return (codes?: readonly string[]) => passes(codes, groups); };
 const show = (n: number): Localized => ({ zh: `查看 ${n} 条`, en: `Show ${n} ${n === 1 ? 'result' : 'results'}` });
 const folded = 8;
 const Glyph = ({ d }: { d: string }) => <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
