@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -4158,6 +4158,51 @@
         "url": "https://minimal.gallery/unfiltrd-studio/",
         "link": "https://unfiltrdstudio.com/",
         "title": "Unfiltrd Studio"
+      }
+    },
+    {
+      "id": "x-2131040106236784981",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run (#475, 29/40) and accepted by the owner, no reason given: Going, Going, Gone",
+      "labelSource": "owner 2026-12-12 (review band, #475 X run)",
+      "candidate": {
+        "id": "2131040106236784981",
+        "url": "https://x.com/fatboypink/status/2131040106236784981",
+        "handle": "fatboypink",
+        "likes": 133
+      }
+    },
+    {
+      "id": "x-2122555609719718044",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run (#475, 27/40) and rejected by the owner, no reason given: Conspiracy Ep. V: Bob Tinkerman's Origin",
+      "labelSource": "owner 2026-12-12 (review band, #475 X run)",
+      "candidate": {
+        "id": "2122555609719718044",
+        "url": "https://x.com/Andrew_McGivern/status/2122555609719718044",
+        "handle": "Andrew_McGivern",
+        "likes": 783
+      }
+    },
+    {
+      "id": "x-2122606745822564574",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run (#475, 28/40) and rejected by the owner, no reason given: Jesus Heals the Leper",
+      "labelSource": "owner 2026-12-12 (review band, #475 X run)",
+      "candidate": {
+        "id": "2122606745822564574",
+        "url": "https://x.com/byaiden_vu/status/2122606745822564574",
+        "handle": "byaiden_vu",
+        "likes": 160
       }
     }
   ]

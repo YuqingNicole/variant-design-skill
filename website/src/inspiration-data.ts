@@ -14415,6 +14415,39 @@ export const inspirationItems = [
       "text": "#codevember day 9 - Membrane",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-fatboypink-784981",
+    "name": "Going, Going, Gone: a used memory android for sale",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/fatboypink/status/2131040106236784981",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：电视购物直播白送一台二手“记忆机器人”，店里顾客向它讨记忆，推销闹剧变成记忆买卖的科幻故事。 素材：①紫西装主播叫卖“001 号 Argus”，标价“免费”，带聊天框和滚动免责声明 ②老妇人、莫西干头男人等顾客隔桌向它伸手（“My mom.”） ③“SOLD OUT”牌子、钞票、贴着“BAD MEMORY”的储物格 ④连帽衫少年崩溃。 手法：Seedance 2.5 和 HappyWan，为 Higgsfield 比赛而作（作者写明）；假直播界面，每位顾客都用同一个隔桌视角，霓虹粉与绿调色。",
+      "en": "Idea: A shopping channel gives away a used 'memory android'; in the shop customers ask it for memories, and the sales gag becomes sci-fi about trading memories. Elements: ① a purple-suited host sells 'Item #001 Argus' for free, with chat and a scrolling disclaimer ② an old woman, a mohawked man and others reach across a table to it ('My mom.') ③ a SOLD OUT sign, cash, a locker tagged BAD MEMORY ④ a hooded boy breaks down. Technique: Seedance 2.5 and HappyWan, for a Higgsfield contest (per the author); a fake stream overlay, one across-the-table view per customer, a neon pink and green grade."
+    },
+    "application": {
+      "zh": "AI 短片开场：先用一层逼真的假广播界面立起世界观，再切进故事，并用同一个视角串起每位顾客。",
+      "en": "AI short openers: set up the world with a convincing fake broadcast overlay, then cut into the story and repeat one camera view for every customer."
+    },
+    "publisher": "abokalypsis (@fatboypink)",
+    "kind": "social-post",
+    "designer": "abokalypsis",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T01:48:23.742Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131040106236784981",
+      "author": "abokalypsis",
+      "handle": "fatboypink",
+      "date": "2026-12-10",
+      "lang": "en",
+      "text": "going, going, gone \n\nmade in @higgsfield | Contest entry\nModels: Seedance 2.5, HappyWan (Black Falcon)",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
