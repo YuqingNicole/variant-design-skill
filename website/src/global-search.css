@@ -11,7 +11,7 @@
 .gs-close{flex:none;min-width:44px;min-height:44px;border:0;border-radius:var(--radius-control);background:none;color:var(--site-muted);font-family:var(--font-mono);font-size:11px;cursor:pointer}
 .gs-close span{padding:4px 6px;border-radius:4px;background:var(--site-surface)}
 .gs-close:hover{color:var(--site-ink)}
-:is(.gs-close,.gs-chips button,.gs-retry,.gs-option):focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
+:is(.gs-close,.gs-chips button,.gs-clear,.gs-retry,.gs-option):focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
 .gs-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 8px 12px}
 .gs-start{padding:16px 12px 8px}
 .gs-start>p:first-child{margin:0 0 20px;color:var(--site-muted);font-size:14px;line-height:1.6}
@@ -20,6 +20,21 @@
 .gs-chips{display:flex;flex-wrap:wrap;gap:8px}
 .gs-chips button{min-height:36px;padding:0 14px;border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
 .gs-chips button:hover{background:var(--site-wash)}
+/* Recent searches (signed in only, search-history.ts): one pill per term, its own remove button inside the pill. */
+.gs-recent{padding:16px 12px 0}
+.gs-recent header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.gs-recent .gs-label{padding:0}
+.gs-clear{min-height:36px;padding:0 4px;border:0;background:none;color:var(--site-muted);font:inherit;font-size:13px;cursor:pointer}
+.gs-clear:hover{color:var(--site-ink)}
+ul.gs-chips{margin:0;padding:0;list-style:none}
+.gs-recent li{display:inline-flex;align-items:center;max-width:100%;border-radius:var(--radius-pill);background:var(--site-surface)}
+.gs-recent li:hover{background:var(--site-wash)}
+.gs-recent li>button{min-width:0;background:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gs-recent li>button:hover{background:none}
+.gs-recent li>button:first-child{padding:0 2px 0 14px}
+.gs-recent .gs-remove{display:grid;place-items:center;flex:none;width:36px;padding:0;color:var(--site-muted)}
+.gs-recent .gs-remove:hover{color:var(--site-ink)}
+.gs-unsaved{padding:12px 12px 0}
 .gs-option{display:grid;gap:2px;padding:10px 12px;border-radius:var(--radius-card);color:var(--site-ink);text-decoration:none;scroll-margin:8px}
 .gs-option[aria-selected=true]{background:var(--site-surface)}
 .gs-title{font-family:var(--font-display);font-size:19px;line-height:1.3;letter-spacing:-.01em}

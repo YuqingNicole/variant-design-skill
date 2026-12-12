@@ -14049,6 +14049,39 @@ export const inspirationItems = [
     }
   },
   {
+    "id": "x-hashemghaili-211382",
+    "name": "RIP Punch: a little macaque's farewell",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/HashemGhaili/status/2131426929312211382",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一部温柔的动画短片悼念网红小猕猴Punch，把失去讲成一段走向光里的旅程。 素材：猴群闭眼哀悼；穿蓝夹克的饲养员流着泪抚摸猴毛；猴群在森林里围着一块发光的草地，饲养员跪在中间；发光的白色小Punch抱着毛绒猴玩偶；Punch独自走向一道光门；在云中的乐园里，一只大猩猩牵起他的手。 手法：逆光和暖色光晕贯穿全片，镜头从昏暗的森林一步步推向明亮的天堂，用光线的变化承载情绪。毛绒玩偶在每个镜头里反复出现，把整个故事串起来。",
+      "en": "Idea: A gentle animated short mourning Punch, the internet-famous young macaque, telling his loss as a journey into the light. Elements: the troop mourns with eyes closed; a keeper in a blue jacket strokes the fur in tears; in a forest the troop circles a glowing patch of grass with the keeper kneeling at its centre; a glowing white Punch clutches a plush monkey; Punch walks alone toward a gate of light; in a cloud paradise a large ape takes his hand. Technique: backlight and warm halos run through every shot, and the scenes move step by step from a dim forest to a bright heaven, so the change in light carries the feeling. The plush returns in shot after shot and ties the story together."
+    },
+    "application": {
+      "zh": "纪念或告别类短片：让光线从暗到亮推进情绪，再用一件反复出现的小物件串起整个故事。",
+      "en": "Memorial or farewell shorts: move the light from dark to bright to carry the feeling, and tie the story together with one recurring object."
+    },
+    "publisher": "Hashem Al-Ghaili (@HashemGhaili)",
+    "kind": "social-post",
+    "designer": "Hashem Al-Ghaili",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T01:01:23.870Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131426929312211382",
+      "author": "Hashem Al-Ghaili",
+      "handle": "HashemGhaili",
+      "date": "2026-12-11",
+      "lang": "en",
+      "text": "RIP Punch (July 26, 2025 – December 11, 2026)\n\nAbandoned at birth, loved by millions, and gone far too soon. Rest peacefully, little Punch. You'll be missed. 🐒🤍\n\nPunch, the young Japanese macaque who became an internet sensation for cuddling a stuffed orangutan after his mother…",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
     "id": "x-__rockbiter-226583",
     "translations": {
       "en": {

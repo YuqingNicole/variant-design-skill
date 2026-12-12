@@ -27,11 +27,16 @@ export const dismissSignIn = () => { try { localStorage.removeItem('variant-acco
 let client: Promise<SupabaseClient> | null = null;
 function getClient() {
   return client ??= import('@supabase/supabase-js').then(({ createClient }) => {
-    const c = createClient(config!.url, config!.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
+    const c = createClient(config!.url, config!.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }, global: { fetch: keepWrites } });
     c.auth.onAuthStateChange((_event, session) => apply(session));
     return c;
   });
 }
+// A search-history write is often sent as the page navigates to the result just opened (GlobalSearch.tsx); keepalive lets it
+// finish after the page is gone. Only that table: keepalive caps the body at 64 KB, and a reference pack can be larger.
+const keepWrites: typeof fetch = (input, init) => fetch(input, init?.method && init.method !== 'GET' && String(input instanceof Request ? input.url : input).includes('/rest/v1/search_history') ? { ...init, keepalive: true } : init);
+// The client for modules that load later (search-history.ts); it is only asked for once someone is signed in.
+export const accountClient = () => getClient();
 function apply(session: Session | null) {
   if (!session) { set({ account: { status: 'signed-out', user: null, error: state.account.error } }); return; }
   const u = session.user, meta = u.user_metadata ?? {};
