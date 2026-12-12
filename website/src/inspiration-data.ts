@@ -14358,6 +14358,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://siiimple.com/nia-creative/"
+  },
+  {
+    "id": "ennisz",
+    "name": "Ennis Zhuang",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://ennisz.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：设计工程师用同一团粒子不断重组，表达“把零散的东西组合起来”。素材：粒子拼成的 Z 字母与向下箭头 → 粒子球体，中间写着“Design is my way of putting them together” → 散开的粒子场与“I design systems at scale”。四角固定小字：姓名、所在地、“Design systems at scale, crafted to the pixel…”。手法：页面本身不滚动，滚轮驱动 WebGL 粒子在不同形状之间变形；四角的小号无衬线文字作为固定框架；近黑底配白点，只有 Christmas 链接用橙色强调。",
+      "en": "Idea: A design engineer keeps reassembling one particle cloud to say 'putting things together'. Elements: Z letterform made of particles with a down arrow → particle sphere with 'Design is my way of putting them together' → scattered field with 'I design systems at scale'. Fixed small text in the four corners: name, location, 'Design systems at scale, crafted to the pixel…'. Technique: The page itself does not scroll; the wheel morphs WebGL particles from shape to shape; small sans-serif corner text forms a fixed frame; white dots sit on near-black, with only the Christmas link in orange."
+    },
+    "application": {
+      "zh": "个人作品集首页：页面不滚动，用滚轮让同一团粒子在形状间变形，四角文字保持不动",
+      "en": "Portfolio hero: keep the page still and let the wheel morph one particle cloud between shapes inside a fixed frame of corner text"
+    },
+    "publisher": "Ennis Zhuang",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T07:52:26.307Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/enniszcom/19623/"
   }
 ];
 

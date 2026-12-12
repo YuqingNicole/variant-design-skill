@@ -101,8 +101,11 @@ test('an answer that fails validation is retried once with the reason, then the 
   const seen = [];
   const bad = scored(HIGH, { ...good, focus: { zh: '长'.repeat(800), en: 'long' } });
   assert.equal((await screen(p => { seen.push(p); return seen.length === 1 ? bad : scored(HIGH); }, 'P', '/d', 'design', parseVerdict)).notes.name, 'Acme');
-  assert.match(seen[1], /previous answer was rejected: "focus" needs/i);
-  await assert.rejects(screen(() => bad, 'P', '/d', 'design', parseVerdict), /"focus" needs/);
+  assert.match(seen[1], /previous answer was rejected: "focus" zh is 800 characters; shorten it to under 700 characters/i);
+  await assert.rejects(screen(() => bad, 'P', '/d', 'design', parseVerdict), /"focus" zh is 800 characters/);
+  // English over the limit names its own length; an empty note keeps the plain message.
+  assert.throws(() => parseVerdict(JSON.stringify({ ...good, accept: true, focus: { zh: good.focus.zh, en: 'x'.repeat(701) } })), /"focus" en is 701 characters; shorten it to under 700/);
+  assert.throws(() => parseVerdict(JSON.stringify({ ...good, accept: true, application: { zh: '', en: 'Use it' } })), /"application" needs zh and en text of at most 240/);
 });
 
 // A lead that points to a Dribbble, Behance or Figma Community post (owner 2026-12-04) is screened as an image on its recorded cover; the

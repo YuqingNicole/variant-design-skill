@@ -7512,7 +7512,76 @@
       "title": "Candela Office",
       "publishedAt": "2026-12-12T03:58:42.000Z",
       "foundAt": "2026-12-12T07:00:42.157Z",
-      "status": "pending"
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (A fixed frame around a central scrolling image column, plus a ticker line, is a known minimal-portfolio pattern, made distinct mostly by the art direction.); hierarchy 3 (The large wordmark and the ticker say who they are, but the services sit behind small text links and the images carry the mood more than the offer.)",
+      "draft": {
+        "id": "candelaoffice",
+        "name": "Candela Office",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://candelaoffice.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用一列安静的办公室静物照片代替服务介绍，让代理商像一本工作室日记。素材：顶部横向滚动的简介\"Candela Office is an independent digital marketing and creative services agency in Barcelona…\" → 固定边框导航 Info / Services / Clients、邮箱、Instagram、巴塞罗那时间 → 居中照片列：①台灯与书桌 ②印有店名的咖啡托盘 ③纸箱堆叠与手机 → 左下大号衬线字标\"Candela Office.\"。手法：页面四周的文字固定不动，只有中间的照片列滚动；全站只用一种小号衬线字，照片统一为偏白的淡色调。",
+          "en": "Idea: A column of quiet office still lifes stands in for a services pitch, so the agency reads like a studio diary. Elements: a ticker, \"Candela Office is an independent digital marketing and creative services agency in Barcelona…\" → a fixed frame with Info / Services / Clients, email, Instagram and Barcelona time → a centre photo column: ① desk lamp ② a coffee tray with a branded napkin ③ stacked boxes and a phone → a large serif wordmark, \"Candela Office.\" Technique: The edge text stays still while only the photo column scrolls; one small serif throughout; all photos graded pale and washed-out."
+        },
+        "application": {
+          "zh": "工作室或代理商官网：四周文字固定，只让中间一列统一调色的照片滚动。",
+          "en": "Studio or agency sites: keep the edge type fixed and scroll only a centre column of photos graded in one tone."
+        },
+        "publisher": "Candela Office",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-12",
+        "addedAt": "2026-12-12T07:53:11.044Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/candela-office/"
+      },
+      "draftPreview": {
+        "image": "https://candelaoffice.com/og.jpg",
+        "title": "Candela Office — Digital & Creative Agency, Barcelona",
+        "description": "Candela Office is a digital marketing and creative services agency in Barcelona for fashion, beauty, jewellery, hospitality and luxury brands.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-12"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The agency presents itself through quiet office still lifes (desk, coffee tray with a 'Candela Office' napkin, stacked boxes, a phone) in one scrolling column, so it reads as a studio diary rather than a services pitch."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A small serif at one size, edge-aligned nav and footer, and photos in one pale, light-washed grade hold together; the cookie modal dims the page and hides some detail."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A fixed frame around a central scrolling image column, plus a ticker line, is a known minimal-portfolio pattern, made distinct mostly by the art direction."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The large wordmark and the ticker say who they are, but the services sit behind small text links and the images carry the mood more than the offer."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The frame stays fixed on every screen, and each new photo keeps the same palette and framing, so all three screens are clearly one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: a fixed typographic frame with a scrolling photo column inside it, and branded props in the photos (the napkin, the red labels) in place of logos."
+          }
+        },
+        "at": "2026-12-12T07:53:11.044Z"
+      },
+      "reviewedAt": "2026-12-12"
     },
     {
       "id": "csswinner-ennisz-com",
@@ -7523,41 +7592,7 @@
       "title": "ENNISZ.COM",
       "publishedAt": "2026-12-02T00:00:00.000Z",
       "foundAt": "2026-12-12T07:00:42.157Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (Scroll-driven particle morphing is a known WebGL portfolio move; it is done well here but the treatment is not new.); hierarchy 3 (The particle figure is clearly what to look at first, but there is no visible work until you choose Work from the small side nav.)",
-      "draft": {
-        "id": "ennisz",
-        "name": "Ennis Zhuang",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://ennisz.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：设计工程师用同一团粒子不断重组，表达“把零散的东西组合起来”。素材：粒子拼成的 Z 字母与向下箭头 → 粒子球体，中间写着“Design is my way of putting them together” → 散开的粒子场与“I design systems at scale”。四角固定小字：姓名、所在地、“Design systems at scale, crafted to the pixel…”。手法：页面本身不滚动，滚轮驱动 WebGL 粒子在不同形状之间变形；四角的小号无衬线文字作为固定框架；近黑底配白点，只有 Christmas 链接用橙色强调。",
-          "en": "Idea: A design engineer keeps reassembling one particle cloud to say 'putting things together'. Elements: Z letterform made of particles with a down arrow → particle sphere with 'Design is my way of putting them together' → scattered field with 'I design systems at scale'. Fixed small text in the four corners: name, location, 'Design systems at scale, crafted to the pixel…'. Technique: The page itself does not scroll; the wheel morphs WebGL particles from shape to shape; small sans-serif corner text forms a fixed frame; white dots sit on near-black, with only the Christmas link in orange."
-        },
-        "application": {
-          "zh": "个人作品集首页：页面不滚动，用滚轮让同一团粒子在形状间变形，四角文字保持不动",
-          "en": "Portfolio hero: keep the page still and let the wheel morph one particle cloud between shapes inside a fixed frame of corner text"
-        },
-        "publisher": "Ennis Zhuang",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T07:00:59.010Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/enniszcom/19623/"
-      },
-      "draftPreview": {
-        "image": "https://ennisz.com/opengraph-image.png?opengraph-image.3z-a6nq--b26h.png",
-        "title": "Ennis Zhuang",
-        "description": "Ennis Zhuang, design engineer at TikTok. Design systems at scale, crafted to the pixel, tuned to the millisecond, built in code.",
-        "lang": "en",
-        "width": 2400,
-        "height": 1260,
-        "fetchedAt": "2026-12-12"
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -7592,7 +7627,9 @@
         },
         "at": "2026-12-12T07:00:59.010Z"
       },
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-12",
+      "entry": "ennisz",
+      "decidedBy": "owner"
     },
     {
       "id": "siiimple-niacreative-co",
@@ -7650,41 +7687,7 @@
       "title": "Stan Hema",
       "publishedAt": "2026-12-11T12:14:00.000Z",
       "foundAt": "2026-12-12T07:00:42.157Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (The depth-scattered thumbnail field is memorable, but the project grid and news list below follow a familiar agency pattern.); consistency 3 (Type and nav pills carry through, but the dark immersive hero and the white grid below feel like two different modes.)",
-      "draft": {
-        "id": "stanhema",
-        "name": "Stan Hema",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://stanhema.com/de",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让整个作品集本身成为品牌首屏，表达“推动人与市场”。素材：黑色空间中纵深散布的项目缩略图云＋磨砂彩色玻璃面板“Stan Hema bewegt Menschen und Märkte.” → “Neue Projekte”双栏卡片（Berlin Museum、kw küchenwerkstatt、World Design Capital、Neues Amt Altona），带名称、口号、行业标签 → 居中新闻“Platz 25 im PAGE CD/CI Ranking 2026”。手法：缩略图按透视远近缩放漂浮并可暂停；文案置于模糊彩色光斑的玻璃面板上；全站统一一种无衬线字体与胶囊导航。",
-          "en": "Idea: Make the whole portfolio the brand's opening screen, saying \"moving people and markets\". Elements: a cloud of project thumbnails scattered in depth on black + a frosted colour-glass panel \"Stan Hema bewegt Menschen und Märkte.\" → \"Neue Projekte\" two-column cards (Berlin Museum, kw küchenwerkstatt, World Design Capital, Neues Amt Altona) with name, claim and sector tag → centred news \"Platz 25 im PAGE CD/CI Ranking 2026\". Technique: thumbnails scaled by perspective, floating, with a Pause control; copy on a glass panel over blurred colour blobs; one sans and pill nav throughout."
-        },
-        "application": {
-          "zh": "设计工作室官网首屏：把项目缩略图按透视纵深散布成一片作品云，再用模糊玻璃面板承载定位文案。",
-          "en": "Studio homepage hero: scatter project thumbnails in perspective depth as a work cloud, with the positioning line on a blurred glass panel."
-        },
-        "publisher": "Stan Hema",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T07:00:59.010Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://bestwebsite.gallery/sites/sotd/2026/12/11/stan-hema"
-      },
-      "draftPreview": {
-        "image": "https://stanhema.com/media/site/dc591a2c7d-1741111688/stan_hema_logo-1200x630-crop.jpg",
-        "title": "Stan Hema &mdash; Markenagentur in Berlin f&uuml;r Strategie, Design, Transformation",
-        "description": "Stan Hema ist eine Markenagentur in Berlin. Seit 2008 entwickeln wir Marken in Strategie, Design und Transformation &mdash; f&uuml;r Kultur, Medien und Wirtschaft.",
-        "lang": "de",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-12"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -7719,7 +7722,9 @@
         },
         "at": "2026-12-12T07:00:59.010Z"
       },
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-12",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 33/45 → review. Weakest: originality 3 (The depth-scattered thumbnail field is memorable, but the project grid and news list below follow a familiar agency pattern.); consistency 3 (Type and nav pills carry through, but the dark immersive hero and the white grid below feel like two different modes.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-fieldunit-co",
@@ -7730,37 +7735,7 @@
       "title": "Field Unit",
       "publishedAt": "2026-12-12T03:57:31.000Z",
       "foundAt": "2026-12-12T07:00:42.157Z",
-      "status": "review",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (A director roster laid over full-bleed reel footage fits a production company, but it is a familiar pattern for the category rather than an idea that stays with you.); originality 3 (A full-screen video with a centred name menu is common on commercial production company sites; here it is executed well but not new.)",
-      "draft": {
-        "id": "fieldunit",
-        "name": "Field Unit",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://fieldunit.co/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让导演作品本身占满屏幕，界面退到一行名字。素材：左上“FIELD UNIT”字标与右上“Directors / Work / Information”→ 全屏影片上居中一行导演名“Aimee Hoffman … Lex Carthur”→ 底部说明“Nike Mastery Lies Within”，再换成“Agua de Kefir Weekend Getaway”。手法：页面不滚动，固定的界面层叠在原地切换的全屏影片上；当前导演名加粗并在下方加一个小圆点；底部说明用粗体写客户、常规字重写片名。",
-          "en": "Idea: Let the directors' films fill the screen and shrink the interface to one line of names. Elements: 'FIELD UNIT' wordmark top left, 'Directors / Work / Information' top right → one centred row of director names, 'Aimee Hoffman … Lex Carthur', over full-screen film → bottom caption 'Nike Mastery Lies Within', later 'Agua de Kefir Weekend Getaway'. Technique: The page does not scroll; a fixed interface layer sits over full-screen footage that swaps in place. The active director is set bold with a small dot below, and the caption sets the client in bold and the title in regular weight."
-        },
-        "application": {
-          "zh": "制作公司或导演作品站：全屏放片，导航只留一行名字和一条“客户＋片名”说明。",
-          "en": "Production or director reel sites: run footage full-screen and keep navigation to one row of names plus a client-and-title caption."
-        },
-        "publisher": "Field Unit",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T07:00:59.010Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/field-unit/",
-        "palette": [
-          "#050505",
-          "#5c3c1b",
-          "#6b5413"
-        ]
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -7795,8 +7770,10 @@
         },
         "at": "2026-12-12T07:00:59.010Z"
       },
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-12",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 31/45 → review. Weakest: concept 3 (A director roster laid over full-bleed reel footage fits a production company, but it is a familiar pattern for the category rather than an idea that stays with you.); originality 3 (A full-screen video with a centred name menu is common on commercial production company sites; here it is executed well but not new.)",
+      "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-12T07:00:59.010Z"
+  "updatedAt": "2026-12-12T07:53:11.044Z"
 }
