@@ -2796,39 +2796,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-uxuisavitskiy-903540",
-    "name": "Spending as work hours",
-    "category": "practice",
-    "tag": "Interaction",
-    "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：把花费换算成工作小时，诚实但不让人沮丧。素材：“155h Work hours spent”点阵圆环，Rent 52h、Books 8h、Subscriptions 9h 等分类卡。手法：滑动换分类，圆环对应段点亮成该色；不用红色数字，只用柔和的光。",
-      "en": "Idea: Spending shown as hours of work, honest without being depressing. Elements: a dotted ring, \"155h Work hours spent\", category cards such as Rent 52h, Books 8h, Subscriptions 9h. Technique: swiping changes category and lights its arc in its colour; no red numbers, only soft light."
-    },
-    "application": {
-      "zh": "金融和健康类应用：换一种单位呈现数字，用光代替警示红",
-      "en": "Finance and health apps: present numbers in a different unit, and use light instead of warning red"
-    },
-    "publisher": "Anton Savitskiy (@uxuisavitskiy)",
-    "kind": "social-post",
-    "designer": "Anton Savitskiy",
-    "checkedAt": "2026-11-11",
-    "addedAt": "2026-11-11T08:04:00Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/xj080k0-banking-app-work-hours",
-    "post": {
-      "id": "2119720404960903540",
-      "author": "Anton Savitskiy",
-      "handle": "uxuisavitskiy",
-      "date": "2026-11-09",
-      "lang": "en",
-      "text": "My weekend experiment: what if a banking app showed your spending not only in euros, but in the hours of work it took to earn it?\n\nThe tricky part was making it honest without making it depressing  😅😅😅  So: no guilt, no red numbers. Just your hours, softly lit, one category at",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-raphaelsalaja-775318",
     "name": "Genie minimise for the web",
     "category": "practice",

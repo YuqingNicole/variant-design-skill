@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [127, 50, 82]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [128, 50, 82]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -32,6 +32,9 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // Same day: Ceres Heart Ep. 6 taken down as a serial episode (no veto, like the earlier episode rejects), and the two re-screen holds rejected.
   assert.deepEqual(['label', 'labelSource'].map(k => by('x-2121868688244838855')[k]), ['reject', 'owner 2026-12-10 (takedown: serial episode)']);
   assert.equal(by('x-2121868688244838855').expected, undefined);
+  // 2026-12-12: Spending as work hours taken down as a blurry phone recording of a screen; no veto covers it, so none is expected.
+  assert.deepEqual(['rubric', 'label', 'labelStatus', 'labelSource'].map(k => by('x-2119720404960903540')[k]), ['design', 'reject', 'confirmed', 'owner 2026-12-12 (takedown: phone recording of a screen)']);
+  assert.equal(by('x-2119720404960903540').expected, undefined);
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, re-screen after the video English note cap)').map(i => i.candidate.handle), ['k_matsumaru', 'byaiden_vu']);
   // #467 gallery run review band (owner 2026-12-11): BLOND and Unfiltrd Studio rejected, no reason given.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, #467 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus]), [['BLOND', 'reject', 'confirmed'], ['Unfiltrd Studio', 'reject', 'confirmed']]);

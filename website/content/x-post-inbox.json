@@ -19570,6 +19570,56 @@
           "by": "library re-score 2026-12-03"
         }
       }
+    },
+    {
+      "id": "2119720404960903540",
+      "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
+      "handle": "uxuisavitskiy",
+      "author": "Anton Savitskiy",
+      "publishedAt": "2026-11-09",
+      "capturedAt": "2026-11-11T08:04:00Z",
+      "query": "library entry x-uxuisavitskiy-903540 (added 2026-11-11 via recent.design; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-12: a blurry handheld phone recording of a screen, no finished design or motion piece; library entry x-uxuisavitskiy-903540 taken down",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One clear idea, spending shown as hours of work, runs through every screen, from the 155h dot ring to each category card, and it is easy to remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Colour-coded glowing cards, large hour numbers with the euro amount small underneath, and a carousel that lights up the matching part of the dot ring all look deliberate, though the phone recording is too soft to check fine spacing."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Measuring spending in hours of work, shown with a ring of dots instead of red bars or a pie chart, is not something banking apps usually do."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The total hours come first, then one category card, then the detailed list (yoga 3h 34min with the euro amount below), so the reading order is clear straight away."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every category uses the same dark base, colour-tinted glow card and dot-ring highlight, and the detail screen keeps the same look."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two things to take away: show money in a unit the user feels (hours of work), and keep bad news gentle with soft colour glows instead of red numbers."
+          }
+        },
+        "at": "2026-12-03T07:07:19.807Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (Colour-coded glowing cards, large hour numbers with the euro amount small underneath, and a carousel that lights up the matching part of the dot ring all look deliberate, though the phone recording is too soft to check fine spacing.); originality 4 (Measuring spending in hours of work, shown with a ring of dots instead of red bars or a pie chart, is not something banking apps usually do.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03"
+      }
     }
   ]
 }

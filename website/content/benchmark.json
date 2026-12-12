@@ -4204,6 +4204,20 @@
         "handle": "byaiden_vu",
         "likes": 160
       }
+    },
+    {
+      "id": "x-2119720404960903540",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a blurry handheld phone recording of a screen, no finished design or motion piece (Spending as work hours, in the library since 2026-11-11; the 2026-12-03 re-score accepted it at 39/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2119720404960903540",
+        "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
+        "handle": "uxuisavitskiy"
+      }
     }
   ]
 }
