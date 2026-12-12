@@ -127,14 +127,14 @@
 
 | 改动 | 条数 |
 |---|---|
-| 新增“浅色” | 128 条已有记录 + 新记录里的 9 条，库里现在共 137 条浅色 |
+| 新增“浅色” | 131 条已有记录 + 新记录里的 9 条，库里现在共 140 条浅色 |
 | 新建记录（之前没有分面） | 18 条：pre-stealth、onceagain、northeasttomato、dapan、dropdeadgenerous、hyllhotel、obake-xsrv、gaspardcourrier、abcb、grillitype、rebarbizops、brik、cielia、moneyincheck、portresearch、contralabs、x-palakonweb-970544、x-alannnfx-048931 |
 | 新增“定价表” | 6 条：Linear、Raycast、Vercel、Figma、Attio、Notion 的定价页。Notion 去掉了“客户标志墙”，留在 3 个以内 |
 | 作品类型改成“字体设计” | 2 条：x-evilrabbit_-563665（原来是“动态图形”）、behance-256091545（原来是“海报”）。两条作品本身都是字体 |
 | 新增“手作感” | 4 条：x-nexoxh-829066、x-99bubbls-947383、x-touhubook-733613，加上新记录 x-alannnfx-048931 |
-| 合计 | 135 条已有记录有改动，新增 18 条记录。改动的记录 `reviewedAt` 都写成 2026-12-12，`reviewedBy: agent` |
+| 合计 | 138 条已有记录有改动，新增 18 条记录。改动的记录 `reviewedAt` 都写成 2026-12-12，`reviewedBy: agent` |
 
-第七批素材（#470，2026-12-11 合进 master）的 16 条也按新体系看过了，其中 6 条加了“浅色”。
+第七批素材也按新体系看过了：#470 的 16 条里 6 条加了“浅色”，#472（2026-12-12 合进 master）的 9 条里 3 条加了“浅色”（x-cosamcreations-385286、x-_unshift-110052、x-grgrdvrt-650431）。#475 新收的是视频页的创意视频，不在这次范围内。
 
 ## 6. 拿不准的，没有打
 
@@ -147,6 +147,8 @@
 | x-samdape-374388 | 浅灰底上是淡紫色手机界面，算浅色还是中间调说不准 |
 | x-eledure-870649 | 大部分是浅灰纸面，但有大块红字和黑白照片 |
 | x-wadada_kr-734004-01 | 浅蓝圆点底，偏中间调 |
+| x-adityafinal_psd-974821 | 白底为主，但其中一帧切到了深色主题 |
+| x-rettuce-533407 | 浅灰绿纸面，偏中间调 |
 | readwise | 白底为主，但首屏是大面积橙色渐变卡片 |
 | supabase | 截图是浅色，但站点可能跟随系统深浅色 |
 | vercel | 截图里页面几乎没渲染出来 |

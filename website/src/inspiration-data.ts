@@ -14047,6 +14047,374 @@ export const inspirationItems = [
       "text": "after a year working on this on and off and never being happy with it, my painting shader finally feels right!\n\nall brushstrokes are procedural, layered, and interact with light giving the paint a lovely texturehttps://t.co/ZOjKVSZWT1",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-hashemghaili-211382",
+    "name": "RIP Punch: a little macaque's farewell",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/HashemGhaili/status/2131426929312211382",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一部温柔的动画短片悼念网红小猕猴Punch，把失去讲成一段走向光里的旅程。 素材：猴群闭眼哀悼；穿蓝夹克的饲养员流着泪抚摸猴毛；猴群在森林里围着一块发光的草地，饲养员跪在中间；发光的白色小Punch抱着毛绒猴玩偶；Punch独自走向一道光门；在云中的乐园里，一只大猩猩牵起他的手。 手法：逆光和暖色光晕贯穿全片，镜头从昏暗的森林一步步推向明亮的天堂，用光线的变化承载情绪。毛绒玩偶在每个镜头里反复出现，把整个故事串起来。",
+      "en": "Idea: A gentle animated short mourning Punch, the internet-famous young macaque, telling his loss as a journey into the light. Elements: the troop mourns with eyes closed; a keeper in a blue jacket strokes the fur in tears; in a forest the troop circles a glowing patch of grass with the keeper kneeling at its centre; a glowing white Punch clutches a plush monkey; Punch walks alone toward a gate of light; in a cloud paradise a large ape takes his hand. Technique: backlight and warm halos run through every shot, and the scenes move step by step from a dim forest to a bright heaven, so the change in light carries the feeling. The plush returns in shot after shot and ties the story together."
+    },
+    "application": {
+      "zh": "纪念或告别类短片：让光线从暗到亮推进情绪，再用一件反复出现的小物件串起整个故事。",
+      "en": "Memorial or farewell shorts: move the light from dark to bright to carry the feeling, and tie the story together with one recurring object."
+    },
+    "publisher": "Hashem Al-Ghaili (@HashemGhaili)",
+    "kind": "social-post",
+    "designer": "Hashem Al-Ghaili",
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T01:01:23.870Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131426929312211382",
+      "author": "Hashem Al-Ghaili",
+      "handle": "HashemGhaili",
+      "date": "2026-12-11",
+      "lang": "en",
+      "text": "RIP Punch (July 26, 2025 – December 11, 2026)\n\nAbandoned at birth, loved by millions, and gone far too soon. Rest peacefully, little Punch. You'll be missed. 🐒🤍\n\nPunch, the young Japanese macaque who became an internet sensation for cuddling a stuffed orangutan after his mother…",
+      "hasMedia": true
+    },
+    "ai": true
+  },
+  {
+    "id": "x-__rockbiter-226583",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Random-Eyes: a procedural human eye in Three.js",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "url": "https://x.com/__rockbiter/status/2114728296034226583",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：作者花七天只做一只眼睛：不用贴图、模型和照片，靠数学、光线和约 400 个参数在浏览器里实时渲染，页面自称“没人要的眼睛配置器”。素材：暖棕底上一块悬浮的弯曲皮肤，嵌着一只眼；镜头在远景和虹膜特写之间切换，虹膜换成棕、蓝、灰、黄绿等色，睫毛、毛孔和角膜高光都看得清；左上是一列等宽字体菜单（换虹膜、换肤色、换取景、调焦、拍快照），四周有细线准星和刻度。手法：虹膜纤维和皮肤细节全由参数生成；柔和侧光配单色暖底衬托材质；细线 HUD 和小号等宽字给有机渲染套上技术感的取景框。页脚写着用 Three.js 和 Opus 5.5 做成。",
+      "en": "Idea: Seven days spent on a single eye: no textures, models or photos, just math, light and about 400 parameters, rendered live in the browser. The page calls itself \"the eye configurator nobody asked for\". Elements: A floating, curved slab of skin holding one eye on a warm brown field; the camera cuts between wide shots and iris close-ups as the iris turns brown, blue, grey and yellow-green; lashes, pores and corneal highlights are sharp. A monospace menu at top left (change the iris, the skin tone, the framing, adjust the focus, take a snapshot), with thin crosshairs and scales around the edges. Technique: Iris fibres and skin detail come from parameters; soft side light and a single warm backdrop show off the materials; a thin HUD and small mono type frame the organic render. The footer says it was made with Three.js and Opus 5.5."
+    },
+    "application": {
+      "zh": "WebGL 主视觉和产品页：用单色暖背景加细线 HUD 包住一个程序化生成的有机物体，让技术细节成为卖点",
+      "en": "WebGL hero visuals: frame one procedural organic object with a warm single-colour field and a thin HUD so the detail is the show"
+    },
+    "publisher": "Gianluca Lomarco (@__rockbiter)",
+    "kind": "social-post",
+    "designer": "Gianluca Lomarco",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:48.003Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2114728296034226583",
+      "author": "Gianluca Lomarco",
+      "handle": "__rockbiter",
+      "date": "2026-10-26",
+      "lang": "en",
+      "text": "Everyone's using Claude Opus 5.5 to build entire worlds in #threejs.\n\nI spent 7 days on a single human eye.\n\nNo textures. No 3D models. No photos. Just math, light and ~400 parameters.\n\nSound on 🔊 Link below 👇",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-____foxy____-366332",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Amaou strawberry box with retro bunny mascot",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/____foxy____/status/2112066426060366332",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给当地种甜王（あまおう）草莓的农户设计草莓箱，用复古可爱的兔子，让普通的白色瓦楞纸箱变得想留下来。素材：长边印绿色“ABふぁーむ”和红色“いちご”，夹在两个提手孔之间，两头各一只抱着草莓的兔子（一只正面，一只背影）；短边只有一个红色圆胖字“STRAWBERRY”。帖子是两张实拍图和一段 7 秒手机视频，手托着纸箱在草莓大棚里从短边转到长边。手法：只用红、绿两色，线描兔子和实心草莓适合纸箱印刷；短边一个大字远看就认得出，长边放农场名和角色，围绕提手孔左右对称。",
+      "en": "Idea: A strawberry box for a local farm that grows Amaou strawberries, where a retro, cute bunny makes a plain white corrugated tray worth keeping. Elements: The long side carries green \"ABふぁーむ\" over red \"いちご\" between the two handle holes, with a bunny hugging a strawberry at each end (one facing out, one from behind); the short end carries only a chunky rounded red \"STRAWBERRY\". The post is two photos and a 7-second phone clip of a hand turning the box from the end to the long side inside a strawberry greenhouse. Technique: Only red and green; line-drawn bunnies and solid strawberries suit board printing. One big word on the end reads from a distance; the long side carries the farm name and the characters, laid out symmetrically around the handle holes."
+    },
+    "application": {
+      "zh": "农产品包装：只用两个专色，短边放一个大字，长边放农场名和角色",
+      "en": "Produce packaging: two spot colours, one big word on the end, the farm name and the characters on the long side"
+    },
+    "publisher": "foxy illustrations (@____foxy____)",
+    "kind": "social-post",
+    "designer": "foxy illustrations",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:48.152Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2112066426060366332",
+      "author": "foxy illustrations",
+      "handle": "____foxy____",
+      "date": "2026-10-19",
+      "lang": "ja",
+      "text": "𝕊𝕋ℝ𝔸𝕎𝔹𝔼ℝℝ𝕐 𝔽𝕀𝔼𝕃𝔻𝕊 𝔽𝕆ℝ𝔼𝕍𝔼ℝ🍓🐇\n\n地元であまおうを育てているいちご農家さんにいちご用の箱のデザインをしました。\nこのパッケージで発売されるのがとっても楽しみです🍓🍓🍓",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-_zuji-789256-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "K0-1 wordmark concept",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/_zuji/status/2114161307494789256/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把硬件产品名 K0-1 做成一枚像零件一样的字标，让品牌读起来像设备本身。素材：①黑底上浅紫白的实心字标，右侧是等宽字体规格表（“MCU: nRF54H20”“LENGTH: 116mm”等），背景是放大的 0 字轮廓线；②竖版“Dimensions”海报，十字定位标、一小段紫色色条、分隔线，字标横贯底部；③细线轮廓版，标着“30°”“120°”“6.11”的构造线。手法：0 画成内嵌十字准星的六边形，1 画成带折角的箭头，各字共用 30°/120° 斜切和圆角；字形部件放大成背景线框和定位十字，再配等宽规格文字，做出工程图纸的气质。",
+      "en": "Idea: Turn the hardware product name K0-1 into a wordmark built like a machined part, so the brand reads as the device itself. Elements: ① A solid lilac-white mark on near-black beside a mono spec sheet (\"MCU: nRF54H20\", \"LENGTH: 116mm\"), over an enlarged outline of the 0. ② A vertical \"Dimensions\" poster with crosshair markers, a short purple bar, rules and the mark spanning the bottom. ③ A hairline outline version with \"30°\", \"120°\" and \"6.11\" construction lines. Technique: The 0 is a hexagon with a crosshair cut in, the 1 is a chevron with a flag, and every glyph shares the same 30°/120° cuts and rounded corners; parts of the glyphs come back as background line art and registration marks, paired with mono spec type."
+    },
+    "application": {
+      "zh": "硬件或科技品牌字标：用几个固定角度造字，再把字形部件拆成版面辅助图形。",
+      "en": "Hardware or tech wordmarks: build glyphs from a few fixed angles, then reuse their parts as layout graphics and markers."
+    },
+    "publisher": "ivor (@_zuji)",
+    "kind": "social-post",
+    "designer": "ivor",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:48.286Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2114161307494789256",
+      "author": "ivor",
+      "handle": "_zuji",
+      "date": "2026-10-25",
+      "lang": "en",
+      "text": "K0-1\nwordmark concept",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-fukajihiromasa-127976",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Variable Font Animation Experiment",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/fukajihiromasa/status/2099484123199127976",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用 CSS 控制可变字体的轴，在 DOM 里做动态图形，让字自己演出“variable”。素材：帖子有四段视频。主片是一张白底黑字竖版海报，自上而下是“月火水木金土日 days”、点阵片假名“ハローグッバイ”、超大“variable”、一行像素汉字、“GOOD morning”，底部“families”，每个字在细与粗、窄与宽、正与斜之间变化，点阵字在实心与空心之间切换。另外三段：一列列“sayyes”靠字宽拼出杯子、沙漏、瓶子的轮廓；满屏“ok”的字重变化扫出图案；一格格小字母靠字重拼出大写的 A、N、U。手法：font-variation-settings 逐字设置字重、字宽轴并错开时间，同一种变化既做排版节奏，也当像素来拼图形。",
+      "en": "Idea: Drive a variable font's axes with CSS and animate them in the DOM, so the glyphs act out the word \"variable\". Elements: The post has four clips. The main one is a portrait poster, black on white: \"月火水木金土日 days\", dot-matrix katakana \"ハローグッバイ\", a huge \"variable\", a row of pixel kanji, \"GOOD morning\" and \"families\" at the foot; each letter swings between thin and heavy, narrow and wide, upright and italic, and dot glyphs switch between solid and hollow. The other three: rows of \"sayyes\" whose widths draw a glass, an hourglass and a bottle; a page of \"ok\" swept by waves of weight; a grid of small letters whose weights spell a big A, N and U. Technique: font-variation-settings sets weight and width per character with offsets in time, so the same change works both as typographic rhythm and as pixels for a picture."
+    },
+    "application": {
+      "zh": "字体海报与动态排版：逐字错开驱动可变字体轴，让一行字自己起伏，或把字重当像素拼出图形",
+      "en": "Type posters and kinetic web type: offset variable-font axes per glyph so a line ripples, or use weight as pixels to draw a shape"
+    },
+    "publisher": "深地宏昌@DIGRAPH (@fukajihiromasa)",
+    "kind": "social-post",
+    "designer": "深地宏昌@DIGRAPH",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:48.426Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2099484123199127976",
+      "author": "深地宏昌@DIGRAPH",
+      "handle": "fukajihiromasa",
+      "date": "2026-09-14",
+      "lang": "ja",
+      "text": "Variable Font Animation Experiment\nバリアブルフォントを使ったモーショングラフィック実験\n\nCSSプロパティ（font-variation-settings）を制御し、DOMでアニメーションを実装。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-_unshift-110052",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Fractal Flames: a million particles as ink on paper",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/_unshift/status/2118488467479110052",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用 Fractal Flames 技法画 100 万个粒子，结果三维形体看起来像墨水渗进纸里。素材：米白纸色背景正中一团不断变化的形体：黄色同心环里有蓝黑色对称纹样，赭石色纤维团，粉绿色飘带，蓝色毛刺团，黑红墨团，黄橙粉的星爆夹着蓝色射线，红色环形丝带；边缘像毛笔飞白或洇开的墨迹。手法：迭代函数系统（fractal flame）生成的粒子放在 three.js 的三维空间里渲染；画面里粒子越密的地方颜色越深，像墨水叠在纸上，而不是发光变亮；形体和配色一段段切换。",
+      "en": "Idea: A million particles drawn with the Fractal Flames technique, which made a 3D form look like ink soaking into paper. Elements: One centred, changing mass on a cream paper ground: blue-black symmetrical marks inside yellow concentric rings, an ochre fibrous cloud, pink and green ribbons, a spiky blue cluster, a black-and-red ink blot, a yellow-orange-pink starburst with blue rays, looping red ribbons; the edges look like dry-brush strokes or bleeding ink. Technique: Particles from an iterated function system (a fractal flame) are rendered in 3D with three.js; denser areas get darker, the way ink builds up on paper, instead of glowing brighter; form and palette change from section to section."
+    },
+    "application": {
+      "zh": "生成式视觉与品牌动态：把粒子密度渲染成纸上洇开的深色墨迹，而不是发光，让三维效果带上手作的质感。",
+      "en": "Generative visuals and brand motion: render particle density as darkening ink on paper instead of glow, so 3D work feels handmade."
+    },
+    "publisher": "Takumi HASEGAWA (unshift Inc.) (@_unshift)",
+    "kind": "social-post",
+    "designer": "Takumi HASEGAWA (unshift Inc.)",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:48.568Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2118488467479110052",
+      "author": "Takumi HASEGAWA (unshift Inc.)",
+      "handle": "_unshift",
+      "date": "2026-11-05",
+      "lang": "ja",
+      "text": "100万個のパーティクルをFractal Flamesという技法で描いてみたら、3Dでありつつ紙にインクが染み込むような表現のようになった。https://t.co/FlAQLyoWrI#creativecoding #threejs",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-rettuce-533407",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "SDF Phase Diagram",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/rettuce/status/2114587457421533407",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把漂移、融合的 SDF 球画成一张材料相图，让生成运动读起来像科学测绘。素材：灰绿底上铺满圆形网格；黑色融球分裂又合并，外围套着几层细等高线，其中一条是红色的“saturation”线；左上标题“SDF PHASE BOUNDARY ANALYSIS”，副标题把它写成东京的大气相场（温度-湿度状态空间，Open-Meteo 预报），右上是几个 σ 阈值的图例和从团块边缘拉出的引线，左下是一列读数，底边是温度刻度。手法：SDF 球按 simplex 噪声漂移，在标量场里平滑融合，用 fwidth 抗锯齿等值线在几个阈值上取出套叠的边界；再套上图纸式的网格、刻度、标注和引线，把着色器画面包装成图表。帖子没说气象数据是否驱动形状。",
+      "en": "Idea: Draw drifting, merging SDF spheres as a material phase diagram, so generative motion reads like scientific plotting. Elements: A grid of circles on grey-green; black metaballs split and rejoin, ringed by thin stacked contours, one of them a red \"saturation\" line. The title \"SDF PHASE BOUNDARY ANALYSIS\" sits top left, with a subtitle that frames it as an atmospheric phase field for Tokyo (temperature-humidity state space, Open-Meteo forecast); a legend of σ thresholds and leader lines from the mass edge sit top right, a column of readings bottom left and a temperature scale along the bottom. Technique: SDF spheres drift on simplex noise and blend smoothly in a scalar field; fwidth anti-aliased isolines pull nested boundaries at several thresholds; a technical-drawing frame of grid, scales, labels and leaders turns shader output into a chart. The post does not say whether the weather data drives the shapes."
+    },
+    "application": {
+      "zh": "生成式视觉与数据风动效：用多阈值 fwidth 等值线配合图纸式标注，把着色器效果包装成“科学图表”。",
+      "en": "Generative visuals and data-styled motion: stack fwidth isolines at several thresholds and add plot-style callouts so a shader reads as a chart."
+    },
+    "publisher": "you tanaka (@rettuce)",
+    "kind": "social-post",
+    "designer": "you tanaka",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:48.739Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2114587457421533407",
+      "author": "you tanaka",
+      "handle": "rettuce",
+      "date": "2026-10-26",
+      "lang": "ja",
+      "text": "SDF Phase Diagram\n\nSDF球がsimplexドリフトで有機的に動き、スカラー場の融合境界を marching-squares 相当の等高線（fwidth アイソライン）として多段に抽出する材料相図。#boucle #fridaydebugview #creativecoding",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-adityafinal_psd-974821",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Bloom Sun: a stateful gradient shader for Sol",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/adityafinal_psd/status/2118374027592974821",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一轮会呼吸的柔光太阳表达注册流程的各个状态，渐变像融化一样晕开成光。 素材：半圆形太阳，下缘呈波浪状凹陷；黄色、粉紫、蓝色横向色带，外圈有橙红光晕；底部胶囊切换栏写着\"Rise\"\"Response\"\"Loading\"\"Approved\"\"Dusk\"\"Set\"；Approved 时蓝紫褪去，只剩暖黄橙；Dusk、Set 切到深色背景，色带变得更饱和、轮廓更清楚。 手法：自定义着色器把分层的横向渐变和强高斯模糊式的 bloom 叠在一起；每个状态对应一组色带比例和模糊程度，切换时平滑插值；日落阶段把背景反转为深色，让光晕从柔雾变成发光体。",
+      "en": "Idea: a breathing, blurred sun that stands for each state of a sign-up flow, its gradients melting into bloom. Elements: a half-disc sun with a wavy, dipped lower edge; horizontal bands of yellow, pink-violet and blue inside an orange-red halo; a pill switcher reading \"Rise\" \"Response\" \"Loading\" \"Approved\" \"Dusk\" \"Set\"; at Approved the cool bands fade to warm yellow-orange; Dusk and Set flip to a dark background with richer, sharper bands. Technique: a custom shader layers banded gradients under a heavy blur-like bloom; each state sets the band mix and the blur, and the shader blends smoothly between states; the dark sunset turns the soft haze into a glowing object."
+    },
+    "application": {
+      "zh": "注册与加载状态：用同一个渐变形体的色带和模糊变化代替转圈图标，表达等待、成功等状态",
+      "en": "Sign-up and loading states: change one gradient shape's colour bands and blur to show waiting and success instead of using a spinner"
+    },
+    "publisher": "aditya (@adityafinal_psd)",
+    "kind": "social-post",
+    "designer": "aditya",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:48.886Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2118374027592974821",
+      "author": "aditya",
+      "handle": "adityafinal_psd",
+      "date": "2026-11-05",
+      "lang": "en",
+      "text": "had so much fun with this custom shader for the Sol's website. it's a quiet play on how gradients melt into bloom.\n\nwe call it the bloom sun. it breathes on its own, and reacts when you sign up on https://t.co/AaDXyaLDYs",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-cosamcreations-385286",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Rêvélateurs films: flat-colour shader logo reveal",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/COSAMCREATIONS/status/2130633875093385286",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给“Rêvélateurs films”做一段标志片头，把暗房冲洗照片的过程演出来，让名字像相片一样显影。素材：一双粉色的手把白纸按进蓝色显影盘，桌上散着相片、颜料瓶、彩铅和写着“films”的卡片；镜头拉远，桌子在开满花的草地上；接着转到晾衣绳，上面夹着相片、袜子、牛仔裤和内裤，背后是蓝天白云；两只手举起一张白纸，“Rêvélateurs”在纸上显出来；镜头推进，收在米色底的字标上，手绘云朵和手写体“films”一笔笔画出来。手法：作者只写了“flat color shaders”：三维场景渲染成粗黑描边加无明暗的平涂色块，用色很少；一条连续的镜头运动串起几个场景，最后推进纸面切到字标。",
+      "en": "Idea: A logo opener for \"Rêvélateurs films\" that acts out darkroom printing, so the name develops like a photo. Elements: A pair of pink hands press a white sheet into a blue developing tray on a table strewn with prints, paint bottles, pencils and a card marked \"films\"; the camera pulls back to show the table in a field of flowers, then moves to a washing line hung with prints, socks, jeans and briefs under blue sky; two hands hold up a blank sheet and \"Rêvélateurs\" appears on it; the camera pushes in and settles on the wordmark on cream, while a hand-drawn cloud and a script \"films\" are drawn in. Technique: The author wrote only \"flat color shaders\": 3D scenes rendered with thick black outlines over unshaded flat fills in few colours; one continuous camera move links the scenes and pushes into the sheet to land on the wordmark."
+    },
+    "application": {
+      "zh": "片头与标志动画：用平涂着色器把 3D 渲染成插画质感，让画面里的一个物件直接变成标志。",
+      "en": "Title sequences and logo reveals: shade 3D flat to look illustrated, and let an object in the scene become the logo."
+    },
+    "publisher": "maaaaaaaaax (@COSAMCREATIONS)",
+    "kind": "social-post",
+    "designer": "maaaaaaaaax",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:49.036Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130633875093385286",
+      "author": "maaaaaaaaax",
+      "handle": "COSAMCREATIONS",
+      "date": "2026-12-09",
+      "lang": "en",
+      "text": "flat color shaders",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-grgrdvrt-650431",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Membrane — Codevember day 9 cell rupture",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/grgrdvrt/status/2123708110942650431",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：Codevember 第 9 天的题目“Membrane”：用代码做一个单细胞生物，让它的细胞膜从完整到撕裂、溶散。素材：灰白玻片背景上一个紫红色的细胞，深紫色细胞核，内部有纤维和细胞器，边缘是一圈有厚度的半透明串珠状膜，外面一圈纤毛，四周散着碎屑和细丝。画面里有手形光标，在细胞核上拖动；细胞先平移转动，随后一侧鼓出，膜被撕成一条条带状碎片，细胞质铺开变淡。手法：柔体轮廓做成一圈串珠，先形变再断开成松散的条带；借用组织切片染色的配色和半透明叠层的纹理，让实时画面像显微镜下的标本。",
+      "en": "Idea: Codevember day 9, \"Membrane\": a coded single-celled organism whose membrane goes from whole to torn and dissolved. Elements: A magenta-violet cell on an off-white slide, with a dark purple nucleus, fibres and organelles inside, a thick translucent beaded membrane at the edge and a fringe of cilia; debris and thin filaments are scattered around. A hand cursor drags at the nucleus; the cell drifts and turns, then one side bulges, the membrane rips into ribbon-like strips and the cytoplasm spreads and fades. Technique: The soft-body outline is a ring of beads that deforms and then breaks into loose strips; a histology-stain palette and translucent layered textures make the real-time render look like a specimen under a microscope."
+    },
+    "application": {
+      "zh": "生成艺术与科普动效：借用标本染色的配色和质感，让程序化画面显得可触、可信",
+      "en": "Generative art and science motion: borrow specimen-stain colour and texture so procedural visuals feel tactile and believable"
+    },
+    "publisher": "grgrdvrt (@grgrdvrt)",
+    "kind": "social-post",
+    "designer": "grgrdvrt",
+    "checkedAt": "2026-12-11",
+    "addedAt": "2026-12-11T15:35:49.176Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2123708110942650431",
+      "author": "grgrdvrt",
+      "handle": "grgrdvrt",
+      "date": "2026-11-20",
+      "lang": "en",
+      "text": "#codevember day 9 - Membrane",
+      "hasMedia": true
+    }
   }
 ];
 

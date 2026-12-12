@@ -1,8 +1,9 @@
 // Phone search, the way notes apps do it: the home shows only a search icon; tapping it opens this full-screen sheet with the
 // field focused, the search history and suggested collections and topics. Submitting filters the home feed (the same `q` the
 // desktop field sets) and closes the sheet; the sort sits above the results (InspirationPage). Loaded on demand from InspirationPage,
-// so the home bundle stays the same. Recent searches stay in this browser only (localStorage) and can be cleared. A submitted term
-// is counted (search-stats.ts: term, time and language only) to build the trending list.
+// so the home bundle stays the same. Signed out, recent searches stay in this browser only (localStorage); signed in, they are
+// kept in the account instead and follow the visitor across devices (search-history.ts). Either list can be cleared, or one
+// search removed. A submitted term is counted (search-stats.ts: term, time and language only) to build the trending list.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { t, type Localized } from './i18n/localized';
@@ -12,19 +13,22 @@ import type { Locale } from './i18n/locales';
 import { referencesFor, loadedReferences } from './reference-library';
 import { logSearch, topSearches, type Trending } from './search-stats';
 import { guessFromHistory, inLibrary } from './search-suggest';
+import { localHistoryKey as historyKey, useSearchHistory } from './search-history';
 import { facetVocabulary } from './reference-facets';
 import { visibleCollections } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
 
-const historyKey = 'variant-design:search-history', historyMax = 12, historyFolded = 6;
+const historyMax = 12, historyFolded = 6;
 const m = {
   dialog: { zh: '搜索参考', en: 'Search references' }, placeholder: { zh: '搜索作品、风格或品牌', en: 'Search work, styles or brands' },
   back: { zh: '返回', en: 'Back' }, submit: { zh: '搜索', en: 'Search' }, recent: { zh: '历史记录', en: 'History' },
   clear: { zh: '清空历史记录', en: 'Clear history' }, more: { zh: '展开全部历史记录', en: 'Show all history' }, less: { zh: '收起历史记录', en: 'Show less history' },
   suggested: { zh: '推荐搜索', en: 'Suggested' }, guess: { zh: '猜你想搜', en: 'You might like' }, trending: { zh: '热搜榜', en: 'Trending' }, hot: { zh: '热', en: 'Hot' },
   trendingNote: { zh: '最近 7 天的搜索次数', en: 'Searches in the past 7 days' },
+  unsaved: { zh: '没能把搜索历史保存到账号，下次搜索时会再试。', en: 'Your search history could not be saved to your account. It will try again on your next search.' },
 } satisfies Record<string, Localized>;
+const removeLabel: Localized<(term: string) => string> = { zh: term => `删除“${term}”`, en: term => `Remove “${term}”` };
 
 export function readHistory(): string[] {
   try { const v = JSON.parse(localStorage.getItem(historyKey) ?? '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, historyMax) : []; } catch { return []; }
@@ -36,7 +40,7 @@ export function remember(list: string[], q: string) {
 }
 const save = (list: string[]) => { try { if (list.length) localStorage.setItem(historyKey, JSON.stringify(list)); else localStorage.removeItem(historyKey); } catch { /* private mode: history just is not kept */ } };
 const Glyph = ({ d }: { d: string }) => <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
-const glyphs = { back: 'M10 3 5 8l5 5', trash: 'M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4', down: 'M4 6l4 4 4-4', up: 'M4 10l4-4 4 4' };
+const glyphs = { remove: 'M5 5l6 6M11 5l-6 6', back: 'M10 3 5 8l5 5', trash: 'M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M7 7v4M9 7v4', down: 'M4 6l4 4 4-4', up: 'M4 10l4-4 4 4' };
 
 // Laid out like a notes app's search page: back arrow, the field with its own Search button, the history as chips folded to two
 // rows, then "You might like" (collections and topics related to this browser's history, worked out here), "Trending" (the
@@ -47,7 +51,10 @@ export function SearchSheet({ language, query, topics, onSearch, onTopic, onClos
   onSearch: (q: string) => void; onTopic: (id: string) => void; onClose: () => void;
 }) {
   const l = (k: keyof typeof m) => t(m[k], language), input = useRef<HTMLInputElement>(null), root = useRef<HTMLDivElement>(null);
-  const [value, setValue] = useState(query), [history, setHistory] = useState(readHistory), [unfolded, setUnfolded] = useState(false);
+  const [value, setValue] = useState(query), [local, setLocal] = useState(readHistory), [unfolded, setUnfolded] = useState(false);
+  // Signed in, the account's list replaces this browser's (search-history.ts); signed out, or before the account table exists, the browser's.
+  const account = useSearchHistory(), history = account.on ? account.terms : local;
+  const keepLocal = (next: string[]) => { setLocal(next); save(next); };
   const rows = referencesFor(language), collections = visibleCollections(facetData as Record<string, ReferenceFacets>, rows, showDrafts).filter(c => showDrafts || !isDraft(c, language));
   const vocab = facetVocabulary as unknown as Record<string, Record<string, { zh: string; en: string }>>;
   const guesses = guessFromHistory(history, collections, topics, vocab).slice(0, 6);
@@ -77,7 +84,7 @@ export function SearchSheet({ language, query, topics, onSearch, onTopic, onClos
     addEventListener('keydown', onKey);
     return () => { removeEventListener('keydown', onKey); document.body.style.overflow = overflow; if (before?.isConnected) before.focus({ preventScroll: true }); };
   }, []);
-  const run = (q: string) => { if (!q.trim()) return; const next = remember(history, q); setHistory(next); save(next); logSearch(q.trim(), language === 'en' ? 'en' : 'zh'); onSearch(q.trim()); };
+  const run = (q: string) => { if (!q.trim()) return; if (!account.add(q)) keepLocal(remember(local, q)); logSearch(q.trim(), language === 'en' ? 'en' : 'zh'); onSearch(q.trim()); };
   const suggestion = (key: string, node: ReactNode) => <li key={key}>{node}</li>;
   const collectionLink = (c: { slug: string; short: { zh: string; en: string } }) => suggestion(`c:${c.slug}`, <a href={localePath(`/collections/${c.slug}`, language)}>{t(c.short, language)}</a>);
   const topicButton = (tp: { id: string; title: Localized }) => suggestion(`t:${tp.id}`, <button type="button" onClick={() => onTopic(tp.id)}>{t(tp.title, language)}</button>);
@@ -93,8 +100,10 @@ export function SearchSheet({ language, query, topics, onSearch, onTopic, onClos
       </div>
     </form>
     <div className="search-sheet-body">
-      {history.length > 0 && <section><header><h2>{l('recent')}</h2><button type="button" className="search-sheet-icon" aria-label={l('clear')} onClick={() => { setHistory([]); save([]); setUnfolded(false); }}><Glyph d={glyphs.trash}/></button></header>
-        <div className="search-chips">{shownHistory.map(h => <button key={h} type="button" onClick={() => run(h)}>{h}</button>)}
+      {account.failed && <p className="search-sheet-unsaved" role="alert">{l('unsaved')}</p>}
+      {history.length > 0 && <section><header><h2>{l('recent')}</h2><button type="button" className="search-sheet-icon" aria-label={l('clear')} onClick={() => { if (account.on) account.clear(); else keepLocal([]); setUnfolded(false); }}><Glyph d={glyphs.trash}/></button></header>
+        <div className="search-chips">{shownHistory.map(h => <span key={h} className="search-chip-term"><button type="button" onClick={() => run(h)}>{h}</button>
+          <button type="button" className="search-chip-remove" aria-label={t(removeLabel, language)(h)} onClick={() => { if (account.on) account.remove(h); else keepLocal(local.filter(x => x !== h)); }}><Glyph d={glyphs.remove}/></button></span>)}
           {history.length > historyFolded && <button type="button" className="search-chip-fold" aria-label={l(unfolded ? 'less' : 'more')} aria-expanded={unfolded} onClick={() => setUnfolded(v => !v)}><Glyph d={unfolded ? glyphs.up : glyphs.down}/></button>}</div></section>}
       {guesses.length > 0 && <section><header><h2>{l('guess')}</h2></header>
         <ul className="search-suggestions">{guesses.map(g => g.kind === 'collection' ? collectionLink(g.item) : topicButton(g.item))}</ul></section>}

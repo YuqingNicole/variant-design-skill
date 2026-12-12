@@ -395,10 +395,14 @@ test('inspiration references filter, create an original brief and recover from c
 
 // External preview images are stubbed so the suite never depends on another site being up.
 const previews=JSON.parse(fs.readFileSync(new URL('../website/src/link-previews.json',import.meta.url),'utf8'));
-const sized=(src,w)=>`/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
+// Mirrors src/image-proxy.ts: a host past vercel.json's remotePatterns cap is resized through /api/thumb (server/thumb.mjs).
+const imageHosts=new Set(JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8')).images.remotePatterns.map(p=>p.hostname));
+const viaThumb=src=>/^https:/.test(src)&&!imageHosts.has(new URL(src).hostname)?`/api/thumb?u=${encodeURIComponent(src)}`:src;
+const sized=(src,w)=>`/_vercel/image?url=${encodeURIComponent(viaThumb(src))}&w=${w}&q=75`;
+const unsized=url=>{const s=new URL(url,'http://x').searchParams.get('url')||'';return s.startsWith('/api/thumb?')?new URL(s,'http://x').searchParams.get('u'):s};
 // Stands in for each source and for Vercel's resizer (redirects are not routed, so the local redirect cannot be stubbed); `fail` previews fail at both.
 const stubPreviews=async(page,fail=[])=>{const failed=src=>fail.some(id=>previews[id].image===src);
- await page.route(/\/_vercel\/image\?/,r=>failed(new URL(r.request().url()).searchParams.get('url'))?r.abort():r.fulfill({contentType:'image/png',body:pixel}));
+ await page.route(/\/_vercel\/image\?/,r=>failed(unsized(r.request().url()))?r.abort():r.fulfill({contentType:'image/png',body:pixel}));
  await page.route(u=>u.protocol==='https:'&&!['localhost','127.0.0.1'].includes(u.hostname)&&!/twitter|x\.com|twimg/.test(u.hostname),r=>r.request().resourceType()!=='image'?r.continue():failed(r.request().url())?r.abort():r.fulfill({contentType:'image/png',body:pixel}));};
 
 test('inspiration thumbnails map each link\'s own preview, resized from the source', async ({page})=>{
@@ -450,8 +454,9 @@ test('privacy page is prerendered, linked from the footer and states what is kep
  await page.goto('/zh/sponsor');
  await page.locator('.site-footer a[href="/zh/privacy"]').click();await expect(page).toHaveURL(/\/zh\/privacy$/);await expect(page).toHaveTitle('隐私说明 — Variant Design');
  await expect(page.locator('h1')).toHaveText('隐私说明');await expect(page.locator('.privacy-page .sponsor-section')).toHaveCount(5);
- await expect(page.locator('#account')).toContainText('删除账号');await expect(page.locator('#tracking')).toContainText('不向赞助方提供读者的个人数据');
+ await expect(page.locator('#account')).toContainText('删除账号');await expect(page.locator('#account')).toContainText('最近的搜索词（最多 20 个，只有文字）');await expect(page.locator('#browser')).toContainText('variant-design:search-history');await expect(page.locator('#tracking')).toContainText('不向赞助方提供读者的个人数据');
  await page.locator('.site-language').click();await expect(page.locator('h1')).toHaveText('Privacy');await expect(page).toHaveTitle('Privacy — Variant Design');await expect(page.locator('.site-footer a[href="/privacy"]')).toHaveCount(1);
+ await expect(page.locator('#account')).toContainText('your recent searches (at most 20, text only)');
 });
 
 test('the header Connect button opens a dialog with the install command for Claude Code and Codex, in both languages', async ({page,context})=>{
@@ -1045,6 +1050,22 @@ test('the home page does not preload every avatar', async ({ request }) => {
   const html = await (await request.get('/')).text();
   expect((html.match(/<link rel="preload" as="image"/g) ?? []).length).toBeLessThan(10);
   expect(html).not.toMatch(/<img class="insp-vcard-avatar"(?![^>]*loading="lazy")/);
+});
+
+test('the first screen gets the body font early and feed videos wait for the page load', async ({ page, request }) => {
+  // Hanken Grotesk is preloaded on every prerendered page, with crossorigin so the stylesheet's request reuses it.
+  for (const route of ['/', '/zh', '/guides']) {
+    const preload = (await (await request.get(route)).text()).match(/<link rel="preload" as="font" type="font\/woff2" href="(\/assets\/hanken-grotesk-latin-wght-normal-[\w-]+\.woff2)" crossorigin="">/);
+    expect(preload, route).not.toBeNull();expect((await request.get(preload[1])).ok()).toBe(true);
+  }
+  // A looping clip is up to 1 MB: no feed video gets its file before the load event, and one on screen gets it after.
+  await page.addInitScript(() => { window.__early = []; new MutationObserver(list => { if (document.readyState !== 'complete') for (const m of list) if (m.target.tagName === 'VIDEO' && m.target.getAttribute('src')) window.__early.push(m.target.getAttribute('src')); }).observe(document, { subtree: true, attributes: true, attributeFilter: ['src'] }); });
+  const videoRequests = []; await page.route(/video\.twimg\.com/, r => { videoRequests.push(r.request().url()); });
+  await page.route(/pbs\.twimg\.com|\/_vercel\/image\?/, r => r.fulfill({ contentType: 'image/png', body: pixel }));
+  await page.setViewportSize({ width: 1280, height: 2400 }); await page.goto('/browse/design-motion');
+  await expect.poll(() => page.evaluate(() => document.readyState)).toBe('complete');
+  await expect.poll(() => page.locator('.insp-videos video[src]').count()).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__early)).toEqual([]); expect(videoRequests.length).toBeGreaterThan(0);
 });
 
 test('X posters and avatars fall back to X directly when the image service fails', async ({ page }) => {
@@ -1801,7 +1822,8 @@ test('a portfolio post: the platform cover on the card, credit and a link out on
  const names={behance:'Behance',dribbble:'Dribbble','figma-community':'Figma 社区'},entry=entries[0],p=entry.portfolio;
  for(const colorScheme of ['light','dark'])for(const width of [1440,390]){
   await page.emulateMedia({colorScheme});await page.setViewportSize({width,height:width>800?900:844});
-  await page.goto('/zh/browse/design-motion?type=branding');await hydrated(page);
+  // The Branding type outgrows one page of 30 (batch 7, 2026-12-12), so every card is mounted before the post is looked for.
+  await page.goto('/zh/browse/design-motion?type=branding');await pressLoadMore(page,{all:true});
   const card=page.locator('.insp-card',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
   await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
   await expect(card.locator('.insp-card-meta small')).toHaveText(`${p.maker} · ${names[p.platform]}`);

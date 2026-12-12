@@ -33,7 +33,7 @@ export const parsePreview = (html, base) => { const meta = parseMeta(html, base)
 
 // The https image hosts of the previews, added to the existing remotePatterns (others are kept). Vercel accepts at most
 // 50 patterns, so once the list is full the hosts used by the most previews come first and the rest are left out: their
-// cards fall back to the original image after the optimizer refuses (InspirationPage `sized`), which costs one request.
+// cards are resized through /api/thumb instead (src/image-proxy.ts, server/thumb.mjs), which answers only these preview addresses.
 export const imageHostCap = 50;
 export function withImageHosts(config, previews, cap = imageHostCap) {
   const patterns = config.images?.remotePatterns ?? [];

@@ -4,15 +4,18 @@ import path from 'node:path';
 import {createServer} from 'vite';
 import {inspirationPlugin} from '../website/scripts/inspiration-split.mjs';
 // Accounts on (src/account.ts): the inspiration page built with a Supabase project configured, against a stand-in for
-// @supabase/supabase-js that keeps its session and its one table in localStorage. Google sign-in returns with ?code=, as
+// @supabase/supabase-js that keeps its session and its tables in localStorage (reference_packs in 'fake-db', any other table in
+// 'fake-db-<table>'). Google sign-in returns with ?code=, as
 // the real redirect does. Nothing here reaches Supabase or Google.
 const fixtureDir=path.resolve('.accounts-site');
 const fake=`
-const db=()=>JSON.parse(localStorage.getItem('fake-db')||'{}'),saveDb=d=>localStorage.setItem('fake-db',JSON.stringify(d));
+const dbKey=t=>t==='reference_packs'?'fake-db':'fake-db-'+t;
+const db=(t='reference_packs')=>JSON.parse(localStorage.getItem(dbKey(t))||'{}'),saveDb=(d,t='reference_packs')=>localStorage.setItem(dbKey(t),JSON.stringify(d));
 const token='sb-fake-auth-token',user={id:'user-1',email:'reader@example.test',user_metadata:{full_name:'Reader'}};
 const session=()=>localStorage.getItem(token)?{user}:null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-// Test controls: 'fake-read-delay' (ms), 'fake-write-delays' (ms per write, in order), 'fake-fail-writes' (how many writes fail).
+// Test controls: 'fake-read-delay' (ms), 'fake-write-delays' (ms per write, in order), 'fake-fail-writes' (how many pack writes
+// fail; 'fake-fail-writes-<table>' for another table), 'fake-missing-tables' (tables answered as PostgREST does before a migration).
 const take=key=>{const list=JSON.parse(localStorage.getItem(key)||'[]');const v=list.shift();localStorage.setItem(key,JSON.stringify(list));return v||0};
 export function createClient(url,key){
   if(!url||!key)throw new Error('not configured');
@@ -25,10 +28,13 @@ export function createClient(url,key){
       signInWithOtp:async({email,options})=>{localStorage.setItem('fake-last-otp',JSON.stringify({email,redirect:options.emailRedirectTo}));return {error:null}},
       signOut:async()=>{localStorage.removeItem(token);listeners.forEach(fn=>fn('SIGNED_OUT',null));return {error:null}},
     },
-    from:()=>({
-      select:()=>({eq:(_c,id)=>({maybeSingle:async()=>{await sleep(+(localStorage.getItem('fake-read-delay')||0));return {data:db()[id]?{selection:db()[id]}:null,error:null}}})}),
-      upsert:async row=>{const wait=take('fake-write-delays');const fails=+(localStorage.getItem('fake-fail-writes')||0);if(fails>0){localStorage.setItem('fake-fail-writes',String(fails-1));return {error:{message:'offline'}}}await sleep(wait);const d=db();d[row.user_id]=row.selection;saveDb(d);localStorage.setItem('fake-writes',String(+(localStorage.getItem('fake-writes')||0)+1));return {error:null}},
-    }),
+    from:t=>{
+      const missing=()=>JSON.parse(localStorage.getItem('fake-missing-tables')||'[]').includes(t)?{code:'PGRST205',message:"Could not find the table 'public."+t+"' in the schema cache"}:null;
+      const failKey=t==='reference_packs'?'fake-fail-writes':'fake-fail-writes-'+t;
+      return {
+      select:col=>({eq:(_c,id)=>({maybeSingle:async()=>{await sleep(+(localStorage.getItem('fake-read-delay')||0));if(missing())return {data:null,error:missing()};return {data:db(t)[id]?{[col]:db(t)[id]}:null,error:null}}})}),
+      upsert:async row=>{if(missing())return {error:missing()};const wait=take('fake-write-delays');const fails=+(localStorage.getItem(failKey)||0);if(fails>0){localStorage.setItem(failKey,String(fails-1));return {error:{message:'offline'}}}await sleep(wait);const d=db(t);d[row.user_id]=row.selection??row.terms;saveDb(d,t);localStorage.setItem('fake-writes',String(+(localStorage.getItem('fake-writes')||0)+1));return {error:null}},
+    }},
     rpc:async name=>{localStorage.setItem('fake-rpc',name);const d=db();delete d[user.id];saveDb(d);return {error:null}},
   };
 }`;
@@ -142,6 +148,86 @@ test('an import whose first write failed is cleared after the next write succeed
  await expect.poll(()=>store(page,'variant-inspiration-pack-v1')).toBeNull();
  await page.reload();await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label',/reader@example\.test/);await page.waitForTimeout(500);
  await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','false');
+});
+
+// Search history (src/search-history.ts, owner request 2026-12-12): signed in, a search used from the site-wide search or the
+// phone sheet is saved to the account's search_history row; signed out, the account gets nothing and the site-wide search keeps no history.
+const history=async page=>JSON.parse(await store(page,'fake-db-search_history')||'{}')['user-1'];
+const signedIn=async(page,setup=()=>{})=>{await page.goto(base+'/zh');await page.evaluate(setup);await page.evaluate(()=>localStorage.setItem('sb-fake-auth-token','1'));await page.reload();await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label',/reader@example\.test/)};
+const openGlobal=async page=>{await page.getByRole('button',{name:'搜索全站'}).click();const dialog=page.getByRole('dialog',{name:'搜索全站'});await expect(dialog).toBeVisible();return dialog};
+const useResult=async(page,q)=>{const dialog=await openGlobal(page);await dialog.getByRole('combobox').fill(q);await expect(dialog.getByRole('option').first()).toBeVisible();await page.keyboard.press('Enter');await page.waitForURL(u=>u.pathname!=='/zh')};
+
+test('signed out, the site-wide search saves nothing and shows no recent searches', async ({page})=>{
+ await page.goto(base+'/zh');await useResult(page,'linear');
+ await page.goto(base+'/zh');const dialog=await openGlobal(page);
+ await expect(dialog.getByText('最近搜索')).toHaveCount(0);
+ expect(await store(page,'fake-db-search_history')).toBeNull();expect(await store(page,'variant-design:search-history')).toBeNull();
+});
+
+test('signed in, opening a result saves the search, newest first without repeats; one search or all can be removed', async ({page})=>{
+ await signedIn(page);
+ await useResult(page,'  Linear ');await expect.poll(()=>history(page)).toEqual(['Linear']);
+ await page.goto(base+'/zh');await useResult(page,'dark');await expect.poll(()=>history(page)).toEqual(['dark','Linear']);
+ await page.goto(base+'/zh');await useResult(page,'linear');await expect.poll(()=>history(page),'a repeat in another case moves up').toEqual(['linear','dark']);
+ await page.goto(base+'/zh');let dialog=await openGlobal(page);
+ const recent=dialog.getByRole('region',{name:'最近搜索'});await expect(recent.getByRole('listitem')).toHaveText(['linear','dark']);
+ await recent.getByRole('button',{name:'dark',exact:true}).click();await expect(dialog.getByRole('combobox')).toHaveValue('dark');await expect(dialog.getByRole('option').first()).toBeVisible();
+ await dialog.getByRole('combobox').fill('');
+ await recent.getByRole('button',{name:'删除“linear”'}).click();await expect(recent.getByRole('listitem')).toHaveText(['dark']);
+ await expect.poll(()=>history(page)).toEqual(['dark']);
+ await recent.getByRole('button',{name:'清空最近搜索'}).click();await expect(recent).toHaveCount(0);
+ await expect.poll(()=>history(page)).toEqual([]);
+ // English labels.
+ await page.evaluate(()=>localStorage.setItem('fake-db-search_history',JSON.stringify({'user-1':['pricing']})));
+ await page.goto(base+'/en');dialog=await page.getByRole('button',{name:'Search the site'}).click().then(()=>page.getByRole('dialog',{name:'Search the site'}));
+ await expect(dialog.getByRole('region',{name:'Recent searches'}).getByRole('listitem')).toHaveText(['pricing']);
+ await expect(dialog.getByRole('button',{name:'Remove “pricing”'})).toBeVisible();
+});
+
+test('the account keeps the newest twenty searches, read again each time the search opens', async ({page})=>{
+ await signedIn(page,()=>localStorage.setItem('fake-db-search_history',JSON.stringify({'user-1':Array.from({length:20},(_,i)=>'term '+i)})));
+ await useResult(page,'linear');
+ await expect.poll(async()=>(await history(page))?.[0]).toBe('linear');
+ const list=await history(page);expect(list).toHaveLength(20);expect(list.at(-1)).toBe('term 18');
+ // Another device adds a search: the next open shows it.
+ await page.goto(base+'/zh');await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('fake-db-search_history'));d['user-1']=['from phone',...d['user-1']].slice(0,20);localStorage.setItem('fake-db-search_history',JSON.stringify(d))});
+ const dialog=await openGlobal(page);await expect(dialog.getByRole('region',{name:'最近搜索'}).getByRole('listitem').first()).toHaveText('from phone');
+});
+
+test('a failed history write says so and is sent again with the next change; a missing table shows nothing', async ({page})=>{
+ await signedIn(page,()=>{localStorage.setItem('fake-db-search_history',JSON.stringify({'user-1':['dark','linear']}));localStorage.setItem('fake-fail-writes-search_history','1')});
+ let dialog=await openGlobal(page);const recent=dialog.getByRole('region',{name:'最近搜索'});
+ await recent.getByRole('button',{name:'删除“dark”'}).click();
+ await expect(dialog.getByRole('alert')).toHaveText('没能把搜索历史保存到账号，下次搜索时会再试。');
+ expect(await history(page)).toEqual(['dark','linear']);
+ await recent.getByRole('button',{name:'删除“linear”'}).click();
+ await expect.poll(()=>history(page)).toEqual([]);await expect(dialog.getByRole('alert')).toHaveCount(0);
+ // Before the migration runs: no list, no alert, nothing written, and the search still works.
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.evaluate(()=>{localStorage.setItem('fake-missing-tables',JSON.stringify(['search_history']));localStorage.removeItem('fake-db-search_history')});
+ await page.goto(base+'/zh');await useResult(page,'linear');await page.goto(base+'/zh');dialog=await openGlobal(page);
+ await expect(dialog.getByText('试试搜索')).toBeVisible();await expect(dialog.getByRole('region',{name:'最近搜索'})).toHaveCount(0);await expect(dialog.getByRole('alert')).toHaveCount(0);
+ expect(await store(page,'fake-db-search_history')).toBeNull();expect(errors).toEqual([]);
+});
+
+test.describe('phone search sheet',()=>{
+ test.use({viewport:{width:390,height:844}});
+ const openSheet=async page=>{await page.locator('.search-dock .insp-search-open').click();const sheet=page.getByRole('dialog',{name:'搜索参考'});await expect(sheet).toBeVisible();return sheet};
+ test('signed out it keeps its browser history; signed in that history moves into the account and new searches follow', async ({page})=>{
+  await page.goto(base+'/zh');let sheet=await openSheet(page);
+  await sheet.getByRole('searchbox').fill('pricing');await sheet.getByRole('button',{name:'搜索',exact:true}).click();
+  await expect.poll(()=>store(page,'variant-design:search-history')).toBe('["pricing"]');expect(await store(page,'fake-db-search_history')).toBeNull();
+  sheet=await openSheet(page);await sheet.getByRole('button',{name:'删除“pricing”'}).click();await expect.poll(()=>store(page,'variant-design:search-history')).toBeNull();
+  await page.evaluate(()=>{localStorage.setItem('variant-design:search-history',JSON.stringify(['pricing','x']));localStorage.setItem('fake-db-search_history',JSON.stringify({'user-1':['dark']}));localStorage.setItem('sb-fake-auth-token','1')});
+  await page.reload();await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label',/reader@example\.test/);
+  sheet=await openSheet(page);
+  await expect(sheet.locator('.search-chip-term>button:first-child')).toHaveText(['dark','pricing']);
+  await expect.poll(()=>history(page)).toEqual(['dark','pricing']);await expect.poll(()=>store(page,'variant-design:search-history')).toBeNull();
+  await sheet.getByRole('searchbox').fill('Linear');await sheet.getByRole('button',{name:'搜索',exact:true}).click();
+  await expect.poll(()=>history(page)).toEqual(['Linear','dark','pricing']);expect(await store(page,'variant-design:search-history')).toBeNull();
+  sheet=await openSheet(page);await sheet.getByRole('button',{name:'清空历史记录'}).click();
+  await expect.poll(()=>history(page)).toEqual([]);
+ });
 });
 
 
