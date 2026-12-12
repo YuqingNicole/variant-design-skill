@@ -29,9 +29,13 @@ test.describe('text card', () => {
         await page.goto(path);
         const card = page.locator(`.insp-card:has(a[href="/zh/inspiration/${site.id}"]) div.insp-thumb-text`);
         // The feed hydrates and may redraw its cards once, so the scroll is retried until the card holds still in view. Newer
-        // entries can push the site past the first page of 30, so "load more" is pressed until its card is in the feed.
+        // entries can push the site past the first 30 cards, so "load more" is pressed until its card is in the feed, and past the
+        // 100 cards of a page (2026-12-12), so once a page is fully loaded the next page is opened.
         await expect(async () => {
-          if (!await card.count()) await page.locator('.insp-more button').click({ timeout: 1000 }).catch(() => {});
+          if (!await card.count()) {
+            if (await page.locator('.insp-more button').count()) await page.locator('.insp-more button').click({ timeout: 1000 }).catch(() => {});
+            else await page.getByRole('button', { name: '下一页' }).click({ timeout: 1000 }).catch(() => {});
+          }
           await card.scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(card).toBeInViewport({ timeout: 1000 });
         }).toPass();
         const seen = await read(card);
