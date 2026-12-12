@@ -45,7 +45,7 @@
 | `x-6hpmplp6-142692` Taisho University centenary identity motion | 大橋史（@6HPMPLP6） | 37 | 动 | Motion | — | 大正大学百年 CI 动态，一个方块和它的缝隙长成整套纹样 |
 | `x-sarialumut-630451-01` Geotech data posters | Umut（@SarialUmut） | 36 | 静 | Poster | — | 给岩土科技初创做的数据海报，样本嵌在满版钻孔读数里。按第 1 张图收 |
 | `x-min_the_-623987-01` Zoom! display typeface | min（@Min_the_） | 36 | 静 | Poster | — | 圆形字母做成可相交的连字替代字；日本字体年鉴 2027 入选。按第 1 张图收 |
-| `x-luruke-341388` Penna | Luigi De Rosa（@luruke） | 36 | 动 | Interaction | — | 浏览器里一支写实的笔逐笔手写，笔迹由模型实时预测。标 `ai: true`（见“拿不准的打标”） |
+| `x-luruke-341388` Penna | Luigi De Rosa（@luruke） | 36 | 动 | Interaction | — | 浏览器里一支写实的笔逐笔手写，笔迹由模型实时预测。没标 `ai`（见“拿不准的打标”） |
 | `x-prettyoddtype-329402-01` TWS "Call My Name" title lettering | 팟（@Prettyoddtype） | 36 | 静 | Poster | — | 给 TWS 单曲做的韩英双语标题字，作者本人发的委托作品，不是戏仿 |
 | `x-catelloo_-999321` Parametric rim generator | catelloo（@catelloo_） | 35 | 动 | Motion | — | 自写的 C4D 参数化轮毂插件，轮毂在镜头里连续变形。作者写明代码用 Claude 写，标 `ai: true` |
 | `x-motionigor-230357` Drink Water | Igor（@motionigor） | 35（产品界面） | 动 | Interaction | — | 喝水记录的刻度尺选择器和进度条，数字滚动和填充一起动；干净的界面渲染，不是拍屏幕 |
@@ -53,7 +53,7 @@
 - 5 条动态、8 条静态。中文首页前 30 里有 5 条（第 2、13、14、20、21 位），其余 8 条在翻页之后。
 - X 占 13/13 = 100%。13 个作者在库里都只有这一条。
 - 单张图的条目都带 `post.photo`，标签在 Branding / Illustration / Poster / Print 里选；aosorayuri24 的翻书视频照 #477 保留的 zine 翻书条目标 Print。
-- 两条 `ai: true`：catelloo_（作者写了代码用 Claude 写）、luruke（见下）。
+- 一条 `ai: true`：catelloo_（作者写了代码用 Claude 写）。luruke 没标，见下。
 
 ## 待审（没有发布，等维护者定）
 
@@ -85,7 +85,7 @@
 
 | 条目 | 情况 |
 |---|---|
-| `x-luruke-341388` | 标了 `ai: true`：笔迹由一个 600 万参数的生成模型（作者注明来自 PenGPT）实时预测，是作品的核心。但它不是“作者用 AI 做出了作品”那一类，如果“AI 参与制作”只指后者，应去掉 |
+| `x-luruke-341388` | 没标 `ai`：笔迹由一个 600 万参数的生成模型（作者注明来自 PenGPT）实时预测，是作品的核心。但它不是“作者用 AI 做出了作品”那一类。如果“AI 参与制作”也包括作品里跑着模型，应加上 `ai: true` |
 | `x-__i_hinata-526171-01` | 没打“手作感”：成品是水流加水溶纸这种物理过程做出来的，但不是手工材料的样子；没打色调：第 1 张图一半是蓝光照片、一半是白底说明 |
 | `x-6hpmplp6-142692` | 没打“浅色”：白底和满屏紫底交替出现，各占一部分 |
 | `x-glamgraph_d-454963-02` | 没打“浅色”：灰纸拍在灰底上，偏中间调 |
