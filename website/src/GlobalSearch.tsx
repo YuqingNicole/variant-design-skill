@@ -2,7 +2,8 @@
 // search field (SiteChrome.tsx SearchButton). It finds references (name, maker, platform, tag, reviewed facets, both languages'
 // notes) and guides and docs articles (title, answer, section text), grouped by type, each a link to its page. This file and
 // the index (`virtual:inspiration/search`, built from inspiration-data.ts) load only when the dialog first opens, so no page
-// carries them up front. Matching is in global-search.ts.
+// carries them up front. Matching is in global-search.ts. Signed in, opening a result saves the query to the account and an
+// empty field lists those recent searches (search-history.ts); signed out it keeps no history.
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent as KeyEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { t, type Localized } from './i18n/localized';
@@ -14,6 +15,7 @@ import { excerpt, facetHits, groupHits, guideDoc, marks, searchGuides, searchRef
 import { loadSearchIndex } from './global-search-index';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
+import { useSearchHistory } from './search-history';
 
 const m = {
   dialog: { zh: '搜索全站', en: 'Search the site' }, placeholder: { zh: '搜索素材、作者、平台、标签或指南', en: 'Search references, makers, platforms, tags or guides' },
@@ -22,7 +24,10 @@ const m = {
   hint: { zh: '素材可按名称、作者、来源平台、标签和笔记搜索；指南按标题和正文。中英文都可以。', en: 'Find references by name, maker, platform, tag or notes, and guides by title or text, in English or Chinese.' },
   none: { zh: '没有找到相关的素材或文章', en: 'Nothing matches' }, noneHint: { zh: '换个更短的词，或者换成英文 / 中文再试。', en: 'Try a shorter word, or the same idea in Chinese or English.' },
   keys: { zh: '↑↓ 选择 · ↵ 打开 · Esc 关闭', en: '↑↓ to move · ↵ to open · Esc to close' },
+  recent: { zh: '最近搜索', en: 'Recent searches' }, clear: { zh: '清空', en: 'Clear all' }, clearLabel: { zh: '清空最近搜索', en: 'Clear recent searches' },
+  unsaved: { zh: '没能把搜索历史保存到账号，下次搜索时会再试。', en: 'Your search history could not be saved to your account. It will try again on your next search.' },
 } satisfies Record<string, Localized>;
+const removeLabel: Localized<(term: string) => string> = { zh: term => `删除“${term}”`, en: term => `Remove “${term}”` };
 const examples: Localized<string[]> = { zh: ['深色', '定价页', '微交互', 'Linear', 'Behance', '撤回'], en: ['Dark', 'Pricing', 'Micro-interaction', 'Linear', 'Behance', 'Undo'] };
 const perGroup = 5;
 const count = (n: number, language: Locale) => language === 'zh' ? `${n} 条结果` : `${n} result${n === 1 ? '' : 's'}`;
@@ -40,6 +45,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
   const l = (k: keyof typeof m) => t(m[k], language), input = useRef<HTMLInputElement>(null), root = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(''), query = useDeferredValue(value.trim()), [docs, setDocs] = useState<SearchDoc[] | null>(null), [failed, setFailed] = useState(false), [active, setActive] = useState(0);
   const load = () => { setFailed(false); loadSearchIndex().then(setDocs, () => setFailed(true)); };
+  const history = useSearchHistory(), used = () => { history.add(query, true); };
   useEffect(load, []);
   const other = language === 'zh' ? 'en' : 'zh';
   const { groups, options, total } = useMemo(() => {
@@ -88,7 +94,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
   const onFieldKey = (e: KeyEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing || !options.length) return;// an IME choosing characters owns the arrows and Enter
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setActive(a => (a + (e.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length); }
-    else if (e.key === 'Enter') { e.preventDefault(); const o = options[active]; if (o) location.assign(o.href); }
+    else if (e.key === 'Enter') { e.preventDefault(); const o = options[active]; if (o) { used(); location.assign(o.href); } }
   };
   const id = (i: number) => `gs-option-${i}`, loading = !docs && !failed && Boolean(query);
   let index = -1;
@@ -104,6 +110,11 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
       </div>
       <p className="gs-visually-hidden" role="status" aria-live="polite">{query && docs ? total ? count(total, language) : l('none') : ''}</p>
       <div className="gs-body" ref={list}>
+        {!query && history.terms.length > 0 && <section className="gs-recent" aria-labelledby="gs-recent-label">
+          <header><p className="gs-label" id="gs-recent-label">{l('recent')}</p><button type="button" className="gs-clear" aria-label={l('clearLabel')} onClick={() => { history.clear(); input.current?.focus(); }}>{l('clear')}</button></header>
+          <ul className="gs-chips">{history.terms.map(x => <li key={x}><button type="button" onClick={() => { setValue(x); input.current?.focus(); }}>{x}</button>
+            <button type="button" className="gs-remove" aria-label={t(removeLabel, language)(x)} onClick={() => { history.remove(x); input.current?.focus(); }}><Glyph d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></button></li>)}</ul></section>}
+        {history.failed && <p className="gs-note gs-unsaved" role="alert">{l('unsaved')}</p>}
         {!query && <div className="gs-start"><p>{l('hint')}</p><p className="gs-label">{l('try')}</p>
           <div className="gs-chips">{t(examples, language).map(x => <button key={x} type="button" onClick={() => { setValue(x); input.current?.focus(); }}>{x}</button>)}</div></div>}
         {loading && <p className="gs-note">{l('loading')}</p>}
@@ -112,7 +123,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
           {groups.map(g => <div key={g.id} role="group" aria-labelledby={`gs-group-${g.id}`} className="gs-group">
             <p className="gs-label" id={`gs-group-${g.id}`} role="presentation">{g.label}</p>
             {g.options.map(o => { const i = ++index; return <a key={o.key} id={id(i)} role="option" aria-selected={i === active} tabIndex={-1} href={o.href}
-              className={`gs-option gs-${o.kind}`} onMouseMove={() => { if (i !== active) setActive(i); }}>
+              className={`gs-option gs-${o.kind}`} onClick={used} onAuxClick={used} onMouseMove={() => { if (i !== active) setActive(i); }}>
               <span className="gs-title">{o.kind === 'more' ? o.title : <Marked text={o.title} query={query}/>}</span>
               {o.meta && <span className="gs-meta"><Marked text={o.meta} query={query}/></span>}
               {o.text && <span className="gs-text"><Marked text={o.text} query={query}/></span>}
