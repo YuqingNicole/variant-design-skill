@@ -1360,5 +1360,23 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-11"
+  },
+  "ahm": {
+    "image": "https://ahmetbugra.com/assets/og-poster.jpg",
+    "title": "Ahmet Bugra Avcilar",
+    "description": "Paris-based product designer currently working at Photoroom.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-12"
+  },
+  "niacreative": {
+    "image": "https://c-p.rmcdn.net/63e14b8149927b0031aada40/Image-4cc26a75-7fb6-48b7-878a-6c0a26b7c914.png",
+    "title": "Nia Creative | Full-Service Creative Agency for Hospitality",
+    "description": "Discover how we help hospitality brands stand out — with strategy, design, and digital experiences that guests remember. Explore our work! #HospitalityBrands",
+    "lang": "",
+    "width": 2048,
+    "height": 1160,
+    "fetchedAt": "2026-12-12"
   }
 }

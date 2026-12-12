@@ -14310,6 +14310,54 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "ahm",
+    "name": "Ahmet Bugra Avcilar",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://ahm.et/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用作品本身组成首屏，在读文字之前先看到他做过的东西。素材：项目卡片环绕成的球体，中间是“Ahmet is a Paris-based product designer currently working at Photoroom.” → Work 履历列表 → On the side 独立应用（Clasp、Font.do、Palcam）→ Photography 横向照片轮播。手法：项目卡片贴在弯曲的三维球面上，围着居中的介绍文字；介绍中的关键词用黄色标出；列表左边是名称，右边以小字右对齐写职位和时间，用细线分隔。",
+      "en": "Idea: Let the work itself form the first screen, so you see what he has made before you read a word. Elements: a sphere of project tiles around \"Ahmet is a Paris-based product designer currently working at Photoroom.\" → Work list of roles → On the side apps (Clasp, Font.do, Palcam) → Photography carousel. Technique: project tiles sit on a curved 3D sphere around the centred intro, with key words in yellow; lists put the name on the left and role and dates in small right-aligned type, split by hairlines."
+    },
+    "application": {
+      "zh": "个人作品集首屏：把自己的产品界面贴在三维球面上，围着一句介绍。",
+      "en": "Portfolio heroes: wrap your own product screens on a 3D sphere around a one-line intro."
+    },
+    "publisher": "Ahmet Bugra Avcilar",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T07:00:59.010Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/ahmet-bugra-avcilar"
+  },
+  {
+    "id": "niacreative",
+    "name": "Nia Creative",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://niacreative.co/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让酒店餐饮的瞬间直接住进品牌名里。素材：巨型“nia”字标，“i”位置嵌入汉堡与菜品照片并向下滚动叠影 → 紫灰色宣言“Memorable brands start with meaningful… that guests remember.”配手绘下划线与行业列表、酒店大堂照 → 大写“work”与三张圆角作品卡（Romer、So & So’s、Romer House Waikīkī）。手法：字母挖窗换图形成滚轮式字标；等宽小字做标签；作品卡左上角用客户社媒账号胶囊标注。",
+      "en": "Idea: Put hospitality moments inside the brand's own name. Elements: A giant 'nia' wordmark with food photos in place of the 'i', rolling down in a fading stack → a muted purple statement, 'Memorable brands start with meaningful… that guests remember.', with a hand-drawn underline, an industries list and a hotel lounge photo → a big 'work' heading over three rounded cards (Romer, So & So's, Romer House Waikīkī). Technique: A letter-window photo reel inside the wordmark; small mono labels; each card tagged with the client's social handle in a pill."
+    },
+    "application": {
+      "zh": "创意机构或餐饮品牌官网：把字标中一个字母换成滚动的作品照片窗口。",
+      "en": "Agency or hospitality sites: swap one letter of the wordmark for a rolling window of work photos."
+    },
+    "publisher": "Nia Creative",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-12",
+    "addedAt": "2026-12-12T07:00:59.010Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://siiimple.com/nia-creative/"
   }
 ];
 

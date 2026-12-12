@@ -7455,7 +7455,348 @@
         "at": "2026-12-11T07:00:51.865Z"
       },
       "reviewedAt": "2026-12-11"
+    },
+    {
+      "id": "onepagelove-ahm-et",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/ahmet-bugra-avcilar",
+      "link": "https://ahm.et/",
+      "title": "Ahmet Bugra Avcilar",
+      "publishedAt": "2026-12-11T11:34:07.000Z",
+      "foundAt": "2026-12-12T07:00:42.157Z",
+      "status": "published",
+      "entry": "ahm",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A 3D sphere of the designer's own app tiles and icons wraps around the intro line, so the first screen shows the body of work before you read anything."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The rendered tiles are lit and curved with care, yellow picks out key words in the intro, and the work rows are evenly spaced with right-aligned roles and dates."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A wraparound sphere of real product screens is an unusual portfolio hero, though the list sections below it follow a familiar minimal style."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The intro line says who he is at once, then Work, On the side and Photography each sit under a clear heading."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The dark palette and type carry through, but the lists below lose the dimensional voice of the hero."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take: wrap your own project screens on a sphere as the hero, and pair a plain list with role and dates in small right-aligned type."
+          }
+        },
+        "at": "2026-12-12T07:00:59.010Z"
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "minimalgallery-candelaoffice-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/candela-office/",
+      "link": "https://candelaoffice.com/",
+      "title": "Candela Office",
+      "publishedAt": "2026-12-12T03:58:42.000Z",
+      "foundAt": "2026-12-12T07:00:42.157Z",
+      "status": "pending"
+    },
+    {
+      "id": "csswinner-ennisz-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/enniszcom/19623/",
+      "link": "https://ennisz.com/",
+      "title": "ENNISZ.COM",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "foundAt": "2026-12-12T07:00:42.157Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (Scroll-driven particle morphing is a known WebGL portfolio move; it is done well here but the treatment is not new.); hierarchy 3 (The particle figure is clearly what to look at first, but there is no visible work until you choose Work from the small side nav.)",
+      "draft": {
+        "id": "ennisz",
+        "name": "Ennis Zhuang",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://ennisz.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：设计工程师用同一团粒子不断重组，表达“把零散的东西组合起来”。素材：粒子拼成的 Z 字母与向下箭头 → 粒子球体，中间写着“Design is my way of putting them together” → 散开的粒子场与“I design systems at scale”。四角固定小字：姓名、所在地、“Design systems at scale, crafted to the pixel…”。手法：页面本身不滚动，滚轮驱动 WebGL 粒子在不同形状之间变形；四角的小号无衬线文字作为固定框架；近黑底配白点，只有 Christmas 链接用橙色强调。",
+          "en": "Idea: A design engineer keeps reassembling one particle cloud to say 'putting things together'. Elements: Z letterform made of particles with a down arrow → particle sphere with 'Design is my way of putting them together' → scattered field with 'I design systems at scale'. Fixed small text in the four corners: name, location, 'Design systems at scale, crafted to the pixel…'. Technique: The page itself does not scroll; the wheel morphs WebGL particles from shape to shape; small sans-serif corner text forms a fixed frame; white dots sit on near-black, with only the Christmas link in orange."
+        },
+        "application": {
+          "zh": "个人作品集首页：页面不滚动，用滚轮让同一团粒子在形状间变形，四角文字保持不动",
+          "en": "Portfolio hero: keep the page still and let the wheel morph one particle cloud between shapes inside a fixed frame of corner text"
+        },
+        "publisher": "Ennis Zhuang",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-12",
+        "addedAt": "2026-12-12T07:00:59.010Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://www.csswinner.com/details/enniszcom/19623/"
+      },
+      "draftPreview": {
+        "image": "https://ennisz.com/opengraph-image.png?opengraph-image.3z-a6nq--b26h.png",
+        "title": "Ennis Zhuang",
+        "description": "Ennis Zhuang, design engineer at TikTok. Design systems at scale, crafted to the pixel, tuned to the millisecond, built in code.",
+        "lang": "en",
+        "width": 2400,
+        "height": 1260,
+        "fetchedAt": "2026-12-12"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea, a single particle cloud that reforms as you scroll, carries the page from the Z monogram to a sphere to a scattered field, which suits the 'putting them together' line."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The corner text is small, quiet and evenly aligned around a dense, even particle field; the in-cloud captions are a little hard to read."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Scroll-driven particle morphing is a known WebGL portfolio move; it is done well here but the treatment is not new."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The particle figure is clearly what to look at first, but there is no visible work until you choose Work from the small side nav."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The frame of corner text and the white particles on near-black stay the same on every screen, with only the orange Christmas link as an accent."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take two things from it: a fixed text frame around a WebGL centre that changes on scroll, and captions placed inside the particle mass."
+          }
+        },
+        "at": "2026-12-12T07:00:59.010Z"
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "siiimple-niacreative-co",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/nia-creative/",
+      "link": "https://niacreative.co/",
+      "title": "Nia Creative",
+      "publishedAt": "2026-12-12T01:33:19.000Z",
+      "foundAt": "2026-12-12T07:00:42.157Z",
+      "status": "published",
+      "entry": "niacreative",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 'i' in 'nia' is a window onto food and hospitality photos that roll past like a reel, so the agency's niche is built into its own name."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Grotesk and mono labels are set carefully, rounded media cards and the floating dark nav pill line up neatly, and the stacked wordmark fades softly."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The photo-in-letter wordmark is fresh, but the purple statement band and the three-card work grid follow a familiar agency layout."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "First the name, then 'Full-service creative agency', then the industries served, then the work. The copy and the photos tell the same hospitality story."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same type pair, rounded corners and nav pill carry through all three screens, with one muted purple accent."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: rolling photos inside a letterform of the logo, and work cards labelled with each client's social handle."
+          }
+        },
+        "at": "2026-12-12T07:00:59.010Z"
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "bestwebsitegallery-stanhema-com",
+      "source": "bestwebsitegallery",
+      "sourceName": "Best Website Gallery",
+      "url": "https://bestwebsite.gallery/sites/sotd/2026/12/11/stan-hema",
+      "link": "https://stanhema.com/de",
+      "title": "Stan Hema",
+      "publishedAt": "2026-12-11T12:14:00.000Z",
+      "foundAt": "2026-12-12T07:00:42.157Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (The depth-scattered thumbnail field is memorable, but the project grid and news list below follow a familiar agency pattern.); consistency 3 (Type and nav pills carry through, but the dark immersive hero and the white grid below feel like two different modes.)",
+      "draft": {
+        "id": "stanhema",
+        "name": "Stan Hema",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://stanhema.com/de",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让整个作品集本身成为品牌首屏，表达“推动人与市场”。素材：黑色空间中纵深散布的项目缩略图云＋磨砂彩色玻璃面板“Stan Hema bewegt Menschen und Märkte.” → “Neue Projekte”双栏卡片（Berlin Museum、kw küchenwerkstatt、World Design Capital、Neues Amt Altona），带名称、口号、行业标签 → 居中新闻“Platz 25 im PAGE CD/CI Ranking 2026”。手法：缩略图按透视远近缩放漂浮并可暂停；文案置于模糊彩色光斑的玻璃面板上；全站统一一种无衬线字体与胶囊导航。",
+          "en": "Idea: Make the whole portfolio the brand's opening screen, saying \"moving people and markets\". Elements: a cloud of project thumbnails scattered in depth on black + a frosted colour-glass panel \"Stan Hema bewegt Menschen und Märkte.\" → \"Neue Projekte\" two-column cards (Berlin Museum, kw küchenwerkstatt, World Design Capital, Neues Amt Altona) with name, claim and sector tag → centred news \"Platz 25 im PAGE CD/CI Ranking 2026\". Technique: thumbnails scaled by perspective, floating, with a Pause control; copy on a glass panel over blurred colour blobs; one sans and pill nav throughout."
+        },
+        "application": {
+          "zh": "设计工作室官网首屏：把项目缩略图按透视纵深散布成一片作品云，再用模糊玻璃面板承载定位文案。",
+          "en": "Studio homepage hero: scatter project thumbnails in perspective depth as a work cloud, with the positioning line on a blurred glass panel."
+        },
+        "publisher": "Stan Hema",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-12",
+        "addedAt": "2026-12-12T07:00:59.010Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://bestwebsite.gallery/sites/sotd/2026/12/11/stan-hema"
+      },
+      "draftPreview": {
+        "image": "https://stanhema.com/media/site/dc591a2c7d-1741111688/stan_hema_logo-1200x630-crop.jpg",
+        "title": "Stan Hema &mdash; Markenagentur in Berlin f&uuml;r Strategie, Design, Transformation",
+        "description": "Stan Hema ist eine Markenagentur in Berlin. Seit 2008 entwickeln wir Marken in Strategie, Design und Transformation &mdash; f&uuml;r Kultur, Medien und Wirtschaft.",
+        "lang": "de",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-12"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The opening shows the agency's own body of work as a 3D cloud of project images in black space, so the portfolio is the brand statement."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One grotesk throughout, a frosted-glass statement panel, tidy two-column cards with sector tags; the nav pills overlapping the content on scroll are a little rough."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The depth-scattered thumbnail field is memorable, but the project grid and news list below follow a familiar agency pattern."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The positioning line sits centred over the cloud, then 'Neue Projekte' with name, claim and sector, then dated news, all clear at a glance."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Type and nav pills carry through, but the dark immersive hero and the white grid below feel like two different modes."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: a portfolio cloud in perspective as the hero, and a blurred-colour glass panel that keeps the copy readable over busy imagery."
+          }
+        },
+        "at": "2026-12-12T07:00:59.010Z"
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "minimalgallery-fieldunit-co",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/field-unit/",
+      "link": "https://fieldunit.co/",
+      "title": "Field Unit",
+      "publishedAt": "2026-12-12T03:57:31.000Z",
+      "foundAt": "2026-12-12T07:00:42.157Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: concept 3 (A director roster laid over full-bleed reel footage fits a production company, but it is a familiar pattern for the category rather than an idea that stays with you.); originality 3 (A full-screen video with a centred name menu is common on commercial production company sites; here it is executed well but not new.)",
+      "draft": {
+        "id": "fieldunit",
+        "name": "Field Unit",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://fieldunit.co/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让导演作品本身占满屏幕，界面退到一行名字。素材：左上“FIELD UNIT”字标与右上“Directors / Work / Information”→ 全屏影片上居中一行导演名“Aimee Hoffman … Lex Carthur”→ 底部说明“Nike Mastery Lies Within”，再换成“Agua de Kefir Weekend Getaway”。手法：页面不滚动，固定的界面层叠在原地切换的全屏影片上；当前导演名加粗并在下方加一个小圆点；底部说明用粗体写客户、常规字重写片名。",
+          "en": "Idea: Let the directors' films fill the screen and shrink the interface to one line of names. Elements: 'FIELD UNIT' wordmark top left, 'Directors / Work / Information' top right → one centred row of director names, 'Aimee Hoffman … Lex Carthur', over full-screen film → bottom caption 'Nike Mastery Lies Within', later 'Agua de Kefir Weekend Getaway'. Technique: The page does not scroll; a fixed interface layer sits over full-screen footage that swaps in place. The active director is set bold with a small dot below, and the caption sets the client in bold and the title in regular weight."
+        },
+        "application": {
+          "zh": "制作公司或导演作品站：全屏放片，导航只留一行名字和一条“客户＋片名”说明。",
+          "en": "Production or director reel sites: run footage full-screen and keep navigation to one row of names plus a client-and-title caption."
+        },
+        "publisher": "Field Unit",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-12",
+        "addedAt": "2026-12-12T07:00:59.010Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/field-unit/",
+        "palette": [
+          "#050505",
+          "#5c3c1b",
+          "#6b5413"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A director roster laid over full-bleed reel footage fits a production company, but it is a familiar pattern for the category rather than an idea that stays with you."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small, even-weight names sit on one centred line, the condensed wordmark and the 'Client Title' caption are restrained, and the footage is crisp; the white names get lost on bright frames."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A full-screen video with a centred name menu is common on commercial production company sites; here it is executed well but not new."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The footage leads, the director names are clearly the way in, and the bottom caption tells you the client and film at a glance."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The wordmark, nav, name row and caption stay fixed and identical on every frame while only the footage changes, so the system holds."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One takeaway: let the work fill the screen and reduce the interface to a single line of names plus a client/title caption."
+          }
+        },
+        "at": "2026-12-12T07:00:59.010Z"
+      },
+      "reviewedAt": "2026-12-12"
     }
   ],
-  "updatedAt": "2026-12-11T13:28:42.290Z"
+  "updatedAt": "2026-12-12T07:00:59.010Z"
 }
