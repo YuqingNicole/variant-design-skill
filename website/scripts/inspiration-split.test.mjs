@@ -72,7 +72,8 @@ test('the index module rebuilds exactly the rows it was given', async () => {
 test('the home summary gives the first page, the counts and the tabs the full index gives', async () => {
   const listed = split.index.filter(r => !pageOf(r)), summary = homeSummary(split.index, split.firsts.en, sectionOf, r => !pageOf(r));
   assert.deepEqual(summary.first.map(r => r.id), split.first.items.map(r => r.id));
-  for (const r of summary.first) assert.deepEqual(r, split.index.find(x => x.id === r.id));
+  // The same row without its filter codes, which only the index carries.
+  for (const r of summary.first) { const { fx, ...row } = split.index.find(x => x.id === r.id); assert.ok(Array.isArray(fx)); assert.deepEqual(r, row); }
   assert.equal(summary.total, listed.length);
   for (const s of sections) assert.equal(summary.counts[s.id] ?? 0, listed.filter(r => sectionOf(r) === s.id).length, s.id);
   assert.deepEqual(sections.filter(s => summary.counts[s.id]).map(s => s.id), activeSections(listed).map(s => s.id));

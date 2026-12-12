@@ -25,6 +25,7 @@ import { localePath, parseLocale } from './i18n/locale-route';
 import { showCases } from './case-visibility';
 import { packKey, parsePack, mergePacks, createPackWriter, type Intent, type Pack } from './pack';
 import { curatedOrder } from './curated-order';
+import { parseFilters, serializeFilters } from './filter-url';
 import { topicLinks } from './topic-links';
 import { isDraft, showDrafts } from './i18n/translations';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
@@ -69,7 +70,7 @@ const m={originalPost:{zh:'原帖正文',en:'Original post'},withdrawnPack:{zh:'
  colours:{zh:'主要颜色',en:'Main colours'},
  rights:{zh:'作品版权归原作者；仅链接的参考与作者授权的媒体分别注明来源和权限。',en:'The work belongs to its owners; link-only references and author-permission media each state their source and rights.'},rightsMore:{zh:'展示方式与数据来源',en:'How media is shown and where data comes from'},
 
- refType:{zh:'参考类型',en:'Reference type'},videoType:{zh:'视频类型',en:'Video type'},all:{zh:'全部',en:'All'},search:{zh:'搜索参考',en:'Search references'},searching:{zh:'搜索',en:'Search'},searchPlaceholder:{zh:'搜索作品、风格或品牌',en:'Search work, styles or brands'},clearSearch:{zh:'清除搜索',en:'Clear search'},searchHint:{zh:'筛选 /',en:'Filter /'},
+ refType:{zh:'参考类型',en:'Reference type'},filters:{zh:'筛选',en:'Filters'},videoType:{zh:'视频类型',en:'Video type'},all:{zh:'全部',en:'All'},search:{zh:'搜索参考',en:'Search references'},searching:{zh:'搜索',en:'Search'},searchPlaceholder:{zh:'搜索作品、风格或品牌',en:'Search work, styles or brands'},clearSearch:{zh:'清除搜索',en:'Clear search'},searchHint:{zh:'筛选 /',en:'Filter /'},
  sort:{zh:'排序',en:'Sort'},curated:{zh:'精选',en:'Curated'},added:{zh:'最近收录',en:'Recently added'},original:{zh:'编辑顺序',en:'Editorial order'},recent:{zh:'最近核对',en:'Recently checked'},byName:{zh:'按名称',en:'By name'},references:{zh:'个参考',en:'references'},openOnX:{zh:'在 X 上打开',en:'Open on X'},
  openSource:{zh:'打开来源',en:'Open source'},noMatches:{zh:'没有匹配结果。试试其他关键词或专题。',en:'No matches. Try another query or topic.'},clear:{zh:'清除筛选',en:'Clear filters'},
  closing:{zh:'看过之后，做出自己的版本。',en:'After looking, make your own version.'},install:{zh:'安装并开始',en:'Install & start'},studies:{zh:'查看我们的 A/B/C 案例',en:'See our A/B/C cases'},
@@ -123,7 +124,8 @@ function LinkPreview({item,preview,locale}:{item:Item;preview:Preview;locale:Loc
  const lang=preview.lang||undefined;
  return <figure className="inspiration-demo insp-shot">{failed?<AnalysisCard item={item} locale={locale}/>:<img src={tries?preview.image:sized(preview.image,1280)} alt={preview.title} lang={lang} referrerPolicy="no-referrer" style={preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined} onError={()=>setTries(t=>t+1)}/>}<figcaption><span lang={lang}><b>{preview.title}</b>{preview.description&&<> — {preview.description}</>}</span><br/>{t(f.caption,locale)(host,preview.fetchedAt,failed)}</figcaption></figure>}
 const Icon=({d}:{d:string})=><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
-const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5'};
+const chosenCount=(n:number)=>({zh:`已选 ${n} 个`,en:`(${n} chosen)`});
+const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5',filter:'M2.5 4h11M4.5 8h7M6.5 12h3'};
 // The sorts the address can name; anything else is the default, Curated. `added` (Recently added) was the default until 2026-12-04.
 const sortOf=(s:string|null)=>s==='name'||s==='checked'||s==='curated'||s==='added'?s:'default';
 // One page of cards: a multiple of the two-, three-, five- and six-column grids, so a page ends on a full row.
@@ -177,7 +179,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // counts and tabs come from the summary, so this render is the prerendered one.
  const pending=!indexReady();
  const rows=all.filter(r=>pageOf(r)===page),total=pending?homeSummary.total:rows.length,count=(c:string)=>pending?homeSummary.counts[c]??0:rows.filter(i=>sectionOf(i)===c).length,tabs=pending?sections.filter(s=>homeSummary.counts[s.id]):activeSections(rows),withdrawn=withdrawnReferences.find(r=>r.id===detail);const l=(k:keyof typeof m)=>t(m[k],language),fl=<K extends keyof typeof f>(k:K)=>t(f[k] as Localized<(typeof f)[K]['zh']>,language);// A section is the page's own address (/browse/<id>); a detail opened from one keeps it in `in` so Esc and the arrows stay inside it.
- const [section]=useState(()=>{const id=sectionProp||(detail?new URLSearchParams(location.search).get('in')??'':'');return tabs.some(s=>s.id===id)||(sectionProp&&new URLSearchParams(location.search).get('search')==='global'&&sectionById(id))?id:page});const sectionInfo=sectionById(section);const [query,setQuery]=useState(()=>new URLSearchParams(location.search).get('q')??'');const [globalScope,setGlobalScope]=useState(()=>new URLSearchParams(location.search).get('search')==='global');const [prompt,setPrompt]=useState('');const [notice,setNotice]=useState('');const [topic,setTopic]=useState(()=>{const id=new URLSearchParams(location.search).get('topic');return inspirationTopics.some(t=>t.id===id)?id!:''});const activeTopic=inspirationTopics.find(t=>t.id===topic);const [type,setType]=useState(()=>{const id=new URLSearchParams(location.search).get('type');return (sectionInfo?.types??[]).some(v=>v.id===id)?id!:''});const [sort,setSort]=useState(()=>{const s=new URLSearchParams(location.search).get('sort');return sortOf(s)});const [visible,setVisible]=useState(pageSize);
+ const [section]=useState(()=>{const id=sectionProp||(detail?new URLSearchParams(location.search).get('in')??'':'');return tabs.some(s=>s.id===id)||(sectionProp&&new URLSearchParams(location.search).get('search')==='global'&&sectionById(id))?id:page});const sectionInfo=sectionById(section);const [query,setQuery]=useState(()=>new URLSearchParams(location.search).get('q')??'');const [globalScope,setGlobalScope]=useState(()=>new URLSearchParams(location.search).get('search')==='global');const [prompt,setPrompt]=useState('');const [notice,setNotice]=useState('');const [topic,setTopic]=useState(()=>{const id=new URLSearchParams(location.search).get('topic');return inspirationTopics.some(t=>t.id===id)?id!:''});const activeTopic=inspirationTopics.find(t=>t.id===topic);const [type,setType]=useState(()=>{const id=new URLSearchParams(location.search).get('type');return (sectionInfo?.types??[]).some(v=>v.id===id)?id!:''});const [sort,setSort]=useState(()=>{const s=new URLSearchParams(location.search).get('sort');return sortOf(s)});const [filters,setFilters]=useState(()=>page?[]:parseFilters(new URLSearchParams(location.search).get('f')));const [visible,setVisible]=useState(pageSize);
  // `page` is a detail opened by its own address; `modal` is one opened from the grid over it.
  const [open,setOpen]=useState<{id:string;mode:'page'|'modal'}|null>(()=>rows.some(i=>i.id===detail)?{id:detail,mode:'page'}:null);
  const requestedOpen=useRef(open);
@@ -229,7 +231,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const globalWaiting=Boolean(globalQuery&&(!globalIds||pending));
  // A local query also searches full notes, so it still uses the existing full-record path.
  const q=query.trim().toLowerCase(),text=(r:Row)=>{const full=referenceOf(r.id);return (full?[full.name,full.tag,full.publisher,...Object.values(full.focus),...Object.values(full.application)]:[r.name,r.tag]).join(' ').toLowerCase()};
- const matches=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(globalQuery?Boolean(globalIds?.has(r.id)):!q||text(r).includes(q)));
+ // `scoped` is everything but the facet filters: the panel counts over it, so each value says what choosing it would show.
+ const scoped=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(globalQuery?Boolean(globalIds?.has(r.id)):!q||text(r).includes(q)));
+ // The panel module carries the matching too; until it arrives a filtered feed is empty, as it is until the index brings `fx`.
+ const [Panel,setPanel]=useState<null|typeof import('./FilterPanel')>(null),[filtering,setFiltering]=useState(false);
+ const keep=useMemo(()=>filters.length&&Panel?Panel.matcher(filters):null,[filters.join(','),Panel]),matches=filters.length?keep?scoped.filter(r=>keep(r.fx)):[]:scoped;
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
  const results=useMemo(()=>pending?matches:sort==='checked'?[...matches].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)):sort==='name'?[...matches].sort((a,b)=>a.name.localeCompare(b.name)):sort==='curated'?matches:sort==='added'?[...matches].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)):curatedOrder(matches,sectionOf),[matches.map(r=>r.id).join(' '),sort,pending]);
  // Cards render from records or first-page cards; the rows on screen with neither ask for their section, and the store re-renders the page when it lands.
@@ -246,7 +252,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   intents.forEach(e=>addEventListener(e,go,{capture:true,passive:true}));return stop},[]);
  // So does any view past the default one that comes without such an event: a select changed by assistive technology, a
  // grid on a tall screen that asks for a second page by itself. Until the index is here that view shows the first page's rows.
- const pastDefault=sort!=='default'||Boolean(query||topic||type)||pageNo>1||visible>pageSize||Object.keys(selection).length>0;
+ const pastDefault=sort!=='default'||Boolean(query||topic||type||filters.length)||pageNo>1||visible>pageSize||Object.keys(selection).length>0;
  useEffect(()=>{if(pending&&pastDefault)void loadIndex().catch(()=>{})},[pending,pastDefault]);
  // A render that came without `prepare` (no summary yet) has nothing to show until the index is here.
  useEffect(()=>{if(pending&&!homeSummary.total)void loadIndex().catch(()=>{})},[]);
@@ -262,11 +268,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   const valid=referencesFor(language).some(i=>i.id===id&&pageOf(i)===page);if(valid&&fromGrid.current&&!returnTo.current)remember();
   const next=valid?{id,mode:fromGrid.current?'modal' as const:'page' as const}:null;requestedOpen.current=next;
   const apply=()=>transition(()=>{setOpen(next&&referenceOf(next.id)?next:null);
-   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setGlobalScope(params.get('search')==='global');setSort(sortOf(s));setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
+   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setFilters(page?[]:parseFilters(params.get('f')));setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setGlobalScope(params.get('search')==='global');setSort(sortOf(s));setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
   // Whatever happens to the fetch, the visitor's Back press is answered: a detail whose record never arrives leaves the grid in place.
   if(next&&!(referenceOf(next.id)&&detailMedia()))Promise.all([ensure([next.id]),loadDetailMedia()]).then(()=>{if(requestedOpen.current===next)apply()},()=>{if(requestedOpen.current===next)apply()});else apply();
  };addEventListener('popstate',onPop);return()=>removeEventListener('popstate',onPop)},[]);
- useEffect(()=>{const url=new URL(location.href);for(const [key,value] of Object.entries({topic,type:sectionInfo?.types?type:'',q:query,search:globalQuery?'global':'',sort:sort==='default'?'':sort,page:pageAt>1?String(pageAt):''})){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(history.state,'',url.pathname+url.search+url.hash)},[topic,type,query,globalQuery,sort,pageAt]);
+ useEffect(()=>{const url=new URL(location.href);for(const [key,value] of Object.entries({topic,type:sectionInfo?.types?type:'',f:serializeFilters(filters),q:query,search:globalQuery?'global':'',sort:sort==='default'?'':sort,page:pageAt>1?String(pageAt):''})){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}history.replaceState(history.state,'',url.pathname+url.search+url.hash)},[topic,type,filters.join(','),query,globalQuery,sort,pageAt]);
  const inQuery=(drop=false)=>{const p=new URLSearchParams(location.search);if(drop||!section)p.delete('in');else p.set('in',section);const q=p.toString();return q?'?'+q:''};
  // A pointer over a card or focus on it starts fetching what its detail needs, so opening it seldom waits.
  const prefetchDetail=(id:string)=>{void ensure([id]);void loadDetailMedia()};
@@ -289,6 +295,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Phones search in a full-screen sheet (SearchSheet.tsx), fetched the first time it opens; desktop keeps the field in the bar.
  const [Sheet,setSheet]=useState<null|typeof import('./SearchSheet').SearchSheet>(null),[searching,setSearching]=useState(false);
  const openSearch=()=>Promise.all([import('./SearchSheet'),loadIndex().catch(()=>{})]).then(([mod])=>{setSheet(()=>mod.SearchSheet);setSearching(true)});
+ // The filter panel (FilterPanel.tsx) loads the first time it opens or a link carries `?f=`; it needs the index for its counts.
+  const loadPanel=()=>import('./FilterPanel').then(mod=>setPanel(mod));
+ useEffect(()=>{if(filters.length&&!Panel)void loadPanel()},[filters.length>0]);
+ const openFilters=()=>{if(filtering){setFiltering(false);return}void Promise.all([loadPanel(),loadIndex().catch(()=>{})]).then(()=>setFiltering(true))};
+ const changeFilters=(next:string[])=>filter(()=>setFilters(next));
  const fromSheet=(update:()=>void)=>{setSearching(false);scrollTo({top:0,behavior:'instant'});filter(update)};
  // Phones reach search from a field docked above the bottom tab bar, within thumb reach (maintainer, 2026-11-23). It is portalled
  // to <body> (the frosted panel would trap a fixed element) and mounts only on the client; desktop keeps the field in the bar.
@@ -405,7 +416,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const countLine=<p className="inspiration-count" role="status" ref={countRef} tabIndex={-1}>{counted} {l('references')}</p>;
  const sortOptions=<><option value="default">{l('curated')}</option><option value="added">{l('added')}</option><option value="curated">{l('original')}</option><option value="checked">{l('recent')}</option><option value="name">{l('byName')}</option></>;
  const clearQuery=()=>{setQuery('');setGlobalScope(false)};
- const clearAll=()=>filter(()=>{setTopic('');setType('');clearQuery()});
+ const clearAll=()=>filter(()=>{setTopic('');setType('');setFilters([]);clearQuery()});
  const typeRow=<div className={`insp-types${page?' insp-types-main':''}`} role="group" aria-label={l('videoType')}>{[{id:'',name:{zh:'全部',en:'All'}},...(sectionInfo?.types??[]).filter(v=>rows.some(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id))].map(v=><button key={v.id||'all'} type="button" aria-pressed={type===v.id} onClick={()=>{scrollTo({top:0,behavior:'instant'});filter(()=>setType(v.id))}}>{t(v.name,language)} <small aria-hidden="true">{rows.filter(r=>sectionOf(r)===section&&(!v.id||videoTypeOf(r)===v.id)).length}</small></button>)}</div>;
  // On Videos the handle line names the type too, but only in the All view (the type tabs already filter the rest).
  const typeNameOf=(item:Drawn)=>page&&!type?sectionInfo?.types?.find(v=>v.id===videoTypeOf(item))?.name:undefined;
@@ -426,6 +437,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    
    <label className="insp-search"><Icon d={icons.search}/><span className="insp-visually-hidden">{l('search')}</span><input ref={searchRef} type="search" value={query} onChange={e=>{setQuery(e.target.value);if(!e.target.value.trim())setGlobalScope(false);setVisible(pageSize);setPageNo(1)}} placeholder={l('searchHint')}/></label>
    <select aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>
+   {!page&&<button type="button" className="insp-filter-open" aria-expanded={filtering} aria-controls="filter-panel" onClick={openFilters}><Icon d={icons.filter}/>{l('filters')}{filters.length>0&&<><small aria-hidden="true">{filters.length}</small><span className="insp-visually-hidden">{t(chosenCount(filters.length),language)}</span></>}</button>}
   </div>{sectionInfo?.types&&!page&&<div className="site-shell">{typeRow}</div>}</div>
   <section className="site-shell insp-body">
    {/* Phones: results of a search or topic get the query chip and the sort as text tabs, as a notes app's results page does; desktop keeps both in the bar. */}
@@ -435,6 +447,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     <div className="insp-result-sort" role="radiogroup" aria-label={l('sort')}>{([['default','curated'],['added','added'],['curated','original'],['checked','recent'],['name','byName']] as const).map(([value,key])=><button key={value} type="button" role="radio" aria-checked={sort===value} onClick={()=>filter(()=>setSort(value))}>{l(key)}</button>)}</div>
     {page&&<select className="insp-result-select" aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>}
    </div>}
+   {!page&&filtering&&Panel&&<div id="filter-panel"><Panel.FilterPanel language={language} rows={scoped} chosen={filters} results={counted} onChange={changeFilters} onClose={()=>setFiltering(false)}/></div>}
+   {!page&&Panel&&<Panel.FilterChips language={language} chosen={filters} onChange={changeFilters}/>}
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    {!page&&!globalWaiting&&countLine}
    {globalWaiting&&(globalFailed?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}

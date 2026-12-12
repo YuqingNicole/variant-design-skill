@@ -15,11 +15,13 @@ export const pageSize = 30;
 // `rank`, `by` and `gallery` are the default Curated order's inputs, computed here at build time (scripts/library-rank.mjs).
 // `translations` keeps only the languages whose text is a draft (RFC-005 §3.5), so the browser can leave those references
 // out where drafts are hidden; a published or reviewed translation needs nothing.
-export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'rank', 'by', 'gallery', 'translations'];
+// `fx` is the reference's filter codes (src/reference-filters.ts: reviewed facets, format, platform, AI), for the filter panel.
+export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'rank', 'by', 'gallery', 'translations', 'fx'];
 const draftsOf = r => { const d = Object.entries(r.translations ?? {}).filter(([, v]) => v?.status === 'draft'); return d.length ? Object.fromEntries(d.map(([l]) => [l, { status: 'draft' }])) : undefined; };
 // Whether a page in `locale` lists a reference: a draft translation only where drafts show (src/i18n/translations.ts isDraft).
 export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'zh' || r.translations?.[locale]?.status !== 'draft';
 const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
+const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-filters.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, the made-with-AI flag its corner label reads, and a text card's colour swatches (`palette`, a site with no share image). The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
@@ -37,7 +39,8 @@ export const indexSource = index => `const c=${JSON.stringify(rowFields.map(k =>
 export const homeSummary = (index, first, sectionOf, listed) => { const rows = index.filter(listed), counts = {};
   for (const r of rows) counts[sectionOf(r)] = (counts[sectionOf(r)] ?? 0) + 1;
   const row = new Map(index.map(r => [r.id, r]));
-  return { first: first.items.map(r => row.get(r.id)), total: rows.length, counts }; };
+  // Filter codes stay with the index: a filter waits for it anyway (InspirationPage `pastDefault`), so the home does not carry them.
+  return { first: first.items.map(r => { const { fx, ...rest } = row.get(r.id); return rest; }), total: rows.length, counts }; };
 // `all` is how many references the library has; the topics are hand-written and few.
 export const homeSource = (all, topics, ssr = false) => `${ssr ? `export{index}from${JSON.stringify(`${prefix}rows`)};` : 'export const index=null;'}export const loadIndex=()=>import(${JSON.stringify(`${prefix}rows`)});export const all=${all};export const topics=${JSON.stringify(topics)};`;
 const empty = { items: [], previews: {}, media: {} };
@@ -47,7 +50,7 @@ const block = (source, name) => { const start = source.indexOf(`export const ${n
 export const libraryFiles = ['inspiration-data.ts', 'link-previews.json', 'x-media.json', 'reference-facets.json', 'global-search.ts', 'reference-facets.ts'].map(f => path.join(src, f));
 export function readLibrary(dir = src) {
   const source = fs.readFileSync(path.join(dir, 'inspiration-data.ts'), 'utf8'), json = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-  return { items: block(source, 'inspirationItems'), topics: block(source, 'inspirationTopics'), previews: json('link-previews.json'), media: json('x-media.json') };
+  return { items: block(source, 'inspirationItems'), topics: block(source, 'inspirationTopics'), previews: json('link-previews.json'), media: json('x-media.json'), facets: json('reference-facets.json') };
 }
 
 // `firsts` is each language's home in its default order (Curated, src/curated-order.ts, as InspirationPage sorts) cut at one
@@ -55,9 +58,9 @@ export function readLibrary(dir = src) {
 // where drafts are hidden); `first` is those pages together, for a card opened before its section is here;
 // each section chunk keeps file order and carries its own link previews and X media, so nothing per reference ships twice
 // except the first page, which its section repeats.
-export function splitReferences(items, sectionOf, { previews = {}, media = {}, onHome = () => true, listed = {}, ranks = rankLibrary(items, sectionOf, readScores()) } = {}) {
+export function splitReferences(items, sectionOf, { previews = {}, media = {}, facets = {}, onHome = () => true, listed = {}, ranks = rankLibrary(items, sectionOf, readScores()) } = {}) {
   const part = list => ({ items: list, previews: Object.fromEntries(list.flatMap(r => previews[r.id] ? [[r.id, previews[r.id]]] : [])), media: Object.fromEntries(list.flatMap(r => media[r.id] ? [[r.id, media[r.id]]] : [])) });
-  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
+  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : k === 'fx' ? filterCodes(r, facets[r.id], media[r.id]) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
   for (const r of items) (sections[sectionOf(r)] ??= []).push(r);
   const firsts = Object.fromEntries(Object.keys(cardLocales).map(l => [l, curatedOrder(index.filter(r => onHome(r) && (listed[l] ?? (() => true))(r)), sectionOf).slice(0, pageSize).map(r => record.get(r.id))]));
   return {
@@ -82,11 +85,18 @@ export async function searchIndex(items, sectionOf) {
   const facets = JSON.parse(fs.readFileSync(path.join(src, 'reference-facets.json'), 'utf8'));
   return items.map(r => searchDoc(r, sectionOf, facets, facetVocabulary));
 }
+// The filter values the site-wide search lists (GlobalSearch.tsx "Filters"): each value some Inspiration reference carries, with
+// its labels and how many carry it. A result opens the feed filtered by it. Videos has its own page and types, so it is not counted.
+export function searchFilters(index, pageOf) {
+  const counts = new Map();
+  for (const r of index) if (!pageOf(r)) for (const c of r.fx ?? []) counts.set(c, (counts.get(c) ?? 0) + 1);
+  return filterGroups.flatMap(g => Object.entries(g.values).flatMap(([v, label]) => { const n = counts.get(`${g.id}:${v}`); return n ? [{ code: `${g.id}:${v}`, group: g.name, label, n }] : []; }));
+}
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
-    return { ...split, summaries, topics: lib.topics, items: lib.items, sectionOf }; })();
+    return { ...split, summaries, topics: lib.topics, items: lib.items, sectionOf, pageOf }; })();
   return {
     name: 'variant-inspiration-split',
     resolveId(id) { if (id.startsWith(prefix)) return '\0' + id; },
@@ -98,7 +108,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       // `home` is in every page's script; `rows`, the index, is its own chunk in the browser and part of `home` in the SSR build.
       if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
       if (what === 'rows') return indexSource(s.index);
-      if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};`;
+      if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};`;
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.

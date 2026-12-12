@@ -155,7 +155,8 @@ test('an import whose first write failed is cleared after the next write succeed
 const history=async page=>JSON.parse(await store(page,'fake-db-search_history')||'{}')['user-1'];
 const signedIn=async(page,setup=()=>{})=>{await page.goto(base+'/zh');await page.evaluate(setup);await page.evaluate(()=>localStorage.setItem('sb-fake-auth-token','1'));await page.reload();await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label',/reader@example\.test/)};
 const openGlobal=async page=>{await page.getByRole('button',{name:'搜索全站'}).click();const dialog=page.getByRole('dialog',{name:'搜索全站'});await expect(dialog).toBeVisible();return dialog};
-const useResult=async(page,q)=>{const dialog=await openGlobal(page);await dialog.getByRole('combobox').fill(q);await expect(dialog.getByRole('option').first()).toBeVisible();await page.keyboard.press('Enter');await page.waitForURL(u=>u.pathname!=='/zh')};
+// A result may be a filter value on the same page (`/zh?f=tone:dark`), so wait for any new address, not a new path.
+const useResult=async(page,q)=>{const before=page.url(),dialog=await openGlobal(page);await dialog.getByRole('combobox').fill(q);await expect(dialog.getByRole('option').first()).toBeVisible();await page.keyboard.press('Enter');await page.waitForURL(u=>u.href!==before)};
 
 test('signed out, the site-wide search saves nothing and shows no recent searches', async ({page})=>{
  await page.goto(base+'/zh');await useResult(page,'linear');

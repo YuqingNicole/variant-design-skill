@@ -15,4 +15,4 @@ declare module 'virtual:inspiration/initial' { export const items: SplitPart['it
 declare module 'virtual:inspiration/cards' { export const loadCards: (locale: string) => Promise<SplitPart>; }
 declare module 'virtual:inspiration/loader' { export const loadSection: (id: string) => Promise<SplitPart>; }
 declare module 'virtual:inspiration/sections' { export const active: string[]; }
-declare module 'virtual:inspiration/search' { export const docs: import('./global-search').SearchDoc[]; }
+declare module 'virtual:inspiration/search' { export const docs: import('./global-search').SearchDoc[]; export const filters: import('./global-search').FilterDoc[]; }

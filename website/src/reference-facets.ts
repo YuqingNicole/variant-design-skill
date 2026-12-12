@@ -27,6 +27,8 @@ export const media = {
   'desktop-app': { zh: '桌面应用', en: 'Desktop app' }, wearable: { zh: '穿戴设备', en: 'Wearable' }, 'brand-identity': { zh: '品牌识别', en: 'Brand identity' },
   print: { zh: '印刷品', en: 'Print' }, poster: { zh: '海报', en: 'Poster' }, illustration: { zh: '插画', en: 'Illustration' },
   'motion-graphics': { zh: '动态图形', en: 'Motion graphics' }, '3d': { zh: '三维作品', en: '3D work' }, film: { zh: '影像短片', en: 'Film' },
+  // A typeface itself: a specimen, a release post, letterforms in motion. A foundry's own website stays `website`.
+  typeface: { zh: '字体设计', en: 'Typeface' },
 } satisfies Vocabulary;
 
 export const pageTypes = {
@@ -51,6 +53,8 @@ export const patterns = {
   'install-command': { zh: '安装命令', en: 'Install command' }, comparison: { zh: '对比表', en: 'Comparison' },
   faq: { zh: '常见问题', en: 'FAQ' }, 'closing-cta': { zh: '结尾行动号召', en: 'Closing call to action' },
   'category-entry': { zh: '品类入口', en: 'Category entry points' }, 'template-gallery': { zh: '模板与示例库', en: 'Template gallery' },
+  // Plans side by side with their prices, on a pricing page or as a section of another page (2026-12-12).
+  'pricing-table': { zh: '定价表', en: 'Pricing table' },
 } satisfies Vocabulary;
 
 export const components = {
@@ -84,7 +88,20 @@ export const styles = {
   warm: { zh: '温暖自然', en: 'Warm and natural' }, luxury: { zh: '高端质感', en: 'Luxury' },
   // A staged arrangement of objects shot or rendered as a picture (product still life, set design, object metaphor), whatever the medium.
   'still-life': { zh: '静物陈列', en: 'Still life' },
+  // 2026-12-12. `light`: most of what is seen sits on a white or pale ground (the opposite of `dark`; a work is never both, and
+  // a mid-tone or mixed one gets neither). `handmade`: made by hand from physical material, or looks it: clay, paper, felt, stop motion.
+  light: { zh: '浅色', en: 'Light' }, handmade: { zh: '手作感', en: 'Handmade' },
 } satisfies Vocabulary;
+
+// `styles` is one stored list (so every writer keeps working), read as three questions: what sensibility (aesthetic), what colour
+// (tone) and what kind of picture (imagery). Each group holds at most `facetLimit` values; filters and the review page show them apart.
+export const styleGroups = {
+  aesthetic: ['minimal', 'editorial', 'technical', 'playful', 'retro', 'brutalist', 'luxury'],
+  tone: ['dark', 'light', 'monochrome', 'colorful', 'warm', 'gradient'],
+  imagery: ['photographic', 'illustrated', 'rendered-3d', 'still-life', 'texture', 'glass', 'handmade'],
+} as const satisfies Record<string, (keyof typeof styles)[]>;
+export type StyleGroup = keyof typeof styleGroups;
+export const styleGroupOf = (value: string) => (Object.keys(styleGroups) as StyleGroup[]).find(g => (styleGroups[g] as readonly string[]).includes(value));
 
 export const facetVocabulary = { industry: industries, medium: media, pageTypes, patterns, components, techniques, styles } as const;
 export type FacetName = keyof typeof facetVocabulary;
@@ -113,7 +130,9 @@ export function facetProblems(id: string, f: ReferenceFacets): string[] {
   for (const name of multiFacets) {
     const list = f[name], vocab = facetVocabulary[name];
     if (!Array.isArray(list)) { at(`${name} is not a list`); continue; }
-    if (list.length > facetLimit) at(`${name} has more than ${facetLimit} values`);
+    if (name === 'styles') { for (const g of Object.keys(styleGroups) as StyleGroup[]) if (list.filter(v => styleGroupOf(v) === g).length > facetLimit) at(`styles has more than ${facetLimit} ${g} values`); }
+    else if (list.length > facetLimit) at(`${name} has more than ${facetLimit} values`);
+    if (name === 'styles' && list.includes('dark') && list.includes('light')) at('styles is both dark and light');
     if (new Set(list).size !== list.length) at(`${name} repeats a value`);
     for (const v of list) if (!known(vocab, v)) at(`unknown ${name} value ${v}`);
   }
