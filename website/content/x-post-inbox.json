@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T15:00:00.000Z",
+  "updatedAt": "2026-12-13T06:30:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -20876,6 +20876,70 @@
         "reason": "Veto not-original: The post just says \"Poster design archive\" and never claims the work. The four club flyers look like different designers made them, and the WOMB CLUTCH 2023 flyer looks like a low-resolution capture of a real venue's flyer, so the poster can't be confirmed as the maker.",
         "input": "the post's 4 of 4 pictures at X's medium size",
         "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2131735821799809209",
+      "url": "https://x.com/Oriku175/status/2131735821799809209",
+      "handle": "Oriku175",
+      "author": "Oriku",
+      "publishedAt": "2026-12-12",
+      "likes": 226,
+      "capturedAt": "2026-12-13T06:30:00.000Z",
+      "query": "maintainer add (2026-12-13)",
+      "status": "published",
+      "entry": "x-oriku175-809209-02",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-12 (\"收录\") that overrides a below-floor score: the design rubric gave 26/45 with originality 2 (a grainy purple-blue-orange gradient with a pixel wordmark is a common look), so screening would reject it; the owner added it anyway. Do not treat this row as evidence that a 26 passes: it is an owner override, not an accept. One entry for picture 2 (the landing page, whose gradient funnel the scoring named as the one move of its own); the notes describe all five pictures. Oriku's own post, \"Exploring a visual identity\"; Fold here is a creative community with an early-access page, not the payments app of the same name, and the post does not say whether it is a client or a self-initiated concept; the \"®\" is the author's. English text, still pictures, no sign of generative AI in the text, so no ai flag. An earlier Oriku175 post was turned down in batch 6 (docs/research/2026-12-11-design-motion-batch-6.md) as weak work whose photos looked AI-made; that was a different post.",
+      "ownerOverride": {
+        "band": "reject",
+        "below": [
+          "originality"
+        ],
+        "decidedBy": "owner",
+        "at": "2026-12-12",
+        "reason": "The owner sent this post on 2026-12-12 and asked for it to be collected although its score is below the originality floor."
+      },
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'fluid gradient as creative flow' idea is pleasant but loose: only the funnel cut on the landing screen does anything with the 'fold' name. The other frames could carry almost any creative-community brand."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The grain texture and the pixel wordmark are clean. But the orbit diagram repeats the same placeholder line, 'Collaborate and get real feedback.', under all four labels, and the landing screen is a stock hero with three icon rows."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Grainy purple-blue-orange mesh gradients with a pixel monospace wordmark are a widely used look right now. Only the gradient pouring into a narrow stem between two curved panels feels like its own move."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Scored as extensibility: the gradient and pixel type carry over to a cover, a landing page, a gradient-filled logo and an orbit diagram. But every application is a screen or a square, with no print, packaging or motion shown."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One palette, one grain, one pixel and mono type pairing, and a light grey ground across all four frames. They clearly come from one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves to take away: masking the gradient inside a pixel wordmark, and cutting the page into two panels so the gradient pours down between them. The rest is familiar."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-13T06:30:00.000Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Grainy purple-blue-orange mesh gradients with a pixel monospace wordmark are a widely used look right now. Only the gradient pouring into a narrow stem between two curved panels feels like its own move.); concept 3 (The 'fluid gradient as creative flow' idea is pleasant but loose: only the funnel cut on the landing screen does anything with the 'fold' name. The other frames could carry almost any creative-community brand.) Kept in the library only by the owner override recorded in ownerOverride.",
+        "input": "the post's first 4 of 5 pictures at X's medium size",
+        "by": "maintainer add 2026-12-13, design rubric (claude -p, screening-rubric.mjs)"
       }
     }
   ]
