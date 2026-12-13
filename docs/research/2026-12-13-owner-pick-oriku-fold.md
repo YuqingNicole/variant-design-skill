@@ -77,4 +77,5 @@
 
 - `npm test --prefix website`：347 个全过（含首页单元 16 KB 预算）。
 - `npm run build --prefix website`：通过，预渲染 1083 个路由。
+- `PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`（含首页脚本 120 KB 预算）：162 个通过，2 个跳过，1 个没过：`inspiration-browsing.spec.mjs` 的详情转场用例（“Transition was skipped”），单独重跑通过。第八批也碰到过同一个用例偶发失败。
 - 下载的原图只在临时目录，没有进仓库。
