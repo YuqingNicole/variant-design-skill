@@ -1378,5 +1378,14 @@
     "width": 2048,
     "height": 1160,
     "fetchedAt": "2026-12-12"
+  },
+  "ennisz": {
+    "image": "https://ennisz.com/opengraph-image.png?opengraph-image.3z-a6nq--b26h.png",
+    "title": "Ennis Zhuang",
+    "description": "Ennis Zhuang, design engineer at TikTok. Design systems at scale, crafted to the pixel, tuned to the millisecond, built in code.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-12"
   }
 }
