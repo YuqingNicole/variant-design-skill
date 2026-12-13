@@ -7512,41 +7512,7 @@
       "title": "Candela Office",
       "publishedAt": "2026-12-12T03:58:42.000Z",
       "foundAt": "2026-12-12T07:00:42.157Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (A fixed frame around a central scrolling image column, plus a ticker line, is a known minimal-portfolio pattern, made distinct mostly by the art direction.); hierarchy 3 (The large wordmark and the ticker say who they are, but the services sit behind small text links and the images carry the mood more than the offer.)",
-      "draft": {
-        "id": "candelaoffice",
-        "name": "Candela Office",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://candelaoffice.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用一列安静的办公室静物照片代替服务介绍，让代理商像一本工作室日记。素材：顶部横向滚动的简介\"Candela Office is an independent digital marketing and creative services agency in Barcelona…\" → 固定边框导航 Info / Services / Clients、邮箱、Instagram、巴塞罗那时间 → 居中照片列：①台灯与书桌 ②印有店名的咖啡托盘 ③纸箱堆叠与手机 → 左下大号衬线字标\"Candela Office.\"。手法：页面四周的文字固定不动，只有中间的照片列滚动；全站只用一种小号衬线字，照片统一为偏白的淡色调。",
-          "en": "Idea: A column of quiet office still lifes stands in for a services pitch, so the agency reads like a studio diary. Elements: a ticker, \"Candela Office is an independent digital marketing and creative services agency in Barcelona…\" → a fixed frame with Info / Services / Clients, email, Instagram and Barcelona time → a centre photo column: ① desk lamp ② a coffee tray with a branded napkin ③ stacked boxes and a phone → a large serif wordmark, \"Candela Office.\" Technique: The edge text stays still while only the photo column scrolls; one small serif throughout; all photos graded pale and washed-out."
-        },
-        "application": {
-          "zh": "工作室或代理商官网：四周文字固定，只让中间一列统一调色的照片滚动。",
-          "en": "Studio or agency sites: keep the edge type fixed and scroll only a centre column of photos graded in one tone."
-        },
-        "publisher": "Candela Office",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T07:53:11.044Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/candela-office/"
-      },
-      "draftPreview": {
-        "image": "https://candelaoffice.com/og.jpg",
-        "title": "Candela Office — Digital & Creative Agency, Barcelona",
-        "description": "Candela Office is a digital marketing and creative services agency in Barcelona for fashion, beauty, jewellery, hospitality and luxury brands.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-12"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -7581,7 +7547,9 @@
         },
         "at": "2026-12-12T07:53:11.044Z"
       },
-      "reviewedAt": "2026-12-12"
+      "reviewedAt": "2026-12-13",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 33/45 → review. Weakest: originality 3 (A fixed frame around a central scrolling image column, plus a ticker line, is a known minimal-portfolio pattern, made distinct mostly by the art direction.); hierarchy 3 (The large wordmark and the ticker say who they are, but the services sit behind small text links and the images carry the mood more than the offer.)",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-ennisz-com",
@@ -7775,5 +7743,5 @@
       "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-12T07:53:11.044Z"
+  "updatedAt": "2026-12-13T05:11:36.751Z"
 }
