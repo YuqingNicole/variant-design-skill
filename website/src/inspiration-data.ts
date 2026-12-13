@@ -14872,6 +14872,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://www.csswinner.com/details/enniszcom/19623/"
+  },
+  {
+    "id": "supercharge",
+    "name": "Supercharge",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://supercharge.io/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一个不断变形的黑白粒子场，把\"极度务实\"的软件工程变得可感。素材：点阵插头造型＋叠排标题\"radically pragmatic software engineering…\" → 标题缩到左侧，\"we are radically pragmatic\"卡片浮在粒子云上 → 第二张卡\"for us, an intelligent business isn't an abstract concept in a deck\"叠在指纹漩涡上。手法：灰色叠排标题中只换一行为白色；磨砂细线卡片沿对角阶梯叠放。",
+      "en": "Idea: Make \"radically pragmatic\" engineering tangible through a monochrome particle field that keeps reshaping. Elements: dotted plug form + stacked headline \"radically pragmatic software engineering…\" → headline shrinks left, \"we are radically pragmatic\" card over a particle cloud → second card \"for us, an intelligent business isn't an abstract concept in a deck\" over a fingerprint swirl. Technique: one line in a grey stack swapped to white; frosted thin-line cards stepping diagonally."
+    },
+    "application": {
+      "zh": "B2B与技术服务官网：在灰色叠排标题里逐节点亮一行，让同一句话串起每个板块",
+      "en": "B2B and tech service sites: light up one line per section in a grey stacked headline so one sentence ties every section together"
+    },
+    "publisher": "Supercharge",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-13",
+    "addedAt": "2026-12-13T07:00:31.598Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://siiimple.com/supercharge-software/"
   }
 ];
 

@@ -7741,7 +7741,134 @@
       "reviewedAt": "2026-12-12",
       "reason": "Rejected by the owner from the review band. Screening said: Score 31/45 → review. Weakest: concept 3 (A director roster laid over full-bleed reel footage fits a production company, but it is a familiar pattern for the category rather than an idea that stays with you.); originality 3 (A full-screen video with a centred name menu is common on commercial production company sites; here it is executed well but not new.)",
       "decidedBy": "owner"
+    },
+    {
+      "id": "onepagelove-heygoalkeeper-in",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/goalkeeper",
+      "link": "https://www.heygoalkeeper.in/",
+      "title": "Goalkeeper",
+      "publishedAt": "2026-12-12T10:28:46.000Z",
+      "foundAt": "2026-12-13T07:00:15.784Z",
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: craft 3 (The warm off-white palette, tight grotesk headlines and pastel-tinted timeline track are well judged, but the hero leaves a large empty band below the buttons and the emoji icons look faint and low-detail.); originality 3 (The hero is the familiar pattern of a pill badge, a centred headline and two buttons; the pinned day-timeline scroll story is the fresh part.)",
+      "draft": {
+        "id": "heygoalkeeper",
+        "name": "Goalkeeper",
+        "category": "landing",
+        "tag": "AI",
+        "url": "https://www.heygoalkeeper.in/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把“说一句就办好”讲成一个人一整天的经历，而不是罗列功能。 素材：①导航+“Early access is open”标签→标题“Say it 🎙 and it’s ready.”+两个按钮 ②“Neha’s Tuesday, said out loud.”+“0 of 8 ready / 0 taps from Neha”计数→从7:10 AM到10 PM的时间轴，上面有8个事项图标 ③同一画面固定不动，出现“What’s on today?”，麦克风沿时间轴前进。 手法：滚动时画面固定，麦克风按钮在柔和彩色渐变的时间轴上移动，计数器随之变化；标题里嵌一个麦克风图形代替文字。",
+          "en": "Idea: Tell 'say it and it's ready' as one person's day instead of listing features. Elements: ① nav + 'Early access is open' pill → 'Say it 🎙 and it's ready.' + two buttons ② 'Neha's Tuesday, said out loud.' + '0 of 8 ready / 0 taps from Neha' counters → a 7:10 AM–10 PM timeline with 8 errand icons ③ the same pinned scene, 'What's on today?', the mic advancing along the line. Technique: a pinned scroll section moves a mic button along a soft pastel-gradient timeline while the counters tick; a mic glyph sits inline in the headline in place of a word."
+        },
+        "application": {
+          "zh": "助手或效率产品落地页：用一个人物的一天做滚动时间轴，配上实时计数，把功能讲成故事",
+          "en": "Assistant or productivity landing pages: turn features into one persona's day on a scroll-pinned timeline with live counters"
+        },
+        "publisher": "Goalkeeper",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-13",
+        "addedAt": "2026-12-13T07:00:31.598Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://onepagelove.com/goalkeeper"
+      },
+      "draftPreview": {
+        "image": "https://www.heygoalkeeper.in/assets/og.jpg",
+        "title": "Goalkeeper · Say it and it’s ready",
+        "description": "Say what you need, the way you’d tell a friend. Goalkeeper sets it up in the apps you already use, so all that’s left is one tap from you.",
+        "lang": "en",
+        "width": 2400,
+        "height": 1260,
+        "fetchedAt": "2026-12-13"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea, a whole day of errands said out loud, is made literal: a timeline of Neha's Tuesday from 7:10 AM to 10 PM with a mic that moves along it and counters for 'ready' and 'taps'."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The warm off-white palette, tight grotesk headlines and pastel-tinted timeline track are well judged, but the hero leaves a large empty band below the buttons and the emoji icons look faint and low-detail."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The hero is the familiar pattern of a pill badge, a centred headline and two buttons; the pinned day-timeline scroll story is the fresh part."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Within a second you know it is a voice assistant, and the inline mic glyph in the headline and the timeline below say the same thing."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same cream background, black pill buttons and type carry from the hero into the timeline section; screens 2 and 3 are the same pinned scene moving forward."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves worth taking: a persona's day as a scroll-driven timeline with live counters, and an icon placed inline in the headline as the action itself."
+          }
+        },
+        "at": "2026-12-13T07:00:31.598Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "siiimple-supercharge-io",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/supercharge-software/",
+      "link": "https://supercharge.io/",
+      "title": "Supercharge",
+      "publishedAt": "2026-12-13T01:34:02.000Z",
+      "foundAt": "2026-12-13T07:00:15.784Z",
+      "status": "published",
+      "entry": "supercharge",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A monochrome particle field keeps changing shape as you scroll, from a plug to a cloud to a fingerprint, which makes \"radically pragmatic\" engineering feel concrete and is easy to remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk type weights, clean 1px frosted cards and a fine dot texture hold up close; the fixed CTA slightly overlaps the second card on screen 3."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The dithered particle shapes and a headline stack where only one grey line turns white set it apart from the usual dark agency template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the white CTA block and the short copy cards make it clear right away what the firm does and what to do next."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black, grey and white with dot particles and thin-line cards run through all three screens as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves worth taking: a stacked headline that swaps one highlighted line per section, and frosted cards stacked in diagonal steps over a particle backdrop."
+          }
+        },
+        "at": "2026-12-13T07:00:31.598Z"
+      },
+      "reviewedAt": "2026-12-13"
     }
   ],
-  "updatedAt": "2026-12-13T05:11:36.751Z"
+  "updatedAt": "2026-12-13T07:00:31.598Z"
 }

@@ -1387,5 +1387,14 @@
     "width": 2400,
     "height": 1260,
     "fetchedAt": "2026-12-12"
+  },
+  "supercharge": {
+    "image": "https://www.datocms-assets.com/65092/1738767543-meta.png?auto=format&fit=max&w=1200",
+    "title": "End-to-End Software Engineering for Regulated Businesses | Supercharge",
+    "description": "Radically pragmatic software engineering and end-to-end custom software development for regulated businesses. Build intelligent, connected and automated systems that are reliable, secure and built for real-world complexity.",
+    "lang": "en-GB",
+    "width": 1200,
+    "height": 675,
+    "fetchedAt": "2026-12-13"
   }
 }
