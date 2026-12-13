@@ -14896,6 +14896,44 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://siiimple.com/supercharge-software/"
+  },
+  {
+    "id": "x-oriku175-809209-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Fold identity exploration",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/Oriku175/status/2131735821799809209/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给创作者社区 Fold 做的识别探索，用流动的渐变讲“创作汇在一起”。素材：①颗粒渐变上的白色像素字标 ②落地页：渐变从顶上流下，收成一根细柱穿过两块圆角浅灰面板 ③浅灰底上填渐变的字标 ④渐变球加两道轨道 ⑤圆形网格。手法：一套颗粒渐变配像素等宽字，用遮罩把渐变装进字标、面板缝隙和圆里。展示第 2 张图。",
+      "en": "Idea: an identity exploration for Fold, a community for creative people, that shows work coming together as a flowing gradient. Elements: ① a white pixel wordmark on grainy gradient ② a landing page where the gradient pours from the top into a thin stem between two rounded grey panels ③ the wordmark filled with gradient on light grey ④ a gradient sphere with two orbits ⑤ a grid of circles. Technique: one grainy gradient and a pixel monospace face, masked into the wordmark, the gap between panels and circles. Shows picture 2."
+    },
+    "application": {
+      "zh": "品牌识别与落地页：把品牌渐变当成会流动的材料，用两块面板之间的缝隙把它收成一根细柱",
+      "en": "Identity and landing pages: treat the brand gradient as a flowing material and pinch it into a stem through the gap between two panels"
+    },
+    "publisher": "Oriku (@Oriku175)",
+    "kind": "social-post",
+    "designer": "Oriku",
+    "checkedAt": "2026-12-13",
+    "addedAt": "2026-12-13T06:30:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131735821799809209",
+      "author": "Oriku",
+      "handle": "Oriku175",
+      "date": "2026-12-12",
+      "lang": "en",
+      "text": "Fold® — A space for creative minds to connect.\n\nExploring a visual identity built around fluid gradients, expressive forms, and the beauty of creative collaboration.",
+      "hasMedia": true,
+      "photo": 2
+    }
   }
 ];
 
