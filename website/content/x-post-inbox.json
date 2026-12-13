@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T06:30:00.000Z",
+  "updatedAt": "2026-12-13T07:53:12.898Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -20415,48 +20415,9 @@
       "likes": 442,
       "capturedAt": "2026-12-12T15:00:00.000Z",
       "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "review",
-      "reason": "held for review, 34/45 on the design rubric: over the 10–15 target and right at the line; originality 3, and the maker calls it nothing revolutionary",
-      "draft": {
-        "id": "x-helloharuko-675222-02",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Procedural cross-stitch vegetables",
-        "category": "practice",
-        "tag": "Illustration",
-        "url": "https://x.com/helloharuko/status/2123441221783675222/photo/2",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：在 Cinema 4D 里做了一个程序化十字绣生成器，把蔬菜水果“绣”出来。素材：白底上的大白菜、西兰花、香蕉、辣椒，每一针都是立体的十字线迹。手法：格子大小、线的粗细都可以调，颜色从原图取样到每一格，线迹有真实的立体和阴影。展示的是第 2 张图。",
-          "en": "Idea: a procedural cross-stitch generator built in Cinema 4D that \"stitches\" fruit and vegetables. Elements: a Chinese cabbage, broccoli, a banana and a chilli on white, every stitch a three-dimensional cross. Technique: grid size and thread thickness are adjustable, colour is sampled into each cell, and the stitches carry real depth and shadow. The card shows picture 2."
-        },
-        "application": {
-          "zh": "三维插画与包装图形：用程序化生成器把图像变成某种手工技法的质感",
-          "en": "3D illustration and packaging graphics: use a procedural generator to turn an image into the texture of a handcraft"
-        },
-        "publisher": "Haruko Hayakawa (@helloharuko)",
-        "kind": "social-post",
-        "designer": "Haruko Hayakawa",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2123441221783675222",
-          "author": "Haruko Hayakawa",
-          "handle": "helloharuko",
-          "date": "2026-11-19",
-          "lang": "en",
-          "text": "Created a procedural cross stitch embroidery generator in Cinema 4D. Adjustable grid size, thread thickness and more. It's nothing revolutionary with design trends but a fun little test regardless!",
-          "hasMedia": true,
-          "photo": 2
-        }
-      },
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -20493,7 +20454,8 @@
         "reason": "Score 34/45 → accept. Weakest: originality 3 (Turning images into stitches and pixels is a known effect, and the author says it is not revolutionary; rendering the threads as solid 3D objects is the fresher part.); concept 4 (One idea you can say in a sentence: everyday produce turned into 3D-rendered cross-stitch, where each X stitch is a pixel, so the pictures sit between craft and pixel art.)",
         "input": "the post's 4 of 4 pictures at X's medium size",
         "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-helloharuko-675222-02"
     },
     {
       "id": "2122747827700813885",
@@ -20504,48 +20466,9 @@
       "likes": 187,
       "capturedAt": "2026-12-12T15:00:00.000Z",
       "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "review",
-      "reason": "held for review, 34/45 on the design rubric: over the 10–15 target for this batch; originality 3, the guideline pages follow the familiar Swiss tech-brand look",
-      "draft": {
-        "id": "x-sashabirukoff-813885-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Paradigm identity system",
-        "category": "practice",
-        "tag": "Branding",
-        "url": "https://x.com/sashabirukoff/status/2122747827700813885/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把电子表格的“单元格”变成整个品牌的基本单位，表现无限、规模与重复。素材：①黑蓝两色及70/50/30/10%透明度阶梯 ②Atacama衬线配Neue Montreal的网页字号层级 ③“Infinite Cells”放射状塔形图形，分Chaotic与Grid两版 ④“05 Layout”黑底章节页 ⑤方形缺角单元格标志加“Paradigm”字标 ⑥直角网格图标。手法：全部用2D矩形层层叠出伪3D塔形，线宽随缩放保持一致，禁止旋转只能重做；细线网格贯穿每一页。",
-          "en": "Idea: make the spreadsheet cell the brand's basic unit, standing for endlessness, scale and repetition. Elements: ① black and blue with 70/50/30/10% opacity steps ② Atacama serif with Neue Montreal in a web type scale ③ 'Infinite Cells' radial towers in Chaotic and Grid versions ④ a black '05 Layout' divider ⑤ a notched-cell mark with the 'Paradigm' wordmark ⑥ sharp-cornered grid icons. Technique: flat 2D rectangles stacked into pseudo-3D towers; strokes stay the same at any scale; the shapes are redrawn, never rotated; a hairline grid frames every page."
-        },
-        "application": {
-          "zh": "SaaS品牌识别：把产品最小的单位（单元格）堆叠成可延展的图形资产",
-          "en": "SaaS identity: stack the product's smallest unit (a cell) into a scalable graphic that the brand can extend"
-        },
-        "publisher": "sasha birukoff (@sashabirukoff)",
-        "kind": "social-post",
-        "designer": "sasha birukoff",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122747827700813885",
-          "author": "sasha birukoff",
-          "handle": "sashabirukoff",
-          "date": "2026-11-17",
-          "lang": "en",
-          "text": "identity system for Paradigm",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -20582,7 +20505,8 @@
         "reason": "Score 34/45 → accept. Weakest: originality 3 (The Infinite Cells radial towers are a fresh graphic device, but the pages around them follow the familiar Swiss-style tech-brand guideline look in black, white and one electric blue.); concept 4 (The spreadsheet cell drives the whole system: the mark is a cell with a notched corner, and the 'Infinite Cells' graphic stacks 2D rectangles into bursting towers that stand for endless rows.)",
         "input": "the post's 1 of 1 picture at X's medium size",
         "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-sashabirukoff-813885-01"
     },
     {
       "id": "2122260872638935409",
@@ -20593,48 +20517,9 @@
       "likes": 1154,
       "capturedAt": "2026-12-12T15:00:00.000Z",
       "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: over the 10–15 target; the post's only picture has the award letter laid over the work, so the card would show the letter first",
-      "draft": {
-        "id": "x-flopdesign-935409-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "もじぐるみ (Mojigurumi)",
-        "category": "practice",
-        "tag": "Print",
-        "url": "https://x.com/flopdesign/status/2122260872638935409/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：作者想“亲手触摸字体”，把字体从线、面推进到立体，做成不可思议又可爱的玩偶般的文字。 素材：红底展板上充气般柔软的白色假名字形，带点状眼睛和嘴；成百上千个字形组成的图案；灰色“MODEL”渲染；“3D PRINTED”实体打印件；日本字体排印年鉴2027审查委员奖通知书。 手法：同一套字形依次展开为线、面、立体三种形态；用圆润的充气体积和极简的点状五官赋予性格，并以3D打印做成实物。",
-          "en": "Idea: The maker wanted to touch a typeface, so they took it from line to surface to solid, as odd, cute plush-like letters. Elements: puffy white kana glyphs with dot eyes and mouths on red panels; a repeat pattern of hundreds of glyphs; a grey 'MODEL' render; a '3D PRINTED' object; the Japan Typography Annual 2027 jury-award letter. Technique: one glyph set extended into line, surface and solid versions; rounded inflated volume and minimal dot faces give character; the solid version is 3D-printed."
-        },
-        "application": {
-          "zh": "字体与角色设计：把一套字形按线→面→立体逐步展开，再用极简点状五官赋予性格。",
-          "en": "type and character design: extend one glyph set from line to surface to solid, and give it personality with minimal dot faces"
-        },
-        "publisher": "フロップデザイン⌘フォントデザイナー (@flopdesign)",
-        "kind": "social-post",
-        "designer": "フロップデザイン⌘フォントデザイナー",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2122260872638935409",
-          "author": "フロップデザイン⌘フォントデザイナー",
-          "handle": "flopdesign",
-          "date": "2026-11-16",
-          "lang": "ja",
-          "text": "日本タイポグラフィ年鑑2027で入賞しました。私がフォントに実際に触れたくて線→面→立体という3種類に展開した不思議でかわいい書体です。この世界で誰かが私の作品を見つけてくれたということが最高にうれしい。初の審査委員賞の受賞！",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -20671,7 +20556,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The award letter sits on top and takes the eye first; the work underneath reads through the layered panels (pattern, 3D model, '3D PRINTED') rather than as one clean presentation.); concept 4 (One clear idea runs through it: the letters become puffy, cuddly creatures with faces, taken from line to surface to solid, and the 3D-printed object makes the type something you can hold.)",
         "input": "the post's 1 of 1 picture at X's medium size",
         "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-flopdesign-935409-01"
     },
     {
       "id": "2125470560297853391",
@@ -20682,48 +20568,9 @@
       "likes": 3217,
       "capturedAt": "2026-12-12T15:00:00.000Z",
       "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "review",
-      "reason": "held for review, 36/45 on the design rubric: not sure it belongs: the post offers the font as a free download with a password, which may read as a resource giveaway. Owner to decide",
-      "draft": {
-        "id": "x-d_obana-853391-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Kagerou (Omo Shiroi no Moji, August)",
-        "category": "practice",
-        "tag": "Poster",
-        "url": "https://x.com/d_obana/status/2125470560297853391/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把八月街道上的陽炎做成字体，同一套字母有清晰与摇曳两种状态。素材：灰绿到蓝的颗粒渐变底；中央是 A–Z 与 0–9 的细线装饰性大写字母；后方叠着扭曲漂浮的 HAZE 版本；两侧竖排“CLEAR”“HAZE”；四角标注“Free Fonts”“( kagerou )”“for August”“Omo Shiroi no Moji”。手法：保留每个字形的骨架，用波动的笔画画出 HAZE 字重，再以半透明错位叠在 CLEAR 后方，配合模糊渐变与颗粒，让字表本身呈现热气晃动。",
-          "en": "Idea: turn the heat haze of an August street into a typeface, with the same alphabet in a clear state and a wavering one. Elements: a grainy grey-green to blue gradient; thin decorative caps A–Z and 0–9 in the centre; a warped, floating HAZE version behind them; 'CLEAR' and 'HAZE' set vertically at the sides; corner captions 'Free Fonts', '( kagerou )', 'for August', 'Omo Shiroi no Moji'. Technique: each glyph keeps its skeleton while wavy strokes form the HAZE weight, laid offset and translucent behind CLEAR over a blurred, grainy gradient so the specimen itself shimmers."
-        },
-        "application": {
-          "zh": "字体样张与海报：把字体的变体做成同一现象的不同状态，叠在原字后面直接展示效果",
-          "en": "Type specimens and posters: design a variant weight as a state of one phenomenon and layer it behind the base set to show the effect"
-        },
-        "publisher": "尾花 大輔 (@d_obana)",
-        "kind": "social-post",
-        "designer": "尾花 大輔",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2125470560297853391",
-          "author": "尾花 大輔",
-          "handle": "d_obana",
-          "date": "2026-11-25",
-          "lang": "ja",
-          "text": "尾も白いの文字、8月は夏っぽく陽炎をモチーフに制作。元の文字「CLEAR」と、揺れる「HAZE」の2種類のウェイト。あの街並思い出したときに何故だか浮かんだみたいな文字です。\n\n尾も白いの文字8月フォント無料DLhttps://t.co/cz2Yyy8bRF\nPASS : mfs\n期間限定12/25まで",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -20760,7 +20607,8 @@
         "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: a summer heat haze (kagerou) shown as a crisp 'CLEAR' weight and a melting 'HAZE' weight that rises behind it like a shimmering reflection.); craft 4 (The thin Art Nouveau-leaning display caps are drawn consistently, the HAZE glyphs keep each letter's skeleton while they warp, and the grain gradient and small corner captions are placed with care.)",
         "input": "the post's 1 of 1 picture at X's medium size",
         "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-d_obana-853391-01"
     },
     {
       "id": "2129009812599939127",
