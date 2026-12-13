@@ -15086,6 +15086,30 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 1
     }
+  },
+  {
+    "id": "heygoalkeeper",
+    "name": "Goalkeeper",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://www.heygoalkeeper.in/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“说一句就办好”讲成一个人一整天的经历，而不是罗列功能。 素材：①导航+“Early access is open”标签→标题“Say it 🎙 and it’s ready.”+两个按钮 ②“Neha’s Tuesday, said out loud.”+“0 of 8 ready / 0 taps from Neha”计数→从7:10 AM到10 PM的时间轴，上面有8个事项图标 ③同一画面固定不动，出现“What’s on today?”，麦克风沿时间轴前进。 手法：滚动时画面固定，麦克风按钮在柔和彩色渐变的时间轴上移动，计数器随之变化；标题里嵌一个麦克风图形代替文字。",
+      "en": "Idea: Tell 'say it and it's ready' as one person's day instead of listing features. Elements: ① nav + 'Early access is open' pill → 'Say it 🎙 and it's ready.' + two buttons ② 'Neha's Tuesday, said out loud.' + '0 of 8 ready / 0 taps from Neha' counters → a 7:10 AM–10 PM timeline with 8 errand icons ③ the same pinned scene, 'What's on today?', the mic advancing along the line. Technique: a pinned scroll section moves a mic button along a soft pastel-gradient timeline while the counters tick; a mic glyph sits inline in the headline in place of a word."
+    },
+    "application": {
+      "zh": "助手或效率产品落地页：用一个人物的一天做滚动时间轴，配上实时计数，把功能讲成故事",
+      "en": "Assistant or productivity landing pages: turn features into one persona's day on a scroll-pinned timeline with live counters"
+    },
+    "publisher": "Goalkeeper",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-13",
+    "addedAt": "2026-12-13T13:36:13.397Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/goalkeeper"
   }
 ];
 

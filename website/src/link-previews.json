@@ -1396,5 +1396,14 @@
     "width": 1200,
     "height": 675,
     "fetchedAt": "2026-12-13"
+  },
+  "heygoalkeeper": {
+    "image": "https://www.heygoalkeeper.in/assets/og.jpg",
+    "title": "Goalkeeper · Say it and it’s ready",
+    "description": "Say what you need, the way you’d tell a friend. Goalkeeper sets it up in the apps you already use, so all that’s left is one tap from you.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-13"
   }
 }

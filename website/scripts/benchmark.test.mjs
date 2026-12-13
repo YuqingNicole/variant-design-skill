@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [131, 50, 82]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [132, 50, 82]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -41,6 +41,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
     assert.equal(by(id).expected, undefined);
   }
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, re-screen after the video English note cap)').map(i => i.candidate.handle), ['k_matsumaru', 'byaiden_vu']);
+  // #483 gallery run review band (owner 2026-12-13): Goalkeeper accepted against the recommendation to reject, no reason given.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-13 (review band, #483 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['Goalkeeper', 'accept', 'confirmed', false]]);
   // #467 gallery run review band (owner 2026-12-11): BLOND and Unfiltrd Studio rejected, no reason given.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, #467 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus]), [['BLOND', 'reject', 'confirmed'], ['Unfiltrd Studio', 'reject', 'confirmed']]);
   // #475 weekly X run review band (owner 2026-12-12): Going, Going, Gone accepted; the Conspiracy Ep. V origin excerpt and Jesus Heals the Leper rejected, no reasons given.
