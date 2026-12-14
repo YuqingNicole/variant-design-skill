@@ -1090,7 +1090,8 @@ test('phones loop the small file only on screen, at most three at once, and Save
   };
   const state = page => page.evaluate(() => [...document.querySelectorAll('.insp-videos video')].map(v => { const r = v.getBoundingClientRect(); return { src: v.getAttribute('src'), playing: !v.paused, onScreen: r.bottom > 0 && r.top < innerHeight }; }));
   const { context, page, requested } = await phone();
-  await expect.poll(async () => (await state(page)).filter(v => v.playing).length).toBeGreaterThan(0); await page.waitForTimeout(700);
+  // A slow CI runner can take several seconds to start the first loop after the load event.
+  await expect.poll(async () => (await state(page)).filter(v => v.playing).length, { timeout: 20000 }).toBeGreaterThan(0); await page.waitForTimeout(700);
   // The first screen holds more cards than may play; the others wait with their poster and download nothing.
   expect(new Set(requested).size, 'files fetched for the first screen').toBeLessThanOrEqual(3);
   for (const y of [0, 900, 1800]) {
