@@ -1084,12 +1084,14 @@ test('the first screen gets the body font early and feed videos wait for the pag
 test('phones loop the small file only on screen, at most three at once, and Save-Data plays none', async ({ browser }, info) => {
   info.setTimeout(60000);
   const media = JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json', import.meta.url), 'utf8')), big = new Set(Object.values(media).filter(m => m.feed).map(m => m.video));
-  const clip = fs.readFileSync(new URL('../website/public/guide-media/ai-animation-tools/threejs.mp4', import.meta.url));
+  // A WebM clip: Playwright's own Chromium (the one CI runs) has no H.264, so an MP4 there is refused (NotSupportedError) and the
+  // test only passed when the poll caught the instant between play() and that refusal.
+  const clip = fs.readFileSync(new URL('./fixtures/inspiration-motion.webm', import.meta.url));
   const phone = async (init) => {
     const context = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     if (init) await context.addInitScript(init);
     const requested = [];
-    await context.route(/video\.twimg\.com/, r => { requested.push(r.request().url()); return r.fulfill({ contentType: 'video/mp4', body: clip }); });
+    await context.route(/video\.twimg\.com/, r => { requested.push(r.request().url()); return r.fulfill({ contentType: 'video/webm', body: clip }); });
     await context.route(/pbs\.twimg\.com|\/_vercel\/image\?|platform\.twitter\.com/, r => r.fulfill({ contentType: 'image/png', body: pixel }));
     const page = await context.newPage(); await page.goto('/browse/design-motion');
     await expect.poll(() => page.evaluate(() => document.readyState)).toBe('complete');
@@ -1097,8 +1099,15 @@ test('phones loop the small file only on screen, at most three at once, and Save
   };
   const state = page => page.evaluate(() => [...document.querySelectorAll('.insp-videos video')].map(v => { const r = v.getBoundingClientRect(); return { src: v.getAttribute('src'), playing: !v.paused, onScreen: r.bottom > 0 && r.top < innerHeight }; }));
   const { context, page, requested } = await phone();
-  // A slow CI runner can take several seconds to start the first loop after the load event.
-  await expect.poll(async () => (await state(page)).filter(v => v.playing).length, { timeout: 20000 }).toBeGreaterThan(0); await page.waitForTimeout(700);
+  const logged = []; page.on('console', m => { if (m.type() !== 'log') logged.push(`${m.type()}: ${m.text()}`.slice(0, 160)); });
+  // A slow CI runner can take several seconds to start the first loop after the load event. If none starts, say why: what each
+  // video on screen holds and how far it got, which files were asked for, and what the page logged.
+  await expect.poll(async () => (await state(page)).filter(v => v.playing).length, { timeout: 20000 }).toBeGreaterThan(0).catch(async error => {
+    const why = await page.evaluate(() => [...document.querySelectorAll('.insp-videos video')].slice(0, 6).map(v => { const r = v.getBoundingClientRect();
+      return { src: (v.getAttribute('src') || '').slice(-40), top: Math.round(r.top), height: Math.round(r.height), paused: v.paused, readyState: v.readyState, networkState: v.networkState, error: v.error?.code ?? null, canPlayH264: v.canPlayType('video/mp4; codecs="avc1.42E01E"') }; }));
+    throw new Error(`${error.message}\nvideos: ${JSON.stringify(why)}\nrequested: ${requested.length}\nconsole: ${JSON.stringify(logged.slice(-8))}`);
+  });
+  await page.waitForTimeout(700);
   // The first screen holds more cards than may play; the others wait with their poster and download nothing.
   expect(new Set(requested).size, 'files fetched for the first screen').toBeLessThanOrEqual(3);
   for (const y of [0, 900, 1800]) {
