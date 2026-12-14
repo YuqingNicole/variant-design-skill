@@ -195,8 +195,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-title h1{font-size:clamp(56px,6.7vw,96px);font-weight:200;line-height:1.02;letter-spacing:-.025em}
 .inspiration-page .insp-title h1 em{display:inline;margin:0;color:inherit;font-family:inherit;font-style:italic;font-weight:200}
 .inspiration-page .insp-title h1 em[data-lang=zh]{font-style:normal;font-weight:400}
-/* The English marked word uses a 5 KB cut of the italic holding just its glyphs (newsreader.css). */
-.inspiration-page .insp-title h1 em[data-lang=en]{font-family:"Newsreader Headline",var(--font-display)}
 .inspiration-page .insp-title p{max-width:52ch}
 .inspiration-page .insp-title .insp-links{font-size:16px;max-width:none}
 .inspiration-page .insp-title a{font-size:16px}

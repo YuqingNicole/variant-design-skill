@@ -1,8 +1,8 @@
 import { t as tl, type Localized } from './i18n/localized';
 import { useEffect, useRef, useState } from "react";
 import { BorderBeam } from "border-beam";
-import "./newsreader.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
+import "./newsreader.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./design-system.css";

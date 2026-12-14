@@ -36,7 +36,7 @@ function codepoints(file) {
 }
 const fileOf = face => new URL(face.src, src);
 const ours = faces(css), latin = faces(fontsource).find(f => f.src.includes('-latin-opsz-normal'));
-const core = ours.find(f => f.src.includes('core')), rest = ours.find(f => f.src.includes('rest')), headline = ours.find(f => f.family === 'Newsreader Headline');
+const core = ours.find(f => f.src.includes('core')), rest = ours.find(f => f.src.includes('rest')), headline = ours.find(f => f.src.includes('headline'));
 
 test('the core and the rest of Latin split fontsource\'s Latin range between them, with nothing left over or shared', () => {
   assert.deepEqual([...new Set([...core.range, ...rest.range])].sort((a, b) => a - b), [...latin.range].sort((a, b) => a - b));
@@ -58,6 +58,9 @@ test('the headline italic covers exactly the marked word of the English home hea
   assert.equal(headline.style, 'italic');
   assert.deepEqual([...headline.range].sort(), [...letters].sort(), `unicode-range should be exactly the letters of "${word}" and the space; rerun scripts/newsreader-subset.py after changing it`);
   const has = codepoints(fileOf(headline)); assert.deepEqual([...letters].filter(c => !has.has(c)), []);
-  // Only the English marked word asks for it.
-  assert.match(fs.readFileSync(new URL('inspiration.css', src), 'utf8'), /\.insp-title h1 em\[data-lang=en\]\{font-family:"Newsreader Headline",var\(--font-display\)\}/);
+  // It is a face of the display family, declared after fontsource's italic faces, so it is the one tried first for these characters.
+  assert.equal(headline.family, 'Newsreader Variable');
+  const styles = fs.readFileSync(new URL('site-styles.ts', src), 'utf8');
+  assert.ok(styles.indexOf('newsreader/opsz-italic.css') < styles.indexOf('./newsreader.css'), 'site-styles.ts must import newsreader.css after opsz-italic.css');
+  assert.equal(ours.at(-1), headline);
 });

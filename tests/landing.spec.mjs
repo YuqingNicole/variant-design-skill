@@ -923,6 +923,9 @@ test('the footer is one ink slab in both colour schemes, with five equal columns
     // The outlined pill keeps its shape and swaps to paper on ink.
     const action = await footer.locator('.site-footer-action').evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderRadius, s.borderTopColor, s.color, s.fontSize, e.getBoundingClientRect().height >= 44]; });
     expect(action).toEqual(['rgba(0, 0, 0, 0)', '999px', paper, paper, '16px', true]);
+    // Hovered, the pill fills with paper and its text turns ink (an !important colour in an earlier cascade layer once kept it paper on paper).
+    await footer.locator('.site-footer-action').hover();
+    await expect.poll(() => footer.locator('.site-footer-action').evaluate(e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color])).toEqual([paper, ink]);
     // Brand and four groups: five columns of one width, tops aligned, headings and links on the 16px step.
     const cols = await page.locator('.site-footer-brand, .site-footer-groups nav').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(e.parentElement.closest('.site-footer-main').getBoundingClientRect().width)]; }));
     expect(cols).toHaveLength(5);
@@ -1151,10 +1154,10 @@ test('the home page fetches only the Newsreader core and the headline italic, pr
     const html = await (await request.get(route)).text();
     expect(html, route).toMatch(/<link rel="preload" as="font" type="font\/woff2" href="\/assets\/newsreader-core-normal-[\w-]+\.woff2" crossorigin="">/);
   }
-  // The marked word is drawn in the cut italic, not a fallback.
+  // The marked word is drawn from the cut, a face of the display family, and the full italic never loads.
   await page.goto('/'); await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check('italic 200 96px "Newsreader Headline"', 'best') && [...document.fonts].some(f => f.family === 'Newsreader Headline' && f.status === 'loaded'))).toBe(true);
-  expect(await page.locator('.insp-title h1 em').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Newsreader Headline"/);
+  expect(await page.evaluate(() => [...document.fonts].filter(f => f.family === 'Newsreader Variable' && f.style === 'italic' && f.status === 'loaded').map(f => f.unicodeRange))).toEqual(['U+20, U+62, U+65, U+73, U+74']);
+  expect(await page.locator('.insp-title h1 em').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Newsreader Variable"/);
 });
 
 test('X posters and avatars fall back to X directly when the image service fails', async ({ page }) => {
@@ -1513,7 +1516,7 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  for(const mobile of [true,false])for(const path of labPages){
   const m=await measure(browser,{base,path,mobile});
   // One line per page in the test output, so a CI run that passes still shows what the figures were and which element the LCP was.
-  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js}`);
+  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js} css=${m.kb.css}`);
   expect(m.cls,`${path} ${mobile?'phone':'desktop'} CLS`).toBeLessThanOrEqual(0.1);
   // Every page has the line, Linear's detail included: its preview image used to arrive through the resizer's local redirect, and the
   // exemption that covered that broke silently when the paths moved under /zh (#280). measure() now stubs the resizer itself.
@@ -1530,12 +1533,14 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
   // reader's first interaction (counted in `kbAfter`). Measured 114.0 (en) and 114.9 (zh) at 384, and a new reference adds
   // nothing; the line came down to 120.
   // Since 2026-12-14 a card ships only what it draws (src/card-text.ts): measured 115.5 (en) and 116.1 (zh) at 472 entries, from 119.3 and 120.5.
-  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(120);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(95)}
+  // Styles: every page's sheets shipped to every page (50.4 KB); since 2026-12-14 the Lab, workbench, About and Pricing sheets come
+  // with those pages (src/site-styles.ts), measured 28.5 KB on both homes, so the line came down from 95 to 33.
+  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(120);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(33)}
  }
  // The Chinese home has its own cards chunk, and CJK text gzips less, so it is the larger of the two; it was over the line
  // (120.5 KB) while only the English home was measured (front-end review H3, 2026-12-14).
- const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js}`);
- expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);
+ const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js} css=${zh.kb.css}`);
+ expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);expect(zh.kb.css,'zh home gzip style KB').toBeLessThanOrEqual(33);
 });
 
 // The home script carries a fixed summary and its first page's cards; the index (a light row per reference, 2026-12-10) arrives

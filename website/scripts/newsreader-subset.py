@@ -8,7 +8,8 @@ three smaller files into src/fonts/ (src/newsreader.css declares them):
   exactly as before. Almost every page needs only this file.
 - newsreader-rest-normal.woff2: the rest of fontsource's Latin range. The browser fetches it only for a character in it.
 - newsreader-headline-italic.woff2: the italic glyphs of the marked word in the English home headline (InspirationPage.tsx,
-  titleMark), and the space. Other italic text keeps fontsource's full italic files.
+  titleMark), and the space, served as a face of the same family that wins for those characters. Other italic text
+  keeps fontsource's full italic files.
 
 Run after upgrading @fontsource-variable/newsreader or changing the headline word; `npm test` checks the files cover it.
 Needs fonttools and brotli (pip install fonttools brotli). Usage: python3 scripts/newsreader-subset.py

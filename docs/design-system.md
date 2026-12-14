@@ -55,7 +55,7 @@
 
 2026-12-11 起：每页预载 Hanken Grotesk 拉丁文件（34KB）；两款字体在栈里各跟一个按度量调好的本机替身（`site-system.css` 开头的 `Hanken Fallback`：Arial/Helvetica；`Newsreader Fallback`：Georgia，`Newsreader Fallback Times`：Times New Roman），宽度和上下高度对齐网页字体，只覆盖拉丁字符。字体加载完之前用它，加载完后不会再用到，加载后的样子不变。它对齐的是平均宽度和行高，不是每个字符串：换字体时的布局偏移小得多，但个别一行的宽度仍会略有不同（短标题、大写多的字符串差得最多），所以不能说完全不移动。
 
-2026-12-14 起：Newsreader 正体的拉丁文件拆成两份（`website/scripts/newsreader-subset.py` 生成，`src/newsreader.css` 声明）。核心 88KB，含 ASCII、常用标点和 ® ™ ° é É，每页预载；其余拉丁字符 44KB，页面上出现这些字符时才下载。两份都保留字重和光学尺寸两个轴，渲染和原来的单个文件一样。英文首页定位语里斜体的 "best" 改用 5KB 的 `Newsreader Headline`，只含这四个字形和空格；其他斜体仍用 fontsource 的完整斜体文件。改了 `titleMark` 或升级 fontsource 以后要重跑这个脚本，`npm test` 会检查文件和 `unicode-range` 是否对得上。
+2026-12-14 起：Newsreader 正体的拉丁文件拆成两份（`website/scripts/newsreader-subset.py` 生成，`src/newsreader.css` 声明）。核心 88KB，含 ASCII、常用标点和 ® ™ ° é É，每页预载；其余拉丁字符 44KB，页面上出现这些字符时才下载。两份都保留字重和光学尺寸两个轴，渲染和原来的单个文件一样。英文首页定位语里斜体的 "best" 由一份 5KB 的斜体切片提供，只含这四个字形和空格；它是同一字体族 `Newsreader Variable` 的一个斜体字面，声明在 fontsource 斜体之后，所以这五个字符优先用它，其他斜体字符仍按需下载 fontsource 的完整斜体文件。改了 `titleMark` 或升级 fontsource 以后要重跑这个脚本，`npm test` 会检查文件和 `unicode-range` 是否对得上。
 
 2026-11-12 起不再使用霞鹜新致宋，页脚的 IPA 授权说明和「改用 IPA 原版字体」开关一并删除。`/fonts/LICENSES.txt` 仍保留，列出打包字体的 OFL 授权。
 

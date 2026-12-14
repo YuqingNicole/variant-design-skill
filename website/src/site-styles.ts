@@ -4,8 +4,9 @@
 // dialogs), lab (the route sheets), page (the public pages' own sheets). Which rule wins therefore no longer depends on which
 // file arrived first. Inside a layer the order below still counts. `npm test` checks the split and the layers.
 import "./site-system.css";
-import "./newsreader.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
+// After the italic: its headline cut must be the italic face declared last.
+import "./newsreader.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./design-system.css";
