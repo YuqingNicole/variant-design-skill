@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { readItems } from './x-publish.mjs';
-import { parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, SITE_TAGS, portfolioLink, buildPortfolioPrompt, parsePortfolioVerdict, PORTFOLIO_TAGS } from './threads-publish.mjs';
+import { parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, BLANK_SCREEN, SITE_TAGS, portfolioLink, buildPortfolioPrompt, parsePortfolioVerdict, PORTFOLIO_TAGS } from './threads-publish.mjs';
 import { screen } from './screening-rubric.mjs';
 
 const good = { accept: true, name: 'Acme', tag: 'SaaS', focus: { zh: '主张 → 产品界面 → 定价', en: 'Proposition → interface → pricing' }, application: { zh: '软件产品首页', en: 'Software product homepages' } };
@@ -194,6 +194,26 @@ test('a capture stuck on a loader is not scored and stays pending behind fresh r
   rows = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
   assert.equal(rows[0].status, 'published');
   assert.equal(rows[0].needsCapture, undefined, 'a decision clears the mark');
+});
+
+// premotio (#487) was rejected 23/45 on two empty grey screens. A capture with a screen still blank after its retry
+// (site-capture.mjs `blank`) is not scored either; one whose retry scrolled on to content is scored, and the prompt says why.
+test('a capture with a blank screen is not scored, and a screen reached by scrolling on is explained', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://blank.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const asked = [], io = shot => ({ page: async url => ({ status: 200, url, html }), screenshot: () => ({ file: '/s.png', moved: [null, true, true], loader: null, ...shot }), ask: p => { asked.push(p); return scored(HIGH); }, size: async () => null });
+  const first = await run({ inbox, data, previews, io: io({ offsets: [0, 4000, 4800], blank: [2, 3], further: [2] }), now: new Date('2026-12-14T01:00:00Z') });
+  assert.equal(asked.length, 0, 'the model is not asked');
+  assert.deepEqual(first.recapture.map(r => r[1]), [BLANK_SCREEN]);
+  let [row] = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.deepEqual([row.status, row.needsCapture, row.screening], ['pending', { at: '2026-12-14T01:00:00.000Z', attempts: 1 }, undefined]);
+  await run({ inbox, data, previews, io: io({ offsets: [0, 3200, 4000], blank: [], further: [2] }), now: new Date('2026-12-15T01:00:00Z') });
+  assert.equal(asked.length, 1);
+  assert.match(asked[0], /scrolled on to the next content for screen 2 \(3200px from the top\)/);
+  [row] = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.equal(row.status, 'published');
+  assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { file: '/s.png', moved: [null, true, true], offsets: [0, 800, 1600], further: [] }), /scrolled on/);
 });
 
 test('rows waiting for a recapture take turns, the longest-waiting first', async () => {

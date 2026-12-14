@@ -47,9 +47,11 @@ export function buildPrompt(candidate, preview, shot, { rubric = 'design' } = {}
   const sheet = typeof shot === 'string' ? shot : shot.file;
   const still = (shot.moved ?? []).flatMap((went, i) => (went === false ? [i + 1] : []));
   const stuck = still.length ? `\nThe capture checked this: the page did not move to reach screen ${still.join(' or ')}, even after a second wheel pass and the Page Down key, so the repeat is how the page behaves (a fixed hero, a drag or click-to-explore scene), not a capture fault.` : '';
+  const on = (shot.further ?? []).map(n => `screen ${n}${typeof shot.offsets?.[n - 1] === 'number' ? ` (${shot.offsets[n - 1]}px from the top)` : ''}`);
+  const skipped = on.length ? `\nThe capture checked this: one screen height further down, the page showed only its background, so it waited and then scrolled on to the next content for ${on.join(' and ')}. That empty stretch is how the page scrolls (a scroll-driven transition), not missing content.` : '';
   const door = shot.gate ? `\nBefore the first screen the capture clicked the page's full-screen entry button ${JSON.stringify(shot.gate)} once, as a visitor would, so the screens show the page behind that entry screen.` : '';
   return `You are screening one website for Variant Design's design inspiration library. Entries that score in the collect band go live without a person reviewing them.
-Read the image at ${sheet}: the first three screens of ${candidate.link} in a 1280×800 browser window, one above the other with a thin grey line between them. Each screen was reached by scrolling the mouse wheel one screen height and waiting for the page to settle, so a screen that repeats the one above means the page did not scroll further (or swapped a slide in place).${stuck}${door} You cannot interact with the site or see it on a phone, so describe only what the screens show.
+Read the image at ${sheet}: the first three screens of ${candidate.link} in a 1280×800 browser window, one above the other with a thin grey line between them. Each screen was reached by scrolling the mouse wheel one screen height and waiting for the page to settle, so a screen that repeats the one above means the page did not scroll further (or swapped a slide in place).${stuck}${skipped}${door} You cannot interact with the site or see it on a phone, so describe only what the screens show.
 
 ${candidate.source ? `It was picked by ${candidate.sourceName}, a curated website gallery, as ${JSON.stringify(candidate.title)}; a gallery pick is a lead, not proof of quality.` : `It was found in a Threads post by @${candidate.username ?? 'unknown'}: ${JSON.stringify(candidate.text)}`}
 Its share preview title: ${JSON.stringify(preview.title)}
@@ -180,6 +182,11 @@ const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fet
 // `needsCapture`, and later runs try it again after the rows that were never tried, the longest-waiting first. The report counts it
 // apart ("awaiting recapture"): the site, not the machine, failed, so weekly-guard.mjs does not count it as unread.
 export const LOADER_ONLY = 'The capture showed only a loader, an intro or a blank page, even after a longer wait; not scored, left for a later capture';
+// The same holds for a capture whose screen below the first still showed only the page's background after its retry
+// (site-capture.mjs `blank`): premotio (#487) was rejected 23/45 on two empty grey screens of a scroll-pinned page.
+export const BLANK_SCREEN = 'A screen below the first showed only the page background, even after a longer wait and further scrolling; not scored, left for a later capture';
+// Why a capture cannot be scored, or null when it can.
+export const unscoreable = shot => (shot?.loader === 'stuck' ? LOADER_ONLY : shot?.blank?.length ? BLANK_SCREEN : null);
 
 // A candidate that cannot be read this time (network, Chrome, the model) stays `pending`; only a decision changes it.
 export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
@@ -223,9 +230,10 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         const meta = parseMeta(page.html, page.url), preview = meta.image ? meta : null;
         if (siteInLibrary([...items, ...added], page.url)) { reject(candidate, label, 'The link redirects to a site the library already has'); continue; }
         const shot = await dep.screenshot(candidate.link, dir);
-        if (shot?.loader === 'stuck') {
+        const unscored = unscoreable(shot);
+        if (unscored) {
           inbox.candidates[inbox.candidates.indexOf(candidate)] = { ...candidate, status: 'pending', needsCapture: { at: stamp, attempts: (candidate.needsCapture?.attempts ?? 0) + 1 } };
-          marked++; summary.recapture.push([label, LOADER_ONLY]); continue;
+          marked++; summary.recapture.push([label, unscored]); continue;
         }
         const prompt = buildPrompt(candidate, meta, shot);
         const scored = await screen(dep.ask, prompt, dir, 'design', parseVerdict), screening = record('design', scored, stamp);

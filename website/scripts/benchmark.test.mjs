@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [132, 50, 82]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [134, 50, 82]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -41,6 +41,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
     assert.equal(by(id).expected, undefined);
   }
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, re-screen after the video English note cap)').map(i => i.candidate.handle), ['k_matsumaru', 'byaiden_vu']);
+  // #479 and #487 gallery run review bands (owner 2026-12-13 in #481, 2026-12-14): Candela Office and Frank Bach rejected, no reason given.
+  assert.deepEqual(items.filter(i => /^owner 2026-12-1[34] \(review band, #4(79|87) gallery run\)$/.test(i.labelSource)).map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['Candela Office', 'reject', 'confirmed', false], ['Frank Bach', 'reject', 'confirmed', false]]);
   // #483 gallery run review band (owner 2026-12-13): Goalkeeper accepted against the recommendation to reject, no reason given.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-13 (review band, #483 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['Goalkeeper', 'accept', 'confirmed', false]]);
   // #467 gallery run review band (owner 2026-12-11): BLOND and Unfiltrd Studio rejected, no reason given.
@@ -270,6 +272,9 @@ test('a site capture stuck on a loader is an error, not a score', async () => {
   const asked = [];
   const dep = { page: async url => ({ status: 200, url, html: '<title>Loader</title>' }), screenshot: async () => ({ file: '/s.png', moved: [null, false, false], loader: 'stuck' }), ask: async () => { asked.push(1); return '{}'; } };
   await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, dep, '/tmp'), /only a loader/);
+  // A screen still showing only the page background after its retry (premotio, #487) is an error the same way.
+  const blank = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: null, blank: [2, 3] }) };
+  await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, blank, '/tmp'), /only the page background on screen 2 and 3/);
   assert.equal(asked.length, 0);
   // The control: a capture whose loader cleared is screened as usual.
   const cleared = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: 'cleared' }), ask: async () => { asked.push(1); return JSON.stringify({ vetoes: [], scores: Object.fromEntries(['concept', 'craft', 'originality', 'hierarchy', 'consistency', 'learnability'].map(k => [k, { score: 4, reason: `${k} line` }])), accept: true, name: 'Loader', tag: 'Studio', focus: { zh: '想法：一页讲完', en: 'Idea: one page' }, application: { zh: '工作室首页', en: 'Studio homepages' } }); } };
