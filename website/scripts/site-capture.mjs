@@ -407,8 +407,9 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
             const next = await where(), step = moved(here, next);
             // A page at its end does not move, but something on it may have faded in during the wait: look again before giving up.
             if (step === false) { still = await looksBlank(); break; }
-            if (step) went[i] = true;
-            here = next; still = await looksBlank(); if (!further.includes(i + 1)) further.push(i + 1);
+            // Only a measured move makes this a screen reached by scrolling on; an unmeasured one leaves its movement unknown.
+            if (step) { went[i] = true; if (!further.includes(i + 1)) further.push(i + 1); } else if (went[i] === false) went[i] = null;
+            here = next; still = await looksBlank();
           }
           if (still !== false) blank.push(i + 1);
         }
