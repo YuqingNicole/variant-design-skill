@@ -7836,7 +7836,209 @@
         "at": "2026-12-13T07:00:31.598Z"
       },
       "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "onepagelove-premotio-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/premotio",
+      "link": "https://premotio.com/",
+      "title": "premotio",
+      "publishedAt": "2026-12-13T11:39:02.000Z",
+      "foundAt": "2026-12-14T07:00:34.712Z",
+      "status": "rejected",
+      "reason": "Score 23/45 → reject. Weakest: consistency 1 (Only one screen of content rendered; the next two are empty grey, so no system can be judged.); hierarchy 2 (The headline and CTA read clearly, but screens two and three are blank apart from a tick-mark rail and a cookie bar, so the page shows nothing past the hero.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The split headline \"Designed already\" / \"Now make it (move)\" is a neat play on static vs. motion, but nothing visible carries the idea past the first screen."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Large tight-tracked grotesk, a pill nav and three blurbs stepping diagonally down the page are tidy, but a big empty gap separates the headline from the copy and nothing else is shown."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The headline split across opposite corners and the stepped copy are a small twist on a familiar minimal grotesk-on-grey layout."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The headline and CTA read clearly, but screens two and three are blank apart from a tick-mark rail and a cookie bar, so the page shows nothing past the hero."
+          },
+          "consistency": {
+            "score": 1,
+            "reason": "Only one screen of content rendered; the next two are empty grey, so no system can be judged."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from the stepped placement of the three blurbs there is little to take away from what was captured."
+          }
+        },
+        "at": "2026-12-14T07:00:48.615Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "minimalgallery-beamroom-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/beamroom/",
+      "link": "https://beamroom.com/",
+      "title": "Beamroom",
+      "publishedAt": "2026-12-14T03:58:21.000Z",
+      "foundAt": "2026-12-14T07:00:34.712Z",
+      "status": "rejected",
+      "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A clean multi-brand eyewear shop with editorial campaign photos, but nothing ties it together beyond a bold wordmark; another retailer's logo could be swapped in and nothing would feel off.); originality 2 (A standard Shopify fashion layout: full-bleed hero with two outline buttons, a product carousel with arrows, an editorial story block and brand tiles.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A clean multi-brand eyewear shop with editorial campaign photos, but nothing ties it together beyond a bold wordmark; another retailer's logo could be swapped in and nothing would feel off."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Tidy all-caps nav, even product tiles on light grey and consistent thin-outline buttons; the hero buttons are weak over the photo, and a cookie banner plus a sign-up modal cover the content."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A standard Shopify fashion layout: full-bleed hero with two outline buttons, a product carousel with arrows, an editorial story block and brand tiles."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can tell at once that it is a sunglasses retailer: the campaign hero leads into products with prices, then the store and brands, and the copy matches the images."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Black-and-white type and outline buttons hold across the three screens, but the red submit button and the 'Find Yours' script on the store photo do not belong to one clear system."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Little to take away beyond shooting the product line on a uniform grey and pairing a campaign with its product carousel."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-14T07:00:48.615Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "siiimple-be7-pl",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/be7-agency/",
+      "link": "https://be7.pl/en",
+      "title": "BE7",
+      "publishedAt": "2026-12-14T01:32:36.000Z",
+      "foundAt": "2026-12-14T07:00:34.712Z",
+      "status": "rejected",
+      "reason": "Veto shock: The rotating hero puts 'unstoppable is LUSTFUL® / play this shit' over what looks like white powder being cut on a bar table, then over glossy lips sucking lollipops, which is sexual innuendo with drug-use imagery, so it should not go live without a person reviewing it.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "shock"
+        ],
+        "scores": {},
+        "at": "2026-12-14T07:00:48.615Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "minimalgallery-francoisbach-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/frank-bach/",
+      "link": "https://francoisbach.com/",
+      "title": "Frank Bach",
+      "publishedAt": "2026-12-14T03:57:30.000Z",
+      "foundAt": "2026-12-14T07:00:34.712Z",
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: craft 3 (The pixel-serif accent, generous spacing and torn edges are careful, but on screen two the intro text sits on top of the nav and the sunburst.); originality 3 (The torn-paper section breaks and the pixel-serif word inside a grotesk headline are fresh; the logo strip and project cards are familiar portfolio patterns.)",
+      "draft": {
+        "id": "francoisbach",
+        "name": "Frank Bach",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://francoisbach.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用温暖、手作的气质呈现一位为知名品牌做产品设计的设计师。素材：米色底上的日出光晕与放射状标志，\"Shaping vision. Building with purpose.\" → Anthropic、Claude、DoorDash、Meta、Instagram 的标志带 → \"My projects\" 横向卡片 → 撕纸边缘下的棕榈树照片与 Ram Dass 引语 → \"Courses to help you build\"。手法：标题用无衬线体，关键词换成像素衬线体；各区块之间用撕纸边缘过渡；整页用柔和的径向渐变和米色底统一色调。",
+          "en": "Idea: Present a product designer who works for well-known brands with a warm, hand-made feel. Elements: sunrise glow and sunburst mark on cream, \"Shaping vision. Building with purpose.\" → logo strip (Anthropic, Claude, DoorDash, Meta, Instagram) → \"My projects\" scrolling cards → palm-tree photo under a torn-paper edge with a Ram Dass quote → \"Courses to help you build\". Technique: sans headlines with the key word set in a pixel serif; torn-paper edges between sections; a soft radial gradient and cream ground keep one palette."
+        },
+        "application": {
+          "zh": "个人作品集：在无衬线标题里把一个关键词换成像素衬线体，并用撕纸边缘分隔区块",
+          "en": "Personal portfolios: set one key word of a sans headline in a pixel serif, and divide sections with torn-paper edges"
+        },
+        "publisher": "Frank Bach",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-14",
+        "addedAt": "2026-12-14T07:00:48.615Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/frank-bach/"
+      },
+      "draftPreview": {
+        "image": "https://francoisbach.com/assets/og-francoisbach.jpg?v=3",
+        "title": "Frank Bach — Design & code",
+        "description": "Frank Bach is a product designer at Anthropic. Previously Instagram, DoorDash, Headspace and Red Bull.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-14"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A warm, human take on product design: a sunrise glow, a sunburst mark and torn-paper edges make the work feel calm and hand-made."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The pixel-serif accent, generous spacing and torn edges are careful, but on screen two the intro text sits on top of the nav and the sunburst."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The torn-paper section breaks and the pixel-serif word inside a grotesk headline are fresh; the logo strip and project cards are familiar portfolio patterns."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, client logos, then 'My projects' cards make it clear at once whose site it is and what they have done."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The cream ground, the grotesk with a pixel-serif accent and the torn edges repeat on all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves worth taking: one pixel-serif word inside a sans headline, and torn-paper edges between sections."
+          }
+        },
+        "at": "2026-12-14T07:00:48.615Z"
+      },
+      "reviewedAt": "2026-12-14"
     }
   ],
-  "updatedAt": "2026-12-13T13:36:13.397Z"
+  "updatedAt": "2026-12-14T07:00:48.615Z"
 }
