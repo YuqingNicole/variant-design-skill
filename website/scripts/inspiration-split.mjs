@@ -22,6 +22,7 @@ const draftsOf = r => { const d = Object.entries(r.translations ?? {}).filter(([
 export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'zh' || r.translations?.[locale]?.status !== 'draft';
 const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
 const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-filters.ts'));
+const { visibleCollections } = await importTs(path.join(src, 'collections.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, the made-with-AI flag its corner label reads, and a text card's colour swatches (`palette`, a site with no share image). The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
@@ -99,11 +100,18 @@ export function searchFilters(index, pageOf) {
   for (const r of index) if (!pageOf(r)) for (const c of r.fx ?? []) counts.set(c, (counts.get(c) ?? 0) + 1);
   return filterGroups.flatMap(g => Object.entries(g.values).flatMap(([v, label]) => { const n = counts.get(`${g.id}:${v}`); return n ? [{ code: `${g.id}:${v}`, group: g.name, label, n }] : []; }));
 }
+// The collection pages the site-wide search lists (GlobalSearch.tsx "Collections", review M5 2026-12-14): the ones this build
+// publishes (src/collections.ts visibleCollections, as scripts/prerender.mjs decides), shaped like a guide record so the same
+// matching applies: the title, then the intro. `draft` names a language whose copy is unreviewed, left out where drafts are hidden.
+export const searchCollections = (items, facets, showDrafts) => visibleCollections(facets, items, showDrafts).map(c => {
+  const draft = Object.entries(c.translations ?? {}).filter(([, v]) => v?.status === 'draft').map(([l]) => l);
+  return { href: `/collections/${c.slug}`, title: c.title, answer: c.intro, sections: [], ...(draft.length ? { draft } : {}) };
+});
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
-    return { ...split, summaries, topics: lib.topics, items: lib.items, sectionOf, pageOf }; })();
+    return { ...split, summaries, topics: lib.topics, items: lib.items, facets: lib.facets, sectionOf, pageOf }; })();
   return {
     name: 'variant-inspiration-split',
     resolveId(id) { if (id.startsWith(prefix)) return '\0' + id; },
@@ -115,7 +123,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       // `home` is in every page's script; `rows`, the index, is its own chunk in the browser and part of `home` in the SSR build.
       if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
       if (what === 'rows') return indexSource(s.index);
-      if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};`;
+      if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};export const collections=${JSON.stringify(searchCollections(s.items, s.facets, showDrafts))};`;
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.

@@ -29,7 +29,7 @@ test.beforeEach(async({page})=>{
 
 
 // The inspiration styles load with the page's script chunk: read computed styles only after React has taken over the prerendered page.
-const hydrated=page=>page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
 test('the install page opens with what the skill does and that every step can be undone',async({page,request})=>{
  for(const [route,lines] of [['/zh/docs/install',['说出你想改进的地方。它和你一起把设计想清楚，再一路落到代码里。','只改你选中的部分，每一步都能撤回。']],['/docs/install',['Tell it what you want to make better. It works out the design with you, then carries it through to code.','Changes only what you pick, and every step can be undone.']]]){
   const html=await(await request.get(route)).text();for(const line of lines)expect(html,route).toContain(line);
@@ -1367,7 +1367,7 @@ test('page crossfade is wired in, drops the shared card names while it runs, and
  await page.addInitScript(watch);
  let seen=false;
  for(let attempt=0;attempt<3&&!seen;attempt++){
-  await page.goto('/zh/browse/web');await page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+  await page.goto('/zh/browse/web');await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
   await page.locator('.insp-pills a',{hasText:'动态设计'}).click();await expect(page).toHaveURL(/\/browse\/design-motion$/);
   seen=await page.waitForFunction(()=>window.__vt.finished===true,null,{timeout:5000}).then(()=>true,()=>false);
  }
@@ -1378,7 +1378,7 @@ test('page crossfade is wired in, drops the shared card names while it runs, and
  }else test.info().annotations.push({type:'not observed',description:'the browser did not run a cross-document transition in three tries; only the build checks above ran'});
  // Reduced motion never starts a transition, so this holds on any machine.
  const calm=await browser.newContext({reducedMotion:'reduce'}),q=await calm.newPage();await q.addInitScript(watch);
- await q.goto('/zh/browse/web');await q.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+ await q.goto('/zh/browse/web');await q.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
  await q.locator('.insp-pills a',{hasText:'动态设计'}).click();await expect(q).toHaveURL(/\/browse\/design-motion$/);
  expect(await q.evaluate(()=>window.__vt.reveal??false)).toBe(false);await calm.close();
 });
@@ -1444,7 +1444,7 @@ test('the lab preview frame no longer animates layout properties', async ()=>{
 test('a path with no page answers 404 with noindex, while every real page and every sitemap address answers 200', async ({page,request})=>{
  for(const path of ['/nope','/nope','/zh/inspiration/does-not-exist','/zh/d/nope','/zh/c/nope','/zh/guides/nope','/zh/browse/zzz','/missing.txt']){
   const r=await request.get(path);expect(r.status(),path).toBe(404);
-  if(!path.endsWith('.txt')){const html=await r.text();expect(html,path).toContain('<title>Not found — Variant Design</title>');expect(html,path).toContain('name="robots" content="noindex"');expect(html,path).not.toContain('rel="canonical"')}
+  if(!path.endsWith('.txt')){const html=await r.text();expect(html,path).toContain(path.startsWith('/zh/')?'<title>页面不存在 — Variant Design</title>':'<title>Not found — Variant Design</title>');expect(html,path).toContain('name="robots" content="noindex"');expect(html,path).not.toContain('rel="canonical"')}
  }
  // Client-only routes are the ones vercel.json rewrites to the app shell; the old redirects keep working.
  for(const path of ['/zh','/','/zh/cases','/zh/inspiration/linear','/zh/browse/web','/browse/web','/zh/d/forma','/zh/c/landing','/zh/guides','/lab','/lab/forma','/lab/canvas','/lab/workbench','/directions','/showcase?direction=B','/sitemap.xml','/feed.xml','/llms.txt','/robots.txt'])expect((await request.get(path)).status(),path).toBe(200);
@@ -1906,5 +1906,51 @@ test('every indexable page names our share image', () => {
   expect(html,p).toMatch(/<meta name="twitter:image" content="https:\/\/[^"]+\/share-card\.png">/);
   expect(html,p).toContain('<meta name="twitter:card" content="summary_large_image">');
   expect(html,p).toContain('og:image:width" content="1200"');
+ }
+});
+
+// Review H1 (2026-12-14): every public page fits 375, 390 and 430px in both languages, with the language link on screen. This build
+// usually has accounts off (no Sign in); the header with Sign in and with the signed-in avatar is checked on these pages in
+// accounts.spec.mjs, which builds them with a Supabase config, as production has.
+test('the phone header fits from 375 to 430px with Sign in, in both languages, and the language link stays on screen',async({page,request})=>{
+ const signIn=(await (await request.get('/')).text()).includes('site-account');
+ for(const route of ['/','/skills','/docs','/submit','/sponsor','/privacy','/inspiration/linear','/nope-xyz'])for(const language of ['en','zh']){
+  const url=language==='en'?route:route==='/'?'/zh':'/zh'+route;
+  for(const width of [375,390,430]){
+   await page.setViewportSize({width,height:844});await page.goto(url);await hydrated(page);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth),`${url} ${width}px`).toBe(width);
+   const box=await page.locator('.site-nav-end>.site-language:not(.site-account)').boundingBox();
+   expect(box&&box.x>=0&&box.x+box.width<=width,`${url} ${width}px language link on screen`).toBe(true);
+   if(signIn)await expect(page.locator('.site-nav .site-account'),`${url} ${width}px`).toBeInViewport({ratio:1});
+  }
+ }
+});
+
+// Review M3 (2026-12-14): a mistyped /zh/ address answered in English with a bare page. Both 404 pages now carry the normal header
+// (search and the language link) and point to Inspiration and Videos, before and after the script runs.
+test('a missing address gets a 404 in its own language with the normal header and links to Inspiration and Videos',async({page,request})=>{
+ for(const [url,lang,title,home,videos] of [['/zh/nope-xyz','zh-CN','页面不存在','/zh','/zh/browse/videos'],['/nope-xyz','en','Not found','/','/browse/videos']]){
+  const response=await request.get(url),html=await response.text();
+  expect(response.status(),url).toBe(404);
+  expect(html,url).toContain(`<html lang="${lang}">`);expect(html,url).toContain(`<title>${title} — Variant Design</title>`);expect(html,url).toContain('noindex');
+  expect(html,url).toContain('site-language');expect(html,url).toContain('site-search');expect(html,url).not.toContain('Back to the cases');
+  expect(html,url).toContain(`href="${home}"`);expect(html,url).toContain(`href="${videos}"`);
+  await page.goto(url);await hydrated(page);
+  await expect(page.locator('h1')).toHaveText(title);expect(await page.evaluate(()=>document.documentElement.lang)).toBe(lang);
+  await expect(page.locator('.site-nav .site-search')).toBeVisible();
+  await expect(page.locator('.not-found-links a').first()).toHaveAttribute('href',home);await expect(page.locator(`.not-found-links a[href="${videos}"]`)).toHaveCount(1);
+ }
+ // A case that does not exist says the same, not "Back to the cases".
+ await page.goto('/d/nope');await hydrated(page);await expect(page.locator('.not-found-links a').first()).toHaveAttribute('href','/');
+});
+
+// Review M4 (2026-12-14): the English home said 263 references while its description and structured data said 283 (they also
+// counted the Videos page). Both now count what the page lists.
+test('the home description and structured data give the count the page shows',async({page})=>{
+ for(const url of ['/','/zh']){
+  await page.setViewportSize({width:1440,height:900});await page.goto(url);await hydrated(page);
+  const shown=(await page.locator('.insp-pills a').first().locator('small').textContent()).trim();
+  const described=await page.evaluate(()=>[document.querySelector('meta[name=description]').content,[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent)).find(d=>d['@type']==='WebSite').description].map(t=>t.match(/(\d+)(?: so far| 条)/)[1]));
+  expect(described,url).toEqual([shown,shown]);
  }
 });

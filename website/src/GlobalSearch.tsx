@@ -1,6 +1,6 @@
 // The site-wide search dialog, opened from the header's Search button, ⌘K / Ctrl+K anywhere, or / on a page without its own
 // search field (SiteChrome.tsx SearchButton). It finds references (name, maker, platform, tag, reviewed facets, both languages'
-// notes) and guides and docs articles (title, answer, section text), grouped by type, each a link to its page. This file and
+// notes), guides and docs articles (title, answer, section text) and the published collection pages (title, intro), grouped by type, each a link to its page. This file and
 // the index (`virtual:inspiration/search`, built from inspiration-data.ts) load only when the dialog first opens, so no page
 // carries them up front. Matching is in global-search.ts. Signed in, opening a result saves the query to the account and an
 // empty field lists those recent searches (search-history.ts); signed out it keeps no history.
@@ -12,7 +12,7 @@ import { showDrafts } from './i18n/translations';
 import type { Locale } from './i18n/locales';
 import { sectionById, sectionPath } from './inspiration-sections';
 import { excerpt, facetHits, groupHits, guideDoc, marks, searchFilterValues, searchGuides, searchReferences, sectionHit, type FilterDoc, type GuideDoc, type SearchDoc } from './global-search';
-import { loadSearchFilters, loadSearchIndex } from './global-search-index';
+import { loadSearchCollections, loadSearchFilters, loadSearchIndex } from './global-search-index';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
 import { useSearchHistory } from './search-history';
@@ -20,8 +20,8 @@ import { useSearchHistory } from './search-history';
 const m = {
   dialog: { zh: '搜索全站', en: 'Search the site' }, placeholder: { zh: '搜索素材、作者、平台、标签或指南', en: 'Search references, makers, platforms, tags or guides' },
   close: { zh: '关闭', en: 'Close' }, loading: { zh: '正在载入索引…', en: 'Loading the index…' }, failed: { zh: '索引没有载入，请检查网络后重试。', en: 'The index did not load. Check the connection and try again.' },
-  retry: { zh: '重试', en: 'Retry' }, guides: { zh: '指南与文章', en: 'Guides and articles' }, filters: { zh: '筛选标签', en: 'Filters' }, try: { zh: '试试搜索', en: 'Try' },
-  hint: { zh: '素材可按名称、作者、来源平台、标签和笔记搜索；指南按标题和正文。中英文都可以。', en: 'Find references by name, maker, platform, tag or notes, and guides by title or text, in English or Chinese.' },
+  retry: { zh: '重试', en: 'Retry' }, guides: { zh: '指南与文章', en: 'Guides and articles' }, collections: { zh: '设计合集', en: 'Collections' }, filters: { zh: '筛选标签', en: 'Filters' }, try: { zh: '试试搜索', en: 'Try' },
+  hint: { zh: '素材可按名称、作者、来源平台、标签和笔记搜索；指南按标题和正文，设计合集按标题和简介。中英文都可以。', en: 'Find references by name, maker, platform, tag or notes, guides by title or text, and collections by title or intro, in English or Chinese.' },
   none: { zh: '没有找到相关的素材或文章', en: 'Nothing matches' }, noneHint: { zh: '换个更短的词，或者换成英文 / 中文再试。', en: 'Try a shorter word, or the same idea in Chinese or English.' },
   keys: { zh: '↑↓ 选择 · ↵ 打开 · Esc 关闭', en: '↑↓ to move · ↵ to open · Esc to close' },
   recent: { zh: '最近搜索', en: 'Recent searches' }, clear: { zh: '清空', en: 'Clear all' }, clearLabel: { zh: '清空最近搜索', en: 'Clear recent searches' },
@@ -45,8 +45,8 @@ export { loadSearchIndex } from './global-search-index';
 export function GlobalSearch({ language, onClose }: { language: Locale; onClose: () => void }) {
   const l = (k: keyof typeof m) => t(m[k], language), input = useRef<HTMLInputElement>(null), root = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(''), query = useDeferredValue(value.trim()), [docs, setDocs] = useState<SearchDoc[] | null>(null), [failed, setFailed] = useState(false), [active, setActive] = useState(0);
-  const [filters, setFilters] = useState<FilterDoc[]>([]);
-  const load = () => { setFailed(false); loadSearchIndex().then(setDocs, () => setFailed(true)); loadSearchFilters().then(setFilters, () => {}); };
+  const [filters, setFilters] = useState<FilterDoc[]>([]), [sets, setSets] = useState<GuideDoc[]>([]);
+  const load = () => { setFailed(false); loadSearchIndex().then(setDocs, () => setFailed(true)); loadSearchFilters().then(setFilters, () => {}); loadSearchCollections().then(setSets, () => {}); };
   const history = useSearchHistory(), used = () => { history.add(query, true); };
   useEffect(load, []);
   const other = language === 'zh' ? 'en' : 'zh';
@@ -55,6 +55,8 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
     if (!query) return { groups, options, total: 0 };
     const refs = groupHits(searchReferences(docs ?? [], query, { locale: language, drafts: showDrafts }), d => d.s, perGroup);
     const found = groupHits(searchGuides(guideList, query, { locale: language, drafts: showDrafts }), () => 'guides', perGroup);
+    // Collection pages (review M5): matched like guides, by title then intro; the build lists only the ones it publishes.
+    const collected = groupHits(searchGuides(sets, query, { locale: language, drafts: showDrafts }), () => 'collections', perGroup);
     let total = 0;
     // A filter value named like the query comes first: it opens Inspiration filtered by it, e.g. every reference tagged Light.
     const values = searchFilterValues(filters, query).slice(0, perFilters);
@@ -62,8 +64,8 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
       const rows: Option[] = values.map(({ item: f }) => ({ key: 'f:' + f.code, href: localePath('/', language) + '?' + new URLSearchParams({ f: f.code }), group: 'filters', kind: 'filter', title: t(f.label, language), meta: `${t(f.group, language)} · ${tagged(f.n, language)}` }));
       total += rows.length; options.push(...rows); groups.push({ id: 'filters', label: l('filters'), options: rows });
     }
-    for (const g of [...refs, ...found].sort((a, b) => b.best - a.best)) {
-      const isGuide = g.id === 'guides', label = isGuide ? l('guides') : t(sectionById(g.id)?.name ?? { zh: g.id, en: g.id }, language), rows: Option[] = [];
+    for (const g of [...refs, ...found, ...collected].sort((a, b) => b.best - a.best)) {
+      const isGuide = g.id === 'guides' || g.id === 'collections', label = isGuide ? l(g.id as 'guides' | 'collections') : t(sectionById(g.id)?.name ?? { zh: g.id, en: g.id }, language), rows: Option[] = [];
       total += g.total;
       for (const { item } of g.hits) {
         if (isGuide) {
@@ -79,7 +81,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
       groups.push({ id: g.id, label, options: rows });
     }
     return { groups, options, total };
-  }, [query, docs, filters, language]);
+  }, [query, docs, filters, sets, language]);
   useEffect(() => setActive(0), [query]);
   // Keep the highlighted row in view while the arrows move through a long list.
   useEffect(() => { list.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' }); }, [active, options]);

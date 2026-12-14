@@ -39,6 +39,9 @@ export function SiteHeader({language,onLanguage,inspirationCategory}:{language:L
  const l=(k:keyof typeof m)=>t(m[k],language),route=useRoute(),inspiration=route==='/'||route.startsWith('/inspiration/')||route.startsWith('/browse/'),motion=inspiration&&(inspirationCategory??(route==='/browse/videos'?'videos':''))==='videos',other=language==='zh'?'en':'zh',search=location.search+location.hash;
  // Phones get a tab bar under the thumb. It is a
  // second nav mounted on <body> after hydration (a fixed bar inside the page would follow any transform on it); until then (and without JavaScript) the header links stay visible (html.has-tabbar hides them).
+ // The tab bar also tells the browser tests the page is ready (review M6, 2026-12-14): it appears only after the first commit's
+ // effects have run (React flushes them in one task), the header's ⌘K and / listeners among them, at every width. React's own
+ // key on #root appears before the first render commits. Their hydrated() helpers wait for nav.site-tabbar.
  const [tabbar,setTabbar]=useState(false);
  useEffect(()=>setTabbar(true),[]);
  const tabs:[string,string,boolean][]=[['/',l('references'),inspiration&&!motion],...(hasVideos?[['/browse/videos',l('practice'),motion] as [string,string,boolean]]:[]),['/skills',l('skills'),route==='/skills'],['/docs',l('docs'),route.startsWith('/docs')||route.startsWith('/guides')],['/submit',l('navSubmit'),route==='/submit']];

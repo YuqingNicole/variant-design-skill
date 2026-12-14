@@ -10,6 +10,7 @@ import './content-pages.css';
 import './library.css';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
+import { NotFoundBody } from './NotFoundPage';
 const m={compareThreeDirectionsFor:{zh:'同一个任务，比较三个方向的取舍。',en:'Compare three directions for the same brief.'},
  oneBriefThreeDirections:{zh:'一个任务，三种方向。',en:'One brief, three directions.'},
  exploreOurCasesWith:{zh:'浏览我们制作的案例：每个方向都说明优化、取舍和适用场景。技能产出与概念作品分别标注。',en:'Explore our cases, with each direction’s priorities, tradeoffs and fit. Skill outputs and concept studies are labeled separately.'},
@@ -47,9 +48,7 @@ const m={compareThreeDirectionsFor:{zh:'同一个任务，比较三个方向的�
  readTheRunRecord:{zh:'阅读运行记录 ↗',en:'Read the run record ↗'},
  variantDesignDirectionLibrary:{zh:'Variant Design 方向库',en:'Variant Design direction library'},
  variantDesignADesign:{zh:'A/B/C 案例 — Variant Design 方向库',en:'A/B/C cases — Variant Design'},
- notFoundVariantDesign:{zh:'页面不存在 — Variant Design',en:'Not found — Variant Design'},
- notFound:{zh:'页面不存在',en:'Not found'},
- backToTheLibrary:{zh:'回到案例',en:'Back to the cases'}} satisfies Record<string,Localized>;
+ notFoundVariantDesign:{zh:'页面不存在 — Variant Design',en:'Not found — Variant Design'}} satisfies Record<string,Localized>;
 export type LibraryView = { kind: 'feed' } | { kind: 'category'; id: string } | { kind: 'entry'; slug: string };
 const sourceLabel = (e: Entry, language: Language) => t(e.source === 'own' ? e.kind === 'verified' ? { zh: '技能产出 · 已验证', en: 'Made with the skill · verified' } : { zh: '概念作品', en: 'Concept study' } : e.source === 'permission' ? { zh: '授权投稿', en: 'Licensed submission' } : { zh: '外部参考', en: 'External reference' }, language);
 const categoryName = (id: string, language: Language) => { const name = categories.find(c => c.id === id)?.name; return name ? t(name, language) : id; };
@@ -150,7 +149,7 @@ export function LibraryPage({ view }: { view: LibraryView }) {
     document.title = entry ? `${t(entry.title,language)} — ${site}` : view.kind === 'category' && known ? `${categoryName(view.id, language)} — ${site}` : known ? (t(m.variantDesignADesign,language)) : (t(m.notFoundVariantDesign,language));
   }, [language, entry, view, known]);
   return <main className="content-page library-page"><SiteHeader language={language} page="library"/>
-    {!known ? <header className="content-hero site-shell"><h1>{t(m.notFound,language)}</h1><p><a href={localePath('/cases',language)}>{t(m.backToTheLibrary,language)}</a></p></header>
+    {!known ? <NotFoundBody language={language}/>
       : entry ? <Detail entry={entry} language={language}/> : <Feed category={view.kind === 'category' ? view.id : undefined} language={language}/>}
     <SiteFooter language={language}/></main>;
 }

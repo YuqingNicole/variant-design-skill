@@ -32,11 +32,16 @@
     {
       "source": "/showcase",
       "destination": "/app.html"
+    },
+    {
+      "source": "/zh/:path*",
+      "destination": "/api"
     }
   ],
   "functions": {
     "api/index.mjs": {
-      "maxDuration": 300
+      "maxDuration": 300,
+      "includeFiles": "website/dist/zh/404.html"
     }
   },
   "redirects": [

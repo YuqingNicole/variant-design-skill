@@ -37,8 +37,8 @@ test('the curated stream includes every kind on the home (Videos is its own page
  await page.locator('.insp-pages').getByRole('button',{name:'第 1 页'}).click();await expect(page).not.toHaveURL(/[?&]page=/);await expect(cards.locator('.insp-thumb-media, video').first()).toBeAttached();
  await page.getByRole('link',{name:'网站',exact:true}).click();await expect(page).toHaveURL(/\/browse\/web$/);
  // A tab is a full page load: act only after React has taken over the prerendered page, or its state replaces the filters.
- await page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
- await page.goto('/zh/browse/web?topic=saas-home');await page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));await page.getByRole('searchbox').fill('Raycast');await page.getByRole('combobox',{name:'排序',exact:true}).selectOption('name');
+ await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
+ await page.goto('/zh/browse/web?topic=saas-home');await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));await page.getByRole('searchbox').fill('Raycast');await page.getByRole('combobox',{name:'排序',exact:true}).selectOption('name');
  await expect(cards).toHaveCount(1);await expect(cards.locator('.insp-card-open')).toHaveAttribute('href',/\/raycast$/);
  await expect(page).toHaveURL(/sort=name/);const params=new URL(page.url()).searchParams;expect(Object.fromEntries(params)).toEqual({topic:'saas-home',q:'Raycast',sort:'name'});
  await page.reload();await expect(cards).toHaveCount(1);await expect(page.getByRole('searchbox')).toHaveValue('Raycast');await expect(page).toHaveURL(/topic=saas-home/);
@@ -82,7 +82,7 @@ test('Curated mixes the first page and every sort is one switch away, kept in th
  const home=items.filter(i=>!pageOfItem(i)),byId=new Map(items.map(i=>[i.id,i]));
  const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,30).map(i=>i.id),editorial=home.slice(0,30).map(i=>i.id),best=curated(home).slice(0,30).map(i=>i.id);
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh');await expect(cards).toHaveCount(30);
- await page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+ await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
  const sort=page.getByRole('combobox',{name:'排序',exact:true});await expect(sort).toHaveValue('default');await expect(sort.locator('option:checked')).toHaveText('精选');
  await expect(sort.locator('option')).toHaveText(['精选','最近收录','编辑顺序','最近核对','按名称']);
  const first=await ids();expect(first).toEqual(best);
@@ -98,7 +98,7 @@ test('Curated mixes the first page and every sort is one switch away, kept in th
  await page.goto('/zh/browse/design-motion');await expect.poll(ids).toEqual(curated(items.filter(i=>sectionOfItem(i)==='design-motion')).slice(0,30).map(i=>i.id));
  // Phones: a topic's results carry the sorts as text tabs.
  await page.setViewportSize({width:390,height:844});await page.goto('/zh?topic=saas-home');
- await page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+ await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
  const tabs=page.locator('.insp-result-sort');await expect(tabs.getByRole('radio')).toHaveText(['精选','最近收录','编辑顺序','最近核对','按名称']);
  await expect(tabs.getByRole('radio',{name:'精选'})).toHaveAttribute('aria-checked','true');
  await tabs.getByRole('radio',{name:'最近收录'}).click();await expect(page).toHaveURL(/topic=saas-home&sort=added$/);await expect(tabs.getByRole('radio',{name:'最近收录'})).toHaveAttribute('aria-checked','true');
@@ -187,7 +187,7 @@ for(const mode of ['modal','page'])test(`rapid detail arrows preserve every navi
 });
 
 // The prerendered page ignores input until React has taken it over.
-const hydrated=page=>page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
 // Videos (2026-12-08): the compact masthead, the wider gallery, the screening room, its copy and keyboard rules, and the phone search.
 const videoItems=items.filter(i=>pageOfItem(i)==='videos');
 const noteIds=videoItems.filter(i=>['想法：','素材：','手法：'].every(l=>i.focus.zh.includes(l))).map(i=>i.id);

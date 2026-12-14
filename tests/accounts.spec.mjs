@@ -42,7 +42,7 @@ let server,base;
 test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(path.join(dir,'src'),{recursive:true});fs.cpSync('../website/src',path.join(dir,'src'),{recursive:true});const modules=path.join(dir,'node_modules');if(!fs.existsSync(modules))fs.symlinkSync(path.resolve('../website/node_modules'),modules,'dir');
  fs.writeFileSync(path.join(dir,'fake-supabase.js'),fake);
  fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');
- fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{p.route==='/sponsor'?<SponsorPage/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>}</LocaleProvider>);`);
+ fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {SkillsPage} from './src/SkillsPage';import {PrivacyPage} from './src/PrivacyPage';import {SubmitPage} from './src/SubmitPage';import {LibraryPage} from './src/LibraryPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{p.route==='/sponsor'?<SponsorPage/>:p.route==='/skills'?<SkillsPage/>:p.route==='/privacy'?<PrivacyPage/>:p.route==='/submit'?<SubmitPage/>:p.route==='/nope-xyz'?<LibraryPage view={{kind:'entry',slug:''}}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>}</LocaleProvider>);`);
  server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin()],esbuild:{jsx:'automatic'},resolve:{alias:{'@supabase/supabase-js':path.join(dir,'fake-supabase.js')}},
   define:{__SHOW_TRANSLATION_DRAFTS__:'true',__SHOW_CASES__:'true',__BUILD_YEAR__:String(new Date().getUTCFullYear()),__SUPABASE__:JSON.stringify({url:'https://fake.supabase.test',key:'public-anon-key'})},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});
  await server.listen();base=`http://127.0.0.1:${server.httpServer.address().port}`;
@@ -277,4 +277,21 @@ test('a failed inquiry keeps the form and offers GitHub; the hidden field stops 
  await expect(page.getByLabel('品牌')).toHaveValue('Acme');expect(calls).toBe(1);
  await page.locator('input[name="website"]').fill('spam',{force:true});await page.getByRole('button',{name:'发送咨询'}).click();
  await expect(page.getByRole('status')).toContainText('已收到');expect(calls).toBe(1);
+});
+
+// Review H1 (2026-12-14): the phone header with Sign in, and with the signed-in avatar, fits every common phone width in both
+// languages: no sideways panning, and the language link and the account button stay on screen.
+test('the phone header fits signed out and signed in, from 360 to 430px, in both languages',async({page})=>{
+ test.setTimeout(240000);
+ for(const state of ['signed out','signed in'])for(const url of ['/zh','/','/zh/sponsor','/skills','/zh/privacy','/submit','/zh/nope-xyz','/nope-xyz']){
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(base+url);await page.evaluate(on=>on?localStorage.setItem('sb-fake-auth-token','1'):localStorage.removeItem('sb-fake-auth-token'),state==='signed in');await page.reload();
+  const account=page.locator('.site-nav .site-account');
+  if(state==='signed in')await expect(account).toHaveAttribute('aria-label',/reader@example\.test/);else await expect(account).toHaveText(url.startsWith('/zh')?'登录':'Sign in');
+  for(const width of [360,375,390,393,414,430]){
+   await page.setViewportSize({width,height:844});const where=`${state} ${url} ${width}px`;
+   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth),where).toBe(width);
+   await expect(account,where).toBeInViewport({ratio:1});await expect(page.locator('.site-nav-end>.site-language:not(.site-account)'),where).toBeInViewport({ratio:1});
+  }
+ }
 });

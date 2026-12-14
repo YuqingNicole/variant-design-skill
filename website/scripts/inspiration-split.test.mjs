@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, splitReferences } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, searchCollections, splitReferences } from './inspiration-split.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
@@ -175,4 +175,22 @@ test('a new reference with long notes adds at most one focus line to the home, n
     const grown = homeKb({ ...library, items: [...library.items, entry] }, locale) - homeKb(library, locale);
     assert.ok(grown < 0.25, `${locale}: ${grown.toFixed(2)} KB`);
   }
+});
+
+// Review M5 (2026-12-14): the site-wide search lists the collection pages, exactly the ones the build publishes.
+test('the search index lists the published collections, found by title or intro in both languages', async () => {
+  const { visibleCollections } = await importTs(new URL('../src/collections.ts', import.meta.url).pathname), { loadReferences } = await import('./prerender.mjs'), { readFacets } = await import('./reference-facets.mjs');
+  const { searchGuides } = await importTs(new URL('../src/global-search.ts', import.meta.url).pathname);
+  for (const showDrafts of [false, true]) {
+    const listed = searchCollections(library.items, library.facets, showDrafts);
+    assert.deepEqual(listed.map(c => c.href), visibleCollections(readFacets(), loadReferences(), showDrafts).map(c => `/collections/${c.slug}`), `showDrafts ${showDrafts}`);
+    for (const c of listed) assert.ok(c.title.zh && c.title.en && c.answer.zh && c.answer.en, c.href);
+  }
+  const all = searchCollections(library.items, library.facets, true), top = (q, locale) => searchGuides(all, q, { locale })[0]?.item.href;
+  assert.equal(top('定价', 'zh'), '/collections/pricing-pages');
+  assert.equal(top('pricing', 'zh'), '/collections/pricing-pages');
+  // Unreviewed English is flagged, so production English search leaves it out as it leaves out the page.
+  const pricing = all.find(c => c.href === '/collections/pricing-pages');
+  assert.deepEqual(pricing.draft, ['en']);
+  assert.equal(searchGuides(all, 'pricing', { locale: 'en', drafts: false }).some(h => h.item === pricing), false);
 });
