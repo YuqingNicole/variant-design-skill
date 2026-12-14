@@ -102,6 +102,12 @@ test('the install guide, structured data and llms.txt are readable without JavaS
   const listed = references.filter(r => !pageOf(r)).length;
   assert.ok(listed < references.length || !references.some(r => sectionOf(r) === 'videos'));
   assert.ok(home.description.includes(`目前 ${listed} 条`) && pages.get('/zh').includes(`目前 ${listed} 条`));
+  // Review M4 (2026-12-14): the English description and structured data count what the English home lists: no Videos page, no
+  // draft English (a reference without an English page). They counted the Videos page too, 283 against the page's 263.
+  const draft = references.find(r => !pageOf(r)), english = Object.fromEntries(['/', ...references.filter(r => r !== draft).map(r => `/inspiration/${r.id}`)].map(route => [route, '<main><h1>x</h1></main>']));
+  const enListed = references.filter(r => !pageOf(r) && r !== draft).length, enHome = renderSite(entries, template, site, references, { docs, english }).get('/');
+  assert.ok(enHome.includes(`${enListed} so far.`), enHome.match(/\d+ so far\./)?.[0]);
+  assert.equal(data(enHome)[0].description.match(/(\d+) so far/)[1], String(enListed));
   const [skill] = data(pages.get('/zh/skills'));
   assert.equal(skill['@type'], 'SoftwareSourceCode');
   assert.equal(skill.version, '9.9.9');

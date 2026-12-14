@@ -49,7 +49,9 @@ createServer(async (request, response) => {
   // Only the routes vercel.json rewrites to the app shell are client-only pages; any other path is a real 404.
   const shell = existsSync(join(root, "app.html")) ? join(root, "app.html") : join(root, "index.html");
   const notFound = !page && !clientRoutes.has(pathname.replace(/\/+$/, "") || "/");
-  const file = page ?? (notFound && existsSync(join(root, "404.html")) ? join(root, "404.html") : shell);
+  // A miss under /zh/ gets the Chinese 404 page, as api/index.mjs does on Vercel.
+  const missing = join(root, /^\/zh(\/|$)/.test(pathname) && existsSync(join(root, "zh", "404.html")) ? "zh/404.html" : "404.html");
+  const file = page ?? (notFound && existsSync(missing) ? missing : shell);
   response.writeHead(notFound ? 404 : 200, { "content-type": `${mime[extname(file)] || "application/octet-stream"}; charset=utf-8` });
   createReadStream(file).pipe(response);
 }).listen(port, "127.0.0.1", () => console.log(`Variant Design running at http://127.0.0.1:${port}`));

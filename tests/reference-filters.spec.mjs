@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 // The feed's filter panel (website/src/FilterPanel.tsx, matching in website/src/filter-match.ts) and its values in ⌘K.
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
-const hydrated=page=>page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.abort());
  await page.route(/\/_vercel\/image\?/,r=>r.fulfill({contentType:'image/png',body:pixel}));

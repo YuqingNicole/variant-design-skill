@@ -21,6 +21,10 @@
 .site-nav-end{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .site-nav .site-nav-end .site-language{margin-left:0}
 @media(max-width:650px){.site-nav .site-nav-end{margin-left:auto}}
+/* Phones with accounts on (review H1, 2026-12-14): wordmark, search, Connect, Sign in and the language link need about 430px, so
+   the page panned sideways from 375 to 430px and the language link sat off-screen. Connect leaves the phone header while Sign in
+   is there (the install guide is under Docs in the tab bar) and the language link takes 8px sides. */
+@media(max-width:650px){html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-connect{display:none}html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-language:not(.site-account){padding-inline:8px}}
 .site-account img{display:block;width:24px;height:24px;border-radius:999px}
 .site-account[aria-busy]{opacity:.6}
 .site-account-menu{position:relative}

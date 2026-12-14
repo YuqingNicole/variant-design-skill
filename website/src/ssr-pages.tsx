@@ -52,3 +52,7 @@ const library: Record<string, ReactNode> = {
 const render = (pages: Record<string, ReactNode>, locale: Locale) => Object.fromEntries(Object.entries(pages).map(([route, node]) =>
   [route, renderToStaticMarkup(<LocaleProvider locale={locale} route={route}>{node}</LocaleProvider>)]));
 export const renderPages = () => ({ zh: render(standalone, 'zh'), en: render({ ...standalone, ...library }, 'en') });
+
+// dist/404.html and dist/zh/404.html (scripts/prerender.mjs notFoundPage).
+const notFound = { '/404': <LibraryPage view={{ kind: 'entry', slug: '' }}/> };
+export const renderNotFound = () => ({ zh: render(notFound, 'zh')['/404'], en: render(notFound, 'en')['/404'] });

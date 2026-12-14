@@ -5,7 +5,7 @@ const source=fs.readFileSync(new URL('../website/src/inspiration-data.ts',import
 const items=JSON.parse(source.slice(from,source.indexOf('\n];',from)+2));
 const post=items.find(i=>i.post?.handle&&!i.translations?.en);
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
-const hydrated=page=>page.waitForFunction(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')));
+const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.abort());
  await page.route(/\/_vercel\/image\?/,r=>r.fulfill({contentType:'image/png',body:pixel}));
@@ -95,4 +95,27 @@ test('show all uses the same bilingual match set in the section, even after relo
  await sameIds();await page.reload();await sameIds();
  await page.locator('.insp-search input').fill('');
  await expect(page).not.toHaveURL(/search=global/);
+});
+
+// Review M6 (2026-12-14): React marks #root the moment createRoot runs, before the first render commits and before the header's
+// key listeners are attached, so a test that pressed / or ⌘K right after that could lose the key. hydrated() now waits for the tab
+// bar, which the header mounts only after its first commit's effects have run (SiteChrome.tsx SiteHeader).
+test('the page counts as ready only after its first commit, and the shortcuts answer at once',async({page,request})=>{
+ expect(await (await request.get('/zh/docs')).text()).not.toContain('site-tabbar');
+ for(const key of ['/','ControlOrMeta+k']){
+  await page.goto('/zh/docs');await hydrated(page);
+  await page.keyboard.press(key);
+  await expect(page.getByRole('dialog',{name:'搜索全站'}),key).toBeVisible();
+ }
+});
+
+// Review M5 (2026-12-14): the collection pages were missing from ⌘K, so "定价" found references and guides but not the collection
+// written for it. They come back as their own group, linking to the page.
+test('collections come back as their own group, linking to the collection page',async({page,request})=>{
+ await page.goto('/zh');await hydrated(page);await page.keyboard.press('ControlOrMeta+k');
+ const dialog=page.getByRole('dialog',{name:'搜索全站'});await dialog.getByRole('combobox').fill('定价');
+ const group=dialog.getByRole('group',{name:'设计合集'}),link=group.getByRole('option').first();
+ await expect(link).toHaveAttribute('href','/zh/collections/pricing-pages');await expect(link).toContainText('定价');
+ expect((await request.get('/zh/collections/pricing-pages')).status()).toBe(200);
+ await link.click();await expect(page).toHaveURL(/\/zh\/collections\/pricing-pages$/);
 });

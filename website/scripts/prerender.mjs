@@ -49,14 +49,16 @@ const staticPagesEn = references => ({
 // Experiments stay reachable but out of search results (RFC-005 §3.3).
 const unlisted = new Set(['/lab']);
 const noindexTag = '<meta name="robots" content="noindex">';
-// Served with status 404 for any path that has no page (vercel.json rewrites only the client-only routes to the app shell).
-// No canonical and no share card: this is not a page to index or to share. The app still boots and shows its own "not found" view.
-export function notFoundPage(template) {
-  const title = 'Not found — Variant Design', description = 'No page lives at this address.';
-  const html = template.replace(/<html[^>]*>/, () => '<html lang="en">').replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
+// Served with status 404 for any path that has no page (vercel.json rewrites only the client-only routes to the app shell); a miss
+// under /zh/ gets the Chinese one (dist/zh/404.html: server.mjs locally, api/index.mjs on Vercel). `body` is the rendered NotFoundPage,
+// with the normal header. No canonical and no share card: this is not a page to index or to share.
+export const notFoundCopy = { en: { title: 'Not found — Variant Design', description: 'No page lives at this address.' }, zh: { title: '页面不存在 — Variant Design', description: '这个地址没有页面。' } };
+export function notFoundPage(template, lang = 'en', body = `<main><h1>${lang === 'en' ? 'Not found' : '页面不存在'}</h1></main>`) {
+  const { title, description } = notFoundCopy[lang];
+  const html = template.replace(/<html[^>]*>/, () => `<html lang="${lang === 'en' ? 'en' : 'zh-CN'}">`).replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${description}" />`)
-    .replace('<div id="root"></div>', () => `<div id="root"><main><h1>Not found</h1><p>${description} <a href="/">Back to the home page</a></p></main></div>`);
-  if (!html.includes(`<title>${title}</title>`) || !html.includes(`content="${description}"`) || !html.includes('<h1>Not found</h1>')) throw new Error('Could not place the not-found page');
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  if (!html.includes(`<title>${title}</title>`) || !html.includes(`content="${description}"`) || !html.includes('<h1')) throw new Error('Could not place the not-found page');
   return withNoindex(html);
 }
 export const withNoindex = html => html.includes(noindexTag) ? html : html.replace('</head>', () => `    ${noindexTag}\n  </head>`);
@@ -266,7 +268,10 @@ export function renderSite(entries, template, site = defaultSite, references = [
   // English exists only where it rendered in full; a page without it stays Chinese-only and unlisted in hreflang.
   const enLibrary = 'Variant Design direction library', enCategories = { landing: 'Landing pages', product: 'Product UI', data: 'Data', brand: 'Brand', component: 'Components' };
   const englishReferences=references.filter(r=>english[`/inspiration/${r.id}`]);
-  const enHomeDescription = `Curated websites, interfaces and motion work, each with its source and our own notes on what to study and where to use it. ${englishReferences.length} so far.`;
+  // One count for the English home (review M4, 2026-12-14): what the page lists (src/InspirationPage.tsx `total`, the cards summary from
+  // scripts/inspiration-split.mjs homeSummary), so without the Videos page and without draft English. It said 283 while the page said 263.
+  const enHomeCount = onHome(englishReferences).length;
+  const enHomeDescription = `Curated websites, interfaces and motion work, each with its source and our own notes on what to study and where to use it. ${enHomeCount} so far.`;
   enPage({ route: '/', title: 'Variant Design — The best design inspiration in the AI era', description: enHomeDescription, data: { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Variant Design', description: enHomeDescription, inLanguage: ['zh-CN', 'en'] } });
   enPage({ route: '/cases', title: `A/B/C cases — ${enLibrary}`, description: 'Three directions for one brief: what each optimizes, what it gives up and where it fits. Skill outputs and concept studies are labeled separately.' });
   for (const category of new Set(sorted.map(e => e.category))) { const name = enCategories[category] ?? category, count = sorted.filter(e => e.category === category).length; enPage({ route: `/c/${category}`, title: `${name} — ${enLibrary}`, description: `${name}: ${count} ${count === 1 ? 'entry' : 'entries'}, each with three directions for the same brief.` }); }
@@ -274,7 +279,7 @@ export function renderSite(entries, template, site = defaultSite, references = [
     data: { '@type': 'CreativeWork', name: e.title[1], description: e.summary[1], datePublished: e.publishedAt, url: `${site}/d/${e.slug}`, image: site + `/media/${e.slug}/${image.file}`, isPartOf: { '@id': `${site}/#website` } } }); }
   for (const r of references) enPage({ route: `/inspiration/${r.id}`, title: sectionModule.detailTitle(r, 'en'), description: `${r.name}: ${r.focus.en}. Use it for ${r.application.en}.`, data: referenceData(r, site, 'en', sections) });
   for (const c of sections) enPage({ route: `/browse/${c.id}`, title: `${c.title.en} — Variant Design`, description: `${c.intro.en} ${c.count.en} so far.`, data: listData(c, englishReferences, site, 'en') });
-  for (const [route, [title, description]] of Object.entries(staticPagesEn(onHome(references).length))) enPage({ route, title, description, ...(route === '/docs/install' && docs ? { data: docsData(docs, site, 'en') } : {}), ...(route === '/skills' ? { data: skillData(site, version, 'en') } : {}) });
+  for (const [route, [title, description]] of Object.entries(staticPagesEn(enHomeCount))) enPage({ route, title, description, ...(route === '/docs/install' && docs ? { data: docsData(docs, site, 'en') } : {}), ...(route === '/skills' ? { data: skillData(site, version, 'en') } : {}) });
   for (const g of guides) enPage({ route: guideRoute(g), type: 'article', title: `${g.title.en} — Variant Design`, description: g.answer.en, data: guideData(g, site, 'en') });
   for(const r of withdrawn)for(const lang of ['zh','en']){const en=lang==='en',route=`/inspiration/${r.id}`,title=en?'This work has been removed':'这条作品已撤下';const body=(en?english[route]:rendered[route])??`<main><h1>${title}</h1><p>${escape(r.name)}</p><p>${escape(r.withdrawnAt)}</p><p>${escape(r.reason[lang])}</p><a href="${en?'/':'/zh'}">${en?'Back to inspiration':'返回灵感作品流'}</a></main>`;pages.set(lang==='en'?enKey(route):route,withNoindex(page(template,{site,route,lang,translated:true,title:`${r.name} — ${title} — Variant Design`,description:r.reason[lang],body}))) }
   // Public addresses: English unprefixed, Chinese under /zh. A route with no English page keeps its address and shows the Chinese
@@ -460,7 +465,7 @@ export function rss(entries, site = defaultSite, references = []) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const docs = await importTs(path.join(here, '../src/docs-content.ts'));
-  const { guides: answers } = await importTs(path.join(here, '../src/guides-content.ts')), { docsArticles } = await importTs(path.join(here, '../src/docs-articles.ts')), guides = [...answers, ...docsArticles], { renderPages } = await import('../.ssr/ssr-pages.js');
+  const { guides: answers } = await importTs(path.join(here, '../src/guides-content.ts')), { docsArticles } = await importTs(path.join(here, '../src/docs-articles.ts')), guides = [...answers, ...docsArticles], { renderPages, renderNotFound } = await import('../.ssr/ssr-pages.js');
   const { zh: rendered, en: english } = renderPages();
   for (const [route, html] of [...Object.entries(rendered), ...Object.entries(english)]) if (!html.includes('<h1')) throw new Error(`Empty static render for ${route}`);
   const version = fs.readFileSync(path.join(here, '../../VERSION'), 'utf8').trim(), references = loadReferences(), withdrawn=loadWithdrawnReferences();
@@ -500,7 +505,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   fs.cpSync(path.join(contentRoot, 'media'), path.join(dist, 'media'), { recursive: true });
   fs.mkdirSync(path.join(dist, 'd'), { recursive: true });
   for (const entry of entries) fs.writeFileSync(path.join(dist, 'd', `${entry.slug}.json`), JSON.stringify(toCard(entry, site), null, 2) + '\n');
-  fs.writeFileSync(path.join(dist, '404.html'), notFoundPage(template));
+  const missing = renderNotFound();
+  fs.writeFileSync(path.join(dist, '404.html'), notFoundPage(template, 'en', missing.en));
+  fs.mkdirSync(path.join(dist, 'zh'), { recursive: true }); fs.writeFileSync(path.join(dist, 'zh', '404.html'), notFoundPage(template, 'zh', missing.zh));
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap(indexableRoutes(pages), site, lastModified({ references, entries: listed.entries, guides: listed.guides, sectionOf: sectionModule.sectionOf })));
   fs.writeFileSync(path.join(dist, 'feed.xml'), rss(hideCases ? [] : entries, site, references));
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms(listed.entries, docs, site, englishReferences, listed.guides));
