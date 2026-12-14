@@ -1,3 +1,4 @@
+@layer lab {
 /* The landing variants share the existing type and color tokens. */
 .hero-grid[class*="hero-layout-"] { max-width: var(--content-width); width: min(var(--content-width), calc(100% - 3.5rem)); padding-block: var(--space-7) var(--space-5); gap: var(--space-5); }
 .hero-grid .hero-copy { min-width: 0; }
@@ -60,3 +61,4 @@
 .demo-card:hover { border-color: #ffffff66; box-shadow: 0 12px 30px #0003; }
 @media(max-width:800px) { .hero-grid:has(.direction-stage) { padding-block: 2.5rem 3rem; gap: 3rem; }.direction-stage { max-width: 490px; margin-inline: auto; } }
 @media(prefers-reduced-motion:reduce) { .hero-actions .button span,.demo-card { transition: none; } }
+}

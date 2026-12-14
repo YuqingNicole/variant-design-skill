@@ -1,3 +1,4 @@
+@layer site {
 /* Metric-matched stand-ins for the web fonts while they load (font-display: swap), so the swap moves no text (CLS). Each is a
    local system face scaled to the web font's width and line metrics, measured from the woff2 files (size-adjust: average width
    of Latin text; overrides: the web font's ascent and descent divided by size-adjust). Latin only, so Chinese text still falls
@@ -92,3 +93,4 @@ body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.
 .site-search kbd{font:inherit;font-size:inherit;line-height:1;padding:3px 8px;border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-muted)}
 @media(max-width:800px){.site-search-label{min-width:0}}
 @media(max-width:650px){.site-search{width:44px;min-height:44px;padding:0;justify-content:center;background:none;color:var(--site-ink)}.site-search-label,.site-search kbd{display:none}}
+}

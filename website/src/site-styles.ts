@@ -1,26 +1,20 @@
-// Every page's stylesheet, loaded up front in the order the single-bundle site had. Pages lean on each other's rules,
-// so loading styles per page would reorder the cascade; page code still loads on demand. `npm test` checks the order.
+// The stylesheets every page shares, loaded up front. The Lab, workbench, About and Pricing sheets are not here: their pages'
+// modules import them, so they arrive with those chunks and public pages never download them (2026-12-14).
+// Each sheet sits in one cascade layer, declared in index.html: base (resets), site (chrome every page shares: header, footer,
+// dialogs), lab (the route sheets), page (the public pages' own sheets). Which rule wins therefore no longer depends on which
+// file arrived first. Inside a layer the order below still counts. `npm test` checks the split and the layers.
 import "./site-system.css";
-import "./direction-stage.css";
-import "./landing-introduction.css";
-import "@fontsource-variable/newsreader/opsz.css";
+import "./newsreader.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./design-system.css";
-import "./styles.css";
-import "./guided-demo.css";
-import "./workbench-theme.css";
-import "./capability-showcase.css";
-import "./expressive-directions.css";
+import "./legacy-base.css";
 import "./content-pages.css";
 import "./inspiration.css";
 import "./videos.css";
 import "./library.css";
 import "./home.css";
-import "./paper-landing.css";
-import "./pricing.css";
-import "./landing-canvas.css";
 import "./atmosphere.css";
 import "./account.css";
 import "./connect.css";

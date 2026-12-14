@@ -1,40 +1,43 @@
+@layer page {
 /* Paper layer (docs/design-system.md §12): every page sits on one full-bleed sheet of warm neutral paper. No painted sky, no
    frosted panel, no spotlight: the collected work is the only colour on the page. Headings are a thin serif, controls are
-   outlines or plain text, and white space carries the rhythm. Presentation only; markup, filters and keyboard paths are unchanged. */
-html:has(:is(.content-page,.pricing-page,.paper-home,.lc-app)){background:#f6f3ec}
-html:has(:is(.content-page,.pricing-page,.paper-home,.lc-app)) body{background:transparent}
+   outlines or plain text, and white space carries the rhythm. Presentation only; markup, filters and keyboard paths are unchanged.
+   The same rules for the Lab, About and Pricing pages (.lc-app, .site-workbench, .paper-home, .pricing-page) sit at the end of
+   those pages' own sheets, which only their routes load. */
+html:has(.content-page){background:#f6f3ec}
+html:has(.content-page) body{background:transparent}
 
 /* The old panel tokens stay as names (pages and dialogs still read them) but resolve to the paper's own colours. */
-:is(.content-page,.pricing-page,.paper-home,.lc-app){--glass:var(--site-paper);--hair:var(--site-line);--card-g:var(--site-surface);--radius-card:4px;--radius-panel:6px;--radius-control:6px;
+.content-page{--glass:var(--site-paper);--hair:var(--site-line);--card-g:var(--site-surface);--radius-card:4px;--radius-panel:6px;--radius-control:6px;
  min-height:100vh;background:var(--site-paper)}
 
 /* Header: on the paper, not in a panel. The wordmark in the display face, text links, and one outlined pill. */
-:is(.content-page,.pricing-page,.paper-home) .site-nav{height:88px}
-:is(.content-page,.pricing-page,.paper-home) .site-brandmark{width:28px;height:28px}
-:is(.content-page,.pricing-page,.paper-home) .site-nav-links{gap:32px;font-size:16px}
-:is(.content-page,.pricing-page,.paper-home) .site-nav-links a{color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){:is(.content-page,.pricing-page,.paper-home) .site-nav-links a:hover{color:var(--site-ink)}}
-:is(.content-page,.pricing-page,.paper-home) .site-nav-links a[aria-current=page]{color:var(--site-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
-@media(min-width:651px){:is(.content-page,.pricing-page,.paper-home) .site-wordmark{font-family:var(--font-display);font-size:24px;font-weight:400;letter-spacing:-.01em}}
-:is(.content-page,.pricing-page,.paper-home) .site-nav-end{display:flex;align-items:center;gap:8px}
+.content-page .site-nav{height:88px}
+.content-page .site-brandmark{width:28px;height:28px}
+.content-page .site-nav-links{gap:32px;font-size:16px}
+.content-page .site-nav-links a{color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page .site-nav-links a:hover{color:var(--site-ink)}}
+.content-page .site-nav-links a[aria-current=page]{color:var(--site-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+@media(min-width:651px){.content-page .site-wordmark{font-family:var(--font-display);font-size:24px;font-weight:400;letter-spacing:-.01em}}
+.content-page .site-nav-end{display:flex;align-items:center;gap:8px}
 /* Connect and the language switch are text; Sign in is the single outlined pill. Without accounts, Connect takes the outline. */
-html body :is(.content-page,.pricing-page,.paper-home) .site-nav-end :is(.site-connect,.site-language){min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--site-ink);font-size:16px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){html body :is(.content-page,.pricing-page,.paper-home) .site-nav-end :is(.site-connect,.site-language):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
-html body :is(.content-page,.pricing-page,.paper-home) .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){html body :is(.content-page,.pricing-page,.paper-home) .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))):hover{background:var(--site-ink);color:var(--site-paper);text-decoration:none}}
+html body .content-page .site-nav-end :is(.site-connect,.site-language){min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--site-ink);font-size:16px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){html body .content-page .site-nav-end :is(.site-connect,.site-language):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
+html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))):hover{background:var(--site-ink);color:var(--site-paper);text-decoration:none}}
 
 /* Headings: the thin serif (200) with sentence-level emphasis; Chinese takes the system face's thin weight the same way. */
-:is(.content-page,.pricing-page,.paper-home) :is(h1,h2){text-wrap:balance;font-synthesis:none}
-:is(.content-page,.pricing-page,.paper-home) h3{font-weight:400}
+.content-page :is(h1,h2){text-wrap:balance;font-synthesis:none}
+.content-page h3{font-weight:400}
 
 /* Primary actions are outlined pills that fill with ink on hover; no shadow, no glow (the shadow budget is now zero). The extra
    weight beats the 3-class shared finish in site-system.css and the pages' own button colours. */
-html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body :is(.content-page,.pricing-page,.paper-home) .pricing-card.is-accent .pricing-button{
+html body .content-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body .content-page .pricing-card.is-accent .pricing-button{
  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 /* Hover fills only where a pointer can hover. Pressing fills on every device, including touch, where :hover never applies.
    Both are colour changes, so they stay under reduced motion (docs/design-system.md 第 6 节). */
-@media(hover:hover){html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):hover,html body :is(.content-page,.pricing-page,.paper-home) .pricing-card.is-accent .pricing-button:hover{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}}
-html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):active,html body :is(.content-page,.pricing-page,.paper-home) .pricing-card.is-accent .pricing-button:active{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
+@media(hover:hover){html body .content-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):hover,html body .content-page .pricing-card.is-accent .pricing-button:hover{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}}
+html body .content-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):active,html body .content-page .pricing-card.is-accent .pricing-button:active{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
 
 /* The footer is an ink slab with its own tokens; its rules live in site-system.css. */
 
@@ -42,47 +45,46 @@ html body :is(.content-page,.pricing-page,.paper-home) :is(.content-button,.pape
 .content-page .content-hero{padding-block:120px 64px}
 .content-page .content-hero h1{max-width:1000px;font-size:48px;font-weight:200;line-height:1.08;letter-spacing:-.015em;margin-bottom:24px}
 .content-page .content-hero>p:last-child{max-width:62ch}
-.pricing-page .pricing-hero h1,.paper-home .paper-hero h1{font-size:48px;line-height:1.08;letter-spacing:-.015em}
-@media(max-width:650px){.pricing-page .pricing-hero h1,.paper-home .paper-hero h1{font-size:32px}}
 
 .content-page .docs-start{background:var(--site-surface);border-color:transparent}
 
 @media(max-width:650px){
- :is(.content-page,.pricing-page,.paper-home) .site-nav{height:auto;padding-bottom:4px}
+ .content-page .site-nav{height:auto;padding-bottom:4px}
  .content-page .content-hero{padding-block:40px 24px}
  .content-page .content-hero h1{font-size:32px;line-height:1.12}
 }
 
 /* Selects: transparent, a hairline outline and a thin chevron. Chrome's customizable select (appearance: base-select) gives the
    open list the same paper; other browsers keep their native list. */
-:is(.content-page,.lc-app) select{appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--site-ink);
+.content-page select{appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--site-ink);
  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
  border:1px solid var(--site-line);padding-right:40px;transition:border-color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){:is(.content-page,.lc-app) select:hover{border-color:var(--site-ink)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page select:hover{border-color:var(--site-ink)}}
 .content-page .submission-fields select{min-height:48px;padding-inline:var(--space-3) 40px;border-radius:var(--radius-control)}
 .content-page .insp-bar select{padding-inline:var(--space-4) 36px;background-position:right 13px center}
 @supports (appearance:base-select){
- :is(.content-page,.lc-app) select,:is(.content-page,.lc-app) select::picker(select){appearance:base-select}
- :is(.content-page,.lc-app) select{background-image:none;padding-right:var(--space-3);align-items:center;gap:var(--space-2)}
- :is(.content-page,.lc-app) select::picker-icon{content:"";flex:none;width:12px;height:8px;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:none}
+ .content-page select,.content-page select::picker(select){appearance:base-select}
+ .content-page select{background-image:none;padding-right:var(--space-3);align-items:center;gap:var(--space-2)}
+ .content-page select::picker-icon{content:"";flex:none;width:12px;height:8px;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:none}
  .content-page .insp-bar select{padding-inline:var(--space-4) 13px}
  .content-page .submission-fields select{padding-inline:var(--space-3)}
- :is(.content-page,.lc-app) select::picker(select){margin-top:6px;padding:6px;border:1px solid var(--site-line);border-radius:6px;background:var(--site-paper)}
- :is(.content-page,.lc-app) select option{padding:8px 12px;border-radius:4px;color:var(--site-ink)}
- @media(hover:hover) and (prefers-reduced-motion:no-preference){:is(.content-page,.lc-app) select option:hover{background:var(--site-surface)}}
- :is(.content-page,.lc-app) select option:checked{background:var(--site-surface);font-weight:500}
- :is(.content-page,.lc-app) select option::checkmark{display:none}
+ .content-page select::picker(select){margin-top:6px;padding:6px;border:1px solid var(--site-line);border-radius:6px;background:var(--site-paper)}
+ .content-page select option{padding:8px 12px;border-radius:4px;color:var(--site-ink)}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page select option:hover{background:var(--site-surface)}}
+ .content-page select option:checked{background:var(--site-surface);font-weight:500}
+ .content-page select option::checkmark{display:none}
 }
-@media(prefers-reduced-motion:reduce){:is(.content-page,.lc-app) select,:is(.content-page,.pricing-page,.paper-home) :is(.site-nav-links a,.site-nav-end>*){transition:none}}
+@media(prefers-reduced-motion:reduce){.content-page select,.content-page :is(.site-nav-links a,.site-nav-end>*){transition:none}}
 
 /* Dark: ink paper with paper-coloured type. Only the tokens change (docs/design-system.md §2 and §12.6), so rules stay put. */
 @media(prefers-color-scheme:dark){
- html:has(:is(.content-page,.pricing-page,.paper-home,.site-workbench,.lc-app)){color-scheme:dark;background:#141518}
- :is(.paper-home,.pricing-page,.site-workbench,.content-page,.site-language-notice,.site-tabbar,.lc-app){--site-paper:#141518;--site-surface:#1e1f23;--site-surface-2:#26272c;--site-card:#1a1b1f;--site-ink:#ece9e1;--site-muted:#a4a29b;--site-on-ink:#141518;--site-hot:#ff8a8a;--site-on-hot:#14161a;--site-line:rgba(236,233,225,.16);--site-accent:#222327;--site-wash:#2a2b30;--site-scrim:rgba(0,0,0,.6);--fill-1:rgba(26,27,31,.9);--fill-2:rgba(26,27,31,.72);--fill-3:rgba(236,233,225,.06);--fill-4:rgba(236,233,225,.03);--edge:var(--site-line)}
+ html:has(.content-page){color-scheme:dark;background:#141518}
+ :is(.content-page,.site-language-notice,.site-tabbar){--site-paper:#141518;--site-surface:#1e1f23;--site-surface-2:#26272c;--site-card:#1a1b1f;--site-ink:#ece9e1;--site-muted:#a4a29b;--site-on-ink:#141518;--site-hot:#ff8a8a;--site-on-hot:#14161a;--site-line:rgba(236,233,225,.16);--site-accent:#222327;--site-wash:#2a2b30;--site-scrim:rgba(0,0,0,.6);--fill-1:rgba(26,27,31,.9);--fill-2:rgba(26,27,31,.72);--fill-3:rgba(236,233,225,.06);--fill-4:rgba(236,233,225,.03);--edge:var(--site-line)}
  .content-page ::selection{background:#3a3a3e;color:#ece9e1}
- :is(.content-page,.lc-app) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
+ .content-page select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
  @supports (appearance:base-select){
-  :is(.content-page,.lc-app) select{background-image:none}
-  :is(.content-page,.lc-app) select::picker-icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
+  .content-page select{background-image:none}
+  .content-page select::picker-icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
  }
+}
 }

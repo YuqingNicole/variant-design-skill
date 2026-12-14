@@ -1,3 +1,4 @@
+@layer site {
 /* Site-wide search dialog (GlobalSearch.tsx). One quiet sheet over a dimmed page: a large field, results in labelled groups,
    names in the display serif and details in small sans. Listed in site-styles.ts like every stylesheet; the dialog code loads on demand. */
 .gs-layer.content-page{position:fixed;inset:0;z-index:60;min-height:0;padding:min(12vh,120px) 16px 16px;display:flex;justify-content:center;align-items:flex-start;background:var(--site-scrim);animation:gs-fade .16s ease-out}
@@ -62,4 +63,5 @@ ul.gs-chips{margin:0;padding:0;list-style:none}
  .gs-field input{height:56px;font-size:17px}
  .gs-foot{display:none}
  .gs-title{font-size:18px}
+}
 }

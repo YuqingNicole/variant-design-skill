@@ -1,3 +1,4 @@
+@layer page {
 /* Videos (/browse/videos): a compact masthead, a wider gallery, the empty search, and the detail as a screening room.
    Every rule is scoped to .insp-videos-page (the page) or .insp-screen (the detail), so the other pages keep their rules.
    The stage is the footer's dark value in both themes (docs/design-system.md §2, 12.13); its text is the footer's light ink. */
@@ -117,3 +118,4 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
 @media(max-width:650px){.inspiration-page .insp-screen .insp-copy-icon{display:inline-flex}}
 /* One body size in the side column: the labelled parts and the "borrow" note under them. */
 .inspiration-page .insp-screen .insp-detail-notes dd{font-size:16px;line-height:1.6}
+}

@@ -19,6 +19,9 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <!-- Cascade layers, lowest first (src/site-styles.ts): resets, then the shared site sheets, then the sheets a page's own chunk loads.
+         Declared before any stylesheet so the order holds whichever file arrives first. -->
+    <style>@layer base, site, lab, page;</style>
     <title>Variant Design — The first draft is not the answer.</title>
     <script>
       // Page-to-page navigation crossfades (@view-transition in src/site-system.css). It must listen here: pagereveal fires before

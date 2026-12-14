@@ -1,3 +1,4 @@
+@layer site {
 /* "Connect" dialog (src/ConnectDialog.tsx). Same tokens as the sign-in dialog: pill buttons, 16px panel radius, ink on paper. */
 .connect-dialog{width:min(520px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:28px;border:1px solid var(--site-line);border-radius:16px;background:var(--site-paper);color:var(--site-ink);font-family:inherit}
 .connect-dialog::backdrop{background:var(--site-scrim);backdrop-filter:blur(6px)}
@@ -15,3 +16,4 @@
 .connect-status{min-height:1.6em;margin:12px 0 0!important;color:var(--site-ink)!important}
 .connect-foot{margin:8px 0 0!important;padding-top:16px;border-top:1px solid var(--site-line);font-size:12px!important;overflow-wrap:anywhere}
 .connect-foot a,.connect-foot .account-link{color:var(--site-ink)}
+}

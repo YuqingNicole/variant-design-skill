@@ -1,3 +1,4 @@
+@layer lab {
 /* Pricing on paper (docs/design-system.md §12.12): no bands, no boxed tiers. Three columns under one hairline, thin serif
    headings, a 48px thin price, outlined controls. Type scale: 48 / 24 / 16 / 13. */
 .pricing-page{min-height:100vh}
@@ -92,3 +93,57 @@
 /* Phones: 44px touch target for the secondary link in the closing section. */
 @media(max-width:650px){.pricing-final .shell>div>a:not(.pricing-button){display:inline-flex;align-items:center;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.billing-switch button{transition:none}}
+
+/* The paper layer for .pricing-page, moved from atmosphere.css (2026-12-14) so this page's sheet carries it. It sits after this sheet's
+   own rules, where atmosphere.css used to load, so the same rules win as when every page loaded every sheet. Its header rules follow
+   in the page layer, outside this block. */
+html:has(.pricing-page){background:#f6f3ec}
+html:has(.pricing-page) body{background:transparent}
+.pricing-page{--glass:var(--site-paper);--hair:var(--site-line);--card-g:var(--site-surface);--radius-card:4px;--radius-panel:6px;--radius-control:6px;
+ min-height:100vh;background:var(--site-paper)}
+.pricing-page :is(h1,h2){text-wrap:balance;font-synthesis:none}
+.pricing-page h3{font-weight:400}
+html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body .pricing-page .pricing-card.is-accent .pricing-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+@media(hover:hover){
+ html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):hover,html body .pricing-page .pricing-card.is-accent .pricing-button:hover{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
+}
+html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):active,html body .pricing-page .pricing-card.is-accent .pricing-button:active{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
+.pricing-page .pricing-hero h1{font-size:48px;line-height:1.08;letter-spacing:-.015em}
+@media(max-width:650px){
+ .pricing-page .pricing-hero h1{font-size:32px}
+}
+@media(prefers-color-scheme:dark){
+ html:has(.pricing-page){color-scheme:dark;background:#141518}
+ .pricing-page{--site-paper:#141518;--site-surface:#1e1f23;--site-surface-2:#26272c;--site-card:#1a1b1f;--site-ink:#ece9e1;--site-muted:#a4a29b;--site-on-ink:#141518;--site-hot:#ff8a8a;--site-on-hot:#14161a;--site-line:rgba(236,233,225,.16);--site-accent:#222327;--site-wash:#2a2b30;--site-scrim:rgba(0,0,0,.6);--fill-1:rgba(26,27,31,.9);--fill-2:rgba(26,27,31,.72);--fill-3:rgba(236,233,225,.06);--fill-4:rgba(236,233,225,.03);--edge:var(--site-line)}
+}
+}
+/* The header part of that paper layer stays in the page layer with atmosphere.css: it has to beat the phone header rules there
+   (inspiration.css), as it did by weight before the layers. The Lab sheets themselves never style the header. */
+@layer page {
+.pricing-page .site-nav{height:88px}
+.pricing-page .site-brandmark{width:28px;height:28px}
+.pricing-page .site-nav-links{gap:32px;font-size:16px}
+.pricing-page .site-nav-links a{color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .pricing-page .site-nav-links a:hover{color:var(--site-ink)}
+}
+.pricing-page .site-nav-links a[aria-current=page]{color:var(--site-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+@media(min-width:651px){
+ .pricing-page .site-wordmark{font-family:var(--font-display);font-size:24px;font-weight:400;letter-spacing:-.01em}
+}
+.pricing-page .site-nav-end{display:flex;align-items:center;gap:8px}
+html body .pricing-page .site-nav-end :is(.site-connect,.site-language){min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--site-ink);font-size:16px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html body .pricing-page .site-nav-end :is(.site-connect,.site-language):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+}
+html body .pricing-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html body .pricing-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))):hover{background:var(--site-ink);color:var(--site-paper);text-decoration:none}
+}
+@media(max-width:650px){
+ .pricing-page .site-nav{height:auto;padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pricing-page :is(.site-nav-links a,.site-nav-end>*){transition:none}
+}
+}

@@ -61,6 +61,17 @@ export function notFoundPage(template, lang = 'en', body = `<main><h1>${lang ===
   if (!html.includes(`<title>${title}</title>`) || !html.includes(`content="${description}"`) || !html.includes('<h1')) throw new Error('Could not place the not-found page');
   return withNoindex(html);
 }
+// Pages whose module brings stylesheets the shared bundle leaves out (src/site-styles.ts): the browser loads them with the page's
+// chunk, and the prerendered HTML links them too, so its markup is styled before the script runs. Keys are public routes in either
+// language; values are the module's key in Vite's build manifest.
+export const routeModules = { '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx' };
+// A module's stylesheets in the order Vite loads them: those of the chunks it imports first, then its own.
+export function moduleStyles(manifest, key, seen = new Set()) {
+  if (seen.has(key)) return []; seen.add(key);
+  const entry = manifest[key]; if (!entry) throw new Error(`${key} is not in the build manifest`);
+  return [...new Set([...(entry.imports ?? []).flatMap(i => moduleStyles(manifest, i, seen)), ...(entry.css ?? []).map(c => `/${c}`)])];
+}
+export const withStyles = (html, hrefs) => hrefs.filter(h => !html.includes(`href="${h}"`)).reduce((page, h) => page.replace('</head>', () => `    <link rel="stylesheet" crossorigin href="${h}">\n  </head>`), html);
 export const withNoindex = html => html.includes(noindexTag) ? html : html.replace('</head>', () => `    ${noindexTag}\n  </head>`);
 
 // RFC-005 §3.5: routes whose English is marked draft. Production leaves them out of the English pages,
@@ -495,7 +506,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   console.log(`Collections: ${collections.filter(c => c.ready).length} public, ${collections.filter(c => !c.ready).length} preview-only (noindex).`);
   const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, topics });
   if (hideCases) withoutCases(pages);
-  for (const [route, html] of pages) {
+  // The manifest is read here and not deployed.
+  const manifestFile = path.join(dist, '.vite', 'manifest.json'), manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+  fs.rmSync(path.dirname(manifestFile), { recursive: true, force: true });
+  for (const [route, page] of pages) {
+    const module = routeModules[route.replace(/^\/zh(?=\/|$)/, '') || '/'], html = module ? withStyles(page, moduleStyles(manifest, module)) : page;
     const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route.slice(1), 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html);
   }

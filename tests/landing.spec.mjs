@@ -1110,6 +1110,53 @@ test('phones loop the small file only on screen, at most three at once, and Save
   }
 });
 
+// The Lab, workbench, About and Pricing sheets used to ship to every page (about 130 KB of the 290 KB of CSS on the home, 2026-12-14
+// review M1). They now come with those pages' chunks; a selector from each stands in for its sheet.
+const labSheets = { 'landing-canvas': '.lc-onboarding', 'paper-landing': '.paper-hero', pricing: '.pricing-card', styles: '.workspace-toolbar', 'workbench-theme': '.site-workbench .hero',
+  'capability-showcase': '.cap-rail', 'expressive-directions': '.ex-hero', 'direction-stage': '.stage-canvas', 'guided-demo': '.demo-card-top', 'landing-introduction': '.hero-install' };
+const stylesheetsOf = async (page, route) => { const css = []; page.on('response', r => { if (r.request().resourceType() === 'stylesheet') css.push(r.text().catch(() => '')); });
+  await page.goto(route); await page.waitForLoadState('networkidle'); return (await Promise.all(css)).join('\n'); };
+test('public pages load none of the Lab stylesheets, and the Lab pages still get theirs', async ({ page }) => {
+  for (const route of ['/', '/zh', '/inspiration/linear', '/guides', '/skills']) {
+    const css = await stylesheetsOf(page, route);
+    expect(Object.entries(labSheets).filter(([, sel]) => css.includes(sel + '{') || css.includes(sel + ',') || css.includes(sel + ' ')).map(([f]) => f), route).toEqual([]);
+  }
+  // The prerendered About and Pricing pages link their sheets in the HTML, so the markup is styled before the script runs.
+  for (const [route, sheet] of [['/about', '.paper-hero'], ['/zh/pricing', '.pricing-card']]) {
+    const html = await (await page.request.get(route)).text(), links = [...html.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)">/g)].map(m => m[1]);
+    const texts = await Promise.all(links.map(async l => (await page.request.get(l)).text()));
+    expect(texts.some(t => t.includes(sheet)), route).toBe(true);
+  }
+  // A client-rendered Lab page gets its sheet with its chunk: the canvas's own paper and layout apply.
+  await page.goto('/lab/canvas'); await expect(page.locator('.lc-app')).toBeVisible();
+  expect(await page.locator('.lc-app').evaluate(e => getComputedStyle(e).minHeight)).not.toBe('0px');
+  expect(await stylesheetsOf(page, '/lab/canvas')).toContain('.lc-onboarding');
+});
+
+test('every stylesheet rule sits in a declared cascade layer, in the declared order', async ({ page }) => {
+  // index.html declares base, site, lab, page before any sheet, so a sheet that arrives late with a page chunk still lands where it belongs.
+  await page.goto('/about'); await page.waitForLoadState('networkidle');
+  const layers = await page.evaluate(() => { const names = new Set(); const walk = rules => { for (const r of rules) { if (r instanceof CSSLayerBlockRule) names.add(r.name); if (r.cssRules && !(r instanceof CSSLayerBlockRule)) walk(r.cssRules); } };
+    for (const s of document.styleSheets) { try { walk(s.cssRules); } catch {} } return [...names]; });
+  expect(layers.sort()).toEqual(['base', 'lab', 'page', 'site']);
+  expect(await page.evaluate(() => [...document.querySelectorAll('style')].some(s => s.textContent.trim() === '@layer base, site, lab, page;'))).toBe(true);
+});
+
+test('the home page fetches only the Newsreader core and the headline italic, preloading the core', async ({ page, request }) => {
+  // Newsreader was 129 KB (roman) plus 144 KB (italic, for one word) on the home (review M2); it is now an 84 KB core and a 5 KB cut.
+  for (const [route, wanted] of [['/', ['newsreader-core-normal', 'newsreader-headline-italic']], ['/zh', ['newsreader-core-normal']]]) {
+    const fonts = []; const listen = r => { if (/newsreader/.test(r.url())) fonts.push(r.url().match(/(newsreader-[\w-]+?)-[\w-]{8}\.woff2/)?.[1] ?? r.url()); };
+    page.on('request', listen); await page.goto(route); await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready); page.off('request', listen);
+    expect([...new Set(fonts)].sort(), route).toEqual(wanted);
+    const html = await (await request.get(route)).text();
+    expect(html, route).toMatch(/<link rel="preload" as="font" type="font\/woff2" href="\/assets\/newsreader-core-normal-[\w-]+\.woff2" crossorigin="">/);
+  }
+  // The marked word is drawn in the cut italic, not a fallback.
+  await page.goto('/'); await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('italic 200 96px "Newsreader Headline"', 'best') && [...document.fonts].some(f => f.family === 'Newsreader Headline' && f.status === 'loaded'))).toBe(true);
+  expect(await page.locator('.insp-title h1 em').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Newsreader Headline"/);
+});
+
 test('X posters and avatars fall back to X directly when the image service fails', async ({ page }) => {
   const xMedia = JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json', import.meta.url), 'utf8'));
   await page.route(/\/_vercel\/image\?/, r => r.abort());

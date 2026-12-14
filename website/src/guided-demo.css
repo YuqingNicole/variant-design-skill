@@ -1,3 +1,4 @@
+@layer lab {
 .guided-demo { padding-block: var(--space-6); scroll-margin-top: 2rem; }
 .demo-heading { max-width: 48rem; margin-bottom: var(--space-4); }
 .demo-heading h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.2; margin: 1rem 0; }
@@ -32,3 +33,4 @@
 .demo-proof { border-top: var(--border); padding-block: 1.5rem; max-width: 60rem; }
 .guided-demo :is(a, button, summary, textarea):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
 @media(max-width: 760px) { .demo-cards, .demo-handoff { grid-template-columns: 1fr; } .demo-card { padding: 1.25rem; } }
+}

@@ -1,0 +1,35 @@
+/* Element rules the workbench stylesheet (styles.css) used to set for every page. Public pages still rely on them (the h1 measure on
+ * detail pages, reduced motion, smooth scrolling), so they stay shared while styles.css loads only with the workbench. Same order as before. */
+@layer base {
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; background: var(--color-paper); font-family: var(--font-serif); font-weight: var(--weight-body); line-height: var(--leading-body); }
+button, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-weight: var(--weight-heading); }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-h1); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: var(--weight-display); }
+h1 span, h1 em { display: block; }
+h1 em { margin-left: 14%; color: var(--color-action); font-family: var(--font-display); font-style: italic; font-weight: var(--weight-heading); }
+main[data-language="zh"] h1 em { margin-left: 10%; font-style: normal; }
+@media (max-width: 640px) {
+  h1 { font-size: clamp(3.9rem, 20vw, 5.75rem); }
+  h1 em, main[data-language="zh"] h1 em { margin-left: 0; }
+}
+body { background: #0a0b0c; }
+h1 { max-width: 11ch; margin-inline: auto; font-size: var(--text-h1); font-weight: 400; }
+h1 span, h1 em { display: inline; }
+h1 span::after { content: " "; }
+h1 em, main[data-language="zh"] h1 em { margin-left: 0; color: var(--color-ink); font-style: italic; font-weight: 400; }
+@media (max-width: 640px) {
+  h1 { font-size: clamp(3.5rem, 17vw, 5.25rem); }
+  h1 span, h1 em { display: block; }
+}
+}
+/* Outside any layer on purpose: an !important declaration in a lower layer beats one in a higher layer, so inside `base` this
+   would override the Lab sheets' own reduced-motion rules (transition: none !important). Unlayered, it loses to them as before. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

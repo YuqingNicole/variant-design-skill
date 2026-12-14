@@ -6,14 +6,18 @@ import { variantApiPlugin } from "./server/api-handler.mjs";
 import { contentPlugin } from "./scripts/content.mjs";
 import { inspirationPlugin } from "./scripts/inspiration-split.mjs";
 
-// The body face (Hanken Grotesk, Latin, 34 KB) is found only once the stylesheet is parsed; a preload starts it with the HTML, so
-// most first paints already use it. Only the site page (index.html, the template for every prerendered page) gets it.
-function preloadBodyFont(): Plugin {
-  return { name: "preload-body-font", apply: "build", transformIndexHtml: { order: "post", handler(html, ctx) {
+// The body face (Hanken Grotesk, Latin, 34 KB) and the display face of every page's h1 (Newsreader core, src/newsreader.css)
+// are found only once the stylesheet is parsed; a preload starts them with the HTML, so most first paints already use them.
+// Only the site page (index.html, the template for every prerendered page) gets them.
+const preloadedFonts = [/hanken-grotesk-latin-wght-normal-[\w-]+\.woff2$/, /newsreader-core-normal-[\w-]+\.woff2$/];
+function preloadFonts(): Plugin {
+  return { name: "preload-fonts", apply: "build", transformIndexHtml: { order: "post", handler(html, ctx) {
     if (!ctx.filename.endsWith(`${path.sep}index.html`) || ctx.filename.includes("variant-output")) return html;
-    const font = Object.keys(ctx.bundle ?? {}).find(name => /hanken-grotesk-latin-wght-normal-[\w-]+\.woff2$/.test(name));
-    if (!font) throw new Error("preload-body-font: the Hanken Grotesk Latin file is not in the bundle");
-    return [{ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/${font}`, crossorigin: "" }, injectTo: "head-prepend" }];
+    return preloadedFonts.map(pattern => {
+      const font = Object.keys(ctx.bundle ?? {}).find(name => pattern.test(name));
+      if (!font) throw new Error(`preload-fonts: no file in the bundle matches ${pattern}`);
+      return { tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", href: `/${font}`, crossorigin: "" }, injectTo: "head-prepend" as const };
+    });
   } } };
 }
 
@@ -28,7 +32,7 @@ export default defineConfig(({ mode }) => {
     if (env[key]) process.env[key] = env[key];
   }
   return {
-    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), preloadBodyFont()],
+    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), preloadFonts()],
     // RFC-005 §3.5: draft translations stay out of production and show everywhere else.
     define: { __SHOW_TRANSLATION_DRAFTS__: JSON.stringify(process.env.VERCEL_ENV !== 'production'), __SHOW_CASES__: JSON.stringify(process.env.VERCEL_ENV !== 'production'),
       // The footer's © year is the year the site was built, so the prerendered HTML and the hydrated page agree.
@@ -37,7 +41,8 @@ export default defineConfig(({ mode }) => {
       __IMAGE_HOSTS__: JSON.stringify((JSON.parse(fs.readFileSync(path.resolve("../vercel.json"), "utf8")).images?.remotePatterns ?? []).map((p: { hostname: string }) => p.hostname)),
       // Accounts (src/account.ts, docs/accounts.md): on only when both values are set; the key is Supabase's public anon key.
       __SUPABASE__: JSON.stringify({ url: env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || '', key: env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '' }) },
-    build: { rollupOptions: { input: {
+    // The manifest tells the prerender which stylesheets a page module brings (scripts/prerender.mjs); it deletes it after reading.
+    build: { manifest: true, rollupOptions: { input: {
       main: path.resolve("index.html"),
       compare: path.resolve("variant-output/_compare.html"),
       A: path.resolve("variant-output/_preview/A.html"),

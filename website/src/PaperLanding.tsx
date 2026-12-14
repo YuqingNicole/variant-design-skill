@@ -1,11 +1,14 @@
 import { t, type Localized } from './i18n/localized';
 import { useEffect, useRef, useState } from "react";
+// This page's sheets in the order they had when every page loaded them (the cascade inside the `lab` layer follows it).
+import "./guided-demo.css";
+import "./capability-showcase.css";
+import "./paper-landing.css";
 import { CapabilityStudies, type ShowcaseDirection } from "./CapabilityShowcase";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
 import { GuidedDemo } from "./GuidedDemo";
 import type { Language } from "./direction-engine";
 import { useLandingMotion } from "./useLandingMotion";
-import "./paper-landing.css";
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
 import { Testimonials } from './Testimonials';
