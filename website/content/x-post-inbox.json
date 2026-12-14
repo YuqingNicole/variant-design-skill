@@ -1,8 +1,1711 @@
 {
-  "updatedAt": "2026-12-13T07:53:12.898Z",
+  "updatedAt": "2026-12-14T01:01:30.198Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2124794447733129284",
+      "url": "https://x.com/PUNPUNinuhime/status/2124794447733129284",
+      "handle": "PUNPUNinuhime",
+      "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art\n@PUNPUNinuhime\n·\nNov 23",
+      "publishedAt": "2026-11-23T09:17:27.000Z",
+      "likes": 86,
+      "views": 7911,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: A TapNow CineMap workflow walkthrough: chapter cards show the app's voice prompt, 3D set and camera-blocking screens, then a few result shots and a TapNow end card, so the point is showing off the tool, not telling a story.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2126250659490169048",
+      "url": "https://x.com/hero_you__key/status/2126250659490169048",
+      "handle": "hero_you__key",
+      "author": "HERO\n@hero_you__key\n·\nNov 27",
+      "publishedAt": "2026-11-27T09:43:55.000Z",
+      "likes": 324,
+      "views": 4957,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The frames are Fortnite gameplay captured from the screen, with the game's own HUD and a chrome skin. Nothing in them is generative AI, and the post is a personal update about the game's exotic weapons, not one of the author's AI shorts.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2131110226674016677",
+      "url": "https://x.com/byaiden_vu/status/2131110226674016677",
+      "handle": "byaiden_vu",
+      "author": "Aiden Vu\n@byaiden_vu\n·\nDec 11",
+      "publishedAt": "2026-12-10T19:34:06.000Z",
+      "likes": 75,
+      "views": 2283,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 25/40 → review. Weakest: originality 2 (The character looks like the author's own, but the painterly, comic-textured 3D look sits very close to a well-known animated superhero film style rather than a look of its own.); idea 3 (A clear underdog boxing premise (training, a candlelit table counting coins with someone who may be his mother, collapsing from exhaustion), but the frames show no twist or payoff beyond the familiar 'grind harder' arc.)",
+      "draft": {
+        "id": "x-byaiden_vu-016677",
+        "name": "Go Harder: an underdog boxer's grind",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/byaiden_vu/status/2131110226674016677",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：讲一个年轻拳手在拮据生活中咬牙苦练、不断逼自己更拼的励志故事。 素材：①红色拳套击打沙袋特写 ②戴面罩的身影走在夜晚湿漉漉的街道 ③他累倒在洒满夕阳的卧室床上 ④满脸汗水的卷发少年咬牙特写 ⑤停电的烛光下，两人在桌边数硬币 ⑥他仰躺在金色草地里喘息。 手法：作者注明用 Higgsfield 制作；画面统一为带漫画肌理的手绘感 3D 风格，用冷蓝夜景与暖橙室内光交替剪辑，在训练、家境与疲惫之间来回切换，推动情绪。",
+          "en": "Idea: An inspirational story of a young boxer pushing himself to train harder while his family scrapes by. Elements: ① close-up of a red glove hitting a heavy bag ② a masked figure walking down a wet street at night ③ him collapsed on his bed in a sunset-lit bedroom ④ a sweaty, curly-haired young man gritting his teeth ⑤ two people counting coins at a table by candlelight during a power cut ⑥ him lying in golden grass, catching his breath. Technique: The author credits Higgsfield. The whole piece keeps one painterly 3D look with comic-style texture, and the edit cuts between cold blue night scenes and warm orange interiors, moving back and forth between training, home hardship and exhaustion to build the emotion."
+        },
+        "application": {
+          "zh": "励志短片：用冷暖色调交替剪辑，把苦练与生活困境穿插起来，推高情绪。",
+          "en": "Motivational shorts: cut between cold and warm palettes to weave training with home hardship and build the emotion."
+        },
+        "publisher": "Aiden Vu (@byaiden_vu)",
+        "kind": "social-post",
+        "designer": "Aiden Vu",
+        "checkedAt": "2026-12-14",
+        "addedAt": "2026-12-14T01:01:30.198Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2131110226674016677",
+          "author": "Aiden Vu",
+          "handle": "byaiden_vu",
+          "date": "2026-12-10",
+          "lang": "en",
+          "text": "Go harderrrr\n\nMade with @higgsfield",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 25,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A clear underdog boxing premise (training, a candlelit table counting coins with someone who may be his mother, collapsing from exhaustion), but the frames show no twist or payoff beyond the familiar 'grind harder' arc."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The shots are cut and ordered into a story (gym, night walk, bedroom, home hardship, collapse in a field), but six frames cannot confirm an ending that lands."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The main character's face and build hold across shots, the warm and cold lighting is deliberate, and no warping or extra limbs show in the frames."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "The character looks like the author's own, but the painterly, comic-textured 3D look sits very close to a well-known animated superhero film style rather than a look of its own."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anyone gets the motivational underdog story, but the 'Go harderrrr' grind message is familiar and not especially surprising."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2131659920240189940",
+      "url": "https://x.com/Toshi_nyaruo_AI/status/2131659920240189940",
+      "handle": "Toshi_nyaruo_AI",
+      "author": "Toshi🎬AI動画💫MV制作🎧\n@Toshi_nyaruo_AI\n·\nDec 12",
+      "publishedAt": "2026-12-12T07:58:23.000Z",
+      "likes": 168,
+      "views": 9972,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-07",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto out-of-scope: The author says no image-generation AI was used and every frame, including the key drawings, was made with code that GPT-6.3 Astra wrote. AI-written rendering code does not count as generative AI, so \"ai\" is false. The post is also partly a how-to (\"作り方はリプ欄に\", meaning \"how I made it is in the replies\").",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2131950906929541572",
+      "url": "https://x.com/MiraMusic_AI/status/2131950906929541572",
+      "handle": "MiraMusic_AI",
+      "author": "MiraMusic\n@MiraMusic_AI\n·\n21h",
+      "publishedAt": "2026-12-13T03:14:40.000Z",
+      "likes": 441,
+      "views": 17934,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-07",
+      "status": "review",
+      "group": "weekly",
+      "reason": "Score 26/40 → review. Weakest: idea 3 (An original anime action pilot (GHOSTLINE ep. 1) with a city, a helicopter and a cold antagonist, but the frames show no clear twist or payoff, so the hook is hard to put in one sentence.); completeness 3 (Cut and ordered shots with subtitled dialogue make it an edited episode, but it opens a planned 12-part series and the frames cannot show whether it lands as a short on its own.)",
+      "draft": {
+        "id": "x-miramusic_ai-541572",
+        "name": "GHOSTLINE Episode 1",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/MiraMusic_AI/status/2131950906929541572",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一个人用AI从脚本到配音独立制作的原创动画第1集，想看看业余作者能把AI动画做到什么程度。 素材：黑底开场、手机屏幕上的定位界面特写、绿眼西装男笑着说\"You don't need to know that.\"、金发男子侧脸、云层上方的爆炸、直升机飞过夜色城市的航拍。 手法：脚本、画面、剪辑、声音全由作者一人完成，用时约一个月；用特写与大景交替的电影式剪辑，加上英文字幕对白，把生成镜头组织成一集连续的剧情。",
+          "en": "Idea: Episode 1 of an original anime that one person made with AI, from script to voice, to see how far an amateur can take AI animation. Elements: an opening on black, a close-up of a phone screen showing a tracking interface, a green-eyed man in a suit smiling as he says \"You don't need to know that.\", a blond man in profile, an explosion above the clouds, and an aerial shot of a helicopter over a dark city. Technique: the author wrote, generated, edited and voiced it alone in about a month; cinematic cuts between close-ups and wide shots, plus English-subtitled dialogue, turn the generated shots into one continuous episode."
+        },
+        "application": {
+          "zh": "AI连载动画试播集：用特写与大景交替的剪辑节奏，把零散的生成镜头串成连贯剧情",
+          "en": "AI series pilots: alternate character close-ups with wide establishing shots so scattered generated clips read as one continuous story"
+        },
+        "publisher": "MiraMusic (@MiraMusic_AI)",
+        "kind": "social-post",
+        "designer": "MiraMusic",
+        "checkedAt": "2026-12-14",
+        "addedAt": "2026-12-14T01:01:30.198Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2131950906929541572",
+          "author": "MiraMusic",
+          "handle": "MiraMusic_AI",
+          "date": "2026-12-13",
+          "lang": "ja",
+          "text": "「GHOSTLINE」1話\n\n素人がどこまでAIを使ってアニメを作れるかを追求してみた作品です。\n脚本・映像・編集・音声すべて1人で作成してます。\n12話まである程度の構想を決めています。\n\n製作時間\n構想から完成まで1カ月（生成、編集2週間弱）…",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "An original anime action pilot (GHOSTLINE ep. 1) with a city, a helicopter and a cold antagonist, but the frames show no clear twist or payoff, so the hook is hard to put in one sentence."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Cut and ordered shots with subtitled dialogue make it an edited episode, but it opens a planned 12-part series and the frames cannot show whether it lands as a short on its own."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean, consistent anime rendering across close-ups, cloud vistas and city aerials, with no visible warping or garbled text and a legible English subtitle."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters and world appear to be the author's own, but the look is the familiar glossy AI-anime default."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Anime fans would get the cinematic action-pilot feel, though without a payoff or gag it is less likely to be passed on widely."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2131955814504227015",
+      "url": "https://x.com/Arata_Fukoe/status/2131955814504227015",
+      "handle": "Arata_Fukoe",
+      "author": "Arata Fukoe\n@Arata_Fukoe\n·\n21h",
+      "publishedAt": "2026-12-13T03:34:10.000Z",
+      "likes": 70,
+      "views": 3244,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The post says no video-generation AI was used (動画生成AI未使用) and calls the 4DGS capture a verification test, so this is a technique test of volumetric-captured dancers in a subway car, not a finished generative-AI short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2132032184437637246",
+      "url": "https://x.com/akuai33/status/2132032184437637246",
+      "handle": "akuai33",
+      "author": "JIN\n@akuai33\n·\n16h",
+      "publishedAt": "2026-12-13T08:37:38.000Z",
+      "likes": 6522,
+      "views": 2272793,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto not-original: The poster says outright that this table-tennis anime clip is not original: they copied the style and video of another creator, KF (\"オリジナルではないです！Originalは…KFさんより\"), and the post opens by naming the models (\"Kling 4.5 x Astra 6.3\") over frames that carry the KlingAI 4.5 Preview watermark, so it reads as an imitation and model test rather than the author's own short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2132074789275930798",
+      "url": "https://x.com/kuri_matsu1/status/2132074789275930798",
+      "handle": "kuri_matsu1",
+      "author": "栗松\n@kuri_matsu1\n·\n13h",
+      "publishedAt": "2026-12-13T11:26:56.000Z",
+      "likes": 283,
+      "views": 24047,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-07",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo, not-original: The post pitches an 'AI side-hustle niche' (money-making bait) and shows a video from another account: the 'MECANORAMA' watermark on a Spanish-language turbo explainer, which the poster doesn't claim as their own.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo",
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2132083118677143699",
+      "url": "https://x.com/X_DimensionNews/status/2132083118677143699",
+      "handle": "X_DimensionNews",
+      "author": "X-Dimension | GANTZ AI Art\n@X_DimensionNews\n·\n13h",
+      "publishedAt": "2026-12-13T12:00:02.000Z",
+      "likes": 465,
+      "views": 21176,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-07",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work, out-of-scope: The post retells episode 1 of GANTZ, someone else's manga and anime, as a pop-up book, and the author says it is not an AI video but was drawn frame by frame by a program, so it is fan work with no generative AI.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work",
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2132120982747742533",
+      "url": "https://x.com/BeyondTheBoxCN/status/2132120982747742533",
+      "handle": "BeyondTheBoxCN",
+      "author": "黑箱之外\n@BeyondTheBoxCN\n·\n10h",
+      "publishedAt": "2026-12-13T14:30:29.000Z",
+      "likes": 873,
+      "views": 57603,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-07",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto not-original, out-of-scope: This is a repost of another developer's work (@yugen_matuni). It shows game attack VFX rendered in a C++ sandbox that an AI coded, which is AI-written code rendering a scene, not generative-AI video, and the post is framed as a tool or workflow showcase.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original",
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2132159777975292329",
+      "url": "https://x.com/MetacoGen/status/2132159777975292329",
+      "handle": "MetacoGen",
+      "author": "MΞTΛCO\n@MetacoGen\n·\n7h",
+      "publishedAt": "2026-12-13T17:04:39.000Z",
+      "likes": 63,
+      "views": 2256,
+      "capturedAt": "2026-12-14T01:00:33.182Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 27/40 → review. Weakest: idea 3 (A clear tense setup (a hoodied crook brings a bag of cash to a raccoon crime boss), but the frames show only the deal and a laugh, with no visible twist or payoff.); completeness 3 (The shots are cut and ordered from wide to close-up to a handshake, but it reads as a scene from the NOOK series rather than a self-contained short.)",
+      "draft": {
+        "id": "x-metacogen-292329",
+        "name": "NOOK: The Raccoon Boss Deal",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/MetacoGen/status/2132159777975292329",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：在原创AI动作剧集NOOK中，用一场与浣熊黑帮老大的现金交易制造“他还能活着离开吗”的紧张感。素材：霓虹夜城的屋顶上，身穿紫色“NOO”连帽衫的爬行类角色带着一袋现金坐到浣熊老大面前；浣熊穿着子弹带背心，眯眼瞪视后张大嘴狂笑，最后两人握手，背景中还有持枪的手下。手法：先用全景交代场面和人物关系，再推到浣熊脸部特写，用眼神和大笑制造压迫感，最后切回全景收在握手上；全片角色造型、毛发质感和霓虹光调保持一致。",
+          "en": "Idea: In the original AI action series NOOK, a cash deal with a raccoon crime boss builds the tension of whether the hero will make it out alive. Elements: On a rooftop in a neon night city, a reptilian character in a purple \"NOO\" hoodie sits down before a raccoon boss with a bag of cash. The raccoon, in a bandolier vest, glares through narrowed eyes, then laughs with his mouth wide open, and the two finish with a handshake while an armed henchman waits in the background. Technique: A wide shot sets up the scene and who is who, then the edit pushes into close-ups of the raccoon's face so his glare and laugh build menace, before cutting back wide to land on the handshake. Character designs, fur texture and the neon palette stay consistent throughout."
+        },
+        "application": {
+          "zh": "角色叙事短片：先给全景，再用反派面部特写的眼神和大笑制造压迫感，最后切回全景收尾。",
+          "en": "Character-driven shorts: show the wide shot, build menace with close-ups of the villain's glare and laugh, then cut back wide to resolve."
+        },
+        "publisher": "MΞTΛCO (@MetacoGen)",
+        "kind": "social-post",
+        "designer": "MΞTΛCO",
+        "checkedAt": "2026-12-14",
+        "addedAt": "2026-12-14T01:01:30.198Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2132159777975292329",
+          "author": "MΞTΛCO",
+          "handle": "MetacoGen",
+          "date": "2026-12-13",
+          "lang": "en",
+          "text": "Not sure he's making it out of this one 😨",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 27,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A clear tense setup (a hoodied crook brings a bag of cash to a raccoon crime boss), but the frames show only the deal and a laugh, with no visible twist or payoff."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The shots are cut and ordered from wide to close-up to a handshake, but it reads as a scene from the NOOK series rather than a self-contained short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The characters, fur, costumes and neon night lighting stay consistent across all six frames, with no warping visible."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The author's own NOOK cast and grimy neon city; it has a stylised 3D feature-animation look but is tied to no existing franchise."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The menacing boss glare and big laugh read without context, though the full effect depends on the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-14T01:01:30.198Z"
+      },
+      "reviewedAt": "2026-12-14"
+    },
+    {
+      "id": "2131735821799809209",
+      "url": "https://x.com/Oriku175/status/2131735821799809209",
+      "handle": "Oriku175",
+      "author": "Oriku",
+      "publishedAt": "2026-12-12",
+      "likes": 226,
+      "capturedAt": "2026-12-13T06:30:00.000Z",
+      "query": "maintainer add (2026-12-13)",
+      "status": "published",
+      "entry": "x-oriku175-809209-02",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-12 (\"收录\") that overrides a below-floor score: the design rubric gave 26/45 with originality 2 (a grainy purple-blue-orange gradient with a pixel wordmark is a common look), so screening would reject it; the owner added it anyway. Do not treat this row as evidence that a 26 passes: it is an owner override, not an accept. One entry for picture 2 (the landing page, whose gradient funnel the scoring named as the one move of its own); the notes describe all five pictures. Oriku's own post, \"Exploring a visual identity\"; Fold here is a creative community with an early-access page, not the payments app of the same name, and the post does not say whether it is a client or a self-initiated concept; the \"®\" is the author's. English text, still pictures, no sign of generative AI in the text, so no ai flag. An earlier Oriku175 post was turned down in batch 6 (docs/research/2026-12-11-design-motion-batch-6.md) as weak work whose photos looked AI-made; that was a different post.",
+      "ownerOverride": {
+        "band": "reject",
+        "below": [
+          "originality"
+        ],
+        "decidedBy": "owner",
+        "at": "2026-12-12",
+        "reason": "The owner sent this post on 2026-12-12 and asked for it to be collected although its score is below the originality floor."
+      },
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The 'fluid gradient as creative flow' idea is pleasant but loose: only the funnel cut on the landing screen does anything with the 'fold' name. The other frames could carry almost any creative-community brand."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The grain texture and the pixel wordmark are clean. But the orbit diagram repeats the same placeholder line, 'Collaborate and get real feedback.', under all four labels, and the landing screen is a stock hero with three icon rows."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Grainy purple-blue-orange mesh gradients with a pixel monospace wordmark are a widely used look right now. Only the gradient pouring into a narrow stem between two curved panels feels like its own move."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Scored as extensibility: the gradient and pixel type carry over to a cover, a landing page, a gradient-filled logo and an orbit diagram. But every application is a screen or a square, with no print, packaging or motion shown."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One palette, one grain, one pixel and mono type pairing, and a light grey ground across all four frames. They clearly come from one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves to take away: masking the gradient inside a pixel wordmark, and cutting the page into two panels so the gradient pours down between them. The rest is familiar."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-13T06:30:00.000Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Grainy purple-blue-orange mesh gradients with a pixel monospace wordmark are a widely used look right now. Only the gradient pouring into a narrow stem between two curved panels feels like its own move.); concept 3 (The 'fluid gradient as creative flow' idea is pleasant but loose: only the funnel cut on the landing screen does anything with the 'fold' name. The other frames could carry almost any creative-community brand.) Kept in the library only by the owner override recorded in ownerOverride.",
+        "input": "the post's first 4 of 5 pictures at X's medium size",
+        "by": "maintainer add 2026-12-13, design rubric (claude -p, screening-rubric.mjs)"
+      }
+    },
+    {
+      "id": "2122245790441853033",
+      "url": "https://x.com/hero_you__key/status/2122245790441853033",
+      "handle": "hero_you__key",
+      "author": "HERO\n@hero_you__key\n·\nNov 16",
+      "publishedAt": "2026-11-16T08:30:00.000Z",
+      "likes": 334,
+      "views": 5182,
+      "capturedAt": "2026-12-13T01:00:22.220Z",
+      "query": "(from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-13",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The frames are Fortnite gameplay from a Kurashiki Prop Hunt map, plus one photo of daruma dolls, with no generative AI imagery; it is a personal game-play update promoting a tourism map, not an AI-made short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-13T01:01:19.755Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "2127351927390507173",
+      "url": "https://x.com/PUNPUNinuhime/status/2127351927390507173",
+      "handle": "PUNPUNinuhime",
+      "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art\n@PUNPUNinuhime\n·\nNov 30",
+      "publishedAt": "2026-11-30T10:39:58.000Z",
+      "likes": 78,
+      "views": 13372,
+      "capturedAt": "2026-12-13T01:00:22.220Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-13",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post text is labelled 《PR》, a Japanese sponsorship disclosure like #ad, and names Migoo AI as the tool it was made with, so this is a sponsored creator post even though the frames show an original chibi action short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-13T01:01:19.755Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "2131313061071843636",
+      "url": "https://x.com/firstshot_kaka/status/2131313061071843636",
+      "handle": "firstshot_kaka",
+      "author": "FIRST SHOT\n@firstshot_kaka\n·\nDec 11",
+      "publishedAt": "2026-12-11T09:00:06.000Z",
+      "likes": 168,
+      "views": 32232,
+      "capturedAt": "2026-12-13T01:00:22.220Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-06",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: This is a talking-head message from the editor-in-chief launching the FIRST SHOT AI anime channel. It promotes the channel rather than telling a story, and its frames show a real person filmed in front of a white backdrop, not a generated short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-13T01:01:19.755Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "2131338011795484678",
+      "url": "https://x.com/aiinuepi/status/2131338011795484678",
+      "handle": "aiinuepi",
+      "author": "えぴ@AIイッヌえぴ\n@aiinuepi\n·\nDec 11",
+      "publishedAt": "2026-12-11T10:39:15.000Z",
+      "likes": 157,
+      "views": 2575,
+      "capturedAt": "2026-12-13T01:00:22.220Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-06",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: A sponsored Pollo AI showcase: every frame carries a 'POLLO AI / POLLO MCP IN CLAUDE' badge, and half the frames are a workflow walkthrough of the tool's chat interface (estimate, generate, Elements), so the post is about selling the tool, not about the Chihuahua short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-13T01:01:19.755Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "2131349924449222682",
+      "url": "https://x.com/blackright0/status/2131349924449222682",
+      "handle": "blackright0",
+      "author": "black（黔騎士)\n@blackright0\n·\nDec 11",
+      "publishedAt": "2026-12-11T11:26:35.000Z",
+      "likes": 878,
+      "views": 560396,
+      "capturedAt": "2026-12-13T01:00:22.220Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-06",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto not-original: The post reads like a news roundup of another creator's AI music video (the AI artist \"nova_popstar\"'s MV \"The Unknown\", with a credit to \"Jason…\"), reporting its budget and reception in an aggregator \"【悲報】…wwww\" style, so the poster is not the confirmed maker.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-13T01:01:19.755Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "2131482917377638439",
+      "url": "https://x.com/pt5films/status/2131482917377638439",
+      "handle": "pt5films",
+      "author": "Mike Miller\n@pt5films\n·\nDec 12",
+      "publishedAt": "2026-12-11T20:15:03.000Z",
+      "likes": 352,
+      "views": 8356,
+      "capturedAt": "2026-12-13T01:00:22.220Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-06",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto fan-work: The post calls itself a fan AI animation of Aragorn from The Lord of the Rings, so its main character belongs to someone else's franchise, and it also offers a free AI film challenge by DM in return for likes and retweets.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-12-13T01:01:19.755Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "2131549642278281398",
+      "url": "https://x.com/k_matsumaru/status/2131549642278281398",
+      "handle": "k_matsumaru",
+      "author": "松丸 彗吾(keigo matsumaru)\n@k_matsumaru\n·\nDec 12",
+      "publishedAt": "2026-12-12T00:40:11.000Z",
+      "likes": 348,
+      "views": 19481,
+      "capturedAt": "2026-12-13T01:00:22.220Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-13",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto promo: The post is a model test whose point is the model itself ('Kling 4.5 Preview試してみました', a 45-second one-shot generation praised for style consistency and smoothness, with the KlingAI 4.5 Preview watermark in every frame), not a finished short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-13T01:01:19.755Z"
+      },
+      "reviewedAt": "2026-12-13"
+    },
+    {
+      "id": "2117196199493329402",
+      "url": "https://x.com/Prettyoddtype/status/2117196199493329402",
+      "handle": "Prettyoddtype",
+      "author": "팟",
+      "publishedAt": "2026-11-02",
+      "likes": 511,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-prettyoddtype-329402-01",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The Korean title '내 이름을 불러줘' and 'Call My Name' rise together on one diagonal like a voice calling out, so the two scripts read as a single cry."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The Hangul and Latin share stroke contrast, flame-like spur terminals and a chalky dry-brush texture; the type credits sit small and tidy in the corner."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Custom Hangul lettering with blackletter-like spikes, slanted to match a flowing Latin script, is a hand-made treatment rather than an off-the-shelf face."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The title dominates at once and the small credits block clearly comes second; the diagonal moves the eye from the bottom left to the top right."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One white chalk texture, one sky blue and one angle tie the two scripts into a single lockup."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to make Hangul and Latin lettering match through shared terminals, slant and texture, and how a single diagonal can carry a bilingual title."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The Korean title '내 이름을 불러줘' and 'Call My Name' rise together on one diagonal like a voice calling out, so the two scripts read as a single cry.); craft 4 (The Hangul and Latin share stroke contrast, flame-like spur terminals and a chalky dry-brush texture; the type credits sit small and tidy in the corner.)",
+        "input": "the post's 1 of 1 picture at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2118769478100230357",
+      "url": "https://x.com/motionigor/status/2118769478100230357",
+      "handle": "motionigor",
+      "author": "Igor",
+      "publishedAt": "2026-11-06",
+      "likes": 361,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-motionigor-230357",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Two cards with one job each: the big percentage and the glasses-left line show progress, and the glass card holds one ml value and the + button, so the main action is obvious."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tick rulers, the rolling blurred digits, the small ml unit and the minus button greyed out until something is logged are all deliberate, though the glasses-left count sometimes lags the percentage (4 left at both 38% and 50%)."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "A ruler sets the glass size, which updates the 'Start with a 500 ml glass' prompt and later the count of glasses left, and each tap on + fills the bar and rolls the percentage, so every input shows its result straight away."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both cards share the tick-ruler language, type scale, corner radius and black round buttons, and the only colour is the fill as it deepens toward blue."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Reusable patterns: let the user set the size of one unit, log it with +, and restate the goal in those units ('6 glasses of 500 ml left'), with rolling digits marking the change."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar tracker and stepper layout made distinct by using a ruler for both the progress bar and the size picker."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (A familiar tracker and stepper layout made distinct by using a ruler for both the progress bar and the size picker.); clarity 4 (Two cards with one job each: the big percentage and the glasses-left line show progress, and the glass card holds one ml value and the + button, so the main action is obvious.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2121477594462007708",
+      "url": "https://x.com/HiroQuazu/status/2121477594462007708",
+      "handle": "HiroQuazu",
+      "author": "Hirokazu Matsuda｜松田洋和",
+      "publishedAt": "2026-11-14",
+      "likes": 902,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-hiroquazu-007708-01",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Each piece has one clear idea: on the PAMPA cover the title's kana double as a face on a yellow shape, the GHOST flyer builds its letters out of drawn objects, and the 音信 cover pairs a dot scatter with a band of hand-printed shapes."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The vertical author names sit exactly in the cover's fan of lines, the bilingual grid on the coursebook is precise, paper colours are chosen with care, and the hand-drawn lettering on the flyer stays light and even."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Kana handled as facial marks, a title spelled out of illustrated objects, and a band of block-printed shapes across a quiet cover are all fresh moves, not template work."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each piece reads title first, then contributors or dates: the big GHOST letters, then the large WORKSHOP 12/12 date column, then the body text."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Four different clients, yet one hand shows in all of them: confident flat colour, a lot of air, and Japanese and Latin type set together with restraint."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: run vertical names along the lines that divide a shape, and spell a display title out of illustrated objects so the type becomes the picture."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 38/45 → accept. Weakest: concept 4 (Each piece has one clear idea: on the PAMPA cover the title's kana double as a face on a yellow shape, the GHOST flyer builds its letters out of drawn objects, and the 音信 cover pairs a dot scatter with a band of hand-printed shapes.); originality 4 (Kana handled as facial marks, a title spelled out of illustrated objects, and a band of block-printed shapes across a quiet cover are all fresh moves, not template work.)",
+        "input": "the post's 4 of 4 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2121946186710122641",
+      "url": "https://x.com/iino_design/status/2121946186710122641",
+      "handle": "iino_design",
+      "author": "いいの | デザイナー",
+      "publishedAt": "2026-11-15",
+      "likes": 452,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "rejected",
+      "reason": "Veto not-original: The post just says \"Poster design archive\" and never claims the work. The four club flyers look like different designers made them, and the WOMB CLUTCH 2023 flyer looks like a low-resolution capture of a real venue's flyer, so the poster can't be confirmed as the maker.",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Veto not-original: The post just says \"Poster design archive\" and never claims the work. The four club flyers look like different designers made them, and the WOMB CLUTCH 2023 flyer looks like a low-resolution capture of a real venue's flyer, so the poster can't be confirmed as the maker.",
+        "input": "the post's 4 of 4 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2122260872638935409",
+      "url": "https://x.com/flopdesign/status/2122260872638935409",
+      "handle": "flopdesign",
+      "author": "フロップデザイン⌘フォントデザイナー",
+      "publishedAt": "2026-11-16",
+      "likes": 1154,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through it: the letters become puffy, cuddly creatures with faces, taken from line to surface to solid, and the 3D-printed object makes the type something you can hold."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The inflated forms are smooth and consistent, the faces are placed with restraint and the hundreds of repeated glyphs hold up as a pattern; the award letter covering the middle hides some of the detail."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Making Japanese kana into plush characters with faces, then 3D-printing them, is an unusual and personal type language, not a stock 3D inflate look."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The award letter sits on top and takes the eye first; the work underneath reads through the layered panels (pattern, 3D model, '3D PRINTED') rather than as one clean presentation."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same soft white forms, dot eyes and red-and-white palette run across the glyph set, the pattern, the model render and the printed object."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away the line→surface→solid progression of one typeface, and how to give glyphs character with minimal dot faces while keeping the letters readable."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The award letter sits on top and takes the eye first; the work underneath reads through the layered panels (pattern, 3D model, '3D PRINTED') rather than as one clean presentation.); concept 4 (One clear idea runs through it: the letters become puffy, cuddly creatures with faces, taken from line to surface to solid, and the 3D-printed object makes the type something you can hold.)",
+        "input": "the post's 1 of 1 picture at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "entry": "x-flopdesign-935409-01"
+    },
+    {
+      "id": "2122315677625454963",
+      "url": "https://x.com/glamgraph_d/status/2122315677625454963",
+      "handle": "glamgraph_d",
+      "author": "林 こうき",
+      "publishedAt": "2026-11-16",
+      "likes": 2023,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-glamgraph_d-454963-02",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 2; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 43,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "A book of Japanese words with unusual etymologies, each hand-lettered so the letterform acts out its own meaning or origin. The idea holds on every page."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Heavy custom letterforms sit beside tidy vertical columns of small etymology text. Each spread balances solid black against pale grey paper, and the stroke joins look finished."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "Every word gets its own lettering idea: checkerboard strokes for 市松, jagged edges, sweeping kana. It reads as one person's work, nothing like a stock typeface."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The huge lettered word comes first and the small vertical etymology note second, so every spread reads in that order at a glance."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One black ink on grey paper with the same note layout throughout. The cover reuses the inside lettering as white on silver, so the shapes change but the system stays."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two moves to take away: shape the strokes of a word from its meaning or origin, and set each display word with a small, consistent note beside it."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 43/45 → accept. Weakest: hierarchy 4 (The huge lettered word comes first and the small vertical etymology note second, so every spread reads in that order at a glance.); consistency 4 (One black ink on grey paper with the same note layout throughout. The cover reuses the inside lettering as white on silver, so the shapes change but the system stays.)",
+        "input": "the post's 4 of 7 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2122590822000623987",
+      "url": "https://x.com/Min_the_/status/2122590822000623987",
+      "handle": "Min_the_",
+      "author": "min",
+      "publishedAt": "2026-11-17",
+      "likes": 359,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-min_the_-623987-01",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through it: generous round counters that overlap into OO, OOO and ∞ ligatures, so the word 'Zoom' looks like it is zooming."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The high-contrast hairline strokes, tight fitting and ligatures (fi, fl, ff, ft) are consistent and hold up close; a few joins in the lowercase look slightly uneven."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Contextual alternates that chain round letters into interlocking rings and an infinity sign are a fresh take on the Didone-style display face."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The specimen moves from the big 'Zoom! ZOOM!' headline to a statement, then the full character set, then a word list, so it reads in a clear order."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same stroke contrast and round geometry run across caps, lowercase, punctuation and the word list in all three specimen sheets."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how ligatures can carry a typeface's concept, and how a word list set in the face shows off its rhythm."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea runs through it: generous round counters that overlap into OO, OOO and ∞ ligatures, so the word 'Zoom' looks like it is zooming.); craft 4 (The high-contrast hairline strokes, tight fitting and ligatures (fi, fl, ff, ft) are consistent and hold up close; a few joins in the lowercase look slightly uneven.)",
+        "input": "the post's 4 of 6 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2122747827700813885",
+      "url": "https://x.com/sashabirukoff/status/2122747827700813885",
+      "handle": "sashabirukoff",
+      "author": "sasha birukoff",
+      "publishedAt": "2026-11-17",
+      "likes": 187,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The spreadsheet cell drives the whole system: the mark is a cell with a notched corner, and the 'Infinite Cells' graphic stacks 2D rectangles into bursting towers that stand for endless rows."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The guideline pages sit on a tight hairline grid; the Atacama serif and Neue Montreal sans are paired with exact size and tracking specs, and the opacity steps and icon tiles are evenly built."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The Infinite Cells radial towers are a fresh graphic device, but the pages around them follow the familiar Swiss-style tech-brand guideline look in black, white and one electric blue."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "As an identity it extends well: the cell mark, the cell graphics and the grid-like icons are all built from one rectangle, and they already show up across web type, layout dividers and iconography."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All six spreads use the same colours, the same type pair and the same grid, so they read as the work of one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two things to take away: turning the product's basic unit (the cell) into a scalable 2D 'pseudo-3D' graphic with Chaotic and Grid variants, and a serif display face set against a neutral sans to make a technical product feel warmer."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (The Infinite Cells radial towers are a fresh graphic device, but the pages around them follow the familiar Swiss-style tech-brand guideline look in black, white and one electric blue.); concept 4 (The spreadsheet cell drives the whole system: the mark is a cell with a notched corner, and the 'Infinite Cells' graphic stacks 2D rectangles into bursting towers that stand for endless rows.)",
+        "input": "the post's 1 of 1 picture at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "entry": "x-sashabirukoff-813885-01"
+    },
+    {
+      "id": "2123441221783675222",
+      "url": "https://x.com/helloharuko/status/2123441221783675222",
+      "handle": "helloharuko",
+      "author": "Haruko Hayakawa",
+      "publishedAt": "2026-11-19",
+      "likes": 442,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea you can say in a sentence: everyday produce turned into 3D-rendered cross-stitch, where each X stitch is a pixel, so the pictures sit between craft and pixel art."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The stitches have real thread volume, overlap and soft shadow, and the colour sampling keeps the leaf veins, florets and highlights readable; the jagged silhouette edges are part of the medium."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Turning images into stitches and pixels is a known effect, and the author says it is not revolutionary; rendering the threads as solid 3D objects is the fresher part."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each picture is a single object on white, so the subject and the stitch texture read at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All four pictures use the same grid, the same stitch geometry and a plain white ground; the stitches get thicker on the banana and the chilli, which shows the thread-thickness setting."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows a reusable procedural method: sample an image onto a grid and place a 3D cross on each cell, with the grid size and thread thickness as settings."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (Turning images into stitches and pixels is a known effect, and the author says it is not revolutionary; rendering the threads as solid 3D objects is the fresher part.); concept 4 (One idea you can say in a sentence: everyday produce turned into 3D-rendered cross-stitch, where each X stitch is a pixel, so the pictures sit between craft and pixel art.)",
+        "input": "the post's 4 of 4 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "entry": "x-helloharuko-675222-02"
+    },
+    {
+      "id": "2125380470569341388",
+      "url": "https://x.com/luruke/status/2125380470569341388",
+      "handle": "luruke",
+      "author": "Luigi De Rosa",
+      "publishedAt": "2026-11-25",
+      "likes": 1169,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-luruke-341388",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A single clear idea: a 3D felt-tip pen writes your words in real handwriting, with every stroke predicted live by a small model running in the browser."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The orange pen has a branded barrel and a soft cast shadow, the blue, red and black ink has varied stroke weight on lined paper, and the toolbar is quiet; some strokes come out as scrawls ('cwd', 'lmgi')."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using a pen-movement model to drive a physical-looking pen in WebGL is a fresh treatment for generative text, unlike the usual chat-box or typewriter demos."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The pen tip and the growing lines of writing hold the eye, a grey ghost word shows what comes next, and the small icon row stays out of the way."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The paper, pen, ink colours and minimal controls stay one tactile stationery system in every frame."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: tie a rendered object to model output so AI feels physical, and preview the next word as a faint ghost before the ink draws it."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A single clear idea: a 3D felt-tip pen writes your words in real handwriting, with every stroke predicted live by a small model running in the browser.); craft 4 (The orange pen has a branded barrel and a soft cast shadow, the blue, red and black ink has varied stroke weight on lined paper, and the toolbar is quiet; some strokes come out as scrawls ('cwd', 'lmgi').)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2125470560297853391",
+      "url": "https://x.com/d_obana/status/2125470560297853391",
+      "handle": "d_obana",
+      "author": "尾花 大輔",
+      "publishedAt": "2026-11-25",
+      "likes": 3217,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "reviewedAt": "2026-12-13",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: a summer heat haze (kagerou) shown as a crisp 'CLEAR' weight and a melting 'HAZE' weight that rises behind it like a shimmering reflection."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The thin Art Nouveau-leaning display caps are drawn consistently, the HAZE glyphs keep each letter's skeleton while they warp, and the grain gradient and small corner captions are placed with care."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Turning a weather effect into a second weight of the font, rather than a filter over it, is an unusual approach to type design."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The alphabet in the centre reads first, the faint HAZE layer comes second, and the vertical CLEAR/HAZE labels and corner captions frame the specimen without competing."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The green-blue haze gradient, the grain and the wavering glyphs all express the same heat shimmer, and the captions follow one grid."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: build a font's 'weights' as states of one phenomenon, and lay the variant behind the base set so the specimen itself shows the effect."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: a summer heat haze (kagerou) shown as a crisp 'CLEAR' weight and a melting 'HAZE' weight that rises behind it like a shimmering reflection.); craft 4 (The thin Art Nouveau-leaning display caps are drawn consistently, the HAZE glyphs keep each letter's skeleton while they warp, and the grain gradient and small corner captions are placed with care.)",
+        "input": "the post's 1 of 1 picture at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "entry": "x-d_obana-853391-01"
+    },
+    {
+      "id": "2125610497278103955",
+      "url": "https://x.com/mynameis_bean_/status/2125610497278103955",
+      "handle": "mynameis_bean_",
+      "author": "콩",
+      "publishedAt": "2026-11-25",
+      "likes": 223,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-mynameis_bean_-103955-03",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 3; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One clear idea, the name 愛花 written in fluttering ribbons, echoes the bows and lace on the cover so the title and the gift-wrapped photobook read as one thing."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Strokes become ribbons that twist to show front and back with believable folds, and the satin ribbon in pink, white and yellow lies cleanly on the lace heart; the small credit type is plain but tidy."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "CJK lettering built from real ribbon is uncommon: it is cursive brush lettering turned into a physical object rather than a font set on a cover."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The ribbon title on the lace heart pulls the eye first, then the cover image and the small '佐野愛花 photo archive' credit line, and the copy and visuals carry the same sweet, gift-like mood."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Pink and coral ribbon, white lace and pastel tones run across the cover, the bow binding and the lettering, so the title sits naturally in the illustration's world."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "The process is laid out step by step: pencil sketch, single-line vector, a ribbon outline showing front and back faces, colour, then real ribbons arranged and photographed."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (Strokes become ribbons that twist to show front and back with believable folds, and the satin ribbon in pink, white and yellow lies cleanly on the lace heart; the small credit type is plain but tidy.); originality 4 (CJK lettering built from real ribbon is uncommon: it is cursive brush lettering turned into a physical object rather than a font set on a cover.)",
+        "input": "the post's 3 of 3 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2125683741590999321",
+      "url": "https://x.com/catelloo_/status/2125683741590999321",
+      "handle": "catelloo_",
+      "author": "catelloo",
+      "publishedAt": "2026-11-25",
+      "likes": 396,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-catelloo_-999321",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through every piece: a single parametric wheel that morphs through each rim type, shown as stills, macro shots and technical overlays."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The chrome renders are clean, with controlled reflections on a graphite gradient, and the spec-sheet overlays have neat callouts; a few blurred morph frames and the iridescent smear soften the finish."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Showing a home-built generator through its rims morphing from one to the next, with a blueprint HUD and an amber-on-violet hologram pass, is new for product CGI."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The wheel always sits at the centre and draws the eye first, but the HUD text is unreadable filler and doesn't explain the parameters."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The monochrome chrome, centred framing and spec-overlay language hold across the stills and the first two videos; the gold-and-violet hologram video shifts the palette but keeps the same system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: keyframing a parametric generator so one object morphs between designs, and using a technical spec overlay to frame a product reveal."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The wheel always sits at the centre and draws the eye first, but the HUD text is unreadable filler and doesn't explain the parameters.); concept 4 (One clear idea runs through every piece: a single parametric wheel that morphs through each rim type, shown as stills, macro shots and technical overlays.)",
+        "input": "nine frames of each of the post's 3 videos (3×3 sheets) and its 3 pictures",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128103445026808073",
+      "url": "https://x.com/takemeout/status/2128103445026808073",
+      "handle": "takemeout",
+      "author": "𝕻𝖆𝖚𝖑𝖆 𝕮𝖗𝖚𝖟",
+      "publishedAt": "2026-12-02",
+      "likes": 464,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-takemeout-808073-01",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A postcard set of Brazilian Portuguese words, each drawn in its own lettering style but all printed in the same two riso inks (fluorescent pink and green), so it reads as one playful family."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The close-ups hold up: the letter curves are smooth, the highlights and inlines sit cleanly, the green drop shades line up, and the overprint misregistration looks intended."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Bubbly 70s-style lettering is a known genre, but using where the two riso inks overlap as a third colour, and halftone pink for the sparkles, gives it a voice of its own."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "On every card the one word is the whole composition and reads at once; the small @thepaulacruz credit stays out of the way."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Every card uses the same two inks, the same paper, the same sparkle motif and the same green shadow, so they are clearly by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "There are clear riso moves to take away: a darker line where pink overprints green, halftone tints standing in for a lighter pink, and a flat offset shadow standing in for depth."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 39/45 → accept. Weakest: concept 4 (A postcard set of Brazilian Portuguese words, each drawn in its own lettering style but all printed in the same two riso inks (fluorescent pink and green), so it reads as one playful family.); originality 4 (Bubbly 70s-style lettering is a known genre, but using where the two riso inks overlap as a third colour, and halftone pink for the sparkles, gives it a voice of its own.)",
+        "input": "the post's 4 of 5 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128819136805630451",
+      "url": "https://x.com/SarialUmut/status/2128819136805630451",
+      "handle": "SarialUmut",
+      "author": "Umut",
+      "publishedAt": "2026-12-04",
+      "likes": 178,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-sarialumut-630451-01",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Each soil core or rock specimen sits inside a field of borehole-style readings, so the specimen and its data read as one geotech object; in picture 4 the figures react to the water dripping from the soil."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tight monospace grid, carefully set weights from faint to bold to boxed, and spot colour on single cells hold up close; the cut-out specimens sit cleanly in the space left for them."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using real-looking data tables as both texture and shape (stepped figure-ground blocks, columns of depth readings, a bar chart running down) is a fresh way to frame a photographed object."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The specimen reads first, then the brighter number paths and tinted cells, then the faint background readings."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All four pictures share one grid, one monospace face and one centred specimen; only the palette changes (black, cream, moss green, warm grey), so they are clearly one series."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: change type weight and cell fill within one dense number grid to draw shapes, and cut a negative-space frame into the data around a cut-out object."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (Each soil core or rock specimen sits inside a field of borehole-style readings, so the specimen and its data read as one geotech object; in picture 4 the figures react to the water dripping from the soil.); craft 4 (The tight monospace grid, carefully set weights from faint to bold to boxed, and spot colour on single cells hold up close; the cut-out specimens sit cleanly in the space left for them.)",
+        "input": "the post's 4 of 10 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129009812599939127",
+      "url": "https://x.com/KarimBeyrouti/status/2129009812599939127",
+      "handle": "KarimBeyrouti",
+      "author": "Karim Beyrouti",
+      "publishedAt": "2026-12-05",
+      "likes": 485,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "review",
+      "reason": "held for review, 31/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-karimbeyrouti-939127",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Procedural IK house centipede",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/KarimBeyrouti/status/2129009812599939127",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用程序化 IK 在浏览器里实时还原家蚰蜒那种快得吓人的爬行。素材：米白细腿、棕色分节躯干、前后两对极长的鞭状触须；深炭灰的块状地形，镜头从侧面、俯视和斜角跟拍。手法：three.js + WebGPU 实时渲染，每条腿各自用 IK 找落脚点，交错迈步，贴着起伏的地形爬行；暗背景加低饱和配色，让纤细的腿成为画面焦点。",
+          "en": "Idea: rebuild a house centipede's alarmingly fast crawl in real time in the browser with procedural IK. Elements: thin off-white legs, a segmented brown body and very long whip antennae at both ends, on dark charcoal blocky terrain, filmed from side, top and three-quarter angles. Technique: three.js + WebGPU, every leg solves its own IK foothold and steps out of phase over the uneven ground; a dark, desaturated palette makes the fine legs the focus."
+        },
+        "application": {
+          "zh": "实时 3D 生物动画：每条腿单独用 IK 交错迈步，再配上细长的拖尾触须，就能做出可信的高速多足爬行",
+          "en": "Real-time 3D creature motion: per-leg IK with out-of-phase steps plus long trailing antennae make fast many-legged gaits believable"
+        },
+        "publisher": "Karim Beyrouti (@KarimBeyrouti)",
+        "kind": "social-post",
+        "designer": "Karim Beyrouti",
+        "checkedAt": "2026-12-12",
+        "addedAt": "2026-12-12T15:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129009812599939127",
+          "author": "Karim Beyrouti",
+          "handle": "KarimBeyrouti",
+          "date": "2026-12-05",
+          "lang": "en",
+          "text": "Another arthropod ! Procedural IK giant house centipede. These can span around 30 cm with legs and antennae, they are alarmingly fast.https://t.co/hd4SzJphKZ#threejs #WebGPU",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "One clear idea, a real house centipede rebuilt as a procedural walker, but it is a tech study with no framing beyond the creature itself."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Many legs placed by IK and long trailing antennae read as believable at speed, against a quiet dark blocky terrain that keeps attention on the gait; the body segments are simple."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Procedural IK creatures are a known genre in creative coding, but a fast many-legged real species in WebGPU is a less common subject."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "A single subject is centred on a dark ground so the eye goes straight to it, with nothing else to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Muted bone-and-brown creature, charcoal terrain and the camera language stay the same across all frames."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how per-leg IK with staggered stepping and thin whip antennae sells fast arthropod motion in real-time WebGPU."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (One clear idea, a real house centipede rebuilt as a procedural walker, but it is a tech study with no framing beyond the creature itself.); originality 3 (Procedural IK creatures are a known genre in creative coding, but a fast many-legged real species in WebGPU is a less common subject.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129500831213130101",
+      "url": "https://x.com/aosorayuri24/status/2129500831213130101",
+      "handle": "aosorayuri24",
+      "author": "れい亜✧コミティア158【ろ65b】",
+      "publishedAt": "2026-12-06",
+      "likes": 1354,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-aosorayuri24-130101",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The title 'White Box Garden of Angels' and the cover line 'FOR OBSERVATION ONLY / Observe, and let them be' become physical: die-cut windows let the reader peek at the small angels as if through the glass of a terrarium."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Blind-embossed swirls, foil title type, clean die-cut windows lined up with the illustrations behind them, and tracing-paper interleaves are all handled carefully. The phone video does not let you check registration up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Eight die-cut windows used as a storytelling device in a doujin artbook is a fresh use of print finishing. The look is not a production showcase that could belong to any book."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The large brushed '箱庭' title, the romanised subtitle and the English tagline form a clear reading order on the cover. Inside, white text pages with framed windows make the illustration the obvious focus."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The same pale aqua and clover-green palette, soft watercolour hand, white paper and window motif carry through from the cover to the end pages."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "There are clear takeaways: die-cut windows that reveal the next spread's art, tracing-paper interleaves that soften a reveal, and blind embossing that adds texture without adding colour."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 40/45 → accept. Weakest: craft 4 (Blind-embossed swirls, foil title type, clean die-cut windows lined up with the illustrations behind them, and tracing-paper interleaves are all handled carefully. The phone video does not let you check registration up close.); originality 4 (Eight die-cut windows used as a storytelling device in a doujin artbook is a fresh use of print finishing. The look is not a production showcase that could belong to any book.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet) and its 1 picture",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130610416296526171",
+      "url": "https://x.com/__i_hinata/status/2130610416296526171",
+      "handle": "__i_hinata",
+      "author": "日向曖",
+      "publishedAt": "2026-12-09",
+      "likes": 359,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-__i_hinata-526171-01",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One clear idea runs through every picture: text printed on water-soluble paper is broken up by a current of water, then lifted onto paper again, so reading and the flow of words become a physical loop."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The acrylic tank, the cool blue lighting, the close-ups of floating kana and the finished A2 prints all look deliberate; the scattered type on the panels balances empty space and clusters well, though the presentation sheets are plainly laid out."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "Using water flow as a typesetting engine, where dissolving paper leaves only the printed characters to drift and be re-captured, is a treatment rarely seen in typography."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each sheet reads in order: the apparatus, the title, the statement, then macro shots and the numbered process, with the finished prints last."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same blue light, the same broken-up text style and the same layout of photos with copy carry across all four sheets."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away two things: let a physical process (water, chance) do the layout, and break up the statement text itself so the presentation shows the same idea as the work."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 40/45 → accept. Weakest: craft 4 (The acrylic tank, the cool blue lighting, the close-ups of floating kana and the finished A2 prints all look deliberate; the scattered type on the panels balances empty space and clusters well, though the presentation sheets are plainly laid out.); hierarchy 4 (Each sheet reads in order: the apparatus, the title, the statement, then macro shots and the numbered process, with the finished prints last.)",
+        "input": "the post's 4 of 10 pictures at X's medium size",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130618474284142692",
+      "url": "https://x.com/6HPMPLP6/status/2130618474284142692",
+      "handle": "6HPMPLP6",
+      "author": "大橋史｜おおはしし😀",
+      "publishedAt": "2026-12-09",
+      "likes": 472,
+      "capturedAt": "2026-12-12T15:00:00.000Z",
+      "query": "hand-curated design and motion batch 8 (2026-12-12)",
+      "status": "published",
+      "entry": "x-6hpmplp6-142692",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea runs through it: a single square splits into four, and light ('光') appears in the gaps between them. It grows into a woven grid of light and then closes on the mark, matching the line 'MAKE YOUR UNIVERSE'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The geometry is exact, the vertical Japanese copy is set quietly with plenty of white space, and the switches between white and purple fields are clean. The frames suggest calm, deliberate timing."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using the gaps between square modules as the light source is a distinctive, low-key way to animate an identity, and it does not look like a stock logo-reveal template."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The module could plausibly become patterns, a textile-like grid and full-bleed colour fields. That makes it likely to carry onto print, signage and screens."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "It uses one purple, one lilac light tone, one module and one type voice from the first frame to the last."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to build a whole motion language from a single mark's negative space: split, scatter, tile, weave, then resolve back to the mark."
+          }
+        },
+        "at": "2026-12-12T15:00:00.000Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (One idea runs through it: a single square splits into four, and light ('光') appears in the gaps between them. It grows into a woven grid of light and then closes on the mark, matching the line 'MAKE YOUR UNIVERSE'.); craft 4 (The geometry is exact, the vertical Japanese copy is set quietly with plenty of white space, and the switches between white and purple fields are clean. The frames suggest calm, deliberate timing.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
     {
       "id": "2122555609719718044",
       "url": "https://x.com/Andrew_McGivern/status/2122555609719718044",
@@ -19103,6 +20806,56 @@
       }
     },
     {
+      "id": "2119720404960903540",
+      "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
+      "handle": "uxuisavitskiy",
+      "author": "Anton Savitskiy",
+      "publishedAt": "2026-11-09",
+      "capturedAt": "2026-11-11T08:04:00Z",
+      "query": "library entry x-uxuisavitskiy-903540 (added 2026-11-11 via recent.design; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-12: a blurry handheld phone recording of a screen, no finished design or motion piece; library entry x-uxuisavitskiy-903540 taken down",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "One clear idea, spending shown as hours of work, runs through every screen, from the 155h dot ring to each category card, and it is easy to remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Colour-coded glowing cards, large hour numbers with the euro amount small underneath, and a carousel that lights up the matching part of the dot ring all look deliberate, though the phone recording is too soft to check fine spacing."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Measuring spending in hours of work, shown with a ring of dots instead of red bars or a pie chart, is not something banking apps usually do."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The total hours come first, then one category card, then the detailed list (yoga 3h 34min with the euro amount below), so the reading order is clear straight away."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every category uses the same dark base, colour-tinted glow card and dot-ring highlight, and the detail screen keeps the same look."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two things to take away: show money in a unit the user feels (hours of work), and keep bad news gentle with soft colour glows instead of red numbers."
+          }
+        },
+        "at": "2026-12-03T07:07:19.807Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (Colour-coded glowing cards, large hour numbers with the euro amount small underneath, and a carousel that lights up the matching part of the dot ring all look deliberate, though the phone recording is too soft to check fine spacing.); originality 4 (Measuring spending in hours of work, shown with a ring of dots instead of red bars or a pie chart, is not something banking apps usually do.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03"
+      }
+    },
+    {
       "id": "2119620961255514378",
       "url": "https://x.com/tanglele0318/status/2119620961255514378",
       "handle": "tanglele0318",
@@ -19330,6 +21083,62 @@
       }
     },
     {
+      "id": "2112573858754494746",
+      "url": "https://x.com/MSchwaibold/status/2112573858754494746",
+      "handle": "MSchwaibold",
+      "author": "Marvin Schwaibold",
+      "publishedAt": "2026-10-20",
+      "capturedAt": "2026-11-02T12:30:25+08:00",
+      "query": "library entry x-mschwaibold-494746 (added 2026-11-02; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-12: a handheld phone recording of a shader experiment, not a finished piece; library entry x-mschwaibold-494746 taken down",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Realistic grass shaders are familiar in creative coding; running one live on a phone with a tactile wind control is a fresher setting but not a new treatment."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The full-bleed field puts the eye on the grass first, with a single 'Wind' control and a thumbnail picker for presets, though the small labels are hard to read."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Presets and live views share one rounded-card frame and a single green palette, but the variant grid and the final view feel like separate experiments."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Shows how procedural noise and clumping can fake real grass, and how one parameter (wind) turns a shader into a toy you can touch."
+          }
+        },
+        "at": "2026-12-03T10:24:44.858Z",
+        "reason": "Score 27/45 → review. Weakest: concept 3 (One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it.); craft 3 (The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03, calibrated rubric",
+        "previous": {
+          "band": "review",
+          "total": 27,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
       "id": "2113035998405841352",
       "url": "https://x.com/rickyretouch/status/2113035998405841352",
       "handle": "rickyretouch",
@@ -19446,6 +21255,63 @@
           "total": 22,
           "vetoes": [],
           "by": "library re-score 2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "2112507370496741468",
+      "url": "https://x.com/24QWapp/status/2112507370496741468",
+      "handle": "24QWapp",
+      "author": "24:QW ✧ cute widget app",
+      "publishedAt": "2026-10-20",
+      "capturedAt": "2026-11-02T11:41:08+08:00",
+      "query": "library entry x-24qwapp-741468 (added 2026-11-02; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-12: a blurry handheld phone recording of an app, filmed outdoors, posted as work in progress (\"wip core pack\"); library entry x-24qwapp-741468 taken down",
+      "reviewedAt": "2026-12-12",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 3,
+            "reason": "The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The playful sticker look holds together and the pill buttons are clean, but the frames are blurry phone footage and the small text and overlapping parts can't be judged up close."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Dragging the pack with a finger seems to move it and the stickers around it, which makes the purchase feel physical, but no feedback or state change can be seen beyond that."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "One collage look runs across all the elements on this single screen; there is no second screen to compare."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A widget-pack store made as a tactile collectible pack with sticker clutter is an unusual take on an in-app purchase screen."
+          }
+        },
+        "at": "2026-12-04T04:08:17.046Z",
+        "reason": "Score 27/45 → review. Weakest: learnability 2 (A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use.); clarity 3 (The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy.)",
+        "input": "6-frame contact sheet (x-media.json video) + post text",
+        "by": "product-UI re-score 2026-12-04 (product rubric)",
+        "previous": {
+          "rubric": "design",
+          "band": "review",
+          "total": 32,
+          "vetoes": [],
+          "by": "library re-score 2026-12-03, calibrated rubric"
         }
       }
     },
@@ -19570,1224 +21436,6 @@
           ],
           "by": "library re-score 2026-12-03"
         }
-      }
-    },
-    {
-      "id": "2119720404960903540",
-      "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
-      "handle": "uxuisavitskiy",
-      "author": "Anton Savitskiy",
-      "publishedAt": "2026-11-09",
-      "capturedAt": "2026-11-11T08:04:00Z",
-      "query": "library entry x-uxuisavitskiy-903540 (added 2026-11-11 via recent.design; row added at takedown)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-12: a blurry handheld phone recording of a screen, no finished design or motion piece; library entry x-uxuisavitskiy-903540 taken down",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 39,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "One clear idea, spending shown as hours of work, runs through every screen, from the 155h dot ring to each category card, and it is easy to remember."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Colour-coded glowing cards, large hour numbers with the euro amount small underneath, and a carousel that lights up the matching part of the dot ring all look deliberate, though the phone recording is too soft to check fine spacing."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Measuring spending in hours of work, shown with a ring of dots instead of red bars or a pie chart, is not something banking apps usually do."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The total hours come first, then one category card, then the detailed list (yoga 3h 34min with the euro amount below), so the reading order is clear straight away."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Every category uses the same dark base, colour-tinted glow card and dot-ring highlight, and the detail screen keeps the same look."
-          },
-          "learnability": {
-            "score": 5,
-            "reason": "Two things to take away: show money in a unit the user feels (hours of work), and keep bad news gentle with soft colour glows instead of red numbers."
-          }
-        },
-        "at": "2026-12-03T07:07:19.807Z",
-        "reason": "Score 39/45 → accept. Weakest: craft 4 (Colour-coded glowing cards, large hour numbers with the euro amount small underneath, and a carousel that lights up the matching part of the dot ring all look deliberate, though the phone recording is too soft to check fine spacing.); originality 4 (Measuring spending in hours of work, shown with a ring of dots instead of red bars or a pie chart, is not something banking apps usually do.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03"
-      }
-    },
-    {
-      "id": "2112507370496741468",
-      "url": "https://x.com/24QWapp/status/2112507370496741468",
-      "handle": "24QWapp",
-      "author": "24:QW ✧ cute widget app",
-      "publishedAt": "2026-10-20",
-      "capturedAt": "2026-11-02T11:41:08+08:00",
-      "query": "library entry x-24qwapp-741468 (added 2026-11-02; row added at takedown)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-12: a blurry handheld phone recording of an app, filmed outdoors, posted as work in progress (\"wip core pack\"); library entry x-24qwapp-741468 taken down",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "product",
-        "band": "review",
-        "total": 27,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "clarity": {
-            "score": 3,
-            "reason": "The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "The playful sticker look holds together and the pill buttons are clean, but the frames are blurry phone footage and the small text and overlapping parts can't be judged up close."
-          },
-          "interaction": {
-            "score": 3,
-            "reason": "Dragging the pack with a finger seems to move it and the stickers around it, which makes the purchase feel physical, but no feedback or state change can be seen beyond that."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "One collage look runs across all the elements on this single screen; there is no second screen to compare."
-          },
-          "learnability": {
-            "score": 2,
-            "reason": "A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "A widget-pack store made as a tactile collectible pack with sticker clutter is an unusual take on an in-app purchase screen."
-          }
-        },
-        "at": "2026-12-04T04:08:17.046Z",
-        "reason": "Score 27/45 → review. Weakest: learnability 2 (A trading-card-pack reveal with a limited-run counter is a known pattern, and a product designer gets little here they could apply to clarity or ease of use.); clarity 3 (The pack in the middle, the 1989/10000 counter and the two buy buttons (6 vs 12 new widgets) show what the screen is for, but stickers and badges overlap the counter and the small copy, so it is busy.)",
-        "input": "6-frame contact sheet (x-media.json video) + post text",
-        "by": "product-UI re-score 2026-12-04 (product rubric)",
-        "previous": {
-          "rubric": "design",
-          "band": "review",
-          "total": 32,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03, calibrated rubric"
-        }
-      }
-    },
-    {
-      "id": "2112573858754494746",
-      "url": "https://x.com/MSchwaibold/status/2112573858754494746",
-      "handle": "MSchwaibold",
-      "author": "Marvin Schwaibold",
-      "publishedAt": "2026-10-20",
-      "capturedAt": "2026-11-02T12:30:25+08:00",
-      "query": "library entry x-mschwaibold-494746 (added 2026-11-02; row added at takedown)",
-      "status": "rejected",
-      "reason": "owner takedown 2026-12-12: a handheld phone recording of a shader experiment, not a finished piece; library entry x-mschwaibold-494746 taken down",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 27,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Realistic grass shaders are familiar in creative coding; running one live on a phone with a tactile wind control is a fresher setting but not a new treatment."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The full-bleed field puts the eye on the grass first, with a single 'Wind' control and a thumbnail picker for presets, though the small labels are hard to read."
-          },
-          "consistency": {
-            "score": 3,
-            "reason": "Presets and live views share one rounded-card frame and a single green palette, but the variant grid and the final view feel like separate experiments."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Shows how procedural noise and clumping can fake real grass, and how one parameter (wind) turns a shader into a toy you can touch."
-          }
-        },
-        "at": "2026-12-03T10:24:44.858Z",
-        "reason": "Score 27/45 → review. Weakest: concept 3 (One clear idea, a living grass field in your hand driven by a wind control, but it is a shader study and has no wider design concept around it.); craft 3 (The procedural grass reads convincingly as clumped tussocks with soft depth, but much of the field turns to blur and the UI around it is a bare pill slider on a plain frame.)",
-        "input": "12-frame contact sheet",
-        "by": "library re-score 2026-12-03, calibrated rubric",
-        "previous": {
-          "band": "review",
-          "total": 27,
-          "vetoes": [],
-          "by": "library re-score 2026-12-03"
-        }
-      }
-    },
-    {
-      "id": "2122315677625454963",
-      "url": "https://x.com/glamgraph_d/status/2122315677625454963",
-      "handle": "glamgraph_d",
-      "author": "林 こうき",
-      "publishedAt": "2026-11-16",
-      "likes": 2023,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-glamgraph_d-454963-02",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 2; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 43,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "A book of Japanese words with unusual etymologies, each hand-lettered so the letterform acts out its own meaning or origin. The idea holds on every page."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "Heavy custom letterforms sit beside tidy vertical columns of small etymology text. Each spread balances solid black against pale grey paper, and the stroke joins look finished."
-          },
-          "originality": {
-            "score": 5,
-            "reason": "Every word gets its own lettering idea: checkerboard strokes for 市松, jagged edges, sweeping kana. It reads as one person's work, nothing like a stock typeface."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The huge lettered word comes first and the small vertical etymology note second, so every spread reads in that order at a glance."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "One black ink on grey paper with the same note layout throughout. The cover reuses the inside lettering as white on silver, so the shapes change but the system stays."
-          },
-          "learnability": {
-            "score": 5,
-            "reason": "Two moves to take away: shape the strokes of a word from its meaning or origin, and set each display word with a small, consistent note beside it."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 43/45 → accept. Weakest: hierarchy 4 (The huge lettered word comes first and the small vertical etymology note second, so every spread reads in that order at a glance.); consistency 4 (One black ink on grey paper with the same note layout throughout. The cover reuses the inside lettering as white on silver, so the shapes change but the system stays.)",
-        "input": "the post's 4 of 7 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2130610416296526171",
-      "url": "https://x.com/__i_hinata/status/2130610416296526171",
-      "handle": "__i_hinata",
-      "author": "日向曖",
-      "publishedAt": "2026-12-09",
-      "likes": 359,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-__i_hinata-526171-01",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 1; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 40,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "One clear idea runs through every picture: text printed on water-soluble paper is broken up by a current of water, then lifted onto paper again, so reading and the flow of words become a physical loop."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The acrylic tank, the cool blue lighting, the close-ups of floating kana and the finished A2 prints all look deliberate; the scattered type on the panels balances empty space and clusters well, though the presentation sheets are plainly laid out."
-          },
-          "originality": {
-            "score": 5,
-            "reason": "Using water flow as a typesetting engine, where dissolving paper leaves only the printed characters to drift and be re-captured, is a treatment rarely seen in typography."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Each sheet reads in order: the apparatus, the title, the statement, then macro shots and the numbered process, with the finished prints last."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The same blue light, the same broken-up text style and the same layout of photos with copy carry across all four sheets."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "You can take away two things: let a physical process (water, chance) do the layout, and break up the statement text itself so the presentation shows the same idea as the work."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 40/45 → accept. Weakest: craft 4 (The acrylic tank, the cool blue lighting, the close-ups of floating kana and the finished A2 prints all look deliberate; the scattered type on the panels balances empty space and clusters well, though the presentation sheets are plainly laid out.); hierarchy 4 (Each sheet reads in order: the apparatus, the title, the statement, then macro shots and the numbered process, with the finished prints last.)",
-        "input": "the post's 4 of 10 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2129500831213130101",
-      "url": "https://x.com/aosorayuri24/status/2129500831213130101",
-      "handle": "aosorayuri24",
-      "author": "れい亜✧コミティア158【ろ65b】",
-      "publishedAt": "2026-12-06",
-      "likes": 1354,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-aosorayuri24-130101",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 40,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "The title 'White Box Garden of Angels' and the cover line 'FOR OBSERVATION ONLY / Observe, and let them be' become physical: die-cut windows let the reader peek at the small angels as if through the glass of a terrarium."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Blind-embossed swirls, foil title type, clean die-cut windows lined up with the illustrations behind them, and tracing-paper interleaves are all handled carefully. The phone video does not let you check registration up close."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Eight die-cut windows used as a storytelling device in a doujin artbook is a fresh use of print finishing. The look is not a production showcase that could belong to any book."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The large brushed '箱庭' title, the romanised subtitle and the English tagline form a clear reading order on the cover. Inside, white text pages with framed windows make the illustration the obvious focus."
-          },
-          "consistency": {
-            "score": 5,
-            "reason": "The same pale aqua and clover-green palette, soft watercolour hand, white paper and window motif carry through from the cover to the end pages."
-          },
-          "learnability": {
-            "score": 5,
-            "reason": "There are clear takeaways: die-cut windows that reveal the next spread's art, tracing-paper interleaves that soften a reveal, and blind embossing that adds texture without adding colour."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 40/45 → accept. Weakest: craft 4 (Blind-embossed swirls, foil title type, clean die-cut windows lined up with the illustrations behind them, and tracing-paper interleaves are all handled carefully. The phone video does not let you check registration up close.); originality 4 (Eight die-cut windows used as a storytelling device in a doujin artbook is a fresh use of print finishing. The look is not a production showcase that could belong to any book.)",
-        "input": "nine frames of each of the post's 1 video (3×3 sheet) and its 1 picture",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2128103445026808073",
-      "url": "https://x.com/takemeout/status/2128103445026808073",
-      "handle": "takemeout",
-      "author": "𝕻𝖆𝖚𝖑𝖆 𝕮𝖗𝖚𝖟",
-      "publishedAt": "2026-12-02",
-      "likes": 464,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-takemeout-808073-01",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 1; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 39,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "A postcard set of Brazilian Portuguese words, each drawn in its own lettering style but all printed in the same two riso inks (fluorescent pink and green), so it reads as one playful family."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "The close-ups hold up: the letter curves are smooth, the highlights and inlines sit cleanly, the green drop shades line up, and the overprint misregistration looks intended."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Bubbly 70s-style lettering is a known genre, but using where the two riso inks overlap as a third colour, and halftone pink for the sparkles, gives it a voice of its own."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "On every card the one word is the whole composition and reads at once; the small @thepaulacruz credit stays out of the way."
-          },
-          "consistency": {
-            "score": 5,
-            "reason": "Every card uses the same two inks, the same paper, the same sparkle motif and the same green shadow, so they are clearly by one hand."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "There are clear riso moves to take away: a darker line where pink overprints green, halftone tints standing in for a lighter pink, and a flat offset shadow standing in for depth."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 39/45 → accept. Weakest: concept 4 (A postcard set of Brazilian Portuguese words, each drawn in its own lettering style but all printed in the same two riso inks (fluorescent pink and green), so it reads as one playful family.); originality 4 (Bubbly 70s-style lettering is a known genre, but using where the two riso inks overlap as a third colour, and halftone pink for the sparkles, gives it a voice of its own.)",
-        "input": "the post's 4 of 5 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2125610497278103955",
-      "url": "https://x.com/mynameis_bean_/status/2125610497278103955",
-      "handle": "mynameis_bean_",
-      "author": "콩",
-      "publishedAt": "2026-11-25",
-      "likes": 223,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-mynameis_bean_-103955-03",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 3; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 39,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 5,
-            "reason": "One clear idea, the name 愛花 written in fluttering ribbons, echoes the bows and lace on the cover so the title and the gift-wrapped photobook read as one thing."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Strokes become ribbons that twist to show front and back with believable folds, and the satin ribbon in pink, white and yellow lies cleanly on the lace heart; the small credit type is plain but tidy."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "CJK lettering built from real ribbon is uncommon: it is cursive brush lettering turned into a physical object rather than a font set on a cover."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The ribbon title on the lace heart pulls the eye first, then the cover image and the small '佐野愛花 photo archive' credit line, and the copy and visuals carry the same sweet, gift-like mood."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Pink and coral ribbon, white lace and pastel tones run across the cover, the bow binding and the lettering, so the title sits naturally in the illustration's world."
-          },
-          "learnability": {
-            "score": 5,
-            "reason": "The process is laid out step by step: pencil sketch, single-line vector, a ribbon outline showing front and back faces, colour, then real ribbons arranged and photographed."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 39/45 → accept. Weakest: craft 4 (Strokes become ribbons that twist to show front and back with believable folds, and the satin ribbon in pink, white and yellow lies cleanly on the lace heart; the small credit type is plain but tidy.); originality 4 (CJK lettering built from real ribbon is uncommon: it is cursive brush lettering turned into a physical object rather than a font set on a cover.)",
-        "input": "the post's 3 of 3 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2121477594462007708",
-      "url": "https://x.com/HiroQuazu/status/2121477594462007708",
-      "handle": "HiroQuazu",
-      "author": "Hirokazu Matsuda｜松田洋和",
-      "publishedAt": "2026-11-14",
-      "likes": 902,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-hiroquazu-007708-01",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 1; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 38,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "Each piece has one clear idea: on the PAMPA cover the title's kana double as a face on a yellow shape, the GHOST flyer builds its letters out of drawn objects, and the 音信 cover pairs a dot scatter with a band of hand-printed shapes."
-          },
-          "craft": {
-            "score": 5,
-            "reason": "The vertical author names sit exactly in the cover's fan of lines, the bilingual grid on the coursebook is precise, paper colours are chosen with care, and the hand-drawn lettering on the flyer stays light and even."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Kana handled as facial marks, a title spelled out of illustrated objects, and a band of block-printed shapes across a quiet cover are all fresh moves, not template work."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Each piece reads title first, then contributors or dates: the big GHOST letters, then the large WORKSHOP 12/12 date column, then the body text."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Four different clients, yet one hand shows in all of them: confident flat colour, a lot of air, and Japanese and Latin type set together with restraint."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two moves to take away: run vertical names along the lines that divide a shape, and spell a display title out of illustrated objects so the type becomes the picture."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 38/45 → accept. Weakest: concept 4 (Each piece has one clear idea: on the PAMPA cover the title's kana double as a face on a yellow shape, the GHOST flyer builds its letters out of drawn objects, and the 音信 cover pairs a dot scatter with a band of hand-printed shapes.); originality 4 (Kana handled as facial marks, a title spelled out of illustrated objects, and a band of block-printed shapes across a quiet cover are all fresh moves, not template work.)",
-        "input": "the post's 4 of 4 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2130618474284142692",
-      "url": "https://x.com/6HPMPLP6/status/2130618474284142692",
-      "handle": "6HPMPLP6",
-      "author": "大橋史｜おおはしし😀",
-      "publishedAt": "2026-12-09",
-      "likes": 472,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-6hpmplp6-142692",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 37,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One idea runs through it: a single square splits into four, and light ('光') appears in the gaps between them. It grows into a woven grid of light and then closes on the mark, matching the line 'MAKE YOUR UNIVERSE'."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The geometry is exact, the vertical Japanese copy is set quietly with plenty of white space, and the switches between white and purple fields are clean. The frames suggest calm, deliberate timing."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Using the gaps between square modules as the light source is a distinctive, low-key way to animate an identity, and it does not look like a stock logo-reveal template."
-          },
-          "extensibility": {
-            "score": 4,
-            "reason": "The module could plausibly become patterns, a textile-like grid and full-bleed colour fields. That makes it likely to carry onto print, signage and screens."
-          },
-          "consistency": {
-            "score": 5,
-            "reason": "It uses one purple, one lilac light tone, one module and one type voice from the first frame to the last."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "It shows how to build a whole motion language from a single mark's negative space: split, scatter, tile, weave, then resolve back to the mark."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 37/45 → accept. Weakest: concept 4 (One idea runs through it: a single square splits into four, and light ('光') appears in the gaps between them. It grows into a woven grid of light and then closes on the mark, matching the line 'MAKE YOUR UNIVERSE'.); craft 4 (The geometry is exact, the vertical Japanese copy is set quietly with plenty of white space, and the switches between white and purple fields are clean. The frames suggest calm, deliberate timing.)",
-        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2128819136805630451",
-      "url": "https://x.com/SarialUmut/status/2128819136805630451",
-      "handle": "SarialUmut",
-      "author": "Umut",
-      "publishedAt": "2026-12-04",
-      "likes": 178,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-sarialumut-630451-01",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 1; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 36,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "Each soil core or rock specimen sits inside a field of borehole-style readings, so the specimen and its data read as one geotech object; in picture 4 the figures react to the water dripping from the soil."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The tight monospace grid, carefully set weights from faint to bold to boxed, and spot colour on single cells hold up close; the cut-out specimens sit cleanly in the space left for them."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Using real-looking data tables as both texture and shape (stepped figure-ground blocks, columns of depth readings, a bar chart running down) is a fresh way to frame a photographed object."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The specimen reads first, then the brighter number paths and tinted cells, then the faint background readings."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "All four pictures share one grid, one monospace face and one centred specimen; only the palette changes (black, cream, moss green, warm grey), so they are clearly one series."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two moves to take away: change type weight and cell fill within one dense number grid to draw shapes, and cut a negative-space frame into the data around a cut-out object."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 36/45 → accept. Weakest: concept 4 (Each soil core or rock specimen sits inside a field of borehole-style readings, so the specimen and its data read as one geotech object; in picture 4 the figures react to the water dripping from the soil.); craft 4 (The tight monospace grid, carefully set weights from faint to bold to boxed, and spot colour on single cells hold up close; the cut-out specimens sit cleanly in the space left for them.)",
-        "input": "the post's 4 of 10 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2122590822000623987",
-      "url": "https://x.com/Min_the_/status/2122590822000623987",
-      "handle": "Min_the_",
-      "author": "min",
-      "publishedAt": "2026-11-17",
-      "likes": 359,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-min_the_-623987-01",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 1; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 36,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea runs through it: generous round counters that overlap into OO, OOO and ∞ ligatures, so the word 'Zoom' looks like it is zooming."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The high-contrast hairline strokes, tight fitting and ligatures (fi, fl, ff, ft) are consistent and hold up close; a few joins in the lowercase look slightly uneven."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Contextual alternates that chain round letters into interlocking rings and an infinity sign are a fresh take on the Didone-style display face."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The specimen moves from the big 'Zoom! ZOOM!' headline to a statement, then the full character set, then a word list, so it reads in a clear order."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The same stroke contrast and round geometry run across caps, lowercase, punctuation and the word list in all three specimen sheets."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "It shows how ligatures can carry a typeface's concept, and how a word list set in the face shows off its rhythm."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea runs through it: generous round counters that overlap into OO, OOO and ∞ ligatures, so the word 'Zoom' looks like it is zooming.); craft 4 (The high-contrast hairline strokes, tight fitting and ligatures (fi, fl, ff, ft) are consistent and hold up close; a few joins in the lowercase look slightly uneven.)",
-        "input": "the post's 4 of 6 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2125380470569341388",
-      "url": "https://x.com/luruke/status/2125380470569341388",
-      "handle": "luruke",
-      "author": "Luigi De Rosa",
-      "publishedAt": "2026-11-25",
-      "likes": 1169,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-luruke-341388",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 36,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "A single clear idea: a 3D felt-tip pen writes your words in real handwriting, with every stroke predicted live by a small model running in the browser."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The orange pen has a branded barrel and a soft cast shadow, the blue, red and black ink has varied stroke weight on lined paper, and the toolbar is quiet; some strokes come out as scrawls ('cwd', 'lmgi')."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Using a pen-movement model to drive a physical-looking pen in WebGL is a fresh treatment for generative text, unlike the usual chat-box or typewriter demos."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The pen tip and the growing lines of writing hold the eye, a grey ghost word shows what comes next, and the small icon row stays out of the way."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The paper, pen, ink colours and minimal controls stay one tactile stationery system in every frame."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two moves to take away: tie a rendered object to model output so AI feels physical, and preview the next word as a faint ghost before the ink draws it."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 36/45 → accept. Weakest: concept 4 (A single clear idea: a 3D felt-tip pen writes your words in real handwriting, with every stroke predicted live by a small model running in the browser.); craft 4 (The orange pen has a branded barrel and a soft cast shadow, the blue, red and black ink has varied stroke weight on lined paper, and the toolbar is quiet; some strokes come out as scrawls ('cwd', 'lmgi').)",
-        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2117196199493329402",
-      "url": "https://x.com/Prettyoddtype/status/2117196199493329402",
-      "handle": "Prettyoddtype",
-      "author": "팟",
-      "publishedAt": "2026-11-02",
-      "likes": 511,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-prettyoddtype-329402-01",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "note": "One entry for picture 1; the notes describe the post's pictures.",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 36,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The Korean title '내 이름을 불러줘' and 'Call My Name' rise together on one diagonal like a voice calling out, so the two scripts read as a single cry."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The Hangul and Latin share stroke contrast, flame-like spur terminals and a chalky dry-brush texture; the type credits sit small and tidy in the corner."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Custom Hangul lettering with blackletter-like spikes, slanted to match a flowing Latin script, is a hand-made treatment rather than an off-the-shelf face."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The title dominates at once and the small credits block clearly comes second; the diagonal moves the eye from the bottom left to the top right."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "One white chalk texture, one sky blue and one angle tie the two scripts into a single lockup."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "It shows how to make Hangul and Latin lettering match through shared terminals, slant and texture, and how a single diagonal can carry a bilingual title."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 36/45 → accept. Weakest: concept 4 (The Korean title '내 이름을 불러줘' and 'Call My Name' rise together on one diagonal like a voice calling out, so the two scripts read as a single cry.); craft 4 (The Hangul and Latin share stroke contrast, flame-like spur terminals and a chalky dry-brush texture; the type credits sit small and tidy in the corner.)",
-        "input": "the post's 1 of 1 picture at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2125683741590999321",
-      "url": "https://x.com/catelloo_/status/2125683741590999321",
-      "handle": "catelloo_",
-      "author": "catelloo",
-      "publishedAt": "2026-11-25",
-      "likes": 396,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-catelloo_-999321",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea runs through every piece: a single parametric wheel that morphs through each rim type, shown as stills, macro shots and technical overlays."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The chrome renders are clean, with controlled reflections on a graphite gradient, and the spec-sheet overlays have neat callouts; a few blurred morph frames and the iridescent smear soften the finish."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Showing a home-built generator through its rims morphing from one to the next, with a blueprint HUD and an amber-on-violet hologram pass, is new for product CGI."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The wheel always sits at the centre and draws the eye first, but the HUD text is unreadable filler and doesn't explain the parameters."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The monochrome chrome, centred framing and spec-overlay language hold across the stills and the first two videos; the gold-and-violet hologram video shifts the palette but keeps the same system."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two moves to take away: keyframing a parametric generator so one object morphs between designs, and using a technical spec overlay to frame a product reveal."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The wheel always sits at the centre and draws the eye first, but the HUD text is unreadable filler and doesn't explain the parameters.); concept 4 (One clear idea runs through every piece: a single parametric wheel that morphs through each rim type, shown as stills, macro shots and technical overlays.)",
-        "input": "nine frames of each of the post's 3 videos (3×3 sheets) and its 3 pictures",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2118769478100230357",
-      "url": "https://x.com/motionigor/status/2118769478100230357",
-      "handle": "motionigor",
-      "author": "Igor",
-      "publishedAt": "2026-11-06",
-      "likes": 361,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-motionigor-230357",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "product",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "clarity": {
-            "score": 4,
-            "reason": "Two cards with one job each: the big percentage and the glasses-left line show progress, and the glass card holds one ml value and the + button, so the main action is obvious."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The tick rulers, the rolling blurred digits, the small ml unit and the minus button greyed out until something is logged are all deliberate, though the glasses-left count sometimes lags the percentage (4 left at both 38% and 50%)."
-          },
-          "interaction": {
-            "score": 4,
-            "reason": "A ruler sets the glass size, which updates the 'Start with a 500 ml glass' prompt and later the count of glasses left, and each tap on + fills the bar and rolls the percentage, so every input shows its result straight away."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Both cards share the tick-ruler language, type scale, corner radius and black round buttons, and the only colour is the fill as it deepens toward blue."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Reusable patterns: let the user set the size of one unit, log it with +, and restate the goal in those units ('6 glasses of 500 ml left'), with rolling digits marking the change."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "A familiar tracker and stepper layout made distinct by using a ruler for both the progress bar and the size picker."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 35/45 → accept. Weakest: originality 3 (A familiar tracker and stepper layout made distinct by using a ruler for both the progress bar and the size picker.); clarity 4 (Two cards with one job each: the big percentage and the glasses-left line show progress, and the glass card holds one ml value and the + button, so the main action is obvious.)",
-        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2123441221783675222",
-      "url": "https://x.com/helloharuko/status/2123441221783675222",
-      "handle": "helloharuko",
-      "author": "Haruko Hayakawa",
-      "publishedAt": "2026-11-19",
-      "likes": 442,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "reviewedAt": "2026-12-13",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 34,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One idea you can say in a sentence: everyday produce turned into 3D-rendered cross-stitch, where each X stitch is a pixel, so the pictures sit between craft and pixel art."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The stitches have real thread volume, overlap and soft shadow, and the colour sampling keeps the leaf veins, florets and highlights readable; the jagged silhouette edges are part of the medium."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Turning images into stitches and pixels is a known effect, and the author says it is not revolutionary; rendering the threads as solid 3D objects is the fresher part."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "Each picture is a single object on white, so the subject and the stitch texture read at once."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "All four pictures use the same grid, the same stitch geometry and a plain white ground; the stitches get thicker on the banana and the chilli, which shows the thread-thickness setting."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "It shows a reusable procedural method: sample an image onto a grid and place a 3D cross on each cell, with the grid size and thread thickness as settings."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 34/45 → accept. Weakest: originality 3 (Turning images into stitches and pixels is a known effect, and the author says it is not revolutionary; rendering the threads as solid 3D objects is the fresher part.); concept 4 (One idea you can say in a sentence: everyday produce turned into 3D-rendered cross-stitch, where each X stitch is a pixel, so the pictures sit between craft and pixel art.)",
-        "input": "the post's 4 of 4 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      },
-      "entry": "x-helloharuko-675222-02"
-    },
-    {
-      "id": "2122747827700813885",
-      "url": "https://x.com/sashabirukoff/status/2122747827700813885",
-      "handle": "sashabirukoff",
-      "author": "sasha birukoff",
-      "publishedAt": "2026-11-17",
-      "likes": 187,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "reviewedAt": "2026-12-13",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 34,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "The spreadsheet cell drives the whole system: the mark is a cell with a notched corner, and the 'Infinite Cells' graphic stacks 2D rectangles into bursting towers that stand for endless rows."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The guideline pages sit on a tight hairline grid; the Atacama serif and Neue Montreal sans are paired with exact size and tracking specs, and the opacity steps and icon tiles are evenly built."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "The Infinite Cells radial towers are a fresh graphic device, but the pages around them follow the familiar Swiss-style tech-brand guideline look in black, white and one electric blue."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "As an identity it extends well: the cell mark, the cell graphics and the grid-like icons are all built from one rectangle, and they already show up across web type, layout dividers and iconography."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "All six spreads use the same colours, the same type pair and the same grid, so they read as the work of one hand."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two things to take away: turning the product's basic unit (the cell) into a scalable 2D 'pseudo-3D' graphic with Chaotic and Grid variants, and a serif display face set against a neutral sans to make a technical product feel warmer."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 34/45 → accept. Weakest: originality 3 (The Infinite Cells radial towers are a fresh graphic device, but the pages around them follow the familiar Swiss-style tech-brand guideline look in black, white and one electric blue.); concept 4 (The spreadsheet cell drives the whole system: the mark is a cell with a notched corner, and the 'Infinite Cells' graphic stacks 2D rectangles into bursting towers that stand for endless rows.)",
-        "input": "the post's 1 of 1 picture at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      },
-      "entry": "x-sashabirukoff-813885-01"
-    },
-    {
-      "id": "2122260872638935409",
-      "url": "https://x.com/flopdesign/status/2122260872638935409",
-      "handle": "flopdesign",
-      "author": "フロップデザイン⌘フォントデザイナー",
-      "publishedAt": "2026-11-16",
-      "likes": 1154,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "reviewedAt": "2026-12-13",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 35,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea runs through it: the letters become puffy, cuddly creatures with faces, taken from line to surface to solid, and the 3D-printed object makes the type something you can hold."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The inflated forms are smooth and consistent, the faces are placed with restraint and the hundreds of repeated glyphs hold up as a pattern; the award letter covering the middle hides some of the detail."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Making Japanese kana into plush characters with faces, then 3D-printing them, is an unusual and personal type language, not a stock 3D inflate look."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "The award letter sits on top and takes the eye first; the work underneath reads through the layered panels (pattern, 3D model, '3D PRINTED') rather than as one clean presentation."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The same soft white forms, dot eyes and red-and-white palette run across the glyph set, the pattern, the model render and the printed object."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "You can take away the line→surface→solid progression of one typeface, and how to give glyphs character with minimal dot faces while keeping the letters readable."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The award letter sits on top and takes the eye first; the work underneath reads through the layered panels (pattern, 3D model, '3D PRINTED') rather than as one clean presentation.); concept 4 (One clear idea runs through it: the letters become puffy, cuddly creatures with faces, taken from line to surface to solid, and the 3D-printed object makes the type something you can hold.)",
-        "input": "the post's 1 of 1 picture at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      },
-      "entry": "x-flopdesign-935409-01"
-    },
-    {
-      "id": "2125470560297853391",
-      "url": "https://x.com/d_obana/status/2125470560297853391",
-      "handle": "d_obana",
-      "author": "尾花 大輔",
-      "publishedAt": "2026-11-25",
-      "likes": 3217,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "reviewedAt": "2026-12-13",
-      "decidedBy": "owner",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "accept",
-        "total": 36,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 4,
-            "reason": "One clear idea: a summer heat haze (kagerou) shown as a crisp 'CLEAR' weight and a melting 'HAZE' weight that rises behind it like a shimmering reflection."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "The thin Art Nouveau-leaning display caps are drawn consistently, the HAZE glyphs keep each letter's skeleton while they warp, and the grain gradient and small corner captions are placed with care."
-          },
-          "originality": {
-            "score": 4,
-            "reason": "Turning a weather effect into a second weight of the font, rather than a filter over it, is an unusual approach to type design."
-          },
-          "hierarchy": {
-            "score": 4,
-            "reason": "The alphabet in the centre reads first, the faint HAZE layer comes second, and the vertical CLEAR/HAZE labels and corner captions frame the specimen without competing."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "The green-blue haze gradient, the grain and the wavering glyphs all express the same heat shimmer, and the captions follow one grid."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "Two moves to take away: build a font's 'weights' as states of one phenomenon, and lay the variant behind the base set so the specimen itself shows the effect."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: a summer heat haze (kagerou) shown as a crisp 'CLEAR' weight and a melting 'HAZE' weight that rises behind it like a shimmering reflection.); craft 4 (The thin Art Nouveau-leaning display caps are drawn consistently, the HAZE glyphs keep each letter's skeleton while they warp, and the grain gradient and small corner captions are placed with care.)",
-        "input": "the post's 1 of 1 picture at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      },
-      "entry": "x-d_obana-853391-01"
-    },
-    {
-      "id": "2129009812599939127",
-      "url": "https://x.com/KarimBeyrouti/status/2129009812599939127",
-      "handle": "KarimBeyrouti",
-      "author": "Karim Beyrouti",
-      "publishedAt": "2026-12-05",
-      "likes": 485,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "review",
-      "reason": "held for review, 31/45 on the design rubric: review band",
-      "draft": {
-        "id": "x-karimbeyrouti-939127",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Procedural IK house centipede",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/KarimBeyrouti/status/2129009812599939127",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用程序化 IK 在浏览器里实时还原家蚰蜒那种快得吓人的爬行。素材：米白细腿、棕色分节躯干、前后两对极长的鞭状触须；深炭灰的块状地形，镜头从侧面、俯视和斜角跟拍。手法：three.js + WebGPU 实时渲染，每条腿各自用 IK 找落脚点，交错迈步，贴着起伏的地形爬行；暗背景加低饱和配色，让纤细的腿成为画面焦点。",
-          "en": "Idea: rebuild a house centipede's alarmingly fast crawl in real time in the browser with procedural IK. Elements: thin off-white legs, a segmented brown body and very long whip antennae at both ends, on dark charcoal blocky terrain, filmed from side, top and three-quarter angles. Technique: three.js + WebGPU, every leg solves its own IK foothold and steps out of phase over the uneven ground; a dark, desaturated palette makes the fine legs the focus."
-        },
-        "application": {
-          "zh": "实时 3D 生物动画：每条腿单独用 IK 交错迈步，再配上细长的拖尾触须，就能做出可信的高速多足爬行",
-          "en": "Real-time 3D creature motion: per-leg IK with out-of-phase steps plus long trailing antennae make fast many-legged gaits believable"
-        },
-        "publisher": "Karim Beyrouti (@KarimBeyrouti)",
-        "kind": "social-post",
-        "designer": "Karim Beyrouti",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2129009812599939127",
-          "author": "Karim Beyrouti",
-          "handle": "KarimBeyrouti",
-          "date": "2026-12-05",
-          "lang": "en",
-          "text": "Another arthropod ! Procedural IK giant house centipede. These can span around 30 cm with legs and antennae, they are alarmingly fast.https://t.co/hd4SzJphKZ#threejs #WebGPU",
-          "hasMedia": true
-        }
-      },
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "review",
-        "total": 31,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "One clear idea, a real house centipede rebuilt as a procedural walker, but it is a tech study with no framing beyond the creature itself."
-          },
-          "craft": {
-            "score": 4,
-            "reason": "Many legs placed by IK and long trailing antennae read as believable at speed, against a quiet dark blocky terrain that keeps attention on the gait; the body segments are simple."
-          },
-          "originality": {
-            "score": 3,
-            "reason": "Procedural IK creatures are a known genre in creative coding, but a fast many-legged real species in WebGPU is a less common subject."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "A single subject is centred on a dark ground so the eye goes straight to it, with nothing else to read."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "Muted bone-and-brown creature, charcoal terrain and the camera language stay the same across all frames."
-          },
-          "learnability": {
-            "score": 4,
-            "reason": "It shows how per-leg IK with staggered stepping and thin whip antennae sells fast arthropod motion in real-time WebGPU."
-          }
-        },
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Score 31/45 → review. Weakest: concept 3 (One clear idea, a real house centipede rebuilt as a procedural walker, but it is a tech study with no framing beyond the creature itself.); originality 3 (Procedural IK creatures are a known genre in creative coding, but a fast many-legged real species in WebGPU is a less common subject.)",
-        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2121946186710122641",
-      "url": "https://x.com/iino_design/status/2121946186710122641",
-      "handle": "iino_design",
-      "author": "いいの | デザイナー",
-      "publishedAt": "2026-11-15",
-      "likes": 452,
-      "capturedAt": "2026-12-12T15:00:00.000Z",
-      "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "rejected",
-      "reason": "Veto not-original: The post just says \"Poster design archive\" and never claims the work. The four club flyers look like different designers made them, and the WOMB CLUTCH 2023 flyer looks like a low-resolution capture of a real venue's flyer, so the poster can't be confirmed as the maker.",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": null,
-        "max": 45,
-        "vetoes": [
-          "not-original"
-        ],
-        "scores": {},
-        "at": "2026-12-12T15:00:00.000Z",
-        "reason": "Veto not-original: The post just says \"Poster design archive\" and never claims the work. The four club flyers look like different designers made them, and the WOMB CLUTCH 2023 flyer looks like a low-resolution capture of a real venue's flyer, so the poster can't be confirmed as the maker.",
-        "input": "the post's 4 of 4 pictures at X's medium size",
-        "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
-    },
-    {
-      "id": "2131735821799809209",
-      "url": "https://x.com/Oriku175/status/2131735821799809209",
-      "handle": "Oriku175",
-      "author": "Oriku",
-      "publishedAt": "2026-12-12",
-      "likes": 226,
-      "capturedAt": "2026-12-13T06:30:00.000Z",
-      "query": "maintainer add (2026-12-13)",
-      "status": "published",
-      "entry": "x-oriku175-809209-02",
-      "reviewedAt": "2026-12-13",
-      "decidedBy": "owner",
-      "note": "owner pick 2026-12-12 (\"收录\") that overrides a below-floor score: the design rubric gave 26/45 with originality 2 (a grainy purple-blue-orange gradient with a pixel wordmark is a common look), so screening would reject it; the owner added it anyway. Do not treat this row as evidence that a 26 passes: it is an owner override, not an accept. One entry for picture 2 (the landing page, whose gradient funnel the scoring named as the one move of its own); the notes describe all five pictures. Oriku's own post, \"Exploring a visual identity\"; Fold here is a creative community with an early-access page, not the payments app of the same name, and the post does not say whether it is a client or a self-initiated concept; the \"®\" is the author's. English text, still pictures, no sign of generative AI in the text, so no ai flag. An earlier Oriku175 post was turned down in batch 6 (docs/research/2026-12-11-design-motion-batch-6.md) as weak work whose photos looked AI-made; that was a different post.",
-      "ownerOverride": {
-        "band": "reject",
-        "below": [
-          "originality"
-        ],
-        "decidedBy": "owner",
-        "at": "2026-12-12",
-        "reason": "The owner sent this post on 2026-12-12 and asked for it to be collected although its score is below the originality floor."
-      },
-      "libraryScore": {
-        "rubric": "design",
-        "band": "reject",
-        "total": 26,
-        "max": 45,
-        "vetoes": [],
-        "scores": {
-          "concept": {
-            "score": 3,
-            "reason": "The 'fluid gradient as creative flow' idea is pleasant but loose: only the funnel cut on the landing screen does anything with the 'fold' name. The other frames could carry almost any creative-community brand."
-          },
-          "craft": {
-            "score": 3,
-            "reason": "The grain texture and the pixel wordmark are clean. But the orbit diagram repeats the same placeholder line, 'Collaborate and get real feedback.', under all four labels, and the landing screen is a stock hero with three icon rows."
-          },
-          "originality": {
-            "score": 2,
-            "reason": "Grainy purple-blue-orange mesh gradients with a pixel monospace wordmark are a widely used look right now. Only the gradient pouring into a narrow stem between two curved panels feels like its own move."
-          },
-          "hierarchy": {
-            "score": 3,
-            "reason": "Scored as extensibility: the gradient and pixel type carry over to a cover, a landing page, a gradient-filled logo and an orbit diagram. But every application is a screen or a square, with no print, packaging or motion shown."
-          },
-          "consistency": {
-            "score": 4,
-            "reason": "One palette, one grain, one pixel and mono type pairing, and a light grey ground across all four frames. They clearly come from one hand."
-          },
-          "learnability": {
-            "score": 3,
-            "reason": "Two moves to take away: masking the gradient inside a pixel wordmark, and cutting the page into two panels so the gradient pours down between them. The rest is familiar."
-          }
-        },
-        "below": [
-          "originality"
-        ],
-        "at": "2026-12-13T06:30:00.000Z",
-        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (Grainy purple-blue-orange mesh gradients with a pixel monospace wordmark are a widely used look right now. Only the gradient pouring into a narrow stem between two curved panels feels like its own move.); concept 3 (The 'fluid gradient as creative flow' idea is pleasant but loose: only the funnel cut on the landing screen does anything with the 'fold' name. The other frames could carry almost any creative-community brand.) Kept in the library only by the owner override recorded in ownerOverride.",
-        "input": "the post's first 4 of 5 pictures at X's medium size",
-        "by": "maintainer add 2026-12-13, design rubric (claude -p, screening-rubric.mjs)"
       }
     }
   ]
