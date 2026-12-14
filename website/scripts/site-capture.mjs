@@ -214,22 +214,26 @@ export function loaderOnly(dom, share) {
 
 // A screen below the first that shows only the page's own background (premotio, #487: screens two and three were empty grey
 // apart from a fixed tick rail and the cookie bar, and the site was scored 23/45 on that). `view` reads the window: the page's
-// background colour, and whether any text or picture is in view outside small fixed and sticky layers (a nav, a cookie bar, a rail)
-// and not faded out (each ancestor's opacity counts: reveal-on-scroll text waits at 0.001).
+// background colour, and whether any text or picture is in view outside fixed and sticky chrome (a nav, a cookie bar, a rail)
+// and not faded out (each ancestor's opacity counts, the root's too: reveal-on-scroll text waits at 0.001) or see-through.
+// A canvas does not count by its box: one that has not drawn shows the background, and the pixels already say whether it drew.
 const view = `(() => {
   const vw = innerWidth, vh = innerHeight, seen = new Map();
   const solid = c => { const m = /rgba?\\(([^)]+)\\)/.exec(c); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return a > 0.5 ? [r, g, b] : null; };
   const bg = solid(getComputedStyle(document.body).backgroundColor) ?? solid(getComputedStyle(document.documentElement).backgroundColor) ?? [255, 255, 255];
-  // Chrome is text or a picture whose nearest positioned box is small and sits in a fixed or sticky layer: a nav, a cookie bar
-  // (premotio's lives in a window-sized fixed layer), a rail. A pinned stage (a fixed layer filling the window, as scroll-pinning
-  // libraries make) holds the page itself. Content is also neither hidden nor faded below 0.1 by itself or an ancestor.
-  const small = el => { const r = el.getBoundingClientRect(); return r.width * r.height < vw * vh / 2; };
+  const alphaOf = c => { const m = /rgba?\\(([^)]+)\\)/.exec(c ?? ''); if (!m) return 1; const a = m[1].split(/[ ,/]+/).filter(Boolean)[3]; return a == null ? 1 : parseFloat(a) / (String(a).endsWith('%') ? 100 : 1); };
+  // Chrome is text or a picture in a fixed or sticky layer whose nearest positioned box is a band along an edge of the window:
+  // a nav along the top, a cookie bar along the bottom (premotio's lives in a window-sized fixed layer), a rail down one side.
+  // Anything else in a pinned stage (a fixed layer filling the window, as scroll-pinning libraries make), a centred heading
+  // included, is the page itself. Content is also neither hidden nor faded below 0.1 by itself or an ancestor.
+  const band = el => { const r = el.getBoundingClientRect();
+    return (r.height <= vh * 0.25 && (r.top <= vh * 0.12 || r.bottom >= vh * 0.88)) || (r.width <= vw * 0.1 && (r.left <= vw * 0.05 || r.right >= vw * 0.95)); };
   const inFlow = el => { if (seen.has(el)) return seen.get(el); let ok = true, alpha = 1, box = null, pinned = false;
-    for (let p = el; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); alpha *= Number(s.opacity);
+    for (let p = el; p; p = p.parentElement) { const s = getComputedStyle(p); alpha *= Number(s.opacity);
       if (s.visibility === 'hidden' || s.display === 'none' || alpha < 0.1) { ok = false; break; }
       if (!box && ['fixed', 'sticky', 'absolute'].includes(s.position)) box = p;
       if (['fixed', 'sticky'].includes(s.position)) pinned = true; }
-    if (ok && pinned && small(box)) ok = false;
+    if (ok && pinned && box && band(box)) ok = false;
     seen.set(el, ok); return ok; };
   const inView = r => r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw;
   let content = false;
@@ -237,9 +241,10 @@ const view = `(() => {
   for (let n = 0, node; !content && n < 5000 && (node = walk.nextNode()); n++) {
     if (!node.textContent.trim() || !node.parentElement) continue;
     const range = document.createRange(); range.selectNodeContents(node);
-    if (inView(range.getBoundingClientRect()) && inFlow(node.parentElement)) content = true;
+    const s = getComputedStyle(node.parentElement);
+    if (inView(range.getBoundingClientRect()) && Math.min(alphaOf(s.color), alphaOf(s.webkitTextFillColor || s.color)) > 0.1 && inFlow(node.parentElement)) content = true;
   }
-  if (!content) content = [...document.querySelectorAll('img, video, canvas, svg, iframe, picture')].slice(0, 2000).some(el => { const r = el.getBoundingClientRect(); return inView(r) && r.width * r.height >= vw * vh * 0.01 && inFlow(el); });
+  if (!content) content = [...document.querySelectorAll('img, video, svg, iframe, picture')].slice(0, 2000).some(el => { const r = el.getBoundingClientRect(); return inView(r) && r.width * r.height >= vw * vh * 0.01 && inFlow(el); });
   return { bg, content };
 })()`;
 // `dom`: what `view` returned; `screen`: `field` of the screen. Unknown (either missing) is never blank. Blank needs all three:
@@ -400,7 +405,9 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
           for (let n = 0; still && n < onward && left() > 0; n++) {
             await wheel(); await rest();
             const next = await where(), step = moved(here, next);
-            if (step === false) break;
+            // A page at its end does not move, but something on it may have faded in during the wait: look again before giving up.
+            if (step === false) { still = await looksBlank(); break; }
+            if (step) went[i] = true;
             here = next; still = await looksBlank(); if (!further.includes(i + 1)) further.push(i + 1);
           }
           if (still !== false) blank.push(i + 1);
