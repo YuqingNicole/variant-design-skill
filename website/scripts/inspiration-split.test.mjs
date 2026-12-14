@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, splitReferences } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, splitReferences } from './inspiration-split.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
+const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
 const library = readLibrary(), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 const gzipKb = text => zlib.gzipSync(Buffer.from(text)).length / 1024;
 
@@ -104,8 +105,43 @@ test('a card carries its link, its post or video and the focus line in one langu
   for (const r of split.first.items) for (const [locale, chain] of Object.entries(cardLocales)) {
     const card = cardOf(r, locale);
     assert.deepEqual(Object.keys(card).sort(), ['id', 'focus', ...cardFields.filter(k => r[k] !== undefined)].sort());
-    assert.deepEqual(card.focus, { zh: chain.map(l => r.focus[l]).find(Boolean) });
+    assert.deepEqual(card.focus, { zh: cardFocus(chain.map(l => r.focus[l]).find(Boolean)) });
+    for (const k of ['post', 'thread']) if (r[k]) assert.deepEqual(card[k], { ...r[k], text: cardPost(r[k].text) }, `${r.id} ${k}`);
   }
+});
+
+// Front-end review H3 (2026-12-14): every card shipped its whole focus note (about 420 characters) and an X post its whole text,
+// though the card draws two lines of one and four of the other; that was most of the cards chunk and what pushed the home
+// script to its line. A card is cut to what it draws, so no single reference can grow the home by more than this.
+const cardCap = 1200;
+test('a card is cut to what it draws: the focus\'s first sentence and the start of a post, under a per-card byte cap', () => {
+  for (const r of library.items.filter(r => r.focus)) for (const locale of Object.keys(cardLocales)) {
+    const card = cardOf(r, locale), bytes = Buffer.byteLength(JSON.stringify(card));
+    assert.ok(bytes <= cardCap, `${r.id} ${locale}: ${bytes} B`);
+    assert.ok(card.focus.zh.length <= focusMax, `${r.id} ${locale} focus`);
+    if (card.post) assert.ok(card.post.text.length <= postMax, `${r.id} post`);
+  }
+  const long = 'A long note about this reference that repeats a careful observation, '.repeat(40), base = split.first.items.find(r => r.post);
+  const huge = { ...base, focus: { zh: '想法：' + '很长的笔记'.repeat(200), en: long }, post: { ...base.post, text: long } };
+  for (const locale of Object.keys(cardLocales)) assert.ok(Buffer.byteLength(JSON.stringify(cardOf(huge, locale))) <= cardCap, locale);
+});
+
+test('the cut keeps the first sentence, stops at a word, and cutting twice changes nothing', () => {
+  assert.equal(cardFocus('Idea: each hit shows its own word, so rhythm drives type. Elements: cream grounds. Technique: DOM.'), 'Idea: each hit shows its own word, so rhythm drives type.');
+  assert.equal(cardFocus('想法：鼓机每打一下，就出现那个声音的字。素材：米白底。手法：DOM。'), '想法：鼓机每打一下，就出现那个声音的字。');
+  const cut = cardFocus('Idea: ' + 'word '.repeat(60));
+  assert.ok(cut.length <= focusMax && cut.endsWith('word…'), cut);
+  for (const r of library.items.filter(r => r.focus)) for (const text of Object.values(r.focus)) assert.equal(cardFocus(cardFocus(text)), cardFocus(text), r.id);
+  for (const r of library.items.filter(r => r.post)) assert.equal(cardPost(cardPost(r.post.text)), cardPost(r.post.text), r.id);
+});
+
+// Front-end review H2 (2026-12-14): phones loop X's smallest file (`feed`), wider screens and the detail's player `video`.
+test('a card\'s media keeps both files and drops the fetch date', () => {
+  const m = { video: 'https://video.twimg.com/big.mp4', feed: 'https://video.twimg.com/small.mp4', poster: 'p', width: 1, height: 1, avatar: null, fetchedAt: '2026-12-14' };
+  assert.deepEqual(cardMedia(m), { video: 'https://video.twimg.com/big.mp4', feed: 'https://video.twimg.com/small.mp4', poster: 'p', width: 1, height: 1, avatar: null });
+  const withFeed = Object.values(split.firsts.zh.media).find(x => x.feed), source = cardsSource(split.firsts.zh, 'zh');
+  if (withFeed) assert.ok(source.includes(JSON.stringify(withFeed.feed)) && source.includes(JSON.stringify(withFeed.video)));
+  assert.ok(!source.includes('"fetchedAt"'));
 });
 
 // The point of the split: what the home script carries does not grow with the library (TODO §6), nor with a long note.
@@ -114,6 +150,7 @@ const homeKb = (lib, locale) => { const onHome = r => !pageOf(r), parts = splitR
   return gzipKb(homeSource(parts.index.length, lib.topics)) + gzipKb(cardsSource(parts.firsts[locale], locale, homeSummary(parts.index, parts.firsts[locale], sectionOf, onHome))); };
 // 16: measured 11.6 (en) and 12.5 (zh) KB at 384 references; gzip on CI's x64 runners comes out about 0.35 KB larger than on
 // arm64 Macs. The line was 24 while the index shipped with the home. The Playwright home budget is the real guard.
+// 9.3 (en) and 9.9 (zh) KB at 472 references since cards ship only what they draw (2026-12-14).
 test('the home script carries a fixed summary and one page of cards, not the library', () => {
   for (const locale of Object.keys(cardLocales)) { const kb = homeKb(library, locale); assert.ok(kb < 16, `${locale} ${kb.toFixed(3)} KB`); }
   assert.ok(gzipKb(moduleSource(split.all)) > 40, 'the whole library is what the split keeps out');

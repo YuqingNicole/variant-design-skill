@@ -621,6 +621,7 @@ test('best practice shows each X post as its looping video, credits the author a
  const xRequests=[];page.on('request',r=>{if(/twitter\.com|x\.com|twimg\.com/.test(new URL(r.url()).hostname))xRequests.push(r.url())});
  await page.route(/platform\.twitter\.com/,r=>r.abort());await page.route(/pbs\.twimg\.com/,r=>r.fulfill({contentType:'image/png',body:pixel}));
  // The ghost video fails; the sheep video stays pending, so the suite never streams from X.
+ // On a desktop, feed cards and the detail's player stream `video`; phones loop the small `feed` file (the phone test below).
  await page.route(/video\.twimg\.com/,r=>{if(r.request().url()===media['x-njesenberger-449707'].video)return r.abort()});
  await page.goto('/zh/browse/interface?sort=curated');await expect(page.locator('.insp-pills a')).toHaveText([/^全部\s*\d+$/,/^网站\s*\d+$/,/^产品界面\s*\d+$/,/^动态设计\s*\d+$/]);
  expect(xRequests.filter(u=>new URL(u).hostname==='video.twimg.com')).toEqual([]);
@@ -655,6 +656,7 @@ test('best practice shows each X post as its looping video, credits the author a
  const dialog=page.getByRole('dialog');await expect(dialog.locator('.x-post blockquote')).toContainText('@AreadneMaria');await expect(dialog.locator('.x-post figcaption')).toContainText('点击后会从 x.com 加载内容');
  // The detail plays the post's video from X's file host itself and loads X's widget only when asked.
  await expect(dialog.locator('.x-post-video video')).toHaveAttribute('poster',sized(media['x-areadnemaria-444419'].poster,640));expect(await dialog.locator('.x-post-video video').evaluate(v=>v.controls&&v.muted)).toBe(true);
+ await expect.poll(()=>dialog.locator('.x-post-video video').evaluate(v=>v.currentSrc)).toBe(media['x-areadnemaria-444419'].video);
  await page.keyboard.press('Escape');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
  await page.emulateMedia({reducedMotion:'reduce'});await page.reload();
@@ -1068,6 +1070,45 @@ test('the first screen gets the body font early and feed videos wait for the pag
   expect(await page.evaluate(() => window.__early)).toEqual([]); expect(videoRequests.length).toBeGreaterThan(0);
 });
 
+// Front-end review H2 (2026-12-14): on phones the home streamed up to 12 loops at once, each X's 720p file, from 600px below the
+// screen: 6.3 MB of video on /zh. Phones now attach a file only on screen, play at most three, and loop X's smallest file;
+// Save-Data or a 2g/3g connection plays none (the poster and play glyph stay). The fixture is a real clip, so the cap is read
+// from what actually plays.
+test('phones loop the small file only on screen, at most three at once, and Save-Data plays none', async ({ browser }, info) => {
+  info.setTimeout(60000);
+  const media = JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json', import.meta.url), 'utf8')), big = new Set(Object.values(media).filter(m => m.feed).map(m => m.video));
+  const clip = fs.readFileSync(new URL('../website/public/guide-media/ai-animation-tools/threejs.mp4', import.meta.url));
+  const phone = async (init) => {
+    const context = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    if (init) await context.addInitScript(init);
+    const requested = [];
+    await context.route(/video\.twimg\.com/, r => { requested.push(r.request().url()); return r.fulfill({ contentType: 'video/mp4', body: clip }); });
+    await context.route(/pbs\.twimg\.com|\/_vercel\/image\?|platform\.twitter\.com/, r => r.fulfill({ contentType: 'image/png', body: pixel }));
+    const page = await context.newPage(); await page.goto('/browse/design-motion');
+    await expect.poll(() => page.evaluate(() => document.readyState)).toBe('complete');
+    return { context, page, requested };
+  };
+  const state = page => page.evaluate(() => [...document.querySelectorAll('.insp-videos video')].map(v => { const r = v.getBoundingClientRect(); return { src: v.getAttribute('src'), playing: !v.paused, onScreen: r.bottom > 0 && r.top < innerHeight }; }));
+  const { context, page, requested } = await phone();
+  await expect.poll(async () => (await state(page)).filter(v => v.playing).length).toBeGreaterThan(0); await page.waitForTimeout(700);
+  // The first screen holds more cards than may play; the others wait with their poster and download nothing.
+  expect(new Set(requested).size, 'files fetched for the first screen').toBeLessThanOrEqual(3);
+  for (const y of [0, 900, 1800]) {
+    await page.evaluate(y => scrollTo(0, y), y); await page.waitForTimeout(700);
+    const now = await state(page);
+    expect(now.filter(v => v.playing).length, `playing at ${y}`).toBeLessThanOrEqual(3);
+    expect(now.filter(v => v.src && !v.onScreen), `attached off screen at ${y}`).toEqual([]);
+  }
+  expect(requested.length).toBeGreaterThan(0); expect(requested.filter(u => big.has(u)), 'a feed card asked for the large file').toEqual([]);
+  await context.close();
+  for (const connection of [{ saveData: true, effectiveType: '4g' }, { saveData: false, effectiveType: '3g' }]) {
+    const lean = await phone(`Object.defineProperty(navigator,'connection',{value:${JSON.stringify(connection)},configurable:true})`);
+    await expect(lean.page.locator('.insp-vcard-play').first()).toBeVisible(); await lean.page.waitForTimeout(800);
+    expect((await state(lean.page)).filter(v => v.src || v.playing), JSON.stringify(connection)).toEqual([]); expect(lean.requested).toEqual([]);
+    await lean.context.close();
+  }
+});
+
 test('X posters and avatars fall back to X directly when the image service fails', async ({ page }) => {
   const xMedia = JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json', import.meta.url), 'utf8'));
   await page.route(/\/_vercel\/image\?/, r => r.abort());
@@ -1419,7 +1460,7 @@ test('a path with no page answers 404 with noindex, while every real page and ev
 // scripts and styles. CLS uses the "good" line of 0.1; LCP is held only on pages whose largest element is ours, because the
 // detail page's is a preview image from another site. Bytes are gzip sizes with about 15% headroom over today's.
 test('lab budget: no layout shift past 0.1, a quick first paint on our own pages, and bounded script and style bytes', async ({browser},info)=>{
- info.setTimeout(90000); // eight page loads, each with a card opened and a search
+ info.setTimeout(100000); // nine page loads, each with a card opened and a search
  const base=info.project.use.baseURL;
  for(const mobile of [true,false])for(const path of labPages){
   const m=await measure(browser,{base,path,mobile});
@@ -1440,8 +1481,13 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
   // that the index, so since 2026-12-10 the index is not part of it either: the home renders from a fixed summary and fetches the index on the
   // reader's first interaction (counted in `kbAfter`). Measured 114.0 (en) and 114.9 (zh) at 384, and a new reference adds
   // nothing; the line came down to 120.
+  // Since 2026-12-14 a card ships only what it draws (src/card-text.ts): measured 115.5 (en) and 116.1 (zh) at 472 entries, from 119.3 and 120.5.
   if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(120);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(95)}
  }
+ // The Chinese home has its own cards chunk, and CJK text gzips less, so it is the larger of the two; it was over the line
+ // (120.5 KB) while only the English home was measured (front-end review H3, 2026-12-14).
+ const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js}`);
+ expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);
 });
 
 // The home script carries a fixed summary and its first page's cards; the index (a light row per reference, 2026-12-10) arrives
