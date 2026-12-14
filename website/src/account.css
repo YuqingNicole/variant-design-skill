@@ -22,10 +22,6 @@
 .site-nav-end{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .site-nav .site-nav-end .site-language{margin-left:0}
 @media(max-width:650px){.site-nav .site-nav-end{margin-left:auto}}
-/* Phones with accounts on (review H1, 2026-12-14): wordmark, search, Connect, Sign in and the language link need about 430px, so
-   the page panned sideways from 375 to 430px and the language link sat off-screen. Connect leaves the phone header while Sign in
-   is there (the install guide is under Docs in the tab bar) and the language link takes 8px sides. */
-@media(max-width:650px){html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-connect{display:none}html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-language:not(.site-account){padding-inline:8px}}
 .site-account img{display:block;width:24px;height:24px;border-radius:999px}
 .site-account[aria-busy]{opacity:.6}
 .site-account-menu{position:relative}
@@ -34,4 +30,12 @@
 .site-account-panel button{display:block;width:100%;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--site-ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .site-account-panel button:hover{background:var(--fill-2)}
 .site-account-panel .account-danger{font-weight:500}
+}
+
+/* Phones with accounts on (review H1, 2026-12-14): wordmark, search, Connect, Sign in and the language link need about 430px, so
+   the page panned sideways from 375 to 430px and the language link sat off-screen. Connect leaves the phone header while Sign in
+   is there (the install guide is under Docs in the tab bar) and the language link takes 8px sides. */
+/* In the page layer: the page sheets' own phone header rules (inspiration.css) sit there, and from the site layer they would win. */
+@layer page {
+@media(max-width:650px){html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-connect{display:none}html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-language:not(.site-account){padding-inline:8px}}
 }

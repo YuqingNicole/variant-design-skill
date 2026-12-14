@@ -42,3 +42,12 @@ test('the Lab sheets the workbench and About page load keep their old relative o
   const order = ['direction-stage.css', 'landing-introduction.css', 'styles.css', 'guided-demo.css', 'workbench-theme.css', 'capability-showcase.css', 'paper-landing.css'];
   for (const f of ['App.tsx', 'PaperLanding.tsx']) { const own = cssImports(f).filter(c => order.includes(c)); assert.deepEqual(own, [...own].sort((a, b) => order.indexOf(a) - order.indexOf(b)), f); }
 });
+
+test('rules written to outrank the page sheets live in the page layer', () => {
+  // `html body …` only exists to beat a page sheet's rule by specificity; from base or site it loses to that rule whatever
+  // its specificity (layer order decides first), as the phone header rule from review H1 did before it moved.
+  const early = [...shared].filter(f => ['base', 'site'].includes(layerOf(f)));
+  const wrong = early.flatMap(f => { const css = read(f).replace(/\/\*[\s\S]*?\*\//g, ''), page = css.indexOf('@layer page');
+    return [...css.matchAll(/html body[^{]*\{/g)].filter(m => page < 0 || m.index < page).map(m => `${f}: ${m[0].slice(0, 60)}`); });
+  assert.deepEqual(wrong, []);
+});
