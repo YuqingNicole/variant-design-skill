@@ -242,7 +242,7 @@ const view = `(() => {
     if (!node.textContent.trim() || !node.parentElement) continue;
     const range = document.createRange(); range.selectNodeContents(node);
     const s = getComputedStyle(node.parentElement);
-    if (inView(range.getBoundingClientRect()) && Math.min(alphaOf(s.color), alphaOf(s.webkitTextFillColor || s.color)) > 0.1 && inFlow(node.parentElement)) content = true;
+    if (inView(range.getBoundingClientRect()) && alphaOf(s.webkitTextFillColor || s.color) > 0.1 && inFlow(node.parentElement)) content = true;
   }
   if (!content) content = [...document.querySelectorAll('img, video, svg, iframe, picture')].slice(0, 2000).some(el => { const r = el.getBoundingClientRect(); return inView(r) && r.width * r.height >= vw * vh * 0.01 && inFlow(el); });
   return { bg, content };

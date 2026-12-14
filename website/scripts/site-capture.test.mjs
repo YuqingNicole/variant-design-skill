@@ -302,8 +302,9 @@ test('a screen still blank after its retry is reported, so the capture is not sc
 // in the same kind of layer stay chrome because they are bands along an edge. Transparent text shows nothing and is not content.
 const staged = style => pinned(2400, `<div id="stage" style="position:fixed;inset:0;opacity:0"><h2 style="position:absolute;top:45%;left:40%;margin:0;font-size:40px;${style}">Pinned</h2></div>
 <script>addEventListener('scroll', () => document.getElementById('stage').style.opacity = scrollY > 400 && scrollY < 3000 ? 1 : 0);</script>`);
-test('a heading in a pinned stage is content; transparent text is not', { skip: !chrome && 'no Chrome on this machine', timeout: 180000 }, async () => {
-  for (const [style, expected] of [['', [[0, 800, 1600], [], []]], ['color:transparent', [[0, 3200, 4000], [], [2]]]]) {
+test('a heading in a pinned stage is content; transparent text is not', { skip: !chrome && 'no Chrome on this machine', timeout: 240000 }, async () => {
+  // The fill colour paints the text: transparent `color` under an opaque `-webkit-text-fill-color` still shows.
+  for (const [style, expected] of [['', [[0, 800, 1600], [], []]], ['color:transparent', [[0, 3200, 4000], [], [2]]], ['color:transparent;-webkit-text-fill-color:black', [[0, 800, 1600], [], []]]]) {
     const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(staged(style)); });
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
     try {
