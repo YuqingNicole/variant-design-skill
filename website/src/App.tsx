@@ -1,12 +1,16 @@
 import { t as tl, type Localized } from './i18n/localized';
 import { useEffect, useRef, useState } from "react";
 import { BorderBeam } from "border-beam";
-import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";
+import "./newsreader.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./design-system.css";
+// The workbench sheets in the order they had when every page loaded them (the cascade inside the `lab` layer follows it).
+import "./direction-stage.css";
+import "./landing-introduction.css";
 import "./styles.css";
+import "./guided-demo.css";
 import { createDirections, type DesignDirection, type Language } from "./direction-engine";
 import { communityPalettes, paletteSourceUrl, type PaletteId } from "./community-palettes";
 import { buildRealDirection, generateRealDirections, iterateRealDirection } from "./ai-client";

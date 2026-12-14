@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { loadEntries, toCard } from './content.mjs';
 import { cardToReference, validateCard } from '../../scripts/direction-card.mjs';
-import { indexableRoutes, agentInstall, aiTrainingCrawlers, shareCard, draftRoutes, escape, llms, llmsFull, loadReferences, referenceIndex, renderSite, robots, rss, sitemap, sectionPages, isCaseRoute, withNoindex, withoutCases, withoutDrafts } from './prerender.mjs';
+import { indexableRoutes, agentInstall, aiTrainingCrawlers, shareCard, draftRoutes, escape, llms, llmsFull, loadReferences, referenceIndex, renderSite, robots, rss, sitemap, sectionPages, isCaseRoute, withNoindex, withoutCases, withoutDrafts, moduleStyles, withStyles, routeModules } from './prerender.mjs';
 import { importTs } from './ts-module.mjs';
 const { detailTitle, sectionOf, sections, pageOf, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
@@ -282,4 +282,16 @@ test('reference pages carry a breadcrumb and a CreativeWork, section pages an It
   const list = graph(pages.get('/browse/videos'));
   assert.equal(list['@type'], 'CollectionPage');
   assert.equal(list.mainEntity.numberOfItems, references.filter(x => sectionOf(x) === 'videos').length);
+});
+
+test('a prerendered About or Pricing page links the stylesheets its chunk brings, in the order Vite loads them', () => {
+  // These sheets left the shared bundle (src/site-styles.ts); without the links the static markup would show unstyled until the script ran.
+  const manifest = { 'index.html': { file: 'assets/main.js', css: ['assets/main.css'] }, '_shared.js': { file: 'assets/shared.js', css: ['assets/guided.css'], imports: ['index.html'] },
+    'src/PaperLanding.tsx': { file: 'assets/PaperLanding.js', isDynamicEntry: true, imports: ['index.html', '_shared.js'], css: ['assets/PaperLanding.css'] } };
+  const styles = moduleStyles(manifest, 'src/PaperLanding.tsx');
+  assert.deepEqual(styles, ['/assets/main.css', '/assets/guided.css', '/assets/PaperLanding.css']);
+  const html = withStyles('<head>\n    <link rel="stylesheet" crossorigin href="/assets/main.css">\n  </head>', styles);
+  assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]), styles);
+  assert.throws(() => moduleStyles(manifest, 'src/pricing.tsx'), /not in the build manifest/);
+  assert.deepEqual(Object.keys(routeModules).sort(), ['/about', '/pricing']);
 });

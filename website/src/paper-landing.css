@@ -1,3 +1,15 @@
+@layer lab {
+/* Section headings, from the workbench sheet (styles.css) that this page used to get with every other page's styles. Same rules,
+   same order (before this sheet's own), so the headings keep their spacing and hairline now that styles.css loads only with the workbench. */
+.section-heading { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-6); align-items: end; margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: var(--border-strong); }
+.section-heading h2 { margin: 0; font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: var(--weight-display); }
+.section-heading h2 em { font-family: var(--font-display); font-style: italic; font-weight: var(--weight-heading); }
+@media (max-width: 960px) { .section-heading { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .section-heading { gap: var(--space-3); margin-bottom: var(--space-4); } .section-heading h2 { font-size: 3.5rem; } }
+.section-heading { align-items: start; margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: var(--border); }
+.section-heading h2 { font-size: var(--text-h2); font-weight: 400; }
+.section-heading h2 em { color: var(--color-ink); font-weight: 400; }
+@media (max-width: 640px) { .section-heading h2 { font-size: 3.2rem; } }
 html:has(.paper-home) { color-scheme: light dark; background:#f6f7f9; }
 .paper-home { --color-ink:var(--site-ink); --color-paper:var(--site-paper); --color-surface:var(--site-surface); --color-muted:var(--site-muted); --color-line:var(--site-line); --color-line-strong:var(--site-line); --font-serif:"Hanken Grotesk Variable","Hanken Fallback","PingFang SC","Microsoft YaHei",sans-serif; --font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace; color:var(--color-ink); background:var(--site-paper); font-family:var(--font-serif); line-height:1.65; -webkit-font-smoothing:antialiased; }
 .paper-home * { box-sizing:border-box; }.paper-home a { color:inherit; }.paper-home button { font-family:inherit; }.paper-home h1,.paper-home h2,.paper-home h3 { font-family:var(--font-display); font-weight:200; font-synthesis:none; letter-spacing:-.01em; text-transform:none; }.paper-home p { margin-top:0; }.paper-home :is(a,button,textarea,summary):focus-visible { outline:2px solid var(--site-brand); outline-offset:4px; }
@@ -110,3 +122,57 @@ html:has(.paper-home) { color-scheme: light dark; background:#f6f7f9; }
  .paper-home .demo-steps textarea{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.paper-home .cap-study-action,.paper-home .guided-demo button{transition:none}}
+
+/* The paper layer for .paper-home, moved from atmosphere.css (2026-12-14) so this page's sheet carries it. It sits after this sheet's
+   own rules, where atmosphere.css used to load, so the same rules win as when every page loaded every sheet. Its header rules follow
+   in the page layer, outside this block. */
+html:has(.paper-home){background:#f6f3ec}
+html:has(.paper-home) body{background:transparent}
+.paper-home{--glass:var(--site-paper);--hair:var(--site-line);--card-g:var(--site-surface);--radius-card:4px;--radius-panel:6px;--radius-control:6px;
+ min-height:100vh;background:var(--site-paper)}
+.paper-home :is(h1,h2){text-wrap:balance;font-synthesis:none}
+.paper-home h3{font-weight:400}
+html body .paper-home :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body .paper-home .pricing-card.is-accent .pricing-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+@media(hover:hover){
+ html body .paper-home :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):hover,html body .paper-home .pricing-card.is-accent .pricing-button:hover{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
+}
+html body .paper-home :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):active,html body .paper-home .pricing-card.is-accent .pricing-button:active{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
+.paper-home .paper-hero h1{font-size:48px;line-height:1.08;letter-spacing:-.015em}
+@media(max-width:650px){
+ .paper-home .paper-hero h1{font-size:32px}
+}
+@media(prefers-color-scheme:dark){
+ html:has(.paper-home){color-scheme:dark;background:#141518}
+ .paper-home{--site-paper:#141518;--site-surface:#1e1f23;--site-surface-2:#26272c;--site-card:#1a1b1f;--site-ink:#ece9e1;--site-muted:#a4a29b;--site-on-ink:#141518;--site-hot:#ff8a8a;--site-on-hot:#14161a;--site-line:rgba(236,233,225,.16);--site-accent:#222327;--site-wash:#2a2b30;--site-scrim:rgba(0,0,0,.6);--fill-1:rgba(26,27,31,.9);--fill-2:rgba(26,27,31,.72);--fill-3:rgba(236,233,225,.06);--fill-4:rgba(236,233,225,.03);--edge:var(--site-line)}
+}
+}
+/* The header part of that paper layer stays in the page layer with atmosphere.css: it has to beat the phone header rules there
+   (inspiration.css), as it did by weight before the layers. The Lab sheets themselves never style the header. */
+@layer page {
+.paper-home .site-nav{height:88px}
+.paper-home .site-brandmark{width:28px;height:28px}
+.paper-home .site-nav-links{gap:32px;font-size:16px}
+.paper-home .site-nav-links a{color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .paper-home .site-nav-links a:hover{color:var(--site-ink)}
+}
+.paper-home .site-nav-links a[aria-current=page]{color:var(--site-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+@media(min-width:651px){
+ .paper-home .site-wordmark{font-family:var(--font-display);font-size:24px;font-weight:400;letter-spacing:-.01em}
+}
+.paper-home .site-nav-end{display:flex;align-items:center;gap:8px}
+html body .paper-home .site-nav-end :is(.site-connect,.site-language){min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--site-ink);font-size:16px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html body .paper-home .site-nav-end :is(.site-connect,.site-language):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+}
+html body .paper-home .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html body .paper-home .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))):hover{background:var(--site-ink);color:var(--site-paper);text-decoration:none}
+}
+@media(max-width:650px){
+ .paper-home .site-nav{height:auto;padding-bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .paper-home :is(.site-nav-links a,.site-nav-end>*){transition:none}
+}
+}

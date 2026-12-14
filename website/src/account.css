@@ -1,5 +1,18 @@
-/* Sign-in dialog and header account control (src/AccountDialog.tsx). Existing tokens only: the pill radius, the 16px panel
-   radius, the page's ink, paper, hairline and fill colours, and the type sizes already on the page (12, 14, 16, 20px). */
+@layer site {
+/* Header account control (src/AccountSlot.tsx). */
+.site-nav-end{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.site-nav .site-nav-end .site-language{margin-left:0}
+@media(max-width:650px){.site-nav .site-nav-end{margin-left:auto}}
+.site-account img{display:block;width:24px;height:24px;border-radius:999px}
+.site-account[aria-busy]{opacity:.6}
+.site-account-menu{position:relative}
+}
+
+/* Sign-in dialog and account panel (src/AccountDialog.tsx). Existing tokens only: the pill radius, the 16px panel
+   radius, the page's ink, paper, hairline and fill colours, and the type sizes already on the page (12, 14, 16, 20px).
+   In the page layer: both sit inside a .content-page, whose button and input rules (content-pages.css) they override, as
+   they did when this sheet came after the page sheets. */
+@layer page {
 .account-dialog{width:min(420px,calc(100% - 32px));padding:28px;border:1px solid var(--site-line);border-radius:16px;background:var(--site-paper);color:var(--site-ink);font-family:inherit}
 .account-dialog::backdrop{background:var(--site-scrim);backdrop-filter:blur(6px)}
 .account-dialog h2{margin:0 40px 8px 0;font-size:20px;font-weight:500;line-height:1.3}
@@ -18,18 +31,17 @@
 .account-link{border:0;padding:0;background:none;color:var(--site-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .account-dialog .account-error,.site-account-panel .account-error{color:var(--site-ink);margin:12px 0 0}
 .account-dialog .account-privacy{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--site-line);font-size:12px}.account-dialog .account-privacy a{color:var(--site-ink)}
-.site-nav-end{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.site-nav .site-nav-end .site-language{margin-left:0}
-@media(max-width:650px){.site-nav .site-nav-end{margin-left:auto}}
-/* Phones with accounts on (review H1, 2026-12-14): wordmark, search, Connect, Sign in and the language link need about 430px, so
-   the page panned sideways from 375 to 430px and the language link sat off-screen. Connect leaves the phone header while Sign in
-   is there (the install guide is under Docs in the tab bar) and the language link takes 8px sides. */
-@media(max-width:650px){html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-connect{display:none}html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-language:not(.site-account){padding-inline:8px}}
-.site-account img{display:block;width:24px;height:24px;border-radius:999px}
-.site-account[aria-busy]{opacity:.6}
-.site-account-menu{position:relative}
 .site-account-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:240px;padding:12px;border:1px solid var(--site-line);border-radius:16px;background:var(--site-paper);color:var(--site-ink)}
 .site-account-panel p{margin:4px 8px 8px;font-size:12px;color:var(--site-muted);overflow-wrap:anywhere}
 .site-account-panel button{display:block;width:100%;min-height:44px;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--site-ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .site-account-panel button:hover{background:var(--fill-2)}
 .site-account-panel .account-danger{font-weight:500}
+}
+
+/* Phones with accounts on (review H1, 2026-12-14): wordmark, search, Connect, Sign in and the language link need about 430px, so
+   the page panned sideways from 375 to 430px and the language link sat off-screen. Connect leaves the phone header while Sign in
+   is there (the install guide is under Docs in the tab bar) and the language link takes 8px sides. */
+/* In the page layer: the page sheets' own phone header rules (inspiration.css) sit there, and from the site layer they would win. */
+@layer page {
+@media(max-width:650px){html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-connect{display:none}html body .site-nav .site-nav-end:has(.site-account,.site-account-menu)>.site-language:not(.site-account){padding-inline:8px}}
+}

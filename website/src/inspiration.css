@@ -1,3 +1,4 @@
+@layer page {
 /* Reference library: a title row, a sticky filter bar, an image-first grid and a detail layer.
    Thumbnails map the link itself (its published preview or the post's text); analysis cards are the fallback. */
 .inspiration-page{--radius-control:6px;--radius-card:4px;--radius-panel:6px}
@@ -621,4 +622,5 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
  .filter-values button,.filter-chips button:not(.filter-chips-clear){min-height:44px}
  .filter-panel-foot{display:block;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--site-line)}
  .filter-panel-foot button{width:100%;min-height:44px;border:1px solid var(--site-ink);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:16px;cursor:pointer}
+}
 }

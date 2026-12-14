@@ -1,3 +1,4 @@
+@layer lab {
 .direction-stage { width: 100%; min-width: 0; text-align: left; }
 .stage-caption { display: flex; justify-content: space-between; color: var(--color-muted); font: .65rem var(--font-mono); letter-spacing: .08em; }
 .stage-canvas { position: relative; height: 400px; margin-block: 1.5rem; isolation: isolate; }
@@ -32,4 +33,5 @@
   .sheet-C { transform: translate(35px,25px) rotate(10deg); }
   .stage-canvas[data-active="0"] .sheet-B { transform: translate(35px,18px) rotate(8deg); }
   .stage-canvas[data-active="2"] .sheet-B { transform: translate(-35px,18px) rotate(-8deg); }
+}
 }

@@ -465,8 +465,12 @@ test('the header Connect button opens a dialog with the install command for Clau
  await page.locator('.site-connect').click();const dialog=page.locator('dialog.connect-dialog');await expect(dialog).toBeVisible();
  await expect(dialog.locator('h2')).toHaveText('Connect the skill');
  await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
+ // The chosen agent is filled with ink: the pages' own pressed-button rule (content-pages.css) must not override it.
+ const pressed=()=>dialog.locator('.connect-agents button[aria-pressed=true]').evaluate(b=>[getComputedStyle(b).backgroundColor,getComputedStyle(b).color]);
+ expect(await pressed()).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
  await expect(dialog.locator('.connect-code').first()).toContainText('claude plugin marketplace add YuqingNicole/variant-design-skill');await expect(dialog.locator('.connect-code').first()).toContainText('claude plugin install variant-design@variant-design');
  await dialog.getByRole('button',{name:'Codex'}).click();await expect(dialog.locator('.connect-code').first()).toContainText('git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design');
+ expect(await pressed()).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
  await dialog.locator('.connect-copy').first().click();await expect(dialog.locator('.connect-status')).toHaveText('Copied: Codex');
  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design');
  await expect(dialog.locator('.connect-foot')).toContainText('https://variantdesign.xyz/install/agent.md');await expect(dialog.locator('.connect-foot a')).toHaveAttribute('href','/docs/install');
@@ -923,6 +927,9 @@ test('the footer is one ink slab in both colour schemes, with five equal columns
     // The outlined pill keeps its shape and swaps to paper on ink.
     const action = await footer.locator('.site-footer-action').evaluate(e => { const s = getComputedStyle(e); return [s.backgroundColor, s.borderRadius, s.borderTopColor, s.color, s.fontSize, e.getBoundingClientRect().height >= 44]; });
     expect(action).toEqual(['rgba(0, 0, 0, 0)', '999px', paper, paper, '16px', true]);
+    // Hovered, the pill fills with paper and its text turns ink (an !important colour in an earlier cascade layer once kept it paper on paper).
+    await footer.locator('.site-footer-action').hover();
+    await expect.poll(() => footer.locator('.site-footer-action').evaluate(e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).color])).toEqual([paper, ink]);
     // Brand and four groups: five columns of one width, tops aligned, headings and links on the 16px step.
     const cols = await page.locator('.site-footer-brand, .site-footer-groups nav').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(e.parentElement.closest('.site-footer-main').getBoundingClientRect().width)]; }));
     expect(cols).toHaveLength(5);
@@ -1077,12 +1084,14 @@ test('the first screen gets the body font early and feed videos wait for the pag
 test('phones loop the small file only on screen, at most three at once, and Save-Data plays none', async ({ browser }, info) => {
   info.setTimeout(60000);
   const media = JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json', import.meta.url), 'utf8')), big = new Set(Object.values(media).filter(m => m.feed).map(m => m.video));
-  const clip = fs.readFileSync(new URL('../website/public/guide-media/ai-animation-tools/threejs.mp4', import.meta.url));
+  // A WebM clip: Playwright's own Chromium (the one CI runs) has no H.264, so an MP4 there is refused (NotSupportedError) and the
+  // test only passed when the poll caught the instant between play() and that refusal.
+  const clip = fs.readFileSync(new URL('./fixtures/inspiration-motion.webm', import.meta.url));
   const phone = async (init) => {
     const context = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
     if (init) await context.addInitScript(init);
     const requested = [];
-    await context.route(/video\.twimg\.com/, r => { requested.push(r.request().url()); return r.fulfill({ contentType: 'video/mp4', body: clip }); });
+    await context.route(/video\.twimg\.com/, r => { requested.push(r.request().url()); return r.fulfill({ contentType: 'video/webm', body: clip }); });
     await context.route(/pbs\.twimg\.com|\/_vercel\/image\?|platform\.twitter\.com/, r => r.fulfill({ contentType: 'image/png', body: pixel }));
     const page = await context.newPage(); await page.goto('/browse/design-motion');
     await expect.poll(() => page.evaluate(() => document.readyState)).toBe('complete');
@@ -1090,8 +1099,15 @@ test('phones loop the small file only on screen, at most three at once, and Save
   };
   const state = page => page.evaluate(() => [...document.querySelectorAll('.insp-videos video')].map(v => { const r = v.getBoundingClientRect(); return { src: v.getAttribute('src'), playing: !v.paused, onScreen: r.bottom > 0 && r.top < innerHeight }; }));
   const { context, page, requested } = await phone();
-  // A slow CI runner can take several seconds to start the first loop after the load event.
-  await expect.poll(async () => (await state(page)).filter(v => v.playing).length, { timeout: 20000 }).toBeGreaterThan(0); await page.waitForTimeout(700);
+  const logged = []; page.on('console', m => { if (m.type() !== 'log') logged.push(`${m.type()}: ${m.text()}`.slice(0, 160)); });
+  // A slow CI runner can take several seconds to start the first loop after the load event. If none starts, say why: what each
+  // video on screen holds and how far it got, which files were asked for, and what the page logged.
+  await expect.poll(async () => (await state(page)).filter(v => v.playing).length, { timeout: 20000 }).toBeGreaterThan(0).catch(async error => {
+    const why = await page.evaluate(() => [...document.querySelectorAll('.insp-videos video')].slice(0, 6).map(v => { const r = v.getBoundingClientRect();
+      return { src: (v.getAttribute('src') || '').slice(-40), top: Math.round(r.top), height: Math.round(r.height), paused: v.paused, readyState: v.readyState, networkState: v.networkState, error: v.error?.code ?? null, canPlayH264: v.canPlayType('video/mp4; codecs="avc1.42E01E"') }; }));
+    throw new Error(`${error.message}\nvideos: ${JSON.stringify(why)}\nrequested: ${requested.length}\nconsole: ${JSON.stringify(logged.slice(-8))}`);
+  });
+  await page.waitForTimeout(700);
   // The first screen holds more cards than may play; the others wait with their poster and download nothing.
   expect(new Set(requested).size, 'files fetched for the first screen').toBeLessThanOrEqual(3);
   for (const y of [0, 900, 1800]) {
@@ -1108,6 +1124,54 @@ test('phones loop the small file only on screen, at most three at once, and Save
     expect((await state(lean.page)).filter(v => v.src || v.playing), JSON.stringify(connection)).toEqual([]); expect(lean.requested).toEqual([]);
     await lean.context.close();
   }
+});
+
+// The Lab, workbench, About and Pricing sheets used to ship to every page (about 130 KB of the 290 KB of CSS on the home, 2026-12-14
+// review M1). They now come with those pages' chunks; a selector from each stands in for its sheet.
+const labSheets = { 'landing-canvas': '.lc-onboarding', 'paper-landing': '.paper-hero', pricing: '.pricing-hero', styles: '.workspace-toolbar', 'workbench-theme': '.site-workbench .hero',
+  'capability-showcase': '.cap-rail', 'expressive-directions': '.ex-hero', 'direction-stage': '.stage-canvas', 'guided-demo': '.demo-card-top', 'landing-introduction': '.hero-install' };
+const stylesheetsOf = async (page, route) => { const css = []; page.on('response', r => { if (r.request().resourceType() === 'stylesheet') css.push(r.text().catch(() => '')); });
+  await page.goto(route); await page.waitForLoadState('networkidle'); return (await Promise.all(css)).join('\n'); };
+test('public pages load none of the Lab stylesheets, and the Lab pages still get theirs', async ({ page }) => {
+  for (const route of ['/', '/zh', '/inspiration/linear', '/guides', '/skills']) {
+    const css = await stylesheetsOf(page, route);
+    expect(Object.entries(labSheets).filter(([, sel]) => css.includes(sel + '{') || css.includes(sel + ',') || css.includes(sel + ' ')).map(([f]) => f), route).toEqual([]);
+  }
+  // The prerendered About and Pricing pages link their sheets in the HTML, so the markup is styled before the script runs.
+  // Each marker occurs in its own sheet only (the shared atmosphere.css names .pricing-card, not .pricing-hero).
+  for (const [route, sheet] of [['/about', labSheets['paper-landing']], ['/zh/pricing', labSheets.pricing]]) {
+    const html = await (await page.request.get(route)).text(), links = [...html.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)">/g)].map(m => m[1]);
+    const texts = await Promise.all(links.map(async l => (await page.request.get(l)).text()));
+    expect(texts.some(t => t.includes(sheet)), route).toBe(true);
+  }
+  // A client-rendered Lab page gets its sheet with its chunk: the canvas's own paper and layout apply.
+  await page.goto('/lab/canvas'); await expect(page.locator('.lc-app')).toBeVisible();
+  expect(await page.locator('.lc-app').evaluate(e => getComputedStyle(e).minHeight)).not.toBe('0px');
+  expect(await stylesheetsOf(page, '/lab/canvas')).toContain('.lc-onboarding');
+});
+
+test('every stylesheet rule sits in a declared cascade layer, in the declared order', async ({ page }) => {
+  // index.html declares base, site, lab, page before any sheet, so a sheet that arrives late with a page chunk still lands where it belongs.
+  await page.goto('/about'); await page.waitForLoadState('networkidle');
+  const layers = await page.evaluate(() => { const names = new Set(); const walk = rules => { for (const r of rules) { if (r instanceof CSSLayerBlockRule) names.add(r.name); if (r.cssRules && !(r instanceof CSSLayerBlockRule)) walk(r.cssRules); } };
+    for (const s of document.styleSheets) { try { walk(s.cssRules); } catch {} } return [...names]; });
+  expect(layers.sort()).toEqual(['base', 'lab', 'page', 'site']);
+  expect(await page.evaluate(() => [...document.querySelectorAll('style')].some(s => s.textContent.trim() === '@layer base, site, lab, page;'))).toBe(true);
+});
+
+test('the home page fetches only the Newsreader core and the headline italic, preloading the core', async ({ page, request }) => {
+  // Newsreader was 129 KB (roman) plus 144 KB (italic, for one word) on the home (review M2); it is now an 84 KB core and a 5 KB cut.
+  for (const [route, wanted] of [['/', ['newsreader-core-normal', 'newsreader-headline-italic']], ['/zh', ['newsreader-core-normal']]]) {
+    const fonts = []; const listen = r => { if (/newsreader/.test(r.url())) fonts.push(r.url().match(/(newsreader-[\w-]+?)-[\w-]{8}\.woff2/)?.[1] ?? r.url()); };
+    page.on('request', listen); await page.goto(route); await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready); page.off('request', listen);
+    expect([...new Set(fonts)].sort(), route).toEqual(wanted);
+    const html = await (await request.get(route)).text();
+    expect(html, route).toMatch(/<link rel="preload" as="font" type="font\/woff2" href="\/assets\/newsreader-core-normal-[\w-]+\.woff2" crossorigin="">/);
+  }
+  // The marked word is drawn from the cut, a face of the display family, and the full italic never loads.
+  await page.goto('/'); await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => [...document.fonts].filter(f => f.family === 'Newsreader Variable' && f.style === 'italic' && f.status === 'loaded').map(f => f.unicodeRange))).toEqual(['U+20, U+62, U+65, U+73, U+74']);
+  expect(await page.locator('.insp-title h1 em').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Newsreader Variable"/);
 });
 
 test('X posters and avatars fall back to X directly when the image service fails', async ({ page }) => {
@@ -1466,7 +1530,7 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  for(const mobile of [true,false])for(const path of labPages){
   const m=await measure(browser,{base,path,mobile});
   // One line per page in the test output, so a CI run that passes still shows what the figures were and which element the LCP was.
-  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js}`);
+  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js} css=${m.kb.css}`);
   expect(m.cls,`${path} ${mobile?'phone':'desktop'} CLS`).toBeLessThanOrEqual(0.1);
   // Every page has the line, Linear's detail included: its preview image used to arrive through the resizer's local redirect, and the
   // exemption that covered that broke silently when the paths moved under /zh (#280). measure() now stubs the resizer itself.
@@ -1483,12 +1547,14 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
   // reader's first interaction (counted in `kbAfter`). Measured 114.0 (en) and 114.9 (zh) at 384, and a new reference adds
   // nothing; the line came down to 120.
   // Since 2026-12-14 a card ships only what it draws (src/card-text.ts): measured 115.5 (en) and 116.1 (zh) at 472 entries, from 119.3 and 120.5.
-  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(120);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(95)}
+  // Styles: every page's sheets shipped to every page (50.4 KB); since 2026-12-14 the Lab, workbench, About and Pricing sheets come
+  // with those pages (src/site-styles.ts), measured 28.5 KB on both homes, so the line came down from 95 to 33.
+  if(path==='/'&&!mobile){expect(m.kb.js,'home gzip script KB').toBeLessThanOrEqual(120);expect(m.kb.css,'home gzip style KB').toBeLessThanOrEqual(33)}
  }
  // The Chinese home has its own cards chunk, and CJK text gzips less, so it is the larger of the two; it was over the line
  // (120.5 KB) while only the English home was measured (front-end review H3, 2026-12-14).
- const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js}`);
- expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);
+ const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js} css=${zh.kb.css}`);
+ expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);expect(zh.kb.css,'zh home gzip style KB').toBeLessThanOrEqual(33);
 });
 
 // The home script carries a fixed summary and its first page's cards; the index (a light row per reference, 2026-12-10) arrives
