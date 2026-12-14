@@ -163,14 +163,18 @@ export function decodePng(buf) {
 
 // The share of an image's pixels outside its most common colour (coarsely binned). A WebGL scene that is still loading, a blank
 // page or a thin loader ring on a flat field leaves almost all of them in one colour.
-export function ink(png) {
+export const ink = png => field(png).ink;
+// The same, with the image's most common colour (the mean of the pixels in its bin), or null for an empty image.
+export function field(png) {
   const bins = new Map();
   for (let y = 0; y < png.height; y++) for (let x = 0; x < png.width; x++) {
-    const [r, g, b] = png.at(x, y), key = (r >> 5) << 6 | (g >> 5) << 3 | b >> 5;
-    bins.set(key, (bins.get(key) ?? 0) + 1);
+    const [r, g, b] = png.at(x, y), key = (r >> 5) << 6 | (g >> 5) << 3 | b >> 5, bin = bins.get(key) ?? [0, 0, 0, 0];
+    bin[0]++; bin[1] += r; bin[2] += g; bin[3] += b; bins.set(key, bin);
   }
   const total = png.width * png.height;
-  return total ? (total - Math.max(0, ...bins.values())) / total : 0;
+  if (!total) return { ink: 0, color: null };
+  const [n, r, g, b] = [...bins.values()].reduce((a, c) => (c[0] > a[0] ? c : a));
+  return { ink: (total - n) / total, color: [r, g, b].map(v => Math.round(v / n)) };
 }
 // Whether an image has been drawn on: more than 1% of its pixels fall outside its most common colour.
 export const drawn = png => ink(png) > 0.01;
@@ -206,6 +210,43 @@ export function loaderOnly(dom, share) {
   if (!dom || typeof share !== 'number') return false;
   const sparse = share < SPARSE;
   return Boolean((dom.overlay && (sparse || dom.progress)) || (dom.empty && sparse));
+}
+
+// A screen below the first that shows only the page's own background (premotio, #487: screens two and three were empty grey
+// apart from a fixed tick rail and the cookie bar, and the site was scored 23/45 on that). `view` reads the window: the page's
+// background colour, and whether any text or picture is in view outside small fixed and sticky layers (a nav, a cookie bar, a rail)
+// and not faded out (each ancestor's opacity counts: reveal-on-scroll text waits at 0.001).
+const view = `(() => {
+  const vw = innerWidth, vh = innerHeight, seen = new Map();
+  const solid = c => { const m = /rgba?\\(([^)]+)\\)/.exec(c); if (!m) return null; const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return a > 0.5 ? [r, g, b] : null; };
+  const bg = solid(getComputedStyle(document.body).backgroundColor) ?? solid(getComputedStyle(document.documentElement).backgroundColor) ?? [255, 255, 255];
+  // Chrome is text or a picture whose nearest positioned box is small and sits in a fixed or sticky layer: a nav, a cookie bar
+  // (premotio's lives in a window-sized fixed layer), a rail. A pinned stage (a fixed layer filling the window, as scroll-pinning
+  // libraries make) holds the page itself. Content is also neither hidden nor faded below 0.1 by itself or an ancestor.
+  const small = el => { const r = el.getBoundingClientRect(); return r.width * r.height < vw * vh / 2; };
+  const inFlow = el => { if (seen.has(el)) return seen.get(el); let ok = true, alpha = 1, box = null, pinned = false;
+    for (let p = el; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); alpha *= Number(s.opacity);
+      if (s.visibility === 'hidden' || s.display === 'none' || alpha < 0.1) { ok = false; break; }
+      if (!box && ['fixed', 'sticky', 'absolute'].includes(s.position)) box = p;
+      if (['fixed', 'sticky'].includes(s.position)) pinned = true; }
+    if (ok && pinned && small(box)) ok = false;
+    seen.set(el, ok); return ok; };
+  const inView = r => r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw;
+  let content = false;
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = 0, node; !content && n < 5000 && (node = walk.nextNode()); n++) {
+    if (!node.textContent.trim() || !node.parentElement) continue;
+    const range = document.createRange(); range.selectNodeContents(node);
+    if (inView(range.getBoundingClientRect()) && inFlow(node.parentElement)) content = true;
+  }
+  if (!content) content = [...document.querySelectorAll('img, video, canvas, svg, iframe, picture')].slice(0, 2000).some(el => { const r = el.getBoundingClientRect(); return inView(r) && r.width * r.height >= vw * vh * 0.01 && inFlow(el); });
+  return { bg, content };
+})()`;
+// `dom`: what `view` returned; `screen`: `field` of the screen. Unknown (either missing) is never blank. Blank needs all three:
+// nearly one colour, that colour the page's background (a full-bleed colour block is a section, not a blank), nothing in view.
+export function blankScreen(dom, screen) {
+  if (!dom || !screen || typeof screen.ink !== 'number' || !screen.color || !Array.isArray(dom.bg)) return false;
+  return screen.ink < SPARSE && !dom.content && screen.color.every((c, i) => Math.abs(c - dom.bg[i]) <= 24);
 }
 
 // The largest visible canvas covering at least a quarter of the window, as a screenshot clip, or null.
@@ -248,7 +289,11 @@ const gate = `(() => {
 // capture waits for the network to go idle (up to `idle` ms), moves the mouse and waits `linger` ms more, once, on top of the
 // budget (`retry` ms at most), then looks again: 'cleared' if the site came through, 'stuck' if not. A stuck capture is not
 // scored (threads-publish.mjs keeps the row pending with `needsCapture`).
-export async function captureScreens(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000 } = {}) {
+// `blank`: the screens below the first (numbered from 1) that still showed only the page's background after their one retry
+// (see blankScreen and the loop below); a screen the retry scrolled on to find keeps its later offset in `offsets`. A capture
+// with any blank screen is not scored either. `further`: the screens that retry scrolled on to reach (more than one screen
+// height below the one above), so the screening prompt can say why.
+export async function captureScreens(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4 } = {}) {
   sweep();
   const browser = await launch({ chrome, viewport, args, startup });
   let client, timer, late = false;
@@ -320,8 +365,18 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     // An inconclusive look (null) keeps what was known.
     if (loader === 'stuck' && (await looksLoading()) === false) loader = 'cleared';
     const rest = async () => { await wait(settle); await page.quiet(400, budget(3000)); await within(page.evaluate(settled), budget(3500)); };
-    const shots = [], offsets = [], went = [];
-    let here = await where();
+    // Whether the screen in view shows only the page's background (blankScreen); null when the page did not answer.
+    const looksBlank = async () => {
+      const dom = await measure(view);
+      // A clip is in page coordinates, so it starts where the window has scrolled to.
+      const metrics = await within(page.send('Page.getLayoutMetrics').catch(() => null), 3000), at = metrics?.cssVisualViewport;
+      const shot = at && await within(page.send('Page.captureScreenshot', { format: 'png', clip: { x: at.pageX, y: at.pageY, ...viewport, scale: 0.25 } }).catch(() => null), 5000);
+      let screen = null;
+      try { if (shot?.data) screen = field(decodePng(Buffer.from(shot.data, 'base64'))); } catch {}
+      return dom && screen ? blankScreen(dom, screen) : null;
+    };
+    const shots = [], offsets = [], went = [], blank = [], further = [];
+    let here = await where(), extended = loader !== null;
     for (let i = 0; i < screens; i++) {
       if (i) {
         // A page still busy loading (seen under memory pressure) can drop the first wheel pass, so a screen that did not move
@@ -334,6 +389,22 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
           if (step !== false) break;
         }
         went.push(step); here = now;
+        // A blank screen is retried once: the network goes idle and the page gets `linger` ms (lazy content), then, if still
+        // blank, the page is scrolled on, up to `onward` screens, for content revealed further down (a scroll-pinned timeline
+        // that fades one section out long before the next fades in). A screen still blank is shot as it is and reported.
+        if (await looksBlank()) {
+          if (!extended) { extended = true; deadline = Math.max(deadline, Date.now()) + retry; }
+          await input('Input.dispatchMouseEvent', { type: 'mouseMoved', x: center.x, y: center.y + 40 });
+          await page.quiet(1500, budget(idle)); await within(page.evaluate(settled), budget(4000)); await wait(linger);
+          let still = await looksBlank();
+          for (let n = 0; still && n < onward && left() > 0; n++) {
+            await wheel(); await rest();
+            const next = await where(), step = moved(here, next);
+            if (step === false) break;
+            here = next; still = await looksBlank(); if (!further.includes(i + 1)) further.push(i + 1);
+          }
+          if (still !== false) blank.push(i + 1);
+        }
       } else went.push(null);
       offsets.push(here?.offset ?? null);
       shots.push((await page.send('Page.captureScreenshot', { format: 'png' })).data);
@@ -344,7 +415,7 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     await sheet.evaluate(`Promise.all([...document.images].map(i => i.decode()))`);
     const { data } = await sheet.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     await fs.writeFile(file, Buffer.from(data, 'base64'));
-    return { file, offsets, moved: went, late, gate: door?.text ?? null, canvas, loader };
+    return { file, offsets, moved: went, late, gate: door?.text ?? null, canvas, loader, blank, further };
   })();
   try {
     return await Promise.race([work, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Chrome stopped answering (capture ran past ${(timeout + retry + hang) / 1000}s)`)), timeout + retry + hang); })]);

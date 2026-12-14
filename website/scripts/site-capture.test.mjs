@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { captureScreens, decodePng, drawn, ink, launch, loaderOnly, moved, sheetHtml, sheetHeight, VIEWPORT, GAP } from './site-capture.mjs';
+import { blankScreen, captureScreens, decodePng, drawn, field, ink, launch, loaderOnly, moved, sheetHtml, sheetHeight, VIEWPORT, GAP } from './site-capture.mjs';
 
 const chrome = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium']
   .find(file => file && existsSync(file));
@@ -42,8 +42,9 @@ test('each screen is one viewport, reached by scrolling, after scroll reveals ra
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
   try {
-    const { file, offsets, gate, canvas, loader } = await captureScreens(`http://127.0.0.1:${server.address().port}/`, path.join(dir, 'site.png'), { chrome, settle: 600, intro: 300, args: sandbox });
+    const { file, offsets, gate, canvas, loader, blank, further } = await captureScreens(`http://127.0.0.1:${server.address().port}/`, path.join(dir, 'site.png'), { chrome, settle: 600, intro: 300, args: sandbox });
     assert.deepEqual(offsets, [0, 800, 1600]);
+    assert.deepEqual([blank, further], [[], []], 'a full-bleed colour section is a section, not a blank screen');
     assert.equal(gate, null, 'a button on a page that scrolls is not an entry gate');
     assert.equal(canvas, null);
     assert.equal(loader, null, 'a flat hero with a few words is not a loader');
@@ -241,5 +242,58 @@ test('a loader hidden by a faded wrapper does not count', { skip: !chrome && 'no
   try {
     const { loader } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 500, idle: 500 });
     assert.equal(loader, null);
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});
+
+const flatPng = (color, marks = 0) => ({ width: 100, height: 10, at: (x, y) => (y * 100 + x < marks ? [0, 0, 0] : color) });
+test('a screen is blank only when it is nearly the page background and nothing is in view', () => {
+  const grey = [245, 245, 247], page = { bg: grey, content: false };
+  assert.deepEqual(field(flatPng(grey, 5)), { ink: 0.005, color: grey });
+  assert.equal(ink(flatPng(grey, 5)), 0.005);
+  assert.equal(blankScreen(page, field(flatPng(grey, 5))), true, "premotio: the page's grey with a tick rail and a cookie bar");
+  assert.equal(blankScreen({ ...page, content: true }, field(flatPng(grey, 5))), false, 'a line of text on the background is content');
+  assert.equal(blankScreen(page, field(flatPng([0, 160, 0]))), false, 'a full-bleed colour block is a section');
+  assert.equal(blankScreen(page, field(flatPng(grey, 100))), false, 'a screen with ink is not blank');
+  assert.equal(blankScreen(null, field(flatPng(grey))), false, 'unknown is never blank');
+  assert.equal(blankScreen(page, null), false);
+});
+
+// premotio (#487) was scored 23/45 on two empty grey screens: its sections are pinned on a 45,000px scroll timeline, so one
+// section fades out about a screen before the next fades in. This page has the same shape: the hero, then a stretch of page
+// background where only a fixed nav, a rail and a cookie bar (inside a window-sized fixed layer) show, then the next section.
+const pinned = (gap, after = '') => `<!doctype html><html><head><style>
+  html, body { margin: 0; background: rgb(245,245,247); font: 20px sans-serif }
+  nav { position: fixed; top: 10px; left: 40px; } .rail { position: fixed; right: 0; top: 0; width: 12px; height: 100vh; border-left: 1px solid #999 }
+  .consent { position: fixed; inset: 0; pointer-events: none } .consent p { position: absolute; left: 40px; bottom: 20px; margin: 0; pointer-events: auto }
+  #hero { height: 100vh; background: rgb(255,0,0) } #hero h1 { margin: 0 } #gap { height: ${gap}px } #next { height: 200vh; background: rgb(0,0,255); color: white }
+</style></head><body><nav>Home Work</nav><div class="rail"></div><div class="consent"><p>Can we use cookies? Accept</p></div>
+<section id="hero"><h1>Hero</h1></section><div id="gap">${after}</div><section id="next"><h2>Next</h2></section></body></html>`;
+test('a screen that shows only the page background is retried by scrolling on to the next content', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(pinned(2400)); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { file, offsets, blank, further } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 500, idle: 500 });
+    assert.deepEqual([offsets, blank, further], [[0, 3200, 4000], [], [2]]);
+    const png = decodePng(await fs.readFile(file));
+    assert.deepEqual(png.at(640, VIEWPORT.height + GAP + 400), [0, 0, 255], 'screen 2 is the next section, not the empty stretch');
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('content that arrives late on a blank screen is waited for without scrolling on', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
+  const late = `<div id="late"></div><script>new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => document.getElementById('late').innerHTML = '<h2 style="font-size:120px;margin:0">Arrived</h2>', 4000); } })).observe(document.getElementById('late'));</script>`;
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(pinned(800, late).replace('#gap { height', '#gap { padding-top: 200px; box-sizing: border-box; height')); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { offsets, blank, further } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 5000, idle: 500 });
+    assert.deepEqual([offsets, blank, further], [[0, 800, 1600], [], []]);
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});
+
+test('a screen still blank after its retry is reported, so the capture is not scored', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(pinned(20000)); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { blank } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, linger: 300, idle: 300, onward: 1 });
+    assert.deepEqual(blank, [2, 3]);
   } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
 });
