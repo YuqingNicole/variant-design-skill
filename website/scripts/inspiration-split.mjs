@@ -28,7 +28,14 @@ const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-f
 export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 'palette'];
 // The languages the home is served in, each with its fallback chain (src/i18n/locales.ts); a card carries the one text it shows.
 export const cardLocales = { zh: ['zh'], en: ['en', 'zh'] };
-export const cardOf = (r, locale) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, r[k]]])), focus: { zh: cardLocales[locale].map(l => r.focus[l]).find(Boolean) } });
+// The focus line and a post's text come cut to what the card draws (src/card-text.ts, 2026-12-14): the full note ran to about
+// 420 characters a card and was most of the home's cards chunk. The grid cuts the full record the same way, so SSR agrees.
+const { cardFocus, cardPost } = await importTs(path.join(src, 'card-text.ts'));
+const cutPost = p => p && typeof p.text === 'string' ? { ...p, text: cardPost(p.text) } : p;
+export const cardOf = (r, locale) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(cardLocales[locale].map(l => r.focus[l]).find(Boolean)) } });
+// A card's X media without its fetch date. It keeps both files: phones loop the small `feed` one, wider screens `video`
+// (src/XVideo.tsx); the second address costs the home about 0.26 KB gzip.
+export const cardMedia = ({ fetchedAt, ...m }) => m;
 // The index ships as columns, one array per row field, which gzips smaller than an object per row; `indexSource` rebuilds the rows.
 // It is the one part of the browser's library that grows by a row per reference, so the home does not load it to render
 // (2026-12-10): it arrives with the reader's first interaction, or before the first render of any other view that lists rows.
@@ -75,7 +82,7 @@ export function splitReferences(items, sectionOf, { previews = {}, media = {}, f
 export const moduleSource = part => `export const items=${JSON.stringify(part.items)};export const previews=${JSON.stringify(part.previews)};export const media=${JSON.stringify(part.media)};`;
 // A card's link preview is its picture and size; the title, description and date are for the detail, which has the full record.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
-export const cardsSource = (part, locale, summary = null) => moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale)), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) }) + `export const summary=${JSON.stringify(summary)};`;
+export const cardsSource = (part, locale, summary = null) => moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale)), media: Object.fromEntries(Object.entries(part.media).map(([id, m]) => [id, cardMedia(m)])), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) }) + `export const summary=${JSON.stringify(summary)};`;
 // `showDrafts` is the build's (vite.config.ts): production leaves draft translations off the home's first page and counts.
 export const libraryOptions = (pageOf, showDrafts) => { const onHome = r => !pageOf(r); return { onHome, listed: Object.fromEntries(Object.keys(cardLocales).map(l => [l, listedIn(l, showDrafts)])) }; };
 // The site-wide search index (src/global-search.ts, GlobalSearch.tsx): one compact record per reference with the text search
