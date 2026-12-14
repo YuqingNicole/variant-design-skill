@@ -214,7 +214,7 @@
 
 3. 视觉改动要在 320 / 390 / 1440 三个宽度、中英两种语言下截图检查，再用 Impeccable 检测器检查一遍首页。改了字号、颜色或圆角，用 `scripts/style-budget.mjs` 在 1440 宽度下量改动前后的数量（用法见 `references/workflow/adjective-translation.md`）。
 4. 改了本文描述的数值，要在同一个 PR 里同步更新本文。
-5. 样式表分两类（2026-12-14 起）。`src/site-styles.ts` 列出所有页面共用的样式表，首屏一起加载；实验室、工作台、关于页和定价页的样式表由各自页面的模块引入，只跟着这些页面的代码块下载。每份样式表都放在一个层（cascade layer）里，层的顺序在 `index.html` 里声明：`base`（重置和元素默认值，含原来在工作台样式表 `styles.css` 里、公共页面也依赖的元素规则，现在在 `legacy-base.css`）、`site`（每页都有的页头、页脚、对话框）、`lab`（上面这些页面自己的样式表）、`page`（公共页面自己的样式表）。所以哪条规则生效不再取决于哪个文件先到。同一层里仍按加载顺序。纸面层（`atmosphere.css`）里只作用于 `.paper-home`、`.pricing-page`、`.lc-app`、`.site-workbench` 的规则，已经搬到这些页面各自样式表的末尾。新增样式表时先决定它属于哪一层，`npm test` 会检查。
+5. 样式表分两类（2026-12-14 起）。`src/site-styles.ts` 列出所有页面共用的样式表，首屏一起加载；实验室、工作台、关于页和定价页的样式表由各自页面的模块引入，只跟着这些页面的代码块下载。每份样式表都放在一个层（cascade layer）里，层的顺序在 `index.html` 里声明：`base`（重置和元素默认值，含原来在工作台样式表 `styles.css` 里、公共页面也依赖的元素规则，现在在 `legacy-base.css`）、`site`（每页都有的页头和页脚）、`lab`（上面这些页面自己的样式表）、`page`（公共页面自己的样式表）。所以哪条规则生效不再取决于哪个文件先到。同一层里仍按加载顺序。注意层的顺序先于选择器优先级：后面的层总是赢，`!important` 则反过来，前面的层赢。打开在 `.content-page` 里面的对话框和浮层（登录框、账号面板、接入对话框、全站搜索）要覆盖 `content-pages.css` 的按钮、输入框和链接规则，所以放在 `page` 层（`account.css` 的这一部分、`connect.css`、`global-search.css`）；页脚的悬停颜色和胶囊按钮的 `!important` 墨色、手机页头隐藏「接入」的规则也在 `page` 层。为压过页面样式而写的 `html body …` 规则不能留在 `base` 或 `site`，`npm test` 会检查。纸面层（`atmosphere.css`）里只作用于 `.paper-home`、`.pricing-page`、`.lc-app`、`.site-workbench` 的规则，已经搬到这些页面各自样式表的末尾。新增样式表时先决定它属于哪一层，`npm test` 会检查。
 
 
 ## 12. 纸面层（全站；原氛围层）

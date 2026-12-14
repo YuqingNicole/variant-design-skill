@@ -63,6 +63,14 @@ test('no match says so, Escape closes and gives focus back, and the home keeps /
  await expect(dialog).toHaveCount(0);
 });
 
+test('on a desktop the search dims the page behind it, and its field keeps its own type size',async({page})=>{
+ // The layer is itself a .content-page; the pages' paper background and 16px inputs (content-pages.css) must not reach it.
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/guides');await hydrated(page);
+ await page.getByRole('button',{name:'搜索全站'}).click();const layer=page.locator('.gs-layer');await expect(layer).toBeVisible();
+ expect(await layer.evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgba(29, 31, 35, 0.4)');
+ expect(await page.locator('.gs-field input').evaluate(e=>getComputedStyle(e).fontSize)).toBe('20px');
+});
+
 test('on a phone the search is a 44px icon in the header and opens over the whole screen',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/zh');await hydrated(page);
  const button=page.getByRole('button',{name:'搜索全站'}),box=await button.boundingBox();
@@ -70,6 +78,7 @@ test('on a phone the search is a 44px icon in the header and opens over the whol
  await button.click();
  const panel=page.locator('.gs-panel');await expect(panel).toBeVisible();await panel.evaluate(e=>Promise.all(e.getAnimations().map(a=>a.finished)));
  const size=await panel.boundingBox();expect(Math.round(size.width)).toBe(390);expect(Math.round(size.height)).toBe(844);
+ expect(await page.locator('.gs-field input').evaluate(e=>getComputedStyle(e).fontSize)).toBe('17px');
  await panel.getByRole('combobox').fill('深色');await expect(panel.getByRole('option').first()).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
  await page.getByRole('button',{name:'关闭'}).click();await expect(panel).toHaveCount(0);

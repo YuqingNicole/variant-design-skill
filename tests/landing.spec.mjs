@@ -465,8 +465,12 @@ test('the header Connect button opens a dialog with the install command for Clau
  await page.locator('.site-connect').click();const dialog=page.locator('dialog.connect-dialog');await expect(dialog).toBeVisible();
  await expect(dialog.locator('h2')).toHaveText('Connect the skill');
  await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
+ // The chosen agent is filled with ink: the pages' own pressed-button rule (content-pages.css) must not override it.
+ const pressed=()=>dialog.locator('.connect-agents button[aria-pressed=true]').evaluate(b=>[getComputedStyle(b).backgroundColor,getComputedStyle(b).color]);
+ expect(await pressed()).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
  await expect(dialog.locator('.connect-code').first()).toContainText('claude plugin marketplace add YuqingNicole/variant-design-skill');await expect(dialog.locator('.connect-code').first()).toContainText('claude plugin install variant-design@variant-design');
  await dialog.getByRole('button',{name:'Codex'}).click();await expect(dialog.locator('.connect-code').first()).toContainText('git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design');
+ expect(await pressed()).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
  await dialog.locator('.connect-copy').first().click();await expect(dialog.locator('.connect-status')).toHaveText('Copied: Codex');
  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design');
  await expect(dialog.locator('.connect-foot')).toContainText('https://variantdesign.xyz/install/agent.md');await expect(dialog.locator('.connect-foot a')).toHaveAttribute('href','/docs/install');
@@ -1115,7 +1119,7 @@ test('phones loop the small file only on screen, at most three at once, and Save
 
 // The Lab, workbench, About and Pricing sheets used to ship to every page (about 130 KB of the 290 KB of CSS on the home, 2026-12-14
 // review M1). They now come with those pages' chunks; a selector from each stands in for its sheet.
-const labSheets = { 'landing-canvas': '.lc-onboarding', 'paper-landing': '.paper-hero', pricing: '.pricing-card', styles: '.workspace-toolbar', 'workbench-theme': '.site-workbench .hero',
+const labSheets = { 'landing-canvas': '.lc-onboarding', 'paper-landing': '.paper-hero', pricing: '.pricing-hero', styles: '.workspace-toolbar', 'workbench-theme': '.site-workbench .hero',
   'capability-showcase': '.cap-rail', 'expressive-directions': '.ex-hero', 'direction-stage': '.stage-canvas', 'guided-demo': '.demo-card-top', 'landing-introduction': '.hero-install' };
 const stylesheetsOf = async (page, route) => { const css = []; page.on('response', r => { if (r.request().resourceType() === 'stylesheet') css.push(r.text().catch(() => '')); });
   await page.goto(route); await page.waitForLoadState('networkidle'); return (await Promise.all(css)).join('\n'); };
@@ -1125,7 +1129,8 @@ test('public pages load none of the Lab stylesheets, and the Lab pages still get
     expect(Object.entries(labSheets).filter(([, sel]) => css.includes(sel + '{') || css.includes(sel + ',') || css.includes(sel + ' ')).map(([f]) => f), route).toEqual([]);
   }
   // The prerendered About and Pricing pages link their sheets in the HTML, so the markup is styled before the script runs.
-  for (const [route, sheet] of [['/about', '.paper-hero'], ['/zh/pricing', '.pricing-card']]) {
+  // Each marker occurs in its own sheet only (the shared atmosphere.css names .pricing-card, not .pricing-hero).
+  for (const [route, sheet] of [['/about', labSheets['paper-landing']], ['/zh/pricing', labSheets.pricing]]) {
     const html = await (await page.request.get(route)).text(), links = [...html.matchAll(/<link rel="stylesheet" crossorigin href="([^"]+)">/g)].map(m => m[1]);
     const texts = await Promise.all(links.map(async l => (await page.request.get(l)).text()));
     expect(texts.some(t => t.includes(sheet)), route).toBe(true);
