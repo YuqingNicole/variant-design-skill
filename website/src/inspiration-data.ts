@@ -15110,6 +15110,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/goalkeeper"
+  },
+  {
+    "id": "sybiosme",
+    "name": "Sybiosme",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://www.sybiosme.com/en",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用点阵数据图形，把网站订阅服务讲成一件可衡量、会持续增长的事。素材：灰色颗粒首屏，半透明点阵弧形，“From $119 /month”，橙色“Book a call”，巨型“SYBIOSME”字标 → 深色卡片“A website that works for you.”，下方四张编号卡 Performance / Subscription / Improvement / Ownership，各配一个点阵小图表 → 黑底点阵时间轴，标注“TUE, DEC 8”“WED, DEC 9”。手法：所有图形都用同一种点阵语言，从首屏插画一直用到数据图标；标题后半句用灰色弱化，形成双色层级；全站单色颗粒底，只留橙色给主操作。",
+      "en": "Idea: Dot-matrix data graphics present a website subscription as something measurable that keeps growing. Elements: grainy grey hero with a halftone arc, \"From $119 /month\", orange \"Book a call\" and a giant \"SYBIOSME\" wordmark → dark card \"A website that works for you.\" over four numbered cards (Performance, Subscription, Improvement, Ownership), each with a dot chart → black dotted timeline marked \"TUE, DEC 8\" and \"WED, DEC 9\". Technique: one dot language runs from the hero art to the data icons; grey second clauses give the headlines two tones; a monochrome grain base leaves orange for the main action only."
+    },
+    "application": {
+      "zh": "服务型或订阅制网站：把每项卖点画成同一种点阵小图表，代替通用图标。",
+      "en": "Service or subscription sites: draw each selling point as a small chart in one dot style instead of stock icons."
+    },
+    "publisher": "Sybiosme",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-15",
+    "addedAt": "2026-12-15T07:00:41.666Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/sybiosme"
   }
 ];
 

@@ -1405,5 +1405,14 @@
     "width": 2400,
     "height": 1260,
     "fetchedAt": "2026-12-13"
+  },
+  "sybiosme": {
+    "image": "https://www.sybiosme.com/media/og/sybiosme-en.jpg?v=20261007",
+    "title": "Your custom website, live in 10 days. A team behind your growth.",
+    "description": "A custom website, live in 10 days with no setup fees. Our team provides ongoing support from US$119/month. You own your site from month 13.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-15"
   }
 }
