@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:01:30.198Z",
+  "updatedAt": "2026-12-16T09:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -21436,6 +21436,2346 @@
           ],
           "by": "library re-score 2026-12-03"
         }
+      }
+    },
+    {
+      "id": "2132344517202530729",
+      "url": "https://x.com/okaphotoart/status/2132344517202530729",
+      "handle": "okaphotoart",
+      "author": "洗濯バサミフォトグラファー・岡本なう",
+      "publishedAt": "2026-12-14",
+      "likes": 2902,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-okaphotoart-530729",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The kanji 嵐 (storm) is built from clothespins on a laundry hanger and sways in real wind before it disappears from the line, so the material and the motion both act out what the word means."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Each stroke is pinned clip to clip and stays legible while it swings, and the plain grey sky with a fixed vertical frame keeps attention on the character, though some strokes look slightly loose."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A whole kanji drawn with a household object and animated by real weather instead of keyframes is a type treatment we have not seen."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "One centred character against an empty sky reads at once, and the post line ties it to this year's kanji."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same green clips, white hanger, blue rope and grey sky run through every frame, ending on the empty line."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away two moves: build letterforms from modular everyday objects, and let a real force like wind do the animation so the motion means the word."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 40/45 → accept. Weakest: craft 4 (Each stroke is pinned clip to clip and stays legible while it swings, and the plain grey sky with a fixed vertical frame keeps attention on the character, though some strokes look slightly loose.); hierarchy 4 (One centred character against an empty sky reads at once, and the post line ties it to this year's kanji.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132111491457491393",
+      "url": "https://x.com/KodairaFLAME/status/2132111491457491393",
+      "handle": "KodairaFLAME",
+      "author": "古平正義 Masayoshi Kodaira",
+      "publishedAt": "2026-12-13",
+      "likes": 91,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-kodairaflame-491393-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "For a paint company's student competition, the type itself looks like poured, spilled and dripping paint, so the identity is the client's material."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Each poster is a tight two-ink pairing with neon or silver spot colour; the distorted type stays readable, and the small information block below is set cleanly in a strict grid."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The 'AYDA' wordmark and the Japanese title are pushed through four different liquid, glitch and splatter distortions. This is not a stock effect but one hand driving all four variations."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The order is clear: the big distorted 'AYDA' on top, then the melting Japanese theme line, then the jury, prize and deadline text and the URL at the bottom."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The four posters share one split layout, one type system and one two-colour logic, and each one changes the distortion and the ink pairing."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: deform the type in the client's own material (paint), and make a series by swapping spot-ink pairs while keeping a fixed layout."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (For a paint company's student competition, the type itself looks like poured, spilled and dripping paint, so the identity is the client's material.); craft 4 (Each poster is a tight two-ink pairing with neon or silver spot colour; the distorted type stays readable, and the small information block below is set cleanly in a strict grid.)",
+        "input": "the post's 2 of 2 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127785060942086653",
+      "url": "https://x.com/aqua_ne0n/status/2127785060942086653",
+      "handle": "aqua_ne0n",
+      "author": "frida",
+      "publishedAt": "2026-12-01",
+      "likes": 189,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-aqua_ne0n-086653",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea you can say in a sentence: moss spreads over a bare cracked stone sphere from the top down until it covers it, so the material study plays out as growth over time."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Rendered in real-time WebGL, the moss reads as dense, soft clumps with self-shadowing, and the cracked, veined rock stays sharp; the shift from stone to moss is smooth across the frames."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A material ball is a familiar format, but animating moss growth with volume and spore stalks in three.js is an uncommon real-time treatment."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "One centred object on black, so the eye goes straight to the surface changing."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The lighting, palette and camera hold steady from start to end; only the moss coverage changes."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: a top-down coverage mask that grows over time, and layered volumetric moss that makes the silhouette swell."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 38/45 → accept. Weakest: concept 4 (One idea you can say in a sentence: moss spreads over a bare cracked stone sphere from the top down until it covers it, so the material study plays out as growth over time.); originality 4 (A material ball is a familiar format, but animating moss growth with volume and spore stalks in three.js is an uncommon real-time treatment.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130028298998894871",
+      "url": "https://x.com/________dap/status/2130028298998894871",
+      "handle": "________dap",
+      "author": "nick",
+      "publishedAt": "2026-12-07",
+      "likes": 657,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-________dap-894871-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 'Galleria' title is literally a shop window: blurred figures behind frosted glass make the tour feel like people seen from outside, distant and anonymous."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The window bars run in front of the huge GALLERIA letters so the type sits inside the glass. The warm amber tone is even throughout, and the small monospaced tour dates sit neatly centred in a calm band at the bottom."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Putting the headline behind the glazing grid, so the photo's own window bars cut the letters, is a fresh way to join type and image on a tour poster."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "It reads in order: the big title, then the two silhouettes, then the artist line and dates. Only the small labels at the top are a little faint."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One amber palette and one grotesque-plus-monospace pairing run from the title through to the dates."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: use a grid already in the photo to cut through your display type, and put small mono info text in a flat band below the image."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The 'Galleria' title is literally a shop window: blurred figures behind frosted glass make the tour feel like people seen from outside, distant and anonymous.); craft 4 (The window bars run in front of the huge GALLERIA letters so the type sits inside the glass. The warm amber tone is even throughout, and the small monospaced tour dates sit neatly centred in a calm band at the bottom.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128741045106327769",
+      "url": "https://x.com/PORSZAAAAA/status/2128741045106327769",
+      "handle": "PORSZAAAAA",
+      "author": "PORSZAAAAAA #ca12 sat 5 dec",
+      "publishedAt": "2026-12-04",
+      "likes": 159,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-porszaaaaa-327769-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The title 'Sapere aude' ('dare to know') is drawn as a figure dozing over an open book, so the words and the picture make one idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Three ink layers register cleanly, the halftone shading is controlled and the hand-lettered fluo band holds up close; the angled phone shot of the drying rack softens the detail a little."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Fluo pink used as flat skin tone against grainy black-and-yellow damask patterns is a striking riso choice, well away from any stock look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The pink figure reads first, then the book, then the diagonal title band, which closes the composition."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Three inks run through figure, pattern and lettering as one system, and the duplicate prints match each other."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to give each riso ink one job (pink for the body, yellow for accents and type, black for line and texture) and how to use a diagonal title band to frame the image."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The title 'Sapere aude' ('dare to know') is drawn as a figure dozing over an open book, so the words and the picture make one idea.); craft 4 (Three ink layers register cleanly, the halftone shading is controlled and the hand-lettered fluo band holds up close; the angled phone shot of the drying rack softens the detail a little.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128161552100409851",
+      "url": "https://x.com/terraformny/status/2128161552100409851",
+      "handle": "terraformny",
+      "author": "Terraform Studio",
+      "publishedAt": "2026-12-02",
+      "likes": 388,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-terraformny-409851",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The whole identity builds on the 'Monitoring The Situation' name: broadcast signal, scanning dots, a glowing eye and world maps all read as watching live news."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The heavy italic MTS wordmark is cut cleanly and shown against a construction grid, the glowing triple-ring mark is detailed, and the embroidered patches are convincingly made, though some montage frames are busy."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "It mixes a 70s broadcast and space-mission look (yellow, red and blue rings, embroidered patches) with dark glow UI, which sets it apart from generic tech-media branding."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The same parts carry onto on-air lower thirds, a talk title card, loaders, a dot-matrix map and a full set of merch patches."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "A red, blue, yellow and cream palette and the italic grotesk tie the dark broadcast screens and the light print pieces into one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: the striped ring mark that becomes a glowing on-air signal, and the identity turned into a family of patches, each a different badge type."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The whole identity builds on the 'Monitoring The Situation' name: broadcast signal, scanning dots, a glowing eye and world maps all read as watching live news.); craft 4 (The heavy italic MTS wordmark is cut cleanly and shown against a construction grid, the glowing triple-ring mark is detailed, and the embroidered patches are convincingly made, though some montage frames are busy.)",
+        "input": "nine frames of each of the post's 3 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130968685120483513",
+      "url": "https://x.com/marco_fugaro/status/2130968685120483513",
+      "handle": "marco_fugaro",
+      "author": "Marco Fugaro",
+      "publishedAt": "2026-12-10",
+      "likes": 281,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-marco_fugaro-483513",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: a walkable browser apartment whose whole mood changes when you move the time of day or switch a single lamp on or off."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Warm bounce light, soft window shadows and lamp glow look convincing in every room, and the sun-arc widget is tidy, though some night frames sink into murky darks."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Realistic, relightable global illumination running in three.js is rarely seen on the web, and the time-of-day dial makes it a hands-on control rather than just a tech demo."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The scene comes first and the clock widget is easy to read, but the small prompts such as 'switch on the bedroom lamp' are faint and hard to spot."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every room shares one warm material palette and lighting model, and the widget changes from sunset to night to daylight blue in the same style."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Names its techniques directly: precomputed radiosity GI that stays dynamic for time of day and each light, plus reflection probes for the reflections."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: hierarchy 3 (The scene comes first and the clock widget is easy to read, but the small prompts such as 'switch on the bedroom lamp' are faint and hard to spot.); concept 4 (One clear idea: a walkable browser apartment whose whole mood changes when you move the time of day or switch a single lamp on or off.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130531821628924233",
+      "url": "https://x.com/daijimachine/status/2130531821628924233",
+      "handle": "daijimachine",
+      "author": "Masayuki Daijima",
+      "publishedAt": "2026-12-09",
+      "likes": 145,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-daijimachine-924233",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Both pieces bring BayCurrent's thought-leadership content into the office as physical objects: a four-sided monolith that alternates generative worlds with article indexes, and editorial infoboards built like printed magazine pages."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The high-contrast serif headlines, gridded magazine layout, refractive 3D diamond fragments drifting over the type, and the particle terrain and wireframe spheres are all finely made, though the captures are dim and some text is soft."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Covering a pillar screen like a magazine and floating glassy logo-derived shards over editorial type is an unusual take on corporate signage, well beyond a standard digital-signage template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Large section headlines (FEATURED MEMBERS, ANNOUNCEMENT, FRONTLINE INSIGHTS) and a clock come first, then numbered entries, body copy and QR codes, so each board reads at a glance."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Each piece holds its own system (dark generative and article grid on the monolith, serif editorial with diamond shards on the infoboards) and both end on the BayCurrent mark, but the two differ in tone."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: use the brand mark's geometry as refractive 3D objects that drift over static editorial type, and alternate immersive generative scenes with readable content indexes on a single physical column."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (Both pieces bring BayCurrent's thought-leadership content into the office as physical objects: a four-sided monolith that alternates generative worlds with article indexes, and editorial infoboards built like printed magazine pages.); craft 4 (The high-contrast serif headlines, gridded magazine layout, refractive 3D diamond fragments drifting over the type, and the particle terrain and wireframe spheres are all finely made, though the captures are dim and some text is soft.)",
+        "input": "nine frames of each of the post's 2 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130256604536910128",
+      "url": "https://x.com/taki_graphic/status/2130256604536910128",
+      "handle": "taki_graphic",
+      "author": "taki",
+      "publishedAt": "2026-12-08",
+      "likes": 174,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-taki_graphic-910128-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Every curved downstroke of 新月 holds a thin olive crescent, and dark overlapping discs with partial gold arcs suggest moon phases, so the word draws its own meaning."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The monoline strokes, ball terminals, dotted and dashed breaks and crescent fills share one weight and logic, and the two characters lock tightly together in a vertical stack."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Hairline, art-deco-like kana-kanji lettering with crescent counter-fills is a personal treatment rather than a font or template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The tall two-character lockup reads first, then the small 'NEW MOON' with gold initials, then the vertical 'TYPOGRAPHY' label and the credit line."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "A limited palette of charcoal, off-white and olive gold runs through the strokes, circles and Latin type."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Putting the theme's shape (a crescent) inside each stroke's swell, and breaking strokes with dots and dashes to add rhythm, are moves you can reuse."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (Every curved downstroke of 新月 holds a thin olive crescent, and dark overlapping discs with partial gold arcs suggest moon phases, so the word draws its own meaning.); craft 4 (The monoline strokes, ball terminals, dotted and dashed breaks and crescent fills share one weight and logic, and the two characters lock tightly together in a vertical stack.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128811553390461332",
+      "url": "https://x.com/boripll/status/2128811553390461332",
+      "handle": "boripll",
+      "author": "BoRi",
+      "publishedAt": "2026-12-04",
+      "likes": 122,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-boripll-461332-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The word 電飾 (illuminations) is shown literally: real light bulbs hang down into the lettering and green sparkles flicker around them, so the idea reads at a glance."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The strokes are thick and geometric, with even weight and tight, carefully planned counters; grainy airbrushed shadows give the flat letters depth, and the photo bulbs are cut out cleanly."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Photo objects hang inside and between custom-built strokes, and the shadows make the letters read as stage sets. That mix is unusual for 作字 (hand-built lettering)."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The black lettering block on pale grey reads first, then the two cyan bulbs and the acid-green sparkles; the picture shows the same thing the title says."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The work keeps to three colours (black, cyan and neon green) on grey, with one grain texture across shadows and photos, so it reads as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves are worth taking away: grainy gradient shadows that turn flat strokes into layered planes, and real objects hung from the top edge to act out what the word means."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The word 電飾 (illuminations) is shown literally: real light bulbs hang down into the lettering and green sparkles flicker around them, so the idea reads at a glance.); craft 4 (The strokes are thick and geometric, with even weight and tight, carefully planned counters; grainy airbrushed shadows give the flat letters depth, and the photo bulbs are cut out cleanly.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127365049240977829",
+      "url": "https://x.com/coker_oluwafemi/status/2127365049240977829",
+      "handle": "coker_oluwafemi",
+      "author": "Coker Oluwafemi",
+      "publishedAt": "2026-11-30",
+      "likes": 121,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-coker_oluwafemi-977829",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea, Yoruba aso-oke strip weaving turned into generative rules, runs from the research collage through both pattern videos."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Flat vector stripes and diamond, comb and ladder motifs are crisp, and the palettes are tuned; the frames show little beyond hard cuts between patterns."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Generative textiles grounded in specific Ilorin weaving research, not a generic stripe generator or a stock AI look."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The research sheet explains the source and the patterns read at once, but nothing guides the eye further."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both videos share one vocabulary of narrow warp stripes, motif columns and tight palettes, clearly from one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Shows how to turn cultural research into a rule set: stripe rhythms, motif columns and palette swaps that generate endless variants."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The research sheet explains the source and the patterns read at once, but nothing guides the eye further.); concept 4 (One clear idea, Yoruba aso-oke strip weaving turned into generative rules, runs from the research collage through both pattern videos.)",
+        "input": "nine frames of each of the post's 2 video (3×3 sheet) and 1 picture(s)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127592022395822353",
+      "url": "https://x.com/kUtsunomiya/status/2127592022395822353",
+      "handle": "kUtsunomiya",
+      "author": "宇都宮 勝晃 / KEI inc.",
+      "publishedAt": "2026-12-01",
+      "likes": 122,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-kutsunomiya-822353",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The studio site is built around Japanese vertical text and very sparse layouts, with the letters K, E and I scattered far apart across the screen, so the whole site reads as one quiet editorial voice."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small vertical text blocks, hairline captions and photos placed off-grid all sit deliberately in wide white space; the frames are too small to check kerning closely."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Vertical Japanese body text on a web page, a logotype split into single letters at the screen edges, and a scattered, collage-like layout are far from template web conventions."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The scattered letters and short vertical text columns make a calm reading order, but the project list and navigation are tiny and quiet, so they take a moment to find."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every screen keeps the same white field, the same thin Japanese type, black photo blocks and spacing, so it is clearly one hand throughout."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: set body text vertically in narrow columns on the web, and break the logotype into letters placed at the edges so the empty space becomes the brand."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The scattered letters and short vertical text columns make a calm reading order, but the project list and navigation are tiny and quiet, so they take a moment to find.); concept 4 (The studio site is built around Japanese vertical text and very sparse layouts, with the letters K, E and I scattered far apart across the screen, so the whole site reads as one quiet editorial voice.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2125972228231827759",
+      "url": "https://x.com/O685463/status/2125972228231827759",
+      "handle": "O685463",
+      "author": "Jun Ozaki",
+      "publishedAt": "2026-11-26",
+      "likes": 141,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-o685463-827759",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea runs through it: a square-twist tessellation that can only fold if the paper flexes a little, and the sheet is shown warping as it collapses."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Clean matte off-white paper with soft shading on a dark grey ground; the shallow-focus macro shots make the creases read as real paper. The edges stay a little jagged and noisy."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "It simulates the bending that non-rigid origami needs, not a rigid fold animation, so this is a less common subject for procedural motion."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "One object on an empty ground is clear at once, but the reason for the warping is only explained in the caption."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One material, one palette and one lighting set-up hold across the wide, macro and low-angle shots."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: simulate an origami crease pattern with some give in the sheet, and cut between a wide shot and shallow-focus macro shots so it reads as a physical object."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (One object on an empty ground is clear at once, but the reason for the warping is only explained in the caption.); concept 4 (One idea runs through it: a square-twist tessellation that can only fold if the paper flexes a little, and the sheet is shown warping as it collapses.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128051557694394751",
+      "url": "https://x.com/soichiro_sido/status/2128051557694394751",
+      "handle": "soichiro_sido",
+      "author": "SIDO | ロゴデザイン/ グラフィックデザイン",
+      "publishedAt": "2026-12-02",
+      "likes": 164,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-soichiro_sido-394751-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea you can say in a sentence: the inner square of 回 is opened into a spiral, so the word 'corridor' reads as a path you walk around, and the same spiral comes back inside 郎."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Verticals are heavy and horizontals hairline-thin, the stroke ends are cut cleanly and the two characters share one width and rhythm; at this size the finished pair looks clean, though the tiny cover image limits how closely the final can be checked."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The squared-off spiral and the thin-horizontal, thick-vertical contrast are well handled, but both are familiar moves in Japanese logotype design rather than a new treatment."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each frame has a short caption on top and one large glyph pair below, so every step reads at once; the cover's before-and-after arrow states the whole story."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every frame uses the same off-white page, caption position and glyph scale, so the set reads as one clear sequence by one hand."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Specific, repeatable steps: set the word in a font at 30% opacity as a guide, draw rough paths over it, then thin the horizontals and add serifs to the stroke ends."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (The squared-off spiral and the thin-horizontal, thick-vertical contrast are well handled, but both are familiar moves in Japanese logotype design rather than a new treatment.); concept 4 (One idea you can say in a sentence: the inner square of 回 is opened into a spiral, so the word 'corridor' reads as a path you walk around, and the same spiral comes back inside 郎.)",
+        "input": "the post's 4 of 7 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129184295004897735",
+      "url": "https://x.com/sembashiya/status/2129184295004897735",
+      "handle": "sembashiya",
+      "author": "せんばしや",
+      "publishedAt": "2026-12-05",
+      "likes": 968,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "published",
+      "entry": "x-sembashiya-897735-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One sentence covers it: sheep and cotton bolls share the same fluffy white shape, so the 'mokomoko', warm wish for the Year of the Sheep comes through in both form and texture."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The close-ups hold up: puff print gives the sheep their raised texture while the flat ink stays crisp on the canvas weave, and the snaps and piping are neat, though the edges of the bolls are a little soft."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Rhyming the animal's fleece with a plant, and burying the curled horn inside the wool silhouette, is a fresh way into a zodiac motif that usually gets drawn quite literally."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The pictures read at once (sheep first, then the bolls), but the pattern is spread evenly across the cover, so no single point leads the eye."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The mustard/green and beige/brown colourways use the same silhouettes and the same two-layer print, clearly one hand and one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: let raised ink stand for the material it shows (wool), and let a contour run on into the next shape (the horn merging into the fleece)."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The pictures read at once (sheep first, then the bolls), but the pattern is spread evenly across the cover, so no single point leads the eye.); concept 4 (One sentence covers it: sheep and cotton bolls share the same fluffy white shape, so the 'mokomoko', warm wish for the Year of the Sheep comes through in both form and texture.)",
+        "input": "the post's 4 of 4 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129914679107678536",
+      "url": "https://x.com/_sn_design/status/2129914679107678536",
+      "handle": "_sn_design",
+      "author": "佐野",
+      "publishedAt": "2026-12-07",
+      "likes": 156,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 36/45 on the design rubric: above the accept line, held only because the batch reached its target",
+      "draft": {
+        "id": "x-_sn_design-678536-01",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "雪 (yuki) — 作字",
+        "category": "practice",
+        "tag": "Poster",
+        "url": "https://x.com/_sn_design/status/2129914679107678536/photo/1",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把「雪」字写成积雪的样子，下半部的「ヨ」化作层层堆叠、向一侧涌去的雪堆。素材：浅灰底上的单个黑色「雪」字：雨字头压成一块带细横线和中缝的扁平黑块，下部是三片相互叠压的弧形黑色实体，左侧斜切落地；右侧小字竖排「yu / ki」。帖文仅写「12/7 雪」及 #作字 #タイポグラフィ。手法：笔画不用线，而用实心块面构字；块面之间用细白描边分隔，叠出前后层次；边缘保留粗糙墨迹质感；上部方正、下部曲线，形成静与动的对比。",
+          "en": "Idea: Write 雪 (snow) as snow itself: the ヨ in the lower half turns into drifts stacked on top of each other and sweeping off to one side. Elements: One black 雪 on flat light grey. The rain radical is pressed into a flat black slab with thin bars and a centre seam. Below it, three curved black solids overlap and end in a slanted cut at the left. A small 'yu / ki' stands to the right. The post says only '12/7 雪' with #作字 #タイポグラフィ. Technique: The strokes are built as filled solids, not lines. Thin white outlines separate the overlapping solids so they read as layers in depth. The edges keep a rough ink texture. The square top against the curved bottom sets stillness against motion."
+        },
+        "application": {
+          "zh": "汉字/假名标题字设计：把部首改写成叠压的实心块面，用细白描边分出前后层次，让字形直接呈现词义",
+          "en": "Kanji or kana lettering: rebuild a radical as overlapping solid shapes split by thin white outlines, so the glyph shows its own meaning"
+        },
+        "publisher": "佐野 (@_sn_design)",
+        "kind": "social-post",
+        "designer": "佐野",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129914679107678536",
+          "author": "佐野",
+          "handle": "_sn_design",
+          "date": "2026-12-07",
+          "lang": "ja",
+          "text": "12/7        雪\n\n#作字　#タイポグラフィ",
+          "hasMedia": true,
+          "photo": 1
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea you can say in a sentence: the ヨ part of 雪 becomes curved black drifts stacked under a flat rain-radical slab, so the character reads as snow settling."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The heavy slab, hairline strokes and swept curves balance well, and the slightly rough ink edges and thin white outlines look deliberate, though the outlines wobble a little up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Turning stroke components into solid, overlapping 3D-like volumes is an unusual way to build a kanji, nothing like a default display face."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The single character sits centred on flat grey, with a small vertical 'yu / ki' reading beside it, so it reads at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One limited palette (black, grey, white hairlines) and one rough ink texture hold across the slab, the lines and the curves."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: rebuild a radical as stacked filled volumes separated by thin knock-out outlines, and set the romanised reading split by syllable as a quiet caption."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One idea you can say in a sentence: the ヨ part of 雪 becomes curved black drifts stacked under a flat rain-radical slab, so the character reads as snow settling.); craft 4 (The heavy slab, hairline strokes and swept curves balance well, and the slightly rough ink edges and thin white outlines look deliberate, though the outlines wobble a little up close.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2131959034467258877",
+      "url": "https://x.com/rrrillustration/status/2131959034467258877",
+      "handle": "rrrillustration",
+      "author": "理央",
+      "publishedAt": "2026-12-13",
+      "likes": 146,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target",
+      "draft": {
+        "id": "x-rrrillustration-258877-03",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "今週のまとめ #作字 (weekly lettering roundup)",
+        "category": "practice",
+        "tag": "Poster",
+        "url": "https://x.com/rrrillustration/status/2131959034467258877/photo/3",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一周的作字合集，让每个日文标题的字形本身演出句子的意思。素材：①白色手写假名标题配星形点缀，叠在彩色散景气球照片上 ②\"NIGHT BEACH FES\"贴纸：黑白线描沙堡、星空、水桶与铲子，泡泡粗体字 ③\"雨に濡れた街の光は美しい\"白字叠在雨夜铁丝网散景上 ④\"自己肯定という難問\"深蓝加粉蓝双色，配爱心、勾选框和涂鸦线团。手法：在几何化的笔画上加长曲线飞白，把圆点、描边、勾号等意象直接做成笔画或字怀，实心、空心与虚线笔画混用，形成节奏。",
+          "en": "Idea: A week of Japanese lettering (作字) where each title's letterforms act out what the phrase means. Elements: ① white hand-lettered kana with star sparkles over a photo of colourful bokeh balloons ② \"NIGHT BEACH FES\" sticker: black-and-white line-drawn sandcastle, night sky, bucket and trowel, bubbly heavy type ③ \"雨に濡れた街の光は美しい\" in white over a rainy-night chain-link fence in bokeh ④ \"自己肯定という難問\" in navy with pink and blue, plus a heart, a checkbox and scribbled knots. Technique: Long curved swashes extend geometric strokes; dots, outlines and tick marks become strokes or counters; filled, outline and dotted strokes alternate to set a rhythm."
+        },
+        "application": {
+          "zh": "标题字与节目Logo：把句子里的一个意象（雨滴、爱心、勾选）做成笔画本身，并混用实心与描边笔画。",
+          "en": "Title lettering and show logos: turn one image from the phrase (a raindrop, a heart, a tick) into the strokes themselves, and mix filled and outline strokes."
+        },
+        "publisher": "理央 (@rrrillustration)",
+        "kind": "social-post",
+        "designer": "理央",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2131959034467258877",
+          "author": "理央",
+          "handle": "rrrillustration",
+          "date": "2026-12-13",
+          "lang": "ja",
+          "text": "今週のまとめ🌟\n\n#作字",
+          "hasMedia": true,
+          "photo": 3
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Each piece draws its own phrase: raindrop counters and halftone glints for '雨に濡れた街の光は美しい', and a heart, checkbox and scribbled knots for '自己肯定という難問'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Stroke weights, joins and the shapes added to the letters are well controlled across Japanese and Latin; the photo backgrounds in two frames are soft by design but take away a little crispness."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Kana and kanji are rebuilt with swashes, dotted counters, outline strokes and tick marks, which is a personal lettering style, not font setting or a stock look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each frame is one title lockup with clear reading order, and the white type stays legible over the bokeh photos."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "One hand in the swash-and-geometry construction, but the styles vary piece to piece: photo overlay, a black-and-white sticker and a flat two-colour logo."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away the habit of turning one meaning cue (a rain dot, a heart, a checkbox) into the strokes themselves, and of mixing filled, outline and dotted strokes in one word."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: consistency 3 (One hand in the swash-and-geometry construction, but the styles vary piece to piece: photo overlay, a black-and-white sticker and a flat two-colour logo.); concept 4 (Each piece draws its own phrase: raindrop counters and halftone glints for '雨に濡れた街の光は美しい', and a heart, checkbox and scribbled knots for '自己肯定という難問'.)",
+        "input": "the post's 4 of 5 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127038514546307511",
+      "url": "https://x.com/DmxUe582154/status/2127038514546307511",
+      "handle": "DmxUe582154",
+      "author": "UNREALIGHT WORKS",
+      "publishedAt": "2026-11-29",
+      "likes": 72,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target",
+      "draft": {
+        "id": "x-dmxue582154-307511",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Untied Bouquet Ring",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/DmxUe582154/status/2127038514546307511",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把一束花按三角形逐片拆开，绕成一个旋转的花环，再收回成花束，形成一次“绽开—回归”的循环。素材：大理石地面和一道斜射的聚光，中间放一束写实的花（橙色和红色的非洲菊、玫瑰、蓝色飞燕草）；花瓣碎成彩色三角形，围成一个圆环；最后只剩茎叶，再来一遍。手法：在 TouchDesigner 里用 POPs 按三角形逐片处理网格，让碎片沿圆形路径旋转，再插值回原来的位置；镜头和灯光一直固定，只让形体在变。",
+          "en": "Idea: A bouquet is taken apart triangle by triangle, spun into a ring, then gathered back into a bouquet, a loop of coming apart and returning. Elements: A marble floor and an angled spotlight frame a realistic bouquet (orange and red gerberas, roses, blue delphinium). Its petals break into coloured triangles that form a ring. At the end only the stems and leaves are left, and the loop runs again. Technique: In TouchDesigner, POPs work on the mesh one triangle at a time. The pieces travel around a circular path and are then interpolated back to where they started. The camera and lighting never move, so only the form changes."
+        },
+        "application": {
+          "zh": "产品或物件的动态展示：把模型拆成三角面，沿一条路径散开再复原，做成可以无缝循环的变形。",
+          "en": "Product or object motion reels: break a model into triangles, send them along a path and reassemble them for a seamless loop."
+        },
+        "publisher": "UNREALIGHT WORKS (@DmxUe582154)",
+        "kind": "social-post",
+        "designer": "UNREALIGHT WORKS",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2127038514546307511",
+          "author": "UNREALIGHT WORKS",
+          "handle": "DmxUe582154",
+          "date": "2026-11-29",
+          "lang": "ja",
+          "text": "今日のTouchDesignerは、花束を三角形ごとにほどいて、輪にして回してみた。\nほどけて、回って、また花束に戻る。最後は茎だけ残して、もう一度。\n#TouchDesigner #POPs #generativeart #motiondesign",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea you can say in a sentence: a bouquet comes apart triangle by triangle, spins as a ring, then comes back together, and ends as bare stems."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The spotlit stage and marble floor are lit with care and the bouquet re-forms cleanly; some frames are almost empty and dark marks on the floor pull a little focus."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Pulling a realistic bouquet apart into a spinning ring of coloured triangles is a fresh twist on the usual particle explosion."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "One object on one spotlit stage keeps the eye in the right place, though the empty frames break up the reading."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The stage, light and palette stay the same throughout, and every phase of the loop reads as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: breaking a mesh down by its triangles and moving them along a circle, and giving the loop a quiet ending with the stems alone."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (One object on one spotlit stage keeps the eye in the right place, though the empty frames break up the reading.); concept 4 (One idea you can say in a sentence: a bouquet comes apart triangle by triangle, spins as a ring, then comes back together, and ends as bare stems.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127590316366876727",
+      "url": "https://x.com/jaimederringer/status/2127590316366876727",
+      "handle": "jaimederringer",
+      "author": "Jaime Derringer",
+      "publishedAt": "2026-12-01",
+      "likes": 112,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 34/45 on the design rubric: above the accept line, held only because the batch reached its target",
+      "draft": {
+        "id": "x-jaimederringer-876727-01",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Weavings and digital art",
+        "category": "practice",
+        "tag": "Illustration",
+        "url": "https://x.com/jaimederringer/status/2127590316366876727/photo/1",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让手工编织与数字图像说同一种语言，把屏幕上的故障形态和像素阶梯织进纱线。素材：①粉、黄、紫、绿的抽象挂毯，色带层叠，并用纱线做出渐变 ②数字作品，粉、黑、墨绿的液态故障拉伸 ③小幅挂毯，紫色竖条与黑粉横纹交错，下方为珊瑚色和薄荷绿色块 ④动态织纹，黄紫斜纹在黑白竖条框中移动。帖子称这些是作者的编织与数字艺术，希望进入艺术与科技展览。手法：以挂毯技法织出阶梯状斜边，让两色纱线交替穿插、逐渐过渡来模拟渐变，数字作品与编织共用同一套色板。",
+          "en": "Idea: make hand weaving and digital imagery speak one language, weaving on-screen glitch forms and pixel steps into yarn. Elements: ① an abstract tapestry in pink, yellow, violet and green, layered colour bands with yarn-made gradients ② a digital piece, liquid glitch smears in pink, black and dark green ③ a small tapestry of violet vertical bars and black-and-pink horizontal stripes over coral and mint blocks ④ an animated weave, yellow-violet twill moving inside a black-and-white striped frame. The post calls these the author's weavings and digital art and hopes to show them in art x tech exhibitions. Technique: tapestry weaving with stepped diagonal edges; two yarn colours alternate in a gradual crossover to fake a gradient; the digital and woven pieces share one palette."
+        },
+        "application": {
+          "zh": "材质跨界视觉：把数字故障或像素边缘转译成纱线阶梯与交替配色渐变",
+          "en": "Cross-media visuals: turn digital glitch or pixel edges into stepped weft and yarn-blended gradients"
+        },
+        "publisher": "Jaime Derringer (@jaimederringer)",
+        "kind": "social-post",
+        "designer": "Jaime Derringer",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2127590316366876727",
+          "author": "Jaime Derringer",
+          "handle": "jaimederringer",
+          "date": "2026-12-01",
+          "lang": "en",
+          "text": "I would love for my weavings and digital art to be considered for art x tech exhibitions. I don’t think curators know I exist but I would love more people to see my work IRL. I’m not great at promoting my own work because my job has always been focused on helping others. For 20",
+          "hasMedia": true,
+          "photo": 1
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea links the set: textile and screen speak the same language, with glitch-smeared digital forms and stepped, pixel-like weft shapes in the tapestries."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The tapestries are woven with care: yarn gradients, hatched colour blends and stepped diagonals are clean, and the edges are even; the video frames are lower resolution."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Weaving digital glitch landscapes in pastel and neon yarn is an uncommon pairing, and it does not look like a template or default output."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each piece is shown alone on a plain ground so it reads at once, but the post gives no titles or context for the pieces."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Pink, lavender, violet and green with dark accents recur across the weavings, the digital piece and the animated weave."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "You can take away two techniques: blending yarn colours to make gradients, and turning stepped digital edges into weft."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: hierarchy 3 (Each piece is shown alone on a plain ground so it reads at once, but the post gives no titles or context for the pieces.); learnability 3 (You can take away two techniques: blending yarn colours to make gradients, and turning stepped digital edges into weft.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet) and 3 picture(s)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128884929346044129",
+      "url": "https://x.com/zahrigani/status/2128884929346044129",
+      "handle": "zahrigani",
+      "author": "ザリガニ",
+      "publishedAt": "2026-12-04",
+      "likes": 58,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 34/45 on the design rubric: above the accept line, held only because the batch reached its target",
+      "draft": {
+        "id": "x-zahrigani-044129-01",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "審判",
+        "category": "practice",
+        "tag": "Poster",
+        "url": "https://x.com/zahrigani/status/2128884929346044129/photo/1",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用锐利的星芒和刀锋般的笔画，把“审判”二字做出凛冽、宣判式的气质。 素材：黑底上的白色作字“審判”，点画化为四角星芒，长撇延伸成细长尖刺，审字内部是细横线排出的格栅；底部有小字“2026/12/5”“審判”“@zahrigani”。 手法：把汉字的点和笔画收尾统一替换成凹弧四角星，主笔画拉长为尖锥。竖画保持粗实、横画用细线，形成强烈粗细对比，左右撇对称展开，稳住整体重心。",
+          "en": "Idea: Sharp starbursts and blade-like strokes give the word 審判 ('judgement') a cold feeling, as if a verdict is being passed. Elements: White custom lettering of 審判 on black. The dots become four-point stars, the long sweeping strokes stretch into thin spikes, and thin horizontal bars form a grid inside 審. A small footer reads \"2026/12/5\", \"審判\" and \"@zahrigani\". Technique: Every dot and stroke ending is swapped for a concave four-point star, and the main strokes are drawn out into tapered points. Heavy verticals set against hairline horizontals give strong stroke contrast, and the left and right sweeps fan out symmetrically to keep the word balanced."
+        },
+        "application": {
+          "zh": "标题字与logo作字：把笔画收尾统一换成一个母题（如四角星），在保持可读的同时给字定调",
+          "en": "Title lettering and logotypes: swap stroke endings for one repeated motif (e.g. a four-point star) to set the tone and keep it readable"
+        },
+        "publisher": "ザリガニ (@zahrigani)",
+        "kind": "social-post",
+        "designer": "ザリガニ",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2128884929346044129",
+          "author": "ザリガニ",
+          "handle": "zahrigani",
+          "date": "2026-12-04",
+          "lang": "ja",
+          "text": "審判\n#作字 #GraphicDesign",
+          "hasMedia": true,
+          "photo": 1
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea, sharp and severe enough to fit the word 'judgement': the dots and stroke ends of 審判 become four-point stars and long blade-like spikes, so the word looks like a verdict being handed down."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spike lengths, the curved concave star points and the thin parallel bars in 審 are controlled and balanced across both characters. A few joins look slightly crowded at this size."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Sparkle stars and spiky ends are a familiar look in Japanese custom lettering (作字), though building 審's dots out of stars is handled well."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "One centred word on black with a small date, title and handle footer, so it reads at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both characters share the same stroke contrast, star motif and spike language, so they read as one piece of lettering."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away how to turn the dots and stroke endings of kanji into a repeated motif (a four-point star) without losing legibility."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (Sparkle stars and spiky ends are a familiar look in Japanese custom lettering (作字), though building 審's dots out of stars is handled well.); concept 4 (One idea, sharp and severe enough to fit the word 'judgement': the dots and stroke ends of 審判 become four-point stars and long blade-like spikes, so the word looks like a verdict being handed down.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2131332460000550926",
+      "url": "https://x.com/CorentinBerndu/status/2131332460000550926",
+      "handle": "CorentinBerndu",
+      "author": "Corentin Bernadou",
+      "publishedAt": "2026-12-11",
+      "likes": 131,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 35/45 on the design rubric: above the accept line, but the gallery shows fashion portraits the maker did not shoot (real models, likely campaign photography), so the owner decides",
+      "draft": {
+        "id": "x-corentinberndu-550926",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "OBJ-04A92 / Scrolling Curtain Explorations",
+        "category": "practice",
+        "tag": "Interaction",
+        "url": "https://x.com/CorentinBerndu/status/2131332460000550926",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把双栏时尚图片画廊做成被滚动拉开、合拢的帘幕，让翻阅本身成为一场揭幕。素材：左右两列编辑风时尚人像（针织头套、墨镜、金牙、牛仔），白色中央留白，无衬线大号编号“009”“032”“046”“074”“001”。手法：用 WebGL / Three.js 着色器按滚动速度弯曲两列内侧边缘，形成拱形或沙漏状的白色空隙；中间的编号随滚动同步缩放，静止时缩到很小，快速滚动时放大。",
+          "en": "Idea: Turn a two-column fashion gallery into a curtain that scrolling pulls open and draws shut, so browsing feels like an unveiling. Elements: Two columns of editorial fashion portraits (knit hoods, sunglasses, gold grills, denim), a white centre field, and large sans-serif index numbers: \"009\", \"032\", \"046\", \"074\", \"001\". Technique: A WebGL/Three.js shader bends the inner edges of the columns by scroll speed, opening an arch- or hourglass-shaped white gap. The central number scales with the scroll, tiny at rest and large when scrolling fast."
+        },
+        "application": {
+          "zh": "作品集或时尚画廊：用滚动速度驱动图片列的边缘弯曲，并让中央编号同步缩放",
+          "en": "Portfolio or fashion galleries: let scroll speed bend the edges of image columns and scale a central index number in step"
+        },
+        "publisher": "Corentin Bernadou (@CorentinBerndu)",
+        "kind": "social-post",
+        "designer": "Corentin Bernadou",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2131332460000550926",
+          "author": "Corentin Bernadou",
+          "handle": "CorentinBerndu",
+          "date": "2026-12-11",
+          "lang": "en",
+          "text": "OBJ-04A92 / Scrolling Curtain Explorations\n\nExploring dual image galleries, scroll-driven distortions through WebGL and Three.js.\n\n#WebGL #ThreeJS #Shaders #EditorialDesign #Fashion",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: two photo columns bend inward like drawn theatre curtains as you scroll, with a big index number in the white gap between them."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The columns curve smoothly into each other, image gutters stay even, and the counter changes size with scroll speed; some frames look soft from compression."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Scrolling bends the edges of a two-column gallery into a curtain or arch shape, a fresh take on the usual WebGL scroll warp."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The index number in the centre and the two image columns read at once, but it is a study with no content or navigation beyond the count."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same white field, grotesque numerals and fashion photography run through every frame, and the motion follows one rule throughout."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away how to bend the inner edges of the columns by scroll speed, and how to scale a central counter with the same motion."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The index number in the centre and the two image columns read at once, but it is a study with no content or navigation beyond the count.); concept 4 (One clear idea: two photo columns bend inward like drawn theatre curtains as you scroll, with a big index number in the white gap between them.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2131710655728103815",
+      "url": "https://x.com/DesignTwoday/status/2131710655728103815",
+      "handle": "DesignTwoday",
+      "author": "つでゐ│作字",
+      "publishedAt": "2026-12-12",
+      "likes": 208,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 33/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-designtwoday-103815",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "蜃気楼 MIRAGE",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/DesignTwoday/status/2131710655728103815",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用一块静止的作字标题，压在一段像热浪折射般变形、消散的空间影像上，把「蜃气楼」做成一次光学观测。素材：黑色单线几何作字「蜃気楼」；身后有一块白色矩形，里面是灰色的室内或建筑影像，影像扭曲、晕开，最后扩散成满屏灰雾；四周是小号无衬线标注，写着\"OBSERVATION 01\"\"MODELED TEMPERATURE PROFILE\"\"FIELD REFERENCE / INFERIOR MIRAGE\"\"CAMERA HEIGHT\"\"MIRAGE\"，另有 λ 550 nm 等参数、十字准星和比例尺。帖子注明用 After Effects 制作。手法：文字层完全不动，动的只有背景：影像在矩形框内外流动、溢出，再收回框里，形成一个循环；外围用仿科研报告的网格标注，把字当成被测量的对象。",
+          "en": "Idea: A still lettered title sits over footage of a space that warps and dissolves like heat haze, staging the word 'mirage' as an optical observation. Elements: monoline geometric custom lettering of 蜃気楼 in black. Behind it is a white rectangle holding grey footage of an interior or building, which distorts, blurs and spreads into a full-frame grey haze. Around the edges are small sans-serif labels: \"OBSERVATION 01\", \"MODELED TEMPERATURE PROFILE\", \"FIELD REFERENCE / INFERIOR MIRAGE\", \"CAMERA HEIGHT\" and \"MIRAGE\", with readings such as λ 550 nm, crosshairs and a scale bar. The post says it was made in After Effects. Technique: the type layer never moves; only the background does. The footage flows past the rectangle's edges, spills out and settles back into the frame in a loop. The surrounding mock lab-report grid frames the word as the thing being measured."
+        },
+        "application": {
+          "zh": "字体动态海报、标题片头：让文字保持静止，只让背景变形来表达字义，再用仿科研标注给画面搭一个叙事框架。",
+          "en": "Type-led motion posters and title cards: hold the lettering still, let a distorting backdrop act out the word, and frame it with mock lab labels."
+        },
+        "publisher": "つでゐ (@DesignTwoday)",
+        "kind": "social-post",
+        "designer": "つでゐ",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2131710655728103815",
+          "author": "つでゐ│作字",
+          "handle": "DesignTwoday",
+          "date": "2026-12-12",
+          "lang": "ja",
+          "text": "蜃気楼　MIRAGE\n#motiongraphics #aftereffects",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The word 蜃気楼 (mirage) is set over a grey room that warps and dissolves like heat haze, framed as a scientific 'Observation 01', so the word and the image say the same thing."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The hand-built lettering has even monoline strokes and the small labels sit on a clean grid, but the lettering itself never moves and the background distortion is soft and hard to read in places."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The custom geometric kanji is distinctive, but the small technical HUD labels on a grey monochrome background is a widely used motion-poster look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You read the large lettering first, then the MIRAGE label, then the small technical notes, and the copy and the visuals match."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The palette stays black, white and grey, and the type system and grid hold steady across every frame."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves to take away: hold the lettering still while a distorting backdrop carries the meaning, and frame the type in mock lab-report labels."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 33/45 → review. Weakest: originality 3 (The custom geometric kanji is distinctive, but the small technical HUD labels on a grey monochrome background is a widely used motion-poster look.); learnability 3 (Two moves to take away: hold the lettering still while a distorting backdrop carries the meaning, and frame the type in mock lab-report labels.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2126709254002561379",
+      "url": "https://x.com/rronberishagrit/status/2126709254002561379",
+      "handle": "rronberishagrit",
+      "author": "Rron Berisha",
+      "publishedAt": "2026-11-28",
+      "likes": 136,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 32/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-rronberishagrit-561379-01",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Editorial design / Layout exploration ’23",
+        "category": "practice",
+        "tag": "Web",
+        "url": "https://x.com/rronberishagrit/status/2126709254002561379/photo/1",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把时尚摄影作品集做成一本可翻阅的编辑索引，先用超大标题定调，再用表格清单承载全部项目。素材：①顶部11张编号缩略图、白底、超大压缩无衬线“GALLERY”、“(08'23)”“VIEW GALLERY (189)”；②模糊人像背景上的白色等宽字清单（人名／刊物／类型／年份／(+)），展开的“LEIN SPRING / VOGUE RUNWAY”行露出三张大小不一的照片和圆形光标“+”；左侧正斜体交替的衬线导航“Artists Artworks Gallery Editorial”。手法：满版压缩字撑满屏宽作视觉锚点；等宽字四列表格保证扫读；手风琴展开行用小中大三图错位排布，打破网格；导航正斜体交替并阶梯缩进。",
+          "en": "Idea: Turn a fashion photography portfolio into an editorial index you can browse, setting the tone with a giant title and holding every project in a list. Elements: ① a strip of 11 numbered thumbnails, a white field, a huge condensed sans \"GALLERY\", and \"(08'23)\" and \"VIEW GALLERY (189)\"; ② a white monospaced list (name / publication / type / year / (+)) over a blurred portrait. The open row \"LEIN SPRING / VOGUE RUNWAY\" shows three photos of different sizes and a round \"+\" cursor. On the left sits a serif nav, \"Artists Artworks Gallery Editorial\", alternating roman and italic. Technique: Full-bleed condensed type spans the screen as the anchor. A four-column mono table keeps the list easy to scan. The open row staggers small, large and small images to break the grid. The nav alternates roman and italic with stepped indents."
+        },
+        "application": {
+          "zh": "作品集或档案站：让清单行展开成大小错位的三图组合，在严格表格里制造节奏。",
+          "en": "Portfolio or archive sites: open each list row into an offset trio of images of different sizes to add rhythm inside a strict table."
+        },
+        "publisher": "Rron Berisha (@rronberishagrit)",
+        "kind": "social-post",
+        "designer": "Rron Berisha",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2126709254002561379",
+          "author": "Rron Berisha",
+          "handle": "rronberishagrit",
+          "date": "2026-11-28",
+          "lang": "en",
+          "text": "Editorial design / Layout exploration ‘23",
+          "hasMedia": true,
+          "photo": 1
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear idea of a gallery as an editorial index, with a thumbnail strip, a huge GALLERY title and a list that opens to show work, but it is a familiar archive structure rather than an idea that stays with you."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed display type, monospaced list columns and italic serif nav stagger are set with care, and the photo crops and white space are deliberate; the small mono text at this capture size is the only soft spot."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A huge condensed wordmark over a mono index table is a well-worn 2023 portfolio trope; the stepped roman and italic nav and the opened row with its offset images freshen it only a little."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The first screen reads straight away: the thumbnails, then GALLERY. On the second, the list columns (name, publication, type, year, +/−) and the one open row are easy to scan."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both screens share the same mono metadata, the same italic serif nav and the same black, white and photo-colour palette, so they are clearly by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: an index row that opens into an asymmetric set of three images with a circular cursor, and a nav that alternates roman and italic serif with stepped indents."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 32/45 → review. Weakest: concept 3 (A clear idea of a gallery as an editorial index, with a thumbnail strip, a huge GALLERY title and a list that opens to show work, but it is a familiar archive structure rather than an idea that stays with you.); originality 3 (A huge condensed wordmark over a mono index table is a well-worn 2023 portfolio trope; the stepped roman and italic nav and the opened row with its offset images freshen it only a little.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130313297069326617",
+      "url": "https://x.com/Kezzardrix/status/2130313297069326617",
+      "handle": "Kezzardrix",
+      "author": "神田　竜",
+      "publishedAt": "2026-12-08",
+      "likes": 91,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 32/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-kezzardrix-326617",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "neo techno",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/Kezzardrix/status/2130313297069326617",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用实时生成的折叠几何体，做出带复古印刷手感的“新techno”视觉循环。素材：竖向色条背景（鼠尾草绿、裸粉、灰、黑、米白），中央是不断变形的多面线框体，面上有细密的平行排线或平涂，外轮廓是错位的白色描边，画面整体带轻微颗粒；帖子只写了“neo techno #touchdesigner”。手法：在 TouchDesigner 中生成多边形，面用平涂或排线二选一填充，再叠一层错位的白色描边，形成手工套印偏移的感觉；背景色条随形体一起重新排列，全片限定五色。",
+          "en": "Idea: A \"neo techno\" visual loop that gives real-time generated, folding geometry a retro print feel. Elements: A background of vertical colour bars (sage green, blush, grey, black, off-white). At the centre, a wireframe polyhedron keeps changing shape; its faces carry fine parallel hatching or flat fills, its outline is an offset white stroke, and a light grain covers the frame. The post says only \"neo techno #touchdesigner\". Technique: Polygons are generated in TouchDesigner. Each face is filled with either flat colour or hatching, and an offset white outline is layered on top so it looks like hand misregistration. The background bars re-sort together with the form, and the whole piece is held to five colours."
+        },
+        "application": {
+          "zh": "音乐视觉与动态海报：为生成式几何加上错位描边和排线填充，并限定色板，让实时渲染带出印刷质感",
+          "en": "Music visuals and motion posters: give generative geometry offset outlines, hatched fills and a strict palette so real-time renders feel printed"
+        },
+        "publisher": "神田 竜 (@Kezzardrix)",
+        "kind": "social-post",
+        "designer": "神田 竜",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2130313297069326617",
+          "author": "神田　竜",
+          "handle": "Kezzardrix",
+          "date": "2026-12-08",
+          "lang": "cs",
+          "text": "neo techno #touchdesigner",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear visual mood: folding wireframe solids over shifting colour bars, in a retro-techno register. It is a loop study, though, with no idea that carries beyond the look."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A tight five-colour palette (sage green, blush, grey, black, off-white), fine line hatching, offset outlines and a light grain are handled with care in every frame."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Paper-collage flat planes and engraving-like hatching on real-time 3D geometry read as handmade, not as a default TouchDesigner render."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "One central form always reads against the stripe field, but it is an abstract loop with nothing more to read or do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Palette, stroke weight, hatching and stripe rhythm stay the same in all nine frames while the forms keep changing."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "You can take away two things: the offset double outline with hatched fills, and the stripe background re-sorted in step with the form."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 32/45 → review. Weakest: concept 3 (A clear visual mood: folding wireframe solids over shifting colour bars, in a retro-techno register. It is a loop study, though, with no idea that carries beyond the look.); hierarchy 3 (One central form always reads against the stripe field, but it is an abstract loop with nothing more to read or do.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129228550603415645",
+      "url": "https://x.com/haojihaojigo/status/2129228550603415645",
+      "handle": "haojihaojigo",
+      "author": "皓际工造✨",
+      "publishedAt": "2026-12-05",
+      "likes": 1627,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 31/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-haojihaojigo-415645",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Settings UI Animation – English Version",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/haojihaojigo/status/2129228550603415645",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把游戏设置菜单做成有角色陪伴的动态界面，让层级切换本身有趣。素材：①Option主菜单：Language、Displayed、Audio、Game、Keyboard、Gamepad、Mouse等图标行，红色描边高亮当前项 ②Game、Audio、Gamepad子菜单，含Yes/No开关和音量滑条 ③切换到日语界面；白发红挑染的Q版角色举木牌、扒在面板边，背景铺满同一角色的暗色图案，底部有“Confirm/Return”提示。手法：进入子菜单时父菜单向后倾斜成叠放的卡片，子面板从前方滑入；红色选中条在行间跳动；角色随切换变换姿势和位置。",
+          "en": "Idea: Turn a game's settings menu into a lively screen where characters keep you company, so that moving between menu levels is fun in itself. Elements: ① Option main menu: icon rows for Language, Displayed, Audio, Game, Keyboard, Gamepad and Mouse, with a red outline marking the selected item ② Game, Audio and Gamepad submenus with Yes/No toggles and volume sliders ③ a switch to Japanese. Chibi characters with white hair and red streaks hold a wooden sign and cling to the panel edges; a dark pattern of the same character fills the background, with a \"Confirm/Return\" hint at the bottom. Technique: Opening a submenu tilts the parent menu back into a stacked card while the child panel slides in front; the red selection bar jumps from row to row; the characters change pose and position with each switch."
+        },
+        "application": {
+          "zh": "游戏或应用设置页：进入子菜单时让父级面板后倾成叠放卡片，用空间表达层级",
+          "en": "Game or app settings screens: tilt the parent panel back into a stacked card when a submenu opens, so depth shows the menu level"
+        },
+        "publisher": "皓际工造 (@haojihaojigo)",
+        "kind": "social-post",
+        "designer": "皓际工造",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129228550603415645",
+          "author": "皓际工造✨",
+          "handle": "haojihaojigo",
+          "date": "2026-12-05",
+          "lang": "en",
+          "text": "Settings UI Animation– English Version😋😋\n#gamedev #indiedev h",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear idea, chibi mascots that hang off and peek around the settings panels, runs through every screen, but the rest is a standard game options menu."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The red highlight bars, icon rows and panel outlines are consistent, but the busy repeated-character backdrop fights the menu and the small labels are hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "When a submenu opens, the parent menu tilts back behind it like a stacked card, and characters cling to the panels. That is a more playful take than the usual flat settings list."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The red selection bar and the header label make focus clear, though the dense patterned background pulls attention away from the list."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The black-and-white panels with red accents, the same icon set and the same mascot cast carry through Option, Game, Audio and Gamepad screens and into the Japanese version."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "There are two moves to take: tilt the parent menu back as a card behind the submenu to show depth, and use mascot characters with a sign prop to fill the empty edges of the panels."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 31/45 → review. Weakest: concept 3 (A clear idea, chibi mascots that hang off and peek around the settings panels, runs through every screen, but the rest is a standard game options menu.); craft 3 (The red highlight bars, icon rows and panel outlines are consistent, but the busy repeated-character backdrop fights the menu and the small labels are hard to read.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129878600732070104",
+      "url": "https://x.com/yu1dot/status/2129878600732070104",
+      "handle": "yu1dot",
+      "author": "ゆいどっと",
+      "publishedAt": "2026-12-07",
+      "likes": 748,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 31/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-yu1dot-070104",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "yuidot logo motion",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/yu1dot/status/2129878600732070104",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用纯 CSS 动画让作者自己的 logo“写”出来，小旗子拉出手写名字，最后缩成句点。素材：①黑色单线手绘贴纸拼贴（兔子、鱼、肉球、胡萝卜、蝴蝶结）②带肉球图案的小旗子旋转飞入 ③旗杆带出黄色线条，描出手写体“yui” ④旗子缩小成圆点，下方逐字出现小字“yuidot” ⑤兔子眨眼收尾。帖子说明全部用 CSS 动画完成。手法：线条描边式显现，由移动的旗子带动；黄色作为“正在绘制”的强调色，写完后回到黑色；旗子缩成句点，把图形并入文字。",
+          "en": "Idea: The author's own logo is 'written' with pure CSS animation: a small flag pulls out the handwritten name, then shrinks into the full stop. Elements: ① a collage of black monoline hand-drawn stickers (rabbit, fish, paw print, carrot, bow) ② a paw-print flag spins in ③ its pole trails a yellow line that draws the script 'yui' ④ the flag shrinks to a dot as the small 'yuidot' types in below ⑤ the rabbit blinks to close. The post says it is all CSS animation. Technique: A stroke-draw reveal led by the moving flag; yellow marks the stroke being drawn, then settles to black; the flag shrinking into a full stop folds the graphic into the type."
+        },
+        "application": {
+          "zh": "个人品牌 logo 动效：让一个移动的图形带出描线，最后把它缩成字标里的标点",
+          "en": "Personal logo animations: let a moving mark draw the stroke, then shrink it into the wordmark's punctuation"
+        },
+        "publisher": "yui (@yu1dot)",
+        "kind": "social-post",
+        "designer": "yui",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2129878600732070104",
+          "author": "ゆいどっと",
+          "handle": "yu1dot",
+          "date": "2026-12-07",
+          "lang": "ja",
+          "text": "自分のロゴをCSSアニメーションでロゴモーション作ってみた🫶",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The paw-print flag pulls the handwritten 'yui' across the frame and then shrinks into the full stop of 'yuidot', so the name and the mark become one gesture."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Stroke weight is consistent and the line-drawing reveal is clean, but the flag runs off the frame edge in one frame and the small 'yuidot' caption looks rough while it types in."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A cute hand-drawn mascot with a stroke-draw logo reveal is a familiar treatment, made personal by the flag-to-dot idea."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "It ends on a clear lockup of rabbit, script name, small wordmark and dot, but the opening sticker collage takes a moment to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same black monoline hand, white ground and single yellow accent run from the sticker sheet to the final lockup."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: a stroke-dash reveal led by a moving object, and turning a mark into the full stop of the wordmark."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 31/45 → review. Weakest: craft 3 (Stroke weight is consistent and the line-drawing reveal is clean, but the flag runs off the frame edge in one frame and the small 'yuidot' caption looks rough while it types in.); originality 3 (A cute hand-drawn mascot with a stroke-draw logo reveal is a familiar treatment, made personal by the flag-to-dot idea.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2125820055070102009",
+      "url": "https://x.com/Harzdzn/status/2125820055070102009",
+      "handle": "Harzdzn",
+      "author": "Harzdzn",
+      "publishedAt": "2026-11-26",
+      "likes": 1090,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 30/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-harzdzn-102009",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Dareharu – Flowering (MEP part)",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/Harzdzn/status/2125820055070102009",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：为 Dareharu《Flowering》MEP 制作的一段动态，用绽放的花朵与粉色光感表现“开花”。素材：①斜置的立体韩文大字与棋盘格地面 ②拱形圆环中的眼睛与小花 ③漂浮的玻璃球、圆环与菱形 ④光束中的花朵粒子 ⑤棋盘格渐变过场 ⑥花瓣与字母组成的放射圆环 ⑦片尾标题“원색적으로.”配盛开的花与手写字；全程粉紫配色，并有胶囊形 UI 小标签。帖子注明使用 After Effects。手法：单色系统限定在粉、洋红到紫之间；高光玻璃材质与柔光营造层次；用棋盘格渐变做场景转场；放射状排列的字母与花瓣收束到标题。",
+          "en": "Idea: A part for the Dareharu 'Flowering' MEP that shows 'flowering' through blooming flowers and pink light. Elements: ① tilted extruded 3D hangul over a checkerboard floor ② an eye framed by arches with small flowers ③ floating glass spheres, rings and a rhombus ④ a flower bursting into particles in a light beam ⑤ checkerboard-gradient transitions ⑥ a radial ring of letters and petals ⑦ an end card titled '원색적으로.' with blooming flowers and handwritten type. It is pink-purple throughout, with small pill-shaped UI labels. The post says it was made in After Effects. Technique: The palette stays within pink, magenta and purple. Glossy glass materials and soft glows build depth. Checkerboard gradients carry the scene changes. A radial arrangement of letters and petals pulls together into the title."
+        },
+        "application": {
+          "zh": "歌词动态与 MEP 段落：用单一色系加棋盘格渐变转场，把不同场景串成一个整体",
+          "en": "Lyric motion and MEP parts: tie separate scenes into one piece with a single-hue palette and checkerboard-gradient transitions"
+        },
+        "publisher": "Harzdzn (@Harzdzn)",
+        "kind": "social-post",
+        "designer": "Harzdzn",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2125820055070102009",
+          "author": "Harzdzn",
+          "handle": "Harzdzn",
+          "date": "2026-11-26",
+          "lang": "en",
+          "text": "My part for Dareharu – Flowering | Motion Graphics MEP.\n\n#AfterEffects  #motiongraphic #animation",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A 'flowering' theme carries through: petals, a blooming eye and flowers that grow at the end. Still, it plays more like a lyric-video mood than one sharp idea you would remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Glossy 3D Korean type, soft glows, glass spheres and petal particles are rendered cleanly in one tight pink-magenta range. Two frames are bare checker gradients, so some beats feel thin."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The glossy pink Y2K look with checkerboards and bubbles is common in MEP and lyric motion. The eye-in-arches and the radial petal-type mandala add some character."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each frame has one clear focal point (a type block, the eye, a flower), but the small UI-pill labels and lyric text are hard to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Colour, materials (glass, gloss, petals) and the pill-label system stay the same in every scene. It clearly reads as one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two techniques worth taking away: extruded 3D hangul set at a steep angle as the opening, and a radial ring of letters and petals that resolves into the title card."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 30/45 → review. Weakest: concept 3 (A 'flowering' theme carries through: petals, a blooming eye and flowers that grow at the end. Still, it plays more like a lyric-video mood than one sharp idea you would remember.); originality 3 (The glossy pink Y2K look with checkerboards and bubbles is common in MEP and lyric motion. The eye-in-arches and the radial petal-type mandala add some character.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128875806063739121",
+      "url": "https://x.com/generativelight/status/2128875806063739121",
+      "handle": "generativelight",
+      "author": "Adam genlight",
+      "publishedAt": "2026-12-04",
+      "likes": 201,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 30/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-generativelight-739121-01",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "p5.js stippled drip strands",
+        "category": "practice",
+        "tag": "Illustration",
+        "url": "https://x.com/generativelight/status/2128875806063739121/photo/1",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用代码模拟手绘彩铅质感，让色块化作向下流淌的细丝。 素材：①米色纸底上一束居中的竖向色带，有浅蓝、粉、黄、灰、黑，两侧散布细点虚线网格 ②满幅版本，紫、粉、橙、黄、藏青色块交织成竖向滴流。帖子只说明“made in p5js”。 手法：色块按网格分成矩形区域，每列用抖动的点状描边向下延伸，长短不一；描边带颗粒，模拟彩铅在纸上的质感；疏密两种构图对照，展示同一套系统的不同状态。",
+          "en": "Idea: code that imitates hand-drawn coloured-pencil texture, with blocks of colour dissolving into downward-dripping strands. Elements: ① a centred column of vertical strands in pale blue, pink, yellow, grey and black on cream paper, with fine dotted grid lines on each side; ② a full-bleed version where purple, pink, orange, yellow and navy blocks weave into vertical drips. The post says only \"made in p5js\". Technique: colour sits in grid-based rectangles; each column extends downward as a jittered stipple stroke of varying length, and grainy strokes imitate pencil on paper. A sparse and a dense composition show two states of one system."
+        },
+        "application": {
+          "zh": "生成艺术、海报底纹：用抖动的点状描边和纸纹颗粒，让代码图形看起来像手绘",
+          "en": "Generative art or poster textures: use jittered stipple strokes and paper grain so code-made graphics feel hand-drawn"
+        },
+        "publisher": "Adam genlight (@generativelight)",
+        "kind": "social-post",
+        "designer": "Adam genlight",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2128875806063739121",
+          "author": "Adam genlight",
+          "handle": "generativelight",
+          "date": "2026-12-04",
+          "lang": "en",
+          "text": "made in p5js",
+          "hasMedia": true,
+          "photo": 1
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear generative idea, vertical stippled strands that drip down like dyed thread or rain on glass, but it is a visual system rather than a memorable idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grainy stipple, pencil-like strokes, cream paper ground and dotted horizontal scaffolding feel hand-made and hold up close; the second frame gets a little muddy in places."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The crayon-textured drip look has its own character, but vertical glitch and flow-field strands are a familiar move in p5.js work."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Frame one reads at once as a centred column with fine dotted wings and lots of empty space; frame two is an all-over field with no clear focus."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both frames share one stroke texture, one drip motion and one palette logic, and are clearly from the same system at two densities."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "You can take away two things: stippled strokes that imitate a pencil on grainy paper, and a sparse dotted grid set against the dense colour mass for scale."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 30/45 → review. Weakest: concept 3 (A clear generative idea, vertical stippled strands that drip down like dyed thread or rain on glass, but it is a visual system rather than a memorable idea.); originality 3 (The crayon-textured drip look has its own character, but vertical glitch and flow-field strands are a familiar move in p5.js work.)",
+        "input": "the post's 2 of 2 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2126247596008362159",
+      "url": "https://x.com/uixamjad/status/2126247596008362159",
+      "handle": "uixamjad",
+      "author": "uixamjad",
+      "publishedAt": "2026-11-27",
+      "likes": 159,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 29/45 on the product rubric: review band",
+      "draft": {
+        "id": "x-uixamjad-362159",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Pixel-style toggle micro-interaction",
+        "category": "practice",
+        "tag": "Interaction",
+        "url": "https://x.com/uixamjad/status/2126247596008362159",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用像素风重做一个开关微交互，让开关的每个状态都带有情绪反馈。 素材：深色点阵背景上的圆角开关；关闭为灰色轨道配米白滑块；第一次打开时轨道变为橙色抖动渐变，滑块上出现警告三角，周围弹出碎心、闪电和圆圈像素图标；滑块退回后再打开，轨道变成绿色，上方出现粉色和黄色爱心夹着的“nice”，下方散开彩色像素碎点，最后回到关闭状态。 手法：轨道填充用抖动网点做渐变，切换时网点逐渐变色；各状态的粒子都按同一像素网格画成小图，围绕开关弹出后消散；文字用像素字体逐字出现。",
+          "en": "Idea: rebuild a toggle micro-interaction in pixel style, giving each state of the switch an emotional reaction. Elements: a rounded toggle on a dark dotted background; off is a grey track with an off-white knob; the first switch-on turns the track into an orange dithered gradient, puts a warning triangle on the knob and pops broken-heart, lightning and ring icons around it; the knob slides back, and on the next switch-on the track turns green, \"nice\" appears between pink and yellow hearts and coloured pixel specks scatter below; it ends back at off. Technique: the track fill is a dithered gradient whose dots change colour during the switch; every state's particles are small sprites on the same pixel grid that burst around the control and fade; the text types in letter by letter in a pixel font."
+        },
+        "application": {
+          "zh": "开关、勾选等状态控件：用抖动网点填充和同网格的像素粒子，给警告和成功各配一种颜色和反应",
+          "en": "Toggles and other state controls: use dithered fills and same-grid pixel particles to give warning and success each their own colour and reaction"
+        },
+        "publisher": "uixamjad (@uixamjad)",
+        "kind": "social-post",
+        "designer": "uixamjad",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2126247596008362159",
+          "author": "uixamjad",
+          "handle": "uixamjad",
+          "date": "2026-11-27",
+          "lang": "en",
+          "text": "Rebuilt a toggle micro-interaction in pixel style.",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 3,
+            "reason": "A single toggle whose off, warning and on states read at once by colour and knob position, but the orange warning step has no label saying what went wrong."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The dithered pixel fills, the gradient on the track, the crisp knob and the pixel-drawn particle sprites all keep to one grid and one palette."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Each state gets clear feedback (a warning glyph and broken-heart burst, then a green fill with \"nice\" and confetti), but the bursts are mostly decoration and the warning does not say how to fix it."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Off, warning and success states, the particles and the text share the same pixel resolution, dither style and colour logic."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Mapping a toggle's state to a reaction is familiar; the take-away is mostly the pixel styling, not a reusable usability pattern."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The post calls it a rebuild of an existing micro-interaction; the dithered pixel-art treatment is the author's own contribution."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 29/45 → review. Weakest: learnability 2 (Mapping a toggle's state to a reaction is familiar; the take-away is mostly the pixel styling, not a reusable usability pattern.); clarity 3 (A single toggle whose off, warning and on states read at once by colour and knob position, but the orange warning step has no label saying what went wrong.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128480196550676613",
+      "url": "https://x.com/junkiyoshi/status/2128480196550676613",
+      "handle": "junkiyoshi",
+      "author": "JunKiyoshi",
+      "publishedAt": "2026-12-03",
+      "likes": 63,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "review",
+      "reason": "held for review, 29/45 on the design rubric: review band",
+      "draft": {
+        "id": "x-junkiyoshi-676613",
+        "translations": {
+          "en": {
+            "status": "draft"
+          }
+        },
+        "name": "Mosaic sphere",
+        "category": "practice",
+        "tag": "Motion",
+        "url": "https://x.com/junkiyoshi/status/2128480196550676613",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用方格马赛克包裹一个球体，让黑色实心的表面慢慢变成白色的镂空网格。素材：浅灰背景正中一个黑白球体，表面是大小不一的方块、L 形和迷宫般的格子；画面从黑色为主逐渐变成白色为主。帖子说明用 openFrameworks 编写，并附上源代码。手法：把格子按经纬方向映射到球面上，每个格子有填充和描边两种状态，随时间翻转；球体缓慢旋转并略微缩放，边缘的格子因透视被压扁，让平面图案读起来有体积。",
+          "en": "Idea: Wrap a sphere in a square mosaic and let its solid black surface slowly turn into an open white lattice. Elements: A black-and-white sphere centred on a pale grey background; its surface is made of squares of different sizes, L-shapes and maze-like cells; the frames move from mostly black to mostly white. The post says it was coded in openFrameworks and links the source code. Technique: Grid cells are mapped onto the sphere along latitude and longitude, and each cell flips between a filled and an outlined state over time; the sphere turns slowly and scales slightly, and perspective squashes the cells at the rim, so the flat pattern reads as a volume."
+        },
+        "application": {
+          "zh": "生成式动态和品牌 loop：把二值格子映射到球面上，通过翻转填充和描边来做明暗变化",
+          "en": "Generative motion and brand loops: map a two-state grid onto a sphere and flip fill against outline to shift its tone"
+        },
+        "publisher": "JunKiyoshi (@junkiyoshi)",
+        "kind": "social-post",
+        "designer": "JunKiyoshi",
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T09:00:00.000Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2128480196550676613",
+          "author": "JunKiyoshi",
+          "handle": "junkiyoshi",
+          "date": "2026-12-03",
+          "lang": "en",
+          "text": "Mosaic sphere. Source code -&gt; https://t.co/vYZDGWYq75 NFT -&gt; https://t.co/EylYw3rwXY #openframeworks #programming #creativecoding #プログラミング",
+          "hasMedia": true
+        }
+      },
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "One clear idea, a sphere tiled with black-and-white mosaic cells that slowly turns inside out from dark to light, but it is one of the maker's many daily studies and does not stay with you long."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The tiles follow the curve of the sphere and the black-to-white shift is smooth, but the edges look ragged and aliased and the video is visibly compressed."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Mapping a pixel or maze grid onto a sphere is familiar in creative coding; running it in strict monochrome with tiles that open and close sets it apart a little."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "One centred object on a plain background, so it reads at once, but there is nothing more to take in."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Strict black and white, one shape and one motion system across all frames."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "The maker shares the source code; you can take away how to map grid cells onto a sphere and how to animate their fill and outline to move from a dense surface to an open lattice."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 29/45 → review. Weakest: concept 3 (One clear idea, a sphere tiled with black-and-white mosaic cells that slowly turns inside out from dark to light, but it is one of the maker's many daily studies and does not stay with you long.); craft 3 (The tiles follow the curve of the sphere and the black-to-white shift is smooth, but the edges look ragged and aliased and the video is visibly compressed.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132391639406841900",
+      "url": "https://x.com/KizukaKm/status/2132391639406841900",
+      "handle": "KizukaKm",
+      "author": "水姆KM Kizuka",
+      "publishedAt": "2026-12-14",
+      "likes": 207,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A glitch build-in, a flip from light to dark and a glitch-out. No idea ties the motion to this school-crest mark, so the same moves would fit any logo.); originality 2 (Glitch reveals and colour inversion are the most common moves in VTuber logo reels. The frames show no treatment of its own.)",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A glitch build-in, a flip from light to dark and a glitch-out. No idea ties the motion to this school-crest mark, so the same moves would fit any logo."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The lockup, the credit pills and the paw-print pattern are tidy, but the glitch slices and the inversion look like stock transitions with no visible fine timing."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Glitch reveals and colour inversion are the most common moves in VTuber logo reels. The frames show no treatment of its own."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The crest and the 'KIMINA學園' wordmark sit centre stage, with the client, logo-design and motion credits clearly below."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The monochrome palette and the single cyan and red accents hold across both states, but the motion language is thin."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only move to take away is the light-to-dark inversion that turns the same mark into a second state, and it is a well-known one."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A glitch build-in, a flip from light to dark and a glitch-out. No idea ties the motion to this school-crest mark, so the same moves would fit any logo.); originality 2 (Glitch reveals and colour inversion are the most common moves in VTuber logo reels. The frames show no treatment of its own.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128006844090376528",
+      "url": "https://x.com/saradu/status/2128006844090376528",
+      "handle": "saradu",
+      "author": "Sara Du",
+      "publishedAt": "2026-12-02",
+      "likes": 232,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (A centred grotesk headline ringed by floating pastel app-icon stickers (envelope, bell, @, chat bubbles) is a familiar SaaS hero look.); learnability 2 (Across the nine frames the motion is barely visible, so there is little technique to take away beyond putting icons in place of words.)",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The three soft avatar shapes set inside the headline \"Team messaging for human and agents\" stand for the agents, a readable idea that is not carried any further than that."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The pastel stickers are tidy and evenly scattered, but the shapes crowd \"human and\" into \"humanand\" and sit over the word spacing, so the lockup looks unfinished."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A centred grotesk headline ringed by floating pastel app-icon stickers (envelope, bell, @, chat bubbles) is a familiar SaaS hero look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline reads first and the stickers frame it, so it is clear at once what the product is."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One pastel palette, one flat sticker style and one typeface run through every frame."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Across the nine frames the motion is barely visible, so there is little technique to take away beyond putting icons in place of words."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (A centred grotesk headline ringed by floating pastel app-icon stickers (envelope, bell, @, chat bubbles) is a familiar SaaS hero look.); learnability 2 (Across the nine frames the motion is barely visible, so there is little technique to take away beyond putting icons in place of words.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2127994042558337092",
+      "url": "https://x.com/KennyPirman/status/2127994042558337092",
+      "handle": "KennyPirman",
+      "author": "Kenneth Pirman",
+      "publishedAt": "2026-12-02",
+      "likes": 591,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 26/45 → reject. Weakest: hierarchy 2 (The globe draws the eye, but the tiny monospace UI and unlabelled modes don't explain what you are seeing or what to do.); concept 3 (A clear single idea, plate tectonics simulated live on a globe, but it reads as a tech demo, not a designed piece that stays with you.)",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear single idea, plate tectonics simulated live on a globe, but it reads as a tech demo, not a designed piece that stays with you."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The glowing ridge shading and three view modes are nice, but plate edges are jagged and stair-stepped, and a small default debug panel sits in the corner."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Real-time tectonics in WebGPU is less common, but the looks (flat plate colours, blue ocean depth, lit dark terrain) are standard simulation views."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The globe draws the eye, but the tiny monospace UI and unlabelled modes don't explain what you are seeing or what to do."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The three palettes (lit dark terrain, plate map, ocean depth) share one globe and framing but don't form one designed system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "You can take away switchable data views (plates, elevation, boundary glow) over one simulated sphere, but the post gives no process or technique."
+          }
+        },
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 26/45 → reject. Weakest: hierarchy 2 (The globe draws the eye, but the tiny monospace UI and unlabelled modes don't explain what you are seeing or what to do.); concept 3 (A clear single idea, plate tectonics simulated live on a globe, but it reads as a tech demo, not a designed piece that stays with you.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130632256893108471",
+      "url": "https://x.com/samsung3_3/status/2130632256893108471",
+      "handle": "samsung3_3",
+      "author": "M...SB",
+      "publishedAt": "2026-12-09",
+      "likes": 143,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 25/45 → reject, below the floor on craft. Weakest: craft 2 (The soft gradient shapes are pleasant. But the motion is a simple cursor click-through inside a browser frame, the menu has a typo ('fHealth & Medical Field'), and the application board relies on stock mock-ups.); learnability 2 (There is little motion technique to take away beyond a basic transition from a cluster of shapes to one department's page.)",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear idea: each department gets a plant-based silhouette, and together they form a nature-friendly campus key visual. But the motion piece only clicks through a browser mock-up and doesn't carry the idea further."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The soft gradient shapes are pleasant. But the motion is a simple cursor click-through inside a browser frame, the menu has a typo ('fHealth & Medical Field'), and the application board relies on stock mock-ups."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The blurred-gradient botanical shapes feel current and fairly fresh, but this collage-of-gradient-shapes style is common in student key visuals."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "'SHINGU COLLEGE' sits clearly under the shape cluster and the department page reads easily, but the department pages look generic."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The palette and shape language stay the same across the six department marks, the merchandise and the web screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "There is little motion technique to take away beyond a basic transition from a cluster of shapes to one department's page."
+          }
+        },
+        "below": [
+          "craft"
+        ],
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Score 25/45 → reject, below the floor on craft. Weakest: craft 2 (The soft gradient shapes are pleasant. But the motion is a simple cursor click-through inside a browser frame, the menu has a typo ('fHealth & Medical Field'), and the application board relies on stock mock-ups.); learnability 2 (There is little motion technique to take away beyond a basic transition from a cluster of shapes to one department's page.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet) and 1 picture(s)",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129912585579626731",
+      "url": "https://x.com/qomgnk/status/2129912585579626731",
+      "handle": "qomgnk",
+      "author": "메가네군",
+      "publishedAt": "2026-12-07",
+      "likes": 170,
+      "capturedAt": "2026-12-16T09:00:00.000Z",
+      "query": "hand-curated design and motion batch 9 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Veto out-of-scope: These are commissioned pair (ship) logotypes for named character pairings, and several come from existing franchises: Alastor from Hazbin Hotel and Orihara Izaya from Durarara!!. That makes the set fan art built on another party's IP, even though the lettering is the poster's own.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-16T09:00:00.000Z",
+        "reason": "Veto out-of-scope: These are commissioned pair (ship) logotypes for named character pairings, and several come from existing franchises: Alastor from Hazbin Hotel and Orihara Izaya from Durarara!!. That makes the set fan art built on another party's IP, even though the lettering is the poster's own.",
+        "input": "the post's 2 of 2 pictures at X's medium size",
+        "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
       }
     }
   ]
