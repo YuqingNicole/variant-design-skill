@@ -7846,41 +7846,7 @@
       "title": "premotio",
       "publishedAt": "2026-12-13T11:39:02.000Z",
       "foundAt": "2026-12-14T07:00:34.712Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: originality 3 (The split headline with an animated glyph is a fresh touch, but the isometric mockup wall and the half-image, half-text second screen are familiar SaaS moves.); hierarchy 3 (The headline and 'Open premotio' are clear at once, but the small captions are stepped diagonally across a large empty field and take a moment to find.)",
-      "draft": {
-        "id": "premotio",
-        "name": "premotio",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://premotio.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把“设计已完成，现在让它动起来”直接写进标题排版里。素材：①左“Designed already”，右“Now make it (move)”，下方三段小字依次错位“Drop in your work…”“No account required” → ②左半屏倾斜排列的红黑杂志与海报样机墙，右侧“Start with the good part”加“Explore presets”按钮。手法：大号无衬线标题分置左右两端，中间大面积留白；“move”的字母处于动画半途；说明文字沿对角线逐级下移；滚动驱动的转场把首屏换成样机墙。",
-          "en": "Idea: Put 'designed already, now make it move' into the headline layout itself. Elements: ① 'Designed already' on the left and 'Now make it (move)' on the right, with three short captions stepped down below ('Drop in your work…', 'No account required') → ② a tilted wall of red and black magazine and poster mockups beside 'Start with the good part' and 'Explore presets'. Technique: A large grotesk split to opposite edges with open space between; a letter of 'move' caught mid-animation; captions stepped diagonally; a scroll-driven transition into the mockup wall."
-        },
-        "application": {
-          "zh": "动效或创意工具落地页：用一个正在动的字母和左右对置的标题，直接演示产品做什么。",
-          "en": "Motion or creative-tool landing pages: show what the product does with a letter in motion and a headline split across the page."
-        },
-        "publisher": "premotio",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-14",
-        "addedAt": "2026-12-14T08:18:08.287Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://onepagelove.com/premotio"
-      },
-      "draftPreview": {
-        "image": "https://premotio.com/og-image.png",
-        "title": "premotio — finished design into polished motion",
-        "description": "premotio turns finished design into polished motion without sending you into a video editor. Pick a preset, drop in your work and export a looping video.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-14"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -7915,7 +7881,9 @@
         },
         "at": "2026-12-14T08:18:08.287Z"
       },
-      "reviewedAt": "2026-12-14"
+      "reviewedAt": "2026-12-15",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 32/45 → review. Weakest: originality 3 (The split headline with an animated glyph is a fresh touch, but the isometric mockup wall and the half-image, half-text second screen are familiar SaaS moves.); hierarchy 3 (The headline and 'Open premotio' are clear at once, but the small captions are stepped diagonally across a large empty field and take a moment to find.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-beamroom-com",
@@ -8096,41 +8064,7 @@
       "title": "Ryodgie",
       "publishedAt": "2026-12-15T03:58:49.000Z",
       "foundAt": "2026-12-15T07:00:28.326Z",
-      "status": "review",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (A quiet black index ('Selected and Unselected') that lets loud editorial work carry the page; clear, but the frame itself is not memorable.); originality 3 (The project spreads are distinctive (a blackletter NYC cover, a Prada visor layout), but the dark grid index with filter chips is a familiar portfolio pattern.)",
-      "draft": {
-        "id": "ryodgie",
-        "name": "Ryodgie Barnatia",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://ryodgie.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一个开放的作品索引，外框安静克制，把声音留给作品本身。素材：黑底页眉“Ryodgie Barnatia / About”→ 两栏介绍“Designer & Developer…”与“( Selected and Unselected )”→ 筛选胶囊“All / Web / Live site / Tonal / Loud / Brand”→ ①“NYC // fashion spread”哥特体大字压人像 ② “PRADA PR 25YS”米白版面配侧脸与规格栏 ③ 更多品牌拼贴。手法：纯黑底与小号无衬线构成中性外框；作品大图横向拼接成跨页；每项下注明类型、年份与所用字体；荧光黄只用在邮箱和“NEW/LATEST”标签上。",
-          "en": "Idea: An open index of work in a quiet frame that lets the projects do the talking. Elements: black header \"Ryodgie Barnatia / About\" → two-column intro \"Designer & Developer…\" and \"( Selected and Unselected )\" → filter pills \"All / Web / Live site / Tonal / Loud / Brand\" → ① \"NYC // fashion spread\", blackletter over a portrait ② \"PRADA PR 25YS\", cream layout with profile and spec row ③ more brand collages. Technique: pure black and a small sans form a neutral frame; large images sit side by side as spreads; each caption gives type, year and fonts; neon yellow only on the email and \"NEW/LATEST\" tags."
-        },
-        "application": {
-          "zh": "设计师作品集：用中性黑底外框，并在每个项目下注明所用字体。",
-          "en": "Designer portfolios: keep a neutral black frame and list the fonts used under each project."
-        },
-        "publisher": "Ryodgie Barnatia",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-15",
-        "addedAt": "2026-12-15T07:00:41.666Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/ryodgie/"
-      },
-      "draftPreview": {
-        "image": "https://www.ryodgie.com/og-home.jpg",
-        "title": "Ryodgie Barnatia — Designer & Developer, Brand Identity, Websites & E-commerce",
-        "description": "Ryodgie Barnatia designs and builds brand identities, custom websites, and e-commerce. A studio of one, based in the Philippines, working with brands worldwide.",
-        "lang": "en",
-        "width": 2400,
-        "height": 1260,
-        "fetchedAt": "2026-12-15"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -8165,7 +8099,9 @@
         },
         "at": "2026-12-15T07:00:41.666Z"
       },
-      "reviewedAt": "2026-12-15"
+      "reviewedAt": "2026-12-15",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 31/45 → review. Weakest: concept 3 (A quiet black index ('Selected and Unselected') that lets loud editorial work carry the page; clear, but the frame itself is not memorable.); originality 3 (The project spreads are distinctive (a blackletter NYC cover, a Prada visor layout), but the dark grid index with filter chips is a familiar portfolio pattern.)",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-frantz-lamothe-com",
@@ -8319,5 +8255,5 @@
       "reviewedAt": "2026-12-15"
     }
   ],
-  "updatedAt": "2026-12-15T07:00:41.666Z"
+  "updatedAt": "2026-12-15T09:59:37.849Z"
 }
