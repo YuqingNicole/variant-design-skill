@@ -8039,7 +8039,285 @@
       "reviewedAt": "2026-12-14",
       "reason": "Rejected by the owner from the review band. Screening said: Score 32/45 → review. Weakest: craft 3 (The pixel-serif accent, generous spacing and torn edges are careful, but on screen two the intro text sits on top of the nav and the sunburst.); originality 3 (The torn-paper section breaks and the pixel-serif word inside a grotesk headline are fresh; the logo strip and project cards are familiar portfolio patterns.)",
       "decidedBy": "owner"
+    },
+    {
+      "id": "onepagelove-sybiosme-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/sybiosme",
+      "link": "https://www.sybiosme.com/en",
+      "title": "Sybiosme",
+      "publishedAt": "2026-12-14T11:04:20.000Z",
+      "foundAt": "2026-12-15T07:00:28.326Z",
+      "status": "published",
+      "entry": "sybiosme",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A halftone dot language runs through the page: the hero swoosh, dot-matrix bar charts and a dotted timeline make 'growth you can measure' visible."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk type with grey second clauses, even rounded cards and a consistent orange accent; the third screen's timeline is sparse and its labels are very faint."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Dot-matrix data glyphs stand in for icons, and a halftone hero sits on a monochrome grain, well away from stock agency or SaaS looks."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The price, the 10-day promise and the orange 'Book a call' read first; the four numbered cards then explain the offer."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Grey-to-black grain, dot motifs, pill controls and one orange accent carry across all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Drawing each benefit as a small dot-matrix chart, and two-tone headlines that dim the second clause, are both easy to take away."
+          }
+        },
+        "at": "2026-12-15T07:00:41.666Z"
+      },
+      "reviewedAt": "2026-12-15"
+    },
+    {
+      "id": "minimalgallery-ryodgie-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/ryodgie/",
+      "link": "https://ryodgie.com/",
+      "title": "Ryodgie",
+      "publishedAt": "2026-12-15T03:58:49.000Z",
+      "foundAt": "2026-12-15T07:00:28.326Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: concept 3 (A quiet black index ('Selected and Unselected') that lets loud editorial work carry the page; clear, but the frame itself is not memorable.); originality 3 (The project spreads are distinctive (a blackletter NYC cover, a Prada visor layout), but the dark grid index with filter chips is a familiar portfolio pattern.)",
+      "draft": {
+        "id": "ryodgie",
+        "name": "Ryodgie Barnatia",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://ryodgie.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一个开放的作品索引，外框安静克制，把声音留给作品本身。素材：黑底页眉“Ryodgie Barnatia / About”→ 两栏介绍“Designer & Developer…”与“( Selected and Unselected )”→ 筛选胶囊“All / Web / Live site / Tonal / Loud / Brand”→ ①“NYC // fashion spread”哥特体大字压人像 ② “PRADA PR 25YS”米白版面配侧脸与规格栏 ③ 更多品牌拼贴。手法：纯黑底与小号无衬线构成中性外框；作品大图横向拼接成跨页；每项下注明类型、年份与所用字体；荧光黄只用在邮箱和“NEW/LATEST”标签上。",
+          "en": "Idea: An open index of work in a quiet frame that lets the projects do the talking. Elements: black header \"Ryodgie Barnatia / About\" → two-column intro \"Designer & Developer…\" and \"( Selected and Unselected )\" → filter pills \"All / Web / Live site / Tonal / Loud / Brand\" → ① \"NYC // fashion spread\", blackletter over a portrait ② \"PRADA PR 25YS\", cream layout with profile and spec row ③ more brand collages. Technique: pure black and a small sans form a neutral frame; large images sit side by side as spreads; each caption gives type, year and fonts; neon yellow only on the email and \"NEW/LATEST\" tags."
+        },
+        "application": {
+          "zh": "设计师作品集：用中性黑底外框，并在每个项目下注明所用字体。",
+          "en": "Designer portfolios: keep a neutral black frame and list the fonts used under each project."
+        },
+        "publisher": "Ryodgie Barnatia",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-15",
+        "addedAt": "2026-12-15T07:00:41.666Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/ryodgie/"
+      },
+      "draftPreview": {
+        "image": "https://www.ryodgie.com/og-home.jpg",
+        "title": "Ryodgie Barnatia — Designer & Developer, Brand Identity, Websites & E-commerce",
+        "description": "Ryodgie Barnatia designs and builds brand identities, custom websites, and e-commerce. A studio of one, based in the Philippines, working with brands worldwide.",
+        "lang": "en",
+        "width": 2400,
+        "height": 1260,
+        "fetchedAt": "2026-12-15"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A quiet black index ('Selected and Unselected') that lets loud editorial work carry the page; clear, but the frame itself is not memorable."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight two-column intro, neat filter pills and consistent captions with year and fonts; the spreads' type pairings are well handled."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The project spreads are distinctive (a blackletter NYC cover, a Prada visor layout), but the dark grid index with filter chips is a familiar portfolio pattern."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Name, role, email and offer up top, then filters and large project tiles with clear captions; easy to read at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same black canvas, small sans and caption format hold across all three screens while the work changes."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Listing the fonts under each project and using filter tags like 'Tonal' and 'Loud' are useful moves to borrow."
+          }
+        },
+        "at": "2026-12-15T07:00:41.666Z"
+      },
+      "reviewedAt": "2026-12-15"
+    },
+    {
+      "id": "csswinner-frantz-lamothe-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/frantz-lamothe-the-round-gallery/19627/",
+      "link": "https://frantz-lamothe.com/",
+      "title": "Frantz Lamothe - The Round Gallery",
+      "publishedAt": "2026-12-06T00:00:00.000Z",
+      "foundAt": "2026-12-15T07:00:28.326Z",
+      "status": "rejected",
+      "reason": "Score 24/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The paintings have a strong voice, but the site is a neutral white gallery grid that could hold any artist's work; no idea of its own runs through the page.); originality 2 (A standard portfolio layout: a big name with a short bio and an 'Enter Gallery' button, then rows of three images with captions. Only the paintings are original, not the design.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 24,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The paintings have a strong voice, but the site is a neutral white gallery grid that could hold any artist's work; no idea of its own runs through the page."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Neat and competent: a large grotesk name, a spaced-caps nav and category labels, even gutters and sharp images. Nothing is done with notable care beyond that."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A standard portfolio layout: a big name with a short bio and an 'Enter Gallery' button, then rows of three images with captions. Only the paintings are original, not the design."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You see at once that this is a painter's gallery: name, a bio line ('Self-taught painter, born 1961 in Port-au-Prince'), then the works with titles and categories."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The sticky nav, off-white ground, title-and-category captions and three-up rows stay the same across all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Apart from letting loud, colourful work sit on a quiet neutral frame, there is little technique to take away."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-15T07:00:41.666Z"
+      },
+      "reviewedAt": "2026-12-15"
+    },
+    {
+      "id": "siiimple-rascal-news",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/rascal/",
+      "link": "https://www.rascal.news/",
+      "title": "Rascal News",
+      "publishedAt": "2026-12-15T01:38:47.000Z",
+      "foundAt": "2026-12-15T07:00:28.326Z",
+      "status": "rejected",
+      "reason": "Score 25/45 → reject, below the floor on originality. Weakest: originality 2 (Apart from the logo, the masthead, nav bar, hero with side rail, four-column 'Announcements' row and 'Latest Stories' list look like a stock publishing theme.); learnability 2 (The only takeaway is pairing an aggressive blackletter mark with a calm editorial layout, and the screens barely develop that idea.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The blackletter 'Rascal' wordmark over a hot-pink brush stroke reads as punk and independent, but below the masthead the page is a generic news grid."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Spacing and serif headlines are tidy, but three floating pink 'Subscribe' pills sit on top of the content, and the cover images vary widely in style and quality."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Apart from the logo, the masthead, nav bar, hero with side rail, four-column 'Announcements' row and 'Latest Stories' list look like a stock publishing theme."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The order is clear: masthead, then the lead podcast story, then side features, then announcements, then the latest list, each tagged with a pink category label."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The pink accent, serif headlines and small-caps labels carry through all three screens, but the brand's voice is in the logo alone."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The only takeaway is pairing an aggressive blackletter mark with a calm editorial layout, and the screens barely develop that idea."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-15T07:00:41.666Z"
+      },
+      "reviewedAt": "2026-12-15"
+    },
+    {
+      "id": "minimalgallery-chrishalaska-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/chris-halaska/",
+      "link": "https://chrishalaska.com/",
+      "title": "Chris Halaska",
+      "publishedAt": "2026-12-15T03:57:19.000Z",
+      "foundAt": "2026-12-15T07:00:28.326Z",
+      "status": "rejected",
+      "reason": "Score 25/45 → reject, below the floor on concept. Weakest: concept 2 (A tidy CV-style single column (avatar, bio, stats, ventures, career, approach, work) with no idea of its own; you could swap in any designer's name and nothing would feel off.); learnability 2 (Beyond a restrained résumé layout with icon tiles there is no specific technique to take away.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 25,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A tidy CV-style single column (avatar, bio, stats, ventures, career, approach, work) with no idea of its own; you could swap in any designer's name and nothing would feel off."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Spacing, the grey hierarchy and the three-column alignment are clean and even, but the work tags ('Circuit', 'Brand', 'Product concepts', 'Pitch deck') sit on top of the project cards and spill past them."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The familiar minimal personal-site pattern (round avatar, name, short bio, Book a call / Email me pills, stat row, logo grids) adds nothing we haven't seen."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can tell at once who he is and what he offers, and the next step ('Book a call') is clear; the sections read in a logical order."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The first two screens are one quiet system, but the work section's saturated purple-to-teal and acid-lime panels break from it rather than extend it."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Beyond a restrained résumé layout with icon tiles there is no specific technique to take away."
+          }
+        },
+        "below": [
+          "concept"
+        ],
+        "at": "2026-12-15T07:00:41.666Z"
+      },
+      "reviewedAt": "2026-12-15"
     }
   ],
-  "updatedAt": "2026-12-14T08:18:08.287Z"
+  "updatedAt": "2026-12-15T07:00:41.666Z"
 }
