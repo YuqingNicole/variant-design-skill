@@ -122,7 +122,7 @@
   - 「さとうコージィ COSYDESIGN Inc.」改成 さとうコージィ。
 - ymnkazs 的帖子语言 X 标成 `und`，改成 `ja`。
 
-## 收进来的 15 条
+## 收进来的 15 条（提交时；维护者后来撤下 1 条，见“维护者的决定”）
 
 全部是 X `social-post`，分区都是动态设计（practice），英文标 `translations.en.status: "draft"`。
 
@@ -157,7 +157,7 @@
 - 单张图的条目都带 `post.photo`，标签在 Branding / Illustration / Poster / Print 里选。
 - 一条 `ai: true`：matteodotsui，作者写了模型名。其余 14 条帖子里没有用生成式 AI 的证据。
 
-## 待审（6 条，等维护者定）
+## 待审（6 条，2026-12-16 维护者已定，见“维护者的决定”）
 
 每条都在 `x-post-inbox.json` 里，`status: "review"`，带 `draft` 卡片，可以直接用 `review-queue.mjs accept <帖子 id>` 收。
 
@@ -207,6 +207,47 @@
 | `x-maelielusson-712486-02` | 按第 2 张图收（墨绿卡片压在海岸油画上），模型选的；第 1 张是花体 F 字标 |
 | `x-jeanxcrj-433387` | 行业留空：TartanHacks 是卡内基梅隆的学生黑客松，也可以算“教育” |
 | `x-mvtchayam-156673-01` | “Ragaku Disantap” 是印尼语，意思是“我的身体被吃掉”；“葬礼叠甜点”是看图得出的解读，作者没有这么说 |
+
+## 维护者的决定（2026-12-16）
+
+维护者同意了建议，合并前在 #497 里改：撤下 1 条，收 2 条待审，拒 4 条待审，另外拒 #496 画廊任务待审的 2 个网站。
+
+- **撤下** `x-matteodotsui-561556` 暗色模式开关（35/45，产品界面标准）。
+  - 理由：这是模型输出的展示（帖子写明 “Model: GPT-6.3 Astra”），不是作者本人的设计功夫。
+  - 条目、属性和视频记录都删了。
+  - 收件箱那行改成 `rejected`，`decidedBy: "owner"`，分数保留。
+  - 这批因此没有 `ai: true` 的条目了。
+- **收**（用 `review-queue.mjs accept`）：
+  - `x-pocadama_poca-955014-01`「煮るヴァーナ」，ポカダマ（@pocadama_poca），36/45，静，Poster，按第 1 张图收。
+    - 草稿笔记对照原图改了两处：第二行是小写的 ョ（“大根ョ”），不是 ヨ；统一成圆点的是“根”右边那一点，不是 ョ。中英文一起改。
+    - 作者名去掉显示名里的 “| Designer”。
+    - 属性：介质海报，版式编辑型排字，组件标题与文字，风格俏皮、温暖自然、摄影。
+  - `x-nishi024_-161146-01`「恍惚」，おーにし（@nishi024_），36/45，静，Poster，按第 1 张图收。
+    - 草稿笔记对照原图核过，和画面相符；只把英文用途的首字母改成大写。
+    - 属性：介质海报，版式编辑型排字，组件标题与文字，风格渐变、质感。
+  - 两条都不标 `ai`，英文标草稿。
+  - 视频记录用 `x-media.mjs` 补上。
+  - 位置：中文作品流和显示草稿的英文首页里，恍惚在第 97 位，煮るヴァーナ在第 100 位，都不进前 30。
+- **拒**（用 `review-queue.mjs reject`，收件箱写明是维护者决定）：
+  - desdivj 的 rewallet：常见的金融流程，原创度 3。
+  - its_sasikanth 的 Twine 转场：常见的共享元素模式，原创度 3。
+  - XAFODIAN 的 Phantom Runway：没给理由。
+  - ichika_czn 的 REWIND TAPE：顶部 HUD 挤，层级 3。
+- **#496 画廊任务**：Julie Richoz（Minimal Gallery，29/45）和 Equinox（Mindsparkle Mag，31/45）拒，理由是常见做法、没有让人记住的想法。Aveen 保留。
+- **测试集**（`benchmark.json`）：这 9 条都加成维护者确认的标签。
+  - 够线的 6 条记 `owner 2026-12-16 (held accepts, design-motion batch 10)`：收 2，拒 4。
+  - 撤下的开关记 `owner 2026-12-16 (takedown, design-motion batch 10)`。
+  - 2 个网站记 `owner 2026-12-16 (review band, #496 gallery run)`。
+  - 测试集现在 292 条：设计 156、产品界面 54、视频 82。
+- **最后这批**：16 条，7 条动态，9 条静态。
+  - 首页前 30 里还是 Arrojo（第 11 位）和 TartanHacks（第 23 位）。
+  - 上面表里其余条目的位置往后移了 0–4 位。
+- 决定之后重跑（2026-12-16）：
+  - `npm test --prefix website`：368 个全过。
+  - `node --test website/scripts/benchmark.test.mjs`：8 个全过。
+  - build：通过，预渲染 1169 个路由。
+  - landing 套件：174 个通过，2 个跳过，含 `lab budget`（首页脚本 120 KB 线）。
+  - 首页单元（本地脚本）：中文 10.41 KB，英文（显示草稿）9.81 KB，英文（隐藏草稿）6.63 KB。
 
 ## 检查
 

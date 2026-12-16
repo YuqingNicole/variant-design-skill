@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:15:00.000Z",
+  "updatedAt": "2026-12-16T14:08:15.133Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -23897,10 +23897,9 @@
       "likes": 12947,
       "capturedAt": "2026-12-16T09:15:00.000Z",
       "query": "hand-curated design and motion batch 10 (2026-12-16)",
-      "status": "published",
-      "entry": "x-matteodotsui-561556",
+      "status": "rejected",
       "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "product",
         "band": "accept",
@@ -23937,7 +23936,8 @@
         "reason": "Score 35/45 → accept. Weakest: learnability 3 (Morphing the icon during the knob's travel, so the moon passes through an eclipse into the sun, is a move other toggles can borrow; the rest is a showpiece.); clarity 4 (A two-icon pill with one glass knob: you can tell the state and the action at once, with the active icon bright and the inactive one faint.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
-      }
+      },
+      "reason": "Rejected by the owner after publishing (2026-12-16): a model output showcase (the post names the model, GPT-6.3 Astra), not the maker's own design craft."
     },
     {
       "id": "2132486781241282925",
@@ -24050,48 +24050,9 @@
       "likes": 144,
       "capturedAt": "2026-12-16T09:15:00.000Z",
       "query": "hand-curated design and motion batch 10 (2026-12-16)",
-      "status": "review",
-      "reason": "held for review, 36/45 on the design rubric: above the accept line, held only because the batch reached its target",
-      "draft": {
-        "id": "x-pocadama_poca-955014-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "煮るヴァーナ（ブリと大根を煮るヴァーナ）",
-        "category": "practice",
-        "tag": "Poster",
-        "url": "https://x.com/pocadama_poca/status/2130256073059955014/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把“Nirvana（涅槃）”谐音成“煮るヴァーナ”，用一张字体海报表达炖鰤鱼萝卜那种幸福感。素材：三行手作黑色文字“ブリト / 大根ヨ / 煮ルヴァーナ”，背景是暖黄色、带颗粒的鰤鱼萝卜照片，上面放着姜丝，右下角有一个小圆点标志。手法：用几何粗笔画自制假名和汉字，浊点、“煮”的四点底和小写ョ都统一成实心圆点；笔画末端平切，部分竖笔做成弯腿；照片降低饱和度并加颗粒，让平涂黑字压在上面依然清楚。",
-          "en": "Idea: A pun turns 'Nirvana' into '煮るヴァーナ' (the bliss of simmering), so the poster's lettering expresses the comfort of a pot of yellowtail and daikon. Elements: Three lines of custom black lettering, 'ブリト / 大根ヨ / 煮ルヴァーナ', set over a warm, grainy photo of buri daikon topped with ginger strips, with a small dot monogram in the bottom-right corner. Technique: The kana and kanji are built from heavy geometric strokes. Every dot-like part, from the voicing marks to the four fire dots under 煮 and the small ョ, becomes the same solid round dot. Stroke ends are cut flat and some verticals curve into legs. The photo is muted and grained so the flat black type sits on top and stays readable."
-        },
-        "application": {
-          "zh": "日文标题或菜单字体：把浊点、点画等细小部件统一成一个圆点母题，整套字就会更有个性。",
-          "en": "Japanese headline or menu lettering: make every small mark (dakuten, dot strokes) the same round dot so the whole set gets one personality."
-        },
-        "publisher": "ポカダマ | Designer (@pocadama_poca)",
-        "kind": "social-post",
-        "designer": "ポカダマ | Designer",
-        "checkedAt": "2026-12-16",
-        "addedAt": "2026-12-16T09:15:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130256073059955014",
-          "author": "ポカダマ | Designer",
-          "handle": "pocadama_poca",
-          "date": "2026-12-08",
-          "lang": "ja",
-          "text": "ブリと！！大根を！！煮るヴァーナ！！！！\n#作字",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -24128,7 +24089,8 @@
         "reason": "Score 36/45 → accept. Weakest: concept 4 (A pun turns 'Nirvana' into 'the bliss of simmering' (煮るヴァーナ) and sets it in bold lettering over a photo of buri daikon, so the joke and the dish land together.); craft 4 (The custom katakana and kanji share stroke weight, flat cuts and round dot terminals, and the three lines lock into a tight block; the grain over the photo keeps the black type readable.)",
         "input": "the post's 1 of 1 pictures at X's medium size",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-pocadama_poca-955014-01"
     },
     {
       "id": "2130235761719161146",
@@ -24139,48 +24101,9 @@
       "likes": 47,
       "capturedAt": "2026-12-16T09:15:00.000Z",
       "query": "hand-curated design and motion batch 10 (2026-12-16)",
-      "status": "review",
-      "reason": "held for review, 36/45 on the design rubric: above the accept line, held only because the batch reached its target",
-      "draft": {
-        "id": "x-nishi024_-161146-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "恍惚 (koukotsu)",
-        "category": "practice",
-        "tag": "Poster",
-        "url": "https://x.com/nishi024_/status/2130235761719161146/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让「恍惚」二字本身像意识融化、摇曳一般，用字形演出词义。素材：米白色手绘作字「恍惚」，笔画如液体般流淌弯曲；下方小号宽字距罗马字\"koukotsu\"；橙黄到粉红的颗粒感晕染背景。手法：把汉字部件重绘为波浪状液态笔画，同时保留字的骨架以便辨认；字边加粉、黄错位描边制造震颤与眩晕感；整面叠加粗颗粒噪点，统一字与背景的朦胧质感。",
-          "en": "Idea: Make the word 恍惚 (rapture, a trance-like daze) look as if consciousness itself were melting and swaying, so the letterforms act out the meaning. Elements: Off-white hand-drawn custom lettering of 「恍惚」 with liquid, curving strokes; a small, widely spaced romaji line \"koukotsu\" below; a grainy orange-yellow-to-pink haze behind. Technique: The kanji parts are redrawn as wave-like liquid strokes while the character skeleton stays readable. A slight pink-and-yellow offset edge adds vibration and dizziness. Heavy grain over the whole surface gives the lettering and the background the same hazy texture."
-        },
-        "application": {
-          "zh": "标题字/海报：将汉字部件重绘为液态曲线笔画，再加轻微色彩错位，让字形直接表达情绪。",
-          "en": "title lettering and posters: redraw kanji parts as liquid curves and add a slight colour offset so the letterforms carry the emotion"
-        },
-        "publisher": "おーにし (@nishi024_)",
-        "kind": "social-post",
-        "designer": "おーにし",
-        "checkedAt": "2026-12-16",
-        "addedAt": "2026-12-16T09:15:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130235761719161146",
-          "author": "おーにし",
-          "handle": "nishi024_",
-          "date": "2026-12-08",
-          "lang": "ja",
-          "text": "「恍惚」\n#作字 #タイポグラフィ",
-          "hasMedia": true,
-          "photo": 1
-        }
-      },
+      "status": "published",
       "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -24217,7 +24140,8 @@
         "reason": "Score 36/45 → accept. Weakest: concept 4 (The word 恍惚 (rapture, a trance-like daze) is drawn as if it were melting and swaying, so the letters themselves act out the feeling.); craft 4 (The flowing strokes keep a steady width and stay readable, the pink-and-yellow edge offset is restrained, and the widely spaced romaji line is centred precisely under the word. The heavy grain blurs some fine detail.)",
         "input": "the post's 1 of 1 pictures at X's medium size",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "entry": "x-nishi024_-161146-01"
     },
     {
       "id": "2131706048168046900",
@@ -24228,47 +24152,9 @@
       "likes": 644,
       "capturedAt": "2026-12-16T09:15:00.000Z",
       "query": "hand-curated design and motion batch 10 (2026-12-16)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the product rubric: above the accept line, held only because the batch reached its target",
-      "draft": {
-        "id": "x-desdivj-046900",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "rewallet mobile interactions",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/desdivj/status/2131706048168046900",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把转账和分账做得像发消息一样轻快，让每一步的状态都看得见。素材：①滚轮式国家选择，选中项放大加粗 ②大号金额输入与数字键盘 ③概览页余额与「Send again」头像 ④「Sending to Maria…」滑动发送条 ⑤分账页的 Equally/Amounts/Shares 切换，彩色分段条显示「Left to assign $12.40」 ⑥添加或移除人员的列表 ⑦引导页「Send money like a message.」。手法：中性灰白底配一个超大数字作视觉锚点，次要信息降低灰度；分段条随输入实时填色，超出部分用橙色描边提示。",
-          "en": "Idea: make sending and splitting money feel as light as sending a message, with every state visible. Elements: ① wheel country picker that enlarges the selected item ② large amount input over a keypad ③ balance and 'Send again' avatars ④ 'Sending to Maria…' slide pill ⑤ split bill with Equally/Amounts/Shares tabs and a coloured bar showing 'Left to assign $12.40' ⑥ add or remove people sheet ⑦ onboarding 'Send money like a message.' Technique: a neutral grey-white base with one oversized number as the anchor and secondary text dimmed; the bar fills live as amounts are typed, and an over-limit field gets an orange outline."
-        },
-        "application": {
-          "zh": "分账、预算分配界面：用实时填色的分段条显示还剩多少待分配，超出时立刻标色提醒",
-          "en": "Bill split or budget allocation screens: a live segmented bar shows what is left to assign, and an overage is flagged at once"
-        },
-        "publisher": "Divan Raj (@desdivj)",
-        "kind": "social-post",
-        "designer": "Divan Raj",
-        "checkedAt": "2026-12-16",
-        "addedAt": "2026-12-16T09:15:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2131706048168046900",
-          "author": "Divan Raj",
-          "handle": "desdivj",
-          "date": "2026-12-12",
-          "lang": "en",
-          "text": "Fav mobile interactions from the last few weeks.",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "product",
         "band": "accept",
@@ -24305,7 +24191,8 @@
         "reason": "Score 35/45 → accept. Weakest: originality 3 (Familiar fintech flows done with care, plus touches of their own like the floating cash and the toaster illustration.); clarity 4 (Each screen has one large figure (balance, amount, bill total) and one main action, with quiet supporting rows below.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: a common fintech flow with no idea of its own; originality 3. Screening said: held for review, 35/45 on the product rubric: above the accept line, held only because the batch reached its target"
     },
     {
       "id": "2130510926906552545",
@@ -24316,47 +24203,9 @@
       "likes": 119,
       "capturedAt": "2026-12-16T09:15:00.000Z",
       "query": "hand-curated design and motion batch 10 (2026-12-16)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the product rubric: above the accept line, held only because the batch reached its target",
-      "draft": {
-        "id": "x-its_sasikanth-552545",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Twine shared-element reveal transition",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/its_sasikanth/status/2130510926906552545",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：在 RSS 阅读器 Twine 里，点开一篇文章时让缩略图本身变成文章头图，让用户清楚自己是从哪条进来的。素材：淡紫色调的阅读列表，有“Anthropic blocks Claude from cybersecurity research…”精选卡片，以及 HomeView 机器人、NASA 两条带右侧缩略图的列表项；文章页是大头图、标题、作者和正文，底部有悬浮工具栏。手法：被点的缩略图从原位置一路放大到头图位置，列表同时变暗、模糊、淡出；正文随后出现，返回时整套动作倒放，图片缩回原来的列表位置。",
-          "en": "Idea: In the Twine RSS reader, the thumbnail you tap turns into the article's hero image, so you can see which item you opened. Elements: A lavender reading list with a featured card (\"Anthropic blocks Claude from cybersecurity research…\") and two rows with thumbnails on the right (Apple's robot HomeView, NASA); the article screen has a large hero, headline, byline, body text and a floating bottom toolbar. Technique: The tapped thumbnail scales from its place in the list up to the hero position while the list dims, blurs and fades out behind it; the body text comes in after, and going back plays it all in reverse, so the image shrinks back into its row."
-        },
-        "application": {
-          "zh": "列表进入详情的转场：让被点的缩略图直接放大成头图，同时把背景变暗、模糊，交代内容从哪里来",
-          "en": "List-to-detail transitions: grow the tapped thumbnail into the hero and dim and blur the list behind it, so users see where the content came from"
-        },
-        "publisher": "Sasikanth (@its_sasikanth)",
-        "kind": "social-post",
-        "designer": "Sasikanth",
-        "checkedAt": "2026-12-16",
-        "addedAt": "2026-12-16T09:15:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2130510926906552545",
-          "author": "Sasikanth",
-          "handle": "its_sasikanth",
-          "date": "2026-12-09",
-          "lang": "en",
-          "text": "So @edpratti didn't like the default shared-element transition I made in Twine. So we implemented this nice shared-element reveal transition.\n\n#JetpackCompose #AndroidDev",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "product",
         "band": "accept",
@@ -24393,7 +24242,8 @@
         "reason": "Score 35/45 → accept. Weakest: originality 3 (A familiar shared-element pattern, done better than the default crossfade and container transform.); clarity 4 (A plain reading feed (featured card, then rows with a thumbnail on the right) leads to an article screen with a big hero image, headline, byline and body, so both ends of the transition read at once.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: a familiar shared-element pattern; originality 3. Screening said: held for review, 35/45 on the product rubric: above the accept line, held only because the batch reached its target"
     },
     {
       "id": "2129444346395021759",
@@ -24404,47 +24254,9 @@
       "likes": 109,
       "capturedAt": "2026-12-16T09:15:00.000Z",
       "query": "hand-curated design and motion batch 10 (2026-12-16)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target",
-      "draft": {
-        "id": "x-xafodian-021759",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Phantom Runway · Couture Cloth",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/XAFODIAN/status/2129444346395021759",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让看不见的模特走秀，只靠布料的褶皱与摆动表现身体和步态。素材：暗色秀场、发光跑道边线、白色背景门；红色金格纹、橙色缎面、银色、蓝白图案、粉色光泽布依次登场，银色小球滚过跑道；底栏写着“PHANTOM RUNWAY · COUTURE CLOTH”和“REAL-TIME WEBGPU”。手法：浏览器内 WebGPU 布料模拟，6.2 万多个顶点，GPU 空间哈希做自碰撞，用 force-gpu 碰撞球切割和推动布料；镜头在跑道两侧与背后切换。",
-          "en": "Idea: Invisible models walk a runway, so the fabric's folds and sway alone show the body and its stride. Elements: a dark show space, a runway with glowing edges, a white backdrop door; red plaid with gold lines, orange satin, silver, blue-white pattern and glossy pink cloth walk out in turn, and chrome orbs roll across the runway; the footer reads \"PHANTOM RUNWAY · COUTURE CLOTH\" and \"REAL-TIME WEBGPU\". Technique: WebGPU cloth simulation running live in the browser, with 62K+ vertices, GPU spatial-hash self-collision, and collider orbs on force-gpu that push and slice the cloth. The camera cuts between side, front and rear views of the runway."
-        },
-        "application": {
-          "zh": "3D 与动态展示：去掉主体，只让材质运动去暗示看不见的形体，再放进熟悉场景讲故事。",
-          "en": "3D and motion showcases: remove the subject and let the material's movement suggest the unseen form, staged in a familiar setting."
-        },
-        "publisher": "xar (@XAFODIAN)",
-        "kind": "social-post",
-        "designer": "xar",
-        "checkedAt": "2026-12-16",
-        "addedAt": "2026-12-16T09:15:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2129444346395021759",
-          "author": "xar",
-          "handle": "XAFODIAN",
-          "date": "2026-12-06",
-          "lang": "en",
-          "text": "Invisible models walking a fashion runway in WebGPU cloth.\n\n62K+ simulated vertices, GPU spatial-hash self-collision, matte & patterned couture fabrics, slicing/collider orbs on force-gpu, live in the browser.\n\n#threejs #threejsjourney #webgpu #creativecoding #clothsimulation",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -24481,7 +24293,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The lit runway leads the eye to each draped figure. The footer labels and URL are tiny and secondary.); concept 4 (One clear idea runs through every frame: invisible models walk a runway, so the fabric alone carries the body, the walk and the show.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band. Screening said: held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target"
     },
     {
       "id": "2132115432505323747",
@@ -24492,47 +24305,9 @@
       "likes": 1065,
       "capturedAt": "2026-12-16T09:15:00.000Z",
       "query": "hand-curated design and motion batch 10 (2026-12-16)",
-      "status": "review",
-      "reason": "held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target",
-      "draft": {
-        "id": "x-ichika_czn-323747",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "REWIND TAPE",
-        "category": "practice",
-        "tag": "Interaction",
-        "url": "https://x.com/ichika_czn/status/2132115432505323747",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把“倒带磁带”的主题做进卡牌战斗UI，整体更流行、更有漫画感。素材：紫白黑配色的漫画线稿角色与布偶怪；AP做成带◀◀的磁带轮盘；卡牌“ループ断”“先回り”“狂気の瞳”；星形爆炸伤害数字“-13”“-6”“-10”；斜切技能横幅“先回り”；时钟表盘与“敵は様子をうかがっている”提示条。随时间：出牌→画面褪色闪白配伤害星→技能横幅切入→时钟跳过回合→新回合手牌。手法：主题物件直接充当HUD部件；命中时整屏降饱和衬托数字；所有横幅与卡框统一斜切角度。",
-          "en": "Idea: Build the rewind-tape theme into a card-battle UI and make it poppy, manga-style. Elements: purple, white and black manga art of a girl and plush monsters; an AP gauge drawn as a cassette reel with ◀◀; cards \"ループ断\", \"先回り\", \"狂気の瞳\"; star-burst damage numbers \"-13\", \"-6\", \"-10\"; a slanted skill banner \"先回り\"; a clock face and the bar \"敵は様子をうかがっている\". Over time: card played, screen flashes pale under a damage star, skill banner cuts in, clock skips the turn, new hand. Technique: theme objects serve as HUD widgets; hits wash out the screen so the number stands out; banners and card frames share one slant."
-        },
-        "application": {
-          "zh": "游戏与应用UI：把主题物件（磁带、时钟）直接做成状态仪表，命中时整屏降饱和来突出数字。",
-          "en": "Game and app UI: turn the theme's objects (a tape reel, a clock) into status gauges, and wash out the screen on a hit so the number pops."
-        },
-        "publisher": "ichika (@ichika_czn)",
-        "kind": "social-post",
-        "designer": "ichika",
-        "checkedAt": "2026-12-16",
-        "addedAt": "2026-12-16T09:15:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2132115432505323747",
-          "author": "ichika",
-          "handle": "ichika_czn",
-          "date": "2026-12-13",
-          "lang": "ja",
-          "text": "個人開発中のデッキ構築ローグライク『REWIND TAPE』、デザインとUIを大幅に作り直しました。\nかなりポップにしています。\n\n#インディーゲーム #個人開発 #ローグライク",
-          "hasMedia": true
-        }
-      },
+      "status": "rejected",
       "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -24569,7 +24344,8 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The hand, AP and turn-end button are readable, but the top HUD and busy art compete for attention.); concept 4 (The rewind-tape idea runs through the whole UI: the AP gauge is a cassette reel with a ◀◀ icon, clocks recur, and the turn-skip moment uses a clock face.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band: a game UI with a crowded HUD; hierarchy 3. Screening said: held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target"
     },
     {
       "id": "2128968105523282176",

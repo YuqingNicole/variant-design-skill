@@ -16224,44 +16224,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-matteodotsui-561556",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "Magical dark mode toggle",
-    "category": "practice",
-    "tag": "Interaction",
-    "ai": true,
-    "url": "https://x.com/matteodotsui/status/2131776178218561556",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：把明暗切换做成一次日月交替，让开关本身讲清主题变化。素材：横向玻璃胶囊开关，左侧太阳、右侧月亮细线图标，厚玻璃滑块；背景是起伏的缎面，暗色为黑褐，亮色为珍珠白。滑块移动时月牙收窄成日食光环，再变成太阳，整个场景随之由暗转亮，然后再切回去。手法：作者注明模型为 GPT-6.3 Astra；滑块用带边缘高光的折射玻璃，滑动途中图标按月相渐变，背景与开关的明暗同步切换，不活跃的图标调低亮度。",
-      "en": "Idea: turn a light/dark switch into a sun-moon eclipse so the control itself shows the theme change. Elements: a glass pill with a thin sun icon left and moon right, a thick glass knob, over rippling satin (black-bronze in dark, pearl in light). As the knob slides, the crescent narrows to an eclipse ring, becomes the sun, and the scene relights; then it switches back. Technique: the author credits GPT-6.3 Astra. Refractive glass knob with rim highlights; the icon morphs through moon phases mid-travel; the backdrop and pill change tone together; the inactive icon is dimmed."
-    },
-    "application": {
-      "zh": "主题切换开关：让图标在滑块移动途中逐步变形（月相→日食→太阳），用动效讲清状态变化。",
-      "en": "Theme toggles: morph the icon along the knob's travel (moon phase → eclipse → sun) so the motion explains the state change."
-    },
-    "publisher": "Matteo (@matteodotsui)",
-    "kind": "social-post",
-    "designer": "Matteo",
-    "checkedAt": "2026-12-16",
-    "addedAt": "2026-12-16T09:15:00.000Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2131776178218561556",
-      "author": "Matteo",
-      "handle": "matteodotsui",
-      "date": "2026-12-12",
-      "lang": "en",
-      "text": "I made the most magical dark mode toggle you’ll see today \n\nModel: GPT-6.3 Astra",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-ivanboroja-282925",
     "translations": {
       "en": {
@@ -16406,6 +16368,82 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://siiimple.com/5051-2/"
+  },
+  {
+    "id": "x-pocadama_poca-955014-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "煮るヴァーナ（ブリと大根を煮るヴァーナ）",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/pocadama_poca/status/2130256073059955014/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“Nirvana（涅槃）”谐音成“煮るヴァーナ”，用一张字体海报表达炖鰤鱼萝卜那种幸福感。素材：三行手作黑色文字“ブリト / 大根ョ / 煮ルヴァーナ”，背景是暖黄色、带颗粒的鰤鱼萝卜照片，上面放着姜丝，右下角有一个小圆点标志。手法：用几何粗笔画自制假名和汉字，浊点、“煮”的四点底和“根”右边的一点都统一成实心圆点；笔画末端平切，部分竖笔做成弯腿；照片降低饱和度并加颗粒，让平涂黑字压在上面依然清楚。",
+      "en": "Idea: A pun turns 'Nirvana' into '煮るヴァーナ' (the bliss of simmering), so the poster's lettering expresses the comfort of a pot of yellowtail and daikon. Elements: Three lines of custom black lettering, 'ブリト / 大根ョ / 煮ルヴァーナ', set over a warm, grainy photo of buri daikon topped with ginger strips, with a small dot monogram in the bottom-right corner. Technique: The kana and kanji are built from heavy geometric strokes. Every dot-like part, from the voicing marks to the four fire dots under 煮 and the dot in 根, becomes the same solid round dot. Stroke ends are cut flat and some verticals curve into legs. The photo is muted and grained so the flat black type sits on top and stays readable."
+    },
+    "application": {
+      "zh": "日文标题或菜单字体：把浊点、点画等细小部件统一成一个圆点母题，整套字就会更有个性。",
+      "en": "Japanese headline or menu lettering: make every small mark (dakuten, dot strokes) the same round dot so the whole set gets one personality."
+    },
+    "publisher": "ポカダマ (@pocadama_poca)",
+    "kind": "social-post",
+    "designer": "ポカダマ",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T14:08:14.455Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130256073059955014",
+      "author": "ポカダマ",
+      "handle": "pocadama_poca",
+      "date": "2026-12-08",
+      "lang": "ja",
+      "text": "ブリと！！大根を！！煮るヴァーナ！！！！\n#作字",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-nishi024_-161146-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "恍惚 (koukotsu)",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/nishi024_/status/2130235761719161146/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让「恍惚」二字本身像意识融化、摇曳一般，用字形演出词义。素材：米白色手绘作字「恍惚」，笔画如液体般流淌弯曲；下方小号宽字距罗马字\"koukotsu\"；橙黄到粉红的颗粒感晕染背景。手法：把汉字部件重绘为波浪状液态笔画，同时保留字的骨架以便辨认；字边加粉、黄错位描边制造震颤与眩晕感；整面叠加粗颗粒噪点，统一字与背景的朦胧质感。",
+      "en": "Idea: Make the word 恍惚 (rapture, a trance-like daze) look as if consciousness itself were melting and swaying, so the letterforms act out the meaning. Elements: Off-white hand-drawn custom lettering of 「恍惚」 with liquid, curving strokes; a small, widely spaced romaji line \"koukotsu\" below; a grainy orange-yellow-to-pink haze behind. Technique: The kanji parts are redrawn as wave-like liquid strokes while the character skeleton stays readable. A slight pink-and-yellow offset edge adds vibration and dizziness. Heavy grain over the whole surface gives the lettering and the background the same hazy texture."
+    },
+    "application": {
+      "zh": "标题字/海报：将汉字部件重绘为液态曲线笔画，再加轻微色彩错位，让字形直接表达情绪。",
+      "en": "Title lettering and posters: redraw kanji parts as liquid curves and add a slight colour offset so the letterforms carry the emotion"
+    },
+    "publisher": "おーにし (@nishi024_)",
+    "kind": "social-post",
+    "designer": "おーにし",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T14:08:14.605Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130235761719161146",
+      "author": "おーにし",
+      "handle": "nishi024_",
+      "date": "2026-12-08",
+      "lang": "ja",
+      "text": "「恍惚」\n#作字 #タイポグラフィ",
+      "hasMedia": true,
+      "photo": 1
+    }
   }
 ];
 
