@@ -8253,7 +8253,366 @@
         "at": "2026-12-15T07:00:41.666Z"
       },
       "reviewedAt": "2026-12-15"
+    },
+    {
+      "id": "onepagelove-aveen-co",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/aveen",
+      "link": "https://aveen.co/",
+      "title": "Aveen",
+      "publishedAt": "2026-12-15T13:40:30.000Z",
+      "foundAt": "2026-12-16T07:00:35.176Z",
+      "status": "published",
+      "entry": "aveen",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The idea is 'be recognized from the first visit', and the page delivers it with a huge glass 'A' monogram, then repeats it in each italic lead-in, such as 'Distinct, not just different.'"
+          },
+          "craft": {
+            "score": 4,
+            "reason": "It mixes a condensed serif with small sans UI text, has careful translucent glass rendering, even margins, and a floating pill nav that marks the current section."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The giant frosted 3D monogram on a blue field, the torn-paper oval framing columns and the italic-plus-roman sentence leads don't look like a stock studio template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The monogram comes first, then the headline and 'Let's Talk · 2 slots open'. After that, short manifesto paragraphs and process cards are easy to follow."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every screen uses the same blue glass objects, serif paragraphs, dotted dividers and grey pill nav, so the screens below the hero are clearly by the same hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: setting each paragraph's lead phrase in grey italic before upright body text, and a pill nav that tracks the section you're in."
+          }
+        },
+        "at": "2026-12-16T07:00:52.615Z"
+      },
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "id": "minimalgallery-kaitamaki-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/kai-tamaki/",
+      "link": "https://kaitamaki.com/",
+      "title": "Kai Tamaki",
+      "publishedAt": "2026-12-16T03:58:54.000Z",
+      "foundAt": "2026-12-16T07:00:35.176Z",
+      "status": "published",
+      "entry": "kaitamaki",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 41,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "Scrolling acts as a camera pulling back: one full-bleed plate becomes a grid of the series, then a contact-sheet wall of the whole archive. The idea fits a street photographer and sticks."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Spaced monospace type, a tick-mark scale ruler with live px and zoom readouts, and photos kept at full quality. Some captions overlap the photos mid-zoom, and a collage sticker crowds the bottom-right corner."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "The archive is navigated by zoom level rather than by pages or a lightbox, with the ruler showing the scale like a microscope stage. That is a treatment we have not seen."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The first screen is clear: one plate, a '14/14' counter and 'scroll — pull back'. Further out, the dense wall of thumbnails gives little sense of what to open next."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "All three screens share the same off-white ground, monospace nav, caption block and scale ruler. Only the zoom changes."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two techniques to take away: scroll mapped to a semantic zoom from one image to the whole archive, and a scale ruler with px and zoom readouts that tells you where you are."
+          }
+        },
+        "at": "2026-12-16T07:00:52.615Z"
+      },
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "id": "mindsparkle-hk-build-de",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/hk-build-gmbh",
+      "link": "https://www.hk-build.de/",
+      "title": "HK-Build GmbH",
+      "publishedAt": "2026-12-16T06:00:00.000Z",
+      "foundAt": "2026-12-16T07:00:35.176Z",
+      "status": "rejected",
+      "reason": "Score 19/45 → reject, below the floor on concept, originality. Weakest: originality 1 (This is the standard agency template: a split hero with two buttons, a link list of services, a centred headline over three icon cards, and a dark promo banner.); learnability 1 (There is no technique to take away beyond a conventional services layout.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 19,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A generic local-agency pitch (\"Digitalagentur in Ingolstadt für Webdesign, Software und 3D-Visualisierung\"); the only thing that ties it to this brand is the house render, and any agency's logo could replace this one without anything feeling off."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The navy, red and white palette is tidy and the grid aligns, but the nav is crowded, there are three stacked floating buttons, body copy is full of underlined SEO links, and the cards are plain icon-on-tile defaults."
+          },
+          "originality": {
+            "score": 1,
+            "reason": "This is the standard agency template: a split hero with two buttons, a link list of services, a centred headline over three icon cards, and a dark promo banner."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The hero headline and red CTA say clearly what the company is and what to do, but a dense service-link grid and SEO-driven paragraphs dilute it below."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Colour, type and the red accent stay the same across all three screens, but the system is generic rather than distinctive."
+          },
+          "learnability": {
+            "score": 1,
+            "reason": "There is no technique to take away beyond a conventional services layout."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-16T07:00:52.615Z"
+      },
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "id": "csswinner-shahstudios-xyz",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/shah-studios/19630/",
+      "link": "https://shahstudios.xyz/",
+      "title": "Shah Studios",
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "foundAt": "2026-12-16T07:00:35.176Z",
+      "status": "pending"
+    },
+    {
+      "id": "siiimple-band5051-com",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/5051-2/",
+      "link": "https://band5051.com/",
+      "title": "5051",
+      "publishedAt": "2026-12-16T00:48:00.000Z",
+      "foundAt": "2026-12-16T07:00:35.176Z",
+      "status": "published",
+      "entry": "band5051",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The whole site is a pixel-art road trip: the three band members walk sideways from a Belarusian-themed desert into a night city, and the idea carries all three screens."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Pixel scenery, bitmap type and the brick HUD bar are consistent and well finished; the small pixel body copy is hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A horizontal-scroll band site set out as a game level, with sprites, a secrets counter and framed photo billboards, is far from a template."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The red '5051' logo and 'Punk rock from Belarus' read at once, but the member cards scroll in sideways and some are cut off at the edge."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The palette, pixel type, sprites and bottom HUD stay the same from the desert to the city; it is clearly one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Scrolling the wheel moves the scene sideways, and the 'Secrets 0/6' counter turns browsing into exploring."
+          }
+        },
+        "at": "2026-12-16T07:00:52.615Z"
+      },
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "id": "minimalgallery-julierichoz-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/julie-richoz/",
+      "link": "https://julierichoz.com/",
+      "title": "Julie Richoz",
+      "publishedAt": "2026-12-16T03:57:35.000Z",
+      "foundAt": "2026-12-16T07:00:35.176Z",
+      "status": "review",
+      "reason": "Score 29/45 → review. Weakest: concept 3 (A product designer's portfolio that is nothing but a strip of film-photo project images labelled by name (\"Laguz\", \"Nedre Foss\"); quiet and coherent, but the idea is restraint rather than something memorable.); originality 3 (Starting the strip from an off-centre left edge and cropping the next image at the right edge is a nice touch, but this horizontal image-strip portfolio is familiar from minimal design studios.)",
+      "draft": {
+        "id": "julierichoz",
+        "name": "Julie Richoz",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://julierichoz.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让作品照片自己说话，产品设计作品集退到只剩名字和图片。素材：左上\"JULIE RICHOZ\"与右侧灰色\"Information\" → 项目名\"Laguz\"\"Nedre Foss\"压在各图上方 → 横向排列的胶片质感照片：手拿深色三角形物件、书架上的同款物件，右侧图被视窗裁切。手法：图片条从偏左的页边起排，右侧留出被裁的下一张图暗示横向浏览；只用极小的无衬线字和灰色次级链接，不用其他界面元素。",
+          "en": "Idea: let the work photos speak; the product-design portfolio is cut back to a name and images. Elements: \"JULIE RICHOZ\" top left and a grey \"Information\" link → project names \"Laguz\" and \"Nedre Foss\" above each image → a horizontal row of film-look photos: a hand holding a dark wedge-shaped object, then the same objects on a bookshelf, the right image cropped by the window. Technique: the strip starts from an offset left margin, and the cropped next image hints that the page moves sideways; tiny sans labels and a grey secondary link, and no other UI."
+        },
+        "application": {
+          "zh": "设计师作品集：图片条从偏移的左页边起排，让下一张图在边缘被裁切，暗示横向浏览",
+          "en": "Designer portfolios: start an image strip from an offset margin and crop the next image at the edge to hint at sideways browsing"
+        },
+        "publisher": "Julie Richoz",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T07:00:52.615Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/julie-richoz/"
+      },
+      "draftPreview": {
+        "image": "https://cdn.sanity.io/images/su2wuyof/production/09e4ef73bc8fe25242519721f15838e3dddfc550-1800x946.jpg?rect=0,1,1800,945&w=1200&h=630&fit=crop",
+        "title": "Julie Richoz",
+        "description": "Julie Richoz (1990) is a Swiss-French designer. After graduating from ECAL/University of Art and Design Lausanne (2012), she worked for Pierre Charpin as a project assistant (2013-2015). Since then, she set up her design studio in Paris, where she enjoys with curiosity and sensibility, to develop her own language through objects. From uniques pieces to industrial scale, she sees a form of continuity rather than difference between the two ways of production. In both cases fascinated by the savoir-faire, by the passion and by the precision in handling the materials.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-16"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A product designer's portfolio that is nothing but a strip of film-photo project images labelled by name (\"Laguz\", \"Nedre Foss\"); quiet and coherent, but the idea is restraint rather than something memorable."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The small sans labels sit exactly over each image, the tops of the photos line up, the gutters are tight and the warm film photography is well chosen; the dense \"Information\" link and tiny \"…\" marker are deliberately understated."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Starting the strip from an off-centre left edge and cropping the next image at the right edge is a nice touch, but this horizontal image-strip portfolio is familiar from minimal design studios."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Name, one link and the project images make it clear at once that this is a designer's work index, though you only find out it scrolls sideways from the cropped image at the edge."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The screen stayed put on all three captures (the page did not scroll), so only one view can be judged; within it, colour and type are one system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves to take away: start the gallery from an offset left margin, and let the next image crop at the edge to show the strip goes sideways."
+          }
+        },
+        "at": "2026-12-16T07:00:52.615Z"
+      },
+      "reviewedAt": "2026-12-16"
+    },
+    {
+      "id": "mindsparkle-equinox-com",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/equinox",
+      "link": "https://www.equinox.com/",
+      "title": "Equinox",
+      "publishedAt": "2026-12-16T06:00:00.000Z",
+      "foundAt": "2026-12-16T07:00:35.176Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: concept 3 (The line \"It's not fitness. It's life.\" and the warm sauna and club photos make it feel like a luxury lifestyle brand, but the first screen is a seasonal rate offer, not the idea.); originality 3 (The black canvas, huge uppercase statements and an offset photo grid feel premium, but this is a familiar luxury-brand editorial pattern.)",
+      "draft": {
+        "id": "equinox",
+        "name": "Equinox",
+        "category": "landing",
+        "tag": "Commerce",
+        "url": "https://www.equinox.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把健身会所包装成高端生活方式，用宣言式大字代替功能介绍。素材：桑拿房全幅照片配\"LOCK IN YOUR 2026 RATE\"与\"FIND A CLUB\"白底按钮 → 黑底错位宣言\"IT'S NOT FITNESS. IT'S LIFE.\"与\"WELCOME TO HIGH-PERFORMANCE LIVING.\" → \"118 CLUBS WORLDWIDE\"大字配会所照片与描边按钮\"FIND YOUR CLUB\" → \"ONE MEMBERSHIP. LIMITLESS POTENTIAL\"配小号灰色说明文字。手法：纯黑底配全大写无衬线，字号拉到极致形成层级；宣言各行向右错位排列；用细线分隔板块；大小不一的照片做不对称排布；按钮统一为直角白底或描边。",
+          "en": "Idea: Sell a gym as a luxury way of life, with manifesto-sized type in place of feature lists. Elements: full-bleed sauna photo with \"LOCK IN YOUR 2026 RATE\" and a white \"FIND A CLUB\" button → staggered \"IT'S NOT FITNESS. IT'S LIFE.\" on black with \"WELCOME TO HIGH-PERFORMANCE LIVING.\" → \"118 CLUBS WORLDWIDE\" beside club photos and an outlined \"FIND YOUR CLUB\" → \"ONE MEMBERSHIP. LIMITLESS POTENTIAL\" with small grey body copy. Technique: an all-black canvas and an uppercase grotesk at extreme sizes set the hierarchy; manifesto lines step to the right; hairline rules divide sections; photos of different sizes sit asymmetrically; buttons are square-cornered, solid white or outlined."
+        },
+        "application": {
+          "zh": "高端会员或生活方式品牌官网：用超大全大写宣言加错位断行，取代功能卡片。",
+          "en": "Premium membership or lifestyle sites: swap feature cards for an oversized uppercase manifesto with staggered line breaks."
+        },
+        "publisher": "Equinox",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-16",
+        "addedAt": "2026-12-16T07:00:52.615Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://mindsparklemag.com/website/equinox",
+        "palette": [
+          "#000000",
+          "#ffffff",
+          "#34140b"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The line \"It's not fitness. It's life.\" and the warm sauna and club photos make it feel like a luxury lifestyle brand, but the first screen is a seasonal rate offer, not the idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A tight grotesk in all caps, strict left alignment with hairline dividers, and well-lit photography keep the page restrained and deliberate. The cookie panel covers part of the content."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The black canvas, huge uppercase statements and an offset photo grid feel premium, but this is a familiar luxury-brand editorial pattern."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Each section opens with one oversized statement and one boxed call to action, so it is clear at once what to read and what to do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The second and third screens keep the same black ground, type and button style as the first; only the sauna hero breaks the black."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves are worth taking: the staggered, right-shifted manifesto lines, and stats set in display type next to asymmetric photos of different sizes."
+          }
+        },
+        "at": "2026-12-16T07:00:52.615Z"
+      },
+      "reviewedAt": "2026-12-16"
     }
   ],
-  "updatedAt": "2026-12-15T09:59:37.849Z"
+  "updatedAt": "2026-12-16T07:00:52.615Z"
 }
