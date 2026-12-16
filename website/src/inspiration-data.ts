@@ -15771,6 +15771,569 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 1
     }
+  },
+  {
+    "id": "x-arrojo_dibuja-451794-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Tiger for Haguruma",
+    "category": "practice",
+    "tag": "Illustration",
+    "url": "https://x.com/Arrojo_dibuja/status/2129972977001451794/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一组平行条纹同时画出老虎的花纹和身体结构，为大阪活版印刷公司 Haguruma 制作。素材：①铅笔草图 ②黄底黑条纹的矢量定稿，虎身由同心 U 形条纹盘成 ③按虎形模切的活版卡片，压凹条纹，尾端印白色花朵，身侧弧形排印“SAVE THE TIGER”。手法：条纹像跑道一样弯折，条纹走向就是身体的轮廓线；前后肢重叠处用白色细缝分开，代替描边；草图阶段就定好外轮廓，方便模切。",
+      "en": "Idea: Use one set of parallel stripes as both the tiger's markings and its body structure, for Haguruma, a letterpress print company in Osaka. Elements: ① a pencil sketch; ② the vector final, black stripes on yellow, with the body coiled from concentric U-shaped stripes; ③ letterpress cards die-cut to the tiger's shape, with debossed stripes, a white flower on the tail tip and \"SAVE THE TIGER\" set along a curve on the flank. Technique: The stripes bend like racetrack lanes, so the direction of the stripes is the body's contour; where front and back limbs overlap, a thin white gap separates them instead of an outline; the outer silhouette is fixed at the sketch stage so it can be die-cut."
+    },
+    "application": {
+      "zh": "动物插画与模切印刷品：让花纹的线条本身画出形体，重叠处用留白细缝代替描边。",
+      "en": "Animal illustration and die-cut print: let the pattern's lines draw the form, and use thin white gaps instead of outlines where shapes overlap."
+    },
+    "publisher": "Carlos Arrojo (@Arrojo_dibuja)",
+    "kind": "social-post",
+    "designer": "Carlos Arrojo",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129972977001451794",
+      "author": "Carlos Arrojo",
+      "handle": "Arrojo_dibuja",
+      "date": "2026-12-07",
+      "lang": "en",
+      "text": "The sketch / the final\n\n🐯 Tiger for Haguruma, a letterpress print company in Osaka.\n\n👉 More processes: https://t.co/AYQeiuLkZC\n\n#illustration #draw #lineart #sketch #design #pencil #tiger #vector h",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-cosydesign-175779-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "伊香保 梅の手仕事屋 (IKAHO Handcrafted Ume Specialties)",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/cosydesign/status/2132061698056175779/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把梅花画成像被手折起的花瓣，一笔说清梅子工坊的手作。素材：①深红单线梅花、竖排明朝体「伊香保 梅の手仕事屋」、小红印、宽字距无衬线「IKAHO Handcrafted Ume Specialties」；②标志用于纸袋、暖帘、围裙刺绣、饮料杯、梅形木托盘、玻璃门与亚克力招牌；③另一标志「松井田宿 編屋」，笔画织成网格，配网纹印章。手法：标志统一单线粗细，竖排汉字对横排拉丁字，以缩小的印章作点缀；梅花轮廓直接做成托盘的实物形状。",
+      "en": "Idea: A plum blossom drawn as if a hand were folding a petal, so the ume shop's handmade craft reads in one line. Elements: ① a crimson monoline plum with curved inner strokes, vertical Mincho '伊香保 梅の手仕事屋', a small red seal, widely tracked sans 'IKAHO Handcrafted Ume Specialties'; ② the lockup on a paper bag, noren, embroidered apron, drink cup, plum-shaped wooden tray, glass door and acrylic sign; ③ a second mark, '松井田宿 編屋', whose strokes weave into a grid, with a mesh seal. Technique: one line weight throughout the mark, vertical kanji set against horizontal Latin, a miniature seal as the accent; the plum outline is reused as the physical shape of the tray."
+    },
+    "application": {
+      "zh": "日式小店与地方品牌：把标志轮廓做成托盘等实物，让识别从平面延伸到器物。",
+      "en": "Local shop and craft brands: reuse the mark's outline as a physical object, like a tray, so the identity moves off paper."
+    },
+    "publisher": "さとうコージィ (@cosydesign)",
+    "kind": "social-post",
+    "designer": "さとうコージィ",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132061698056175779",
+      "author": "さとうコージィ",
+      "handle": "cosydesign",
+      "date": "2026-12-13",
+      "lang": "ja",
+      "text": "日本タイポグラフィ年鑑2027に、VI部門×1、ロゴ部門×8、研究実験部門×1点が入選しました。",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-ymnkazs-234046-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "01 〜 09 (壱–玖 作字)",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/ymnkazs/status/2130980858232234046/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把日文大写数字壹到玖重新造字，做成一套有速度感的标题字。素材：3×3 九宫格，红、浅灰、荧光黄绿、蓝四色方块，每格一个字（壱 弐 参 肆 伍 陸 漆 捌 玖），配圆形编号徽标和底部一行小字英文释义。手法：极粗笔画上切出斜向刀口和弧形负形，让横竖笔画像被削开；用有限色盘在格与格之间互换字色和底色，统一的徽标和说明文字版式把九张串成系列。",
+      "en": "Idea: redraw the formal Japanese numerals 壱 to 玖 as a family of display lettering with a sense of speed. Elements: a 3×3 grid of square tiles in red, pale grey, acid yellow-green and blue, each holding one character (壱 弐 参 肆 伍 陸 漆 捌 玖), a small circular number badge, and a one-line English caption at the foot. Technique: diagonal blade cuts and curved negative shapes are carved through extra-heavy strokes so they look sliced; a four-colour palette swaps figure and ground from tile to tile, and the badge and caption layout repeats on every tile to bind the nine into one set."
+    },
+    "application": {
+      "zh": "标题字与系列海报：在粗笔画中切出斜向负形制造速度感，并用有限色盘互换图底串成系列。",
+      "en": "Display lettering and poster series: carve diagonal negative cuts into heavy strokes, and swap a small palette between figure and ground to link a set."
+    },
+    "publisher": "後藤 拓磨 (@ymnkazs)",
+    "kind": "social-post",
+    "designer": "後藤 拓磨",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130980858232234046",
+      "author": "後藤 拓磨",
+      "handle": "ymnkazs",
+      "date": "2026-12-10",
+      "lang": "ja",
+      "text": "01 〜 09\n#作字",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-tora_takk-668679-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "情熱 (Passion)",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/Tora_takk/status/2129945302228668679/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用字形本身表达“情熱”的激烈与涌动，锐利的楔形和起伏的曲线像火焰与热浪。素材：灰色底上的电光蓝“情熱”两字，右下角小字“PASSION”，画面四边中点有细十字定位标。手法：高反差明朝体式骨架，横画为极细线，竖画粗重并带三角楔形衬线；忄旁拉成一根长斜刺；熱下方的灬四点并成一道由粗到细的波浪曲线，与上部的斜笔呼应。",
+      "en": "Idea: Let the letterforms themselves express the intensity and surge of 情熱 (passion); sharp wedges and swelling curves read like flame and heat. Elements: The two characters 情熱 in electric blue on a flat grey ground, a small 'PASSION' caption at the bottom right, and fine crosshair registration marks at the midpoint of each edge. Technique: A high-contrast Mincho-style skeleton with hairline horizontals and heavy verticals ending in triangular wedge serifs; the 忄 radical is stretched into one long diagonal spike; the four fire dots (灬) of 熱 are merged into a single wave that swells and tapers, echoing the diagonals above."
+    },
+    "application": {
+      "zh": "标题字与品牌字标：把重复的笔画（如灬）合并成一道有表情的曲线，让字形自己说出词义。",
+      "en": "Display lettering and wordmarks: merge repeated strokes into one expressive gesture so the letterforms act out the word's meaning."
+    },
+    "publisher": "TORA. (@Tora_takk)",
+    "kind": "social-post",
+    "designer": "TORA.",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129945302228668679",
+      "author": "TORA.",
+      "handle": "Tora_takk",
+      "date": "2026-12-07",
+      "lang": "ja",
+      "text": "情熱\n #作字",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-ittyan_design-565884-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "ブルーな余熱",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/ittyan_DESIGN/status/2128096866424565884/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“蓝色的余热”画成字——冷色的底上残留着火焰与温度，怀念那段灿烂的日子。素材：钴蓝底；黑、白、绿、红条纹斜体片假名“ブルーな”；下方白色巨块汉字“余熱”带冰锥般的切口；火焰、温度计、“IT's BLUE”“Residual Heat”、编号#838、化学式C9H13NO3与竖排副题“あのすばらしい日々をもう一度”。手法：从零作字，片假名用平行色带拼出斜体笔画，汉字用方块挤压成整块；统一黑描边加错版印刷噪点，小字注释点缀主标题。",
+      "en": "Idea: Draw 'blue residual heat' as lettering: flames and warmth still linger on a cold field, a longing for bright days gone. Elements: A cobalt ground; italic katakana 'ブルーな' in black, white, green and red stripes; huge white slab kanji '余熱' cut with icicle-like notches; flames, a thermometer, 'IT's BLUE', 'Residual Heat', #838, C9H13NO3 and the vertical line 'あのすばらしい日々をもう一度'. Technique: Custom lettering from scratch: katakana strokes built from parallel colour bands, kanji pressed into solid blocks; one black outline with misregistered print grain, and small annotations around the title."
+    },
+    "application": {
+      "zh": "海报与作字标题：用平行色带拼出笔画，再配小图标与注释讲出主题",
+      "en": "Lettering posters and titles: build strokes from parallel colour bands, then tell the theme with small icons and annotations"
+    },
+    "publisher": "ITK (@ittyan_DESIGN)",
+    "kind": "social-post",
+    "designer": "ITK",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128096866424565884",
+      "author": "ITK",
+      "handle": "ittyan_DESIGN",
+      "date": "2026-12-02",
+      "lang": "ja",
+      "text": "#typography #graphicdesign #タイポグラフィ #作字\n\n作字「ブルーな余熱」\n\nあのすばらしい日々をもう一度",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-mvtchayam-156673-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Ragaku Disantap",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/mvtchayam/status/2132786482310156673/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把葬礼和甜点叠在一起，让一个可爱的兔耳女孩像祭品一样躺在蛋糕做成的棺材里，题为“Ragaku Disantap”（我的身体被吃掉）。素材：①成品：粉色荧光墨印在白纸上，兔耳女孩闭眼微笑、双手合握，穿蕾丝花边裙，四周是奶油裱花和波纹蛋糕胚构成的棺材轮廓；②印刷车间里铺开的多张成品，尺寸20x40。手法：单色丝网印刷，全部明暗靠半调网点的大小渐变；用奶油球替代棺材装饰钉，用对称中轴构图。",
+      "en": "Idea: It lays a funeral over a dessert. A cute floppy-eared girl lies like an offering in a coffin made of cake, under the title \"Ragaku Disantap\" (my body is eaten). Elements: ① the finished print, pink fluorescent ink on white stock: a bunny-eared girl with closed eyes and a smile, hands clasped, in a lace-trimmed dress, framed by a coffin outline of piped cream dollops and rippled sponge sides; ② several prints laid out on a table in the print shop, 20x40. Technique: A one-colour screenprint where all shading comes from halftone dots that change size. Cream dollops take the place of the coffin's ornamental studs, and the whole piece is built on a strict symmetric central axis."
+    },
+    "application": {
+      "zh": "单色印刷与插画海报：只用半调网点的疏密来塑造体积，再把一个沉重的物件换成甜点材质，形成反差。",
+      "en": "One-colour prints and illustrated posters: build volume with halftone density alone, and recast a grim object in dessert materials for contrast."
+    },
+    "publisher": "yam (@mvtchayam)",
+    "kind": "social-post",
+    "designer": "yam",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132786482310156673",
+      "author": "yam",
+      "handle": "mvtchayam",
+      "date": "2026-12-15",
+      "lang": "en",
+      "text": "🍽🍰🐰\n\nRagaku Disantap (2026)\nScreenprint (pink ink on concorde)\n20x40\n\n🐰🍰🍽 https",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-maelielusson-712486-02",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Figr brand identity",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/MaelieLusson/status/2132986316765712486/photo/2",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给 AI 购物助手 Figr 一种有修养、懂审美的馆藏气质，而不是冷冰冰的科技感。素材：①白色花体 F 字标居中压在古典港口油画的阴天天空上；②墨绿圆角卡片「The agent who can show you」配点阵与取景框图形，背景为海岸松树油画；③白色聊天窗「I can help you find what you need.」，底部「Powered by figr」；④室内照片上的灰色胶囊价签「Lampe $49」「Chair」。手法：用细衬线大标题和描边胶囊按钮配上带卷曲笔画的单线字标，与油画肌理形成古今对照；整体用低饱和大地色，让 UI 像浮在画布上的展签。",
+      "en": "Idea: Give Figr, an AI shopping agent, a cultured, curatorial character instead of a cold tech look. Elements: ① a white swash F monogram centred in the overcast sky of a classical harbour painting; ② a dark olive card, 'The agent who can show you', with a dot grid and viewfinder corners over a coastal pine landscape; ③ a white chat widget, 'I can help you find what you need.', signed 'Powered by figr'; ④ pill price tags ('Lampe $49', 'Chair') on an interior photo. Technique: A light serif, outlined pill buttons and a monoline monogram with curled strokes sit against oil-paint texture. A muted earth palette makes the UI read like gallery labels on canvas."
+    },
+    "application": {
+      "zh": "AI 或科技品牌视觉：用古典油画做底，配极简衬线 UI 与花体字标，让产品显得温暖、有品位。",
+      "en": "AI or tech brand identities: set minimal serif UI and a swash monogram over classical paintings to make the product feel warm and tasteful."
+    },
+    "publisher": "Maëlie (@MaelieLusson)",
+    "kind": "social-post",
+    "designer": "Maëlie",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132986316765712486",
+      "author": "Maëlie",
+      "handle": "MaelieLusson",
+      "date": "2026-12-15",
+      "lang": "en",
+      "text": "brand identity for Figr\n\ntry it, see it, choose it",
+      "hasMedia": true,
+      "photo": 2
+    }
+  },
+  {
+    "id": "x-jeanxcrj-433387",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "TartanHacks 2027 — Kaleidoscope",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/jeanxcrj/status/2129717470160433387",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“万花筒”主题落到编程符号上，让简单零件不断组合出新图案，呼应黑客松的协作精神。素材：①由括号组成的“{<]”标志和“TARTAN HACKS 2027”字标；②蓝色括号围绕中心镜像旋转成环形万花筒；③红、品红、紫、蓝的像素绣花纹样铺满深色背景；④网页的“KALEIDOSCOPE”“PRIZES”“SPONSORS”各区块；⑤品牌手册分为 Foundations、Glyphs、Pattern、Motion 四章。手法：把标志的括号字形当作基本单元，按径向对称复制旋转出万花筒；纹样用像素网格模块拼成，滚动时逐个出现并展开；全站只用深底配四种高饱和色。",
+      "en": "Idea: Turn the kaleidoscope theme into code symbols: simple pieces keep recombining into new patterns, echoing a hackathon. Elements: ① a bracket mark \"{<]\" and a \"TARTAN HACKS 2027\" wordmark; ② blue brackets mirrored and rotated into a radial kaleidoscope around the hero; ③ pixel stitch motifs in red, magenta, violet and blue on near-black; ④ web sections \"KALEIDOSCOPE\", \"PRIZES\", \"SPONSORS\"; ⑤ a brand book: Foundations, Glyphs, Pattern, Motion. Technique: The logo's bracket glyph is the unit, copied with radial symmetry to form the kaleidoscope; motifs are pixel-grid modules that appear and unfold on scroll; four saturated hues on a dark ground."
+    },
+    "application": {
+      "zh": "活动或社区品牌：把标志的字形当作基本单元，径向镜像后生成主视觉和动效。",
+      "en": "Event or community identities: use the logo's own glyph as a unit and mirror it radially to build the key visual and its motion."
+    },
+    "publisher": "Jean Chen (@jeanxcrj)",
+    "kind": "social-post",
+    "designer": "Jean Chen",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129717470160433387",
+      "author": "Jean Chen",
+      "handle": "jeanxcrj",
+      "date": "2026-12-06",
+      "lang": "en",
+      "text": "Art direction, visual identity, and web design for TartanHacks 2027 💙\n\nWe had some fun with the theme kaleidoscopes this year!\n\nhttps://t.co/Yx8x2grhSw\n\nregister today so we can fly you out to Pittsburgh and hang out with my friends <3",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-builtbysasha-339714",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Shredding a doc through the Dynamic Island",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/builtbysasha/status/2129275862579339714",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把删除文件做成真实的碎纸动作，让用户看见文件去了哪里，也能一键找回。素材：iPhone 上的 PDF 预览「Lease-draft」（Residential Lease Agreement，3 页），右上角红色「Shred」按钮；文件缩小上移进入灵动岛，碎成纸条洒落，标题被划掉并显示「Shredded · 3 pages」，灵动岛展开为「Shredded」与「Undo」；点 Undo 后文件从岛中退出复原。手法：灵动岛充当碎纸机入口，缩放与位移连贯成一个动作，碎片用粒子下落；撤销沿原路径反向播放，状态文案同步变化。",
+      "en": "Idea: Deleting a file plays as real shredding, so the user sees where it went and can get it back in one tap. Elements: a PDF preview, \"Lease-draft\" (Residential Lease Agreement, 3 pages), with a red \"Shred\" button; the page shrinks up into the Dynamic Island and falls out as strips; the title is struck through with \"Shredded · 3 pages\"; the island expands to \"Shredded\" and \"Undo\"; Undo brings the page back out of the island. Technique: the island acts as the shredder's slot; scale and position move as one motion, strips fall as particles; Undo plays the same path in reverse while the status text updates."
+    },
+    "application": {
+      "zh": "删除与撤销流程：用实体隐喻动画表现破坏性操作，并把撤销放在系统级提示里",
+      "en": "Delete and undo flows: show a destructive action as a physical metaphor and put Undo in a system-level toast"
+    },
+    "publisher": "Sasha (@builtbysasha)",
+    "kind": "social-post",
+    "designer": "Sasha",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129275862579339714",
+      "author": "Sasha",
+      "handle": "builtbysasha",
+      "date": "2026-12-05",
+      "lang": "en",
+      "text": "Shredding a doc through the Dynamic Island",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-stevelauda_-536296",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Oak tree growth in classical painting style",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/stevelauda_/status/2130267468694536296",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一根滑杆让人亲手推动一棵橡树的一生，画面像古典风景油画。素材：手机界面中央是一片草地和孤树，背景有粉灰云层、远处水面和小溪；随着时间推进，碎橡果冒出嫩芽，长成枯枝小树、绿荫大树、秋黄，再到冬季落叶，云和光也随之变化；底部只有一根白色滑杆。手法：整个画面都是实时WebGL着色器，不是视频；滑杆位置驱动树的生长和季节参数，笔触质感、暖色调与天空层次模拟古典油画。",
+      "en": "Idea: one slider lets you push an oak through its whole life, shown as a classical landscape painting. Elements: a phone screen with a lone tree on a meadow under pink-grey clouds, with distant water and a stream. Over time a cracked acorn sprouts, then becomes a bare sapling, a full green oak, autumn gold and a bare winter tree, while the clouds and light shift too. The only control is a white slider at the bottom. Technique: it is all real-time WebGL shaders, not video. The slider drives the tree's growth and season, and painterly texture, a warm muted palette and layered skies imitate classical oil painting."
+    },
+    "application": {
+      "zh": "互动叙事或加载/进度界面：用一根滑杆驱动着色器里的生长和季节，把时间变成可触摸的画面",
+      "en": "Interactive stories or progress screens: map one slider to growth and season in a shader so users scrub time by hand"
+    },
+    "publisher": "Steve Lauda (@stevelauda_)",
+    "kind": "social-post",
+    "designer": "Steve Lauda",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130267468694536296",
+      "author": "Steve Lauda",
+      "handle": "stevelauda_",
+      "date": "2026-12-08",
+      "lang": "en",
+      "text": "Witnessing the growth of an oak tree in classical painting style.\n\nEverything is webGL shaders and not video.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-tyka_dominik-531357",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "claimed® landing page",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/tyka_dominik/status/2130972114207531357",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一双真实的手把“去现场拍照、认领地标”的玩法直接演给你看。素材：浅灰白底，蓝色毛衣袖口的3D双手握着手机；屏幕从等距绿色地图切到圣家堂照片，再到认领卡片；磨砂灰步骤卡写着“Open the map and pick a landmark nearby”“Be there in person and snap it”“It goes on your map, for good”；巨大的浅灰标题“How it works”向两侧分开；后半段一只手托起地球，各国国旗环绕，标题为“Collection”。手法：滚动固定场景，每一步换手机屏幕和步骤卡；标题拆开，为手腾出位置；地球以粒子形式聚合出现。",
+      "en": "Idea: A pair of hands acts out the app: go to a landmark, snap it, claim it. Elements: 3D hands in a blue sweater hold a phone on off-white; the screen moves from an isometric green map to a Sagrada Família photo to a claim card; frosted cards read \"Open the map and pick a landmark nearby\", \"Be there in person and snap it\", \"It goes on your map, for good\"; a huge pale \"How it works\" splits apart; then one hand holds a globe ringed with flags under \"Collection\". Technique: A scroll-pinned scene swaps the screen and step card at each step, the heading parts to frame the hands, and the globe gathers in from particles."
+    },
+    "application": {
+      "zh": "产品落地页“使用流程”板块：把场景固定在滚动中，用手持设备演示每一步，标题向两侧拆开为主体让位",
+      "en": "Product landing 'how it works' sections: pin a hand-held device demo to scroll and split the heading to frame it"
+    },
+    "publisher": "Dominik Tyka (@tyka_dominik)",
+    "kind": "social-post",
+    "designer": "Dominik Tyka",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130972114207531357",
+      "author": "Dominik Tyka",
+      "handle": "tyka_dominik",
+      "date": "2026-12-10",
+      "lang": "en",
+      "text": "claimed® landing page — scroll interaction",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-der_kevin-261175",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Tanks for Nothing campaign map",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/Der_Kevin/status/2130354925876261175",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把策略游戏的战役地图做成摊在木桌上的一张纸质地图，让战线像桌面沙盘一样可以触摸。素材：木桌上一张蓝色海洋的折痕纸图，上面是六边形地块拼成的群岛；橙色与蓝色两个阵营领土，虚线连成行军路线，节点上有小房子、树林、坦克；中立陆地褪色发灰。过程中镜头从俯瞰整张纸图推近到橙色领土，一辆坦克沿虚线移动。手法：WebGL 实时渲染，六边形地块按阵营抬高并上饱和色，中立区降饱和；浅景深加移轴模糊营造微缩模型感；镜头缓推到前线。",
+      "en": "Idea: A strategy game's campaign map as a paper map on a wooden table, so the front line feels like a tabletop diorama. Elements: a creased sea-blue paper map holding an archipelago of hex tiles; orange and blue faction territories joined by dashed march routes, with tiny houses, forests and tanks at the nodes; the neutral land faded and grey. The camera pushes in from the whole sheet to the orange front while a tank moves along a route. Technique: real-time WebGL; faction hexes are raised and saturated while neutral ground is desaturated; shallow depth of field and tilt-shift blur give a miniature look; a slow camera push leads to the front."
+    },
+    "application": {
+      "zh": "游戏地图与数据地图：给己方区域上饱和色、给中立区降饱和，再用浅景深把视线引到前线",
+      "en": "Game or data maps: saturate the active regions, desaturate neutral ground and use shallow depth of field to pull the eye to the front"
+    },
+    "publisher": "KevKev (@Der_Kevin)",
+    "kind": "social-post",
+    "designer": "KevKev",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130354925876261175",
+      "author": "KevKev",
+      "handle": "Der_Kevin",
+      "date": "2026-12-08",
+      "lang": "en",
+      "text": "campaign map concept for \"Tanks for Nothing\" #gamedev #webgl",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-matteodotsui-561556",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Magical dark mode toggle",
+    "category": "practice",
+    "tag": "Interaction",
+    "ai": true,
+    "url": "https://x.com/matteodotsui/status/2131776178218561556",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把明暗切换做成一次日月交替，让开关本身讲清主题变化。素材：横向玻璃胶囊开关，左侧太阳、右侧月亮细线图标，厚玻璃滑块；背景是起伏的缎面，暗色为黑褐，亮色为珍珠白。滑块移动时月牙收窄成日食光环，再变成太阳，整个场景随之由暗转亮，然后再切回去。手法：作者注明模型为 GPT-6.3 Astra；滑块用带边缘高光的折射玻璃，滑动途中图标按月相渐变，背景与开关的明暗同步切换，不活跃的图标调低亮度。",
+      "en": "Idea: turn a light/dark switch into a sun-moon eclipse so the control itself shows the theme change. Elements: a glass pill with a thin sun icon left and moon right, a thick glass knob, over rippling satin (black-bronze in dark, pearl in light). As the knob slides, the crescent narrows to an eclipse ring, becomes the sun, and the scene relights; then it switches back. Technique: the author credits GPT-6.3 Astra. Refractive glass knob with rim highlights; the icon morphs through moon phases mid-travel; the backdrop and pill change tone together; the inactive icon is dimmed."
+    },
+    "application": {
+      "zh": "主题切换开关：让图标在滑块移动途中逐步变形（月相→日食→太阳），用动效讲清状态变化。",
+      "en": "Theme toggles: morph the icon along the knob's travel (moon phase → eclipse → sun) so the motion explains the state change."
+    },
+    "publisher": "Matteo (@matteodotsui)",
+    "kind": "social-post",
+    "designer": "Matteo",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131776178218561556",
+      "author": "Matteo",
+      "handle": "matteodotsui",
+      "date": "2026-12-12",
+      "lang": "en",
+      "text": "I made the most magical dark mode toggle you’ll see today \n\nModel: GPT-6.3 Astra",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-ivanboroja-282925",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Design-led technology company hero transition",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/ivanboroja/status/2132486781241282925",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让首页的光弧像地平线升起，从中带出工作室做过的产品，再回到标语。素材：深色页面、白色标语\"Design-led technology company.\"、蓝紫发光弧线；线框手机界面逐步填充成习惯追踪和跑步应用（\"Good morning, Ren\"、路线、\"This week\"列表）；转到白底，蓝色光环和品牌标志出现，最后回到光弧和数据行\"$350M+\"。手法：光弧既是视觉焦点也是转场遮罩，界面先画线框再填色，用明暗场景切换控制节奏，最后首尾相接成循环。",
+      "en": "Idea: A glowing arc rises like a horizon, carries the studio's product work up through the hero, then returns to the tagline. Elements: dark page with \"Design-led technology company.\"; blue-violet glow arc; wireframe phones fill into habit and running apps (\"Good morning, Ren\", route map, \"This week\" list); switch to white with a blue ring and logo; back to the arc and stat row \"$350M+\". Technique: the arc is both focal point and transition mask; screens are drawn as line art before filling; dark/light scene swaps set the pace; the end matches the start so it loops."
+    },
+    "application": {
+      "zh": "工作室/作品集首页：把首屏光效当作转场遮罩，用线框到成品界面的过程展示案例。",
+      "en": "Agency or portfolio heroes: use the hero glow as a transition mask and show case studies as wireframes that fill into finished UI."
+    },
+    "publisher": "Ivan Boroja (@ivanboroja)",
+    "kind": "social-post",
+    "designer": "Ivan Boroja",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132486781241282925",
+      "author": "Ivan Boroja",
+      "handle": "ivanboroja",
+      "date": "2026-12-14",
+      "lang": "en",
+      "text": "This transition is one of the coolest things i shipped recently",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-susiesyli_-162237",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Kinetic typography prototypes from hand sketches",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/susiesyli_/status/2130076985561162237",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把手绘的动态字体草图做成可运行的原型，让每个词的运动方式演出它自己的意思。素材：黑白无衬线字体与代码：①由ASCII字母拼成的人形 ②密集字母网格 ③呈波浪扭动的着色器代码带 ④\"ECHO\"拖出层层描边残影 ⑤\"FIELD\"由半调圆点组成 ⑥\"TOGETHER\" ⑦噪点墨块消散 ⑧REACH、BEND、GOO等#define参数穿过玻璃透镜折射 ⑨代码被竖向窗格切开。手法：每个习作把一个词对应一种着色器式变形（重复、点阵采样、折射、噪声），全程只用黑白，让运动本身表达含义。",
+      "en": "Idea: Turn hand-sketched kinetic type ideas into working prototypes, where each word moves in a way that acts out its meaning. Elements: Black-and-white sans type and code: ① a figure built from ASCII letters ② a dense letter grid ③ a ribbon of shader code twisting in a wave ④ \"ECHO\" trailing outlined copies ⑤ \"FIELD\" made of halftone dots ⑥ \"TOGETHER\" ⑦ a noisy ink blob dissolving ⑧ #define parameters (REACH, BEND, GOO) warped through a glass lens ⑨ code sliced by vertical panes. Technique: Each study pairs one word with one shader-style distortion (repetition, dot sampling, refraction, noise), kept monochrome so the motion alone carries the idea."
+    },
+    "application": {
+      "zh": "标题动画与品牌动态：给每个关键词配一种演出其含义的变形，并只用黑白，让运动本身说话。",
+      "en": "Title sequences and brand motion: pair each keyword with one distortion that acts out its meaning, and keep it monochrome so the motion carries it."
+    },
+    "publisher": "susie sy li (@susiesyli_)",
+    "kind": "social-post",
+    "designer": "susie sy li",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130076985561162237",
+      "author": "susie sy li",
+      "handle": "susiesyli_",
+      "date": "2026-12-07",
+      "lang": "en",
+      "text": "tried out some new ways to prototype kinetic typography from my hand sketches with @figma - thanks to a super cool in-person demo workshop by @miggi !!",
+      "hasMedia": true
+    }
   }
 ];
 
