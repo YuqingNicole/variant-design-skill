@@ -86,7 +86,7 @@
 | `x-soichiro_sido-394751-01` 回廊 KAIRO lettering process | SIDO（@soichiro_sido） | 35 | 静 | Branding | 175 | “回廊”作字的过程，“回”的内框变成可绕行的方形回旋。按第 1 张图收 |
 
 - 8 条动态、7 条静态。
-- 中文首页前 30 里只有 okaphotoart 一条（第 11 位），英文首页同样只有它一条；其余 14 条在翻页之后。维护者补选的 1 条在第 20 位，不算在这 15 条里。
+- 中文首页前 30 里只有 okaphotoart 一条（第 11 位），显示草稿的英文首页（预览环境）同样只有它一条，生产环境的英文首页不列英文草稿条目；其余 14 条在翻页之后。维护者补选的 1 条在第 20 位，不算在这 15 条里。
 - X 占 15/15。15 个作者在库里都只有这一条。
 - 单张图的条目都带 `post.photo`，标签在 Branding / Illustration / Poster / Print 里选。
 - 15 条都没标 `ai`：帖子里没有用 AI 的证据。
@@ -131,7 +131,7 @@
 
 | 条目 | 作者 | 分 | 动/静 | 标签 | 位置 |
 |---|---|---|---|---|---|
-| `x-raotoleaditya-626446` Swipe buttons: zipper, coin and eraser | Adi.（@RaotoleAditya） | 39（产品界面） | 动 | Interaction | 20（中英文首页都在前 30） |
+| `x-raotoleaditya-626446` Swipe buttons: zipper, coin and eraser | Adi.（@RaotoleAditya） | 39（产品界面） | 动 | Interaction | 20（中文首页；显示草稿的英文首页也是第 20，生产环境英文首页不列这条草稿） |
 
 - **看了原始素材**：在 Ego Lite 打开了帖子和作者主页，也取了原视频。视频 27 秒、2408×2160、无音轨，是干净的桌面录屏，不是手机拍屏幕。画面是三个滑动按钮：
   - 拉链：“Swipe to confirm” 变 “CONFIRMED”。
