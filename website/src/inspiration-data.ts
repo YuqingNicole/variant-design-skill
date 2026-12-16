@@ -15696,6 +15696,43 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 1
     }
+  },
+  {
+    "id": "x-raotoleaditya-626446",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Swipe buttons: zipper, coin and eraser",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/RaotoleAditya/status/2132816431041626446",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把常见的“滑动确认”按钮做成真实的物件，让手势本身演出它要做的事。素材：三条胶囊形按钮，浅灰底。①橙红布面上的拉链，写着“Swipe to confirm”，拉链头拉到右端后换成绿色布面，印着“CONFIRMED”；②深蓝轨道，左端一枚金色代币，写着“Swipe to pay $4.50”，代币拖进右端的投币口后显示“Paid”；③米白轨道上一块印着“oops”的粉色橡皮，擦掉“Swipe to delete”，留下碎屑，再显示“Deleted”。作者在自己网站的 playground 页放了可以试玩的版本。手法：手柄沿轨道拖动，经过的文字跟着变：代币扫过处变成金色，橡皮擦过处被擦掉；三条共用一种胶囊形状、一种字体和一个单词的结束状态，靠布纹、金属和橡胶的质感和投影区分。27 秒桌面录屏。",
+      "en": "Idea: The familiar swipe-to-confirm button made as real objects, so the gesture acts out what it does. Elements: three pill buttons on a pale grey ground. ① A zipper on red-orange fabric, \"Swipe to confirm\"; once the pull reaches the right end the fabric turns green and reads \"CONFIRMED\". ② A navy track with a gold token on the left, \"Swipe to pay $4.50\"; dragged into the slot at the right end, it gives \"Paid\". ③ A pink eraser stamped \"oops\" on an off-white track rubs out \"Swipe to delete\", leaving crumbs, then shows \"Deleted\". A playable version is on the playground page of the maker's site. Technique: the handle is dragged along the track and the text it passes changes: gold where the token passes, erased where the eraser goes. The three share one pill shape, one typeface and a one-word end state, and are told apart by fabric, metal and rubber textures and shadows. A 27-second desktop screen recording."
+    },
+    "application": {
+      "zh": "付款、删除这类不能撤销的确认：把滑块手柄做成代表这个动作的物件，让经过的文字实时变化，显示进度",
+      "en": "Confirms that cannot be undone, such as paying or deleting: make the slider handle an object that stands for the action, and change the label as it passes to show progress"
+    },
+    "publisher": "Adi. (@RaotoleAditya)",
+    "kind": "social-post",
+    "designer": "Adi. (@RaotoleAditya)",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132816431041626446",
+      "author": "Adi.",
+      "handle": "RaotoleAditya",
+      "date": "2026-12-15",
+      "lang": "en",
+      "text": "Swipe buttons with maybe too much detail",
+      "hasMedia": true
+    }
   }
 ];
 

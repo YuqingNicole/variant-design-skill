@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:00:00.000Z",
+  "updatedAt": "2026-12-16T10:00:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -23776,6 +23776,58 @@
         "reason": "Veto out-of-scope: These are commissioned pair (ship) logotypes for named character pairings, and several come from existing franchises: Alastor from Hazbin Hotel and Orihara Izaya from Durarara!!. That makes the set fan art built on another party's IP, even though the lettering is the poster's own.",
         "input": "the post's 2 of 2 pictures at X's medium size",
         "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132816431041626446",
+      "url": "https://x.com/RaotoleAditya/status/2132816431041626446",
+      "handle": "RaotoleAditya",
+      "author": "Adi.",
+      "publishedAt": "2026-12-15",
+      "likes": 783,
+      "capturedAt": "2026-12-16T10:00:00.000Z",
+      "query": "maintainer add (2026-12-16)",
+      "status": "published",
+      "entry": "x-raotoleaditya-626446",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-16 (stored without the ?a=…&s=20 share parameters). Adi. posts his own work: under the post he links a playable version on his own site (adityaraotole.com/playground/swipe-buttons) and replies \"Took a while to get them right\"; his bio says he is a design partner for startups. A clean desktop screen recording of interface controls with English labels and no audio, so design-motion, not the Videos tab; no sign of generative AI, so no ai flag. Not a tool, template or course ad: the playground is free to try and nothing is sold.",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each track has one plain label ('Swipe to confirm', 'Swipe to pay $4.50', 'Swipe to delete'), a clear handle on the left and a one-word end state; the heavy textures pull a little attention away from the text."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The close crops hold up: the zipper teeth and fabric weave, the embossed coin and the eraser crumbs are all carefully made, and the type stays crisp from the start state to the end state."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The swipe acts out the result (zipping shut, dropping in a coin, rubbing out the label), and the label changes colour or is erased as the handle passes, so progress shows under your finger; the detail is partly decoration."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "All three share one pill shape, one typeface, the same left-to-right path and the same one-word end state, with each in its own material."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable idea: make the swipe-to-act handle an object that stands for the action, and let the label react as the handle passes it."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "Turning swipe-to-confirm into a zipper, a coin slot and an eraser is a treatment we have not seen for this control."
+          }
+        },
+        "at": "2026-12-16T10:00:00.000Z",
+        "reason": "Score 39/45 → accept. Weakest: clarity 4 (Each track has one plain label ('Swipe to confirm', 'Swipe to pay $4.50', 'Swipe to delete'), a clear handle on the left and a one-word end state; the heavy textures pull a little attention away from the text.); interaction 4 (The swipe acts out the result (zipping shut, dropping in a coin, rubbing out the label), and the label changes colour or is erased as the handle passes, so progress shows under your finger; the detail is partly decoration.)",
+        "input": "27-second video at 2408x2160: a 3×3 sheet of nine frames, plus close crops of the zipper, token and eraser buttons; no audio track",
+        "by": "owner pick 2026-12-16, scored with screening-rubric.mjs product rubric (rubricFor: Interaction with a button control)"
       }
     }
   ]
