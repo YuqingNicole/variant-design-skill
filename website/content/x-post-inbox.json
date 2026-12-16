@@ -1561,10 +1561,9 @@
       "likes": 1354,
       "capturedAt": "2026-12-12T15:00:00.000Z",
       "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "published",
-      "entry": "x-aosorayuri24-130101",
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -1601,7 +1600,8 @@
         "reason": "Score 40/45 → accept. Weakest: craft 4 (Blind-embossed swirls, foil title type, clean die-cut windows lined up with the illustrations behind them, and tracing-paper interleaves are all handled carefully. The phone video does not let you check registration up close.); originality 4 (Eight die-cut windows used as a storytelling device in a doujin artbook is a fresh use of print finishing. The look is not a production showcase that could belong to any book.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet) and its 1 picture",
         "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "owner takedown 2026-12-16: filmed footage, not the work's own output (hands flipping a printed artbook, filmed handheld with a phone); library entry x-aosorayuri24-130101 taken down"
     },
     {
       "id": "2130610416296526171",
@@ -17033,10 +17033,9 @@
       "views": 6552,
       "capturedAt": "2026-11-19T01:24:49.410Z",
       "query": "(\"packaging design\" OR \"print design\" OR risograph OR letterpress OR zine OR \"book cover\" OR \"book design\") -tutorial -course -free -prompt filter:videos min_faves:150 since:2026-10-20",
-      "status": "published",
+      "status": "rejected",
       "group": "print",
-      "entry": "x-touhubook-733613",
-      "reviewedAt": "2026-11-19",
+      "reviewedAt": "2026-12-16",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -17079,7 +17078,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-16: filmed footage, not the work's own output (a handheld phone video of a printed lenticular card tilted in front of a houseplant); library entry x-touhubook-733613 taken down"
     },
     {
       "id": "2113693043052445946",
@@ -19010,9 +19011,8 @@
       "views": 34226,
       "capturedAt": "2026-11-13T08:54:31.474Z",
       "query": "(\"packaging design\" OR \"print design\" OR risograph OR letterpress OR zine OR \"book cover\" OR \"book design\") -tutorial -course -free -prompt filter:videos min_faves:150 since:2026-10-13",
-      "status": "published",
-      "entry": "x-yone_ru-314726",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -19049,7 +19049,9 @@
         "reason": "Score 36/45 → accept. Weakest: hierarchy 3 (Each spread centres on one cat illustration and reads at once, though as a picture zine it has little information structure to judge.); concept 4 (A cats-and-clouds theme built into the object itself: a frosted vellum cover turns the fluffy white cat into a soft cloud until the page is lifted, and a moon-like vignette sits on the back cover.)",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03"
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-16: filmed footage, not the work's own output (hands flipping a printed zine on a desk, filmed with a phone); library entry x-yone_ru-314726 taken down"
     },
     {
       "id": "2112156660265546145",
@@ -19429,9 +19431,8 @@
       "views": 5204,
       "capturedAt": "2026-11-12T15:13:10.512Z",
       "query": "from:posterlad -filter:replies filter:videos min_faves:50 since:2026-10-13",
-      "status": "published",
-      "entry": "x-posterlad-339220",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -19468,7 +19469,9 @@
         "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (You see at once that the prints are the subject, though the busy poster wall behind competes a little.); learnability 3 (Two techniques to take away: slice a radial gradient and rotate the wedges to suggest light and depth, and fade the edge into a soft halo.)",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03"
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-16: filmed footage, not the work's own output (the maker filmed in his room holding up and tilting a printed lenticular poster); library entry x-posterlad-339220 taken down"
     },
     {
       "id": "2118372794568450289",
@@ -19619,9 +19622,8 @@
       "views": 50767,
       "capturedAt": "2026-11-12T15:13:10.512Z",
       "query": "from:jamesjeanart -filter:replies filter:videos min_faves:100 since:2026-10-13",
-      "status": "published",
-      "entry": "x-jamesjeanart-549951",
-      "reviewedAt": "2026-11-13",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -19658,7 +19660,9 @@
         "reason": "Score 37/45 → accept. Weakest: hierarchy 3 (The kneeling figure anchors the final poster, but the busy all-over ornament means the eye takes a while to settle.); concept 4 (One clear idea runs through it: a mother's grief, inspired by Kollwitz, hidden inside a psychedelic mass of 'poisonous' flowers, so the spectacle hides the cost.)",
         "input": "12-frame contact sheet",
         "by": "library re-score 2026-12-03"
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-16: filmed footage, not the work's own output (behind-the-scenes phone footage of the process: a pencil sketch on paper, then an iPad and a laptop screen filmed at an angle, before the finished poster); library entry x-jamesjeanart-549951 taken down"
     },
     {
       "id": "2120032687658594724",

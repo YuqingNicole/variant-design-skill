@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS, CHINESE_VIDEO, mostlyChinese, holdChineseText, VIDEOS_TAB_TAGS, onVideosTab } from './screening-rubric.mjs';
+import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS, CHINESE_VIDEO, FILMED, mostlyChinese, holdChineseText, VIDEOS_TAB_TAGS, onVideosTab } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
@@ -275,6 +275,22 @@ test('the chinese veto is a video veto about the video\'s language, and parses t
   const out = parseScreening(JSON.stringify({ vetoes: ['chinese'], reason: 'Chinese dialogue with Chinese subtitles throughout.' }), 'video', () => { throw new Error('no notes on a veto'); });
   assert.deepEqual([out.band, out.vetoes], ['reject', ['chinese']]); assert.match(out.reason, /^Veto chinese: /);
   assert.throws(() => parseScreening(JSON.stringify({ vetoes: ['chinese'], reason: 'x' }), 'design', () => ({})), /unknown veto chinese/);
+});
+
+// No filmed footage as material (owner, 2026-12-16): a design veto, narrow enough that recordings, renders and generated video pass.
+test('the filmed veto rejects phone or camera footage on the design rubrics only, and names what it does not cover', () => {
+  assert.deepEqual(VETOES.filter(v => v.code === 'filmed').map(v => v.kinds), [['design']]);
+  const design = rubricBlock('design', { outOfScope: 'X' }), product = rubricBlock('product', { outOfScope: 'X' }), video = rubricBlock('video', { outOfScope: 'X' });
+  assert.ok(design.includes(`- filmed: ${FILMED}`)); assert.ok(product.includes(`- filmed: ${FILMED}`));
+  // The Videos tab collects AI VFX over a maker's own footage; filmed footage without generated work is already out of scope there.
+  assert.doesNotMatch(video, /- filmed: /);
+  for (const words of ['pointed at a monitor, laptop, tablet or phone screen', 'hands holding, tilting or flipping a printed piece', 'behind-the-scenes or vlog', 'camera footage of a physical object, installation, event or room']) assert.ok(FILMED.includes(words), words);
+  for (const words of ['screen recordings', 'rendered or exported motion', '3D renders', 'generated (AI) video even when it looks filmed', 'WebGL or creative-coding output', 'animation', 'still images', 'short filmed insert is scored, not vetoed']) assert.ok(FILMED.includes(words), words);
+  assert.ok(CALIBRATION.design.some(c => c.vetoes?.includes('filmed') && c.band === 'reject'));
+  assert.match(design, /lenticular gradient poster[^\n]*veto filmed → reject/);
+  const out = parseScreening(JSON.stringify({ vetoes: ['filmed'], reason: 'A phone filming hands flipping through a printed zine.' }), 'product', () => { throw new Error('no notes on a veto'); });
+  assert.deepEqual([out.band, out.vetoes], ['reject', ['filmed']]); assert.match(out.reason, /^Veto filmed: /);
+  assert.throws(() => parseScreening(JSON.stringify({ vetoes: ['filmed'], reason: 'x' }), 'video', () => ({})), /unknown veto filmed/);
 });
 
 test('mostlyChinese reads the caption language: Chinese yes; Japanese, Korean, English and short mixed lines no', () => {

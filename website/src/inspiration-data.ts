@@ -4315,38 +4315,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T11:40:00+08:00"
   },
   {
-    "id": "x-jamesjeanart-549951",
-    "name": "Hunger Games poster process",
-    "category": "practice",
-    "tag": "Poster",
-    "url": "https://x.com/JamesJeanArt/status/2119812756052549951",
-    "source": "link-only",
-    "focus": {
-      "zh": "一张电影海报的创作过程：铅笔草图里人物抱着孩子，被蝴蝶和藤蔓缠绕；iPad 上用红线勾花朵和朱鹭，参考了日本六十年代的拼贴海报；再到 Photoshop 里铺紫色天空、画金色卷发，字幕一路解释构图意图",
-      "en": "The making of a film poster: a pencil sketch of a figure cradling a child, wrapped in butterflies and vines; red linework of flowers and an ibis on the iPad, with a 1960s Japanese collage poster as reference; then a purple sky and golden curls in Photoshop, captions explaining the composition all the way"
-    },
-    "application": {
-      "zh": "叙事型海报的草图、参考与上色",
-      "en": "Sketch, reference and colour for narrative posters"
-    },
-    "publisher": "James Jean (@JamesJeanArt)",
-    "kind": "social-post",
-    "designer": "James Jean",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2119812756052549951",
-      "author": "James Jean",
-      "handle": "JamesJeanArt",
-      "date": "2026-11-09",
-      "lang": "en",
-      "text": "The process behind the creation of my poster for The Hunger Games: Sunrise on the Reaping @TheHungerGames https://t.co/UG7o9D93AK",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T11:39:00+08:00"
-  },
-  {
     "id": "kagi",
     "name": "Kagi",
     "category": "landing",
@@ -4414,38 +4382,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T11:36:00+08:00"
-  },
-  {
-    "id": "x-posterlad-339220",
-    "name": "Lenticular gradient poster",
-    "category": "practice",
-    "tag": "Poster",
-    "url": "https://x.com/posterlad/status/2115772638316339220",
-    "source": "link-only",
-    "focus": {
-      "zh": "作者举着一张正方形海报转动：画面是一个由蓝、橙、黄扇形组成的圆，随着角度变化，色块像棱镜一样错位重组；背景墙上是他的其他海报",
-      "en": "The author tilts a square poster: a circle of blue, orange and yellow wedges that shift and recombine like a prism as the angle changes, with his other posters on the wall behind"
-    },
-    "application": {
-      "zh": "印刷海报里的角度变化效果",
-      "en": "Angle-dependent effects in printed posters"
-    },
-    "publisher": "posterlad (@posterlad)",
-    "kind": "social-post",
-    "designer": "posterlad",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2115772638316339220",
-      "author": "posterlad",
-      "handle": "posterlad",
-      "date": "2026-10-29",
-      "lang": "zxx",
-      "text": "https://t.co/dJ7z824Hhw",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T11:35:00+08:00"
   },
   {
     "id": "anytype",
@@ -4758,38 +4694,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:52:00+08:00"
-  },
-  {
-    "id": "x-yone_ru-314726",
-    "name": "Blue cat zine",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/yone_ru/status/2111786398437314726",
-    "source": "link-only",
-    "focus": {
-      "zh": "一本蓝色调的猫 zine：封面是淡蓝底上一个圆形里的猫；内页用天蓝、白和棕三色画猫，翻页时夹着半透明的硫酸纸，猫的轮廓先从纸下透出来再翻开；作者说是 10 月 22 日起在展览上出售的新 zine",
-      "en": "A cat zine in blues: the cover is a cat inside a circle on pale blue; inside, the cats are drawn in sky blue, white and brown, and translucent tracing-paper leaves sit between pages so a cat’s outline shows through before the page turns; the author says it is a new zine sold at an exhibition from 22 October"
-    },
-    "application": {
-      "zh": "插画 zine 的限色和半透明插页",
-      "en": "Limited palettes and translucent interleaves for illustration zines"
-    },
-    "publisher": "よね (Yone) (@yone_ru)",
-    "kind": "social-post",
-    "designer": "よね (Yone)",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2111786398437314726",
-      "author": "よね/Yone COMITIA158 い44a",
-      "handle": "yone_ru",
-      "date": "2026-10-18",
-      "lang": "ja",
-      "text": "10/22〜の展示で販売する新しいZINEです！\n\n📌展示のお知らせは固定ポストをご覧ください！ https://t.co/ewJ2tLLDT7",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T17:51:00+08:00"
   },
   {
     "id": "speakeasy",
@@ -5578,38 +5482,6 @@ export const inspirationItems = [
       "date": "2026-10-25",
       "lang": "en",
       "text": "🧵(1/2) Hello folks, so this is the sneak peek of our physical zine! Looks like a real magazine right? #cf23 #splatoon",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-touhubook-733613",
-    "name": "Lenticular illustrated card with a figure that moves on tilt",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/touhubook/status/2113621316821733613",
-    "source": "link-only",
-    "focus": {
-      "zh": "研究这张由作者自制的光栅卡如何在倾斜时变化：上方的天空、红色山丘和三个白色小角色保持不动，下方青绿色水面中一个黄色角色随卡片倾斜从左侧移到右侧草丛。整张卡采用平涂色块和粗黑描边，构图分为固定的背景带和运动区域。",
-      "en": "Study how the author's handmade lenticular card changes as it tilts: the sky, red hills and three small white figures at the top stay fixed, while a yellow figure in the teal water below moves from the left to the grass on the right. The card uses flat colour fills with bold black outlines, and the layout is split into fixed background bands and one area where the motion happens."
-    },
-    "application": {
-      "zh": "光栅印刷卡片与同人或独立出版周边",
-      "en": "Lenticular printed cards and zine or indie-publishing extras"
-    },
-    "publisher": "津村根央:12/13コミティアす79a (@touhubook)",
-    "kind": "social-post",
-    "designer": "津村根央:12/13コミティアす79a",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T02:04:23.161Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2113621316821733613",
-      "author": "津村根央:12/13コミティアす79a",
-      "handle": "touhubook",
-      "date": "2026-10-23",
-      "lang": "ja",
-      "text": "レンチキュラーカードを作りました\n\n11/7(土)、ZINEフェス吉祥寺に出ます",
       "hasMedia": true
     }
   },
@@ -14385,43 +14257,6 @@ export const inspirationItems = [
       "text": "￣￣￣\n日本タイポグラフィ年鑑2027入選作品\n\n水流を用いることばの循環装置を制作しました。",
       "hasMedia": true,
       "photo": 1
-    }
-  },
-  {
-    "id": "x-aosorayuri24-130101",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "天使たちの白い箱庭",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/aosorayuri24/status/2129500831213130101",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：只能“隔窗观察”的画集，呼应封面的“FOR OBSERVATION ONLY”。素材：三叶草封面，开窗露出下一页的小天使，硫酸纸衬页。手法：烫箔、空押和 8 处刀模开窗，窗口对准下一页的画。",
-      "en": "Idea: an artbook you may only look into, as its cover says: \"FOR OBSERVATION ONLY\". Elements: a clover cover, windows onto angels on the next page, tracing-paper leaves. Technique: foil, blind embossing and eight die-cut windows lined up with the next spread."
-    },
-    "application": {
-      "zh": "画集与独立出版：用刀模开窗对准下一页的画，让翻页变成窥看和揭晓",
-      "en": "Artbooks and self-publishing: line die-cut windows up with the next spread so a page turn becomes a peek, then a reveal"
-    },
-    "publisher": "れい亜 (@aosorayuri24)",
-    "kind": "social-post",
-    "designer": "れい亜",
-    "checkedAt": "2026-12-12",
-    "addedAt": "2026-12-12T15:00:00.000Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2129500831213130101",
-      "author": "れい亜✧コミティア158【ろ65b】",
-      "handle": "aosorayuri24",
-      "date": "2026-12-06",
-      "lang": "ja",
-      "text": "やったーーーー！！！\n箔押し・空押し・本文カット加工（トムソン加工／窓抜き）8か所・トレぺ遊び紙・無線綴じ・フルカラー・カレイド印刷。\n加工盛り盛りのイカレ装丁本ができました！✨#COMITIA158　#コミティア158",
-      "hasMedia": true
     }
   },
   {

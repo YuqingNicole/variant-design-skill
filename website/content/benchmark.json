@@ -4709,6 +4709,102 @@
         "link": "https://www.equinox.com/",
         "title": "Equinox"
       }
+    },
+    {
+      "id": "x-2119812756052549951",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: behind-the-scenes phone footage of the process: a pencil sketch on paper, then an iPad and a laptop screen filmed at an angle, before the finished poster, filmed footage rather than the work's own output (Hunger Games poster process, in the library since 2026-11-13; library score 37/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2119812756052549951",
+        "url": "https://x.com/JamesJeanArt/status/2119812756052549951",
+        "handle": "JamesJeanArt"
+      }
+    },
+    {
+      "id": "x-2115772638316339220",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: the maker filmed in his room holding up and tilting a printed lenticular poster, filmed footage rather than the work's own output (Lenticular gradient poster, in the library since 2026-11-13; library score 35/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "calibration": true,
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2115772638316339220",
+        "url": "https://x.com/posterlad/status/2115772638316339220",
+        "handle": "posterlad"
+      }
+    },
+    {
+      "id": "x-2113621316821733613",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: a handheld phone video of a printed lenticular card tilted in front of a houseplant, filmed footage rather than the work's own output (Lenticular illustrated card with a figure that moves on tilt, in the library since 2026-11-19; library score 28/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2113621316821733613",
+        "url": "https://x.com/touhubook/status/2113621316821733613",
+        "handle": "touhubook"
+      }
+    },
+    {
+      "id": "x-2111786398437314726",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: hands flipping a printed zine on a desk, filmed with a phone, filmed footage rather than the work's own output (Blue cat zine, in the library since 2026-11-13; library score 36/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2111786398437314726",
+        "url": "https://x.com/yone_ru/status/2111786398437314726",
+        "handle": "yone_ru"
+      }
+    },
+    {
+      "id": "x-2129500831213130101",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: hands flipping a printed artbook, filmed handheld with a phone, filmed footage rather than the work's own output (天使たちの白い箱庭, in the library since 2026-12-12; library score 40/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2129500831213130101",
+        "url": "https://x.com/aosorayuri24/status/2129500831213130101",
+        "handle": "aosorayuri24"
+      }
     }
   ]
 }
