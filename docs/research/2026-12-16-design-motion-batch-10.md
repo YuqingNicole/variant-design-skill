@@ -219,6 +219,6 @@
 - `PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`：
   - 合入 #496 之前：174 个通过，2 个跳过。
   - 合入 #496 之后：172 个通过，2 个跳过，2 个失败。失败的是 `text-card.spec.mjs` 在 1440 宽下的浅色和深色截图；单独重跑这 2 个都通过了。
-  - 首页脚本（gzip）：英文 115.8 KB，中文 116.4 KB，线是 120 KB。
+  - 首页脚本（gzip，合入 #496 之前量的）：英文 115.8 KB，中文 116.4 KB，线是 120 KB。合入之后的 `lab budget` 测试也通过了。
   - 本地 `node_modules` 链到另一个工作区，Vite 报了字体文件不在允许列表里的警告，不影响结果。
 - 下载的帧图和原图只放在临时目录，没有进仓库，跑完已删除。
