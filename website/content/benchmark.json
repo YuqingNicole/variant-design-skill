@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -4344,6 +4344,231 @@
         "url": "https://minimal.gallery/ryodgie/",
         "link": "https://ryodgie.com/",
         "title": "Ryodgie"
+      }
+    },
+    {
+      "id": "x-2129914679107678536",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and published by the owner: 雪",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2129914679107678536",
+        "url": "https://x.com/_sn_design/status/2129914679107678536",
+        "handle": "_sn_design",
+        "likes": 156
+      }
+    },
+    {
+      "id": "x-2131959034467258877",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: rrrillustration",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2131959034467258877",
+        "url": "https://x.com/rrrillustration/status/2131959034467258877",
+        "handle": "rrrillustration",
+        "likes": 146
+      }
+    },
+    {
+      "id": "x-2127038514546307511",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: DmxUe582154",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2127038514546307511",
+        "url": "https://x.com/DmxUe582154/status/2127038514546307511",
+        "handle": "DmxUe582154",
+        "likes": 72
+      }
+    },
+    {
+      "id": "x-2127590316366876727",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: jaimederringer",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2127590316366876727",
+        "url": "https://x.com/jaimederringer/status/2127590316366876727",
+        "handle": "jaimederringer",
+        "likes": 112
+      }
+    },
+    {
+      "id": "x-2128884929346044129",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: zahrigani",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2128884929346044129",
+        "url": "https://x.com/zahrigani/status/2128884929346044129",
+        "handle": "zahrigani",
+        "likes": 58
+      }
+    },
+    {
+      "id": "x-2131332460000550926",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 9 (#494) because the gallery shows fashion portraits of real models the maker did not shoot, and rejected by the owner: CorentinBerndu",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2131332460000550926",
+        "url": "https://x.com/CorentinBerndu/status/2131332460000550926",
+        "handle": "CorentinBerndu",
+        "likes": 131
+      }
+    },
+    {
+      "id": "x-2131710655728103815",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 33/45) and rejected by the owner with the whole band, no reason given: DesignTwoday",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2131710655728103815",
+        "url": "https://x.com/DesignTwoday/status/2131710655728103815",
+        "handle": "DesignTwoday",
+        "likes": 208
+      }
+    },
+    {
+      "id": "x-2126709254002561379",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 32/45) and rejected by the owner with the whole band, no reason given: rronberishagrit",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2126709254002561379",
+        "url": "https://x.com/rronberishagrit/status/2126709254002561379",
+        "handle": "rronberishagrit",
+        "likes": 136
+      }
+    },
+    {
+      "id": "x-2130313297069326617",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 32/45) and rejected by the owner with the whole band, no reason given: Kezzardrix",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2130313297069326617",
+        "url": "https://x.com/Kezzardrix/status/2130313297069326617",
+        "handle": "Kezzardrix",
+        "likes": 91
+      }
+    },
+    {
+      "id": "x-2129228550603415645",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 31/45) and rejected by the owner with the whole band, no reason given: haojihaojigo",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2129228550603415645",
+        "url": "https://x.com/haojihaojigo/status/2129228550603415645",
+        "handle": "haojihaojigo",
+        "likes": 1627
+      }
+    },
+    {
+      "id": "x-2129878600732070104",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 31/45) and rejected by the owner with the whole band, no reason given: yu1dot",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2129878600732070104",
+        "url": "https://x.com/yu1dot/status/2129878600732070104",
+        "handle": "yu1dot",
+        "likes": 748
+      }
+    },
+    {
+      "id": "x-2125820055070102009",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 30/45) and rejected by the owner with the whole band, no reason given: Harzdzn",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2125820055070102009",
+        "url": "https://x.com/Harzdzn/status/2125820055070102009",
+        "handle": "Harzdzn",
+        "likes": 1090
+      }
+    },
+    {
+      "id": "x-2128875806063739121",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 30/45) and rejected by the owner with the whole band, no reason given: generativelight",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2128875806063739121",
+        "url": "https://x.com/generativelight/status/2128875806063739121",
+        "handle": "generativelight",
+        "likes": 201
+      }
+    },
+    {
+      "id": "x-2126247596008362159",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 29/45 on the product rubric) and rejected by the owner with the whole band, no reason given: uixamjad",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2126247596008362159",
+        "url": "https://x.com/uixamjad/status/2126247596008362159",
+        "handle": "uixamjad",
+        "likes": 159
+      }
+    },
+    {
+      "id": "x-2128480196550676613",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 29/45) and rejected by the owner with the whole band, no reason given: junkiyoshi",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2128480196550676613",
+        "url": "https://x.com/junkiyoshi/status/2128480196550676613",
+        "handle": "junkiyoshi",
+        "likes": 63
       }
     }
   ]

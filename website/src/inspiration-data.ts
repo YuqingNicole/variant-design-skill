@@ -15733,6 +15733,44 @@ export const inspirationItems = [
       "text": "Swipe buttons with maybe too much detail",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-_sn_design-678536-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "雪 (yuki) — 作字",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/_sn_design/status/2129914679107678536/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把「雪」字写成积雪的样子，下半部的「ヨ」化作层层堆叠、向一侧涌去的雪堆。素材：浅灰底上的单个黑色「雪」字：雨字头压成一块带细横线和中缝的扁平黑块，下部是三片相互叠压的弧形黑色实体，左侧斜切落地；右侧小字竖排「yu / ki」。帖文仅写「12/7 雪」及 #作字 #タイポグラフィ。手法：笔画不用线，而用实心块面构字；块面之间用细白描边分隔，叠出前后层次；边缘保留粗糙墨迹质感；上部方正、下部曲线，形成静与动的对比。",
+      "en": "Idea: Write 雪 (snow) as snow itself: the ヨ in the lower half turns into drifts stacked on top of each other and sweeping off to one side. Elements: One black 雪 on flat light grey. The rain radical is pressed into a flat black slab with thin bars and a centre seam. Below it, three curved black solids overlap and end in a slanted cut at the left. A small 'yu / ki' stands to the right. The post says only '12/7 雪' with #作字 #タイポグラフィ. Technique: The strokes are built as filled solids, not lines. Thin white outlines separate the overlapping solids so they read as layers in depth. The edges keep a rough ink texture. The square top against the curved bottom sets stillness against motion."
+    },
+    "application": {
+      "zh": "汉字/假名标题字设计：把部首改写成叠压的实心块面，用细白描边分出前后层次，让字形直接呈现词义",
+      "en": "Kanji or kana lettering: rebuild a radical as overlapping solid shapes split by thin white outlines, so the glyph shows its own meaning"
+    },
+    "publisher": "佐野 (@_sn_design)",
+    "kind": "social-post",
+    "designer": "佐野",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T03:43:21.544Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129914679107678536",
+      "author": "佐野",
+      "handle": "_sn_design",
+      "date": "2026-12-07",
+      "lang": "ja",
+      "text": "12/7        雪\n\n#作字　#タイポグラフィ",
+      "hasMedia": true,
+      "photo": 1
+    }
   }
 ];
 
