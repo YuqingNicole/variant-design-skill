@@ -60,7 +60,13 @@ Until the owner decides, the zine flip-throughs are inconsistent: two were remov
 
 ## Stopping new ones
 
-`website/scripts/screening-rubric.mjs` has a new `filmed` veto (`FILMED`). It applies to the design family only: the design rubric and the product UI rubric. It reaches every screening prompt that uses `rubricBlock` on those rubrics: X (`x-publish.mjs`), Threads and portfolio posts (`threads-publish.mjs`), the weekly site and gallery runs, and the hand-curated design and motion batches.
+`website/scripts/screening-rubric.mjs` has a new `filmed` veto (`FILMED`). It applies to the design family only: the design rubric and the product UI rubric. It reaches every screening prompt that builds a design or product rubric with `rubricBlock`:
+
+- the hand-curated design and motion batches, which screen X posts with `claude -p` on the design rubric (batches 8–10). Every design-side X video removed here came in through this route or an earlier one like it;
+- the site, gallery and portfolio-post screening in `threads-publish.mjs`;
+- the benchmark runs (`benchmark.mjs`).
+
+The weekly X publisher (`x-publish.mjs`) screens on the video rubric for the AI-only Videos tab, so the veto does not apply there by design (see below).
 
 **The veto covers:**
 
