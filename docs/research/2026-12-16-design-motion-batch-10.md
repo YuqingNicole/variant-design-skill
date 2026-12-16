@@ -136,22 +136,22 @@
 | `x-arrojo_dibuja-451794-01` Tiger for Haguruma | Carlos Arrojo（@Arrojo_dibuja） | 40 | 静 | Illustration | 11 | 给大阪活版印刷公司画的老虎，同一组平行条纹既是花纹也是身体结构；草图、定稿和模切压凹的成品卡片都在帖子里 |
 | `x-jeanxcrj-433387` TartanHacks 2027 — Kaleidoscope | Jean Chen（@jeanxcrj） | 39 | 动 | Branding | 23 | 黑客松视觉识别：用括号字标做单元，径向镜像出万花筒，网站和品牌手册一起展示 |
 | `x-cosydesign-175779-01` 伊香保 梅の手仕事屋 | さとうコージィ（@cosydesign） | 38 | 静 | Branding | 35 | 日本字体年鉴 2027 入选的梅子工坊标志，梅花轮廓直接做成托盘的形状。按第 1 张图收 |
-| `x-ymnkazs-234046-01` 01 〜 09 | 後藤 拓磨（@ymnkazs） | 37 | 静 | Poster | 54 | 大写数字壱到玖的作字系列，粗笔画上切出斜向刀口，四色互换图底。按第 1 张图收 |
-| `x-builtbysasha-339714` Shredding a doc through the Dynamic Island | Sasha（@builtbysasha） | 36（产品界面） | 动 | Interaction | 95 | 删除文件时，文件被吸进灵动岛碎成纸条；撤销按原路径倒放回来 |
-| `x-der_kevin-261175` Tanks for Nothing campaign map | KevKev（@Der_Kevin） | 36 | 动 | Motion | 98 | 自己做的游戏的战役地图，做成摊在木桌上的纸质六边形地图，镜头推向前线 |
-| `x-ittyan_design-565884-01` ブルーな余熱 | ITK（@ittyan_DESIGN） | 36 | 静 | Poster | 100 | “蓝色的余热”作字海报：片假名用平行色带拼成，汉字压成整块，冷底上留着火焰和温度计。按第 1 张图收 |
-| `x-maelielusson-712486-02` Figr brand identity | Maëlie（@MaelieLusson） | 36 | 静 | Branding | 101 | AI 购物助手的品牌，用古典油画做底，配细衬线界面和花体字标。按第 2 张图收 |
-| `x-mvtchayam-156673-01` Ragaku Disantap | yam（@mvtchayam） | 36 | 静 | Print | 103 | 单色荧光粉丝网印刷，原创兔耳女孩躺在蛋糕做的棺材里，明暗全靠半调网点。按第 1 张图收 |
-| `x-stevelauda_-536296` Oak tree growth in classical painting style | Steve Lauda（@stevelauda_） | 36 | 动 | Motion | 104 | 一根滑杆推动橡树从发芽到落叶，画面是实时 WebGL 着色器做的古典油画风 |
-| `x-tora_takk-668679-01` 情熱 | TORA.（@Tora_takk） | 36 | 静 | Poster | 106 | 高反差明朝体式作字，“熱”的四点并成一道起伏的曲线。按第 1 张图收 |
-| `x-tyka_dominik-531357` claimed® landing page | Dominik Tyka（@tyka_dominik） | 36 | 动 | Web | 107 | 落地页的“使用流程”板块：滚动时一双三维手演示每一步，标题向两侧分开，给手让出位置 |
-| `x-ivanboroja-282925` Design-led technology company hero transition | Ivan Boroja（@ivanboroja） | 35 | 动 | Motion | 182 | 首屏光弧既是视觉焦点也是转场遮罩，线框手机界面填色成作品，首尾相接成循环 |
-| `x-matteodotsui-561556` Magical dark mode toggle | Matteo（@matteodotsui） | 35（产品界面） | 动 | Interaction | 185 | 玻璃明暗开关，滑动途中月牙收成日食光环再变成太阳。作者写明 “Model: GPT-6.3 Astra”，标 `ai: true` |
-| `x-susiesyli_-162237` Kinetic typography prototypes from hand sketches | susie sy li（@susiesyli_） | 35 | 动 | Motion | 186 | 把手绘的动态字草图做成可运行的原型，每个词配一种演出词义的着色器变形 |
+| `x-ymnkazs-234046-01` 01 〜 09 | 後藤 拓磨（@ymnkazs） | 37 | 静 | Poster | 55 | 大写数字壱到玖的作字系列，粗笔画上切出斜向刀口，四色互换图底。按第 1 张图收 |
+| `x-builtbysasha-339714` Shredding a doc through the Dynamic Island | Sasha（@builtbysasha） | 36（产品界面） | 动 | Interaction | 97 | 删除文件时，文件被吸进灵动岛碎成纸条；撤销按原路径倒放回来 |
+| `x-der_kevin-261175` Tanks for Nothing campaign map | KevKev（@Der_Kevin） | 36 | 动 | Motion | 100 | 自己做的游戏的战役地图，做成摊在木桌上的纸质六边形地图，镜头推向前线 |
+| `x-ittyan_design-565884-01` ブルーな余熱 | ITK（@ittyan_DESIGN） | 36 | 静 | Poster | 101 | “蓝色的余热”作字海报：片假名用平行色带拼成，汉字压成整块，冷底上留着火焰和温度计。按第 1 张图收 |
+| `x-maelielusson-712486-02` Figr brand identity | Maëlie（@MaelieLusson） | 36 | 静 | Branding | 103 | AI 购物助手的品牌，用古典油画做底，配细衬线界面和花体字标。按第 2 张图收 |
+| `x-mvtchayam-156673-01` Ragaku Disantap | yam（@mvtchayam） | 36 | 静 | Print | 104 | 单色荧光粉丝网印刷，原创兔耳女孩躺在蛋糕做的棺材里，明暗全靠半调网点。按第 1 张图收 |
+| `x-stevelauda_-536296` Oak tree growth in classical painting style | Steve Lauda（@stevelauda_） | 36 | 动 | Motion | 106 | 一根滑杆推动橡树从发芽到落叶，画面是实时 WebGL 着色器做的古典油画风 |
+| `x-tora_takk-668679-01` 情熱 | TORA.（@Tora_takk） | 36 | 静 | Poster | 107 | 高反差明朝体式作字，“熱”的四点并成一道起伏的曲线。按第 1 张图收 |
+| `x-tyka_dominik-531357` claimed® landing page | Dominik Tyka（@tyka_dominik） | 36 | 动 | Web | 109 | 落地页的“使用流程”板块：滚动时一双三维手演示每一步，标题向两侧分开，给手让出位置 |
+| `x-ivanboroja-282925` Design-led technology company hero transition | Ivan Boroja（@ivanboroja） | 35 | 动 | Motion | 184 | 首屏光弧既是视觉焦点也是转场遮罩，线框手机界面填色成作品，首尾相接成循环 |
+| `x-matteodotsui-561556` Magical dark mode toggle | Matteo（@matteodotsui） | 35（产品界面） | 动 | Interaction | 187 | 玻璃明暗开关，滑动途中月牙收成日食光环再变成太阳。作者写明 “Model: GPT-6.3 Astra”，标 `ai: true` |
+| `x-susiesyli_-162237` Kinetic typography prototypes from hand sketches | susie sy li（@susiesyli_） | 35 | 动 | Motion | 189 | 把手绘的动态字草图做成可运行的原型，每个词配一种演出词义的着色器变形 |
 
 - 8 条动态、7 条静态。
 - 中文首页前 30 里有 2 条：Arrojo 第 11 位，TartanHacks 第 23 位。显示草稿的英文首页也是这两条。其余 13 条在翻页之后。
-  - 界面动效几条（182–186 位）排得靠后，原因是默认排序在分区里按分数百分位排，35 分在动态设计分区里偏低。
+  - 界面动效几条（184–189 位）排得靠后，原因是默认排序在分区里按分数百分位排，35 分在动态设计分区里偏低。
   - 第九批的 okaphotoart 从第 11 位降到第 13 位，维护者补选的 Adi. 现在在第 22 位。
 - X 占 15/15，15 个作者在库里都只有这一条。
 - 单张图的条目都带 `post.photo`，标签在 Branding / Illustration / Poster / Print 里选。
@@ -212,12 +212,13 @@
 
 - `npm test --prefix website`：368 个全过（含首页单元 16 KB 预算和每张卡片的字节上限）。
 - 首页单元（本地脚本，master → 本分支）：
-  - 中文 10.23 → 10.42 KB。
+  - 中文 10.23 → 10.41 KB（合入 #496 之后）。
   - 英文（显示草稿）9.67 → 9.82 KB。
-  - 英文（隐藏草稿）6.67 KB，没变。
-- `npm run build --prefix website`：通过，预渲染 1161 个路由。
+  - 英文（隐藏草稿）6.62 KB（合入 #496 之后）。
+- `npm run build --prefix website`：通过（合入 #496 之后重跑一次）。
 - `PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`：
-  - 174 个通过，2 个跳过。
+  - 合入 #496 之前：174 个通过，2 个跳过。
+  - 合入 #496 之后：172 个通过，2 个跳过，2 个失败。失败的是 `text-card.spec.mjs` 在 1440 宽下的浅色和深色截图；单独重跑这 2 个都通过了。
   - 首页脚本（gzip）：英文 115.8 KB，中文 116.4 KB，线是 120 KB。
   - 本地 `node_modules` 链到另一个工作区，Vite 报了字体文件不在允许列表里的警告，不影响结果。
 - 下载的帧图和原图只放在临时目录，没有进仓库，跑完已删除。
