@@ -15134,6 +15134,605 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/sybiosme"
+  },
+  {
+    "id": "x-okaphotoart-530729",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "洗濯バサミ漢字「嵐」",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/okaphotoart/status/2132344517202530729",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“嵐”（风暴）字用晾衣夹拼成，挂在晾衣架上让真实的风吹动，字义由材料和运动直接演出来。素材：绿色晾衣夹首尾相夹拼出每一笔，吊在白色多夹晾衣架上，挂于蓝色晾衣绳，背景是阴灰的天空，角落有“© okaphotoart”水印；帖子说这是2023年做的作品，正好对上今年的年度汉字“嵐”。手法：竖幅固定机位，单字居中，用纯净的天空当背景；字形随风摆动扭曲但始终可读，结尾两帧只剩绳子和天空。",
+      "en": "Idea: The kanji 嵐 (storm) is built from clothespins and hung on a laundry hanger, so real wind acts out what the character means. Elements: Green clothespins clipped end to end form each stroke, hung from a white multi-clip hanger on a blue line against an overcast grey sky, with an \"© okaphotoart\" watermark; the post says the piece was made in 2023 and happens to match this year's kanji, 嵐. Technique: A fixed vertical shot with the single character centred against a plain sky. The form sways and twists in the wind but stays legible, and the last two frames show only the rope and sky."
+    },
+    "application": {
+      "zh": "动态字体/节日热点：用日常物件拼出字，再让真实的物理力替代关键帧，使动作本身就是字义",
+      "en": "Kinetic type or topical posts: build a word from everyday objects and let a real force, not keyframes, act out its meaning"
+    },
+    "publisher": "岡本なう (@okaphotoart)",
+    "kind": "social-post",
+    "designer": "岡本なう",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132344517202530729",
+      "author": "洗濯バサミフォトグラファー・岡本なう",
+      "handle": "okaphotoart",
+      "date": "2026-12-14",
+      "lang": "ja",
+      "text": "今年の漢字「嵐」。\n2023年に作った洗濯バサミ漢字にあった。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kodairaflame-491393-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "AYDA Awards 2026 posters",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/KodairaFLAME/status/2132111491457491393/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：为日本涂料（Nippon Paint）的国际学生竞赛AYDA Awards 2026做海报，让字体本身像油漆一样流淌、飞溅、熔化。素材：四张海报，上半部是变形的「AYDA」，下半部是主题「多次元に現れるアーキテクチャ」，底部为评审、奖项、截止日期和「https://ayda.jp/」；配色有粉/荧光黄绿、紫/黄、蓝/银、紫/荧光绿等。帖子说明印刷为CYK加荧光粉/绿，或CYK加荧光粉加银。手法：固定的上下分栏版式，每张换一种液态、故障或飞溅的变形，并换一组两色专色搭配；底部信息用小号无衬线字严格排进网格，与失控的标题形成对比。",
+      "en": "Idea: Posters for Nippon Paint's international student competition, AYDA Awards 2026, where the type itself flows, splashes and melts like paint. Elements: Four posters. The top half shows a distorted 'AYDA'; the bottom half carries the theme line '多次元に現れるアーキテクチャ' (architecture appearing in many dimensions), with the jury, prizes, deadlines and 'https://ayda.jp/' at the foot. Colour pairs include pink/neon yellow-green, purple/yellow, blue/silver and purple/neon green. The post gives the printing as CYK + neon pink/green or CYK + neon pink + silver. Technique: A fixed top/bottom split. Each poster swaps the distortion (liquid, glitch, splatter) and the pair of spot inks. The small sans-serif info block sits on a strict grid as a calm counterweight to the unruly headline."
+    },
+    "application": {
+      "zh": "活动或竞赛系列海报：用客户自身的材料（如油漆）去变形字体，再在固定版式里轮换专色组合，做成整套系列",
+      "en": "Event or competition poster series: distort the type in the client's own material, then build the set by swapping spot-ink pairs in one fixed layout"
+    },
+    "publisher": "古平正義 (@KodairaFLAME)",
+    "kind": "social-post",
+    "designer": "古平正義",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132111491457491393",
+      "author": "古平正義 Masayoshi Kodaira",
+      "handle": "KodairaFLAME",
+      "date": "2026-12-13",
+      "lang": "ja",
+      "text": "ポスターもできました。\nPosters just completed. \n\nPrinting\n1,4: CYK + neon pink/green\n2,3: CYK + neon pink + silver\n\n@ayda_japan \n\n#ポスター　#グラフィックデザイン　#タイポグラフィ\n#Poster #GraphicDesign #Typography",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-aqua_ne0n-086653",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Day 5, Moss",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/aqua_ne0n/status/2127785060942086653",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一颗石球做材质研究，让苔藓从顶部蔓延、逐渐覆盖整块岩石，把材质表现成一个随时间生长的过程。素材：纯黑背景上一颗带裂纹和白色石英纹的灰色石球；鲜绿苔藓先在顶部成片出现，再顺着侧面往下垂，最后撑满轮廓，边缘还冒出细小的孢子茎。帖子说明这是 Codevember 第 5 天的作品，用 three.js / WebGL 做成。手法：覆盖范围由一个从上往下推进的遮罩控制；苔藓看起来是分层的体积效果，带自阴影，会让石球轮廓向外鼓起；相机和布光始终固定，让变化只发生在材质上。",
+      "en": "Idea: A material study on a stone sphere in which moss spreads from the top and gradually covers the whole rock, turning the material into a growth process over time. Elements: A grey stone ball with cracks and white quartz veins on pure black; bright green moss first appears in patches on top, then hangs down the sides and finally fills out the silhouette, with fine spore stalks at the edges. The post says it is Day 5 of Codevember, made with three.js / WebGL. Technique: A mask moving from top to bottom controls the coverage; the moss appears to be layered volume with self-shadowing that swells the sphere's outline; the camera and lighting stay fixed so only the material changes."
+    },
+    "application": {
+      "zh": "WebGL 材质或生长动画：用一个随时间推进的方向遮罩控制覆盖范围，让材质从无到有地长出来",
+      "en": "WebGL material or growth animation: drive coverage with a directional mask that advances over time, so the material grows in rather than just appearing"
+    },
+    "publisher": "frida (@aqua_ne0n)",
+    "kind": "social-post",
+    "designer": "frida",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127785060942086653",
+      "author": "frida",
+      "handle": "aqua_ne0n",
+      "date": "2026-12-01",
+      "lang": "en",
+      "text": "Day 5, Moss.\n\nA material study. \n\n @threejs #threejs #codevember #webgl",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-________dap-894871-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "GALLERIA tour poster",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/________dap/status/2130028298998894871/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把巡演名“Galleria”做成一扇橱窗：人影隔着磨砂玻璃若隐若现，像在走廊外看见的陌生人。 素材：琥珀暖光下的格栅磨砂玻璃窗，两个模糊人影；顶部超大无衬线白字“GALLERIA”，小字“NORTH AMERICAN CHAPTER”“REDEMPTION”；底部褐色色带上用等宽字排“UNDERSCORES / WITH SPECIAL GUEST UMRU”和十三站日期城市。 手法：窗框竖条压在标题字母之上，让字仿佛贴在玻璃里面；全图统一琥珀色调；信息集中在底部纯色带，用小号等宽字居中排成三行。",
+      "en": "Idea: The tour name \"Galleria\" becomes a shop window, with figures half-seen through frosted glass like strangers glimpsed from a corridor. Elements: A gridded frosted-glass window lit in warm amber, with two blurred silhouettes; a huge white sans-serif \"GALLERIA\" at the top with small \"NORTH AMERICAN CHAPTER\" and \"REDEMPTION\" labels; a brown band at the bottom with monospaced \"UNDERSCORES / WITH SPECIAL GUEST UMRU\" and thirteen dates and cities. Technique: The window bars cross in front of the title letters, so the type seems to sit inside the glass. The whole image keeps one amber tone, and all the details go in a flat band at the bottom, set in small centred monospace over three lines."
+    },
+    "application": {
+      "zh": "演出/活动海报：用照片里现成的窗框或格栅压住大标题，让字和画面长在一起",
+      "en": "Gig and event posters: let a grid already in the photo, like window bars, cut across the headline so the type sits inside the image"
+    },
+    "publisher": "nick (@________dap)",
+    "kind": "social-post",
+    "designer": "nick",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130028298998894871",
+      "author": "nick",
+      "handle": "________dap",
+      "date": "2026-12-07",
+      "lang": "en",
+      "text": "poster design for @underscoresplus tour w/ @umru_",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-porszaaaaa-327769-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Sapere aude risograph print",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/PORSZAAAAA/status/2128741045106327769/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用“Sapere aude（敢于求知）”为题，画原创角色 Salem 倚靠在花纹靠垫上，捧着书半睡半醒，让题词和画面互相呼应。素材：荧光粉皮肤、军绿色宽松衬衫、摊开的书、豹纹与荧光黄的靠枕、灰黑色的大马士革和花卉纹样、斜贯画面的荧光黄手写标题带“Sapere aude”；帖子说明这是 A3/A4 孔版印刷，三色为荧光粉、荧光黄、黑，在 CA12 摊位 D01-02 展出。手法：每种油墨只担一个角色：粉色平涂成皮肤，黄色用于点缀和文字，黑色负责线条和网点肌理；网点颗粒营造布料质感，标题带斜切画面下缘，把构图收住。",
+      "en": "Idea: Under the title 'Sapere aude' (dare to know), the original character Salem lounges against patterned cushions, half asleep over an open book, so the motto and the image echo each other. Elements: fluo-pink skin, an olive oversized shirt, an open book, a leopard-print and fluo-yellow pillow, grey-black damask and floral patterns, and a diagonal fluo-yellow hand-lettered band reading 'Sapere aude'. The post says it is an A3/A4 risograph print in fluo pink, fluo yellow and black, shown at CA12 booth D01-02. Technique: each ink does one job: pink lies flat as skin, yellow carries accents and type, black handles line and halftone texture. Grainy halftone stands in for fabric, and the title band cuts across the lower edge to close the composition."
+    },
+    "application": {
+      "zh": "孔版或限色印刷插画：给每种油墨固定一个角色，并用一条斜向手写标题带收住构图",
+      "en": "Riso and limited-colour prints: give each ink one fixed role, and close the composition with a diagonal hand-lettered title band"
+    },
+    "publisher": "PORSZAAAAAA (@PORSZAAAAA)",
+    "kind": "social-post",
+    "designer": "PORSZAAAAAA",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128741045106327769",
+      "author": "PORSZAAAAAA #ca12 sat 5 dec",
+      "handle": "PORSZAAAAA",
+      "date": "2026-12-04",
+      "lang": "und",
+      "text": ":✧𝔖𝔞𝔭𝔢𝔯𝔢 𝖆𝖚𝖉𝖊 ✧:\nSalem #oc \nRisograph print A3-A4 \n\nFluo pink - fluo yellow - black\n \n#ca12 #ca12_sat D01-02\n#IFEXPOWINTER26 O04\n\nเอสามมีแค่สามใบเพราะเก็บไว้เอง แฮ่ ซีเอ เจอกันพรุ่งนี้คับ https://t",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-terraformny-409851",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "MTS identity system",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/terraformny/status/2128161552100409851",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给直播节目 MTS「Monitoring The Situation」做一套像广播信号台一样「时刻监测」的身份系统。素材：①粗斜体无衬线「MTS」字标叠在构建网格上，「MTS Live」中 Live 用红色；三个黄/红/蓝条纹圆环组成的标志在黑底上发光；彩色放射式加载图标配「Monitoring The Situation」；点阵世界地图、蓝红点阵、红蓝条纹大圆；标题卡「THE CASE FOR L…」叠在红色模糊渐变上。②黄底上一组刺绣臂章：眼睛、望远镜星空、「OPTIMISM」、「SITUATION DETECTED」、「MTS RACING DIVISION」、「EST. 2026」。手法：字标逐笔画拆开做转场，圆环带辉光与扫描线质感；同一套红黄蓝延伸到刺绣臂章，臂章逐个落下堆叠成一组，再逐个移走。",
+      "en": "Idea: An identity for the live show MTS, \"Monitoring The Situation\", that looks like a broadcast signal desk always watching. Elements: ① A heavy italic sans \"MTS\" wordmark set on a construction grid, with \"Live\" in red in \"MTS Live\". A mark of three striped rings in yellow, red and blue glows on black. A coloured radial loader sits beside \"Monitoring The Situation\". There is a dot-matrix world map, blue and red dot fields, large striped red and blue circles, and a \"THE CASE FOR L…\" title card over a blurred red gradient. ② On yellow, a set of embroidered patches: an eye, a telescope under stars, \"OPTIMISM\", \"SITUATION DETECTED\", \"MTS RACING DIVISION\", \"EST. 2026\". Technique: The wordmark builds stroke by stroke as a transition, and the rings carry glow and scan-line texture. The same red, yellow and blue palette carries onto the patches, which drop in one by one into a pile, then lift away the same way."
+    },
+    "application": {
+      "zh": "媒体/节目品牌：把核心标志做成发光的信号元素，再把同一套配色延伸成刺绣臂章系列，用作周边。",
+      "en": "Media and show branding: turn the core mark into a glowing signal, then carry its palette onto a family of embroidered patches for merch."
+    },
+    "publisher": "Terraform Studio (@terraformny)",
+    "kind": "social-post",
+    "designer": "Terraform Studio",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128161552100409851",
+      "author": "Terraform Studio",
+      "handle": "terraformny",
+      "date": "2026-12-02",
+      "lang": "en",
+      "text": "New identity system for @MTSlive",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-marco_fugaro-483513",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Dynamic radiosity GI apartment",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/marco_fugaro/status/2130968685120483513",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让预计算的辐射度全局光照保持动态，一天中的时间或任何一盏灯的变化都能让整套公寓的氛围随之改变。素材：①傍晚斜阳透过窗格洒在沙发上 ②夜晚台灯、吊灯、蜡烛点亮餐厅和卧室 ③厨房层架灯 ④上午、下午的明亮日光；左下角是蓝色时间卡片，带“Evening 18:01”“Night 22:46”等字样和太阳弧线；画面中有“switch on the bedroom dresser lamp”提示。手法：用 three.js 实现预计算辐射度 GI，同时支持随时间变化和逐灯开关；反射交给反射探针；用第一人称在室内漫游，按键开关各盏灯。",
+      "en": "Idea: Keep precomputed radiosity global illumination dynamic, so changing the time of day or any single light changes the mood of the whole apartment. Elements: ① low evening sun through the window panes onto the sofa ② table lamps, pendants and candles lighting the dining room and bedroom at night ③ kitchen shelf lights ④ bright morning and afternoon daylight. A blue time card in the lower left reads \"Evening 18:01\", \"Night 22:46\" and so on, with a sun arc, and on-screen prompts say \"switch on the bedroom dresser lamp\". Technique: Precomputed radiosity GI in three.js that still responds to time of day and to each light switching on or off; reflection probes handle reflections; you walk through the rooms in first person and toggle each light with a key."
+    },
+    "application": {
+      "zh": "WebGL 室内场景与产品空间展示：把光照做成可交互的变量（时间+单灯开关），让氛围本身成为交互反馈。",
+      "en": "WebGL interiors and spatial showcases: make lighting an interactive control (time of day plus per-lamp switches) so the mood itself is the feedback."
+    },
+    "publisher": "Marco Fugaro (@marco_fugaro)",
+    "kind": "social-post",
+    "designer": "Marco Fugaro",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130968685120483513",
+      "author": "Marco Fugaro",
+      "handle": "marco_fugaro",
+      "date": "2026-12-10",
+      "lang": "en",
+      "text": "Finally figured out how to keep the lighting dynamic in my precomputed radiosity GI in #threejs.\nWe are now able to change the time of day realistically and also turn on/off each light and have the whole ambiance react to it.\n\nI am also using reflection probes for the reflections",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-daijimachine-924233",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "BayCurrent office Monolith and Infoboard",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/daijimachine/status/2130531821628924233",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：为贝卡伦特（BayCurrent）新办公室打造常设数字内容，把咨询公司的观点文章和公告变成空间里可以“读”的实体媒介。素材：①「モノリス」：大厅中央的四面LED立柱，在粒子地形、红色线框结构和缠绕的线框球体之间切换，并穿插日文文章目录，出现“AFTER DX”环形标题和BayCurrent标志；②「インフォボード」：竖屏信息板，大号衬线标题“FEATURED MEMBERS”“FRONTLINE INSIGHTS”“ANNOUNCEMENT”，配时钟、日期、编号条目、二维码，浅色和深色两版。手法：用three.js/WebGL做实时渲染。信息板采用杂志式网格，把与标志菱形相近的玻璃质感3D碎片浮在文字前方并带景深虚化；立柱在沉浸式生成影像和可阅读的文章网格之间交替。",
+      "en": "Idea: Permanent digital content for BayCurrent's new office that turns the consultancy's articles and announcements into physical media people can read in the space. Elements: ① \"Monolith\": a four-sided LED column in the lobby that cycles through particle terrain, red wireframe structures and tangled wireframe spheres, interleaved with Japanese article indexes, an \"AFTER DX\" ring title and the BayCurrent mark; ② \"Infoboard\": portrait screens with large serif headlines (\"FEATURED MEMBERS\", \"FRONTLINE INSIGHTS\", \"ANNOUNCEMENT\"), a clock and date, numbered items and QR codes, in light and dark versions. Technique: rendered in real time with three.js/WebGL. The infoboards use a magazine grid with glassy 3D shards, close in shape to the logo's diamond, floating in front of the type with depth-of-field blur; the column alternates immersive generative visuals with readable article grids."
+    },
+    "application": {
+      "zh": "办公空间与展厅数字标牌：让折射的3D碎片浮在杂志式衬线版面之上，信息屏既能阅读又有动感",
+      "en": "Office and showroom signage: float refractive 3D shards over a magazine-style serif layout so the screen stays readable but feels alive"
+    },
+    "publisher": "Masayuki Daijima (@daijimachine)",
+    "kind": "social-post",
+    "designer": "Masayuki Daijima",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130531821628924233",
+      "author": "Masayuki Daijima",
+      "handle": "daijimachine",
+      "date": "2026-12-09",
+      "lang": "ja",
+      "text": "総合コンサルティングファーム ベイカレントの新オフィス移転にあたり、オフィス内に常設するデジタルコンテンツ「モノリス」と「インフォボード」のテクニカルディレクションとフロントエンド開発を担当しました。\n#threejs #webgl",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-taki_graphic-910128-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "新月 New Moon",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/taki_graphic/status/2130256604536910128/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用字形本身画出“新月”，让每一笔的弧度都变成一弯月牙。素材：竖排“新月”两字，米白细线勾勒，炭黑底；弯笔内填橄榄金色月牙；三枚半透明深色圆盘配金色局部弧线与点线圆周；右下“NEW MOON”中N、M为金色；右侧竖排“TYPOGRAPHY”。手法：等粗单线构字，笔画末端为圆点或小卷曲；撇与竖钩的弧内侧填色形成新月形；部分笔画以点线、虚线断开制造节奏；两字纵向咬合成一个整体，圆盘叠在字后暗示月相。",
+      "en": "Idea: Make the lettering itself draw a new moon, so that every curve of a stroke becomes a crescent. Elements: The characters 新月 stacked vertically in off-white hairlines on charcoal; olive-gold crescents filling the curved strokes; three translucent dark discs with partial gold arcs and dotted outlines; 'NEW MOON' at bottom right with N and M in gold; 'TYPOGRAPHY' set vertically on the right. Technique: Monoline construction with ball and curl terminals; the inner swell of each sweeping stroke is filled to form a crescent; some strokes are broken into dots and dashes for rhythm; the two characters interlock vertically, with the discs layered behind to suggest moon phases."
+    },
+    "application": {
+      "zh": "标题字与海报作字：把主题的形状（如月牙）填进笔画弧内，让字自己讲出意思",
+      "en": "Title lettering and posters: fill the theme's own shape (here a crescent) into the curves of the strokes so the word shows its meaning"
+    },
+    "publisher": "taki (@taki_graphic)",
+    "kind": "social-post",
+    "designer": "taki",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130256604536910128",
+      "author": "taki",
+      "handle": "taki_graphic",
+      "date": "2026-12-08",
+      "lang": "ja",
+      "text": "「新月」\n#作字",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-boripll-461332-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "電飾",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/boripll/status/2128811553390461332/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把「電飾」（灯饰）这个词做成真的会发光的字，让灯泡挂进字里点亮它。素材：粗重的几何黑色作字，铺在浅灰底上；两只青色的复古灯泡顺着电线从画面顶部垂进字的空隙；周围散落几颗荧光绿的四角星光；笔画背后有颗粒质感的渐变阴影。手法：用直线、方折和大圆弧把笔画搭得很紧，留出的空隙正好容下灯泡；在笔画交叠处喷一层颗粒渐变阴影，平面的字就分出了前后层次，灯泡像挂在字之间；颜色只用黑、青、荧光绿三种，让光亮成为焦点。",
+      "en": "Idea: Turn the word 電飾 (illuminations) into lettering that actually lights up, with bulbs hung inside it. Elements: Heavy geometric black lettering on pale grey; two cyan vintage bulbs that hang on cords from the top edge into gaps between strokes; a scatter of acid-green four-point sparkles; grainy gradient shadows behind the strokes. Technique: The strokes are built tightly from straight bars, square corners and large arcs, leaving gaps that fit the bulbs. A grainy gradient shadow is sprayed where strokes overlap, which splits the flat letters into front and back layers so the bulbs seem to hang between them. The palette is limited to black, cyan and neon green so the light is the focal point."
+    },
+    "application": {
+      "zh": "文字海报与标题作字：在笔画交叠处加颗粒渐变阴影分出前后层，再挂进一个呼应字义的实物",
+      "en": "Type posters and title lettering: add grainy shadows where strokes overlap to make layers, then hang in a real object that acts out the word"
+    },
+    "publisher": "BoRi (@boripll)",
+    "kind": "social-post",
+    "designer": "BoRi",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128811553390461332",
+      "author": "BoRi",
+      "handle": "boripll",
+      "date": "2026-12-04",
+      "lang": "ja",
+      "text": "【電飾】\n\n #タイポグラフィ #作字",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-coker_oluwafemi-977829",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Aso Ofi generative weaving",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/coker_oluwafemi/status/2127365049240977829",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把对约鲁巴 Aso Ofi 织布风格、图案和配色的研究，转化为一套能不断生成新布样的生成艺术规则。素材：①研究拼贴：1989 年《伊洛林二十世纪织造研究》论文摘录（有划线标注）、织工与织机照片、织机结构图、成卷条纹布；②视频一：深紫、长春花蓝、橄榄金三色，细竖条纹配菱形纹样带；③视频二：海军蓝、铁锈红、酒红、玫红、橄榄绿、沙色等多套配色，配梳齿、阶梯、方格纹样。手法：以窄幅织条的经向条纹节奏为基础网格，在宽色带里按固定间距排列小纹样，再通过换色和变化条纹密度批量生成变体，并以分块拼接的方式在画面中切换。",
+      "en": "Idea: turn research into Yoruba Aso Ofi weaving styles, patterns and colours into generative rules that keep producing new cloths. Elements: ① research collage: excerpts from a 1989 paper, \"A Study of Twentieth Century Weaving in Ilorin, Nigeria\" (with highlights), photos of weavers and looms, loom diagrams and rolled striped cloth; ② video 1: deep purple, periwinkle and olive gold, with fine vertical stripes and columns of diamonds; ③ video 2: navy, rust, wine, rose, olive and sand palettes, with comb, ladder and checker motifs. Technique: the warp-stripe rhythm of narrow strip weaving is the base grid; small motifs repeat at fixed intervals inside wide bands, and palette swaps and changes in stripe density generate the variants, which the videos switch between in tiled blocks."
+    },
+    "application": {
+      "zh": "图案系统与品牌纹理：先研究传统工艺，提炼出条纹节奏、纹样和配色规则，再交给代码批量生成。",
+      "en": "Pattern systems and brand textures: study a craft tradition, extract its stripe, motif and palette rules, then let code generate them."
+    },
+    "publisher": "Coker Oluwafemi (@coker_oluwafemi)",
+    "kind": "social-post",
+    "designer": "Coker Oluwafemi",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127365049240977829",
+      "author": "Coker Oluwafemi",
+      "handle": "coker_oluwafemi",
+      "date": "2026-11-30",
+      "lang": "en",
+      "text": "While researching Aso Ofi for a project, I got fascinated by the different Yoruba weaving styles, patterns, and colours. We didn't end up using the research, but I enjoyed it enough to turn some of those ideas into a little generative art experiment.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-kutsunomiya-822353",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "KEI inc. website",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/kUtsunomiya/status/2127592022395822353",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用日文竖排和大面积留白，把设计事务所官网做成一本安静的编辑型读物。素材：白底页面，细小的竖排日文正文，衬线大写字母 K、E、I 分散在画面四角，黑色图片块，蓝灰色的风景和室内照片，项目列表，还有一张 \"SOIL\" 字样的图片；帖子说明该网站入选日本タイポグラフィ年鑑2027 オンスクリーン部门。手法：正文切成窄竖栏，错位放在网格之外；把标志拆成单个字母，固定在屏幕边缘；黑色照片块和白底交替切换节奏，滚动时版面像翻杂志一样一页页展开。",
+      "en": "Idea: use vertical Japanese text and wide white space to turn a design studio's site into a quiet, editorial read. Elements: white pages, small vertical Japanese body text, serif capitals K, E and I scattered to the corners, black image blocks, blue-grey landscape and interior photos, a project list, and an image with the word \"SOIL\"; the post says the site was selected in the Japan Typography Annual 2027 on-screen category. Technique: body text is cut into narrow vertical columns set off the grid; the logotype is broken into single letters pinned to the screen edges; black photo blocks alternate with the white field, so scrolling unfolds page by page like a magazine."
+    },
+    "application": {
+      "zh": "事务所或作品集网站：把标志拆成单个字母放到屏幕边缘，配上竖排窄栏正文，让留白本身成为品牌语言",
+      "en": "Studio or portfolio sites: split the logotype into letters at the screen edges and set text in narrow vertical columns, so white space becomes the brand"
+    },
+    "publisher": "宇都宮 勝晃 (@kUtsunomiya)",
+    "kind": "social-post",
+    "designer": "宇都宮 勝晃",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2127592022395822353",
+      "author": "宇都宮 勝晃 / KEI inc.",
+      "handle": "kUtsunomiya",
+      "date": "2026-12-01",
+      "lang": "ja",
+      "text": "── おしらせ / 日本タイポグラフィ年鑑2027に入選しました\n\n日本タイポグラフィ年鑑2027 オンスクリーン部門において『KEI inc.』のwebサイトが入選いたしました。\n\n👉️ https://t.co/SpdRhPg4Xy\n\n制作にあたり尽力いただきました皆様、ありがとうございました！！\n\nCredit\n.\nDirection, Art",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-o685463-827759",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "スクエアツイスト Square twist",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/O685463/status/2125972228231827759",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：展示“正方扭转”折法的特性：纸必须稍微弯曲才能折叠，而不是刚性折叠。素材：一张米白色哑光纸上的正方扭转折纸镶嵌，放在深炭灰底面上；画面有大量菱形和梯形折面、凸起的条带，以及翘曲的纸张边缘。帖文写明“紙が少したわまないと畳めない折り方”，并标注 #Houdini。手法：在 Houdini 中模拟带柔性的折纸面，让纸张在折叠过程中整体起伏翘曲；镜头在俯视全景、贴地低角度和浅景深微距特写之间切换，用柔和的单一光源刻画折痕明暗。",
+      "en": "Idea: Show what makes the square-twist fold special: the paper has to flex slightly before it will fold; it cannot fold as a rigid sheet. Elements: A square-twist origami tessellation in matte off-white paper on a dark charcoal ground, with many rhombus and trapezoid facets, raised strips and warped sheet edges. The post says \"紙が少したわまないと畳めない折り方\" (a fold you can't make unless the paper flexes a little) and tags #Houdini. Technique: The origami surface is simulated in Houdini with some give, so the whole sheet ripples and warps as it folds. The camera cuts between an overhead wide shot, a low ground-level angle and shallow-focus macro close-ups, and a single soft light picks out the light and shade of the creases."
+    },
+    "application": {
+      "zh": "材质与结构类动态：用带柔性的模拟呈现结构的真实受力，再用浅景深微距特写让数字模型像实物",
+      "en": "Material and structure motion: simulate a structure with some flex so it reads as real, and use shallow-focus macro shots to make the CG feel physical"
+    },
+    "publisher": "Jun Ozaki (@O685463)",
+    "kind": "social-post",
+    "designer": "Jun Ozaki",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2125972228231827759",
+      "author": "Jun Ozaki",
+      "handle": "O685463",
+      "date": "2026-11-26",
+      "lang": "ja",
+      "text": "スクエアツイスト\n紙が少したわまないと畳めない折り方。\n#Houdini",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-soichiro_sido-394751-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "回廊 KAIRO lettering process",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/soichiro_sido/status/2128051557694394751/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“回廊”一词做成一条可以绕行的通道，让“回”的内框变成方形回旋。素材：①封面“文字デザインが出来るまで”，标准字体到成品“回廊 KAIRO”的前后对比；②把字体设成约30%透明度作参考；③参照字体粗略画出路径，回字内框改为螺旋；④把横线变细，并在线的末端加装饰。作者说明，各步骤的理由写在 note 里，图片里没有。手法：先用字体做骨架，再用粗竖细横的笔画对比和统一的端部切角，把两个字收成同宽同节奏的一组。",
+      "en": "Idea: make the word 回廊 (corridor) into a path you can walk around by opening the inner box of 回 into a square spiral. Elements: ① cover \"文字デザインが出来るまで\" (how the lettering is made), a before-and-after from a standard font to the finished \"回廊 KAIRO\"; ② the font set at about 30% opacity as a guide; ③ rough paths drawn over it, with the inner box of 回 turned into a spiral; ④ horizontals thinned and decoration added to the stroke ends. The maker says the reasons for each step are in a note article, not in the pictures. Technique: use a font as the skeleton, then bring the two characters to one width and rhythm with thick verticals, thin horizontals and the same cut on every stroke end."
+    },
+    "application": {
+      "zh": "汉字标准字设计：先把字体降到30%透明度作底，再按粗竖细横的规则重画笔画",
+      "en": "Kanji or Hanzi logotypes: trace a font at 30% opacity, then redraw it with thick verticals, thin horizontals and one consistent stroke-end cut"
+    },
+    "publisher": "SIDO (@soichiro_sido)",
+    "kind": "social-post",
+    "designer": "SIDO",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2128051557694394751",
+      "author": "SIDO | ロゴデザイン/ グラフィックデザイン",
+      "handle": "soichiro_sido",
+      "date": "2026-12-02",
+      "lang": "ja",
+      "text": "先日投稿した「回廊」の文字デザインが出来るまでをまとめてみました。\n\n画像内だけだと、なぜその様にするかなどは記述できなかったので、詳細はnoteにまとめました。\n\n#ロゴデザイン\n#文字デザイン",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-sembashiya-897735-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Year of the Sheep notebook covers",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/sembashiya/status/2129184295004897735/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：为来年未年做的干支手帐封面，以羊和棉花两种同样蓬松的白色形状，寄托'温暖柔和的一年'。素材：①芥末黄布面配绿色枝茎的封面与米色布面配棕色枝茎、带金属按扣翻盖的封面并排 ②③④近景：羊的白色身体凸起有绒感，棉铃为平涂白色，角卷曲后埋进羊毛里，作者说是自己最喜欢的细节；帖文称这是试作品，用丝网印刷完成。手法：丝网印刷；枝茎、腿和脸是平涂，羊身印得略微凸起（作者说“羊はちょっと立体的”），做出毛茸茸的手感；同一图案换底布和线条色，做成两个配色。",
+      "en": "Idea: Zodiac notebook covers for the coming Year of the Sheep, using sheep and cotton, two equally fluffy white shapes, to wish for a warm, gentle year. Elements: ① a mustard canvas cover with green stems beside a beige cover with brown stems and a brass-snap flap ②③④ close-ups: the sheep's white bodies are raised and soft while the cotton bolls are flat white, and a curled horn sinks into the fleece, which the maker says is their favourite detail; the post calls these prototypes, made in silkscreen. Technique: Silkscreen. The stems, legs and faces are flat, while the sheep are printed slightly raised (the maker says \"羊はちょっと立体的\"), so they feel woolly; one pattern is recoloured into two colourways by changing the base cloth and line colour."
+    },
+    "application": {
+      "zh": "布品与纸品印刷：只把主体印得凸起，让质感本身代表材料（羊毛），其余保持平涂",
+      "en": "Textile and stationery print: raise only the hero shape so the texture stands for the material (wool), and keep the rest flat"
+    },
+    "publisher": "せんばしや (@sembashiya)",
+    "kind": "social-post",
+    "designer": "せんばしや",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T09:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2129184295004897735",
+      "author": "せんばしや",
+      "handle": "sembashiya",
+      "date": "2026-12-05",
+      "lang": "ja",
+      "text": "新作の試作品が出来ました🐏🐏\n毎年恒例の年に一度、\n干支モチーフ手帳カバーの作品です✨\n\n来年は未年なのでモコモコとした温かい優しい年になります様にと、\n羊と綿花をデザインしました🐏\n\n羊はちょっと立体的になっております！\n角がちょっと埋まってる感じがお気に入りです✨\n#シルクスクリーン ht",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-raotoleaditya-626446",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Swipe buttons: zipper, coin and eraser",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/RaotoleAditya/status/2132816431041626446",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把常见的“滑动确认”按钮做成真实的物件，让手势本身演出它要做的事。素材：三条胶囊形按钮，浅灰底。①橙红布面上的拉链，写着“Swipe to confirm”，拉链头拉到右端后换成绿色布面，印着“CONFIRMED”；②深蓝轨道，左端一枚金色代币，写着“Swipe to pay $4.50”，代币拖进右端的投币口后显示“Paid”；③米白轨道上一块印着“oops”的粉色橡皮，擦掉“Swipe to delete”，留下碎屑，再显示“Deleted”。作者在自己网站的 playground 页放了可以试玩的版本。手法：手柄沿轨道拖动，经过的文字跟着变：代币扫过处变成金色，橡皮擦过处被擦掉；三条共用一种胶囊形状、一种字体和一个单词的结束状态，靠布纹、金属和橡胶的质感和投影区分。27 秒桌面录屏。",
+      "en": "Idea: The familiar swipe-to-confirm button made as real objects, so the gesture acts out what it does. Elements: three pill buttons on a pale grey ground. ① A zipper on red-orange fabric, \"Swipe to confirm\"; once the pull reaches the right end the fabric turns green and reads \"CONFIRMED\". ② A navy track with a gold token on the left, \"Swipe to pay $4.50\"; dragged into the slot at the right end, it gives \"Paid\". ③ A pink eraser stamped \"oops\" on an off-white track rubs out \"Swipe to delete\", leaving crumbs, then shows \"Deleted\". A playable version is on the playground page of the maker's site. Technique: the handle is dragged along the track and the text it passes changes: gold where the token passes, erased where the eraser goes. The three share one pill shape, one typeface and a one-word end state, and are told apart by fabric, metal and rubber textures and shadows. A 27-second desktop screen recording."
+    },
+    "application": {
+      "zh": "付款、删除这类不能撤销的确认：把滑块手柄做成代表这个动作的物件，让经过的文字实时变化，显示进度",
+      "en": "Confirms that cannot be undone, such as paying or deleting: make the slider handle an object that stands for the action, and change the label as it passes to show progress"
+    },
+    "publisher": "Adi. (@RaotoleAditya)",
+    "kind": "social-post",
+    "designer": "Adi. (@RaotoleAditya)",
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T10:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2132816431041626446",
+      "author": "Adi.",
+      "handle": "RaotoleAditya",
+      "date": "2026-12-15",
+      "lang": "en",
+      "text": "Swipe buttons with maybe too much detail",
+      "hasMedia": true
+    }
   }
 ];
 
