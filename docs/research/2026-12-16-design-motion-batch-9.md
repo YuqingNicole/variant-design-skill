@@ -91,7 +91,7 @@
 - 单张图的条目都带 `post.photo`，标签在 Branding / Illustration / Poster / Print 里选。
 - 15 条都没标 `ai`：帖子里没有用 AI 的证据。
 
-## 待审（没有发布，等维护者定）
+## 待审（2026-12-16 维护者已定，见“维护者对待审 15 条的决定”）
 
 每条都在 `x-post-inbox.json` 里，`status: "review"`，带 `draft` 卡片，可以直接用 `review-queue.mjs accept` 收。草稿笔记是模型原文，没逐条核对，收之前要再看一遍。
 
@@ -156,6 +156,33 @@
 - **待审**：批次里待审的 15 行没有动，维护者还没定。
 - **首页单元**：中文 10.22 → 10.24 KB；英文显示草稿时 9.67 → 9.69 KB。进前 30 的卡片是顶掉一张别的，所以几乎不变。批次里其余条目的作品流位置因此往后挪了 1–4 位，上面的表已更新。
 
+## 维护者对待审 15 条的决定（2026-12-16）
+
+#494 合并后，维护者定了批次里待审的 15 行：收「雪」1 条，其余 14 条都拒。
+
+- **收**：`x-_sn_design-678536-01`「雪」，佐野（@_sn_design），36/45，静，标签 Poster，按第 1 张图收。
+  - 用 `review-queue.mjs accept` 收下。
+  - 收之前在 Ego Lite 打开了帖子和作者主页，也看了原图：
+    - 是作者“日曜ゆる作字”系列里的一张，主页都是本人的作字作品。
+    - 没有性暗示、同人、真人或推销，也不是拍屏幕。
+  - 草稿笔记对照原图核过，和画面相符，没有改。
+  - 属性：
+    - 介质：海报。按 #494 里 CodeRabbit 指出的用法，作字作品不打“字体设计”。
+    - 版式：编辑型排字。
+    - 组件：标题与文字。
+    - 风格：极简、单色、浅色。
+  - 不标 `ai`。
+  - 按默认排序在中文作品流第 103 位，不进首页前 30；中英文首页都没有它。
+- **拒**（用 `review-queue.mjs reject`，收件箱写明是维护者决定）：
+  - 够线、只因超过目标没发布的 4 条：rrrillustration、DmxUe582154、jaimederringer、zahrigani。
+  - CorentinBerndu：画廊里是作者没拍的真人模特时装照。
+  - 待审区的 9 条：DesignTwoday、rronberishagrit、Kezzardrix、haojihaojigo、yu1dot、Harzdzn、generativelight、uixamjad、junkiyoshi。
+  - 只有 CorentinBerndu 有理由，其余没给理由。
+- **测试集**（`benchmark.json`）：15 条都加成维护者确认的标签。
+  - 够线的 6 条记 `labelSource: "owner 2026-12-16 (held accepts, design-motion batch 9)"`，其中收 1、拒 5。
+  - 待审区的 9 条记 `owner 2026-12-16 (review band, design-motion batch 9)`，全拒。
+  - 测试集现在 283 条：设计 150、产品界面 51、视频 82。
+
 ## 拿不准的打标
 
 | 条目 | 情况 |
@@ -185,3 +212,9 @@
   - `npm run build --prefix website`：通过。
   - landing 套件：174 个通过，2 个跳过。
   - 首页单元：中文 10.24 KB，英文（显示草稿）9.69 KB。
+- 维护者决定待审后重跑（2026-12-16）：
+  - `npm test --prefix website`：368 个全过。
+  - build：通过。
+  - landing 套件：174 个通过，2 个跳过。
+  - 首页脚本（gzip）：英文 115.7 KB，中文 116.3 KB，线是 120 KB。
+  - 首页单元（本地脚本）：中文 10.23 KB，英文（显示草稿）9.67 KB，英文（隐藏草稿）6.66 KB。

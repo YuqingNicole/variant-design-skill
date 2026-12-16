@@ -452,5 +452,6 @@
   "x-o685463-827759": {"status":"reviewed","reviewedAt":"2026-12-16","reviewedBy":"agent","industry":null,"medium":"3d","pageTypes":[],"patterns":[],"components":[],"techniques":["physics"],"styles":["minimal","monochrome","rendered-3d"]},
   "x-soichiro_sido-394751-01": {"status":"reviewed","reviewedAt":"2026-12-16","reviewedBy":"agent","industry":null,"medium":"brand-identity","pageTypes":[],"patterns":[],"components":["logo","text"],"techniques":[],"styles":["minimal","monochrome","light"]},
   "x-sembashiya-897735-01": {"status":"reviewed","reviewedAt":"2026-12-16","reviewedBy":"agent","industry":null,"medium":"print","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["warm","illustrated","handmade"]},
-  "x-raotoleaditya-626446": {"status":"reviewed","reviewedAt":"2026-12-16","reviewedBy":"agent","industry":null,"medium":"web-app","pageTypes":[],"patterns":[],"components":["button","slider"],"techniques":["micro-interaction","drag-gesture"],"styles":["playful","texture","light"]}
+  "x-raotoleaditya-626446": {"status":"reviewed","reviewedAt":"2026-12-16","reviewedBy":"agent","industry":null,"medium":"web-app","pageTypes":[],"patterns":[],"components":["button","slider"],"techniques":["micro-interaction","drag-gesture"],"styles":["playful","texture","light"]},
+  "x-_sn_design-678536-01": {"status":"reviewed","reviewedAt":"2026-12-16","reviewedBy":"agent","industry":null,"medium":"poster","pageTypes":[],"patterns":["editorial-type"],"components":["text"],"techniques":[],"styles":["minimal","monochrome","light"]}
 }
