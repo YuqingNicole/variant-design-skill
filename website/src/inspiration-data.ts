@@ -15771,6 +15771,78 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 1
     }
+  },
+  {
+    "id": "aveen",
+    "name": "Aveen",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://aveen.co/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：一家精品落地页工作室，用自己的标识证明“第一次访问就被记住”。素材：蓝色渐变上悬浮巨大磨砂玻璃“A”字标与“Be recognized from the first visit”、“Let's Talk”、“2 slots open” → 衬线宣言段落“Aveen is a boutique landing page studio.” → “Distinct, not just different.”配撕纸边椭圆框住的玻璃图标 → “No two identities should look the same.” → “Every visual decision reconsidered.”与三张流程卡片。手法：半透明3D玻璃物体统一全站；每段先用灰色斜体衬线短句，再接正体正文；点状分隔线控制节奏；底部胶囊导航随滚动高亮当前章节。",
+      "en": "Idea: A boutique landing page studio uses its own mark to prove 'be recognized from the first visit'. Elements: Huge frosted-glass 'A' on a blue gradient with 'Be recognized from the first visit', 'Let's Talk', '2 slots open' → serif manifesto 'Aveen is a boutique landing page studio.' → 'Distinct, not just different.' with glass icons in a torn-paper oval → 'No two identities should look the same.' → 'Every visual decision reconsidered.' with three process cards. Technique: Translucent 3D glass objects unify the site; grey italic serif leads open upright body text; dotted dividers set pace; a bottom pill nav highlights the current section."
+    },
+    "application": {
+      "zh": "工作室官网：用巨大的玻璃质感字标做首屏，正文每段以灰色斜体短句开头",
+      "en": "Studio sites: make a giant glass monogram the hero, then open each paragraph with a grey italic lead phrase"
+    },
+    "publisher": "Aveen",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T07:00:52.615Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/aveen"
+  },
+  {
+    "id": "kaitamaki",
+    "name": "Kai Tamaki",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://kaitamaki.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把滚动做成相机后拉，让人从一张照片退到整个系列，再退到全部影像档案。素材：①全屏照片，磨砂玻璃后的绿植，左下“未必の故意 第12回 — 14/14”“2026.12.01 · serial”，中部“scroll — pull back” → ②米白底上的系列网格，同一张照片缩回成其中一格 → ③联络单式缩略图墙，按系列分栏，标注“14 plates”。手法：滚动不移动页面，只改变缩放层级；底部刻度尺显示“1920 px ×86”到“384 px ×19”的读数；全站用等宽小字、宽字距的导航。",
+      "en": "Idea: Scrolling is a camera pulling back, from one photo to its series and then to the whole archive. Elements: ① a full-bleed plate of plants behind frosted glass, captioned \"未必の故意 第12回 — 14/14\" and \"2026.12.01 · serial\", with \"scroll — pull back\" at the centre → ② a grid of the series on off-white, where the same plate shrinks to one cell → ③ a contact-sheet wall of thumbnails in series columns, captioned \"14 plates\". Technique: scroll changes the zoom level instead of moving the page; a tick-mark ruler reads \"1920 px ×86\" down to \"384 px ×19\"; small, wide-tracked monospace type is used throughout."
+    },
+    "application": {
+      "zh": "摄影或作品档案站：把滚动映射成缩放层级，配一把刻度尺显示当前比例",
+      "en": "Photo or portfolio archives: map scroll to zoom level, from one image to the full contact sheet, with a ruler showing the scale"
+    },
+    "publisher": "Kai Tamaki",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T07:00:52.615Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/kai-tamaki/"
+  },
+  {
+    "id": "band5051",
+    "name": "5051",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://band5051.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把朋克乐队官网做成一段像素游戏公路旅行，滚动就是赶路。素材：①沙漠黄昏，红色像素大字\"5051\"，\"Punk rock from Belarus · Est. in 2019\"，三名穿运动服的像素团员，顶部有像素化的 YouTube/Instagram/Facebook 图标 → ②砖墙作为转场，进入夜晚城市 → ③\"THE BAND\"，楼群中的相框照片介绍 Sasha（贝斯）和 Ivan（主唱/吉他）。手法：鼠标滚轮驱动横向卷轴，团员精灵固定在路面上，背景不断切换；底部砖纹 HUD 放\"Sound off\"\"Hints\"和\"Secrets 0/6 – explore the road trip\"；真人照片装在像素画框里，和精灵造型对应。",
+      "en": "Idea: A punk band's site built as a pixel-game road trip, where scrolling is travelling. Elements: ① desert dusk, red pixel \"5051\", \"Punk rock from Belarus · Est. in 2019\", three tracksuited sprites, pixel YouTube/Instagram/Facebook icons → ② a brick wall wipes to a night city → ③ \"THE BAND\": framed photos of Sasha (Bass) and Ivan (Vocals / Guitar) among the towers. Technique: The wheel drives a horizontal scroll while the sprites stay on the road and the scenery changes; a brick HUD holds \"Sound off\", \"Hints\" and \"Secrets 0/6 – explore the road trip\"; real photos sit in pixel frames and match the sprites' outfits."
+    },
+    "application": {
+      "zh": "乐队或活动官网：把纵向滚动映射成横向关卡，再加一个彩蛋计数器，让浏览变成探索。",
+      "en": "Band or event sites: turn vertical scroll into a sideways game level and add a secrets counter so browsing becomes exploring."
+    },
+    "publisher": "5051",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-16",
+    "addedAt": "2026-12-16T07:00:52.615Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://siiimple.com/5051-2/"
   }
 ];
 

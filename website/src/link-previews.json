@@ -1414,5 +1414,32 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-15"
+  },
+  "aveen": {
+    "image": "https://aveen.co/og.png",
+    "title": "Aveen — Landing Page Studio",
+    "description": "A boutique landing page and marketing website studio. We craft distinctive digital experiences with bespoke design and custom frontend engineering.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-16"
+  },
+  "kaitamaki": {
+    "image": "https://kaitamaki.com/og/site.jpg",
+    "title": "田巻 海 — 写真家 | Kai Tamaki, Photographer, Tokyo",
+    "description": "田巻海（Kai Tamaki）— 東京を拠点とする写真家。広告・音楽・展示の撮影と、個人作品のアーカイブ。",
+    "lang": "ja",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-16"
+  },
+  "band5051": {
+    "image": "https://rock-band-site.vercel.app/images/og-image.png",
+    "title": "5051 — Punk Rock Band",
+    "description": "A pixel-art journey through NYC with a 3-piece punk band. Horizontal scroll, hidden secrets, 8-bit sound — built for rockers and explorers.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-16"
   }
 }
