@@ -4570,6 +4570,145 @@
         "handle": "junkiyoshi",
         "likes": 63
       }
+    },
+    {
+      "id": "x-2130256073059955014",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and published by the owner: 煮るヴァーナ",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2130256073059955014",
+        "url": "https://x.com/pocadama_poca/status/2130256073059955014",
+        "handle": "pocadama_poca",
+        "likes": 144
+      }
+    },
+    {
+      "id": "x-2130235761719161146",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and published by the owner: 恍惚",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2130235761719161146",
+        "url": "https://x.com/nishi024_/status/2130235761719161146",
+        "handle": "nishi024_",
+        "likes": 47
+      }
+    },
+    {
+      "id": "x-2131706048168046900",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended (a common fintech flow, originality 3): desdivj",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2131706048168046900",
+        "url": "https://x.com/desdivj/status/2131706048168046900",
+        "handle": "desdivj",
+        "likes": 644
+      }
+    },
+    {
+      "id": "x-2130510926906552545",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended (a familiar shared-element pattern, originality 3): its_sasikanth",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2130510926906552545",
+        "url": "https://x.com/its_sasikanth/status/2130510926906552545",
+        "handle": "its_sasikanth",
+        "likes": 119
+      }
+    },
+    {
+      "id": "x-2129444346395021759",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended, no reason given: XAFODIAN",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2129444346395021759",
+        "url": "https://x.com/XAFODIAN/status/2129444346395021759",
+        "handle": "XAFODIAN",
+        "likes": 109
+      }
+    },
+    {
+      "id": "x-2132115432505323747",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended (a game UI with a crowded HUD, hierarchy 3): ichika_czn",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2132115432505323747",
+        "url": "https://x.com/ichika_czn/status/2132115432505323747",
+        "handle": "ichika_czn",
+        "likes": 1065
+      }
+    },
+    {
+      "id": "x-2131776178218561556",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published by design-motion batch 10 (#497) at an accept score (35/45) and taken back by the owner before merge: a model output showcase (the post names the model), not the maker's own design craft: matteodotsui",
+      "labelSource": "owner 2026-12-16 (takedown, design-motion batch 10)",
+      "candidate": {
+        "id": "2131776178218561556",
+        "url": "https://x.com/matteodotsui/status/2131776178218561556",
+        "handle": "matteodotsui",
+        "likes": 12947
+      }
+    },
+    {
+      "id": "site-minimalgallery-julierichoz-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#496, 29/45) and rejected by the owner, as recommended: common patterns, no memorable idea",
+      "labelSource": "owner 2026-12-16 (review band, #496 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-julierichoz-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/julie-richoz/",
+        "link": "https://julierichoz.com/",
+        "title": "Julie Richoz"
+      }
+    },
+    {
+      "id": "site-mindsparkle-equinox-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#496, 31/45) and rejected by the owner, as recommended: common patterns, no memorable idea",
+      "labelSource": "owner 2026-12-16 (review band, #496 gallery run)",
+      "candidate": {
+        "id": "mindsparkle-equinox-com",
+        "source": "mindsparkle",
+        "sourceName": "Mindsparkle Mag",
+        "url": "https://mindsparklemag.com/website/equinox",
+        "link": "https://www.equinox.com/",
+        "title": "Equinox"
+      }
     }
   ]
 }

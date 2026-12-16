@@ -93,6 +93,23 @@
 
 2026-12-07 维护者把 AI 设计素材第四批（#424）和 AI 静物那批（#427）待审的 16 条全部收下（记录见 `docs/research/2026-12-07-review-band-approvals.md`），`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)"`，都是收、不是校准样本：Behance 14 条（ÔBJEKT 33、AMBR. 33、The Botanical Lie 33、Porcelain Palace 33、Chatty 32、kelpa. 32、Appetite for Gold 32、Precious Margarita 32、Kamakura 31、LAVARIUM 30、Rouge Absolu 30、AirPods Kintsugi 30、AETHERIA 29、VÄLI 28），测试集第一次有 `behance` 来源，基准测试还筛不了它，跑的时候跳过；X 2 条（Snatch 启动页 32，产品界面标准；Dari_Designs 的 Dry gin 第 2 张 33）。Chatty 和 Snatch 用产品界面标准，其余用设计标准。
 
+2026-12-16 维护者按建议拍板设计与动效第十批（#497）和画廊周任务（#496），都是 `labelStatus: "confirmed"`：
+- 第十批够线、只因超过目标没发布的 6 条 X 帖子，`labelSource: "owner 2026-12-16 (held accepts, design-motion batch 10)"`：
+  - 收 2 条，都是作字：ポカダマ（@pocadama_poca）的「煮るヴァーナ」，36/45；おーにし（@nishi024_）的「恍惚」，36/45。
+  - 拒 4 条：
+    - desdivj 的 rewallet，常见的金融流程，原创度 3。
+    - its_sasikanth 的 Twine 转场，常见的共享元素模式，原创度 3。
+    - XAFODIAN 的 Phantom Runway，没给理由。
+    - ichika_czn 的 REWIND TAPE，顶部 HUD 挤，层级 3。
+  - desdivj 和 its_sasikanth 用的是产品界面标准。
+- 第十批已发布的 matteodotsui 暗色模式开关（35/45，产品界面标准）在合并前撤下，`labelSource: "owner 2026-12-16 (takedown, design-motion batch 10)"`。撤下理由：这是模型输出的展示（帖子写明了模型名），不是作者本人的设计功夫。
+- 画廊周任务待审的 2 个网站拒，理由是常见做法、没有让人记住的想法，`labelSource: "owner 2026-12-16 (review band, #496 gallery run)"`：
+  - Julie Richoz（Minimal Gallery，29/45）
+  - Equinox（Mindsparkle Mag，31/45）
+- 同一画廊任务收的 Aveen 保留。
+
+测试集 292 条：设计 156、产品界面 54、视频 82。
+
 2026-12-16 维护者拍板设计与动效第九批（#494）待审的 15 条 X 帖子，`labelStatus: "confirmed"`：
 - 够线、只因超过目标没发布的 6 条，`labelSource: "owner 2026-12-16 (held accepts, design-motion batch 9)"`：
   - 收 1 条：佐野（@_sn_design）的作字「雪」，36/45。
@@ -157,7 +174,18 @@ The material standard approved by the owner on 2026-11-28 (source: the Claude do
 - **Portfolio posts** (Dribbble, Behance, Figma Community; owner 2026-12-04, `docs/research/2026-12-04-portfolio-posts.md`) use the design rubric in `threads-publish.mjs` without opening the post page. The lead carries the recorded `portfolio` fields (maker, profile, cover) and the maker's description. The script downloads the cover once and scores it as one still picture (`STILL_INPUT`: "page" reads as "the work", and hierarchy is how the picture reads). Thresholds and vetoes are unchanged, and `ai` follows the maker's own words.
 - The model returns a veto list or a 1–5 score with a one-line reason per dimension; the code computes the weighted total, floors and band. Scores and reasons are stored in the inbox row as `screening`, not shown on the site. The document's calibration items are in the prompts, plus three owner-confirmed accepts added 2026-12-03 (jameygannon's AI logo explorations, Dari_Designs' bloom packaging, Truly Type). A platform video scored from a poster or small frames takes the AI evidence recorded when it was found or added (`aiEvidence`), so a poster that does not look AI-made is not rejected as out of scope.
 - **Review band**: rows are kept as `review` with the card they would publish (`draft`, plus `draftPreview` for sites) and listed one line each under "Held for review" in the weekly pull request. The owner replies 收 (accept) or 拒 (reject) per id; `node website/scripts/review-queue.mjs accept|reject <id>` applies it (`list` shows the queue). A week with only review items still opens a pull request.
-- **Benchmark set**: `website/content/benchmark.json`, 283 real items as of 2026-12-16 (inbox rows and batch records; design 150, product UI 51, video 82). On 2026-12-16 the owner settled the 15 X posts that design-motion batch 9 (#494) held for review:
+- **Benchmark set**: `website/content/benchmark.json`, 292 real items as of 2026-12-16 (inbox rows and batch records; design 156, product UI 54, video 82). Later on 2026-12-16 the owner took the recommendations for design-motion batch 10 (#497) and the #496 gallery run:
+  - **Held accepts** (`owner 2026-12-16 (held accepts, design-motion batch 10)`). Six X posts were held at accept scores only because the batch reached its target.
+    - Accepted: the lettering pieces 煮るヴァーナ by @pocadama_poca (36/45) and 恍惚 by @nishi024_ (36/45).
+    - Rejected:
+      - rewallet by desdivj (product rubric): a common fintech flow, originality 3.
+      - Twine by its_sasikanth (product rubric): a familiar shared-element pattern, originality 3.
+      - Phantom Runway by XAFODIAN: no reason given.
+      - REWIND TAPE by ichika_czn: a crowded HUD, hierarchy 3.
+  - **Takedown** (`owner 2026-12-16 (takedown, design-motion batch 10)`). The matteodotsui dark mode toggle (35/45, product rubric) was published by the batch and taken back before merge. It is a model output showcase, since the post names the model, and not the maker's own design craft.
+  - **Gallery review band** (`owner 2026-12-16 (review band, #496 gallery run)`). Two sites were rejected as common patterns with no memorable idea: Julie Richoz (Minimal Gallery, 29/45) and Equinox (Mindsparkle Mag, 31/45). Aveen, accepted by the same run, stays.
+
+  Earlier on 2026-12-16 the owner settled the 15 X posts that design-motion batch 9 (#494) held for review:
   - Six were held at accept scores only because the batch reached its target (`labelSource: "owner 2026-12-16 (held accepts, design-motion batch 9)"`). The owner accepted 雪 by @_sn_design (36/45) and rejected the other five with no reason given. One of the five is CorentinBerndu, whose gallery shows fashion portraits of real models that the maker did not shoot.
   - All nine review-band rows (29–33) were rejected with no reason given (`owner 2026-12-16 (review band, design-motion batch 9)`). One of them, uixamjad, was scored on the product rubric.
 

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T03:43:23.363Z",
+  "updatedAt": "2026-12-16T14:08:15.133Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -23267,6 +23267,2135 @@
         "reason": "Score 39/45 → accept. Weakest: clarity 4 (Each track has one plain label ('Swipe to confirm', 'Swipe to pay $4.50', 'Swipe to delete'), a clear handle on the left and a one-word end state; the heavy textures pull a little attention away from the text.); interaction 4 (The swipe acts out the result (zipping shut, dropping in a coin, rubbing out the label), and the label changes colour or is erased as the handle passes, so progress shows under your finger; the detail is partly decoration.)",
         "input": "27-second video at 2408x2160: a 3×3 sheet of nine frames, plus close crops of the zipper, token and eraser buttons; no audio track",
         "by": "owner pick 2026-12-16, scored with screening-rubric.mjs product rubric (rubricFor: Interaction with a button control)"
+      }
+    },
+    {
+      "id": "2129972977001451794",
+      "url": "https://x.com/Arrojo_dibuja/status/2129972977001451794",
+      "handle": "Arrojo_dibuja",
+      "author": "Carlos Arrojo",
+      "publishedAt": "2026-12-07",
+      "likes": 960,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-arrojo_dibuja-451794-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: a crouching tiger built from parallel racetrack stripes, so the stripes are both the markings and the drawing itself, and the print is die-cut to the animal's outline."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Stripe widths and spacing stay even, the curves turn cleanly, and the white gaps that separate overlapping limbs are exact; the letterpress die-cuts keep every detail."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Builds the tiger from concentric U-shaped stripes, a fresh take on the geometric animal that steers clear of the usual flat-vector look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The face sits at the centre of the stripe loops and pulls the eye at once; the panels read clearly as sketch, then vector, then print."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "The pencil sketch, the vector art and the die-cut card share one stripe language and one yellow-and-black palette."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Shows how to let a pattern's lines draw the figure's form and overlaps, and how to plan the outline for a die-cut print."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 40/45 → accept. Weakest: concept 4 (One clear idea: a crouching tiger built from parallel racetrack stripes, so the stripes are both the markings and the drawing itself, and the print is die-cut to the animal's outline.); originality 4 (Builds the tiger from concentric U-shaped stripes, a fresh take on the geometric animal that steers clear of the usual flat-vector look.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132061698056175779",
+      "url": "https://x.com/cosydesign/status/2132061698056175779",
+      "handle": "cosydesign",
+      "author": "さとうコージィ",
+      "publishedAt": "2026-12-13",
+      "likes": 291,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-cosydesign-175779-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A plum blossom drawn as a petal being folded by hand says 'handmade ume work' in one mark."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "Even monoline curves, a carefully spaced vertical Mincho lockup and tracked Latin hold up from the logo sheet down to embroidery."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The inner strokes turn a traditional ume-mon into a gesture of wrapping, and the bonus 編屋 mark weaves its kanji into a grid."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The lockup carries onto a paper bag, noren, apron, cup, door glass and acrylic sign, and the flower outline even becomes the shape of a wooden tray."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One crimson, one line weight and one vertical lockup run across every application shown."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away pairing vertical kanji with horizontal Latin, using a small seal as the accent, and turning the mark's outline into a physical object."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 38/45 → accept. Weakest: concept 4 (A plum blossom drawn as a petal being folded by hand says 'handmade ume work' in one mark.); originality 4 (The inner strokes turn a traditional ume-mon into a gesture of wrapping, and the bonus 編屋 mark weaves its kanji into a grid.)",
+        "input": "the post's 4 of 11 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130980858232234046",
+      "url": "https://x.com/ymnkazs/status/2130980858232234046",
+      "handle": "ymnkazs",
+      "author": "後藤 拓磨",
+      "publishedAt": "2026-12-10",
+      "likes": 74,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-ymnkazs-234046-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: the nine formal kanji numerals 壱–玖 redrawn as one family of heavy, sliced letterforms, each on its own colour tile."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The cuts, the curved counters and the ink traps are controlled and the weight is even across all nine; the tiny captions and number badges are placed with care."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Blade-like diagonal cuts and swashes that pierce dense black-weight kanji are a fresh lettering language, not a stock display face."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The 3×3 grid reads at once: a big glyph first, then a small badge, then a caption line at the bottom of each tile."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "A four-colour palette swapped between figure and ground, the same stroke logic and the same caption layout tie all nine tiles together."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: carve negative diagonal slices through heavy strokes to give them speed, and swap a limited palette between figure and ground across a set."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 37/45 → accept. Weakest: concept 4 (One clear idea: the nine formal kanji numerals 壱–玖 redrawn as one family of heavy, sliced letterforms, each on its own colour tile.); craft 4 (The cuts, the curved counters and the ink traps are controlled and the weight is even across all nine; the tiny captions and number badges are placed with care.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129945302228668679",
+      "url": "https://x.com/Tora_takk/status/2129945302228668679",
+      "handle": "Tora_takk",
+      "author": "TORA.",
+      "publishedAt": "2026-12-07",
+      "likes": 107,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-tora_takk-668679-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The word 情熱 (passion) is drawn with sharp blade-like wedges and a swelling wave in place of 熱's four fire dots, so the letterforms themselves feel charged."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The hairline horizontals, heavy verticals and tapered diagonals are well controlled and the counters are evenly balanced, though some joins are hard to judge at this size."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "It mixes a high-contrast serif with bold simplification: the 忄 radical becomes one long spike and 熱's four dots merge into one curve, a fresh take on 作字 rather than a stock font."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The blue word reads at once against the flat grey, with the small 'PASSION' caption and the edge crosshairs clearly secondary."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both characters share the same contrast, wedge serifs and curve logic, so the pair reads as one family."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves worth taking: merge repeated strokes such as 灬 into one expressive gesture, and stretch a single stroke into a long diagonal to drive the word's energy."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The word 情熱 (passion) is drawn with sharp blade-like wedges and a swelling wave in place of 熱's four fire dots, so the letterforms themselves feel charged.); craft 4 (The hairline horizontals, heavy verticals and tapered diagonals are well controlled and the counters are evenly balanced, though some joins are hard to judge at this size.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128096866424565884",
+      "url": "https://x.com/ittyan_DESIGN/status/2128096866424565884",
+      "handle": "ittyan_DESIGN",
+      "author": "ITK",
+      "publishedAt": "2026-12-02",
+      "likes": 45,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-ittyan_design-565884-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "'Blue residual heat' is played out literally: a cool blue field and slabs of white type with flames and a thermometer still burning above them."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The custom katakana and kanji are deliberately built, with consistent outlines, a misregistered print texture and carefully placed small type, though the lower block is dense."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The lettering is drawn from scratch: italic striped katakana sit over stacked monolithic kanji slabs with icicle-like cuts, a clear personal language."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The giant title reads first, then the side caption and the small English and chemical-formula notes."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "A four-colour palette (blue, red, green, white) and one black outline weight hold the whole sheet together."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to build letterforms from striped bands and slabs, and how to carry a theme with small pictograms and annotations."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 ('Blue residual heat' is played out literally: a cool blue field and slabs of white type with flames and a thermometer still burning above them.); craft 4 (The custom katakana and kanji are deliberately built, with consistent outlines, a misregistered print texture and carefully placed small type, though the lower block is dense.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132786482310156673",
+      "url": "https://x.com/mvtchayam/status/2132786482310156673",
+      "handle": "mvtchayam",
+      "author": "yam",
+      "publishedAt": "2026-12-15",
+      "likes": 90,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-mvtchayam-156673-01",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 1; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A cute bunny girl laid out in a coffin made like a cake with piped cream, under the title 'Ragaku Disantap' ('my body is eaten'): a sweet surface with a morbid, dessert-as-funeral idea that you remember."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A single pink halftone pass gives you volume through dot size alone: the cream dollops, lace frills and the wood-grain cake sides all read clearly, and the print-shop photo shows the run printed cleanly and consistently."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "It mixes rubber-hose cartoon faces with Victorian lace and a coffin-shaped cake in one fluorescent ink, a mix you don't often see in screenprint."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The coffin shape frames the figure symmetrically, so your eye goes to the smiling face first, then the clasped hands, then the long legs, then the cream border."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One ink, one dot screen and one line weight across the figure and the frame. The prints on the table match the finished piece."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to model form in a single colour with graded halftone, and how to turn a funeral object into a dessert by swapping its materials (cream piping for coffin trim)."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A cute bunny girl laid out in a coffin made like a cake with piped cream, under the title 'Ragaku Disantap' ('my body is eaten'): a sweet surface with a morbid, dessert-as-funeral idea that you remember.); craft 4 (A single pink halftone pass gives you volume through dot size alone: the cream dollops, lace frills and the wood-grain cake sides all read clearly, and the print-shop photo shows the run printed cleanly and consistently.)",
+        "input": "the post's 2 of 2 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132986316765712486",
+      "url": "https://x.com/MaelieLusson/status/2132986316765712486",
+      "handle": "MaelieLusson",
+      "author": "Maëlie",
+      "publishedAt": "2026-12-15",
+      "likes": 131,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-maelielusson-712486-02",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "note": "One entry for picture 2; the notes describe the post's pictures.",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through the set: a curly calligraphic monogram and modern UI cards sitting on top of classical oil paintings, so an AI shopping agent feels like a cultured curator rather than a tech tool."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The monogram's swashes are even, the light serif headlines are well spaced, and the pill tags and rounded cards are consistent; a 'Wiew demo' typo and a generic chat widget hold it back from a 5."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Putting an AI product on museum-style landscape and harbour paintings instead of the usual gradients is an uncommon, memorable choice for the category."
+          },
+          "extensibility": {
+            "score": 4,
+            "reason": "The mark and the system carry from a hero card to a chat widget's 'Powered by' line to price tags on a photo, so it already works across scales and surfaces."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Muted earth tones, the light serif, outlined pills and the swash monogram repeat in all four frames, clearly by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: use painted art as a warm backdrop for an AI brand, and let one ornate monogram sit against plain sans UI so the brand shows even at small sizes."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea runs through the set: a curly calligraphic monogram and modern UI cards sitting on top of classical oil paintings, so an AI shopping agent feels like a cultured curator rather than a tech tool.); craft 4 (The monogram's swashes are even, the light serif headlines are well spaced, and the pill tags and rounded cards are consistent; a 'Wiew demo' typo and a generic chat widget hold it back from a 5.)",
+        "input": "the post's 4 of 6 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129717470160433387",
+      "url": "https://x.com/jeanxcrj/status/2129717470160433387",
+      "handle": "jeanxcrj",
+      "author": "Jean Chen",
+      "publishedAt": "2026-12-06",
+      "likes": 79,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-jeanxcrj-433387",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The kaleidoscope idea is clear everywhere: code brackets are mirrored around a centre into rosettes, and small pieces become a pattern, just as the theme copy says."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The brand book is tidy (Foundations, Glyphs, Pattern, Motion), the wordmark lockups are crisp and the motifs are on a pixel grid; the small body copy on the web is a little faint."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A hackathon identity whose kaleidoscope is built from bracket glyphs and pixel-stitch motifs that read like tartan and folk embroidery; we have not seen this approach before."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The logo and Register button sit at the centre of the radial hero; the theme, prizes and sponsors sections follow in a clear order."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "Blue, red, magenta and violet on near-black, the same glyph kit and the same mirrored motion run from the brand book to every web section."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away two moves: build a kaleidoscope by rotating the logo's own bracket glyph, and grow a pattern language from a few pixel modules."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 39/45 → accept. Weakest: craft 4 (The brand book is tidy (Foundations, Glyphs, Pattern, Motion), the wordmark lockups are crisp and the motifs are on a pixel grid; the small body copy on the web is a little faint.); originality 4 (A hackathon identity whose kaleidoscope is built from bracket glyphs and pixel-stitch motifs that read like tartan and folk embroidery; we have not seen this approach before.)",
+        "input": "nine frames of each of the post's 2 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129275862579339714",
+      "url": "https://x.com/builtbysasha/status/2129275862579339714",
+      "handle": "builtbysasha",
+      "author": "Sasha",
+      "publishedAt": "2026-12-05",
+      "likes": 192,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-builtbysasha-339714",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "One document, one red Shred action, and a struck-through title with \"Shredded · 3 pages\" make each state easy to read."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The document shrinks smoothly into the island, the strips fall away, and the island pill stays in system style; some middle frames look faint."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The motion shows where the file went, and Undo in the Dynamic Island brings it back the same way, making a destructive action safe to undo."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The red shred icon, the struck-through title and the island pill are used the same way in the forward and reverse motion."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: show a destructive action as a physical metaphor and put Undo in a system-level toast."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Using the Dynamic Island as the shredder's mouth is a fresh take on a delete confirmation."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: clarity 4 (One document, one red Shred action, and a struck-through title with \"Shredded · 3 pages\" make each state easy to read.); craft 4 (The document shrinks smoothly into the island, the strips fall away, and the island pill stays in system style; some middle frames look faint.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2130267468694536296",
+      "url": "https://x.com/stevelauda_/status/2130267468694536296",
+      "handle": "stevelauda_",
+      "author": "Steve Lauda",
+      "publishedAt": "2026-12-08",
+      "likes": 113,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-stevelauda_-536296",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: scrub a slider to watch an oak grow from acorn through the seasons, painted like a classical landscape."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The painterly clouds, light and foliage hold together across stages and read as oil painting rather than CG, though the phone mockup and slider are plain."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Real-time shaders imitating classical landscape painting for a growth timeline is a rare pairing, far from the stock WebGL look."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The lone tree is the clear focal point, and the single bottom slider makes it obvious what you can do."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Palette, horizon and painterly treatment stay the same while the tree, sky and stream change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: map one slider to a growth-and-season state, and build a painterly look with shaders instead of video."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: scrub a slider to watch an oak grow from acorn through the seasons, painted like a classical landscape.); craft 4 (The painterly clouds, light and foliage hold together across stages and read as oil painting rather than CG, though the phone mockup and slider are plain.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130972114207531357",
+      "url": "https://x.com/tyka_dominik/status/2130972114207531357",
+      "handle": "tyka_dominik",
+      "author": "Dominik Tyka",
+      "publishedAt": "2026-12-10",
+      "likes": 141,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-tyka_dominik-531357",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: a pair of 3D hands in a blue sweater acts out the app, from pick to snap to claim, and then holds a globe ringed with flags."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Soft rendered hands, frosted step cards and a pale off-white field are carefully balanced; the small waitlist bar and ghosted headings stay quiet."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Scrolling drives a hand-held phone demo whose giant grey heading splits apart to frame the hands; we rarely see this instead of a flat mockup."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The hands and screen draw the eye first, and short numbered cards spell out each step."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same hands, sleeve, palette and type carry from the How it works section through to the Collection section."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away two moves: a scroll-pinned hand model that acts out each step, and a heading that parts to make room for the subject."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (One clear idea: a pair of 3D hands in a blue sweater acts out the app, from pick to snap to claim, and then holds a globe ringed with flags.); craft 4 (Soft rendered hands, frosted step cards and a pale off-white field are carefully balanced; the small waitlist bar and ghosted headings stay quiet.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130354925876261175",
+      "url": "https://x.com/Der_Kevin/status/2130354925876261175",
+      "handle": "Der_Kevin",
+      "author": "KevKev",
+      "publishedAt": "2026-12-08",
+      "likes": 74,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-der_kevin-261175",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A campaign map rendered as a paper map on a wooden table makes the game's front line feel like a physical war-room object."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The hex terrain, the orange and blue faction territories, the dashed routes, the miniature buildings and the tilt-shift depth of field are all handled with care."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Turning a 2D paper map into raised diorama hex tiles in WebGL is a fresh take on a strategy-game overworld."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Saturated faction colours stand out against the faded neutral land, so the eye goes straight to the contested front."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The muted palette, the miniature props and the paper texture hold together from the wide shot to the close-up."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear takeaways: desaturating neutral territory against saturated factions, and using depth of field to make a UI map feel like a tabletop miniature."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A campaign map rendered as a paper map on a wooden table makes the game's front line feel like a physical war-room object.); craft 4 (The hex terrain, the orange and blue faction territories, the dashed routes, the miniature buildings and the tilt-shift depth of field are all handled with care.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2131776178218561556",
+      "url": "https://x.com/matteodotsui/status/2131776178218561556",
+      "handle": "matteodotsui",
+      "author": "Matteo",
+      "publishedAt": "2026-12-12",
+      "likes": 12947,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A two-icon pill with one glass knob: you can tell the state and the action at once, with the active icon bright and the inactive one faint."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Glass knob with rim highlights, thin icon strokes and a backdrop that changes with the theme are all handled with care; some glare softens the edges."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "As the knob slides, the moon wanes to an eclipse ring and turns into the sun, and the whole scene relights, so the motion shows the theme change."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same pill, knob and icon set appear in both light and dark states, each matched to its own satin backdrop."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Morphing the icon during the knob's travel, so the moon passes through an eclipse into the sun, is a move other toggles can borrow; the rest is a showpiece."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The eclipse-phase icon morph inside a liquid-glass knob is a fresh take on a very common control."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: learnability 3 (Morphing the icon during the knob's travel, so the moon passes through an eclipse into the sun, is a move other toggles can borrow; the rest is a showpiece.); clarity 4 (A two-icon pill with one glass knob: you can tell the state and the action at once, with the active icon bright and the inactive one faint.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      },
+      "reason": "Rejected by the owner after publishing (2026-12-16): a model output showcase (the post names the model, GPT-6.3 Astra), not the maker's own design craft."
+    },
+    {
+      "id": "2132486781241282925",
+      "url": "https://x.com/ivanboroja/status/2132486781241282925",
+      "handle": "ivanboroja",
+      "author": "Ivan Boroja",
+      "publishedAt": "2026-12-14",
+      "likes": 953,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-ivanboroja-282925",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One idea carries the whole hero: a glowing arc rises like a horizon and shows wireframe phone screens that resolve into the studio's real app work, then loops back."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The glow, the wireframe-to-UI fill and the light/dark scene changes are smooth and timed carefully; some small type in the frames is hard to judge."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Treating a hero glow as a portal that runs a case-study reel of wireframes turning into finished screens is a fresh take on an agency hero."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and two buttons are clear at the start and end, but the transition takes over the page in the middle."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The blue-violet glow, thin line-art and phone frames link the dark and light scenes into one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: using a hero light shape as a transition mask, and drawing a UI as a wireframe before it fills in."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The headline and two buttons are clear at the start and end, but the transition takes over the page in the middle.); concept 4 (One idea carries the whole hero: a glowing arc rises like a horizon and shows wireframe phone screens that resolve into the studio's real app work, then loops back.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130076985561162237",
+      "url": "https://x.com/susiesyli_/status/2130076985561162237",
+      "handle": "susiesyli_",
+      "author": "susie sy li",
+      "publishedAt": "2026-12-07",
+      "likes": 79,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "entry": "x-susiesyli_-162237",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through every study: each word or code snippet moves in a way that acts out what it means (ECHO repeats itself, FIELD turns into dots, code bends through glass)."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The black-and-white palette and the clean sans type are controlled throughout, and the halftone, echo and refraction effects are rendered crisply."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Live shader parameters (#define REACH, BEND, GOO) become the typography itself, which is a fresh take on kinetic type."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each frame has one word or one block of code as its focus, but as a reel of studies there is no single message to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every study uses the same monochrome palette, sans type and shader-driven distortion, so the reel reads as one system by one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away pairing one word with one distortion, and showing the shader parameters on screen as the type."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each frame has one word or one block of code as its focus, but as a reel of studies there is no single message to read.); concept 4 (One clear idea runs through every study: each word or code snippet moves in a way that acts out what it means (ECHO repeats itself, FIELD turns into dots, code bends through glass).)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2130256073059955014",
+      "url": "https://x.com/pocadama_poca/status/2130256073059955014",
+      "handle": "pocadama_poca",
+      "author": "ポカダマ | Designer",
+      "publishedAt": "2026-12-08",
+      "likes": 144,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A pun turns 'Nirvana' into 'the bliss of simmering' (煮るヴァーナ) and sets it in bold lettering over a photo of buri daikon, so the joke and the dish land together."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The custom katakana and kanji share stroke weight, flat cuts and round dot terminals, and the three lines lock into a tight block; the grain over the photo keeps the black type readable."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Hand-built lettering that swaps the voicing marks and the four fire dots of 煮 for the same round dots is a fresh take on Japanese display type, not a stock font."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The heavy black type reads first and the dish behind it explains the joke at once; the small monogram sits quietly in the bottom-right corner."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every glyph follows the same rules: square-cut strokes, round dot accents and a few curved leg strokes, all in one black on one warm, grainy photo."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can lift two moves: turn every dot-like part (dakuten, the fire radical, the small ョ) into one round dot motif, and put flat black lettering over a muted, grainy photo."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (A pun turns 'Nirvana' into 'the bliss of simmering' (煮るヴァーナ) and sets it in bold lettering over a photo of buri daikon, so the joke and the dish land together.); craft 4 (The custom katakana and kanji share stroke weight, flat cuts and round dot terminals, and the three lines lock into a tight block; the grain over the photo keeps the black type readable.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "entry": "x-pocadama_poca-955014-01"
+    },
+    {
+      "id": "2130235761719161146",
+      "url": "https://x.com/nishi024_/status/2130235761719161146",
+      "handle": "nishi024_",
+      "author": "おーにし",
+      "publishedAt": "2026-12-08",
+      "likes": 47,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "published",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The word 恍惚 (rapture, a trance-like daze) is drawn as if it were melting and swaying, so the letters themselves act out the feeling."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The flowing strokes keep a steady width and stay readable, the pink-and-yellow edge offset is restrained, and the widely spaced romaji line is centred precisely under the word. The heavy grain blurs some fine detail."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The hand-drawn 作字 (custom lettering) rebuilds the kanji parts as liquid, wave-like shapes, which goes well beyond running a distortion filter over a typeface. The grainy gradient background is the more familiar part."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The pale lettering is the first thing you see. The small, widely spaced 'koukotsu' below it gives the reading and anchors the composition."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The warm, hazy orange-to-pink grain and the slightly offset, wavering letters carry the same dreamy, overheated mood."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves are easy to take away: drawing kanji parts as flowing liquid shapes while keeping the character's skeleton readable, and adding a slight pink-and-yellow edge offset to suggest vibration."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The word 恍惚 (rapture, a trance-like daze) is drawn as if it were melting and swaying, so the letters themselves act out the feeling.); craft 4 (The flowing strokes keep a steady width and stay readable, the pink-and-yellow edge offset is restrained, and the widely spaced romaji line is centred precisely under the word. The heavy grain blurs some fine detail.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "entry": "x-nishi024_-161146-01"
+    },
+    {
+      "id": "2131706048168046900",
+      "url": "https://x.com/desdivj/status/2131706048168046900",
+      "handle": "desdivj",
+      "author": "Divan Raj",
+      "publishedAt": "2026-12-12",
+      "likes": 644,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each screen has one large figure (balance, amount, bill total) and one main action, with quiet supporting rows below."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The neutral palette, tight type scale and avatars stay deliberate across screens, with orange kept for warnings like 'Left to assign'."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "A wheel-style country picker, a 'left to assign' bar that fills as amounts go in, and a swipe-to-send pill all give clear feedback."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The send, split and onboarding screens share one system and one hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "The segmented bar that shows what is still left to split, and the slide-to-confirm send, are patterns a designer can name and reuse."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Familiar fintech flows done with care, plus touches of their own like the floating cash and the toaster illustration."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (Familiar fintech flows done with care, plus touches of their own like the floating cash and the toaster illustration.); clarity 4 (Each screen has one large figure (balance, amount, bill total) and one main action, with quiet supporting rows below.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      },
+      "reason": "Rejected by the owner from the review band: a common fintech flow with no idea of its own; originality 3. Screening said: held for review, 35/45 on the product rubric: above the accept line, held only because the batch reached its target"
+    },
+    {
+      "id": "2130510926906552545",
+      "url": "https://x.com/its_sasikanth/status/2130510926906552545",
+      "handle": "its_sasikanth",
+      "author": "Sasikanth",
+      "publishedAt": "2026-12-09",
+      "likes": 119,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A plain reading feed (featured card, then rows with a thumbnail on the right) leads to an article screen with a big hero image, headline, byline and body, so both ends of the transition read at once."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The thumbnail grows smoothly into the hero while the list behind it fades and blurs, and type and spacing hold steady through the move; the frames are too small to check fine detail."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The tapped thumbnail itself becomes the article's hero, so the motion shows where the article came from, and going back reverses it into the list."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same reveal works for all three articles (the Anthropic card, the HomeView row and the NASA row), always in the same lavender reading theme."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A shared-element transition with a dimmed, blurred background is a pattern you can name and reuse anywhere a list opens into a detail screen."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "A familiar shared-element pattern, done better than the default crossfade and container transform."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (A familiar shared-element pattern, done better than the default crossfade and container transform.); clarity 4 (A plain reading feed (featured card, then rows with a thumbnail on the right) leads to an article screen with a big hero image, headline, byline and body, so both ends of the transition read at once.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      },
+      "reason": "Rejected by the owner from the review band: a familiar shared-element pattern; originality 3. Screening said: held for review, 35/45 on the product rubric: above the accept line, held only because the batch reached its target"
+    },
+    {
+      "id": "2129444346395021759",
+      "url": "https://x.com/XAFODIAN/status/2129444346395021759",
+      "handle": "XAFODIAN",
+      "author": "xar",
+      "publishedAt": "2026-12-06",
+      "likes": 109,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through every frame: invisible models walk a runway, so the fabric alone carries the body, the walk and the show."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The cloth folds, swirls and drapes convincingly over the hidden bodies, under restrained runway lighting with clean edge glow. The plain stage geometry and small footer UI are serviceable but basic."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Cloth simulation usually stays a tech demo. Staging it as a couture show with empty garments walking is a fresh framing."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The lit runway leads the eye to each draped figure. The footer labels and URL are tiny and secondary."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The dark stage, warm edge lights and white backdrop door stay the same as the plaid, orange satin, silver, patterned and pink fabrics take turns."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: let the material define an absent form, and use a familiar setting (a runway) to give a simulation a story."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The lit runway leads the eye to each draped figure. The footer labels and URL are tiny and secondary.); concept 4 (One clear idea runs through every frame: invisible models walk a runway, so the fabric alone carries the body, the walk and the show.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "reason": "Rejected by the owner from the review band. Screening said: held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target"
+    },
+    {
+      "id": "2132115432505323747",
+      "url": "https://x.com/ichika_czn/status/2132115432505323747",
+      "handle": "ichika_czn",
+      "author": "ichika",
+      "publishedAt": "2026-12-13",
+      "likes": 1065,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The rewind-tape idea runs through the whole UI: the AP gauge is a cassette reel with a ◀◀ icon, clocks recur, and the turn-skip moment uses a clock face."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The manga line art, star-burst damage numbers and slanted banners are tightly finished, though the dense HUD is cramped at the edges."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A comic-panel purple-on-black card battle UI with a cassette motif looks nothing like a stock card-game kit."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The hand, AP and turn-end button are readable, but the top HUD and busy art compete for attention."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One purple, white and black palette and one slanted, angular shape language carry through cards, banners, numbers and the clock."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: the theme built into the HUD widgets, and screen-desaturation flashes with a star-burst number for each hit."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The hand, AP and turn-end button are readable, but the top HUD and busy art compete for attention.); concept 4 (The rewind-tape idea runs through the whole UI: the AP gauge is a cassette reel with a ◀◀ icon, clocks recur, and the turn-skip moment uses a clock face.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      },
+      "reason": "Rejected by the owner from the review band: a game UI with a crowded HUD; hierarchy 3. Screening said: held for review, 35/45 on the design rubric: above the accept line, held only because the batch reached its target"
+    },
+    {
+      "id": "2128968105523282176",
+      "url": "https://x.com/Blueroooo/status/2128968105523282176",
+      "handle": "Blueroooo",
+      "author": "Blueroo",
+      "publishedAt": "2026-12-04",
+      "likes": 68,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 35/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Each print rests on one simple, memorable idea: Chatter crowds dozens of doodle birds into two arched masses that merge in a dense middle, Movie Night repeats one dog head in rows, and Summer Sky puts one strolling dog on a field of blue."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Single-colour screen printing on deckle-edged paper, with linework that stays even across a crowded sheet; the ink gaps and one doubled head read as the marks of a hand-pulled print, not as mistakes."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A personal doodle language of minimal line birds and an M-eared dog that reads as one recognisable hand, not a stock illustration style."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Summer Sky has one clear focal figure; Chatter and Movie Night are all-over patterns that you read as texture first and then up close, which suits them but gives no clear first thing to look at."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same cobalt blue, cream paper, handwritten title at bottom left and signature at bottom right, and one character vocabulary across all three prints."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away several moves: shape a crowd of small glyphs into one large silhouette, let small variations in a repeated motif carry the rhythm, and reverse a figure out of a dragged ink field."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Summer Sky has one clear focal figure; Chatter and Movie Night are all-over patterns that you read as texture first and then up close, which suits them but gives no clear first thing to look at.); concept 4 (Each print rests on one simple, memorable idea: Chatter crowds dozens of doodle birds into two arched masses that merge in a dense middle, Movie Night repeats one dog head in rows, and Summer Sky puts one strolling dog on a field of blue.)",
+        "input": "the post's 4 of 4 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128504531046818157",
+      "url": "https://x.com/ArjunGfx/status/2128504531046818157",
+      "handle": "ArjunGfx",
+      "author": "Arjun",
+      "publishedAt": "2026-12-03",
+      "likes": 182,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 34/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A hand pressed against frosted glass is the 'shadow' itself asking to be befriended, so the picture and the copy make one idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The grain is even, and the small right-aligned type block sits exactly on the edge of the blur, with each line set deliberately."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Grainy black-and-white image with small Swiss type is a familiar poster-series look, though the copy gives it its own angle."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The eye goes to the hand first, then to the bold question beside it, then to the small credits."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One palette, one sans family and one grain texture hold the whole sheet together."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows how to set a tiny, dense type block in the negative space of a blurred image and how to let grain do the mood."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (Grainy black-and-white image with small Swiss type is a familiar poster-series look, though the copy gives it its own angle.); concept 4 (A hand pressed against frosted glass is the 'shadow' itself asking to be befriended, so the picture and the copy make one idea.)",
+        "input": "the post's 2 of 2 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132565254454280315",
+      "url": "https://x.com/seyiProducts/status/2132565254454280315",
+      "handle": "seyiProducts",
+      "author": "Seyi 777 🎨",
+      "publishedAt": "2026-12-14",
+      "likes": 513,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 35/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each screen has one main thing: a large focus timer, a 'Today' grid of four metric cards, a big run countdown and then distance in large type, with one black primary button on each."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "One set of rounded cards, bold numbers with small labels and soft 3D objects across all three flows; at this frame size the small type and icons can't be checked close up."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The water fill rises after a tap, the focus object can be swapped from a bottom sheet without leaving the timer, and a 3-2-1 countdown with Cancel and Skip comes before the live run map."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The focus, health and run screens share one type scale, card style, black pill buttons and the same tab bar, so they read as one product."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Reusable moves: a 3-2-1 countdown you can skip before tracking starts, a chosen object standing in for the timer, and a liquid fill as feedback when you log water."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Familiar health-dashboard and run-tracker layouts, made personal by the hourglass and cassette objects and the oversized countdown numbers."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (Familiar health-dashboard and run-tracker layouts, made personal by the hourglass and cassette objects and the oversized countdown numbers.); clarity 4 (Each screen has one main thing: a large focus timer, a 'Today' grid of four metric cards, a big run countdown and then distance in large type, with one black primary button on each.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2131773572469469456",
+      "url": "https://x.com/AdityaSur11/status/2131773572469469456",
+      "handle": "AdityaSur11",
+      "author": "Adi",
+      "publishedAt": "2026-12-12",
+      "likes": 193,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 35/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The attachment stack is easy to read: a name and file size on each row, sitting above the 'Hi' bubble it belongs to, and the full-screen viewer shows one image with a thumbnail strip underneath."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Rows have the same spacing, the thumbnails are small and rounded, and the chat dims behind the expanding image; the type is quiet and consistent."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The collapsed stack fans out into a list and a tapped thumbnail grows into a full-screen viewer, so the motion shows where each image comes from and where it goes back to."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The stack, the list rows and the viewer's thumbnail strip use the same thumbnails and the same calm white style throughout."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A designer can take away a stacked-attachments-to-list fan-out and a shared-element transition from thumbnail to viewer."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Familiar chat attachment patterns, but the stacked-card fan-out is done with more care than usual."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (Familiar chat attachment patterns, but the stacked-card fan-out is done with more care than usual.); clarity 4 (The attachment stack is easy to read: a name and file size on each row, sitting above the 'Hi' bubble it belongs to, and the full-screen viewer shows one image with a thumbnail strip underneath.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2131327778423472140",
+      "url": "https://x.com/Designer_Elo/status/2131327778423472140",
+      "handle": "Designer_Elo",
+      "author": "Designer Elo",
+      "publishedAt": "2026-12-11",
+      "likes": 869,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 35/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Big month and day headings, one illustrated card per event with title and time, and reminder choices in a focused bottom sheet make each screen's purpose plain."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Bold type, rounded cards and one illustration style hold together; the small labels in the year grid and the strip-transition frames are hard to judge at this size."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "The month cover shrinks into the year grid and a card opens into a detail view with reminder sheets, so each motion shows where you are; only one event is swapped in the day list."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Covers, event cards and sheets share one palette, type and illustration hand across the month, year, day and detail views."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Illustrated covers as navigation anchors and a reminder sheet tinted to the event's colour are reusable ideas, but the core patterns are familiar calendar ones."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Giving every month and event its own drawing, and slicing the cover into strips between months, is an uncommon take on a calendar."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: learnability 3 (Illustrated covers as navigation anchors and a reminder sheet tinted to the event's colour are reusable ideas, but the core patterns are familiar calendar ones.); clarity 4 (Big month and day headings, one illustrated card per event with title and time, and reminder choices in a focused bottom sheet make each screen's purpose plain.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2127766966035476922",
+      "url": "https://x.com/MotionLonelines/status/2127766966035476922",
+      "handle": "MotionLonelines",
+      "author": "Angga Motion",
+      "publishedAt": "2026-12-01",
+      "likes": 151,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 35/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A breakable portfolio hero: the 3D mascot, robot kiosk and props are toys the visitor smashes into pixel debris, an invitation that matches \"Break it\"."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The Blender renders sit cleanly in Rive on a tidy cobalt grid, and the pixel-shatter transition reads well, though the small mono UI text is hard to judge."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Destroying the hero objects into square particles is an unusual portfolio interaction rather than a stock 3D landing page."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The wordmark and one button anchor the page, but the small corner copy and the scattered props compete for attention."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Cobalt, white mono type and the toy-like 3D props hold together from the Blender scene through the shattered state and the work grid."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "It shows a clear pipeline: pre-render 3D in Blender, then bring it into Rive for state-driven, breakable interaction."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (The wordmark and one button anchor the page, but the small corner copy and the scattered props compete for attention.); concept 4 (A breakable portfolio hero: the 3D mascot, robot kiosk and props are toys the visitor smashes into pixel debris, an invitation that matches \"Break it\".)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128118786746425816",
+      "url": "https://x.com/eagledev_/status/2128118786746425816",
+      "handle": "eagledev_",
+      "author": "Vighnesh Bangar",
+      "publishedAt": "2026-12-02",
+      "likes": 167,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 35/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each step is one small centred card with a step counter, one question and one primary button, so the next action is always obvious."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The dark UI keeps tight type and spacing, the agent chips and integration icons sit quietly around the card, and the dashboard fills in from skeleton states."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "Agents light up and move closer as each step is done, and finishing setup drops you into a dashboard that loads its data. The motion shows that setup is making progress."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The onboarding cards, agent chips and dashboard share one dark system, and the agents come back as named rows and markers on the dashboard."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: put the things you are configuring around a one-question wizard, show them waking up step by step, then hand off to a dashboard that fills in."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The wizard is a familiar one, but surrounding it with a constellation of agents that responds to each step is a fresh touch."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: originality 3 (The wizard is a familiar one, but surrounding it with a constellation of agents that responds to each step is a fresh touch.); clarity 4 (Each step is one small centred card with a step counter, one question and one primary button, so the next action is always obvious.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2132555348129226877",
+      "url": "https://x.com/heyyashd/status/2132555348129226877",
+      "handle": "heyyashd",
+      "author": "Yash",
+      "publishedAt": "2026-12-14",
+      "likes": 565,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 34/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Today and Schedule screens each lead with one main element (a big focus percentage, a green week strip), with task lists and a single blue primary action below, though the small text in the lists is dense."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Consistent rounded cards, a clear blue/green colour split, tidy tags and checkboxes, and bottom sheets that dim the screen behind them hold up across every state shown."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "Checking off a task moves the focus progress from 67% to 83% in place, the timer dial redraws when a duration preset is tapped, and a new block slides into the timeline after the sheet closes, so the motion shows what changed."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Both screens and their sheets share one type scale, radius, pill buttons and accent system; clearly one hand throughout."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Progress that updates from a task checkbox and a timer dial with preset chips are reusable patterns, though familiar ones."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Familiar productivity layouts (task list, week strip, timeline) with a strong colour pairing and care in the motion rather than a new treatment."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: learnability 3 (Progress that updates from a task checkbox and a timer dial with preset chips are reusable patterns, though familiar ones.); originality 3 (Familiar productivity layouts (task list, week strip, timeline) with a strong colour pairing and care in the motion rather than a new treatment.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2129323898898403437",
+      "url": "https://x.com/adolandev/status/2129323898898403437",
+      "handle": "adolandev",
+      "author": "Adolan",
+      "publishedAt": "2026-12-05",
+      "likes": 350,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 34/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16. It is also a theme for another company's product (Nous Research's Hermes Agent Desktop).",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The theme keeps Hermes's sidebar, chat and library layout readable: warm black surfaces, quiet grey labels, and blue only on the active tab, the selected nav item and the main button."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The callouts show a deliberate system: a red/green misregistration 'off by a pixel' on the wing, repeated as the same offset on the active tab and the main button, plus a matching light mode."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "The wing breathes and reacts to the cursor in the empty chat, which adds character but does not make the app easier to use; the rest is static theming."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Chats, Library, routines and the light variant all share one accent and the same riso offset, so every screen is clearly by the same hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A nameable move: carry one print-texture detail (a misregistered offset) from the hero illustration into the active and primary UI states."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A risograph-misprint motif used as the theme's state language is a treatment rarely seen in AI desktop apps."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: interaction 3 (The wing breathes and reacts to the cursor in the empty chat, which adds character but does not make the app easier to use; the rest is static theming.); clarity 4 (The theme keeps Hermes's sidebar, chat and library layout readable: warm black surfaces, quiet grey labels, and blue only on the active tab, the selected nav item and the main button.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2132121829846507708",
+      "url": "https://x.com/mizuiro_sekai_2/status/2132121829846507708",
+      "handle": "mizuiro_sekai_2",
+      "author": "莉緒(もっと！)",
+      "publishedAt": "2026-12-13",
+      "likes": 48,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 36/45, above the accept line, but not held: the batch reached its target, and after batch 9 (14 of 15 held rows rejected) the owner's coordinator asked to hold only the clearly strongest extras. Agent decision, 2026-12-16. The profile reads as a fan and band account more than a designer's, so authorship as a design practice is less clear.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The 畐 part of 福 becomes a round gourd-like creature with two eyes and a sparkle for a belly, so the word for lasting luck turns into a cute good-luck mascot."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Stroke weight stays even, the bulb-shaped stroke ends feel deliberate, and the counters and spacing between the two characters are balanced; a few joints in 永 are slightly lumpy."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Soft, liquid kanji lettering with a face hidden inside a radical is a fresh take, not an off-the-shelf rounded font."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The two big stacked characters read first, then the small spaced-out EIFUKU line with its star ornaments."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same rounded terminals, white-on-periwinkle colour and four-point star appear in the kanji, the Latin line and the ornaments."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: let a closed counter turn into a character, and give every stroke the same droplet ending so the shapes hang together."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The 畐 part of 福 becomes a round gourd-like creature with two eyes and a sparkle for a belly, so the word for lasting luck turns into a cute good-luck mascot.); craft 4 (Stroke weight stays even, the bulb-shaped stroke ends feel deliberate, and the counters and spacing between the two characters are balanced; a few joints in 永 are slightly lumpy.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132566018916807083",
+      "url": "https://x.com/OdinLovis/status/2132566018916807083",
+      "handle": "OdinLovis",
+      "author": "Lovis Odin",
+      "publishedAt": "2026-12-14",
+      "likes": 330,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 35/45, but not taken: the post announces an open-source code release (\"First, open-source clouds. Now, trees.\") by a technical artist at an AI company, closer to a tool release than a finished piece. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through it: trees that grow and move in the wind by rules taken from research, shown as 100 years in 8 seconds."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Believable lighting, sun haze and leaf masses across species, plus a clean engineering panel; a few close-ups of the foliage look busy and soft."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Rule-based tree growth and leaf mechanics rendered live in plain WebGL 2 with no engine is rarely shown, especially next to a scientific data view."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Each shot centres on one tree, but the leaf 'Bending & twist' panel appears without context, so the growth story is pieced together from the post text."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same hazy violet-and-gold sky and soft fog tie the maple, oak, birch and willow shots into one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: model leaf blades with camber, twist and a hinge angle against wind speed, and keep one shared atmosphere so many species read as one world."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 35/45 → accept. Weakest: hierarchy 3 (Each shot centres on one tree, but the leaf 'Bending & twist' panel appears without context, so the growth story is pieced together from the post text.); concept 4 (One clear idea runs through it: trees that grow and move in the wind by rules taken from research, shown as 100 years in 8 seconds.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128987714208862610",
+      "url": "https://x.com/yuta_ptv/status/2128987714208862610",
+      "handle": "yuta_ptv",
+      "author": "ゆうたONE | YutaONEfont™",
+      "publishedAt": "2026-12-04",
+      "likes": 133,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 34/45, but not taken: the post ties the typeface's release to a repost goal (\"it never got released because it didn't reach its repost goal\"), which reads as engagement bait for a font release. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A clear Y2K racing-speed idea that runs through everything: slanted wedge letterforms, a perspective tunnel grid, graffiti tags and halftone stars all push the same forward motion."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Glyph widths, the notched spurs and the offset outline shadow are steady across both alphabets, the numerals and the kana; the busy background tags compete a little with the specimen."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The angular notch cuts in the letters are distinctive, but the slanted Y2K speed letter with a stacked outline is a familiar genre right now."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The specimen reads clearly from the top down: big display word, two alphabets, numerals and kana, then the foundry mark, all on one orange and white system."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Only two colours, one outline-shadow treatment and one set of letterform rules carry through Latin, numerals and katakana."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: a hard offset outline that turns flat type into a 3D slab, and a vanishing-point grid behind a specimen so the type looks fast."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 34/45 → accept. Weakest: originality 3 (The angular notch cuts in the letters are distinctive, but the slanted Y2K speed letter with a stacked outline is a familiar genre right now.); concept 4 (A clear Y2K racing-speed idea that runs through everything: slanted wedge letterforms, a perspective tunnel grid, graffiti tags and halftone stars all push the same forward motion.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129893683038142574",
+      "url": "https://x.com/ymnkazs/status/2129893683038142574",
+      "handle": "ymnkazs",
+      "author": "後藤 拓磨",
+      "publishedAt": "2026-12-07",
+      "likes": 71,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 36/45, but one entry per maker: 01 〜 09 by the same maker (37/45) was taken instead. Agent decision, 2026-12-16.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The kanji for lacquer, 漆, is redrawn as one thick slab of lacquer red, with tapered drop-shaped cut-outs that read as liquid dripping and pooling, so form and meaning agree."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The counters are tapered with care, the stroke contrast is sharp and the solid block sits in a tight square; the small blue caption and the 'SEVEN' badge are neatly set, though the badge on the glyph is a little fussy."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The water radical becomes a sweeping ribbon and the strokes fuse into one block with only slits for counters, a bold and personal take on sakuji (custom-drawn characters)."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The red glyph dominates the open off-white field, and the caption with its bracketed (漆) sits quietly below as a secondary read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Red for the glyph, blue for the text and one grotesk for the caption make a tight two-colour system that fits a numbered series."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: cut counters as tapered drops so the character reads as liquid, and pair a heavy glyph with a tiny caption and an index badge."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 36/45 → accept. Weakest: concept 4 (The kanji for lacquer, 漆, is redrawn as one thick slab of lacquer red, with tapered drop-shaped cut-outs that read as liquid dripping and pooling, so form and meaning agree.); craft 4 (The counters are tapered with care, the stroke contrast is sharp and the solid block sits in a tight square; the small blue caption and the 'SEVEN' badge are neatly set, though the badge on the glyph is a little fussy.)",
+        "input": "the post's 1 of 1 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2125689572831154234",
+      "url": "https://x.com/MiruDaws/status/2125689572831154234",
+      "handle": "MiruDaws",
+      "author": "Miru",
+      "publishedAt": "2026-11-25",
+      "likes": 493,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 31/45 → review. Weakest: originality 2 (Very close to the now-common floating glass tab bar with a sliding pill; the custom icon fills are the only things it adds.); interaction 3 (The pill stretches from the old tab to the new one and the active item scales up slightly, so the switch reads as one motion; but it only confirms a tap and does not solve a harder usage problem.); review band (27–33), not held: the owner rejected all nine review-band rows of design-motion batch 9 (2026-12-16), so this batch holds only above-line extras. Agent decision.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "A three-item floating tab bar (Home, Activity, Account) with clear labels; a grey pill and a filled icon mark the active tab without question."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Custom line icons with filled active versions, even spacing inside a soft floating capsule, and a pill that stays smooth mid-transition; small detail is hard to judge at this frame size."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "The pill stretches from the old tab to the new one and the active item scales up slightly, so the switch reads as one motion; but it only confirms a tap and does not solve a harder usage problem."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same bar, pill and icon style appear on the map home, the account list and the empty Activity screen."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "A designer can reuse it: a selection pill that stretches between tabs, plus an outline icon that turns filled when active."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Very close to the now-common floating glass tab bar with a sliding pill; the custom icon fills are the only things it adds."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 31/45 → review. Weakest: originality 2 (Very close to the now-common floating glass tab bar with a sliding pill; the custom icon fills are the only things it adds.); interaction 3 (The pill stretches from the old tab to the new one and the active item scales up slightly, so the switch reads as one motion; but it only confirms a tap and does not solve a harder usage problem.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2127060228848128494",
+      "url": "https://x.com/Qom_1111/status/2127060228848128494",
+      "handle": "Qom_1111",
+      "author": "LeOn(サブ)",
+      "publishedAt": "2026-11-29",
+      "likes": 83,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 28/45 → review. Weakest: concept 3 (A self-aware line, 'a colour scheme you've seen somewhere', paired with a deliberately familiar mustard and teal palette gives it a small, wry idea, but it stays light.); craft 3 (The characters build in one by one with mixed sizes and land cleanly; the dashed orbits and small ornaments are tidy, though the small text and decorations are thin and the late frames barely change.); review band (27–33), not held: the owner rejected all nine review-band rows of design-motion batch 9 (2026-12-16), so this batch holds only above-line extras. Agent decision.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A self-aware line, 'a colour scheme you've seen somewhere', paired with a deliberately familiar mustard and teal palette gives it a small, wry idea, but it stays light."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The characters build in one by one with mixed sizes and land cleanly; the dashed orbits and small ornaments are tidy, though the small text and decorations are thin and the late frames barely change."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Kinetic Japanese type with a jagged frame and orbit doodles is a known poster-motion idiom, made fresher by the joke in the copy."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The huge '配色' clearly comes first and the headline sets it up, but the footer text is too small to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Two colours, one heavy gothic face and repeated circle and clover motifs hold together from the first frame to the last."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Staggered character-by-character type assembly with varied sizes, plus gradient cut-outs inside the glyph strokes, are both easy to borrow."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 28/45 → review. Weakest: concept 3 (A self-aware line, 'a colour scheme you've seen somewhere', paired with a deliberately familiar mustard and teal palette gives it a small, wry idea, but it stays light.); craft 3 (The characters build in one by one with mixed sizes and land cleanly; the dashed orbits and small ornaments are tidy, though the small text and decorations are thin and the late frames barely change.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2128903011028152659",
+      "url": "https://x.com/Ayoubka_/status/2128903011028152659",
+      "handle": "Ayoubka_",
+      "author": "Ayoub kada",
+      "publishedAt": "2026-12-04",
+      "likes": 198,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 27/45 → review. Weakest: clarity 3 (Each screen has one clear headline and a bottom button (\"Here's your day at a glance\", \"Let's get to know you\", \"Say More, connect deeper\"), but the frames are too small to check the hierarchy inside the stacked cards.); craft 3 (The gradients, rounded cards and 3D mascot look deliberate, but at this frame size the type, spacing and states can't be checked up close, so the score stays at 3.); review band (27–33), not held: the owner rejected all nine review-band rows of design-motion batch 9 (2026-12-16), so this batch holds only above-line extras. Agent decision.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 3,
+            "reason": "Each screen has one clear headline and a bottom button (\"Here's your day at a glance\", \"Let's get to know you\", \"Say More, connect deeper\"), but the frames are too small to check the hierarchy inside the stacked cards."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The gradients, rounded cards and 3D mascot look deliberate, but at this frame size the type, spacing and states can't be checked up close, so the score stays at 3."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "The owl reacting while you type your name and pick a mood on a slider is real feedback, and the cards come in one by one. Still, these are mostly entrance animations on concept screens, not a usage problem being solved."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Each app holds together on its own, but the four apps use four separate visual languages (sky photo, purple-orange gradient, dark editorial, white with avatars), so there is no shared system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "A mascot that changes expression as the user fills in a form and picks a mood is a pattern a designer can name and reuse in onboarding. The other three are mostly entrance motion."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The owl that reacts to input and the cards stacked over a landscape have some character of their own, but the gradients and avatar cluster are familiar app-concept styling."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 27/45 → review. Weakest: clarity 3 (Each screen has one clear headline and a bottom button (\"Here's your day at a glance\", \"Let's get to know you\", \"Say More, connect deeper\"), but the frames are too small to check the hierarchy inside the stacked cards.); craft 3 (The gradients, rounded cards and 3D mascot look deliberate, but at this frame size the type, spacing and states can't be checked up close, so the score stays at 3.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2130677701753323855",
+      "url": "https://x.com/UndercurrentLog/status/2130677701753323855",
+      "handle": "UndercurrentLog",
+      "author": "UndercurrentGame",
+      "publishedAt": "2026-12-09",
+      "likes": 340,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 28/45 → review. Weakest: concept 3 (A clear goal: a card-drafting combat UI where a shared track, a two-row hand and play slots feed one combo order. It is functional rather than memorable.); craft 3 (Card fanning, selection brackets and tooltips are tidy, but the type is small and dense, and the HUD over the pixel scene feels busy.); review band (27–33), not held: the owner rejected all nine review-band rows of design-motion batch 9 (2026-12-16), so this batch holds only above-line extras. Agent decision.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear goal: a card-drafting combat UI where a shared track, a two-row hand and play slots feed one combo order. It is functional rather than memorable."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Card fanning, selection brackets and tooltips are tidy, but the type is small and dense, and the HUD over the pixel scene feels busy."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The rotating two-row hand and early slotting to set combo order are fresh twists on a familiar deckbuilder layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The hand and slots read first, but the top track and the small stats compete, and the tooltips are hard to read."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Card frames, blue-steel palette and icon style hold together across the track, hand and slots."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Corner-bracket focus states and a hand fanned in two rows that rotates are worth taking away."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 28/45 → review. Weakest: concept 3 (A clear goal: a card-drafting combat UI where a shared track, a two-row hand and play slots feed one combo order. It is functional rather than memorable.); craft 3 (Card fanning, selection brackets and tooltips are tidy, but the type is small and dense, and the HUD over the pixel scene feels busy.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132479015961178245",
+      "url": "https://x.com/m_strba/status/2132479015961178245",
+      "handle": "m_strba",
+      "author": "Martin Strba",
+      "publishedAt": "2026-12-14",
+      "likes": 214,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 30/45 → review. Weakest: clarity 3 (One object on a blank phone, so it is easy to read, but no real content or task shows what the expanded island is for.); interaction 3 (The expand-and-collapse motion is smooth, but it shows no trigger, control or feedback, so it is a motion study rather than an interaction that solves a usage problem.); review band (27–33), not held: the owner rejected all nine review-band rows of design-motion batch 9 (2026-12-16), so this batch holds only above-line extras. Agent decision.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "review",
+        "total": 30,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 3,
+            "reason": "One object on a blank phone, so it is easy to read, but no real content or task shows what the expanded island is for."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The island grows into a rounded square that keeps the camera dot and its curvature, and the image fades in from grainy dark to sharp and back out cleanly."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "The expand-and-collapse motion is smooth, but it shows no trigger, control or feedback, so it is a motion study rather than an interaction that solves a usage problem."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "One single transition: the open and close mirror each other, but there is no second state or screen to compare."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "A designer can take the idea of letting an image grow out of the hardware cutout with a grain-to-sharp reveal, though it is a sketch rather than a pattern ready to reuse."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Putting a full rendered image inside the Dynamic Island, with the image itself revealed through grain, is an uncommon use of that surface."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 30/45 → review. Weakest: clarity 3 (One object on a blank phone, so it is easy to read, but no real content or task shows what the expanded island is for.); interaction 3 (The expand-and-collapse motion is smooth, but it shows no trigger, control or feedback, so it is a motion study rather than an interaction that solves a usage problem.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs product rubric)"
+      }
+    },
+    {
+      "id": "2132483533734346876",
+      "url": "https://x.com/tukino__13/status/2132483533734346876",
+      "handle": "tukino__13",
+      "author": "月野",
+      "publishedAt": "2026-12-14",
+      "likes": 80,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 29/45 → review. Weakest: concept 3 (Each piece gives its phrase a form that matches its meaning (a loose, tangled line for 想像 \"imagination\", tall rigid columns for 不眠不休 \"sleepless, restless\"), but the four do not share one idea.); craft 3 (Stroke ends and curves are mostly controlled and the monoline pieces hold together, but some joins are uneven and the label on No.01 misspells \"RAILRORD\".); review band (27–33), not held: the owner rejected all nine review-band rows of design-motion batch 9 (2026-12-16), so this batch holds only above-line extras. Agent decision.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Each piece gives its phrase a form that matches its meaning (a loose, tangled line for 想像 \"imagination\", tall rigid columns for 不眠不休 \"sleepless, restless\"), but the four do not share one idea."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Stroke ends and curves are mostly controlled and the monoline pieces hold together, but some joins are uneven and the label on No.01 misspells \"RAILRORD\"."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The pink and blue overlapping strokes in 想像 feel fresh, but the starlit monoline and the swash-serif kanji are familiar moves in Japanese custom lettering (作字)."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The lettering is centred and dominant, with a small romanisation beneath it and quiet labels in the four corners, so each card reads at once."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "One shared frame (TYPE EXPERIMENT number, credit, date) ties the set together, though each piece uses a different stroke style and palette."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves are worth taking away: building a word from one continuous rounded stroke in two colours that cross over each other, and replacing a radical with a symbol, such as the star sparkle inside 河 and 夜."
+          }
+        },
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 29/45 → review. Weakest: concept 3 (Each piece gives its phrase a form that matches its meaning (a loose, tangled line for 想像 \"imagination\", tall rigid columns for 不眠不休 \"sleepless, restless\"), but the four do not share one idea.); craft 3 (Stroke ends and curves are mostly controlled and the monoline pieces hold together, but some joins are uneven and the label on No.01 misspells \"RAILRORD\".)",
+        "input": "the post's 4 of 4 pictures at X's medium size",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2129986816308818366",
+      "url": "https://x.com/poellll/status/2129986816308818366",
+      "handle": "poellll",
+      "author": "𝔭𝔬𝔢𝔩𝔩𝔩𝔩",
+      "publishedAt": "2026-12-07",
+      "likes": 81,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Veto not-original: The post says only \"trolha typeface\" and makes no authorship claim, and the images credit the 2024 work to \"average designers\" and \"ORPHEU\", neither of which can be confirmed as @poellll, so the original author cannot be confirmed.",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Veto not-original: The post says only \"trolha typeface\" and makes no authorship claim, and the images credit the 2024 work to \"average designers\" and \"ORPHEU\", neither of which can be confirmed as @poellll, so the original author cannot be confirmed.",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2132060974249287832",
+      "url": "https://x.com/__ma_ring__/status/2132060974249287832",
+      "handle": "__ma_ring__",
+      "author": "mahoo",
+      "publishedAt": "2026-12-13",
+      "likes": 82,
+      "capturedAt": "2026-12-16T09:15:00.000Z",
+      "query": "hand-curated design and motion batch 10 (2026-12-16)",
+      "status": "rejected",
+      "reason": "Score 23/45 → reject, below the floor on craft. Weakest: craft 2 (The bouquet sits cramped in the top-left corner of a mostly empty black canvas, and the random rainbow spheres pile into a cluttered mass with no clear form or colour control.); hierarchy 2 (The awkward off-centre framing and the uniform noise of the spheres leave the eye with nothing to settle on.)",
+      "reviewedAt": "2026-12-16",
+      "decidedBy": "agent",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A bouquet built from generated wireframe spheres in a wire-mesh wrapper with a ribbon is a nice idea, but it reads as a single object study rather than an idea that sticks."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The bouquet sits cramped in the top-left corner of a mostly empty black canvas, and the random rainbow spheres pile into a cluttered mass with no clear form or colour control."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Drawing the wrapper and bow in fine line mesh is a pleasant touch, but random pastel circle-packing is a familiar p5.js look."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The awkward off-centre framing and the uniform noise of the spheres leave the eye with nothing to settle on."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The line-mesh language is consistent between the wrapper and the spheres, but the wrapper's soft pink clashes with the saturated rainbow fill."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "You can take away the stacked translucent line layers that make the wrapping paper, but the motion over time is only a slight jitter."
+          }
+        },
+        "below": [
+          "craft"
+        ],
+        "at": "2026-12-16T09:15:00.000Z",
+        "reason": "Score 23/45 → reject, below the floor on craft. Weakest: craft 2 (The bouquet sits cramped in the top-left corner of a mostly empty black canvas, and the random rainbow spheres pile into a cluttered mass with no clear form or colour control.); hierarchy 2 (The awkward off-centre framing and the uniform noise of the spheres leave the eye with nothing to settle on.)",
+        "input": "nine frames of each of the post's 1 video (3×3 sheet)",
+        "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
       }
     }
   ]
