@@ -2003,39 +2003,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-02T12:30:25+08:00"
   },
   {
-    "id": "x-jakubantalik-087424",
-    "name": "Magnetic UI",
-    "category": "practice",
-    "tag": "Web",
-    "url": "https://x.com/Jakubantalik/status/2112572046505087424",
-    "source": "link-only",
-    "focus": {
-      "zh": "帖子说明页面用手机磁力计感知磁铁靠近并做出反应；从截帧看反应很细微",
-      "en": "Per the post, the page reads the phone's magnetometer and reacts as a magnet approaches; in the frames the reaction is subtle"
-    },
-    "application": {
-      "zh": "用设备传感器做的实验性交互",
-      "en": "Experimental interaction driven by device sensors"
-    },
-    "publisher": "Jakub Antalik (@Jakubantalik)",
-    "kind": "social-post",
-    "designer": "Jakub Antalik",
-    "checkedAt": "2026-11-02",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "via": "https://recent.design/i/vfgog12-magnetic-ui-web-interaction",
-    "post": {
-      "id": "2112572046505087424",
-      "author": "Jakub Antalik",
-      "handle": "Jakubantalik",
-      "date": "2026-10-20",
-      "lang": "en",
-      "text": "Made the live Libraries website react when a magnet is nearby.",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-02T12:30:25+08:00"
-  },
-  {
     "id": "x-prekesh-025951",
     "name": "Portfolio of objects",
     "category": "practice",
@@ -4315,38 +4282,6 @@ export const inspirationItems = [
     "addedAt": "2026-11-13T11:40:00+08:00"
   },
   {
-    "id": "x-jamesjeanart-549951",
-    "name": "Hunger Games poster process",
-    "category": "practice",
-    "tag": "Poster",
-    "url": "https://x.com/JamesJeanArt/status/2119812756052549951",
-    "source": "link-only",
-    "focus": {
-      "zh": "一张电影海报的创作过程：铅笔草图里人物抱着孩子，被蝴蝶和藤蔓缠绕；iPad 上用红线勾花朵和朱鹭，参考了日本六十年代的拼贴海报；再到 Photoshop 里铺紫色天空、画金色卷发，字幕一路解释构图意图",
-      "en": "The making of a film poster: a pencil sketch of a figure cradling a child, wrapped in butterflies and vines; red linework of flowers and an ibis on the iPad, with a 1960s Japanese collage poster as reference; then a purple sky and golden curls in Photoshop, captions explaining the composition all the way"
-    },
-    "application": {
-      "zh": "叙事型海报的草图、参考与上色",
-      "en": "Sketch, reference and colour for narrative posters"
-    },
-    "publisher": "James Jean (@JamesJeanArt)",
-    "kind": "social-post",
-    "designer": "James Jean",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2119812756052549951",
-      "author": "James Jean",
-      "handle": "JamesJeanArt",
-      "date": "2026-11-09",
-      "lang": "en",
-      "text": "The process behind the creation of my poster for The Hunger Games: Sunrise on the Reaping @TheHungerGames https://t.co/UG7o9D93AK",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T11:39:00+08:00"
-  },
-  {
     "id": "kagi",
     "name": "Kagi",
     "category": "landing",
@@ -4414,38 +4349,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T11:36:00+08:00"
-  },
-  {
-    "id": "x-posterlad-339220",
-    "name": "Lenticular gradient poster",
-    "category": "practice",
-    "tag": "Poster",
-    "url": "https://x.com/posterlad/status/2115772638316339220",
-    "source": "link-only",
-    "focus": {
-      "zh": "作者举着一张正方形海报转动：画面是一个由蓝、橙、黄扇形组成的圆，随着角度变化，色块像棱镜一样错位重组；背景墙上是他的其他海报",
-      "en": "The author tilts a square poster: a circle of blue, orange and yellow wedges that shift and recombine like a prism as the angle changes, with his other posters on the wall behind"
-    },
-    "application": {
-      "zh": "印刷海报里的角度变化效果",
-      "en": "Angle-dependent effects in printed posters"
-    },
-    "publisher": "posterlad (@posterlad)",
-    "kind": "social-post",
-    "designer": "posterlad",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2115772638316339220",
-      "author": "posterlad",
-      "handle": "posterlad",
-      "date": "2026-10-29",
-      "lang": "zxx",
-      "text": "https://t.co/dJ7z824Hhw",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T11:35:00+08:00"
   },
   {
     "id": "anytype",
@@ -4758,38 +4661,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:52:00+08:00"
-  },
-  {
-    "id": "x-yone_ru-314726",
-    "name": "Blue cat zine",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/yone_ru/status/2111786398437314726",
-    "source": "link-only",
-    "focus": {
-      "zh": "一本蓝色调的猫 zine：封面是淡蓝底上一个圆形里的猫；内页用天蓝、白和棕三色画猫，翻页时夹着半透明的硫酸纸，猫的轮廓先从纸下透出来再翻开；作者说是 10 月 22 日起在展览上出售的新 zine",
-      "en": "A cat zine in blues: the cover is a cat inside a circle on pale blue; inside, the cats are drawn in sky blue, white and brown, and translucent tracing-paper leaves sit between pages so a cat’s outline shows through before the page turns; the author says it is a new zine sold at an exhibition from 22 October"
-    },
-    "application": {
-      "zh": "插画 zine 的限色和半透明插页",
-      "en": "Limited palettes and translucent interleaves for illustration zines"
-    },
-    "publisher": "よね (Yone) (@yone_ru)",
-    "kind": "social-post",
-    "designer": "よね (Yone)",
-    "checkedAt": "2026-11-13",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2111786398437314726",
-      "author": "よね/Yone COMITIA158 い44a",
-      "handle": "yone_ru",
-      "date": "2026-10-18",
-      "lang": "ja",
-      "text": "10/22〜の展示で販売する新しいZINEです！\n\n📌展示のお知らせは固定ポストをご覧ください！ https://t.co/ewJ2tLLDT7",
-      "hasMedia": true
-    },
-    "addedAt": "2026-11-13T17:51:00+08:00"
   },
   {
     "id": "speakeasy",
@@ -5514,102 +5385,6 @@ export const inspirationItems = [
       "date": "2026-11-03",
       "lang": "en",
       "text": "Earlier this year, I got a logo animation project at the studio and thought, why not try a bunch of different ideas?\n\nSo I ended up making all these little tests 😂\n\nWe actually went with my colleague’s version for the final animation, but I had a lot of fun exploring all the…",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-meylin_room-214540",
-    "name": "Meylin Land freestyle collage ZINE, spiral-bound",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/meylin_room/status/2118294715326214540",
-    "source": "link-only",
-    "focus": {
-      "zh": "研究 Meylin Land 自制线圈装订 ZINE 的做法：高饱和粉红与青绿撞色，星形图案、镂空纹样边框与娃娃、玩偶图像层层拼贴，再配上荧光绿标签和彩色线圈；作者说明每一册的构成和收录内容都略有不同。",
-      "en": "Study how Meylin Land's handmade spiral-bound ZINEs layer saturated hot pink and teal with star motifs, ornamental cut-pattern borders, and doll and toy imagery. A neon-green label and colored binding rings finish each one, and the author notes that every copy differs slightly in layout and contents."
-    },
-    "application": {
-      "zh": "独立出版 ZINE、拼贴风印刷品与装订设计",
-      "en": "Independent zines, collage print pieces and binding design"
-    },
-    "publisher": "Meylin Land(メイリン ランド) (@meylin_room)",
-    "kind": "social-post",
-    "designer": "Meylin Land(メイリン ランド)",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T02:04:23.161Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2118294715326214540",
-      "author": "Meylin Land(メイリン ランド)",
-      "handle": "meylin_room",
-      "date": "2026-11-05",
-      "lang": "ja",
-      "text": "文学フリマ東京43\nブースNo. ▶︎ Y-9•10\n\nフリースタイルZINEは一冊ずつ構成や収録内容が少しづつ違います。コラージュしてたりしてなかったり、作品の断片が紛れ込んでいたりします。\n\n《イベント出展のおしらせ》\n\n2026/11/8(日) 12:00〜17:00\n東京ビッグサイト 南1-4ホール\n\n「文学フリマ43東京」",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-freshnfits-235004",
-    "name": "Fresh 'n Fits physical fan zine flip-through",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/freshnfits/status/2114332745946235004",
-    "source": "link-only",
-    "focus": {
-      "zh": "研究这本 Fresh 'n Fits 自制 Splatoon 同人杂志如何借用商业杂志的版式：封面刊头配多条栏目标题、目录页、跨页大标题“HOME-COMING”、带描边的鲜艳插画搭配粗体倾斜字体，以及编辑专栏与制作名单页，让同人作品看起来像正式出版物。",
-      "en": "Study how Fresh 'n Fits' self-made Splatoon fan zine borrows commercial magazine conventions: a cover masthead stacked with section headlines, a contents page, spread-wide display titles like \"HOME-COMING\", bold outlined illustrations paired with heavy slanted type, and editor's column and credits pages that make a fan project read as a real publication."
-    },
-    "application": {
-      "zh": "同人志、独立杂志与印刷刊物版式设计",
-      "en": "Fan zines, indie magazines and print editorial layout"
-    },
-    "publisher": "Fresh 'n Fits! 🐙 CA12 N21-22 (@freshnfits)",
-    "kind": "social-post",
-    "designer": "Fresh 'n Fits! 🐙 CA12 N21-22",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T02:04:23.161Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2114332745946235004",
-      "author": "Fresh 'n Fits! 🐙 CA12 N21-22",
-      "handle": "freshnfits",
-      "date": "2026-10-25",
-      "lang": "en",
-      "text": "🧵(1/2) Hello folks, so this is the sneak peek of our physical zine! Looks like a real magazine right? #cf23 #splatoon",
-      "hasMedia": true
-    }
-  },
-  {
-    "id": "x-touhubook-733613",
-    "name": "Lenticular illustrated card with a figure that moves on tilt",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/touhubook/status/2113621316821733613",
-    "source": "link-only",
-    "focus": {
-      "zh": "研究这张由作者自制的光栅卡如何在倾斜时变化：上方的天空、红色山丘和三个白色小角色保持不动，下方青绿色水面中一个黄色角色随卡片倾斜从左侧移到右侧草丛。整张卡采用平涂色块和粗黑描边，构图分为固定的背景带和运动区域。",
-      "en": "Study how the author's handmade lenticular card changes as it tilts: the sky, red hills and three small white figures at the top stay fixed, while a yellow figure in the teal water below moves from the left to the grass on the right. The card uses flat colour fills with bold black outlines, and the layout is split into fixed background bands and one area where the motion happens."
-    },
-    "application": {
-      "zh": "光栅印刷卡片与同人或独立出版周边",
-      "en": "Lenticular printed cards and zine or indie-publishing extras"
-    },
-    "publisher": "津村根央:12/13コミティアす79a (@touhubook)",
-    "kind": "social-post",
-    "designer": "津村根央:12/13コミティアす79a",
-    "checkedAt": "2026-11-19",
-    "addedAt": "2026-11-19T02:04:23.161Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2113621316821733613",
-      "author": "津村根央:12/13コミティアす79a",
-      "handle": "touhubook",
-      "date": "2026-10-23",
-      "lang": "ja",
-      "text": "レンチキュラーカードを作りました\n\n11/7(土)、ZINEフェス吉祥寺に出ます",
       "hasMedia": true
     }
   },
@@ -13982,43 +13757,6 @@ export const inspirationItems = [
     }
   },
   {
-    "id": "x-____foxy____-366332",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "Amaou strawberry box with retro bunny mascot",
-    "category": "practice",
-    "tag": "Branding",
-    "url": "https://x.com/____foxy____/status/2112066426060366332",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：给当地种甜王（あまおう）草莓的农户设计草莓箱，用复古可爱的兔子，让普通的白色瓦楞纸箱变得想留下来。素材：长边印绿色“ABふぁーむ”和红色“いちご”，夹在两个提手孔之间，两头各一只抱着草莓的兔子（一只正面，一只背影）；短边只有一个红色圆胖字“STRAWBERRY”。帖子是两张实拍图和一段 7 秒手机视频，手托着纸箱在草莓大棚里从短边转到长边。手法：只用红、绿两色，线描兔子和实心草莓适合纸箱印刷；短边一个大字远看就认得出，长边放农场名和角色，围绕提手孔左右对称。",
-      "en": "Idea: A strawberry box for a local farm that grows Amaou strawberries, where a retro, cute bunny makes a plain white corrugated tray worth keeping. Elements: The long side carries green \"ABふぁーむ\" over red \"いちご\" between the two handle holes, with a bunny hugging a strawberry at each end (one facing out, one from behind); the short end carries only a chunky rounded red \"STRAWBERRY\". The post is two photos and a 7-second phone clip of a hand turning the box from the end to the long side inside a strawberry greenhouse. Technique: Only red and green; line-drawn bunnies and solid strawberries suit board printing. One big word on the end reads from a distance; the long side carries the farm name and the characters, laid out symmetrically around the handle holes."
-    },
-    "application": {
-      "zh": "农产品包装：只用两个专色，短边放一个大字，长边放农场名和角色",
-      "en": "Produce packaging: two spot colours, one big word on the end, the farm name and the characters on the long side"
-    },
-    "publisher": "foxy illustrations (@____foxy____)",
-    "kind": "social-post",
-    "designer": "foxy illustrations",
-    "checkedAt": "2026-12-11",
-    "addedAt": "2026-12-11T15:35:48.152Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2112066426060366332",
-      "author": "foxy illustrations",
-      "handle": "____foxy____",
-      "date": "2026-10-19",
-      "lang": "ja",
-      "text": "𝕊𝕋ℝ𝔸𝕎𝔹𝔼ℝℝ𝕐 𝔽𝕀𝔼𝕃𝔻𝕊 𝔽𝕆ℝ𝔼𝕍𝔼ℝ🍓🐇\n\n地元であまおうを育てているいちご農家さんにいちご用の箱のデザインをしました。\nこのパッケージで発売されるのがとっても楽しみです🍓🍓🍓",
-      "hasMedia": true
-    }
-  },
-  {
     "id": "x-_zuji-789256-01",
     "translations": {
       "en": {
@@ -14385,43 +14123,6 @@ export const inspirationItems = [
       "text": "￣￣￣\n日本タイポグラフィ年鑑2027入選作品\n\n水流を用いることばの循環装置を制作しました。",
       "hasMedia": true,
       "photo": 1
-    }
-  },
-  {
-    "id": "x-aosorayuri24-130101",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "天使たちの白い箱庭",
-    "category": "practice",
-    "tag": "Print",
-    "url": "https://x.com/aosorayuri24/status/2129500831213130101",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：只能“隔窗观察”的画集，呼应封面的“FOR OBSERVATION ONLY”。素材：三叶草封面，开窗露出下一页的小天使，硫酸纸衬页。手法：烫箔、空押和 8 处刀模开窗，窗口对准下一页的画。",
-      "en": "Idea: an artbook you may only look into, as its cover says: \"FOR OBSERVATION ONLY\". Elements: a clover cover, windows onto angels on the next page, tracing-paper leaves. Technique: foil, blind embossing and eight die-cut windows lined up with the next spread."
-    },
-    "application": {
-      "zh": "画集与独立出版：用刀模开窗对准下一页的画，让翻页变成窥看和揭晓",
-      "en": "Artbooks and self-publishing: line die-cut windows up with the next spread so a page turn becomes a peek, then a reveal"
-    },
-    "publisher": "れい亜 (@aosorayuri24)",
-    "kind": "social-post",
-    "designer": "れい亜",
-    "checkedAt": "2026-12-12",
-    "addedAt": "2026-12-12T15:00:00.000Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2129500831213130101",
-      "author": "れい亜✧コミティア158【ろ65b】",
-      "handle": "aosorayuri24",
-      "date": "2026-12-06",
-      "lang": "ja",
-      "text": "やったーーーー！！！\n箔押し・空押し・本文カット加工（トムソン加工／窓抜き）8か所・トレぺ遊び紙・無線綴じ・フルカラー・カレイド印刷。\n加工盛り盛りのイカレ装丁本ができました！✨#COMITIA158　#コミティア158",
-      "hasMedia": true
     }
   },
   {
@@ -15134,43 +14835,6 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/sybiosme"
-  },
-  {
-    "id": "x-okaphotoart-530729",
-    "translations": {
-      "en": {
-        "status": "draft"
-      }
-    },
-    "name": "洗濯バサミ漢字「嵐」",
-    "category": "practice",
-    "tag": "Motion",
-    "url": "https://x.com/okaphotoart/status/2132344517202530729",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：把“嵐”（风暴）字用晾衣夹拼成，挂在晾衣架上让真实的风吹动，字义由材料和运动直接演出来。素材：绿色晾衣夹首尾相夹拼出每一笔，吊在白色多夹晾衣架上，挂于蓝色晾衣绳，背景是阴灰的天空，角落有“© okaphotoart”水印；帖子说这是2023年做的作品，正好对上今年的年度汉字“嵐”。手法：竖幅固定机位，单字居中，用纯净的天空当背景；字形随风摆动扭曲但始终可读，结尾两帧只剩绳子和天空。",
-      "en": "Idea: The kanji 嵐 (storm) is built from clothespins and hung on a laundry hanger, so real wind acts out what the character means. Elements: Green clothespins clipped end to end form each stroke, hung from a white multi-clip hanger on a blue line against an overcast grey sky, with an \"© okaphotoart\" watermark; the post says the piece was made in 2023 and happens to match this year's kanji, 嵐. Technique: A fixed vertical shot with the single character centred against a plain sky. The form sways and twists in the wind but stays legible, and the last two frames show only the rope and sky."
-    },
-    "application": {
-      "zh": "动态字体/节日热点：用日常物件拼出字，再让真实的物理力替代关键帧，使动作本身就是字义",
-      "en": "Kinetic type or topical posts: build a word from everyday objects and let a real force, not keyframes, act out its meaning"
-    },
-    "publisher": "岡本なう (@okaphotoart)",
-    "kind": "social-post",
-    "designer": "岡本なう",
-    "checkedAt": "2026-12-16",
-    "addedAt": "2026-12-16T09:00:00.000Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2132344517202530729",
-      "author": "洗濯バサミフォトグラファー・岡本なう",
-      "handle": "okaphotoart",
-      "date": "2026-12-14",
-      "lang": "ja",
-      "text": "今年の漢字「嵐」。\n2023年に作った洗濯バサミ漢字にあった。",
-      "hasMedia": true
-    }
   },
   {
     "id": "x-kodairaflame-491393-01",

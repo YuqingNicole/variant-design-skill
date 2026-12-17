@@ -11,13 +11,26 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [156, 54, 82]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [167, 54, 82]);
   // Design-motion batch 9 (#494, owner 2026-12-16): 雪 accepted from the held accepts; the other five held accepts and the nine review-band rows rejected.
   assert.deepEqual(['held accepts', 'review band'].map(b => items.filter(i => i.labelSource === `owner 2026-12-16 (${b}, design-motion batch 9)`).map(i => i.label).sort().join()), ['accept,reject,reject,reject,reject,reject', Array(9).fill('reject').join()]);
   // Design-motion batch 10 (#497, owner 2026-12-16): 煮るヴァーナ and 恍惚 accepted from the held accepts, the other four rejected; the published
   // GPT-made dark mode toggle taken back as a model output showcase, scored on the product rubric.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-16 (held accepts, design-motion batch 10)').map(i => [i.candidate.handle, i.rubric, i.label]), [['pocadama_poca', 'design', 'accept'], ['nishi024_', 'design', 'accept'], ['desdivj', 'product', 'reject'], ['its_sasikanth', 'product', 'reject'], ['XAFODIAN', 'design', 'reject'], ['ichika_czn', 'design', 'reject']]);
   assert.deepEqual(['rubric', 'label', 'labelStatus', 'labelSource'].map(k => items.find(i => i.id === 'x-2131776178218561556')[k]), ['product', 'reject', 'confirmed', 'owner 2026-12-16 (takedown, design-motion batch 10)']);
+  // The filmed-video audit (owner 2026-12-16): five posts whose video is phone or camera footage (a process filmed at a desk, prints held up,
+  // tilted or flipped by hand) taken down as confirmed rejects with the new filmed veto expected; the lenticular poster is its calibration item.
+  const filmed = items.filter(i => i.labelSource === 'owner 2026-12-16 (takedown: filmed footage)');
+  assert.deepEqual(filmed.map(i => i.candidate.handle), ['JamesJeanArt', 'posterlad', 'touhubook', 'yone_ru', 'aosorayuri24']);
+  assert.ok(filmed.every(i => i.rubric === 'design' && i.label === 'reject' && i.labelStatus === 'confirmed' && i.expected.vetoes.join() === 'filmed'));
+  assert.deepEqual(filmed.filter(i => i.calibration).map(i => i.candidate.handle), ['posterlad']);
+  // The audit's unsure list (owner 2026-12-17): five more filmed posts taken down, two of them kept by the owner on 2026-12-12 and one accepted
+  // on 2026-12-11 before the rule existed; the BayCurrent walkthrough kept as a confirmed accept (the Ferrari interior already was one).
+  const filmed2 = items.filter(i => i.labelSource === 'owner 2026-12-17 (takedown: filmed footage)');
+  assert.deepEqual(filmed2.map(i => i.candidate.handle), ['Jakubantalik', 'meylin_room', 'freshnfits', '____foxy____', 'okaphotoart']);
+  assert.ok(filmed2.every(i => i.rubric === 'design' && i.label === 'reject' && i.labelStatus === 'confirmed' && i.expected.vetoes.join() === 'filmed' && !i.calibration));
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-17 (filmed-video audit: kept)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus]), [['daijimachine', 'design', 'accept', 'confirmed']]);
+  assert.deepEqual(['label', 'labelStatus'].map(k => items.find(i => i.id === 'x-2020850857819205700')[k]), ['accept', 'confirmed']);
   // #496 gallery run review band (owner 2026-12-16): Julie Richoz and Equinox rejected as common patterns with no memorable idea; Aveen stays.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-16 (review band, #496 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['Julie Richoz', 'reject', 'confirmed', false], ['Equinox', 'reject', 'confirmed', false]]);
   for (const i of items) {
