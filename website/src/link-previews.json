@@ -1441,5 +1441,41 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-16"
+  },
+  "shahstudios": {
+    "image": "https://shahstudios.xyz/images/social-sharing.png",
+    "title": "Shah Studios",
+    "description": "Priyam Shah — motion design, 3D and direction. Selected work and experiments.",
+    "lang": "en",
+    "width": 1080,
+    "height": 1080,
+    "fetchedAt": "2026-12-17"
+  },
+  "edgedrop": {
+    "image": "https://www.edgedrop.app/og-image.webp",
+    "title": "Edge Drop — Free Windows Clipboard Manager",
+    "description": "Edge Drop is a free, open-source clipboard manager for Windows. Everything you copy waits on a shelf at your screen edge: click to paste, drag files anywhere.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-17"
+  },
+  "vivianrosenthal": {
+    "image": "https://cdn.prod.website-files.com/6b0b99c77008610d6393c08e/6b0f9f47f379a9afe4fb596f_og-home.jpg",
+    "title": "Breathwork, Sound and Healing in NYC — Vivian Rosenthal",
+    "description": "Breathwork facilitator and co‑founder of Frequency Breathwork: group circles in New York, private sessions, retreats and corporate events.",
+    "lang": "en-US",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-17"
+  },
+  "yanndo": {
+    "image": "https://yanndo.com/share.jpg",
+    "title": "JUNGLE — Studio Yann Do",
+    "description": "Independent graphic design and art direction studio in Neuchâtel. Small on purpose.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-17"
   }
 }
