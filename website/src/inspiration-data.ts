@@ -16108,6 +16108,131 @@ export const inspirationItems = [
       "hasMedia": true,
       "photo": 1
     }
+  },
+  {
+    "id": "shahstudios",
+    "name": "Shah Studios",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://shahstudios.xyz/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：动态设计师用片头影片本身充当自我介绍，让作品先于文字说话。素材：①玻璃质感“SHAH STUDIOS”字标立于草地水塘间，粉色织物拂过，左下“UNMUTE” → ②影片缩成居中卡片，背后巨大模糊的“…RIYAM SHAH / MOTION DESIGNER”横贯，配坐标、时间戳与“SPATIAL NARRATIVE / KINETIC OBJECTS / DIGITAL FORMS” → ③标题变清晰上移，出现“Selected Work”与 Grid/List 切换。手法：全屏视频随滚动缩为卡片；超大标题由模糊到清晰；花体 S 配无衬线字标；颗粒纸底配极小大写信息。",
+      "en": "Idea: A motion designer lets a title film introduce them, so the work speaks before the copy. Elements: ① glass \"SHAH STUDIOS\" wordmark in a grassy pond scene, pink cloth sweeping past, \"UNMUTE\" → ② film shrinks to a centred card over huge blurred \"…RIYAM SHAH / MOTION DESIGNER\", coordinates, timestamp, \"SPATIAL NARRATIVE / KINETIC OBJECTS / DIGITAL FORMS\" → ③ title sharpens and rises; \"Selected Work\" with a Grid/List toggle. Technique: full-bleed video scales to a card on scroll; giant type goes from blurred to sharp; script S paired with a grotesk wordmark; grain ground with tiny caps metadata."
+    },
+    "application": {
+      "zh": "动态/3D 作品集：首屏影片随滚动缩成卡片，让超大模糊标题在其后逐渐清晰",
+      "en": "Motion or 3D portfolios: scale the hero film into a card on scroll while oversized blurred name type sharpens behind it"
+    },
+    "publisher": "Shah Studios",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-17",
+    "addedAt": "2026-12-17T07:00:58.271Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/shah-studios/19630/"
+  },
+  {
+    "id": "edgedrop",
+    "name": "Edge Drop",
+    "category": "landing",
+    "tag": "Developer",
+    "url": "https://www.edgedrop.app/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把剪贴板管理器放进一张真实的书桌，让“复制、堆叠、拖放”变成可触摸的动作。素材：粗圆体标题“Copy. Stack. Drop.”配两张手写便签→晾衣绳上夹着的彩色文件夹→笔记本上的清单“Stack it. Organize it.”→巨大淡色序号的步骤“Hover to Open”“Copy to Save”“Drag In, Drag Out”配钴蓝演示屏。手法：照片级桌面拼贴做背景，手写字体和粗圆体搭配；滚动后导航收成玻璃质感的胶囊条；每一步把淡色大序号压在标题后面，文字和演示屏左右交替排列。",
+      "en": "Idea: Put a clipboard manager on a real desk so copy, stack and drop become physical acts. Elements: chunky \"Copy. Stack. Drop.\" with two handwritten sticky notes → coloured folders pegged on a clothesline → notebook checklist \"Stack it. Organize it.\" → steps \"Hover to Open\", \"Copy to Save\", \"Drag In, Drag Out\" with cobalt demos. Technique: photoreal desk collage with script and rounded display type; the nav shrinks to a glass pill on scroll; ghosted big numbers behind headings; copy and demo alternate sides."
+    },
+    "application": {
+      "zh": "工具类产品落地页：用一个实物隐喻（晾衣绳上的文件夹）把抽象功能讲清楚",
+      "en": "Utility app landing pages: turn an abstract feature into one physical metaphor, like folders pegged on a clothesline"
+    },
+    "publisher": "Edge Drop",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-17",
+    "addedAt": "2026-12-17T07:00:58.271Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/edge-drop"
+  },
+  {
+    "id": "atmos",
+    "name": "Atmos",
+    "category": "landing",
+    "tag": "Knowledge",
+    "url": "https://atmos.earth/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把气候与文化杂志做成一本可以滚动的纸质刊物，用自然影像讲地球的故事。素材：巨大衬线标志“ATMOS”压在珊瑚礁全出血大图上，下方是标题“TOMORROW'S CORAL REEFS MAY START IN A LAB” → 一排高低错落的故事卡片，带“THE UNDERSTORY”“PHOTOGRAPHY”“ETHICAL FASHION”等标签 → 左图右文的专题“THE FASTEST WAY TO DECARBONIZE CITIES MIGHT BE GROWING THEM”。手法：字距收紧的大写衬线标题配等宽小号栏目标签；卡片宽度和顶边高度各不相同，打破均匀网格；大量留白，照片色调统一为自然光。",
+      "en": "Idea: A climate and culture magazine built like a print issue you scroll, telling the planet's stories through nature photography. Elements: a huge serif \"ATMOS\" over a full-bleed coral reef with \"TOMORROW'S CORAL REEFS MAY START IN A LAB\" → a row of staggered story cards labelled \"THE UNDERSTORY\", \"PHOTOGRAPHY\", \"ETHICAL FASHION\" → a split feature, \"THE FASTEST WAY TO DECARBONIZE CITIES MIGHT BE GROWING THEM\". Technique: tightly tracked uppercase serif headlines with small monospace labels; cards vary in width and top edge to break the grid; wide white space and natural-light photos."
+    },
+    "application": {
+      "zh": "编辑类与内容站点：让卡片宽度和顶边高低错落，再配上等宽小标签，均匀网格就有了杂志拼贴感。",
+      "en": "Editorial and content sites: stagger card widths and top edges and add monospace labels so a plain grid reads like a magazine spread."
+    },
+    "publisher": "Atmos",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-17",
+    "addedAt": "2026-12-17T07:00:58.271Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/atmos/",
+    "palette": [
+      "#ffffff",
+      "#c9d6d4",
+      "#1c1c23"
+    ]
+  },
+  {
+    "id": "vivianrosenthal",
+    "name": "Vivian Rosenthal",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://vivianrosenthal.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把呼吸画成起伏的线，贯穿整个页面。素材：①全屏户外视频，超大衬线“VIVIAN ROSENTHAL”被波浪线穿过→②米色底大段自述“Hello, I’m Vivian…”，下方一根细线垂下多条吊线→③线随滚动弯曲，挂下三张卡片“Private sessions”“Breathwork NYC”“Retreats”。手法：细描线既是装饰又是结构；卡片高低错落如吊坠，照片上也叠加线条；全站只用一种窄衬线和暖棕色系。",
+      "en": "Idea: draw breath as wavering lines that run through the whole page. Elements: ① full-bleed outdoor video, giant serif \"VIVIAN ROSENTHAL\" cut by wavy lines → ② long intro \"Hello, I'm Vivian…\" on beige, a thin wire with drop lines below → ③ the wire bends on scroll and lowers three cards: \"Private sessions\", \"Breathwork NYC\", \"Retreats\". Technique: hairlines act as both ornament and structure; cards hang at staggered heights like pendants, with lines over the photos; one condensed serif and warm browns throughout."
+    },
+    "application": {
+      "zh": "个人品牌与身心服务网站：用一根随滚动弯曲的细线把服务卡片串起来挂下，形成节奏",
+      "en": "Personal brand or wellness sites: hang service cards from one thin line that bends on scroll to give the page rhythm"
+    },
+    "publisher": "Vivian Rosenthal",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-17",
+    "addedAt": "2026-12-17T07:00:58.271Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/vivian-rosenthal/19629/"
+  },
+  {
+    "id": "yanndo",
+    "name": "Studio Yann Do",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://yanndo.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把工作室作品集做成一片“丛林”，像博物馆标本那样逐件取出、编号展示。素材：巨大的拼贴字标“Studio Yann Do”压在“JUNGLE”之上，配点线胶囊分隔 → “WORK / INFO”导航与按类别筛选的标签（“ALL 31”“EDITORIAL 09”“POSTER 06”）→ 31 张缩略图横排成胶片条 → 恐龙海报“Platéosaure”，从倾斜落位到摆正，旁注“FIG. 01”“POSTER”“Poster for the Muséum.”手法：字重与字宽互相冲突的字标叠成一块；等宽字距拉开的灰底标签，计数用粉色；点线胶囊横线贯穿各屏；作品图从倾斜状态落定为正；图注像标本标签一样竖排在图片左侧。",
+      "en": "Idea: A studio portfolio as a 'Jungle', with each piece pulled out and numbered like a museum specimen. Elements: a huge collaged 'Studio Yann Do' wordmark over 'JUNGLE' with dotted capsule rules → 'WORK / INFO' nav and filter tags ('ALL 31', 'EDITORIAL 09', 'POSTER 06') → 31 thumbnails in a film strip → the 'Platéosaure' dinosaur poster, tilted then settling straight, captioned 'FIG. 01', 'POSTER', 'Poster for the Muséum.' Technique: a wordmark of clashing weights and widths stacked into one block; tracked mono tags on grey with pink counts; dotted capsule rules on every screen; images settle from a tilt; captions stack left like specimen labels."
+    },
+    "application": {
+      "zh": "作品集网站：用横向缩略图胶片条加“FIG.”标本式图注来代替常见的网格。",
+      "en": "Portfolio sites: replace the usual grid with a thumbnail film strip and 'FIG.' specimen-style captions beside each featured piece."
+    },
+    "publisher": "Studio Yann Do",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-17",
+    "addedAt": "2026-12-17T07:00:58.271Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/studio-yann-do/"
   }
 ];
 

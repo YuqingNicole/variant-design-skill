@@ -8408,7 +8408,43 @@
       "title": "Shah Studios",
       "publishedAt": "2026-12-07T00:00:00.000Z",
       "foundAt": "2026-12-16T07:00:35.176Z",
-      "status": "pending"
+      "status": "published",
+      "entry": "shahstudios",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The studio's own name is the subject: a script-and-sans wordmark is rendered as glass type in a 3D landscape, and the page then pulls back into a blurred kinetic title. The motion designer's portfolio shows the job before you read anything."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The textured cloth, rippling water and chrome type are carefully rendered. The grain paper background, small mono-style metadata and the change from full-bleed video to inset frame are all deliberate. The Selected Work area below is still empty at this point."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The hero film shrinks into a card while huge blurred name type sweeps behind it and sharpens as you scroll. Pairing an ornate script S with a plain grotesk is a less common treatment."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The film and wordmark are clearly what to look at first, and the INDEX/INFO/ARCHIVE nav is plain. The role only becomes readable once the blurred type comes into focus, and the work grid had not yet appeared in the capture."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The grey grain ground, black grotesk, tiny caps labels and the wordmark carry through all three screens, which are clearly by the same hand."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: shrinking the hero video into a framed card on scroll, and running a blurred title that sharpens as it reaches the top."
+          }
+        },
+        "at": "2026-12-17T07:00:58.271Z"
+      },
+      "reviewedAt": "2026-12-17"
     },
     {
       "id": "siiimple-band5051-com",
@@ -8552,7 +8588,245 @@
       "reviewedAt": "2026-12-16",
       "reason": "Rejected by the owner from the review band: common patterns, no memorable idea. Screening said: Score 31/45 → review. Weakest: concept 3 (The line \"It's not fitness. It's life.\" and the warm sauna and club photos make it feel like a luxury lifestyle brand, but the first screen is a seasonal rate offer, not the idea.); originality 3 (The black canvas, huge uppercase statements and an offset photo grid feel premium, but this is a familiar luxury-brand editorial pattern.)",
       "decidedBy": "owner"
+    },
+    {
+      "id": "onepagelove-edgedrop-app",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/edge-drop",
+      "link": "https://www.edgedrop.app/",
+      "title": "Edge Drop",
+      "publishedAt": "2026-12-16T11:24:32.000Z",
+      "foundAt": "2026-12-17T07:00:44.113Z",
+      "status": "published",
+      "entry": "edgedrop",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A tactile desk scene of sticky notes, a notebook and folders pegged on a clothesline acts out the clipboard idea of collecting and dropping things."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The heavy rounded headline, soft shadows and warm paper texture are handled carefully, and the blue product demos sit cleanly on the desk; the floating EdgeSites card crowds the right edge."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A photoreal desktop collage with handwritten notes is an uncommon look for a utility app, far from the usual SaaS gradient."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "'Copy. Stack. Drop.' and the two download buttons read first, then large numbered steps explain how the app works."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same desk surface, objects and pill navigation carry through every screen, and each step pairs the copy with a cobalt demo."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: a clothesline of coloured folders that stands for the clipboard stack, and huge ghosted step numbers behind the headings."
+          }
+        },
+        "at": "2026-12-17T07:00:58.271Z"
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "minimalgallery-atmos-earth",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/atmos/",
+      "link": "https://atmos.earth/",
+      "title": "Atmos",
+      "publishedAt": "2026-12-17T03:58:21.000Z",
+      "foundAt": "2026-12-17T07:00:44.113Z",
+      "status": "published",
+      "entry": "atmos",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A climate and culture magazine told through big nature photography and a tightly tracked editorial serif; the page feels like a printed magazine about the living planet."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Condensed serif headlines, monospace category labels and generous white space are handled carefully; one caption is cut off where the second and third screens meet."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Story cards in a row sit at staggered heights and sizes, so the row reads like a hand-placed collage rather than an even card grid."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "A full-bleed hero with a huge headline comes first, then labelled stories, then one feature split into image and text; it is easy to read in that order."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same serif, monospace labels and natural-light photos carry from the hero to the cards to the feature block."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: cards staggered to different heights, and monospace labels paired with a tightly tracked serif for an editorial voice."
+          }
+        },
+        "at": "2026-12-17T07:00:58.271Z"
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "csswinner-vivianrosenthal-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/vivian-rosenthal/19629/",
+      "link": "https://vivianrosenthal.com/",
+      "title": "Vivian Rosenthal",
+      "publishedAt": "2026-12-06T00:00:00.000Z",
+      "foundAt": "2026-12-17T07:00:44.113Z",
+      "status": "published",
+      "entry": "vivianrosenthal",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Breath is drawn as wavering lines: they ripple through the hero name and later become a swaying string that the offer cards hang from."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The condensed serif is set with care, from the full-bleed name to the small labels, on a warm paper ground with muted earth tones and photos that match."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Service cards hung like pendants from a curving wire, staggered at different heights, are a treatment rarely seen on wellness sites."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The name comes first, then the intro paragraph, then three clear offers, each with one dark button."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same serif, beige palette, line motif and on-location photos carry from the hero through the cards."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: animated line strokes that cut through display type and photos, and content cards hung from a shared curve."
+          }
+        },
+        "at": "2026-12-17T07:00:58.271Z"
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "siiimple-akaneyajapan-com",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/akaneya/",
+      "link": "https://akaneyajapan.com/en/",
+      "title": "Akaneya",
+      "publishedAt": "2026-12-17T00:46:00.000Z",
+      "foundAt": "2026-12-17T07:00:44.113Z",
+      "status": "rejected",
+      "reason": "Score 27/45 → reject, below the floor on originality. Weakest: originality 2 (This is the familiar luxury-restaurant pattern: full-bleed food video, centred small-caps headings, a two-photo grid and a narrow text column. Only the brush kanji feels specific to this brand.); concept 3 (A clear Kyoto charcoal-grill mood carries through: dark hero video with vertical brush calligraphy '炭火焼' and Japanese kickers over English headings. But past the hero it reads as a generic upscale-restaurant site.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A clear Kyoto charcoal-grill mood carries through: dark hero video with vertical brush calligraphy '炭火焼' and Japanese kickers over English headings. But past the hero it reads as a generic upscale-restaurant site."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The serif type and warm off-white ground are tidy, but on the third screen the transparent sticky header sits right on top of the body copy, so 'AKANEYA' collides with the history paragraph."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "This is the familiar luxury-restaurant pattern: full-bleed food video, centred small-caps headings, a two-photo grid and a narrow text column. Only the brush kanji feels specific to this brand."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can tell at once what it is: the hero line 'Fire, tradition, and the most exclusive wagyū' and the Reservations / Gift / Menus links make the purpose and actions plain."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same serif, the rust-coloured Japanese kicker above each English heading and the warm photography hold from the hero through the History and Chiho Murata sections."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The bilingual kicker (歴史 / HISTORY) is a small, reusable move. Otherwise there is little technique to take away."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-17T07:00:58.271Z"
+      },
+      "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "minimalgallery-yanndo-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/studio-yann-do/",
+      "link": "https://yanndo.com/",
+      "title": "Studio Yann Do",
+      "publishedAt": "2026-12-17T03:57:02.000Z",
+      "foundAt": "2026-12-17T07:00:44.113Z",
+      "status": "published",
+      "entry": "yanndo",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The studio is framed as a 'Jungle' of work: a dense strip of 31 thumbnails, with each piece pulled out and labelled like a specimen, which suits a studio that makes museum posters."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The clashing wordmark, the dotted capsule rules, the tracked mono tags with pink counts and the tilted image settling straight between screens two and three all look deliberate."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The stacked, mismatched 'Studio Yann Do' lockup, a film-strip index instead of a grid, and 'FIG.' specimen captions are a portfolio treatment rarely seen."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The work filters and strip are clear, but the hero says only the name and 'JUNGLE', so you have to read the tags to learn what the studio does."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The off-white ground, near-black type, pink accents and dotted rules carry through all three screens as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves worth taking away: a thumbnail strip as the portfolio index, and a captioned 'FIG.' label stack beside each featured image."
+          }
+        },
+        "at": "2026-12-17T07:00:58.271Z"
+      },
+      "reviewedAt": "2026-12-17"
     }
   ],
-  "updatedAt": "2026-12-16T14:08:15.379Z"
+  "updatedAt": "2026-12-17T07:00:58.271Z"
 }
