@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -4804,6 +4804,115 @@
         "id": "2129500831213130101",
         "url": "https://x.com/aosorayuri24/status/2129500831213130101",
         "handle": "aosorayuri24"
+      }
+    },
+    {
+      "id": "x-2112572046505087424",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: a phone filmed on a desk while a hand moves a magnet over it, filmed footage rather than the work's own output (Magnetic UI, in the library since 2026-11-02; library score 34/45; kept by the owner on 2026-12-12 (#477), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2112572046505087424",
+        "url": "https://x.com/Jakubantalik/status/2112572046505087424",
+        "handle": "Jakubantalik"
+      }
+    },
+    {
+      "id": "x-2118294715326214540",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: hands flipping printed spiral-bound zines, filmed with a phone, filmed footage rather than the work's own output (Meylin Land freestyle collage ZINE, spiral-bound, in the library since 2026-11-19; library score 31/45; kept by the owner on 2026-12-12 (#477), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2118294715326214540",
+        "url": "https://x.com/meylin_room/status/2118294715326214540",
+        "handle": "meylin_room"
+      }
+    },
+    {
+      "id": "x-2114332745946235004",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: a handheld phone flip-through of a printed fan magazine, filmed footage rather than the work's own output (Fresh 'n Fits physical fan zine flip-through, in the library since 2026-11-19; library score 30/45; kept by the owner on 2026-12-12 (#477), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2114332745946235004",
+        "url": "https://x.com/freshnfits/status/2114332745946235004",
+        "handle": "freshnfits"
+      }
+    },
+    {
+      "id": "x-2112066426060366332",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: a hand holding the printed box up in a strawberry greenhouse, filmed with a phone, filmed footage rather than the work's own output (Amaou strawberry box with retro bunny mascot, in the library since 2026-12-11; library score 36/45; accepted by the owner on 2026-12-11 (design-motion batch 7), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2112066426060366332",
+        "url": "https://x.com/____foxy____/status/2112066426060366332",
+        "handle": "____foxy____"
+      }
+    },
+    {
+      "id": "x-2132344517202530729",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: camera footage of a real clothespin kanji hung outdoors in the wind, filmed footage rather than the work's own output (洗濯バサミ漢字「嵐」, in the library since 2026-12-16; library score 40/45)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2132344517202530729",
+        "url": "https://x.com/okaphotoart/status/2132344517202530729",
+        "handle": "okaphotoart"
+      }
+    },
+    {
+      "id": "x-2130531821628924233",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "kept by the owner 2026-12-17 after the filmed-video audit listed it as unsure: a clean walkthrough of a lobby LED column whose content is the work, not handheld footage (BayCurrent office Monolith and Infoboard; library score 36/45)",
+      "labelSource": "owner 2026-12-17 (filmed-video audit: kept)",
+      "candidate": {
+        "id": "2130531821628924233",
+        "url": "https://x.com/daijimachine/status/2130531821628924233",
+        "handle": "daijimachine"
       }
     }
   ]

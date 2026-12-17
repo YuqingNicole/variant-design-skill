@@ -22,11 +22,11 @@ On 2026-12-16 the owner asked: "有一些明显是拍出来的视频 就不要�
 
 | Section | Video entries checked | Removed | Unsure |
 |---|---|---|---|
-| Design and Design in motion: X posts | 204 | 5 | 7 |
+| Design and Design in motion: X posts | 204 | 10 (5 on 2026-12-16, 5 from the unsure list on 2026-12-17) | 7, all decided on 2026-12-17 |
 | Design in motion: platform videos (Vimeo *shiritori*, two Xiaohongshu) | 3 | 0 | 0 |
 | Videos tab: X posts | 36 | 0 | 0 |
 | Videos tab: Vimeo, YouTube, Threads | 9 | 0 | 0 |
-| **Total** | **252** | **5** | **7** |
+| **Total** | **252** | **10** | **7 → 5 removed, 2 kept** |
 
 Nothing filmed was found on the Videos tab. Live-action-looking items there are generated: the Higgsfield festival entries, the *Treasure of the Himalayas* and fisherman shorts, *Prakash Bharati*, *What's the Job?* and others. Every one carries AI evidence in its post. Filmed footage with no generated work was already out of scope there (since 2026-11-30). Three kinds of footage that might look filmed were kept: rendered product films (ARMEO, Trava, the Ferrari interior, listed below), Blender and Houdini renders (the coin laundry, *Square twist*, *Tube Man BSOD*), and the three.js apartment.
 
@@ -44,7 +44,7 @@ Each one was handled like the #477 takedowns. The entry was removed from `inspir
 
 `posterlad` and `JamesJeanArt` are on the X author list. Their handles are not skipped, because their other posts can be finished work. The rule now catches filmed posts at screening instead.
 
-## Unsure: for the owner
+## Unsure: decided by the owner on 2026-12-17
 
 | id | Title | What the footage is | Recommendation |
 |---|---|---|---|
@@ -56,7 +56,17 @@ Each one was handled like the #477 takedowns. The entry was removed from `inspir
 | `x-mike_matas-205700` | Electric Ferrari interior by LoveFrom | A polished product film of knobs, gauges and seats, most likely CG or studio product cinematography | **Keep.** Not obviously filmed; it reads as a rendered product film |
 | `x-daijimachine-924233` | BayCurrent office Monolith and Infoboard | A walkthrough of an LED column in an office lobby, clean and probably rendered or composited | **Keep.** The content on the column is the work, and the footage is not handheld |
 
-Until the owner decides, the zine flip-throughs are inconsistent: two were removed, two stay. Accepting the recommendations above would settle that.
+On 2026-12-17 the owner took every recommendation above:
+
+- **Removed:** `x-jakubantalik-087424`, `x-meylin_room-214540`, `x-freshnfits-235004`, `x-____foxy____-366332` and `x-okaphotoart-530729`, the same way as the first five.
+  - Inbox rows are `rejected`, with `decidedBy: owner` and the filmed-footage reason. Magnetic UI had no inbox row, so its `library-scores.json` record moved into a new rejected row, as in #477.
+  - Each is a confirmed design reject in the benchmark, `labelSource: "owner 2026-12-17 (takedown: filmed footage)"`, with the `filmed` veto expected.
+  - This reverses the owner's 2026-12-12 keeps (Magnetic UI and the two zines) and the 2026-12-11 accept of the strawberry box. The zine flip-throughs are now treated alike.
+- **Kept:** `x-mike_matas-205700` and `x-daijimachine-924233`.
+  - The Ferrari interior was already a confirmed owner accept in the benchmark (2026-12-03, UI details batch).
+  - The BayCurrent walkthrough is now one too, `labelSource: "owner 2026-12-17 (filmed-video audit: kept)"`.
+
+The benchmark is now 303 items: design 167, product UI 54, video 82.
 
 ## Stopping new ones
 
@@ -96,6 +106,6 @@ The posterlad poster is the veto's calibration example in `CALIBRATION.design`. 
 - its text names both what it covers and what it does not;
 - it parses to a rejection on product, and is refused on video.
 
-`benchmark.test.mjs` pins the five labels. The set is now 297 items: design 161, product UI 54, video 82.
+`benchmark.test.mjs` pins the ten filmed-footage labels and the two keeps. The set is now 303 items: design 167, product UI 54, video 82.
 
 The four phone recordings taken down on 2026-12-12 keep no expected veto in the benchmark. They were labelled before this veto existed.

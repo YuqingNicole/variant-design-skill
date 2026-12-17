@@ -2152,8 +2152,8 @@
       "likes": 17769,
       "capturedAt": "2026-12-11T15:00:00.000Z",
       "query": "hand-curated design and motion batch 7 (2026-12-11)",
-      "status": "published",
-      "reviewedAt": "2026-12-11",
+      "status": "rejected",
+      "reviewedAt": "2026-12-17",
       "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
@@ -2192,7 +2192,7 @@
         "input": "nine frames of the 7-second video (3×3 sheet) and the post's 2 picture(s)",
         "by": "design and motion batch 7 screening 2026-12-11 (claude -p, screening-rubric.mjs design rubric)"
       },
-      "entry": "x-____foxy____-366332"
+      "reason": "owner takedown 2026-12-17: filmed footage, not the work's own output (a hand holding the printed box up in a strawberry greenhouse, filmed with a phone); library entry x-____foxy____-366332 taken down"
     },
     {
       "id": "2114161307494789256",
@@ -17184,10 +17184,9 @@
       "views": 4622,
       "capturedAt": "2026-11-19T01:24:49.410Z",
       "query": "(\"packaging design\" OR \"print design\" OR risograph OR letterpress OR zine OR \"book cover\" OR \"book design\") -tutorial -course -free -prompt filter:videos min_faves:150 since:2026-10-20",
-      "status": "published",
+      "status": "rejected",
       "group": "print",
-      "entry": "x-freshnfits-235004",
-      "reviewedAt": "2026-11-19",
+      "reviewedAt": "2026-12-17",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -17230,7 +17229,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-17: filmed footage, not the work's own output (a handheld phone flip-through of a printed fan magazine); library entry x-freshnfits-235004 taken down"
     },
     {
       "id": "2114661365331927532",
@@ -17675,10 +17676,9 @@
       "views": 11345,
       "capturedAt": "2026-11-19T01:24:49.410Z",
       "query": "(\"packaging design\" OR \"print design\" OR risograph OR letterpress OR zine OR \"book cover\" OR \"book design\") -tutorial -course -free -prompt filter:videos min_faves:150 since:2026-10-20",
-      "status": "published",
+      "status": "rejected",
       "group": "print",
-      "entry": "x-meylin_room-214540",
-      "reviewedAt": "2026-11-19",
+      "reviewedAt": "2026-12-17",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -17721,7 +17721,9 @@
           "vetoes": [],
           "by": "library re-score 2026-12-03"
         }
-      }
+      },
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-17: filmed footage, not the work's own output (hands flipping printed spiral-bound zines, filmed with a phone); library entry x-meylin_room-214540 taken down"
     },
     {
       "id": "2118353851493536037",
@@ -21451,10 +21453,9 @@
       "likes": 2902,
       "capturedAt": "2026-12-16T09:00:00.000Z",
       "query": "hand-curated design and motion batch 9 (2026-12-16)",
-      "status": "published",
-      "entry": "x-okaphotoart-530729",
-      "reviewedAt": "2026-12-16",
-      "decidedBy": "agent",
+      "status": "rejected",
+      "reviewedAt": "2026-12-17",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -21491,7 +21492,8 @@
         "reason": "Score 40/45 → accept. Weakest: craft 4 (Each stroke is pinned clip to clip and stays legible while it swings, and the plain grey sky with a fixed vertical frame keeps attention on the character, though some strokes look slightly loose.); hierarchy 4 (One centred character against an empty sky reads at once, and the post line ties it to this year's kanji.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 9 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "owner takedown 2026-12-17: filmed footage, not the work's own output (camera footage of a real clothespin kanji hung outdoors in the wind); library entry x-okaphotoart-530729 taken down"
     },
     {
       "id": "2132111491457491393",
@@ -25400,6 +25402,56 @@
         "reason": "Score 23/45 → reject, below the floor on craft. Weakest: craft 2 (The bouquet sits cramped in the top-left corner of a mostly empty black canvas, and the random rainbow spheres pile into a cluttered mass with no clear form or colour control.); hierarchy 2 (The awkward off-centre framing and the uniform noise of the spheres leave the eye with nothing to settle on.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 10 screening 2026-12-16 (claude -p, screening-rubric.mjs design rubric)"
+      }
+    },
+    {
+      "id": "2112572046505087424",
+      "url": "https://x.com/Jakubantalik/status/2112572046505087424",
+      "handle": "Jakubantalik",
+      "author": "Jakub Antalik",
+      "publishedAt": "2026-10-20",
+      "capturedAt": "2026-11-02T12:30:25+08:00",
+      "query": "library entry x-jakubantalik-087424 (added 2026-11-02 via recent.design; row added at takedown)",
+      "status": "rejected",
+      "reason": "owner takedown 2026-12-17: filmed footage, not the work's own output (a phone filmed on a desk while a hand moves a magnet over it); library entry x-jakubantalik-087424 taken down",
+      "reviewedAt": "2026-12-17",
+      "decidedBy": "owner",
+      "libraryScore": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea: the phone's magnetometer becomes an input, so the live page skews and leans toward a real magnet as it moves around the device."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The dark UI is clean and the warping stays readable, but in a phone recording filmed from above the motion is subtle and you can't judge its fine detail."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A physical magnet deforming a web page is an interaction we haven't seen before."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The Magnetic UI heading, a short description and the actions are easy to read, but the demo is a single standard docs header."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The distortion applies evenly across the whole header, but only one screen is shown."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Shows that a device sensor can drive interface layout, and that physical objects can be designed into web interaction."
+          }
+        },
+        "at": "2026-12-03T06:59:38.184Z",
+        "reason": "Score 34/45 → accept. Weakest: craft 3 (The dark UI is clean and the warping stays readable, but in a phone recording filmed from above the motion is subtle and you can't judge its fine detail.); hierarchy 3 (The Magnetic UI heading, a short description and the actions are easy to read, but the demo is a single standard docs header.)",
+        "input": "12-frame contact sheet",
+        "by": "library re-score 2026-12-03"
       }
     }
   ]

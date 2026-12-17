@@ -5257,43 +5257,6 @@
       "input": "12-frame contact sheet",
       "by": "library re-score 2026-12-03"
     },
-    "x-jakubantalik-087424": {
-      "rubric": "design",
-      "band": "accept",
-      "total": 34,
-      "max": 45,
-      "vetoes": [],
-      "scores": {
-        "concept": {
-          "score": 4,
-          "reason": "One clear idea: the phone's magnetometer becomes an input, so the live page skews and leans toward a real magnet as it moves around the device."
-        },
-        "craft": {
-          "score": 3,
-          "reason": "The dark UI is clean and the warping stays readable, but in a phone recording filmed from above the motion is subtle and you can't judge its fine detail."
-        },
-        "originality": {
-          "score": 5,
-          "reason": "A physical magnet deforming a web page is an interaction we haven't seen before."
-        },
-        "hierarchy": {
-          "score": 3,
-          "reason": "The Magnetic UI heading, a short description and the actions are easy to read, but the demo is a single standard docs header."
-        },
-        "consistency": {
-          "score": 3,
-          "reason": "The distortion applies evenly across the whole header, but only one screen is shown."
-        },
-        "learnability": {
-          "score": 4,
-          "reason": "Shows that a device sensor can drive interface layout, and that physical objects can be designed into web interaction."
-        }
-      },
-      "at": "2026-12-03T06:59:38.184Z",
-      "reason": "Score 34/45 → accept. Weakest: craft 3 (The dark UI is clean and the warping stays readable, but in a phone recording filmed from above the motion is subtle and you can't judge its fine detail.); hierarchy 3 (The Magnetic UI heading, a short description and the actions are easy to read, but the demo is a single standard docs header.)",
-      "input": "12-frame contact sheet",
-      "by": "library re-score 2026-12-03"
-    },
     "x-jamesm-388873": {
       "rubric": "design",
       "band": "review",
