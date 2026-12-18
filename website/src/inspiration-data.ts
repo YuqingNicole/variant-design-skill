@@ -16266,6 +16266,54 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "ofici",
+    "name": "Ofici",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://www.ofici.studio/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用工具产出的品牌帖子本身证明\"不丢品牌\"。素材：白底标题\"De guidelines a post sin perder la marca.\"，四周漂浮 ombra、Lindar 等示例帖子 → 背景渐暗为灰，卡片散开，\"01 · QUÉ HACEMOS\"逐字浮现 → 黑底四步\"Boc.Studio® planifica el mes. / Ofici crea cada post. / El estudio lo revisa. / Tú lo apruebas.\"配日历卡片\"Vie 3 jul\"。手法：随滚动把背景从白渐变到黑，文字从灰逐行点亮；等宽小标签加红点编号；底部胶囊导航固定。",
+      "en": "Idea: let the brand posts the tool makes prove the 'keep your brand' promise. Elements: white hero \"De guidelines a post sin perder la marca.\" ringed by floating sample posts (ombra, Lindar) → background dims to grey as cards drift apart and \"01 · QUÉ HACEMOS\" fades in → black section with four steps \"Boc.Studio® planifica el mes. / Ofici crea cada post. / El estudio lo revisa. / Tú lo apruebas.\" beside a \"Vie 3 jul\" calendar card. Technique: scroll fades the background from white to black while copy lights up line by line from grey; mono labels with red index dots; fixed pill nav at the bottom."
+    },
+    "application": {
+      "zh": "AI 内容工具落地页：用真实示例产出做首屏装饰，并让步骤随滚动逐行点亮",
+      "en": "AI content tool landing pages: use sample output as the hero decoration, and light up the steps line by line on scroll"
+    },
+    "publisher": "Ofici",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-18",
+    "addedAt": "2026-12-18T07:00:45.391Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/ofici"
+  },
+  {
+    "id": "thatsjimmy",
+    "name": "JIMMY",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://thatsjimmy.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把AI与CGI品牌内容工作室的作品集做成逐条播放的视频卷轴。素材：①全屏视频上的宣言“JIMMY is where brands meet the world's best AI and CGI artists” ②左侧滑板片大画面，右侧“LENOVO YOGA”标签、“NOT JUST ANOTHER DAY”与“Discover more” ③下一项目“ALPHA”。手法：当前作品放大居中，前后作品缩成阶梯状缩略图贴在大画面上下，形成一条纵向胶片带；浅灰底配粗圆体大写标题和胶囊导航，每滚动一屏切换一个项目。",
+      "en": "Idea: Present an AI and CGI branded-content studio's portfolio as a reel that plays one project at a time. Elements: ① a full-screen video under the statement \"JIMMY is where brands meet the world's best AI and CGI artists\" ② a large skate film on the left; on the right a \"LENOVO YOGA\" tag, \"NOT JUST ANOTHER DAY\" and \"Discover more\" ③ the next project, \"ALPHA\". Technique: The active project is shown large. The projects before and after it shrink into stepped thumbnails above and below it, forming a vertical filmstrip. The page uses a pale grey field, bold rounded uppercase titles and pill navigation, and each scroll moves to the next project."
+    },
+    "application": {
+      "zh": "作品集与案例列表：把前后项目缩成阶梯缩略图围着当前大画面，一屏讲一个项目",
+      "en": "Portfolio and case-study lists: shrink the projects before and after into stepped thumbnails around the active frame, one project per screen"
+    },
+    "publisher": "JIMMY",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-18",
+    "addedAt": "2026-12-18T07:00:45.391Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/jimmy/"
   }
 ];
 
