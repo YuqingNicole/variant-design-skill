@@ -8826,7 +8826,261 @@
         "at": "2026-12-17T07:00:58.271Z"
       },
       "reviewedAt": "2026-12-17"
+    },
+    {
+      "id": "onepagelove-ofici-studio",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/ofici",
+      "link": "https://www.ofici.studio/",
+      "title": "Ofici",
+      "publishedAt": "2026-12-17T11:18:40.000Z",
+      "foundAt": "2026-12-18T07:00:31.754Z",
+      "status": "published",
+      "entry": "ofici",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The hero is built from the tool's own output: on-brand posts for made-up brands (ombra, Lindar) float around the headline, which proves the 'without losing your brand' promise instead of just stating it."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesk headlines, mono micro-labels with a red index dot, carefully art-directed sample posts and a scroll-driven text reveal all look deliberate."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Floating cards around a centred headline and a pill nav are familiar patterns; the post mockups and the four-step reveal lift it somewhat."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, subline and 'Book a demo' pill make the product and the next step clear at once, and the numbered steps explain the workflow."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The white hero fades through grey to black with the same type, mono labels and red accent, so it reads as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: show sample output as the hero's decoration, and fade numbered steps in line by line as you scroll."
+          }
+        },
+        "at": "2026-12-18T07:00:45.391Z"
+      },
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "id": "minimalgallery-thatsjimmy-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/jimmy/",
+      "link": "https://thatsjimmy.com/",
+      "title": "Jimmy",
+      "publishedAt": "2026-12-18T03:58:18.000Z",
+      "foundAt": "2026-12-18T07:00:31.754Z",
+      "status": "published",
+      "entry": "thatsjimmy",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The page acts like a reel: one video project at a time takes over the screen, which suits a studio that sells branded AI and CGI content."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The bold rounded wordmark, the pill nav and buttons, and the mono tags are applied consistently, and the thumbnails step down to the left edge of the big frame."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The project thumbnails form a vertical strip that narrows above and below the active frame, which is unusual for a portfolio list."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The opening statement says what the studio does, and each later screen shows one project with its client tag, title, one line and a CTA."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Screens two and three use the same grey field, strip layout and pill components, so they read as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A designer can take away the scaled thumbnail strip that previews the next and previous projects, and the one-project-per-scroll pacing."
+          }
+        },
+        "at": "2026-12-18T07:00:45.391Z"
+      },
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "id": "siiimple-vale-rocks",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/vale-rocks/",
+      "link": "https://vale.rocks/",
+      "title": "Vale.Rocks",
+      "publishedAt": "2026-12-18T00:53:00.000Z",
+      "foundAt": "2026-12-18T07:00:31.754Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: craft 3 (The cream palette and the heavy grotesk headings hold together, but the hero is plain and has a large empty gap, and the body text is standard.); hierarchy 3 (Name, roles, intro, map and then a labelled section list read in a clear order, though the long empty hero delays the content.)",
+      "draft": {
+        "id": "vale",
+        "name": "Vale.Rocks",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://vale.rocks/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把整个个人网站画成一张可探索的内容网络，让访客像钻兔子洞一样游走。素材：奶油底色上的粗体“VALE”与“Developer / Designer / Writer” → “AHOY!”自我介绍段落 → “EXPLORE MY SITE”全宽力导向图，节点按 posts、micros、portfolio、library 等着色 → 带✦符号的栏目列表“Posts – polished long-form structured writings.”等。手法：力导向节点图作为导航，配缩放与全屏控件；栏目在图中的节点颜色与列表链接下划线颜色一一对应；统一的奶油底、粗黑大写标题和胶囊导航贯穿全页。",
+          "en": "Idea: Map the whole personal site as an explorable content network so visitors wander it like a rabbit hole. Elements: bold \"VALE\" with \"Developer / Designer / Writer\" on cream → \"AHOY!\" intro → \"EXPLORE MY SITE\" full-width force graph, nodes coloured by posts, micros, portfolio, library → ✦ section list, \"Posts – polished long-form structured writings.\" Technique: a force-directed node graph as navigation, with zoom and fullscreen controls; each section's node colour matches its link underline in the list; one cream ground, heavy black caps and a pill nav throughout."
+        },
+        "application": {
+          "zh": "个人站或内容型站点：用一张按栏目着色的内容关系图做导航，并让同一颜色延续到文字链接上。",
+          "en": "Personal or content-heavy sites: navigate by a content graph coloured by section, and carry the same colours into the text links."
+        },
+        "publisher": "Vale.Rocks",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-18",
+        "addedAt": "2026-12-18T07:00:45.391Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://siiimple.com/vale-rocks/"
+      },
+      "draftPreview": {
+        "image": "https://vale.rocks/assets/og/standard.webp",
+        "title": "Vale.Rocks",
+        "description": "The hippest site this side of MySpace.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-18"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The site is shown as a force-directed graph of all its content, so the idea of a personal site full of rabbit holes is something you can see, not just read."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The cream palette and the heavy grotesk headings hold together, but the hero is plain and has a large empty gap, and the body text is standard."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A zoomable node map of every post, micro, photo and library entry in place of a card grid is a treatment you rarely see on a home page."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Name, roles, intro, map and then a labelled section list read in a clear order, though the long empty hero delays the content."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same cream background, black heavy caps, pill nav and coloured underlined links carry through all three screens and into the graph's colour coding."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "You can take away two things: a content graph as site navigation, and colour-coding each section the same way in the graph nodes and the link underlines."
+          }
+        },
+        "at": "2026-12-18T07:00:45.391Z"
+      },
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "id": "minimalgallery-nickfouquet-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/nick-fouquet/",
+      "link": "https://nickfouquet.com/",
+      "title": "Nick Fouquet",
+      "publishedAt": "2026-12-18T03:57:01.000Z",
+      "foundAt": "2026-12-18T07:00:31.754Z",
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: originality 3 (The chapter-numbered process strip and the green script signature next to typewriter mono give it some character, but large photos in white space with mono captions is a familiar fashion-editorial pattern.); hierarchy 3 (The logo, nav and process films read clearly, but the huge gaps and loose off-grid image placement make you scroll a lot before you reach the collection copy.)",
+      "draft": {
+        "id": "nickfouquet",
+        "name": "Nick Fouquet",
+        "category": "landing",
+        "tag": "Commerce",
+        "url": "https://nickfouquet.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把一家帽子品牌的网站做成手工作坊的档案，突出制作过程和背后的人。素材：顶部日期戳「VENICE, CA. THU 17 DEC.」+ 手写绿色签名标志 + 店铺地址 → 三格过程影片「I: INTRO」「II: MATERIAL SELECTION」「III: BLOCKING」→「FEATURED COLLECTION / EL PASO COLLECTION」沙漠人像 →「CURRENT COLLECTION」黑白人像配音频播放器 →「FALL/WINTER 2026: HORIZON OUEST」小图与说明文字。手法：小号等宽大写字体配手写签名标志；用罗马数字给工艺步骤编号；大面积留白，图片错位摆放；奶油色吸顶导航条。",
+          "en": "Idea: A hat brand's site presented as a craftsman's workshop archive that puts the making and the maker first. Elements: 'VENICE, CA. THU 17 DEC.' date stamp + green handwritten signature logo + shop address → three process films 'I: INTRO', 'II: MATERIAL SELECTION', 'III: BLOCKING' → 'FEATURED COLLECTION / EL PASO COLLECTION' desert portrait → 'CURRENT COLLECTION' black-and-white portrait with an audio player → 'FALL/WINTER 2026: HORIZON OUEST' thumbnails and copy. Technique: Small monospace caps beside a handwritten signature logo; Roman-numeral chapters for the craft steps; wide white space with images placed off-centre; a cream sticky nav bar."
+        },
+        "application": {
+          "zh": "手工艺或时尚品牌官网：用罗马数字给制作过程影片分章，让工序本身成为品牌故事",
+          "en": "Craft or fashion brand sites: split the making process into numbered film chapters so the workmanship tells the brand story"
+        },
+        "publisher": "Nick Fouquet",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-18",
+        "addedAt": "2026-12-18T07:00:45.391Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/nick-fouquet/"
+      },
+      "draftPreview": {
+        "image": "https://cdn.shopify.com/s/files/1/1192/2392/files/nf-social-share-102126.jpg?v=1792783910",
+        "title": "Nick Fouquet",
+        "description": "Discover the world of Nick Fouquet. Luxury handmade hats, distinctive designs, and bespoke hatmaking rooted in craftsmanship and individuality.",
+        "lang": "en",
+        "width": 1200,
+        "height": 628,
+        "fetchedAt": "2026-12-18"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The page is framed as a hatmaker's workshop: numbered process films ('I: Intro', 'II: Material Selection', 'III: Blocking'), a handwritten signature logo and the Venice Beach address with a live date stamp all present the brand as one person's craft."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small monospace caps, generous white space and a strict grid are handled with care, but the sticky script logo sits over the collection photo on screen three, and two of the three process tiles look faded or still loading."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The chapter-numbered process strip and the green script signature next to typewriter mono give it some character, but large photos in white space with mono captions is a familiar fashion-editorial pattern."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The logo, nav and process films read clearly, but the huge gaps and loose off-grid image placement make you scroll a lot before you reach the collection copy."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The mono type, green script mark, cream sticky nav bar and muted warm photography stay the same across all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves worth taking: a craft brand's process split into numbered film chapters, and a signature-style script logo set against utilitarian monospace."
+          }
+        },
+        "at": "2026-12-18T07:00:45.391Z"
+      },
+      "reviewedAt": "2026-12-18"
     }
   ],
-  "updatedAt": "2026-12-17T07:00:58.271Z"
+  "updatedAt": "2026-12-18T07:00:45.391Z"
 }

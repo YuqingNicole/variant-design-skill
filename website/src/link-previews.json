@@ -1477,5 +1477,23 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-17"
+  },
+  "ofici": {
+    "image": "https://www.ofici.studio/og/ofici-es.png",
+    "title": "Ofici · Redes sociales con IA sin perder tu marca | Boc.Studio®",
+    "description": "Ofici crea los posts de tu marca con IA y Boc.Studio® los revisa uno a uno: tu tono, tus colores, tu estilo de foto. IA de empresa y datos en Europa.",
+    "lang": "es",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-18"
+  },
+  "thatsjimmy": {
+    "image": "https://cdn.sanity.io/images/k92i8wi6/production/4d2ffae52779e08be9f0f2e0f8519b50457505d6-1920x1080.jpg",
+    "title": "JIMMY",
+    "description": "JIMMY is where brands meet the world's best AI and CGI artists. A studio and collective making branded content worth watching.",
+    "lang": "en",
+    "width": 1920,
+    "height": 1080,
+    "fetchedAt": "2026-12-18"
   }
 }
