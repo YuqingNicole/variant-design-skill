@@ -9080,7 +9080,144 @@
         "at": "2026-12-18T07:00:45.391Z"
       },
       "reviewedAt": "2026-12-18"
+    },
+    {
+      "id": "onepagelove-lio-studio",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/lio-studio",
+      "link": "https://lio.studio/",
+      "title": "Lio Studio",
+      "publishedAt": "2026-12-18T11:54:09.000Z",
+      "foundAt": "2026-12-19T07:00:19.230Z",
+      "status": "published",
+      "entry": "lio",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One sky-to-meadow idea: a dotted horse runs through halftone clouds and lands as a real horse lying in grass, which carries 'beautiful, human software'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Small type, an even left index and fine halftone dot clouds over film-grain gradients are deliberate; the grey body text runs very faint on the blurred screen."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The app index is a fixed side list and each project swaps into the sky as a dotted icon over photography, a treatment unlike studio templates."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The fixed index on the left and a short statement on the right show at once what the studio makes and how to browse it."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same dot language, white type and fixed chrome hold across the sky, the blurred project screen and the meadow footer."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Halftone dot clouds that morph into project icons, and a footer that turns the dotted horse into a photographed one, are both techniques to take away."
+          }
+        },
+        "at": "2026-12-19T07:00:33.738Z"
+      },
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "minimalgallery-vaadigm-studio",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/vaadigm/",
+      "link": "https://vaadigm.studio/",
+      "title": "Vaadigm",
+      "publishedAt": "2026-12-19T03:58:56.000Z",
+      "foundAt": "2026-12-19T07:00:19.230Z",
+      "status": "rejected",
+      "reason": "Score 23/45 → reject, below the floor on concept, originality. Weakest: concept 2 (A sticky intro panel beside a list of case studies; no single idea runs through it, and the generic studio copy (\"shapes extraordinary brand narratives\") would fit any agency.); originality 2 (Sticky split screen, rounded cards, grey tag pills and \"See more\" links are a common portfolio pattern, and the red-to-magenta gradient block is a stock accent.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 23,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "A sticky intro panel beside a list of case studies; no single idea runs through it, and the generic studio copy (\"shapes extraordinary brand narratives\") would fit any agency."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The type is clean and the radii and gutters are consistent, but each project card is mostly empty white space to the right of a small thumbnail, so the cards look unfinished and unbalanced."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Sticky split screen, rounded cards, grey tag pills and \"See more\" links are a common portfolio pattern, and the red-to-magenta gradient block is a stock accent."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "You can tell at once what it is (a Paris studio), how to act (email and Work buttons), and that the right column is the work list to scroll."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The dark intro panel and white cards share one type family and corner radius, but the gradient block is unrelated to anything else on the page."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "Pinning the intro while the work column scrolls is the only technique to take away, and it is already well known."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2026-12-19T07:00:33.738Z"
+      },
+      "reviewedAt": "2026-12-19"
+    },
+    {
+      "id": "csswinner-the-hapax-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/the-hapax/19637/",
+      "link": "https://the-hapax.com/en/",
+      "title": "The Hapax",
+      "publishedAt": "2026-12-08T00:00:00.000Z",
+      "foundAt": "2026-12-19T07:00:19.230Z",
+      "status": "pending",
+      "needsCapture": {
+        "at": "2026-12-19T07:00:33.738Z",
+        "attempts": 1
+      }
+    },
+    {
+      "id": "siiimple-meyers-dk",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/meyers/",
+      "link": "https://meyers.dk/",
+      "title": "Meyers",
+      "publishedAt": "2026-12-19T00:50:00.000Z",
+      "foundAt": "2026-12-19T07:00:19.230Z",
+      "status": "rejected",
+      "reason": "Veto broken: A large cookie-consent modal covers the middle of the page on all three screens and keeps the page from scrolling, so the hero and everything below it can't be seen.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-19T07:00:33.738Z"
+      },
+      "reviewedAt": "2026-12-19"
     }
   ],
-  "updatedAt": "2026-12-18T07:00:45.391Z"
+  "updatedAt": "2026-12-19T07:00:33.738Z"
 }

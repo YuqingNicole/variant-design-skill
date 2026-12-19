@@ -16314,6 +16314,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/jimmy/"
+  },
+  {
+    "id": "lio",
+    "name": "Lio Studio",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://lio.studio/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把一家应用工作室做成一片天空，点阵马在云间奔跑，最后落到草地上，回应「Beautiful, human software」。素材：①蓝天点阵云与点阵马，左侧应用索引，右侧「Beautiful, human software.」→②天空转为模糊灰调，MenuFit 图标化成点阵，配「3M+ users」「$1M+ MRR」→③草地，真实白马卧地，对话框「Hi, we're Lio」与两位成员卡片。手法：固定场景按滚动原地切换；半调圆点云在胶片颗粒渐变上浮动，并重组为项目图标；页脚由点阵马过渡到实拍的马。",
+      "en": "Idea: An app studio as an open sky, where a dotted horse runs through the clouds and lands in a meadow, echoing \"Beautiful, human software.\" Elements: ① blue sky, dot clouds, dotted horse, app index at left, \"Beautiful, human software.\" at right ② the sky blurs grey, the MenuFit icon turns to dots, \"3M+ users\" \"$1M+ MRR\" ③ meadow with a real white horse, \"Hi, we're Lio\" chat box, two team cards. Technique: A fixed scene swaps in place on scroll; halftone dot clouds float over grainy gradients and regroup into project icons; the footer turns the dotted horse into a photographed one."
+    },
+    "application": {
+      "zh": "工作室或作品集网站：用半调点阵把云朵重组成每个项目的图标，一个场景讲完所有项目",
+      "en": "Studio or portfolio sites: regroup halftone dot clouds into each project's icon so one scene presents every project"
+    },
+    "publisher": "Lio Studio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-19",
+    "addedAt": "2026-12-19T07:00:33.738Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/lio-studio"
   }
 ];
 

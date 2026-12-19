@@ -1495,5 +1495,14 @@
     "width": 1920,
     "height": 1080,
     "fetchedAt": "2026-12-18"
+  },
+  "lio": {
+    "image": "https://lio.studio/opengraph-image.jpg?opengraph-image.2kb5kxjytn1qv.jpg",
+    "title": "Lio Studio — Beautiful, human software.",
+    "description": "Lio Studio is an independent app studio. We design, build and run our own apps, like Gotcha, the real-life animal collecting game.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-19"
   }
 }
