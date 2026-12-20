@@ -1504,5 +1504,14 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-19"
+  },
+  "texthyper": {
+    "image": "https://texthyper.com/og-image-yellow.png",
+    "title": "Texthyper · Build a library of good ideas",
+    "description": "Build a library of good ideas. Texthyper is a read-it-later app: save articles, highlight the ideas worth keeping, and share them with Claude and ChatGPT.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-20"
   }
 }
