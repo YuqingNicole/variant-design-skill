@@ -16338,6 +16338,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/lio-studio"
+  },
+  {
+    "id": "texthyper",
+    "name": "Texthyper",
+    "category": "landing",
+    "tag": "Knowledge",
+    "url": "https://texthyper.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“划重点”的荧光笔变成整个品牌，读稿与收藏都像在纸上做标记。 素材：黄色首屏“Build a library of good ideas.”与“Sign up for free”→ 跨出黄色色带的应用界面线稿（Home、Self-Reliance 等文章列表）→ 白底“Save from anywhere.”与浏览器、X、手机三张保存流程卡片。 手法：Logo 压在马克笔刷痕上，滚动后刷痕变黄；窄高衬线大标题配无衬线正文；产品用细黑描边圆角线稿呈现，只在关键按钮处点亮黄色。",
+      "en": "Idea: Turn the highlighter into the whole brand, so saving and reading feel like marking up paper. Elements: Yellow hero \"Build a library of good ideas.\" with \"Sign up for free\" → an app wireframe that overlaps the edge of the yellow band (Home list with \"Self-Reliance\") → white \"Save from anywhere.\" with browser, X and phone save-flow cards. Technique: The logo sits on a marker swipe that turns yellow once you scroll; a condensed serif display face with sans body text; the product drawn as thin black rounded wireframes, with yellow only on the key action."
+    },
+    "application": {
+      "zh": "工具类产品官网：让品牌色在界面线稿里只标出关键操作，像荧光笔一样。",
+      "en": "Product sites for tools: use the brand colour only to mark the key action in UI drawings, like a highlighter."
+    },
+    "publisher": "Texthyper",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-20",
+    "addedAt": "2026-12-20T07:00:29.625Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/texthyper"
   }
 ];
 
