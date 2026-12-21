@@ -16352,6 +16352,531 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-12-21T07:02:00.000Z"
+  },
+  {
+    "id": "x-matiasperz_-751243",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "PortalGL site footer",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/matiasperz_/status/2130019467048751243",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把 WebGL 库的官网做成一次太空任务，结尾的页脚像在说话。素材：星空中旋转的光盘；红框中的火箭发射塔与红色文件夹，配文\"Your canvas stays in sync with the DOM\"；带聊天栏的直播舱窗、宇航员与地球；黑洞；页脚巨型\"PORTAL GL\"字标上方一条声波线。手法：每个红框都是普通 div，3D 场景嵌入其中随滚动同步；页脚声波线像语音般起伏，底部红光随之升起。",
+      "en": "Idea: A WebGL library site staged as a space mission that ends with a footer that seems to speak. Elements: a spinning disc in starfield; a rocket launch tower and a red folder in red frames, \"Your canvas stays in sync with the DOM\"; a live-stream cockpit view with chat, astronaut and Earth; a black hole; a wide \"PORTAL GL\" wordmark under a waveform line. Technique: each red frame is a plain div holding a scroll-synced 3D scene; the footer line ripples like a voice while red light rises from below."
+    },
+    "application": {
+      "zh": "开发者工具官网：让页脚用一条声波线和底部红光回应，像在说话一样收尾",
+      "en": "Developer-tool sites: end on a footer that answers like a voice, with a rippling waveform line and rising light"
+    },
+    "publisher": "Matias Perez (@matiasperz_)",
+    "kind": "social-post",
+    "designer": "Matias Perez",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130019467048751243",
+      "author": "Matias Perez",
+      "handle": "matiasperz_",
+      "date": "2026-12-07",
+      "lang": "en",
+      "text": "i swear that footer talked to me\n\n#threejs #creativecoding",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-adriankuleszo-282342-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "heySadie poster series",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/adriankuleszo/status/2130709335240282342/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把餐饮服务里忙乱的口头禅画成字面场景，表达“混乱交给 sadie”。素材：①蓝底，西装男举红酒踩冲浪板，脚下是文件卷成的浪，“STAY ON TOP of it all”②红底，奔跑的腿部特写，“NEVER MISSES a service”③米色底，手托摇晃的盘子和酒瓶，“FULL HOUSE? sadie handles it”④黄底，鸭子抱灭火器，“ON FIRE? let sadie handle it”。手法：粗黑笔刷线稿出血裁在右侧，压住、遮住标题字母；窄体无衬线大标题配斜体衬线副句，logo 和网格固定，只换底色。",
+      "en": "Idea: Draw the frantic idioms of restaurant service literally, to say 'leave the chaos to sadie'. Elements: ① blue, a man in a suit holding wine, surfing a wave made of paper, 'STAY ON TOP of it all' ② red, a close-up of running legs, 'NEVER MISSES a service' ③ cream, a hand balancing a toppling stack of plates and a bottle, 'FULL HOUSE? sadie handles it' ④ yellow, a duck clutching a fire extinguisher, 'ON FIRE? let sadie handle it'. Technique: Heavy black brush line art bleeds off the right edge and overlaps or hides headline letters; condensed sans headlines with an italic serif tagline; logo and grid fixed, only the background colour changes."
+    },
+    "application": {
+      "zh": "品牌海报系列：把行业口头禅画成字面场景，让插画压住标题字母，换底色就能延展成系列",
+      "en": "Brand poster series: draw an industry idiom literally, let the art overlap the headline, and swap only the background colour to grow the set"
+    },
+    "publisher": "Adrian (@adriankuleszo)",
+    "kind": "social-post",
+    "designer": "Adrian",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130709335240282342",
+      "author": "Adrian",
+      "handle": "adriankuleszo",
+      "date": "2026-12-09",
+      "lang": "en",
+      "text": "Poster series for heySadie 🔥",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-aadichowdhury7-592874",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Dithered dark mode toggle",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/AadiChowdhury7/status/2131671995515592874",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把明暗模式切换做成一次由开关带动的日落，整页随之入夜。 素材：奶油底上的橙色胶囊开关，白色抖动太阳旋钮；粗体“Light”/“Dark”标签；右侧“Sunset 6:42 pm”/“Sunrise 6:58 am”小字与图标；夜间为深蓝底、像素星星和流星，太阳变为月牙。 手法：有序抖动（点阵）渲染全部明暗过渡；一道半调边缘的黄昏前沿跟随旋钮横扫整页，奶油色→橙→深蓝；旋钮由太阳经半月变成新月，标签文字在前沿经过时逐字被覆盖替换。",
+      "en": "Idea: Turn the light/dark switch into a sunset driven by the toggle, with the whole page going to night. Elements: An orange pill switch on cream with a white dithered sun knob; a bold 'Light'/'Dark' label; small 'Sunset 6:42 pm'/'Sunrise 6:58 am' text with an icon at right; at night a navy ground with pixel stars and a shooting star, and the sun becomes a crescent moon. Technique: Ordered dithering renders every tonal transition. A halftone-edged dusk front follows the knob across the page, cream to orange to navy. The knob waxes from sun to half moon to crescent, and the label is overwritten letter by letter as the front passes."
+    },
+    "application": {
+      "zh": "主题切换开关：让新主题从旋钮位置沿拖动方向扫过整页，用一种纹理统一过渡。",
+      "en": "Theme toggles: sweep the new theme across the page from the knob's position, using one texture for the whole transition."
+    },
+    "publisher": "aadi (@AadiChowdhury7)",
+    "kind": "social-post",
+    "designer": "aadi",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131671995515592874",
+      "author": "aadi",
+      "handle": "AadiChowdhury7",
+      "date": "2026-12-12",
+      "lang": "en",
+      "text": "dark mode toggle, but it's dithered",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-yaxbuzz-352956-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Parity",
+    "category": "practice",
+    "tag": "Branding",
+    "url": "https://x.com/Yaxbuzz/status/2131740380060352956/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：在一片圆点中只有一个方块，也就是唯一一次漂移的运行，这就是整个公司。素材：①蓝色 Demo Day 海报，点阵数字“W27”，大字“PARITY”，“EVERY AGENT RUN, CHECKED.”；②米色底黑色报告卡，点阵“94%”，圆点进度条对比 19/50 与 47/50，橙色方块标出“Still escaping”；③白色线条的胶囊加圆环组成的链路，配客户引语与 Parity/Mark 色板。手法：圆是正常，方是异常；以 2px 连续圆角线画出真实的 agent 轨迹；等宽小字标注加点阵大数字。",
+      "en": "Idea: one square in a field of dots, the single run that drifted, is the whole company. Elements: ① blue demo-day poster with dot-matrix 'W27', 'PARITY', 'EVERY AGENT RUN, CHECKED.'; ② black report card on beige, dot-matrix '94%', dot bars comparing 19/50 and 47/50, an orange square for 'Still escaping'; ③ white capsule-and-ring chains, a customer quote and the Parity/Mark swatch grid. Technique: circles mean normal and squares mean anomaly; real agent traces drawn as one continuous 2px rounded line; mono labels with dot-matrix numerals."
+    },
+    "application": {
+      "zh": "开发者工具品牌：让产品的核心事件成为整个视觉系统中唯一不同的形状",
+      "en": "Dev-tool identities: make the product's core event the one odd shape in the whole visual system"
+    },
+    "publisher": "Yax_buzz (@Yaxbuzz)",
+    "kind": "social-post",
+    "designer": "Yax_buzz",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2131740380060352956",
+      "author": "Yax_buzz",
+      "handle": "Yaxbuzz",
+      "date": "2026-12-12",
+      "lang": "en",
+      "text": "Early identity design for /Parity",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-rasen1541r-299217-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "「勘違い」回転型",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/rasen1541R/status/2133147629966299217/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“勘违い”（误会）做成旋转180°后仍读作同一词的字形，让“看错”本身成为作品的笑点。素材：淡紫噪点底色上，深紫粗糙墨边的竖排“勘違い”；白色细线波浪徽章轮廓；斜穿的白色手写体英文“misunderstanding”。手法：上下两半互为旋转镜像，“勘”与“違”的部件、“い”的两笔共用笔画；菱形空白在上下对称呼应；粗糙边缘与颗粒质感统一手感，英文细线压在字上作注解。",
+      "en": "Idea: Make 勘違い ('misunderstanding') read as the same word when rotated 180°, so misreading it becomes the joke of the piece. Elements: Vertical 勘違い in deep violet with rough ink edges on a grainy pale-lilac ground; a thin white wavy badge outline; the white script word 'misunderstanding' cutting diagonally across. Technique: The top and bottom halves are rotations of each other, with parts of 勘 and 違 and the two strokes of い sharing strokes; diamond counters mirror each other; rough edges and grain give one texture, and a thin English line sits over the glyphs as a gloss."
+    },
+    "application": {
+      "zh": "字体标题与海报：让词义决定字形的对称方式，再用细手写译文压在字上点明玩法",
+      "en": "lettering titles and posters: let the word's meaning set the symmetry, then put a thin script translation over it to explain the trick"
+    },
+    "publisher": "螺旋 (@rasen1541R)",
+    "kind": "social-post",
+    "designer": "螺旋",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2133147629966299217",
+      "author": "螺旋",
+      "handle": "rasen1541R",
+      "date": "2026-12-16",
+      "lang": "ja",
+      "text": "「勘違い」回転型\n\n#アンビグラム\n#作字",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-shiftbrain-323590",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "イマクリエイト ブランディング",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/SHIFTBRAIN/status/2133396786916323590",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“体验，扩张吧”变成可浏览的空间感，用硬质网格与有呼吸感的动效并存，表达科技与人的温度。素材：①透视立方体标志压在像素化深度扫描人像上 ②“iMA CREATE”宽体大字与倾斜图像面 ③“HOW WE DO”等跑马灯大标题，过渡时碎成黑色块 ④“体験の拡張でポジティブな変化を”卡片与柔光 ⑤线框立方体与ENGINEER/BUSINESS/COMMON ⑥RECRUIT照片带裁切角标。手法：黑白灰配色，宽体无衬线配等宽标签，编号章节；深度图像素化为品牌图像，图层倾斜叠放产生纵深，章节标题横向滚动并以块状故障转场。",
+      "en": "Idea: Make \"Augment the experience\" feel spatial by pairing a hard grid with breathing motion, technology with human warmth. Elements: ① box-in-perspective logo over pixelated depth-scan figures ② wide \"iMA CREATE\" type on tilted image planes ③ marquee titles like \"HOW WE DO\" breaking into black bars ④ a \"体験の拡張でポジティブな変化を\" card with a soft glow ⑤ wireframe cubes with ENGINEER/BUSINESS/COMMON ⑥ recruit photos with crop marks. Technique: Monochrome palette, a wide sans with mono labels, numbered sections; depth maps pixelated as the brand imagery, layers tilted for depth, titles scroll and glitch into blocks between sections."
+    },
+    "application": {
+      "zh": "科技企业官网：把深度扫描像素图当作品牌图像，并让章节大标题滚动、碎块转场。",
+      "en": "Tech corporate sites: use pixelated depth scans as brand imagery and let marquee section titles glitch into blocks as transitions."
+    },
+    "publisher": "SHIFTBRAIN (@SHIFTBRAIN)",
+    "kind": "social-post",
+    "designer": "SHIFTBRAIN",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2133396786916323590",
+      "author": "SHIFTBRAIN",
+      "handle": "SHIFTBRAIN",
+      "date": "2026-12-17",
+      "lang": "ja",
+      "text": "＜実績のご紹介＞\n●イマクリエイト ブランディング\nhttps://ima-create.com/\n\nXR技術を軸に、技能訓練や人材育成など、社会・産業の課題解決に取り組むイマクリエイト。同社が新たに掲げた「体験を拡張する」というミッションを、社員一人ひとりの日々の仕事や事業の未来へと結びつけ、社内外に伝わるかたちに再構築すること。それが本プロジェクトのゴールでした。\n\nその目標に向けて、エンジニア／ビジネスチームへのインタビューや、現場・役員それぞれとのワークショップを実施。イマクリエイトは何のために、どのように、何を行い、誰がそれを担うのかを整理していきました。\nまた、体験の前後に生まれる変化を示す「Before／After」や、自らの行為として感じられる「行為主体感」、現実に作用する「実感」といった独自の思想を言語化し、それらを束ねるスローガンとして、「AUGMENT THE EXPERIENCE,／体験を、拡張せよ」というコピーを開発しました。\n\nその流れを引き継ぎ、デザインや実装、ロゴモーションに至るまで大切にしたのは、テクノロジーの先進性と人の体温の共存です。力強いタイポグラフィやグリッド、直線による硬質でテクニカルな佇まいを基調に、呼吸や人の気配を思わせる有機的なモーションや立体的な奥行きを加えることで、イマクリエイトが目指す世界観を体感できるサイトを目指しました。\n\n未知の領域へ挑み続ける姿勢と、緻密な試行錯誤を重ねる専門性、そして人にポジティブな変化をもたらそうとする想い。そんなイマクリエイトらしさを体験できるサイトを目指しました。",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-oqworks-315848",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Ichigaya Trace Font Project",
+    "category": "practice",
+    "tag": "Motion",
+    "url": "https://x.com/oqworks/status/2133471079054315848",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把在市谷街头步行记录下的移动轨迹直接变成字体，让城市的街道成为字母。 素材：灰色建筑、浅绿绿地和浅蓝水面构成的底图；粗黑轨迹线写出 A、B、!、L、7、W、Z、X、K 等字形；字体样张上有标题「ICHIGAYA TRACE FONT PROJECT」以及 A–Z、0–9、符号和假名「市ケ谷」；底部注有「( Ichigaya Trace Font Project ) 2026 @oqworks」。 手法：以 GPS 步行路线为笔画，每个字形都放回它所在的那段地图上逐帧展示；街区和路口的形状决定字形的转角与歪斜，再把这些路线整理成完整的字符集。",
+      "en": "Idea: Turn walks recorded through the streets of Ichigaya into a typeface, so the city's streets become the alphabet. Elements: A base map of grey buildings, pale-green parks and light-blue water; thick black traces spelling A, B, !, L, 7, W, Z, X and K; a specimen titled 'ICHIGAYA TRACE FONT PROJECT' with A–Z, 0–9, symbols and the kana '市ケ谷'; a footer reading '( Ichigaya Trace Font Project ) 2026 @oqworks'. Technique: GPS walking routes serve as strokes, and each glyph is shown frame by frame on the stretch of map it was walked on. The shapes of blocks and junctions set each glyph's corners and slants, and the routes are then gathered into a full character set."
+    },
+    "application": {
+      "zh": "实验字体与城市品牌：用真实的移动数据生成字形，并把字放回来源地图上展示过程。",
+      "en": "Experimental type and city identities: build glyphs from real movement data, then show each glyph on its source map."
+    },
+    "publisher": "OQ (@oqworks)",
+    "kind": "social-post",
+    "designer": "OQ",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2133471079054315848",
+      "author": "OQ",
+      "handle": "oqworks",
+      "date": "2026-12-17",
+      "lang": "ja",
+      "text": "市ヶ谷の街を歩いて記録した移動データをもとに、フォントを制作しました。かなり狂気😈",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-edo_lunardi-419555",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Cards melting into currency symbols",
+    "category": "practice",
+    "tag": "Web",
+    "url": "https://x.com/edo_lunardi/status/2133546301409419555",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：滚动时数据卡片融化成货币符号，顺着蓝色漏斗流下，表达\"所有数据汇于一处\"。 素材：白底标题\"All your data in one place\"与四张卡片（银行、交易文件、市场数据、ERP）；像素符号雨；深色底蓝色V形渐变；\"Read-only by design\"\"The AI layer\"；标题\"Move your treasury forward, one module at a time\"。 手法：卡片随滚动淡出并碎成网格状符号下落，白底转入深色时由径向蓝色渐变衔接；卡片内容可以是Lottie、Rive、视频或图片，不用任何库。",
+      "en": "Idea: on scroll, data cards melt into currency symbols that pour down a blue funnel: all your data in one place. Elements: \"All your data in one place\" over four cards (banks, trade files, market data, ERP); a rain of pixel glyphs; a blue V-shaped gradient on dark; \"Read-only by design\", \"The AI layer\"; \"Move your treasury forward, one module at a time\". Technique: cards fade and break into grid glyphs that fall, and a radial blue gradient bridges white to dark; any content works (Lottie, Rive, video, image), no libraries."
+    },
+    "application": {
+      "zh": "金融/SaaS落地页的分区过渡：把卡片内容拆成符号粒子顺着渐变流下，串起两个区块",
+      "en": "Fintech or SaaS landing pages: dissolve cards into glyph particles that flow down a gradient to link two sections"
+    },
+    "publisher": "Edo (@edo_lunardi)",
+    "kind": "social-post",
+    "designer": "Edo",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2133546301409419555",
+      "author": "Edo",
+      "handle": "edo_lunardi",
+      "date": "2026-12-17",
+      "lang": "en",
+      "text": "Cards melting into currency symbols on scroll 🔣\nWorks with whatever's inside, Lottie, Rive, video, image. No libs.",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-nixyaka-327024",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Health concept: camera-control mode rail",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/nixyaka/status/2133592950110327024",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：借用 iPhone 相机控制键的思路，在侧边按键旁做一条模式切换栏，用来在健康应用的各项数据之间切换。素材：白底界面，大号细体数字“3,4”（能量）与“64 уд/мин”（脉搏）；琥珀、青柠、绿色模糊光斑；“Хорошо идёшь”方块热力图、5 天与 17 天连续记录；咖啡杯手绘卡片、能量柱状图、静息脉搏曲线、深绿“Фокус”开关卡；侧边弹出的心形、星形、月亮三图标栏。手法：从侧边按键处滑出竖向图标栏选择模式，背景光斑随之变色变形，卡片淡入；每个模式都以一个大数字开头，下面是模块化卡片网格。",
+      "en": "Idea: Borrow the iPhone camera-control idea and put a mode-switch rail by the side button to move between a health app's metrics. Elements: white UI with large thin numerals \"3,4\" (energy) and \"64 уд/мин\" (pulse); blurred amber, lime and green blobs; a \"Хорошо идёшь\" square heatmap with 5-day and 17-day streaks; a coffee-cup sketch card, energy bars, resting-pulse line, dark green \"Фокус\" toggle card; a side rail of heart, star and moon icons. Technique: a vertical icon rail slides out from the side button to pick a mode, the blob recolours and morphs, and the cards fade in; each mode leads with one big number over a modular card grid."
+    },
+    "application": {
+      "zh": "多指标仪表盘：用贴着侧边按键的弹出栏切换模式，并让环境色随模式变化，告诉用户当前所在位置",
+      "en": "Multi-metric dashboards: switch modes from a pop-out rail by the side button, and let an ambient colour shift show which mode is active"
+    },
+    "publisher": "Nix (@nixyaka)",
+    "kind": "social-post",
+    "designer": "Nix",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2133592950110327024",
+      "author": "Nix",
+      "handle": "nixyaka",
+      "date": "2026-12-17",
+      "lang": "en",
+      "text": "Health • Concept\n\nI borrowed the navigation idea from the iPhone’s camera button and decided to apply it to a health-tracking app.\n\nOverall, the navigation turned out to be quite intuitive—at least for me, since I’m the one who saw the reference! 🫠🫠",
+      "hasMedia": true
+    }
+  },
+  {
+    "id": "x-reeya_oekaki-199545-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "2026に大切にしたい言葉",
+    "category": "practice",
+    "tag": "Print",
+    "url": "https://x.com/Reeya_oekaki/status/2133946484945199545/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把每位委托人想在2026年珍惜的一句话，画成一张有个性的手绘作字卡片。素材：11张明信片铺在木地板上，米白、黑、灰卡纸，红蓝金粉配色；如「人生順風満帆」字连成小船划过深蓝波浪，「人は好奇心の奴隷也」字中伸出手臂与人物，「軽率に意思疎通」配网点与放射线，「猫の為に生きてる」加猫尾猫爪。手法：手绘日文作字，用笔画延伸、拆解和插画化来表达词义，并配小号罗马音作辅助层级。",
+      "en": "Idea: Hand-letter the phrase each client wants to treasure in 2026, giving every card a personality of its own. Elements: 11 postcards on a wooden floor, on cream, black and grey stock in red, blue, gold and pink. In 「人生順風満帆」 the letters become a boat over deep-blue waves; arms and a figure reach out of 「人は好奇心の奴隷也」; 「軽率に意思疎通」 has halftone and speed lines; 「猫の為に生きてる」 has cat tails and paws. Technique: Hand-drawn Japanese lettering that shows each word's meaning by extending, breaking apart and illustrating the strokes, with small romaji as a secondary layer."
+    },
+    "application": {
+      "zh": "定制作字与贺卡：让词义决定笔画的延伸方式，再把小插画直接长进字形里。",
+      "en": "Custom lettering and greeting cards: let the word's meaning shape how strokes extend, and grow small illustrations right out of the glyphs."
+    },
+    "publisher": "Reeya (@Reeya_oekaki)",
+    "kind": "social-post",
+    "designer": "Reeya",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2133946484945199545",
+      "author": "Reeya",
+      "handle": "Reeya_oekaki",
+      "date": "2026-12-18",
+      "lang": "ja",
+      "text": "こちらは、昨年の「2026に大切にしたい言葉」企画で描かせていただいたものたち！\n\n今年はすでに倍以上のオーダーをいただいており、ありがたい限りです……！\nもっと精進します！！！！！",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-haonfest-614666-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Setting posters: Arkship Artemis, Bello Valle",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/haonfest/status/2133993304320614666/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用海报设计为自创科幻世界观里的势力和企业做宣传品，让设定像真实存在。素材：①U.E.C.方舟“ARTEMIS”，紫色弧线、虚线轨道、星形点阵，底部裁切大字“ARKSHIP ARTEMIS”；②Bello Valle港口夕阳剪影，白色巨字与“$5.6 TRILLION”；③黑底蓝字机器人广告“Leave danger behind.”“Take a DTUR”；④紫色“CERRO TOLOLO”飞船与出血的“UNITED EARTH COALITION”。手法：手绘飞船和机甲放在出血的超大字之间，前后穿插；坐标、条码、警告标识和小号说明文字营造出官方印刷品的质感。",
+      "en": "Idea: Posters as in-world propaganda and ads, making a self-made sci-fi setting feel real. Elements: ① U.E.C. arkship \"ARTEMIS\", violet arcs, dashed orbits, star grids, cropped \"ARKSHIP ARTEMIS\"; ② Bello Valle port silhouettes at sunset, giant white type, \"$5.6 TRILLION\"; ③ black robot ad in blue, \"Leave danger behind.\" \"Take a DTUR\"; ④ violet \"CERRO TOLOLO\" ship, bleeding \"UNITED EARTH COALITION\". Technique: Painted ships and mechs layered between oversized bleeding type; coordinates, barcodes, warnings and fine print fake official print."
+    },
+    "application": {
+      "zh": "世界观或游戏设定宣传：用出血大字、坐标、条码和警告标识，把概念画包装成设定中真实存在的印刷品",
+      "en": "Worldbuilding or game key art: wrap concept paintings in bleeding type, coordinates and barcodes so they read as in-world print"
+    },
+    "publisher": "Haon (@haonfest)",
+    "kind": "social-post",
+    "designer": "Haon",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2133993304320614666",
+      "author": "Haon",
+      "handle": "haonfest",
+      "date": "2026-12-18",
+      "lang": "en",
+      "text": "one of the things I did this year was study poster design, here's some I did for my setting",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-ru30w-103672-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "視覚",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/ru30w/status/2134249893531103672/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“视觉”二字做成考验眼睛的光学图形，让字本身成为视觉实验。素材：黑白两色的汉字“視覚”；礻旁和两个“見”都由方形粗线框套细线框构成，字内空隙撒满小方点，整体像电路或二维码。手法：在统一网格上把每一笔画成外框、内线、实心三层嵌套，转角一律直角；重复的部件“見”在两个字里完全同构；用相同尺寸的方点填充字腔，形成均匀灰度与纹理。",
+      "en": "Idea: Turn the word 'vision' into an optical pattern that tests the eye, so the lettering itself becomes a visual experiment. Elements: the kanji 視覚 in black and white; the 礻 radical and both 見 components are built from thick square outlines nesting thin inner lines, with small square dots scattered through the counters, so it reads like circuitry or a QR code. Technique: on one grid, every stroke is drawn as three nested layers (outline, inline, solid core) with right-angle corners only; the shared 見 component is built the same way in both characters; dots of one size fill the counters for an even texture."
+    },
+    "application": {
+      "zh": "标题字与展览主视觉：用统一网格把笔画做成多层嵌套线框，再以同尺寸方点填满字腔，营造光学纹理",
+      "en": "Display lettering and exhibition titles: draw strokes as nested outlines on one grid and fill the counters with same-size square dots for optical texture"
+    },
+    "publisher": "十六夜 (@ru30w)",
+    "kind": "social-post",
+    "designer": "十六夜",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2134249893531103672",
+      "author": "十六夜",
+      "handle": "ru30w",
+      "date": "2026-12-19",
+      "lang": "ja",
+      "text": "#界隈作字展覧会_視覚",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-pochi___roon-678999-01",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "『無』集",
+    "category": "practice",
+    "tag": "Poster",
+    "url": "https://x.com/pochi___roon/status/2134588622246678999/photo/1",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把同一个汉字「無」重画十六次，探索字形在保持可读的前提下能被推多远。素材：白底上一种粉红色；4×4网格排列十六个「無」：有方格网状、三角几何块、波浪曲线、草书单线、气泡描边轮廓、斜切条纹、拱形花瓣、带星光点缀的线条等版本，多数保留底部四个点。手法：把「無」拆成顶部横撇、中部格子和底部四点三个部件，每版只为这些部件换一种造型语言（粗细对比、单线、几何、软弹描边），用统一颜色和网格把差异收成一套。",
+      "en": "Idea: Redraw the single kanji 無 sixteen times to see how far its form can be pushed while it stays readable. Elements: one pink on white; sixteen 無 in a 4×4 grid: a woven grid, triangle-block geometry, wavy curves, monoline script, bubbly outline strokes, slanted stripes, arch-and-petal shapes, and lines with sparkle accents, most keeping the four-dot base. Technique: split 無 into top strokes, a grid body and a four-dot base, give those parts a new visual language in each version (weight contrast, monoline, geometry, soft outlines), and use one colour and one grid to hold the set together."
+    },
+    "application": {
+      "zh": "字体设计与标志探索：把一个字拆成固定部件，每版换一种造型语言，一次铺开十几个方向",
+      "en": "Lettering and logo exploration: split one character into fixed parts and give them a new visual language each round to fan out many directions"
+    },
+    "publisher": "ぽち (@pochi___roon)",
+    "kind": "social-post",
+    "designer": "ぽち",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2134588622246678999",
+      "author": "ぽち",
+      "handle": "pochi___roon",
+      "date": "2026-12-20",
+      "lang": "ja",
+      "text": "『無』集をお届け🚚\n\n #作字",
+      "hasMedia": true,
+      "photo": 1
+    }
+  },
+  {
+    "id": "x-benlgordon-958075",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Agent status loaders",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/benlgordon/status/2134694501704958075",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给 AI 智能体的每种工作状态配一个专属的动态加载图标，让用户知道它在等什么。素材：深蓝紫渐变上的一张圆角卡片，六行白色标签“Thinking”“Searching”“Reading”“Planning”“On hold”“Delegating”，每行左侧一个线性小图标，行间有细分隔线。手法：所有图标都由同一个圆环包点的元素变化而来，各自循环一段动画：Thinking 圆环呼吸，Searching 圆环在点阵里扫过，Reading 圆点沿虚线文本行移动，Planning 勾选逐行出现，On hold 发出声波，Delegating 一个节点分成三个点。",
+      "en": "Idea: give each working state of an AI agent its own animated loader so users know what kind of waiting is happening. Elements: a rounded card on a deep blue-purple gradient with six white labels, \"Thinking\", \"Searching\", \"Reading\", \"Planning\", \"On hold\", \"Delegating\", each with a line icon on the left and thin dividers between rows. Technique: every icon is built from the same ringed dot, and each loops its own motion: Thinking's ring pulses, Searching's ring sweeps a dot grid, Reading's dot travels dashed text lines, Planning's checks tick down a list, On hold sends out sound waves, Delegating's node splits into three dots."
+    },
+    "application": {
+      "zh": "AI 智能体状态界面：用同一个基础图形做出各状态专属的加载动画，取代通用的转圈图标",
+      "en": "AI agent status UI: build one loader per state from a single shared motif instead of using a generic spinner"
+    },
+    "publisher": "Ben Gordon (@benlgordon)",
+    "kind": "social-post",
+    "designer": "Ben Gordon",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2134694501704958075",
+      "author": "Ben Gordon",
+      "handle": "benlgordon",
+      "date": "2026-12-20",
+      "lang": "en",
+      "text": "loading",
+      "hasMedia": true
+    }
   }
 ];
 
