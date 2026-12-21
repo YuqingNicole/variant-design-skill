@@ -329,7 +329,7 @@ const unlock = `(() => {
   const pinned = getComputedStyle(body).position === 'fixed';
   if (!locked(html) && !locked(body) && !pinned) return false;
   // A menu toggled open by a button names itself through aria-controls on that button.
-  const expanded = new Set([...document.querySelectorAll('[aria-expanded=true][aria-controls]')].flatMap(b => b.getAttribute('aria-controls').split(/\s+/).map(id => document.getElementById(id)).filter(Boolean)));
+  const expanded = new Set([...document.querySelectorAll('[aria-expanded=true][aria-controls]')].flatMap(b => b.getAttribute('aria-controls').split(' ').filter(Boolean).map(id => document.getElementById(id)).filter(Boolean)));
   const open = [...document.querySelectorAll('body *')].slice(0, 5000).some(el => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05) return false;
     const r = el.getBoundingClientRect(), area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
     return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [role=menu], [aria-modal=true]') || expanded.has(el) || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
