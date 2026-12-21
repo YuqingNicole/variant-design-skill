@@ -321,16 +321,18 @@ const consent = `(() => {
 // Consent layers often lock the page's scrolling (overflow: hidden on html or body, or a body fixed at -scrollY) and some do
 // not let go once accepted. After a consent click, `unlock` lifts a lock that is still there, unless the page scrolls its own
 // way (fullPage.js and its kin lock the window on purpose), has no more than a screen to scroll, or still shows another open layer
-// (a dialog, a menu, any fixed layer over half the window): that lock is the layer's, not the consent's. Returns true if it unlocked.
+// (a dialog, a menu by role or opened through aria-controls, any fixed layer over half the window): that lock is the layer's, not the consent's. Returns true if it unlocked.
 const unlock = `(() => {
   const html = document.documentElement, body = document.body, vh = innerHeight;
   if (!body || html.classList.contains('fp-enabled') || document.querySelector('#fullpage, .fp-section, .fp-wrapper, [data-fullpage]')) return false;
   const locked = el => ['hidden', 'clip'].includes(getComputedStyle(el).overflowY);
   const pinned = getComputedStyle(body).position === 'fixed';
   if (!locked(html) && !locked(body) && !pinned) return false;
+  // A menu toggled open by a button names itself through aria-controls on that button.
+  const expanded = new Set([...document.querySelectorAll('[aria-expanded=true][aria-controls]')].flatMap(b => b.getAttribute('aria-controls').split(/\s+/).map(id => document.getElementById(id)).filter(Boolean)));
   const open = [...document.querySelectorAll('body *')].slice(0, 5000).some(el => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05) return false;
     const r = el.getBoundingClientRect(), area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-    return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [aria-modal=true]') || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
+    return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [role=menu], [aria-modal=true]') || expanded.has(el) || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
   if (open) return false;
   const height = Math.max(html.scrollHeight, body.scrollHeight);
   if (height <= vh * 1.2) return false;
