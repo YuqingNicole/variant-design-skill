@@ -16329,6 +16329,54 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/texthyper"
+  },
+  {
+    "id": "allo-joshpuckett",
+    "name": "Allo",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://allo.joshpuckett.me/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把一款可变字体表现成热情好客的“邻里字体”，让每个功能都像在打招呼。素材：①Logo“Allo”与“Get the font”按钮，下方是满屏多语言问候“Hello ★ Hola … Hej”→②“Allo is your friendly neighborhood typeface.”说明文字配功能贴纸堆（“WEIGHT 100–900”、“Oblique”、“OFL”、“¥0.00 FREE”、“E=mc²”）→③网格坐标系，横轴“Weight”、纵轴“Roundness”，“ABC123”从实心过渡到带锚点的轮廓（“As set / As drawn”）。手法：问候墙逐词切换字重、圆度和颜色，中间穿插符号字形，排满整行左右对齐；功能点做成彩色模切贴纸层层叠放；轴向探索器用度量线和锚点展示字体结构。",
+      "en": "Idea: present a variable font as a warm 'neighbourhood' typeface whose every feature says hello. Elements: ① 'Allo' wordmark and 'Get the font', then a wall of greetings, 'Hello ★ Hola … Hej' → ② 'Allo is your friendly neighborhood typeface.' copy beside a sticker pile ('WEIGHT 100–900', 'Oblique', 'OFL', '¥0.00 FREE', 'E=mc²') → ③ a grid plotting 'Weight' against 'Roundness', 'ABC123' shifting from solid to outlined with anchor points ('As set / As drawn'). Technique: each greeting changes weight, roundness and colour, with symbol glyphs between words, justified edge to edge; features become layered die-cut stickers; the axis explorer shows the font's build with metric lines and anchors."
+    },
+    "application": {
+      "zh": "字体或品牌规范页：把功能列表做成彩色贴纸拼贴，用多语言单词墙展示字重和圆度两个轴。",
+      "en": "Type or brand specimen pages: turn a feature list into a colourful sticker collage and show weight and roundness through a wall of words in many languages."
+    },
+    "publisher": "Allo",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:54.015Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/allo"
+  },
+  {
+    "id": "audienceful",
+    "name": "Audienceful",
+    "category": "landing",
+    "tag": "SaaS",
+    "url": "https://audienceful.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用一半像素、一半平滑的字体，讲人和智能体一起做邮件营销。素材：“Agentic Email.”大标题＋“Try it for free”→ 扇形排开的真实邮件设计卡片（Kismet、aether、blur、fuse）→ 邮件编辑器界面，上面叠着智能体对话框“Win back everyone who's gone quiet…”→ 客户 logo 条 → “[01] THE PLATFORM”“All-in-one platform for both humans and agents…”。手法：标题字母从像素体过渡到无衬线体，句中嵌入图标标签；细线网格加角点、等宽小标签；滚动时编辑器盖住卡片。",
+      "en": "Idea: Type that is half pixel, half smooth tells the story of humans and agents doing email together. Elements: \"Agentic Email.\" headline + \"Try it for free\" → a fan of real email designs (Kismet, aether, blur, fuse) → an editor UI with an agent chat docked on top (\"Win back everyone who's gone quiet…\") → client logo strip → \"[01] THE PLATFORM\" \"All-in-one platform for both humans and agents…\". Technique: Headline letters shift from pixel to sans, with icon chips inside the sentence; a hairline grid with corner dots and mono labels; on scroll the editor slides over the cards."
+    },
+    "application": {
+      "zh": "AI 产品官网：在同一行标题里混用像素体和平滑字体，标出机器和人",
+      "en": "AI product sites: mix pixel and smooth type in one headline to mark machine vs human"
+    },
+    "publisher": "Audienceful",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T07:00:54.015Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/audienceful/"
   }
 ];
 

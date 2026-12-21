@@ -1513,5 +1513,23 @@
     "width": 2400,
     "height": 1260,
     "fetchedAt": "2026-12-20"
+  },
+  "allo-joshpuckett": {
+    "image": "https://allo.joshpuckett.me/og.png",
+    "title": "Allo, your friendly neighborhood font",
+    "description": "Allo is a free, friendly open source font family with full variable weights, roundness axis, optical size, real obliques, icons, contextual and stylistic alternatives, and support for 70+ languages.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-21"
+  },
+  "audienceful": {
+    "image": "https://cms-worker.spoolcdn.workers.dev/i/a0e6a91b-8a65-43db-b008-0a10919f06bc/177949c1-b350-47a0-aba7-6c573409a96f/original.jpg",
+    "title": "Audienceful: Agentic Email Marketing Automation",
+    "description": "One platform for email marketing, automated flows, newsletters and transactional email, run by your team or by AI agents like Claude and ChatGPT over MCP.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-21"
   }
 }

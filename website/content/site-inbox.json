@@ -9348,7 +9348,257 @@
       "publishedAt": "2026-12-20T00:48:00.000Z",
       "foundAt": "2026-12-20T07:00:16.558Z",
       "status": "pending"
+    },
+    {
+      "id": "onepagelove-allo-joshpuckett-me",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/allo",
+      "link": "https://allo.joshpuckett.me/",
+      "title": "Allo",
+      "publishedAt": "2026-12-20T11:25:03.000Z",
+      "foundAt": "2026-12-21T07:00:29.171Z",
+      "status": "published",
+      "entry": "allo-joshpuckett",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 41,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The 'friendly neighbourhood font' idea runs through every screen: a wall of greetings in many languages, a sticker pile of features, and a playful axis-explorer."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The greeting wall is set tight edge to edge, each word mixing weight and roundness, and the stickers and the grid with the outline view are finely detailed."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Showing the font's features as a pile of die-cut stickers, and an outline view split into 'As set' and 'As drawn', make this specimen feel unlike the usual foundry template."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The wordmark, the 'Get the font' button and the greetings say at once that this is a typeface; the second screen spells out what it offers."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same bright palette and type run through all three screens, though the plain grid in screen three is much quieter than the two above it."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two takeaways: sell a variable font through hellos in many languages at mixed axis values, and turn a feature list into a sticker collage."
+          }
+        },
+        "at": "2026-12-21T07:00:54.015Z"
+      },
+      "reviewedAt": "2026-12-21"
+    },
+    {
+      "id": "minimalgallery-audienceful-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/audienceful/",
+      "link": "https://audienceful.com/",
+      "title": "Audienceful",
+      "publishedAt": "2026-12-21T03:58:34.000Z",
+      "foundAt": "2026-12-21T07:00:29.171Z",
+      "status": "published",
+      "entry": "audienceful",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Headlines set half in pixel type and half in smooth sans stand for machine plus human, the same idea as 'humans and agents'."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grid with hairline frames and corner dots, consistent spacing, and real email designs shown as tilted cards; the dense mock UI holds up close."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The pixel-to-vector mixed headline and the editor mock-up laid over a fan of email cards go beyond the stock SaaS hero."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Big 'Agentic Email.' headline, one-line summary, one blue button, then product proof and logos, read in clear order."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Pixel/sans type, monospace section labels, hairline grid and blue accents repeat on all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two takeaways: mixing pixel and smooth type to mean AI, and an agent chat window docked over a real editor to show the workflow."
+          }
+        },
+        "at": "2026-12-21T07:00:54.015Z"
+      },
+      "reviewedAt": "2026-12-21"
+    },
+    {
+      "id": "siiimple-thismanslife-co-uk",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/this-mans-life-archive/",
+      "link": "https://www.thismanslife.co.uk/archive/",
+      "title": "This Man’s Life Archive",
+      "publishedAt": "2026-12-21T00:48:00.000Z",
+      "foundAt": "2026-12-21T07:00:29.171Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (Turning the site's own history into a timeline is a fresh move, but the large iMac mockups on flat grey are a familiar portfolio device.); learnability 3 (You can take away two moves: a version history framed as one scroll timeline, and a light/heavy type pair joined by a red slash for the title.)",
+      "draft": {
+        "id": "thismanslife-co",
+        "name": "thismanslife /archive",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://www.thismanslife.co.uk/archive/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把个人网站二十多年的改版做成一条可以向下滚动、回到过去的时间线。素材：①浅灰底上的圆形标志、细体“thismanslife”和粗体“/archive”，配说明“Scroll back in time to revisit the history of its evolution.” → ②iMac里装着红色大脑主视觉的当前版本，标题“Design in mind”和“2018—Present”，附“Version 5”说明 → ③iMac里是更早的深色版本，带插画横幅。手法：每个时代用同一套版式：居中的设备样机、带红色下划线的标题、细体年份、一小段灰色说明；标题用细体和粗体对比，中间用一道红色斜杠连起来。",
+          "en": "Idea: A personal site's 20-plus years of redesigns as one timeline you scroll back through. Elements: ① Ring logo, light \"thismanslife\" over heavy \"/archive\", \"Scroll back in time to revisit the history of its evolution.\" → ② iMac with the red-brain current site, \"Design in mind\", \"2018—Present\", a \"Version 5\" note → ③ iMac with an older dark site and illustrated banners. Technique: Each era reuses one layout: a centred device mockup, a red-underlined title, a light date range and a short grey note; light/heavy type is split by a red slash."
+        },
+        "application": {
+          "zh": "作品集或品牌改版历史页：用同一套“设备样机＋标题＋年份＋短说明”的版式串起每个版本，往下滚就是往回看。",
+          "en": "Portfolio or rebrand history pages: frame each version in one repeated device-mockup, title, date and note layout so scrolling down goes back in time."
+        },
+        "publisher": "thismanslife /archive",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-21",
+        "addedAt": "2026-12-21T07:00:54.015Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://siiimple.com/this-mans-life-archive/",
+        "palette": [
+          "#eeeeee",
+          "#1a1a1b",
+          "#4b4b4c"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea runs through the page: you scroll back in time through each version of the author's own site, and every version sits on its own iMac."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "A light/bold Roboto-style wordmark, a red slash, a red underline and wide grey margins look deliberate, but the screenshots inside the iMacs are small and soft up close."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Turning the site's own history into a timeline is a fresh move, but the large iMac mockups on flat grey are a familiar portfolio device."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The intro says exactly what to do (\"Scroll back in time\"), and each era has a title, a date range and a short note under its device."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Every era repeats the same grey field, centred device, red-accented title and paragraph, so the screens clearly come from one hand."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "You can take away two moves: a version history framed as one scroll timeline, and a light/heavy type pair joined by a red slash for the title."
+          }
+        },
+        "at": "2026-12-21T07:00:54.015Z"
+      },
+      "reviewedAt": "2026-12-21"
+    },
+    {
+      "id": "minimalgallery-marioalcala-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/mario-alcala/",
+      "link": "https://marioalcala.com/",
+      "title": "Mario Alcalá",
+      "publishedAt": "2026-12-21T03:57:42.000Z",
+      "foundAt": "2026-12-21T07:00:29.171Z",
+      "status": "review",
+      "reason": "Score 27/45 → review. Weakest: concept 3 (The site works as a director's reel: full-bleed music-video stills framed by his name split to the two screen edges like an opening title, though nothing beyond that framing carries the idea.); craft 3 (The wide extended wordmark tints itself to each clip (white, peach, lavender) and the footage is graded well, but the footer is small grey text crammed into a row and 'ALCALÁ' is clipped at the right edge.)",
+      "draft": {
+        "id": "marioalcala",
+        "name": "Mario Alcalá",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://marioalcala.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让导演作品本身成为页面，名字像片头字幕一样框住每一段画面。 素材：①全屏修摩托车间视频，左右两端分置“MARIO”“ALCALÁ” → ②暗场人物群像视频，同一名字横跨 → ③草地吉他手与画架视频 → 深灰页脚：锯齿“MM”标志、“HOME | WORKS | ABOUT”、“LET’S CREATE. CONTACT ME.”。 手法：超宽扩展无衬线字标被拆到视口两侧边缘，中间完全让给影像；字标颜色随片段切换（白、蜜桃、淡紫）以呼应画面色调；页脚用浅灰细体与大号联系语收尾。",
+          "en": "Idea: Make the director's footage the page itself, with his name framing each clip like an opening title. Elements: ① full-screen motorbike-workshop clip, 'MARIO' and 'ALCALÁ' pinned to the left and right edges → ② dark-set group portrait clip under the same split name → ③ guitarist lying in a field with an easel behind → dark grey footer: zigzag 'MM' mark, 'HOME | WORKS | ABOUT', 'LET'S CREATE. CONTACT ME.'. Technique: An ultra-wide extended sans wordmark is split to the viewport edges, leaving the centre to the image; the wordmark changes tint with each clip (white, peach, lavender) to echo its grade; the footer closes on light grey thin type and a large contact line."
+        },
+        "application": {
+          "zh": "导演或摄影作品集：把名字拆到视口两侧，让影像占据中间，并让字标颜色随片段变化",
+          "en": "Director or film portfolios: split the name to the viewport edges so footage owns the centre, and let the wordmark's tint change with each clip"
+        },
+        "publisher": "Mario Alcalá",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-21",
+        "addedAt": "2026-12-21T07:00:54.015Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/mario-alcala/"
+      },
+      "draftPreview": {
+        "image": "https://marioalcala.com/wp-content/uploads/2026/09/ImagenLogotipoWebsite.png",
+        "title": "Mario Alcalá | Director Creativo y Realizador Audiovisual",
+        "description": "Portfolio oficial de Mario Alcalá, director creativo y realizador audiovisual especializado en cine, publicidad y proyectos de alto impacto estético.",
+        "lang": "es",
+        "width": 1250,
+        "height": 1250,
+        "fetchedAt": "2026-12-21"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The site works as a director's reel: full-bleed music-video stills framed by his name split to the two screen edges like an opening title, though nothing beyond that framing carries the idea."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The wide extended wordmark tints itself to each clip (white, peach, lavender) and the footage is graded well, but the footer is small grey text crammed into a row and 'ALCALÁ' is clipped at the right edge."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Splitting the name over full-screen footage is a familiar director-portfolio move; the tint shifts and the zigzag 'MM' mark add some character but no new treatment."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The footage and name read first and 'LET'S CREATE. CONTACT ME.' is clear, but no navigation is visible over the hero, so what you can do only shows up in the footer."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Every screen keeps the same frame (footage, split name, dark footer), but the footer is plainer than the hero and looks like a separate component."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One move to take away: a wordmark split to the viewport edges that changes tint with each video, so the work fills the gap between the two halves."
+          }
+        },
+        "at": "2026-12-21T07:00:54.015Z"
+      },
+      "reviewedAt": "2026-12-21"
     }
   ],
-  "updatedAt": "2026-12-21T04:14:11.925Z"
+  "updatedAt": "2026-12-21T07:00:54.015Z"
 }
