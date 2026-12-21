@@ -282,13 +282,81 @@ const gate = `(() => {
   return best && { text: best.text, x: best.x, y: best.y };
 })()`;
 
+// A cookie-consent banner or modal covered the page on every screen (Meyers on Siiimple, #502, was vetoed as broken for it).
+// `consent` finds and clicks its accept button: first the known consent platforms (OneTrust, Cookiebot, Didomi, Usercentrics,
+// Quantcast, and a few more), searching open shadow roots too; then any visible button whose whole text is an accept word,
+// inside a dialog or a fixed or sticky layer whose text talks about cookies, consent or privacy. A link to another page is never
+// clicked. Returns what it clicked ({ text, via }) or null. Consent platforms inside a cross-origin iframe are out of its reach.
+const consent = `(() => {
+  const vw = innerWidth, vh = innerHeight;
+  const known = ['#onetrust-accept-btn-handler', '#accept-recommended-btn-handler', '#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll', '#CybotCookiebotDialogBodyButtonAccept',
+    '#didomi-notice-agree-button', '[data-testid="uc-accept-all-button"]', '#uc-btn-accept-banner', '.qc-cmp2-summary-buttons button[mode="primary"]', '#qc-cmp2-ui button[mode="primary"]',
+    '#truste-consent-button', '.cky-btn-accept', '.cmplz-accept', '.osano-cm-accept-all', '[data-tid="banner-accept"]', '.iubenda-cs-accept-btn', '.cm-btn-accept-all', '#axeptio_btn_acceptAll',
+    '.cc-allow', '.cc-dismiss', '#cookiescript_accept', '.fc-cta-consent', '#hs-eu-confirmation-button', '.js-cookie-consent-agree', '#wt-cli-accept-all-btn', '#cn-accept-cookie'];
+  const accept = /^(accept|accept all|accept all cookies|accept cookies|accept and close|accept and continue|allow|allow all|allow all cookies|allow cookies|agree|i agree|agree and close|agree and continue|i accept|ok|okay|ok got it|got it|i understand|understood|consent|continue|yes|yes i agree|alle akzeptieren|akzeptieren|alle zulassen|zustimmen|einverstanden|tout accepter|accepter|j accepte|accepter et fermer|aceptar|aceptar todo|aceptar todas|accetta|accetta tutto|accetto|accepteren|alles accepteren|aceitar|aceitar todos|同意|全部同意|同意并继续|接受|全部接受|接受全部|允许|全部允许|我知道了|知道了|好的|確定|同意する|すべて同意|すべて同意する|全て同意|許可|許可する|すべて許可|すべて許可する|了解|承諾|承諾する|ok です)$/;
+  // The layer must ask about cookies or consent; a privacy-policy link alone (a newsletter box has one) is not enough.
+  const topic = /cookie|consent|gdpr|ccpa|einwilligung|クッキー|コンセント/i;
+  const usable = el => !el.matches(':disabled') && el.getAttribute('aria-disabled') !== 'true';
+  const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw && s.visibility !== 'hidden' && Number(s.opacity) > 0.05 && (el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true); };
+  const elsewhere = el => { const a = el.closest('a[href]'); if (!a) return false; const h = a.getAttribute('href'); if (/^(#|javascript:)/i.test(h)) return false; try { const u = new URL(a.href); return u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search; } catch { return true; } };
+  const roots = [document]; for (let i = 0; i < roots.length && roots.length < 50; i++) for (const el of roots[i].querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
+  const all = sel => roots.flatMap(root => [...root.querySelectorAll(sel)]);
+  const words = el => (el.innerText || el.value || el.getAttribute('aria-label') || '').toLowerCase().replace(/&/g, ' and ').replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim();
+  const parent = el => el.parentElement ?? el.getRootNode()?.host ?? null;
+  const press = (el, via) => { const text = (el.innerText || el.value || el.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' '); el.click(); return { text, via }; };
+  for (const sel of known) for (const el of all(sel)) if (usable(el) && visible(el) && !elsewhere(el)) return press(el, sel);
+  // A layer that holds the button: a dialog, or a fixed or sticky box (a bottom bar, a centred modal), with consent words in it.
+  const layer = el => { for (let p = parent(el); p && p !== document.documentElement; p = parent(p)) {
+    if (!(p instanceof Element)) continue;
+    const s = getComputedStyle(p), dialog = p.matches('dialog, [role=dialog], [role=alertdialog], [aria-modal=true]');
+    if ((dialog || ['fixed', 'sticky'].includes(s.position)) && topic.test((p.innerText || '') + ' ' + p.id + ' ' + (p.getAttribute('class') ?? '') + ' ' + (p.getAttribute('aria-label') ?? ''))) return p;
+  } return null; };
+  for (const el of all('button, [role=button], input[type=button], input[type=submit], a')) {
+    const text = words(el);
+    if (!text || text.length > 40 || !accept.test(text) || !usable(el) || !visible(el) || elsewhere(el) || !layer(el)) continue;
+    return press(el, 'text');
+  }
+  return null;
+})()`;
+// Consent layers often lock the page's scrolling (overflow: hidden on html or body, or a body fixed at -scrollY) and some do
+// not let go once accepted. After a consent click, `unlock` lifts a lock that is still there, unless the page scrolls its own
+// way (fullPage.js and its kin lock the window on purpose), has no more than a screen to scroll, or still shows another open layer
+// (a dialog, a menu by role or opened through aria-controls, any fixed layer over half the window): that lock is the layer's, not the consent's. Returns true if it unlocked.
+const unlock = `(() => {
+  const html = document.documentElement, body = document.body, vh = innerHeight;
+  if (!body || html.classList.contains('fp-enabled') || document.querySelector('#fullpage, .fp-section, .fp-wrapper, [data-fullpage]')) return false;
+  const locked = el => ['hidden', 'clip'].includes(getComputedStyle(el).overflowY);
+  const pinned = getComputedStyle(body).position === 'fixed';
+  if (!locked(html) && !locked(body) && !pinned) return false;
+  // Layers inside open shadow roots count too (a web-component menu or dialog).
+  const roots = [document]; for (let i = 0; i < roots.length && roots.length < 50; i++) for (const el of roots[i].querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
+  // A menu toggled open by a button names itself through aria-controls on that button, resolved in the button's own root (document or shadow root); an in-flow disclosure (an FAQ answer) is no layer.
+  const expanded = new Set(roots.flatMap(root => [...root.querySelectorAll('[aria-expanded=true][aria-controls]')].flatMap(b => b.getAttribute('aria-controls').split(/[\\t\\n\\f\\r ]+/).filter(Boolean).map(id => root.getElementById(id)).filter(Boolean))));
+  const open = roots.flatMap(root => [...root.querySelectorAll(root === document ? 'body *' : '*')]).slice(0, 5000).some(el => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05 || el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return false;
+    const r = el.getBoundingClientRect(), area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [role=menu], [aria-modal=true]') || (expanded.has(el) && s.position !== 'static' && s.position !== 'relative') || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
+  if (open) return false;
+  const height = Math.max(html.scrollHeight, body.scrollHeight);
+  if (height <= vh * 1.2) return false;
+  const lockClass = /(^|[-_ ])(no-?scroll|noscroll|scroll-?lock|lock-?scroll|overflow-?hidden|modal-?open|is-?locked|locked|cookie|consent|cmp|didomi|onetrust|cky|cmplz|usercentrics|qc-cmp|truste|osano|klaro|iubenda|termly|cc)([-_ ]|$)/i;
+  const top = pinned ? -parseInt(body.style.top || getComputedStyle(body).top || '0', 10) || 0 : 0;
+  for (const el of [html, body]) {
+    for (const name of [...el.classList]) if (lockClass.test(name)) el.classList.remove(name);
+    if (locked(el)) { el.style.setProperty('overflow', 'visible', 'important'); el.style.setProperty('overflow-y', 'visible', 'important'); }
+    if (el === body && pinned) { for (const p of ['position', 'top', 'left', 'right', 'width']) body.style.removeProperty(p); if (getComputedStyle(body).position === 'fixed') body.style.setProperty('position', 'static', 'important'); }
+  }
+  if (top) window.scrollTo(0, top);
+  return true;
+})()`;
+
 // Returns the stacked image's path and, per screen, the scroll offset it was taken at and whether the page moved to reach it
 // (`moved[0]` is null, and so is any screen whose position could not be measured). A page that does not move after a second wheel pass and the Page Down key genuinely does not scroll
 // (a fixed hero, a drag-to-explore scene); its screens repeat, and the screening prompt says so.
 // `timeout` is the page's budget: a slow page spends it loading, the remaining waits shrink to fit, and the screens show what
 // loaded by then (`late: true`). Only a browser that stops answering fails the capture, `hang` ms after the budget.
 // `startup`: how long Chrome may take to open its DevTools port, per attempt (see launch).
-// `gate`: the text of the entry-gate button clicked once before the first screen, or null. `canvas`: for a page whose first
+// `consent`: the texts of the cookie-consent buttons clicked before the first screen (empty when there was none); `unlocked`:
+// whether a scroll lock was lifted after that click. `gate`: the text of the entry-gate button clicked once before the first screen, or null. `canvas`: for a page whose first
 // screen is mostly a canvas, whether it had drawn when shot ('drawn', or 'blank' when `paint` ms ran out), else null.
 // `loader`: null when the first screen showed the site; when it showed only a loader, an intro or nothing (`loaderOnly`), the
 // capture waits for the network to go idle (up to `idle` ms), moves the mouse and waits `linger` ms more, once, on top of the
@@ -346,12 +414,27 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       await page.quiet(1500, budget(idle)); await within(page.evaluate(settled), budget(4000)); await wait(linger);
       loader = (await looksLoading()) === false ? 'cleared' : 'stuck';
     }
+    // A cookie-consent layer is accepted (up to three layers: a banner can open a second step), then a scroll lock it left is lifted.
+    const accepted = [];
+    let unlocked = false;
+    const dismiss = async () => {
+      let clicked = 0;
+      for (; clicked < 3; clicked++) {
+        const hit = await measure(consent);
+        if (!hit) break;
+        accepted.push(hit.text || hit.via);
+        await page.quiet(400, budget(3000)); await wait(800);
+      }
+      if (clicked && await measure(unlock)) unlocked = true; // only after a click in this pass
+    };
+    await dismiss();
     // An entry gate is clicked once, at its centre with real mouse input, and the page gets the intro time again.
     const door = await measure(gate);
     if (door) {
       await input('Input.dispatchMouseEvent', { type: 'mouseMoved', x: door.x, y: door.y });
       for (const type of ['mousePressed', 'mouseReleased']) await input('Input.dispatchMouseEvent', { type, x: door.x, y: door.y, button: 'left', clickCount: 1 });
       await page.quiet(500, budget(4000)); await within(page.evaluate(settled), budget(3000)); await wait(intro);
+      await dismiss(); // a consent layer can open behind the gate
     }
     // A canvas scene (WebGL on SwiftShader is slow) is shot once it shows more than one flat colour, within `paint` ms.
     const area = await measure(bigCanvas);
@@ -423,7 +506,7 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     await sheet.evaluate(`Promise.all([...document.images].map(i => i.decode()))`);
     const { data } = await sheet.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     await fs.writeFile(file, Buffer.from(data, 'base64'));
-    return { file, offsets, moved: went, late, gate: door?.text ?? null, canvas, loader, blank, further };
+    return { file, offsets, moved: went, late, gate: door?.text ?? null, consent: accepted, unlocked, canvas, loader, blank, further };
   })();
   try {
     return await Promise.race([work, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Chrome stopped answering (capture ran past ${(timeout + retry + hang) / 1000}s)`)), timeout + retry + hang); })]);

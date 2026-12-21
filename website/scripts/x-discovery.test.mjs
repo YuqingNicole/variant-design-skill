@@ -78,6 +78,9 @@ test('the shipped config searches for AI creative videos posted by their makers,
     assert.doesNotMatch(s.query, / -(?:fnaf|hazbinhotel|"rig by")(?:\s|$)/);
   }
   for (const handle of ['ButtercupWinnie', 'NothingS_ecial']) assert.ok(config.skipHandles.some(entry => entry.handle === handle), handle);
+  // Owner 2026-12-21: every post from @hero_you__key was held or rejected (gameplay captures, a family video, a held episode).
+  assert.ok(config.skipHandles.some(entry => entry.handle === 'hero_you__key'));
+  assert.ok(!config.authors.list.some(entry => entry.handle === 'hero_you__key'));
 });
 
 test('posts the screening always rejected are skipped before they cost a model call', () => {
@@ -432,8 +435,9 @@ test('listed authors are searched first, in batches X still answers, without aut
   // must be ones the library does not have yet, and each batch scrolls four screens so a quieter maker's post is not crowded out.
   const library = new Set(['nexoxh', 'niceaunties', 'antrofrog', 'mxvdxn', 'henrydaubrez', 'kellyeld', 'lordofacca', 'anuragteewari', 'agonyframe', 'haileyailabs', 'jaiostds', 'artedeingenio', 'japan_nobunaga', '99bubbls']);
   const searched = planSearches(config, { now, inLibrary: library }).filter(s => s.kind === 'authors');
-  // 2026-12-10 the owner cut six listed makers whose posts were mostly model tests and sponsored showcases, then RatteSub (36 left).
-  assert.ok(searched.flatMap(s => s.handles).length >= 35, 'at least 35 listed makers are not in the library yet');
+  // 2026-12-10 the owner cut six listed makers whose posts were mostly model tests and sponsored showcases, then RatteSub (36 left);
+  // 2026-12-21 hero_you__key, whose posts were all held or rejected.
+  assert.ok(searched.flatMap(s => s.handles).length >= 34, 'at least 34 listed makers are not in the library yet');
   for (const handle of ['Diesol', 'cfryant', 'studio_oneroom', 'JoshDaws', 'BGKuaci', 'NVTDanh', 'AI_employee_', '__ramu0e__', 'lmlm1523', 'FlowMinds_AI', 'RatteSub'])
     assert.match(config.skipHandles.find(e => e.handle === handle)?.reason ?? '', /owner 2026-12-10/, handle);
   // RatteSub's one accept (Ceres Heart Ep. 6) was taken down as a serial episode, so it would come back as a searched author: it is skipped.

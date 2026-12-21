@@ -16235,39 +16235,6 @@ export const inspirationItems = [
     "via": "https://minimal.gallery/studio-yann-do/"
   },
   {
-    "id": "x-kashiko_aiart-198053",
-    "name": "Kashiko Goes to the Office in Mum's Place",
-    "category": "practice",
-    "tag": "Animation",
-    "url": "https://x.com/Kashiko_AIart/status/2133323415692198053",
-    "source": "link-only",
-    "focus": {
-      "zh": "想法：睡迷糊的妈妈和小婴儿かし子互换了角色，叼着奶嘴的かし子穿上西装去公司上班。素材：①妈妈在衣柜前给かし子套上藏青色西装；②叼蓝色奶嘴、挂工牌、提公文包的かし子站在公寓楼前；③白发上司拿着文件说话，かし子坐在办公桌旁；④系格子围裙的保育员双手合十笑着；⑤戴眼镜的上司正面特写；⑥戴黄色幼儿园帽的妈妈从门缝里探出头。手法：用 CapCut AI 制作，把三段 HappyWan 生成的 45 秒片段接成 2 分 22 秒的动画，场景图用 Nano Banana Pro 生成，台词用 Seed Audio 1.5 修改；主角造型在每个镜头里都保持一致。",
-      "en": "Idea: A sleepy mum and baby Kashiko swap roles, so Kashiko, pacifier and all, puts on a suit and goes to work. Elements: ① Mum pulls a navy suit onto Kashiko in front of the wardrobe; ② Kashiko stands outside an apartment block with a blue pacifier, an ID badge and a briefcase; ③ a grey-haired boss reads out papers while Kashiko sits at a desk; ④ a nursery teacher in a checked apron smiles with her hands pressed together; ⑤ a close-up of a boss in glasses; ⑥ Mum in a yellow kindergarten hat peeks through a door. Technique: Made in CapCut AI by joining three 45-second HappyWan episodes into a 2:22 animation, with location art from Nano Banana Pro and dialogue fixed in Seed Audio 1.5; the lead character's design holds from shot to shot."
-    },
-    "application": {
-      "zh": "角色喜剧短片：把可爱角色放进大人的日常场景，用道具反差（奶嘴配西装）撑起笑点。",
-      "en": "Character comedy shorts: drop a cute character into an adult routine and let prop contrast (pacifier plus suit) carry the gag."
-    },
-    "publisher": "かし子🍩 (@Kashiko_AIart)",
-    "kind": "social-post",
-    "designer": "かし子🍩",
-    "checkedAt": "2026-12-18",
-    "addedAt": "2026-12-18T01:01:18.358Z",
-    "verification": "public-post",
-    "mobile": "not-tested",
-    "post": {
-      "id": "2133323415692198053",
-      "author": "かし子🍩",
-      "handle": "Kashiko_AIart",
-      "date": "2026-12-16",
-      "lang": "ja",
-      "text": "寝ぼけたママと入れ替わって、かし子が会社に出勤することに💼\n\nCapCut AIで制作🎬\nHappyWan の45秒を3話つないだ、2分22秒のアニメです。\n場所の絵は Nano Banana Pro、台詞の直しは Seed Audio 1.5 で作りました✨@capcutapp_jp #CapCutAllinOne",
-      "hasMedia": true
-    },
-    "ai": true
-  },
-  {
     "id": "ofici",
     "name": "Ofici",
     "category": "landing",
