@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:04:28.348Z",
+  "updatedAt": "2026-12-21T14:30:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -28151,6 +28151,58 @@
         "reason": "Score 36/45 → accept. Weakest: originality 3 (State-specific loaders are a known idea, but the shared ring-dot language across these six agent verbs is the author's own.); clarity 4 (Six labelled rows each pair one agent state with its own glyph, so you can tell at a glance what the agent is doing.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet, read left to right, top to bottom)",
         "by": "design and motion batch 11 screening 2026-12-21 (claude -p, screening-rubric.mjs product-UI rubric)"
+      }
+    },
+    {
+      "id": "2134952866984894897",
+      "url": "https://x.com/Designer_Elo/status/2134952866984894897",
+      "handle": "Designer_Elo",
+      "author": "Designer Elo",
+      "publishedAt": "2026-12-21",
+      "likes": 1425,
+      "capturedAt": "2026-12-21T14:30:00.000Z",
+      "query": "maintainer add (2026-12-21)",
+      "status": "published",
+      "entry": "x-designer_elo-894897",
+      "reviewedAt": "2026-12-21",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-21 (stored without the ?a=…&s=46 share parameters). Designer Elo posts his own work: under the post he says he built a first-badge moment but left it out of the recording, and that he built it with Claude Code; his bio says product designer / engineer (designerelo.com). A clean simulator screen recording with no audio, so design-motion, not the Videos tab. No ai flag: Claude Code wrote the code, and AI-written code does not count (RFC-008 §8); nothing says generative AI made the characters or screens. Not a tool, template or course ad: the post sells nothing. The chat shows two small photos of a man as the friend's sample photos; they are not the subject. A different post from 2131327778423472140 (his calendar app, turned down in batch 10).",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "Each screen has one title and one plain status line (\"You're 6th · 0.4 km behind Callum\", \"4 of 9\", \"1 of 2 walks\") and one black main button over a lighter second one; the small grey labels on the map and under the columns are hard to read."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The stickers, columns and characters share one illustration style, and sheets, blur and the badge flight run smoothly; some secondary text is very faint, and the shop screen only flashes past."
+          },
+          "interaction": {
+            "score": 5,
+            "reason": "Every action shows its result where it lands: the worn badge flies onto your character on the leaderboard, a shared badge arrives in the chat as a sticker, and the chat sheet shrinks back into the friend's avatar it came from; locked badges show their rule and progress with a next step."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One cast of characters runs through the map, the leaderboard, the badges and the chat, and every panel is the same bottom sheet over a blurred board."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: send an earned reward to the places it shows (avatar, ranking, chat) with motion, and let a sheet return into the element that opened it."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Leaderboards and badge walls are familiar; characters standing on the ranking columns and badges worn on them are a fresh take."
+          }
+        },
+        "at": "2026-12-21T14:30:00.000Z",
+        "reason": "Score 39/45 → accept. Weakest: clarity 4 (small grey labels on the map and under the columns are hard to read); craft 4 (some secondary text is very faint, and the shop screen only flashes past).",
+        "input": "40-second video at 1300x2812: sheets of frames at 1 per second over the whole video, plus 0.5–1.5 per second sheets cropped to the phone; no audio track",
+        "by": "owner pick 2026-12-21, scored against the screening-rubric.mjs product rubric (rubricFor: Interaction with a modal control)"
       }
     }
   ]
