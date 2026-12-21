@@ -8930,41 +8930,7 @@
       "title": "Vale.Rocks",
       "publishedAt": "2026-12-18T00:53:00.000Z",
       "foundAt": "2026-12-18T07:00:31.754Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: craft 3 (The cream palette and the heavy grotesk headings hold together, but the hero is plain and has a large empty gap, and the body text is standard.); hierarchy 3 (Name, roles, intro, map and then a labelled section list read in a clear order, though the long empty hero delays the content.)",
-      "draft": {
-        "id": "vale",
-        "name": "Vale.Rocks",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://vale.rocks/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把整个个人网站画成一张可探索的内容网络，让访客像钻兔子洞一样游走。素材：奶油底色上的粗体“VALE”与“Developer / Designer / Writer” → “AHOY!”自我介绍段落 → “EXPLORE MY SITE”全宽力导向图，节点按 posts、micros、portfolio、library 等着色 → 带✦符号的栏目列表“Posts – polished long-form structured writings.”等。手法：力导向节点图作为导航，配缩放与全屏控件；栏目在图中的节点颜色与列表链接下划线颜色一一对应；统一的奶油底、粗黑大写标题和胶囊导航贯穿全页。",
-          "en": "Idea: Map the whole personal site as an explorable content network so visitors wander it like a rabbit hole. Elements: bold \"VALE\" with \"Developer / Designer / Writer\" on cream → \"AHOY!\" intro → \"EXPLORE MY SITE\" full-width force graph, nodes coloured by posts, micros, portfolio, library → ✦ section list, \"Posts – polished long-form structured writings.\" Technique: a force-directed node graph as navigation, with zoom and fullscreen controls; each section's node colour matches its link underline in the list; one cream ground, heavy black caps and a pill nav throughout."
-        },
-        "application": {
-          "zh": "个人站或内容型站点：用一张按栏目着色的内容关系图做导航，并让同一颜色延续到文字链接上。",
-          "en": "Personal or content-heavy sites: navigate by a content graph coloured by section, and carry the same colours into the text links."
-        },
-        "publisher": "Vale.Rocks",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-18",
-        "addedAt": "2026-12-18T07:00:45.391Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://siiimple.com/vale-rocks/"
-      },
-      "draftPreview": {
-        "image": "https://vale.rocks/assets/og/standard.webp",
-        "title": "Vale.Rocks",
-        "description": "The hippest site this side of MySpace.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-18"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -8999,7 +8965,9 @@
         },
         "at": "2026-12-18T07:00:45.391Z"
       },
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-21",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 33/45 → review. Weakest: craft 3 (The cream palette and the heavy grotesk headings hold together, but the hero is plain and has a large empty gap, and the body text is standard.); hierarchy 3 (Name, roles, intro, map and then a labelled section list read in a clear order, though the long empty hero delays the content.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-nickfouquet-com",
@@ -9010,41 +8978,7 @@
       "title": "Nick Fouquet",
       "publishedAt": "2026-12-18T03:57:01.000Z",
       "foundAt": "2026-12-18T07:00:31.754Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: originality 3 (The chapter-numbered process strip and the green script signature next to typewriter mono give it some character, but large photos in white space with mono captions is a familiar fashion-editorial pattern.); hierarchy 3 (The logo, nav and process films read clearly, but the huge gaps and loose off-grid image placement make you scroll a lot before you reach the collection copy.)",
-      "draft": {
-        "id": "nickfouquet",
-        "name": "Nick Fouquet",
-        "category": "landing",
-        "tag": "Commerce",
-        "url": "https://nickfouquet.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把一家帽子品牌的网站做成手工作坊的档案，突出制作过程和背后的人。素材：顶部日期戳「VENICE, CA. THU 17 DEC.」+ 手写绿色签名标志 + 店铺地址 → 三格过程影片「I: INTRO」「II: MATERIAL SELECTION」「III: BLOCKING」→「FEATURED COLLECTION / EL PASO COLLECTION」沙漠人像 →「CURRENT COLLECTION」黑白人像配音频播放器 →「FALL/WINTER 2026: HORIZON OUEST」小图与说明文字。手法：小号等宽大写字体配手写签名标志；用罗马数字给工艺步骤编号；大面积留白，图片错位摆放；奶油色吸顶导航条。",
-          "en": "Idea: A hat brand's site presented as a craftsman's workshop archive that puts the making and the maker first. Elements: 'VENICE, CA. THU 17 DEC.' date stamp + green handwritten signature logo + shop address → three process films 'I: INTRO', 'II: MATERIAL SELECTION', 'III: BLOCKING' → 'FEATURED COLLECTION / EL PASO COLLECTION' desert portrait → 'CURRENT COLLECTION' black-and-white portrait with an audio player → 'FALL/WINTER 2026: HORIZON OUEST' thumbnails and copy. Technique: Small monospace caps beside a handwritten signature logo; Roman-numeral chapters for the craft steps; wide white space with images placed off-centre; a cream sticky nav bar."
-        },
-        "application": {
-          "zh": "手工艺或时尚品牌官网：用罗马数字给制作过程影片分章，让工序本身成为品牌故事",
-          "en": "Craft or fashion brand sites: split the making process into numbered film chapters so the workmanship tells the brand story"
-        },
-        "publisher": "Nick Fouquet",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-18",
-        "addedAt": "2026-12-18T07:00:45.391Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/nick-fouquet/"
-      },
-      "draftPreview": {
-        "image": "https://cdn.shopify.com/s/files/1/1192/2392/files/nf-social-share-102126.jpg?v=1792783910",
-        "title": "Nick Fouquet",
-        "description": "Discover the world of Nick Fouquet. Luxury handmade hats, distinctive designs, and bespoke hatmaking rooted in craftsmanship and individuality.",
-        "lang": "en",
-        "width": 1200,
-        "height": 628,
-        "fetchedAt": "2026-12-18"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -9079,7 +9013,9 @@
         },
         "at": "2026-12-18T07:00:45.391Z"
       },
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-21",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 32/45 → review. Weakest: originality 3 (The chapter-numbered process strip and the green script signature next to typewriter mono give it some character, but large photos in white space with mono captions is a familiar fashion-editorial pattern.); hierarchy 3 (The logo, nav and process films read clearly, but the huge gaps and loose off-grid image placement make you scroll a lot before you reach the collection copy.)",
+      "decidedBy": "owner"
     },
     {
       "id": "onepagelove-lio-studio",
@@ -9188,41 +9124,7 @@
       "title": "The Hapax",
       "publishedAt": "2026-12-08T00:00:00.000Z",
       "foundAt": "2026-12-19T07:00:19.230Z",
-      "status": "review",
-      "reason": "Score 29/45 → review. Weakest: hierarchy 2 (The order is clear (wordmark, then 'ENTER', then 'MENU'), but the page is one fixed screen, so you only learn what it is after clicking through.); consistency 2 (All three screens show the same hero, so there is no second screen to check the system against.)",
-      "draft": {
-        "id": "the-hapax",
-        "name": "The Hapax",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://the-hapax.com/en/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把网站做成一道门槛，用户先站在烈日下的阶梯井前，再决定是否进入。 素材：①首屏载入：橙褐色沙尘天空、巨大的燃烧太阳、渲染的阶梯井建筑，大号衬线字标“THE HAPAX”，下方一行小字 → ②载入完成：右上角出现“MENU”胶囊按钮，字标下方出现“ENTER”按钮及箭头 → ③滚动后画面不变，固定的入口场景。 手法：高而窄的浅色衬线字标叠在太阳和石砌建筑之上，字母与场景互相遮挡；页面不靠滚动推进，只靠“ENTER”进入；白色小胶囊按钮让界面元素尽量轻，把画面留给场景。",
-          "en": "Idea: The site works as a threshold: you stand before a stepwell under a blazing sun and decide whether to go in. Elements: ① Loading: an ochre, dusty sky, a huge burning sun, a rendered stepwell, the large serif wordmark \"THE HAPAX\" and a small line of text → ② Loaded: a \"MENU\" pill appears top right and an \"ENTER\" button with an arrow appears under the wordmark → ③ Scrolling changes nothing: a fixed entrance scene. Technique: A tall, condensed, light-coloured serif wordmark overlaps the sun and the stone architecture. The page advances only through \"ENTER\", not by scrolling. Small white pill buttons keep the interface light and leave the frame to the scene."
-        },
-        "application": {
-          "zh": "沉浸式品牌或项目入口页：让字标与3D场景互相叠压，用单个“ENTER”按钮代替滚动叙事",
-          "en": "Immersive brand or project entry pages: overlap the wordmark with a 3D scene and use a single \"ENTER\" button instead of scroll storytelling"
-        },
-        "publisher": "The Hapax",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-20",
-        "addedAt": "2026-12-20T07:00:29.625Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/the-hapax/19637/"
-      },
-      "draftPreview": {
-        "image": "https://the-hapax.com/images/share/home.jpg",
-        "title": "The Hapax",
-        "description": "Descend into the Baori beneath an eclipsing sun. Four rooms lead you through flying pages, night races, cosmic phenomena and the waters of Charon.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-20"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -9257,7 +9159,9 @@
         },
         "at": "2026-12-20T07:00:29.625Z"
       },
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-21",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 29/45 → review. Weakest: hierarchy 2 (The order is clear (wordmark, then 'ENTER', then 'MENU'), but the page is one fixed screen, so you only learn what it is after clicking through.); consistency 2 (All three screens show the same hero, so there is no second screen to check the system against.)",
+      "decidedBy": "owner"
     },
     {
       "id": "siiimple-meyers-dk",
@@ -9268,20 +9172,76 @@
       "title": "Meyers",
       "publishedAt": "2026-12-19T00:50:00.000Z",
       "foundAt": "2026-12-19T07:00:19.230Z",
-      "status": "rejected",
-      "reason": "Veto broken: A large cookie-consent modal covers the middle of the page on all three screens and keeps the page from scrolling, so the hero and everything below it can't be seen.",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (The type and palette are distinctive, but below the hero it is a familiar three-card editorial and recipe grid.); learnability 3 (Two moves are worth taking: a two-colour, two-weight stacked headline, and pastel category chips on cream recipe cards.)",
+      "draft": {
+        "id": "meyers",
+        "name": "Meyers",
+        "category": "landing",
+        "tag": "Commerce",
+        "url": "https://meyers.dk/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用粗壮的大写字体和暖色食物摄影，把一家餐饮企业的季节食谱做成一本有温度的杂志。 素材：深棕顶栏与双层导航 → 姜饼心特写背景上的巨型标题“JULENS BEDSTE OPSKRIFTER / FRA JULEMIDDAGEN TIL DE SØDE SAGER” → 奶油色卡片层上的三张新闻卡（“DET SKER DER I JULEN I MEYERS”等） → “OPSKRIFTER”三列食谱卡，其中一张为深绿底黄字。 手法：标题上两行用赭金色，下两行用奶油色，同一粗体分成两段语气；奶油色卡片层向上压住满版照片；食谱卡用粉、橙、绿等柔和标签区分餐别。",
+          "en": "Idea: Heavy caps and warm food photography turn a food company's seasonal recipes into a warm, magazine-like page. Elements: dark top bar and two nav rows → giant headline \"JULENS BEDSTE OPSKRIFTER / FRA JULEMIDDAGEN TIL DE SØDE SAGER\" over close-up gingerbread hearts → a cream sheet carrying three news cards (\"DET SKER DER I JULEN I MEYERS\" and more) → \"OPSKRIFTER\" in three recipe columns, one card dark green with yellow type. Technique: the first two headline lines are ochre and the last two cream, so one heavy face speaks in two registers; the cream sheet overlaps the full-bleed photo; pastel chips tag the meal types on the recipe cards."
+        },
+        "application": {
+          "zh": "餐饮与食谱网站：用同一粗体的两种颜色分割标题，再给卡片配柔和的分类标签",
+          "en": "Food and recipe sites: split one heavy headline into two colours, and tag the cards with soft pastel category chips"
+        },
+        "publisher": "Meyers",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-21",
+        "addedAt": "2026-12-21T04:13:21.245Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://siiimple.com/meyers/"
+      },
+      "draftPreview": {
+        "image": "https://cdn.sanity.io/images/dbvg5cs2/production/ac5c1c1d9b2a171c5be3934272a1222ce4abf9b8-1105x1500.jpg?crop=entropy&fit=crop&fm=jpg&h=580&q=80&w=1105",
+        "title": "Julens bedste opskrifter\nfra julemiddagen til de søde sager | Meyers",
+        "description": "Smag det hele før de andre og få nyheder og skønne opskrifter. Bestil catering til fest og højtider, frokost til firmaer og tag på Madkursus i Meyers",
+        "lang": "da",
+        "width": 1105,
+        "height": 580,
+        "fetchedAt": "2026-12-21"
+      },
       "screening": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "review",
+        "total": 33,
         "max": 45,
-        "vetoes": [
-          "broken"
-        ],
-        "scores": {},
-        "at": "2026-12-19T07:00:33.738Z"
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Meyers reads as a food house with a warm, crafty voice. Heavy all-caps headlines over close-up photos of gingerbread hearts make the seasonal recipe message unmistakable."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Heavy condensed caps, a cream card grid with even gutters, small coloured tag chips and sharp food photography are handled carefully. The second screen clips a heading behind the card sheet, which is a little rough."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The type and palette are distinctive, but below the hero it is a familiar three-card editorial and recipe grid."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The giant two-colour headline comes first, then news cards, then a clearly labelled recipe section with a 'see all' link. Two nav bars add a little noise."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same cream, chocolate and ochre palette and the same chunky typeface run through the hero, the news cards and the recipe cards. A dark green feature card adds variety within the system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves are worth taking: a two-colour, two-weight stacked headline, and pastel category chips on cream recipe cards."
+          }
+        },
+        "at": "2026-12-21T04:13:21.245Z"
       },
-      "reviewedAt": "2026-12-19"
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "onepagelove-texthyper-com",
@@ -9339,41 +9299,7 @@
       "title": "Format-3",
       "publishedAt": "2026-12-09T00:00:00.000Z",
       "foundAt": "2026-12-20T07:00:16.558Z",
-      "status": "review",
-      "reason": "Score 30/45 → review. Weakest: concept 3 (The 'A different kind of digital agency' line split around a 3D F-mark is a clear opener, but the screens below are a generic showreel with no single idea running through them.); originality 3 (Splitting the headline around a central 3D monogram is a nice touch; otherwise it is the familiar dark agency layout with a client-logo strip and full-bleed case-study video.)",
-      "draft": {
-        "id": "format-3",
-        "name": "Format-3",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://format-3.co/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用居中的立体字母标志把\"不一样的数字代理\"这句话撑开，让品牌标志成为首屏主角。素材：黑色首屏，\"A different kind\" 与 \"of digital agency\" 分列两侧，中间是紫色描边的立体 F，下方为 Clutch 五星、简介与客户标志条 → 圆角框内拼贴的体育直播应用界面墙 → 自然历史博物馆全屏案例视频。手法：标题被标志劈成左右两半；立体 F 用紫色边缘光与暗面挤出体积；应用截图按列错位拼进圆角容器，当作作品集快速预览。",
-          "en": "Idea: A centred 3D monogram splits the line 'a different kind of digital agency', so the mark carries the first screen. Elements: Black hero, 'A different kind' left and 'of digital agency' right around an extruded purple-edged F, with a 5/5 Clutch rating, a short intro and a client-logo strip → a rounded frame tiled with sports-streaming app screens → a full-bleed Natural History Museum case video. Technique: The headline is cut in two by the logo; the F gets depth from a purple rim light and dark faces; app screens sit in staggered columns inside one rounded container as a quick portfolio preview."
-        },
-        "application": {
-          "zh": "代理或工作室官网首屏：把标题从中间劈开，让立体品牌标志占据中央。",
-          "en": "Agency or studio homepage heroes: split the headline around a central 3D brand mark so the logo becomes the hero."
-        },
-        "publisher": "Format-3",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-20",
-        "addedAt": "2026-12-20T07:00:29.625Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/format-3/19640/"
-      },
-      "draftPreview": {
-        "image": "https://cdn.sanity.io/images/fn5c6qhz/production/802c24340545d072e5a94586f0152f6a5dce174e-1200x630.jpg?w=1200&h=630&fit=crop",
-        "title": "Format-3 · Digital product design and development agency in London",
-        "description": "An independent digital product agency in London and Banská Bystrica. One senior team designs and builds websites, apps, platforms and AI products.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-20"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -9408,7 +9334,9 @@
         },
         "at": "2026-12-20T07:00:29.625Z"
       },
-      "reviewedAt": "2026-12-20"
+      "reviewedAt": "2026-12-21",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 30/45 → review. Weakest: concept 3 (The 'A different kind of digital agency' line split around a 3D F-mark is a clear opener, but the screens below are a generic showreel with no single idea running through them.); originality 3 (Splitting the headline around a central 3D monogram is a nice touch; otherwise it is the familiar dark agency layout with a client-logo strip and full-bleed case-study video.)",
+      "decidedBy": "owner"
     },
     {
       "id": "siiimple-ilcapoproduction-com",
@@ -9422,5 +9350,5 @@
       "status": "pending"
     }
   ],
-  "updatedAt": "2026-12-20T07:00:29.625Z"
+  "updatedAt": "2026-12-21T04:14:11.925Z"
 }

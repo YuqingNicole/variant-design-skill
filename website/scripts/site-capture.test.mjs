@@ -313,3 +313,130 @@ test('a heading in a pinned stage is content; transparent text is not', { skip: 
     } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
   }
 });
+
+// A cookie-consent layer covered every screen of Meyers (Siiimple, #502) and the site was vetoed as broken. The fixtures below are
+// the page above with a consent layer on top; `consented` marks the hero once the right button was clicked.
+const withConsent = (layer, script = '') => page.replace('<script>', `${layer}<script>${script}</script><script>`);
+const consented = `document.getElementById('hero').style.background = 'rgb(255,0,255)'`;
+const shoot = async (html, check) => {
+  const visits = [];
+  const site = await serve((req, res) => { visits.push(req.url); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const shot = await captureScreens(site.url, path.join(dir, 'site.png'), fast);
+    await check({ ...shot, png: decodePng(await fs.readFile(shot.file)), visits });
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+};
+const middle = (png, screen) => png.at(640, screen * (VIEWPORT.height + GAP) + 400);
+
+test('a consent platform modal (OneTrust) that locks scrolling is accepted, and the page scrolls again', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  // The modal covers the window and locks the body; its accept handler removes the modal but leaves the lock, as some sites do.
+  const html = withConsent(`<div id="onetrust-consent-sdk"><div style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9"><div role="dialog" style="margin:200px auto;width:500px;background:#fff;padding:20px">
+<p>We use cookies to improve your experience.</p><a href="/cookie-policy">Cookie policy</a> <button id="onetrust-reject-all-handler">Reject all</button> <button id="onetrust-accept-btn-handler">Accept All Cookies</button></div></div></div>`,
+  `document.body.style.overflow = 'hidden'; document.getElementById('onetrust-accept-btn-handler').addEventListener('click', () => { document.getElementById('onetrust-consent-sdk').remove(); ${consented}; });`);
+  await shoot(html, ({ consent, unlocked, offsets, png, visits }) => {
+    assert.deepEqual(consent, ['Accept All Cookies']);
+    assert.equal(unlocked, true, 'the lock the modal left is lifted');
+    assert.deepEqual(offsets, [0, 800, 1600]);
+    assert.deepEqual(middle(png, 0), [255, 0, 255], 'screen 1 shows the hero, accepted, without the modal');
+    assert.deepEqual(middle(png, 2), [0, 0, 255]);
+    assert.deepEqual(visits.filter(u => u !== '/favicon.ico'), ['/'], 'the cookie-policy link was not followed');
+  });
+});
+
+test('a consent platform inside an open shadow root (Usercentrics) is accepted', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div id="usercentrics-root" style="position:fixed;inset:0;z-index:9"></div>`,
+  `const root = document.getElementById('usercentrics-root').attachShadow({ mode: 'open' });
+root.innerHTML = '<div style="position:fixed;left:0;right:0;bottom:0;height:300px;background:#222;color:#fff">Privacy settings <button>Deny</button> <button data-testid="uc-accept-all-button">Accept All</button></div>';
+root.querySelector('[data-testid=uc-accept-all-button]').addEventListener('click', () => { document.getElementById('usercentrics-root').remove(); ${consented}; });`);
+  await shoot(html, ({ consent, unlocked, png }) => {
+    assert.deepEqual(consent, ['Accept All']);
+    assert.equal(unlocked, false, 'nothing was locked');
+    assert.deepEqual(png.at(640, 700), [255, 0, 255], 'the bottom of screen 1 shows the hero, not the banner');
+  });
+});
+
+test('a cookie bar with no known platform is accepted by its button text, in Japanese too', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  for (const [bar, label] of [
+    ['<div class="site-notice" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">This website uses cookies. <a href="/privacy">Learn more</a> <button class="btn">Accept</button></div>', 'Accept'],
+    ['<div style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">当サイトはクッキーを使用しています。<a href="/privacy">詳しく</a> <span role="button" class="btn">同意する</span></div>', '同意する'],
+  ]) {
+    const html = withConsent(bar, `document.querySelector('.btn').addEventListener('click', e => { e.target.parentElement.remove(); ${consented}; });`);
+    await shoot(html, ({ consent, png, visits }) => {
+      assert.deepEqual(consent, [label]);
+      assert.deepEqual(png.at(640, 760), [255, 0, 255], `${label}: the bar is gone`);
+      assert.deepEqual(visits.filter(u => u !== '/favicon.ico'), ['/']);
+    });
+  }
+});
+
+test('a link that leaves the page, and an OK outside a consent layer, are never clicked', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">We use cookies. <a id="go" href="/accept-cookies">Accept</a></div>
+<div style="position:fixed;top:0;right:0;padding:20px;background:#ff0">Join our newsletter <button id="ok">OK</button></div>`,
+  `document.getElementById('ok').addEventListener('click', () => { ${consented}; });`);
+  await shoot(html, ({ consent, unlocked, png, visits }) => {
+    assert.deepEqual([consent, unlocked], [[], false]);
+    assert.deepEqual(middle(png, 0), [255, 0, 0], 'the newsletter OK was not pressed');
+    assert.ok(!visits.includes('/accept-cookies'), 'the accept link to another page was not followed');
+  });
+});
+
+test('a disabled accept is passed over, an ampersand reads as "and", and a newsletter with a privacy link is not a consent layer', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div id="bar" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">We use cookies.
+<button id="onetrust-accept-btn-handler" disabled>Accept</button> <button class="btn">Accept &amp; close</button></div>
+<div style="position:fixed;top:0;right:0;padding:20px;background:#ff0">Join our newsletter. <a href="#privacy">Privacy policy</a> <button id="ok">OK</button></div>`,
+  `document.querySelector('.btn').addEventListener('click', () => { document.getElementById('bar').remove(); ${consented}; });
+document.getElementById('ok').addEventListener('click', () => { document.getElementById('hero').style.background = 'rgb(0,255,255)'; });`);
+  await shoot(html, ({ consent, png }) => {
+    assert.deepEqual(consent, ['Accept & close']);
+    assert.deepEqual(middle(png, 0), [255, 0, 255], 'the cookie bar was accepted and the newsletter OK was not pressed');
+  });
+});
+
+test('a lock held by another open layer (a menu) stays after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div id="menu" role="dialog" style="position:fixed;inset:0 0 0 50%;background:#333;color:#fff">Menu</div>
+<div id="bar" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies help us. <button class="btn">Allow all</button></div>`,
+  `document.body.classList.add('menu-open'); document.body.style.overflow = 'hidden';
+document.querySelector('.btn').addEventListener('click', () => document.getElementById('bar').remove());`);
+  await shoot(html, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
+});
+
+test('a small open menu, by role or by aria-controls, keeps its lock after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
+  for (const menu of ['<ul id="nav" role="menu" style="position:fixed;top:60px;right:0;width:200px;background:#333;color:#fff"><li>Work</li></ul>',
+    '<button aria-expanded="true" aria-controls="other&#9;sections&#10;more">Menu</button><ul id="sections" style="position:fixed;top:60px;right:0;width:200px;background:#333;color:#fff"><li>Work</li></ul>']) {
+    const html = withConsent(`${menu}<div id="bar" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies help us. <button class="btn">Allow all</button></div>`,
+    `document.body.style.overflow = 'hidden'; document.querySelector('.btn').addEventListener('click', () => document.getElementById('bar').remove());`);
+    await shoot(html, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
+  }
+});
+
+test('an accept in the first legend of a disabled fieldset is usable; a faded-out dialog and an open FAQ answer do not keep the lock', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<button aria-expanded="true" aria-controls="answer">Question</button><div id="answer">Answer</div>
+<div id="wrap" style="position:fixed;inset:0;background:rgba(0,0,0,.8)"><div role="dialog" style="margin:200px auto;width:500px;background:#fff;padding:20px">
+<fieldset disabled><legend>We use cookies <button class="btn">Accept all</button></legend><button>Save</button></fieldset></div></div>`,
+  `document.body.style.overflow = 'hidden'; document.querySelector('.btn').addEventListener('click', () => { const w = document.getElementById('wrap'); w.style.opacity = '0'; w.style.pointerEvents = 'none'; ${consented}; });`);
+  await shoot(html, ({ consent, unlocked, offsets }) => {
+    assert.deepEqual([consent, unlocked], [['Accept all'], true]);
+    assert.deepEqual(offsets, [0, 800, 1600]);
+  });
+});
+
+test('an open menu inside a shadow root keeps its lock after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<site-menu></site-menu><div id="bar" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies help us. <button class="btn">Allow all</button></div>`,
+  `document.querySelector('site-menu').attachShadow({ mode: 'open' }).innerHTML = '<ul role="menu" style="position:fixed;top:60px;right:0;width:200px;background:#333;color:#fff"><li>Work</li></ul>';
+document.body.style.overflow = 'hidden'; document.querySelector('.btn').addEventListener('click', () => document.getElementById('bar').remove());`);
+  await shoot(html, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
+  // The same menu with no role, opened through aria-controls inside the shadow root.
+  const named = html.replace('<ul role="menu" style=', '<button aria-expanded="true" aria-controls="items">Menu</button><ul id="items" style=');
+  assert.notEqual(named, html);
+  await shoot(named, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
+});
+
+test('a page that locks the window on purpose (fullPage.js) keeps its lock after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div id="CybotCookiebotDialog" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies <button id="CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll">Allow all</button></div>`,
+  `document.documentElement.classList.add('fp-enabled'); document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
+document.getElementById('CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll').addEventListener('click', () => document.getElementById('CybotCookiebotDialog').remove());`);
+  await shoot(html, ({ consent, unlocked }) => {
+    assert.deepEqual([consent, unlocked], [['Allow all'], false]);
+  });
+});

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T01:01:18.358Z",
+  "updatedAt": "2026-12-21T04:04:28.348Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -13,43 +13,9 @@
       "views": 0,
       "capturedAt": "2026-12-18T01:00:23.000Z",
       "query": "(from:mikejmitch OR from:hero_you__key OR from:Arata_Fukoe OR from:MetaPuppet OR from:iloumiart OR from:NavLotay) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-18",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 29/40 → review. Weakest: idea 3 (A gentle holiday premise: a girl gives a gift to a camouflaged chameleon hero who turns from invisible to colourful, but the twist is mild.); shareability 3 (Cute and kid-friendly, but the appeal is mainly for followers of the series.)",
-      "draft": {
-        "id": "x-hero_you__key-975603",
-        "name": "New Heroes Ep. 8: A Kind Gift",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/hero_you__key/status/2127877902762975603",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：圣诞雪天里，小女孩把礼物送给一个会隐身的变色龙英雄，表达善意与分享。 素材：紫发、戴草莓毛线帽的Q版女孩；穿驯鹿连体服的男孩；雪中透明的变色龙斗篷英雄，随后显出绿紫彩色真身接过粉色礼盒；场景有圣诞灯饰的街道、门口、卧室和雪院。 手法：月更AI动画系列的一集，同一角色设计贯穿多个镜头；用透明到彩色的显形做揭晓，用暖色节日光营造童话氛围。",
-          "en": "Idea: On a snowy Christmas, a little girl gives a gift to an invisible chameleon hero, a story about kindness and sharing. Elements: a chibi girl with purple hair and a strawberry knit hat; a boy in a reindeer onesie; a see-through caped chameleon hero in the snow who then appears in green and purple to take a pink gift box; settings include a street with lights, a doorway, a bedroom and a snowy yard. Technique: one episode of a monthly AI anime series, keeping the same character designs across shots; the hero's change from see-through to full colour is the reveal, and warm holiday light sets the fairy-tale mood."
-        },
-        "application": {
-          "zh": "儿童向系列短片：让角色从透明到显色，作为情节揭晓的一刻。",
-          "en": "Kids' series shorts: turn a character from see-through to full colour as the story's reveal moment."
-        },
-        "publisher": "HERO (@hero_you__key)",
-        "kind": "social-post",
-        "designer": "HERO",
-        "checkedAt": "2026-12-18",
-        "addedAt": "2026-12-18T01:01:18.358Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2127877902762975603",
-          "author": "HERO",
-          "handle": "hero_you__key",
-          "date": "2026-12-01",
-          "lang": "ja",
-          "text": "おはようございます😄\n今月のAIアニメ「新ひーろー」\n　　　第８話　やさしいプレゼント\nをアップします😉\nこのポストを電車やバスで見ている人は気を付けて😆後ろの人に何か可笑しなアニメ見てると思われていますよ🤣\n一応、AIと子ども向けにこのアニメを作っています👍…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -84,7 +50,9 @@
         },
         "at": "2026-12-18T01:01:18.358Z"
       },
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-21",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 29/40 → review. Weakest: idea 3 (A gentle holiday premise: a girl gives a gift to a camouflaged chameleon hero who turns from invisible to colourful, but the twist is mild.); shareability 3 (Cute and kid-friendly, but the appeal is mainly for followers of the series.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2131949310787174677",
@@ -179,42 +147,8 @@
       "views": 0,
       "capturedAt": "2026-12-18T01:00:23.000Z",
       "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-11",
-      "status": "review",
+      "status": "rejected",
       "group": "weekly",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (A clear melodrama premise, a best friend's betrayal at a wedding, but it is a familiar soap-opera setup with no visible twist beyond the betrayal itself.); completeness 3 (The shots are cut and ordered into scenes (groom, bridesmaid, bride, a figure peeking through the door, confrontation), but it is Episode 2 of a series with Part 3 promised, so it may not stand alone.)",
-      "draft": {
-        "id": "x-__ozioma-515954",
-        "name": "Best Friend's Betrayal at the Wedding, Episode 2",
-        "category": "practice",
-        "tag": "Live-action style",
-        "url": "https://x.com/__Ozioma/status/2133239133057515954",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：在婚礼现场演出一场被闺蜜背叛的连续剧集，用悬念吸引观众追看下一集。 素材：①穿黑色礼服的新郎侧目而笑 ②身穿豆沙粉单肩伴娘裙的伴娘直视镜头 ③新娘捧白玫瑰，伴娘站在两人身后 ④白色双开门缝中有人偷看 ⑤新郎开口质问 ⑥新娘低头回避。 手法：作者注明用 vivago_ai 平台的 Seedance 2.5 生成；画面为写实真人风格，在金色烛台灯光的统一宴会厅里，用特写与过肩镜头的正反打剪出对峙，以剧集形式分集发布。",
-          "en": "Idea: A serial drama about a best friend's betrayal, played out at a wedding, that ends on suspense so viewers come back for the next episode. Elements: ① the groom in a black tuxedo, smirking sideways ② a bridesmaid in a dusty-pink one-shoulder gown staring into the lens ③ the bride holding white roses, with the bridesmaid standing behind the couple ④ someone peeking through a gap in white double doors ⑤ the groom speaking out in confrontation ⑥ the bride looking down. Technique: The author credits Seedance 2.5 on vivago_ai. The look is photoreal live action, set in one consistent ballroom lit by gold candelabras. Close-ups and over-the-shoulder reverse shots are cut into a standoff, and the story is released as numbered episodes."
-        },
-        "application": {
-          "zh": "连续短剧：用特写正反打加门缝偷看的镜头制造悬念，每集结尾留钩子引导追更",
-          "en": "AI serial drama: build tension with close-up reverse shots and a peek through a door, and end each episode on a hook"
-        },
-        "publisher": "奧茲 (@__Ozioma)",
-        "kind": "social-post",
-        "designer": "奧茲",
-        "checkedAt": "2026-12-18",
-        "addedAt": "2026-12-18T01:01:18.358Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2133239133057515954",
-          "author": "奧茲",
-          "handle": "__Ozioma",
-          "date": "2026-12-16",
-          "lang": "en",
-          "text": "Nothing hurts more than a best friend’s betrayal 😭\n\nEpisode 2, Created with @vivago_ai using Seedance 2.5 \n\nPart 3 soon. Follow so you don’t miss the next episode 😊",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -249,7 +183,9 @@
         },
         "at": "2026-12-18T01:01:18.358Z"
       },
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-21",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (A clear melodrama premise, a best friend's betrayal at a wedding, but it is a familiar soap-opera setup with no visible twist beyond the betrayal itself.); completeness 3 (The shots are cut and ordered into scenes (groom, bridesmaid, bride, a figure peeking through the door, confrontation), but it is Episode 2 of a series with Part 3 promised, so it may not stand alone.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2133274107894530121",
@@ -261,43 +197,9 @@
       "views": 0,
       "capturedAt": "2026-12-18T01:00:23.000Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-18",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 28/40 → review. Weakest: idea 3 (A gang of animal outlaws in a pink car caught up in a monster-truck mayhem night at a 'Monster Show' fairground; the caption hints at a reluctant-passenger gag, but the frames don't show the payoff clearly.); originality 3 (The rat, fox and wolf crew look like the author's own, but the polished heist-cartoon animal look is fairly familiar.)",
-      "draft": {
-        "id": "x-metacogen-530121",
-        "name": "He Did Not Sign Up for This: Monster Show Getaway",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/MetacoGen/status/2133274107894530121",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一伙动物亡命徒深夜闯进怪兽秀场，其中一位显然不想卷进这场混乱。 素材：破旧的“MONSTER SHOW”马戏帐篷、粉色怪兽卡车、把汽车碾碎的带钉滚筒、戴红色护目镜挥着步枪跃起的老鼠、戴眼罩穿粉夹克的狐狸司机，以及坐在副驾驶、戴帽子的紫色狼，挤在一辆带尖刺的粉色破车里。 手法：3D 卡通风格配蓝紫色夜景和粉色主色调；镜头从远景交代场地，切到卡车低机位、碾压特写、跳跃动作，再落到车内人物的近景与挡风玻璃双人镜头，配色和角色在各镜头间保持一致。",
-          "en": "Idea: A crew of animal outlaws barrels through a monster show at night, and one of them clearly didn't sign up for the chaos. Elements: A battered 'MONSTER SHOW' circus tent, a pink monster truck, spiked rollers crushing a car, a rat in red goggles leaping with a rifle, a masked fox in a pink jacket at the wheel, and a capped purple wolf riding shotgun in a spiked pink wreck. Technique: A 3D cartoon look with blue-purple night lighting and a pink accent colour; the edit runs from an establishing wide to a low-angle truck shot, a crusher close-up and an action leap, then lands on in-car close-ups and a windshield two-shot, with palette and characters held consistent across shots."
-        },
-        "application": {
-          "zh": "动画动作短片：用一个统一的强调色（粉色）贯穿车辆和服装，把不同镜头串成同一个世界。",
-          "en": "Animated action shorts: thread one accent colour (pink) through vehicles and costumes so every shot reads as the same world."
-        },
-        "publisher": "MΞTΛCO (@MetacoGen)",
-        "kind": "social-post",
-        "designer": "MΞTΛCO",
-        "checkedAt": "2026-12-18",
-        "addedAt": "2026-12-18T01:01:18.358Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2133274107894530121",
-          "author": "MΞTΛCO",
-          "handle": "MetacoGen",
-          "date": "2026-12-16",
-          "lang": "en",
-          "text": "He did not sign up for this",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -332,7 +234,9 @@
         },
         "at": "2026-12-18T01:01:18.358Z"
       },
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-21",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 28/40 → review. Weakest: idea 3 (A gang of animal outlaws in a pink car caught up in a monster-truck mayhem night at a 'Monster Show' fairground; the caption hints at a reluctant-passenger gag, but the frames don't show the payoff clearly.); originality 3 (The rat, fox and wolf crew look like the author's own, but the polished heist-cartoon animal look is fairly familiar.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2133323415692198053",
@@ -344,9 +248,8 @@
       "views": 0,
       "capturedAt": "2026-12-18T01:00:23.000Z",
       "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-11",
-      "status": "published",
+      "status": "rejected",
       "group": "weekly",
-      "entry": "x-kashiko_aiart-198053",
       "screening": {
         "rubric": "video",
         "band": "accept",
@@ -381,7 +284,9 @@
         },
         "at": "2026-12-18T01:01:18.358Z"
       },
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-21",
+      "decidedBy": "owner",
+      "reason": "owner takedown 2026-12-21: tool campaign post (@capcutapp_jp, #CapCutAllinOne) — promo, not the maker's own short; library entry x-kashiko_aiart-198053 taken down"
     },
     {
       "id": "2133503859498885522",
