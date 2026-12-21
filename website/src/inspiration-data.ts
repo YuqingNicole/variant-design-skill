@@ -16329,6 +16329,29 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://onepagelove.com/texthyper"
+  },
+  {
+    "id": "kite-new",
+    "name": "Kite",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://kite.new/",
+    "source": "link-only",
+    "focus": {
+      "zh": "先让人看到团队和 agent 怎样在同一块画布上做事，再讲功能。首屏用 Caramel 首页任务当样本，把 brief 和画布放在一起；往下每段只演示一个动作：在画布上留言、边指边讲，或从原型流程里发现没接上的页面。",
+      "en": "Show how a team and an agent work on the same canvas before listing features. The hero pairs the canvas with a brief for Caramel’s homepage. Below, each section shows one action: leaving a comment on the canvas, talking while pointing, or spotting a missing step in a prototype flow."
+    },
+    "application": {
+      "zh": "协作工具首页：先用一个具体的 brief 让读者看懂工作在何处开始，再分段演示画布、评审和预览之间怎么交接。",
+      "en": "For collaboration-tool homepages: use one specific brief to show where work starts, then demonstrate the handoffs between canvas, review, and preview in separate sections."
+    },
+    "publisher": "Kite",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-21",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "addedAt": "2026-12-21T07:02:00.000Z"
   }
 ];
 
