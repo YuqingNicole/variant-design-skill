@@ -30,6 +30,16 @@ export const guides: Guide[] = [
       en: 'Install Variant Design in Claude Code or Codex, then give your agent the brief. It inspects your page structure and design system first, then builds three complete versions, A/B/C, in your project with a comparison page. All three keep the same core task, data and necessary functions; they differ in their design tradeoffs.',
     },
     sections: [
+      // Reuse the published Pulse brief and comparison copy rather than inventing a new example.
+      { id: 'pulse-example', heading: { zh: "Pulse：周报的三种读法", en: "Pulse: three ways to read a weekly report" },
+        body: [{ zh: "为订阅类产品的每周数据报告重新设计，读者是周一早上的产品负责人；品牌字体和颜色已锁定。", en: "Redesign the weekly analytics report of a subscription app for the product lead on Monday morning, with brand fonts and colors locked." },
+          { zh: "同一周的数据和锁定的品牌，分别先列出要处理的事、并排比较指标，或追查异常的原因。", en: "The same week of data under a locked brand, leading with what to act on, a side-by-side comparison, or tracing why." }],
+        list: [
+          { zh: "A. Monday Briefing：两条异常作为编号要点置顶，附带对应指标与日期，可逐条标记“已看”。单栏阅读，一屏看不到全部数字。", en: "A. Monday Briefing: the two anomalies come first as numbered items with their metric and date, each can be marked as reviewed. Single-column reading, so not every number fits on one screen." },
+          { zh: "B. Scorecard：4 个 KPI 同屏并标注 Better/Worse，DAU 图可逐日查看并带均值线，渠道表可按试用、转化、估算付费数排序并显示占比。信息密度最高，异常降为侧栏，需要读者自己判断优先级。", en: "B. Scorecard: four KPIs side by side marked Better/Worse, a day-by-day DAU chart with an average line, and a channel table sortable by trials, conversion and estimated paid with share bars. Highest density; anomalies move to a side panel so readers judge priority themselves." },
+          { zh: "C. Evidence Trace：选中一条异常后按“信号 → 时间 → 来源”展开证据，高亮对应 KPI、日期与渠道。需要点选才能看到完整图表和渠道表（“Full week overview” 页签）。", en: "C. Evidence Trace: selecting an anomaly expands its evidence as signal → when → where, highlighting the KPI, date and channel. The full chart and channel table need a click (Full week overview tab)." },
+        ],
+        link: { href: '/d/pulse', label: { zh: '查看 Pulse 的三个方向', en: 'See the three Pulse directions' } } },
       { id: 'install', heading: { zh: '1. 安装完整技能目录', en: '1. Install the complete directory' },
         body: [{ zh: '需要 Git 和 Node.js 22 或以上。仅复制 SKILL.md 不够。Claude Code 的安装路径不同，见安装指南。', en: 'You need Git and Node.js 22 or later. Copying SKILL.md alone is not enough. Claude Code uses a different path; see the install guide.' }],
         code: same(installCommand), link: { href: '/docs/install', label: { zh: '查看完整安装指南', en: 'Read the full install guide' } } },
