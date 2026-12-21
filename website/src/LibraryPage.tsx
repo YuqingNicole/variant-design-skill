@@ -11,6 +11,8 @@ import './library.css';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
 import { NotFoundBody } from './NotFoundPage';
+import { linkShown } from './case-visibility';
+import { pulseCase, pulseRoute } from './pulse-case';
 const m={compareThreeDirectionsFor:{zh:'同一个任务，比较三个方向的取舍。',en:'Compare three directions for the same brief.'},
  oneBriefThreeDirections:{zh:'一个任务，三种方向。',en:'One brief, three directions.'},
  exploreOurCasesWith:{zh:'浏览我们制作的案例：每个方向都说明优化、取舍和适用场景。技能产出与概念作品分别标注。',en:'Explore our cases, with each direction’s priorities, tradeoffs and fit. Skill outputs and concept studies are labeled separately.'},
@@ -96,7 +98,7 @@ function TryIt({ entry, direction, language }: { entry: Entry; direction: Direct
   useEffect(() => setStatus(''), [prompt]);
   async function copy() { try { await navigator.clipboard.writeText(prompt); setStatus(t(m.copiedPasteItInto,language)); } catch { setStatus(t(m.couldNotCopyAutomatically,language)); } }
   return <section className="library-try" aria-labelledby="try-title"><h2 id="try-title">{t(m.tryItInYour,language)}</h2>
-    <p>{t(m.installTheSkillThen,language)} <a href={localePath('/docs/install',language)}>{t(m.install,language)}</a></p>
+    <p>{t(m.installTheSkillThen,language)} <a href={localePath(pulseCase.docs,language)}>{t(`/d/${entry.slug}` === pulseRoute ? pulseCase.next : m.install,language)}</a></p>
     <textarea readOnly aria-label={t(m.promptForYourAgent,language)} value={prompt} rows={4} onFocus={e => e.currentTarget.select()}/>
     <div><button onClick={copy}>{t(m.copyPrompt,language)}</button><a href={cardUrl(entry)} target="_blank" rel="noreferrer">{t(m.viewTheCardJson,language)}</a></div>
     <p role="status">{status}</p></section>;
@@ -119,13 +121,17 @@ function Detail({ entry, language }: { entry: Entry; language: Language }) {
   const [active, setActive] = useState(() => entry.directions.find(d => d.id === initial)?.id ?? coverDirection(entry).id);
   const direction = entry.directions.find(d => d.id === active)!, image = direction.media[0], evidence = evidenceUrl(entry);
   const choose = (id: typeof active) => { setActive(id); history.replaceState(null, '', localePath(`/d/${entry.slug}?direction=${id}`, language)); };
-  const related = entries.filter(e => e.slug !== entry.slug && e.category === entry.category).concat(entries.filter(e => e.slug !== entry.slug && e.category !== entry.category)).slice(0, 3);
+  const siblings = entries.filter(e => e.slug !== entry.slug && linkShown(`/d/${e.slug}`));
+  const related = siblings.filter(e => e.category === entry.category).concat(siblings.filter(e => e.category !== entry.category)).slice(0, 3);
+  const pulse = `/d/${entry.slug}` === pulseRoute;
+  const crumbs = (['/cases', `/c/${entry.category}`] as const).filter(linkShown);
   return <>
-    <header className="content-hero site-shell library-detail-hero"><p className="content-back"><a href={localePath('/cases',language)}>{t(m.library,language)}</a> / <a href={localePath(`/c/${entry.category}`,language)}>{categoryName(entry.category, language)}</a></p>
+    <header className="content-hero site-shell library-detail-hero">{crumbs.length > 0 && <p className="content-back">{crumbs.map((href, i) => <span key={href}>{i > 0 && ' / '}<a href={localePath(href,language)}>{href === '/cases' ? t(m.library,language) : categoryName(entry.category, language)}</a></span>)}</p>}
       <h1>{t(entry.title,language)}</h1><p>{t(entry.summary,language)}</p>
       <p className="library-source"><span data-kind={entry.kind ?? entry.source}>{sourceLabel(entry, language)}</span> {t(m.by,language)} <a href={entry.credit.url} target="_blank" rel="noreferrer">{entry.credit.name}</a> · {entry.publishedAt}</p></header>
     <section className="site-shell library-detail">
-      <div className="library-brief"><b>{t(m.brief,language)}</b><p>{t(entry.brief,language)}</p></div>
+      <div className="library-brief"><b>{t(m.brief,language)}</b><p>{t(entry.brief,language)}</p>
+        {pulse && <><p><strong>{t(pulseCase.compare,language)}</strong></p><ul>{pulseCase.choices.map(choice => <li key={choice.en}>{t(choice,language)}</li>)}</ul></>}</div>
       <div className="library-tabs" role="group" aria-label={t(m.chooseADirection,language)}>{entry.directions.map(d => <button key={d.id} aria-pressed={d.id === active} onClick={() => choose(d.id)}><b>{d.id}</b>{t(d.name,language)}{entry.recommendation?.variant === d.id && <small>{t(m.recommended,language)}</small>}</button>)}</div>
       <figure className="library-figure"><img key={direction.id} src={mediaUrl(entry, image.file)} width={image.width} height={image.height} alt={t(image.alt,language)}/><figcaption>{direction.id} · {t(direction.name,language)}{direction.preview && <> · <a href={direction.preview + (direction.preview.includes('?') ? '&' : '?') + `language=${language}`} target="_blank" rel="noreferrer">{t(m.openTheInteractiveVersion,language)}</a></>}</figcaption></figure>
       <dl className="library-comparison"><div><dt>{t(m.optimizes,language)}</dt><dd>{t(direction.comparison.optimizes,language)}</dd></div><div><dt>{t(m.tradesOff,language)}</dt><dd>{t(direction.comparison.tradeoff,language)}</dd></div><div><dt>{t(m.bestFor,language)}</dt><dd>{t(direction.comparison.bestFor,language)}</dd></div></dl>
@@ -142,11 +148,12 @@ function Detail({ entry, language }: { entry: Entry; language: Language }) {
 export function LibraryPage({ view }: { view: LibraryView }) {
   const language = useLocale();
   const entry = view.kind === 'entry' ? entries.find(e => e.slug === view.slug) : undefined;
-  const known = view.kind === 'feed' || (view.kind === 'category' && categories.some(c => c.id === view.id)) || !!entry;
+  const route = view.kind === 'feed' ? '/cases' : view.kind === 'category' ? `/c/${view.id}` : `/d/${view.slug}`;
+  const known = linkShown(route) && (view.kind === 'feed' || (view.kind === 'category' && categories.some(c => c.id === view.id)) || !!entry);
   useEffect(() => {
     document.documentElement.lang = locales[language].htmlLang;
     const site = t(m.variantDesignDirectionLibrary,language);
-    document.title = entry ? `${t(entry.title,language)} — ${site}` : view.kind === 'category' && known ? `${categoryName(view.id, language)} — ${site}` : known ? (t(m.variantDesignADesign,language)) : (t(m.notFoundVariantDesign,language));
+    document.title = entry && known ? `${t(entry.title,language)} — ${site}` : view.kind === 'category' && known ? `${categoryName(view.id, language)} — ${site}` : known ? (t(m.variantDesignADesign,language)) : (t(m.notFoundVariantDesign,language));
   }, [language, entry, view, known]);
   return <main className="content-page library-page"><SiteHeader language={language} page="library"/>
     {!known ? <NotFoundBody language={language}/>

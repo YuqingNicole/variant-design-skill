@@ -230,14 +230,22 @@ test('robots.txt refuses AI training crawlers but keeps search engines and user-
   assert.ok(text.trimEnd().endsWith('Sitemap: https://example.test/sitemap.xml'));
 });
 
-test('production can leave the A/B/C cases out while keeping every other page', async () => {
+test('production lists only Pulse while keeping the case library and other cases hidden', async () => {
   for (const route of ['/cases', '/zh/cases', '/c/landing', '/zh/c/landing', '/d/pulse', '/zh/d/pulse']) assert.equal(isCaseRoute(route), true, route);
   for (const route of ['/', '/zh', '/docs/install', '/cases-study', '/changelog', '/browse/motion', '/inspiration/linear', '/docs']) assert.equal(isCaseRoute(route), false, route);
-  const pages = withoutCases(new Map([['/', 'a'], ['/cases', 'b'], ['/zh/d/pulse', 'c'], ['/c/landing', 'd'], ['/skills', 'e']]));
-  assert.deepEqual([...pages.keys()], ['/', '/skills']);
-  const docs = await importTs(new URL('../src/docs-content.ts', import.meta.url).pathname), text = llms([], docs, 'https://example.test');
-  assert.ok(!text.includes('## Cases') && !text.includes('/d/'), 'llms.txt has no case section without entries');
-  assert.ok(text.includes('## Library'));
+  const site = 'https://example.test', { entries } = loadEntries();
+  const pages = withoutCases(renderSite(entries, template, site, [], { hideLibrary: true, english: { '/d/pulse': '<h1>Pulse</h1>' } }));
+  assert.ok(pages.has('/d/pulse') && pages.has('/zh/d/pulse'));
+  for (const route of ['/cases', '/zh/cases', '/c/data', '/zh/c/data', '/d/harbor', '/zh/d/harbor']) assert.equal(pages.has(route), false, route);
+  const html = pages.get('/zh/d/pulse');
+  assert.match(html, /这三版怎么选？/);
+  assert.match(html, /<a href="\/zh\/docs\/install">用自己的任务比较三版<\/a>/);
+  assert.doesNotMatch(html, /href="\/zh\/(?:cases|c\/data)"/);
+  const map = sitemap(indexableRoutes(pages), site);
+  assert.match(map, /<loc>https:\/\/example\.test\/d\/pulse<\/loc>/);
+  assert.doesNotMatch(map, /<loc>[^<]*\/(?:cases|d\/harbor|c\/data)<\/loc>/);
+  const docs = await importTs(new URL('../src/docs-content.ts', import.meta.url).pathname), text = llms(entries.filter(e => e.slug === 'pulse'), docs, site);
+  assert.ok(text.includes('## Cases') && text.includes('/d/pulse') && !text.includes('/d/harbor'));
 });
 
 test('the agent install page uses the guide\'s commands, asks before writing and says what was checked', async () => {

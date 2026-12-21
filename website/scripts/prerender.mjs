@@ -82,11 +82,11 @@ export const draftRoutes = ({ guides = [], entries = [], references = [] }, loca
   ...guides.filter(g => g.translations?.[locale]?.status === 'draft').map(guideRoute),
   ...entries.filter(e => e.translations?.[locale]?.status === 'draft').map(e => `/d/${e.slug}`),
   ...references.filter(r=>r.translations?.[locale]?.status==='draft').map(r=>`/inspiration/${r.id}`)];
-// The A/B/C cases are not public yet (maintainer, 2026-11-15): production leaves out /cases, /c/* and /d/* in both languages, with their
-// sitemap, feed and llms.txt lines; previews and dev keep them (src/case-visibility.ts). The /d/<slug>.json cards stay, because the skill reads them.
-export const isCaseRoute = route => /^(?:\/zh)?\/(?:cases$|c\/|d\/)/.test(route);
+// The library remains hidden in production, apart from the Pulse example. Direction-card JSON stays available to the skill.
+export const { isCaseRoute, isPublicCase } = await importTs(path.join(here, '../src/case-visibility.ts'));
+const { pulseCase, pulseRoute } = await importTs(path.join(here, '../src/pulse-case.ts'));
 export function withoutCases(pages) {
-  for (const route of [...pages.keys()]) if (isCaseRoute(route)) pages.delete(route);
+  for (const route of [...pages.keys()]) if (isCaseRoute(route) && !isPublicCase(route)) pages.delete(route);
   return pages;
 }
 export function withoutDrafts(english, drafts) {
@@ -167,13 +167,17 @@ function card(e) {
   const { image } = cover(e);
   return `<article><a href="/zh/d/${e.slug}"><img src="/media/${e.slug}/${escape(image.file)}" width="${image.width}" height="${image.height}" alt="${escape(image.alt[0])}"><p>${escape(categoryNames[e.category] ?? e.category)} · ${escape(kindLabel(e))}</p><h2>${escape(e.title[0])}</h2><p>${escape(e.summary[0])}</p></a></article>`;
 }
-function entryBody(e) {
+function entryBody(e, { hideLibrary } = {}) {
+  const pulse = `/d/${e.slug}` === pulseRoute;
+  const briefCue = pulse ? `<section><h2>${escape(pulseCase.compare.zh)}</h2><ul>${pulseCase.choices.map(choice => `<li>${escape(choice.zh)}</li>`).join('')}</ul></section>` : '';
+  const next = pulse ? `<p><a href="/zh${pulseCase.docs}">${escape(pulseCase.next.zh)}</a></p>` : '';
+  const nav = hideLibrary ? '' : `<p><a href="/zh/cases">案例</a> / <a href="/zh/c/${e.category}">${escape(categoryNames[e.category] ?? e.category)}</a></p>`;
   const directions = e.directions.map(d => `<section><h2>${d.id} · ${escape(d.name[0])}</h2><img src="/media/${e.slug}/${escape(d.media[0].file)}" width="${d.media[0].width}" height="${d.media[0].height}" alt="${escape(d.media[0].alt[0])}"><dl><dt>优化</dt><dd>${escape(d.comparison.optimizes[0])}</dd><dt>取舍</dt><dd>${escape(d.comparison.tradeoff[0])}</dd><dt>适合</dt><dd>${escape(d.comparison.bestFor[0])}</dd></dl></section>`).join('');
   const recommendation = e.recommendation ? `<aside><h2>推荐 ${e.recommendation.variant}</h2><p>${escape(e.recommendation.reason[0])}</p></aside>` : '';
   // How a verified case was made, the same facts the client renders (LibraryPage HowItWasMade).
   const r = e.run, facts = r ? [['运行环境', r.model ? `${r.agent} · ${r.model}` : r.agent], ['日期', r.date], ['用时', r.durationSec === undefined ? null : `${Math.floor(r.durationSec / 60)} min ${r.durationSec % 60} s`], ['费用', r.costUsd === undefined ? null : `$${r.costUsd.toFixed(2)}`], ['轮次', r.turns === undefined ? null : String(r.turns)]].filter(f => f[1] !== null) : [];
   const run = r ? `<section><h2>怎么做出来的</h2><dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${escape(v)}</dd>`).join('')}</dl>${r.prompt ? `<p>给 agent 的原话，一次无人值守运行：</p><pre>${escape(r.prompt[0])}</pre>` : ''}${r.commands?.length ? `<p>运行中调用的技能命令，按先后：</p><ol>${r.commands.map(c => `<li><code>${escape(c)}</code></li>`).join('')}</ol>` : ''}<p>数字来自运行记录；截图取自 agent 自己生成的预览文件。${r.record ? ` <a href="${repository}/blob/master/${escape(r.record)}">阅读运行记录</a>` : ''}</p></section>` : '';
-  return `<main><p><a href="/zh/cases">案例</a> / <a href="/zh/c/${e.category}">${escape(categoryNames[e.category] ?? e.category)}</a></p><h1>${escape(e.title[0])}</h1><p>${escape(e.summary[0])}</p><p>${escape(kindLabel(e))} · ${escape(e.credit.name)} · ${e.publishedAt}</p><p>任务：${escape(e.brief[0])}</p>${directions}${recommendation}${run}</main>`;
+  return `<main>${nav}<h1>${escape(e.title[0])}</h1><p>${escape(e.summary[0])}</p><p>${escape(kindLabel(e))} · ${escape(e.credit.name)} · ${e.publishedAt}</p><p>任务：${escape(e.brief[0])}</p>${briefCue}${directions}${recommendation}${next}${run}</main>`;
 }
 
 function guideData(g, site, lang = 'zh') {
@@ -239,7 +243,7 @@ export function collectionIndexData(list, site, lang) {
   return { '@type': 'CollectionPage', name: en ? 'Design collections' : '设计合集', url: site + pathIn('/collections', lang), inLanguage: en ? 'en' : 'zh-CN',
     mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/collections/${c.slug}`, lang), name: c.title[lang] })) } };
 }
-export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [], topics = [] } = {}) {
+export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [], topics = [], hideLibrary = false } = {}) {
   const sorted = order(entries), pages = new Map();
   const zhPage = options => page(template, { site, translated: !!english[options.route], ...options });
   const enPage = options => { if (english[options.route]) pages.set(enKey(options.route), page(template, { site, lang: 'en', translated: true, body: english[options.route], ...options })); };
@@ -256,7 +260,7 @@ export function renderSite(entries, template, site = defaultSite, references = [
   for (const e of sorted) {
     const { image } = cover(e);
     pages.set(`/d/${e.slug}`, zhPage({ route: `/d/${e.slug}`, type: 'article', data: { '@type': 'CreativeWork', name: e.title[0], alternateName: e.title[1], description: e.summary[0], datePublished: e.publishedAt, url: `${site}/zh/d/${e.slug}`, image: site + `/media/${e.slug}/${image.file}`, isPartOf: { '@id': `${site}/#website` } }, title: `${e.title[0]} — ${library}`, description: e.summary[0],
-      image: { src: `/media/${e.slug}/${image.file}`, width: image.width, height: image.height, alt: image.alt[0] }, body: entryBody(e) }));
+      image: { src: `/media/${e.slug}/${image.file}`, width: image.width, height: image.height, alt: image.alt[0] }, body: entryBody(e, { hideLibrary }) }));
   }
   for (const r of references) pages.set(`/inspiration/${r.id}`, zhPage({ route: `/inspiration/${r.id}`, title: sectionModule.detailTitle(r, 'zh'), description: `${r.name}：${r.focus.zh}。用在${r.application.zh}。`, body: rendered[`/inspiration/${r.id}`]??referenceBody(r, references, sections), data: referenceData(r, site, 'zh', sections) }));
   for (const [route, [title, description]] of Object.entries(staticPages)) pages.set(route, zhPage({ route, title, description, body: rendered[route] ?? '', ...(route === '/docs/install' && docs ? { body: docsBody(docs), data: docsData(docs, site) } : {}), ...(route === '/skills' ? { data: skillData(site, version) } : {}) }));
@@ -488,8 +492,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const englishReferences=references.filter(r=>!drafts.includes(`/inspiration/${r.id}`));
   rendered['/']+=referenceIndex(references);english['/']+=referenceIndex(englishReferences,'en');
   const hideCases = process.env.VERCEL_ENV === 'production';
-  if (hideCases) console.log('Cases left out of production (src/case-visibility.ts).');
-  const listed = { guides: guides.filter(g => !drafts.includes(guideRoute(g))), entries: hideCases ? [] : entries.filter(e => !drafts.includes(`/d/${e.slug}`)) };
+  if (hideCases) console.log('Case library hidden in production except the public Pulse example.');
+  const listed = { guides: guides.filter(g => !drafts.includes(guideRoute(g))), entries: entries.filter(e => !hideCases || isPublicCase(`/d/${e.slug}`)).filter(e => !drafts.includes(`/d/${e.slug}`)) };
   // The untouched shell stays available as app.html: the fallback for routes without their own page.
   const shell = path.join(dist, 'app.html');
   if (!fs.existsSync(shell)) fs.copyFileSync(path.join(dist, 'index.html'), shell);
@@ -504,7 +508,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const collectionDrafts = process.env.VERCEL_ENV === 'production' ? englishDraftRoutes([...collections, ...topics]) : [];
   if (collectionDrafts.length) console.log(`Draft English left out of production: ${collectionDrafts.join(', ')}`);
   console.log(`Collections: ${collections.filter(c => c.ready).length} public, ${collections.filter(c => !c.ready).length} preview-only (noindex).`);
-  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, topics });
+  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, topics, hideLibrary: hideCases });
   if (hideCases) withoutCases(pages);
   // The manifest is read here and not deployed.
   const manifestFile = path.join(dist, '.vite', 'manifest.json'), manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
@@ -524,7 +528,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   fs.writeFileSync(path.join(dist, '404.html'), notFoundPage(template, 'en', missing.en));
   fs.mkdirSync(path.join(dist, 'zh'), { recursive: true }); fs.writeFileSync(path.join(dist, 'zh', '404.html'), notFoundPage(template, 'zh', missing.zh));
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap(indexableRoutes(pages), site, lastModified({ references, entries: listed.entries, guides: listed.guides, sectionOf: sectionModule.sectionOf })));
-  fs.writeFileSync(path.join(dist, 'feed.xml'), rss(hideCases ? [] : entries, site, references));
+  fs.writeFileSync(path.join(dist, 'feed.xml'), rss(hideCases ? entries.filter(e => isPublicCase(`/d/${e.slug}`)) : entries, site, references));
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms(listed.entries, docs, site, englishReferences, listed.guides));
   fs.mkdirSync(path.join(dist, 'install'), { recursive: true });
   fs.writeFileSync(path.join(dist, 'install', 'agent.md'), agentInstall(docs, site));
