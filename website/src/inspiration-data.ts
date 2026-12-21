@@ -16877,6 +16877,43 @@ export const inspirationItems = [
       "text": "loading",
       "hasMedia": true
     }
+  },
+  {
+    "id": "x-designer_elo-894897",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Walking-app leaderboard and badges: wear one, send one to a friend",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/Designer_Elo/status/2134952866984894897",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：给一款约朋友一起散步的应用做排行榜和徽章，名次、奖励和聊天都落在同一套卡通角色身上。素材：①地图上朋友的头像，各写着几分钟能到；②排行榜，按周、月、年切换，每人一根渐变色柱子，柱顶站着自己的角色，上方写“You're 6th · 0.4 km behind Callum”；③徽章底板，“4 of 9”，得到的是贴纸，没得到的是灰色，各自写明条件和进度；④和 Callum 的聊天。手法：点“Wear it”，徽章飞到排行榜上你的角色身上；点“Show a friend”选一个朋友，进入聊天，徽章作为贴纸发出去；聊天收起时缩回柱顶那个朋友的头像。40 秒模拟器录屏，无声。",
+      "en": "Idea: A leaderboard and badges for an app for walking with friends, with rank, rewards and chat on one cast of cartoon characters. Elements: ① a map of friends' avatars, each \"N min\" away; ② a leaderboard by week, month or year, one gradient column per person topped by their character, under \"You're 6th · 0.4 km behind Callum\"; ③ a badge sheet, \"4 of 9\": earned badges are stickers, the rest grey, each with its rule and progress; ④ a chat with Callum. Technique: \"Wear it\" flies the badge onto your character on the board; \"Show a friend\" picks a friend and opens the chat with the badge sent as a sticker; the closed chat shrinks back into that friend's avatar. A silent 40 s simulator recording."
+    },
+    "application": {
+      "zh": "社交和运动类应用的奖励：不放进徽章墙，一点就把徽章戴到用户的角色上、带进排行榜和聊天，用动画让人看到它去了哪里",
+      "en": "Social and fitness app rewards: rather than a trophy case, one tap puts a badge on the user's character, the board and a chat, and motion shows where it went"
+    },
+    "publisher": "Designer Elo (@Designer_Elo)",
+    "kind": "social-post",
+    "designer": "Designer Elo (@Designer_Elo)",
+    "checkedAt": "2026-12-21",
+    "addedAt": "2026-12-21T14:30:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2134952866984894897",
+      "author": "Designer Elo",
+      "handle": "Designer_Elo",
+      "date": "2026-12-21",
+      "lang": "en",
+      "text": "Leaderboards and badges 💚🏅 :)",
+      "hasMedia": true
+    }
   }
 ];
 
