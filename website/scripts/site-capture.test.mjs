@@ -403,7 +403,7 @@ document.querySelector('.btn').addEventListener('click', () => document.getEleme
 
 test('a small open menu, by role or by aria-controls, keeps its lock after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
   for (const menu of ['<ul id="nav" role="menu" style="position:fixed;top:60px;right:0;width:200px;background:#333;color:#fff"><li>Work</li></ul>',
-    '<button aria-expanded="true" aria-controls="sections">Menu</button><ul id="sections" style="position:fixed;top:60px;right:0;width:200px;background:#333;color:#fff"><li>Work</li></ul>']) {
+    '<button aria-expanded="true" aria-controls="other&#9;sections&#10;more">Menu</button><ul id="sections" style="position:fixed;top:60px;right:0;width:200px;background:#333;color:#fff"><li>Work</li></ul>']) {
     const html = withConsent(`${menu}<div id="bar" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies help us. <button class="btn">Allow all</button></div>`,
     `document.body.style.overflow = 'hidden'; document.querySelector('.btn').addEventListener('click', () => document.getElementById('bar').remove());`);
     await shoot(html, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
