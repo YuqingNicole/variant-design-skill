@@ -137,8 +137,9 @@
 
 ## 检查
 
-- `npm test --prefix website`：369 个全过（含首页单元 16 KB 预算和每张卡片的字节上限）。
-- `npm run build --prefix website`：通过，预渲染 1197 个路由。
+- `npm test --prefix website`：380 个全过（含首页单元 16 KB 预算和每张卡片的字节上限）。
+- `npm run build --prefix website`：通过，预渲染 1195 个路由。
 - `PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs`：174 个通过，2 个跳过，含 `lab budget`。
   - 首页脚本（gzip）：英文 115.6 KB，中文 116.2 KB，线是 120 KB。
   - 本地 `node_modules` 链到另一个工作区，Vite 报了字体文件不在允许列表里的警告，不影响结果。
+- 以上都是合入 `origin/master`（#504 维护者对 #500–#503 的决定、#506）之后重跑的结果。合并时 `x-media.json` 有冲突（#504 删了一条记录），按 master 的版本加回这批的 14 条解决。合并前也跑过一遍：369 个单元测试全过，build 预渲染 1197 个路由，landing 174 个通过、2 个跳过，首页脚本大小相同。
