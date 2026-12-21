@@ -55,8 +55,17 @@ test('production guide lists and direct client routes respect draft English whil
  for(const slug of draftSlugs){await page.goto(base+'/zh/guides/'+slug);await expect(page.locator('.content-reading')).toBeVisible();await expect(page.locator('h1')).not.toHaveText('页面不存在')}
 });
 
-test('production hides every link to the A/B/C cases',async({page})=>{
+test('production keeps the A/B/C library out of navigation and links only to the exact Pulse case from guides',async({page})=>{
  const caseLinks='a[href$="/cases"],a[href*="/d/"],a[href*="/c/"]';
- for(const route of ['/zh','/','/zh/guides/avoid-generic-ai-ui','/guides/avoid-generic-ai-ui']){await page.goto(base+route);await expect(page.locator('h1').first()).toBeVisible();await expect(page.locator('.site-nav-links a').first()).toBeVisible();await expect(page.locator(caseLinks),route).toHaveCount(0)}
+ for(const locale of ['','/zh'])for(const route of ['/','/guides/avoid-generic-ai-ui','/guides/compare-design-directions']){
+  const url=locale && route==='/'?locale:locale+route;
+  await page.goto(base+url);await expect(page.locator('h1').first()).toBeVisible();await expect(page.locator('.site-nav-links a').first()).toBeVisible();
+  // The comparison guide's new example ships independently; if present, its link is subject to the same exact allowlist.
+  const pulseExpected=route==='/guides/avoid-generic-ai-ui'||(route==='/guides/compare-design-directions'&&await page.locator('#pulse-example').count()>0);
+  const links=page.locator(caseLinks);
+  await expect(links,url).toHaveCount(pulseExpected?1:0);
+  if(pulseExpected)await expect(links,url).toHaveAttribute('href',locale+'/d/pulse');
+  await expect(page.locator('.site-nav-links').locator(caseLinks),url).toHaveCount(0);
+ }
 });
 
