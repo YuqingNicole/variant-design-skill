@@ -6,7 +6,7 @@
 .insp-head{display:grid;gap:var(--space-2);padding-block:var(--space-6) var(--space-5)}
 .insp-title{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-3) var(--space-6)}
 .insp-title h1{grid-column:1/-1;max-width:none;font-size:clamp(32px,4.2vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.insp-title p{margin:0;color:var(--site-muted);font-size:16px;line-height:1.7;max-width:52ch}
+.insp-title p{margin:0;color:var(--site-muted);font-size:16px;line-height:var(--type-intro-lh,1.7);max-width:52ch}
 @media(max-width:650px){.insp-title{grid-template-columns:minmax(0,1fr)}}
 .insp-title a{color:var(--site-brand);font-size:14px;text-underline-offset:4px}
 .insp-title .insp-links{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;max-width:none}
@@ -228,8 +228,8 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){background:var(--site-surface)}
 .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/3;height:auto;border-radius:4px;overflow:hidden}
 .inspiration-page .insp-feed .insp-card-meta{position:static;opacity:1;padding:14px 80px 0 0;background:none;min-height:0;align-items:flex-start}
-.inspiration-page .insp-feed .insp-card-meta b{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.inspiration-page .insp-feed .insp-card-meta small{margin-top:4px;font-size:13px}
+.inspiration-page .insp-feed .insp-card-meta b{font-family:var(--font-display);font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh);letter-spacing:-.01em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.inspiration-page .insp-feed .insp-card-meta small{margin-top:4px;font-size:var(--type-meta-size)}
 .inspiration-page .insp-feed .insp-card-meta{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 8px}
 .inspiration-page .insp-feed .insp-card-meta>span{display:contents}
 .inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1}
@@ -303,7 +303,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/5;border-radius:4px}
  .inspiration-page .insp-feed .insp-card-meta{padding:8px 44px 0 2px;min-height:0;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:4px 6px}
  .inspiration-page .insp-feed .insp-card-meta>span{display:contents}
- .inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:17px;line-height:1.25}
+ .inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
  .inspiration-page .insp-feed .insp-card-meta .insp-vcard-avatar{grid-column:1;grid-row:2;width:20px;height:20px}
  .inspiration-page .insp-feed .insp-card-meta small{grid-column:2;grid-row:2;line-height:20px}
  .inspiration-page .insp-feed .insp-card-meta:not(:has(.insp-vcard-avatar)) small{grid-column:1/-1}
@@ -412,7 +412,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .inspiration-page .insp-head{padding-block:28px 24px;gap:var(--space-3)}
  .inspiration-page .insp-title{row-gap:var(--space-3)}
  .inspiration-page .insp-title h1{font-size:44px;line-height:1.08;letter-spacing:-.02em}
- .inspiration-page .insp-title>p:not(.insp-links){font-size:16px;line-height:1.6}
+ .inspiration-page .insp-title>p:not(.insp-links){font-size:16px;line-height:var(--type-intro-lh)}
  .inspiration-page .insp-head :is(.insp-links,.insp-rights){display:none}
  .inspiration-page .insp-bar>.site-shell{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:4px;padding-block:0 8px}
  .inspiration-page .insp-pills{grid-column:1/-1;grid-row:1;gap:20px}

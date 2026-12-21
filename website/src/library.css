@@ -2,7 +2,7 @@
 .library-page{background:var(--site-paper);color:var(--site-ink)}
 .library-hero h1{letter-spacing:-.02em}
 .library-feed{padding-bottom:80px}
-.content-filters a{display:inline-flex;align-items:center;height:32px;border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);padding:0 var(--space-4);font-size:14px;text-decoration:none;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}@media(max-width:650px){.content-filters a{height:44px}}
+.content-filters a{display:inline-flex;align-items:center;height:32px;border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);padding:0 var(--space-4);font-size:16px;text-decoration:none;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}@media(max-width:650px){.content-filters a{height:44px}}
 .content-filters a[aria-current=page]{background:var(--site-brand);color:var(--site-paper)}
 .library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
 .library-card a{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
@@ -12,7 +12,7 @@
 @media(hover:hover) and (pointer:fine){.library-card a:hover img{transform:scale(1.025)}}
 .library-card-image small{position:absolute;right:10px;bottom:10px;background:var(--fill-1);color:var(--site-ink,var(--site-ink));border-radius:6px;padding:4px 7px;font-size:13px}
 .library-card-trio{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:var(--site-line)}.library-card-panel{position:relative;overflow:hidden;min-height:0;background:var(--site-surface)}.library-card-panel:first-child{grid-row:span 2}.library-card-trio img{object-position:left top}.library-card-trio small{right:auto;left:6px;bottom:6px;padding:2px 6px;font-size:11px;font-family:var(--font-mono)}
-.library-card-meta{margin-top:6px;font-size:13px;color:var(--site-muted)}
+.library-card-meta{margin-top:6px;font-size:var(--type-meta-size);color:var(--site-muted)}
 .library-card strong{font-size:16px;font-weight:500;line-height:1.35}
 .library-card-summary{font-size:14px;line-height:1.7;color:var(--site-muted);text-wrap:pretty}
 /* Where subgrid exists, each card spans four rows (image, kind, title, summary) so titles and summaries line up across a row whatever their length. The row gap moves to the summary. */
@@ -119,8 +119,8 @@
 .library-card-panel{border-radius:4px}
 .library-card-trio small{left:8px;bottom:8px;padding:1px var(--space-2);font:13px var(--font-serif)}
 .library-card-meta{margin-top:var(--space-3)}
-.library-card strong,.library-sponsor strong{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
-.library-card-summary{font-size:16px;line-height:1.6}
+.library-card strong,.library-sponsor strong{font-family:var(--font-display);font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh);letter-spacing:-.01em}
+.library-card-summary{font-size:16px;line-height:var(--type-note-lh)}
 .library-card:has(.library-card-image) .library-card-summary,.library-sponsor .library-card-summary{margin-bottom:var(--space-7)}
 .library-sponsor-tile{border-radius:4px;font-size:16px}
 .library-more{margin-top:64px;font-size:16px}
@@ -152,7 +152,7 @@
 .library-recommendation b,.library-recommendation h2,.library-recommendation strong{font-weight:500}
 .library-evidence{margin-top:var(--space-6);font-size:16px;line-height:1.7}
 .library-run{margin:96px 0 0;padding:var(--space-6) 0 0;border:0;border-top:1px solid var(--site-line);border-radius:0;background:none}
-.library-run h2,.library-related h2{font-size:48px;font-weight:200;line-height:1.08;letter-spacing:-.015em;margin:0 0 var(--space-6)}
+.library-run h2,.library-related h2{font-size:var(--type-section-size);font-weight:200;line-height:var(--type-section-lh);letter-spacing:-.015em;margin:0 0 var(--space-6)}
 .library-run dl{gap:var(--space-4) var(--space-7);margin-bottom:var(--space-6)}
 .library-run dd{font-size:16px}
 .library-run p{font-size:16px;line-height:1.7}
@@ -160,16 +160,14 @@
 .library-related{margin-top:120px}
 /* /skills: one hairline row per skill; the name is the display face. */
 .skills-entry{padding:var(--space-7) 0}
-.skills-entry h2{font-size:48px;font-weight:200;line-height:1.08;letter-spacing:-.015em;margin:0 0 var(--space-4)}
+.skills-entry h2{font-size:var(--type-section-size);font-weight:200;line-height:var(--type-section-lh);letter-spacing:-.015em;margin:0 0 var(--space-4)}
 .skills-entry h2 small{font-size:13px;letter-spacing:0}
 .skills-entry>p,.skills-entry dd{font-size:16px;line-height:1.7}
 .skills-entry dt{font-size:16px;margin-top:var(--space-5)}
 @media(max-width:650px){
  .library-grid{gap:40px var(--space-4)}
- .library-card strong,.library-sponsor strong{font-size:17px}
  .library-card:has(.library-card-image) .library-card-summary,.library-sponsor .library-card-summary{margin-bottom:var(--space-5)}
  .library-run{margin-top:64px}
- .library-run h2,.library-related h2,.skills-entry h2{font-size:32px;line-height:1.12}
  .library-related{margin-top:64px}
  .library-brief b,.library-comparison dt,.library-run dt,.library-card-trio small{font-size:12px}
 }
