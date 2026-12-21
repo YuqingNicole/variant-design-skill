@@ -410,6 +410,17 @@ test('a small open menu, by role or by aria-controls, keeps its lock after a con
   }
 });
 
+test('an accept in the first legend of a disabled fieldset is usable; a faded-out dialog and an open FAQ answer do not keep the lock', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<button aria-expanded="true" aria-controls="answer">Question</button><div id="answer">Answer</div>
+<div id="wrap" style="position:fixed;inset:0;background:rgba(0,0,0,.8)"><div role="dialog" style="margin:200px auto;width:500px;background:#fff;padding:20px">
+<fieldset disabled><legend>We use cookies <button class="btn">Accept all</button></legend><button>Save</button></fieldset></div></div>`,
+  `document.body.style.overflow = 'hidden'; document.querySelector('.btn').addEventListener('click', () => { const w = document.getElementById('wrap'); w.style.opacity = '0'; w.style.pointerEvents = 'none'; ${consented}; });`);
+  await shoot(html, ({ consent, unlocked, offsets }) => {
+    assert.deepEqual([consent, unlocked], [['Accept all'], true]);
+    assert.deepEqual(offsets, [0, 800, 1600]);
+  });
+});
+
 test('a page that locks the window on purpose (fullPage.js) keeps its lock after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
   const html = withConsent(`<div id="CybotCookiebotDialog" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies <button id="CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll">Allow all</button></div>`,
   `document.documentElement.classList.add('fp-enabled'); document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';

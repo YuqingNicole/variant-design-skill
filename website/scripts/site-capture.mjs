@@ -296,7 +296,7 @@ const consent = `(() => {
   const accept = /^(accept|accept all|accept all cookies|accept cookies|accept and close|accept and continue|allow|allow all|allow all cookies|allow cookies|agree|i agree|agree and close|agree and continue|i accept|ok|okay|ok got it|got it|i understand|understood|consent|continue|yes|yes i agree|alle akzeptieren|akzeptieren|alle zulassen|zustimmen|einverstanden|tout accepter|accepter|j accepte|accepter et fermer|aceptar|aceptar todo|aceptar todas|accetta|accetta tutto|accetto|accepteren|alles accepteren|aceitar|aceitar todos|同意|全部同意|同意并继续|接受|全部接受|接受全部|允许|全部允许|我知道了|知道了|好的|確定|同意する|すべて同意|すべて同意する|全て同意|許可|許可する|すべて許可|すべて許可する|了解|承諾|承諾する|ok です)$/;
   // The layer must ask about cookies or consent; a privacy-policy link alone (a newsletter box has one) is not enough.
   const topic = /cookie|consent|gdpr|ccpa|einwilligung|クッキー|コンセント/i;
-  const usable = el => !el.disabled && !el.closest('fieldset[disabled]') && el.getAttribute('aria-disabled') !== 'true';
+  const usable = el => !el.matches(':disabled') && el.getAttribute('aria-disabled') !== 'true';
   const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw && s.visibility !== 'hidden' && Number(s.opacity) > 0.05 && (el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true); };
   const elsewhere = el => { const a = el.closest('a[href]'); if (!a) return false; const h = a.getAttribute('href'); if (/^(#|javascript:)/i.test(h)) return false; try { const u = new URL(a.href); return u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search; } catch { return true; } };
   const roots = [document]; for (let i = 0; i < roots.length && roots.length < 50; i++) for (const el of roots[i].querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
@@ -328,11 +328,11 @@ const unlock = `(() => {
   const locked = el => ['hidden', 'clip'].includes(getComputedStyle(el).overflowY);
   const pinned = getComputedStyle(body).position === 'fixed';
   if (!locked(html) && !locked(body) && !pinned) return false;
-  // A menu toggled open by a button names itself through aria-controls on that button.
+  // A menu toggled open by a button names itself through aria-controls on that button; an in-flow disclosure (an FAQ answer) is no layer.
   const expanded = new Set([...document.querySelectorAll('[aria-expanded=true][aria-controls]')].flatMap(b => b.getAttribute('aria-controls').split(/[\\t\\n\\f\\r ]+/).filter(Boolean).map(id => document.getElementById(id)).filter(Boolean)));
-  const open = [...document.querySelectorAll('body *')].slice(0, 5000).some(el => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05) return false;
+  const open = [...document.querySelectorAll('body *')].slice(0, 5000).some(el => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05 || el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return false;
     const r = el.getBoundingClientRect(), area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-    return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [role=menu], [aria-modal=true]') || expanded.has(el) || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
+    return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [role=menu], [aria-modal=true]') || (expanded.has(el) && s.position !== 'static' && s.position !== 'relative') || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
   if (open) return false;
   const height = Math.max(html.scrollHeight, body.scrollHeight);
   if (height <= vh * 1.2) return false;
