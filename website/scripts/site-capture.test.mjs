@@ -381,6 +381,26 @@ test('a link that leaves the page, and an OK outside a consent layer, are never 
   });
 });
 
+test('a disabled accept is passed over, an ampersand reads as "and", and a newsletter with a privacy link is not a consent layer', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div id="bar" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">We use cookies.
+<button id="onetrust-accept-btn-handler" disabled>Accept</button> <button class="btn">Accept &amp; close</button></div>
+<div style="position:fixed;top:0;right:0;padding:20px;background:#ff0">Join our newsletter. <a href="#privacy">Privacy policy</a> <button id="ok">OK</button></div>`,
+  `document.querySelector('.btn').addEventListener('click', () => { document.getElementById('bar').remove(); ${consented}; });
+document.getElementById('ok').addEventListener('click', () => { document.getElementById('hero').style.background = 'rgb(0,255,255)'; });`);
+  await shoot(html, ({ consent, png }) => {
+    assert.deepEqual(consent, ['Accept & close']);
+    assert.deepEqual(middle(png, 0), [255, 0, 255], 'the cookie bar was accepted and the newsletter OK was not pressed');
+  });
+});
+
+test('a lock held by another open layer (a menu) stays after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div id="menu" role="dialog" style="position:fixed;inset:0 0 0 50%;background:#333;color:#fff">Menu</div>
+<div id="bar" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies help us. <button class="btn">Allow all</button></div>`,
+  `document.body.classList.add('menu-open'); document.body.style.overflow = 'hidden';
+document.querySelector('.btn').addEventListener('click', () => document.getElementById('bar').remove());`);
+  await shoot(html, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
+});
+
 test('a page that locks the window on purpose (fullPage.js) keeps its lock after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
   const html = withConsent(`<div id="CybotCookiebotDialog" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">Cookies <button id="CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll">Allow all</button></div>`,
   `document.documentElement.classList.add('fp-enabled'); document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';

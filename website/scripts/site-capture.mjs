@@ -293,16 +293,18 @@ const consent = `(() => {
     '#didomi-notice-agree-button', '[data-testid="uc-accept-all-button"]', '#uc-btn-accept-banner', '.qc-cmp2-summary-buttons button[mode="primary"]', '#qc-cmp2-ui button[mode="primary"]',
     '#truste-consent-button', '.cky-btn-accept', '.cmplz-accept', '.osano-cm-accept-all', '[data-tid="banner-accept"]', '.iubenda-cs-accept-btn', '.cm-btn-accept-all', '#axeptio_btn_acceptAll',
     '.cc-allow', '.cc-dismiss', '#cookiescript_accept', '.fc-cta-consent', '#hs-eu-confirmation-button', '.js-cookie-consent-agree', '#wt-cli-accept-all-btn', '#cn-accept-cookie'];
-  const accept = /^(accept|accept all|accept all cookies|accept cookies|accept and close|accept & close|accept and continue|accept & continue|allow|allow all|allow all cookies|allow cookies|agree|i agree|agree and close|agree & close|agree and continue|i accept|ok|okay|ok got it|got it|i understand|understood|consent|continue|yes|yes i agree|alle akzeptieren|akzeptieren|alle zulassen|zustimmen|einverstanden|tout accepter|accepter|j accepte|accepter et fermer|aceptar|aceptar todo|aceptar todas|accetta|accetta tutto|accetto|accepteren|alles accepteren|aceitar|aceitar todos|同意|全部同意|同意并继续|接受|全部接受|接受全部|允许|全部允许|我知道了|知道了|好的|確定|同意する|すべて同意|すべて同意する|全て同意|許可|許可する|すべて許可|すべて許可する|了解|承諾|承諾する|ok です)$/;
-  const topic = /cookie|consent|privacy|gdpr|tracking|datenschutz|confidentialit|privacidad|クッキー|プライバシー|個人情報|隐私|隱私|コンセント/i;
+  const accept = /^(accept|accept all|accept all cookies|accept cookies|accept and close|accept and continue|allow|allow all|allow all cookies|allow cookies|agree|i agree|agree and close|agree and continue|i accept|ok|okay|ok got it|got it|i understand|understood|consent|continue|yes|yes i agree|alle akzeptieren|akzeptieren|alle zulassen|zustimmen|einverstanden|tout accepter|accepter|j accepte|accepter et fermer|aceptar|aceptar todo|aceptar todas|accetta|accetta tutto|accetto|accepteren|alles accepteren|aceitar|aceitar todos|同意|全部同意|同意并继续|接受|全部接受|接受全部|允许|全部允许|我知道了|知道了|好的|確定|同意する|すべて同意|すべて同意する|全て同意|許可|許可する|すべて許可|すべて許可する|了解|承諾|承諾する|ok です)$/;
+  // The layer must ask about cookies or consent; a privacy-policy link alone (a newsletter box has one) is not enough.
+  const topic = /cookie|consent|gdpr|ccpa|einwilligung|クッキー|コンセント/i;
+  const usable = el => !el.disabled && !el.closest('fieldset[disabled]') && el.getAttribute('aria-disabled') !== 'true';
   const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw && s.visibility !== 'hidden' && Number(s.opacity) > 0.05 && (el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true); };
   const elsewhere = el => { const a = el.closest('a[href]'); if (!a) return false; const h = a.getAttribute('href'); if (/^(#|javascript:)/i.test(h)) return false; try { const u = new URL(a.href); return u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search; } catch { return true; } };
   const roots = [document]; for (let i = 0; i < roots.length && roots.length < 50; i++) for (const el of roots[i].querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
   const all = sel => roots.flatMap(root => [...root.querySelectorAll(sel)]);
-  const words = el => (el.innerText || el.value || el.getAttribute('aria-label') || '').toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim();
+  const words = el => (el.innerText || el.value || el.getAttribute('aria-label') || '').toLowerCase().replace(/&/g, ' and ').replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim();
   const parent = el => el.parentElement ?? el.getRootNode()?.host ?? null;
   const press = (el, via) => { const text = (el.innerText || el.value || el.getAttribute('aria-label') || '').trim().replace(/\\s+/g, ' '); el.click(); return { text, via }; };
-  for (const sel of known) for (const el of all(sel)) if (visible(el) && !elsewhere(el)) return press(el, sel);
+  for (const sel of known) for (const el of all(sel)) if (usable(el) && visible(el) && !elsewhere(el)) return press(el, sel);
   // A layer that holds the button: a dialog, or a fixed or sticky box (a bottom bar, a centred modal), with consent words in it.
   const layer = el => { for (let p = parent(el); p && p !== document.documentElement; p = parent(p)) {
     if (!(p instanceof Element)) continue;
@@ -311,20 +313,25 @@ const consent = `(() => {
   } return null; };
   for (const el of all('button, [role=button], input[type=button], input[type=submit], a')) {
     const text = words(el);
-    if (!text || text.length > 40 || !accept.test(text) || !visible(el) || elsewhere(el) || !layer(el)) continue;
+    if (!text || text.length > 40 || !accept.test(text) || !usable(el) || !visible(el) || elsewhere(el) || !layer(el)) continue;
     return press(el, 'text');
   }
   return null;
 })()`;
 // Consent layers often lock the page's scrolling (overflow: hidden on html or body, or a body fixed at -scrollY) and some do
 // not let go once accepted. After a consent click, `unlock` lifts a lock that is still there, unless the page scrolls its own
-// way (fullPage.js and its kin lock the window on purpose) or has no more than a screen to scroll. Returns true if it unlocked.
+// way (fullPage.js and its kin lock the window on purpose), has no more than a screen to scroll, or still shows another open layer
+// (a dialog, a menu, any fixed layer over half the window): that lock is the layer's, not the consent's. Returns true if it unlocked.
 const unlock = `(() => {
   const html = document.documentElement, body = document.body, vh = innerHeight;
   if (!body || html.classList.contains('fp-enabled') || document.querySelector('#fullpage, .fp-section, .fp-wrapper, [data-fullpage]')) return false;
   const locked = el => ['hidden', 'clip'].includes(getComputedStyle(el).overflowY);
   const pinned = getComputedStyle(body).position === 'fixed';
   if (!locked(html) && !locked(body) && !pinned) return false;
+  const open = [...document.querySelectorAll('body *')].slice(0, 5000).some(el => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05) return false;
+    const r = el.getBoundingClientRect(), area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [aria-modal=true]') || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
+  if (open) return false;
   const height = Math.max(html.scrollHeight, body.scrollHeight);
   if (height <= vh * 1.2) return false;
   const lockClass = /(^|[-_ ])(no-?scroll|noscroll|scroll-?lock|lock-?scroll|overflow-?hidden|modal-?open|is-?locked|locked|cookie|consent|cmp|didomi|onetrust|cky|cmplz|usercentrics|qc-cmp|truste|osano|klaro|iubenda|termly|cc)([-_ ]|$)/i;
@@ -407,13 +414,14 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     const accepted = [];
     let unlocked = false;
     const dismiss = async () => {
-      for (let n = 0; n < 3; n++) {
+      let clicked = 0;
+      for (; clicked < 3; clicked++) {
         const hit = await measure(consent);
         if (!hit) break;
         accepted.push(hit.text || hit.via);
         await page.quiet(400, budget(3000)); await wait(800);
       }
-      if (accepted.length && await measure(unlock)) unlocked = true;
+      if (clicked && await measure(unlock)) unlocked = true; // only after a click in this pass
     };
     await dismiss();
     // An entry gate is clicked once, at its centre with real mouse input, and the page gets the intro time again.
