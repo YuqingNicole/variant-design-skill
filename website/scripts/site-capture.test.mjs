@@ -426,6 +426,10 @@ test('an open menu inside a shadow root keeps its lock after a consent click', {
   `document.querySelector('site-menu').attachShadow({ mode: 'open' }).innerHTML = '<ul role="menu" style="position:fixed;top:60px;right:0;width:200px;background:#333;color:#fff"><li>Work</li></ul>';
 document.body.style.overflow = 'hidden'; document.querySelector('.btn').addEventListener('click', () => document.getElementById('bar').remove());`);
   await shoot(html, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
+  // The same menu with no role, opened through aria-controls inside the shadow root.
+  const named = html.replace('<ul role="menu" style=', '<button aria-expanded="true" aria-controls="items">Menu</button><ul id="items" style=');
+  assert.notEqual(named, html);
+  await shoot(named, ({ consent, unlocked }) => assert.deepEqual([consent, unlocked], [['Allow all'], false]));
 });
 
 test('a page that locks the window on purpose (fullPage.js) keeps its lock after a consent click', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {

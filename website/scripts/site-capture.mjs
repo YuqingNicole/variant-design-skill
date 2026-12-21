@@ -328,10 +328,10 @@ const unlock = `(() => {
   const locked = el => ['hidden', 'clip'].includes(getComputedStyle(el).overflowY);
   const pinned = getComputedStyle(body).position === 'fixed';
   if (!locked(html) && !locked(body) && !pinned) return false;
-  // A menu toggled open by a button names itself through aria-controls on that button; an in-flow disclosure (an FAQ answer) is no layer.
-  const expanded = new Set([...document.querySelectorAll('[aria-expanded=true][aria-controls]')].flatMap(b => b.getAttribute('aria-controls').split(/[\\t\\n\\f\\r ]+/).filter(Boolean).map(id => document.getElementById(id)).filter(Boolean)));
   // Layers inside open shadow roots count too (a web-component menu or dialog).
   const roots = [document]; for (let i = 0; i < roots.length && roots.length < 50; i++) for (const el of roots[i].querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
+  // A menu toggled open by a button names itself through aria-controls on that button, resolved in the button's own root (document or shadow root); an in-flow disclosure (an FAQ answer) is no layer.
+  const expanded = new Set(roots.flatMap(root => [...root.querySelectorAll('[aria-expanded=true][aria-controls]')].flatMap(b => b.getAttribute('aria-controls').split(/[\\t\\n\\f\\r ]+/).filter(Boolean).map(id => root.getElementById(id)).filter(Boolean))));
   const open = roots.flatMap(root => [...root.querySelectorAll(root === document ? 'body *' : '*')]).slice(0, 5000).some(el => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) < 0.05 || el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return false;
     const r = el.getBoundingClientRect(), area = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
     return area > 0 && (el.matches('dialog[open], [role=dialog], [role=alertdialog], [role=menu], [aria-modal=true]') || (expanded.has(el) && s.position !== 'static' && s.position !== 'relative') || (s.position === 'fixed' && area >= innerWidth * vh * 0.5)); });
