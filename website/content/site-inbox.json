@@ -9172,20 +9172,76 @@
       "title": "Meyers",
       "publishedAt": "2026-12-19T00:50:00.000Z",
       "foundAt": "2026-12-19T07:00:19.230Z",
-      "status": "rejected",
-      "reason": "Veto broken: A large cookie-consent modal covers the middle of the page on all three screens and keeps the page from scrolling, so the hero and everything below it can't be seen.",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (The type and palette are distinctive, but below the hero it is a familiar three-card editorial and recipe grid.); learnability 3 (Two moves are worth taking: a two-colour, two-weight stacked headline, and pastel category chips on cream recipe cards.)",
+      "draft": {
+        "id": "meyers",
+        "name": "Meyers",
+        "category": "landing",
+        "tag": "Commerce",
+        "url": "https://meyers.dk/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用粗壮的大写字体和暖色食物摄影，把一家餐饮企业的季节食谱做成一本有温度的杂志。 素材：深棕顶栏与双层导航 → 姜饼心特写背景上的巨型标题“JULENS BEDSTE OPSKRIFTER / FRA JULEMIDDAGEN TIL DE SØDE SAGER” → 奶油色卡片层上的三张新闻卡（“DET SKER DER I JULEN I MEYERS”等） → “OPSKRIFTER”三列食谱卡，其中一张为深绿底黄字。 手法：标题上两行用赭金色，下两行用奶油色，同一粗体分成两段语气；奶油色卡片层向上压住满版照片；食谱卡用粉、橙、绿等柔和标签区分餐别。",
+          "en": "Idea: Heavy caps and warm food photography turn a food company's seasonal recipes into a warm, magazine-like page. Elements: dark top bar and two nav rows → giant headline \"JULENS BEDSTE OPSKRIFTER / FRA JULEMIDDAGEN TIL DE SØDE SAGER\" over close-up gingerbread hearts → a cream sheet carrying three news cards (\"DET SKER DER I JULEN I MEYERS\" and more) → \"OPSKRIFTER\" in three recipe columns, one card dark green with yellow type. Technique: the first two headline lines are ochre and the last two cream, so one heavy face speaks in two registers; the cream sheet overlaps the full-bleed photo; pastel chips tag the meal types on the recipe cards."
+        },
+        "application": {
+          "zh": "餐饮与食谱网站：用同一粗体的两种颜色分割标题，再给卡片配柔和的分类标签",
+          "en": "Food and recipe sites: split one heavy headline into two colours, and tag the cards with soft pastel category chips"
+        },
+        "publisher": "Meyers",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-21",
+        "addedAt": "2026-12-21T04:13:21.245Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://siiimple.com/meyers/"
+      },
+      "draftPreview": {
+        "image": "https://cdn.sanity.io/images/dbvg5cs2/production/ac5c1c1d9b2a171c5be3934272a1222ce4abf9b8-1105x1500.jpg?crop=entropy&fit=crop&fm=jpg&h=580&q=80&w=1105",
+        "title": "Julens bedste opskrifter\nfra julemiddagen til de søde sager | Meyers",
+        "description": "Smag det hele før de andre og få nyheder og skønne opskrifter. Bestil catering til fest og højtider, frokost til firmaer og tag på Madkursus i Meyers",
+        "lang": "da",
+        "width": 1105,
+        "height": 580,
+        "fetchedAt": "2026-12-21"
+      },
       "screening": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "review",
+        "total": 33,
         "max": 45,
-        "vetoes": [
-          "broken"
-        ],
-        "scores": {},
-        "at": "2026-12-19T07:00:33.738Z"
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Meyers reads as a food house with a warm, crafty voice. Heavy all-caps headlines over close-up photos of gingerbread hearts make the seasonal recipe message unmistakable."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Heavy condensed caps, a cream card grid with even gutters, small coloured tag chips and sharp food photography are handled carefully. The second screen clips a heading behind the card sheet, which is a little rough."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The type and palette are distinctive, but below the hero it is a familiar three-card editorial and recipe grid."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The giant two-colour headline comes first, then news cards, then a clearly labelled recipe section with a 'see all' link. Two nav bars add a little noise."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same cream, chocolate and ochre palette and the same chunky typeface run through the hero, the news cards and the recipe cards. A dark green feature card adds variety within the system."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves are worth taking: a two-colour, two-weight stacked headline, and pastel category chips on cream recipe cards."
+          }
+        },
+        "at": "2026-12-21T04:13:21.245Z"
       },
-      "reviewedAt": "2026-12-19"
+      "reviewedAt": "2026-12-21"
     },
     {
       "id": "onepagelove-texthyper-com",
@@ -9294,5 +9350,5 @@
       "status": "pending"
     }
   ],
-  "updatedAt": "2026-12-21T04:04:28.828Z"
+  "updatedAt": "2026-12-21T04:14:11.925Z"
 }

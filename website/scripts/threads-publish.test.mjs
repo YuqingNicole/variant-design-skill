@@ -216,6 +216,12 @@ test('a capture with a blank screen is not scored, and a screen reached by scrol
   assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { file: '/s.png', moved: [null, true, true], offsets: [0, 800, 1600], further: [] }), /scrolled on/);
 });
 
+test('a capture that accepted a cookie banner says so in the prompt, and one that did not stays silent', () => {
+  const shot = consent => ({ file: '/s.png', moved: [null, true, true], offsets: [0, 800, 1600], further: [], consent });
+  assert.match(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, shot(['Tillad alle'])), /accepted the page's cookie-consent banner \("Tillad alle"\)/);
+  assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, shot([])), /cookie-consent banner/);
+});
+
 test('rows waiting for a recapture take turns, the longest-waiting first', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
