@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:30:00.000Z",
+  "updatedAt": "2026-12-23T09:15:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -28203,6 +28203,58 @@
         "reason": "Score 39/45 → accept. Weakest: clarity 4 (small grey labels on the map and under the columns are hard to read); craft 4 (some secondary text is very faint, and the shop screen only flashes past).",
         "input": "40-second video at 1300x2812: sheets of frames at 1 per second over the whole video, plus 0.5–1.5 per second sheets cropped to the phone; no audio track",
         "by": "owner pick 2026-12-21, scored against the screening-rubric.mjs product rubric (rubricFor: Interaction with a modal control)"
+      }
+    },
+    {
+      "id": "2135603363899412739",
+      "url": "https://x.com/ianneo_ai/status/2135603363899412739",
+      "handle": "ianneo_ai",
+      "author": "Ian (伊恩)",
+      "publishedAt": "2026-12-23",
+      "likes": 38,
+      "capturedAt": "2026-12-23T09:15:00.000Z",
+      "query": "maintainer add (2026-12-23)",
+      "status": "published",
+      "entry": "x-ianneo_ai-412739",
+      "reviewedAt": "2026-12-23",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-23 (stored without the ?a=…&s=46 share parameters). Ian reposts the video without naming the maker in his text: X's media record gives its source as Maksym Kunytsia's own post https://x.com/marten_maxxx/status/2135395547121176906 (\"subscription calendar interaction\", 2026-12-22), whose bio says design engineer, so Maksym Kunytsia is the designer, as with Gustavo in x-10xshivam-965733 and Nick in x-kubai087-411669. The caption is Chinese; the video has no audio track and its on-screen text is English. Interface motion, so design-motion, not the Videos tab; no sign of generative AI, so no ai flag. Not a tool, course or template ad. The app is unnamed; Notion, Spotify, Figma, Dropbox, Netflix and Google One appear only as sample subscriptions.",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 38,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The total, the month and the upcoming list read top to bottom, and an app icon on its billing day needs no legend; the shrunken dates and paid ticks beside the icons are tiny."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The page curls with believable shading and passes behind the wire rings, the digits roll one after another, and the sums are right: the listed charges add up to $58.97 and $73.96."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "One tap on the arrow changes the month, the total, its label and the list together, so the motion explains what changed; only going forward is shown, and tapping a day or an app is not."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "White cards, one sans and the same app icons in the calendar and the list; a single screen in two months, so there is little to compare."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: put recurring charges on the calendar as icons and tie the headline total to the visible month."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Subscription trackers with calendar icons are familiar; the wire-bound page that curls away to the next bill is a fresh take."
+          }
+        },
+        "at": "2026-12-23T09:15:00.000Z",
+        "reason": "Score 38/45 → accept. Weakest: clarity 4 (the shrunken dates and paid ticks beside the icons are tiny); interaction 4 (only going forward is shown).",
+        "input": "5-second video at 1080x1080: a sheet of frames at 4 per second over the whole video, plus 10 per second from 1.2 s to 3.2 s for the page turn; no audio track",
+        "by": "owner pick 2026-12-23, scored against the screening-rubric.mjs product rubric (rubricFor: Interaction with a calendar control)"
       }
     }
   ]
