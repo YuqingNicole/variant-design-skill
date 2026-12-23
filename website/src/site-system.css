@@ -7,6 +7,8 @@
 @font-face{font-family:"Newsreader Fallback";src:local("Georgia");size-adjust:99%;ascent-override:74.2%;descent-override:26.8%;line-gap-override:0%;unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:"Newsreader Fallback";font-style:italic;src:local("Georgia Italic"),local("Georgia-Italic");size-adjust:92%;ascent-override:79.9%;descent-override:28.8%;line-gap-override:0%;unicode-range:U+0000-024F,U+2000-206F}
 @font-face{font-family:"Newsreader Fallback Times";src:local("Times New Roman"),local("Liberation Serif");size-adjust:110%;ascent-override:66.8%;descent-override:24.1%;line-gap-override:0%;unicode-range:U+0000-024F,U+2000-206F}
+/* Shared finish for editorial covers, navigation rules and keyboard focus. Keep color on the work. */
+:root{--editorial-cover-radius:4px;--editorial-caption-inset:12px;--editorial-caption-inset-compact:8px;--editorial-title-underline:5px;--editorial-rule-width:1.5px;--editorial-focus-gap:3px}
 :root{--ease-out:cubic-bezier(.22,1,.36,1);--dur-press:160ms;--dur-fast:140ms;--dur-base:200ms;--dur-slow:340ms}
 :is(.paper-home,.pricing-page,.site-workbench,.content-page,.site-language-notice,.site-tabbar,.lc-app){--site-paper:#f6f3ec;--site-surface:#ebe7de;--site-ink:#1d1f23;--site-muted:#5a5852;--site-line:rgba(29,31,35,.15);--site-accent:#e8e4da;--site-card:#fbf9f4;--site-brand:var(--site-ink);--site-wash:#e0dbd0;--site-surface-2:#e2ded4;--site-on-ink:#f6f3ec;--site-hot:#c42a3c;--site-on-hot:#fff;--fill-1:rgba(251,249,244,.9);--fill-2:rgba(251,249,244,.72);--fill-3:rgba(29,31,35,.04);--fill-4:rgba(29,31,35,.02);--edge:var(--site-line);--site-scrim:rgba(29,31,35,.4);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--radius-control:6px;--radius-card:8px;--radius-panel:12px;--radius-pill:999px;--color-paper:var(--site-paper);--color-surface:var(--site-surface);--color-ink:var(--site-ink);--color-muted:var(--site-muted);--color-line:#2528221c;--color-line-strong:#25282240;--font-serif:"Hanken Grotesk Variable","Hanken Fallback","PingFang SC","Microsoft YaHei",sans-serif;--font-display:"Newsreader Variable","Newsreader Fallback","Newsreader Fallback Times","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;--font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;--type-section-size:48px;--type-section-lh:1.1;--type-card-title-size:24px;--type-card-title-lh:1.2;--type-intro-lh:1.7;--type-note-lh:1.65;--type-meta-size:13px;color:var(--site-ink);background:var(--site-paper);font-family:var(--font-serif);line-height:1.65;-webkit-font-smoothing:antialiased}
 /* Type roles shared by every tab (docs/design-system.md §3, 2026-12-21): section heading, card title, card meta and intro line-height.
@@ -22,7 +24,7 @@ html:has(:is(.pricing-page,.site-workbench,.content-page,.paper-home,.lc-app)){c
 @media(max-width:650px){.site-nav-links{overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none}.site-nav-links::-webkit-scrollbar{display:none}.site-nav-links>a:first-child{display:block}.site-wordmark{flex-shrink:0}}
 
 /* Browser surfaces carry the palette: selection, caret, native controls and keyboard focus. */
-.content-page ::selection{background:var(--site-surface);color:var(--site-ink)}.content-page{caret-color:var(--site-ink);accent-color:var(--site-ink)}.content-page :focus-visible{outline:2px solid var(--site-ink);outline-offset:2px}
+.content-page ::selection{background:var(--site-surface);color:var(--site-ink)}.content-page{caret-color:var(--site-ink);accent-color:var(--site-ink)}.content-page :focus-visible{outline:2px solid var(--site-ink);outline-offset:var(--editorial-focus-gap)}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .vt-cross [style*=view-transition-name]{view-transition-name:none!important}
 ::view-transition-group(*){animation-duration:var(--dur-slow);animation-timing-function:var(--ease-out)}::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base)}
@@ -88,7 +90,7 @@ body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.
    outlined header button. Phones show the magnifier alone, at a 44px target. */
 .site-search{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 14px;border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-muted);font:inherit;font-size:14px;cursor:pointer;transition:background-color var(--dur-fast,.15s) ease,color var(--dur-fast,.15s) ease}
 .site-search:hover{color:var(--site-ink);background:var(--site-wash)}
-.site-search:focus-visible{outline:2px solid var(--site-brand);outline-offset:3px}
+.site-search:focus-visible{outline:2px solid var(--site-brand);outline-offset:var(--editorial-focus-gap)}
 .site-search svg{flex:none}
 .site-search-label{min-width:56px;text-align:left}
 .site-search kbd{font:inherit;font-size:inherit;line-height:1;padding:3px 8px;border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-muted)}
