@@ -220,6 +220,8 @@ test('a capture that accepted a cookie banner says so in the prompt, and one tha
   const shot = consent => ({ file: '/s.png', moved: [null, true, true], offsets: [0, 800, 1600], further: [], consent });
   assert.match(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, shot(['Tillad alle'])), /accepted the page's cookie-consent banner \("Tillad alle"\)/);
   assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, shot([])), /cookie-consent banner/);
+  assert.match(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { ...shot([]), closed: ['Just look'] }), /closed what covered the page \("Just look"\)/);
+  assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { ...shot([]), closed: [] }), /closed what covered/);
 });
 
 test('rows waiting for a recapture take turns, the longest-waiting first', async () => {

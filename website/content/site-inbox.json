@@ -9172,41 +9172,7 @@
       "title": "Meyers",
       "publishedAt": "2026-12-19T00:50:00.000Z",
       "foundAt": "2026-12-19T07:00:19.230Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (The type and palette are distinctive, but below the hero it is a familiar three-card editorial and recipe grid.); learnability 3 (Two moves are worth taking: a two-colour, two-weight stacked headline, and pastel category chips on cream recipe cards.)",
-      "draft": {
-        "id": "meyers",
-        "name": "Meyers",
-        "category": "landing",
-        "tag": "Commerce",
-        "url": "https://meyers.dk/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用粗壮的大写字体和暖色食物摄影，把一家餐饮企业的季节食谱做成一本有温度的杂志。 素材：深棕顶栏与双层导航 → 姜饼心特写背景上的巨型标题“JULENS BEDSTE OPSKRIFTER / FRA JULEMIDDAGEN TIL DE SØDE SAGER” → 奶油色卡片层上的三张新闻卡（“DET SKER DER I JULEN I MEYERS”等） → “OPSKRIFTER”三列食谱卡，其中一张为深绿底黄字。 手法：标题上两行用赭金色，下两行用奶油色，同一粗体分成两段语气；奶油色卡片层向上压住满版照片；食谱卡用粉、橙、绿等柔和标签区分餐别。",
-          "en": "Idea: Heavy caps and warm food photography turn a food company's seasonal recipes into a warm, magazine-like page. Elements: dark top bar and two nav rows → giant headline \"JULENS BEDSTE OPSKRIFTER / FRA JULEMIDDAGEN TIL DE SØDE SAGER\" over close-up gingerbread hearts → a cream sheet carrying three news cards (\"DET SKER DER I JULEN I MEYERS\" and more) → \"OPSKRIFTER\" in three recipe columns, one card dark green with yellow type. Technique: the first two headline lines are ochre and the last two cream, so one heavy face speaks in two registers; the cream sheet overlaps the full-bleed photo; pastel chips tag the meal types on the recipe cards."
-        },
-        "application": {
-          "zh": "餐饮与食谱网站：用同一粗体的两种颜色分割标题，再给卡片配柔和的分类标签",
-          "en": "Food and recipe sites: split one heavy headline into two colours, and tag the cards with soft pastel category chips"
-        },
-        "publisher": "Meyers",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-21",
-        "addedAt": "2026-12-21T04:13:21.245Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://siiimple.com/meyers/"
-      },
-      "draftPreview": {
-        "image": "https://cdn.sanity.io/images/dbvg5cs2/production/ac5c1c1d9b2a171c5be3934272a1222ce4abf9b8-1105x1500.jpg?crop=entropy&fit=crop&fm=jpg&h=580&q=80&w=1105",
-        "title": "Julens bedste opskrifter\nfra julemiddagen til de søde sager | Meyers",
-        "description": "Smag det hele før de andre og få nyheder og skønne opskrifter. Bestil catering til fest og højtider, frokost til firmaer og tag på Madkursus i Meyers",
-        "lang": "da",
-        "width": 1105,
-        "height": 580,
-        "fetchedAt": "2026-12-21"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -9241,7 +9207,9 @@
         },
         "at": "2026-12-21T04:13:21.245Z"
       },
-      "reviewedAt": "2026-12-21"
+      "reviewedAt": "2026-12-24",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 33/45 → review. Weakest: originality 3 (The type and palette are distinctive, but below the hero it is a familiar three-card editorial and recipe grid.); learnability 3 (Two moves are worth taking: a two-colour, two-weight stacked headline, and pastel category chips on cream recipe cards.)",
+      "decidedBy": "owner"
     },
     {
       "id": "onepagelove-texthyper-com",
@@ -9452,37 +9420,7 @@
       "title": "This Man’s Life Archive",
       "publishedAt": "2026-12-21T00:48:00.000Z",
       "foundAt": "2026-12-21T07:00:29.171Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (Turning the site's own history into a timeline is a fresh move, but the large iMac mockups on flat grey are a familiar portfolio device.); learnability 3 (You can take away two moves: a version history framed as one scroll timeline, and a light/heavy type pair joined by a red slash for the title.)",
-      "draft": {
-        "id": "thismanslife-co",
-        "name": "thismanslife /archive",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://www.thismanslife.co.uk/archive/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把个人网站二十多年的改版做成一条可以向下滚动、回到过去的时间线。素材：①浅灰底上的圆形标志、细体“thismanslife”和粗体“/archive”，配说明“Scroll back in time to revisit the history of its evolution.” → ②iMac里装着红色大脑主视觉的当前版本，标题“Design in mind”和“2018—Present”，附“Version 5”说明 → ③iMac里是更早的深色版本，带插画横幅。手法：每个时代用同一套版式：居中的设备样机、带红色下划线的标题、细体年份、一小段灰色说明；标题用细体和粗体对比，中间用一道红色斜杠连起来。",
-          "en": "Idea: A personal site's 20-plus years of redesigns as one timeline you scroll back through. Elements: ① Ring logo, light \"thismanslife\" over heavy \"/archive\", \"Scroll back in time to revisit the history of its evolution.\" → ② iMac with the red-brain current site, \"Design in mind\", \"2018—Present\", a \"Version 5\" note → ③ iMac with an older dark site and illustrated banners. Technique: Each era reuses one layout: a centred device mockup, a red-underlined title, a light date range and a short grey note; light/heavy type is split by a red slash."
-        },
-        "application": {
-          "zh": "作品集或品牌改版历史页：用同一套“设备样机＋标题＋年份＋短说明”的版式串起每个版本，往下滚就是往回看。",
-          "en": "Portfolio or rebrand history pages: frame each version in one repeated device-mockup, title, date and note layout so scrolling down goes back in time."
-        },
-        "publisher": "thismanslife /archive",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-21",
-        "addedAt": "2026-12-21T07:00:54.015Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://siiimple.com/this-mans-life-archive/",
-        "palette": [
-          "#eeeeee",
-          "#1a1a1b",
-          "#4b4b4c"
-        ]
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -9517,7 +9455,9 @@
         },
         "at": "2026-12-21T07:00:54.015Z"
       },
-      "reviewedAt": "2026-12-21"
+      "reviewedAt": "2026-12-24",
+      "entry": "thismanslife-co",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-marioalcala-com",
@@ -9528,41 +9468,7 @@
       "title": "Mario Alcalá",
       "publishedAt": "2026-12-21T03:57:42.000Z",
       "foundAt": "2026-12-21T07:00:29.171Z",
-      "status": "review",
-      "reason": "Score 27/45 → review. Weakest: concept 3 (The site works as a director's reel: full-bleed music-video stills framed by his name split to the two screen edges like an opening title, though nothing beyond that framing carries the idea.); craft 3 (The wide extended wordmark tints itself to each clip (white, peach, lavender) and the footage is graded well, but the footer is small grey text crammed into a row and 'ALCALÁ' is clipped at the right edge.)",
-      "draft": {
-        "id": "marioalcala",
-        "name": "Mario Alcalá",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://marioalcala.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让导演作品本身成为页面，名字像片头字幕一样框住每一段画面。 素材：①全屏修摩托车间视频，左右两端分置“MARIO”“ALCALÁ” → ②暗场人物群像视频，同一名字横跨 → ③草地吉他手与画架视频 → 深灰页脚：锯齿“MM”标志、“HOME | WORKS | ABOUT”、“LET’S CREATE. CONTACT ME.”。 手法：超宽扩展无衬线字标被拆到视口两侧边缘，中间完全让给影像；字标颜色随片段切换（白、蜜桃、淡紫）以呼应画面色调；页脚用浅灰细体与大号联系语收尾。",
-          "en": "Idea: Make the director's footage the page itself, with his name framing each clip like an opening title. Elements: ① full-screen motorbike-workshop clip, 'MARIO' and 'ALCALÁ' pinned to the left and right edges → ② dark-set group portrait clip under the same split name → ③ guitarist lying in a field with an easel behind → dark grey footer: zigzag 'MM' mark, 'HOME | WORKS | ABOUT', 'LET'S CREATE. CONTACT ME.'. Technique: An ultra-wide extended sans wordmark is split to the viewport edges, leaving the centre to the image; the wordmark changes tint with each clip (white, peach, lavender) to echo its grade; the footer closes on light grey thin type and a large contact line."
-        },
-        "application": {
-          "zh": "导演或摄影作品集：把名字拆到视口两侧，让影像占据中间，并让字标颜色随片段变化",
-          "en": "Director or film portfolios: split the name to the viewport edges so footage owns the centre, and let the wordmark's tint change with each clip"
-        },
-        "publisher": "Mario Alcalá",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-21",
-        "addedAt": "2026-12-21T07:00:54.015Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/mario-alcala/"
-      },
-      "draftPreview": {
-        "image": "https://marioalcala.com/wp-content/uploads/2026/09/ImagenLogotipoWebsite.png",
-        "title": "Mario Alcalá | Director Creativo y Realizador Audiovisual",
-        "description": "Portfolio oficial de Mario Alcalá, director creativo y realizador audiovisual especializado en cine, publicidad y proyectos de alto impacto estético.",
-        "lang": "es",
-        "width": 1250,
-        "height": 1250,
-        "fetchedAt": "2026-12-21"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -9597,7 +9503,9 @@
         },
         "at": "2026-12-21T07:00:54.015Z"
       },
-      "reviewedAt": "2026-12-21"
+      "reviewedAt": "2026-12-24",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 27/45 → review. Weakest: concept 3 (The site works as a director's reel: full-bleed music-video stills framed by his name split to the two screen edges like an opening title, though nothing beyond that framing carries the idea.); craft 3 (The wide extended wordmark tints itself to each clip (white, peach, lavender) and the footage is graded well, but the footer is small grey text crammed into a row and 'ALCALÁ' is clipped at the right edge.)",
+      "decidedBy": "owner"
     },
     {
       "id": "onepagelove-pokerbot-sequoiacap-com",
@@ -9713,41 +9621,7 @@
       "title": "Stratejinji",
       "publishedAt": "2026-12-15T00:00:00.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
-      "status": "review",
-      "reason": "Score 31/45 → review. Weakest: concept 3 (\"Every company has a reason to be chosen\" runs from the hero line to the red manifesto, but the whale over Tokyo is striking without being clearly tied to recruitment.); originality 3 (The hard cut from a dusk film still to pure red with ransom-strip copy is bold for an HR consultancy, but giant condensed type, laurel badges and red-black blocks are familiar devices.)",
-      "draft": {
-        "id": "allhero-co",
-        "name": "ストラテジンジ",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://allhero.co.jp/consulting-lp/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把招聘咨询讲成一份宣言：每家企业都有被选择的理由，只是没有被正确传达。 素材：黄昏东京上空的鲸鱼与「すべての企業に、選ばれる理由がある。」→ 带编号的服务缩略图条 → 通栏大字「THE REASON WITHIN」→ 红底左对齐的问题「分断された採用は、企業の本質を遠ざける。」→ 右对齐的回答「採用を、ひとつの意志でつなぐ。」→ 黑底「ABOUT」。 手法：首屏用满幅影像配超粗窄体英文；随后切到纯红底，标题用白底黑字，正文用黑底白字，色条逐行贴合文字长度，形成阶梯状边缘；底部悬浮的咨询条在红底上是黑框，到黑底上变成红色实底。",
-          "en": "Idea: Recruitment consulting told as a manifesto: every company has a reason to be chosen, it just isn't reaching people. Elements: a whale over Tokyo at dusk with \"すべての企業に、選ばれる理由がある。\" → numbered service strip → full-width \"THE REASON WITHIN\" → problem, left-aligned on red → answer \"採用を、ひとつの意志でつなぐ。\", right-aligned → black \"ABOUT\". Technique: full-bleed image with heavy condensed type, then flat red; white and black bars fit each line for a stepped edge; the floating CTA turns from outline to solid red on black."
-        },
-        "application": {
-          "zh": "服务型落地页的理念段落：给每行文字加贴合长度的色条，问题靠左、回答靠右，用对齐的翻转带出论点的转折。",
-          "en": "Manifesto sections on service landing pages: set each line in a fitted colour bar, problem on the left, answer on the right, so alignment marks the turn."
-        },
-        "publisher": "ストラテジンジ",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-24",
-        "addedAt": "2026-12-24T07:01:11.517Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/stratejinji/19655/"
-      },
-      "draftPreview": {
-        "image": "https://allhero.co.jp/consulting-lp/_astro/opengraph-image.Brx_kXA5.png",
-        "title": "ストラテジンジ | 採用ブランディング・採用クリエイティブ | オールイン株式会社",
-        "description": "すべての企業に、選ばれる理由がある。ストラテジンジは、戦略からクリエイティブ、実務運用までを一気通貫で支援する採用パートナーです。分断されがちな採用活動をひとつの意志に統合し、企業の採用成果を実現します。",
-        "lang": "ja",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-24"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -9782,7 +9656,9 @@
         },
         "at": "2026-12-24T07:01:11.517Z"
       },
-      "reviewedAt": "2026-12-24"
+      "reviewedAt": "2026-12-24",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 31/45 → review. Weakest: concept 3 (\"Every company has a reason to be chosen\" runs from the hero line to the red manifesto, but the whale over Tokyo is striking without being clearly tied to recruitment.); originality 3 (The hard cut from a dusk film still to pure red with ransom-strip copy is bold for an HR consultancy, but giant condensed type, laurel badges and red-black blocks are familiar devices.)",
+      "decidedBy": "owner"
     },
     {
       "id": "siiimple-sullivanstreetbakery-com",
@@ -9794,17 +9670,45 @@
       "publishedAt": "2026-12-24T00:56:00.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
       "status": "rejected",
-      "reason": "Veto broken: A large \"It's Panettone Season!\" pop-up with a near-opaque white overlay covers the homepage on all three screens, washing out the bread slideshow and navigation behind it so the site's own design cannot be seen.",
+      "reason": "Score 18/45 → reject, below the floor on concept, craft, originality. Weakest: originality 1 (A standard restaurant-builder layout (footer reads 'powered by BentoBox'): logo, nav bar, full-width slider with arrows, thin footer.); concept 2 (Full-bleed bread close-ups suit the bakery, but there is no headline or idea beyond a photo carousel; another bakery's logo could be swapped in.)",
       "screening": {
         "rubric": "design",
         "band": "reject",
-        "total": null,
+        "total": 18,
         "max": 45,
-        "vetoes": [
-          "broken"
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "Full-bleed bread close-ups suit the bakery, but there is no headline or idea beyond a photo carousel; another bakery's logo could be swapped in."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The photography is rich, but the nav wraps so Email Signup drops to a second row, the logo looks soft, and the accessibility badge covers the Gift Cards link."
+          },
+          "originality": {
+            "score": 1,
+            "reason": "A standard restaurant-builder layout (footer reads 'powered by BentoBox'): logo, nav bar, full-width slider with arrows, thin footer."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The bread makes the subject obvious at once, but ten equal-weight nav items and no copy or main action leave the next step unclear."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Black, white and condensed caps hold throughout and the photos share a warm, tactile look, though there is little beyond one carousel to unify."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The one takeaway is to let macro crust and crumb photography fill the screen; the layout itself teaches little."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
         ],
-        "scores": {},
-        "at": "2026-12-24T07:01:11.517Z"
+        "at": "2026-12-24T10:01:47.681Z"
       },
       "reviewedAt": "2026-12-24"
     },
@@ -9817,18 +9721,41 @@
       "title": "Dā Art Lab Identity",
       "publishedAt": "2026-12-22T11:26:18.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
-      "status": "rejected",
-      "reason": "Veto broken: A \"Made to be heard.\" sound-choice pop-up covers the centre of the dimmed artwork on all three screens and the page never moves past it, so the identity work cannot be seen; the scene also fills only the top-left quarter of the window, with the rest black, which may be a rendering or capture fault worth a retry after dismissing the pop-up.",
+      "status": "published",
+      "entry": "logo-daartlab",
       "screening": {
         "rubric": "design",
-        "band": "reject",
-        "total": null,
+        "band": "accept",
+        "total": 34,
         "max": 45,
-        "vetoes": [
-          "broken"
-        ],
-        "scores": {},
-        "at": "2026-12-24T07:01:11.517Z"
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The logo bursts into layered coloured copies of itself, then the copy says why: \"We had a logo. We needed an identity.\""
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Hand-cut lettering, a tight five-colour palette, even film grain and small mono navigation all look deliberate, though only two compositions are visible."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The wordmark's own letters, repeated and scaled, become the whole hero illustration, with no template layout in sight."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The white logo and the huge headline read at once, but the busy hero does not say what the site offers, and the next two screens carry a single sentence."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Black ground, grain and mono navigation carry through, but the colour and hand-drawn shapes vanish after the first screen in favour of a plain condensed sans."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear techniques to take away: building a pattern from stacked copies of a logo, and brightening a statement from dark grey to white on scroll."
+          }
+        },
+        "at": "2026-12-24T10:01:47.732Z"
       },
       "reviewedAt": "2026-12-24"
     },
@@ -9891,72 +9818,41 @@
       "title": "Tree.Arecibo.Studio",
       "publishedAt": "2026-12-23T06:00:00.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: craft 3 (The opening screen is precise, with hairline type passing behind a softly grained 3D form, but in screens 2 and 3 the interface sits at about quarter size in the top-left corner with illegibly small text.); hierarchy 3 (The sculpture and giant wordmark lead at once, but 'Click to begin' is small and the opening screen never says you will be making a tree from words.)",
-      "draft": {
-        "id": "tree-arecibo",
-        "name": "Tree.Arecibo.Studio",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://tree.arecibo.studio/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把输入的文字变成一棵抽象的树，再做成可以保存和分享的海报。素材：开场是超大细体字 \"tree.arecibo studio\"，中间立着灰白立体树，左侧 \"Click to begin\" → 工具界面保留同一棵树，左边是文字输入框、两排彩色圆点和 \"Save poster\"、\"Share poster\" 按钮，右边是小字说明。手法：用圆柱、圆环和锥形杯等简单几何体沿中轴叠成树，表面带细颗粒和柔和明暗；模型压在极细的大字前面，靠遮挡和粗细反差拉出纵深，全场只用黑、白、灰，彩色只留给小圆点。",
-          "en": "Idea: Turn typed words into an abstract tree, then into a poster to save and share. Elements: Opening with giant thin \"tree.arecibo studio\", a pale 3D tree and \"Click to begin\" → tool view with the same tree, a text field, two rows of colour dots, \"Save poster\" and \"Share poster\", small notes at right. Technique: Simple solids stacked on one axis, with fine grain and soft shading; the model overlaps hairline type for depth, and only the dots carry colour."
-        },
-        "application": {
-          "zh": "节日互动页或品牌小工具：让一个哑光立体物件压住超大细体字，用遮挡做出纵深，再以可保存的海报收尾。",
-          "en": "Seasonal microsites or brand toys: overlap oversized hairline type with one matte 3D object for depth, then end on a poster people can save."
-        },
-        "publisher": "Tree.Arecibo.Studio",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-24",
-        "addedAt": "2026-12-24T07:01:11.517Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://mindsparklemag.com/website/treearecibostudio"
-      },
-      "draftPreview": {
-        "image": "https://tree.arecibo.studio/link-preview.jpg",
-        "title": "Turn your words into a tree",
-        "description": "Type a few words and spin them into a tree. Make, print and share your own poster.",
-        "lang": "en",
-        "fetchedAt": "2026-12-24"
-      },
+      "status": "published",
+      "entry": "tree-arecibo",
       "screening": {
         "rubric": "design",
-        "band": "review",
-        "total": 32,
+        "band": "accept",
+        "total": 38,
         "max": 45,
         "vetoes": [],
         "scores": {
           "concept": {
-            "score": 4,
-            "reason": "One clear idea, words become a tree, is carried by a single stacked-solid sculpture, though the link between letters and shapes is not explained on the first screen."
+            "score": 5,
+            "reason": "One sentence carries the whole page: type a word and it becomes a tree you can save as a poster."
           },
           "craft": {
-            "score": 3,
-            "reason": "The opening screen is precise, with hairline type passing behind a softly grained 3D form, but in screens 2 and 3 the interface sits at about quarter size in the top-left corner with illegibly small text."
+            "score": 4,
+            "reason": "Hairline display type, a clean two-tone 3D form and a tidy control panel hold up; the small glowing buttons and tiny side text are less refined."
           },
           "originality": {
             "score": 4,
-            "reason": "An abstract totem of cylinder, torus and tapered cup stands in for a tree, far from the usual festive imagery or a template layout."
+            "reason": "A word rendered as a stacked, lathe-like tree in cyan and salmon is a fresh generative treatment, though the black-canvas tool layout is familiar."
           },
           "hierarchy": {
-            "score": 3,
-            "reason": "The sculpture and giant wordmark lead at once, but 'Click to begin' is small and the opening screen never says you will be making a tree from words."
+            "score": 4,
+            "reason": "The tree is always the first read and the input, swatches and save/share buttons follow clearly; the opening 'Click to begin' is very small and does not explain the idea."
           },
           "consistency": {
-            "score": 3,
-            "reason": "Black ground, white type and the same grey model carry through, but the tool screen's scale collapses and leaves most of the window empty."
+            "score": 4,
+            "reason": "The same tree, black ground, pixel logo and small tree icon carry from the intro into the tool; the huge hairline lettering does not return in the tool view."
           },
           "learnability": {
             "score": 4,
-            "reason": "Two techniques to take away: a matte 3D object overlapping oversized hairline type, and a text input that ends in a poster to save or share."
+            "reason": "Two moves to take away: turning text input into a sculptural form, and shading a 3D object with just two contrasting colours."
           }
         },
-        "at": "2026-12-24T07:01:11.517Z"
+        "at": "2026-12-24T10:01:47.689Z"
       },
       "reviewedAt": "2026-12-24"
     },
@@ -9994,5 +9890,5 @@
       "status": "pending"
     }
   ],
-  "updatedAt": "2026-12-24T07:01:11.517Z"
+  "updatedAt": "2026-12-24T10:03:42.462Z"
 }

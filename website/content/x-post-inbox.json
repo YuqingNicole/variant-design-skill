@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:15:00.000Z",
+  "updatedAt": "2026-12-24T09:49:05.801Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -26853,10 +26853,9 @@
       "likes": 63,
       "capturedAt": "2026-12-21T07:00:00.000Z",
       "query": "hand-curated design and motion batch 11 (2026-12-21)",
-      "status": "review",
-      "reason": "Score 35/45 → accept. Weakest: extensibility 3 (The wordmark and thread would work well as a poster or title, but the image shows only the lockup, so we can't tell how it would carry onto other pieces.); concept 4 (The word means 'misunderstanding', and the letters act it out: the strokes are broken and slanted, and a magenta thread loops through and around them like a tangled line of thought.); above the line but beyond this batch's target, held for the owner. The draft notes are the model's, not checked line by line.",
-      "reviewedAt": "2026-12-21",
-      "decidedBy": "agent",
+      "status": "rejected",
+      "reviewedAt": "2026-12-24",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -26894,44 +26893,7 @@
         "input": "the post's 1 of 1 pictures at X's medium size",
         "by": "design and motion batch 11 screening 2026-12-21 (claude -p, screening-rubric.mjs design rubric)"
       },
-      "draft": {
-        "id": "x-hinoki_kikiki-090616-01",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "勘違い",
-        "category": "practice",
-        "tag": "Poster",
-        "url": "https://x.com/hinoki_kikiki/status/2131690534293090616/photo/1",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：为“勘违い”（误会）做的字标，让字形本身显得错乱、纠缠，像一个被误读的念头。素材：浅灰底上黑色的“勘違い”三个字，笔画边缘粗糙如油墨晕染，并向前倾斜；一条洋红色细线从左边穿入，绕字一圈后从右边穿出。手法：在倾斜的明朝体骨架上，把横画拉成细长的发丝线，在字与字之间延伸共用；竖画末端削成尖楔，点画做成独立的墨点；洋红线条在字前、字后交替穿过，粗细也有变化，制造缠绕的空间感。",
-          "en": "Idea: A wordmark for 勘違い (misunderstanding) whose letterforms look scrambled and tangled, like a thought that was misread. Elements: The black characters \"勘違い\" on a pale grey ground, with rough, ink-bled edges and a forward slant; a thin magenta line enters from the left, loops around the word and leaves on the right. Technique: The horizontals of a slanted Mincho-style skeleton are stretched into long hairlines that run on and are shared between characters; vertical strokes end in sharp wedges and the dots become separate ink drops; the magenta line passes alternately in front of and behind the letters and changes width, which gives a sense of tangled depth."
-        },
-        "application": {
-          "zh": "日文标题字和海报字标：把横画拉长、在字间共用，再用一条彩线前后穿插，表现词义",
-          "en": "Japanese title lettering and poster wordmarks: stretch horizontals into shared hairlines, then weave one coloured line through to carry the meaning"
-        },
-        "publisher": "HINOKI (@hinoki_kikiki)",
-        "kind": "social-post",
-        "designer": "HINOKI",
-        "checkedAt": "2026-12-21",
-        "addedAt": "2026-12-21T07:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2131690534293090616",
-          "author": "HINOKI",
-          "handle": "hinoki_kikiki",
-          "date": "2026-12-12",
-          "lang": "ja",
-          "text": "勘違い\n#ロゴデザイン #ロゴ",
-          "hasMedia": true,
-          "photo": 1
-        }
-      }
+      "reason": "Rejected by the owner from the review band: the same word and rotating-lettering trick (「勘違い」) as the accepted @rasen1541R piece. Screening said: Score 35/45 → accept. Weakest: extensibility 3 (The wordmark and thread would work well as a poster or title, but the image shows only the lockup, so we can't tell how it would carry onto other pieces.); concept 4 (The word means 'misunderstanding', and the letters act it out: the strokes are broken and slanted, and a magenta thread loops through and around them like a tangled line of thought.); above the line but beyond this batch's target, held for the owner. The draft notes are the model's, not checked line by line."
     },
     {
       "id": "2131740380060352956",
@@ -26994,10 +26956,9 @@
       "likes": 215,
       "capturedAt": "2026-12-21T07:00:00.000Z",
       "query": "hand-curated design and motion batch 11 (2026-12-21)",
-      "status": "review",
-      "reason": "Score 34/45 → accept. Weakest: originality 3 (The flared, tapered stems give a familiar condensed grotesk some character, but the overall form stays close to known DIN/Barlow-style sans.); concept 4 (A WIP variable sans set as data-like specimens (coordinates, timestamps, pressure readings) that make the font read like a field instrument.); above the line but beyond this batch's target, held for the owner. The draft notes are the model's, not checked line by line.",
-      "reviewedAt": "2026-12-21",
-      "decidedBy": "agent",
+      "status": "rejected",
+      "reviewedAt": "2026-12-24",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "accept",
@@ -27035,44 +26996,7 @@
         "input": "the post's 3 of 3 pictures at X's medium size",
         "by": "design and motion batch 11 screening 2026-12-21 (claude -p, screening-rubric.mjs design rubric)"
       },
-      "draft": {
-        "id": "x-michaelmicasso-384242-02",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Sanrok Sans (WIP)",
-        "category": "practice",
-        "tag": "Print",
-        "url": "https://x.com/michaelmicasso/status/2132058252347384242/photo/2",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把一款进行中的可变无衬线字体做成「遥测记录」式样张，让字体像一台测量仪器。素材：①大段正文「At 04:17:39 UTC, telemetry from Tromsø…」混排坐标、金额、斜体词；②封面「SANROK SANS」「2027」、像素蝴蝶标、等宽参数栏「WGHT 300–700」「7° ITALIC」「STATUS: LIVE」；③大字号词表 ARCHITECTURE、MONOLITHICS、PALIMPSEST 等跨字重与斜体。手法：用含数字、度数符号、斜体的数据化文案检验字形；封面左右双栏等宽元数据对齐；大字号裁出页边展示笔画末端微张的细节。",
-          "en": "Idea: A WIP variable sans presented as telemetry logs, so the typeface reads like an instrument. Elements: ① body text \"At 04:17:39 UTC, telemetry from Tromsø…\" mixing coordinates, prices and italic words; ② cover \"SANROK SANS\" \"2027\", a pixel butterfly mark, mono specs \"WGHT 300–700\" \"7° ITALIC\" \"STATUS: LIVE\"; ③ huge words ARCHITECTURE, MONOLITHICS, PALIMPSEST across weights and italic. Technique: data-style copy tests numerals, degree signs and italics; two-column mono metadata on the cover; oversized words cropped at the edge show the flared stem ends."
-        },
-        "application": {
-          "zh": "字体样张与发布页：用坐标、时间戳等数据化文案代替样例句，一次测完数字、符号与斜体",
-          "en": "Type specimens and font releases: swap pangrams for telemetry-style copy that tests numerals, symbols and italics at once"
-        },
-        "publisher": "MEK.txt (@michaelmicasso)",
-        "kind": "social-post",
-        "designer": "MEK.txt",
-        "checkedAt": "2026-12-21",
-        "addedAt": "2026-12-21T07:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2132058252347384242",
-          "author": "MEK.txt",
-          "handle": "michaelmicasso",
-          "date": "2026-12-13",
-          "lang": "en",
-          "text": "/dangerous-typeface-wip",
-          "hasMedia": true,
-          "photo": 2
-        }
-      }
+      "reason": "Rejected by the owner from the review band: the maker marks it as work in progress. Screening said: Score 34/45 → accept. Weakest: originality 3 (The flared, tapered stems give a familiar condensed grotesk some character, but the overall form stays close to known DIN/Barlow-style sans.); concept 4 (A WIP variable sans set as data-like specimens (coordinates, timestamps, pressure readings) that make the font read like a field instrument.); above the line but beyond this batch's target, held for the owner. The draft notes are the model's, not checked line by line."
     },
     {
       "id": "2132432595694531054",

@@ -1547,5 +1547,21 @@
     "description": "Alexander Otto is a Creative Director and Designer working at the intersection of Branding and Digital Experiences, clients incl. Nike, Spotify, Netflix & more.",
     "lang": "",
     "fetchedAt": "2026-12-24"
+  },
+  "logo-daartlab": {
+    "image": "https://www.daartlab.com/og/identity.jpg",
+    "title": "Dā Art Lab Identity: Colour, Type, Motion and Sound",
+    "description": "The identity around the Dā Art Lab logo: eight flat colours, D’ART and Khand type, motion on a 120 beat and original music, on one full-screen page.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-24"
+  },
+  "tree-arecibo": {
+    "image": "https://tree.arecibo.studio/link-preview.jpg",
+    "title": "Turn your words into a tree",
+    "description": "Type a few words and spin them into a tree. Make, print and share your own poster.",
+    "lang": "en",
+    "fetchedAt": "2026-12-24"
   }
 }

@@ -17047,6 +17047,83 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/office-of-otto/"
+  },
+  {
+    "id": "thismanslife-co",
+    "name": "thismanslife /archive",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://www.thismanslife.co.uk/archive/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把个人网站二十多年的改版做成一条可以向下滚动、回到过去的时间线。素材：①浅灰底上的圆形标志、细体“thismanslife”和粗体“/archive”，配说明“Scroll back in time to revisit the history of its evolution.” → ②iMac里装着红色大脑主视觉的当前版本，标题“Design in mind”和“2018—Present”，附“Version 5”说明 → ③iMac里是更早的深色版本，带插画横幅。手法：每个时代用同一套版式：居中的设备样机、带红色下划线的标题、细体年份、一小段灰色说明；标题用细体和粗体对比，中间用一道红色斜杠连起来。",
+      "en": "Idea: A personal site's 20-plus years of redesigns as one timeline you scroll back through. Elements: ① Ring logo, light \"thismanslife\" over heavy \"/archive\", \"Scroll back in time to revisit the history of its evolution.\" → ② iMac with the red-brain current site, \"Design in mind\", \"2018—Present\", a \"Version 5\" note → ③ iMac with an older dark site and illustrated banners. Technique: Each era reuses one layout: a centred device mockup, a red-underlined title, a light date range and a short grey note; light/heavy type is split by a red slash."
+    },
+    "application": {
+      "zh": "作品集或品牌改版历史页：用同一套“设备样机＋标题＋年份＋短说明”的版式串起每个版本，往下滚就是往回看。",
+      "en": "Portfolio or rebrand history pages: frame each version in one repeated device-mockup, title, date and note layout so scrolling down goes back in time."
+    },
+    "publisher": "thismanslife /archive",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-24",
+    "addedAt": "2026-12-24T09:49:06.048Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://siiimple.com/this-mans-life-archive/",
+    "palette": [
+      "#eeeeee",
+      "#1a1a1b",
+      "#4b4b4c"
+    ]
+  },
+  {
+    "id": "logo-daartlab",
+    "name": "Dā Art Lab Identity",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://logo.daartlab.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让标志自己长成一套视觉语言，说明“标志”和“识别系统”不是一回事。 素材：首屏白色手绘字标“dā art lab”，身后铺满橙、黄、蓝、紫、粉的字母层 → 黑底大字“WE HAD A LOGO. WE NEEDED AN IDENTITY.”，先暗后亮；顶部始终是等宽小字导航“ABOUT +”“CREATE +”和音符图标。 手法：把字标的每个字母复制、放大、旋转并逐层换色，向四周散开成拖尾，只有最上层保持白色，保证可读；全页叠一层细颗粒，让平涂色块带上印刷感；第二段只留一句粗窄体标题，随滚动由深灰变白。",
+      "en": "Idea: Let the logo grow into its own visual language, showing that a logo and an identity are different things. Elements: White hand-drawn \"dā art lab\" over orange, yellow, blue, purple and pink letter layers → \"WE HAD A LOGO. WE NEEDED AN IDENTITY.\" on black, dim then bright; small mono navigation stays on top. Technique: Letters are copied, scaled, rotated and recoloured into trails; only the top layer stays white. Grain covers all; the headline brightens on scroll."
+    },
+    "application": {
+      "zh": "品牌识别发布页、工作室官网：把标志字母层层复制、换色、散开当主视觉，最上层留白色，热闹又认得出。",
+      "en": "Identity launch pages and studio sites: stack recoloured copies of the logo's letters as the hero, and keep the top layer white so it still reads."
+    },
+    "publisher": "Dā Art Lab Identity",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-24",
+    "addedAt": "2026-12-24T10:01:47.732Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/da-art-lab-identity"
+  },
+  {
+    "id": "tree-arecibo",
+    "name": "Tree.Arecibo.Studio",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://tree.arecibo.studio/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把你输入的词变成一棵独一无二的树，并做成可保存、可分享的海报。 素材：开场超大细线字“tree.arecibo.studio”与“Click to begin”，立体树压在字前 → 工具界面：输入框里写着“presents”，下方两排色点、“Whose tree is this? (optional)”、“Save poster”“Share poster” → 右下说明“Make your unique tree poster, then save it to print or share!”。 手法：树由一层层宽窄不同的圆环沿中轴叠成，上窄下宽；青色与珊瑚粉从两侧打光，交界处带细颗粒过渡；纯黑背景让树始终居中，控件收在左下角。",
+      "en": "Idea: Turn the word you type into a one-off tree, made as a poster to save or share. Elements: Intro with huge hairline \"tree.arecibo.studio\" behind a 3D tree, \"Click to begin\" → tool view: a field reading \"presents\", two rows of colour dots, \"Whose tree is this? (optional)\", \"Save poster\", \"Share poster\" → note \"Make your unique tree poster, then save it to print or share!\" Technique: Rings of varying width stack on one axis, narrow to wide; cyan and coral light it from two sides with a fine-grain blend; black keeps the tree central, controls sit lower left."
+    },
+    "application": {
+      "zh": "节日互动页、海报生成器：让用户只输入一个词，就得到一件可保存的立体图形，再用两种对比色打光统一风格",
+      "en": "Seasonal microsites and poster generators: turn one typed word into a 3D form worth saving, and unify every result with two-colour lighting"
+    },
+    "publisher": "Tree.Arecibo.Studio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-24",
+    "addedAt": "2026-12-24T10:01:47.689Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/treearecibostudio"
   }
 ];
 

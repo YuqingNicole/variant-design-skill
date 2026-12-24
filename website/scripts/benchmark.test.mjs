@@ -11,7 +11,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [171, 54, 86]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [177, 54, 86]);
   // Design-motion batch 9 (#494, owner 2026-12-16): 雪 accepted from the held accepts; the other five held accepts and the nine review-band rows rejected.
   assert.deepEqual(['held accepts', 'review band'].map(b => items.filter(i => i.labelSource === `owner 2026-12-16 (${b}, design-motion batch 9)`).map(i => i.label).sort().join()), ['accept,reject,reject,reject,reject,reject', Array(9).fill('reject').join()]);
   // Design-motion batch 10 (#497, owner 2026-12-16): 煮るヴァーナ and 恍惚 accepted from the held accepts, the other four rejected; the published
@@ -36,6 +36,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // Owner 2026-12-21 (#500-#503): Kashiko's CapCut campaign short taken down as promo; three held X videos and four held gallery sites rejected.
   assert.deepEqual(['rubric', 'label', 'labelStatus', 'labelSource'].map(k => items.find(i => i.id === 'x-2133323415692198053')[k]).concat([items.find(i => i.id === 'x-2133323415692198053').expected.vetoes]), ['video', 'reject', 'confirmed', 'owner 2026-12-21 (takedown: tool campaign)', ['promo']]);
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)').map(i => [i.candidate.handle ?? i.candidate.title, i.rubric, i.label, i.labelStatus, !!i.expected]), [['MetacoGen', 'video', 'reject', 'confirmed', false], ['hero_you__key', 'video', 'reject', 'confirmed', false], ['__Ozioma', 'video', 'reject', 'confirmed', false], ['Vale.Rocks', 'design', 'reject', 'confirmed', false], ['Nick Fouquet', 'design', 'reject', 'confirmed', false], ['Format-3', 'design', 'reject', 'confirmed', false], ['The Hapax', 'design', 'reject', 'confirmed', false]]);
+  // Owner 2026-12-24 (#504, #508, #510, #514): six held rows decided, This Man's Life the only accept.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-24 (review band, #504, #508, #510 and #514)').map(i => [i.candidate.handle ?? i.candidate.title, i.rubric, i.label, i.labelStatus, !!i.expected]), [['Meyers', 'design', 'reject', 'confirmed', false], ['hinoki_kikiki', 'design', 'reject', 'confirmed', false], ['michaelmicasso', 'design', 'reject', 'confirmed', false], ['This Man’s Life Archive', 'design', 'accept', 'confirmed', false], ['Mario Alcalá', 'design', 'reject', 'confirmed', false], ['Stratejinji', 'design', 'reject', 'confirmed', false]]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);

@@ -93,6 +93,14 @@
 
 2026-12-07 维护者把 AI 设计素材第四批（#424）和 AI 静物那批（#427）待审的 16 条全部收下（记录见 `docs/research/2026-12-07-review-band-approvals.md`），`labelStatus: "confirmed"`、`labelSource: "owner 2026-12-07 (review band, AI design batch 4 and AI still-life)"`，都是收、不是校准样本：Behance 14 条（ÔBJEKT 33、AMBR. 33、The Botanical Lie 33、Porcelain Palace 33、Chatty 32、kelpa. 32、Appetite for Gold 32、Precious Margarita 32、Kamakura 31、LAVARIUM 30、Rouge Absolu 30、AirPods Kintsugi 30、AETHERIA 29、VÄLI 28），测试集第一次有 `behance` 来源，基准测试还筛不了它，跑的时候跳过；X 2 条（Snatch 启动页 32，产品界面标准；Dari_Designs 的 Dry gin 第 2 张 33）。Chatty 和 Snatch 用产品界面标准，其余用设计标准。
 
+2026-12-24 维护者拍板待审的 6 条，都是 `labelStatus: "confirmed"`、`labelSource: "owner 2026-12-24 (review band, #504, #508, #510 and #514)"`（记录见 `docs/research/2026-12-24-capture-overlays-and-decisions.md`）：
+- 收 1 条：This Man's Life /archive（Siiimple，#510 待审，33/45）。
+- 拒 5 条：
+  - Meyers（Siiimple，#504 重筛 33/45）、Mario Alcalá（Minimal Gallery，#510，27/45）、Stratejinji（CSS Winner，#514，31/45），没给理由。
+  - 第十一批（#508）够线、只因超过目标没发布的 2 条 X 帖子：@hinoki_kikiki 的「勘違い」（35/45），和已收的 @rasen1541R 那条是同一个词、同一个旋转作字的手法；@michaelmicasso 的 Sanrok Sans（34/45），作者自己标了 WIP。
+
+测试集 317 条：设计 177、产品界面 54、视频 86。
+
 2026-12-21 维护者拍板 #500–#503 这几天的每日素材，都是 `labelStatus: "confirmed"`：
 - 每日 X 任务（#500）收进来的 @Kashiko_AIart《かし子、ママの代わりに出勤》（31/40）下架：正文带 @capcutapp_jp 和 #CapCutAllinOne，是工具活动投稿，不是作者自己的短片，`expected.vetoes` 为 `promo`，`labelSource: "owner 2026-12-21 (takedown: tool campaign)"`。
 - 待审的 7 条全拒，没给理由，`labelSource: "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)"`：
@@ -115,7 +123,7 @@
   - Equinox（Mindsparkle Mag，31/45）
 - 同一画廊任务收的 Aveen 保留。
 
-测试集 311 条：设计 171、产品界面 54、视频 86。
+当时测试集 311 条：设计 171、产品界面 54、视频 86。
 
 2026-12-16 维护者拍板设计与动效第九批（#494）待审的 15 条 X 帖子，`labelStatus: "confirmed"`：
 - 够线、只因超过目标没发布的 6 条，`labelSource: "owner 2026-12-16 (held accepts, design-motion batch 9)"`：
