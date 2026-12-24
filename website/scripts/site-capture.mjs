@@ -336,7 +336,8 @@ const consent = `(() => {
 // see-through backdrop or is named as a pop-up, so a page built inside a fixed wrapper is not one) and the control that closes it:
 // the silent choice first, then a close word or ×, then a control named close without any text. Never chosen: anything that offers
 // sound, a link to another page or window, a submit button. Returns { text, x, y } to click, { escape: true } for a layer with no such
-// control, or null when nothing covers the page. Each control and each layer's Escape is offered once, so a stubborn layer ends the loop.
+// control, or null when nothing covers the page. Each control and each layer's Escape is offered once per opening, so a stubborn layer ends the loop.
+// `entered`: the control was the silent side of a sound choice, so the site has been entered and needs no entry gate.
 const overlay = `(() => {
   const vw = innerWidth, vh = innerHeight, tried = Symbol.for('site-capture-tried');
   const parent = el => el.parentElement ?? el.getRootNode()?.host ?? null;
@@ -346,13 +347,16 @@ const overlay = `(() => {
   const covers = el => { const r = el.getBoundingClientRect(); return r.width >= vw * 0.9 && r.height >= vh * 0.9 && r.top <= vh * 0.05 && r.left <= vw * 0.05; };
   const veil = el => { if (!covers(el)) return false; const s = getComputedStyle(el), a = alpha(s.backgroundColor); return (a > 0.05 && a < 1) || (a === 1 && Number(s.opacity) > 0.05 && Number(s.opacity) < 1) || (s.backdropFilter && s.backdropFilter !== 'none'); };
   const named = /(^|[^a-z])(modal|pop-?up|popup|lightbox|newsletter|promo|interstitial|overlay)([^a-z]|$)/i, nameOf = el => (el.id + ' ' + (el.getAttribute('class') ?? '')).replace(/([a-z])([A-Z])/g, '$1 $2');
-  let box = null;
+  // The nearest layer, not a fixed wrapper the whole page lives in; a dialog card grows to the pop-up layer right around it, whose
+  // close button may sit outside the card. The core is the innermost one: once it is gone, the layer was closed.
+  let box = null, core = null;
   for (let p = top(vw / 2, vh / 2); p && p !== document.body && p !== document.documentElement; p = parent(p)) {
     const dialog = p.matches('dialog[open], [role=dialog], [role=alertdialog], [aria-modal=true]');
-    if (dialog || (getComputedStyle(p).position === 'fixed' && covers(p) && (named.test(nameOf(p)) || veil(p) || [...p.querySelectorAll('*')].slice(0, 500).some(veil)))) box = p;
+    if (dialog || (getComputedStyle(p).position === 'fixed' && covers(p) && (named.test(nameOf(p)) || veil(p) || [...(box ? p.children : p.querySelectorAll('*'))].slice(0, 500).some(veil)))) { box = p; core ??= p; if (covers(p)) break; }
   }
   if (!box) return null;
-  window[Symbol.for('site-capture-layer')] = box;
+  window[Symbol.for('site-capture-layer')] = core;
+  const used = (window[tried] ??= new Set());
   const sound = /sound|audio|music|サウンド|音声|音楽|音あり|声音|音乐|音樂/i;
   const silent = /\\b(without|no|mute|muted|silent|silently)\\b.*|\\b(sound|audio|music) off\\b|音なし|無音|サウンドなし|サウンドオフ|静音|无声|無聲/i;
   const quiet = /^(continue |enter |browse |view |explore |proceed )?(the site |site )?(without|with no|no) (the )?(sound|audio|music)$|^(enter |continue |browse )?(muted|silent|silently|in silence)$|^(sound|audio|music) off$|^(mute|without|just look|just looking|just browse|just browsing)$|^(音なし|無音|サウンドなし|サウンドオフ|静音|静音进入|无声)(で(見る|入る|続ける|進む))?$/;
@@ -380,26 +384,28 @@ const overlay = `(() => {
   const choice = found.filter(c => c.text && !c.off), offers = found.some(c => c.plays);
   let best = null;
   for (const c of found) {
-    if (c.off || c.plays || c.el[tried]) continue;
+    if (c.off || c.plays || used.has(c.el)) continue;
     const icon = !c.text && /(^|[^a-z])(close|dismiss)([^a-z]|$)/i.test([c.el, ...c.el.children].map(e => nameOf(e) + ' ' + (e.getAttribute('data-testid') ?? '') + ' ' + (e.getAttribute('data-icon') ?? '')).join(' '));
     // In a choice of two where one offers sound, the other is the silent one, whatever it is called, unless its words could play.
     const other = offers && choice.length === 2 && c.text && c.text.length <= 40 && !loud.test(c.text);
     const score = quiet.test(c.text) ? 4 : shut.test(c.text) ? 3 : icon ? 2 : other ? 1 : 0;
     if (score && (!best || score > best.score)) best = { ...c, score };
   }
-  if (best) { best.el[tried] = true; return { text: best.raw || 'close icon', x: best.x, y: best.y }; }
-  if (box[tried]) return null;
-  box[tried] = true;
+  if (best) { used.add(best.el); return { text: best.raw || 'close icon', x: best.x, y: best.y, entered: offers || best.score === 4 }; }
+  if (used.has(box)) return null;
+  used.add(box);
   return { escape: true };
 })()`;
-// Whether the layer `overlay` last returned a control for no longer covers the middle of the window.
+// Whether the layer `overlay` last returned a control for no longer covers the middle of the window. If so, what was tried on it is
+// forgotten: the same layer, only hidden, can open again on scroll.
 const overlayGone = `(() => {
+  const gone = () => { window[Symbol.for('site-capture-tried')]?.clear(); return true; };
   const box = window[Symbol.for('site-capture-layer')];
-  if (!box?.isConnected) return true;
+  if (!box?.isConnected) return gone();
   let el = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
   while (el?.shadowRoot) { const deeper = el.shadowRoot.elementFromPoint(innerWidth / 2, innerHeight / 2); if (!deeper || deeper === el) break; el = deeper; }
   for (let p = el; p; p = p.parentElement ?? p.getRootNode()?.host ?? null) if (p === box) return false;
-  return true;
+  return gone();
 })()`;
 // Consent layers often lock the page's scrolling (overflow: hidden on html or body, or a body fixed at -scrollY) and some do
 // not let go once accepted. After a consent click, `unlock` lifts a lock that is still there, unless the page scrolls its own
@@ -519,6 +525,7 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       for (const type of ['mousePressed', 'mouseReleased']) await input('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
     };
     const closed = [];
+    let entered = false;
     const clear = async () => {
       let worked = 0;
       for (let n = 0; n < 4; n++) {
@@ -528,14 +535,14 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
         else await press(hit);
         await page.quiet(400, budget(3000)); await wait(800);
         // Recorded only when the layer it was aimed at is gone from the middle of the window.
-        if (await measure(overlayGone)) { closed.push(hit.escape ? 'Escape' : hit.text); worked++; }
+        if (await measure(overlayGone)) { closed.push(hit.escape ? 'Escape' : hit.text); worked++; entered ||= Boolean(hit.entered); }
       }
       if (worked && await measure(unlock)) unlocked = true;
       return worked > 0;
     };
     await clear();
     // An entry gate is clicked once, at its centre with real mouse input, and the page gets the intro time again.
-    const door = await measure(gate);
+    const door = entered ? null : await measure(gate); // a sound choice was the gate; a second click would leave the first screen
     if (door) {
       await press(door);
       await page.quiet(500, budget(4000)); await within(page.evaluate(settled), budget(3000)); await wait(intro);

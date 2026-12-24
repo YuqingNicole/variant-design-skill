@@ -517,3 +517,19 @@ const c = document.querySelector('canvas').getContext('2d'); let n = 0; (functio
     for (const n of [0, 1, 2]) assert.deepEqual([middle(png, n), png.at(1270, n * (VIEWPORT.height + GAP) + 790)], [[255, 0, 0], [255, 0, 0]], `screen ${n + 1} fills the window`);
   } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
 });
+
+test('a pop-up inside a fixed page wrapper is reported closed, and one that is hidden and opens again is closed again', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const wrapped = `<!doctype html><body style="margin:0"><div style="position:fixed;inset:0;background:rgb(255,0,0)"><button type="button" class="wrong">Close</button>${modal('Subscribe <button type="button" class="shut">No thanks</button>')}</div><div id="hero"></div><script>${shuts}</script></body>`;
+  await shoot(wrapped, ({ closed, png }) => { assert.deepEqual(closed, ['No thanks']); assert.deepEqual(middle(png, 0), [255, 0, 0]); });
+  const again = withConsent(modal('Subscribe <button type="button" class="shut">Not now</button>'), `const l = document.getElementById('layer'); let back = 1;
+document.querySelector('.shut').addEventListener('click', () => { l.style.display = 'none'; }); addEventListener('scroll', () => { if (back-- > 0) l.style.display = 'block'; });`);
+  await shoot(again, ({ closed, png }) => { assert.deepEqual(closed, ['Not now', 'Not now']); assert.deepEqual([middle(png, 0), middle(png, 1), middle(png, 2)], [[255, 0, 0], [0, 160, 0], [0, 0, 255]]); });
+});
+
+test('a sound choice counts as the entry, so an Explore on the first screen behind it is not pressed; behind a promo the gate still is', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const stage = '<div id="stage" style="position:fixed;inset:0;background:rgb(0,255,255)"><button type="button" id="explore">Explore</button></div>', opens = `document.getElementById('explore').addEventListener('click', () => document.getElementById('stage').remove());`;
+  await shoot(withConsent(stage + modal('Made to be heard <button type="button" class="wrong">With sound</button> <button type="button" class="shut">Without</button>'), shuts + opens),
+    ({ closed, gate, png }) => { assert.deepEqual([closed, gate], [['Without'], null]); assert.deepEqual(middle(png, 0), [0, 255, 255]); });
+  await shoot(withConsent(stage + modal('Winter sale <button type="button" class="shut">Close</button>'), shuts + opens),
+    ({ closed, gate, png }) => { assert.deepEqual([closed, gate], [['Close'], 'Explore']); assert.deepEqual(middle(png, 0), [255, 0, 255]); });
+});

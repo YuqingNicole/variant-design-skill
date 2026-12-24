@@ -33,7 +33,7 @@ After the cookie step, after an entry gate, and around each scroll, the capture 
 3. an icon with no text that is named close;
 4. Escape, once, if there is no such control.
 
-It never presses an option with sound, a link to another page or window, a form's submit button, or an age gate's "No". The older entry-gate step now also refuses links that open a new window; a new test caught it following one. What was closed is returned as `closed`, and the screening prompt says it is not part of the design.
+It never presses an option with sound, a link to another page or window, a form's submit button, or an age gate's "No". The older entry-gate step now also refuses links that open a new window; a new test caught it following one. A sound choice counts as the entry, so the entry gate is skipped after it. A pop-up that opens again on scroll is closed again. What was closed is returned as `closed`, and the screening prompt says it is not part of the design.
 
 Limits: pop-ups in a cross-origin iframe, an unlabelled icon with no close-like name, and a pop-up away from the middle of the window are left as they are.
 
@@ -53,6 +53,6 @@ The site is up, but its server drops requests by how the client describes itself
 
 ## Checks
 
-- Website unit tests: 348 passed, plus 42 in `site-capture.test.mjs`. The build passed.
+- Website unit tests: 348 passed, plus 44 in `site-capture.test.mjs` (two were added after review). The build passed.
 - Landing suite, installed Chrome, split over three processes: 168 of 173 passed, and the lab budget was held back. The five that failed there passed when run alone, as did the budget test. One had failed because it expects the default port; the others are put down to the loaded machine, which was not proven.
 - Home script size (gzip): 115.4 KB in English, 116.1 KB in Chinese; the limit is 120 KB.
