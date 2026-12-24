@@ -16999,6 +16999,54 @@ export const inspirationItems = [
       "text": "如果会员扣费做成这样，你还会忘取消白白扣钱吗",
       "hasMedia": true
     }
+  },
+  {
+    "id": "pokerbot-sequoiacap",
+    "name": "No Limit",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://pokerbot.sequoiacap.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把扑克机器人编程赛写成一份带行号的公文，再用模拟牌局当“证物”。 素材：“DEPARTMENT OF ALGORITHMIC PLAY”抬头与主办方标志 → 规则和“SCHEDULE”赛程 → 点阵美国地图标出赛区 → 黑底“EXHIBIT A: LIVE TABLES”，80 张迷你牌桌 → “TABLE 4,812”牌局回放与“ACTION”时间线。 手法：全页一种等宽字体、固定行距，左侧行号贯穿到底；重点只用黑白反色；牌桌网格反白一格，在下方放大成八人桌，每个机器人的动作以单个字母落在各自的横线上。",
+      "en": "Idea: A poker bot contest written as a line-numbered filing, with simulated play as its exhibit. Elements: “DEPARTMENT OF ALGORITHMIC PLAY” and host logos → rules, “SCHEDULE” → dotted US map → black “EXHIBIT A: LIVE TABLES”, 80 mini tables → “TABLE 4,812” replay and “ACTION” timeline. Technique: One monospaced face on a fixed line grid, numbered throughout; inversion marks emphasis; one lit table expands below, each bot's moves set as letters on a line."
+    },
+    "application": {
+      "zh": "赛事与开发者活动页：先用小图网格展示规模，再反白其中一格，在下方放大成可回放的细节。",
+      "en": "Event and developer contest pages: show scale as a grid of tiny diagrams, then highlight one and expand it below as a replayable detail."
+    },
+    "publisher": "No Limit",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-24",
+    "addedAt": "2026-12-24T07:01:11.517Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/no-limit"
+  },
+  {
+    "id": "office-of-otto",
+    "name": "Office of Otto",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://office-of-otto.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把创意总监 Alex Otto 的作品集做成一张办公桌，让名字里的“Office”变成可以翻看的文具。 素材：巨幅字标“OFFICE OF OTTO”与客户标志带，前面压着便签“Creative Director and Designer”和铅笔 → 办公室场景上叠放“BRANDING”椭圆标签与“DIGITAL WEB”撕边纸片 → “32 AWARDS”“GLOBAL WORKSHOPS 37”徽章与“RESUME”文件夹。 手法：扁平模切图形配打孔边、柔和投影和细颗粒，每件物品基本只用同一色相的深浅两色；粗圆字母紧排并混用小写 e，物件层层叠压，与背后扭曲的办公室画面形成平面与空间的对比。",
+      "en": "Idea: Turn creative director Alex Otto's portfolio into a desk, so the \"Office\" in the name becomes stationery to look through. Elements: Giant \"OFFICE OF OTTO\" and client logos behind a \"Creative Director and Designer\" notepad and pencil → \"BRANDING\" and \"DIGITAL WEB\" labels over an office scene → \"32 AWARDS\", \"GLOBAL WORKSHOPS 37\" and a \"RESUME\" folder. Technique: Flat die-cut shapes with punched edges, soft shadows and grain, mostly two tones of one hue each, layered over a warped office image."
+    },
+    "application": {
+      "zh": "个人作品集与工作室官网：从名字里找一个场景，把导航、履历和奖项都做成该场景里的物件，再用有限色板统一。",
+      "en": "Portfolios and studio sites: take a setting from the name, make nav, résumé and awards objects in it, and unify them with a tight palette."
+    },
+    "publisher": "Office of Otto",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-24",
+    "addedAt": "2026-12-24T07:01:11.517Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/office-of-otto/"
   }
 ];
 

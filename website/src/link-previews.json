@@ -1531,5 +1531,21 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-21"
+  },
+  "pokerbot-sequoiacap": {
+    "image": "https://pokerbot.sequoiacap.com/og.png",
+    "title": "No Limit: A Bot Building Tournament",
+    "description": "Teams of 1 or 2 get 60 minutes to build a pokerbot from scratch. Thousands of games. Top teams fly to the SF finals for a $100K grand prize.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-24"
+  },
+  "office-of-otto": {
+    "image": "https://cdn.prod.website-files.com/68946d3cc954770e7de49eee/68ec7c934d1bb72a265b5653_office_of_otto.avif",
+    "title": "Office of Otto • Portfolio of Alexander Otto",
+    "description": "Alexander Otto is a Creative Director and Designer working at the intersection of Branding and Digital Experiences, clients incl. Nike, Spotify, Netflix & more.",
+    "lang": "",
+    "fetchedAt": "2026-12-24"
   }
 }

@@ -9598,7 +9598,401 @@
         "at": "2026-12-21T07:00:54.015Z"
       },
       "reviewedAt": "2026-12-21"
+    },
+    {
+      "id": "onepagelove-pokerbot-sequoiacap-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/no-limit",
+      "link": "https://pokerbot.sequoiacap.com/",
+      "title": "No Limit",
+      "publishedAt": "2026-12-23T11:18:23.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "published",
+      "entry": "pokerbot-sequoiacap",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 40,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "A poker bot contest is presented as a line-numbered filing from a 'Department of Algorithmic Play', with a simulated bot game as 'Exhibit A'; the idea runs through every screen."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The monospaced line grid, inverted bars and drawn table are carefully set, but timeline rules strike through their labels and 'SHOW' overshoots the right margin."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Monospaced document styling is familiar, but 80 miniature tables leading into a replayable hand with a per-bot action timeline is a fresh treatment for an event page."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The inverted announcement bar, short rules and schedule explain the event at once; uniform text size leaves the $100K prize and closed status less prominent."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One monospaced face, continuous line numbers and strict black and white tie the document, dotted map and live tables into one system."
+          },
+          "learnability": {
+            "score": 5,
+            "reason": "Two clear takeaways: line numbers as a page-wide spine, and an overview grid that highlights one item and expands it below."
+          }
+        },
+        "at": "2026-12-24T07:01:11.517Z"
+      },
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "minimalgallery-office-of-otto-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/office-of-otto/",
+      "link": "https://office-of-otto.com/",
+      "title": "Office of Otto",
+      "publishedAt": "2026-12-24T03:58:13.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "published",
+      "entry": "office-of-otto",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The name becomes the idea: a portfolio staged as Otto's desk, with a notepad, pencil, pins, paperclip and résumé folder carrying the content."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight custom-feeling lettering, fine grain, soft shadows and punched-paper edges are deliberate; the warped office image is rough up close, and the third screen appears shrunk into a corner, which looks like a capture fault."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Flat die-cut stationery layered over a distorted, 3D-looking office scene is a distinctive mix, though desk-object metaphors are familiar."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "Name, role and portfolio links read at once, but overlapping objects cover the client logos and compete for attention on the second screen."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The teal, sky blue, green and clay palette, the rounded lettering and the pill shapes carry through all three screens; only the photographic scene departs from the flat language."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear takeaways: turn navigation and credentials into die-cut stationery, and unify many objects with one limited palette plus grain."
+          }
+        },
+        "at": "2026-12-24T07:01:11.517Z"
+      },
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "mindsparkle-meysammotazedi-com",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/meysam-motazedi",
+      "link": "https://www.meysammotazedi.com/",
+      "title": "Meysam Motazedi",
+      "publishedAt": "2026-12-24T06:00:00.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "pending"
+    },
+    {
+      "id": "csswinner-allhero-co-jp",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/stratejinji/19655/",
+      "link": "https://allhero.co.jp/consulting-lp/",
+      "title": "Stratejinji",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "review",
+      "reason": "Score 31/45 → review. Weakest: concept 3 (\"Every company has a reason to be chosen\" runs from the hero line to the red manifesto, but the whale over Tokyo is striking without being clearly tied to recruitment.); originality 3 (The hard cut from a dusk film still to pure red with ransom-strip copy is bold for an HR consultancy, but giant condensed type, laurel badges and red-black blocks are familiar devices.)",
+      "draft": {
+        "id": "allhero-co",
+        "name": "ストラテジンジ",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://allhero.co.jp/consulting-lp/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把招聘咨询讲成一份宣言：每家企业都有被选择的理由，只是没有被正确传达。 素材：黄昏东京上空的鲸鱼与「すべての企業に、選ばれる理由がある。」→ 带编号的服务缩略图条 → 通栏大字「THE REASON WITHIN」→ 红底左对齐的问题「分断された採用は、企業の本質を遠ざける。」→ 右对齐的回答「採用を、ひとつの意志でつなぐ。」→ 黑底「ABOUT」。 手法：首屏用满幅影像配超粗窄体英文；随后切到纯红底，标题用白底黑字，正文用黑底白字，色条逐行贴合文字长度，形成阶梯状边缘；底部悬浮的咨询条在红底上是黑框，到黑底上变成红色实底。",
+          "en": "Idea: Recruitment consulting told as a manifesto: every company has a reason to be chosen, it just isn't reaching people. Elements: a whale over Tokyo at dusk with \"すべての企業に、選ばれる理由がある。\" → numbered service strip → full-width \"THE REASON WITHIN\" → problem, left-aligned on red → answer \"採用を、ひとつの意志でつなぐ。\", right-aligned → black \"ABOUT\". Technique: full-bleed image with heavy condensed type, then flat red; white and black bars fit each line for a stepped edge; the floating CTA turns from outline to solid red on black."
+        },
+        "application": {
+          "zh": "服务型落地页的理念段落：给每行文字加贴合长度的色条，问题靠左、回答靠右，用对齐的翻转带出论点的转折。",
+          "en": "Manifesto sections on service landing pages: set each line in a fitted colour bar, problem on the left, answer on the right, so alignment marks the turn."
+        },
+        "publisher": "ストラテジンジ",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-24",
+        "addedAt": "2026-12-24T07:01:11.517Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://www.csswinner.com/details/stratejinji/19655/"
+      },
+      "draftPreview": {
+        "image": "https://allhero.co.jp/consulting-lp/_astro/opengraph-image.Brx_kXA5.png",
+        "title": "ストラテジンジ | 採用ブランディング・採用クリエイティブ | オールイン株式会社",
+        "description": "すべての企業に、選ばれる理由がある。ストラテジンジは、戦略からクリエイティブ、実務運用までを一気通貫で支援する採用パートナーです。分断されがちな採用活動をひとつの意志に統合し、企業の採用成果を実現します。",
+        "lang": "ja",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-24"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "\"Every company has a reason to be chosen\" runs from the hero line to the red manifesto, but the whale over Tokyo is striking without being clearly tied to recruitment."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The edge-to-edge condensed headline, stepped text bars and numbered service strip are deliberate, though the laurel badges crowd the title and the floating CTA butts against the last text bar."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The hard cut from a dusk film still to pure red with ransom-strip copy is bold for an HR consultancy, but giant condensed type, laurel badges and red-black blocks are familiar devices."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, the one-line descriptor \"HR戦略コンサルティング × 採用クリエイティブ\" and the persistent CTA make the offer and next step clear, though the hero carries many competing items."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The red, black and white system holds across screens two and three, but the soft purple hero with its glassy nav feels like a different hand from the flat red sections."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: line-by-line text bars that flip from left to right alignment as the argument turns, and a CTA bar that inverts colour with its background."
+          }
+        },
+        "at": "2026-12-24T07:01:11.517Z"
+      },
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "siiimple-sullivanstreetbakery-com",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/sullivan-street-bakery/",
+      "link": "https://www.sullivanstreetbakery.com/",
+      "title": "Sullivan Street Bakery",
+      "publishedAt": "2026-12-24T00:56:00.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "rejected",
+      "reason": "Veto broken: A large \"It's Panettone Season!\" pop-up with a near-opaque white overlay covers the homepage on all three screens, washing out the bread slideshow and navigation behind it so the site's own design cannot be seen.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-24T07:01:11.517Z"
+      },
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "onepagelove-logo-daartlab-com",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/da-art-lab-identity",
+      "link": "https://logo.daartlab.com/",
+      "title": "Dā Art Lab Identity",
+      "publishedAt": "2026-12-22T11:26:18.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "rejected",
+      "reason": "Veto broken: A \"Made to be heard.\" sound-choice pop-up covers the centre of the dimmed artwork on all three screens and the page never moves past it, so the identity work cannot be seen; the scene also fills only the top-left quarter of the window, with the rest black, which may be a rendering or capture fault worth a retry after dismissing the pop-up.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "broken"
+        ],
+        "scores": {},
+        "at": "2026-12-24T07:01:11.517Z"
+      },
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "minimalgallery-lenorarigoni-co",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/lenora-rigoni/",
+      "link": "https://lenorarigoni.co/",
+      "title": "Lenora Rigoni",
+      "publishedAt": "2026-12-24T03:57:23.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "rejected",
+      "reason": "Score 26/45 → reject, below the floor on originality. Weakest: originality 2 (A familiar minimal portfolio formula: small sans on white, an availability dot, UI screens over campaign photos, a project carousel and a résumé table.); concept 3 (Quiet restraint suits a designer for The Row and similar fashion clients, but no single idea runs through the page; another minimalist designer's name could be swapped in.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 26,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Quiet restraint suits a designer for The Row and similar fashion clients, but no single idea runs through the page; another minimalist designer's name could be swapped in."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Small type, generous white space and well-art-directed project images, undercut by stray backslashes in the live copy (\"fashion\\'s\", \"The Row\\'s\") and slightly mismatched column edges."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A familiar minimal portfolio formula: small sans on white, an availability dot, UI screens over campaign photos, a project carousel and a résumé table."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The intro says who she is and what she does at once, followed by clients, named project tabs, case study links and a dated experience list."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The white, black and grey palette holds throughout, but the carousel section switches to a different sans from the Helvetica-style text around it."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Project names doubling as carousel navigation, and interface screens set over tonal campaign photography, are useful but well-known moves."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-24T07:01:11.517Z"
+      },
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "mindsparkle-tree-arecibo-studio",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/treearecibostudio",
+      "link": "https://tree.arecibo.studio/",
+      "title": "Tree.Arecibo.Studio",
+      "publishedAt": "2026-12-23T06:00:00.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: craft 3 (The opening screen is precise, with hairline type passing behind a softly grained 3D form, but in screens 2 and 3 the interface sits at about quarter size in the top-left corner with illegibly small text.); hierarchy 3 (The sculpture and giant wordmark lead at once, but 'Click to begin' is small and the opening screen never says you will be making a tree from words.)",
+      "draft": {
+        "id": "tree-arecibo",
+        "name": "Tree.Arecibo.Studio",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://tree.arecibo.studio/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把输入的文字变成一棵抽象的树，再做成可以保存和分享的海报。素材：开场是超大细体字 \"tree.arecibo studio\"，中间立着灰白立体树，左侧 \"Click to begin\" → 工具界面保留同一棵树，左边是文字输入框、两排彩色圆点和 \"Save poster\"、\"Share poster\" 按钮，右边是小字说明。手法：用圆柱、圆环和锥形杯等简单几何体沿中轴叠成树，表面带细颗粒和柔和明暗；模型压在极细的大字前面，靠遮挡和粗细反差拉出纵深，全场只用黑、白、灰，彩色只留给小圆点。",
+          "en": "Idea: Turn typed words into an abstract tree, then into a poster to save and share. Elements: Opening with giant thin \"tree.arecibo studio\", a pale 3D tree and \"Click to begin\" → tool view with the same tree, a text field, two rows of colour dots, \"Save poster\" and \"Share poster\", small notes at right. Technique: Simple solids stacked on one axis, with fine grain and soft shading; the model overlaps hairline type for depth, and only the dots carry colour."
+        },
+        "application": {
+          "zh": "节日互动页或品牌小工具：让一个哑光立体物件压住超大细体字，用遮挡做出纵深，再以可保存的海报收尾。",
+          "en": "Seasonal microsites or brand toys: overlap oversized hairline type with one matte 3D object for depth, then end on a poster people can save."
+        },
+        "publisher": "Tree.Arecibo.Studio",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-24",
+        "addedAt": "2026-12-24T07:01:11.517Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://mindsparklemag.com/website/treearecibostudio"
+      },
+      "draftPreview": {
+        "image": "https://tree.arecibo.studio/link-preview.jpg",
+        "title": "Turn your words into a tree",
+        "description": "Type a few words and spin them into a tree. Make, print and share your own poster.",
+        "lang": "en",
+        "fetchedAt": "2026-12-24"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "One clear idea, words become a tree, is carried by a single stacked-solid sculpture, though the link between letters and shapes is not explained on the first screen."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The opening screen is precise, with hairline type passing behind a softly grained 3D form, but in screens 2 and 3 the interface sits at about quarter size in the top-left corner with illegibly small text."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "An abstract totem of cylinder, torus and tapered cup stands in for a tree, far from the usual festive imagery or a template layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The sculpture and giant wordmark lead at once, but 'Click to begin' is small and the opening screen never says you will be making a tree from words."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "Black ground, white type and the same grey model carry through, but the tool screen's scale collapses and leaves most of the window empty."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: a matte 3D object overlapping oversized hairline type, and a text input that ends in a poster to save or share."
+          }
+        },
+        "at": "2026-12-24T07:01:11.517Z"
+      },
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "id": "csswinner-one-humanisedigital-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/one-by-humanise-digital/19648/",
+      "link": "https://one.humanisedigital.com/",
+      "title": "One. by Humanise Digital",
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "pending"
+    },
+    {
+      "id": "minimalgallery-tommu-services",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/tom-mussak/",
+      "link": "https://tommu.services/",
+      "title": "Tom Mussak",
+      "publishedAt": "2026-12-23T03:58:37.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "pending"
+    },
+    {
+      "id": "mindsparkle-greenlock-io",
+      "source": "mindsparkle",
+      "sourceName": "Mindsparkle Mag",
+      "url": "https://mindsparklemag.com/website/greenlock",
+      "link": "https://www.greenlock.io/",
+      "title": "Greenlock",
+      "publishedAt": "2026-12-22T06:00:00.000Z",
+      "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "pending"
     }
   ],
-  "updatedAt": "2026-12-21T07:00:54.015Z"
+  "updatedAt": "2026-12-24T07:01:11.517Z"
 }
