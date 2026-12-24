@@ -50,3 +50,9 @@ Each ran through the normal `threads-publish.mjs` screening on a one-row copy of
 ## Il Capo Production
 
 The site is up, but its server drops requests by how the client describes itself. `curl` with its own user agent gets HTTP 200. Any request with a `Mozilla/5.0 …` user agent that we tried, including ours, has its connection closed, which `fetch` reports as "fetch failed". This looks like bot filtering, so nothing was changed to get around it. The row stays pending.
+
+## Checks
+
+- Website unit tests: 348 passed, plus 42 in `site-capture.test.mjs`. The build passed.
+- Landing suite, installed Chrome, split over three processes: 168 of 173 passed, and the lab budget was held back. The five that failed there passed when run alone, as did the budget test. One had failed because it expects the default port; the others are put down to the loaded machine, which was not proven.
+- Home script size (gzip): 115.4 KB in English, 116.1 KB in Chinese; the limit is 120 KB.
