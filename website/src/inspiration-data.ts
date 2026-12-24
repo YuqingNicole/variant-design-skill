@@ -16962,6 +16962,43 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/audienceful/"
+  },
+  {
+    "id": "x-ianneo_ai-412739",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Subscription calendar: tear to next month, and the total rolls with it",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/ianneo_ai/status/2135603363899412739",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把每月的订阅扣费放进一本撕页日历，哪天扣、扣谁、一共多少，一页看清。素材：①顶部大字金额“$58.97 · Remaining this month”；②带金属线圈的月历，Notion、Spotify、Figma、Netflix 等应用图标直接占住扣费那天，日期缩到右下角，已扣的带小勾，今天是黑色圆点；③下方“Upcoming”列表，按日期写着应用和金额。手法：点右箭头，镜头推近，十二月那页从底边卷起、翻过线圈，露出一月；随后金额逐位滚动到 $73.96，说明换成“Due in January”，镜头拉回，列表也换成一月的扣费。5 秒，无声。",
+      "en": "Idea: Put monthly subscription charges on a tear-off calendar, so one page shows which day, which app and how much in all. Elements: ① a large total, \"$58.97 · Remaining this month\"; ② a wire-bound month where app icons (Notion, Spotify, Figma, Netflix) take over their billing days, the date shrunk to a corner, a small tick once paid, today a black dot; ③ an \"Upcoming\" list of apps and amounts by date. Technique: tap the right arrow and the view zooms in as the December page curls up from its bottom edge and over the rings to show January; the total then rolls digit by digit to $73.96, its label becomes \"Due in January\", and the view pulls back to January's list. 5 s, silent."
+    },
+    "application": {
+      "zh": "记账、订阅管理和账单类应用：把扣费标在日历上，翻月时让总额和列表跟着一起变，用户能提前看到下个月要付多少",
+      "en": "Budgeting, subscription and billing apps: mark charges on a calendar and let the total and list change with the month, so users see next month's bill early"
+    },
+    "publisher": "Ian (伊恩) (@ianneo_ai)",
+    "kind": "social-post",
+    "designer": "Maksym Kunytsia (@marten_maxxx)",
+    "checkedAt": "2026-12-23",
+    "addedAt": "2026-12-23T09:15:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2135603363899412739",
+      "author": "Ian (伊恩)",
+      "handle": "ianneo_ai",
+      "date": "2026-12-23",
+      "lang": "zh",
+      "text": "如果会员扣费做成这样，你还会忘取消白白扣钱吗",
+      "hasMedia": true
+    }
   }
 ];
 
