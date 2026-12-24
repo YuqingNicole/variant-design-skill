@@ -111,7 +111,19 @@ async function openPage(client, viewport) {
   const quiet = async (ms, max) => { const end = Date.now() + max; while (Date.now() < end && (inflight.size > 2 || Date.now() - changed < ms)) await sleep(100); };
   const evaluate = async expression => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value;
   const loaded = () => new Promise(resolve => { const off = client.on(({ method, sessionId: from }) => { if (from === sessionId && method === 'Page.loadEventFired') { off(); resolve(); } }); });
-  return { targetId, send, quiet, evaluate, loaded };
+  // One screenshot at a time. A scaled clip (the quarter-size probes) resizes what Chrome paints until it is done, so a second
+  // screenshot sent meanwhile came out at that scale in the top-left corner with the rest black: a probe that ran past its
+  // limit on a busy machine did this to Dā Art Lab and Tree.Arecibo (#514). A screenshot waits until the one before is finished;
+  // a probe is given up after `ms` (its result is unknown, null) and is not even asked for while an abandoned one still runs.
+  let last = Promise.resolve(), running = 0;
+  const shot = (params = {}) => {
+    running++;
+    const run = last.then(() => send('Page.captureScreenshot', { format: 'png', ...params })).finally(() => { running--; });
+    last = run.catch(() => {});
+    return run;
+  };
+  const probe = async (clip, ms) => (running ? null : (await within(shot({ clip }).catch(() => null), ms)) ?? null);
+  return { targetId, send, quiet, evaluate, loaded, shot, probe, idle: () => last };
 }
 
 // The scroll position a visitor would see, whether the window or an inner container scrolls.
@@ -260,13 +272,13 @@ const bigCanvas = `(() => { let best = null; for (const c of document.querySelec
 // A full-screen entry gate ("Enter with sound / Without", "Skip intro", "Explore") hides the site on every screen (Rinat Seif,
 // #356). This finds its button: short text that is only an entry word, inside a fixed or absolute layer that covers the window,
 // or on a page that does not scroll yet, with few other things to click. The silent or plain choice wins over the others.
-// Links to other pages are never chosen. Returns the button's centre and text, or null.
+// Links to other pages or windows are never chosen. Returns the button's centre and text, or null.
 const gate = `(() => {
   const vw = innerWidth, vh = innerHeight, entry = /^(enter|enter (the )?(site|website|experience)|enter without (sound|audio|music)|without( sound| audio| music)?|no (sound|audio|music)|sound off|mute|silent|skip|skip intro|start|explore|continue|begin|进入|进入网站|跳过|开始|探索|静音进入)$/;
   const quiet = /without|no (sound|audio|music)|sound off|mute|silent|skip|跳过|静音/;
   const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw && s.visibility !== 'hidden' && Number(s.opacity) > 0.05; };
   const clickable = el => el.matches('a[href], button, [role=button], [onclick], input[type=button], input[type=submit]') || getComputedStyle(el).cursor === 'pointer';
-  const elsewhere = el => { const a = el.closest('a[href]'); if (!a) return false; const h = a.getAttribute('href'); if (/^(#|javascript:)/i.test(h)) return false; try { const u = new URL(a.href); return u.origin !== location.origin || u.pathname !== location.pathname; } catch { return false; } };
+  const elsewhere = el => { const a = el.closest('a[href]'); if (!a) return false; if (a.target && a.target !== '_self') return true; const h = a.getAttribute('href'); if (/^(#|javascript:)/i.test(h)) return false; try { const u = new URL(a.href); return u.origin !== location.origin || u.pathname !== location.pathname; } catch { return false; } };
   const scrolls = (document.scrollingElement?.scrollHeight ?? 0) > vh * 1.2 && !['hidden', 'clip'].includes(getComputedStyle(document.documentElement).overflowY) && !['hidden', 'clip'].includes(getComputedStyle(document.body).overflowY);
   const layer = el => { for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p), r = p.getBoundingClientRect(); if (['fixed', 'absolute', 'sticky'].includes(s.position) && r.width >= vw * 0.9 && r.height >= vh * 0.9) return p; } return null; };
   const targets = [...document.querySelectorAll('body *')].slice(0, 5000).filter(el => clickable(el) && visible(el));
@@ -318,6 +330,77 @@ const consent = `(() => {
   }
   return null;
 })()`;
+// Other layers that cover the page: a promo, newsletter or season pop-up (Sullivan Street Bakery's "It's Panettone Season!" under a
+// near-opaque white backdrop) or a sound choice (Dā Art Lab's "Enter with sound / Just look"); both sites were vetoed as broken for
+// them (#514). `overlay` finds the layer over the middle of the window (a dialog, or a window-sized fixed layer that has a
+// see-through backdrop or is named as a pop-up, so a page built inside a fixed wrapper is not one) and the control that closes it:
+// the silent choice first, then a close word or ×, then a control named close without any text. Never chosen: anything that offers
+// sound, a link to another page or window, a submit button. Returns { text, x, y } to click, { escape: true } for a layer with no such
+// control, or null when nothing covers the page. Each control and each layer's Escape is offered once, so a stubborn layer ends the loop.
+const overlay = `(() => {
+  const vw = innerWidth, vh = innerHeight, tried = Symbol.for('site-capture-tried');
+  const parent = el => el.parentElement ?? el.getRootNode()?.host ?? null;
+  const inside = (el, box) => { for (let p = el; p; p = parent(p)) if (p === box) return true; return false; };
+  const top = (x, y) => { let el = document.elementFromPoint(x, y); while (el?.shadowRoot) { const deeper = el.shadowRoot.elementFromPoint(x, y); if (!deeper || deeper === el) break; el = deeper; } return el; };
+  const alpha = c => { const m = /rgba?\\(([^)]+)\\)/.exec(c); if (!m) return 1; const a = m[1].split(/[ ,/]+/).filter(Boolean)[3]; return a == null ? 1 : Number(a); };
+  const covers = el => { const r = el.getBoundingClientRect(); return r.width >= vw * 0.9 && r.height >= vh * 0.9 && r.top <= vh * 0.05 && r.left <= vw * 0.05; };
+  const veil = el => { if (!covers(el)) return false; const s = getComputedStyle(el), a = alpha(s.backgroundColor); return (a > 0.05 && a < 1) || (a === 1 && Number(s.opacity) > 0.05 && Number(s.opacity) < 1) || (s.backdropFilter && s.backdropFilter !== 'none'); };
+  const named = /(^|[^a-z])(modal|pop-?up|popup|lightbox|newsletter|promo|interstitial|overlay)([^a-z]|$)/i, nameOf = el => (el.id + ' ' + (el.getAttribute('class') ?? '')).replace(/([a-z])([A-Z])/g, '$1 $2');
+  let box = null;
+  for (let p = top(vw / 2, vh / 2); p && p !== document.body && p !== document.documentElement; p = parent(p)) {
+    const dialog = p.matches('dialog[open], [role=dialog], [role=alertdialog], [aria-modal=true]');
+    if (dialog || (getComputedStyle(p).position === 'fixed' && covers(p) && (named.test(nameOf(p)) || veil(p) || [...p.querySelectorAll('*')].slice(0, 500).some(veil)))) box = p;
+  }
+  if (!box) return null;
+  window[Symbol.for('site-capture-layer')] = box;
+  const sound = /sound|audio|music|サウンド|音声|音楽|音あり|声音|音乐|音樂/i;
+  const silent = /\\b(without|no|mute|muted|silent|silently)\\b.*|\\b(sound|audio|music) off\\b|音なし|無音|サウンドなし|サウンドオフ|静音|无声|無聲/i;
+  const quiet = /^(continue |enter |browse |view |explore |proceed )?(the site |site )?(without|with no|no) (the )?(sound|audio|music)$|^(enter |continue |browse )?(muted|silent|silently|in silence)$|^(sound|audio|music) off$|^(mute|without|just look|just looking|just browse|just browsing)$|^(音なし|無音|サウンドなし|サウンドオフ|静音|静音进入|无声)(で(見る|入る|続ける|進む))?$/;
+  const shut = /^(close|close (this|the)? ?(dialog|modal|pop ?up|window|overlay|banner|message|newsletter)|dismiss|no thanks|no thank you|no thanks .{0,30}|not now|maybe later|later|remind me later|skip|skip for now|x|閉じる|とじる|スキップ|あとで|後で|今はしない|关闭|關閉|跳过|跳過|不用了|不了 谢谢|稍后|稍后再说|닫기|schließen|nein danke|fermer|non merci|cerrar|no gracias|chiudi|no grazie|sluiten|fechar)$/;
+  const loud = /^(yes|ok|okay|play|start|listen|listen .*|play .*|on|turn .*|enable.*|unmute.*|allow.*|はい|再生|开始|播放|是|好)$/;
+  const label = el => (el.innerText || el.value || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim().replace(/\\s+/g, ' ');
+  const words = raw => (/^[×✕✖✗╳⨯⨉]$/.test(raw) ? 'close' : raw.toLowerCase().replace(/['’]/g, '').replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim());
+  const elsewhere = el => { const a = el.closest('a[href], area[href]'); if (!a) return false; if (a.target && a.target !== '_self') return true; const h = a.getAttribute('href'); if (/^(#|javascript:)/i.test(h)) return false; try { const u = new URL(a.href); return u.origin !== location.origin || u.pathname !== location.pathname || u.search !== location.search; } catch { return true; } };
+  const submits = el => { const b = el.closest('button, input'); return Boolean(b?.form && b.form.method !== 'dialog' && ['submit', 'image'].includes(b.type)); };
+  const native = 'a[href], button, [role=button], [onclick], input[type=button], input[type=submit]';
+  // An icon that only inherits the pointer from a labelled button is that button's, so it is not a control of its own.
+  const control = el => el.matches(native) || (getComputedStyle(el).cursor === 'pointer' && !(parent(el) && inside(el, box) && el !== box && (parent(el).closest(native) || getComputedStyle(parent(el)).cursor === 'pointer')));
+  const roots = [box]; if (box.shadowRoot) roots.push(box.shadowRoot);
+  for (let i = 0; i < roots.length && roots.length < 50; i++) for (const el of roots[i].querySelectorAll('*')) if (el.shadowRoot) roots.push(el.shadowRoot);
+  const found = [];
+  for (const el of roots.flatMap(r => [...r.querySelectorAll('*')]).slice(0, 5000)) {
+    if (!control(el) || el.matches(':disabled') || el.getAttribute('aria-disabled') === 'true') continue;
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (!(r.width > 0 && r.height > 0 && x > 0 && y > 0 && x < vw && y < vh) || getComputedStyle(el).visibility === 'hidden') continue;
+    const hit = top(x, y); // what a click there would reach
+    if (!hit || !inside(hit, el)) continue;
+    const raw = label(el), text = words(raw);
+    found.push({ el, x: Math.round(x), y: Math.round(y), raw, text, plays: sound.test(raw) && !silent.test(text), off: elsewhere(el) || submits(el) });
+  }
+  const choice = found.filter(c => c.text && !c.off), offers = found.some(c => c.plays);
+  let best = null;
+  for (const c of found) {
+    if (c.off || c.plays || c.el[tried]) continue;
+    const icon = !c.text && /(^|[^a-z])(close|dismiss)([^a-z]|$)/i.test([c.el, ...c.el.children].map(e => nameOf(e) + ' ' + (e.getAttribute('data-testid') ?? '') + ' ' + (e.getAttribute('data-icon') ?? '')).join(' '));
+    // In a choice of two where one offers sound, the other is the silent one, whatever it is called, unless its words could play.
+    const other = offers && choice.length === 2 && c.text && c.text.length <= 40 && !loud.test(c.text);
+    const score = quiet.test(c.text) ? 4 : shut.test(c.text) ? 3 : icon ? 2 : other ? 1 : 0;
+    if (score && (!best || score > best.score)) best = { ...c, score };
+  }
+  if (best) { best.el[tried] = true; return { text: best.raw || 'close icon', x: best.x, y: best.y }; }
+  if (box[tried]) return null;
+  box[tried] = true;
+  return { escape: true };
+})()`;
+// Whether the layer `overlay` last returned a control for no longer covers the middle of the window.
+const overlayGone = `(() => {
+  const box = window[Symbol.for('site-capture-layer')];
+  if (!box?.isConnected) return true;
+  let el = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+  while (el?.shadowRoot) { const deeper = el.shadowRoot.elementFromPoint(innerWidth / 2, innerHeight / 2); if (!deeper || deeper === el) break; el = deeper; }
+  for (let p = el; p; p = p.parentElement ?? p.getRootNode()?.host ?? null) if (p === box) return false;
+  return true;
+})()`;
 // Consent layers often lock the page's scrolling (overflow: hidden on html or body, or a body fixed at -scrollY) and some do
 // not let go once accepted. After a consent click, `unlock` lifts a lock that is still there, unless the page scrolls its own
 // way (fullPage.js and its kin lock the window on purpose), has no more than a screen to scroll, or still shows another open layer
@@ -356,7 +439,8 @@ const unlock = `(() => {
 // loaded by then (`late: true`). Only a browser that stops answering fails the capture, `hang` ms after the budget.
 // `startup`: how long Chrome may take to open its DevTools port, per attempt (see launch).
 // `consent`: the texts of the cookie-consent buttons clicked before the first screen (empty when there was none); `unlocked`:
-// whether a scroll lock was lifted after that click. `gate`: the text of the entry-gate button clicked once before the first screen, or null. `canvas`: for a page whose first
+// whether a scroll lock was lifted after that click. `closed`: what closed the other layers that covered the page (see
+// `overlay`), before the first screen or between screens: a button's text, 'close icon' or 'Escape'. `gate`: the text of the entry-gate button clicked once before the first screen, or null. `canvas`: for a page whose first
 // screen is mostly a canvas, whether it had drawn when shot ('drawn', or 'blank' when `paint` ms ran out), else null.
 // `loader`: null when the first screen showed the site; when it showed only a loader, an intro or nothing (`loaderOnly`), the
 // capture waits for the network to go idle (up to `idle` ms), moves the mouse and waits `linger` ms more, once, on top of the
@@ -366,7 +450,7 @@ const unlock = `(() => {
 // (see blankScreen and the loop below); a screen the retry scrolled on to find keeps its later offset in `offsets`. A capture
 // with any blank screen is not scored either. `further`: the screens that retry scrolled on to reach (more than one screen
 // height below the one above), so the screening prompt can say why.
-export async function captureScreens(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4 } = {}) {
+export async function captureScreens(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4, probe = 5000 } = {}) {
   sweep();
   const browser = await launch({ chrome, viewport, args, startup });
   let client, timer, late = false;
@@ -402,7 +486,7 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     };
     const looksLoading = async () => {
       const dom = await measure(veil);
-      const shot = await within(page.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, ...viewport, scale: 0.25 } }).catch(() => null), 5000);
+      const shot = await page.probe({ x: 0, y: 0, ...viewport, scale: 0.25 }, probe);
       let share = null;
       try { if (shot?.data) share = ink(decodePng(Buffer.from(shot.data, 'base64'))); } catch {}
       return dom && typeof share === 'number' ? loaderOnly(dom, share) : null; // null: the page did not answer, so unknown
@@ -428,13 +512,34 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       if (clicked && await measure(unlock)) unlocked = true; // only after a click in this pass
     };
     await dismiss();
+    // Real mouse input at a point, once no screenshot holds the page at another scale.
+    const press = async ({ x, y }) => {
+      await within(page.idle(), 5000);
+      await input('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      for (const type of ['mousePressed', 'mouseReleased']) await input('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    };
+    const closed = [];
+    const clear = async () => {
+      let worked = 0;
+      for (let n = 0; n < 4; n++) {
+        const hit = await measure(overlay);
+        if (!hit) break;
+        if (hit.escape) for (const type of ['keyDown', 'keyUp']) await input('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+        else await press(hit);
+        await page.quiet(400, budget(3000)); await wait(800);
+        // Recorded only when the layer it was aimed at is gone from the middle of the window.
+        if (await measure(overlayGone)) { closed.push(hit.escape ? 'Escape' : hit.text); worked++; }
+      }
+      if (worked && await measure(unlock)) unlocked = true;
+      return worked > 0;
+    };
+    await clear();
     // An entry gate is clicked once, at its centre with real mouse input, and the page gets the intro time again.
     const door = await measure(gate);
     if (door) {
-      await input('Input.dispatchMouseEvent', { type: 'mouseMoved', x: door.x, y: door.y });
-      for (const type of ['mousePressed', 'mouseReleased']) await input('Input.dispatchMouseEvent', { type, x: door.x, y: door.y, button: 'left', clickCount: 1 });
+      await press(door);
       await page.quiet(500, budget(4000)); await within(page.evaluate(settled), budget(3000)); await wait(intro);
-      await dismiss(); // a consent layer can open behind the gate
+      await dismiss(); await clear(); // a consent layer or a pop-up can open behind the gate
     }
     // A canvas scene (WebGL on SwiftShader is slow) is shot once it shows more than one flat colour, within `paint` ms.
     const area = await measure(bigCanvas);
@@ -442,7 +547,7 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     if (area) {
       const scale = Math.min(1, 96 / area.width), end = Date.now() + budget(paint);
       for (;;) {
-        const shot = await within(page.send('Page.captureScreenshot', { format: 'png', clip: { ...area, scale } }).catch(() => null), 5000);
+        const shot = await page.probe({ ...area, scale }, probe);
         canvas = shot?.data && drawn(decodePng(Buffer.from(shot.data, 'base64'))) ? 'drawn' : 'blank';
         if (canvas === 'drawn' || Date.now() + 500 >= end) break;
         await sleep(500);
@@ -458,7 +563,7 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       const dom = await measure(view);
       // A clip is in page coordinates, so it starts where the window has scrolled to.
       const metrics = await within(page.send('Page.getLayoutMetrics').catch(() => null), 3000), at = metrics?.cssVisualViewport;
-      const shot = at && await within(page.send('Page.captureScreenshot', { format: 'png', clip: { x: at.pageX, y: at.pageY, ...viewport, scale: 0.25 } }).catch(() => null), 5000);
+      const shot = at && await page.probe({ x: at.pageX, y: at.pageY, ...viewport, scale: 0.25 }, probe);
       let screen = null;
       try { if (shot?.data) screen = field(decodePng(Buffer.from(shot.data, 'base64'))); } catch {}
       return dom && screen ? blankScreen(dom, screen) : null;
@@ -472,11 +577,13 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
         // Only a measured standstill earns another try; an unknown result is recorded as unknown, without moving again.
         let now, step;
         for (const move of [wheel, wheel, pageDown]) {
+          await clear(); // a pop-up on a timer or on scroll would hold the page and cover the screen
           await move(); await rest();
           now = await where(); step = moved(here, now);
           if (step !== false) break;
         }
         went.push(step); here = now;
+        await clear();
         // A blank screen is retried once: the network goes idle and the page gets `linger` ms (lazy content), then, if still
         // blank, the page is scrolled on, up to `onward` screens, for content revealed further down (a scroll-pinned timeline
         // that fades one section out long before the next fades in). A screen still blank is shot as it is and reported.
@@ -498,15 +605,15 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
         }
       } else went.push(null);
       offsets.push(here?.offset ?? null);
-      shots.push((await page.send('Page.captureScreenshot', { format: 'png' })).data);
+      shots.push((await page.shot()).data);
     }
     const sheet = await openPage(client, { width: viewport.width, height: sheetHeight(screens, viewport) });
     const { frameTree } = await sheet.send('Page.getFrameTree');
     await sheet.send('Page.setDocumentContent', { frameId: frameTree.frame.id, html: sheetHtml(shots, viewport) });
     await sheet.evaluate(`Promise.all([...document.images].map(i => i.decode()))`);
-    const { data } = await sheet.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+    const { data } = await sheet.shot({ captureBeyondViewport: false });
     await fs.writeFile(file, Buffer.from(data, 'base64'));
-    return { file, offsets, moved: went, late, gate: door?.text ?? null, consent: accepted, unlocked, canvas, loader, blank, further };
+    return { file, offsets, moved: went, late, gate: door?.text ?? null, consent: accepted, unlocked, closed, canvas, loader, blank, further };
   })();
   try {
     return await Promise.race([work, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Chrome stopped answering (capture ran past ${(timeout + retry + hang) / 1000}s)`)), timeout + retry + hang); })]);

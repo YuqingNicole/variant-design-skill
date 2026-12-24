@@ -440,3 +440,80 @@ document.getElementById('CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll')
     assert.deepEqual([consent, unlocked], [['Allow all'], false]);
   });
 });
+
+// Other layers over the page (#514): Sullivan Street Bakery's season pop-up and Dā Art Lab's sound choice. The hero turns magenta when
+// the right control was used and yellow when one that must never be pressed was.
+const wrong = `document.getElementById('hero').style.background = 'rgb(255,255,0)'`;
+const modal = inner => `<div id="layer" class="MuiModal-root" style="position:fixed;inset:0;z-index:9"><div style="position:fixed;inset:0;background:rgba(255,255,255,.9)"></div><div style="position:relative;margin:150px auto;width:700px;height:400px;background:#fff">${inner}</div></div>`;
+const shuts = `document.querySelector('.shut').addEventListener('click', () => { document.getElementById('layer').remove(); document.body.style.overflow = ''; ${consented}; }); document.querySelectorAll('.wrong').forEach(el => el.addEventListener('click', () => { ${wrong}; }));`;
+const seen = visits => visits.filter(u => u !== '/favicon.ico');
+
+test('a promo pop-up under a near-opaque backdrop is closed by its unlabelled icon, not by its offer', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(modal(`<svg class="shut" role="button" aria-hidden="true" data-testid="medium-close" style="position:absolute;top:10px;right:10px;width:24px;height:24px;cursor:pointer"><path d="M2 2 22 22M22 2 2 22" stroke="#000"/></svg>
+<h3>It's Panettone Season!</h3><button type="button" class="wrong">Give the gift of panettone</button> <a href="/shop">Shop now</a>`), `document.body.style.overflow = 'hidden'; ${shuts}`);
+  await shoot(html, ({ closed, consent, offsets, png, visits }) => {
+    assert.deepEqual([closed, consent], [['close icon'], []]);
+    assert.deepEqual(offsets, [0, 800, 1600]);
+    assert.deepEqual(middle(png, 0), [255, 0, 255]);
+    assert.deepEqual(seen(visits), ['/']);
+  });
+});
+
+test('a pop-up is closed by its words or its ×, in Japanese too', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  for (const label of ['No, thanks', '×', '閉じる']) {
+    await shoot(withConsent(modal(`Join our newsletter <button type="button" class="wrong">Sign up</button> <button type="button" class="shut">${label}</button>`), shuts), ({ closed, png }) => {
+      assert.deepEqual(closed, [label]); assert.deepEqual(middle(png, 0), [255, 0, 255], label);
+    });
+  }
+});
+
+for (const [loud, silent] of [['Enter with sound', 'Just look'], ['Turn sound on', 'Continue without sound'], ['With music', 'Browse the work']]) {
+  test(`a sound choice is entered without sound: ${silent}`, { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+    const html = withConsent(`<header style="position:fixed;top:0;right:0;z-index:1"><button class="wrong" aria-label="Play music">♫</button><a href="/studio" aria-label="Close" title="Close">x</a></header>
+<div id="layer" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:rgba(0,0,0,.6)"><div style="background:#fff;padding:60px"><h2>Made to be heard.</h2>
+<button type="button" class="wrong">${loud}</button><button type="button" class="shut">${silent}</button></div></div>`, shuts);
+    await shoot(html, ({ closed, png, visits }) => {
+      assert.deepEqual(closed, [silent]);
+      assert.deepEqual(middle(png, 0), [255, 0, 255], `${silent}: entered without sound`);
+      assert.deepEqual(seen(visits), ['/']);
+    });
+  });
+}
+
+const none = `document.querySelectorAll('.wrong').forEach(el => el.addEventListener('click', () => { ${wrong}; }));`;
+for (const [what, html] of [
+  ['sound, a link elsewhere or to a new window, or a submit button', withConsent(modal('This page has music. <button type="button" class="wrong">Play with sound</button> <button type="button" class="wrong">OK</button> <a href="/shop">Close</a> <a href="#" target="_blank">Skip</a> <form action="/join"><button class="wrong">No thanks</button></form>'), none)],
+  ['an age gate\'s No', withConsent(modal('Are you over 18? <button type="button" class="wrong">Yes</button> <button type="button" class="wrong">No</button>'), none)],
+  ['a Close on a page built inside a fixed wrapper', withConsent('<div style="position:fixed;inset:0"><p style="margin-top:380px;text-align:center">The site itself</p><button type="button" class="wrong">Close</button></div>', none)],
+]) test(`the pop-up closer never presses ${what}`, { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  await shoot(html, ({ closed, gate, png, visits }) => {
+    assert.deepEqual([closed, gate], [[], null]);
+    assert.deepEqual(seen(visits), ['/']);
+    // The hero is red, seen through a 90% white backdrop as (255, 230, 230); a wrong press makes it yellow, (255, 255, 230).
+    const [, g, b] = png.at(1200, 700); assert.ok(Math.abs(g - b) <= 5, `nothing was pressed (${png.at(1200, 700)})`);
+  });
+});
+
+test('a pop-up with no close control is closed with Escape, and one that opens on scroll is closed before the next screen', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const escape = withConsent(modal('Winter hours'), `addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('layer')?.remove(); ${consented}; } });`);
+  await shoot(escape, ({ closed, png }) => { assert.deepEqual(closed, ['Escape']); assert.deepEqual(middle(png, 0), [255, 0, 255]); });
+  const late = withConsent(modal('Subscribe <button type="button" class="shut">Maybe later</button>').replace('z-index:9', 'z-index:9;display:none'), `${shuts} addEventListener('scroll', () => { const l = document.getElementById('layer'); if (l) l.style.display = 'block'; });`);
+  await shoot(late, ({ closed, offsets, png }) => {
+    assert.deepEqual([closed, offsets], [['Maybe later'], [0, 800, 1600]]);
+    assert.deepEqual(middle(png, 0), [255, 0, 0]); assert.deepEqual(middle(png, 1), [0, 160, 0]); assert.deepEqual(middle(png, 2), [0, 0, 255]);
+  });
+});
+
+// Dā Art Lab and Tree.Arecibo (#514) came out at a quarter of their size in the top-left corner, the rest black: a quarter-scale probe given
+// up on a busy machine was still running when the screen was shot. `probe: 1` gives up on every probe at once.
+test('a probe that is given up does not shrink the screen shot after it', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = `<!doctype html><body style="margin:0;height:100vh;overflow:hidden;background:rgb(0,0,255)"><canvas width="1280" height="800" style="position:fixed;inset:0"></canvas><script>
+const c = document.querySelector('canvas').getContext('2d'); let n = 0; (function draw() { const end = performance.now() + 60; while (performance.now() < end); c.fillStyle = 'rgb(255,0,0)'; c.fillRect(0, 0, 1280, 800); c.fillStyle = '#fff'; c.fillRect(n++ % 200, 0, 100, 100); requestAnimationFrame(draw); })()</script></body>`;
+  const site = await serve((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(html); });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try {
+    const { file } = await captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, probe: 1, paint: 1000 });
+    const png = decodePng(await fs.readFile(file));
+    for (const n of [0, 1, 2]) assert.deepEqual([middle(png, n), png.at(1270, n * (VIEWPORT.height + GAP) + 790)], [[255, 0, 0], [255, 0, 0]], `screen ${n + 1} fills the window`);
+  } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+});
