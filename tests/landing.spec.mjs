@@ -410,9 +410,10 @@ test('inspiration thumbnails map each link\'s own preview, resized from the sour
  await stubPreviews(page,['linear']);
  // A short window keeps the load-more sentinel out of reach, so the first page and the fallback button can be checked.
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh/browse/web?sort=curated');
+ // The prerendered page is in the default order; its leads go once the page is live and the address's sort applies.
+ await hydrated(page);await expect(page.locator('.insp-lead')).toHaveCount(0);
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.web} 个参考`);// The web page also lists X videos; the thumbnail rules below are about its first website cards, which come first.
  const sites=page.locator('.inspiration-grid .insp-card:not(.insp-vcard)');await expect(sites).toHaveCount(pageSize);
-
  await expect(sites.locator('.insp-thumb-post')).toHaveCount(0);// Each is its published preview, or, without one, a typographic card: its note, large, and no picture.
  const bareSites=await sites.evaluateAll(cs=>cs.filter(c=>c.querySelector('.insp-say')).map(c=>c.querySelector('a').pathname.split('/').pop()));expect(bareSites.length).toBeGreaterThan(0);expect(bareSites.filter(id=>previews[id])).toEqual([]);
  await expect(sites.locator('div.insp-thumb')).toHaveCount(pageSize-bareSites.length);
