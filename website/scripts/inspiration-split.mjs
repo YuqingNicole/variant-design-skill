@@ -10,7 +10,8 @@ import { importTs } from './ts-module.mjs';
 import { rankLibrary, readScores } from './library-rank.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
-export const pageSize = 30;
+const { groupLeads, landscape, pageSize, perPage } = await importTs(path.join(src, 'feed-groups.ts'));
+export { groupLeads, pageSize, perPage };
 // What the tabs, counts, sort orders, topics, pack and prev/next order need without the record itself.
 // `rank`, `by` and `gallery` are the default Curated order's inputs, computed here at build time (scripts/library-rank.mjs).
 // `translations` keeps only the languages whose text is a draft (RFC-005 §3.5), so the browser can leave those references
@@ -24,16 +25,21 @@ const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
 const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-filters.ts'));
 const { visibleCollections } = await importTs(path.join(src, 'collections.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
-// page's one language, an X post's, a video's or a portfolio post's own fields, the made-with-AI flag its corner label reads, and a text card's colour swatches (`palette`, a site with no share image). The notes, the other language and the rest of the
+// page's one language, an X post's, a video's or a portfolio post's own fields, and the made-with-AI flag its corner label reads. The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
-export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 'palette'];
+export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai'];
 // The languages the home is served in, each with its fallback chain (src/i18n/locales.ts); a card carries the one text it shows.
 export const cardLocales = { zh: ['zh'], en: ['en', 'zh'] };
 // The focus line and a post's text come cut to what the card draws (src/card-text.ts, 2026-12-14): the full note ran to about
 // 420 characters a card and was most of the home's cards chunk. The grid cuts the full record the same way, so SSR agrees.
-const { cardFocus, cardPost } = await importTs(path.join(src, 'card-text.ts'));
+const { cardFocus, cardPost, cardTechnique, leadNote } = await importTs(path.join(src, 'card-text.ts'));
 const cutPost = p => p && typeof p.text === 'string' ? { ...p, text: cardPost(p.text) } : p;
-export const cardOf = (r, locale) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(cardLocales[locale].map(l => r.focus[l]).find(Boolean)) } });
+// `lead` adds the Technique part, which only a card that leads its group draws.
+const focusIn = (r, locale) => cardLocales[locale].map(l => r.focus[l]).find(Boolean);
+export const cardOf = (r, locale, lead = false) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...(lead ? { technique: cardTechnique(focusIn(r, locale), locale) ?? '' } : {}) });
+// The leads of a first page, as InspirationPage picks them.
+export const canLead = ({ media, previews }, locale) => r => landscape(media[r.id] ?? previews[r.id]) && leadNote(focusIn(r, locale));
+export const leadsOf = (part, locale) => new Set(groupLeads(part.items, canLead(part, locale)).leads);
 // A card's X media without its fetch date. It keeps both files: phones loop the small `feed` one, wider screens `video`
 // (src/XVideo.tsx); the second address costs the home about 0.26 KB gzip.
 export const cardMedia = ({ fetchedAt, ...m }) => m;
@@ -83,7 +89,7 @@ export function splitReferences(items, sectionOf, { previews = {}, media = {}, f
 export const moduleSource = part => `export const items=${JSON.stringify(part.items)};export const previews=${JSON.stringify(part.previews)};export const media=${JSON.stringify(part.media)};`;
 // A card's link preview is its picture and size; the title, description and date are for the detail, which has the full record.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
-export const cardsSource = (part, locale, summary = null) => moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale)), media: Object.fromEntries(Object.entries(part.media).map(([id, m]) => [id, cardMedia(m)])), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) }) + `export const summary=${JSON.stringify(summary)};`;
+export const cardsSource = (part, locale, summary = null) => { const leads = leadsOf(part, locale); return moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale, leads.has(r))), media: Object.fromEntries(Object.entries(part.media).map(([id, m]) => [id, cardMedia(m)])), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) }) + `export const summary=${JSON.stringify(summary)};`; };
 // `showDrafts` is the build's (vite.config.ts): production leaves draft translations off the home's first page and counts.
 export const libraryOptions = (pageOf, showDrafts) => { const onHome = r => !pageOf(r); return { onHome, listed: Object.fromEntries(Object.keys(cardLocales).map(l => [l, listedIn(l, showDrafts)])) }; };
 // The site-wide search index (src/global-search.ts, GlobalSearch.tsx): one compact record per reference with the text search

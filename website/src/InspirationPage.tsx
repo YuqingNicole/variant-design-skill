@@ -28,7 +28,8 @@ import { curatedOrder } from './curated-order';
 import { parseFilters, serializeFilters } from './filter-url';
 import { topicLinks } from './topic-links';
 import { isDraft, showDrafts } from './i18n/translations';
-import { cardFocus, cardPost } from './card-text';
+import { cardFocus, cardNote, cardPost, cardTechnique, leadNote, noteBlocks, repeatsName } from './card-text';
+import { groupLeads, landscape, pageSize, perPage } from './feed-groups';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
 type Item=Reference;
 // A video whose author says generative AI made a substantial part of it (frames, assets or the code that renders it) carries `ai: true`
@@ -61,7 +62,7 @@ const variantOf=(id:string)=>[...id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)
 // The home claim emphasises one word (docs/design-system.md §3): italic in English, the regular weight among thin Chinese.
 const marked=(text:string,word:string,language:Locale)=>{const i=text.indexOf(word);return i<0?text:<>{text.slice(0,i)}<em data-lang={language}>{word}</em>{text.slice(i+word.length)}</>};
 const m={originalPost:{zh:'原帖正文',en:'Original post'},withdrawnPack:{zh:'已撤下的参考',en:'Removed references'},withdrawnNote:{zh:'这件作品已撤下，不会进入参考指令；你的笔记仍保留在本地。',en:'This work was removed and is excluded from briefs. Your notes remain in this browser.'},authorized:{zh:'作者授权',en:'Author permission'},unknownReuse:{zh:'本站展示以外的使用权限',en:'rights beyond display on this site'},linkOnly:{zh:'仅链接',en:'Link only'},title:{zh:'AI 时代最好的设计灵感。',en:'The best design inspiration in the AI era.'},titleMark:{zh:'最好',en:'best'},motionNote:{zh:'动效是 Inspiration 里 Best practice 的一个筛选项。',en:'Motion is a filter within Best practice in Inspiration.'},refNav:{zh:'参考导航',en:'Reference navigation'},crumbs:{zh:'路径',en:'Breadcrumb'},breakdown:{zh:'拆解',en:'Breakdown'},bdChecked:{zh:'核对于',en:'Checked'},bdStructure:{zh:'页面怎么搭',en:'How the page is built'},bdMeasured:{zh:'实测',en:'Measured'},bdLearn:{zh:'最值得学的一个细节',en:'The detail most worth learning'},bdAvoid:{zh:'不建议照搬的一点',en:'What not to copy'},bdUnchecked:{zh:'只在桌面宽屏上看了页面结构和样式，没有在手机上看，也没有测交互、速度和无障碍。网站随时会改，以上是核对当天的样子；「我们的判断」没有经过实测。',en:'We looked at the page structure and styles on a wide desktop window only, not on a phone, and did not test interaction, speed or accessibility. Sites change; this is how it looked on the day checked, and anything marked as our reading was not tested.'},crumbHome:{zh:'灵感',en:'Inspiration'},related:{zh:'同类参考',en:'More like this'},topicGuide:{zh:'怎么做这类页面',en:'How to build this kind of page'},seeAll:{zh:'浏览这一类的所有条目',en:'Browse this whole section'},yours:{zh:'做出你的版本',en:'Make your version'},yoursNote:{zh:'把这条参考写进指令，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。',en:'Put this reference into a brief and let the variant-design skill generate three A/B/C directions in your own project.'},installSkill:{zh:'安装技能',en:'Install the skill'},allRefs:{zh:'全部参考',en:'All references'},close:{zh:'关闭',en:'Close'},
- addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},prev:{zh:'上一个',en:'Previous'},next:{zh:'下一个',en:'Next'},study:{zh:'研究什么',en:'Study'},fun:{zh:'看点',en:'What makes it fun'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},borrow:{zh:'可以借的点子',en:'Idea to borrow'},creator:{zh:'作者',en:'Creator'},apply:{zh:'用在哪里',en:'Apply'},
+ addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},prev:{zh:'上一个',en:'Previous'},next:{zh:'下一个',en:'Next'},study:{zh:'研究什么',en:'Study'},technique:{zh:'手法',en:'Technique'},fun:{zh:'看点',en:'What makes it fun'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},borrow:{zh:'可以借的点子',en:'Idea to borrow'},creator:{zh:'作者',en:'Creator'},apply:{zh:'用在哪里',en:'Apply'},
  source:{zh:'出处',en:'Source'},designer:{zh:'设计者',en:'Designer'},unknownDesigner:{zh:'未知',en:'Unknown'},stillUnknown:{zh:'还不知道',en:'Unknown'},createBrief:{zh:'生成参考指令',en:'Create brief'},visit:{zh:'访问原站',en:'Visit source'},
  storageError:{zh:'无法读取或保存本地参考包。本次修改仅在当前页面有效，请复制指令保存。',en:'Unable to read or save the local pack. Changes remain on this page only; copy the brief to keep them.'},
  pack:{zh:'你的参考包',en:'Your reference pack'},packNote:{zh:'保存在当前浏览器；清除浏览器数据后会丢失，不会跨设备同步。',en:'Saved in this browser; clearing browser data removes it. It does not sync across devices.'},packNoteAccount:{zh:'保存在你的账号里，换一台设备登录也在。',en:'Saved to your account, on any device you sign in on.'},syncError:{zh:'没能把收藏保存到账号。请检查网络，之后的修改会再试一次。',en:'Could not save to your account. Check your connection; the next change tries again.'},
@@ -101,14 +102,18 @@ const f={
 const screen={emptyHint:{zh:'换个词试试，或选一个类型：',en:'Try another word, or pick a type:'},copyLink:{zh:'复制链接',en:'Copy link'},linkCopied:{zh:'链接已复制',en:'Link copied'},linkCopyFailed:{zh:'没能自动复制，请选中下面的地址手动复制。',en:'Could not copy automatically. Select the address below to copy it.'},linkCopyManual:{zh:'链接地址',en:'Link'},stageLoading:{zh:'正在加载视频…',en:'Loading video…'},stageFailed:{zh:'这段视频暂时无法播放。',en:'This video cannot play right now.'},loading:{zh:'正在加载作品…',en:'Loading works…'},loadFailed:{zh:'作品没有加载出来，可能是网络中断。',en:'The works did not load. The connection may have dropped.'},retry:{zh:'重试',en:'Try again'}} satisfies Record<string,Localized>;
 const rightsLabel=(item:Drawn,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
 const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
-function Thumb({item,locale}:{item:Drawn;locale:Locale}){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [tries,setTries]=useState(0),[loaded,setLoaded]=useState(false),[ratio,setRatio]=useState('');
- const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale}/>}/>;
+// `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `lead`: the picture is about
+// 730px wide on a desktop, so the browser may choose the larger of the two sizes Vercel makes (the detail uses that one too).
+type Cover={item:Drawn;locale:Locale;feed?:boolean;lead?:boolean};
+const leadSizes='(max-width:650px) calc(100vw - 32px), (max-width:1376px) 56vw, 730px';
+function Thumb({item,locale,feed,lead}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [tries,setTries]=useState(0),[loaded,setLoaded]=useState(false),[ratio,setRatio]=useState('');
+ const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>;
  if(post)return <div className="insp-thumb insp-thumb-post" aria-hidden="true"><small className="insp-thumb-tag">{post.author} @{post.handle} · {post.date}</small><b lang={post.lang}>{cardPost(post.text)}</b></div>;
- if(preview&&tries<2)return <div className="insp-thumb insp-thumb-media" data-loaded={loaded} aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} embedded/><img src={tries?preview.image:sized(preview.image,640)} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`);setLoaded(true)}} onError={()=>setTries(t=>t+1)}/></div>;
+ if(preview&&tries<2)return <div className="insp-thumb insp-thumb-media" data-loaded={loaded} aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img srcSet={lead&&!tries?[640,1280].map(w=>`${sized(preview.image,w)} ${w}w`).join(', '):undefined} sizes={lead&&!tries?leadSizes:undefined} src={tries?preview.image:sized(preview.image,640)} alt="" loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`);setLoaded(true)}} onError={()=>setTries(t=>t+1)}/></div>;
  if(!preview&&isSite(item))return <TextCard item={item} locale={locale}/>;
- return <AnalysisCard item={item} locale={locale} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
+ return <AnalysisCard item={item} locale={locale} feed={feed} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
 // A reference's picture in a grid: its video, its YouTube thumbnail, or its link preview, falling back to the analysis card. Collection pages reuse it.
-export function ReferenceCover({item,locale}:{item:Drawn;locale:Locale}){const media=mediaFor(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item);return media?<XVideo media={media} fallback={<AnalysisCard item={item} locale={locale}/>}/>:yt?<YouTubeThumb video={yt} fallback={<AnalysisCard item={item} locale={locale}/>}/>:pv?<PlatformThumb video={pv} fallback={<AnalysisCard item={item} locale={locale}/>}/>:pf?<PortfolioThumb post={pf} fallback={<AnalysisCard item={item} locale={locale}/>}/>:<Thumb item={item} locale={locale}/>}
+export function ReferenceCover({item,locale,feed,lead}:Cover){const media=mediaFor(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item);return media?<XVideo media={media} lead={lead} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:yt?<YouTubeThumb video={yt} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pv?<PlatformThumb video={pv} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pf?<PortfolioThumb post={pf} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:<Thumb item={item} locale={locale} feed={feed} lead={lead}/>}
 // `ratio`: the card stands in for a preview image that failed, so it keeps that image's proportions and the feed does not jump.
 // A site that publishes no share image gets a text card: its name, focus line and domain, and the main colours our screening
 // measured on its first screens (scripts/site-palette.mjs). Only hex values are stored; no capture of the site is ever shown (RFC-008 §6).
@@ -120,7 +125,7 @@ const isSite=(item:Drawn)=>{const i=item as {video?:unknown;portfolio?:unknown;p
 function TextCard({item,locale,detail=false}:{item:Drawn;locale:Locale;detail?:boolean}){const pal=paletteOf(item),host=hostOf(item.url),publisher=detail?(item as {publisher?:string}).publisher:undefined;
  return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{publisher&&publisher!==item.name?`${publisher} · ${host}`:host}</small><b>{item.name}</b><span>{detail?t(item.focus,locale):cardFocus(t(item.focus,locale))}</span></div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}
 function TextShot({item,locale}:{item:Item;locale:Locale}){return <figure className="inspiration-demo insp-shot insp-text-shot"><TextCard item={item} locale={locale} detail/><figcaption>{t(f.textCaption,locale)(hostOf(item.url),item.checkedAt,paletteOf(item).length>0)}</figcaption></figure>}
-function AnalysisCard({item,locale,embedded=false,ratio}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small><b>{item.name}</b><span>{cardFocus(t(item.focus,locale))}</span><div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
+function AnalysisCard({item,locale,embedded=false,ratio,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{item.name}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
 function LinkPreview({item,preview,locale}:{item:Item;preview:Preview;locale:Locale}){const [tries,setTries]=useState(0);const failed=tries>1;const host=new URL(item.url).hostname;
  const lang=preview.lang||undefined;
  return <figure className="inspiration-demo insp-shot">{failed?<AnalysisCard item={item} locale={locale}/>:<img src={tries?preview.image:sized(preview.image,1280)} alt={preview.title} lang={lang} referrerPolicy="no-referrer" style={preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined} onError={()=>setTries(t=>t+1)}/>}<figcaption><span lang={lang}><b>{preview.title}</b>{preview.description&&<> — {preview.description}</>}</span><br/>{t(f.caption,locale)(host,preview.fetchedAt,failed)}</figcaption></figure>}
@@ -129,10 +134,6 @@ const chosenCount=(n:number)=>({zh:`已选 ${n} 个`,en:`(${n} chosen)`});
 const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5',filter:'M2.5 4h11M4.5 8h7M6.5 12h3'};
 // The sorts the address can name; anything else is the default, Curated. `added` (Recently added) was the default until 2026-12-04.
 const sortOf=(s:string|null)=>s==='name'||s==='checked'||s==='curated'||s==='added'?s:'default';
-// One page of cards: a multiple of the two-, three-, five- and six-column grids, so a page ends on a full row.
-const pageSize=30;
-// The feed shows at most 100 cards; the rest are on numbered pages (maintainer, 2026-11-23). Inside a page cards still arrive 30 at a time.
-const perPage=100;
 const kinds:Record<string,Localized>={'submitted-work':{zh:'作者投稿',en:'Author submission'},'official-site':{zh:'官网',en:'Official site'},'youtube-video':{zh:'YouTube 视频',en:'YouTube video'},'threads-post':{zh:'Threads 原帖',en:'Threads post'},'platform-video':{zh:'平台原视频',en:'Platform video'},'portfolio-post':{zh:'作品集原帖',en:'Portfolio post'},'product-page':{zh:'产品页',en:'Product page'},documentation:{zh:'帮助文档',en:'Documentation'},'social-post':{zh:'社交帖子',en:'Social post'}};
 // Everything the record does not establish goes into the brief as an explicit unknown (RFC-003 §3).
 const unknowns=(item:Item,locale:Locale)=>[...(item.designer?[]:[m.unknownDesignerField]),...(item.mobile==='not-tested'?[m.unknownMobile]:[]),permissionOf(item)?m.unknownReuse:m.unknownRights].map(v=>t(v,locale)).join(t(m.listJoin,locale));
@@ -158,14 +159,6 @@ function CopyLink({path,locale}:{path:string;locale:Locale}){const l=(k:keyof ty
 function StageVideo({media,url,locale,vtn,fallback}:{media:VideoMedia;url:string;locale:Locale;vtn:string;fallback:ReactNode}){const l=(k:keyof typeof screen)=>t(screen[k],locale);const [state,setState]=useState<'loading'|'ready'|'failed'>('loading');
  return <div className="insp-stage" data-state={state} style={{viewTransitionName:vtn}}><XVideo media={media} controls onReady={()=>setState('ready')} onFail={()=>setState('failed')} fallback={fallback}/>
   {state!=='ready'&&<p className="insp-stage-note" role="status">{state==='failed'?<>{l('stageFailed')} <a href={url} target="_blank" rel="noreferrer">{t(m.visit,locale)}</a></>:l('stageLoading')}</p>}</div>}
-// A creative video's notes come as "想法：… 素材：… 手法：…" in one paragraph (Chinese) or "Idea: … Elements: … Technique: …" (English).
-// They are split into three labelled blocks only when all three labels appear in order with text after each; otherwise the text stays as it was.
-function noteBlocks(text:string,locale:Locale):{label:string;body:string}[]|null{const labels=locale==='zh'?['想法','素材','手法']:['Idea','Elements','Technique'];
- const hits=labels.map(label=>{for(const sep of ['：',': ']){const at=text.indexOf(label+sep);if(at>=0)return {label,at,start:at+label.length+sep.length}}return null});
- if(hits.some(h=>h===null))return null;const found=hits as {label:string;at:number;start:number}[];
- if(found.some((h,i)=>i>0&&h.at<=found[i-1].at))return null;
- const blocks=found.map((h,i)=>({label:h.label,body:text.slice(h.start,found[i+1]?found[i+1].at:undefined).trim()}));
- return blocks.every(b=>b.body)?blocks:null}
 export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search);if(p.get('search')==='global'&&p.get('q'))return loadIndex().catch(()=>{});if(p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1)return ensureAll();
  if(route.startsWith('/browse/'))return loadIndex().then(()=>ensure(references.filter(r=>sectionOf(r)===route.slice(8)).map(r=>r.id)),()=>{});if(route.startsWith('/inspiration/'))return Promise.all([ensure([route.slice(13)]),loadDetailMedia()]).then(()=>{});
  // The home renders from its summary (reference-library.ts) unless the first render lists more: a saved pack, or an authorized submission the summary does not order.
@@ -244,9 +237,15 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const counted=globalWaiting?0:pending&&matches.length===rows.length?total:results.length;
  const pages=Math.max(1,Math.ceil(counted/perPage)),pageAt=globalWaiting?pageNo:Math.min(pageNo,pages),pageResults=results.slice((pageAt-1)*perPage,pageAt*perPage);
  const pageLength=pending?Math.max(0,Math.min(perPage,counted-(pageAt-1)*perPage)):pageResults.length;
- const shown=pageResults.slice(0,visible),cards=shown.flatMap(r=>cardOf(r.id)??[]),missing=shown.filter(r=>!cardOf(r.id)).map(r=>r.id).join(' ');
+ // Notes feed (every view but Videos): the note is on each card, and in the default order one of every seven leads (feed-groups.ts).
+ // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
+ const canLead=(r:Row)=>{const c=cardOf(r.id);return Boolean(c)&&landscape(mediaFor(c!)??previewOf(r.id))&&leadNote(t(c!.focus,language))};
+ const batch=pageResults.slice(0,visible),grouped=!page&&sort==='default',{list:shown,leads}=grouped?groupLeads(batch,canLead):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
+ const cards=shown.flatMap(r=>cardOf(r.id)??[]),missing=shown.filter(r=>!cardOf(r.id)).map(r=>r.id).join(' ');
+ // A card from the first page's chunk carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
+ const untold=leads.filter(r=>!referenceOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
- useEffect(()=>{if(missing&&open?.mode!=='page')ensure(missing.split(' '))},[missing,open?.mode]);
+ useEffect(()=>{const ids=`${missing} ${untold}`.trim();if(ids&&open?.mode!=='page')ensure(ids.split(/ +/))},[missing,untold,open?.mode]);
  useEffect(()=>{if(q&&!globalQuery)ensureAll()},[q,globalQuery]);
  // The reader's first touch, key, focus or scroll fetches the index (once), so whatever they do next has every row.
  useEffect(()=>{if(indexReady())return;const intents=['pointerdown','keydown','touchstart','focusin','scroll','wheel'],go=()=>{stop();void loadIndex().catch(()=>{})},stop=()=>intents.forEach(e=>removeEventListener(e,go,true));
@@ -287,7 +286,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  if(referenceOf(id)&&detailMedia())go();else Promise.all([ensure([id]),loadDetailMedia()]).then(finish,()=>{if(requestedOpen.current===request)location.assign(address)})}
  function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back()}else transition(()=>{history.replaceState(null,'',localePath(sectionPath(section),language)+inQuery(true));setOpen(null)})}
  // Track requested navigation immediately: transition callbacks may lag behind several key presses.
- function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?results:rows;const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
+ function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(results,canLead).list:results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
   if(!open&&returnTo.current){const saved=returnTo.current;returnTo.current=null;saved.opener?.focus({preventScroll:true});scrollTo({left:saved.x,top:saved.y,behavior:'instant'});const next=afterClose.current;afterClose.current=null;next?.()}
  },[open]);
@@ -326,8 +325,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    return Math.ceil(inner.getBoundingClientRect().height+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth)+gap)};
   const items=[...grid.children].flatMap(li=>li instanceof HTMLElement&&li.firstElementChild?[[li,li.firstElementChild] as const]:[]);
   const spans=items.map(([li,inner])=>span(li,inner));// read every height first, then write, so layout runs once
-  items.forEach(([li],i)=>{li.style.gridRowEnd=`span ${spans[i]}`});setMasonry(true);
-  const ro=new ResizeObserver(entries=>{for(const e of entries){const li=e.target.parentElement;if(li)li.style.gridRowEnd=`span ${span(li,e.target)}`}});
+  items.forEach(([li],i)=>{li.style.setProperty('--span',String(spans[i]))});setMasonry(true);
+  const ro=new ResizeObserver(entries=>{for(const e of entries){const li=e.target.parentElement;if(li)li.style.setProperty('--span',String(span(li,e.target)))}});
   for(const [,inner] of items)ro.observe(inner);
   return()=>ro.disconnect()},[cardKey]);
  // A page's cards render only once their section's records arrive (reference-library.ts); until then the grid is short and the
@@ -422,8 +421,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // On Videos the handle line names the type too, but only in the All view (the type tabs already filter the rest).
  const typeNameOf=(item:Drawn)=>page&&!type?sectionInfo?.types?.find(v=>v.id===videoTypeOf(item))?.name:undefined;
  const header=<SiteHeader language={language} page="inspiration" inspirationCategory={section}/>;
- // Phones show the feed first: the links and the rights notice under the title move below the feed (.insp-end), as notes apps keep the
- // first screen for content. Both copies are in the HTML; CSS shows one per width.
+ // The feed comes first: the rights notice closes the page on every width (.insp-end; phones since 2026-11, desktop since 2026-12-25).
+ // Phones move the links there too; both copies of the links are in the HTML and CSS shows one per width.
  const pageLinkItems=<>{showCases&&!page&&<a href={localePath('/cases',language)}>{l('casesEntry')}</a>}<a href={localePath('/submit',language)}>{l('submissions')}</a></>;
  const rightsItems=<>{l('rights')} <a href={localePath('/submit',language)+'#display'}>{l('rightsMore')}</a></>;
  if(withdrawn)return <WithdrawnReferencePage record={withdrawn}/>;
@@ -431,7 +430,6 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  return <main className={`content-page inspiration-page${page?' insp-videos-page':''}`}>{header}
   <header className="site-shell insp-head">
    <div className="insp-title"><h1>{sectionInfo?t(sectionInfo.title,language):marked(l('title'),l('titleMark'),language)}</h1>{!page&&<><p>{sectionInfo?t(sectionInfo.intro,language):l('intro')}</p><p className="insp-links">{pageLinkItems}</p></>}</div>
-   {!page&&<p className="insp-rights">{rightsItems}</p>}
   </header>
   <div className="insp-bar"><div className="site-shell">
    {page?typeRow:<nav className="insp-pills" aria-label={l('refType')} ref={pillsRef}>{[{id:'',name:{zh:'全部',en:'All'}},...tabs].map(c=><a key={c.id||'all'} href={localePath(sectionPath(c.id),language)} aria-current={section===c.id?'page':undefined} onPointerEnter={prefetch} onFocus={prefetch} onTouchStart={prefetch}>{t(c.name,language)} <small aria-hidden="true">{c.id?count(c.id):total}</small></a>)}</nav>}
@@ -453,15 +451,24 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    {!page&&!globalWaiting&&countLine}
    {globalWaiting&&(globalFailed?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}
-   <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':''}`}>{cards.map(item=>{const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),authorized=permissionOf(item);return <li key={item.id} className={`insp-card${media?' insp-vcard':''}`} data-added-at={item.addedAt}>
-    <a className={`insp-card-open${media||yt||pv?.poster||pf?' insp-vcard-open':''}${fills(media)||yt||fills(pv?.poster)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} style={{viewTransitionName:open?.mode==='modal'&&open.id===item.id?'none':`ref-${item.id}`}} aria-label={`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
-     <ReferenceCover item={item} locale={language}/>{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
-     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={proxied(media.avatar,640)} width="28" height="28" loading="lazy" decoding="async" alt={post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{const i=e.currentTarget;if(media.avatar&&i.dataset.direct!==''&&i.getAttribute('src')!==media.avatar){i.dataset.direct='';i.src=media.avatar}else i.style.display='none'}}/>}<span><b>{item.name}</b><small>{authorized?authorized.credit.name:post?`@${post.handle}`:thread?`@${thread.handle}`:yt?yt.channel:pv?`${pv.channel} · ${t(platformName(pv),language)}`:pf?`${pf.maker} · ${t(portfolioName(pf),language)}`:new URL(item.url).hostname.replace(/^www\./,'')}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small></span></span>
+   <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':' insp-notes'}`}>{cards.map(item=>{const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),authorized=permissionOf(item),lead=leadAt.get(item.id),note=page?'':cardNote(t(item.focus,language));
+    // A reference with no picture at all is a typographic card: its note, set large, stands where the picture would.
+    const bare=!page&&!media&&!yt&&!pv?.poster&&!pf&&!authorized&&!previewOf(item.id);
+    const credit=authorized?authorized.credit.name:post?`@${post.handle}`:thread?`@${thread.handle}`:yt?yt.channel:pv?`${pv.channel} · ${t(platformName(pv),language)}`:pf?`${pf.maker} · ${t(portfolioName(pf),language)}`:new URL(item.url).hostname.replace(/^www\./,'');
+    // Source, then section; the source is left out where it only repeats the name, the section where the tab already names it.
+    const meta=page?[credit]:[!authorized&&repeatsName(item.name,credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
+    const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
+    return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
+    <a className={`insp-card-open${media||yt||pv?.poster||pf?' insp-vcard-open':''}${fills(media)||yt||fills(pv?.poster)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} style={{viewTransitionName:open?.mode==='modal'&&open.id===item.id?'none':`ref-${item.id}`}} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+     {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} lead={lead!==undefined}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
+     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={proxied(media.avatar,640)} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{const i=e.currentTarget;if(media.avatar&&i.dataset.direct!==''&&i.getAttribute('src')!==media.avatar){i.dataset.direct='';i.src=media.avatar}else i.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
+      {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
+      {technique&&<span className="insp-how"><i>{l('technique')}</i><span>{technique}</span></span>}</span></span>
     </a>
     {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${item.name}`}><Icon d={icons.save}/></button>}
     <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${item.name}`}><Icon d={icons.out}/></a>
    </li>})}</ul>
-   {missing&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
+   {(missing||untold)&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
     :missing&&page?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}
    {visible<pageLength&&<div className="insp-more" ref={moreRef}><button type="button" onClick={()=>setVisible(v=>v+pageSize)}>{fl('loadMore')(pageLength-visible)}</button></div>}
    {pages>1&&<nav className="insp-pages" aria-label={l('pages')}>
