@@ -13,8 +13,12 @@ import zlib from 'node:zlib';
 export const VIEWPORT = { width: 1280, height: 800 };
 export const GAP = 8;
 // Headless Chrome with the GPU disabled has no WebGL at all, so WebGL sites rendered black or a script error (A DAY, PR #356;
-// MORIMICHI, #342). SwiftShader draws WebGL on the CPU; since Chrome 137 it must be asked for explicitly.
+// MORIMICHI, #342). SwiftShader draws WebGL on the CPU; since Chrome 137 it must be asked for explicitly. On the Mac that runs the
+// scheduled job that was the cause of "Chrome stopped answering": a full-window shader took about a second of every core per frame, the
+// page's main thread waited on it, for 90 s and more on a busy day (SHIKI and Pierre, #516), and every command waited with it. So a
+// Mac draws with its own GPU, as a visitor's does, and SwiftShader stays allowed as Chrome's fallback; elsewhere (CI) it is the renderer.
 export const WEBGL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
+export const graphics = (platform = process.platform) => (platform === 'darwin' ? ['--use-angle=metal', '--enable-unsafe-swiftshader'] : ['--disable-gpu', ...WEBGL_ARGS]);
 const defaultChrome = process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Waits for `promise`, or `ms` at most; the timer is cleared so a finished capture does not keep the process alive.
@@ -58,7 +62,7 @@ export async function launch({ chrome = defaultChrome, viewport = VIEWPORT, args
   let last;
   for (let attempt = 1; attempt <= attempts; attempt++) {
     const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'site-capture-'));
-    const child = spawn(chrome, ['--headless=new', '--disable-gpu', ...WEBGL_ARGS, '--hide-scrollbars', '--mute-audio', '--no-first-run', '--no-default-browser-check',
+    const child = spawn(chrome, ['--headless=new', ...graphics(), '--hide-scrollbars', '--mute-audio', '--no-first-run', '--no-default-browser-check',
       `--window-size=${viewport.width},${viewport.height}`, '--remote-debugging-port=0', `--user-data-dir=${profile}`, ...args, 'about:blank'], { stdio: 'ignore', detached: true });
     // A missing or unrunnable binary fails the capture instead of crashing the process with an unhandled 'error' event.
     const failed = new Promise((_, reject) => child.once('error', error => reject(new Error(`Chrome could not start: ${error.message}`))));
@@ -75,10 +79,17 @@ export async function launch({ chrome = defaultChrome, viewport = VIEWPORT, args
   throw last;
 }
 
-// A minimal DevTools client over the browser endpoint, with flat sessions.
-function connect(url) {
+// Chrome or the page stopped answering: worth one more try in a fresh browser (captureScreens), unlike a site that is down.
+const stall = message => Object.assign(new Error(message), { stalled: true });
+
+// A minimal DevTools client over the browser endpoint, with flat sessions. No command waits forever: one that has no answer after
+// `limit` ms is rejected, and `stalled` rejects with it, naming the command, so the capture ends there instead of at the watchdog.
+// Input is the exception: a busy page may hold its acknowledgement while it still draws, and no caller depends on it.
+function connect(url, limit) {
   const socket = new WebSocket(url), pending = new Map(), listeners = new Set();
-  let next = 0;
+  let next = 0, closed = false, fail;
+  const stalled = new Promise((_, reject) => { fail = reject; });
+  stalled.catch(() => {});
   socket.addEventListener('message', ({ data }) => {
     const message = JSON.parse(data);
     if (message.id && pending.has(message.id)) {
@@ -86,13 +97,17 @@ function connect(url) {
       message.error ? reject(new Error(message.error.message)) : resolve(message.result);
     } else if (message.method) for (const listener of listeners) listener(message);
   });
-  socket.addEventListener('close', () => { for (const { reject } of pending.values()) reject(new Error('DevTools connection closed')); pending.clear(); });
-  const opened = new Promise((resolve, reject) => { socket.addEventListener('open', resolve); socket.addEventListener('error', () => reject(new Error('DevTools connection failed'))); });
+  const end = () => { closed = true; const error = stall('Chrome closed its DevTools connection'); for (const { reject } of pending.values()) reject(error); pending.clear(); fail(error); };
+  socket.addEventListener('close', end);
+  const opened = new Promise((resolve, reject) => { socket.addEventListener('open', resolve); socket.addEventListener('error', () => reject(stall('DevTools connection failed'))); });
   const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
-    const id = ++next; pending.set(id, { resolve, reject });
+    if (closed) return reject(stall('Chrome closed its DevTools connection'));
+    const id = ++next;
+    const timer = method.startsWith('Input.') ? null : setTimeout(() => { pending.delete(id); const error = stall(`Chrome stopped answering (${method} had no answer in ${limit / 1000}s)`); reject(error); fail(error); }, limit);
+    pending.set(id, { resolve: value => { clearTimeout(timer); resolve(value); }, reject: error => { clearTimeout(timer); reject(error); } });
     socket.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
   });
-  return { opened, send, on: listener => (listeners.add(listener), () => listeners.delete(listener)), close: () => socket.close() };
+  return { opened, send, stalled, fail, on: listener => (listeners.add(listener), () => listeners.delete(listener)), close: () => { end(); socket.close(); } };
 }
 
 async function openPage(client, viewport) {
@@ -105,6 +120,9 @@ async function openPage(client, viewport) {
   const inflight = new Set(); let changed = Date.now();
   client.on(({ method, params, sessionId: from }) => {
     if (from !== sessionId) return;
+    // An alert, confirm or prompt stops the page, and every command to it, until it is answered.
+    if (method === 'Page.javascriptDialogOpening') send('Page.handleJavaScriptDialog', { accept: params.type === 'alert' || params.type === 'beforeunload' }).catch(() => {});
+    if (method === 'Inspector.targetCrashed') client.fail(stall('The page crashed in Chrome'));
     if (method === 'Network.requestWillBeSent') { inflight.add(params.requestId); changed = Date.now(); }
     if (method === 'Network.loadingFinished' || method === 'Network.loadingFailed') { inflight.delete(params.requestId); changed = Date.now(); }
   });
@@ -119,7 +137,9 @@ async function openPage(client, viewport) {
   const shot = (params = {}) => {
     running++;
     const run = last.then(() => send('Page.captureScreenshot', { format: 'png', ...params })).finally(() => { running--; });
-    last = run.catch(() => {});
+    // After a screenshot Chrome never finished, the next one could come out at its scale, so it fails too.
+    last = run.catch(error => { if (error.stalled) throw error; });
+    last.catch(() => {});
     return run;
   };
   const probe = async (clip, ms) => (running ? null : (await within(shot({ clip }).catch(() => null), ms)) ?? null);
@@ -190,6 +210,14 @@ export function field(png) {
 }
 // Whether an image has been drawn on: more than 1% of its pixels fall outside its most common colour.
 export const drawn = png => ink(png) > 0.01;
+
+// The share of pixels that differ clearly between two pictures of the same size; 1 when the sizes differ.
+export function changed(a, b) {
+  if (a.width !== b.width || a.height !== b.height) return 1;
+  let n = 0;
+  for (let y = 0; y < a.height; y++) for (let x = 0; x < a.width; x++) { const p = a.at(x, y), q = b.at(x, y); if (p.some((v, i) => Math.abs(v - q[i]) > 40)) n++; }
+  return n / (a.width * a.height || 1);
+}
 
 // A capture that shows only a loader, an intro or nothing (Unhued, #450; Benoît Nihant, #467: a copper ring on charcoal on all
 // three screens) says nothing about the site and was scored as if it did. `veil` reads the page: a layer covering the window
@@ -442,7 +470,9 @@ const unlock = `(() => {
 // (`moved[0]` is null, and so is any screen whose position could not be measured). A page that does not move after a second wheel pass and the Page Down key genuinely does not scroll
 // (a fixed hero, a drag-to-explore scene); its screens repeat, and the screening prompt says so.
 // `timeout` is the page's budget: a slow page spends it loading, the remaining waits shrink to fit, and the screens show what
-// loaded by then (`late: true`). Only a browser that stops answering fails the capture, `hang` ms after the budget.
+// loaded by then (`late: true`). Only a browser that stops answering fails a try: a command without an answer for `limit` ms, a
+// crashed page, or the whole try running `hang` ms past the budget. The browser is then killed and the site tried once more in a
+// fresh one (`tries` is how many it took). A site that fails both is an error, and the caller goes on to the next site.
 // `startup`: how long Chrome may take to open its DevTools port, per attempt (see launch).
 // `consent`: the texts of the cookie-consent buttons clicked before the first screen (empty when there was none); `unlocked`:
 // whether a scroll lock was lifted after that click. `closed`: what closed the other layers that covered the page (see
@@ -456,15 +486,30 @@ const unlock = `(() => {
 // (see blankScreen and the loop below); a screen the retry scrolled on to find keeps its later offset in `offsets`. A capture
 // with any blank screen is not scored either. `further`: the screens that retry scrolled on to reach (more than one screen
 // height below the one above), so the screening prompt can say why.
-export async function captureScreens(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4, probe = 5000 } = {}) {
+export async function captureScreens(url, file, { attempts = 2, ...options } = {}) {
+  for (let tries = 1; ; tries++) {
+    try {
+      // Only the try that succeeded writes the file, so an abandoned one can never overwrite it.
+      const { image, ...shot } = await captureOnce(url, options);
+      await fs.writeFile(file, image);
+      return { file, ...shot, tries };
+    } catch (error) {
+      if (!error.stalled) throw error;
+      if (tries >= attempts) throw new Error(tries > 1 ? `${error.message}; tried ${tries} times` : error.message);
+      console.error(`Capture of ${url}: ${error.message}; trying again in a fresh browser`);
+    }
+  }
+}
+
+async function captureOnce(url, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4, probe = 5000, limit = 30000, still = 8000 } = {}) {
   sweep();
   const browser = await launch({ chrome, viewport, args, startup });
-  let client, timer, late = false;
+  const client = connect(browser.endpoint, limit);
+  let timer, late = false;
   let deadline = Date.now() + timeout; const left = () => deadline - Date.now();
   const budget = ms => { const rest = Math.max(0, Math.min(ms, left())); if (rest < ms) late = true; return rest; };
   const wait = ms => sleep(budget(ms));
   const work = (async () => {
-    client = connect(browser.endpoint);
     await client.opened;
     const page = await openPage(client, viewport);
     const load = page.loaded();
@@ -490,12 +535,12 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
     const pageDown = async () => {
       for (const type of ['keyDown', 'keyUp']) await input('Input.dispatchKeyEvent', { type, key: 'PageDown', code: 'PageDown', windowsVirtualKeyCode: 34 });
     };
+    // The window as it is now, as a quarter-size picture; null when it could not be read.
+    const look = async (ms = probe) => { const shot = await page.probe({ x: 0, y: 0, ...viewport, scale: 0.25 }, ms); try { return shot?.data ? decodePng(Buffer.from(shot.data, 'base64')) : null; } catch { return null; } };
     const looksLoading = async () => {
       const dom = await measure(veil);
-      const shot = await page.probe({ x: 0, y: 0, ...viewport, scale: 0.25 }, probe);
-      let share = null;
-      try { if (shot?.data) share = ink(decodePng(Buffer.from(shot.data, 'base64'))); } catch {}
-      return dom && typeof share === 'number' ? loaderOnly(dom, share) : null; // null: the page did not answer, so unknown
+      const now = await look();
+      return dom && now ? loaderOnly(dom, ink(now)) : null; // null: the page did not answer, so unknown
     };
     let loader = null;
     if (await looksLoading()) {
@@ -561,6 +606,16 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
       }
       if (canvas === 'drawn') await wait(Math.min(intro, 1500)); // let the first frames fade in
     }
+    // An intro still running makes a first screen that says nothing about the site (SHIKI, #516: plain white, then a white bar across
+    // its loader). The first screen is shot once two looks in a row show nearly the same picture and more than one flat colour,
+    // or after `still` ms: a video hero never holds still, and a flat screen that stays flat is the design.
+    let before = null;
+    for (const end = Date.now() + budget(still); Date.now() < end; await sleep(Math.max(0, Math.min(700, end - Date.now())))) {
+      const now = await look(Math.min(probe, end - Date.now()));
+      if (!now) break;
+      if (before && ink(now) >= SPARSE && changed(before, now) < 0.03) break;
+      before = now;
+    }
     // A loader can end on an entry gate (Unhued's quality chooser) or during the canvas wait; what the first screen shows decides.
     // An inconclusive look (null) keeps what was known.
     if (loader === 'stuck' && (await looksLoading()) === false) loader = 'cleared';
@@ -598,35 +653,35 @@ export async function captureScreens(url, file, { screens = 3, viewport = VIEWPO
           if (!extended) { extended = true; deadline = Math.max(deadline, Date.now()) + retry; }
           await input('Input.dispatchMouseEvent', { type: 'mouseMoved', x: center.x, y: center.y + 40 });
           await page.quiet(1500, budget(idle)); await within(page.evaluate(settled), budget(4000)); await wait(linger);
-          let still = await looksBlank();
-          for (let n = 0; still && n < onward && left() > 0; n++) {
+          let empty = await looksBlank();
+          for (let n = 0; empty && n < onward && left() > 0; n++) {
             await wheel(); await rest();
             const next = await where(), step = moved(here, next);
             // A page at its end does not move, but something on it may have faded in during the wait: look again before giving up.
-            if (step === false) { still = await looksBlank(); break; }
+            if (step === false) { empty = await looksBlank(); break; }
             // Only a measured move makes this a screen reached by scrolling on; an unmeasured one leaves its movement unknown.
             if (step) { went[i] = true; if (!further.includes(i + 1)) further.push(i + 1); } else if (went[i] === false) went[i] = null;
-            here = next; still = await looksBlank();
+            here = next; empty = await looksBlank();
           }
-          if (still !== false) blank.push(i + 1);
+          if (empty !== false) blank.push(i + 1);
         }
       } else went.push(null);
       offsets.push(here?.offset ?? null);
       shots.push((await page.shot()).data);
     }
+    // The site is done: a heavy scene left drawing would slow the stacking down, or stall it with all screens already taken (Pierre).
+    await within(client.send('Target.closeTarget', { targetId: page.targetId }).catch(() => {}), 3000);
     const sheet = await openPage(client, { width: viewport.width, height: sheetHeight(screens, viewport) });
     const { frameTree } = await sheet.send('Page.getFrameTree');
     await sheet.send('Page.setDocumentContent', { frameId: frameTree.frame.id, html: sheetHtml(shots, viewport) });
     await sheet.evaluate(`Promise.all([...document.images].map(i => i.decode()))`);
     const { data } = await sheet.shot({ captureBeyondViewport: false });
-    await fs.writeFile(file, Buffer.from(data, 'base64'));
-    return { file, offsets, moved: went, late, gate: door?.text ?? null, consent: accepted, unlocked, closed, canvas, loader, blank, further };
+    return { image: Buffer.from(data, 'base64'), offsets, moved: went, late, gate: door?.text ?? null, consent: accepted, unlocked, closed, canvas, loader, blank, further };
   })();
   try {
-    return await Promise.race([work, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`Chrome stopped answering (capture ran past ${(timeout + retry + hang) / 1000}s)`)), timeout + retry + hang); })]);
+    return await Promise.race([work, client.stalled, new Promise((_, reject) => { timer = setTimeout(() => reject(stall(`Chrome stopped answering (capture ran past ${(timeout + retry + hang) / 1000}s)`)), timeout + retry + hang); })]);
   } finally {
-    clearTimeout(timer); client?.close();
-    work.catch(() => {});
+    clearTimeout(timer); work.catch(() => {}); client.close();
     await browser.close();
   }
 }
