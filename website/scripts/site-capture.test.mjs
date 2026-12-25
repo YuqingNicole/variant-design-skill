@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { blankScreen, captureScreens, decodePng, drawn, field, ink, launch, loaderOnly, moved, sheetHtml, sheetHeight, VIEWPORT, GAP } from './site-capture.mjs';
+import { blankScreen, captureScreens, changed, decodePng, drawn, field, graphics, ink, launch, loaderOnly, moved, sheetHtml, sheetHeight, VIEWPORT, GAP } from './site-capture.mjs';
 
 const chrome = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium']
   .find(file => file && existsSync(file));
@@ -67,7 +67,7 @@ const serve = async handler => {
   return { url: `http://127.0.0.1:${server.address().port}/`, close: () => { server.closeAllConnections(); server.close(); } };
 };
 const alive = pid => { try { process.kill(pid, 0); return true; } catch { return false; } };
-const fast = { chrome, settle: 600, intro: 300, args: sandbox };
+const fast = { chrome, settle: 600, intro: 300, still: 0, args: sandbox };
 
 test('a screen counts as moved when the scroll offset or most of the content moved', () => {
   const tops = [0, 100, 900, 1700];
@@ -532,4 +532,64 @@ test('a sound choice counts as the entry, so an Explore on the first screen behi
     ({ closed, gate, png }) => { assert.deepEqual([closed, gate], [['Without'], null]); assert.deepEqual(middle(png, 0), [0, 255, 255]); });
   await shoot(withConsent(stage + modal('Winter sale <button type="button" class="shut">Close</button>'), shuts + opens),
     ({ closed, gate, png }) => { assert.deepEqual([closed, gate], [['Close'], 'Explore']); assert.deepEqual(middle(png, 0), [255, 0, 255]); });
+});
+
+// SHIKI and Pierre (#516), and four sites before them, were lost to "Chrome stopped answering": the page's main thread froze on CPU-drawn WebGL,
+// and the next screenshot was awaited with no limit until the watchdog threw the whole capture away.
+// `freeze` stops the page's main thread for good at the first wheel event, once its first screen is taken.
+const freeze = `addEventListener('wheel', () => { for (;;); });`;
+const freezing = async (frozen, check, options = {}, html = page) => {
+  let visits = 0;
+  const site = await serve((req, res) => {
+    if (req.url !== '/') { res.writeHead(404); return res.end(); }
+    visits++; res.writeHead(200, { 'content-type': 'text/html' }); res.end(html.replace('<script>', `<script>${frozen(visits)}`));
+  });
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-'));
+  try { await check(() => captureScreens(site.url, path.join(dir, 'site.png'), { ...fast, limit: 4000, ...options }), () => visits); } finally { site.close(); await fs.rm(dir, { recursive: true, force: true }); }
+};
+
+test('a page that freezes mid-capture is tried once more in a fresh browser', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
+  await freezing(visit => (visit === 1 ? freeze : ''), async (capture, visits) => {
+    const { tries, offsets, file } = await capture();
+    assert.deepEqual([tries, visits(), offsets], [2, 2, [0, 800, 1600]]);
+    const png = decodePng(await fs.readFile(file));
+    assert.deepEqual([0, 1, 2].map(n => middle(png, n)), [[255, 0, 0], [0, 160, 0], [0, 0, 255]]);
+  });
+});
+
+test('a page that freezes every time is given up at the command that hung, twice, and does not hold up the next site', { skip: !chrome && 'no Chrome on this machine', timeout: 120000 }, async () => {
+  await freezing(() => freeze, async (capture, visits) => {
+    // The message names a command's own limit, not the watchdog's.
+    await assert.rejects(capture(), /Chrome stopped answering \(\S+ had no answer in 4s\); tried 2 times/);
+    assert.equal(visits(), 2);
+  });
+  await freezing(() => '', async capture => assert.equal((await capture()).tries, 1));
+});
+
+test('an alert does not stop the capture', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  await freezing(() => `alert('Best viewed in full screen');`, async capture => { const { tries, offsets } = await capture(); assert.deepEqual([tries, offsets], [1, [0, 800, 1600]]); });
+});
+
+test('a Mac draws WebGL with its own GPU, everything else with SwiftShader', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async t => {
+  assert.ok(!graphics('darwin').includes('--disable-gpu') && !graphics('darwin').some(a => a.includes('angle=swiftshader')));
+  assert.ok(graphics('linux').includes('--use-angle=swiftshader'));
+  if (process.platform !== 'darwin' || process.env.CI) return t.diagnostic('renderer checked on a real Mac only');
+  const html = page.replace('<script>', `<script>const gl = document.createElement('canvas').getContext('webgl'), info = gl?.getExtension('WEBGL_debug_renderer_info');
+if (info && /Metal/.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))) document.getElementById('hero').style.background = 'rgb(0,255,255)';`);
+  await freezing(() => '', async capture => { const { file } = await capture(); assert.deepEqual(middle(decodePng(await fs.readFile(file)), 0), [0, 255, 255]); }, {}, html);
+});
+
+// SHIKI's intro wipes through plain white, then draws a bar across its loader; its first screen was shot in the middle of either.
+test('the first screen waits for an intro to end, whether it is flat or moving', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const half = 'linear-gradient(90deg, rgb(0,0,255) 50%, rgb(255,0,0) 50%)';
+  const html = page.replace('<script>', `<script>const cover = document.createElement('div'); cover.style.cssText = 'position:fixed;inset:0;background:#fff'; document.body.append(cover);
+addEventListener('load', () => { document.getElementById('hero').style.background = '${half}'; let n = 0; const timer = setInterval(() => { n++; if (n > 5) cover.style.background = 'linear-gradient(#000 ' + (n * 13 % 80) + '%, #fff 0)'; if (n > 12) { clearInterval(timer); cover.remove(); } }, 400); });`);
+  await freezing(() => '', async capture => { const { file } = await capture(); const png = decodePng(await fs.readFile(file)); assert.deepEqual([png.at(200, 400), png.at(1000, 400)], [[0, 0, 255], [255, 0, 0]]); }, { still: 12000 }, html);
+});
+
+test('two pictures count as changed by the share of pixels that clearly differ', () => {
+  const image = (w, colour) => ({ width: w, height: 10, at: (x, y) => colour(x, y) }), black = image(10, () => [0, 0, 0]);
+  assert.equal(changed(black, image(10, x => (x < 5 ? [255, 255, 255] : [0, 0, 0]))), 0.5);
+  assert.equal(changed(black, image(10, () => [30, 30, 30])), 0, 'a slow fade is not a change');
+  assert.equal(changed(black, image(5, () => [0, 0, 0])), 1);
 });
