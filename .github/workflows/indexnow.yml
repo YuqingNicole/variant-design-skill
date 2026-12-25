@@ -1,0 +1,64 @@
+name: IndexNow
+# After a push to master is live, tells IndexNow which pages changed (website/scripts/indexnow.mjs).
+# Vercel reports to this repository with a commit status and creates no GitHub deployments, so there is no
+# deployment_status event to listen for: the job waits for the pushed commit's "Vercel" status instead.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every sitemap URL, not only the changed ones
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  statuses: read
+# One submission at a time. A newer push replaces a waiting run; changes are compared with the last submitted sitemap, so none are lost.
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # Search-engine pings never turn a commit red.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the Vercel production deployment
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" --jq '[.statuses[] | select(.context == "Vercel") | .state][0] // "none"' || echo unknown)
+            echo "Vercel: $state"
+            case "$state" in
+              success) echo "live=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              failure|error) break ;;
+            esac
+            sleep 20
+          done
+          echo "::warning title=IndexNow::Vercel did not report a successful deployment ($state); nothing sent. The next deploy sends these changes."
+      - name: Restore the last submitted sitemap
+        if: steps.deploy.outputs.live == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow/sitemap.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+      - name: Submit changed URLs
+        if: steps.deploy.outputs.live == 'true'
+        id: submit
+        run: node website/scripts/indexnow.mjs --state .indexnow/sitemap.json ${{ inputs.all && '--all' || '' }}
+      - name: Save the submitted sitemap
+        if: steps.submit.outputs.saved == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow/sitemap.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}

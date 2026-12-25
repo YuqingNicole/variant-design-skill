@@ -66,6 +66,7 @@ node evals/run.mjs --agent claude --fixture pulse       # one real, graded agent
 
 - Use `PLAYWRIGHT_CHANNEL=chrome` when the Playwright browser is not downloaded. CI downloads Playwright's own Chromium without `--with-deps`, because installing its system dependencies there hangs intermittently; the runner image already has them.
 - CI (`.github/workflows/variant-loop.yml`) runs a `loop` job and a `landing` job on Node 22. When you add a `scripts/*.test.mjs` file, add it to the `node --test` line there.
+- After a push to `master` is deployed, `.github/workflows/indexnow.yml` sends the changed pages to IndexNow (`website/scripts/indexnow.mjs`). A failure there is a warning only.
 - When you add a runtime script that the skill depends on, add it to `required` in `scripts/build-plugin.py`.
 
 ## Conventions
