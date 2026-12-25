@@ -580,7 +580,7 @@ test('history retains twelve entries and retry saves in-memory work without anot
 });
 
 test('reference pack keeps per-item intentions and source links in its brief', async ({page})=>{
- await page.goto('/zh?topic=saas-home&sort=curated');
+ await page.goto('/zh?topic=saas-home&sort=curated');await hydrated(page); // a click on the prerendered page, before it is live, is lost
  const cards=page.locator('.inspiration-grid .insp-card');
  await cards.nth(0).getByRole('button',{name:'加入参考包'}).click();
  await cards.nth(1).getByRole('button',{name:'加入参考包'}).click();
