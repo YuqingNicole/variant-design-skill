@@ -1563,5 +1563,14 @@
     "description": "Type a few words and spin them into a tree. Make, print and share your own poster.",
     "lang": "en",
     "fetchedAt": "2026-12-24"
+  },
+  "meysammotazedi": {
+    "image": "https://framerusercontent.com/assets/jqNT6M8IHg9QXDd3dtQAjDDFV0.png",
+    "title": "Meysam Motazedi — Filmmaker, Photographer, Actor, Writer",
+    "description": "I write of the fallen, the down-on-their-luck drifters, the ones getting after it like it's the 'last call' and it's between them and the devil and no 'nother-go-rounds' ever.",
+    "lang": "en",
+    "width": 1440,
+    "height": 800,
+    "fetchedAt": "2026-12-25"
   }
 }
