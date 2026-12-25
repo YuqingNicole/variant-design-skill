@@ -379,6 +379,9 @@ test('a lead that a filter makes still shows its technique, and Next follows the
  expect(pair,'a pair of filters that makes a new lead').toBeTruthy();
  await page.goto(`/zh?f=${pair.join(',')}`);await live();await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(has(pair).length);
  const made=groupLeads(has(pair),can).leads.length;await expect(page.locator('.insp-lead')).toHaveCount(made);await expect(page.locator('.insp-lead .insp-how')).toHaveCount(made);
+ // When that record cannot load, the card stays and the page offers a retry.
+ const records=/\/assets\/(first|section-[a-z-]+)-[^/]*\.js/;let blocked=0;await page.route(records,r=>{blocked++;return r.abort()});
+ await page.reload();await live();await expect(page.locator('.insp-state[role=alert]').getByRole('button',{name:'重试'})).toBeVisible();expect(blocked).toBeGreaterThan(0);await expect(page.locator('.insp-lead')).toHaveCount(made);await page.unroute(records);
  // A group whose lead moved to the front: Next goes from the lead to the card beside it, not to the lead's neighbour in the ranking.
  const shown=asShown(home).slice(0,pageSize),at=shown.findIndex((r,i)=>i%7===0&&home[i]!==r);expect(at).toBeGreaterThanOrEqual(0);
  await page.goto('/zh');await live();await page.locator(`.insp-card-open[href="/zh/inspiration/${shown[at].id}"]`).click();
