@@ -2,8 +2,8 @@
 
 The repository has two versioned products. Keep their versions independent:
 
-- **Variant Design skill and plugin: `1.2.0`** — the canonical value is `VERSION`. The Codex manifest at `plugin/plugin.json` and Claude marketplace entry in `.claude-plugin/marketplace.json` must match it. See [CHANGELOG.md](../CHANGELOG.md) for this release's notes.
-- **Website package: `0.17.0`** — recorded in `website/package.json`. This is package metadata, not a separate public release tag.
+- **Variant Design skill and plugin: `1.3.0`** — the canonical value is `VERSION`. The Codex manifest at `plugin/plugin.json` and Claude marketplace entry in `.claude-plugin/marketplace.json` must match it. See [CHANGELOG.md](../CHANGELOG.md) for this release's notes.
+- **Website package: `0.18.0`** — recorded in `website/package.json`. This is package metadata, not a separate public release tag.
 
 ## When to bump
 
@@ -12,6 +12,7 @@ The repository has two versioned products. Keep their versions independent:
 - Add the release summary to `CHANGELOG.md` in the same PR. Update this file's current-version record when either version changes.
 - A website release goes under the release's `### Website` heading as a bullet that starts with ``Website package `x.y.z`:`` (Chinese: ``网站包 `x.y.z`：`` in `website/src/changelog-zh.ts`). The bullets after it, up to the next such bullet, belong to that package version: `/changelog` tags them with it, and `website/scripts/changelog.test.mjs` checks that the newest one matches `website/package.json`.
 - Every bullet opens with a short label and a colon, ``Label: what changed`` (after the package lead on a website bullet: ``Website package `x.y.z`: Label: what changed``; Chinese ``标签：…``). `/changelog` shows the label as the item's title, so keep it under 48 characters with no code span or sentence inside; `changelog.test.mjs` fails on a bullet without one.
+- A new release takes over what is under `## Unreleased` and leaves that heading, empty, above it (`/changelog` hides it until it has an entry). Its short notes go in `docs/releases/vX.Y.Z.md`, the text of the GitHub release. The website build fails when `CHANGELOG.md` has no dated section for `VERSION`, because the version pill (`website/src/VersionPill.tsx`) links returning visitors to it.
 - For a skill release, update `VERSION`, both plugin manifests, and the changelog heading together. Tag the release only after the release PR is merged.
 
 Do not bump versions for every commit. A PR may contain several commits; one shipped product update gets one version increment.

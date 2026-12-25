@@ -107,3 +107,19 @@ body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.
 :is(.site-footer-action,.site-footer-signup){color:var(--site-ink)!important}
 @media(hover:hover){.site-footer-legal a:hover,.site-footer-groups a:hover{color:var(--site-ink)}}
 }
+/* Version pill (VersionPill.tsx): ink on every page, bottom centre, under the dialogs. The header, the sticky filter bar and the
+   phone's search dock and tab bar keep their places, so it sits above the last two. Page layer: it carries .content-page for the
+   tokens and has to undo that class's page box. The footer grows by its height, so nothing at the end stays under it. */
+@layer page {
+.version-pill.content-page{--lift:24px;position:fixed;left:50%;bottom:env(safe-area-inset-bottom);z-index:28;display:flex;width:max-content;max-width:calc(100% - 32px);min-height:0;margin:0;padding:0 4px 0 20px;border-radius:var(--radius-pill);background:var(--site-ink);color:var(--site-paper);font-size:13px;line-height:1;transform:translate(-50%,calc(-1*var(--lift)))}
+.version-pill [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.version-pill :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;border-radius:var(--radius-pill);background:none;color:inherit;font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}
+.version-pill i{font-style:normal}
+.version-pill .version-pill-close{justify-content:center;width:44px;font-size:18px}
+.version-pill.content-page :focus-visible{outline:2px solid var(--site-paper);outline-offset:-6px}
+.version-pill :is(a,button):not(.version-pill-close):focus-visible{outline-offset:-2px;border-radius:4px}
+body:has(.version-pill) .site-footer-bottom{padding-bottom:96px}
+@media(max-width:650px){.version-pill.content-page{--lift:68px}body:has(.search-dock) .version-pill{--lift:128px}body:has(.version-pill):has(.search-dock) .site-footer>.site-footer-bottom{padding-bottom:188px}}
+@media(prefers-reduced-motion:no-preference){.version-pill{animation:version-pill-in var(--dur-slow) var(--ease-out) both}@keyframes version-pill-in{from{opacity:0;translate:0 12px}}}
+@media(hover:hover){.version-pill a:hover{text-decoration:underline;text-underline-offset:3px}}
+}

@@ -833,14 +833,19 @@ test('the animation-tool guide serves our own clips with posters, prerendered an
 
 test('changelog runs on a month timeline with filters, titled items and the current skill version, in both languages', async ({ page }) => {
   const website = JSON.parse(fs.readFileSync(new URL('../website/package.json', import.meta.url), 'utf8')).version;
+  // Right after a release the unreleased group is empty and not shown; it comes back with its first entry.
+  const { parseChangelog, monthOf, formatMonth } = await importTs(new URL('../website/src/changelog.ts', import.meta.url).pathname);
+  const log = parseChangelog(fs.readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8')).filter(r => r.blocks.length), pending = !log[0].date;
+  const months = [...new Set(log.map(r => monthOf(r.date)))], labels = (language, unreleased) => months.map(month => month ? formatMonth(month, language) : unreleased);
+  const newest = page.locator(`#${pending ? 'unreleased' : 'v1-3-0'}`);
   await page.goto('/zh/changelog');await hydrated(page);
   await expect(page.locator('.changelog-current').first()).toHaveText('当前');
   // The timeline lists the unreleased group and each month with a release under its year; the first entry is current until the reader scrolls.
   const nav = page.locator('.docs-layout>aside a'), releases = page.locator('.changelog-release');
   await expect(page.locator('.changelog-year>b').first()).toHaveText('2026');
-  await expect(nav).toHaveText(['未发布', '11 月', '10 月']);
+  await expect(nav).toHaveText(labels('zh', '未发布'));
   await expect(nav.first()).toHaveAttribute('aria-current', 'location');
-  await expect(releases).toHaveCount(3);
+  await expect(releases).toHaveCount(log.length);
   // A dated release: the date written out, the version as the headline, a product pill, the summary, then a grid of titled items
   // tagged with their package version or area; the "Website package x.y.z:" lead is not repeated in the body.
   const release = page.locator('#v1-2-0'), items = release.locator('.changelog-item');
@@ -854,10 +859,10 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   await expect(items.first().locator('p')).not.toContainText('网站包');
   await expect(items.nth(7).locator('h3')).toHaveText('Claude Code 插件市场');
   await expect(items.nth(7).locator('small')).toHaveText('安装');
-  // The unreleased group says its website changes are live, and its last website item carries the package version the site runs.
-  const unreleased = page.locator('#unreleased'), tags = page.locator('.changelog-item small');
-  await expect(unreleased.locator('.changelog-note')).toContainText('已经上线');
-  await expect(unreleased.locator('.changelog-item small').filter({ hasText: /^网站包/ }).last()).toHaveText(`网站包 ${website}`);
+  // The unreleased group says its website changes are live. The newest group's last website item carries the package version the site runs.
+  const tags = page.locator('.changelog-item small');
+  if (pending) await expect(newest.locator('.changelog-note')).toContainText('已经上线'); else await expect(page.locator('#unreleased')).toHaveCount(0);
+  await expect(newest.locator('.changelog-item small').filter({ hasText: /^网站包/ }).last()).toHaveText(`网站包 ${website}`);
   // Filters keep one product's items (a release left with none is not shown); scrolling moves the timeline's current month.
   await page.getByRole('button', { name: '技能' }).click();
   await expect(tags.filter({ hasText: /^网站包/ })).toHaveCount(0);
@@ -866,18 +871,18 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   await expect(tags.filter({ hasText: /^(?!网站包)/ })).toHaveCount(0);
   await expect(items.last().locator('small')).toHaveText('网站包 0.2.2');
   await page.getByRole('button', { name: '全部' }).click();
-  await expect(releases).toHaveCount(3);
+  await expect(releases).toHaveCount(log.length);
   await page.locator('#v1-1-0').scrollIntoViewIfNeeded();
-  await expect(nav.nth(2)).toHaveAttribute('aria-current', 'location');
+  await expect(nav.nth(months.indexOf('2026-10'))).toHaveAttribute('aria-current', 'location');
   await page.locator('.site-language').click();
   await expect(page.locator('.changelog-current').first()).toHaveText('Current');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(nav).toHaveText(['Unreleased', 'November', 'October']);
+  await expect(nav).toHaveText(labels('en', 'Unreleased'));
   await expect(release.locator('.changelog-date time')).toHaveText('November 9, 2026');
   await expect(items.first().locator('h3')).toHaveText('Editorial footer');
   await expect(items.first().locator('small')).toHaveText('Website package 0.1.1');
   await expect(items.first().locator('p')).not.toContainText('Website package');
-  await expect(releases.first().locator('.changelog-note')).toContainText('already live');
+  if (pending) await expect(newest.locator('.changelog-note')).toContainText('already live');
   // The docs hub lists the changelog as one of its pages.
   await page.goto('/zh/docs');await expect(page.locator('.docs-hub .docs-changelog a[href="/zh/changelog"]')).toHaveCount(1);
 });

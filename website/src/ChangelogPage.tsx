@@ -26,7 +26,8 @@ const m = {
 } satisfies Record<string, Localized>;
 type Lang = Parameters<typeof t>[1];
 type Show = 'all' | 'skill' | 'website';
-const releases = parseChangelog(changelog);
+// An empty Unreleased section (right after a release) is not shown until something is written in it.
+const releases = parseChangelog(changelog).filter(r => r.blocks.length);
 const currentVersion = currentVersionFile.trim();
 const Text = ({ value }: { value: string }) => <>{inline(value).map((part, i) => 'code' in part ? <code key={i}>{part.code}</code> : part.text)}</>;
 

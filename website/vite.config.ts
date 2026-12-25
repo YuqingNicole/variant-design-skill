@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import { variantApiPlugin } from "./server/api-handler.mjs";
 import { contentPlugin } from "./scripts/content.mjs";
 import { inspirationPlugin } from "./scripts/inspiration-split.mjs";
+import { parseChangelog, releaseId } from "./src/changelog";
 
 // The body face (Hanken Grotesk, Latin, 34 KB) and the display face of every page's h1 (Newsreader core, src/newsreader.css)
 // are found only once the stylesheet is parsed; a preload starts them with the HTML, so most first paints already use them.
@@ -21,6 +22,24 @@ function preloadFonts(): Plugin {
   } } };
 }
 
+// The current release for the version pill (src/VersionPill.tsx): VERSION names it and CHANGELOG.md dates it, the two files
+// /changelog itself reads.
+function currentRelease() {
+  const read = (file: string) => fs.readFileSync(path.resolve("..", file), "utf8"), version = read("VERSION").trim();
+  const release = parseChangelog(read("CHANGELOG.md")).find(r => r.version === version);
+  if (!release?.date) throw new Error(`CHANGELOG.md has no dated section for ${version}, the version in VERSION`);
+  return { version, date: release.date, id: releaseId(version) };
+}
+// /version.json: the current release, and the entry script of this build. An open tab compares that with its own (the pill's refresh offer).
+function versionFile(): Plugin {
+  return { name: "version-file", apply: (_, { command, isSsrBuild }) => command === "build" && !isSsrBuild, generateBundle: { order: "post", handler(_, bundle) {
+    const entry = Object.values(bundle).find(f => f.type === "chunk" && f.isEntry && f.name === "main");
+    if (!entry) throw new Error("version-file: the bundle has no main entry");
+    const { version, date } = currentRelease();
+    this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ version, date, build: `/${entry.fileName}` }) + "\n" });
+  } } };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   for (const key of [
@@ -32,9 +51,10 @@ export default defineConfig(({ mode }) => {
     if (env[key]) process.env[key] = env[key];
   }
   return {
-    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), preloadFonts()],
+    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), preloadFonts(), versionFile()],
     // RFC-005 §3.5: draft translations stay out of production and show everywhere else.
     define: { __SHOW_TRANSLATION_DRAFTS__: JSON.stringify(process.env.VERCEL_ENV !== 'production'), __SHOW_CASES__: JSON.stringify(process.env.VERCEL_ENV !== 'production'),
+      __RELEASE__: JSON.stringify(currentRelease()),
       // The footer's © year is the year the site was built, so the prerendered HTML and the hydrated page agree.
       __BUILD_YEAR__: JSON.stringify(new Date().getUTCFullYear()),
       // The hosts Vercel's image service resizes directly (src/image-proxy.ts); previews from any other host go through /api/thumb.
