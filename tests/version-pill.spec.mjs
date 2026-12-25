@@ -72,16 +72,16 @@ test('a tab left open is offered a refresh once a newer build is live, asked at 
   await page.route('**/version.json', async r => { asked++; const served = build, body = await (await r.fetch()).json(); expect(body.version).toBe(version); await r.fulfill({ json: { ...body, build: served ?? body.build } }); });
   await page.goto('/zh/skills'); await ready(page);
   const pill = page.locator('.version-pill'), back = () => page.evaluate(() => { dispatchEvent(new Event('focus')); });
-  // Every pill the page ever draws, in order. The page handles the answers one after another, so once a later answer's pill is up,
-  // the earlier ones are settled, and a pill that should not have come (same build, dismissed build) would be in this list.
-  await page.evaluate(() => { window.drawn = 0; new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('.version-pill') || n.querySelector('.version-pill'))) window.drawn++; }).observe(document.body, { childList: true, subtree: true }); });
-  const drawn = () => page.evaluate(() => window.drawn), later = async () => { await page.clock.fastForward(601_000); const answer = page.waitForResponse('**/version.json'); await back(); await (await answer).finished(); };
+  // Counts every pill the page draws and every answer it has read. `later` returns once this answer is read and React has had time
+  // to draw what follows, so a pill that should not have come is counted against the answer that brought it.
+  await page.evaluate(() => { window.drawn = window.read = 0; const json = Response.prototype.json; Response.prototype.json = async function () { const body = await json.call(this); window.read++; return body; }; new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('.version-pill') || n.querySelector('.version-pill'))) window.drawn++; }).observe(document.body, { childList: true, subtree: true }); });
+  const drawn = () => page.evaluate(() => window.drawn), later = async () => { await page.clock.fastForward(601_000); const before = await page.evaluate(() => window.read); await back(); await page.waitForFunction(n => window.read > n, before); await page.waitForTimeout(300); };
   await back(); expect(asked).toBe(0);
-  await later(); expect(asked).toBe(1);
+  await later(); expect(asked).toBe(1); expect(await drawn()).toBe(0);
   build = '/assets/main-newer.js'; await back(); expect(asked).toBe(1);
   await later(); await expect(pill.locator('button').first()).toHaveText('有新版本 · 刷新 ↻'); expect(asked).toBe(2); expect(await drawn()).toBe(1);
   // Dismissing it holds for that build.
-  await pill.getByRole('button', { name: '关闭' }).click(); await expect(pill).toHaveCount(0); await later(); expect(asked).toBe(3);
+  await pill.getByRole('button', { name: '关闭' }).click(); await expect(pill).toHaveCount(0); await later(); expect(asked).toBe(3); expect(await drawn()).toBe(1);
   build = '/assets/main-newest.js'; await later(); await expect(pill).toBeVisible(); expect(await drawn()).toBe(2);
   await page.evaluate(() => { window.stale = true; }); await pill.locator('button').first().click(); await page.waitForFunction(() => !window.stale); await ready(page); await expect(pill).toHaveCount(0);
 });
