@@ -488,7 +488,12 @@ const unlock = `(() => {
 // height below the one above), so the screening prompt can say why.
 export async function captureScreens(url, file, { attempts = 2, ...options } = {}) {
   for (let tries = 1; ; tries++) {
-    try { return { ...await captureOnce(url, file, options), tries }; } catch (error) {
+    try {
+      // Only the try that succeeded writes the file, so an abandoned one can never overwrite it.
+      const { image, ...shot } = await captureOnce(url, options);
+      await fs.writeFile(file, image);
+      return { file, ...shot, tries };
+    } catch (error) {
       if (!error.stalled) throw error;
       if (tries >= attempts) throw new Error(tries > 1 ? `${error.message}; tried ${tries} times` : error.message);
       console.error(`Capture of ${url}: ${error.message}; trying again in a fresh browser`);
@@ -496,7 +501,7 @@ export async function captureScreens(url, file, { attempts = 2, ...options } = {
   }
 }
 
-async function captureOnce(url, file, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4, probe = 5000, limit = 30000, still = 8000 } = {}) {
+async function captureOnce(url, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4, probe = 5000, limit = 30000, still = 8000 } = {}) {
   sweep();
   const browser = await launch({ chrome, viewport, args, startup });
   const client = connect(browser.endpoint, limit);
@@ -531,7 +536,7 @@ async function captureOnce(url, file, { screens = 3, viewport = VIEWPORT, chrome
       for (const type of ['keyDown', 'keyUp']) await input('Input.dispatchKeyEvent', { type, key: 'PageDown', code: 'PageDown', windowsVirtualKeyCode: 34 });
     };
     // The window as it is now, as a quarter-size picture; null when it could not be read.
-    const look = async () => { const shot = await page.probe({ x: 0, y: 0, ...viewport, scale: 0.25 }, probe); try { return shot?.data ? decodePng(Buffer.from(shot.data, 'base64')) : null; } catch { return null; } };
+    const look = async (ms = probe) => { const shot = await page.probe({ x: 0, y: 0, ...viewport, scale: 0.25 }, ms); try { return shot?.data ? decodePng(Buffer.from(shot.data, 'base64')) : null; } catch { return null; } };
     const looksLoading = async () => {
       const dom = await measure(veil);
       const now = await look();
@@ -605,8 +610,8 @@ async function captureOnce(url, file, { screens = 3, viewport = VIEWPORT, chrome
     // its loader). The first screen is shot once two looks in a row show nearly the same picture and more than one flat colour,
     // or after `still` ms: a video hero never holds still, and a flat screen that stays flat is the design.
     let before = null;
-    for (const end = Date.now() + budget(still); Date.now() < end; await sleep(700)) {
-      const now = await look();
+    for (const end = Date.now() + budget(still); Date.now() < end; await sleep(Math.max(0, Math.min(700, end - Date.now())))) {
+      const now = await look(Math.min(probe, end - Date.now()));
       if (!now) break;
       if (before && ink(now) >= SPARSE && changed(before, now) < 0.03) break;
       before = now;
@@ -671,8 +676,7 @@ async function captureOnce(url, file, { screens = 3, viewport = VIEWPORT, chrome
     await sheet.send('Page.setDocumentContent', { frameId: frameTree.frame.id, html: sheetHtml(shots, viewport) });
     await sheet.evaluate(`Promise.all([...document.images].map(i => i.decode()))`);
     const { data } = await sheet.shot({ captureBeyondViewport: false });
-    await fs.writeFile(file, Buffer.from(data, 'base64'));
-    return { file, offsets, moved: went, late, gate: door?.text ?? null, consent: accepted, unlocked, closed, canvas, loader, blank, further };
+    return { image: Buffer.from(data, 'base64'), offsets, moved: went, late, gate: door?.text ?? null, consent: accepted, unlocked, closed, canvas, loader, blank, further };
   })();
   try {
     return await Promise.race([work, client.stalled, new Promise((_, reject) => { timer = setTimeout(() => reject(stall(`Chrome stopped answering (capture ran past ${(timeout + retry + hang) / 1000}s)`)), timeout + retry + hang); })]);
