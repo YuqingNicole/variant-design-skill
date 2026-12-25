@@ -43,7 +43,7 @@ test('the close button and Escape dismiss it for good; Escape in a dialog closes
   await pill.locator('a').focus(); await page.keyboard.press('Tab'); await expect(close).toBeFocused(); await page.keyboard.press('Enter');
   await expect(pill).toHaveCount(0); expect(await seen(page)).toBe(version);
   await page.reload(); await ready(page); await expect(pill).toHaveCount(0);
-  await page.evaluate(k => localStorage.setItem(k, '1.2.0'), key); await page.reload(); await expect(pill).toBeVisible();
+  await page.evaluate(k => localStorage.setItem(k, '1.2.0'), key); await page.reload(); await ready(page); await expect(pill).toBeVisible();
   await page.keyboard.press('Escape'); await expect(pill).toHaveCount(0); expect(await seen(page)).toBe(version);
 });
 
@@ -72,15 +72,17 @@ test('a tab left open is offered a refresh once a newer build is live, asked at 
   await page.route('**/version.json', async r => { asked++; const served = build, body = await (await r.fetch()).json(); expect(body.version).toBe(version); await r.fulfill({ json: { ...body, build: served ?? body.build } }); });
   await page.goto('/zh/skills'); await ready(page);
   const pill = page.locator('.version-pill'), back = () => page.evaluate(() => { dispatchEvent(new Event('focus')); });
-  // Comes back after ten minutes and waits until the page has read the answer and drawn what follows from it.
-  const later = async () => { await page.clock.fastForward(601_000); const answer = page.waitForResponse('**/version.json'); await back(); await (await answer).finished(); await page.evaluate(() => new Promise(done => { const port = new MessageChannel(); let turns = 5; port.port1.onmessage = () => --turns ? port.port2.postMessage(0) : done(); port.port2.postMessage(0); })); };
+  // Every pill the page ever draws, in order. The page handles the answers one after another, so once a later answer's pill is up,
+  // the earlier ones are settled, and a pill that should not have come (same build, dismissed build) would be in this list.
+  await page.evaluate(() => { window.drawn = 0; new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('.version-pill') || n.querySelector('.version-pill'))) window.drawn++; }).observe(document.body, { childList: true, subtree: true }); });
+  const drawn = () => page.evaluate(() => window.drawn), later = async () => { await page.clock.fastForward(601_000); const answer = page.waitForResponse('**/version.json'); await back(); await (await answer).finished(); };
   await back(); expect(asked).toBe(0);
-  await later(); expect(asked).toBe(1); await expect(pill).toHaveCount(0);
+  await later(); expect(asked).toBe(1);
   build = '/assets/main-newer.js'; await back(); expect(asked).toBe(1);
-  await later(); await expect(pill.locator('button').first()).toHaveText('有新版本 · 刷新 ↻'); expect(asked).toBe(2);
+  await later(); await expect(pill.locator('button').first()).toHaveText('有新版本 · 刷新 ↻'); expect(asked).toBe(2); expect(await drawn()).toBe(1);
   // Dismissing it holds for that build.
-  await pill.getByRole('button', { name: '关闭' }).click(); await later(); expect(asked).toBe(3); await expect(pill).toHaveCount(0);
-  build = '/assets/main-newest.js'; await later(); await expect(pill).toBeVisible();
+  await pill.getByRole('button', { name: '关闭' }).click(); await expect(pill).toHaveCount(0); await later(); expect(asked).toBe(3);
+  build = '/assets/main-newest.js'; await later(); await expect(pill).toBeVisible(); expect(await drawn()).toBe(2);
   await page.evaluate(() => { window.stale = true; }); await pill.locator('button').first().click(); await page.waitForFunction(() => !window.stale); await ready(page); await expect(pill).toHaveCount(0);
 });
 
