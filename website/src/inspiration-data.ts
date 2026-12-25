@@ -17124,6 +17124,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://mindsparklemag.com/website/treearecibostudio"
+  },
+  {
+    "id": "meysammotazedi",
+    "name": "Meysam Motazedi",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://www.meysammotazedi.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把编剧、电影、摄影、表演四种身份收进同一件作品，像翻看一份私人影像档案。 素材：白底散落的黑白快照与“MM©”“Ready to scroll ↓” → 模糊人像铺满全屏，叠着像素纹样 → 黑底自述“My practice spans across four mediums” → 灰色网点划痕画面，中央一张小剧照。 手法：用网点抖动、地毯般的像素花纹和零星字符统一不同影像；全页黑白，只用选中文本式的蓝色块标出四种身份。",
+      "en": "Idea: gather writing, film, photography and acting into one work, like a private image archive. Elements: scattered snapshots around \"MM©\" and \"Ready to scroll ↓\" → a blurred figure under pixel motifs → \"My practice spans across four mediums\" on black → a scratched grey halftone with one small still. Technique: dither, carpet-like pixel ornaments and stray characters unify the images; a text-selection blue marking the four roles is the only colour."
+    },
+    "application": {
+      "zh": "影像创作者的个人网站：用同一层网点和像素纹样覆盖不同来源的画面，再用一种强调色标出关键身份。",
+      "en": "Portfolios for image-makers: lay one dither and pixel-ornament texture over mixed footage, then save a single accent colour for the key words."
+    },
+    "publisher": "Meysam Motazedi",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-25",
+    "addedAt": "2026-12-25T07:02:52.234Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/meysam-motazedi"
   }
 ];
 

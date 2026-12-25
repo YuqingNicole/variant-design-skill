@@ -9610,7 +9610,43 @@
       "title": "Meysam Motazedi",
       "publishedAt": "2026-12-24T06:00:00.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
-      "status": "pending"
+      "status": "published",
+      "entry": "meysammotazedi",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The site is framed as 'a single body of work', and scattered snapshots, a blurred figure and worn textures make it feel like one person's memory archive."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Dither, pixel motifs, scratches and tight grotesque type are layered with control, though the nav collides with the statement and the portrait covers a word."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Carpet-like pixel ornaments over halftoned film imagery and stray ASCII marks give it a texture rarely seen on portfolio sites."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The large statement explains who he is, but the opening gives only 'MM©' and the small nav is hard to read over the textures."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Monochrome imagery, one grotesque and recurring pixel motifs link the dark and grey sections; the clean white opening is a little apart."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear takeaways: one dither and ornament layer that unifies mixed footage, and a text-selection blue used as the only accent."
+          }
+        },
+        "at": "2026-12-25T07:02:52.234Z"
+      },
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "csswinner-allhero-co-jp",
@@ -9865,7 +9901,76 @@
       "title": "One. by Humanise Digital",
       "publishedAt": "2026-12-14T00:00:00.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
-      "status": "pending"
+      "status": "review",
+      "reason": "Score 28/45 → review. Weakest: concept 3 (One light to tap opens a six-chapter story about people and technology, but the visible prelude relies on a familiar starfield and never shows the story itself.); craft 3 (Restrained mono labels, fine linework and a sparing red accent are well placed, but the secondary text is so dim on black that it is hard to read, and stars drift through some labels.)",
+      "draft": {
+        "id": "one-humanisedigital",
+        "name": "One. by Humanise Digital",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://one.humanisedigital.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把一个关于人与科技的互动故事收进一点光里，由访客点亮后开始。素材：顶部 “One. by Humanise Digital” 与五个菱形 → 中央粒子光点，配 “TAP THE LIGHT”“A FIVE-MINUTE STORY IN SIX CHAPTERS” 和可选填的姓名栏 → 右侧 “PRELUDE” 章节导航 → 底部声音提示与开普敦坐标。手法：黑底上散布细线相连的星点与柔光，粒子绕中心成椭圆轨道；滚动后文字和姓名栏隐去，换成红色圆弧与 “TAP” 圆环，页面停在原处，把注意力留给唯一的操作。",
+          "en": "Idea: Hold an interactive story of people and technology inside one point of light that the visitor taps to begin. Elements: “One. by Humanise Digital” and five diamonds → particle light with “TAP THE LIGHT” and an optional name field → “PRELUDE” chapter nav → sound cue and Cape Town coordinates. Technique: Fine lines link glowing stars on black; particles orbit the centre. On scroll the copy gives way to a red arc and “TAP” ring while the page stays put."
+        },
+        "application": {
+          "zh": "互动叙事或带声音的网站开场：让同一次点击既开始故事又打开声音，并提前写明时长和章节数。",
+          "en": "Interactive story or sound-led site intros: let one tap both start the story and turn on sound, and state the length and chapter count up front."
+        },
+        "publisher": "One. by Humanise Digital",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-25",
+        "addedAt": "2026-12-25T07:02:52.234Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://www.csswinner.com/details/one-by-humanise-digital/19648/"
+      },
+      "draftPreview": {
+        "image": "https://one.humanisedigital.com/og.jpg",
+        "title": "One. An interactive story of people and technology",
+        "description": "A voiced, interactive journey from the first spark of life to a future where people and technology heal, understand and connect as one. By Humanise Digital.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-25"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 28,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "One light to tap opens a six-chapter story about people and technology, but the visible prelude relies on a familiar starfield and never shows the story itself."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Restrained mono labels, fine linework and a sparing red accent are well placed, but the secondary text is so dim on black that it is hard to read, and stars drift through some labels."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The tap-the-light entry and optional name field are a personal touch, but connected particles on black with HUD-style coordinates are a well-known look for immersive sites."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The central light and its TAP ring are a clear first action, but the faint instructions and unlabelled diamonds leave the subject unexplained on screen."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black field, white points, red accent, diamond markers and mono captions form one system across the three captured states, though all of them are the same prelude scene."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Making one tap both start the story and turn on the sound is a useful technique; the rest is mostly atmosphere."
+          }
+        },
+        "at": "2026-12-25T07:02:52.234Z"
+      },
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "minimalgallery-tommu-services",
@@ -9876,7 +9981,76 @@
       "title": "Tom Mussak",
       "publishedAt": "2026-12-23T03:58:37.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
-      "status": "pending"
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: concept 3 (The portfolio as a 46-frame full-screen slideshow is clear and confident, but another art director's name could sit in the same frame.); originality 3 (Full-bleed slides with small corner text are a familiar portfolio form; the running counter and the text colour that changes per slide add some character.)",
+      "draft": {
+        "id": "tommu",
+        "name": "Tom Mussak",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://tommu.services/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让作品占满屏幕，设计师的介绍退到四角，像翻一本作品集。 素材：①草坡上的两只帆布袋，印有 \"ALPHA SHADOWS\"，计数 \"2 / 46\" → ②皮革纹理上的白色卡片，斜影掠过，\"4 / 46\" → ③黑底居中的 \"THEBE MAGUGU\" 网站画面，\"5 / 46\"；四周始终是姓名、\"index\"、\"info\"、\"™ Services\" 和 \"start a project\"。 手法：页面不滚动，图片在原位切换；界面只用一种小号无衬线字，以亮色和灰色分主次，亮色文字在深色图上为白，在浅黄图上变为深蓝。",
+          "en": "Idea: Let the work fill the screen and move the designer's details to the edges, like paging through a portfolio book. Elements: ① two \"ALPHA SHADOWS\" totes on a grassy slope, \"2 / 46\" → ② a white card on leather under diagonal shadows, \"4 / 46\" → ③ a \"THEBE MAGUGU\" site screen on black, \"5 / 46\"; name, \"index\", \"info\" and \"start a project\" stay put. Technique: Images swap in place without scrolling; one small sans, with key text white on dark images and navy on the tan one."
+        },
+        "application": {
+          "zh": "设计师或摄影师作品集：把导航、服务和联系入口固定在四角，中间只换作品，并按每张图调整文字颜色。",
+          "en": "Designer or photographer portfolios: pin navigation, services and contact to the corners, swap only the work, and recolour the text per image."
+        },
+        "publisher": "Tom Mussak",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-25",
+        "addedAt": "2026-12-25T07:02:52.234Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/tom-mussak/"
+      },
+      "draftPreview": {
+        "image": "https://tommu.services/images/og/og-image.jpg",
+        "title": "Tom Mussak — Designer and Art Director",
+        "description": "Tom Mussak — designer and art director in London, working across creative direction, art direction, graphic design, brand identity, editorial design and digital design.",
+        "lang": "en",
+        "width": 1200,
+        "height": 628,
+        "fetchedAt": "2026-12-25"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The portfolio as a 46-frame full-screen slideshow is clear and confident, but another art director's name could sit in the same frame."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Strong photography, one small type size and exact corner alignment; the grey secondary text gets hard to read over the rocks and the tan leather."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Full-bleed slides with small corner text are a familiar portfolio form; the running counter and the text colour that changes per slide add some character."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The work reads first, then name, role, services and 'start a project' in fixed corners; the slides shown carry no project caption."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same text frame holds its position over three very different images, so every slide clearly belongs to one site."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: a fixed four-corner interface around changing work, and interface text recoloured to suit each image."
+          }
+        },
+        "at": "2026-12-25T07:02:52.234Z"
+      },
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "mindsparkle-greenlock-io",
@@ -9887,8 +10061,256 @@
       "title": "Greenlock",
       "publishedAt": "2026-12-22T06:00:00.000Z",
       "foundAt": "2026-12-24T07:00:41.824Z",
+      "status": "review",
+      "reason": "Score 29/45 → review. Weakest: concept 3 (A faceted gem recurs from the hero to the strategy diagram and suits 'keeps your capital sharp', but the lower sections could belong to any wealth firm.); craft 3 (The serif and sans pairing and the spacing are careful, but the headline's end sinks into a dark green facet and the diagram labels float loosely.)",
+      "draft": {
+        "id": "greenlock",
+        "name": "Greenlock",
+        "category": "landing",
+        "tag": "Fintech",
+        "url": "https://www.greenlock.io/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：用切面宝石般的图形表达独立财富监督的清晰与锐利。 素材：首屏“Your Wealth. Fully Accounted.”与“View products” → 私人财富管理机构标志条 → “We provide independent oversight for more than $2 billion in assets”与三枚奖项标识 → 多面体旁的策略标题与“Risk assessment”等标签 → “Wealth Transparency”等文字轮播。 手法：首屏把切面放大到出血，硬折线切断淡紫与墨绿的模糊圆弧；同一图形随后缩成小多面体，配衬线大标题和浅灰底。",
+          "en": "Idea: Use gem-like facets to express the clarity and sharpness of independent wealth oversight. Elements: Hero \"Your Wealth. Fully Accounted.\" with \"View products\" → wealth-manager logo strip → \"$2 billion in assets\" claim and three award marks → strategy headings and labels around a polyhedron → text carousel. Technique: Facets bleed off the hero, hard folds cutting blurred lilac and green arcs; the form returns as a small polyhedron, with large serif headings on pale grey."
+        },
+        "application": {
+          "zh": "金融与咨询品牌官网：把一个切面图形在首屏放大裁切，再缩小用作说明图，让抽象服务有统一的视觉线索。",
+          "en": "Finance and advisory sites: crop one faceted form huge in the hero, then shrink it into a diagram so an abstract service has a visual thread."
+        },
+        "publisher": "Greenlock",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-25",
+        "addedAt": "2026-12-25T07:02:52.234Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://mindsparklemag.com/website/greenlock"
+      },
+      "draftPreview": {
+        "image": "https://cdn.prod.website-files.com/63fca69523dfba725518d390/682c434dd4775701d5756fe5_og.png",
+        "title": "Independent Wealth Oversight for Family Offices | GreenLock",
+        "description": "GreenLock is a Swiss-based platform offering objective, independent oversight for Single Family Offices. Expose hidden costs, optimize performance, and protect your legacy with full transparency.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-25"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 29,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "A faceted gem recurs from the hero to the strategy diagram and suits 'keeps your capital sharp', but the lower sections could belong to any wealth firm."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The serif and sans pairing and the spacing are careful, but the headline's end sinks into a dark green facet and the diagram labels float loosely."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The cropped lilac and deep-green facets with blurred arcs are fresh for finance; the logo strip, award laurels and text carousel are standard."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, one-line explanation and single 'View products' link read at once, and the $2 billion claim follows clearly."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Deep green, lilac, pale grey and the same serif headings carry through, and the gem returns in the third section, though the middle is much plainer."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One clear takeaway: crop a faceted form huge in the hero, then reuse it small as a diagram; the rest is conventional."
+          }
+        },
+        "at": "2026-12-25T07:02:52.234Z"
+      },
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "minimalgallery-hibrido-co",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/hibrido/",
+      "link": "https://hibrido.co/",
+      "title": "Híbrido",
+      "publishedAt": "2026-12-25T03:57:01.000Z",
+      "foundAt": "2026-12-25T07:02:38.200Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (The blurred active label, dot-matrix slogan and blue overlap are distinctive, but an oversized wordmark over full-bleed film is a familiar production-house format.); hierarchy 3 (The name and the four film titles read at once, but the line saying what the company does is tiny and mostly hidden behind the video box.)",
+      "draft": {
+        "id": "hibrido",
+        "name": "Híbrido",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://hibrido.co/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让厂牌名像片头字幕一样始终在场，影片在它身后轮换。 素材：浅灰首屏，巨大的“HÍBRIDO®”压着视频框，下方是点阵字“THIS IS TOGETHERNESS” → “NOWHERE (SHORT FILM)”的满屏侧脸特写 → “FIEBRE (POEMA VISUAL)”的暗调手部特写。 手法：字标横贯全宽、位置不变，由黑转白；与视频框重叠处变成亮蓝；等宽小字的导航和片名贴住上下边缘，当前项用模糊而不是高亮来标记。",
+          "en": "Idea: Keep the company name on screen like a film title card while the films change behind it. Elements: Pale grey opener, huge \"HÍBRIDO®\" over a video box, dotted \"THIS IS TOGETHERNESS\" → full-screen face close-up for \"NOWHERE (SHORT FILM)\" → dark hand close-up for \"FIEBRE (POEMA VISUAL)\". Technique: The full-width wordmark holds its place, turning from black to white, and bright blue where it overlaps the video; small mono labels sit at the edges, the current one blurred."
+        },
+        "application": {
+          "zh": "影视公司或导演作品集首页：固定大字标和片名索引，只换背后的影片，并用模糊标出当前项。",
+          "en": "Film studio or director portfolio homepages: fix the wordmark and title index, change only the footage behind, and blur the current item to mark it."
+        },
+        "publisher": "Híbrido",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-25",
+        "addedAt": "2026-12-25T07:02:52.234Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/hibrido/",
+        "palette": [
+          "#d9d9d9",
+          "#1c1c1c",
+          "#3b3935",
+          "#24444b"
+        ]
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The giant HÍBRIDO wordmark stays put like a film title card while each film takes over the screen behind it; the idea is clear and suits a production company."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The custom pinched H, edge-to-edge wordmark and tight mono grid are deliberate, but the first screen shows a video still loading over the company description, and a film title is misspelled 'UNIDENTIFED'."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The blurred active label, dot-matrix slogan and blue overlap are distinctive, but an oversized wordmark over full-bleed film is a familiar production-house format."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The name and the four film titles read at once, but the line saying what the company does is tiny and mostly hidden behind the video box."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Wordmark, mono navigation, film index and footer hold the same positions on all three screens while only colour and footage change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: blur the current item instead of highlighting it, and keep one fixed type frame while the footage changes."
+          }
+        },
+        "at": "2026-12-25T07:02:52.234Z"
+      },
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "csswinner-shiki-v2-4cs-ad-co-jp",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/shiki-4cs-ad-portfolio/19658/",
+      "link": "https://shiki-v2.4cs-ad.co.jp/",
+      "title": "SHIKI - 4C's AD Portfolio",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "foundAt": "2026-12-25T07:02:38.200Z",
       "status": "pending"
+    },
+    {
+      "id": "siiimple-pierre-io",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/pierre/",
+      "link": "https://pierre.io/",
+      "title": "Pierre",
+      "publishedAt": "2026-12-25T00:55:00.000Z",
+      "foundAt": "2026-12-25T07:02:38.200Z",
+      "status": "pending"
+    },
+    {
+      "id": "minimalgallery-filip-fyi",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/filip-zrnzevic/",
+      "link": "https://filip.fyi/",
+      "title": "Filip Zrnzević",
+      "publishedAt": "2026-12-23T03:57:08.000Z",
+      "foundAt": "2026-12-25T07:02:38.200Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: concept 3 (Each photograph is treated as a numbered catalogue plate with title, place, exposure data and palette; clear and fitting, but a familiar portfolio idea.); originality 3 (The three-colour strip per photo, dot-matrix icons and script logo add character to a common layout of one centred image on pale grey.)",
+      "draft": {
+        "id": "filip",
+        "name": "Filip Zrnzević",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://filip.fyi/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把 48 张风光照片当作编号图版，一屏只看一张。 素材：手写体标志与点阵图标 → ①“Nº 01 Cypress Light”，托斯卡纳丘陵 → ②“Nº 03 Between Stone and Sky”，山峰与水中倒影 → ③“Nº 07 Stone Sentinels”，冰岛海岸礁石；左侧是“01 | 48”式计数。 手法：浅灰底上照片居中、高度统一，宽度随画幅变化，说明文字始终与照片右缘保持相同间距、顶部对齐；衬线标题配灰色无衬线的地点与拍摄参数，下方三段色条呼应照片色调。",
+          "en": "Idea: Treat 48 landscape photographs as numbered plates, seen one per screen. Elements: Script logo and dot-matrix icons → ① \"Nº 01 Cypress Light\", Tuscan hills → ② \"Nº 03 Between Stone and Sky\", peaks and their reflection → ③ \"Nº 07 Stone Sentinels\", Icelandic sea rocks; a \"01 | 48\" style counter at left. Technique: Photos sit centred on pale grey at one height; width varies, and the caption keeps the same gap from the right edge, top-aligned. A serif title sits over grey sans data and a three-colour strip echoing the photo."
+        },
+        "application": {
+          "zh": "摄影作品集、线上展览：给每张图配一条呼应其色调的三段小色条，界面其余部分保持中性灰，让颜色只来自作品。",
+          "en": "Photo portfolios and online exhibitions: give each image a small three-colour strip echoing its tones and keep the rest of the interface neutral."
+        },
+        "publisher": "Filip Zrnzević",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-25",
+        "addedAt": "2026-12-25T07:02:52.234Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/filip-zrnzevic/"
+      },
+      "draftPreview": {
+        "image": "https://filip.fyi/share/home.jpg",
+        "title": "Filip Zrnzević — Photographs",
+        "description": "Photographs by Filip Zrnzević (Zrnzevic), designer, design engineer, music producer and photographer: fog, first light and weather in the Alps, the Dolomites and the Balkans.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-25"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Each photograph is treated as a numbered catalogue plate with title, place, exposure data and palette; clear and fitting, but a familiar portfolio idea."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Caption tops align with the photo edge, the serif title and grey sans data are well paced, and the dot-matrix icons are careful; the '04 →' cue is nearly lost on the grass in the second screen."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The three-colour strip per photo, dot-matrix icons and script logo add character to a common layout of one centred image on pale grey."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The photo reads first, then number, title and data, with a 01–48 counter for position; the icon-only controls are not explained."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "All three screens keep the same photo height, caption structure, counter and header, while only the image, text and palette strip change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: a small palette strip matched to each photo, and a caption that follows the image edge as its width changes."
+          }
+        },
+        "at": "2026-12-25T07:02:52.234Z"
+      },
+      "reviewedAt": "2026-12-25"
     }
   ],
-  "updatedAt": "2026-12-24T10:03:42.462Z"
+  "updatedAt": "2026-12-25T07:02:52.234Z"
 }
