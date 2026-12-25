@@ -26,9 +26,9 @@ test('the curated stream includes every kind on the home (Videos is its own page
  // Scrolling fills a page up to 98 cards (28 at a time); the rest are on numbered pages, so every reference is reachable and website
  // previews and X videos share the stream. A page's cards arrive as their section chunks land (reference-library.ts), so each round
  // reads the count once and waits for it to grow past that reading. Masonry puts the last card in the shortest column, so scroll to
- // the end of the page as a reader does.
+ // the load-more marker as a reader does (a jump to the page's end can pass it between two frames).
  const ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()));
- const fill=async size=>{for(let count=await cards.count();count<size;count=await cards.count()){await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await expect.poll(()=>cards.count()).toBeGreaterThan(count);}await expect(cards).toHaveCount(size)};
+ const fill=async size=>{for(let count=await cards.count();count<size;count=await cards.count()){await page.evaluate(()=>document.querySelector('.insp-more')?.scrollIntoView({block:'end'}));await expect.poll(()=>cards.count()).toBeGreaterThan(count);}await expect(cards).toHaveCount(size)};
  const pages=Math.ceil(expected.length/perPage),seen=[];let videos=0;
  await expect(page.locator('.insp-pages [aria-label]')).toHaveCount(pages);
  for(let n=1;n<=pages;n++){
