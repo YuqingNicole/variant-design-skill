@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-26",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -1306,7 +1306,8 @@
         "id": "1932899293314101747",
         "url": "https://x.com/jameygannon/status/1932899293314101747",
         "handle": "jameygannon",
-        "likes": 413
+        "likes": 413,
+        "photo": 3
       }
     },
     {
@@ -1322,7 +1323,8 @@
         "id": "2013232145217568987",
         "url": "https://x.com/Dari_Designs/status/2013232145217568987",
         "handle": "Dari_Designs",
-        "likes": 2183
+        "likes": 2183,
+        "photo": 2
       }
     },
     {
@@ -3273,7 +3275,8 @@
         "id": "2011455765970653268",
         "url": "https://x.com/Dari_Designs/status/2011455765970653268",
         "handle": "Dari_Designs",
-        "likes": 1600
+        "likes": 1600,
+        "photo": 2
       }
     },
     {
@@ -4004,7 +4007,8 @@
         "id": "2127758546511274228",
         "url": "https://x.com/PaulEsteves28/status/2127758546511274228",
         "handle": "PaulEsteves28",
-        "likes": 128
+        "likes": 128,
+        "photo": 4
       }
     },
     {
@@ -4034,7 +4038,8 @@
         "id": "2127417160658190820",
         "url": "https://x.com/tdeser/status/2127417160658190820",
         "handle": "tdeser",
-        "likes": 1475
+        "likes": 1475,
+        "photo": 1
       }
     },
     {
@@ -5144,6 +5149,125 @@
         "url": "https://www.csswinner.com/details/stratejinji/19655/",
         "link": "https://allhero.co.jp/consulting-lp/",
         "title": "Stratejinji"
+      }
+    },
+    {
+      "id": "site-csswinner-one-humanisedigital-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 28/45) and rejected by the owner, no reason given: One. by Humanise Digital",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "csswinner-one-humanisedigital-com",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/one-by-humanise-digital/19648/",
+        "link": "https://one.humanisedigital.com/",
+        "title": "One. by Humanise Digital"
+      }
+    },
+    {
+      "id": "site-minimalgallery-tommu-services",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 32/45) and rejected by the owner, no reason given: Tom Mussak",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-tommu-services",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/tom-mussak/",
+        "link": "https://tommu.services/",
+        "title": "Tom Mussak"
+      }
+    },
+    {
+      "id": "site-mindsparkle-greenlock-io",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 29/45) and rejected by the owner, no reason given: Greenlock",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "mindsparkle-greenlock-io",
+        "source": "mindsparkle",
+        "sourceName": "Mindsparkle Mag",
+        "url": "https://mindsparklemag.com/website/greenlock",
+        "link": "https://www.greenlock.io/",
+        "title": "Greenlock"
+      }
+    },
+    {
+      "id": "site-minimalgallery-hibrido-co",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 33/45) and rejected by the owner, no reason given: Híbrido",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-hibrido-co",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/hibrido/",
+        "link": "https://hibrido.co/",
+        "title": "Híbrido"
+      }
+    },
+    {
+      "id": "site-minimalgallery-filip-fyi",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 33/45) and rejected by the owner, no reason given: Filip Zrnzević",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-filip-fyi",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/filip-zrnzevic/",
+        "link": "https://filip.fyi/",
+        "title": "Filip Zrnzević"
+      }
+    },
+    {
+      "id": "site-csswinner-shiki-v2-4cs-ad-co-jp",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band after its re-capture in #517 (33/45) and rejected by the owner, no reason given: SHIKI",
+      "labelSource": "owner 2026-12-26 (review band, #517 re-capture)",
+      "candidate": {
+        "id": "csswinner-shiki-v2-4cs-ad-co-jp",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/shiki-4cs-ad-portfolio/19658/",
+        "link": "https://shiki-v2.4cs-ad.co.jp/",
+        "title": "SHIKI - 4C's AD Portfolio"
+      }
+    },
+    {
+      "id": "site-siiimple-pierre-io",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band after its re-capture in #517 (29/45) and rejected by the owner, no reason given: Pierre",
+      "labelSource": "owner 2026-12-26 (review band, #517 re-capture)",
+      "candidate": {
+        "id": "siiimple-pierre-io",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/pierre/",
+        "link": "https://pierre.io/",
+        "title": "Pierre"
       }
     }
   ]

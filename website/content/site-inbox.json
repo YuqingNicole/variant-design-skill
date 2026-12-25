@@ -10093,41 +10093,7 @@
       "title": "SHIKI - 4C's AD Portfolio",
       "publishedAt": "2026-12-15T00:00:00.000Z",
       "foundAt": "2026-12-25T07:02:38.200Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: hierarchy 2 (The title and short explanation read at once, but \"WORKS\" is half lost in the ink, no actual project is identified, and the third screen is an empty gradient with no cue.); consistency 3 (The SHIKI serif, central portrait panel and Yokohama date stamp recur, but the white editorial screen, textured dark wall with neon script and blank brown gradient feel like separate moods.)",
-      "draft": {
-        "id": "shiki-v2-4cs-ad-co",
-        "name": "SHIKI",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://shiki-v2.4cs-ad.co.jp/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：借「shiki」同音的「色」与「四季」，把 4C's AD 的作品集写成一段关于日本色彩与季节的开场。 素材：白底首屏，标题“SHIKI”与释义“Colors of Japan, and colors made with our clients.”，中央为和服人物与红色花瓣，右侧是横滨日期、“冬至”和色名“支子 Kuchinashi” → 深色墙面，彩色竖向光窗配发光手写“Works” → 棕紫色渐变空屏。 手法：高反差衬线大字配三条粗细递减的黑色竖线，竖线在标题处断开留白；淡彩晕染与黑色墨晕叠在版面上，中央竖幅画面在前两屏延续。",
-          "en": "Idea: Use the shared reading of 色 (color) and 四季 (four seasons) to open 4C's AD's portfolio. Elements: White screen with \"SHIKI\", a kimono figure among red petals, Yokohama date, \"Winter Solstice\" and \"Kuchinashi\" → dark wall with a colored light panel and glowing \"Works\" → empty brown-mauve gradient. Technique: High-contrast serif with three tapering black bars that break around titles; pale washes and black ink overlay the grid; a central upright panel recurs."
-        },
-        "application": {
-          "zh": "工作室作品集或文化品牌官网：把日期、节气与对应的传统色名放在一起，让一条小信息也承载品牌概念。",
-          "en": "Studio portfolios or cultural brand sites: pair the date with a seasonal term and a named traditional color, so a small detail carries the concept."
-        },
-        "publisher": "SHIKI",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-25",
-        "addedAt": "2026-12-25T13:49:44.900Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/shiki-4cs-ad-portfolio/19658/"
-      },
-      "draftPreview": {
-        "image": "https://shiki-v2.4cs-ad.co.jp/img/ogp-v2.jpg",
-        "title": "SHIKI-色- 4C’s AD (フォーシーズエーディー) Portfolio",
-        "description": "横浜のデザイン制作会社、株式会社4C’s AD (フォーシーズエーディー)のポートフォリオサイト「SHIKI-色」です。一社一社の想いや個性を、その会社らしい「色」として形にすることを大切に、弊社がデザイン、コーディング、ディレクション等を行ったウェブサイト、ランディングページ、ECサイトをご紹介しております。",
-        "lang": "ja",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-25"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -10162,7 +10128,9 @@
         },
         "at": "2026-12-25T13:49:44.900Z"
       },
-      "reviewedAt": "2026-12-25"
+      "reviewedAt": "2026-12-25",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 33/45 → review. Weakest: hierarchy 2 (The title and short explanation read at once, but \"WORKS\" is half lost in the ink, no actual project is identified, and the third screen is an empty gradient with no cue.); consistency 3 (The SHIKI serif, central portrait panel and Yokohama date stamp recur, but the white editorial screen, textured dark wall with neon script and blank brown gradient feel like separate moods.)",
+      "decidedBy": "owner"
     },
     {
       "id": "siiimple-pierre-io",
@@ -10173,41 +10141,7 @@
       "title": "Pierre",
       "publishedAt": "2026-12-25T00:55:00.000Z",
       "foundAt": "2026-12-25T07:02:38.200Z",
-      "status": "review",
-      "reason": "Score 29/45 → review. Weakest: hierarchy 2 (The shapes cover the name and key words of the only headline in all three screens, and 'Start a project' is dark text over a dark ring, so the main message and action are hard to read.); craft 3 (Glossy, matte and glowing materials with coloured rim light are rich, but the torus edges are visibly faceted, some edges show jagged artefacts, and dark shapes swallow the nav and footer links.)",
-      "draft": {
-        "id": "pierre",
-        "name": "Pierre",
-        "category": "landing",
-        "tag": "Developer",
-        "url": "https://pierre.io/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把形似“i”和“o”的字母做成漂浮的立体物件，让自由开发者的首页像一个可以把玩的签名。 素材：顶部导航与“LDN → CPT”两地时间、气温 → 居中标题“Hi, I'm Pierre! Freelance all-in-one developer, designer, cms-ifier. Available for hire.” → 底部社交链接，三屏停在同一画面。 手法：方块加长条拼成“i”，圆环就是“o”；亮面、磨砂与发光材质混用，紫、黑、浅紫配红色边缘光；物件在浅灰网格上缓慢漂移，压在标题前面，发光方块把暖光染到旁边的物体和文字上。",
-          "en": "Idea: Turn shapes that read as the letters “i” and “o” into floating solids, so a freelance developer's homepage feels like a signature you could play with. Elements: Nav with “LDN → CPT” times and temperatures → centred “Hi, I'm Pierre! Freelance all-in-one developer, designer, cms-ifier.” → social links; all three screens hold one view. Technique: Cube plus bar makes the “i”, a torus the “o”; gloss, matte and glow drift over a pale grid and the headline."
-        },
-        "application": {
-          "zh": "个人作品集首页：从名字或域名里挑一两个字母做成立体物件，用两三种材质和一处光源统一画面，并给标题留出不被遮挡的位置",
-          "en": "Portfolio homepages: model one or two letters from your name or domain as 3D objects, unite them with one light source, and keep the headline clear"
-        },
-        "publisher": "Pierre",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-25",
-        "addedAt": "2026-12-25T13:49:44.900Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://siiimple.com/pierre/"
-      },
-      "draftPreview": {
-        "image": "https://pierre.io/meta.jpg",
-        "title": "Home",
-        "description": "Specialized in building fast, scalable Jamstack sites with headless CMS and e-commerce integration.",
-        "lang": "en",
-        "width": 1702,
-        "height": 1214,
-        "fetchedAt": "2026-12-25"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -10242,7 +10176,9 @@
         },
         "at": "2026-12-25T13:49:44.900Z"
       },
-      "reviewedAt": "2026-12-25"
+      "reviewedAt": "2026-12-25",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 29/45 → review. Weakest: hierarchy 2 (The shapes cover the name and key words of the only headline in all three screens, and 'Start a project' is dark text over a dark ring, so the main message and action are hard to read.); craft 3 (Glossy, matte and glowing materials with coloured rim light are rich, but the torus edges are visibly faceted, some edges show jagged artefacts, and dark shapes swallow the nav and footer links.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-filip-fyi",
@@ -10293,5 +10229,5 @@
       "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-25T13:49:44.900Z"
+  "updatedAt": "2026-12-25T15:21:38.897Z"
 }

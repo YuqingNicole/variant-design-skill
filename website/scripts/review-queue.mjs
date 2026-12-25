@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The review band of the material benchmark (docs/benchmark.md): candidates that scored 60–75% are not published by the weekly
+// The review band of the material benchmark (docs/benchmark.md): candidates that scored between the review and accept lines are not published by the weekly
 // runs but kept in their inbox as `review`, with the card they would publish (`draft`, plus `draftPreview` for a site). The weekly
 // pull request lists them one line each; the owner answers 收 (accept) or 拒 (reject) per id, and this applies the answer.
 // Usage: node website/scripts/review-queue.mjs list

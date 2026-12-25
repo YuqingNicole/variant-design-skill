@@ -32,7 +32,7 @@ test('parseVerdict takes site tags only and needs both languages', () => {
   const p = buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, '/s.png');
   assert.match(p, /broken: the page itself fails: a block page[\s\S]*SaaS/);
   // The material benchmark (owner, 2026-11-28): design dimensions, bands and calibration items.
-  assert.match(p, /concept \(concept and memorability, weight ×2\)/); assert.match(p, /extensibility/); assert.match(p, /34 or more is collected, 27–33 goes to a person for review/);
+  assert.match(p, /concept \(concept and memorability, weight ×2\)/); assert.match(p, /extensibility/); assert.match(p, /34 or more is collected, 32–33 goes to a person for review/);
   assert.match(p, /Gleb Kuznetsov's personal site: [^\n]*36\/45 → accept/); assert.match(p, /Snapa[^\n]*veto template/);
 });
 
@@ -124,7 +124,7 @@ test('portfolio links are recognised per platform, and the verdict takes design 
   assert.ok(PORTFOLIO_TAGS.includes('Poster'));
   const p = buildPortfolioPrompt({ link: 'https://www.behance.net/gallery/1234567/x', title: 'Bizarre', description: 'Made with Midjourney.' }, post('1234567'), '/c.png');
   assert.match(p, /Read the image at \/c\.png: the cover Behance publishes/); assert.match(p, /posted by Ana \(https:\/\/www\.behance\.net\/ana\) on 2026-08-02/);
-  assert.match(p, /Made with Midjourney/); assert.match(p, /not a website: read "page" in the dimensions as "the work"/); assert.match(p, /34 or more is collected/); assert.doesNotMatch(p, /1280×800/);
+  assert.match(p, /Made with Midjourney/); assert.match(p, /not a website: read "page" in the dimensions as "the work"/); assert.match(p, /34 or more is collected, 30–33 goes/); assert.match(p, /total is below 30/); assert.doesNotMatch(p, /1280×800/);
 });
 
 test('a portfolio lead is screened on its cover, publishes a portfolio-post entry, and never loads the post page', async () => {
@@ -135,13 +135,14 @@ test('a portfolio lead is screened on its cover, publishes a portfolio-post entr
     { id: 'a', link: link('1111111'), title: 'Bizarre', description: 'Midjourney art direction', portfolio: post('1111111'), status: 'pending' },
     { id: 'b', link: link('2222222'), title: 'Bare', status: 'pending' },
     { id: 'c', link: link('3333333'), title: 'Wrong', portfolio: post('4444444'), status: 'pending' },
+    // 30/45: under the review line for a site, held for a person as a still cover.
     { id: 'd', link: link('5555555'), title: 'Maybe', portfolio: post('5555555'), status: 'pending' },
   ];
   await fs.writeFile(inbox, JSON.stringify({ candidates })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
   const covers = [];
   const io = { page: () => { throw new Error('the post page must not be loaded'); }, screenshot: () => { throw new Error('no capture'); }, size: async () => null,
     cover: async (url, file) => { covers.push(url); return `${file}.png`; },
-    ask: prompt => prompt.includes('Maybe') ? scored(MID, { ...work, name: 'Maybe', ai: false }) : scored(HIGH, work) };
+    ask: prompt => prompt.includes('Maybe') ? scored({ ...MID, learnability: 3, hierarchy: 3 }, { ...work, name: 'Maybe', ai: false }) : scored(HIGH, work) };
   const result = await run({ inbox, data, previews, io, now: new Date('2026-12-04T01:00:00Z') });
   assert.deepEqual(covers, ['https://mir-s3-cdn-cf.behance.net/project_modules/1400/1111111.png', 'https://mir-s3-cdn-cf.behance.net/project_modules/1400/5555555.png']);
   const stored = JSON.parse(await fs.readFile(inbox, 'utf8')), by = id => stored.candidates.find(c => c.id === id);
