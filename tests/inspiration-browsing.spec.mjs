@@ -73,7 +73,8 @@ test('phones get a tab bar fixed to the bottom that marks the current page, and 
  const count=()=>page.locator('.insp-feed>.insp-card').count();
  // The prerendered page lists every card; hydration trims it to the first batch.
  await expect.poll(count).toBeLessThanOrEqual(60);const before=await count();
- await expect(async()=>{await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));expect(await count()).toBeGreaterThan(before)}).toPass();
+ // Scroll to the marker, not the page's end: on a slow machine a jump to the end can pass the marker between two frames.
+ await expect(async()=>{await page.evaluate(()=>document.querySelector('.insp-more')?.scrollIntoView({block:'end'}));expect(await count()).toBeGreaterThan(before)}).toPass();
  await page.setViewportSize({width:1440,height:900});await expect(bar).toBeHidden();await expect(page.locator('.site-nav-links')).toBeVisible();
  const bare=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},baseURL}),q=await bare.newPage();await q.goto('/zh/docs');await expect(q.locator('.site-nav-links')).toBeVisible();await bare.close();
 });
