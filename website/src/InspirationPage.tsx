@@ -240,10 +240,12 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Notes feed (every view but Videos): the note is on each card, and in the default order one of every seven leads (feed-groups.ts).
  // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
  const canLead=(r:Row)=>{const c=cardOf(r.id);return Boolean(c)&&landscape(mediaFor(c!)??previewOf(r.id))&&leadNote(t(c!.focus,language))};
- const batch=pageResults.slice(0,visible),{list:shown,leads}=!page&&sort==='default'?groupLeads(batch,canLead):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
+ const batch=pageResults.slice(0,visible),grouped=!page&&sort==='default',{list:shown,leads}=grouped?groupLeads(batch,canLead):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
  const cards=shown.flatMap(r=>cardOf(r.id)??[]),missing=shown.filter(r=>!cardOf(r.id)).map(r=>r.id).join(' ');
+ // A card from the first page's chunk carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
+ const untold=leads.filter(r=>!referenceOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
- useEffect(()=>{if(missing&&open?.mode!=='page')ensure(missing.split(' '))},[missing,open?.mode]);
+ useEffect(()=>{const ids=`${missing} ${untold}`.trim();if(ids&&open?.mode!=='page')ensure(ids.split(/ +/))},[missing,untold,open?.mode]);
  useEffect(()=>{if(q&&!globalQuery)ensureAll()},[q,globalQuery]);
  // The reader's first touch, key, focus or scroll fetches the index (once), so whatever they do next has every row.
  useEffect(()=>{if(indexReady())return;const intents=['pointerdown','keydown','touchstart','focusin','scroll','wheel'],go=()=>{stop();void loadIndex().catch(()=>{})},stop=()=>intents.forEach(e=>removeEventListener(e,go,true));
@@ -284,7 +286,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  if(referenceOf(id)&&detailMedia())go();else Promise.all([ensure([id]),loadDetailMedia()]).then(finish,()=>{if(requestedOpen.current===request)location.assign(address)})}
  function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back()}else transition(()=>{history.replaceState(null,'',localePath(sectionPath(section),language)+inQuery(true));setOpen(null)})}
  // Track requested navigation immediately: transition callbacks may lag behind several key presses.
- function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?results:rows;const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
+ function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(results,canLead).list:results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
   if(!open&&returnTo.current){const saved=returnTo.current;returnTo.current=null;saved.opener?.focus({preventScroll:true});scrollTo({left:saved.x,top:saved.y,behavior:'instant'});const next=afterClose.current;afterClose.current=null;next?.()}
  },[open]);

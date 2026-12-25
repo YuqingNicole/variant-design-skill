@@ -36,7 +36,7 @@ const { cardFocus, cardPost, cardTechnique, leadNote } = await importTs(path.joi
 const cutPost = p => p && typeof p.text === 'string' ? { ...p, text: cardPost(p.text) } : p;
 // `lead` adds the Technique part, which only a card that leads its group draws.
 const focusIn = (r, locale) => cardLocales[locale].map(l => r.focus[l]).find(Boolean);
-export const cardOf = (r, locale, lead = false) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...(lead ? { technique: cardTechnique(focusIn(r, locale), locale) } : {}) });
+export const cardOf = (r, locale, lead = false) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...(lead ? { technique: cardTechnique(focusIn(r, locale), locale) ?? '' } : {}) });
 // The leads of a first page, as InspirationPage picks them.
 export const canLead = ({ media, previews }, locale) => r => landscape(media[r.id] ?? previews[r.id]) && leadNote(focusIn(r, locale));
 export const leadsOf = (part, locale) => new Set(groupLeads(part.items, canLead(part, locale)).leads);

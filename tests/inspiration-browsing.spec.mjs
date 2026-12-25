@@ -348,7 +348,7 @@ test('one of every seven leads with a larger image and its technique, sides alte
   const repeats=await page.locator('.insp-card').evaluateAll(cs=>cs.filter(c=>{const p=v=>v.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');return p(c.querySelector('small span')?.textContent??'-')===p(c.querySelector('.insp-card-meta b').textContent)}).length);expect(repeats).toBe(0);
   // The rights notice closes the page on a desktop too.
   await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end-rights')).toBeVisible();
-  expect((await page.locator('.insp-end-rights').boundingBox()).y).toBeGreaterThan((await page.locator('.insp-feed').boundingBox()).y);
+  const feed=await page.locator('.insp-feed').boundingBox();expect((await page.locator('.insp-end-rights').boundingBox()).y).toBeGreaterThanOrEqual(feed.y+feed.height-1);
  }
  // A sort the reader chose keeps exactly the order it names: nothing leads.
  await page.goto('/zh?sort=name');await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(pageSize);await expect(page.locator('.insp-lead')).toHaveCount(0);
@@ -369,4 +369,18 @@ test('the longest and shortest notes fit their cards in both languages, and a re
    if(at(bare)===n){const card=page.locator(`.insp-card:has(a[href$="/inspiration/${bare.id}"])`);await expect(card.locator('.insp-say')).toBeVisible();await expect(card.locator('.insp-line,.insp-thumb,img')).toHaveCount(0);expect((await card.locator('.insp-card-open').innerText()).split(bare.name).length-1).toBe(1)}
   }
  }
+});
+test('a lead that a filter makes still shows its technique, and Next follows the order the feed shows',async({page})=>{
+ const live=()=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar')),home=curated(items.filter(i=>!pageOfItem(i))),first=home.slice(0,pageSize),can=canLead(library,'zh');
+ // The home's cards carry Technique for the unfiltered leads only, so pick two filters whose references are all among those cards and whose lead is not one of them.
+ const {splitReferences}=await import('../website/scripts/inspiration-split.mjs'),fx=new Map(splitReferences(library.items,sectionOfItem,{...library}).index.map(r=>[r.id,r.fx]));
+ const built=new Set(groupLeads(first,can).leads.map(i=>i.id)),has=pair=>home.filter(i=>pair.every(c=>fx.get(i.id).includes(c))),group=c=>c.split(':')[0];
+ const codes=[...new Set(first.flatMap(i=>fx.get(i.id)))],pair=codes.flatMap(a=>codes.filter(b=>group(a)<group(b)).map(b=>[a,b])).find(p=>{const list=has(p);return list.length&&list.every(i=>first.includes(i))&&groupLeads(list,can).leads.some(i=>!built.has(i.id))});
+ expect(pair,'a pair of filters that makes a new lead').toBeTruthy();
+ await page.goto(`/zh?f=${pair.join(',')}`);await live();await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(has(pair).length);
+ const made=groupLeads(has(pair),can).leads.length;await expect(page.locator('.insp-lead')).toHaveCount(made);await expect(page.locator('.insp-lead .insp-how')).toHaveCount(made);
+ // A group whose lead moved to the front: Next goes from the lead to the card beside it, not to the lead's neighbour in the ranking.
+ const shown=asShown(home).slice(0,pageSize),at=shown.findIndex((r,i)=>i%7===0&&home[i]!==r);expect(at).toBeGreaterThanOrEqual(0);
+ await page.goto('/zh');await live();await page.locator(`.insp-card-open[href="/zh/inspiration/${shown[at].id}"]`).click();
+ const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${shown[at].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${shown[at+1].id}(\\?|$)`));
 });
