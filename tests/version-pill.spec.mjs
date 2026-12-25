@@ -69,15 +69,28 @@ test('it stays clear of the header, the filter bar, the search dock and the tab 
 
 test('a tab left open is offered a refresh once a newer build is live, asked at most every ten minutes', async ({ page }) => {
   await page.clock.install(); let asked = 0, build;
-  await page.route('**/version.json', async r => { asked++; const body = await (await r.fetch()).json(); expect(body.version).toBe(version); await r.fulfill({ json: { ...body, build: build ?? body.build } }); });
+  await page.route('**/version.json', async r => { asked++; const served = build, body = await (await r.fetch()).json(); expect(body.version).toBe(version); await r.fulfill({ json: { ...body, build: served ?? body.build } }); });
   await page.goto('/zh/skills'); await ready(page);
-  const back = () => page.evaluate(() => { dispatchEvent(new Event('focus')); }), pill = page.locator('.version-pill');
+  const pill = page.locator('.version-pill'), back = () => page.evaluate(() => { dispatchEvent(new Event('focus')); });
+  // Comes back after ten minutes and waits until the page has read the answer and drawn what follows from it.
+  const later = async () => { await page.clock.fastForward(601_000); const answer = page.waitForResponse('**/version.json'); await back(); await (await answer).finished(); await page.evaluate(() => new Promise(done => { const port = new MessageChannel(); let turns = 5; port.port1.onmessage = () => --turns ? port.port2.postMessage(0) : done(); port.port2.postMessage(0); })); };
   await back(); expect(asked).toBe(0);
-  await page.clock.fastForward(601_000); await back(); await expect.poll(() => asked).toBe(1); await expect(pill).toHaveCount(0);
+  await later(); expect(asked).toBe(1); await expect(pill).toHaveCount(0);
   build = '/assets/main-newer.js'; await back(); expect(asked).toBe(1);
-  await page.clock.fastForward(601_000); await back(); await expect(pill.locator('button').first()).toHaveText('有新版本 · 刷新 ↻'); expect(asked).toBe(2);
-  // Dismissing it holds for that build and does not touch the version seen.
-  await pill.getByRole('button', { name: '关闭' }).click(); await page.clock.fastForward(601_000); await back(); await expect.poll(() => asked).toBe(3); await expect(pill).toHaveCount(0);
-  build = '/assets/main-newest.js'; await page.clock.fastForward(601_000); await back(); await expect(pill).toBeVisible();
+  await later(); await expect(pill.locator('button').first()).toHaveText('有新版本 · 刷新 ↻'); expect(asked).toBe(2);
+  // Dismissing it holds for that build.
+  await pill.getByRole('button', { name: '关闭' }).click(); await later(); expect(asked).toBe(3); await expect(pill).toHaveCount(0);
+  build = '/assets/main-newest.js'; await later(); await expect(pill).toBeVisible();
   await page.evaluate(() => { window.stale = true; }); await pill.locator('button').first().click(); await page.waitForFunction(() => !window.stale); await ready(page); await expect(pill).toHaveCount(0);
+});
+
+test('declining a refresh brings back a release that is still unread', async ({ page }) => {
+  await page.clock.install(); await cameWith(page, '1.2.0');
+  await page.route('**/version.json', r => r.fulfill({ json: { version, build: '/assets/main-newer.js' } }));
+  await page.goto('/skills'); await ready(page); const pill = page.locator('.version-pill'), close = pill.getByRole('button', { name: 'Dismiss' });
+  await expect(pill.locator('a')).toBeVisible();
+  await page.clock.fastForward(601_000); await page.evaluate(() => { dispatchEvent(new Event('focus')); });
+  await expect(pill.getByRole('button', { name: 'New version · refresh' })).toBeVisible();
+  await close.click(); await expect(pill.locator('a')).toBeVisible(); expect(await seen(page)).toBe('1.2.0');
+  await close.click(); await expect(pill).toHaveCount(0); expect(await seen(page)).toBe(version);
 });

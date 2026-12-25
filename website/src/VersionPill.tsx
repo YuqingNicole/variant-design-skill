@@ -2,21 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 import { useLocale, useRoute } from './i18n/LocaleProvider';
-import { hasUpdate, seenKey } from './release-notice';
+import { hasUpdate, recordSeen } from './release-notice';
 // The current skill release, read from VERSION and CHANGELOG.md at build time (vite.config.ts).
 declare const __RELEASE__: { version: string; id: string };
 const { version, id } = __RELEASE__;
 const m = { news: { zh: '新版本', en: 'What’s new' }, deploy: { zh: '有新版本 · 刷新', en: 'New version · refresh' }, close: { zh: '关闭', en: 'Dismiss' } } satisfies Record<string, Localized>;
 // Read while the entry script runs: the service worker registers after `load`, so on a first visit nothing controls the page yet.
 const update = hasUpdate(() => localStorage, version, !!navigator.serviceWorker?.controller);
-const markSeen = () => { try { localStorage.setItem(seenKey, version); } catch { /* storage blocked: hidden for this page */ } };
+const markSeen = () => recordSeen(() => localStorage, version);
 // One pill, two messages: a release this visitor has not seen, or (after ten minutes, when they come back to the tab) a newer
 // build of the site than the one it runs. It is part of the entry script because a chunk asked for after a deploy may be gone.
 // The full-screen tools hold unsaved work, so nothing floats over them or offers to reload them.
 export function VersionPill() {
   const language = useLocale(), route = useRoute(), changelog = route === '/changelog', tool = /^\/(lab\/.|directions|showcase)/.test(route);
   const [kind, setKind] = useState<'news' | 'deploy' | null>(update && !changelog && !tool ? 'news' : null), [said, setSaid] = useState(false);
-  const close = () => { if (kind === 'news') markSeen(); setKind(null); }, closing = useRef(close);
+  // Declining a refresh brings back a release still waiting to be read.
+  const unread = useRef(kind === 'news');
+  const close = () => { if (kind === 'news') { markSeen(); unread.current = false; } setKind(unread.current ? 'news' : null); }, closing = useRef(close);
   closing.current = close;
   useEffect(() => {
     if (changelog) markSeen();

@@ -12,8 +12,12 @@ export function isOlder(a: string, b: string) {
 export function hasUpdate(storage: () => Pick<Storage, 'getItem' | 'setItem'>, current: string, returning: boolean) {
   try {
     const store = storage();
-    let seen = store.getItem(seenKey);
-    if (!seen) store.setItem(seenKey, seen = returning ? '0' : current);
+    const seen = store.getItem(seenKey) || (returning ? '0' : current);
+    store.setItem(seenKey, seen); // Also proves the answer can be kept.
     return isOlder(seen, current);
   } catch { return false; }
+}
+// Records the answer. Another tab may already have recorded a newer release, which stays.
+export function recordSeen(storage: () => Pick<Storage, 'getItem' | 'setItem'>, current: string) {
+  try { const store = storage(), seen = store.getItem(seenKey); if (!seen || isOlder(seen, current)) store.setItem(seenKey, current); } catch { /* storage blocked: hidden for this page */ }
 }

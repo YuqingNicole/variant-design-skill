@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { importTs } from './ts-module.mjs';
 
-const { isOlder, hasUpdate, seenKey } = await importTs(new URL('../src/release-notice.ts', import.meta.url).pathname);
+const { isOlder, hasUpdate, recordSeen, seenKey } = await importTs(new URL('../src/release-notice.ts', import.meta.url).pathname);
 const { parseChangelog } = await importTs(new URL('../src/changelog.ts', import.meta.url).pathname);
 const read = file => fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
 const store = seen => { const kept = new Map(seen ? [[seenKey, seen]] : []); return { kept, getItem: k => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) }; };
@@ -26,7 +26,12 @@ test('a first visit records the version and stays quiet; an older one, or a visi
 
 test('blocked storage means no pill, since a dismissal could not be kept', () => {
   assert.equal(hasUpdate(() => { throw new Error('blocked'); }, '1.3.0', true), false);
-  assert.equal(hasUpdate(() => ({ getItem: () => null, setItem: () => { throw new Error('full'); } }), '1.3.0', true), false);
+  for (const seen of [null, '1.2.0']) assert.equal(hasUpdate(() => ({ getItem: () => seen, setItem: () => { throw new Error('full'); } }), '1.3.0', true), false, `stored: ${seen}`);
+});
+
+test('an answer is recorded, but never over a newer version another tab recorded', () => {
+  for (const [before, after] of [[undefined, '1.3.0'], ['0', '1.3.0'], ['1.2.0', '1.3.0'], ['1.4.0', '1.4.0']]) { const s = store(before); recordSeen(() => s, '1.3.0'); assert.equal(s.kept.get(seenKey), after); }
+  assert.doesNotThrow(() => recordSeen(() => { throw new Error('blocked'); }, '1.3.0'));
 });
 
 test('VERSION names the newest dated release in CHANGELOG.md, and that release has notes', () => {
