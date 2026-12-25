@@ -13,7 +13,7 @@ export type XMedia={video?:string;feed?:string;poster:string;width:number;height
 export type VideoMedia=Pick<XMedia,'video'|'feed'|'poster'|'width'|'height'>;
 // Feed cards are about 300px wide, so X's small size (680px) is enough even at 2x; as WebP it is about a third of the original JPEG.
 // Only X's own image host understands the size and format parameters; any other poster address is used as it is.
-export const sizedPoster=(url:string)=>{try{const u=new URL(url);return u.hostname==='pbs.twimg.com'&&!u.search?`${url}?format=webp&name=small`:url}catch{return url}};
+export const sizedPoster=(url:string,size='small')=>{try{const u=new URL(url);return u.hostname==='pbs.twimg.com'&&!u.search?`${url}?format=webp&name=${size}`:url}catch{return url}};
 // video.twimg.com refuses requests carrying another site's referrer, and <video> has no per-element
 // referrerpolicy, so the document drops it before the first video loads (outbound links already use noreferrer).
 function dropReferrer(){if(document.querySelector('meta[name="referrer"]'))return;const m=document.createElement('meta');m.name='referrer';m.content='no-referrer';document.head.appendChild(m)}
@@ -36,7 +36,7 @@ function claim(v:HTMLVideoElement){playingNow.delete(v);playingNow.add(v);const 
 // controls waits for the visitor, as under reduced motion.
 type Connection={saveData?:boolean;effectiveType?:string};
 export const lean=()=>{const c=(typeof navigator==='undefined'?undefined:(navigator as Navigator&{connection?:Connection}).connection);return Boolean(c?.saveData)||/^(slow-2g|2g|3g)$/.test(c?.effectiveType??'')};
-export function XVideo({media,fallback,controls=false,onFail,onReady}:{media:VideoMedia;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
+export function XVideo({media,fallback,controls=false,lead=false,onFail,onReady}:{media:VideoMedia;lead?:boolean;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
  // `playing` tells whether the file is moving; `still` is reduced motion; `stalled` is set when play() is refused for a reason other than a pause.
  // The play glyph shows only where the file will not move on its own (reduced motion, or a refused autoplay): a card waiting its turn shows none.
  const [playing,setPlaying]=useState(false),[stalled,setStalled]=useState(false),[still,setStill]=useState(false);
@@ -44,7 +44,8 @@ export function XVideo({media,fallback,controls=false,onFail,onReady}:{media:Vid
  const fail=()=>{setFailed(true);onFail?.()};
  // Poster sources in order: the image service resizing X's original (reachable where pbs.twimg.com is not), then X's own
  // small WebP directly; past the last one the fallback shows.
- const viaService=proxied(media.poster,640),direct=sizedPoster(media.poster);const sources=viaService===media.poster?[direct]:[viaService,direct];
+ // A lead (feed-groups.ts) is about 730px wide, so it asks for the next size up; every other card keeps the small one.
+ const viaService=proxied(media.poster,lead?1280:640),direct=sizedPoster(media.poster,lead?'medium':'small');const sources=viaService===media.poster?[direct]:[viaService,direct];
  const [tries,setTries]=useState(0);const at=Math.min(tries,sources.length-1),poster=sources[at],posterFailed=tries>=sources.length;
  // The probe and the <img> can both fail on one source; either moves past it once, never twice.
  const next=()=>setTries(t=>t<=at?at+1:t);

@@ -5,17 +5,17 @@ import { probe, grade, defaults } from '../scripts/style-budget.mjs';
 import { measure, pages as labPages, fakeWidgets } from './perf-lab.mjs';
 import { probeFocus } from './focus-probe.mjs';
 import { importTs } from '../website/scripts/ts-module.mjs';
-import { readLibrary, splitReferences } from '../website/scripts/inspiration-split.mjs';
+import { pageSize, perPage, readLibrary, splitReferences } from '../website/scripts/inspiration-split.mjs';
 // The sections the home has to fetch once a reader reaches past its first page (a section whose references are all on that page is never fetched).
 const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
-// Where a reference sits in its section's default (Curated) order: the address of its page of 100 (src/curated-order.ts).
+// Where a reference sits in its section's default (Curated) order: the address of its page (src/feed-groups.ts perPage).
 // Third-party requests a no-JavaScript reader must not wait on. Preview images go through our /_vercel/image, which locally answers
 // with a redirect to the source; a route never sees that redirect's follow-up, so the local request itself is stopped too
 // (a slow source host held the page's load past the timeout on CI, 2026-12-04).
 const offline=u=>!['127.0.0.1','localhost'].includes(u.hostname)||u.pathname==='/_vercel/image';
 const sectionPageOf=await (async()=>{const {sectionOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),{curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname),{rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
- const items=readLibrary().items,ranks=rankLibrary(items,sectionOf,readScores());return id=>{const section=sectionOf(items.find(i=>i.id===id)),at=curatedOrder(items.filter(i=>sectionOf(i)===section).map(i=>({...i,...ranks[i.id]})),sectionOf).findIndex(i=>i.id===id),n=Math.floor(at/100)+1;return `/zh/browse/${section}${n>1?`?page=${n}`:''}`}})();
+ const items=readLibrary().items,ranks=rankLibrary(items,sectionOf,readScores());return id=>{const section=sectionOf(items.find(i=>i.id===id)),at=curatedOrder(items.filter(i=>sectionOf(i)===section).map(i=>({...i,...ranks[i.id]})),sectionOf).findIndex(i=>i.id===id),n=Math.floor(at/perPage)+1;return `/zh/browse/${section}${n>1?`?page=${n}`:''}`}})();
 const libraryCounts=await (async()=>{const {sectionOf,videoTypeOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),items=readLibrary().items;const by=key=>items.filter(i=>sectionOf(i)===key).length;const type=key=>items.filter(i=>sectionOf(i)==='design-motion'&&videoTypeOf(i)===key).length;const typeIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key).length;const aiIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key&&i.ai===true).length;return{total:items.length,home:items.length-by('videos'),web:by('web'),by,type,typeIn,aiIn};})();
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 // The homepage includes X motion now; regressions isolate its media in every scenario.
@@ -410,17 +410,17 @@ test('inspiration thumbnails map each link\'s own preview, resized from the sour
  await stubPreviews(page,['linear']);
  // A short window keeps the load-more sentinel out of reach, so the first page and the fallback button can be checked.
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh/browse/web?sort=curated');
- await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.web} 个参考`);// The web page also lists X videos; the thumbnail rules below are about its 30 website cards, which come first.
- const sites=page.locator('.inspiration-grid .insp-card:not(.insp-vcard)');await expect(sites).toHaveCount(30);
- await expect(sites.locator('.insp-card-meta small')).toHaveCount(30);
- await expect(sites.locator('.insp-thumb-post')).toHaveCount(0);await expect(sites.locator('div.insp-thumb')).toHaveCount(30);
- await expect(sites.locator('.insp-thumb-media img')).toHaveCount(26);
- const linear=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/linear"]')});await expect(linear.locator('div.insp-thumb-landing b')).toHaveText('Linear');
+ await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.web} 个参考`);// The web page also lists X videos; the thumbnail rules below are about its first website cards, which come first.
+ const sites=page.locator('.inspiration-grid .insp-card:not(.insp-vcard)');await expect(sites).toHaveCount(pageSize);
+
+ await expect(sites.locator('.insp-thumb-post')).toHaveCount(0);// Each is its published preview, or, without one, a typographic card: its note, large, and no picture.
+ const bareSites=await sites.evaluateAll(cs=>cs.filter(c=>c.querySelector('.insp-say')).map(c=>c.querySelector('a').pathname.split('/').pop()));expect(bareSites.length).toBeGreaterThan(0);expect(bareSites.filter(id=>previews[id])).toEqual([]);
+ await expect(sites.locator('div.insp-thumb')).toHaveCount(pageSize-bareSites.length);
+ const linear=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/linear"]')});await expect(linear.locator('div.insp-thumb-landing .insp-sketch')).toBeVisible();await expect(linear.locator('b')).toHaveText(['Linear']);
  for(const [href,src,policy] of await page.locator('.insp-card').evaluateAll(els=>els.flatMap(li=>{const img=li.querySelector('.insp-thumb-media img');return img?[[li.querySelector('.insp-card-open').getAttribute('href'),img.getAttribute('src'),img.getAttribute('referrerpolicy')]]:[]})))
   {expect(src).toBe(sized(previews[href.split('/').pop()].image,640));expect(policy).toBe('no-referrer')}
- for(const id of ['aesop','nothing'])await expect(page.locator(`.insp-card:has(a[href="/zh/inspiration/${id}"]) div.insp-thumb:not(.insp-thumb-media)`)).toHaveCount(1);
  await expect(page.locator('.inspiration-grid .insp-card-out').first()).toHaveAttribute('href','https://linear.app/');await expect(page.locator('.inspiration-link-only').first()).toHaveText('仅链接');
- await expect(page.locator('.insp-rights')).toContainText('作品版权归原作者');await expect(page.locator('.insp-rights a[href="/zh/submit#display"]')).toBeVisible();await expect(page.locator('.insp-title a[href="/zh/submit"]')).toBeVisible();
+ await expect(page.locator('.insp-end-rights')).toContainText('作品版权归原作者');await expect(page.locator('.insp-end-rights a[href="/zh/submit#display"]')).toBeVisible();await expect(page.locator('.insp-title a[href="/zh/submit"]')).toBeVisible();
  for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -428,7 +428,8 @@ test('inspiration thumbnails map each link\'s own preview, resized from the sour
  await page.emulateMedia({reducedMotion:'reduce'});
  expect(await page.locator('.insp-card-open').first().evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.001);
  const posterMedia=JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json',import.meta.url),'utf8'));
- const allowed=new Set([...Object.values(previews).flatMap(p=>[p.image,new URL(sized(p.image,640),page.url()).href]),...Object.values(posterMedia).flatMap(m=>[m.poster,`${m.poster}?format=webp&name=small`,m.avatar]).filter(Boolean).flatMap(u=>[u,new URL(sized(u,640),page.url()).href])]);
+ // 1280 is a lead's: the prerendered page is in the default order, so it has leads until the address's sort applies.
+ const allowed=new Set([...Object.values(previews).flatMap(p=>[p.image,...[640,1280].map(w=>new URL(sized(p.image,w),page.url()).href)]),...Object.values(posterMedia).flatMap(m=>[m.poster,`${m.poster}?format=webp&name=small`,m.avatar]).filter(Boolean).flatMap(u=>[u,new URL(sized(u,640),page.url()).href])]);
  expect(imageRequests.filter(u=>!allowed.has(u))).toEqual([]);
  await expect(page.locator('.insp-card:has(a[href="/zh/inspiration/linear"]) .insp-thumb-media')).toHaveCount(0);
 });
@@ -634,7 +635,7 @@ test('best practice shows each X post as its looping video, credits the author a
  // The client render replaces the prerendered feed; wait for it (XVideo adds the referrer meta on mount) before holding a card.
  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content','no-referrer');
  // The motion type lists every motion video; the feed mounts its first 30, and the ghost card is among the oldest, so load the rest first.
- const motion=page.locator('.insp-videos > li');await expect(motion).toHaveCount(Math.min(30,libraryCounts.type('motion')));await expect(page.locator('.inspiration-grid')).toHaveCount(1);
+ const motion=page.locator('.insp-videos > li');await expect(motion).toHaveCount(Math.min(pageSize,libraryCounts.type('motion')));await expect(page.locator('.inspiration-grid')).toHaveCount(1);
  await pressLoadMore(page,{all:true});await expect(motion).toHaveCount(libraryCounts.type('motion'));
  const widgets=motion.filter({has:page.locator('a[href="/zh/inspiration/x-njesenberger-449707"]')});
  // Videos only start once visible, and a newer card can push this one below the fold. A re-render can replace the card mid-scroll, so retry that.
@@ -642,9 +643,9 @@ test('best practice shows each X post as its looping video, credits the author a
  await expect(widgets.locator('img.insp-vcard-media')).toHaveAttribute('src',sized(media['x-njesenberger-449707'].poster,640));await expect(widgets.locator('video')).toHaveCount(0);
  await page.locator('.insp-types').getByRole('button',{name:'交互',exact:true}).click();await expect(page).toHaveURL(/\/browse\/design-motion\?type=interaction$/);
  // The interaction type lists every interaction video; the feed mounts its first 30 and loads the rest as it is scrolled.
- const cards=page.locator('.insp-videos > li');await expect(cards).toHaveCount(Math.min(30,libraryCounts.type('interaction')));await expect(page.locator('.inspiration-grid')).toHaveCount(1);
+ const cards=page.locator('.insp-videos > li');await expect(cards).toHaveCount(Math.min(pageSize,libraryCounts.type('interaction')));await expect(page.locator('.inspiration-grid')).toHaveCount(1);
  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content','no-referrer');
- // Newer posts pushed the sheep past the first 30 cards, so load the rest before looking for it. The feed grows downwards, so the
+ // Newer posts pushed the sheep past the first batch of cards, so load the rest before looking for it. The feed grows downwards, so the
  // button is pressed from the top of the page without scrolling to it: the cards it adds stay far below the fold.
  await pressLoadMore(page,{all:true});await expect(cards).toHaveCount(libraryCounts.type('interaction'));
  const sheep=cards.filter({has:page.locator('a[href="/zh/inspiration/x-areadnemaria-444419"]')});
@@ -654,7 +655,7 @@ test('best practice shows each X post as its looping video, credits the author a
  const video=sheep.locator('video');await expect(video).toHaveAttribute('poster',sized(media['x-areadnemaria-444419'].poster,640));
  await expect.poll(()=>video.evaluate(v=>v.currentSrc)).toBe(media['x-areadnemaria-444419'].video);
  expect(await video.evaluate(v=>v.muted&&v.loop&&v.playsInline)).toBe(true);
- await expect(sheep.locator('.insp-vcard-avatar')).toHaveAttribute('alt','areadne @AreadneMaria');
+ await expect(sheep.locator('.insp-vcard-avatar')).toHaveAttribute('alt','');await expect(sheep.locator('small')).toContainText('@AreadneMaria');
  await expect(sheep.locator('.insp-card-out')).toHaveAttribute('href','https://x.com/AreadneMaria/status/2114898325451444419');
  await sheep.locator('.insp-vcard-open').click();await expect(page).toHaveURL(/\/inspiration\/x-areadnemaria-444419\?type=interaction&in=design-motion$/);
  const dialog=page.getByRole('dialog');await expect(dialog.locator('.x-post blockquote')).toContainText('@AreadneMaria');await expect(dialog.locator('.x-post figcaption')).toContainText('点击后会从 x.com 加载内容');
@@ -1046,7 +1047,7 @@ test('content shares the heading\'s left edge and two-tone headings use the pale
 test('the prerendered home page carries one batch of cards and links to every other reference', async ({ request }) => {
   // Every card in the static HTML fetches its poster before any script runs, so the page ships one batch (30) and the full link list under the page covers the rest.
   const html = await (await request.get('/')).text();
-  expect((html.match(/class="insp-card-open/g) ?? []).length).toBeLessThanOrEqual(30);
+  expect((html.match(/class="insp-card-open/g) ?? []).length).toBeLessThanOrEqual(pageSize);
   const linked = new Set([...html.matchAll(/href="\/inspiration\/([^"/?#]+)"/g)].map(m => m[1]));
   const sitemap = fs.readFileSync(new URL('../website/dist/sitemap.xml', import.meta.url), 'utf8');
   const wanted = new Set([...sitemap.matchAll(/<loc>https:\/\/variantdesign\.xyz\/inspiration\/([^<\/]+)<\/loc>/g)].map(m => m[1]));
@@ -1100,6 +1101,8 @@ test('phones loop the small file only on screen, at most three at once, and Save
   const state = page => page.evaluate(() => [...document.querySelectorAll('.insp-videos video')].map(v => { const r = v.getBoundingClientRect(); return { src: v.getAttribute('src'), playing: !v.paused, onScreen: r.bottom > 0 && r.top < innerHeight }; }));
   const { context, page, requested } = await phone();
   const logged = []; page.on('console', m => { if (m.type() !== 'log') logged.push(`${m.type()}: ${m.text()}`.slice(0, 160)); });
+  // The lead fills the first phone screen (2026-12-25) and may be a picture, so bring the first video in.
+  await hydrated(page); await page.locator('.insp-videos video').first().evaluate(v => scrollBy(0, v.getBoundingClientRect().top - 200));
   // A slow CI runner can take several seconds to start the first loop after the load event. If none starts, say why: what each
   // video on screen holds and how far it got, which files were asked for, and what the page logged.
   await expect.poll(async () => (await state(page)).filter(v => v.playing).length, { timeout: 20000 }).toBeGreaterThan(0).catch(async error => {
@@ -1179,7 +1182,7 @@ test('X posters and avatars fall back to X directly when the image service fails
   await page.route(/\/_vercel\/image\?/, r => r.abort());
   await page.goto('/zh/browse/design-motion');
   await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content', 'no-referrer');
-  const card = page.locator('.insp-videos > li:not(:has(img[src*="ytimg"]))').first(); // the newest card may be a YouTube one
+  const card = page.locator('.insp-videos > li:not(.insp-lead,:has(img[src*="ytimg"]))').first(); // a lead asks for a larger poster; the newest card may be a YouTube one
   const id = (await card.locator('.insp-card-open').getAttribute('href')).split('/').pop();
   // The card may switch from <video poster> to <img src> when the video fails, so read whichever is shown.
   await expect.poll(() => card.locator('.insp-vcard-media').evaluate(e => e.getAttribute(e.tagName === 'VIDEO' ? 'poster' : 'src'))).toBe(`${xMedia[id].poster}?format=webp&name=small`);
@@ -1192,7 +1195,7 @@ test('X cards whose poster cannot load fall back to the analysis card, not a bro
   await page.goto('/zh/browse/design-motion');
   const cards = page.locator('.insp-videos > li:not(:has(img[src*="ytimg"]))');
   await expect(cards.first().locator('.insp-vcard-open > .insp-thumb')).toBeVisible();
-  await expect(cards.first().locator('.insp-vcard-open > .insp-thumb b')).not.toBeEmpty();
+  await expect(cards.first().locator('.insp-vcard-open > .insp-thumb .insp-sketch')).toBeVisible();await expect(cards.first().locator('.insp-line')).not.toBeEmpty();
   await expect.poll(() => page.locator('.insp-feed img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth === 0 && getComputedStyle(i).display !== 'none').length)).toBe(0);
 });
 
@@ -1356,9 +1359,9 @@ test('each inspiration tab is its own page, and no reference appears on two of t
   titles.add(html.match(/<title>([^<]*)/)[1]);headings.add(html.match(/<h1[^>]*>([^<]*)/)[1]);
   expect(html).toContain(`<link rel="canonical" href="https://variantdesign.xyz${href}">`);
   await page.goto(href);await expect(page.locator('.insp-pills').getByRole('link',{name,exact:true})).toHaveAttribute('aria-current','page');
-  // A page ships one batch of cards (30); the full list is linked under it, so the count on the page is what the section holds.
+  // A page ships one batch of cards; the full list is linked under it, so the count on the page is what the section holds.
   const total=Number((await page.locator('.inspiration-count[role=status]').textContent()).match(/\d+/)[0]);
-  expect(ids.length).toBe(Math.min(total,30));sum+=total;
+  expect(ids.length).toBe(Math.min(total,pageSize));sum+=total;
  }
  expect(titles.size).toBe(tabs.length-1);expect(headings.size).toBe(tabs.length-1);
  await page.goto('/zh');expect(Number((await page.locator('.inspiration-count[role=status]').textContent()).match(/\d+/)[0])).toBe(sum);
@@ -1564,10 +1567,10 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
 test('the home fetches the index on the first interaction and the rest of the library per section, once, only when scrolled, searched, sorted or opened',async({page})=>{
  const chunks=[],rows=[];page.on('request',r=>{const path=new URL(r.url()).pathname,m=path.match(/\/assets\/section-([a-z-]+?)-[\w-]{8}\.js$/);if(m)chunks.push(m[1]);if(/\/assets\/rows-[\w-]{8}\.js$/.test(path))rows.push(path)});
  await page.goto('/zh');await hydrated(page);
- const cards=page.locator('.inspiration-grid .insp-card');await expect(cards).toHaveCount(30);expect(chunks).toEqual([]);
+ const cards=page.locator('.inspiration-grid .insp-card');await expect(cards).toHaveCount(pageSize);expect(chunks).toEqual([]);
  await page.waitForTimeout(500);expect(rows,'the index waits for the reader').toEqual([]);
  const count=page.locator('.inspiration-count').first(),before=await count.textContent();
- await pressLoadMore(page);await expect(cards).toHaveCount(60);expect(chunks.length).toBeGreaterThan(0);expect(rows).toHaveLength(1);
+ await pressLoadMore(page);await expect(cards).toHaveCount(pageSize*2);expect(chunks.length).toBeGreaterThan(0);expect(rows).toHaveLength(1);
  await expect(count,'the summary counted what the index counts').toHaveText(before);
  // A query matches the notes, so it asks for every section it does not have yet; a section is never fetched twice.
  await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(chunks)).toEqual(beyondFirstPage);
@@ -1579,7 +1582,7 @@ test('the home fetches the index on the first interaction and the rest of the li
  await hydrated(page);await expect(page.locator('h1')).toHaveText('Linear');await expect(page.getByRole('button',{name:'加入参考包'})).toBeVisible();expect(chunks).toEqual(['web']);
  await page.unroute(/\/assets\/section-web-/);
  // A sort in the address reaches past the first page, so its records are fetched before the first render.
- chunks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(30);
+ chunks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(pageSize);
  await expect(cards.first().locator('.insp-card-meta b')).not.toHaveText('');expect(new Set(chunks)).toEqual(beyondFirstPage);
 });
 
@@ -1589,7 +1592,7 @@ test('the home draws its first page from cards and fetches a card\'s notes only 
  const first=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)}).first.items[0]})();
  const chunks=[];page.on('request',r=>{const m=new URL(r.url()).pathname.match(/\/assets\/((?:section|cards)-[a-z-]+?|first)-[\w-]{8}\.js$/);if(m)chunks.push(m[1])});
  await page.goto('/zh');await hydrated(page);
- const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.insp-card-open')).toHaveAttribute('aria-label',new RegExp(first.focus.zh.slice(0,12).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+ const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.insp-line')).toContainText(first.focus.zh.replace(/^想法：/,'').slice(0,12));
  expect(chunks).toEqual(['cards-zh']);
  await card.locator('.insp-card-open').click();const dialog=page.locator('.insp-detail');await expect(dialog.locator('h2')).toHaveText(first.name);
  await expect(dialog.locator('dl')).toContainText(first.application.zh);expect(chunks).toEqual(['cards-zh','first']);

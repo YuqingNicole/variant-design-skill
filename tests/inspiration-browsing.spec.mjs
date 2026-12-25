@@ -9,6 +9,9 @@ const {sectionOf:sectionOfItem,pageOf:pageOfItem}=await importTs(new URL('../web
 const {curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname);
 const {rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
 const ranks=rankLibrary(items,sectionOfItem,readScores()),curated=list=>curatedOrder(list.map(i=>({...i,...ranks[i.id]})),sectionOfItem);
+// In the default order one reference of each seven leads its group (src/feed-groups.ts), so the feed shows the lead first.
+const {canLead,groupLeads,pageSize,perPage,readLibrary}=await import('../website/scripts/inspiration-split.mjs');
+const library=readLibrary(),asShown=(list,locale='zh')=>groupLeads(list,canLead(library,locale)).list;
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());
@@ -17,20 +20,20 @@ test.beforeEach(async({page})=>{
 
 test('the curated stream includes every kind on the home (Videos is its own page), pages and preserves shareable filters',async({page})=>{
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh?utm_source=regression');
- const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(30);
- const expected=curated(items.filter(i=>!pageOfItem(i)));
- expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()))).toEqual(expected.slice(0,30).map(i=>i.id));
- // Scrolling fills a page up to 100 cards (30 at a time); the rest are on numbered pages, so every reference is reachable and website
+ const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(pageSize);
+ const expected=asShown(curated(items.filter(i=>!pageOfItem(i))));
+ expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()))).toEqual(expected.slice(0,pageSize).map(i=>i.id));
+ // Scrolling fills a page up to 98 cards (28 at a time); the rest are on numbered pages, so every reference is reachable and website
  // previews and X videos share the stream. A page's cards arrive as their section chunks land (reference-library.ts), so each round
  // reads the count once and waits for it to grow past that reading. Masonry puts the last card in the shortest column, so scroll to
  // the end of the page as a reader does.
  const ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()));
  const fill=async size=>{for(let count=await cards.count();count<size;count=await cards.count()){await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await expect.poll(()=>cards.count()).toBeGreaterThan(count);}await expect(cards).toHaveCount(size)};
- const pages=Math.ceil(expected.length/100),seen=[];let videos=0;
+ const pages=Math.ceil(expected.length/perPage),seen=[];let videos=0;
  await expect(page.locator('.insp-pages [aria-label]')).toHaveCount(pages);
  for(let n=1;n<=pages;n++){
   if(n>1){await page.locator('.insp-pages').getByRole('button',{name:'下一页'}).click();await expect(page).toHaveURL(new RegExp(`[?&]page=${n}(&|$)`));await expect(page.locator('.insp-pages [aria-current=page]')).toHaveText(String(n));}
-  await fill(Math.min(100,expected.length-(n-1)*100));seen.push(...await ids());videos+=await cards.locator('video').count();
+  await fill(Math.min(perPage,expected.length-(n-1)*perPage));seen.push(...await ids());videos+=await cards.locator('video').count();
  }
  // Videos are counted on every page: the last page can be a short one with only site cards.
  expect(seen).toEqual(expected.map(i=>i.id));expect(videos).toBeGreaterThan(0);
@@ -68,7 +71,7 @@ test('phones get a tab bar fixed to the bottom that marks the current page, and 
  await expect(page.locator('.site-nav-links')).toBeHidden();
  await page.goto('/zh');await page.evaluate(()=>document.fonts.ready);
  const count=()=>page.locator('.insp-feed>.insp-card').count();
- // The prerendered page lists every card; hydration trims it to the first page of 30.
+ // The prerendered page lists every card; hydration trims it to the first batch.
  await expect.poll(count).toBeLessThanOrEqual(60);const before=await count();
  await expect(async()=>{await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));expect(await count()).toBeGreaterThan(before)}).toPass();
  await page.setViewportSize({width:1440,height:900});await expect(bar).toBeHidden();await expect(page.locator('.site-nav-links')).toBeVisible();
@@ -80,14 +83,14 @@ test('phones get a tab bar fixed to the bottom that marks the current page, and 
 test('Curated mixes the first page and every sort is one switch away, kept in the address',async({page})=>{
  const cards=page.locator('.insp-feed>.insp-card'),ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()));
  const home=items.filter(i=>!pageOfItem(i)),byId=new Map(items.map(i=>[i.id,i]));
- const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,30).map(i=>i.id),editorial=home.slice(0,30).map(i=>i.id),best=curated(home).slice(0,30).map(i=>i.id);
- await page.setViewportSize({width:1440,height:900});await page.goto('/zh');await expect(cards).toHaveCount(30);
+ const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,pageSize).map(i=>i.id),editorial=home.slice(0,pageSize).map(i=>i.id),best=asShown(curated(home)).slice(0,pageSize).map(i=>i.id);
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh');await expect(cards).toHaveCount(pageSize);
  await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
  const sort=page.getByRole('combobox',{name:'排序',exact:true});await expect(sort).toHaveValue('default');await expect(sort.locator('option:checked')).toHaveText('精选');
  await expect(sort.locator('option')).toHaveText(['精选','最近收录','编辑顺序','最近核对','按名称']);
  const first=await ids();expect(first).toEqual(best);
  // Page 1 mixes the sections, and no section runs longer than two cards in a row.
- const sections=first.map(id=>sectionOfItem(byId.get(id)));
+ const sections=curated(home).slice(0,pageSize).map(i=>i.id).map(id=>sectionOfItem(byId.get(id)));
  for(const s of ['web','interface','design-motion'])expect(sections,s).toContain(s);
  expect(sections.some((s,i)=>i>1&&s===sections[i-1]&&s===sections[i-2])).toBe(false);
  for(const [value,url,list] of [['added',/\/zh\?sort=added$/,added],['curated',/\/zh\?sort=curated$/,editorial],['default',/\/zh$/,best]]){
@@ -95,7 +98,7 @@ test('Curated mixes the first page and every sort is one switch away, kept in th
  }
  await page.goto('/zh?sort=added');await expect.poll(ids).toEqual(added);await expect(sort).toHaveValue('added');
  // A section page ranks its own references the same way.
- await page.goto('/zh/browse/design-motion');await expect.poll(ids).toEqual(curated(items.filter(i=>sectionOfItem(i)==='design-motion')).slice(0,30).map(i=>i.id));
+ await page.goto('/zh/browse/design-motion');await expect.poll(ids).toEqual(asShown(curated(items.filter(i=>sectionOfItem(i)==='design-motion'))).slice(0,pageSize).map(i=>i.id));
  // Phones: a topic's results carry the sorts as text tabs.
  await page.setViewportSize({width:390,height:844});await page.goto('/zh?topic=saas-home');
  await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
@@ -123,10 +126,10 @@ test('details share an element transition and restore focus, history and the scr
 
 test('motion preference changes stop video downloads and playback; offscreen videos pause',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.addInitScript(()=>{window.transitionCalls=0;const start=document.startViewTransition?.bind(document);if(start)document.startViewTransition=update=>{window.transitionCalls++;return start(update)}});
- // The newest 30 cards can all be sites or pictures (a week of gallery additions), so load more until a video card arrives.
+ // The first batch of cards can all be sites or pictures (a week of gallery additions), so load more until a video card arrives.
  // Once every section has loaded, the feed also loads more by itself near the button, so wait for growth instead of an exact count.
- await page.goto('/zh');const first=page.locator('.insp-feed video').first(),cards=page.locator('.insp-feed>.insp-card'),more=page.getByRole('button',{name:/^加载更多/});await expect(cards).toHaveCount(30);
- for(let count=30;!await first.count();count=await cards.count()){await more.click({timeout:2000}).catch(()=>{});await expect.poll(async()=>await first.count()>0||await cards.count()>count).toBe(true)}
+ await page.goto('/zh');const first=page.locator('.insp-feed video').first(),cards=page.locator('.insp-feed>.insp-card'),more=page.getByRole('button',{name:/^加载更多/});await expect(cards).toHaveCount(pageSize);
+ for(let count=pageSize;!await first.count();count=await cards.count()){await more.click({timeout:2000}).catch(()=>{});await expect.poll(async()=>await first.count()>0||await cards.count()>count).toBe(true)}
  await expect(first).not.toHaveAttribute('src');await page.evaluate(()=>scrollTo(0,0));
  await page.locator('.insp-card-open').first().click();await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).not.toBeVisible();expect(await page.evaluate(()=>window.transitionCalls)).toBe(0);
  // The newest cards may be pictures (photo posts), so the first video is not always on the first screen: bring it in, then scroll past it.
@@ -140,28 +143,28 @@ test('both languages meet the visual budget, show a vertical grid that fills the
  await page.emulateMedia({reducedMotion:'reduce'});
  // Cards on the first row, the first card's width, and whether anything inside the feed scrolls sideways (the feed is a vertical
  // grid since 2026-11-22; the three-row sideways wall and its arrows are gone).
- const grid=()=>page.locator('.insp-feed').evaluate(g=>{const rs=[...g.querySelectorAll(':scope>.insp-card')].map(c=>c.getBoundingClientRect()),top=Math.round(rs[0].top);return {perRow:rs.filter(r=>Math.round(r.top)===top).length,width:Math.round(rs[0].width),sideways:g.scrollWidth>g.clientWidth+1}});
+ const grid=()=>page.locator('.insp-feed').evaluate(g=>{const rs=[...g.querySelectorAll(':scope>.insp-card:not(.insp-lead)')].map(c=>c.getBoundingClientRect()),top=Math.round(rs[0].top);return {perRow:rs.filter(r=>Math.round(r.top)===top).length,width:Math.round(rs[0].width),sideways:g.scrollWidth>g.clientWidth+1}});
  for(const language of ['zh','en'])for(const width of [320,390,1440]){
-  await page.setViewportSize({width,height:900});await page.goto(language==='en'?'/en':'/');await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);await expect(page.locator('.insp-card').first()).toBeVisible();await page.evaluate(()=>document.fonts.ready);
+  await page.setViewportSize({width,height:900});await page.goto(language==='en'?'/':'/zh');await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);await expect(page.locator('.insp-card').first()).toBeVisible();await page.evaluate(()=>document.fonts.ready);
   const sample=await page.evaluate(probe);expect(grade(sample).over,`${language} ${width}`).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const meta=page.locator('.insp-card-meta').first();await expect(meta).toHaveCSS('opacity','1');await expect(meta.locator('small')).toBeVisible();// a YouTube card has no avatar, so the credit text is what every card shows
   if(width<=390){
-   // Phones: a vertical two-column feed. The first two cards share a row and split the width; the third starts a new row below.
-   const tops=await page.locator('.insp-feed>.insp-card').evaluateAll(cs=>cs.slice(0,4).map(c=>{const r=c.getBoundingClientRect();return {top:Math.round(r.top),left:Math.round(r.left),width:Math.round(r.width)}}));
-   expect(tops[0].top,`${language} ${width} first row`).toBe(tops[1].top);expect(tops[2].top,`${language} ${width} second row`).toBeGreaterThan(tops[0].top);
-   expect(Math.abs(tops[0].width-tops[1].width),`${language} ${width} equal columns`).toBeLessThanOrEqual(1);expect(tops[0].width*2,`${language} ${width} fills the width`).toBeGreaterThan(width*.8);
+   // Phones: the lead takes the full width, then two equal columns; the first two cards after it share a row.
+   const [lead,...rest]=await page.locator('.insp-feed>.insp-card').evaluateAll(cs=>cs.slice(0,4).map(c=>{const r=c.getBoundingClientRect();return {top:Math.round(r.top),width:Math.round(r.width),bottom:r.bottom}}));
+   expect(lead.width,`${language} ${width} lead`).toBeGreaterThan(width*.85);expect(rest[0].top,`${language} ${width} first row`).toBe(rest[1].top);expect(rest[0].top).toBeGreaterThanOrEqual(Math.floor(lead.bottom));
+   expect(Math.abs(rest[0].width-rest[1].width),`${language} ${width} equal columns`).toBeLessThanOrEqual(1);expect(rest[0].width*2,`${language} ${width} fills the width`).toBeGreaterThan(width*.8);
    // A post card's avatar stays visible on phones. The home's first page can be all sites after a site batch, so check it where post cards always are.
    await page.goto(language==='en'?'/en/browse/design-motion':'/zh/browse/design-motion');await expect(page.locator('.insp-card-meta:has(.insp-vcard-avatar)').first().locator('.insp-vcard-avatar')).toBeVisible();
   }else{
-   // Desktop: an unframed grid of cards at least 280px wide, four to a row at 1440px (the paper pass, 2026-11-25), nothing sideways, no strip arrows.
-   const w=await grid();expect(w.sideways,`${language} ${width} sideways`).toBe(false);expect(w.perRow,`${language} ${width} per row`).toBe(4);expect(w.width).toBeGreaterThanOrEqual(280);
+   // Desktop: three to a row under a full-width lead (2026-12-25), nothing sideways, no strip arrows.
+   const w=await grid();expect(w.sideways,`${language} ${width} sideways`).toBe(false);expect(w.perRow,`${language} ${width} per row`).toBe(3);expect(w.width).toBe(400);
    await expect(page.locator('.insp-controls')).toHaveCount(0);
   }
  }
- // A wide screen keeps the page width (the shell stops at 1280px), so the row stays four cards and nothing scrolls sideways.
+ // A wide screen keeps the page width (the shell stops at 1280px), so the row stays three cards and nothing scrolls sideways.
  await page.setViewportSize({width:1920,height:1080});await page.goto('/zh');await expect(page.locator('.insp-card').first()).toBeVisible();await page.evaluate(()=>document.fonts.ready);
- const w=await grid();expect(w.sideways).toBe(false);expect(w.perRow).toBe(4);
+ const w=await grid();expect(w.sideways).toBe(false);expect(w.perRow).toBe(3);
 });
 
 
@@ -315,4 +318,54 @@ test('Videos: keyboard alone goes from filter to card, dialog, copy and back to 
  await expect(dialog.getByRole('button',{name:'链接已复制'})).toBeVisible();
  await page.keyboard.press('Escape');await expect(dialog).toBeHidden();
  await expect(card).toBeFocused();
+});
+
+// The note speaks (owner, 2026-12-25): each card reads name, note, source and section; one of every seven leads.
+const layout=page=>page.locator('.insp-feed').evaluate(g=>{const box=e=>e.getBoundingClientRect(),G=box(g),cards=[...g.children],id=c=>c.querySelector('.insp-card-open').pathname.split('/').pop(),bad=[];
+ const boxes=cards.map(c=>[id(c),box(c.querySelector('.insp-card-open'))]);
+ for(const c of cards)for(const e of c.querySelectorAll('.insp-card-open,.insp-line,.insp-say,.insp-card-meta b,.insp-card-meta small,.insp-how')){const r=box(e);if(r.width&&(r.left<G.left-1||r.right>G.right+1))bad.push(`${id(c)} ${e.className||e.tagName} leaves the feed`);
+  if(e.matches('.insp-lead .insp-line')&&e.scrollHeight>e.clientHeight+6)bad.push(`${id(c)} lead note is cut`)}
+ boxes.forEach(([a,x],i)=>boxes.slice(i+1,i+9).forEach(([b,y])=>{if(x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1)bad.push(`${a} overlaps ${b}`)}));
+ const rows={};for(const c of cards)if(!c.matches('.insp-lead'))(rows[Math.round(box(c).top)]??=[]).push(Math.round(box(c.querySelector('.insp-card-meta b')).top));
+ return {bad,uneven:Object.values(rows).filter(r=>new Set(r).size>1).length,leads:cards.flatMap((c,i)=>c.matches('.insp-lead')?[[i,c.matches('.insp-flip')]]:[])}});
+test('one of every seven leads with a larger image and its technique, sides alternate, and captions in a row start on one line',async({page})=>{
+ const byId=new Map(library.items.map(i=>[i.id,i]));
+ for(const [path,locale] of [['/zh','zh'],['/','en']]){
+  await page.setViewportSize({width:1440,height:900});await page.goto(path);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));await page.evaluate(()=>document.fonts.ready);
+  const {bad,uneven,leads}=await layout(page);expect(bad,path).toEqual([]);expect(uneven,`${path} rows with uneven captions`).toBe(0);
+  expect(leads.length,path).toBeGreaterThan(1);leads.forEach(([at,flip],i)=>{expect(at%7,`${path} lead ${i} opens its group`).toBe(0);expect(flip).toBe(i%2===1)});
+  const lead=page.locator('.insp-lead').first(),media=lead.locator('.insp-thumb,.insp-vcard-media').first(),grid=await page.locator('.insp-feed').boundingBox();
+  expect(Math.round((await media.boundingBox()).width),'seven of twelve columns, 40px gutters').toBe(Math.round((grid.width-440)/12*7+240));
+  await expect(lead.locator('.insp-line')).toHaveCSS('font-size','40px');await expect(lead.locator('.insp-line')).toHaveCSS('font-weight','200');await expect(lead.locator('.insp-how')).toBeVisible();
+  // Only leads ask for the larger picture.
+  for(const img of await page.locator('.insp-lead .insp-thumb-media img').all())await expect(img).toHaveAttribute('srcset',/w=640&q=75 640w, .*w=1280&q=75 1280w$/);
+  await expect(page.locator('.insp-card:not(.insp-lead) img[srcset]')).toHaveCount(0);expect(await page.locator('.insp-card:not(.insp-lead) :is(img,video)').evaluateAll(els=>els.filter(e=>/w=1280/.test((e.getAttribute('src')??'')+(e.getAttribute('poster')??''))).length)).toBe(0);
+  // A plain card: name, note at 16px in ink without its label, one grey 13px line that never repeats the name.
+  const card=page.locator('.insp-card:not(.insp-lead):has(.insp-line)').first(),id=(await card.locator('.insp-card-open').getAttribute('href')).split('/').pop(),note=await card.locator('.insp-line').textContent();
+  expect(note).not.toMatch(/^(想法|Idea)\s*[：:]/);expect(byId.get(id).focus[locale].toLowerCase()).toContain(note.slice(0,20).toLowerCase());
+  await expect(card.locator('.insp-line')).toHaveCSS('font-size','16px');await expect(card.locator('small')).toHaveCSS('font-size','13px');await expect(card.locator('.insp-card-open')).not.toHaveAttribute('aria-label');
+  const repeats=await page.locator('.insp-card').evaluateAll(cs=>cs.filter(c=>{const p=v=>v.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');return p(c.querySelector('small span')?.textContent??'-')===p(c.querySelector('.insp-card-meta b').textContent)}).length);expect(repeats).toBe(0);
+  // The rights notice closes the page on a desktop too.
+  await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end-rights')).toBeVisible();
+  expect((await page.locator('.insp-end-rights').boundingBox()).y).toBeGreaterThan((await page.locator('.insp-feed').boundingBox()).y);
+ }
+ // A sort the reader chose keeps exactly the order it names: nothing leads.
+ await page.goto('/zh?sort=name');await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(pageSize);await expect(page.locator('.insp-lead')).toHaveCount(0);
+});
+test('the longest and shortest notes fit their cards in both languages, and a reference without a picture says its name once',async({page})=>{
+ test.setTimeout(120000);
+ const {cardNote}=await importTs(new URL('../website/src/card-text.ts',import.meta.url).pathname);
+ for(const [prefix,locale] of [['/zh','zh'],['','en']]){
+  const length=i=>cardNote(i.focus[locale]||i.focus.zh).length,home=asShown(curated(items.filter(i=>!pageOfItem(i))),locale),sorted=[...home].sort((a,b)=>length(a)-length(b));
+  // The extremes sit deep in the feed, so their pages are opened whole.
+  const at=i=>Math.floor(home.indexOf(i)/perPage)+1,ends=[sorted[0],sorted.at(-1)],bare=home.find(i=>!library.previews[i.id]&&!library.media[i.id]&&!i.video&&!i.portfolio&&!i.post&&!i.thread);
+  for(const n of new Set([...ends,bare].map(at))){
+   await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix||'/'}?page=${n}`);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
+   const cards=page.locator('.insp-feed>.insp-card'),want=Math.min(perPage,home.length-(n-1)*perPage);
+   await expect(async()=>{const more=page.locator('.insp-more button');if(await more.count())await more.dispatchEvent('click',undefined,{timeout:1000}).catch(()=>{});expect(await cards.count()).toBe(want)}).toPass();
+   for(const width of [1440,820,390,320]){await page.setViewportSize({width,height:900});await expect.poll(async()=>(await layout(page)).bad,`${locale} page ${n} at ${width}`).toEqual([])}
+   for(const i of ends.filter(i=>at(i)===n)){const line=page.locator(`.insp-card:has(a[href$="/inspiration/${i.id}"]) :is(.insp-line,.insp-say)`);await expect(line).not.toHaveText('');const lines=await line.evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight)));expect(lines).toBeGreaterThan(0);expect(lines).toBeLessThanOrEqual(8)}
+   if(at(bare)===n){const card=page.locator(`.insp-card:has(a[href$="/inspiration/${bare.id}"])`);await expect(card.locator('.insp-say')).toBeVisible();await expect(card.locator('.insp-line,.insp-thumb,img')).toHaveCount(0);expect((await card.locator('.insp-card-open').innerText()).split(bare.name).length-1).toBe(1)}
+  }
+ }
 });

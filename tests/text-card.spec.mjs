@@ -1,5 +1,6 @@
 // The text card (RFC-008 §8, 2026-12-04): a site that publishes no share image shows its name, focus, domain and the colours our
-// screening measured, never an image of the site, on the home feed, a section page, a collection page and its detail page.
+// screening measured, never an image of the site, on a collection page and its detail page. The feed sets its note
+// large instead, so the name appears once (2026-12-25).
 import { test, expect } from '@playwright/test';
 import { readLibrary } from '../website/scripts/inspiration-split.mjs';
 
@@ -27,10 +28,10 @@ test.describe('text card', () => {
       page.on('request', r => { if (r.resourceType() === 'image' && !new URL(r.url()).host.startsWith('127.0.0.1')) thirdParty.push(r.url()); });
       for (const path of ['/zh?sort=added', '/zh/browse/web?sort=added']) {
         await page.goto(path);
-        const card = page.locator(`.insp-card:has(a[href="/zh/inspiration/${site.id}"]) div.insp-thumb-text`);
+        const card = page.locator(`.insp-card:has(a[href="/zh/inspiration/${site.id}"])`);
         // The feed hydrates and may redraw its cards once, so the scroll is retried until the card holds still in view. Newer
-        // entries can push the site past the first 30 cards, so "load more" is pressed until its card is in the feed, and past the
-        // 100 cards of a page (2026-12-12), so once a page is fully loaded the next page is opened.
+        // entries can push the site past the first batch of cards, so "load more" is pressed until its card is in the feed, and past the
+        // cards of a page (2026-12-12), so once a page is fully loaded the next page is opened.
         await expect(async () => {
           if (!await card.count()) {
             if (await page.locator('.insp-more button').count()) await page.locator('.insp-more button').click({ timeout: 1000 }).catch(() => {});
@@ -38,10 +39,9 @@ test.describe('text card', () => {
           }
           await card.scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(card).toBeInViewport({ timeout: 1000 });
         }).toPass();
-        const seen = await read(card);
-        expect(seen.name).toBe(site.name); expect(seen.font, 'the display serif').toMatch(/Newsreader/); expect(seen.tag).toBe(host(site.url));
-        expect(seen.swatches).toEqual(site.palette.map(rgb)); expect(seen.images).toBe(0); expect(seen.inside, `${path} nothing spills out of the card`).toBe(true);
-        expect(seen.ink).not.toBe(seen.ground);
+        const say = card.locator('.insp-say');
+        await expect(say).not.toBeEmpty(); expect(await say.evaluate(e => getComputedStyle(e).fontFamily), 'the display serif').toMatch(/Newsreader/);
+        await expect(card.locator('b')).toHaveText([site.name]); await expect(card.locator('.insp-line, .insp-thumb, img, video')).toHaveCount(0);
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await info.attach(`${path.replace(/\W+/g, '-')}-${viewport.width}-${colorScheme}`, { body: await card.screenshot(), contentType: 'image/png' });
       }
@@ -52,7 +52,8 @@ test.describe('text card', () => {
       await expect(shot.locator('.insp-swatches code')).toHaveText(site.palette);
       await expect(shot.locator('figcaption')).toContainText('不展示原站的任何图片');
       await expect(page.locator('.insp-detail-media img')).toHaveCount(0);
-      expect((await read(shot.locator('div.insp-thumb-text'))).inside).toBe(true);
+      const seen = await read(shot.locator('div.insp-thumb-text'));
+      expect(seen.name).toBe(site.name); expect(seen.font, 'the display serif').toMatch(/Newsreader/); expect(seen.tag).toContain(host(site.url)); expect(seen.swatches).toEqual(site.palette.map(rgb)); expect(seen.images).toBe(0); expect(seen.ink).not.toBe(seen.ground); expect(seen.inside).toBe(true);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await info.attach(`detail-${viewport.width}-${colorScheme}`, { body: await shot.screenshot(), contentType: 'image/png' });
       await page.goto(`/inspiration/${site.id}`);
