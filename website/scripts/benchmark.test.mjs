@@ -3,15 +3,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE } from './benchmark.mjs';
-import { VETOES, CALIBRATION, familyOf } from './screening-rubric.mjs';
+import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE, fromFxtwitter, rescore } from './benchmark.mjs';
+import { pickMedia, pickPhoto } from './x-media.mjs';
+import { VETOES, CALIBRATION, RUBRICS, familyOf } from './screening-rubric.mjs';
 
 const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/benchmark.json');
 
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [177, 54, 86]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [184, 54, 86]);
   // Design-motion batch 9 (#494, owner 2026-12-16): 雪 accepted from the held accepts; the other five held accepts and the nine review-band rows rejected.
   assert.deepEqual(['held accepts', 'review band'].map(b => items.filter(i => i.labelSource === `owner 2026-12-16 (${b}, design-motion batch 9)`).map(i => i.label).sort().join()), ['accept,reject,reject,reject,reject,reject', Array(9).fill('reject').join()]);
   // Design-motion batch 10 (#497, owner 2026-12-16): 煮るヴァーナ and 恍惚 accepted from the held accepts, the other four rejected; the published
@@ -38,6 +39,9 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)').map(i => [i.candidate.handle ?? i.candidate.title, i.rubric, i.label, i.labelStatus, !!i.expected]), [['MetacoGen', 'video', 'reject', 'confirmed', false], ['hero_you__key', 'video', 'reject', 'confirmed', false], ['__Ozioma', 'video', 'reject', 'confirmed', false], ['Vale.Rocks', 'design', 'reject', 'confirmed', false], ['Nick Fouquet', 'design', 'reject', 'confirmed', false], ['Format-3', 'design', 'reject', 'confirmed', false], ['The Hapax', 'design', 'reject', 'confirmed', false]]);
   // Owner 2026-12-24 (#504, #508, #510, #514): six held rows decided, This Man's Life the only accept.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-24 (review band, #504, #508, #510 and #514)').map(i => [i.candidate.handle ?? i.candidate.title, i.rubric, i.label, i.labelStatus, !!i.expected]), [['Meyers', 'design', 'reject', 'confirmed', false], ['hinoki_kikiki', 'design', 'reject', 'confirmed', false], ['michaelmicasso', 'design', 'reject', 'confirmed', false], ['This Man’s Life Archive', 'design', 'accept', 'confirmed', false], ['Mario Alcalá', 'design', 'reject', 'confirmed', false], ['Stratejinji', 'design', 'reject', 'confirmed', false]]);
+  // Owner 2026-12-25 (#516 gallery run, applied in #517): all five held sites rejected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-25 (review band, #516 gallery run)').map(i => [i.candidate.title, i.rubric, i.label, i.labelStatus]).sort(), ['Filip Zrnzević', 'Greenlock', 'Híbrido', 'One. by Humanise Digital', 'Tom Mussak'].map(t => [t, 'design', 'reject', 'confirmed']));
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-26 (review band, #517 re-capture)').map(i => [i.id, i.label, i.labelStatus]), [['site-csswinner-shiki-v2-4cs-ad-co-jp', 'reject', 'confirmed'], ['site-siiimple-pierre-io', 'reject', 'confirmed']]);
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -225,7 +229,11 @@ test('agreement counts bands, collect-or-not, vetoes and per-dimension separatio
   assert.deepEqual([a.screened, a.errors, v.n, v.same, v.independent, v.sameIndependent, v.collect, v.vetoItems, v.vetoHits, v.totalGap], [4, 1, 4, 3, 3, 2, 3, 1, 1, 2]);
   assert.equal(v.confusion.accept.review, 1);
   assert.deepEqual(v.dims.find(d => d.key === 'idea'), { key: 'idea', accept: 4, review: null, reject: 2, gap: 2 });
+  // Precision: how often the owner agrees with the model's decision; recall: how much of the owner's the model finds.
+  assert.deepEqual(v.decisions, { accept: { said: 1, owner: 2, both: 1 }, reject: { said: 2, owner: 2, both: 2 } });
+  assert.deepEqual([v.distribution[32], v.distribution[20]], [{ accept: 1, review: 0, reject: 0 }, { accept: 0, review: 0, reject: 1 }]);
   const text = format(results, a);
+  assert.match(text, /accept: precision 1\/1 \(100%\), recall 1\/2 \(50%\)/); assert.match(text, /20: 0\+1, 27: 1\+0, 32: 1\+0/);
   assert.match(text, /≠ b \[video\] label accept → review 27\/40/); assert.match(text, /\? e .*timeout/);
   assert.match(text, /video: band agreement 3\/4 \(75%\); without calibration items 2\/3 \(67%\); collect-or-not 3\/4 \(75%\)/);
 });
@@ -309,4 +317,46 @@ test('a site capture stuck on a loader is an error, not a score', async () => {
   const done = await screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, cleared, '/tmp');
   assert.equal(asked.length, 1);
   assert.ok(Number.isFinite(done.total));
+});
+
+test('rescoring stored results applies today\'s thresholds and labels to the stored scores, without a model', () => {
+  const four = { concept: 4, craft: 4, originality: 4, hierarchy: 4, consistency: 4, learnability: 4 }, three = Object.fromEntries(Object.keys(four).map(k => [k, 3]));
+  const stored = [
+    { item: item('a', 'design', 'accept'), screening: { ...s('review', 1, four), max: 45 } },
+    { item: item('b', 'design', 'accept'), screening: { ...s('accept', 1, three), max: 45 } },
+    { item: item('c', 'design', 'reject'), screening: s('reject', null, {}, ['promo']) },
+    { item: item('d', 'design', 'reject'), error: 'gone' },
+    { item: item('dropped', 'design', 'reject'), screening: s('reject', null, {}, ['promo']) },
+  ];
+  const out = rescore(stored, [item('a', 'design', 'accept'), item('b', 'design', 'reject'), item('c', 'design', 'reject'), item('d', 'design', 'reject')]);
+  assert.deepEqual(out.map(r => [r.item.id, r.item.label, r.screening?.band, r.screening?.total]), [['a', 'accept', 'accept', 36], ['b', 'reject', 'reject', 27], ['c', 'reject', 'reject', null], ['d', 'reject', undefined, undefined]]);
+  assert.ok(RUBRICS.design.review > 27 && RUBRICS.design.accept <= 36);
+});
+
+test('a photo post is screened from its pictures, the named one or the first four, read through either media source', async () => {
+  const photo = n => ({ type: 'photo', url: `https://pbs.twimg.com/media/${n}.jpg`, width: 10, height: 10 });
+  const json = fromFxtwitter({ tweet: { media: { all: [1, 2, 3, 4, 5].map(photo) } } });
+  assert.equal(pickMedia(json), null); assert.equal(pickPhoto(json, 5).poster, 'https://pbs.twimg.com/media/5.jpg');
+  const film = fromFxtwitter({ tweet: { media: { all: [{ type: 'gif', url: 'x', thumbnail_url: 'https://pbs.twimg.com/t.jpg', width: 720, height: 720, variants: [{ content_type: 'video/mp4', url: 'https://video.twimg.com/a/720x720/v.mp4' }] }] } } });
+  assert.equal(pickMedia(film).video, 'https://video.twimg.com/a/720x720/v.mp4');
+  const asked = [], sheets = [];
+  const dep = {
+    ask: p => { asked.push(p); return ok; }, syndication: () => json, pictures: urls => { sheets.push(urls.length); return '/s.jpg'; }, sheet: () => { throw new Error('no video'); },
+    oembed: () => ({ author_name: 'D', html: '<blockquote><p lang="en">icons</p>&mdash; D (@d) <a href="https://twitter.com/d/status/1">November 1, 2026</a></blockquote>' }),
+  };
+  const post = { id: '2100000000000000001', url: 'https://x.com/d/status/2100000000000000001', handle: 'd' };
+  await screenItem({ id: 'x-1', rubric: 'design', source: 'x', candidate: post }, dep, '/tmp');
+  await screenItem({ id: 'x-1', rubric: 'design', source: 'x', candidate: { ...post, photo: 4 } }, dep, '/tmp');
+  assert.deepEqual(sheets, [4, 1]);
+  assert.match(asked[0], /4 pictures, left to right/); assert.match(asked[1], /one picture from the post/); assert.doesNotMatch(asked[1], /six frames/);
+});
+
+test('a confirmed-only run skips drafts, and a resumed one keeps finished items and screens the rest', async () => {
+  const dir = await fs.mkdtemp(path.join((await import('node:os')).tmpdir(), 'bm-test-')), set = path.join(dir, 'set.json');
+  const site = (id, labelStatus) => ({ id, rubric: 'design', source: 'site', label: 'reject', labelStatus, candidate: { link: `https://${id}.sites.uprock.pro/` } });
+  await fs.writeFile(set, JSON.stringify({ items: [site('a', 'confirmed'), site('b', 'draft'), site('c', 'confirmed'), site('d', 'confirmed')] }));
+  const kept = { band: 'reject', total: 20, max: 45, vetoes: [], scores: {} };
+  const results = await run({ set, confirmed: true, done: [{ item: { id: 'a' }, screening: kept }, { item: { id: 'c' }, error: 'timeout' }] });
+  assert.deepEqual(results.map(r => r.item.id), ['a', 'c', 'd']);
+  assert.equal(results[0].screening, kept); assert.deepEqual(results[1].screening.vetoes, ['template']);
 });

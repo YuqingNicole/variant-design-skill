@@ -6,8 +6,8 @@ import path from 'node:path';
 import { appendItems, readItems, parseVerdict, buildPrompt, run, report, authorInLibrary, screeningOrder, makerNote, TAGS, VIDEO_NOTES } from './x-publish.mjs';
 
 const good = { accept: true, name: 'Clay chase', tag: 'Animation', ai: true, focus: { zh: '黏土小人在桌面上追一颗滚动的豆子', en: 'A clay figure chases a rolling bean across a desk' }, application: { zh: '用日常物件讲小故事', en: 'Small stories told with everyday objects' } };
-// Scored answers in the material-benchmark shape (screening-rubric.mjs): 34/40 collects, 27/40 is held for review, 22/40 is rejected.
-const HIGH = { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 4 }, MID = { idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, LOW = { idea: 2, completeness: 3, craft: 4, originality: 2, shareability: 2 };
+// Scored answers in the material-benchmark shape (screening-rubric.mjs): 34/40 collects, 29/40 is held for review, 22/40 is rejected.
+const HIGH = { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 4 }, MID = { idea: 4, completeness: 3, craft: 4, originality: 4, shareability: 3 }, LOW = { idea: 2, completeness: 3, craft: 4, originality: 2, shareability: 2 };
 const scored = (scores, card = good) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ai: true, humanChoices: true, ...card });
 const veto = (code, reason) => JSON.stringify({ vetoes: [code], reason });
 const item = id => ({ id, name: id, post: { handle: 'old', id: '1' } });
@@ -57,7 +57,7 @@ test('the prompt carries the rules, the sheet and the tag list, and quotes the p
   assert.match(p, /Reject fan work/); assert.match(p, /Bonnie/); assert.match(p, /Whisper the Wolf/); assert.match(p, /cannot tell it is the author's own, reject/);
   assert.match(p, /shots made for someone else's video/); assert.ok(p.indexOf('Reject fan work') < p.indexOf('First check the vetoes'));
   // The material benchmark: per-dimension scores, the bands and the calibration items are in the prompt (owner, 2026-11-28).
-  assert.match(p, /idea \(idea, weight ×2\)/); assert.match(p, /30 or more is collected, 24–29 goes to a person for review/);
+  assert.match(p, /idea \(idea, weight ×2\)/); assert.match(p, /32 or more is collected, 29–31 goes to a person for review/);
   assert.match(p, /JAILBIRD[^\n]*33\/40 → accept/); assert.match(p, /purple rabbit animatronic: veto fan-work/); assert.match(p, /crosswalk[^\n]*veto out-of-scope/);
   for (const t of TAGS) assert.ok(p.includes(t));
   // Tag definitions are ordered rules by form, with real examples (AI-only scope, owner 2026-11-30); comedy is a tone, not a tag.
@@ -127,13 +127,13 @@ test('the review band is held in the inbox with its draft card, and a low score 
   const io = { oembed: post => oembed(post.handle, post.id), syndication: () => syndication, sheet: () => '/s.jpg', ask: prompt => answers[/@(\w+)\)/.exec(prompt)[1]] };
   const result = await run({ inbox, data, io, now: new Date('2026-11-28T01:00:00Z') });
   const stored = JSON.parse(await fs.readFile(inbox, 'utf8')), by = id => stored.candidates.find(c => c.id === id);
-  assert.equal(by('3000001').status, 'review'); assert.equal(by('3000001').draft.id, 'x-maybe-000001'); assert.equal(by('3000001').screening.total, 27);
+  assert.equal(by('3000001').status, 'review'); assert.equal(by('3000001').draft.id, 'x-maybe-000001'); assert.equal(by('3000001').screening.total, 29);
   assert.equal(readItems(await fs.readFile(data, 'utf8')).length, 1, 'nothing in the review band reaches the library');
   assert.match(by('3000002').reason, /Score 22\/40 → reject, below the floor on idea/);
   assert.match(by('3000003').reason, /below the floor on completeness/, 'a missed floor rejects even a high total, and needs no card');
   const text = report(result);
   assert.match(text, /^Accepted 0, rejected 2, left pending 0, held for review 1\./);
-  assert.match(text, /Held for review \(1\)[^\n]*收 or 拒[\s\S]*~ 3000001 27\/40 Clay chase/);
+  assert.match(text, /Held for review \(1\)[^\n]*收 or 拒[\s\S]*~ 3000001 29\/40 Clay chase/);
 });
 
 test('a video with no evidence of AI is rejected as out of scope before any card, and every published entry carries the marker (owner, 2026-11-30)', async () => {

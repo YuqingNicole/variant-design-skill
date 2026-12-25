@@ -138,7 +138,7 @@ ${rubricBlock('design', { still: true, outOfScope: 'not design work its poster m
 
 Card fields: write notes a designer can use. ${noteRule({ elements: 'what the cover shows (objects, materials, type, colour, real copy in quotes), plus what the description says the cover cannot show', focusMax: 450 })} "ai" is true only when the description, title or listed tools say a generative model or tool (Midjourney, Nano Banana, Figma Make, Firefly, Stable Diffusion, an LLM...) made a substantial part of the work; a look alone is not evidence. Do not invent names, claims or tools.
 
-${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, ${NOTE_FIELDS}`)}`;
+${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, ${NOTE_FIELDS}`, { still: true })}`;
 }
 export function parsePortfolioVerdict(output) {
   const v = parseVerdict(output, PORTFOLIO_TAGS);
@@ -214,7 +214,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
           const id = `${post.platform}-${post.id}`;
           if ([...items, ...added].some(i => i.id === id)) { reject(candidate, label, `The library already has this post (${id})`); continue; }
           const image = await dep.cover(post.cover.url, path.join(dir, id));
-          const scored = await screen(dep.ask, buildPortfolioPrompt(candidate, post, image), dir, 'design', parsePortfolioVerdict), screening = record('design', scored, stamp);
+          const scored = await screen(dep.ask, buildPortfolioPrompt(candidate, post, image), dir, 'design', parsePortfolioVerdict, { still: true }), screening = record('design', scored, stamp);
           if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
           const entry = portfolioEntryFor(candidate, post, scored.notes, stamp);
           if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }

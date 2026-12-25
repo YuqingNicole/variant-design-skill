@@ -1,32 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS, CHINESE_VIDEO, FILMED, mostlyChinese, holdChineseText, VIDEOS_TAB_TAGS, onVideosTab } from './screening-rubric.mjs';
+import { reviewLine, RUBRICS, CALIBRATION, VETOES, bandFor, parseScreening, rubricBlock, answerBlock, builderHost, reviewLines, record, NOT_PROMO, PROMO_DESIGN, PROMO_VIDEO, NOT_ORIGINAL, NOT_AI, STILL_INPUT, PRODUCT_INPUT, rubricFor, vetoesFor, noteRule, NOTE_FIELDS, NOTE_LABELS, CHINESE_VIDEO, FILMED, mostlyChinese, holdChineseText, VIDEOS_TAB_TAGS, onVideosTab } from './screening-rubric.mjs';
 
 const answer = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...extra });
 const notes = json => { const v = JSON.parse(json); if (!v.name) throw new Error('"name" must be 1–60 characters'); return { name: v.name }; };
 
-test('the rubrics match the owner-approved standard: weights, maxima, bands and floors', () => {
+test('the rubrics match the owner-approved standard: weights, maxima, bands (from the owner\'s decisions, 2026-12-26) and floors', () => {
   for (const [kind, max] of [['design', 45], ['product', 45], ['video', 40]]) assert.equal(RUBRICS[kind].dims.reduce((n, d) => n + 5 * d.weight, 0), max, kind);
-  assert.deepEqual([RUBRICS.design.accept, RUBRICS.design.review, RUBRICS.video.accept, RUBRICS.video.review], [34, 27, 30, 24]);
-  // 75% and 60% of the weighted maximum, rounded up.
-  for (const r of Object.values(RUBRICS)) assert.deepEqual([r.accept, r.review], [Math.ceil(r.max * 0.75), Math.ceil(r.max * 0.6)]);
+  // docs/research/2026-12-26-screening-thresholds.md: a change here needs a benchmark run behind it.
+  assert.deepEqual(['design', 'product', 'video'].map(k => [RUBRICS[k].review, RUBRICS[k].accept]), [[32, 34], [33, 36], [29, 32]]);
+  assert.deepEqual([reviewLine('design'), reviewLine('design', true), reviewLine('product', true), reviewLine('video', true)], [32, 30, 33, 29]);
   assert.deepEqual(Object.keys(RUBRICS.design.floors), ['concept', 'craft', 'originality']);
   assert.deepEqual(Object.keys(RUBRICS.video.floors), ['idea', 'completeness']);
 });
 
 test('the bands are computed in code at the edges, floors reject, and vetoes win', () => {
   const v = (idea, completeness, craft, originality, shareability) => ({ idea, completeness, craft, originality, shareability });
-  assert.equal(bandFor('video', v(4, 4, 4, 3, 3)).band, 'accept');           // 30
+  assert.equal(bandFor('video', v(4, 4, 4, 4, 4)).band, 'accept');           // 32
+  assert.equal(bandFor('video', v(4, 4, 4, 4, 3)).band, 'review');           // 31
   assert.equal(bandFor('video', v(4, 4, 4, 3, 2)).band, 'review');           // 29
-  assert.equal(bandFor('video', v(3, 3, 3, 3, 3)).band, 'review');           // 24
-  assert.equal(bandFor('video', v(3, 3, 3, 2, 3)).band, 'reject');           // 23
+  assert.equal(bandFor('video', v(4, 4, 3, 3, 3)).band, 'reject');           // 28
   assert.deepEqual(bandFor('video', v(2, 5, 5, 5, 5)).below, ['idea']);      // 34, but idea is under its floor
   assert.equal(bandFor('video', v(2, 5, 5, 5, 5)).band, 'reject');
   assert.equal(bandFor('video', v(5, 5, 5, 5, 5), { vetoes: ['fan-work'] }).band, 'reject');
   const d = (concept, craft, originality, hierarchy, consistency, learnability) => ({ concept, craft, originality, hierarchy, consistency, learnability });
   assert.equal(bandFor('design', d(4, 4, 4, 4, 3, 3)).total, 34); assert.equal(bandFor('design', d(4, 4, 4, 4, 3, 3)).band, 'accept');
   assert.equal(bandFor('design', d(4, 4, 4, 3, 3, 3)).band, 'review');       // 33
-  assert.equal(bandFor('design', d(3, 3, 3, 3, 3, 3)).band, 'review');       // 27
+  assert.equal(bandFor('design', d(4, 4, 3, 4, 3, 3)).band, 'review');       // 32
+  assert.equal(bandFor('design', d(4, 4, 3, 3, 3, 3)).band, 'reject');       // 31
+  // One still cover (a portfolio post) reaches a person from 30, and is accepted at the same 34.
+  assert.deepEqual([d(4, 4, 3, 3, 3, 2), d(4, 3, 3, 3, 3, 3), d(4, 4, 4, 4, 3, 3)].map(x => bandFor('design', x, { still: true }).band), ['review', 'reject', 'accept']);   // 30, 29, 34
   assert.equal(bandFor('design', d(5, 5, 2, 5, 5, 5)).band, 'reject');       // originality under its floor
   // A brand scores extensibility in place of hierarchy.
   assert.equal(bandFor('design', { concept: 4, craft: 5, originality: 4, extensibility: 4, consistency: 4, learnability: 3 }).total, 37);
@@ -67,7 +70,7 @@ test('parseScreening checks every dimension, the veto codes and the reasons, and
   assert.match(r.reason, /^Score 34\/40 → accept\. Weakest: completeness 4/);
   // A rejection by score needs no card; a review does.
   assert.equal(parseScreening(answer({ ...ok, idea: 1 }, { ai: true, humanChoices: true }), 'video', notes).band, 'reject');
-  assert.throws(() => parseScreening(answer({ idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: true, humanChoices: true }), 'video', notes), /"name"/);
+  assert.throws(() => parseScreening(answer({ idea: 4, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: true, humanChoices: true }), 'video', notes), /"name"/);
   // The scope gate: "ai": false is an out-of-scope rejection, whatever the scores, with no scores or card needed.
   const human = parseScreening(answer(ok, { ai: false, name: 'Stairs' }), 'video', notes);
   assert.deepEqual([human.band, human.vetoes, human.total, human.ai], ['reject', ['out-of-scope'], null, { generated: false }]);
@@ -108,10 +111,10 @@ test('site-builder subdomains are caught by host, real domains are not', () => {
 });
 
 test('the review section lists one line per candidate, and the inbox record keeps the scores', () => {
-  const s = parseScreening(answer({ idea: 3, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: true, humanChoices: true, name: 'Test' }), 'video', notes);
+  const s = parseScreening(answer({ idea: 4, completeness: 3, craft: 4, originality: 4, shareability: 3 }, { ai: true, humanChoices: true, name: 'Test' }), 'video', notes);
   assert.deepEqual(reviewLines([]), []);
   const lines = reviewLines([['@a 1', '1', s, 'Test']]);
-  assert.match(lines[1], /Held for review \(1\)/); assert.match(lines[2], /^~ 1 27\/40 Test \(@a 1\)\. Score 27\/40 → review/);
+  assert.match(lines[1], /Held for review \(1\)/); assert.match(lines[2], /^~ 1 29\/40 Test \(@a 1\)\. Score 29\/40 → review/);
   assert.deepEqual(Object.keys(record('video', s, 'T')), ['rubric', 'band', 'total', 'max', 'vetoes', 'scores', 'ai', 'at']);
 });
 
@@ -166,6 +169,15 @@ test('promo: crediting or explaining the AI in one\'s own work is not promotion;
   assert.doesNotMatch(rubricBlock('video', { outOfScope: 'X' }), /AI-made work is scored like any other/);
 });
 
+// Misses of the 2026-12-26 benchmark run (docs/research/2026-12-26-screening-thresholds.md): the quotes are the posts' own words.
+test('tool campaigns, platform collabs and model output showcases are promo; a serial episode is incomplete; a building\'s screen may be filmed', () => {
+  for (const quote of ['@capcutapp_jp #CapCutAllinOne', 'Created with @FishCreativeHQ using Seedance 2.5']) assert.ok(PROMO_VIDEO.slice(0, PROMO_VIDEO.indexOf('Naming the models')).includes(quote), quote);
+  const launch = PROMO_DESIGN.slice(0, PROMO_DESIGN.indexOf('It is not promo when'));
+  for (const quote of ['Model: GPT-6.3 Astra', 'Its all code, LITERALLY']) assert.ok(launch.includes(quote), quote);
+  assert.match(RUBRICS.video.dims.find(d => d.key === 'completeness').low, /later episode of a running series that only makes sense with the others \(an episode number alone is not the fault[\s\S]*trailer or teaser/);
+  assert.match(FILMED, /steady shot of the installed screen is the only way to show it/);
+});
+
 test('not-original asks whether the poster made a multi-picture post: a roundup is out, a maker\'s own set is not', () => {
   // @uisabor's owner-sent link stays a true positive; Dmitri's "this is truly insane" is a reaction to someone else's icons.
   for (const quote of ['20 landing page designs. Which one would you ship?', 'this is truly insane']) assert.ok(NOT_ORIGINAL.includes(quote), quote);
@@ -193,24 +205,25 @@ test('recorded AI evidence settles the Videos scope for a platform video scored 
 // A portfolio post's cover (owner 2026-12-04) is scored on the design rubric as one still picture; sites and videos are unchanged.
 test('a still picture of design work is scored on the design rubric with the still-input note, and only there', () => {
   const still = rubricBlock('design', { outOfScope: 'x', still: true });
-  assert.ok(still.includes(STILL_INPUT)); assert.match(still, /read "page" in the dimensions as "the work"/); assert.match(still, /34 or more is collected/);
+  assert.ok(still.includes(STILL_INPUT)); assert.match(still, /read "page" in the dimensions as "the work"/); assert.match(still, /34 or more is collected, 30–33 goes to a person/); assert.match(answerBlock('design', '"name": "<n>"', { still: true }), /total is below 30/); assert.match(answerBlock('design', '"name": "<n>"'), /total is below 32/);
   assert.ok(!rubricBlock('design', { outOfScope: 'x' }).includes(STILL_INPUT));
   assert.ok(!rubricBlock('video', { outOfScope: 'x', still: true }).includes(STILL_INPUT));
 });
 
 // Product UI (owner, 2026-12-04): functional pages are judged on clarity, craft and interaction, with originality counted once and no
 // originality floor. The design rubric put owner-kept pricing pages in the reject band through that floor.
-test('the product rubric has the design maximum and bands, floors on clarity and craft, and no originality floor', () => {
+test('the product rubric has the design maximum and its own bands, floors on clarity and craft, and no originality floor', () => {
   const p = RUBRICS.product;
-  assert.deepEqual([p.max, p.accept, p.review, p.family], [45, 34, 27, 'design']);
+  assert.deepEqual([p.max, p.accept, p.review, p.family], [45, 36, 33, 'design']);
   assert.deepEqual(Object.fromEntries(p.dims.map(d => [d.key, d.weight])), { clarity: 2, craft: 2, interaction: 2, consistency: 1, learnability: 1, originality: 1 });
   assert.deepEqual(p.floors, { clarity: 3, craft: 3 });
   const s = (clarity, craft, interaction, consistency, learnability, originality) => ({ clarity, craft, interaction, consistency, learnability, originality });
   // Linear Pricing as the design rubric's library re-score saw it (originality 2): rejected there, collected here.
   assert.equal(bandFor('design', { concept: 3, craft: 4, originality: 2, hierarchy: 4, consistency: 4, learnability: 3 }).band, 'reject');
   assert.deepEqual([bandFor('product', s(5, 5, 4, 4, 3, 2)).band, bandFor('product', s(5, 5, 4, 4, 3, 2)).total], ['accept', 37]);
-  assert.equal(bandFor('product', s(4, 4, 4, 3, 3, 1)).band, 'review');      // 31, originality 1 is no floor
-  assert.equal(bandFor('product', s(4, 4, 4, 4, 3, 3)).band, 'accept');      // 34
+  assert.equal(bandFor('product', s(4, 4, 4, 4, 4, 1)).band, 'review');      // 33, originality 1 is no floor
+  assert.equal(bandFor('product', s(4, 4, 4, 3, 3, 2)).band, 'reject');      // 32
+  assert.equal(bandFor('product', s(4, 4, 4, 4, 4, 4)).band, 'accept');      // 36
   assert.deepEqual(bandFor('product', s(2, 5, 5, 5, 5, 5)).below, ['clarity']);
   assert.deepEqual(bandFor('product', s(5, 2, 5, 5, 5, 5)).below, ['craft']);
   assert.equal(bandFor('product', s(5, 5, 5, 5, 5, 5), { vetoes: ['template'] }).band, 'reject');
