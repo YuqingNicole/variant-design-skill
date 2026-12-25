@@ -37,6 +37,7 @@ test('new, changed and removed pages are sent; without a saved sitemap everythin
   const before = { a: '1', b: '1', gone: '' }, now = { a: '1', b: '2', c: '' };
   assert.deepEqual(changedUrls(before, now), ['b', 'c', 'gone']);
   assert.deepEqual(changedUrls(null, now), ['a', 'b', 'c']);
+  assert.deepEqual(changedUrls(before, now, true), ['a', 'b', 'c', 'gone']);
 });
 test('one call carries at most 10,000 URLs', async () => {
   assert.deepEqual(batches(Array(20_001).fill('u')).map(b => b.length), [10_000, 10_000, 1]);
@@ -54,9 +55,9 @@ test('the first run sends all pages, the next only the changes, and an unchanged
   const third = network({ '/': '1', '/docs': '2' });
   assert.equal(await main(['--state', file], third), false);
   assert.equal(third.posts.length, 0);
-  const all = network({ '/': '1', '/docs': '2' });
+  const all = network({ '/': '1' });
   await main(['--state', file, '--all'], all);
-  assert.equal(all.posts[0].urlList.length, 2);
+  assert.deepEqual(all.posts[0].urlList, [url('/'), url('/docs')]);
 });
 test('a failure does not throw and keeps the saved sitemap, so the next run sends the same pages', async () => {
   const file = stateFile(); fs.writeFileSync(file, JSON.stringify({ [url('/')]: '1' }));

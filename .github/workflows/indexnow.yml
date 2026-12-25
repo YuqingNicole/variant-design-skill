@@ -8,16 +8,17 @@ on:
   workflow_dispatch:
     inputs:
       all:
-        description: Send every sitemap URL, not only the changed ones
+        description: Send every sitemap URL and any removed ones, not only the changes
         type: boolean
         default: false
 permissions:
   contents: read
   statuses: read
-# One submission at a time. A newer push replaces a waiting run; changes are compared with the last submitted sitemap, so none are lost.
+# One submission at a time. A newer push replaces a queued run but never stops one that is running. Changes are compared with the last
+# submitted sitemap, so the next run picks up what a replaced one would have sent.
 concurrency:
   group: indexnow
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   submit:
     if: github.ref == 'refs/heads/master'

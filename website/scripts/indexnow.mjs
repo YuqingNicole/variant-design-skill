@@ -23,9 +23,10 @@ export function parseSitemap(xml, site = SITE) {
     .map(([, block]) => [unescape(/<loc>\s*([^<]*?)\s*<\/loc>/.exec(block)?.[1] ?? ''), /<lastmod>\s*([^<]*?)\s*<\/lastmod>/.exec(block)?.[1] ?? ''])
     .filter(([url]) => URL.canParse(url) && new URL(url).host === host));
 }
-export function changedUrls(previous, current) {
+// `all` sends every current page, and still the ones that left: the state saved afterwards no longer lists them.
+export function changedUrls(previous, current, all = false) {
   if (!previous) return Object.keys(current);
-  return [...Object.keys(current).filter(url => previous[url] !== current[url]), ...Object.keys(previous).filter(url => !(url in current))];
+  return [...Object.keys(current).filter(url => all || previous[url] !== current[url]), ...Object.keys(previous).filter(url => !(url in current))];
 }
 export const batches = (urls, size = MAX_URLS) => Array.from({ length: Math.ceil(urls.length / size) }, (_, i) => urls.slice(i * size, (i + 1) * size));
 
@@ -35,10 +36,10 @@ async function get(url, fetcher) {
   return response.text();
 }
 // Returns { urls, statuses, current }. Throws when a page cannot be read or IndexNow refuses; the caller then keeps the old state.
-export async function run({ previous = null, dryRun = false, site = SITE, fetcher = fetch, pause = PAUSE_MS } = {}) {
+export async function run({ previous = null, all = false, dryRun = false, site = SITE, fetcher = fetch, pause = PAUSE_MS } = {}) {
   const current = parseSitemap(await get(`${site}/sitemap.xml`, fetcher), site);
   if (!Object.keys(current).length) throw new Error('the live sitemap lists no pages');
-  const urls = changedUrls(previous, current), statuses = [];
+  const urls = changedUrls(previous, current, all), statuses = [];
   if (!urls.length || dryRun) return { urls, statuses, current };
   const keyLocation = `${site}/${KEY}.txt`;
   if ((await get(keyLocation, fetcher)).trim() !== KEY) throw new Error(`${keyLocation} does not hold the key`);
@@ -60,13 +61,13 @@ export function readState(file) {
 export async function main(argv = process.argv.slice(2), options = {}) {
   const at = argv.indexOf('--state'), file = at < 0 ? undefined : argv[at + 1];
   if (!file || file.startsWith('--')) throw new Error('Usage: indexnow.mjs --state <file> [--all] [--dry-run]');
-  const dryRun = argv.includes('--dry-run'), previous = argv.includes('--all') ? null : readState(file);
+  const dryRun = argv.includes('--dry-run'), all = argv.includes('--all'), previous = readState(file);
   let report, saved = false;
   try {
-    const { urls, statuses, current } = await run({ previous, dryRun, ...options });
+    const { urls, statuses, current } = await run({ previous, all, dryRun, ...options });
     report = !urls.length ? 'IndexNow: no page changed since the last submission; nothing sent.'
       : dryRun ? `IndexNow dry run: ${urls.length} URLs would be sent.`
-      : `IndexNow: sent ${urls.length} URLs${previous ? '' : ' (the whole sitemap)'}; answered HTTP ${statuses.join(', ')}.`;
+      : `IndexNow: sent ${urls.length} URLs${previous && !all ? '' : ' (the whole sitemap)'}; answered HTTP ${statuses.join(', ')}.`;
     if (urls.length) report += `\n\n${urls.slice(0, 20).map(u => `- ${u}`).join('\n')}${urls.length > 20 ? `\n- and ${urls.length - 20} more` : ''}`;
     if (statuses.length) { fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true }); fs.writeFileSync(file, JSON.stringify(current)); saved = true; }
   } catch (error) {
