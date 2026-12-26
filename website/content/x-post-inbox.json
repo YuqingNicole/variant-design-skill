@@ -1,8 +1,457 @@
 {
-  "updatedAt": "2026-12-26T05:20:00.000Z",
+  "updatedAt": "2026-12-26T10:03:25.385Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2130076238933016597",
+      "url": "https://x.com/PUNPUNinuhime/status/2130076238933016597",
+      "handle": "PUNPUNinuhime",
+      "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
+      "publishedAt": "2026-12-07T23:05:24.000Z",
+      "likes": 58,
+      "views": 4451,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 31/40 → review. Weakest: shareability 3 (Wordless and easy to like, but gentle rather than surprising, and the large Higgsfield logo makes it feel less personal to pass on.); idea 4 (A rusty little robot seems to gather street sounds with a microphone arm by day, then opens up as a speaker for the neighbours at night; a clear premise with a warm payoff.)",
+      "draft": {
+        "id": "x-punpuninuhime-016597",
+        "name": "A Rusty Robot Plays the City Back at Night",
+        "category": "practice",
+        "tag": "Live-action style",
+        "url": "https://x.com/PUNPUNinuhime/status/2130076238933016597",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一台锈迹斑斑的小机器人白天像是在街头收集声音，夜里在屋顶放给整个街区听。 素材：薄荷绿铁皮机身、独眼灯、两只旧轮胎和软管麦克风；①湿漉漉的石板街 ②麦克风凑近自行车铃 ③白天的屋顶 ④天色转暗 ⑤胸口打开，露出发光的双喇叭 ⑥远景里邻居站在亮灯的窗前。 手法：同一机位的屋顶镜头从白天接到黄昏，交代等待；机器人的灯到夜里才亮起，暖光与窗户的灯光呼应，最后拉到远景收尾。作者注明用 Higgsfield HappyWan 制作。",
+          "en": "Idea: A rusty little robot seems to collect street sounds by day, then plays them to the neighbourhood from a rooftop at night. Elements: A mint-green metal body, one lamp eye, two old tyres and a microphone on a hose; ① wet cobbled street ② mic beside a bicycle bell ③ rooftop by day ④ dusk ⑤ chest opens on glowing twin speakers ⑥ neighbours at lit windows. Technique: A matched rooftop framing goes from day to dusk to show the wait; the robot lights up only at night, its warm glow echoing the windows before a wide final shot. The author credits Higgsfield HappyWan."
+        },
+        "application": {
+          "zh": "无对白角色短片：先让角色的灯一直暗着，到结尾才亮起，用光线变化完成情绪转折。",
+          "en": "Wordless character shorts: keep the character's light off until the ending, so the glow itself delivers the emotional turn."
+        },
+        "publisher": "🐶ぷんぷん犬姫🐶｜AI Video & Art (@PUNPUNinuhime)",
+        "kind": "social-post",
+        "designer": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
+        "checkedAt": "2026-12-26",
+        "addedAt": "2026-12-26T10:03:25.385Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2130076238933016597",
+          "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
+          "handle": "PUNPUNinuhime",
+          "date": "2026-12-07",
+          "lang": "ja",
+          "text": "ロボットも毎日頑張ってます🤖♡✌︎\n\nMade with Higgsfield HappyWan.",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A rusty little robot seems to gather street sounds with a microphone arm by day, then opens up as a speaker for the neighbours at night; a clear premise with a warm payoff."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The frames run in order from street to rooftop, day to dusk to night, and end on a wide shot with people at their windows."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The robot's body, lamp eye, rust and microphone stay consistent across shots and lighting, but there is an odd red smear by the wheel in the first frame and a large tool logo sits over every frame."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A specific robot design with a lamp eye, keypad, microphone hose and hidden speakers, though the lonely rusty robot is a familiar type."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Wordless and easy to like, but gentle rather than surprising, and the large Higgsfield logo makes it feel less personal to pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2131612872258253124",
+      "url": "https://x.com/Andrew_McGivern/status/2131612872258253124",
+      "handle": "Andrew_McGivern",
+      "author": "Andrew McGivern",
+      "publishedAt": "2026-12-12T04:51:26.000Z",
+      "likes": 61,
+      "views": 17703,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Veto out-of-scope: The frames show selfie-style filmed greetings that the post says feature the real Jonathan Frakes and John de Lancie, joined by a starfield title card with a Data quote, and nothing in them shows generative AI making the pictures, so the footage overrides the account note and the video is outside this AI-made tab.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2132083115057201383",
+      "url": "https://x.com/NYXEN_77/status/2132083115057201383",
+      "handle": "NYXEN_77",
+      "author": "NYXEN",
+      "publishedAt": "2026-12-13T12:00:01.000Z",
+      "likes": 149,
+      "views": 9049,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 24/40 → reject, below the floor on completeness. Weakest: completeness 2 (Episode 11 of a running series: the frames show one encounter that opens on 'you've come such a long way' and closes on 'Of course', with the Queen's identity left as a question.); idea 3 (Two doll-sized heroines stand on a giant queen's silver platter and are fed glowing pink fruit; a charming scale contrast, but no twist or payoff is visible.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 24,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "Two doll-sized heroines stand on a giant queen's silver platter and are fed glowing pink fruit; a charming scale contrast, but no twist or payoff is visible."
+          },
+          "completeness": {
+            "score": 2,
+            "reason": "Episode 11 of a running series: the frames show one encounter that opens on 'you've come such a long way' and closes on 'Of course', with the Queen's identity left as a question."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Costumes, firelight and pink glow hold across the wide and close shots and the scale trick reads clearly, though the Queen's face shifts a little between shots."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The author's own recurring heroines, but the look leans on familiar 1980s dark-fantasy film styling and a stock fairy-tale queen."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The tiny-women-on-a-platter image is striking to anyone, but the story mostly rewards viewers who already follow the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "below": [
+          "completeness"
+        ],
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2133704190392209456",
+      "url": "https://x.com/NYXEN_77/status/2133704190392209456",
+      "handle": "NYXEN_77",
+      "author": "NYXEN",
+      "publishedAt": "2026-12-17T23:21:35.000Z",
+      "likes": 55,
+      "views": 1252,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 19/40 → reject, below the floor on idea, completeness. Weakest: completeness 1 (All six frames show one fixed shot of the same scene, so it reads as a single generated clip with no beginning or end.); idea 2 (Glittery pink mushrooms sway beside a forest pond; a pleasant mood image with no twist, story or payoff.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 19,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 2,
+            "reason": "Glittery pink mushrooms sway beside a forest pond; a pleasant mood image with no twist, story or payoff."
+          },
+          "completeness": {
+            "score": 1,
+            "reason": "All six frames show one fixed shot of the same scene, so it reads as a single generated clip with no beginning or end."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The glitter texture, water reflections and light hold steady across the frames, though some background mushrooms appear and disappear."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A sparkly fantasy mushroom forest is close to a stock Midjourney look, with no distinct character or world."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "Pretty and easy for anyone to enjoy, but there is no gag or surprise to pass on."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": false
+        },
+        "below": [
+          "idea",
+          "completeness"
+        ],
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2133764936346271986",
+      "url": "https://x.com/happy_modeling/status/2133764936346271986",
+      "handle": "happy_modeling",
+      "author": "ModelingHappy",
+      "publishedAt": "2026-12-18T03:22:58.000Z",
+      "likes": 652,
+      "views": 24686,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "group": "manual",
+      "reason": "Veto promo, not-original, out-of-scope: This is a launch advert for the PaperPop 2D animation tool (\"Available now\", feature callouts, a product URL), shared by an account that credits the tool to someone else, with no evidence of generative AI in the post or frames.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo",
+          "not-original",
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2133806592097398807",
+      "url": "https://x.com/HARA_JasmyCFO/status/2133806592097398807",
+      "handle": "HARA_JasmyCFO",
+      "author": "HARA",
+      "publishedAt": "2026-12-18T06:08:30.000Z",
+      "likes": 263,
+      "views": 13558,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "group": "manual",
+      "reason": "Veto promo, out-of-scope: The post is an advertisement for the Smart Render tool: the text lists its speed and low cost and urges viewers to try it, and the video shows a JANCTION-branded anime mascot ending on a 'SMART RENDER / ChatGPT → Plugins / Search for JANCTION' call-to-action card.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo",
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2133865728541417887",
+      "url": "https://x.com/LucBerkefeld/status/2133865728541417887",
+      "handle": "LucBerkefeld",
+      "author": "Luc",
+      "publishedAt": "2026-12-18T10:03:29.000Z",
+      "likes": 514,
+      "views": 65404,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "review",
+      "group": "manual",
+      "reason": "Score 31/40 → review. Weakest: originality 3 (The cat knight in a backwards cap and pink bow is distinctive, but the glossy anime fantasy look, dragon and dark castle are close to stock.); idea 4 (A small armoured cat protects a tough knight, and its nine lives seem to pay off as a squadron of cats charging a fortress.)",
+      "draft": {
+        "id": "x-lucberkefeld-417887",
+        "name": "9 Lives: A Cat Knight's Charge",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/LucBerkefeld/status/2133865728541417887",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把“猫有九条命”拍成一段热血史诗，让小猫骑士去保护高大的人类骑士。 素材：戴墨镜、披黑斗篷的骑士站在雨中；反戴帽子、系粉色蝴蝶结的虎斑猫身穿盔甲，在火山地带举剑挡住巨龙的火焰，在废墟中把发光的爪子按在倒地骑士的胸甲上，最后与一群猫拖着金色光迹冲向亮着红光的城堡。 手法：作者注明使用 GPT 6.3 Astra 和 Runway，25 秒内剪入 22 个镜头，并称在 0:05 的雨滴里藏了结局；画面用墨镜反光、雨水和金色光线串联各场景。",
+          "en": "Idea: Turn \"a cat has nine lives\" into a heroic epic where a tiny cat knight protects a big human one. Elements: A knight in aviators and a black cape stands in the rain; an armoured tabby in a backwards cap and pink bow blocks dragon fire, presses a glowing paw to the fallen knight's chest among ruins, then flies with a squad of cats at a red-lit castle. Technique: Made with GPT 6.3 Astra and Runway, per the author: 22 shots in 25 seconds, with the ending hidden in a raindrop at 0:05; lens reflections, rain and gold light link the scenes."
+        },
+        "application": {
+          "zh": "快节奏动画短片：在开头的小细节里埋下结局，让观众看完想倒回去重看。",
+          "en": "Fast-cut animated shorts: hide the ending in a small early detail so viewers want to go back and rewatch."
+        },
+        "publisher": "Luc (@LucBerkefeld)",
+        "kind": "social-post",
+        "designer": "Luc",
+        "checkedAt": "2026-12-26",
+        "addedAt": "2026-12-26T10:03:25.385Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2133865728541417887",
+          "author": "Luc",
+          "handle": "LucBerkefeld",
+          "date": "2026-12-18",
+          "lang": "en",
+          "text": "Made with GPT 6.3 Astra + Runway\n\n22 shots. 25 seconds. 9 lives.\n\nIt even hid the ending inside a raindrop at 0:05.\n\nA few months ago this would've been a whole animation studio job.",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A small armoured cat protects a tough knight, and its nine lives seem to pay off as a squadron of cats charging a fortress."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The text cites 22 shots in 25 seconds with a planted ending, and the frames move from dragon fight to fallen knight to final assault, though the full arc cannot be confirmed from stills."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The knight, the cat's cap, bow and cape, and the rain and gold light stay consistent across frames; one frame is only an unreadable motion blur."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The cat knight in a backwards cap and pink bow is distinctive, but the glossy anime fantasy look, dragon and dark castle are close to stock."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "A tiny cat facing a dragon and leading a flying charge is funny and epic without any insider knowledge."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2134536299847803371",
+      "url": "https://x.com/Awakend_Citizen/status/2134536299847803371",
+      "handle": "Awakend_Citizen",
+      "author": "目頭",
+      "publishedAt": "2026-12-20T06:28:06.000Z",
+      "likes": 713,
+      "views": 436844,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "group": "manual",
+      "reason": "The post has no video the embed endpoint serves",
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2134589068679983416",
+      "url": "https://x.com/AYi_AInotes/status/2134589068679983416",
+      "handle": "AYi_AInotes",
+      "author": "AYi",
+      "publishedAt": "2026-12-20T09:57:47.000Z",
+      "likes": 366,
+      "views": 50342,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "group": "manual",
+      "reason": "Veto promo, chinese, out-of-scope: The frames are a captioned screen-recording walkthrough of the author's own creator-community website, ending on a paid membership application page, with Chinese interface text and captions throughout and no generative-AI footage, so it is a product promotion and not an AI-made short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo",
+          "chinese",
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2134785933442523243",
+      "url": "https://x.com/TIG_anime/status/2134785933442523243",
+      "handle": "TIG_anime",
+      "author": "ながしま たいが",
+      "publishedAt": "2026-12-20T23:00:03.000Z",
+      "likes": 3091,
+      "views": 123826,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "group": "manual",
+      "reason": "Veto out-of-scope: This is a side-by-side technique test, with a hand gesture below and a plush shark copying it on a blank white background above; the post says an AI read the hand motion and built the animation in 3D software, so it is a workflow demo with no story or ending, and nothing shows that a generative image or video model made the pictures.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "2135586192821223870",
+      "url": "https://x.com/anglina0514/status/2135586192821223870",
+      "handle": "anglina0514",
+      "author": "ning",
+      "publishedAt": "2026-12-23T04:00:00.000Z",
+      "likes": 1610,
+      "views": 266735,
+      "capturedAt": "2026-12-26T10:03:25.147Z",
+      "query": "Re-screen of posts the daily run saw 2026-12-19 to 12-26 but could not read (docs/research/2026-12-26-x-403-fallback.md)",
+      "status": "rejected",
+      "group": "manual",
+      "reason": "Veto fan-work: The post presents itself as \"If Dune was an anime\", and the frames show Dune's sandworm, the blue Water of Life and a dark-haired messiah figure in the desert, so its characters and world belong to an existing franchise.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "fan-work"
+        ],
+        "scores": {},
+        "at": "2026-12-26T10:03:25.385Z"
+      },
+      "reviewedAt": "2026-12-26"
+    },
     {
       "id": "2127877902762975603",
       "url": "https://x.com/hero_you__key/status/2127877902762975603",
