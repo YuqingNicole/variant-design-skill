@@ -4,7 +4,7 @@ import { importTs } from './ts-module.mjs';
 import { cardLocales, cardOf, cardsSource, canLead, leadsOf, libraryOptions, readLibrary, splitReferences } from './inspiration-split.mjs';
 
 const load = name => importTs(new URL(`../src/${name}`, import.meta.url).pathname);
-const { groupLeads, groupSize, landscape, pageSize, perPage } = await load('feed-groups.ts');
+const { groupLeads, groupSize, landscape, pageSize, pageSlots, perPage } = await load('feed-groups.ts');
 const { cardNote, cardTechnique, leadNote, repeatsName, techniqueMax } = await load('card-text.ts');
 const { sectionOf, pageOf } = await load('inspiration-sections.ts');
 
@@ -13,6 +13,16 @@ test('the first eligible reference of each seven opens its group and nothing els
   assert.deepEqual(groupLeads(list, n => n === 2 || n === 5 || n === 19), { list: [2, 0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 19, 14, 15, 16, 17, 18], leads: [2, 19] });
   assert.equal(pageSize % groupSize, 0); assert.equal(perPage % pageSize, perPage - 3 * pageSize); assert.equal(perPage % groupSize, 0); assert.ok(perPage <= 100);
   assert.deepEqual([landscape({ width: 1200, height: 630 }), landscape({ width: 1000, height: 1000 }), landscape({}), landscape(undefined)], [true, false, false, false]);
+});
+
+test('the page bar keeps the first, current and last page, and at most four numbers on a phone', () => {
+  const read = (at, pages, phone) => pageSlots(at, pages).filter(s => !phone || s.phone).map(s => `${(phone ? s.phoneGap : s.gap) ? '… ' : ''}${s.n}`).join(' ');
+  assert.deepEqual([read(2, 5, true), read(1, 6, true), read(2, 6, true), read(4, 6, true), read(6, 6, true), read(6, 12, true)], ['1 2 3 4 5', '1 2 … 6', '1 2 … 6', '1 … 4 … 6', '1 … 5 6', '1 … 6 … 12']);
+  assert.deepEqual([read(2, 6), read(7, 7), read(1, 8), read(6, 12)], ['1 2 3 4 5 6', '1 2 3 4 5 6 7', '1 2 … 8', '1 … 5 6 7 … 12']);
+  for (let pages = 6; pages <= 30; pages++) for (let at = 1; at <= pages; at++) {
+    const shown = pageSlots(at, pages).filter(s => s.phone).map(s => s.n);
+    assert.ok(shown.length <= 4 && [1, at, pages].every(n => shown.includes(n)), `${at} of ${pages}`);
+  }
 });
 
 test('a note loses its label, and only a whole three-part note can lead', () => {
