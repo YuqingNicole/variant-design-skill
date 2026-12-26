@@ -5329,6 +5329,40 @@
         "handle": "KarimBeyrouti",
         "likes": 485
       }
+    },
+    {
+      "id": "site-csswinner-lemma-studio",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-26 (33/45) and accepted by the owner, although the model and the bot leaned reject: Le:mma Studio",
+      "labelSource": "owner 2026-12-26 (review band, #525 gallery run)",
+      "candidate": {
+        "id": "csswinner-lemma-studio",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/lemma-studio/19659/",
+        "link": "https://lemma.studio/",
+        "title": "Le:mma Studio"
+      }
+    },
+    {
+      "id": "site-siiimple-britbennett-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-26 (32/45) and rejected by the owner: Brit Bennett",
+      "labelSource": "owner 2026-12-26 (review band, #525 gallery run)",
+      "candidate": {
+        "id": "siiimple-britbennett-com",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/brit-bennett/",
+        "link": "https://britbennett.com/",
+        "title": "Brit Bennett"
+      }
     }
   ]
 }
