@@ -4,12 +4,25 @@
 import type { Localized } from './i18n/localized';
 import type { Translations } from './i18n/translations';
 import { deliver, installCommand, prompts, repository, refine } from './docs-content';
+import { branded } from './page-meta';
 
 // `media` is our own output, served from public/: a still (image) or a short clip (video, with a poster still).
 export type GuideMedia = { src: string; poster?: string; width: number; height: number; alt: Localized; caption?: Localized };
 export type GuideSection = { id: string; heading: Localized; body: Localized[]; list?: Localized[]; code?: Localized; media?: GuideMedia[]; link?: { href: string; label: Localized } };
 // `base` is the route a page lives under: the Q&A answers at /guides, the longer articles at /docs.
-export type Guide = { slug: string; base?: '/guides' | '/docs'; title: Localized; answer: Localized; publishedAt: string; sections: GuideSection[]; translations?: Translations };
+export type Guide = { slug: string; base?: '/guides' | '/docs'; title: Localized; metaTitle?: Localized; steps?: true; answer: Localized; publishedAt: string; updatedAt?: string; sections: GuideSection[]; translations?: Translations };
+// `metaTitle` is the browser title where the heading is too long for a result page or does not ask the question; `steps` marks a
+// guide whose numbered sections are steps done in order, which the prerender describes as a HowTo; `updatedAt` is the day its
+// text last changed in substance, when that is later than `publishedAt`.
+export const guideTitle = (g: Pick<Guide, 'title' | 'metaTitle'>, lang: 'zh' | 'en') => branded((g.metaTitle ?? g.title)[lang]);
+export const guideSteps = (g: Guide) => g.steps ? g.sections.filter(s => /^\d+\. /.test(s.heading.en) && !/^\d+\. What we checked/.test(s.heading.en)) : [];
+// The two index pages' browser titles and descriptions; their headings stay "Docs" and "Guides".
+export const hubMeta = {
+  '/docs': { title: { zh: '怎么用 AI 做出好界面：文档', en: 'How to design interfaces with AI: docs' },
+    description: { zh: '怎样用 AI 做出高质量的界面：安装技能，比较方向，检查结果，定动效规则，测量页面。每篇都来自实际跑过的记录。', en: 'How to make good interfaces with AI: install the skill, compare directions, check the result, set motion rules and measure the page.' } },
+  '/guides': { title: { zh: '用 AI 做界面的常见问题解答', en: 'AI interface design questions, answered' },
+    description: { zh: '用 AI 做界面时常见问题的回答：怎么比较方向、怎么撤回修改、怎么避免千篇一律。', en: 'Answers to common questions about designing interfaces with AI: comparing directions, undoing changes and avoiding generic results.' } },
+} satisfies Record<string, { title: Localized; description: Localized }>;
 export const guideRoute = (g: Pick<Guide, 'slug' | 'base'>) => `${g.base ?? '/guides'}/${g.slug}`;
 
 const records = `${repository}/blob/master/docs/research`;
@@ -25,6 +38,8 @@ export const guides: Guide[] = [
     slug: 'compare-design-directions',
     publishedAt: '2026-11-02',
     title: { zh: '怎么在现有项目里比较三个设计方向', en: 'How to compare three design directions in an existing project' },
+    metaTitle: { zh: '怎么在现有项目里比较三个设计方向', en: 'How to compare three design directions in a project' },
+    steps: true,
     answer: {
       zh: '在 Claude Code 或 Codex 里安装 Variant Design，然后把任务发给 Agent。它先检查项目的页面结构和设计系统，再在你的项目里生成 A/B/C 三个完整版本，并给出比较页。三版的核心任务、数据和必要功能相同，差别在设计取舍。',
       en: 'Install Variant Design in Claude Code or Codex, then give your agent the brief. It inspects your page structure and design system first, then builds three complete versions, A/B/C, in your project with a comparison page. All three keep the same core task, data and necessary functions; they differ in their design tradeoffs.',
@@ -123,6 +138,7 @@ export const guides: Guide[] = [
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-02',
     title: { zh: 'Agent 改了仓库里的设计，用 git 撤回还是用快照撤回', en: 'Undoing an agent’s design edits in your repository: git or snapshots' },
+    metaTitle: { zh: '怎么撤回 Agent 改的设计：用 git 还是快照', en: 'How to undo an agent’s design edits: git or snapshots?' },
     answer: {
       zh: '两者配合使用。git 记录仓库历史；Variant Design 的 undo B 按请求撤回 B，rollback 撤回一次接入，发现文件后来又被编辑就拒绝执行。让 Agent 动手前先检查并保存自己的工作；探索时用 undo，确认接入结果后再提交。使用 git restore 前要看清恢复来源和目标，它可能覆盖尚未保存的编辑。',
       en: 'Use both. Git records repository history; Variant Design’s undo B reverts B by request, and rollback reverses an integration. Both refuse when files were edited afterwards. Inspect and save your work before the agent starts, use undo while exploring, and commit the integration once reviewed. Before using git restore, check its source and destination: it can overwrite edits you have not saved.',
@@ -242,6 +258,7 @@ export const guides: Guide[] = [
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-23',
     title: { zh: '怎么让 AI 只改界面的一部分，不动别的', en: 'How to have AI change one part of a UI without touching the rest' },
+    metaTitle: { zh: '怎么让 AI 只改界面的一部分，不动别的', en: 'How to have AI change one part of a UI and nothing else' },
     answer: {
       zh: '用 Variant Design 时，在命令后面加上区域名，例如 B vary subtle — hero，就只改 B 的首屏。区域在代码里用一对起止标记划出来；修改先在一份候选副本里做，写回时工具会检查：标记以外的改动直接拒绝，没有这个区域标记的文件必须一个字节都不变。改完能用 undo B 撤回，A、C 和最终选择都不受影响。字节没变不等于页面看起来没变，所以还要对比改动前后渲染出来的其他区域。',
       en: 'With Variant Design, add a region name after the command, for example B vary subtle — hero, and only B’s hero changes. A region is marked in the code with a pair of start and end markers. The edit is made in a candidate copy first, and when it is written back the tool checks it: a change outside the markers is rejected, and every file without that region’s markers must stay byte-for-byte identical. undo B reverts it, and A, C and the final pick are untouched. Unchanged bytes do not prove the page looks unchanged, so the other regions are also compared before and after rendering.',
@@ -289,6 +306,7 @@ export const guides: Guide[] = [
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-27',
     title: { zh: '让 AI 做动画，选 Python、Motion Canvas、Three.js 还是 Blender', en: 'Python, Motion Canvas, Three.js or Blender: which tool to have AI animate with' },
+    metaTitle: { zh: '让 AI 做动画，用 Python、Three.js 还是 Blender', en: 'Python, Three.js or Blender: which should AI animate with?' },
     answer: {
       zh: '我们用同一句需求让 Claude Code 在四种工具里各做一段 4 秒的纸飞机动画。只写内容不写风格时，工具决定了默认的样子：Python 和 Motion Canvas 都给出扁平的剪贴画，Three.js 和 Blender 给出有光照的 3D。加上一段具体的风格要求后，Python 和 Three.js 做出来几乎一样。所以工具主要决定成本和能做什么，画面的质感要靠需求写出来。下面是原样的需求、成品、用时和选择建议。',
       en: 'We gave Claude Code the same brief in four tools and had each make a 4-second paper-plane animation. With content but no style, the tool set the default look: Python and Motion Canvas both gave flat clip art, Three.js and Blender gave lit 3D. With one specific style paragraph added, Python and Three.js came out almost the same. So the tool mostly decides cost and what is possible, and the look has to be written into the brief. Below are the exact brief, the results, the times and how to choose.',

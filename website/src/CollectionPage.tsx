@@ -8,7 +8,7 @@ import { isDraft, showDrafts, type Translations } from './i18n/translations';
 import { references, referencesFor, referenceOf, mediaOf, ensure, loadIndex, subscribe, snapshot } from './reference-library';
 import { ReferenceCover } from './InspirationPage';
 import { proxied } from './image-proxy';
-import { visibleCollections, collectionBySlug, collectionState, minimumReviewed, indexTranslations } from './collections';
+import { visibleCollections, collectionTitle, collectionBySlug, collectionState, minimumReviewed, indexTranslations } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
 import { topics, topicBySlug } from './topics';
@@ -63,7 +63,7 @@ function FacetCollectionPage({ slug }: { slug: string }) {
   const indexItem = { translations: indexTranslations };
   const listedTopics = topics.filter(tp => showDrafts || (tp.status === 'ready' && !isDraft(tp, language)));
   const list = visibleCollections(facets, rows, showDrafts), current = list.find(c => c.slug === slug);
-  const title = current ? `${t(current.title, copyIn(current))} — Variant Design` : t(m.indexTitle, copyIn(indexItem));
+  const title = current ? collectionTitle(current, current.items.length, copyIn(current)) : t(m.indexTitle, copyIn(indexItem));
   useEffect(() => { document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
   // With 19 collections the current chip can sit past the phone's edge: centre it in the strip (sideways only, the page stays put).
   useEffect(() => { const strip = document.querySelector<HTMLElement>('.collection-channels > div'), on = strip?.querySelector<HTMLElement>('[aria-current="page"]');

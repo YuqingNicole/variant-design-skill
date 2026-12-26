@@ -19,7 +19,7 @@ const xLang:Record<Locale,string>={zh:'zh-cn',en:'en'};
 function loadWidgets(){const w=window as Window&{twttr?:Twttr};if(w.twttr?.widgets)return Promise.resolve(w.twttr);
  return widgets??=new Promise<Twttr>((resolve,reject)=>{const s=document.createElement('script');s.src='https://platform.twitter.com/widgets.js';s.async=true;s.charset='utf-8';
   s.onload=()=>{const t=(window as Window&{twttr?:Twttr}).twttr;if(t?.widgets)resolve(t);else{widgets=null;reject(new Error('no widgets'))}};s.onerror=()=>{widgets=null;reject(new Error('blocked'))};document.head.appendChild(s)})}
-export function XPost({post,url,locale,autoload=false,media}:{post:Post;url:string;locale:Locale;autoload?:boolean;media?:VideoMedia}){const l=(k:keyof typeof m)=>t(m[k],locale);const box=useRef<HTMLDivElement>(null);const [state,setState]=useState<'idle'|'loading'|'shown'|'failed'>('idle');
+export function XPost({post,url,locale,autoload=false,media,alt}:{post:Post;alt?:string;url:string;locale:Locale;autoload?:boolean;media?:VideoMedia}){const l=(k:keyof typeof m)=>t(m[k],locale);const box=useRef<HTMLDivElement>(null);const [state,setState]=useState<'idle'|'loading'|'shown'|'failed'>('idle');
  // `run` is bumped on every load and unmount, so an embed that resolves late (React re-running effects, a fast
  // switch to another post) is discarded instead of stacking a second player.
  const run=useRef(0);
@@ -37,7 +37,7 @@ export function XPost({post,url,locale,autoload=false,media}:{post:Post;url:stri
    :<><button type="button" onClick={show} disabled={state==='loading'}>{state==='loading'?l('loading'):l(post.hasMedia?'loadMedia':'load')}</button>
     <span>{l(state==='failed'?'failed':'notice')}</span>
     <a href={url} target="_blank" rel="noreferrer">{l('open')}</a></>}</figcaption>
-  {state!=='shown'&&media&&<div className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} controls/></div>}
+  {state!=='shown'&&media&&<div className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} alt={alt} controls/></div>}
   {state!=='shown'&&<blockquote cite={url} lang={post.lang}>{post.text&&<p>{post.text}</p>}<footer><b>{post.author}</b> <span>@{post.handle} · {date}</span></footer></blockquote>}
   <div ref={box} className="x-post-embed" hidden={state==='idle'||state==='failed'}/>
 </figure>}

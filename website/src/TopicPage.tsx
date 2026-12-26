@@ -11,6 +11,7 @@ import { locales } from './i18n/locales';
 import { TopicDiagram } from './TopicDiagram';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
+import { examplesTitle } from './collections';
 import type { Topic } from './topics';
 const m = {
   draft: { zh: '预览：这一页是初稿，正式站不会显示，也不会被搜索引擎收录。', en: 'Preview: this page is a draft. The live site does not show it and search engines do not index it.' },
@@ -31,7 +32,7 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
   const at = showDrafts || !isDraft(topic, language) ? language : 'zh';
   const l = (k: keyof typeof m) => t(m[k], language), c = (v: Localized) => t(v, at), brief = c(topic.brief);
   async function copy() { try { if (!navigator.clipboard) throw new Error('no clipboard'); await navigator.clipboard.writeText(brief); setNotice(l('copied')); } catch { setNotice(l('copyFailed')); } }
-  const nameOf = (id: string) => referenceOf(id)?.name ?? id, title = `${c(topic.title)} — Variant Design`;
+  const nameOf = (id: string) => referenceOf(id)?.name ?? id, title = examplesTitle(topic.examples.length, topic.subject[at], at);
   useEffect(() => { document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
   return <main className="content-page collection-page topic-page" lang={at === language ? undefined : 'zh-CN'}><SiteHeader language={language}/>
     <header className="content-hero site-shell collection-hero"><h1>{c(topic.title)}</h1><p className="collection-intro is-open">{c(topic.intro)}</p></header>

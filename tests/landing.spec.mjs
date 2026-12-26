@@ -314,7 +314,7 @@ test('direction library pages are prerendered, browsable and keep old links work
 test('skills page lists only tried skills with records and a verified install command', async ({page,request})=>{
  expect(await(await request.get('/zh/skills')).text()).toContain('<title>Claude Code 和 Codex 的前端设计技能 — Variant Design</title>');
  // The title set in the browser must be the prerendered one, in both languages, on the two pages whose titles name the agents.
- for(const [route,title] of [['/zh/skills','Claude Code 和 Codex 的前端设计技能 — Variant Design'],['/skills','Frontend design skills for Claude Code and Codex — Variant Design'],['/zh/docs/install','在 Claude Code 和 Codex 里安装设计技能 — Variant Design'],['/docs/install','Install the design skill in Claude Code and Codex — Variant Design']]){expect(await(await request.get(route)).text(),route).toContain(`<title>${title}</title>`);await page.goto(route);await expect(page,route).toHaveTitle(title);}
+ for(const [route,title] of [['/zh/skills','Claude Code 和 Codex 的前端设计技能 — Variant Design'],['/skills','Frontend design skills for Claude Code and Codex — Variant Design'],['/zh/docs/install','在 Claude Code 和 Codex 里安装设计技能 — Variant Design'],['/docs/install','Install the design skill in Claude Code and Codex']]){expect(await(await request.get(route)).text(),route).toContain(`<title>${title}</title>`);await page.goto(route);await expect(page,route).toHaveTitle(title);}
  await page.goto('/zh');await page.locator('.site-nav a[href="/zh/skills"]').click();await expect(page).toHaveURL(/\/skills$/);
  // Third-party skills are listed only after a trial against a no-skill baseline (docs/research/2026-12-10-skill-trials).
  await expect(page.locator('.skills-entry h2')).toHaveText([/^variant-design/,/^hallmark/,/^frontend-slides/,/^diagram-design/]);
@@ -605,7 +605,7 @@ test('reference pack keeps per-item intentions and source links in its brief', a
 test('a site detail shows the preview the link publishes and falls back when its image fails', async ({page})=>{
  await stubPreviews(page,['ramp']);
  await page.goto('/zh/inspiration/raycast?sort=curated');
- const shot=page.locator('.insp-detail-visual .insp-shot img');await expect(shot).toHaveAttribute('src',sized(previews.raycast.image,1280));await expect(shot).toHaveAttribute('alt',previews.raycast.title);
+ const shot=page.locator('.insp-detail-visual .insp-shot img');await expect(shot).toHaveAttribute('src',sized(previews.raycast.image,1280));await expect(shot).toHaveAttribute('alt',/^Raycast — 网站设计：.{4,}/);
  await expect(page.locator('.insp-shot figcaption')).toContainText(previews.raycast.description);await expect(page.locator('.insp-shot figcaption')).toContainText('www.raycast.com 为分享链接公开的预览');
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
  await page.goto('/zh/inspiration/raycast?sort=curated');await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-shot figcaption span')).toHaveAttribute('lang',previews.resend.lang);
@@ -680,7 +680,7 @@ test('a reference opens as a dialog from the grid and as its own page from a dir
  await cards.first().locator('.insp-card-open').click();
  const dialog=page.getByRole('dialog');
  await expect(dialog.getByRole('heading',{name:'Linear'})).toBeVisible();await expect(page).toHaveURL(/\/inspiration\/linear\?topic=saas-home&sort=curated$/);
- await expect(page).toHaveTitle('Linear — 网站设计灵感 — Variant Design');
+ await expect(page).toHaveTitle('Linear — 网站设计灵感与笔记');
  await expect(dialog.locator('dd').filter({hasText:'设计者、手机端表现'})).toHaveCount(1);
  await page.keyboard.press('ArrowRight');await expect(page).toHaveURL(/\/inspiration\/raycast\?topic=saas-home&sort=curated$/);await expect(dialog.getByRole('heading',{name:'Raycast'})).toBeVisible();
  await page.keyboard.press('ArrowLeft');await expect(page).toHaveURL(/\/inspiration\/linear\?topic=saas-home&sort=curated$/);
@@ -692,7 +692,7 @@ test('a reference opens as a dialog from the grid and as its own page from a dir
  await page.goto('/zh?topic=saas-home&sort=curated');await cards.first().locator('.insp-card-open').click();await expect(dialog).toHaveCount(1);
  await page.goBack();await expect(page).toHaveURL(/:\d+\/zh\?topic=saas-home&sort=curated$/);await expect(dialog).toHaveCount(0);
  const response=await page.goto('/zh/inspiration/raycast');
- expect(await response.text()).toContain('<title>Raycast — 网站设计灵感 — Variant Design</title>');
+ expect(await response.text()).toContain('<title>Raycast — 网站设计灵感与笔记</title>');
  await expect(page.locator('h1')).toHaveText('Raycast');await expect(page.getByRole('dialog')).toHaveCount(0);
  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',/^Raycast：/);
  await expect(page.getByRole('link',{name:'访问原站'})).toHaveAttribute('href','https://www.raycast.com/');

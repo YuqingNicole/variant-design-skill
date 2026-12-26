@@ -5,7 +5,7 @@
 // reference has no tab and no page; the first record that maps to it makes both appear.
 type Copy = { zh: string; en: string };
 export type VideoType = { id: string; name: Copy };
-// `work` is the kind of work a section holds, as a searcher would name it; it goes into each detail page's title.
+// `work` is the kind of work a section holds, as a searcher would name it; it goes into each detail page's title and each picture's alt text (page-meta.ts, card-text.ts).
 // `types` is the filter row inside a video section; each type is read from the reference's tag. A section with `ownPage` stands
 // apart from Inspiration (2026-11-20): its references are not in the Inspiration feed, counts or tabs, and its page shows only its types.
 export type Section = { id: string; name: Copy; work: Copy; title: Copy; intro: Copy; videoGrid: boolean; types?: VideoType[]; ownPage?: boolean };
@@ -57,12 +57,6 @@ export function sectionOf(item: { category: string; tag: string; kind?: string }
 export const videoTypeOf = (item: { tag: string }) => creativeByTag[item.tag.toLowerCase()] ?? designByTag[item.tag.toLowerCase()] ?? 'web';
 // Design types that used to filter `videos`; links that still carry one belong to `design-motion`.
 export const designTypeIds = designTypes.map(v => v.id);
-// The document title of a reference's detail page: its name, then the kind of work, so the title answers a search like
-// "Linear website design". The prerender and the client both use this, so the two never drift.
-export function detailTitle(item: { name: string; category: string; tag: string; kind?: string }, language: 'zh' | 'en'): string {
-  const work = sections.find(s => s.id === sectionOf(item))!.work;
-  return language === 'en' ? `${item.name} — ${work.en} inspiration — Variant Design` : `${item.name} — ${work.zh}灵感 — Variant Design`;
-}
 export const sectionPath = (id: string) => (id ? `/browse/${id}` : '/');
 export const sectionById = (id: string) => sections.find(s => s.id === id);
 // The page a reference is listed on: its own-page section (Videos), or '' for Inspiration.

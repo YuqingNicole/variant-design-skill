@@ -2,6 +2,7 @@
 // of a post; the rest is for the detail. The home's cards chunk ships the text already cut (scripts/inspiration-split.mjs), and
 // the grid cuts the full record the same way, so the prerendered page and the browser draw the same card. Both cuts are
 // idempotent: cutting a cut text changes nothing.
+import {sectionById,sectionOf} from './inspiration-sections';
 export const focusMax=140,postMax=280,techniqueMax=200;
 // Cut at the last word boundary that fits, with an ellipsis; CJK text has no spaces, so it is cut at the character.
 export const clip=(text:string,max:number)=>{if(text.length<=max)return text;const cut=text.slice(0,max-1).replace(/[\uD800-\uDBFF]$/,''),at=cut.search(/\s\S*$/);return (at>max*.6?cut.slice(0,at):cut).trimEnd()+'…'};
@@ -25,3 +26,7 @@ export function noteBlocks(text:string,locale:string):{label:string;body:string}
 export const cardTechnique=(text:string,locale:string)=>{const body=noteBlocks(text,locale)?.[2].body;return body?clip(body.charAt(0).toUpperCase()+body.slice(1),techniqueMax):undefined};
 // Whether a source says no more than the name does: "GT Standard" and gt-standard.com, "LESLIE.WORLD" and leslie.world.
 export const repeatsName=(name:string,source:string)=>{const plain=(v:string)=>v.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');return [source,source.replace(/\.[a-z]+$/i,'')].some(v=>plain(v)===plain(name))};
+// A picture's alt text, from fields a card already has: "<name> — <kind of work>: <what the note says first>". `focus` is the text
+// the page shows, already in its language.
+export const altMax=125;
+export const coverAlt=(item:{name:string;category:string;tag:string;kind?:string},focus:string,locale:'zh'|'en')=>clip(`${item.name} — ${sectionById(sectionOf(item))!.work[locale]}${locale==='zh'?'：':': '}${cardNote(focus)}`,altMax);
