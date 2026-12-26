@@ -17239,6 +17239,30 @@ export const inspirationItems = [
       "#004d5a",
       "#ff9c9c"
     ]
+  },
+  {
+    "id": "lemma",
+    "name": "Le:mma Studio",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://lemma.studio/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让屏幕的像素本身成为主角，呼应“屏幕上制作，屏幕外感受”的主张。 素材：彩色像素光场与“Made on screen. Felt beyond it.” → 工作室自述“Le:mma is a design and technology studio from Belgrade and New York.”，左侧配等宽小字的坐标与时间 → “Selected Work”与首个项目 Nova Pharmaceuticals，配蓝色球体图像。 手法：柔和光影被拆成规则方格，方块随明暗变大变小，暗处缩成细点并融入黑底；标题用紧排无衬线体，只把“beyond”的 b 换成手写花体；自述首句为白色，后文为灰色，一段不断变换的小符号（如 @、=、$）从灰字中扫过。",
+      "en": "Idea: Make the screen's own pixels the subject, echoing the claim that work made on screen is felt beyond it. Elements: Coloured pixel light field with \"Made on screen. Felt beyond it.\" → studio statement beside small monospaced coordinates and time → \"Selected Work\" and Nova Pharmaceuticals with blue spheres. Technique: Soft light is split into a grid of squares that shrink to dots in the dark; only the b of \"beyond\" turns to script; the statement opens in white and continues in grey, with a band of small changing symbols (@, =, $) sweeping through the grey words."
+    },
+    "application": {
+      "zh": "工作室官网首屏：把柔和光影拆成大小随明暗变化的方格，再只替换标题里的一个字母为花体，让画面和文案讲同一件事。",
+      "en": "Studio site heroes: render soft light as squares sized by brightness, then swap one headline letter for script so image and copy make the same point."
+    },
+    "publisher": "Le:mma Studio",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-26",
+    "addedAt": "2026-12-26T11:31:42.737Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/lemma-studio/19659/"
   }
 ];
 

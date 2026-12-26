@@ -10378,41 +10378,7 @@
       "title": "Le:mma Studio",
       "publishedAt": "2026-12-15T00:00:00.000Z",
       "foundAt": "2026-12-26T07:00:18.449Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: originality 3 (The pixel-grid light field and script ligature have character, but the black studio site with large grey-to-white text, local time and coordinates is a familiar format.); hierarchy 3 (The headline and studio statement read at once, but the hero does not say what the studio does, the nav gets lost in the pixels, and large empty areas delay the first project.)",
-      "draft": {
-        "id": "lemma",
-        "name": "Le:mma Studio",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://lemma.studio/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让屏幕的像素本身成为主角，呼应“屏幕上制作，屏幕外感受”的主张。 素材：彩色像素光场与“Made on screen. Felt beyond it.” → 工作室自述“Le:mma is a design and technology studio from Belgrade and New York.”，左侧配等宽小字的坐标与时间 → “Selected Work”与首个项目 Nova Pharmaceuticals，配蓝色球体图像。 手法：柔和光影被拆成规则方格，方块随明暗变大变小，暗处缩成细点并融入黑底；标题用紧排无衬线体，只把“beyond”的 b 换成手写花体；自述文字由灰转白，未显现处先露出 @ 和 = 等字符。",
-          "en": "Idea: Make the screen's own pixels the subject, echoing the claim that work made on screen is felt beyond it. Elements: Coloured pixel light field with \"Made on screen. Felt beyond it.\" → studio statement beside small monospaced coordinates and time → \"Selected Work\" and Nova Pharmaceuticals with blue spheres. Technique: Soft light is split into a grid of squares that shrink to dots in the dark; only the b of \"beyond\" turns to script; text goes grey to white through @ and = characters."
-        },
-        "application": {
-          "zh": "工作室官网首屏：把柔和光影拆成大小随明暗变化的方格，再只替换标题里的一个字母为花体，让画面和文案讲同一件事。",
-          "en": "Studio site heroes: render soft light as squares sized by brightness, then swap one headline letter for script so image and copy make the same point."
-        },
-        "publisher": "Le:mma Studio",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-26",
-        "addedAt": "2026-12-26T07:00:31.423Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://www.csswinner.com/details/lemma-studio/19659/"
-      },
-      "draftPreview": {
-        "image": "https://cdn.prod.website-files.com/63af5395359373757534d22a/6b1dfab96200e6cb9f751f4f_og-home-v3.jpg",
-        "title": "Design & Technology Studio ▪ Le:mma Studio",
-        "description": "Le:mma is a design and technology studio based in Belgrade and New York. Brand identity, websites, motion and 3D, made by one team since 2022.",
-        "lang": "en-US",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-26"
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -10447,7 +10413,9 @@
         },
         "at": "2026-12-26T07:00:31.423Z"
       },
-      "reviewedAt": "2026-12-26"
+      "reviewedAt": "2026-12-26",
+      "entry": "lemma",
+      "decidedBy": "owner"
     },
     {
       "id": "siiimple-britbennett-com",
@@ -10458,41 +10426,7 @@
       "title": "Brit Bennett",
       "publishedAt": "2026-12-26T00:50:00.000Z",
       "foundAt": "2026-12-26T07:00:18.449Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: concept 3 (Each book's cover sets the colour of its own section, a clear idea that suits the author, though colour-matched book blocks are a familiar author-site approach.); originality 3 (The cover art enlarged into a tone-on-tone hero gives it character, but the text-left, book-right blocks with outlined buttons are conventional.)",
-      "draft": {
-        "id": "britbennett",
-        "name": "Brit Bennett",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://britbennett.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让每本书的封面决定所在区块的颜色，把作家官网做成一面彩色书墙，新书最醒目。 素材：橙红首屏，大字“Brit Bennett”与新书“The Last Diva”（“COMING JUNE 8, 2027”）→ 黄、绿并排的“The Vanishing Half”和“The Mothers”→ 米色区块“Claudie: An American Girl”，两本书前后叠放 → 简洁页脚。 手法：把封面的玫瑰与藤蔓放大，以同色系深浅铺成带颗粒感的背景；姓名用比底色更亮的橙红，融入画面；立体书配柔和投影，跨出首屏底边；各区块沿用同一套粗衬线标题、宽字距小字和描边按钮。",
-          "en": "Idea: Let each book's cover set the colour of its block, turning an author site into a colourful wall of books with the new one loudest. Elements: Orange-red hero, large \"Brit Bennett\" and \"The Last Diva\" → yellow and green pair, \"The Vanishing Half\" and \"The Mothers\" → cream \"Claudie: An American Girl\" → footer. Technique: The cover's roses and vines are enlarged into a grainy tonal backdrop; one serif, spaced caps and outlined buttons repeat."
-        },
-        "application": {
-          "zh": "作家、出版或唱片类官网：把主推作品的封面图案放大成同色系背景，再用区块大小和颜色排出作品主次。",
-          "en": "Author, publishing or music sites: enlarge the lead cover's artwork into a tonal backdrop, then rank other works by block size and colour."
-        },
-        "publisher": "Brit Bennett",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-26",
-        "addedAt": "2026-12-26T07:00:31.423Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://siiimple.com/brit-bennett/"
-      },
-      "draftPreview": {
-        "image": "https://britbennett.com/wp-content/uploads/the-last-diva-cover-1.webp",
-        "title": "Brit Bennett",
-        "description": "[new book cover] Book mini-synopsis Previous Books Callouts The Vanishing Half The Mothers American Girl: Claudie",
-        "lang": "en-US",
-        "width": 1000,
-        "height": 1512,
-        "fetchedAt": "2026-12-26"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -10527,7 +10461,9 @@
         },
         "at": "2026-12-26T07:00:31.423Z"
       },
-      "reviewedAt": "2026-12-26"
+      "reviewedAt": "2026-12-26",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 32/45 → review. Weakest: concept 3 (Each book's cover sets the colour of its own section, a clear idea that suits the author, though colour-matched book blocks are a familiar author-site approach.); originality 3 (The cover art enlarged into a tone-on-tone hero gives it character, but the text-left, book-right blocks with outlined buttons are conventional.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-tacaloa-com",
@@ -10577,5 +10513,5 @@
       "reviewedAt": "2026-12-26"
     }
   ],
-  "updatedAt": "2026-12-26T07:00:31.423Z"
+  "updatedAt": "2026-12-26T11:31:42.877Z"
 }
