@@ -99,7 +99,7 @@ test('each section page has its own address, title, description and canonical, l
     assert.ok(zh && en, s.id);
     assert.ok(zh.includes(`<link rel="canonical" href="https://example.test/zh/browse/${s.id}">`));
     assert.ok(en.includes(`<link rel="canonical" href="https://example.test/browse/${s.id}">`));
-    assert.ok(zh.includes(`<title>${s.title.zh} — Variant Design</title>`));
+    assert.ok(zh.includes(`<title>${s.title.zh}（${s.count.zh}） — Variant Design</title>`));
     titles.add(s.title.zh); descriptions.add(zh.match(/name="description" content="([^"]*)"/)[1]);
   }
   assert.equal(titles.size, list.length); assert.equal(descriptions.size, list.length);

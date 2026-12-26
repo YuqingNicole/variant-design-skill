@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { Language } from './direction-engine';
 import { SiteHeader, SiteFooter } from './SiteChrome';
-import { guides, guideRoute } from './guides-content';
+import { guides, guideRoute, guideTitle, hubMeta } from './guides-content';
 import { docsArticles } from './docs-articles';
+import { branded } from './page-meta';
 import { t, type Localized } from './i18n/localized';
 import './content-pages.css';
 import { useLocale } from './i18n/LocaleProvider';
@@ -40,9 +41,10 @@ export function GuidesPage({ slug, base = '/guides' }: { slug?: string; base?: '
   const visible = pool.filter(g => showDrafts || !isDraft(g, language));
   const guide = visible.find(g => g.slug === slug), known = !slug || !!guide;
   const title = guide ? t(guide.title, language) : t(known ? (base === '/docs' ? hub.title : m.title) : m.missing, language);
+  const docTitle = guide ? guideTitle(guide, language) : branded(known ? hubMeta[base].title[language] : title);
   useEffect(() => {
-    document.title = `${title} — Variant Design`; document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-  }, [title, language]);
+    document.title = docTitle; document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+  }, [docTitle, language]);
   return <main className="content-page"><SiteHeader language={language}/>
     {guide ? <>
       <header className="content-hero site-shell guide-hero"><p className="content-back"><a href={localePath(base,language)}>{t(base === '/docs' ? hub.title : m.title, language)}</a></p><h1>{title}</h1><p>{t(guide.answer, language)}</p><small>{t(m.updated, language)} {guide.publishedAt}</small></header>

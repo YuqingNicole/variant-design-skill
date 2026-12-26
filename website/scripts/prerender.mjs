@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import {referenceRecords, baseReferences} from './reference-records.mjs';
 import { rankLibrary, readScores } from './library-rank.mjs';
 import { contentRoot, loadEntries, toCard } from './content.mjs';
+import { pageProblems } from './page-check.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repository = 'https://github.com/YuqingNicole/variant-design-skill';
 export const defaultSite = 'https://variantdesign.xyz';
@@ -18,32 +19,37 @@ const kindLabel = e => e.source === 'own' ? (e.kind === 'verified' ? '技能产�
 export const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const cover = e => { const d = e.directions.find(x => x.id === e.recommendation?.variant) ?? e.directions[0]; return { direction: d, image: d.media[0] }; };
 const order = entries => [...entries].sort((a, b) => Number(b.featured) - Number(a.featured) || b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
+// Titles, descriptions and guide steps come from the modules the browser uses, so a tab keeps its name when the script runs.
+const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts'));
+const { guideTitle, guideSteps, hubMeta } = await importTs(path.join(here, '../src/guides-content.ts'));
+const { collectionTitle, examplesTitle } = await importTs(path.join(here, '../src/collections.ts'));
+const hub = (base, lang) => [branded(hubMeta[base].title[lang]), hubMeta[base].description[lang]];
 // Pages outside the library only get their own title and description.
 const staticPages = {
   '/about': ['关于 Variant Design', '一份需求，在你的项目里做出三个能运行的方向：任务、数据和功能相同，取舍不同。局部修改先存快照，可以撤回，不会覆盖你没看过的改动。'],
-  '/docs': ['文档 — Variant Design', '怎样用 AI 做出高质量的界面：安装技能，比较方向，检查结果，定动效规则，测量页面。每篇都来自实际跑过的记录。'],
-  '/docs/install': ['在 Claude Code 和 Codex 里安装设计技能 — Variant Design', '安装技能，确认可用，然后在你的项目里走完一次：生成、比较、试改、撤回、接入。'],
+  '/docs': hub('/docs', 'zh'),
+  '/docs/install': [branded('在 Claude Code 和 Codex 里安装设计技能'), '安装技能，确认可用，然后在你的项目里走完一次：生成、比较、试改、撤回、接入。'],
   '/submit': ['投稿与授权 — Variant Design', 'Variant Design 方向库的收录、授权与撤下规则。'],
   '/pricing': ['价格 — Variant Design', '本地开源技能免费可用；托管专业版和团队版仍是计划，尚未开放。'],
   '/sponsor': ['赞助 — Variant Design', '品牌赞助 Variant Design 的方式与规则：明确标注，与编辑精选分开。'],
   '/privacy': ['隐私说明 — Variant Design', 'Variant Design 网站收集什么、存在哪里、用来做什么，以及怎样删除账号。'],
   '/lab': ['实验室 — Variant Design', '工作台和画布等实验功能。'],
-  '/guides': ['指南 — Variant Design', '用 AI 做界面时常见问题的回答：怎么比较方向、怎么撤回修改、怎么避免千篇一律。'],
+  '/guides': hub('/guides', 'zh'),
   '/changelog': ['更新记录 — Variant Design', 'Variant Design 技能每个版本的改动，来自仓库里的 CHANGELOG.md。'],
   '/skills': ['Claude Code 和 Codex 的前端设计技能 — Variant Design', 'Claude Code 和 Codex 里能用的前端设计技能，只收录我们在一次性项目里实际跑过、并公开了记录的。'],
 };
 
 const staticPagesEn = references => ({
   '/about': ['About Variant Design', 'One brief becomes three runnable directions in your own project: the same task, data and functions, different tradeoffs. Scoped edits are snapshotted first, can be undone and never overwrite changes you have not seen.'],
-  '/docs': ['Docs — Variant Design', 'How to make good interfaces with AI: install the skill, compare directions, check the result, set motion rules and measure the page. Each article comes from runs we actually did.'],
-  '/docs/install': ['Install the design skill in Claude Code and Codex — Variant Design', 'Install the skill, confirm it works, then go through one full loop in your project: generate, compare, refine, undo, integrate.'],
+  '/docs': hub('/docs', 'en'),
+  '/docs/install': [branded('Install the design skill in Claude Code and Codex'), 'Install the skill, confirm it works, then go through one full loop in your project: generate, compare, refine, undo, integrate.'],
   '/submit': ['Submissions & permissions — Variant Design', 'How the Variant Design direction library handles submissions, permissions and takedowns.'],
   '/sponsor': ['Sponsor Variant Design', 'How brands can sponsor Variant Design: clearly labeled and kept separate from editorial picks.'],
   '/privacy': ['Privacy — Variant Design', 'What the Variant Design site collects, where it is kept, what it is used for and how to delete your account.'],
   '/pricing': ['Pricing — Variant Design', 'The local open-source skill is available; hosted Pro and Team plans are proposals, not available subscriptions.'],
   '/changelog': ['Changelog — Variant Design', 'What changed in each version of the Variant Design skill, from CHANGELOG.md in the repository.'],
   '/skills': ['Frontend design skills for Claude Code and Codex — Variant Design', 'Frontend design skills for Claude Code and Codex: only the ones we ran in throwaway projects, with public records.'],
-  '/guides': ['Guides — Variant Design', 'Answers to common questions about designing interfaces with AI: comparing directions, undoing changes and avoiding generic results.'],
+  '/guides': hub('/guides', 'en'),
 });
 
 // Experiments stay reachable but out of search results (RFC-005 §3.3).
@@ -160,7 +166,8 @@ function docsData(d, site, lang = 'zh') {
       supply: d.prerequisites.map(p => ({ '@type': 'HowToSupply', name: p[lang] })),
       step: [['install', 'installIntro', d.installCommand], ['confirm', 'confirmPrompt', d.prompts.check[lang]], ['firstProject', 'firstIntro', d.prompts.first[lang]], ['refine', 'refineIntro'], ['deliver', 'integrate', d.prompts.integrate[lang]]]
         .map(([h, p, c], i) => ({ '@type': 'HowToStep', position: i + 1, name: d.text[h][lang], text: [d.text[p][lang], c].filter(Boolean).join('\n'), url: `${url}#${['install', 'install', 'first-project', 'refine', 'deliver'][i]}` })) },
-    { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q[lang], acceptedAnswer: { '@type': 'Answer', text: a[lang] } })) }] };
+    { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q[lang], acceptedAnswer: { '@type': 'Answer', text: a[lang] } })) },
+    crumbs([[docsName[lang], '/docs'], [lang === 'en' ? 'Install and get started' : '安装与开始使用', '/docs/install']], site, lang)] };
 }
 
 function card(e) {
@@ -180,8 +187,23 @@ function entryBody(e, { hideLibrary } = {}) {
   return `<main>${nav}<h1>${escape(e.title[0])}</h1><p>${escape(e.summary[0])}</p><p>${escape(kindLabel(e))} · ${escape(e.credit.name)} · ${e.publishedAt}</p><p>任务：${escape(e.brief[0])}</p>${briefCue}${directions}${recommendation}${next}${run}</main>`;
 }
 
+// Where a page sits, from the home down to itself.
+const crumbs = (steps, site, lang) => ({ '@type': 'BreadcrumbList', itemListElement: [[lang === 'en' ? 'Inspiration' : '灵感', '/'], ...steps].map(([name, route], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + pathIn(route, lang) })) });
+const docsName = { zh: '文档', en: 'Docs' }, guidesName = { zh: '指南', en: 'Guides' };
+// A guide or docs article: an Article, its breadcrumb and, only where its numbered sections are steps done in order, a HowTo.
 function guideData(g, site, lang = 'zh') {
-  return { '@type': 'Article', headline: g.title[lang], description: g.answer[lang], datePublished: g.publishedAt, inLanguage: lang === 'en' ? 'en' : 'zh-CN', url: site + pathIn(guideRoute(g), lang), author: { '@type': 'Person', name: 'Yuqing Nicole' }, about: { '@id': `${site}/#skill` } };
+  const url = site + pathIn(guideRoute(g), lang), inLanguage = lang === 'en' ? 'en' : 'zh-CN', base = g.base ?? '/guides', steps = guideSteps(g);
+  const publisher = { '@type': 'Organization', name: 'Variant Design', url: site + pathIn('/', lang) };
+  return { '@graph': [
+    { '@type': 'Article', headline: g.title[lang], description: describe(g.answer[lang]), datePublished: g.publishedAt, dateModified: g.updatedAt ?? g.publishedAt, inLanguage, url, mainEntityOfPage: url, author: publisher, publisher, about: { '@id': `${site}/#skill` } },
+    crumbs([[(base === '/docs' ? docsName : guidesName)[lang], base], [g.title[lang], guideRoute(g)]], site, lang),
+    ...(steps.length ? [{ '@type': 'HowTo', name: g.title[lang], url, inLanguage, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.heading[lang].replace(/^\d+\.\s*/, ''), text: [...s.body, ...(s.list ?? []), ...(s.code ? [s.code] : [])].map(v => v[lang]).join('\n'), url: `${url}#${s.id}` })) }] : [])] };
+}
+// /docs and /guides: what the index lists in this language, in its order (GuidesPage.tsx); /docs opens with the install guide.
+function hubData(base, guides, site, lang) {
+  const items = [...(base === '/docs' ? [[lang === 'en' ? 'Install and get started' : '安装与开始使用', '/docs/install']] : []), ...guides.filter(g => (g.base ?? '/guides') === base).map(g => [g.title[lang], guideRoute(g)])];
+  return { '@type': 'CollectionPage', name: (base === '/docs' ? docsName : guidesName)[lang], description: hubMeta[base].description[lang], url: site + pathIn(base, lang), inLanguage: lang === 'en' ? 'en' : 'zh-CN', isPartOf: { '@id': `${site}/#website` },
+    mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map(([name, route], i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(route, lang), name })) } };
 }
 
 // Every page without a picture of its own shares this one: our mark and words, never someone else's screenshot (the repository stores none).
@@ -251,7 +273,7 @@ export function renderSite(entries, template, site = defaultSite, references = [
   const homeTitle = 'Variant Design — AI 时代最好的设计灵感', homeDescription = `精选网站、界面和动效作品，每条都附出处和我们写的笔记：研究什么、用在哪里。目前 ${onHome(references).length} 条。`;
   pages.set('/', zhPage({ route: '/', data: { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/zh`, name: 'Variant Design', description: homeDescription, inLanguage: ['zh-CN', 'en'] }, title: homeTitle, description: homeDescription, body: rendered['/'] ?? '' }));
   // One page per section: its own address, title, description and only its own references.
-  for (const c of sections) pages.set(`/browse/${c.id}`, zhPage({ route: `/browse/${c.id}`, title: `${c.title.zh} — Variant Design`, description: `${c.intro.zh}目前 ${c.count.zh} 条。`, body: rendered[`/browse/${c.id}`] ?? '', data: listData(c, references, site, 'zh') }));
+  for (const c of sections) pages.set(`/browse/${c.id}`, zhPage({ route: `/browse/${c.id}`, title: sectionTitle(c, c.count.zh, 'zh'), description: describe(c.intro.zh), body: rendered[`/browse/${c.id}`] ?? '', data: listData(c, references, site, 'zh') }));
   pages.set('/cases', zhPage({ route: '/cases', title: `A/B/C 案例 — ${library}`, description: '同一个任务的三个方向：每个方向说明优化什么、牺牲什么、适合什么场景。技能产出和概念作品分别标注。', body: rendered['/cases'] ?? '' }));
   for (const category of [...new Set(sorted.map(e => e.category))]) {
     const name = categoryNames[category] ?? category, list = sorted.filter(e => e.category === category);
@@ -262,22 +284,24 @@ export function renderSite(entries, template, site = defaultSite, references = [
     pages.set(`/d/${e.slug}`, zhPage({ route: `/d/${e.slug}`, type: 'article', data: { '@type': 'CreativeWork', name: e.title[0], alternateName: e.title[1], description: e.summary[0], datePublished: e.publishedAt, url: `${site}/zh/d/${e.slug}`, image: site + `/media/${e.slug}/${image.file}`, isPartOf: { '@id': `${site}/#website` } }, title: `${e.title[0]} — ${library}`, description: e.summary[0],
       image: { src: `/media/${e.slug}/${image.file}`, width: image.width, height: image.height, alt: image.alt[0] }, body: entryBody(e, { hideLibrary }) }));
   }
-  for (const r of references) pages.set(`/inspiration/${r.id}`, zhPage({ route: `/inspiration/${r.id}`, title: sectionModule.detailTitle(r, 'zh'), description: `${r.name}：${r.focus.zh}。用在${r.application.zh}。`, body: rendered[`/inspiration/${r.id}`]??referenceBody(r, references, sections), data: referenceData(r, site, 'zh', sections) }));
-  for (const [route, [title, description]] of Object.entries(staticPages)) pages.set(route, zhPage({ route, title, description, body: rendered[route] ?? '', ...(route === '/docs/install' && docs ? { body: docsBody(docs), data: docsData(docs, site) } : {}), ...(route === '/skills' ? { data: skillData(site, version) } : {}) }));
-  for (const g of guides) pages.set(guideRoute(g), zhPage({ route: guideRoute(g), type: 'article', title: `${g.title.zh} — Variant Design`, description: g.answer.zh, data: guideData(g, site), body: rendered[guideRoute(g)] ?? '' }));
+  for (const r of references) pages.set(`/inspiration/${r.id}`, zhPage({ route: `/inspiration/${r.id}`, title: detailTitle(r, 'zh'), description: detailDescription(r, 'zh'), body: rendered[`/inspiration/${r.id}`]??referenceBody(r, references, sections), data: referenceData(r, site, 'zh', sections) }));
+  for (const [route, [title, description]] of Object.entries(staticPages)) pages.set(route, zhPage({ route, title, description, body: rendered[route] ?? '', ...(route === '/docs/install' && docs ? { body: docsBody(docs), data: docsData(docs, site) } : {}), ...(route === '/skills' ? { data: skillData(site, version) } : {}), ...(hubMeta[route] ? { data: hubData(route, guides, site, 'zh') } : {}) }));
+  for (const g of guides) pages.set(guideRoute(g), zhPage({ route: guideRoute(g), type: 'article', title: guideTitle(g, 'zh'), description: describe(g.answer.zh), data: guideData(g, site), body: rendered[guideRoute(g)] ?? '' }));
   // Collections: only what this build publishes is passed in; one that is not ready yet (a preview build) is noindex.
   const names = new Map(references.map(r => [r.id, r.name])), anyReady = collections.some(c => c.ready);
   const collectionPage = (lang, route, title, description, data, ready) => { const options = { site, route, lang, title, description, data, translated: !!english[route], body: (lang === 'en' ? english : rendered)[route] ?? '' };
     if (lang === 'en' && !english[route]) return; const html = page(template, options); pages.set(lang === 'en' ? enKey(route) : route, ready ? html : withNoindex(html)); };
+  // The English page leaves out a reference whose English is a draft (it has no English page), and so do its count and list.
+  const listed = (c, lang) => lang === 'en' ? c.items.filter(id => english[`/inspiration/${id}`]) : c.items;
   if (collections.length) for (const lang of ['zh', 'en']) {
     collectionPage(lang, '/collections', lang === 'en' ? 'Design collections — Variant Design' : '设计合集 — Variant Design', lang === 'en' ? 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' : '按行业、页面模式、交互技法和视觉风格整理的参考合集，每一条都附出处和我们的笔记。', collectionIndexData(collections, site, lang), anyReady);
-    for (const c of collections) collectionPage(lang, `/collections/${c.slug}`, `${c.title[lang]} — Variant Design`, c.intro[lang], collectionData(c, names, site, lang), c.ready);
+    for (const c of collections) collectionPage(lang, `/collections/${c.slug}`, collectionTitle(c, listed(c, lang).length, lang), describe(c.intro[lang]), collectionData({ ...c, items: listed(c, lang) }, names, site, lang), c.ready);
   }
   // Decision topics (src/topics.ts): only a ready one gets a canonical link and stays indexable (so it reaches the sitemap);
   // a draft is built only in previews, noindex, with no canonical.
   for (const tp of topics) for (const lang of ['zh', 'en']) { const route = `/collections/${tp.slug}`;
     if (lang === 'en' && !english[route]) continue;
-    const html = page(template, { site, route, lang, title: `${tp.title[lang]} — Variant Design`, description: tp.intent[lang], data: topicData(tp, names, site, lang), translated: !!english[route], canonical: tp.ready, body: (lang === 'en' ? english : rendered)[route] ?? '' });
+    const html = page(template, { site, route, lang, title: examplesTitle(tp.examples.length, tp.subject[lang], lang), description: describe(tp.intent[lang]), data: topicData(tp, names, site, lang), translated: !!english[route], canonical: tp.ready, body: (lang === 'en' ? english : rendered)[route] ?? '' });
     pages.set(lang === 'en' ? enKey(route) : route, tp.ready ? html : withNoindex(html)); }
 
   // English exists only where it rendered in full; a page without it stays Chinese-only and unlisted in hreflang.
@@ -292,10 +316,10 @@ export function renderSite(entries, template, site = defaultSite, references = [
   for (const category of new Set(sorted.map(e => e.category))) { const name = enCategories[category] ?? category, count = sorted.filter(e => e.category === category).length; enPage({ route: `/c/${category}`, title: `${name} — ${enLibrary}`, description: `${name}: ${count} ${count === 1 ? 'entry' : 'entries'}, each with three directions for the same brief.` }); }
   for (const e of sorted) { const { image } = cover(e); enPage({ route: `/d/${e.slug}`, type: 'article', title: `${e.title[1]} — ${enLibrary}`, description: e.summary[1], image: { src: `/media/${e.slug}/${image.file}`, width: image.width, height: image.height, alt: image.alt[1] },
     data: { '@type': 'CreativeWork', name: e.title[1], description: e.summary[1], datePublished: e.publishedAt, url: `${site}/d/${e.slug}`, image: site + `/media/${e.slug}/${image.file}`, isPartOf: { '@id': `${site}/#website` } } }); }
-  for (const r of references) enPage({ route: `/inspiration/${r.id}`, title: sectionModule.detailTitle(r, 'en'), description: `${r.name}: ${r.focus.en}. Use it for ${r.application.en}.`, data: referenceData(r, site, 'en', sections) });
-  for (const c of sections) enPage({ route: `/browse/${c.id}`, title: `${c.title.en} — Variant Design`, description: `${c.intro.en} ${c.count.en} so far.`, data: listData(c, englishReferences, site, 'en') });
-  for (const [route, [title, description]] of Object.entries(staticPagesEn(enHomeCount))) enPage({ route, title, description, ...(route === '/docs/install' && docs ? { data: docsData(docs, site, 'en') } : {}), ...(route === '/skills' ? { data: skillData(site, version, 'en') } : {}) });
-  for (const g of guides) enPage({ route: guideRoute(g), type: 'article', title: `${g.title.en} — Variant Design`, description: g.answer.en, data: guideData(g, site, 'en') });
+  for (const r of references) enPage({ route: `/inspiration/${r.id}`, title: detailTitle(r, 'en'), description: detailDescription(r, 'en'), data: referenceData(r, site, 'en', sections) });
+  for (const c of sections) enPage({ route: `/browse/${c.id}`, title: sectionTitle(c, c.count.en, 'en'), description: describe(c.intro.en), data: listData(c, englishReferences, site, 'en') });
+  for (const [route, [title, description]] of Object.entries(staticPagesEn(enHomeCount))) enPage({ route, title, description, ...(route === '/docs/install' && docs ? { data: docsData(docs, site, 'en') } : {}), ...(route === '/skills' ? { data: skillData(site, version, 'en') } : {}), ...(hubMeta[route] ? { data: hubData(route, guides.filter(g => english[guideRoute(g)]), site, 'en') } : {}) });
+  for (const g of guides) enPage({ route: guideRoute(g), type: 'article', title: guideTitle(g, 'en'), description: describe(g.answer.en), data: guideData(g, site, 'en') });
   for(const r of withdrawn)for(const lang of ['zh','en']){const en=lang==='en',route=`/inspiration/${r.id}`,title=en?'This work has been removed':'这条作品已撤下';const body=(en?english[route]:rendered[route])??`<main><h1>${title}</h1><p>${escape(r.name)}</p><p>${escape(r.withdrawnAt)}</p><p>${escape(r.reason[lang])}</p><a href="${en?'/':'/zh'}">${en?'Back to inspiration':'返回灵感作品流'}</a></main>`;pages.set(lang==='en'?enKey(route):route,withNoindex(page(template,{site,route,lang,translated:true,title:`${r.name} — ${title} — Variant Design`,description:r.reason[lang],body}))) }
   // Public addresses: English unprefixed, Chinese under /zh. A route with no English page keeps its address and shows the Chinese
   // copy there (the app falls back the same way), marked noindex because its canonical is the /zh page.
@@ -510,6 +534,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   console.log(`Collections: ${collections.filter(c => c.ready).length} public, ${collections.filter(c => !c.ready).length} preview-only (noindex).`);
   const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, topics, hideLibrary: hideCases });
   if (hideCases) withoutCases(pages);
+  const broken = [...pages].filter(([, html]) => !html.includes(noindexTag)).flatMap(([route, html]) => pageProblems(html).map(p => `${route}: ${p}`));
+  if (broken.length) { console.error(broken.join('\n')); process.exit(1); }
   // The manifest is read here and not deployed.
   const manifestFile = path.join(dist, '.vite', 'manifest.json'), manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   fs.rmSync(path.dirname(manifestFile), { recursive: true, force: true });

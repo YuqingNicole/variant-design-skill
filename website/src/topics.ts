@@ -25,7 +25,8 @@ export type Topic = {
   slug: string; status: 'draft' | 'ready'; translations?: Translations; keywords: string[];
   // Every example must be a reviewed library entry matching these facets, so the topic cannot drift from its subject.
   where: Partial<Record<FacetName, string>>;
-  short: Copy; title: Copy; intent: Copy; intro: Copy;
+  // `subject` is what the browser title counts: "6 SaaS pricing page examples" (collections.ts examplesTitle).
+  short: Copy; subject: Copy; title: Copy; intent: Copy; intro: Copy;
   approaches: Approach[]; examples: TopicExample[]; comparison: Comparison; brief: Copy; guides: string[];
 };
 export const topicRules = { minimumExamples: 5, minimumApproaches: 3 };
@@ -36,7 +37,7 @@ const checked = '2026-12-10';
 export const topics: Topic[] = [
   { slug: 'saas-pricing-page-examples', status: 'ready', translations: enDraft, where: { pageTypes: 'pricing' },
     keywords: ['saas pricing page examples', 'saas pricing page', 'pricing page examples', 'pricing page design', 'pricing page inspiration', 'SaaS 定价页', '定价页设计', '定价页案例', '价格页设计'],
-    short: { zh: 'SaaS 定价页', en: 'SaaS pricing pages' },
+    short: { zh: 'SaaS 定价页', en: 'SaaS pricing pages' }, subject: { zh: 'SaaS 定价页', en: 'SaaS pricing page' },
     title: { zh: 'SaaS 定价页怎么做：四种信息结构和六个真实案例', en: 'SaaS pricing page examples: four information structures, six real pages' },
     intent: { zh: '帮你决定定价页用哪种信息结构：方案并排、先分组再选档、按席位拆价格，还是以对比表为主。', en: 'Helps you decide which information structure your pricing page uses: plans side by side, groups before tiers, prices split by seat, or a table-first page.' },
     intro: { zh: '定价页要决定的不是好不好看，而是访客要走几步才能找到适合自己的那一档，以及价格和用量限制在哪里第一次出现。这一页把六个产品自己的定价页按信息结构分成四种做法，每个案例写明什么时候用、什么时候别用，再给一段可以直接交给 agent 的需求。', en: 'The decision on a pricing page is not whether it looks good but how many steps a visitor takes to find their plan, and where price and usage limits first appear. This page sorts six products’ own pricing pages into four information structures, says when to use and when to avoid each, and ends with a brief you can hand straight to an agent.' },

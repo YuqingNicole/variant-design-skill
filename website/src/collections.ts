@@ -7,10 +7,17 @@ import type { FacetName, ReferenceFacets } from './reference-facets';
 import { sectionOf } from './inspiration-sections';
 import { curatedOrder, type Ranked } from './curated-order';
 import type { Translations } from './i18n/translations';
+import { branded } from './page-meta';
 type Copy = { zh: string; en: string };
 // `section` narrows a collection to one library section (inspiration-sections.ts), e.g. sites only for a "websites" page.
 export type Collection = { slug: string; where: Partial<Record<FacetName, string>>; section?: string; short: Copy; title: Copy; intro: Copy; translations?: Translations };
 type Row = Ranked;
+// The browser title says how many examples the page lists and of what: "24 dark website design examples". `count` is always what
+// the page shows. A title that does not end in "inspiration" already names its things and only takes the number.
+export const examplesTitle = (count: number, topic: string, lang: 'zh' | 'en') => branded(lang === 'en' ? `${count} ${topic} examples` : `${count} 个${/^[A-Za-z]/.test(topic) ? ' ' : ''}${topic}案例`);
+export const collectionTitle = (c: Pick<Collection, 'title'>, count: number, lang: 'zh' | 'en') => { const title = c.title[lang], topic = title.replace(lang === 'en' ? / inspiration$/ : /灵感$/, '');
+  const inner = /^[A-Z][a-z]/.test(topic) ? topic[0].toLowerCase() + topic.slice(1) : topic;
+  return topic === title ? branded(lang === 'en' ? `${count} ${inner}` : `${count} 个${topic}`) : examplesTitle(count, inner, lang); };
 export const minimumReviewed = 6;
 // The English titles and intros were written by an agent and nobody has reviewed them (RFC-005 §3.5): production leaves the
 // English collection pages out until a collection's `translations` is removed; the index follows `indexTranslations`.

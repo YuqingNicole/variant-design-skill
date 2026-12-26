@@ -5,7 +5,8 @@ import { loadEntries, toCard } from './content.mjs';
 import { cardToReference, validateCard } from '../../scripts/direction-card.mjs';
 import { indexableRoutes, agentInstall, aiTrainingCrawlers, shareCard, draftRoutes, escape, llms, llmsFull, loadReferences, referenceIndex, renderSite, robots, rss, sitemap, sectionPages, isCaseRoute, withNoindex, withoutCases, withoutDrafts, moduleStyles, withStyles, routeModules } from './prerender.mjs';
 import { importTs } from './ts-module.mjs';
-const { detailTitle, sectionOf, sections, pageOf, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
+const { detailTitle } = await importTs(new URL('../src/page-meta.ts', import.meta.url).pathname);
+const { sectionOf, sections, pageOf, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 
 test('every entry and category gets its own page with metadata and readable content', () => {
@@ -62,12 +63,12 @@ const work = {
 
 test('a detail title names the work after the reference, in both languages, for every section', () => {
   assert.deepEqual(sections.map(s => [s.id, [s.work.zh, s.work.en]]), Object.entries(work));
-  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'zh'), 'Linear — 网站设计灵感 — Variant Design');
-  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'en'), 'Linear — Website design inspiration — Variant Design');
-  assert.equal(detailTitle({ name: 'Blue cat zine', category: 'practice', tag: 'Print', kind: 'social-post' }, 'zh'), 'Blue cat zine — 动态设计灵感 — Variant Design');
-  assert.equal(detailTitle({ name: 'Figma · Export', category: 'flow', tag: 'Delivery' }, 'en'), 'Figma · Export — Product interface design inspiration — Variant Design');
-  assert.equal(detailTitle({ name: 'Pencil portrait timelapse', category: 'practice', tag: 'Illustration', kind: 'social-post' }, 'en'), 'Pencil portrait timelapse — Design in motion inspiration — Variant Design');
-  assert.equal(detailTitle({ name: 'Clay chase', category: 'practice', tag: 'Craft', kind: 'youtube-video' }, 'zh'), 'Clay chase — 创意视频灵感 — Variant Design');
+  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'zh'), 'Linear — 网站设计灵感与笔记');
+  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'en'), 'Linear — Website design inspiration and notes');
+  assert.equal(detailTitle({ name: 'Blue cat zine', category: 'practice', tag: 'Print', kind: 'social-post' }, 'zh'), 'Blue cat zine — 动态设计灵感与笔记');
+  assert.equal(detailTitle({ name: 'Figma · Export', category: 'flow', tag: 'Delivery' }, 'en'), 'Figma · Export — Product interface design inspiration');
+  assert.equal(detailTitle({ name: 'Pencil portrait timelapse', category: 'practice', tag: 'Illustration', kind: 'social-post' }, 'en'), 'Pencil portrait timelapse — Design in motion inspiration');
+  assert.equal(detailTitle({ name: 'Clay chase', category: 'practice', tag: 'Craft', kind: 'youtube-video' }, 'zh'), 'Clay chase — 创意视频灵感与笔记');
 });
 
 test('every reference gets its own detail page with an escaped title and a link back to the library', () => {
@@ -76,9 +77,9 @@ test('every reference gets its own detail page with an escaped title and a link 
   for (const r of references) {
     const html = pages.get(`/zh/inspiration/${r.id}`);
     assert.ok(html, r.id);
-    assert.ok(html.includes(`<title>${escape(r.name)} — ${work[sectionOf(r)][0]}灵感 — Variant Design</title>`), `${r.id}: ${html.match(/<title>[^<]*/)?.[0]}`);
+    assert.ok(html.includes(`<title>${escape(detailTitle(r, 'zh'))}</title>`) && detailTitle(r, 'zh').includes(` — ${work[sectionOf(r)][0]}`), `${r.id}: ${html.match(/<title>[^<]*/)?.[0]}`);
     const en = pages.get(`/inspiration/${r.id}`);
-    assert.ok(en.includes(`<title>${escape(r.name)} — ${work[sectionOf(r)][1]} inspiration — Variant Design</title>`), `${r.id}: ${en.match(/<title>[^<]*/)?.[0]}`);
+    assert.ok(en.includes(`<title>${escape(detailTitle(r, 'en'))}</title>`) && detailTitle(r, 'en').includes(` — ${work[sectionOf(r)][1]}`), `${r.id}: ${en.match(/<title>[^<]*/)?.[0]}`);
     assert.ok(html.includes('href="/zh"') && html.includes(`href="${escape(r.url)}"`), r.id);
   }
 });
