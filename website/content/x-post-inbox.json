@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:49:05.801Z",
+  "updatedAt": "2026-12-26T03:35:49.540Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -5059,43 +5059,9 @@
       "views": 2283,
       "capturedAt": "2026-12-14T01:00:33.182Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 25/40 → review. Weakest: originality 2 (The character looks like the author's own, but the painterly, comic-textured 3D look sits very close to a well-known animated superhero film style rather than a look of its own.); idea 3 (A clear underdog boxing premise (training, a candlelit table counting coins with someone who may be his mother, collapsing from exhaustion), but the frames show no twist or payoff beyond the familiar 'grind harder' arc.)",
-      "draft": {
-        "id": "x-byaiden_vu-016677",
-        "name": "Go Harder: an underdog boxer's grind",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/byaiden_vu/status/2131110226674016677",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：讲一个年轻拳手在拮据生活中咬牙苦练、不断逼自己更拼的励志故事。 素材：①红色拳套击打沙袋特写 ②戴面罩的身影走在夜晚湿漉漉的街道 ③他累倒在洒满夕阳的卧室床上 ④满脸汗水的卷发少年咬牙特写 ⑤停电的烛光下，两人在桌边数硬币 ⑥他仰躺在金色草地里喘息。 手法：作者注明用 Higgsfield 制作；画面统一为带漫画肌理的手绘感 3D 风格，用冷蓝夜景与暖橙室内光交替剪辑，在训练、家境与疲惫之间来回切换，推动情绪。",
-          "en": "Idea: An inspirational story of a young boxer pushing himself to train harder while his family scrapes by. Elements: ① close-up of a red glove hitting a heavy bag ② a masked figure walking down a wet street at night ③ him collapsed on his bed in a sunset-lit bedroom ④ a sweaty, curly-haired young man gritting his teeth ⑤ two people counting coins at a table by candlelight during a power cut ⑥ him lying in golden grass, catching his breath. Technique: The author credits Higgsfield. The whole piece keeps one painterly 3D look with comic-style texture, and the edit cuts between cold blue night scenes and warm orange interiors, moving back and forth between training, home hardship and exhaustion to build the emotion."
-        },
-        "application": {
-          "zh": "励志短片：用冷暖色调交替剪辑，把苦练与生活困境穿插起来，推高情绪。",
-          "en": "Motivational shorts: cut between cold and warm palettes to weave training with home hardship and build the emotion."
-        },
-        "publisher": "Aiden Vu (@byaiden_vu)",
-        "kind": "social-post",
-        "designer": "Aiden Vu",
-        "checkedAt": "2026-12-14",
-        "addedAt": "2026-12-14T01:01:30.198Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2131110226674016677",
-          "author": "Aiden Vu",
-          "handle": "byaiden_vu",
-          "date": "2026-12-10",
-          "lang": "en",
-          "text": "Go harderrrr\n\nMade with @higgsfield",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -5130,7 +5096,9 @@
         },
         "at": "2026-12-14T01:01:30.198Z"
       },
-      "reviewedAt": "2026-12-14"
+      "reviewedAt": "2026-12-26",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 25/40 → review. Weakest: originality 2 (The character looks like the author's own, but the painterly, comic-textured 3D look sits very close to a well-known animated superhero film style rather than a look of its own.); idea 3 (A clear underdog boxing premise (training, a candlelit table counting coins with someone who may be his mother, collapsing from exhaustion), but the frames show no twist or payoff beyond the familiar 'grind harder' arc.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2131659920240189940",
@@ -5168,42 +5136,8 @@
       "views": 17934,
       "capturedAt": "2026-12-14T01:00:33.182Z",
       "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-07",
-      "status": "review",
+      "status": "rejected",
       "group": "weekly",
-      "reason": "Score 26/40 → review. Weakest: idea 3 (An original anime action pilot (GHOSTLINE ep. 1) with a city, a helicopter and a cold antagonist, but the frames show no clear twist or payoff, so the hook is hard to put in one sentence.); completeness 3 (Cut and ordered shots with subtitled dialogue make it an edited episode, but it opens a planned 12-part series and the frames cannot show whether it lands as a short on its own.)",
-      "draft": {
-        "id": "x-miramusic_ai-541572",
-        "name": "GHOSTLINE Episode 1",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/MiraMusic_AI/status/2131950906929541572",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：一个人用AI从脚本到配音独立制作的原创动画第1集，想看看业余作者能把AI动画做到什么程度。 素材：黑底开场、手机屏幕上的定位界面特写、绿眼西装男笑着说\"You don't need to know that.\"、金发男子侧脸、云层上方的爆炸、直升机飞过夜色城市的航拍。 手法：脚本、画面、剪辑、声音全由作者一人完成，用时约一个月；用特写与大景交替的电影式剪辑，加上英文字幕对白，把生成镜头组织成一集连续的剧情。",
-          "en": "Idea: Episode 1 of an original anime that one person made with AI, from script to voice, to see how far an amateur can take AI animation. Elements: an opening on black, a close-up of a phone screen showing a tracking interface, a green-eyed man in a suit smiling as he says \"You don't need to know that.\", a blond man in profile, an explosion above the clouds, and an aerial shot of a helicopter over a dark city. Technique: the author wrote, generated, edited and voiced it alone in about a month; cinematic cuts between close-ups and wide shots, plus English-subtitled dialogue, turn the generated shots into one continuous episode."
-        },
-        "application": {
-          "zh": "AI连载动画试播集：用特写与大景交替的剪辑节奏，把零散的生成镜头串成连贯剧情",
-          "en": "AI series pilots: alternate character close-ups with wide establishing shots so scattered generated clips read as one continuous story"
-        },
-        "publisher": "MiraMusic (@MiraMusic_AI)",
-        "kind": "social-post",
-        "designer": "MiraMusic",
-        "checkedAt": "2026-12-14",
-        "addedAt": "2026-12-14T01:01:30.198Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2131950906929541572",
-          "author": "MiraMusic",
-          "handle": "MiraMusic_AI",
-          "date": "2026-12-13",
-          "lang": "ja",
-          "text": "「GHOSTLINE」1話\n\n素人がどこまでAIを使ってアニメを作れるかを追求してみた作品です。\n脚本・映像・編集・音声すべて1人で作成してます。\n12話まである程度の構想を決めています。\n\n製作時間\n構想から完成まで1カ月（生成、編集2週間弱）…",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -5238,7 +5172,9 @@
         },
         "at": "2026-12-14T01:01:30.198Z"
       },
-      "reviewedAt": "2026-12-14"
+      "reviewedAt": "2026-12-26",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 26/40 → review. Weakest: idea 3 (An original anime action pilot (GHOSTLINE ep. 1) with a city, a helicopter and a cold antagonist, but the frames show no clear twist or payoff, so the hook is hard to put in one sentence.); completeness 3 (Cut and ordered shots with subtitled dialogue make it an edited episode, but it opens a planned 12-part series and the frames cannot show whether it lands as a short on its own.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2131955814504227015",
@@ -5385,43 +5321,9 @@
       "views": 2256,
       "capturedAt": "2026-12-14T01:00:33.182Z",
       "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:eizo_memo OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-14",
-      "status": "review",
+      "status": "rejected",
       "watched": true,
       "group": "authors",
-      "reason": "Score 27/40 → review. Weakest: idea 3 (A clear tense setup (a hoodied crook brings a bag of cash to a raccoon crime boss), but the frames show only the deal and a laugh, with no visible twist or payoff.); completeness 3 (The shots are cut and ordered from wide to close-up to a handshake, but it reads as a scene from the NOOK series rather than a self-contained short.)",
-      "draft": {
-        "id": "x-metacogen-292329",
-        "name": "NOOK: The Raccoon Boss Deal",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/MetacoGen/status/2132159777975292329",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：在原创AI动作剧集NOOK中，用一场与浣熊黑帮老大的现金交易制造“他还能活着离开吗”的紧张感。素材：霓虹夜城的屋顶上，身穿紫色“NOO”连帽衫的爬行类角色带着一袋现金坐到浣熊老大面前；浣熊穿着子弹带背心，眯眼瞪视后张大嘴狂笑，最后两人握手，背景中还有持枪的手下。手法：先用全景交代场面和人物关系，再推到浣熊脸部特写，用眼神和大笑制造压迫感，最后切回全景收在握手上；全片角色造型、毛发质感和霓虹光调保持一致。",
-          "en": "Idea: In the original AI action series NOOK, a cash deal with a raccoon crime boss builds the tension of whether the hero will make it out alive. Elements: On a rooftop in a neon night city, a reptilian character in a purple \"NOO\" hoodie sits down before a raccoon boss with a bag of cash. The raccoon, in a bandolier vest, glares through narrowed eyes, then laughs with his mouth wide open, and the two finish with a handshake while an armed henchman waits in the background. Technique: A wide shot sets up the scene and who is who, then the edit pushes into close-ups of the raccoon's face so his glare and laugh build menace, before cutting back wide to land on the handshake. Character designs, fur texture and the neon palette stay consistent throughout."
-        },
-        "application": {
-          "zh": "角色叙事短片：先给全景，再用反派面部特写的眼神和大笑制造压迫感，最后切回全景收尾。",
-          "en": "Character-driven shorts: show the wide shot, build menace with close-ups of the villain's glare and laugh, then cut back wide to resolve."
-        },
-        "publisher": "MΞTΛCO (@MetacoGen)",
-        "kind": "social-post",
-        "designer": "MΞTΛCO",
-        "checkedAt": "2026-12-14",
-        "addedAt": "2026-12-14T01:01:30.198Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2132159777975292329",
-          "author": "MΞTΛCO",
-          "handle": "MetacoGen",
-          "date": "2026-12-13",
-          "lang": "en",
-          "text": "Not sure he's making it out of this one 😨",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -5456,7 +5358,9 @@
         },
         "at": "2026-12-14T01:01:30.198Z"
       },
-      "reviewedAt": "2026-12-14"
+      "reviewedAt": "2026-12-26",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 27/40 → review. Weakest: idea 3 (A clear tense setup (a hoodied crook brings a bag of cash to a raccoon crime boss), but the frames show only the deal and a laugh, with no visible twist or payoff.); completeness 3 (The shots are cut and ordered from wide to close-up to a handshake, but it reads as a scene from the NOOK series rather than a self-contained short.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2131735821799809209",
@@ -6465,47 +6369,9 @@
       "likes": 485,
       "capturedAt": "2026-12-12T15:00:00.000Z",
       "query": "hand-curated design and motion batch 8 (2026-12-12)",
-      "status": "review",
-      "reason": "held for review, 31/45 on the design rubric: review band",
-      "draft": {
-        "id": "x-karimbeyrouti-939127",
-        "translations": {
-          "en": {
-            "status": "draft"
-          }
-        },
-        "name": "Procedural IK house centipede",
-        "category": "practice",
-        "tag": "Motion",
-        "url": "https://x.com/KarimBeyrouti/status/2129009812599939127",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：用程序化 IK 在浏览器里实时还原家蚰蜒那种快得吓人的爬行。素材：米白细腿、棕色分节躯干、前后两对极长的鞭状触须；深炭灰的块状地形，镜头从侧面、俯视和斜角跟拍。手法：three.js + WebGPU 实时渲染，每条腿各自用 IK 找落脚点，交错迈步，贴着起伏的地形爬行；暗背景加低饱和配色，让纤细的腿成为画面焦点。",
-          "en": "Idea: rebuild a house centipede's alarmingly fast crawl in real time in the browser with procedural IK. Elements: thin off-white legs, a segmented brown body and very long whip antennae at both ends, on dark charcoal blocky terrain, filmed from side, top and three-quarter angles. Technique: three.js + WebGPU, every leg solves its own IK foothold and steps out of phase over the uneven ground; a dark, desaturated palette makes the fine legs the focus."
-        },
-        "application": {
-          "zh": "实时 3D 生物动画：每条腿单独用 IK 交错迈步，再配上细长的拖尾触须，就能做出可信的高速多足爬行",
-          "en": "Real-time 3D creature motion: per-leg IK with out-of-phase steps plus long trailing antennae make fast many-legged gaits believable"
-        },
-        "publisher": "Karim Beyrouti (@KarimBeyrouti)",
-        "kind": "social-post",
-        "designer": "Karim Beyrouti",
-        "checkedAt": "2026-12-12",
-        "addedAt": "2026-12-12T15:00:00.000Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2129009812599939127",
-          "author": "Karim Beyrouti",
-          "handle": "KarimBeyrouti",
-          "date": "2026-12-05",
-          "lang": "en",
-          "text": "Another arthropod ! Procedural IK giant house centipede. These can span around 30 cm with legs and antennae, they are alarmingly fast.https://t.co/hd4SzJphKZ#threejs #WebGPU",
-          "hasMedia": true
-        }
-      },
-      "reviewedAt": "2026-12-12",
-      "decidedBy": "agent",
+      "status": "rejected",
+      "reviewedAt": "2026-12-26",
+      "decidedBy": "owner",
       "libraryScore": {
         "rubric": "design",
         "band": "review",
@@ -6542,7 +6408,8 @@
         "reason": "Score 31/45 → review. Weakest: concept 3 (One clear idea, a real house centipede rebuilt as a procedural walker, but it is a tech study with no framing beyond the creature itself.); originality 3 (Procedural IK creatures are a known genre in creative coding, but a fast many-legged real species in WebGPU is a less common subject.)",
         "input": "nine frames of each of the post's 1 video (3×3 sheet)",
         "by": "design and motion batch 8 screening 2026-12-12 (claude -p, screening-rubric.mjs design rubric)"
-      }
+      },
+      "reason": "Rejected by the owner from the review band. Screening said: held for review, 31/45 on the design rubric: review band"
     },
     {
       "id": "2129500831213130101",

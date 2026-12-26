@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { pickMedia, pickPhoto, syndicationToken, collect } from './x-media.mjs';
+import { pickMedia, pickPhoto, syndicationToken, collect, fromFxtwitter, postMedia } from './x-media.mjs';
 
 const v = (w, h, bitrate) => ({ content_type: 'video/mp4', bitrate, url: `https://video.twimg.com/amplify_video/1/vid/avc1/${w}x${h}/a.mp4` });
 
@@ -85,4 +85,28 @@ test('--feed adds the small file to stored video records without one and changes
   assert.deepEqual(asked, ['1']); assert.deepEqual(added, ['a']);
   assert.deepEqual(out.a, { ...stored.a, feed: 'https://video.twimg.com/amplify_video/1/vid/avc1/320x320/a.mp4' });
   assert.equal(out.b, stored.b); assert.equal(out.p, stored.p);
+});
+
+const fx = { tweet: { author: { avatar_url: 'https://pbs.twimg.com/profile_images/1/a_200x200.jpg' }, media: { all: [{ type: 'video', url: 'https://video.twimg.com/a/1920x1080/v.mp4', thumbnail_url: 'https://pbs.twimg.com/t.jpg', width: 1920, height: 1080,
+  variants: [{ url: 'https://video.twimg.com/a/pl/v.m3u8', content_type: 'application/x-mpegURL' }, v(480, 270, 256000), v(1280, 720, 2176000), v(1920, 1080, 10368000)] }] } } };
+const http = (status, body) => ({ ok: status === 200, status, json: async () => body });
+
+test('fxtwitter\'s answer gives the same record as the embed endpoint: 720p, the small feed file, poster, size and the larger avatar', () => {
+  assert.deepEqual(pickMedia(fromFxtwitter(fx)), { video: v(1280, 720).url, feed: v(480, 270).url, poster: 'https://pbs.twimg.com/t.jpg', width: 1920, height: 1080, avatar: 'https://pbs.twimg.com/profile_images/1/a_bigger.jpg' });
+});
+
+test('postMedia asks fxtwitter only when the embed endpoint fails (403 for every post since 2026-12-19)', async () => {
+  const asked = [], direct = { mediaDetails: [] };
+  const get = answers => async url => { const host = new URL(url).host; asked.push(host); return answers[host]; };
+  assert.equal(await postMedia('9', get({ 'cdn.syndication.twimg.com': http(200, direct) })), direct);
+  assert.deepEqual(asked.splice(0), ['cdn.syndication.twimg.com']);
+  assert.equal(pickMedia(await postMedia('9', get({ 'cdn.syndication.twimg.com': http(403), 'api.fxtwitter.com': http(200, fx) }))).video, v(1280, 720).url);
+  assert.deepEqual(asked, ['cdn.syndication.twimg.com', 'api.fxtwitter.com']);
+});
+
+test('a post neither source can read is an error, never a post without media, which the daily run would reject for good', async () => {
+  const get = second => async url => (new URL(url).host === 'api.fxtwitter.com' ? second : http(403));
+  await assert.rejects(postMedia('9', get(http(429))), /403 from cdn\.syndication\.twimg\.com; 429 from api\.fxtwitter\.com/);
+  await assert.rejects(postMedia('9', get(http(200, { code: 404, message: 'NOT_FOUND', tweet: null }))), /no post in the fxtwitter answer \(NOT_FOUND\)/);
+  assert.deepEqual(fromFxtwitter({ tweet: { text: 'words only' } }), { mediaDetails: [] });
 });

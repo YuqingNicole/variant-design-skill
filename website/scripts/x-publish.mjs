@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parsePostUrl, fromOembed, draftEntry } from './x-post.mjs';
-import { pickMedia, syndicationToken } from './x-media.mjs';
+import { pickMedia, postMedia } from './x-media.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, noteRule, NOTE_FIELDS, holdChineseText } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -166,7 +166,7 @@ async function fetchJson(url) {
 }
 const defaults = {
   oembed: post => fetchJson(`https://publish.x.com/oembed?url=${encodeURIComponent(post.url)}&omit_script=1&dnt=1`),
-  syndication: id => fetchJson(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=en&token=${syndicationToken(id)}`),
+  syndication: postMedia,
   sheet: makeSheet,
   ask: askClaude,
 };
