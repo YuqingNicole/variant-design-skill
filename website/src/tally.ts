@@ -9,13 +9,15 @@ declare const __SUPABASE__: { url: string; key: string } | undefined;
 export type CountedEvent = 'copy_install_command' | 'github_click' | 'submit_cta' | 'sponsor_cta';
 const on = typeof __COUNT_EVENTS__ !== 'undefined' && __COUNT_EVENTS__;
 const config = on && typeof __SUPABASE__ !== 'undefined' && __SUPABASE__?.url && __SUPABASE__.key ? __SUPABASE__ : undefined;
+// An address with no page behind it (a mistyped or made-up one) could hold anything, so it is never sent. The server answers it with
+// 404.html, which is noindex and has no canonical link (scripts/prerender.mjs), whatever view the script then draws.
+const known = () => !document.querySelector('.not-found') && !(document.querySelector('meta[name=robots][content=noindex]') && !document.querySelector('link[rel=canonical]'));
 const here = () => parseLocale(location.pathname.replace(/\/+$/, '') || '/').route;
 
 export function countEvent(event: CountedEvent) {
   if (!config) return;
   try {
-    // An address outside the usual form (a mistyped one, say) could hold anything, so only its kind is sent.
-    const route = here(), path = /^\/[a-z0-9/_-]{0,119}$/.test(route) ? route : '/other';
+    const route = here(), path = /^\/[a-z0-9/_-]{0,119}$/.test(route) && known() ? route : '/other';
     // keepalive: the click may leave the page. No cookies, no referrer, and never the visitor's session.
     fetch(`${config.url}/rest/v1/rpc/count_event`, {
       method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',

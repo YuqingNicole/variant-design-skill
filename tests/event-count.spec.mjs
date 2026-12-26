@@ -32,8 +32,9 @@ test('each action sends one count that carries only the event, the language and 
  const sent=await record(context,page),expected=[];
  const step=async(name,act,...rows)=>{await act();expected.push(...rows);await expect.poll(()=>events(sent),name).toEqual(expected)};
  // Signed in: the count must still go out without the session.
- await page.addInitScript(()=>localStorage.setItem('sb-fake-auth-token',JSON.stringify({access_token:'secret-session',user:{id:'user-1',email:'reader@example.test'}})));
+ await page.addInitScript(()=>localStorage.setItem('sb-fake-auth-token',JSON.stringify({access_token:'secret-session',refresh_token:'secret-refresh',token_type:'bearer',expires_in:86400,expires_at:Math.floor(Date.now()/1000)+86400,user:{id:'user-1',email:'reader@example.test'}})));
  await open(page,live.base+'/?q=secret#private');
+ await expect(page.locator('.site-nav .site-account')).toHaveAttribute('aria-label',/reader@example\.test/);
  await step('home: install command',async()=>{await page.locator('.site-connect').click();await page.locator('.connect-copy').first().click()},['copy_install_command','en','/']);
  await page.locator('.connect-copy').nth(1).click();await expect(page.locator('.connect-status')).toContainText('prompt');await page.keyboard.press('Escape');
  await step('home: GitHub',()=>page.locator(github).click(),['github_click','en','/']);
@@ -64,9 +65,13 @@ test('each action sends one count that carries only the event, the language and 
  }
 });
 
-test('an unusual address is counted as /other, never sent',async({page,context})=>{
- const sent=await record(context,page);await open(page,live.base+'/reader@example.test');await page.locator(github).click();
- await expect.poll(()=>events(sent)).toEqual([['github_click','en','/other']]);
+test('an address with no page behind it is counted as /other, never sent',async({page,context})=>{
+ const sent=await record(context,page),expected=[],uuid='550e8400-e29b-41d4-a716-446655440000';
+ // The last one is a detail address nothing matches; the server marks it, as every 404 page, with noindex and no canonical link.
+ await page.route('**/inspiration/'+uuid,async r=>{const res=await r.fetch();await r.fulfill({response:res,body:(await res.text()).replace('</head>','<meta name="robots" content="noindex"></head>')})});
+ for(const path of ['/reader@example.test','/reader/'+uuid,'/inspiration/'+uuid]){
+  await open(page,live.base+path);await page.locator(github).click();expected.push(['github_click','en','/other']);await expect.poll(()=>events(sent),path).toEqual(expected);
+ }
 });
 
 test('a failing counter changes nothing on the page',async({page,context})=>{

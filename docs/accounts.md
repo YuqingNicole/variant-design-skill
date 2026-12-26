@@ -84,7 +84,7 @@
 维护者 2026-12-26 决定：用现有的 Supabase 项目匿名数四种操作，不引入新的统计服务。记录和每周查询见 `docs/research/2026-12-26-anonymous-events.md`。
 
 - **代码**：`website/src/tally.ts`。链接点击和手动选中复制由一个全站监听器识别，复制按钮和赞助表单在成功后各调用一次。
-- **配置**：迁移 `supabase/migrations/20261226000000_event_counts.sql`，用 `supabase db push --remote` 推到线上项目。没执行迁移时请求返回 404，页面不受影响。
+- **配置**：迁移 `supabase/migrations/20261226000000_event_counts.sql` 已于 2026-12-26 用 Supabase CLI 推到线上项目，只推了这一个。还在等【维护者】同意的 `20261212000000_search_history.sql` 没有推；同意之后推它时，因为它的编号更早，`supabase db push --remote` 要加 `--include-all`。没执行迁移的项目里请求返回 404，页面不受影响。
 - **存什么**：`event_counts` 表按“小时、操作、语言、路径”合计次数，没有逐次的记录，也没有任何访客或账号字段。超过 13 个月的在之后有新计数时删除。
 - **怎么写**：只有 anon 能调用 `count_event()`；表打开行级安全、没有策略，也收回了表权限，公开 API 读不到。全站每小时最多计 2000 次，未知的操作名和不合格式的路径静默丢弃。
 - **开关**：只有 Vercel 的生产构建（`VERCEL_ENV=production`）才发送。本地开发、CI、预览部署和 dev 部署都不发送。
