@@ -29,7 +29,7 @@ import { parseFilters, serializeFilters } from './filter-url';
 import { topicLinks } from './topic-links';
 import { isDraft, showDrafts } from './i18n/translations';
 import { cardFocus, cardNote, cardPost, cardTechnique, leadNote, noteBlocks, repeatsName } from './card-text';
-import { groupLeads, landscape, pageSize, perPage } from './feed-groups';
+import { groupLeads, landscape, pageSize, pageSlots, perPage } from './feed-groups';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
 type Item=Reference;
 // A video whose author says generative AI made a substantial part of it (frames, assets or the code that renders it) carries `ai: true`
@@ -341,7 +341,6 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const goToPage=(n:number)=>{pageFocus.current=true;const url=new URL(location.href);if(n>1)url.searchParams.set('page',String(n));else url.searchParams.delete('page');history.pushState(history.state,'',url.pathname+url.search+url.hash);scrollTo({top:0,behavior:'instant'});setVisible(pageSize);setPageNo(n)};
  // Every page number while there are few; with many, the first, the last and the current one with its neighbours.
  useEffect(()=>{if(pageFocus.current){pageFocus.current=false;countRef.current?.focus({preventScroll:true})}},[pageAt]);
- const pageList=pages<=7?Array.from({length:pages},(_,i)=>i+1):[...new Set([1,pageAt-1,pageAt,pageAt+1,pages])].filter(n=>n>=1&&n<=pages).sort((a,b)=>a-b);
  function brief(item:Item){if(needAccount('brief'))return;if(open?.mode==='modal'){afterClose.current=()=>useReference(item);close()}else useReference(item)}
  const analysisOf=(item:Item)=>(item as {analysis?:{checkedAt:string;structure:Localized<string>;measured:Localized<string[]>;learn:Localized<string>;avoid:Localized<string>}}).analysis;
  const related=(item:Item)=>relatedReferences(item,rows);
@@ -473,7 +472,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {visible<pageLength&&<div className="insp-more" ref={moreRef}><button type="button" onClick={()=>setVisible(v=>v+pageSize)}>{fl('loadMore')(pageLength-visible)}</button></div>}
    {pages>1&&<nav className="insp-pages" aria-label={l('pages')}>
     <button type="button" disabled={pageAt<=1} onClick={()=>goToPage(pageAt-1)}><Icon d={icons.prev}/><span>{l('pagePrev')}</span></button>
-    {pageList.map((n,i)=><span key={n} className="insp-page-slot">{i>0&&n-pageList[i-1]>1&&<span className="insp-page-gap" aria-hidden="true">…</span>}<button type="button" aria-label={fl('pageN')(n)} aria-current={n===pageAt?'page':undefined} onClick={()=>goToPage(n)}>{n}</button></span>)}
+    {pageSlots(pageAt,pages).map(({n,gap,phone,phoneGap})=><span key={n} className="insp-page-slot" data-wide={!phone||undefined}>{(gap||phoneGap)&&<span className="insp-page-gap" data-phone={!gap||undefined} aria-hidden="true">…</span>}<button type="button" aria-label={fl('pageN')(n)} aria-current={n===pageAt?'page':undefined} onClick={()=>goToPage(n)}>{n}</button></span>)}
     <button type="button" disabled={pageAt>=pages} onClick={()=>goToPage(pageAt+1)}><span>{l('pageNext')}</span><Icon d={icons.next}/></button>
    </nav>}
    {!globalWaiting&&counted===0&&!page&&<p className="inspiration-empty">{l('noMatches')} <button type="button" onClick={clearAll}>{l('clear')}</button></p>}

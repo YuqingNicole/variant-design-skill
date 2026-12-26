@@ -18,3 +18,13 @@ export function groupLeads<T>(list: T[], can: (item: T) => boolean): { list: T[]
   }
   return { list: out, leads };
 }
+// The numbers in the page bar. Wide: every page up to seven, else the first, the last and those around the current one. A phone has
+// room for four numbers between the arrows, so from six pages on it keeps the first, the current and the last, plus the neighbour
+// when the current page is at an end. `gap` and `phoneGap` say whether numbers are skipped before this one in each list.
+export function pageSlots(at: number, pages: number) {
+  const all = Array.from({ length: pages }, (_, i) => i + 1);
+  const wide = pages <= 7 ? all : all.filter(n => n === 1 || n === pages || Math.abs(n - at) <= 1);
+  const phone = pages <= 5 ? all : wide.filter(n => n === 1 || n === pages || n === at || (at === 1 && n === 2) || (at === pages && n === pages - 1));
+  const skips = (list: number[], n: number) => list.indexOf(n) > 0 && n - list[list.indexOf(n) - 1] > 1;
+  return wide.map(n => ({ n, gap: skips(wide, n), phone: phone.includes(n), phoneGap: skips(phone, n) }));
+}
