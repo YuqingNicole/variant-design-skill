@@ -5363,6 +5363,46 @@
         "link": "https://britbennett.com/",
         "title": "Brit Bennett"
       }
+    },
+    {
+      "id": "x-2130076238933016597",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the re-screen of the 403 week (#526, 31/40) and rejected by the owner: promo: tool logo or model praise (A Rusty Robot Plays the City Back at Night: a large Higgsfield logo)",
+      "labelSource": "owner 2026-12-26 (review band, #526 re-screen)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2130076238933016597",
+        "url": "https://x.com/PUNPUNinuhime/status/2130076238933016597",
+        "handle": "PUNPUNinuhime",
+        "likes": 58
+      }
+    },
+    {
+      "id": "x-2133865728541417887",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the re-screen of the 403 week (#526, 31/40) and rejected by the owner: promo: tool logo or model praise (9 Lives: A Cat Knight's Charge: the post praises GPT 6.3 Astra and Runway)",
+      "labelSource": "owner 2026-12-26 (review band, #526 re-screen)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2133865728541417887",
+        "url": "https://x.com/LucBerkefeld/status/2133865728541417887",
+        "handle": "LucBerkefeld",
+        "likes": 514
+      }
     }
   ]
 }
