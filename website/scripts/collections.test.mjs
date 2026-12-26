@@ -13,16 +13,17 @@ const facet = (status, over = {}) => ({ status, ...(status === 'reviewed' ? { re
 const facets = n => Object.fromEntries([...Array(8)].map((_, i) => [`r${i}`, facet(i < n ? 'reviewed' : 'draft', i === 7 ? { medium: 'poster' } : {})]));
 const ids = [...Array(8)].map((_, i) => `r${i}`), rows = ids.map((id, i) => (i === 6 ? { id, category: 'practice', tag: 'Motion', kind: 'social-post' } : { id, category: 'landing', tag: 'SaaS', kind: 'official-site' }));
 
-test('unreviewed English collection pages are listed as drafts for production', async () => {
-  const { englishDraftRoutes } = await importTs(path.join(here, '../src/collections.ts'));
-  assert.deepEqual(englishDraftRoutes([]), []);
-  assert.deepEqual(englishDraftRoutes([dark, { slug: 'x', translations: { en: { status: 'complete' } } }]), ['/collections', '/collections/dark-websites']);
+test('a collection English does not publish, and a topic whose English is a draft, are left out of the English pages', async () => {
+  const { englishDraftRoutes } = await importTs(path.join(here, '../src/collections.ts')), draft = { slug: 'topic', translations: { en: { status: 'draft' } } };
+  assert.deepEqual(englishDraftRoutes([], []), []);
+  assert.deepEqual(englishDraftRoutes([dark, { slug: 'x' }], [dark]), ['/collections/x']);
+  assert.deepEqual(englishDraftRoutes([dark], [], [draft, { slug: 'kept' }]), ['/collections', '/collections/dark-websites', '/collections/topic']);
 });
 
 test('every collection filters on real facet values and has both languages', () => {
   const vocab = facetsModule.facetVocabulary;
   for (const c of collections) {
-    assert.ok(c.short.zh && c.short.en && c.title.zh && c.title.en && c.intro.zh && c.intro.en, c.slug);
+    assert.ok(c.short.zh && c.short.en && c.title.zh && c.title.en && c.intro.zh && c.intro.en && c.criteria.zh && c.criteria.en, c.slug);
     for (const [name, value] of Object.entries(c.where)) assert.ok(Object.hasOwn(vocab[name], value), `${c.slug}: ${name}=${value}`);
   }
   assert.equal(new Set(collections.map(c => c.slug)).size, collections.length);
