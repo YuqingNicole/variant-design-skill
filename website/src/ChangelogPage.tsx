@@ -65,6 +65,9 @@ export function ChangelogPage() {
   const [show, setShow] = useState<Show>('all');
   const [active, setActive] = useState(() => years[0]?.entries[0]?.key ?? '');
   useEffect(() => { document.title = `${title} — Variant Design`; document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'; }, [title, language]);
+  // The browser scrolls to the address's #release in the prerendered page, which this render then replaces, so it is done again
+  // here; the version pill links to a release that sits below the unreleased entries (tests/version-pill.spec.mjs).
+  useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); }, []);
   // The timeline follows the reader: the first release block inside the top two fifths of the viewport names the current month.
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;

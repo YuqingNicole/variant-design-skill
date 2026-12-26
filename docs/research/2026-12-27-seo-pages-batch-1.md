@@ -89,3 +89,7 @@ Gzipped scripts the home loads to render, measured in Chrome with `measure()` fr
 | Production, accounts off: before | 115.1 KB | 118.3 KB |
 
 The two rows differ by the account code as well as by this change. Comparing the script files of two builds with accounts off, this change alone adds about 0.5 KB. The first version added 0.8 KB; the title and description rules now load only when a detail or section needs them. About 0.5 KB is left for zh, so the next addition to the home has to save something first.
+
+## Found on the way
+
+A link to a release on `/changelog` (the version pill's, for example) never scrolled to it once the script had replaced the static page. It went unnoticed while that release sat on the first screen; this batch's changelog entry pushed it below. The page now scrolls to the release itself.
