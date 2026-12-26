@@ -40,7 +40,7 @@ function versionFile(): Plugin {
   } } };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "");
   for (const key of [
     "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "ANTHROPIC_API_URL", "ANTHROPIC_MODEL",
@@ -54,6 +54,8 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), preloadFonts(), versionFile()],
     // RFC-005 §3.5: draft translations stay out of production and show everywhere else.
     define: { __SHOW_TRANSLATION_DRAFTS__: JSON.stringify(process.env.VERCEL_ENV !== 'production'), __SHOW_CASES__: JSON.stringify(process.env.VERCEL_ENV !== 'production'),
+      // Anonymous event counts (src/tally.ts): only in the build Vercel makes for production, never in development, CI or a preview.
+      __COUNT_EVENTS__: JSON.stringify(command === 'build' && process.env.VERCEL_ENV === 'production'),
       __RELEASE__: JSON.stringify(currentRelease()),
       // The footer's © year is the year the site was built, so the prerendered HTML and the hydrated page agree.
       __BUILD_YEAR__: JSON.stringify(new Date().getUTCFullYear()),

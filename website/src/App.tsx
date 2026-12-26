@@ -15,6 +15,7 @@ import { createDirections, type DesignDirection, type Language } from "./directi
 import { communityPalettes, paletteSourceUrl, type PaletteId } from "./community-palettes";
 import { buildRealDirection, generateRealDirections, iterateRealDirection } from "./ai-client";
 import { actionLabel, createWorkspaceVersion, exportDirectionHtml, type WorkspaceAction, type WorkspaceVersion } from "./workspace-engine";
+import { countEvent } from "./tally";
 import { LandingIntroduction, installCommand, type LandingHeroConfig } from "./LandingIntroduction";
 import { GuidedDemo } from "./GuidedDemo";
 import { useLandingMotion } from "./useLandingMotion";
@@ -198,7 +199,7 @@ export default function App({ hero: suppliedHero }: { hero?: LandingHeroConfig }
   }
 
   async function copyInstall() {
-    try { await navigator.clipboard.writeText(installCommand); setCopied(true); }
+    try { await navigator.clipboard.writeText(installCommand); countEvent('copy_install_command'); setCopied(true); }
     catch { document.querySelector(".install-command")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" }); return; }
     window.setTimeout(() => setCopied(false), 1800);
   }

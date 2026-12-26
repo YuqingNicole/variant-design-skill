@@ -6,6 +6,8 @@ import { LocaleNotice, LocaleProvider } from "./i18n/LocaleProvider";
 import { VersionPill } from "./VersionPill";
 import { designTypeIds } from "./inspiration-sections";
 import { loadCards } from "virtual:inspiration/cards";
+import { watchEvents } from "./tally";
+watchEvents();
 // Old paths keep working: the address is rewritten in place (Vercel also redirects them with 301).
 const legacy = (path: string) => path === "/canvas" ? "/lab/canvas" : path === "/workbench" ? "/lab/workbench" : path.startsWith("/showcase/") ? "/d/" + path.split("/")[2]
   : path === "/showcase" && !new URLSearchParams(location.search).has("direction") ? "/cases" : path === "/inspiration" ? "/" : null;

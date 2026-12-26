@@ -3,7 +3,10 @@
 export const changelogZh: Record<string, { title?: string; blocks: string[] }> = {
   Unreleased: {
     title: '未发布',
-    blocks: [],
+    blocks: [
+      '网站',
+      '网站包 `0.19.0`：匿名操作计数：网站现在会数四种操作各发生了多少次：复制安装命令、点击前往 GitHub 仓库的链接、点击投稿入口、点击赞助入口或发出赞助咨询。每次只发送操作名称、页面语言和页面路径；数据库只存每小时的总数，没有访客、cookie、IP 地址或账号，也仍然没有第三方统计脚本。隐私说明写明了这些。只有正式网站会计数。',
+    ],
   },
   '1.3.0': {
     blocks: [
