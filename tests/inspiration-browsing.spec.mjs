@@ -67,12 +67,13 @@ for(const locale of ['zh','en'])test(`with six pages and more, the page bar stay
  await page.setViewportSize({width:1440,height:900});expect((await numbers.allTextContents()).join(' ')).toBe(cases.at(-1)[2]);
 });
 
+// From six pages on some numbers are hidden on phones (feed-groups.ts pageSlots), so only the buttons shown are measured.
 test('a page opened by address shows its own cards, and on phones the page bar keeps to one line with arrows',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/zh/?page=2');
  const nav=page.locator('.insp-pages');await expect(nav.locator('[aria-current=page]')).toHaveText('2');
  await expect(nav.getByRole('button',{name:'上一页'})).toBeEnabled();await expect(nav.getByRole('button',{name:'下一页'})).toBeVisible();
- const tops=await nav.locator('button').evaluateAll(bs=>bs.map(b=>Math.round(b.getBoundingClientRect().top)));expect(new Set(tops).size).toBe(1);
- for(const b of await nav.locator('button').all())expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+ const tops=await nav.locator('button:visible').evaluateAll(bs=>bs.map(b=>Math.round(b.getBoundingClientRect().top)));expect(new Set(tops).size).toBe(1);
+ for(const b of await nav.locator('button:visible').all())expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
  await nav.getByRole('button',{name:'上一页'}).click();await expect(page).not.toHaveURL(/[?&]page=/);await page.goBack();await expect(page).toHaveURL(/[?&]page=2/);await expect(nav.locator('[aria-current=page]')).toHaveText('2');
 });
 test('the slash key focuses the search, except while typing',async({page})=>{
