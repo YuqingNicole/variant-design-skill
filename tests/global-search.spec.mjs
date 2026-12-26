@@ -128,3 +128,13 @@ test('collections come back as their own group, linking to the collection page',
  expect((await request.get('/zh/collections/pricing-pages')).status()).toBe(200);
  await link.click();await expect(page).toHaveURL(/\/zh\/collections\/pricing-pages$/);
 });
+
+test('a section title gets its count once a failed reference index loads on a retry, and never says 0',async({page})=>{
+ let blocked=true;await page.route(/\/assets\/rows-[^/]*\.js/,r=>blocked?r.abort():r.continue());
+ await page.goto('/browse/interface?search=global&q=Linear');await hydrated(page);
+ const alert=page.locator('.insp-state[role=alert]');await expect(alert).toBeVisible();
+ await expect(page).not.toHaveTitle(/\(0\)/);
+ await page.evaluate(()=>{document.title='stale'});
+ blocked=false;await alert.getByRole('button').click();
+ await expect(page).toHaveTitle(/\([1-9]\d*\)/);
+});

@@ -181,10 +181,12 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const requestedOpen=useRef(open);
  const openItem=open?referenceOf(open.id):undefined;
  // The prerendered page already carries both; the rules (page-meta.ts) are fetched for a detail or a section, not for the home.
+ // Until a section's index is in, its count is unknown and the prerendered title stays.
+ const titleCount=sectionInfo?count(section):0;
  useEffect(()=>{if(withdrawn)return;let live=true;const put=(title:string,description:string)=>{document.title=title;document.querySelector('meta[name="description"]')?.setAttribute('content',description)};document.documentElement.lang=locales[language].htmlLang;
   if(!openItem&&!sectionInfo)put(t(f.docTitle,language),t(f.pageDescription,language)(total));
-  else void import('./page-meta').then(p=>{if(!live)return;if(openItem)put(p.detailTitle(openItem,language),p.detailDescription(openItem,language));else put(p.sectionTitle(sectionInfo!,count(section),language),p.describe(t(sectionInfo!.intro,language)))},()=>{/* the page keeps the title it has */});
-  return()=>{live=false}},[language,openItem]);
+  else if(openItem||titleCount)void import('./page-meta').then(p=>{if(!live)return;if(openItem)put(p.detailTitle(openItem,language),p.detailDescription(openItem,language));else put(p.sectionTitle(sectionInfo!,titleCount,language),p.describe(t(sectionInfo!.intro,language)))},()=>{/* the page keeps the title it has */});
+  return()=>{live=false}},[language,openItem,titleCount]);
  // With accounts on (src/account.ts) the pack is the signed-in user's; signed out it is empty and saving asks for sign-in.
  // The browser's old pack is imported on the first sign-in (mergePacks), then removed from this browser.
  const account=useAccount(),accounts=account.status!=='off',userId=account.status==='signed-in'?account.user!.id:'';
