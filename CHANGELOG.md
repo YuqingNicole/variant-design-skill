@@ -4,6 +4,7 @@
 
 ### Website
 - Website package `0.19.0`: Anonymous action counts: the site now counts how often four things happen: the install command is copied, a link to the GitHub repository is followed, a link to submit work is followed, and a sponsorship link is followed or an inquiry sent. Each count sends only the action, the page language and the page path; the database keeps hourly totals with no visitor, cookie, IP address or account, and there is still no third-party analytics script. The privacy page describes it. Only the production site counts.
+- Website package `0.19.1`: Page bar on phones: once the feed reaches six pages, the page bar shows only the first, current and last page numbers on a phone, plus the neighbouring one at either end, so it stays on one line.
 
 ## 1.3.0 — 2026-12-26
 

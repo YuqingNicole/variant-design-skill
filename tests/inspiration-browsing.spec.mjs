@@ -47,6 +47,26 @@ test('the curated stream includes every kind on the home (Videos is its own page
  await page.reload();await expect(cards).toHaveCount(1);await expect(page.getByRole('searchbox')).toHaveValue('Raycast');await expect(page).toHaveURL(/topic=saas-home/);
 });
 
+// The library decides how many pages the feed has, so a longer feed is made from the built row list: copies of a home reference are
+// added until it has the wanted number of pages. Everything else is the real page.
+for(const locale of ['zh','en'])test(`with six pages and more, the page bar stays on one line on phones, ${locale}`,async({page})=>{
+ const home=items.filter(i=>!pageOfItem(i)),least=Math.max(6,Math.ceil(home.length/perPage));let pages=least;
+ await page.route(/\/assets\/rows-[^/]+\.js$/,async route=>{const response=await route.fetch(),source=await response.text(),name=source.match(/export\{(\w+) as index\};?\s*$/)?.[1];expect(name).toBeTruthy();
+  const extra=Math.max(0,(pages-1)*perPage+1-home.length);
+  await route.fulfill({response,body:source.replace(/export\{\w+ as index\};?\s*$/,`const copied=${name}.find(r=>r.id===${JSON.stringify(home[0].id)});for(let i=0;i<${extra};i++)${name}.push({...copied,id:copied.id+'-copy-'+i});export{${name} as index};`)})});
+ const nav=page.locator('.insp-pages'),numbers=nav.locator('button[aria-label]:visible');
+ const cases=[least,least+6].flatMap(n=>{const middle=Math.ceil(n/2)+1;return[[n,2,`1 2 ${n}`],[n,middle,`1 ${middle} ${n}`],[n,n,`1 ${n-1} ${n}`]]});
+ for(const [count,at,shown] of cases){
+  pages=count;await page.goto(`${locale==='zh'?'/zh/':'/'}?page=${at}`);await expect(nav.locator('[aria-current=page]')).toHaveText(String(at));
+  for(const width of [390,360]){await page.setViewportSize({width,height:844});const where=`page ${at} of ${count} at ${width}`;
+   expect((await numbers.allTextContents()).join(' '),where).toBe(shown);
+   const boxes=await nav.locator('button:visible').evaluateAll(bs=>bs.map(b=>{const r=b.getBoundingClientRect();return{top:Math.round(r.top),left:r.left,right:r.right,width:r.width,height:r.height}}));
+   expect(boxes.length,where).toBe(shown.split(' ').length+2);expect(new Set(boxes.map(b=>b.top)).size,where).toBe(1);
+   for(const b of boxes){expect(b.left,where).toBeGreaterThanOrEqual(0);expect(b.right,where).toBeLessThanOrEqual(width);expect(Math.min(b.width,b.height),where).toBeGreaterThanOrEqual(44)}}
+ }
+ await page.setViewportSize({width:1440,height:900});expect((await numbers.allTextContents()).join(' ')).toBe(cases.at(-1)[2]);
+});
+
 test('a page opened by address shows its own cards, and on phones the page bar keeps to one line with arrows',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/zh/?page=2');
  const nav=page.locator('.insp-pages');await expect(nav.locator('[aria-current=page]')).toHaveText('2');
