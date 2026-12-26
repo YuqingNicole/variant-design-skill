@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Language } from './direction-engine';
 import { agents, clone, deliver, faq, handoff, installCommand, nav, otherUses, outcomes, prerequisites, prompts, refine, repository, systemChecks, text, verify } from './docs-content';
+import { countEvent } from './tally';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 import { showCases } from './case-visibility';
@@ -27,7 +28,7 @@ function Commands({rows,language}:{rows:[string|Localized,Localized][];language:
 export function DocsGuide({language}:{language:Language}){
  const [agent,setAgent]=useState('codex');const [notice,setNotice]=useState('');const current=agents.find(a=>a.id===agent)!;
  const install=agent==='codex'?installCommand:clone(current.path);const [firstPrompt,checkPrompt,exportPrompt]=[t(prompts.first,language),t(prompts.check,language),t(prompts.integrate,language)];
- async function copy(value:string){try{await navigator.clipboard.writeText(value);setNotice(t(m.copiedRunThisIn,language))}catch{setNotice(t(m.clipboardUnavailableSelectAnd,language))}}
+ async function copy(value:string){try{await navigator.clipboard.writeText(value);if(value===install)countEvent('copy_install_command');setNotice(t(m.copiedRunThisIn,language))}catch{setNotice(t(m.clipboardUnavailableSelectAnd,language))}}
  return <div className="site-shell docs-layout"><aside>{nav.map(([id,l],i)=><a key={id} href={`#${id}`}>{id==='faq'?'—':`0${i}`} / {t(l,language)}</a>)}</aside><div className="content-reading">
  <section id="before"><h2>{t(text.before,language)}</h2><ul>{prerequisites.map(p=><li key={p.en}>{t(p,language)}</li>)}</ul></section>
  <section id="install"><h2>{t(text.install,language)}</h2><p>{t(text.installIntro,language)}</p><div className="docs-tabs" role="group" aria-label={t(m.chooseYourAgent,language)}>{agents.map(a=><button key={a.id} aria-pressed={agent===a.id} onClick={()=>setAgent(a.id)}>{a.label||(t(m.otherAgents,language))}</button>)}</div><textarea readOnly aria-label={t(m.installCommand,language)} value={install} rows={3}/><button className="content-button" onClick={()=>copy(install)}>{t(m.copyInstallCommand,language)}</button><p>{t(current.note,language)}</p><h3>{t(text.confirm,language)}</h3><p>{t(text.confirmNode,language)}</p><textarea readOnly aria-label={t(m.checkCommand,language)} value={verify(current.path,language==='zh')} rows={2}/><p>{t(text.confirmPrompt,language)}</p><textarea readOnly aria-label={t(m.checkPrompt,language)} value={checkPrompt} rows={2}/><button className="content-button" onClick={()=>copy(checkPrompt)}>{t(m.copyCheckPrompt,language)}</button><p className="content-link"><a href={`${repository}#installation`} target="_blank" rel="noreferrer">{t(m.repositoryInstallationNotes,language)}</a></p></section>

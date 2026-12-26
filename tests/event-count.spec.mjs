@@ -1,0 +1,87 @@
+import {test,expect} from '@playwright/test';
+import {spawn} from 'node:child_process';
+// Anonymous event counts (website/src/tally.ts): the real site served by Vite with a stand-in Supabase address, once with
+// counting on as in the production build and once as development leaves it. Nothing here reaches Supabase or GitHub.
+const serve=async counting=>{
+ const script=`import {createServer} from 'vite';const s=await createServer({cacheDir:'node_modules/.vite-events',logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false}${counting?",define:{__COUNT_EVENTS__:'true'}":''}});await s.listen();console.log('ready '+s.httpServer.address().port);`;
+ // VERCEL_ENV=production on both: the development server must stay silent even then.
+ const child=spawn(process.execPath,['--input-type=module','-e',script],{cwd:'../website',env:{...process.env,VERCEL_ENV:'production',VITE_SUPABASE_URL:'https://fake.supabase.test',VITE_SUPABASE_ANON_KEY:'public-anon-key'},stdio:['ignore','pipe','inherit']});
+ const port=await new Promise((resolve,reject)=>{let out='';child.stdout.on('data',d=>{out+=d;const m=out.match(/ready (\d+)/);if(m)resolve(m[1])});child.on('exit',c=>reject(new Error('vite exited '+c)))});
+ return {base:`http://127.0.0.1:${port}`,stop:()=>child.kill()};
+};
+let live,dev;
+test.beforeAll(async()=>{test.setTimeout(90000);live=await serve(true);dev=await serve(false)});
+test.afterAll(()=>{live?.stop();dev?.stop()});
+test.describe.configure({timeout:90000});
+const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
+// Every request to the counter, as sent. Links are stopped after the page's own listeners ran, so no test leaves the site.
+async function record(context,page,{status=204}={}){
+ const sent=[];
+ await context.route(/^https:\/\//,r=>r.abort());
+ await context.route(/\/rpc\/count_event$/,async r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:cors});sent.push({url:q.url(),body:q.postDataJSON(),headers:await q.allHeaders()});return status?r.fulfill({status,headers:cors,body:''}):r.abort()});
+ await context.route(/\/rpc\/submit_sponsor_inquiry$/,r=>r.fulfill({status:204,headers:cors,body:''}));
+ await page.addInitScript(()=>addEventListener('click',e=>{if(e.target.closest?.('a[href]:not([href^="#"])'))e.preventDefault()}));
+ return sent;
+}
+const open=async(page,url)=>{await page.goto(url);await expect(page.locator('nav.site-tabbar')).toBeAttached({timeout:60000})};
+const events=sent=>sent.map(s=>[s.body.p_event,s.body.p_language,s.body.p_path]);
+const github='.site-footer a[href="https://github.com/YuqingNicole/variant-design-skill"]';
+
+test('each action sends one count that carries only the event, the language and the path',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);await context.addCookies([{name:'probe',value:'1',url:'https://fake.supabase.test'}]);
+ const sent=await record(context,page),expected=[];
+ const step=async(name,act,...rows)=>{await act();expected.push(...rows);await expect.poll(()=>events(sent),name).toEqual(expected)};
+ // Signed in: the count must still go out without the session.
+ await page.addInitScript(()=>localStorage.setItem('sb-fake-auth-token',JSON.stringify({access_token:'secret-session',user:{id:'user-1',email:'reader@example.test'}})));
+ await open(page,live.base+'/?q=secret#private');
+ await step('home: install command',async()=>{await page.locator('.site-connect').click();await page.locator('.connect-copy').first().click()},['copy_install_command','en','/']);
+ await page.locator('.connect-copy').nth(1).click();await expect(page.locator('.connect-status')).toContainText('prompt');await page.keyboard.press('Escape');
+ await step('home: GitHub',()=>page.locator(github).click(),['github_click','en','/']);
+ await step('home: submit',()=>page.locator('.site-nav-links a[href="/submit"]').click(),['submit_cta','en','/']);
+ await step('home: sponsor',()=>page.locator('.site-footer a[href="/sponsor"]').click(),['sponsor_cta','en','/']);
+ await open(page,live.base+'/zh/docs/install');
+ await step('docs: install command',()=>page.getByRole('button',{name:'复制安装命令'}).click(),['copy_install_command','zh','/docs/install']);
+ await open(page,live.base+'/zh/skills');
+ const code=page.locator('.skills-aside code');
+ // Another skill's command is not ours to count; our own, selected and copied by hand, is.
+ await code.nth(1).selectText();await page.keyboard.press('ControlOrMeta+c');
+ await step('skills: install command by hand',async()=>{await code.first().selectText();await page.keyboard.press('ControlOrMeta+c')},['copy_install_command','zh','/skills']);
+ await open(page,live.base+'/zh/submit');
+ await page.locator('.site-nav-links a[href="/zh/submit"]').click();
+ await step('submit: GitHub form',()=>page.locator('a[href$="/issues/new/choose"]').click(),['submit_cta','zh','/submit']);
+ await open(page,live.base+'/zh/privacy');await page.locator('.privacy-page a[href$="/issues/new"]').click();
+ await open(page,live.base+'/zh/sponsor');
+ await step('sponsor: call to action',()=>page.locator('.home-action-primary[href="#inquiry"]').first().click(),['sponsor_cta','zh','/sponsor']);
+ await page.getByLabel('品牌').fill('Acme');await page.getByLabel('回复邮箱').fill('team@acme.test');await page.getByLabel('想介绍的产品网址').fill('https://acme.test');await page.getByLabel('想怎么合作、希望的时间').fill('下个月');
+ await step('sponsor: inquiry sent',()=>page.getByRole('button',{name:'发送咨询'}).click(),['sponsor_cta','zh','/sponsor']);
+ await page.waitForTimeout(300);expect(events(sent),'nothing else was counted').toEqual(expected);
+ for(const {url,body,headers} of sent){
+  expect(url).toBe('https://fake.supabase.test/rest/v1/rpc/count_event');
+  expect(Object.keys(body).sort()).toEqual(['p_event','p_language','p_path']);
+  expect(headers.apikey).toBe('public-anon-key');
+  for(const name of ['cookie','authorization','referer','x-client-info'])expect(headers[name],name).toBeUndefined();
+  expect(JSON.stringify([body,headers])).not.toMatch(/secret|private|user-1|reader@|acme/i);
+ }
+});
+
+test('an unusual address is counted as /other, never sent',async({page,context})=>{
+ const sent=await record(context,page);await open(page,live.base+'/reader@example.test');await page.locator(github).click();
+ await expect.poll(()=>events(sent)).toEqual([['github_click','en','/other']]);
+});
+
+test('a failing counter changes nothing on the page',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ for(const status of [500,0]){
+  const sent=await record(context,page,{status});await open(page,live.base+'/docs/install');
+  await page.getByRole('button',{name:'Copy install command'}).click();await expect(page.locator('.docs-notice')).toContainText('Copied');
+  await expect.poll(()=>sent.length).toBe(1);await context.unrouteAll();
+ }
+ expect(errors).toEqual([]);
+});
+
+test('development sends no counts',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);const sent=await record(context,page);
+ await open(page,dev.base+'/docs/install');await page.getByRole('button',{name:'Copy install command'}).click();await expect(page.locator('.docs-notice')).toContainText('Copied');
+ for(const link of [github,'.site-nav-links a[href="/submit"]','.site-footer a[href="/sponsor"]'])await page.locator(link).click();
+ await page.waitForTimeout(500);expect(sent).toEqual([]);
+});

@@ -3,6 +3,7 @@ import { t, type Localized } from './i18n/localized';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
 import { sendInquiry } from './sponsor-inquiry';
+import { countEvent } from './tally';
 const m={
  brand:{zh:'品牌',en:'Brand'},
  name:{zh:'你的名字（可不填）',en:'Your name (optional)'},
@@ -29,7 +30,7 @@ export function SponsorInquiry({github}:{github:string}){
   // A hidden field people never see; scripts that fill every field get a quiet "received" and nothing is stored.
   if(get('website')){setStatus('sent');return}
   setStatus('sending');
-  try{await sendInquiry({brand:get('brand'),contact_name:get('name'),email:get('email'),product_url:get('url'),message:get('message'),language});setStatus('sent')}
+  try{await sendInquiry({brand:get('brand'),contact_name:get('name'),email:get('email'),product_url:get('url'),message:get('message'),language});countEvent('sponsor_cta');setStatus('sent')}
   catch{setStatus('failed')}
  };
  if(!ready)return <div className="home-actions"><a className="home-action-primary" href={github} target="_blank" rel="noreferrer">{l('github')}</a></div>;

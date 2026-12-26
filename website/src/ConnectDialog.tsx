@@ -3,6 +3,7 @@ import type { Language } from './direction-engine';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 import { installCommand, prompts, repository } from './docs-content';
+import { countEvent } from './tally';
 
 // Styles are in connect.css, loaded with the other site styles (site-styles.ts) so no stylesheet is added by this lazy chunk.
 // "Connect" in the header: pick an agent, copy one command, paste one prompt. The commands are the README's (Claude Code plugin
@@ -31,7 +32,7 @@ export default function ConnectDialog({language,onClose}:{language:Language;onCl
  const [notice,setNotice]=useState('');
  useEffect(()=>{const d=ref.current;if(d&&!d.open)d.showModal()},[]);
  const current=agents.find(a=>a.id===agent)!;
- async function copy(value:string,what:string){try{await navigator.clipboard.writeText(value);setNotice(`${t(m.copied,language)}: ${what}`)}catch{setNotice(t(m.manual,language))}}
+ async function copy(value:string,what:string){try{await navigator.clipboard.writeText(value);if(value===current.command)countEvent('copy_install_command');setNotice(`${t(m.copied,language)}: ${what}`)}catch{setNotice(t(m.manual,language))}}
  return <dialog ref={ref} className="connect-dialog" aria-labelledby="connect-title" onClose={onClose} onClick={e=>{if(e.target===ref.current)ref.current?.close()}}>
   <button type="button" className="account-close" onClick={()=>ref.current?.close()} aria-label={t(m.close,language)}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round"/></svg></button>
   <h2 id="connect-title">{t(m.title,language)}</h2>
