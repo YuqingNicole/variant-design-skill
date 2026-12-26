@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, searchCollections, splitReferences } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, searchCollections, splitReferences, collectionMemberships, publishedRows } from './inspiration-split.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
@@ -193,4 +193,12 @@ test('the search index lists the published collections, found by title or intro 
   const pricing = all.find(c => c.href === '/collections/pricing-pages');
   assert.deepEqual(pricing.draft, ['en']);
   assert.equal(searchGuides(all, 'pricing', { locale: 'en', drafts: false }).some(h => h.item === pricing), false);
+});
+
+test('a published authorized submission gets its collection links too; a withdrawn one does not', () => {
+  const like = split.index.find(r => r.id === 'linear'), registry = ['published', 'withdrawn'].map(status => ({ ...like, id: `sub-${status}`, status }));
+  const facets = { ...library.facets, 'sub-published': library.facets.linear, 'sub-withdrawn': library.facets.linear };
+  const { zh, en } = collectionMemberships(publishedRows(split.index, registry), facets, false);
+  assert.ok(zh.of.linear.length > 0);
+  for (const m of [zh, en]) { assert.deepEqual(m.of['sub-published'], m.of.linear); assert.equal(m.of['sub-withdrawn'], undefined); }
 });

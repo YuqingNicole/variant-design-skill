@@ -1653,6 +1653,8 @@ test('a detail page links its collections, browse pages and the footer link the 
   await page.setViewportSize({width:390,height:844});await page.goto(`${prefix}/inspiration/linear`);await hydrated(page);
   const link=page.locator(`.insp-collections a[href="${prefix}/collections/dark-websites"]`);await expect(link).toHaveText(prefix?'深色网站设计灵感':'Dark website design examples');
   expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  // A shared address that carries a feed parameter shows the same links.
+  await page.goto(`${prefix}/inspiration/linear?sort=name`);await hydrated(page);await expect(link).toBeVisible();
   await page.setViewportSize({width:1280,height:900});await link.click();await expect(page).toHaveURL(new RegExp(`${prefix}/collections/dark-websites$`));
  }
 });

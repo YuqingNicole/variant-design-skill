@@ -160,8 +160,11 @@ function CopyLink({path,locale}:{path:string;locale:Locale}){const l=(k:keyof ty
 function StageVideo({media,alt,url,locale,vtn,fallback}:{media:VideoMedia;alt:string;url:string;locale:Locale;vtn:string;fallback:ReactNode}){const l=(k:keyof typeof screen)=>t(screen[k],locale);const [state,setState]=useState<'loading'|'ready'|'failed'>('loading');
  return <div className="insp-stage" data-state={state} style={{viewTransitionName:vtn}}><XVideo media={media} alt={alt} controls onReady={()=>setState('ready')} onFail={()=>setState('failed')} fallback={fallback}/>
   {state!=='ready'&&<p className="insp-stage-note" role="status">{state==='failed'?<>{l('stageFailed')} <a href={url} target="_blank" rel="noreferrer">{t(m.visit,locale)}</a></>:l('stageLoading')}</p>}</div>}
-export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search);if(p.get('search')==='global'&&p.get('q'))return loadIndex().catch(()=>{});if(p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1)return ensureAll();
- if(route.startsWith('/browse/'))return loadIndex().then(()=>ensure(references.filter(r=>sectionOf(r)===route.slice(8)).map(r=>r.id)),()=>{});if(route.startsWith('/inspiration/'))return Promise.all([ensure([route.slice(13)]),loadDetailMedia()]).then(()=>{});
+export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search),whole=p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1;
+ // A detail needs its parts (DetailMedia.tsx) whatever feed parameters its address carries.
+ if(route.startsWith('/inspiration/'))return Promise.all([whole?ensureAll():ensure([route.slice(13)]),loadDetailMedia()]).then(()=>{});
+ if(p.get('search')==='global'&&p.get('q'))return loadIndex().catch(()=>{});if(whole)return ensureAll();
+ if(route.startsWith('/browse/'))return loadIndex().then(()=>ensure(references.filter(r=>sectionOf(r)===route.slice(8)).map(r=>r.id)),()=>{});
  // The home renders from its summary (reference-library.ts) unless the first render lists more: a saved pack, or an authorized submission the summary does not order.
  let saved=false;try{saved=Boolean(localStorage.getItem(packKey))}catch{/* no storage, no pack */}
  return Promise.all([useCards(locale),saved||authorizedReferences.length?loadIndex().catch(()=>{}):undefined]).then(()=>{})}

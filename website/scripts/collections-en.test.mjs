@@ -70,8 +70,11 @@ test('English collection pages show no draft reference: not its note, not its li
   const pages = await production(), drafts = references.filter(isDraft); assert.ok(drafts.length > 0);
   for (const route of ['/collections', ...en.map(c => `/collections/${c.slug}`)]) { const html = pages.get(route), links = new Set(hrefs(html)), text = decode(html.slice(html.indexOf('<h1'), html.indexOf('<footer')).replace(/<[^>]+>/g, '\n'));
     for (const r of drafts) { assert.ok(!links.has(`/inspiration/${r.id}`), `${route}: ${r.id}`); assert.ok(!text.includes(r.focus.en) && !text.includes(r.application.en), `${route}: draft text of ${r.id}`); }
-    assert.ok(!text.includes('lang="zh-CN"') && !html.includes('collection-draft'), route); }
-  for (const c of en) { const html = pages.get(`/collections/${c.slug}`); for (const v of [c.title.en, c.intro.en, c.criteria.en]) assert.ok(decode(html).includes(v), `${c.slug}: ${v}`); }
+    assert.ok(!html.slice(html.indexOf('<h1'), html.indexOf('<footer')).includes('lang="zh-CN"') && !html.includes('collection-draft'), route); }
+  // Each card holds its own reference's English note.
+  for (const c of en) { const html = pages.get(`/collections/${c.slug}`);
+    for (const id of c.items) { const card = decode(html.split(`class="collection-card" href="/inspiration/${id}"`)[1].split('</a>')[0].split('class="collection-title"')[1]); assert.ok(card.includes(byId.get(id).focus.en), `${c.slug}: ${id}`); }
+    for (const v of [c.title.en, c.intro.en, c.criteria.en]) assert.ok(decode(html).includes(v), `${c.slug}: ${v}`); }
 });
 
 test('a detail page links exactly the published collections it is in, in both languages, and the browse pages and footer link the index', async () => {

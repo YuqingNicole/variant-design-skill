@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { importTs } from './ts-module.mjs';
 import { rankLibrary, readScores } from './library-rank.mjs';
+import { readRegistry } from './reference-records.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 const { groupLeads, landscape, pageSize, perPage } = await importTs(path.join(src, 'feed-groups.ts'));
@@ -116,6 +117,8 @@ export const searchCollections = (items, facets, showDrafts) => { const english 
 }); };
 // The collections each reference is in, per language, for its detail page (src/DetailLinks.tsx): only what that language publishes.
 export const collectionMemberships = (items, facets, showDrafts) => Object.fromEntries(Object.keys(cardLocales).map(l => [l, memberships(visibleCollections(facets, items.filter(listedIn(l, showDrafts)), showDrafts), l)]));
+// What the collection pages list from: the index and the published authorized submissions (src/reference-library.ts withIndex).
+export const publishedRows = (index, registry = readRegistry()) => [...index, ...registry.filter(r => r.status === 'published')];
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
@@ -133,7 +136,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
       if (what === 'rows') return indexSource(s.index);
       if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};export const collections=${JSON.stringify(searchCollections(s.items, s.facets, showDrafts))};`;
-      if (what === 'collections') return `export const memberships=${JSON.stringify(collectionMemberships(s.index, s.facets, showDrafts))};`;
+      if (what === 'collections') return `export const memberships=${JSON.stringify(collectionMemberships(publishedRows(s.index), s.facets, showDrafts))};`;
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.
