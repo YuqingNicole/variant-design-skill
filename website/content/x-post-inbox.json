@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T03:35:49.540Z",
+  "updatedAt": "2026-12-26T05:20:00.000Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -28046,6 +28046,58 @@
         "reason": "Score 38/45 → accept. Weakest: clarity 4 (the shrunken dates and paid ticks beside the icons are tiny); interaction 4 (only going forward is shown).",
         "input": "5-second video at 1080x1080: a sheet of frames at 4 per second over the whole video, plus 10 per second from 1.2 s to 3.2 s for the page turn; no audio track",
         "by": "owner pick 2026-12-23, scored against the screening-rubric.mjs product rubric (rubricFor: Interaction with a calendar control)"
+      }
+    },
+    {
+      "id": "2136475941530648888",
+      "url": "https://x.com/unvalley_/status/2136475941530648888",
+      "handle": "unvalley_",
+      "author": "unvalley",
+      "publishedAt": "2026-12-25",
+      "likes": 742,
+      "capturedAt": "2026-12-26T05:20:00.000Z",
+      "query": "maintainer add (2026-12-26)",
+      "status": "published",
+      "entry": "x-unvalley_-648888",
+      "reviewedAt": "2026-12-26",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-26 (stored without the ?Dk=…&s=46 share parameters). unvalley shows a feature of their own app: the bio links ephe.app, and the open-source repository github.com/unvalley/ephe has the same card in pull request #150 by unvalley (merged 2026-12-25), which names the four paintings (three by Monet, one by Van Gogh) and says they are in the public domain. A clean render of the interface with no audio, not filmed, so design-motion, not the Videos tab. No ai flag: the pictures are existing paintings redrawn as characters by code, and nothing in the post, frames or pull request says generative AI made them. Not an ad: one sentence, no link, price or pitch. No fan IP and no real-person likeness (the poppy field has small painted walkers).",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 37,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 5,
+            "reason": "The hours and minutes left are the largest and darkest text, the clock time is smaller and muted, and the ruler shows the same fact as a length; only the hour labels are faint."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The ruler hangs from the painting's edge, text and ticks share one margin, and the characters fill in smoothly after each change of painting; the small pictures look soft and oversharpened in the moment before the characters arrive."
+          },
+          "interaction": {
+            "score": 3,
+            "reason": "Picture, ruler, marker and figures all move together, so the time of day reads at a glance; but it is a display that the clip runs through a day, with no control or user action shown."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Four very different paintings read as one set because they share the character grid, crop and layout; it is a single card, so there is little to compare."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: an ambient picture for the part of the day over an exact ruler and figure."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "Famous paintings redrawn as moving characters, matched to the hour, are a treatment we have not seen for a time-left display."
+          }
+        },
+        "at": "2026-12-26T05:20:00.000Z",
+        "reason": "Score 37/45 → accept. Weakest: interaction 3 (a display that the clip runs through a day, with no user action shown); craft 4 (the small pictures look soft before the characters arrive).",
+        "input": "13-second video at 1080x1080: sheets of frames at 2 per second over the whole video, plus 8 per second from 1.3 s to 3.3 s for the change from sunrise to poppy field; no audio track",
+        "by": "owner pick 2026-12-26, scored against the screening-rubric.mjs product rubric (rubricFor: Interaction with a widget)"
       }
     }
   ]

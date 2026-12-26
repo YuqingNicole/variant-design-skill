@@ -17148,6 +17148,43 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://mindsparklemag.com/website/meysam-motazedi"
+  },
+  {
+    "id": "x-unvalley_-648888",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
+    "name": "Ephe time-left card: a painting for each part of the day",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/unvalley_/status/2136475941530648888",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：在 Markdown 应用 Ephe 里，把“今天还剩多少时间”做成一张会随时辰换画的小卡片。素材：①上半是名画，莫奈的《日出·印象》《虞美人》《黄昏的圣乔治马焦雷》和梵高的《星月夜》，依次对应清晨、白天、傍晚、夜里；②画的下沿挂着 00–24 的刻度尺；③底部等宽字写“16h 40m left”，右侧小字是当前时刻。手法：画面叠一层固定网格的 ASCII 字符，浅色画暗处字符密，深色画亮处字符密；换画时先露出画，字符再逐片长出来，之后原地变化，水面和星光像在动。尺上过去的刻度变灰，青色游标标出此刻，数字同步更新。13 秒演示，无声。",
+      "en": "Idea: In the Markdown app Ephe, turn \"how much of today is left\" into a small card whose painting changes with the hour. Elements: ① a painting on top: Monet's sunrise, poppy field and Venice dusk, then Van Gogh's Starry Night; ② a 00–24 ruler hung from its lower edge; ③ \"16h 40m left\" in monospace, the clock time small at right. Technique: a fixed grid of ASCII characters covers the picture, denser in the darks of the light paintings and the lights of the dark ones; a new painting shows first, then characters fill in and change in place, so water and stars seem to move. Past ticks turn grey, a cyan marker shows now, and the figures follow. A silent 13 s demo."
+    },
+    "application": {
+      "zh": "待办、专注和日历类应用的时间提示：让画面的明暗和题材说出现在是什么时候，准确的剩余时间交给下面的刻度尺和数字",
+      "en": "Time cues in to-do, focus and calendar apps: let the picture's light and subject say what part of the day it is, and leave the exact time to a ruler and figures"
+    },
+    "publisher": "unvalley (@unvalley_)",
+    "kind": "social-post",
+    "designer": "unvalley (@unvalley_)",
+    "checkedAt": "2026-12-26",
+    "addedAt": "2026-12-26T05:20:00.000Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2136475941530648888",
+      "author": "unvalley",
+      "handle": "unvalley_",
+      "date": "2026-12-25",
+      "lang": "en",
+      "text": "My markdown app now shows the time left today with art.",
+      "hasMedia": true
+    }
   }
 ];
 
