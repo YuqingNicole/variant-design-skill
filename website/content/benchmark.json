@@ -5269,6 +5269,66 @@
         "link": "https://pierre.io/",
         "title": "Pierre"
       }
+    },
+    {
+      "id": "x-2131110226674016677",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-14 (25/40), below the reject line since #519, and rejected by the owner: Go Harder: an underdog boxer's grind",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2131110226674016677",
+        "url": "https://x.com/byaiden_vu/status/2131110226674016677",
+        "handle": "byaiden_vu",
+        "likes": 75
+      }
+    },
+    {
+      "id": "x-2131950906929541572",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-14 (26/40), below the reject line since #519, and rejected by the owner: GHOSTLINE Episode 1",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2131950906929541572",
+        "url": "https://x.com/MiraMusic_AI/status/2131950906929541572",
+        "handle": "MiraMusic_AI",
+        "likes": 441
+      }
+    },
+    {
+      "id": "x-2132159777975292329",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-14 (27/40), below the reject line since #519, and rejected by the owner: NOOK: The Raccoon Boss Deal",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2132159777975292329",
+        "url": "https://x.com/MetacoGen/status/2132159777975292329",
+        "handle": "MetacoGen",
+        "likes": 63
+      }
+    },
+    {
+      "id": "x-2129009812599939127",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by design and motion batch 8 (#478) (31/45), below the reject line since #519, and rejected by the owner: Procedural IK house centipede",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2129009812599939127",
+        "url": "https://x.com/KarimBeyrouti/status/2129009812599939127",
+        "handle": "KarimBeyrouti",
+        "likes": 485
+      }
     }
   ]
 }

@@ -18,7 +18,7 @@ import { RUBRICS, BANDS, STILL_INPUT, rubricBlock, answerBlock, screen, builderH
 import * as xp from './x-publish.mjs';
 import * as tp from './threads-publish.mjs';
 import { parsePostUrl, fromOembed } from './x-post.mjs';
-import { pickMedia, pickPhoto, syndicationToken } from './x-media.mjs';
+import { pickMedia, pickPhoto, postMedia } from './x-media.mjs';
 import { parsePreview } from './link-preview.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -43,15 +43,6 @@ async function fetchJson(url) {
   const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`${res.status} from ${new URL(url).host}`);
   return res.json();
-}
-// X's embed endpoint has answered 403 for every post since 2026-12-21 (docs/research/2026-12-21-design-motion-batch-11.md). The public
-// fxtwitter API lists the same video.twimg.com and pbs.twimg.com addresses; this puts its answer in the shape pickMedia reads.
-export function fromFxtwitter(json) {
-  const all = json.tweet?.media?.all ?? [];
-  return { mediaDetails: all.map(m => ({ type: m.type === 'gif' ? 'animated_gif' : m.type, media_url_https: m.type === 'photo' ? m.url : m.thumbnail_url, original_info: { width: m.width, height: m.height }, ...(m.type === 'photo' ? {} : { video_info: { variants: m.variants ?? [{ url: m.url, content_type: 'video/mp4' }] } }) })) };
-}
-async function postMedia(id) {
-  try { return await fetchJson(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=en&token=${syndicationToken(id)}`); } catch { return fromFxtwitter(await fetchJson(`https://api.fxtwitter.com/status/${id}`)); }
 }
 // The pictures of a photo post on one sheet: the one the item names (`candidate.photo`), else the first four.
 async function pictureSheet(urls, dir) {

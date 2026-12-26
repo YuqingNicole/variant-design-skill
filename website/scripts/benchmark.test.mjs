@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE, fromFxtwitter, rescore } from './benchmark.mjs';
-import { pickMedia, pickPhoto } from './x-media.mjs';
+import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE, rescore } from './benchmark.mjs';
+import { pickMedia, pickPhoto, fromFxtwitter } from './x-media.mjs';
 import { VETOES, CALIBRATION, RUBRICS, familyOf } from './screening-rubric.mjs';
 
 const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/benchmark.json');
@@ -12,7 +12,7 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [184, 54, 86]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [185, 54, 89]);
   // Design-motion batch 9 (#494, owner 2026-12-16): 雪 accepted from the held accepts; the other five held accepts and the nine review-band rows rejected.
   assert.deepEqual(['held accepts', 'review band'].map(b => items.filter(i => i.labelSource === `owner 2026-12-16 (${b}, design-motion batch 9)`).map(i => i.label).sort().join()), ['accept,reject,reject,reject,reject,reject', Array(9).fill('reject').join()]);
   // Design-motion batch 10 (#497, owner 2026-12-16): 煮るヴァーナ and 恍惚 accepted from the held accepts, the other four rejected; the published
@@ -42,6 +42,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // Owner 2026-12-25 (#516 gallery run, applied in #517): all five held sites rejected.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-25 (review band, #516 gallery run)').map(i => [i.candidate.title, i.rubric, i.label, i.labelStatus]).sort(), ['Filip Zrnzević', 'Greenlock', 'Híbrido', 'One. by Humanise Digital', 'Tom Mussak'].map(t => [t, 'design', 'reject', 'confirmed']));
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-26 (review band, #517 re-capture)').map(i => [i.id, i.label, i.labelStatus]), [['site-csswinner-shiki-v2-4cs-ad-co-jp', 'reject', 'confirmed'], ['site-siiimple-pierre-io', 'reject', 'confirmed']]);
+  // Owner 2026-12-26: the four X rows held under the old thresholds, all under the reject lines of #519.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-26 (review band, held under the old thresholds)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus]), [['byaiden_vu', 'video'], ['MiraMusic_AI', 'video'], ['MetacoGen', 'video'], ['KarimBeyrouti', 'design']].map(r => [...r, 'reject', 'confirmed']));
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
@@ -138,7 +140,7 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
   const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen',
-    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern', 'fatboypink', 'Kashiko_AIart', 'hero_you__key', '__Ozioma']);
+    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern', 'fatboypink', 'Kashiko_AIart', 'hero_you__key', '__Ozioma', 'MiraMusic_AI']);
   for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.
