@@ -1461,9 +1461,9 @@ test('a reference page names where it sits, links up to five like it and the ins
   await page.goto(path);
   await expect(page.locator('.insp-crumbs a').first()).toHaveText(home);
   await expect(page.locator('.insp-crumbs a').nth(1)).toHaveAttribute('href',/\/browse\/web$/);
-  const links=page.locator('.insp-related li a');
+  const links=page.locator('.insp-related:not(.insp-topic) li a');
   expect(await links.count()).toBeGreaterThanOrEqual(3);expect(await links.count()).toBeLessThanOrEqual(5);
-  await expect(page.locator('.insp-related h2')).toHaveText(related);
+  await expect(page.locator('.insp-related:not(.insp-topic) h2')).toHaveText(related);
   for(const href of await links.evaluateAll(a=>a.map(x=>x.getAttribute('href'))))expect(href).not.toMatch(/inspiration\/linear$/);
   await expect(page.locator('.insp-yours a')).toHaveAttribute('href',install);
  }
@@ -1627,6 +1627,34 @@ test('a collection page on a phone shows its own channel in the strip', async ({
  await expect.poll(()=>page.evaluate(()=>{const s=document.querySelector('.collection-channels > div').getBoundingClientRect(),a=document.querySelector('.collection-channels a[aria-current="page"]').getBoundingClientRect();return a.left>=s.left-1&&a.right<=s.right+1})).toBe(true);
  expect(await page.evaluate(()=>[scrollY,document.documentElement.scrollWidth<=innerWidth])).toEqual([0,true]);
  await ctx.close();
+});
+
+// English collections (2026-12-27): once the script runs, the page keeps the prerendered heading, criteria, count and title, on its own
+// route chunk; and a detail page and the browse pages lead to the collections in both languages.
+test('collection pages keep their prerendered copy and list after hydration, in both languages and at phone width', async ({browser,request})=>{
+ for(const [prefix,width] of [['',1440],['',390],['/zh',390]]){
+  const ctx=await browser.newContext({viewport:{width,height:900}}),page=await ctx.newPage(),route=`${prefix}/collections/bento-grid-layouts`,html=await (await request.get(route)).text();
+  await page.goto(route);await hydrated(page);
+  const cards=page.locator('.collection-feed .collection-card'),count=html.match(/class="collection-card"/g).length;
+  await expect(cards).toHaveCount(count);await expect(page).toHaveTitle(new RegExp(prefix?`^${count} 个便当格`:`^${count} bento grid layout examples`));
+  await expect(page.locator('h1')).toHaveText(prefix?'便当格布局设计灵感':'Bento grid layout examples');
+  await expect(page.locator('.collection-criteria')).toContainText(prefix?'收录标准：':'What is included: Pages that use a bento grid');
+  await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href',/[^h]\/collections\/bento-grid-layouts$/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await ctx.close();
+ }
+});
+test('a detail page links its collections, browse pages and the footer link the index, and the home loads no collection code', async ({page})=>{
+ const scripts=[];page.on('request',r=>{if(/\/assets\/(CollectionPage|DetailMedia)-/.test(r.url()))scripts.push(r.url())});
+ for(const prefix of ['','/zh']){
+  scripts.length=0;await page.goto(prefix||'/');await hydrated(page);expect(scripts).toEqual([]);
+  await expect(page.locator(`.site-footer a[href="${prefix}/collections"]`)).toHaveCount(1);
+  await page.goto(`${prefix}/browse/web`);await hydrated(page);await expect(page.locator(`.insp-links a[href="${prefix}/collections"]`)).toBeVisible();
+  await page.setViewportSize({width:390,height:844});await page.goto(`${prefix}/inspiration/linear`);await hydrated(page);
+  const link=page.locator(`.insp-collections a[href="${prefix}/collections/dark-websites"]`);await expect(link).toHaveText(prefix?'深色网站设计灵感':'Dark website design examples');
+  expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await page.setViewportSize({width:1280,height:900});await link.click();await expect(page).toHaveURL(new RegExp(`${prefix}/collections/dark-websites$`));
+ }
 });
 
 // A published decision topic (website/src/topics.ts, approved in Chinese 2026-12-10): approaches, examples with diagrams and use / avoid,

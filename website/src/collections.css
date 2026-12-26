@@ -3,6 +3,7 @@
    cards with the cover on top, a two-line title and the source underneath. The covers keep their media's shape. */
 .collection-hero{padding-bottom:64px}
 .collection-intro{max-width:680px;color:var(--site-muted);line-height:1.75;font-size:16px;margin:0}
+.collection-page .collection-hero .collection-criteria{max-width:680px;margin:var(--space-3) 0 0;font-size:14px;line-height:1.6;color:var(--site-muted)}
 .collection-more{display:none}
 .collection-channels{position:sticky;top:0;z-index:5;background:var(--site-paper);margin-bottom:48px}
 .collection-channels>.site-shell,.collection-channels>div{border-bottom:1px solid var(--site-line)}

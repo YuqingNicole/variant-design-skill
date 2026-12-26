@@ -79,6 +79,7 @@ test('title rules', () => {
   assert.equal(meta.sectionTitle({ title: { zh: '网站灵感', en: 'Website inspiration' } }, 24, 'en'), 'Website inspiration (24) — Variant Design');
   const c = (en, zh = '深色网站设计灵感') => ({ title: { en, zh } });
   assert.equal(collectionTitle(c('Dark website design inspiration'), 24, 'en'), '24 dark website design examples — Variant Design');
+  assert.equal(collectionTitle(c('Dark website design examples'), 24, 'en'), '24 dark website design examples — Variant Design');
   assert.equal(collectionTitle(c('AI product website design inspiration', 'AI 产品网站设计灵感'), 24, 'en'), '24 AI product website design examples — Variant Design');
   assert.equal(collectionTitle(c('', 'AI 产品网站设计灵感'), 24, 'zh'), '24 个 AI 产品网站设计案例 — Variant Design');
   assert.equal(collectionTitle(c('Landing pages with the product UI in the hero'), 9, 'en'), '9 landing pages with the product UI in the hero');

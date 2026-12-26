@@ -84,7 +84,7 @@ test('a draft topic page is noindex with no canonical and no sitemap line; a rea
 // Production as the prerender runs it: English for the topic was rendered but is a draft, so it is dropped before renderSite.
 test('production publishes the pricing topic in Chinese only: self canonical, no hreflang, one sitemap line', async () => {
   const { englishDraftRoutes } = await importTs(path.join(here, '../src/collections.ts')), route = '/collections/saas-pricing-page-examples';
-  const english = withoutDrafts({ [route]: '<main><h1>SaaS pricing page examples</h1></main>' }, englishDraftRoutes([pricing]));
+  const english = withoutDrafts({ [route]: '<main><h1>SaaS pricing page examples</h1></main>' }, englishDraftRoutes([], [], [pricing]));
   assert.deepEqual(english, {});
   const pages = renderSite([], template, 'https://example.test', references, { topics: visibleTopics(real, false), rendered: { [route]: '<main><h1>SaaS 定价页</h1></main>' }, english });
   const zh = pages.get(`/zh${route}`);

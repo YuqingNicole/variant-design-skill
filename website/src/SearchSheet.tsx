@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
-import { showDrafts, isDraft } from './i18n/translations';
+import { showDrafts } from './i18n/translations';
 import type { Locale } from './i18n/locales';
 import { referencesFor, loadedReferences } from './reference-library';
 import { logSearch, topSearches, type Trending } from './search-stats';
@@ -55,7 +55,7 @@ export function SearchSheet({ language, query, topics, onSearch, onTopic, onClos
   // Signed in, the account's list replaces this browser's (search-history.ts); signed out, or before the account table exists, the browser's.
   const account = useSearchHistory(), history = account.on ? account.terms : local;
   const keepLocal = (next: string[]) => { setLocal(next); save(next); };
-  const rows = referencesFor(language), collections = visibleCollections(facetData as Record<string, ReferenceFacets>, rows, showDrafts).filter(c => showDrafts || !isDraft(c, language));
+  const rows = referencesFor(language), collections = visibleCollections(facetData as Record<string, ReferenceFacets>, rows, showDrafts);
   const vocab = facetVocabulary as unknown as Record<string, Record<string, { zh: string; en: string }>>;
   const guesses = guessFromHistory(history, collections, topics, vocab).slice(0, 6);
   const guessed = new Set(guesses.map(g => g.kind === 'collection' ? `c:${g.item.slug}` : `t:${g.item.id}`));

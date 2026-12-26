@@ -23,7 +23,7 @@ const draftsOf = r => { const d = Object.entries(r.translations ?? {}).filter(([
 export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'zh' || r.translations?.[locale]?.status !== 'draft';
 const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
 const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-filters.ts'));
-const { visibleCollections } = await importTs(path.join(src, 'collections.ts'));
+const { visibleCollections } = await importTs(path.join(src, 'collections.ts')), { memberships } = await importTs(path.join(src, 'collection-links.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, and the made-with-AI flag its corner label reads. The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
@@ -108,11 +108,14 @@ export function searchFilters(index, pageOf) {
 }
 // The collection pages the site-wide search lists (GlobalSearch.tsx "Collections", review M5 2026-12-14): the ones this build
 // publishes (src/collections.ts visibleCollections, as scripts/prerender.mjs decides), shaped like a guide record so the same
-// matching applies: the title, then the intro. `draft` names a language whose copy is unreviewed, left out where drafts are hidden.
-export const searchCollections = (items, facets, showDrafts) => visibleCollections(facets, items, showDrafts).map(c => {
-  const draft = Object.entries(c.translations ?? {}).filter(([, v]) => v?.status === 'draft').map(([l]) => l);
+// matching applies: the title, then the intro. `draft: ['en']` marks one with too few references in reviewed English to have an
+// English page, left out of English search where drafts are hidden.
+export const searchCollections = (items, facets, showDrafts) => { const english = new Set(visibleCollections(facets, items.filter(listedIn('en', false)), false).map(c => c.slug)); return visibleCollections(facets, items, showDrafts).map(c => {
+  const draft = english.has(c.slug) ? [] : ['en'];
   return { href: `/collections/${c.slug}`, title: c.title, answer: c.intro, sections: [], ...(draft.length ? { draft } : {}) };
-});
+}); };
+// The collections each reference is in, per language, for its detail page (src/DetailLinks.tsx): only what that language publishes.
+export const collectionMemberships = (items, facets, showDrafts) => Object.fromEntries(Object.keys(cardLocales).map(l => [l, memberships(visibleCollections(facets, items.filter(listedIn(l, showDrafts)), showDrafts), l)]));
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
@@ -130,6 +133,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
       if (what === 'rows') return indexSource(s.index);
       if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};export const collections=${JSON.stringify(searchCollections(s.items, s.facets, showDrafts))};`;
+      if (what === 'collections') return `export const memberships=${JSON.stringify(collectionMemberships(s.index, s.facets, showDrafts))};`;
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.

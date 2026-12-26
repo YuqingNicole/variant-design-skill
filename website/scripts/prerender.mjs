@@ -105,7 +105,7 @@ export function withoutDrafts(english, drafts) {
 // Sections that have at least one reference, with how many each language lists (draft English is left out of production).
 const sectionModule = await importTs(path.join(here, '../src/inspiration-sections.ts'));
 // The decision topic an entry page links to (src/topic-links.ts), as the React detail shows it.
-const { topicLinks } = await importTs(path.join(here, '../src/topic-links.ts'));
+const { topicLinks } = await importTs(path.join(here, '../src/topic-links.ts')), { memberships, collectionsOf } = await importTs(path.join(here, '../src/collection-links.ts'));
 // The home (Inspiration) lists everything except an own-page section such as Videos, so its counts leave those out.
 const onHome = references => references.filter(r => !sectionModule.pageOf(r));
 export const sectionPages = (references, englishReferences = references) => sectionModule.activeSections(references).map(c => ({ ...c, count: { zh: references.filter(r => sectionModule.sectionOf(r) === c.id).length, en: englishReferences.filter(r => sectionModule.sectionOf(r) === c.id).length } }));
@@ -121,19 +121,20 @@ export function referenceIndex(references, lang = 'zh') {
   return `<nav aria-label="${en ? 'All references' : '全部参考'}"><h2>${en ? `All ${references.length} references` : `全部 ${references.length} 个参考`}</h2><ul>${references.map(r => `<li><a href="${href(escape(r.id))}">${escape(r.name)}</a></li>`).join('')}</ul></nav>`;
 }
 const zhText = {
-  crumbs: '路径', home: '灵感', related: '同类参考', topicGuide: '怎么做这类页面', seeAll: '浏览这一类的所有条目', yours: '做出你的版本', installSkill: '安装技能',
+  crumbs: '路径', home: '灵感', related: '同类参考', topicGuide: '怎么做这类页面', collections: '所在合集', seeAll: '浏览这一类的所有条目', yours: '做出你的版本', installSkill: '安装技能',
   bd: { breakdown: '拆解', checked: '核对于', structure: '页面怎么搭', measured: '实测', learn: '最值得学的一个细节', avoid: '不建议照搬的一点', unchecked: '只在桌面宽屏上看了页面结构和样式，没有在手机上看，也没有测交互、速度和无障碍。网站随时会改，以上是核对当天的样子；「我们的判断」没有经过实测。' },
   yoursNote: '把这条参考写进指令，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。',
 };
-function referenceBody(r, references = [], sections = []) {
+function referenceBody(r, references = [], sections = [], inCollections = []) {
   const permission=r.source==='permission'?`<aside><p>作者授权 · 仅限本站展示，不含下载、复用、MCP、再分发或商业使用。</p><p><a href="${escape(r.credit.url)}">${escape(r.credit.name)}</a> · <a href="${escape(r.permission.record)}">授权记录</a></p></aside>`:'';
   const section = sections.find(c => c.id === sectionModule.sectionOf(r)), { list, total } = sectionModule.relatedReferences(r, references);
   const crumbs = section ? `<nav aria-label="${zhText.crumbs}"><a href="/zh">${zhText.home}</a> / <a href="/zh/browse/${section.id}">${escape(section.title.zh)}</a></nav>` : `<p><a href="/zh">${zhText.home}</a></p>`;
   const a = r.analysis, bd = zhText.bd;
   const analysis = a ? `<section><h2>${bd.breakdown} <small>${bd.checked} ${escape(a.checkedAt)}</small></h2><h3>${bd.structure}</h3><p>${escape(a.structure.zh)}</p><h3>${bd.measured}</h3><ul>${a.measured.zh.map(v => `<li>${escape(v)}</li>`).join('')}</ul><h3>${bd.learn}</h3><p>${escape(a.learn.zh)}</p><h3>${bd.avoid}</h3><p>${escape(a.avoid.zh)}</p><p>${bd.unchecked}</p></section>` : '';
   const tp = topicLinks[r.id], topic = tp ? `<section><h2>${zhText.topicGuide}</h2><a href="/zh/collections/${escape(tp.slug)}">${escape(tp.title.zh)}</a></section>` : '';
+  const sets = inCollections.length ? `<section><h2>${zhText.collections}</h2><ul>${inCollections.map(c => `<li><a href="/zh/collections/${escape(c.slug)}">${escape(c.title)}</a></li>`).join('')}</ul></section>` : '';
   const more = list.length ? `<section><h2>${zhText.related}</h2><ul>${list.map(x => `<li><a href="/zh/inspiration/${escape(x.id)}">${escape(x.name)}</a> <small>${escape(x.tag)}</small></li>`).join('')}</ul>${section ? `<a href="/zh/browse/${section.id}">${zhText.seeAll} (${total})</a>` : ''}</section>` : '';
-  return `<main>${crumbs}<h1>${escape(r.name)}</h1><p>${escape(new URL(r.url).hostname)}</p><dl><dt>研究什么</dt><dd>${escape(r.focus.zh)}</dd><dt>用在哪里</dt><dd>${escape(r.application.zh)}</dd><dt>出处</dt><dd>${escape(r.publisher)} · ${escape(r.checkedAt)}${r.via ? ` · <a href="${escape(r.via)}">经 ${escape(new URL(r.via).hostname)} 发现</a>` : ''}</dd></dl>${permission}<p><a href="${escape(r.url)}">访问原站</a></p>${analysis}${more}${topic}<section><h2>${zhText.yours}</h2><p>${zhText.yoursNote}</p><a href="/zh/docs/install">${zhText.installSkill}</a></section></main>`;
+  return `<main>${crumbs}<h1>${escape(r.name)}</h1><p>${escape(new URL(r.url).hostname)}</p><dl><dt>研究什么</dt><dd>${escape(r.focus.zh)}</dd><dt>用在哪里</dt><dd>${escape(r.application.zh)}</dd><dt>出处</dt><dd>${escape(r.publisher)} · ${escape(r.checkedAt)}${r.via ? ` · <a href="${escape(r.via)}">经 ${escape(new URL(r.via).hostname)} 发现</a>` : ''}</dd></dl>${permission}<p><a href="${escape(r.url)}">访问原站</a></p>${analysis}${more}${sets}${topic}<section><h2>${zhText.yours}</h2><p>${zhText.yoursNote}</p><a href="/zh/docs/install">${zhText.installSkill}</a></section></main>`;
 }
 // The install guide (src/docs-content.ts) as static HTML, so /docs reads without JavaScript.
 function docsBody(d, lang = 'zh') {
@@ -265,7 +266,7 @@ export function collectionIndexData(list, site, lang) {
   return { '@type': 'CollectionPage', name: en ? 'Design collections' : '设计合集', url: site + pathIn('/collections', lang), inLanguage: en ? 'en' : 'zh-CN',
     mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/collections/${c.slug}`, lang), name: c.title[lang] })) } };
 }
-export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [], topics = [], hideLibrary = false } = {}) {
+export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [], englishCollections = collections, topics = [], hideLibrary = false } = {}) {
   const sorted = order(entries), pages = new Map();
   const zhPage = options => page(template, { site, translated: !!english[options.route], ...options });
   const enPage = options => { if (english[options.route]) pages.set(enKey(options.route), page(template, { site, lang: 'en', translated: true, body: english[options.route], ...options })); };
@@ -284,18 +285,19 @@ export function renderSite(entries, template, site = defaultSite, references = [
     pages.set(`/d/${e.slug}`, zhPage({ route: `/d/${e.slug}`, type: 'article', data: { '@type': 'CreativeWork', name: e.title[0], alternateName: e.title[1], description: e.summary[0], datePublished: e.publishedAt, url: `${site}/zh/d/${e.slug}`, image: site + `/media/${e.slug}/${image.file}`, isPartOf: { '@id': `${site}/#website` } }, title: `${e.title[0]} — ${library}`, description: e.summary[0],
       image: { src: `/media/${e.slug}/${image.file}`, width: image.width, height: image.height, alt: image.alt[0] }, body: entryBody(e, { hideLibrary }) }));
   }
-  for (const r of references) pages.set(`/inspiration/${r.id}`, zhPage({ route: `/inspiration/${r.id}`, title: detailTitle(r, 'zh'), description: detailDescription(r, 'zh'), body: rendered[`/inspiration/${r.id}`]??referenceBody(r, references, sections), data: referenceData(r, site, 'zh', sections) }));
+  const inSets = memberships(collections, 'zh');
+  for (const r of references) pages.set(`/inspiration/${r.id}`, zhPage({ route: `/inspiration/${r.id}`, title: detailTitle(r, 'zh'), description: detailDescription(r, 'zh'), body: rendered[`/inspiration/${r.id}`]??referenceBody(r, references, sections, collectionsOf(inSets, r.id)), data: referenceData(r, site, 'zh', sections) }));
   for (const [route, [title, description]] of Object.entries(staticPages)) pages.set(route, zhPage({ route, title, description, body: rendered[route] ?? '', ...(route === '/docs/install' && docs ? { body: docsBody(docs), data: docsData(docs, site) } : {}), ...(route === '/skills' ? { data: skillData(site, version) } : {}), ...(hubMeta[route] ? { data: hubData(route, guides, site, 'zh') } : {}) }));
   for (const g of guides) pages.set(guideRoute(g), zhPage({ route: guideRoute(g), type: 'article', title: guideTitle(g, 'zh'), description: describe(g.answer.zh), data: guideData(g, site), body: rendered[guideRoute(g)] ?? '' }));
   // Collections: only what this build publishes is passed in; one that is not ready yet (a preview build) is noindex.
-  const names = new Map(references.map(r => [r.id, r.name])), anyReady = collections.some(c => c.ready);
+  const names = new Map(references.map(r => [r.id, r.name]));
   const collectionPage = (lang, route, title, description, data, ready) => { const options = { site, route, lang, title, description, data, translated: !!english[route], body: (lang === 'en' ? english : rendered)[route] ?? '' };
     if (lang === 'en' && !english[route]) return; const html = page(template, options); pages.set(lang === 'en' ? enKey(route) : route, ready ? html : withNoindex(html)); };
-  // The English page leaves out a reference whose English is a draft (it has no English page), and so do its count and list.
-  const listed = (c, lang) => lang === 'en' ? c.items.filter(id => english[`/inspiration/${id}`]) : c.items;
-  if (collections.length) for (const lang of ['zh', 'en']) {
-    collectionPage(lang, '/collections', lang === 'en' ? 'Design collections — Variant Design' : '设计合集 — Variant Design', lang === 'en' ? 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' : '按行业、页面模式、交互技法和视觉风格整理的参考合集，每一条都附出处和我们的笔记。', collectionIndexData(collections, site, lang), anyReady);
-    for (const c of collections) collectionPage(lang, `/collections/${c.slug}`, collectionTitle(c, listed(c, lang).length, lang), describe(c.intro[lang]), collectionData({ ...c, items: listed(c, lang) }, names, site, lang), c.ready);
+  // English has its own list: a reference whose English is a draft has no English page, so it is not in that list, and a
+  // collection left with too few is not in English at all (src/collections.ts englishDraftRoutes).
+  for (const [lang, list] of [['zh', collections], ['en', englishCollections]]) { if (!list.length) continue;
+    collectionPage(lang, '/collections', lang === 'en' ? 'Design collections — Variant Design' : '设计合集 — Variant Design', lang === 'en' ? 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' : '按行业、页面模式、交互技法和视觉风格整理的参考合集，每一条都附出处和我们的笔记。', collectionIndexData(list, site, lang), list.some(c => c.ready));
+    for (const c of list) collectionPage(lang, `/collections/${c.slug}`, collectionTitle(c, c.items.length, lang), describe(c.intro[lang]), collectionData(c, names, site, lang), c.ready);
   }
   // Decision topics (src/topics.ts): only a ready one gets a canonical link and stays indexable (so it reaches the sitemap);
   // a draft is built only in previews, noindex, with no canonical.
@@ -523,16 +525,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (!fs.existsSync(shell)) fs.copyFileSync(path.join(dist, 'index.html'), shell);
   // Production publishes only collections with enough reviewed references; previews build them all, noindex (src/collections.ts).
   const { visibleCollections, englishDraftRoutes } = await importTs(path.join(here, '../src/collections.ts')), { readFacets } = await import('./reference-facets.mjs');
-  const collections = visibleCollections(readFacets(), references, process.env.VERCEL_ENV !== 'production');
+  const previews = process.env.VERCEL_ENV !== 'production', collections = visibleCollections(readFacets(), references, previews), englishCollections = visibleCollections(readFacets(), englishReferences, previews);
   const { visibleTopics, assertReadyTopics } = await importTs(path.join(here, '../src/topics.ts'));
   const topicCheck = topicContext(references, readFacets(), guides, JSON.parse(fs.readFileSync(path.join(here, '../src/link-previews.json'), 'utf8')));
   assertReadyTopics(topicCheck);
   const topics = visibleTopics(topicCheck, process.env.VERCEL_ENV !== 'production');
   for (const tp of topics) console.log(`Topic ${tp.slug}: ${tp.status}, gate ${tp.gate.ok ? 'passes' : `fails (${tp.gate.problems.join('; ')})`}, ${tp.ready ? 'published' : 'preview-only (noindex, no canonical)'}.`);
-  const collectionDrafts = process.env.VERCEL_ENV === 'production' ? englishDraftRoutes([...collections, ...topics]) : [];
-  if (collectionDrafts.length) console.log(`Draft English left out of production: ${collectionDrafts.join(', ')}`);
-  console.log(`Collections: ${collections.filter(c => c.ready).length} public, ${collections.filter(c => !c.ready).length} preview-only (noindex).`);
-  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, topics, hideLibrary: hideCases });
+  const collectionDrafts = process.env.VERCEL_ENV === 'production' ? englishDraftRoutes(collections, englishCollections, topics) : [];
+  if (collectionDrafts.length) console.log(`Collections without enough reviewed English, left out of the English pages: ${collectionDrafts.join(', ')}`);
+  console.log(`Collections: ${collections.filter(c => c.ready).length} public (${englishCollections.filter(c => c.ready).length} in English), ${collections.filter(c => !c.ready).length} preview-only (noindex).`);
+  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, englishCollections, topics, hideLibrary: hideCases });
   if (hideCases) withoutCases(pages);
   const broken = [...pages].filter(([, html]) => !html.includes(noindexTag)).flatMap(([route, html]) => pageProblems(html).map(p => `${route}: ${p}`));
   if (broken.length) { console.error(broken.join('\n')); process.exit(1); }

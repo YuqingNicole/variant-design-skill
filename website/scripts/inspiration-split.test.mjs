@@ -189,7 +189,7 @@ test('the search index lists the published collections, found by title or intro 
   const all = searchCollections(library.items, library.facets, true), top = (q, locale) => searchGuides(all, q, { locale })[0]?.item.href;
   assert.equal(top('定价', 'zh'), '/collections/pricing-pages');
   assert.equal(top('pricing', 'zh'), '/collections/pricing-pages');
-  // Unreviewed English is flagged, so production English search leaves it out as it leaves out the page.
+  // A collection without an English page in production is flagged, so English search leaves it out there too.
   const pricing = all.find(c => c.href === '/collections/pricing-pages');
   assert.deepEqual(pricing.draft, ['en']);
   assert.equal(searchGuides(all, 'pricing', { locale: 'en', drafts: false }).some(h => h.item === pricing), false);
