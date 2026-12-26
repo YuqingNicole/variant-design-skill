@@ -17185,6 +17185,60 @@ export const inspirationItems = [
       "text": "My markdown app now shows the time left today with art.",
       "hasMedia": true
     }
+  },
+  {
+    "id": "inge-sofiasalud",
+    "name": "INGE",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://inge.sofiasalud.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把修 bug 的 AI 智能体当成一位工程师，用一套工程图纸来介绍它。 素材：巨大的“INGE”字标与 3D 机器人，标注“Detecta bugs (y chismes)” → “Jamás en «ausente».”与三行归零数据，机器人手持放大镜 → 同一机器人变成线稿，下接“02 · CÓMO FUNCIONA”。 手法：米白底配紫色细线和透视网格；一条发光竖线分开实体渲染与带排线的蓝图线稿，只有屏幕脸和灯条保留颜色；右下角图签写着图号、比例和“REV. 404”，兼作章节计数。",
+      "en": "Idea: Treat a bug-fixing AI agent as an engineer and present it as a set of technical drawings. Elements: Huge “INGE” and a 3D robot, “Detecta bugs (y chismes)” → “Jamás en «ausente».”, three zero stats, a magnifier → the robot as line art, then “02 · CÓMO FUNCIONA”. Technique: Purple hairlines and a perspective grid on off-white; a glowing vertical line divides render from hatched blueprint, where the face keeps its colour; a title block counts sections."
+    },
+    "application": {
+      "zh": "AI 产品或吉祥物介绍页：让同一角色在 3D 渲染与蓝图线稿之间切换，并用图签充当章节进度。",
+      "en": "AI product or mascot pages: switch one character between 3D render and blueprint line art, and let a drawing title block show section progress."
+    },
+    "publisher": "INGE",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-26",
+    "addedAt": "2026-12-26T07:00:31.423Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://mindsparklemag.com/website/inge-sofia-bug-fixer"
+  },
+  {
+    "id": "tacaloa",
+    "name": "Tacaloa",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://tacaloa.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：用玉米把墨西哥传统和哥伦比亚习俗连在一起，介绍波哥大的一家塔可餐厅。 素材：立体块状字标与导航 → 粉边胶囊照片，标题“COMEDOR DE TACOS Y TORTILLAS DE COL & MX” → 地址 → “BARRA DE TACOS”与“COMEDOR”两张楼层卡片 → 嵌入小照片的品牌宣言 → 玉米图案上的大字“PURO MAÍZ NACIONAL”。 手法：深青到芥末黄的颗粒渐变铺底，窄身衬线大写统一标题；两张卡片互换青黄配色，配版画式小插图；粉色与芥末黄双色网点放大玉米叶，圆形玉米预订徽章始终停在右下角。",
+      "en": "Idea: Use corn to join Mexican tradition and Colombian customs for a taco restaurant in Bogotá. Elements: block 3D wordmark and nav → pink-edged pill photo, \"COMEDOR DE TACOS Y TORTILLAS DE COL & MX\" → address → \"BARRA DE TACOS\" and \"COMEDOR\" floor cards → statement with inline photos → \"PURO MAÍZ NACIONAL\" over corn. Technique: grainy teal-to-mustard gradient, condensed serif capitals, cards swapping two colours, engraved icons, two-colour halftone corn, fixed corn badge."
+    },
+    "application": {
+      "zh": "餐饮品牌官网：把核心食材做成双色网点大图，再用同一组颜色互换来区分不同空间",
+      "en": "Restaurant and food brand sites: turn the key ingredient into a two-colour halftone, then swap the same colours to tell spaces apart"
+    },
+    "publisher": "Tacaloa",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-26",
+    "addedAt": "2026-12-26T07:00:31.423Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/tacaloa/",
+    "palette": [
+      "#e5e9e5",
+      "#dac34c",
+      "#004d5a",
+      "#ff9c9c"
+    ]
   }
 ];
 

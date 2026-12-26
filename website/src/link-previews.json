@@ -1572,5 +1572,14 @@
     "width": 1440,
     "height": 800,
     "fetchedAt": "2026-12-25"
+  },
+  "inge-sofiasalud": {
+    "image": "https://sofia-inge.vercel.app/og.jpg",
+    "title": "INGE · El inge que arregla los bugs de Sofía",
+    "description": "INGE (Inteligencia Neural Godínez Electrónica) es el agente de IA que arregla los bugs de Sofía. Lo llamas en Slack con @inge. Sin junta, sin mute, sin «¿me escuchan?».",
+    "lang": "es-MX",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-26"
   }
 }
