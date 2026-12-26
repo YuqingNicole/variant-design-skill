@@ -7,7 +7,7 @@ import './home.css';
 import { useLocale } from './i18n/LocaleProvider';
 // What the site keeps and requests, checked against the code (docs/drafts/measurement-method.md §5, docs/accounts.md).
 // When accounts, storage keys, analytics or third-party requests change, change this page in the same commit.
-const updated = '2026-12-12';
+const updated = '2026-12-26';
 const issues = 'https://github.com/YuqingNicole/variant-design-skill/issues/new';
 const m={
  title:{zh:'隐私说明',en:'Privacy'},
@@ -33,6 +33,7 @@ const browser:Row[]=[
  {title:{zh:'搜索记录',en:'Recent searches'},text:{zh:'没登录时，手机搜索页最近的搜索词只存在这个浏览器里（`variant-design:search-history`，最多 12 个），可以单个删除或清空。登录后改存进账号，这个浏览器里原有的搜索词会合并进账号，然后从浏览器删除。没登录时，全站搜索不保存搜索记录。',en:'Without an account, the recent searches on the phone search page live only in this browser (`variant-design:search-history`, at most 12), and you can remove one or clear them all. Once you sign in they are kept in your account instead: the searches already in this browser are merged into it, then removed from the browser. Without an account, the site-wide search keeps no history.'}},
  {title:{zh:'登录状态',en:'Sign-in'},text:{zh:'登录后，Supabase 把登录凭证存在浏览器里（以 `sb-` 开头的一项）。`variant-account-pending` 记住登录前想收藏的那条参考，一小时后失效。',en:'Once you sign in, Supabase keeps the session in the browser (an item starting with `sb-`). `variant-account-pending` remembers the reference you wanted to save before signing in, and expires after an hour.'}},
  {title:{zh:'偏好和实验室',en:'Preferences and the lab'},text:{zh:'语言选择（`variant-language`）；`/lab` 的画布和工作台把你的项目存在这个浏览器里，不上传。',en:'Your language choice (`variant-language`); the canvas and workbench at `/lab` keep your projects in this browser and do not upload them.'}},
+ {title:{zh:'看过的版本',en:'Version you have seen'},text:{zh:'你看过的最新版本号（`variant-seen-version`），用来决定要不要提示有新版本。它只存在这个浏览器里，不上传。',en:'The newest version number you have seen (`variant-seen-version`), used to decide whether to tell you about a new one. It stays in this browser and is not uploaded.'}},
  {title:{zh:'离线缓存',en:'Offline cache'},text:{zh:'网站注册了一个 service worker（`/sw.js`），在你的设备上存三类东西：离线提示页、带版本号的构建文件，以及你最近打开过的最多 40 个页面，仅在断网时用来显示。它不缓存其他网站的内容，不缓存带查询参数的地址（登录回调就带），也不碰 `/api/`；清除站点数据即可删除。',en:'The site registers a service worker (`/sw.js`) that keeps three things on your device: an offline notice page, build files whose names carry a version hash, and up to 40 pages you opened recently, used only when the network is down. It stores nothing from other sites, no address with a query string (sign-in callbacks have one), and nothing from `/api/`. Clearing site data removes it.'}},
  {title:{zh:'Cookie',en:'Cookies'},text:{zh:'网站代码不设置 cookie。',en:'The site’s code sets no cookies.'}},
 ];

@@ -545,3 +545,14 @@
 - **测试**：`website/scripts/feed-groups.test.mjs`（分组、评语、首页卡片数据），`tests/inspiration-browsing.spec.mjs`（领头、对齐、最长和最短评语在中英文和 1440、820、390、320 四个宽度下不溢出、不重叠）。
 - **字号**：只新增 40px 一档（平板和手机是 28px），作品流里原来的 12px 小字改为 13px，每页仍不超过 7 档。
 - **未验证**：Safari、Firefox。
+
+### 12.21 版本胶囊（2026-12-26）
+
+技能发布新版本后，回访的读者会看到一枚写着版本号的小胶囊，点开是更新记录里对应的一节。组件是 `VersionPill.tsx`，什么时候出现由 `release-notice.ts` 决定，样式在 `site-system.css` 末尾。
+
+- **样子**：墨色底、纸色字的胶囊，44px 高，13px 字，「v1.3.0 · 新版本 →」加一个 ×；深色模式下随 token 反过来。没有新增 token。
+- **位置**：底部居中，桌面离底 24px。顶部已有页头和粘性筛选栏，所以不放顶部。手机上在标签栏上方 12px；有搜索框时在搜索框上方 20px。截图在 `docs/research/2026-12-26-version-pill/`。它在弹窗下面（z-index 28），出现时页脚底部多留一段空，页尾的链接不会一直被挡住。
+- **什么时候出现**：存着的版本（`variant-seen-version`）比当前版本旧。第一次来访只记下版本，不显示。胶囊上线前来过的人没有这项记录，靠已经接管页面的 service worker 认出来。点开、点 ×、按 Esc，或者打开更新记录页，都算看过。
+- **网站更新提示**：标签页开了十分钟以上，回到它时读一次 `/version.json`；线上的入口脚本和当前页面的不同，就改为「有新版本 · 刷新」。画布、工作台等全屏工具里两种都不出现。
+- **动效**：淡入并上移 12px，`--dur-slow`；`prefers-reduced-motion` 下没有动画。
+- **测试**：`website/scripts/release-notice.test.mjs`、`tests/version-pill.spec.mjs`。**未验证**：Safari、Firefox、真机和真实的屏幕阅读器。

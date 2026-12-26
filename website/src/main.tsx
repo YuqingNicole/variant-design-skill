@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./site-styles";
 import { localePath, parseLocale } from "./i18n/locale-route";
 import { LocaleNotice, LocaleProvider } from "./i18n/LocaleProvider";
+import { VersionPill } from "./VersionPill";
 import { designTypeIds } from "./inspiration-sections";
 import { loadCards } from "virtual:inspiration/cards";
 // Old paths keep working: the address is rewritten in place (Vercel also redirects them with 301).
@@ -45,7 +46,7 @@ const zhPage = parsed.locale === "zh";
 function chunkFailure() {
   return <main className="content-page chunk-failure" role="alert"><p>{zhPage ? "页面没有加载出来，可能是网络中断或刚刚更新过。" : "This page did not load. The network may have dropped or the site was just updated."}</p><button type="button" className="content-button" onClick={() => location.reload()}>{zhPage ? "重新加载" : "Reload"}</button></main>;
 }
-page.then(node => createRoot(document.getElementById("root")!).render(<StrictMode><LocaleProvider locale={parsed.locale} route={route}><LocaleNotice/>{node}</LocaleProvider></StrictMode>), () => createRoot(document.getElementById("root")!).render(chunkFailure()));
+page.then(node => createRoot(document.getElementById("root")!).render(<StrictMode><LocaleProvider locale={parsed.locale} route={route}><LocaleNotice/><VersionPill/>{node}</LocaleProvider></StrictMode>), () => createRoot(document.getElementById("root")!).render(chunkFailure()));
 // Vite reports a dynamic import or a preload that 404s (typically after a deploy) as vite:preloadError. The page reloads once to get the new
 // files; the sessionStorage stamp stops a reload loop if the new files fail too.
 addEventListener("vite:preloadError", event => {

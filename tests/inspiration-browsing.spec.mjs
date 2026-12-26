@@ -181,7 +181,7 @@ test('direct details support keyboard navigation without the transitions API',as
 for(const mode of ['modal','page'])test(`rapid detail arrows preserve every navigation intent in ${mode} mode`,async({page})=>{
  await page.addInitScript(()=>{const start=document.startViewTransition?.bind(document);if(start)document.startViewTransition=update=>start(async()=>{await new Promise(resolve=>setTimeout(resolve,100));return update()})});
  const list=items.filter(i=>i.category==='landing'||(i.category==='practice'&&!['motion','interaction','branding','brand'].includes(i.tag.toLowerCase())));
- if(mode==='modal'){await page.goto('/zh/browse/web?sort=curated');await page.locator('.insp-card-open').first().click();await expect(page.getByRole('dialog')).toBeVisible();}
+ if(mode==='modal'){await page.goto('/zh/browse/web?sort=curated');await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));await page.locator('.insp-card-open').first().click();await expect(page.getByRole('dialog')).toBeVisible();}
  else await page.goto(`/zh/inspiration/${list[0].id}?sort=curated&in=web`);
  await page.getByRole('button',{name:'下一个',exact:true}).focus();
  const arrows=async(key,count)=>page.evaluate(({key,count,mode})=>{const target=mode==='modal'?document.querySelector('dialog'):window;for(let i=0;i<count;i++)target.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}))},{key,count,mode});
