@@ -16,7 +16,7 @@ import { DetailLinks } from './DetailLinks';
 import { AuthorizationDetails, AuthorizedMedia } from './ReferencePermission';
 import { platformName } from './platform-video';
 import { portfolioName } from './portfolio-post';
-import { proxied, sized } from './image-proxy';
+import { sized } from './image-proxy';
 import { cardNote, noteBlocks } from './card-text';
 import { cardOf, ensure, permissionOf, previewOf, type Preview, type Row } from './reference-library';
 import { sectionById, sectionOf, sectionPath, videoTypeOf, pageOf, relatedReferences } from './inspiration-sections';
@@ -35,7 +35,8 @@ const m={refNav:{zh:'参考导航',en:'Reference navigation'},crumbs:{zh:'路径
 const f={
  platformVideo:{zh:(p:string)=>`${p}${/^[A-Za-z]/.test(p)?' ':''}原视频`,en:(p:string)=>`${p} video`},
  portfolioPost:{zh:(p:string)=>`${p}${/^[A-Za-z]/.test(p)?' ':''}作品`,en:(p:string)=>`${p} post`},
- caption:{zh:(host:string,at:string)=>`${host} 为分享链接公开的预览，图片取自原站、按显示尺寸缩小，${at} 读取。`,en:(host:string,at:string)=>`The preview ${host} publishes for shared links; the image comes from the source, resized for display, read ${at}.`},
+ caption:{zh:(host:string,at:string)=>`${host} 为分享链接公开的预览图，我们存了一份缩小的副本，${at} 读取。`,en:(host:string,at:string)=>`The preview ${host} publishes for shared links, kept here as a smaller copy, read ${at}.`},
+ captureCaption:{zh:(host:string,at:string)=>`这是我们在 ${at} 截取的 ${host} 首屏：它的分享预览图已经打不开，或者看不出页面的样子。`,en:(host:string,at:string)=>`Our screenshot of the first screen of ${host}, taken ${at}: the preview it publishes for shared links no longer loads or does not show the page.`},
  textCaption:{zh:(host:string,at:string,swatches:boolean)=>`${host} 没有公开分享预览图，这里只用文字${swatches?`和色块代替：色块是我们筛选时在它前三屏量出的主要颜色（${at}）`:'代替'}，不展示原站的任何图片。`,en:(host:string,at:string,swatches:boolean)=>`${host} publishes no share image, so this card is text only${swatches?`: the swatches are the main colours we measured on its first three screens (${at})`:''}; no image from the site is shown.`},
  via:{zh:(host:string)=>`经 ${host} 发现`,en:(host:string)=>`found via ${host}`}};
 type Analysis={checkedAt:string;structure:Localized<string>;measured:Localized<string[]>;learn:Localized<string>;avoid:Localized<string>};
@@ -55,18 +56,17 @@ function Source({item,language}:{item:Item;language:Locale}){const via=viaOf(ite
 // The player, cover or post a reference has, or nothing for a plain site or an X post, which the two layouts draw their own way.
 function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),permission=permissionOf(item),common={alt:altOf(item,language),title:item.name,url:item.url,locale:language};
  return permission?<AuthorizedMedia key={item.id} record={permission}/>:yt?<YouTubeEmbed key={item.id} video={yt} {...common}/>:pv?<PlatformPlayer key={item.id} video={pv} {...common}/>:pf?<PortfolioShot key={item.id} post={pf} {...common}/>:thread?<ThreadsPost key={item.id} post={thread} title={item.name} url={item.url} locale={language}/>:null}
-function LinkPreview({item,preview,locale}:{item:Item;preview:Preview;locale:Locale}){const [tries,setTries]=useState(0),failed=tries>1;
- return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<img src={tries?preview.image:sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined} onError={()=>setTries(n=>n+1)}/>}</figure>}
+function LinkPreview({item,preview,locale}:{item:Item;preview:Preview;locale:Locale}){const [failed,setFailed]=useState(false);
+ return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined} onError={()=>setFailed(true)}/>}</figure>}
 
 // A similar work's picture: always a still, so four cards never start four videos. Each address is the one the feed's card already
-// asks the image service for (width 640), so a related card adds no new size. The alt text is for search; the link's own text names the work.
-function Still({item,locale}:{item:NonNullable<ReturnType<typeof cardOf>>;locale:Locale}){const [tries,setTries]=useState(0),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),media=mediaFor(item),alt=altOf(item,locale),fallback=<AnalysisCard item={item} locale={locale}/>;
+// asks for (width 640), so a related card adds no new file. The alt text is for search; the link's own text names the work.
+function Still({item,locale}:{item:NonNullable<ReturnType<typeof cardOf>>;locale:Locale}){const [failed,setFailed]=useState(false),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),media=mediaFor(item),alt=altOf(item,locale),fallback=<AnalysisCard item={item} locale={locale}/>;
  if(yt)return <YouTubeThumb video={{...yt,seconds:undefined}} alt={alt} fallback={fallback}/>;
  if(pv)return <PlatformThumb video={{...pv,seconds:undefined}} alt={alt} fallback={fallback}/>;
  if(pf)return <PortfolioThumb post={pf} alt={alt} fallback={fallback}/>;
  if(!media)return <Thumb item={item} locale={locale}/>;
- const sources=[...new Set([proxied(media.poster,640),media.poster])];
- return tries<sources.length?<img className="insp-vcard-media" src={sources[tries]} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setTries(n=>n+1)}/>:fallback}
+ return !failed?<img className="insp-vcard-media" src={sized(media.poster,640)} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:fallback}
 function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const {list,total}=relatedReferences(item,rows),ids=list.map(r=>r.id).join(' ');
  // They share the detail's section, whose records came with it; anything still missing is fetched and appears when it lands.
  useEffect(()=>{if(ids)void ensure(ids.split(' '))},[ids]);
@@ -105,7 +105,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
      <div><dt>{l(makerIsSource?'makerSource':'source')}</dt><dd><Source item={item} language={language}/></dd></div>
      {item.designer&&!makerIsSource&&<div><dt>{l('designer')}</dt><dd>{item.designer}</dd></div>}
      <div><dt>{l('stillUnknown')}</dt><dd>{upper(unknowns(item,language))}</dd></div></dl>
-    {(preview&&isSite(item)||site)&&<p className="insp-caption">{preview?t(f.caption,language)(host,preview.fetchedAt):t(f.textCaption,language)(host,item.checkedAt,paletteOf(item).length>0)}</p>}
+    {(preview&&isSite(item)||site)&&<p className="insp-caption">{preview?t(preview.capture?f.captureCaption:f.caption,language)(host,preview.capture??preview.fetchedAt):t(f.textCaption,language)(host,item.checkedAt,paletteOf(item).length>0)}</p>}
     {permission&&<AuthorizationDetails record={permission}/>}</div>
   </div>
   {asPage&&<Related item={item} rows={rows} locale={language}/>}

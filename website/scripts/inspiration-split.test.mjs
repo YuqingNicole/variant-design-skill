@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
 import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, searchCollections, splitReferences, collectionMemberships, publishedRows } from './inspiration-split.mjs';
+import { localise } from './covers.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
-const library = readLibrary(), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
+const library = localise(readLibrary()), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 const gzipKb = text => zlib.gzipSync(Buffer.from(text)).length / 1024;
 
 test('the index keeps every reference in file order with only the row fields', () => {

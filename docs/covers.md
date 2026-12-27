@@ -1,0 +1,54 @@
+# 封面图
+
+网站上每件作品的封面都是我们自己存的缩小副本，由 `website/scripts/covers.mjs` 生成，随部署一起发布。维护者 2026-12-27 决定：原来由 Vercel 图片服务（`/_vercel/image`）缩放原站图片，它的额度用完后，没有缓存过的封面一律返回 402，页面只能退回原图，慢，而且国内打不开 pbs.twimg.com。自己存文件不占任何额度，原站换图或下线也不影响。
+
+## 文件放在哪里
+
+图片在单独的公开仓库 [YuqingNicole/variant-design-media](https://github.com/YuqingNicole/variant-design-media) 的 `covers/`，不在本仓库。装技能的人会拿到整个仓库（git clone、`npx skills add`、插件都是），图片放进来会让它从约 31 MB 变成约 64 MB（维护者 2026-12-27 决定分开）。**不要把图片提交到本仓库**：一旦进了 master 的历史，删掉也还会被下载。
+
+- `website/public/covers/` 是下载来的副本，在 `.gitignore` 里。`npm run dev` 和 `npm run build` 会先跑 `covers.mjs --fetch`，从 GitHub 下载压缩包（公开仓库，不需要令牌）；内容没变时只问一次，不重复下载。Vercel 的构建也走这一步。
+- 下载失败不会让构建失败：没有文件的图片保留原地址，由浏览器从来源加载；我们截的封面退回对方原来的预览图，没有就用文字卡片。构建日志会写 `Covers were not downloaded`。修好后重新部署一次即可。
+- 网站只在构建时取图，所以往图片仓库推送不会改变线上，要等下一次部署。
+
+## 有哪些文件
+
+| 图片 | 来源 | 文件 |
+|---|---|---|
+| 网站预览图 | `link-previews.json` 的 `image` | 640、1280 两个宽度 |
+| X 封面和图片帖 | `x-media.json` 的 `poster` | 640、1280 |
+| YouTube、Vimeo、哔哩哔哩封面 | YouTube 的缩略图地址、`video.poster` | 640、1280 |
+| 作品集封面（Behance 等） | `portfolio.cover` | 640、1280 |
+| X 头像 | `x-media.json` 的 `avatar` | 84（显示 28px，够 3 倍屏） |
+
+都是 WebP（质量 72），不放大。卡片用 640，领头的大卡片按屏幕在两个之间选，详情用 1280。文件名是 `<条目 id>-<来源地址的哈希>-<宽度>.webp`，所以来源地址一变就是新文件，缓存可以放一年（`vercel.json`）。
+
+构建时 `inspiration-split.mjs` 用 `localise()` 把每个远程地址换成我们的文件；两个宽度都在才换，缺一个就保留原地址，由浏览器直接从来源加载。不再有别的图片服务或代理。
+
+## 命令
+
+```sh
+node website/scripts/covers.mjs --publish  # 补齐缺的，推送到图片仓库；可以反复跑
+node website/scripts/covers.mjs            # 下载副本并补齐缺的，只留在本机，用来先看效果
+node website/scripts/covers.mjs --capture <id> [地址]   # 用我们截的首屏当封面；看过图再 --publish
+node website/scripts/covers.mjs --publish --prune       # 另外删掉 master 上没有条目在用的文件（撤下作品之后）
+node website/scripts/covers.mjs --fetch    # 只下载
+node website/scripts/covers.mjs --check    # 只列出还缺哪些
+```
+
+`--publish` 每次在临时目录重新克隆图片仓库，只加新文件，推到它的 `main`；中途有别的任务推送过就重来，最多三次，从不强制推送。它用这台机器自己的 git 登录，没有写权限的人跑前三条里的本机命令就够了。
+
+每周和每天的任务（X、图库网站、Threads、YouTube）在开 PR 前自动跑 `--publish`，所以 PR 的 CI 和预览已经能取到新封面；PR 里只有条目，没有图片。它们由 launchd 在维护者的 Mac 上启动，用的就是那里的 GitHub 登录。取不到的图或推送失败会写进 PR 说明，不阻止合并，下次任务再试。手工加条目、`review-queue.mjs accept` 之后要自己跑一次 `--publish`；CI 里 `covers.test.mjs` 在缺超过 10 张时失败。
+
+任务不会删除文件：另一个还没合并的 PR 可能正要用。只有 `--prune` 删，而且要求本机的条目和 master 一致。
+
+## 什么时候截首屏
+
+默认仍然用对方为分享链接公开的预览图。只有两种情况用 `--capture`：预览图已经打不开；或者它看不出页面的样子（只有一个标志）。截图用筛选同一个工具（`site-capture.mjs`，1280×800），`link-previews.json` 记下 `capture`（日期）和 `source`（对方原来的地址），详情页写明这是我们哪天截的。截完要看一眼图，再核对笔记写的还是不是这个页面。`link-preview.mjs` 不会覆盖这些条目。这是对 RFC-008 §6「不展示我们的截图」的例外；没有公开预览图的网站仍然用文字卡片。
+
+## 版权和撤下
+
+这些图片属于各自的作者，不在 MIT 许可范围内（见本仓库和图片仓库的 `NOTICE`）。作者想撤下，可以用 GitHub 的撤下请求模板开 Issue。删掉条目并合并后，在最新的 master 上跑 `covers.mjs --publish --prune`，它的文件会从图片仓库的当前版本里删除。旧提交里仍然有这份文件；作者要求彻底删除时，要重写图片仓库的历史，那个仓库只有图片，重写不影响本仓库。
+
+## 体积
+
+2026-12-27：约 540 条参考，1,338 个文件，约 33 MB，平均每张封面 65 KB（两个宽度合计）。`--publish` 每次报告总大小。构建只下载最新版本，不下载历史。

@@ -15,7 +15,7 @@ const library=readLibrary(),asShown=(list,locale='zh')=>groupLeads(list,canLead(
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());
- await page.route(/\/_vercel\/image\?/,r=>r.fulfill({contentType:'image/png',body:pixel}));
+ await page.route(/\/covers\/[\w.-]+\.webp$/,r=>r.fulfill({contentType:'image/png',body:pixel}));
 });
 
 test('the curated stream includes every kind on the home (Videos is its own page), pages and preserves shareable filters',async({page})=>{
@@ -364,8 +364,8 @@ test('one of every seven leads with a larger image and its technique, sides alte
   expect(Math.round((await media.boundingBox()).width),'seven of twelve columns, 40px gutters').toBe(Math.round((grid.width-440)/12*7+240));
   await expect(lead.locator('.insp-line')).toHaveCSS('font-size','40px');await expect(lead.locator('.insp-line')).toHaveCSS('font-weight','200');await expect(lead.locator('.insp-how')).toBeVisible();
   // Only leads ask for the larger picture.
-  for(const img of await page.locator('.insp-lead .insp-thumb-media img').all())await expect(img).toHaveAttribute('srcset',/w=640&q=75 640w, .*w=1280&q=75 1280w$/);
-  await expect(page.locator('.insp-card:not(.insp-lead) img[srcset]')).toHaveCount(0);expect(await page.locator('.insp-card:not(.insp-lead) :is(img,video)').evaluateAll(els=>els.filter(e=>/w=1280/.test((e.getAttribute('src')??'')+(e.getAttribute('poster')??''))).length)).toBe(0);
+  for(const img of await page.locator('.insp-lead .insp-thumb-media img').all())await expect(img).toHaveAttribute('srcset',/-640\.webp 640w, .*-1280\.webp 1280w$/);
+  await expect(page.locator('.insp-card:not(.insp-lead) img[srcset]')).toHaveCount(0);expect(await page.locator('.insp-card:not(.insp-lead) :is(img,video)').evaluateAll(els=>els.filter(e=>/-1280\.webp/.test((e.getAttribute('src')??'')+(e.getAttribute('poster')??''))).length)).toBe(0);
   // A plain card: name, note at 16px in ink without its label, one grey 13px line that never repeats the name.
   const card=page.locator('.insp-card:not(.insp-lead):has(.insp-line)').first(),id=(await card.locator('.insp-card-open').getAttribute('href')).split('/').pop(),note=await card.locator('.insp-line').textContent();
   expect(note).not.toMatch(/^(想法|Idea)\s*[：:]/);expect(byId.get(id).focus[locale].toLowerCase()).toContain(note.slice(0,20).toLowerCase());

@@ -64,6 +64,9 @@ fi
 # The throwaway worktree has no node_modules, and reference-facets.test.mjs loads TypeScript through ts-module.mjs; without
 # this every run failed here, after screening, and nothing was published (2026-11-24 and 11-25).
 npm ci --prefix website --silent --no-audit --no-fund
+# Our own copies of the new entries' pictures, pushed to YuqingNicole/variant-design-media (docs/covers.md) with this machine's git
+# login. A failure does not stop the job: the cards load their pictures from the source, and the next run tries again.
+node website/scripts/covers.mjs --publish 2>&1 | tee -a "$OUT"
 node --test website/scripts/inspiration-data.test.mjs website/scripts/screening-rubric.test.mjs website/scripts/reference-facets.test.mjs website/scripts/x-media.test.mjs website/scripts/x-publish.test.mjs website/scripts/x-discovery.test.mjs website/scripts/x-authors.test.mjs website/scripts/vimeo-discovery.test.mjs website/scripts/vimeo-publish.test.mjs
 
 # No new video and nothing held for review, no pull request: a run that found nothing, or rejected everything it found, only

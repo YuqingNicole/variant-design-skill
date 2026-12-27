@@ -1,8 +1,9 @@
 import type { Localized } from './i18n/localized';
+import { own, sized } from './image-proxy';
 // A piece of design work posted on a portfolio platform (Dribbble, Behance, Figma Community), owner-approved 2026-12-04; research in
-// docs/research/2026-12-04-portfolio-posts.md. Link-only: nothing is hosted or rehosted here. The card and the detail show the cover the
-// platform publishes for the post (its og:image or the cover the maker chose), loaded from the platform's own host, in the smaller copy that
-// host already serves when it has one. The record holds the maker's name and profile so the credit never depends on the platform page.
+// docs/research/2026-12-04-portfolio-posts.md. Link-only: the card and the detail show the cover the platform publishes for
+// the post (its og:image or the cover the maker chose), as our smaller copy of it (image-proxy.ts); without one it loads from the platform's
+// own host, in the smaller copy that host already serves when it has one. The record holds the maker's name and profile so the credit never depends on the platform page.
 // This module is in the home's script, so it holds only identity, names and addresses; the detail is PortfolioShot.tsx (detail-media.ts).
 export type PortfolioPlatform='dribbble'|'behance'|'figma-community';
 export type Cover={url:string;width:number;height:number};
@@ -23,11 +24,11 @@ export const PORTFOLIO_PLATFORMS:Record<PortfolioPlatform,Spec>={
  'figma-community':{name:{zh:'Figma 社区',en:'Figma Community'},id:/^\d{15,20}$/,page:/^https:\/\/www\.figma\.com\/community\/file\/(\d{15,20})(?:\/[a-z0-9-]+)?$/,profile:/^https:\/\/www\.figma\.com\/@[A-Za-z0-9_.-]+$/,cover:/^https:\/\/(?:s3-alpha\.figma\.com\/hub\/file\/|s3-figma-hubfile-images-production-cdn-cgi\.figma\.com\/cdn-cgi\/image\/[^/]+\/hub\/file\/)[^?#]+$/,
   card:figmaWidth(800),large:figmaWidth(1600)},
 };
-const valid=(spec:Spec|undefined,p:PortfolioPost)=>Boolean(spec&&spec.id.test(p.id)&&typeof p.maker==='string'&&p.maker.trim()&&spec.profile.test(p.makerUrl)&&p.cover&&spec.cover.test(p.cover.url)&&p.cover.width>0&&p.cover.height>0);
+const valid=(spec:Spec|undefined,p:PortfolioPost)=>Boolean(spec&&spec.id.test(p.id)&&typeof p.maker==='string'&&p.maker.trim()&&spec.profile.test(p.makerUrl)&&p.cover&&(own(p.cover.url)||spec.cover.test(p.cover.url))&&p.cover.width>0&&p.cover.height>0);
 export const isPortfolioPost=(value:unknown):value is PortfolioPost=>{const p=value as PortfolioPost;return Boolean(p&&typeof p==='object'&&Object.hasOwn(PORTFOLIO_PLATFORMS,p.platform)&&valid(PORTFOLIO_PLATFORMS[p.platform],p))};
 // The post's own address when the record holds together: the link carries the stored id on the stored platform.
 export const portfolioMatches=(post:PortfolioPost,url:string)=>PORTFOLIO_PLATFORMS[post.platform]?.page.exec(url)?.[1]===post.id;
-export const portfolioCard=(post:PortfolioPost)=>PORTFOLIO_PLATFORMS[post.platform].card(post.cover.url);
-export const portfolioLarge=(post:PortfolioPost)=>PORTFOLIO_PLATFORMS[post.platform].large(post.cover.url);
+export const portfolioCard=(post:PortfolioPost)=>own(post.cover.url)?sized(post.cover.url,640):PORTFOLIO_PLATFORMS[post.platform].card(post.cover.url);
+export const portfolioLarge=(post:PortfolioPost)=>own(post.cover.url)?sized(post.cover.url,1280):PORTFOLIO_PLATFORMS[post.platform].large(post.cover.url);
 export const portfolioRatio=(post:PortfolioPost)=>`${post.cover.width}/${post.cover.height}`;
 export const portfolioName=(post:Pick<PortfolioPost,'platform'>)=>PORTFOLIO_PLATFORMS[post.platform].name;

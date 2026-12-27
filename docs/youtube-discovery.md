@@ -17,7 +17,7 @@
 
 ## 展示与隐私
 
-卡片用 YouTube 自己的缩略图（`i.ytimg.com`）；播放器是 `youtube-nocookie.com` 的 iframe，点击播放后才加载。隐私页写明了保存哪些信息和加载哪些外部内容。
+卡片用 YouTube 自己的缩略图，由本站存一份缩小的副本（`docs/covers.md`）；播放器是 `youtube-nocookie.com` 的 iframe，点击播放后才加载。隐私页写明了保存哪些信息和加载哪些外部内容。
 
 ## 尚未验证
 

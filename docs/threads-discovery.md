@@ -57,7 +57,7 @@ node website/scripts/threads-discovery.mjs --plan --groups all # 不连网，只
 - 收的条目追加进 `inspiration-data.ts`（`via` 指向 Threads 帖子），分享预览写进 `link-previews.json`；
 - 读不到的（网络、Chrome、模型出错）留在 `pending` 等下一次。
 
-`website/scripts/run-threads-weekly.sh` 把搜索、筛选和测试串起来，在临时 worktree 里开 `codex/threads-weekly-<日期>` 分支并自动开 PR，CI 通过后由 `website/scripts/merge-weekly-pr.sh` 自动合并上线（维护者 2026-11-19 决定不再等人合并）；CI 失败先重跑一次，仍失败就留着 PR 等人看。合并后 dev 快进到 master。只看了前三屏，没有交互和手机视图；`vercel.json` 的图片域名清单已满 50 个，新站的预览图走原图回退。
+`website/scripts/run-threads-weekly.sh` 把搜索、筛选和测试串起来，在临时 worktree 里开 `codex/threads-weekly-<日期>` 分支并自动开 PR，CI 通过后由 `website/scripts/merge-weekly-pr.sh` 自动合并上线（维护者 2026-11-19 决定不再等人合并）；CI 失败先重跑一次，仍失败就留着 PR 等人看。合并后 dev 快进到 master。只看了前三屏，没有交互和手机视图；新站的预览图由 `covers.mjs` 存成我们自己的缩小副本（`docs/covers.md`）。
 
 ## 尚未验证
 

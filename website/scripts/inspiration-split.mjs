@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { importTs } from './ts-module.mjs';
 import { rankLibrary, readScores } from './library-rank.mjs';
 import { readRegistry } from './reference-records.mjs';
+import { localise } from './covers.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 const { groupLeads, landscape, pageSize, perPage } = await importTs(path.join(src, 'feed-groups.ts'));
@@ -121,7 +122,7 @@ export const collectionMemberships = (items, facets, showDrafts) => Object.fromE
 export const publishedRows = (index, registry = readRegistry()) => [...index, ...registry.filter(r => r.status === 'published')];
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
-  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = readLibrary(), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
+  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
     return { ...split, summaries, topics: lib.topics, items: lib.items, facets: lib.facets, sectionOf, pageOf }; })();
   return {
