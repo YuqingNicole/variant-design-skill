@@ -30,6 +30,8 @@ html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~
    search box becomes its icon and the links move closer, then the links take a row of their own. The parts keep their names. */
 @media(min-width:651px) and (max-width:1160px){html body .site-nav .site-search{width:44px;min-height:44px;padding:0;justify-content:center}html body .site-nav :is(.site-search-label,.site-search kbd){display:none}html body .site-nav .site-nav-links{gap:24px}}
 @media(min-width:651px) and (max-width:1023px){html body .site-nav.site-shell{flex-wrap:wrap;height:auto;padding-block:var(--space-3) 0;gap:0 28px}html body .site-nav .site-nav-links{order:3;flex-basis:100%;gap:32px}html body .site-nav .site-nav-links a{display:inline-flex;align-items:center;min-height:44px}}
+/* Six links (Cases is visible: previews and development) need a tighter row until the search box has room. */
+@media(min-width:1024px) and (max-width:1240px){html body .site-nav .site-nav-links:has(>a:nth-of-type(6)){gap:14px}}
 
 /* Headings: the thin serif (200) with sentence-level emphasis; Chinese takes the system face's thin weight the same way. */
 .content-page :is(h1,h2){text-wrap:balance;font-synthesis:none}

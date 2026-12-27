@@ -2,13 +2,17 @@ import { SubmissionForm } from './SubmissionForm';
 import { t, type Localized } from './i18n/localized';
 import { useEffect } from 'react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
+import { useOpenTarget } from './open-target';
 import './content-pages.css';
 import { useLocale } from './i18n/LocaleProvider';
+import { localePath } from './i18n/locale-route';
 const m={submissionsPermissionsVariantDesign:{zh:'投稿与授权 — Variant Design',en:'Submissions & permissions — Variant Design'},
  howTheVariantDesign:{zh:'Variant Design 方向库的收录、授权与撤下规则。',en:'How the Variant Design direction library accepts, licenses and removes work.'},
  submissionsPermissions:{zh:'投稿与授权',en:'Submissions & permissions'},
- theDirectionLibraryShows:{zh:'方向库只展示我们自己做的作品、作者授权的作品，以及只附链接的外部参考。',en:'The direction library shows our own work, work its authors have licensed, and external references shown only as links.'},
- threeKindsOfEntries:{zh:'三类作品',en:'Three kinds of entries'},
+ inspiration:{zh:'灵感',en:'Inspiration'},
+ intro:{zh:'作品怎样进入方向库，投稿时你授权了什么，以及怎样要求撤下。',en:'How work gets into the direction library, what you permit when you send yours, and how to have something taken down.'},
+ whatWeAccept:{zh:'我们收录什么',en:'What we accept'},
+ rules:{zh:'规则',en:'Rules'},
  aPermissionIncludes:{zh:'授权需要包含',en:'A permission includes'},
  howToSubmit:{zh:'如何投稿',en:'How to submit'},
  takedownRequests:{zh:'撤下请求',en:'Takedown requests'},
@@ -18,9 +22,9 @@ const m={submissionsPermissionsVariantDesign:{zh:'投稿与授权 — Variant De
 const repo='https://github.com/YuqingNicole/variant-design-skill';
 // Public content policy for the direction library (RFC-002 §5). Keep in step with docs/rfc/002-direction-library.md.
 const sources:{id:string;name:Localized;rule:Localized;images:Localized}[]=[
- {id:'own',name:{zh:'自产作品',en:'Our own work'},rule:{zh:'用 Variant Design 在示例项目里实际跑出来的方向，附带产出记录作为证据。',en:'Directions actually produced with Variant Design in a sample project, with the output history as evidence.'},images:{zh:'可以托管',en:'Hosted'}},
- {id:'permission',name:{zh:'授权投稿',en:'Licensed submissions'},rule:{zh:'作者明确授权在本站展示的作品。授权记录随作品一起保存。',en:'Work whose author has granted permission to show it here. The permission is stored with the entry.'},images:{zh:'从作者提供的地址加载，仅限本站展示',en:'Loaded from the author’s URL for display on this site'}},
- {id:'link-only',name:{zh:'外部参考',en:'External references'},rule:{zh:'公开作品，只有我们自己写的分析和原站链接。',en:'Public work, shown only through our own notes and a link to the source.'},images:{zh:'不转存对方的截图、商标或素材；网站显示其公开分享预览，X 卡片直接加载帖子视频，详情用官方嵌入；媒体失效时保留封面或分析卡',en:'No screenshots, marks or assets are copied into this repository. Sites use their published previews; X cards load post video and details use the official embed. Media failures retain a poster or analysis card'}},
+ {id:'own',name:{zh:'自产作品',en:'Our own work'},rule:{zh:'用 Variant Design 做出的方向',en:'directions made with Variant Design'},images:{zh:'在示例项目里实际跑出来的方向，可以托管，附带产出记录作为证据',en:'Actually produced in a sample project; hosted, with the output history as evidence'}},
+ {id:'permission',name:{zh:'授权投稿',en:'Licensed submissions'},rule:{zh:'经作者授权展示的作品',en:'work shown with its author’s permission'},images:{zh:'从作者提供的地址加载，仅限本站展示，授权记录随作品保存',en:'Loaded from the author’s URL for display on this site; the permission is stored with the entry'}},
+ {id:'link-only',name:{zh:'外部参考',en:'External references'},rule:{zh:'公开作品，只有我们的分析和原站链接',en:'public work, as our notes and a link'},images:{zh:'不转存对方的截图、商标或素材；网站显示其公开分享预览，X 卡片直接加载帖子视频，详情用官方嵌入；媒体失效时保留封面或分析卡',en:'No screenshots, marks or assets are copied into this repository. Sites use their published previews; X cards load post video and details use the official embed. Media failures retain a poster or analysis card'}},
 ];
 const permission:Localized[]=[
  {zh:'授权人姓名或团队名称，以及你有权授权这件作品的说明',en:'Your name or team, and why you hold the rights to grant permission'},
@@ -40,17 +44,22 @@ const takedown:Localized[]=[
 ];
 export function SubmitPage(){
  const language = useLocale();const zh=language==='zh';
+ useOpenTarget();
  useEffect(()=>{document.title=t(m.submissionsPermissionsVariantDesign,language);document.documentElement.lang=t({zh:'zh-CN',en:'en'},language);document.querySelector('meta[name="description"]')?.setAttribute('content',t(m.howTheVariantDesign,language));},[language,zh]);
  return <main className="content-page submit-page"><SiteHeader language={language}/>
-  <header className="content-hero site-shell"><h1>{t(m.submissionsPermissions,language)}</h1><p>{t(m.theDirectionLibraryShows,language)}</p></header>
+  <header className="content-hero site-shell"><p className="article-crumb"><a href={localePath('/',language)}>{t(m.inspiration,language)}</a></p><h1>{t(m.submissionsPermissions,language)}</h1><p>{t(m.intro,language)}</p></header>
   <section className="content-reading site-shell">
+   <h2>{t(m.whatWeAccept,language)}</h2>
+   <ul className="submit-sources">{sources.map(s=><li key={s.id} data-source={s.id}><strong>{t(s.name,language)}</strong> — {t(s.rule,language)}</li>)}</ul>
    <SubmissionForm/>
-   <h2>{t(m.threeKindsOfEntries,language)}</h2>
-   <ul className="submit-sources">{sources.map(s=><li key={s.id} data-source={s.id}><strong>{t(s.name,language)}</strong> — {t(s.rule,language)} <em>{t(s.images,language)}</em></li>)}</ul>
-   <h2 id="display">{t(m.display,language)}</h2><p>{t(m.displayBody,language)}</p>
-   <h2>{t(m.aPermissionIncludes,language)}</h2><ul>{permission.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ul>
-   <h2>{t(m.howToSubmit,language)}</h2><ol>{steps.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ol>
-   <h2>{t(m.takedownRequests,language)}</h2><ul>{takedown.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ul>
+   <h2>{t(m.rules,language)}</h2>
+   {/* Folded, titles always readable; `/submit#display` opens its own (open-target.ts). */}
+   <div className="submit-rules">
+    <details><summary><h3>{t(m.howToSubmit,language)}</h3></summary><ol>{steps.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ol></details>
+    <details><summary><h3>{t(m.aPermissionIncludes,language)}</h3></summary><ul>{permission.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ul></details>
+    <details id="display"><summary><h3>{t(m.display,language)}</h3></summary><p>{t(m.displayBody,language)}</p><ul>{sources.map(s=><li key={s.id}>{t(s.name,language)} — {t(s.images,language)}</li>)}</ul></details>
+    <details><summary><h3>{t(m.takedownRequests,language)}</h3></summary><ul>{takedown.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ul></details>
+   </div>
    <a href={`${repo}/issues/new/choose`} target="_blank" rel="noreferrer">{t(m.submitOnGithub,language)}</a>
   </section><SiteFooter language={language}/></main>;
 }

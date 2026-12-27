@@ -478,7 +478,7 @@ test('a page downloads only its own code, with every stylesheet up front', async
 test('submission page states the three entry kinds, permissions and takedown process in both languages', async ({page})=>{
  await page.goto('/zh');await page.locator('.site-footer a[href="/zh/submit"]').click();await expect(page).toHaveURL(/\/zh\/submit$/);
  await expect(page.locator('h1')).toHaveText('投稿与授权');await expect(page.locator('.submit-sources li')).toHaveCount(3);
- await expect(page.locator('[data-source="link-only"]')).toContainText('不转存对方的截图');await expect(page.getByRole('heading',{name:'撤下请求'})).toBeVisible();
+ await expect(page.locator('[data-source="link-only"]')).toContainText('只有我们的分析和原站链接');await expect(page.locator('#display')).toContainText('不转存对方的截图');await expect(page.getByRole('heading',{name:'撤下请求'})).toBeVisible();
  await expect(page.locator('.content-reading a[href$="/issues/new/choose"]')).toBeVisible();
  await page.locator('.site-language').click();await expect(page.locator('h1')).toHaveText('Submissions & permissions');await expect(page.getByRole('heading',{name:'Takedown requests'})).toBeVisible();
  for(const width of [320,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
@@ -790,8 +790,9 @@ test('the about page lists testimonials with a laurelled organisation line and a
  if(drafts.length){await expect(page.locator('.paper-quote-draft').first()).toHaveText('草稿 · 示例内容');await page.goto('/about');await expect(page.locator('.paper-quote-draft').first()).toHaveText('Draft · sample content');}
 });
 test('how media is shown is explained once, on the submissions page, where the inspiration page links to it', async ({page})=>{
- await page.goto('/zh/submit#display');await expect(page.locator('h2#display')).toHaveText('展示方式与数据来源');
- await expect(page.locator('h2#display + p')).toContainText('不在仓库里保存对方的截图');
+ await page.goto('/zh/submit#display');await expect(page.locator('#display summary')).toHaveText('展示方式与数据来源');
+ await expect(page.locator('#display p')).toBeVisible();await expect(page.locator('#display summary')).toBeInViewport();
+ await expect(page.locator('#display p')).toContainText('不在仓库里保存对方的截图');
  await page.goto('/zh');await hydrated(page);await expect(page.locator('.inspiration-disclosure, .insp-counts')).toHaveCount(0);
 });
 test('reference pack restores locally and reports storage failures', async ({page})=>{
@@ -912,6 +913,40 @@ test('the animation-tool guide serves our own clips with posters, prerendered an
   expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.05);
 });
 
+test('the submissions page says what it accepts, then has the form, then the rules, folded', async ({ page }) => {
+  for (const [route, accept, rules] of [['/zh/submit', '我们收录什么', '规则'], ['/submit', 'What we accept', 'Rules']]) {
+    await page.goto(route); await hydrated(page);
+    await expect(page.locator('.content-reading h2')).toHaveText([accept, /./, rules]);
+    const order = await page.evaluate(() => ['.submit-sources', '.submission-intake', '.submit-rules'].map(s => document.querySelector(s).getBoundingClientRect().top));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    await expect(page.locator('.submit-rules details')).toHaveCount(4); await expect(page.locator('.submit-rules details[open]')).toHaveCount(0);
+    await page.locator('.submit-rules summary').last().click(); await expect(page.locator('.submit-rules details').last().locator('li').first()).toBeVisible();
+    await expect(page.locator('.site-footer-cta')).toBeHidden();
+  }
+});
+
+test('changelog folds older versions under their summary, and links to a version open it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ['/zh/changelog', '/changelog']) {
+    await page.goto(route); await hydrated(page);
+    const folds = page.locator('.changelog-more'), old = page.locator('#v1-1-0'), item = old.locator('.changelog-item').first();
+    // The first version shown is open; the rest show their date, number, summary and how many changes they hold.
+    await expect(folds.first()).toHaveAttribute('open', ''); await expect(page.locator('.changelog-more[open]')).toHaveCount(1);
+    await expect(old.locator('.changelog-lede')).toBeVisible(); await expect(item).toBeHidden();
+    await expect(old.locator('summary')).toContainText(String(await old.locator('.changelog-item').count()));
+    // A timeline link opens its version, also when it is the address already and the reader has folded it again.
+    const link = page.locator('.docs-layout>aside a[href="#v1-1-0"]');
+    await link.click(); await expect(item).toBeVisible(); await expect(old.locator('h2')).toBeInViewport();
+    await old.locator('summary').click(); await expect(item).toBeHidden();
+    await link.click(); await expect(item).toBeVisible(); await expect(old.locator('h2')).toBeInViewport();
+    // So does an address that is opened directly, or typed over the current one.
+    await page.goto('/zh'); await page.goto(`${route}#v1-2-0`); await hydrated(page);
+    await expect(page.locator('#v1-2-0 .changelog-item').first()).toBeVisible(); await expect(page.locator('#v1-2-0 h2')).toBeInViewport();
+    await expect(item).toBeHidden(); await page.evaluate(() => { location.hash = 'v1-1-0'; }); await expect(item).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
 test('changelog runs on a month timeline with filters, titled items and the current skill version, in both languages', async ({ page }) => {
   const website = JSON.parse(fs.readFileSync(new URL('../website/package.json', import.meta.url), 'utf8')).version;
   // Right after a release the unreleased group is empty and not shown; it comes back with its first entry.
@@ -953,7 +988,7 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   await expect(items.last().locator('small')).toHaveText('网站包 0.2.2');
   await page.getByRole('button', { name: '全部' }).click();
   await expect(releases).toHaveCount(log.length);
-  await page.locator('#v1-1-0').scrollIntoViewIfNeeded();
+  await nav.nth(months.indexOf('2026-10')).click();
   await expect(nav.nth(months.indexOf('2026-10'))).toHaveAttribute('aria-current', 'location');
   await page.locator('.site-language').click();
   await expect(page.locator('.changelog-current').first()).toHaveText('Current');
