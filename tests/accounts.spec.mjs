@@ -291,12 +291,15 @@ test('a failed inquiry keeps the form and offers GitHub; the hidden field stops 
 test('the header stays inside the page from 651 to 1280px, in both languages',async({page})=>{
  for(const [url,own] of [['/','.insp-card'],['/zh','.insp-card'],['/about','main.paper-home'],['/docs','.docs-hub'],['/browse/videos','.insp-videos-page'],['/pricing','main.pricing-page']]){
   await page.setViewportSize({width:1280,height:844});await page.goto(base+url);await expect(page.locator(own).first()).toBeVisible();await expect(page.locator('.site-nav .site-account')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
-  // The dev server shows the Cases link, which production leaves out (case-visibility.ts); measure the production row.
-  await page.addStyleTag({content:'.site-nav-links a[href$="/cases"]{display:none!important}'});
-  for(const width of [651,700,800,801,900,1000,1023,1024,1100,1160,1161,1200,1280]){
-   await page.setViewportSize({width,height:844});
-   const over=await page.evaluate(()=>{const n=document.querySelector('.site-nav').getBoundingClientRect();return [document.documentElement.scrollWidth-innerWidth,Math.max(...[...document.querySelectorAll('.site-nav-links a,.site-nav-end>*')].map(e=>Math.round(e.getBoundingClientRect().right-n.right)))]});
-   expect(over[0],`${url} ${width}px`).toBeLessThanOrEqual(0);expect(over[1],`${url} ${width}px`).toBeLessThanOrEqual(0);
+  // The dev server and previews show the Cases link, which production leaves out (case-visibility.ts): measure the row with it, then without.
+  const cases=page.locator('.site-nav-links a[href$="/cases"]');await expect(cases).toHaveCount(1);
+  for(const row of ['with Cases','as in production']){
+   if(row==='as in production')await cases.evaluate(a=>a.remove());
+   for(const width of [651,700,800,801,900,1000,1023,1024,1100,1160,1161,1200,1240,1241,1280]){
+    await page.setViewportSize({width,height:844});
+    const over=await page.evaluate(()=>{const n=document.querySelector('.site-nav').getBoundingClientRect();return [document.documentElement.scrollWidth-innerWidth,Math.max(...[...document.querySelectorAll('.site-nav-links a,.site-nav-end>*')].map(e=>Math.round(e.getBoundingClientRect().right-n.right)))]});
+    expect(over[0],`${url} ${width}px ${row}`).toBeLessThanOrEqual(0);expect(over[1],`${url} ${width}px ${row}`).toBeLessThanOrEqual(0);
+   }
   }
  }
 });

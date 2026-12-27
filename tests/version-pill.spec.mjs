@@ -17,7 +17,7 @@ for (const [route, text, close, target] of [['/', `v${version} · What’s new`,
     await expect(link).toHaveText(`${text} →`); await expect(link).toHaveAttribute('href', `${target}#${id}`);
     await expect(pill.getByRole('status')).toHaveText(text); await expect(pill.getByRole('button', { name: close })).toBeVisible();
     await link.click(); await expect(page).toHaveURL(new RegExp(`${target}#${id}$`)); await ready(page);
-    await expect(page.locator(`#${id} h2`)).toBeInViewport();
+    await expect(page.locator(`#${id} h2`)).toBeInViewport(); await expect(page.locator(`#${id} .changelog-item`).first()).toBeVisible();
     expect(await seen(page)).toBe(version); await expect(pill).toHaveCount(0);
     await page.goto(route); await ready(page); await expect(pill).toHaveCount(0);
   });
