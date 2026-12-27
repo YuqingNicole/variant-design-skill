@@ -276,6 +276,10 @@ test('Videos: copy link confirms once per click and, when the clipboard refuses,
  await refused.setViewportSize({width:1440,height:900});await refused.goto(`/zh/inspiration/${id}`);await hydrated(refused);
  await refused.getByRole('button',{name:'复制链接'}).click();await expect(refused.getByRole('alert')).toContainText('没能自动复制');
  await expect(refused.locator('.insp-copy-fallback input')).toHaveValue(new RegExp(`/zh/inspiration/${id}$`));
+ // The line that offers the address wraps inside the toolbar, in both languages and at both widths.
+ for(const [prefix,name] of [['/zh','复制链接'],['','Copy link']])for(const width of [1440,390]){await refused.setViewportSize({width,height:900});await refused.goto(`${prefix}/inspiration/${id}`);await hydrated(refused);
+  await refused.getByRole('button',{name}).click();await expect(refused.getByRole('alert')).toBeVisible();
+  expect(await refused.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${prefix||'/en'} at ${width}`).toBeLessThanOrEqual(0)}
 });
 test('Videos: arrow keys belong to a focused video and do not step to the next work',async({page})=>{
  const id=noteIds.find(n=>mediaIds.has(n));test.skip(!id,'no video with a file carries the note labels');

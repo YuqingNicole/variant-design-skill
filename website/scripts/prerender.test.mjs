@@ -266,13 +266,13 @@ test('the share card is the size the pages declare', async () => {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [shareCard.width, shareCard.height]);
 });
 
-test('every reference page links to up to five others of its kind, never itself, and says where it sits', () => {
+test('every reference page links to up to four others of its kind, never itself, and says where it sits', () => {
   const references = loadReferences();
   for (const r of references) {
     const { list, total } = relatedReferences(r, references);
-    assert.ok(list.length <= 5 && !list.some(x => x.id === r.id), r.id);
+    assert.ok(list.length <= 4 && !list.some(x => x.id === r.id), r.id);
     assert.ok(list.every(x => sectionOf(x) === sectionOf(r) && (sectionOf(r) !== 'videos' || videoTypeOf(x) === videoTypeOf(r))), r.id);
-    assert.equal(list.length, Math.min(5, total - 1), `${r.id} lists every other one when there are fewer than five`);
+    assert.equal(list.length, Math.min(4, total - 1), `${r.id} lists every other one when there are fewer than four`);
   }
 });
 

@@ -77,18 +77,11 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .insp-sk-motion-1{grid-template-columns:repeat(4,1fr)}.insp-sk-motion-1 i:nth-child(2){background:color-mix(in srgb,var(--site-ink) 75%,transparent)}
 .insp-sk-motion-2{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}.insp-sk-motion-2 i:nth-child(2){grid-column:span 2}.insp-sk-motion-2 i:nth-child(5){grid-column:span 2}
 .insp-more{display:flex;justify-content:center;padding:var(--space-6) 0}
-.insp-more button,.inspiration-empty button,.inspiration-dismiss,.inspiration-pack fieldset button,.insp-detail-brief{height:32px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px}
+.insp-more button,.inspiration-empty button,.inspiration-dismiss,.inspiration-pack fieldset button{height:32px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px}
 .inspiration-empty{padding:60px 0;color:var(--site-muted)}
 .inspiration-empty button{margin-left:var(--space-2)}
 
-/* Detail: notes on the left, the visual and the way out on the right. */
-.insp-detail{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:var(--space-7);align-items:start}
 .insp-detail-notes{display:flex;flex-direction:column;min-width:0}
-.insp-detail-tools{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-6)}
-.insp-detail-tools>span{margin-left:auto;display:flex;gap:var(--space-1)}
-.insp-detail-tools :is(a,button){display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--space-3);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px;text-decoration:none}
-.insp-detail-tools>span button,.insp-detail-tools>button:first-child{width:32px;padding:0;justify-content:center}
-.inspiration-page .insp-detail-tools button[aria-pressed=true]{background:var(--site-brand);border-color:var(--site-brand);color:var(--site-paper)}
 .insp-detail-label{margin:0;font-size:12px;color:var(--site-muted)}
 .insp-detail :is(h1,h2){font-size:clamp(30px,3.2vw,44px);line-height:1.1;margin:var(--space-2) 0 var(--space-1)}
 .inspiration-host{margin:0;font-size:14px;color:var(--site-muted);overflow-wrap:anywhere}
@@ -96,12 +89,10 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .insp-detail dt{font-size:12px;color:var(--site-muted);margin-top:var(--space-3)}
 .insp-detail dd{margin:2px 0 0;color:var(--site-ink)}
 .insp-detail dd a{color:var(--site-brand);text-underline-offset:3px}
-.insp-detail-brief{align-self:start}
 .insp-detail-visual{display:grid;gap:var(--space-4);min-width:0}
 :is(.insp-detail-media,.insp-shot)>.insp-thumb{aspect-ratio:16/10;border:1px solid var(--site-line);border-radius:var(--radius-panel);height:auto;padding:var(--space-6)}
 :is(.insp-detail-media,.insp-shot)>div.insp-thumb b{font-size:clamp(32px,4vw,56px)}
 :is(.insp-detail-media,.insp-shot)>div.insp-thumb span{font-size:16px;max-width:40ch;-webkit-line-clamp:3}
-.insp-visit{justify-self:start;display:inline-flex;align-items:center;gap:var(--space-2)}
 .inspiration-demo{margin:0}.inspiration-demo figcaption{margin-top:var(--space-2);font-size:12px;line-height:1.6;color:var(--site-muted)}
 .insp-page-detail{padding-block:var(--space-6) var(--space-7)}
 .insp-dialog{width:min(1240px,calc(100% - 48px));max-width:none;max-height:calc(100% - 48px);padding:var(--space-6);border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-paper);color:var(--site-ink);font-family:var(--font-serif);overflow:auto;overscroll-behavior:contain}
@@ -109,8 +100,6 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .insp-dialog[open]{animation:insp-in var(--dur-base) var(--ease-out)}
 /* A dialog is centred, so when an X embed makes it taller it would move up. For a post, anchor it near the top instead and let it grow downward. */
 .insp-dialog:has(.insp-detail-visual-post){margin-top:var(--space-6)}
-/* The link out sits above the post at every width: the embed is the part that changes height, so nothing a reader can see is left below it. */
-.insp-detail-visual-post .insp-visit{order:-1}
 .insp-dialog[open]::backdrop{animation:insp-fade var(--dur-base) var(--ease-out)}
 @keyframes insp-in{from{opacity:0;transform:scale(.98)}}@keyframes insp-fade{from{opacity:0}}
 
@@ -130,7 +119,7 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .inspiration-brief textarea{display:block;margin:20px 0;font:13px/1.8 var(--font-mono)}
 .inspiration-dismiss{margin-left:var(--space-3)}
 
-@media(max-width:1023px){.insp-detail{grid-template-columns:1fr;gap:0}.insp-detail-notes{display:contents}.insp-detail-tools{order:-2}.insp-detail-visual{order:-1;margin-bottom:var(--space-5)}.insp-dialog{width:100%;height:100%;max-height:none;border-radius:0;border:0;padding:var(--space-4)}.insp-detail-tools{margin-bottom:var(--space-4)}.insp-detail-visual-post{order:1;display:flex;flex-direction:column;gap:var(--space-3);margin:var(--space-5) 0 0}}
+@media(max-width:1023px){.insp-dialog{width:100%;height:100%;max-height:none;border-radius:0;border:0;padding:var(--space-4)}}
 @media(max-width:650px){.insp-bar>.site-shell{flex-wrap:wrap}.insp-pills{flex-basis:100%}.insp-search{flex:1}.insp-search input,.insp-search input:focus,.insp-search input:not(:placeholder-shown){width:100%}.inspiration-pack,.inspiration-brief{padding:18px}.inspiration-pack fieldset{grid-template-columns:1fr}:is(.insp-detail-media,.insp-shot)>.insp-thumb{padding:var(--space-4)}}
 @media(prefers-reduced-motion:reduce){.inspiration-page *{transition-property:opacity,color,background-color,border-color!important}.insp-dialog[open]{animation-name:insp-fade}}
 /* Show the reference note until its remote preview has loaded, then fade the image in. */
@@ -245,32 +234,25 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-more button{height:44px;padding:0 22px;background:none;font-size:16px}
 .inspiration-page .content-closing h2{font-size:48px}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.inspiration-page .insp-feed .insp-card:hover .insp-card-meta b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--editorial-title-underline)}}
-/* Detail: the study and apply notes read as sentences, the labels as small capitals. */
+/* Detail titles and labels; a video's side column uses these, design work overrides them below (.insp-work). */
 .inspiration-page .insp-detail :is(h1,h2){font-size:48px;font-weight:200;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin:var(--space-5) 0 var(--space-2)}
 .inspiration-page :is(.insp-detail-label,.insp-detail dt){font-size:13px;letter-spacing:.02em}
-/* Detail type on the tiers: the two notes at 24px (body face, read as statements), everything else 16px, the small print 13px;
+/* Detail type on the tiers: 16px, the small print 13px;
    weights 200 / 400 / 500 only. */
-.inspiration-page .insp-detail dl,.inspiration-page .insp-detail dd,.inspiration-page .insp-detail-tools :is(a,button),.inspiration-page .insp-detail-brief,.inspiration-page .insp-detail :is(.insp-analysis h3,.insp-analysis p,.insp-analysis li){font-size:16px}
+.inspiration-page .insp-detail dl,.inspiration-page .insp-detail dd,.inspiration-page .insp-detail :is(.insp-analysis h3,.insp-analysis p,.insp-analysis li){font-size:16px}
 .inspiration-page .inspiration-host,.inspiration-page .insp-related small,.inspiration-page .inspiration-demo figcaption{font-size:13px}
 .inspiration-page .inspiration-demo figcaption b{font-weight:500}
 .inspiration-page .insp-detail :is(.insp-related,.insp-yours,.insp-analysis) h2,.inspiration-page .insp-detail .insp-analysis h3{font-weight:500}
-.inspiration-page .insp-detail-tools :is(a,button),.inspiration-page .insp-detail-brief{height:40px}
-.inspiration-page .insp-detail-tools>span button,.inspiration-page .insp-detail-tools>button:first-child{width:40px}
-@media(max-width:650px){.inspiration-page .insp-detail-tools :is(a,button),.inspiration-page .insp-detail-brief{height:44px}.inspiration-page .insp-detail-tools>span button,.inspiration-page .insp-detail-tools>button:first-child{width:44px}}
 /* The tag row is a set of outlined chips: section, type and the rights note. */
 .inspiration-page .insp-detail-label{display:flex;flex-wrap:wrap;gap:6px}
 .inspiration-page .insp-detail-label>*{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--site-line);border-radius:999px;margin:0;color:var(--site-muted)}
 .inspiration-page .insp-detail dl{margin:var(--space-7) 0}
 .inspiration-page .insp-detail dt{margin-top:var(--space-6)}
 .inspiration-page .insp-detail dt:first-of-type{margin-top:0}
-/* The two notes are read, not glanced at: body face, 24px (the card-name tier), generous leading, about 28 characters a line in Chinese. The display face stays on the title only. */
-.inspiration-page .insp-detail dd:nth-of-type(-n+2){font-size:24px;line-height:1.5;max-width:28em;text-wrap:pretty}
 .inspiration-page .insp-detail-media{background:none;border:0;border-radius:0;padding:0}
 .inspiration-page :is(.insp-detail-media,.insp-shot)>.insp-thumb,.inspiration-page .insp-shot img{border-radius:4px;border:0}
 /* Radius budget: pill for controls, 6px for dialogs and sheets, 4px for images and sketch lines. */
 .inspiration-page .insp-sketch i{border-radius:4px}
-.inspiration-page :is(.insp-detail-tools :is(a,button),.insp-detail-brief){background:none;border-color:var(--site-line)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.inspiration-page :is(.insp-detail-tools :is(a,button),.insp-detail-brief):hover{border-color:var(--site-ink)}}
 /* The dialog is opaque paper: through a translucent fill the blurred cards behind it smudged the notes. */
 .insp-dialog{border-radius:6px;background:var(--site-paper)}
 .inspiration-page .inspiration-pack{background:var(--site-surface);border-color:transparent;border-radius:6px}
@@ -379,8 +361,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-related ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .insp-related small{opacity:.7}
 .insp-related a,.insp-yours a{text-decoration:underline;text-underline-offset:3px}
-/* The decision topic link stands on its own line: a 44px target on a phone, longer titles still wrap. */
-@media(max-width:650px){.insp-topic a{display:inline-flex;align-items:center;min-height:44px}}
 .insp-yours p{margin:0}
 
 .insp-analysis{display:grid;gap:var(--space-1);margin-top:var(--space-3)}
@@ -585,8 +565,77 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 /* A YouTube picture is framed so its length badge sits on the picture, not on the card's text below it. */
 .insp-yt-frame{position:relative;display:block}
 .insp-yt-frame>.insp-vcard-media{display:block;width:100%;height:auto;aspect-ratio:var(--ar,16/9);object-fit:cover}
-/* Phone detail toolbar: labels stay on one line and the row wraps, instead of squeezing "All references" into two lines. */
-@media(max-width:650px){.inspiration-page .insp-detail-tools{flex-wrap:wrap;row-gap:var(--space-2)}.inspiration-page .insp-detail-tools :is(a,button){white-space:nowrap;flex:none}}
+/* A design reference's detail (DetailView.tsx WorkView, 2026-12-27): the picture and our idea side by side, then the labelled notes with
+   the facts beside them, then similar work, then collections and "make your version". One column on phones, in the same order. */
+.insp-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:0 20px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:500 16px/1.2 var(--font-serif);text-decoration:none;white-space:nowrap}
+.insp-pill-icon{width:44px;padding:0;flex:none}
+.insp-pill.insp-visit{border-color:var(--site-ink)}
+.inspiration-page .insp-pill[aria-pressed=true]{background:var(--site-brand);border-color:var(--site-brand);color:var(--site-paper)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-pill{transition:border-color var(--dur-fast) var(--ease-out)}.insp-pill:hover{border-color:var(--site-ink)}}
+.insp-work{--work-gap:48px}
+.insp-work-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-bottom:var(--space-4)}
+.insp-work-tools{display:flex;gap:var(--space-2);margin-left:auto}
+.insp-page-detail:has(.insp-work){padding-top:var(--space-2)}
+.insp-work .insp-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.insp-work-lead,.insp-work-body,.insp-work-end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--work-gap);align-items:start}
+.insp-work-body{margin-top:72px}
+.inspiration-page .insp-work-say :is(h1,h2){max-width:none;margin:0;font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.insp-work-say .inspiration-host{margin-top:var(--space-1)}
+.insp-idea{margin:28px 0 var(--space-6);font-family:var(--font-display);font-weight:200;font-size:40px;line-height:1.15;letter-spacing:-.015em;text-wrap:pretty;overflow-wrap:anywhere}
+.insp-idea[data-size=medium]{font-size:28px;line-height:1.3;letter-spacing:-.01em}
+.insp-idea[data-size=body]{margin-top:var(--space-5);font-family:var(--font-serif);font-weight:400;font-size:18px;line-height:1.65;letter-spacing:0}
+.insp-work-act{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.inspiration-page .insp-work dl{margin:0;display:grid;gap:var(--space-6)}
+.inspiration-page .insp-work dt{margin:0 0 6px}
+.inspiration-page .insp-work dd{margin:0;overflow-wrap:anywhere}
+.inspiration-page .insp-work .insp-parts dd{max-width:62ch;font-size:18px;line-height:1.65;text-wrap:pretty}
+.inspiration-page .insp-work .insp-facts{gap:14px}
+.inspiration-page .insp-work .insp-facts dt{margin:0}
+.inspiration-page .insp-work .insp-facts dd{max-width:48ch;line-height:1.6}
+.insp-caption{max-width:48ch;margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--site-muted)}
+.insp-work-post,.insp-work .insp-analysis{max-width:62ch;margin-top:var(--space-7)}
+.insp-more-like{display:block;margin-top:96px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
+.insp-more-like>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--space-4);margin-bottom:var(--space-4)}
+.inspiration-page .insp-work :is(.insp-more-like,.insp-work-end) h2{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
+.insp-more-like>header a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:6px}
+.insp-more-like>ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.insp-more-like li{min-width:0}
+.insp-more-like li a{display:block;text-decoration:none}
+.insp-more-like li b{display:block;margin-top:var(--space-3);font:400 16px/1.3 var(--font-serif);overflow-wrap:anywhere}
+.insp-still-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:var(--space-1);font-size:13px;line-height:1.5;color:var(--site-muted);overflow-wrap:anywhere}
+@media(hover:hover){.insp-more-like li a:hover b{text-decoration:underline;text-underline-offset:4px}}
+.insp-still{position:relative;display:block;aspect-ratio:1200/630;border-radius:4px;overflow:hidden;background:var(--site-surface)}
+.insp-still>*{width:100%;height:100%}
+.insp-still .insp-vcard-media,.insp-still .insp-thumb-media>img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.insp-still .insp-text-body{padding:var(--space-3) var(--space-4)}
+.insp-still .insp-thumb-text .insp-text-body span{display:none}
+.insp-work-end{margin-top:72px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
+.insp-work-links{display:grid;gap:var(--space-6)}
+.insp-work-links:empty{display:none}
+.insp-topic{margin-top:0}
+.insp-topic a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:6px}
+.insp-topic>ul{gap:0}
+.insp-work .insp-yours{margin-top:0;justify-items:start;gap:var(--space-4)}
+.insp-work .insp-yours p{max-width:44ch;font-size:16px;line-height:1.65;color:var(--site-muted)}
+.insp-yours .insp-pill{text-decoration:none}
+/* The video's side column is narrow: two similar works a row, and no rule above them. */
+.insp-screen .insp-more-like{margin-top:0;padding-top:0;border-top:0}
+.insp-screen .insp-more-like>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3)}
+@media(max-width:1023px){.insp-work{--work-gap:32px}.insp-idea{font-size:28px;line-height:1.2}.insp-idea[data-size=medium]{font-size:24px}}
+@media(max-width:800px){
+ .insp-work{--work-gap:20px}
+ .insp-page-detail:has(.insp-work){padding-top:0}
+ .insp-work-top{padding-bottom:var(--space-2)}
+ .insp-pill-save{width:44px;padding:0}.insp-pill-save>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .insp-work-lead,.insp-work-body,.insp-work-end{grid-template-columns:minmax(0,1fr)}
+ .insp-idea{margin:var(--space-4) 0 var(--space-5)}.insp-idea[data-size=body]{margin-top:var(--space-4);font-size:16px}
+ .insp-work-act .insp-pill{flex:1}
+ .insp-work-body{margin-top:var(--space-7);gap:40px}.inspiration-page .insp-work dl{gap:var(--space-5)}.inspiration-page .insp-work .insp-parts dd{font-size:16px}
+ .insp-more-like{margin-top:56px}.insp-more-like>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-3)}
+ .insp-work-end{margin-top:var(--space-7);gap:40px}
+}
+/* Links in the facts stand in running text; on phones their line is tall enough to tap. */
+@media(max-width:650px){.inspiration-page .insp-screen :is(h1,h2):not(.insp-related h2){font-size:32px}.insp-detail .insp-crumbs a,.insp-detail dd a,.insp-detail .x-post figcaption a,.insp-detail .reference-permission a{display:inline-flex;align-items:center;min-height:44px}.insp-detail .x-post figcaption button{min-height:44px}}
 /* Filter panel (FilterPanel.tsx, 2026-12-12): every facet group as a row of values with counts. It reuses the bar's sizes and
    colours (16px labels, 14px values, 13px counts, ink and muted, pill radius) so the style budget holds; targets stay 44px on phones.
    Desktop: it opens under the bar, in the flow. Phones: a full-screen sheet like the search sheet, with a "show results" button. */
