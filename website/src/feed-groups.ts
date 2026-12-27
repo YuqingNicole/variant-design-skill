@@ -8,13 +8,19 @@ export const pageSize = groupSize * 4;
 export const perPage = groupSize * 14;
 // A lead's picture is wider than it is tall, by its stored size; an unknown size never leads.
 export const landscape = (m?: { width?: number; height?: number }) => Boolean(m?.width && m.height && m.width / m.height >= 1.2);
-// The first reference of each seven that `can` lead moves to the front of its seven; everything else keeps its order. A seven in
-// which none can has no lead.
-export function groupLeads<T>(list: T[], can: (item: T) => boolean): { list: T[]; leads: T[] } {
-  const out: T[] = [], leads: T[] = [];
+// The home feed keeps one of its places for a labelled sponsor card (HomeSponsor.tsx): the sixth, never a lead. The card takes a
+// place of the first seven, so groups stay whole rows and later works each stand one place further on, in the same order. `null`
+// marks it. Only the default home has it; a list too short to reach the place has none.
+export const sponsorAt = 5;
+export const withSponsor = <T>(list: T[]): (T | null)[] => list.length > sponsorAt ? [...list.slice(0, sponsorAt), null, ...list.slice(sponsorAt)] : list;
+// The first reference of each seven that `can` lead moves to the front of its seven; everything else keeps its order, and the
+// sponsor card its place. A seven in which none can has no lead.
+export function groupLeads<T>(list: (T | null)[], can: (item: T) => boolean): { list: (T | null)[]; leads: T[] } {
+  const out: (T | null)[] = [], leads: T[] = [];
   for (let i = 0; i < list.length; i += groupSize) {
-    const group = list.slice(i, i + groupSize), lead = group.find(can);
-    if (lead === undefined) out.push(...group); else { leads.push(lead); out.push(lead, ...group.filter(x => x !== lead)); }
+    const group = list.slice(i, i + groupSize), works = group.filter(x => x !== null), lead = works.find(can), slot = group.indexOf(null);
+    if (lead !== undefined) { leads.push(lead); works.splice(works.indexOf(lead), 1); works.unshift(lead); }
+    out.push(...slot < 0 ? works : [...works.slice(0, slot), null, ...works.slice(slot)]);
   }
   return { list: out, leads };
 }

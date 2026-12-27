@@ -10,8 +10,10 @@ const {curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',im
 const {rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
 const ranks=rankLibrary(items,sectionOfItem,readScores()),curated=list=>curatedOrder(list.map(i=>({...i,...ranks[i.id]})),sectionOfItem);
 // In the default order one reference of each seven leads its group (src/feed-groups.ts), so the feed shows the lead first.
-const {canLead,groupLeads,pageSize,perPage,readLibrary}=await import('../website/scripts/inspiration-split.mjs');
+const {canLead,groupLeads,homeWorks,pageSize,perPage,readLibrary,withSponsor}=await import('../website/scripts/inspiration-split.mjs');
 const library=readLibrary(),asShown=(list,locale='zh')=>groupLeads(list,canLead(library,locale)).list;
+// The default home as it is drawn, one id per place: the sixth is the sponsor card, whose link ends in /sponsor.
+const homeIds=(list,locale='zh')=>asShown(withSponsor(list),locale).map(i=>i?i.id:'sponsor');
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());
@@ -21,8 +23,8 @@ test.beforeEach(async({page})=>{
 test('the curated stream includes every kind on the home (Videos is its own page), pages and preserves shareable filters',async({page})=>{
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh?utm_source=regression');
  const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(pageSize);
- const expected=asShown(curated(items.filter(i=>!pageOfItem(i))));
- expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()))).toEqual(expected.slice(0,pageSize).map(i=>i.id));
+ const expected=homeIds(curated(items.filter(i=>!pageOfItem(i))));
+ expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()))).toEqual(expected.slice(0,pageSize));
  // Scrolling fills a page up to 98 cards (28 at a time); the rest are on numbered pages, so every reference is reachable and website
  // previews and X videos share the stream. A page's cards arrive as their section chunks land (reference-library.ts), so each round
  // reads the count once and waits for it to grow past that reading. Masonry puts the last card in the shortest column, so scroll to
@@ -36,7 +38,7 @@ test('the curated stream includes every kind on the home (Videos is its own page
   await fill(Math.min(perPage,expected.length-(n-1)*perPage));seen.push(...await ids());videos+=await cards.locator('video').count();
  }
  // Videos are counted on every page: the last page can be a short one with only site cards.
- expect(seen).toEqual(expected.map(i=>i.id));expect(videos).toBeGreaterThan(0);
+ expect(seen).toEqual(expected);expect(videos).toBeGreaterThan(0);
  await page.locator('.insp-pages').getByRole('button',{name:'第 1 页'}).click();await expect(page).not.toHaveURL(/[?&]page=/);await expect(cards.locator('.insp-thumb-media, video').first()).toBeAttached();
  await page.getByRole('link',{name:'网站',exact:true}).click();await expect(page).toHaveURL(/\/browse\/web$/);
  // A tab is a full page load: act only after React has taken over the prerendered page, or its state replaces the filters.
@@ -50,9 +52,9 @@ test('the curated stream includes every kind on the home (Videos is its own page
 // The library decides how many pages the feed has, so a longer feed is made from the built row list: copies of a home reference are
 // added until it has the wanted number of pages. Everything else is the real page.
 for(const locale of ['zh','en'])test(`with six pages and more, the page bar stays on one line on phones, ${locale}`,async({page})=>{
- const home=items.filter(i=>!pageOfItem(i)),least=Math.max(6,Math.ceil(home.length/perPage));let pages=least;
+ const home=items.filter(i=>!pageOfItem(i)),least=Math.max(6,Math.ceil((home.length+1)/perPage));let pages=least;
  await page.route(/\/assets\/rows-[^/]+\.js$/,async route=>{const response=await route.fetch(),source=await response.text(),name=source.match(/export\{(\w+) as index\};?\s*$/)?.[1];expect(name).toBeTruthy();
-  const extra=Math.max(0,(pages-1)*perPage+1-home.length);
+  const extra=Math.max(0,(pages-1)*perPage-home.length);
   await route.fulfill({response,body:source.replace(/export\{\w+ as index\};?\s*$/,`const copied=${name}.find(r=>r.id===${JSON.stringify(home[0].id)});for(let i=0;i<${extra};i++)${name}.push({...copied,id:copied.id+'-copy-'+i});export{${name} as index};`)})});
  const nav=page.locator('.insp-pages'),numbers=nav.locator('button[aria-label]:visible');
  const cases=[least,least+6].flatMap(n=>{const middle=Math.ceil(n/2)+1;return[[n,2,`1 2 ${n}`],[n,middle,`1 ${middle} ${n}`],[n,n,`1 ${n-1} ${n}`]]});
@@ -105,7 +107,7 @@ test('phones get a tab bar fixed to the bottom that marks the current page, and 
 test('Curated mixes the first page and every sort is one switch away, kept in the address',async({page})=>{
  const cards=page.locator('.insp-feed>.insp-card'),ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()));
  const home=items.filter(i=>!pageOfItem(i)),byId=new Map(items.map(i=>[i.id,i]));
- const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,pageSize).map(i=>i.id),editorial=home.slice(0,pageSize).map(i=>i.id),best=asShown(curated(home)).slice(0,pageSize).map(i=>i.id);
+ const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,pageSize).map(i=>i.id),editorial=home.slice(0,pageSize).map(i=>i.id),best=homeIds(curated(home)).slice(0,pageSize);
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh');await expect(cards).toHaveCount(pageSize);
  await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
  const sort=page.getByRole('combobox',{name:'排序',exact:true});await expect(sort).toHaveValue('default');await expect(sort.locator('option:checked')).toHaveText('精选');
@@ -382,12 +384,12 @@ test('the longest and shortest notes fit their cards in both languages, and a re
  test.setTimeout(120000);
  const {cardNote}=await importTs(new URL('../website/src/card-text.ts',import.meta.url).pathname);
  for(const [prefix,locale] of [['/zh','zh'],['','en']]){
-  const length=i=>cardNote(i.focus[locale]||i.focus.zh).length,home=asShown(curated(items.filter(i=>!pageOfItem(i))),locale),sorted=[...home].sort((a,b)=>length(a)-length(b));
+  const length=i=>cardNote(i.focus[locale]||i.focus.zh).length,places=asShown(withSponsor(curated(items.filter(i=>!pageOfItem(i)))),locale),home=places.filter(Boolean),sorted=[...home].sort((a,b)=>length(a)-length(b));
   // The extremes sit deep in the feed, so their pages are opened whole.
-  const at=i=>Math.floor(home.indexOf(i)/perPage)+1,ends=[sorted[0],sorted.at(-1)],bare=home.find(i=>!library.previews[i.id]&&!library.media[i.id]&&!i.video&&!i.portfolio&&!i.post&&!i.thread);
+  const at=i=>Math.floor(places.indexOf(i)/perPage)+1,ends=[sorted[0],sorted.at(-1)],bare=home.find(i=>!library.previews[i.id]&&!library.media[i.id]&&!i.video&&!i.portfolio&&!i.post&&!i.thread);
   for(const n of new Set([...ends,bare].map(at))){
    await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix||'/'}?page=${n}`);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
-   const cards=page.locator('.insp-feed>.insp-card'),want=Math.min(perPage,home.length-(n-1)*perPage);
+   const cards=page.locator('.insp-feed>.insp-card'),want=Math.min(perPage,places.length-(n-1)*perPage);
    await expect(async()=>{const more=page.locator('.insp-more button');if(await more.count())await more.dispatchEvent('click',undefined,{timeout:1000}).catch(()=>{});expect(await cards.count()).toBe(want)}).toPass();
    for(const width of [1440,820,390,320]){await page.setViewportSize({width,height:900});await expect.poll(async()=>(await layout(page)).bad,`${locale} page ${n} at ${width}`).toEqual([])}
    for(const i of ends.filter(i=>at(i)===n)){const line=page.locator(`.insp-card:has(a[href$="/inspiration/${i.id}"]) :is(.insp-line,.insp-say)`);await expect(line).not.toHaveText('');const lines=await line.evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight)));expect(lines).toBeGreaterThan(0);expect(lines).toBeLessThanOrEqual(8)}
@@ -396,10 +398,10 @@ test('the longest and shortest notes fit their cards in both languages, and a re
  }
 });
 test('a lead that a filter makes still shows its technique, and Next follows the order the feed shows',async({page})=>{
- const live=()=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar')),home=curated(items.filter(i=>!pageOfItem(i))),first=home.slice(0,pageSize),can=canLead(library,'zh');
+ const live=()=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar')),home=curated(items.filter(i=>!pageOfItem(i))),first=home.slice(0,homeWorks),can=canLead(library,'zh');
  // The home's cards carry Technique for the unfiltered leads only, so pick two filters whose references are all among those cards and whose lead is not one of them.
  const {splitReferences}=await import('../website/scripts/inspiration-split.mjs'),fx=new Map(splitReferences(library.items,sectionOfItem,{...library}).index.map(r=>[r.id,r.fx]));
- const built=new Set(groupLeads(first,can).leads.map(i=>i.id)),has=pair=>home.filter(i=>pair.every(c=>fx.get(i.id).includes(c))),group=c=>c.split(':')[0];
+ const built=new Set(groupLeads(withSponsor(first),can).leads.map(i=>i.id)),has=pair=>home.filter(i=>pair.every(c=>fx.get(i.id).includes(c))),group=c=>c.split(':')[0];
  const codes=[...new Set(first.flatMap(i=>fx.get(i.id)))],pair=codes.flatMap(a=>codes.filter(b=>group(a)<group(b)).map(b=>[a,b])).find(p=>{const list=has(p);return list.length&&list.every(i=>first.includes(i))&&groupLeads(list,can).leads.some(i=>!built.has(i.id))});
  expect(pair,'a pair of filters that makes a new lead').toBeTruthy();
  await page.goto(`/zh?f=${pair.join(',')}`);await live();await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(has(pair).length);
@@ -408,7 +410,7 @@ test('a lead that a filter makes still shows its technique, and Next follows the
  const records=/\/assets\/(first|section-[a-z-]+)-[^/]*\.js/;let blocked=0;await page.route(records,r=>{blocked++;return r.abort()});
  await page.reload();await live();await expect(page.locator('.insp-state[role=alert]').getByRole('button',{name:'重试'})).toBeVisible();expect(blocked).toBeGreaterThan(0);await expect(page.locator('.insp-lead')).toHaveCount(made);await page.unroute(records);
  // A group whose lead moved to the front: Next goes from the lead to the card beside it, not to the lead's neighbour in the ranking.
- const shown=asShown(home).slice(0,pageSize),at=shown.findIndex((r,i)=>i%7===0&&home[i]!==r);expect(at).toBeGreaterThanOrEqual(0);
+ const places=withSponsor(home),shown=asShown(places).slice(0,pageSize),at=shown.findIndex((r,i)=>i%7===0&&places[i]!==r);expect(at).toBeGreaterThanOrEqual(0);
  await page.goto('/zh');await live();await page.locator(`.insp-card-open[href="/zh/inspiration/${shown[at].id}"]`).click();
  const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${shown[at].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${shown[at+1].id}(\\?|$)`));
 });

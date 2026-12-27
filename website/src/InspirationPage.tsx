@@ -28,7 +28,8 @@ import { curatedOrder } from './curated-order';
 import { parseFilters, serializeFilters } from './filter-url';
 import { showDrafts } from './i18n/translations';
 import { cardFocus, cardNote, cardPost, cardTechnique, leadNote, repeatsName, coverAlt } from './card-text';
-import { groupLeads, landscape, pageSize, pageSlots, perPage } from './feed-groups';
+import { groupLeads, landscape, pageSize, pageSlots, perPage, withSponsor } from './feed-groups';
+import { HomeSponsor } from './HomeSponsor';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
 export type Item=Reference;
 // A video whose author says generative AI made a substantial part of it (frames, assets or the code that renders it) carries `ai: true`
@@ -223,13 +224,15 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Cards render from records or first-page cards; the rows on screen with neither ask for their section, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
  const counted=globalWaiting?0:pending&&matches.length===rows.length?total:results.length;
- const pages=Math.max(1,Math.ceil(counted/perPage)),pageAt=globalWaiting?pageNo:Math.min(pageNo,pages),pageResults=results.slice((pageAt-1)*perPage,pageAt*perPage);
- const pageLength=pending?Math.max(0,Math.min(perPage,counted-(pageAt-1)*perPage)):pageResults.length;
+ // The default home keeps one place for the sponsor card (`null`); a section, topic, filter, search or chosen sort has none.
+ const grouped=!page&&sort==='default',places:(Row|null)[]=grouped&&!section&&!activeTopic&&!filters.length&&!query.trim()?withSponsor(results):results,filled=counted+places.length-results.length;
+ const pages=Math.max(1,Math.ceil(filled/perPage)),pageAt=globalWaiting?pageNo:Math.min(pageNo,pages),pageResults=places.slice((pageAt-1)*perPage,pageAt*perPage);
+ const pageLength=pending?Math.max(0,Math.min(perPage,filled-(pageAt-1)*perPage)):pageResults.length;
  // Notes feed (every view but Videos): the note is on each card, and in the default order one of every seven leads (feed-groups.ts).
  // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
  const canLead=(r:Row)=>{const c=cardOf(r.id);return Boolean(c)&&landscape(mediaFor(c!)??previewOf(r.id))&&leadNote(t(c!.focus,language))};
- const batch=pageResults.slice(0,visible),grouped=!page&&sort==='default',{list:shown,leads}=grouped?groupLeads(batch,canLead):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
- const cards=shown.flatMap(r=>cardOf(r.id)??[]),missing=shown.filter(r=>!cardOf(r.id)).map(r=>r.id).join(' ');
+ const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?groupLeads(batch,canLead):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
+ const cards=shown.flatMap(r=>r?cardOf(r.id)??[]:[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
  // A card from the first page's chunk carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
  const untold=leads.filter(r=>!referenceOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
@@ -274,7 +277,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  if(referenceOf(id)&&detailMedia())go();else Promise.all([ensure([id]),loadDetailMedia()]).then(finish,()=>{if(requestedOpen.current===request)location.assign(address)})}
  function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back()}else transition(()=>{history.replaceState(null,'',localePath(sectionPath(section),language)+inQuery(true));setOpen(null)})}
  // Track requested navigation immediately: transition callbacks may lag behind several key presses.
- function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(results,canLead).list:results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
+ function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(places,canLead).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
   if(!open&&returnTo.current){const saved=returnTo.current;returnTo.current=null;saved.opener?.focus({preventScroll:true});scrollTo({left:saved.x,top:saved.y,behavior:'instant'});const next=afterClose.current;afterClose.current=null;next?.()}
  },[open]);
@@ -307,7 +310,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // height needs, so cards of different heights pack without holes, and a new page only adds below: nothing already on screen
  // moves. Heights are measured after layout and again whenever a card resizes (an image arriving, a width change). Until then,
  // and without JavaScript, the plain grid of equal rows stays.
- const gridRef=useRef<HTMLUListElement>(null),cardKey=cards.map(c=>c.id).join(' '),[masonry,setMasonry]=useState(false);
+ const gridRef=useRef<HTMLUListElement>(null),cardKey=cards.map(c=>c?.id).join(' '),[masonry,setMasonry]=useState(false);
  useLayoutEffect(()=>{const grid=gridRef.current;if(!grid||typeof ResizeObserver==='undefined')return;
   const span=(li:HTMLElement,inner:Element)=>{const gap=parseFloat(getComputedStyle(grid).getPropertyValue('--masonry-gap'))||12,c=getComputedStyle(li);
    return Math.ceil(inner.getBoundingClientRect().height+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth)+gap)};
@@ -377,7 +380,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    {!page&&!globalWaiting&&countLine}
    {globalWaiting&&(globalFailed?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}
-   <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':' insp-notes'}`}>{cards.map(item=>{const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),authorized=permissionOf(item),lead=leadAt.get(item.id),note=page?'':cardNote(t(item.focus,language));
+   <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':' insp-notes'}`}>{cards.map(item=>{if(!item)return <HomeSponsor key="sponsor" language={language}/>;const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),authorized=permissionOf(item),lead=leadAt.get(item.id),note=page?'':cardNote(t(item.focus,language));
     // A reference with no picture at all is a typographic card: its note, set large, stands where the picture would.
     const bare=!page&&!media&&!yt&&!pv?.poster&&!pf&&!authorized&&!previewOf(item.id);
     const credit=authorized?authorized.credit.name:post?`@${post.handle}`:thread?`@${thread.handle}`:yt?yt.channel:pv?`${pv.channel} · ${t(platformName(pv),language)}`:pf?`${pf.maker} · ${t(portfolioName(pf),language)}`:new URL(item.url).hostname.replace(/^www\./,'');
