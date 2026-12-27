@@ -1,15 +1,17 @@
 @layer page {
 /* Collection pages (docs/design-system.md 12.24): a compact top, a strip of the other collections, then groups of seven with one
-   lead each. Pictures keep their own shape, notes are whole. The decision topics below share the type and the cover. */
+   lead each. A row's pictures share one frame and one title line, notes are whole. Loaded with the page's own chunk, not on the home. The decision topics below share the type and the cover. */
 .collection-hero{padding-bottom:64px}
 .collection-intro{max-width:680px;color:var(--site-muted);line-height:1.75;font-size:16px;margin:0}
-.collection-set{--g:32px}
-.collection-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--g);padding-block:var(--space-5) var(--space-7)}
+.collection-set{--g:32px;--section:64px}
+.collection-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--space-7);padding-block:var(--space-5) var(--space-7)}
 .collection-crumbs{grid-column:1/-1;display:flex;align-items:center;gap:var(--space-2);min-height:36px;font-size:13px;color:var(--site-muted)}
 .collection-crumbs a,.collection-end li a,.collection-see-all{text-decoration:none}
 .collection-top h1{grid-column:1/-1;max-width:none;margin:var(--space-2) 0 var(--space-5);font-size:48px;line-height:1.08;letter-spacing:-.015em}
 .collection-top .collection-intro{max-width:62ch;color:var(--site-ink);line-height:1.7}
 .collection-facts{padding-top:3px;display:grid;gap:var(--space-2);align-content:start}.collection-facts p{margin:0;max-width:44ch;font-size:13px;line-height:1.6;color:var(--site-muted)}
+/* The index has no criteria, so its count sits under the introduction. */
+.collection-set:not(.collection-one) .collection-facts{grid-column:1;padding-top:var(--space-3)}
 .collection-channels{position:sticky;top:0;z-index:5;background:var(--site-paper);margin-bottom:var(--space-7)}
 .collection-channels>div{display:flex;gap:var(--space-5);border-bottom:1px solid var(--site-line)}
 .collection-strip{flex:1;min-width:0;display:flex;gap:32px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.collection-strip::-webkit-scrollbar{display:none}
@@ -29,35 +31,42 @@
 /* The play glyph of a video cover (inspiration.css): the cover sizes its children to 100%, so the glyph keeps its own 44px here. */
 .collection-cover>.insp-vcard-play{width:26px;height:26px}
 .collection-cover>*{width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0}.collection-cover :is(img,video){width:100%;height:100%;object-fit:cover;object-position:50% 30%}.collection-cover.is-fitted :is(img,video){object-fit:contain;object-position:center}
+/* A picture its row's frame would cut hangs whole on a mat (collection-cards.ts). */
+@media not all and (max-width:900px){.collection-cover.is-mat :is(img,video){object-fit:contain;object-position:center;padding:var(--space-4)}}
+@media(max-width:900px){.collection-cover.is-mat-narrow :is(img,video){object-fit:contain;object-position:center;padding:var(--space-2)}}
 .collection-title{padding:var(--editorial-caption-inset) 0 0}
 :is(.collection-title,.collection-text) b{display:block;font-family:var(--font-display);font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh);letter-spacing:-.01em;color:var(--site-ink)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.collection-card:hover :is(.collection-title,.collection-text) b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--editorial-title-underline)}}
-.collection-works{list-style:none;margin-block:0;padding:0 0 var(--space-7);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px var(--g)}
-.collection-works>li{min-width:0}
-.collection-text{display:grid;gap:6px;padding-top:var(--editorial-caption-inset);overflow-wrap:anywhere}
+.collection-works{list-style:none;margin-block:0;padding:0 0 var(--section);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--section) var(--g)}
+.collection-works>li{min-width:0;grid-column:span 2}.collection-works>.is-half{grid-column:span 3}
+.collection-works>:not(.is-lead) :is(.collection-cover,.collection-say){aspect-ratio:var(--r)}
+/* The cards of a row share its two tracks, picture and text, so a note longer than the frame makes every picture beside it as tall. */
+.collection-works>:not(.is-lead,.is-solo),.collection-works>:not(.is-lead,.is-solo)>.collection-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
+.collection-works>:not(.is-lead,.is-solo) :is(.collection-cover,.collection-say){align-self:stretch;width:100%;min-width:0}
+.collection-text{display:grid;align-content:start;gap:6px;padding-top:var(--editorial-caption-inset);overflow-wrap:anywhere}
 .collection-note{font-size:16px;line-height:1.55;color:var(--site-ink);text-wrap:pretty}
 .collection-text small{display:flex;align-items:center;gap:var(--space-2);font-size:var(--type-meta-size);line-height:1.5;color:var(--site-muted)}
 .collection-text em{flex:none;font-style:normal;padding:0 8px;border:1px solid var(--site-line);border-radius:var(--radius-pill)}
-.collection-say{display:flex;align-items:end;min-height:200px;padding:var(--space-5);border-radius:var(--editorial-cover-radius);background:var(--site-surface);font:200 24px/1.25 var(--font-display);text-wrap:pretty;overflow-wrap:anywhere}
+.collection-say{display:flex;align-items:end;padding:var(--space-5);border-radius:var(--editorial-cover-radius);background:var(--site-surface);font:200 24px/1.25 var(--font-display);text-wrap:pretty;overflow-wrap:anywhere}
 .collection-say.is-long{font:16px/1.55 var(--font-serif)}
-.collection-works>.is-lead{grid-column:1/-1}.collection-works>.is-lead:not(:first-child){margin-top:var(--space-5)}
-.is-lead .collection-card{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-7);align-items:start}
+.collection-works>:is(.is-lead,.is-solo){grid-column:1/-1}.collection-works>.is-lead:not(:first-child){margin-top:var(--space-6)}
+:is(.is-lead,.is-solo) .collection-card{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-7);align-items:center}
 .is-flipped .collection-card{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.is-flipped .collection-cover{order:1}
-.is-lead .collection-text{padding:0}.collection-idea{margin:-4px 0 var(--space-4);font:200 40px/1.15 var(--font-display);letter-spacing:-.015em;text-wrap:pretty}
-.collection-end{scroll-margin-top:72px;border-top:1px solid var(--site-line);padding-block:var(--space-7) 96px}.collection-end h2{margin:0;font-size:24px;font-weight:400;line-height:1.2}
+:is(.is-lead,.is-solo) .collection-text{padding:0}.collection-idea{margin:0 0 var(--space-4);font:200 40px/1.15 var(--font-display);letter-spacing:-.015em;text-wrap:pretty}
+.collection-end{scroll-margin-top:72px;border-top:1px solid var(--site-line);padding-block:var(--space-6) 96px}.collection-end h2{margin:0;font-size:24px;font-weight:400;line-height:1.2}
 .collection-end ul{list-style:none;margin:var(--space-4) 0 0;padding:0;columns:4;column-gap:var(--g)}.collection-end li{break-inside:avoid}
 .collection-end li a{display:inline-flex;align-items:center;min-height:40px;font-size:16px;color:var(--site-muted)}.collection-end li a[aria-current]{color:var(--site-ink)}
 @media(hover:hover){.collection-crumbs a:hover,.collection-end li a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--site-ink)}}
-.collection-end .collection-yours{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);margin-top:var(--space-7);padding-top:var(--space-6);border-top:1px solid var(--site-line)}
+.collection-end .collection-yours{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);margin-top:var(--section);padding-top:var(--space-6);border-top:1px solid var(--site-line)}
 .collection-end .collection-yours p{max-width:60ch;margin:0;font-size:16px;line-height:1.6;color:var(--site-muted)}.collection-yours b{font-weight:500;color:var(--site-ink)}
 .collection-end .collection-yours a{flex:none;font-size:16px;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px;text-decoration-thickness:1px}
 .collection-one .site-footer-cta{display:none}.collection-one .site-footer>.site-footer-bottom{padding-top:96px}
-@media(max-width:900px){.collection-top{grid-template-columns:minmax(0,1fr);row-gap:var(--space-4)}.collection-top h1{margin-bottom:0}.collection-works{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-idea{font-size:28px}.collection-end ul{columns:3}}
+@media(max-width:900px){.collection-top{grid-template-columns:minmax(0,1fr);row-gap:var(--space-4)}.collection-top h1{margin-bottom:0}.collection-works>li{grid-column:span 3}.collection-works>.is-full{grid-column:1/-1}.collection-works>:not(.is-lead) :is(.collection-cover,.collection-say){aspect-ratio:var(--p)}.is-solo .collection-card{display:flex;gap:0}.is-solo .collection-text{padding-top:var(--editorial-caption-inset)}.collection-idea{font-size:28px}.collection-end ul{columns:3}}
 @media(max-width:650px){
-  .collection-set{--g:12px}.collection-top{padding-block:0 var(--space-4);row-gap:var(--space-3)}.collection-top h1{margin-top:0;font-size:32px;line-height:1.12}.collection-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .collection-set{--g:12px;--section:48px}.collection-top{padding-block:0 var(--space-4);row-gap:var(--space-3)}.collection-top h1{margin-top:0;font-size:32px;line-height:1.12}.collection-crumbs a{display:inline-flex;align-items:center;min-height:44px}
   .collection-channels{margin-bottom:var(--space-5)}.collection-strip{gap:var(--space-4)}.collection-strip a{min-height:44px}.collection-channels .collection-see-all{display:none}
-  .collection-works{row-gap:28px}.collection-text{gap:var(--space-1);padding-top:var(--editorial-caption-inset-compact)}.collection-note{font-size:13px;line-height:1.5}
-  .collection-say{min-height:0;padding:var(--space-3);font-size:17px}.collection-say.is-long{font-size:13px}
+  .collection-works{row-gap:var(--space-6)}.collection-works>.is-lead:not(:first-child){margin-top:var(--space-4)}.collection-text{gap:var(--space-1);padding-top:var(--editorial-caption-inset-compact)}.collection-note{font-size:13px;line-height:1.5}
+  .collection-say{padding:var(--space-3);font-size:17px}.collection-say.is-long{font-size:13px}
   .is-lead .collection-card,.is-flipped .collection-card{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}.is-flipped .collection-cover{order:0}.collection-idea{margin:0 0 var(--space-2)}.is-lead b{font-size:24px}
   .collection-end{padding-bottom:64px}.collection-end ul{columns:2}.collection-end li a{min-height:44px}.collection-end .collection-yours{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
   .collection-one .site-footer>.site-footer-bottom{padding-top:64px}
@@ -85,7 +94,7 @@
 @media(max-width:1100px){.topic-feed{columns:2}}
 @media(max-width:600px){.topic-section{padding-bottom:48px}.topic-section h2{font-size:26px}.topic-page .topic-feed{columns:1}.topic-table table{min-width:640px}}
 /* The index's list of decision topics: plain links under the feed, one per line. */
-.collection-topics{border-top:1px solid var(--site-line);padding-block:var(--space-6)}.collection-topics h2{font-size:var(--type-section-size);line-height:var(--type-section-lh);margin:0 0 var(--space-3)}.collection-topics p{color:var(--site-muted);line-height:1.75;max-width:640px;margin:0 0 var(--space-3)}
+.collection-topics{border-top:1px solid var(--site-line);padding-block:var(--space-6) var(--section)}.collection-topics h2{font-size:var(--type-section-size);line-height:var(--type-section-lh);margin:0 0 var(--space-3)}.collection-topics p{color:var(--site-muted);line-height:1.75;max-width:640px;margin:0 0 var(--space-3)}
 .collection-topics ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-2)}.collection-topics a{font-size:18px;text-decoration:underline;text-underline-offset:4px}.collection-topics em{margin-left:var(--space-2);color:var(--site-muted);font-size:13px;font-style:normal}
 @media(max-width:600px){.collection-topics a{display:inline-flex;align-items:center;min-height:44px}}
 }

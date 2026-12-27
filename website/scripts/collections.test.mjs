@@ -49,7 +49,7 @@ test('a ready collection is indexed with an ItemList; a preview-only one is noin
   assert.equal(renderSite([], template, 'https://example.test', refs, {}).has('/zh/collections'), false);
 });
 
-const { cardIdea, groupWorks, pickCovers, weight, noteMax } = await importTs(path.join(here, '../src/collection-cards.ts'));
+const { cardIdea, groupWorks, hang, matted, pickCovers, rowFrame, rowSizes, weight, noteMax } = await importTs(path.join(here, '../src/collection-cards.ts'));
 test('a card note is one whole statement: the idea without its label, a sentence, or the first steps of a walk down the page', () => {
   assert.equal(cardIdea('Idea: The product is the hero: you see it without clicking. Elements: a, b. Technique: c.', 'en'), 'The product is the hero: you see it without clicking.');
   assert.equal(cardIdea('想法：让产品当主角。素材：甲。手法：乙。', 'zh'), '让产品当主角。');
@@ -84,4 +84,39 @@ test('the index never shows a picture twice, skips works without one, and asks f
   const list = [{ slug: 'a', items: ['x', 'y'] }, { slug: 'b', items: ['x', 'same', 'z'] }, { slug: 'c', items: ['none', 'q'] }, { slug: 'd', items: ['x'] }], src = { x: 'X', same: 'X', z: 'Z', y: 'Y', none: '', q: 'Q' };
   assert.deepEqual([...pickCovers(list, id => src[id]).covers], [['a', 'x'], ['b', 'z'], ['c', 'q']]);
   assert.deepEqual(pickCovers(list, id => id === 'z' ? undefined : src[id]).missing, ['z']);
+});
+
+test('rows fill their width, keep the order and share one frame that never cuts much off a picture', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 26].map(n => rowSizes(n, 3)), [[1], [2], [3], [2, 2], [2, 3], [3, 3], [2, 2, 3], [2, ...Array(8).fill(3)]]);
+  assert.deepEqual([1, 4, 5].map(n => rowSizes(n, 2)), [[1], [2, 2], [2, 2, 1]]);
+  for (let n = 1; n < 60; n++) for (const columns of [2, 3]) assert.equal(rowSizes(n, columns).reduce((a, b) => a + b), n);
+  const share = 1200 / 630;
+  assert.equal(rowFrame([share, share, share]), share); assert.equal(rowFrame([1, 1, 1]), 1.25);
+  assert.equal(matted(share, 16 / 9), false); assert.equal(matted(share, 1.5), true); assert.equal(matted(1, 1.25), false); assert.equal(matted(.8, 1.25), true);
+  // A note instead of a picture keeps its row from being too flat to hold it.
+  assert.equal(rowFrame([share, share], 1.5), 1.5); assert.equal(rowFrame([undefined]), share);
+  const hung = hang([{ shape: share, lead: true }, ...Array(5).fill({ shape: share }), { shape: 1.5, lead: true }, { shape: .8 }], 3);
+  assert.deepEqual(hung.map(h => h?.of ?? 0), [0, 2, 2, 3, 3, 3, 0, 1]); assert.equal(hung[7].mat, true);
+  // A note can make its row taller, so a picture beside one is on a mat even where its frame would fit.
+  assert.deepEqual(hang([{ bare: true }, { shape: 1.25 }], 2), [{ of: 2, frame: 1.25, mat: false }, { of: 2, frame: 1.25, mat: true }]);
+  for (const h of [hung.slice(1, 3), hung.slice(3, 6)]) assert.equal(new Set(h.map(x => x.frame)).size, 1);
+});
+test('a collection\'s chosen cover comes first and is never taken by another; one that is not in the list falls back', () => {
+  const list = [{ slug: 'a', items: ['x', 'y'] }, { slug: 'b', items: ['z', 'x'], cover: 'x' }, { slug: 'c', items: ['w'], cover: 'gone' }];
+  assert.deepEqual([...pickCovers(list, id => id).covers].sort(), [['a', 'y'], ['b', 'x'], ['c', 'w']]);
+});
+test('every chosen cover is a member of its collection, also in English unless its English is a draft, and no two collections choose the same one', async () => {
+  const { readFacets } = await import('./reference-facets.mjs'), { loadReferences } = await import('./prerender.mjs');
+  const refs = loadReferences(), chosen = collections.filter(c => c.cover);
+  assert.ok(chosen.length > 0);
+  for (const rows of [refs, refs.filter(r => r.translations?.en?.status !== 'draft')]) for (const c of visibleCollections(readFacets(), rows, true)) if (rows.some(r => r.id === c.cover)) assert.ok(c.items.includes(c.cover), `${c.slug}: ${c.cover}`);
+  for (const c of chosen) assert.ok(refs.some(r => r.id === c.cover), `${c.slug}: ${c.cover}`);
+  assert.equal(new Set(chosen.map(c => c.cover)).size, chosen.length);
+});
+test('Chinese titles belong to references in the library and are Chinese; English pages and proper names keep the stored name', async () => {
+  const { titleZh, titleOf } = await importTs(path.join(here, '../src/title-zh.ts')), { loadReferences } = await import('./prerender.mjs'), ids = new Set(loadReferences().map(r => r.id));
+  assert.deepEqual(Object.keys(titleZh).filter(id => !ids.has(id)), []);
+  assert.deepEqual(Object.entries(titleZh).filter(([, title]) => !/\p{Script=Han}/u.test(title)), []);
+  const [id, title] = Object.entries(titleZh)[0];
+  assert.equal(titleOf({ id, name: 'Stored' }, 'zh'), title); assert.equal(titleOf({ id, name: 'Stored' }, 'en'), 'Stored'); assert.equal(titleOf({ id: 'no-such-work', name: 'Linear' }, 'zh'), 'Linear');
 });

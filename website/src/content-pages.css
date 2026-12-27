@@ -85,7 +85,7 @@ html body .content-page .docs-layout>aside a{font-size:13px;line-height:1.5;tran
 html body .content-page .docs-layout section{margin-bottom:0}
 html body .content-page .docs-layout section:first-child>h2,html body .content-page .content-reading>h2:first-child{margin-top:0}
 .guide-code{background:var(--site-surface);border-radius:var(--radius-control)}
-.guide-list{gap:0;padding-block:0 120px}
+.guide-list{gap:0;padding-block:0 96px}
 .guide-list>*{padding-block:var(--space-6);border-top:1px solid var(--site-line)}
 .guide-list h2{font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh)}
 html body .content-page .content-closing{padding:120px 0}
@@ -110,9 +110,10 @@ html body .content-page :is(.content-filters,.content-directions,.docs-tabs) but
  html body .content-page .docs-hub article{padding:var(--space-5) 0}
 }
 /* Articles and guides (GuidesPage.tsx, docs/design-system.md 12.23): title, answer and text share one left edge beside the contents.
-   Up to 1000px the contents fold into one control. The page ends on what to read next, so the footer keeps only its links. */
-.article{--gap:64px;display:grid;grid-template-columns:220px minmax(0,584px);column-gap:96px;padding-block:var(--space-5) 96px}
+   Below 1248px a 220px side no longer fits beside a centred column, so the contents fold into one control. The page ends on what to read next, so the footer keeps only its links. */
+.article{--gap:64px;display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,584px) minmax(0,1fr);column-gap:64px;padding-block:var(--space-5) 96px}
 .article>article{min-width:0;overflow-wrap:anywhere}
+.article-side{width:220px;justify-self:end}
 .article-side nav{position:sticky;top:var(--space-5);display:grid;max-height:calc(100vh - 48px);overflow:auto}
 .article nav a{display:flex;align-items:center;min-height:36px;font-size:13px;line-height:1.4;color:var(--site-muted);text-decoration:none}
 .article-contents{display:none;margin-top:var(--space-5);border-block:1px solid var(--site-line)}
@@ -136,7 +137,7 @@ html body .content-page :is(.content-filters,.content-directions,.docs-tabs) but
 .article-next span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;line-height:1.6;color:var(--site-muted)}
 .article-end .content-link{margin-top:var(--space-5)}
 @media(hover:hover){.article nav a:hover{color:var(--site-ink)}.article-crumb a:hover,.article-next:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
-@media(max-width:1000px){.article{grid-template-columns:minmax(0,584px)}.article-side{display:none}.article-contents{display:block}}
+@media(max-width:1247px){.article{grid-template-columns:minmax(0,584px);justify-content:center}.article-side{display:none}.article-contents{display:block}}
 @media(max-width:650px){
  .article{--gap:48px;padding-block:0 64px}.article-crumb a{display:inline-flex;align-items:center;min-height:44px}
  .article h1{margin:0 0 var(--space-3);font-size:32px;line-height:1.12}.article section h2{margin-bottom:var(--space-3);font-size:24px}
@@ -163,7 +164,7 @@ html body .content-page .submission-intake :is(input:not([type=checkbox]),select
 @media(hover:hover) and (prefers-reduced-motion:no-preference){html body .content-page .submission-intake :is(input:not([type=checkbox]),select,textarea):hover{border-color:var(--site-muted)}}
 html body .content-page .submission-intake :is(input:not([type=checkbox]),select,textarea):focus{border-color:var(--site-ink)}
 html body .content-page .submission-intake :is(input,select,textarea,button,a):focus-visible{outline:2px solid var(--site-ink);outline-offset:2px}
-html body .content-page .submission-intake .submission-note{font-size:13px;line-height:1.6}
+html body .content-page .submission-intake .submission-note{margin:var(--space-3) 0;font-size:13px;line-height:1.6}
 html body .content-page .submission-consent{font-size:16px;line-height:1.6}
 html body .content-page .submission-consent input{accent-color:var(--site-ink)}
 html body .content-page .submission-actions{gap:var(--space-3) 28px;margin-top:var(--space-6)}
@@ -181,8 +182,15 @@ html body .content-page:is(.submit-page,.changelog-page) .content-hero{padding-b
 html body .content-page .content-hero .article-crumb{margin:0 0 var(--space-2);font-size:13px;color:var(--site-muted)}
 html body .content-page .content-hero .changelog-facts{margin:var(--space-3) 0 0;font-size:13px}.changelog-page .content-hero>p{max-width:62ch;font-size:16px;line-height:var(--type-intro-lh);color:var(--site-muted)}
 .submit-page .content-reading{margin-top:0}
-html body .submit-page .content-reading>h2{margin:0 0 var(--space-4);font-size:24px;font-weight:400;line-height:1.2}
-html body .submit-page .submission-intake{margin:72px 0}
+html body .submit-page .content-reading>section>h2{margin:0 0 var(--space-4);font-size:24px;font-weight:400;line-height:1.2}
+html body .submit-page .content-reading>.submission-intake{margin:64px 0}
+/* Wide: the form on the left; what we accept and the rules beside it, and the rules stay in view while the form is filled in. */
+@media(min-width:1001px){
+ html body .submit-page .content-reading{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;gap:64px 96px}
+ html body .submit-page .content-reading>*{max-width:none}
+ html body .submit-page .content-reading>.submission-intake{grid-area:1/1/3/2;margin:0}
+ .submit-help{position:sticky;top:var(--space-5);align-self:start}
+}
 :is(.submit-rules details,.changelog-more){border-top:1px solid var(--site-line)}.submit-rules{margin-bottom:var(--space-6);border-bottom:1px solid var(--site-line)}
 :is(.submit-rules,.changelog-more) summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:56px;font-size:16px;color:var(--site-ink);cursor:pointer;list-style:none}
 :is(.submit-rules,.changelog-more) summary::-webkit-details-marker{display:none}
@@ -205,7 +213,7 @@ html body .content-page .changelog-nav-current::before{width:5px;height:5px;marg
 html body .content-page .changelog-filters{gap:28px;margin:0 0 64px;border-bottom:1px solid var(--site-line)}
 html body .content-page .changelog-filters button{min-height:44px;margin-bottom:-1px;padding:0;border:0;border-bottom:var(--editorial-rule-width) solid transparent;border-radius:0;font-size:16px;cursor:pointer}
 html body .content-page .changelog-filters button[aria-pressed=true]{background:none;border-bottom-color:var(--site-ink)}
-html body .content-page .changelog-release+.changelog-release{margin-top:72px;padding-top:0;border-top:0}
+html body .content-page .changelog-release+.changelog-release{margin-top:64px;padding-top:0;border-top:0}
 html body .content-page .changelog-release h2{font-size:48px;line-height:1.08;margin:0 0 var(--space-4)}
 html body .content-page :is(.changelog-pill,.changelog-current){padding:2px 10px;font:13px/1.4 var(--font-serif);color:var(--site-muted)}
 html body .content-page .changelog-current{color:var(--site-ink);border-color:var(--site-ink)}
@@ -227,10 +235,10 @@ html body .content-page .changelog-item:not(:has(h3)) p{grid-row:1/span 2}
  html body .content-page .sponsor-hero{padding-block:40px var(--space-7)}
  html body .content-page .sponsor-section{padding-block:64px;gap:var(--space-5)}
  html body .content-page .sponsor-section h2,html body .content-page .changelog-release h2{font-size:32px;line-height:1.12}
- html body .content-page .changelog-release+.changelog-release{margin-top:56px}
+ html body .content-page .changelog-release+.changelog-release{margin-top:48px}
  html body .content-page:is(.submit-page,.changelog-page) .content-hero{padding-block:0 32px}
  html body .content-page .content-hero .article-crumb{margin:0}
- html body .submit-page .submission-intake{margin:56px 0}
+ html body .submit-page .content-reading>.submission-intake{margin:48px 0}
  html body .content-page .changelog-filters{margin-bottom:40px}
  html body .content-page .submission-intake legend{font-size:17px}
  html body .content-page.changelog-page .docs-layout>aside a{min-height:44px}

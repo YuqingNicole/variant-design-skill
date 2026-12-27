@@ -49,10 +49,10 @@ export function SubmitPage(){
  return <main className="content-page submit-page"><SiteHeader language={language}/>
   <header className="content-hero site-shell"><p className="article-crumb"><a href={localePath('/',language)}>{t(m.inspiration,language)}</a></p><h1>{t(m.submissionsPermissions,language)}</h1><p>{t(m.intro,language)}</p></header>
   <section className="content-reading site-shell">
-   <h2>{t(m.whatWeAccept,language)}</h2>
-   <ul className="submit-sources">{sources.map(s=><li key={s.id} data-source={s.id}><strong>{t(s.name,language)}</strong> — {t(s.rule,language)}</li>)}</ul>
+   <section><h2>{t(m.whatWeAccept,language)}</h2>
+   <ul className="submit-sources">{sources.map(s=><li key={s.id} data-source={s.id}><strong>{t(s.name,language)}</strong> — {t(s.rule,language)}</li>)}</ul></section>
    <SubmissionForm/>
-   <h2>{t(m.rules,language)}</h2>
+   <section className="submit-help"><h2>{t(m.rules,language)}</h2>
    {/* Folded, titles always readable; `/submit#display` opens its own (open-target.ts). */}
    <div className="submit-rules">
     <details><summary><h3>{t(m.howToSubmit,language)}</h3></summary><ol>{steps.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ol></details>
@@ -60,6 +60,6 @@ export function SubmitPage(){
     <details id="display"><summary><h3>{t(m.display,language)}</h3></summary><p>{t(m.displayBody,language)}</p><ul>{sources.map(s=><li key={s.id}>{t(s.name,language)} — {t(s.images,language)}</li>)}</ul></details>
     <details><summary><h3>{t(m.takedownRequests,language)}</h3></summary><ul>{takedown.map((p,i)=><li key={i}>{t(p,language)}</li>)}</ul></details>
    </div>
-   <a href={`${repo}/issues/new/choose`} target="_blank" rel="noreferrer">{t(m.submitOnGithub,language)}</a>
+   <a href={`${repo}/issues/new/choose`} target="_blank" rel="noreferrer">{t(m.submitOnGithub,language)}</a></section>
   </section><SiteFooter language={language}/></main>;
 }

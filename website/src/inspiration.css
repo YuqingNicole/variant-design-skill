@@ -300,7 +300,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .site-tabbar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-size:13px;position:relative;color:var(--site-muted);text-decoration:none}
  .site-tabbar a[aria-current=page]{color:var(--site-brand);font-weight:500}
  .site-tabbar a[aria-current=page]::after{content:"";position:absolute;bottom:8px;width:4px;height:4px;border-radius:50%;background:var(--site-brand)}
- body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:72px}
 }
 @media(min-width:651px){.site-tabbar{display:none}}
 
@@ -578,7 +578,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-page-detail:has(.insp-work){padding-top:var(--space-2)}
 .insp-work .insp-crumbs a{display:inline-flex;align-items:center;min-height:44px}
 .insp-work-lead,.insp-work-body,.insp-work-end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--work-gap);align-items:start}
-.insp-work-body{margin-top:72px}
+.insp-work-body{margin-top:64px}
 .inspiration-page .insp-work-say :is(h1,h2){max-width:none;margin:0;font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
 .insp-work-say .inspiration-host{margin-top:var(--space-1)}
 .insp-idea{margin:28px 0 var(--space-6);font-family:var(--font-display);font-weight:200;font-size:40px;line-height:1.15;letter-spacing:-.015em;text-wrap:pretty;overflow-wrap:anywhere}
@@ -594,7 +594,8 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .inspiration-page .insp-work .insp-facts dd{max-width:48ch;line-height:1.6}
 .insp-caption{max-width:48ch;margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--site-muted)}
 .insp-work-post,.insp-work .insp-analysis{max-width:62ch;margin-top:var(--space-7)}
-.insp-more-like{display:block;margin-top:96px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
+.insp-work .insp-analysis{gap:var(--space-2)}.inspiration-page .insp-work .insp-analysis h3{margin-top:var(--space-4)}.insp-work .insp-analysis li+li{margin-top:var(--space-1)}
+.insp-more-like{display:block;margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
 .insp-more-like>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--space-4);margin-bottom:var(--space-4)}
 .inspiration-page .insp-work :is(.insp-more-like,.insp-work-end) h2{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
 .insp-more-like>header a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:6px}
@@ -609,7 +610,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-still .insp-vcard-media,.insp-still .insp-thumb-media>img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .insp-still .insp-text-body{padding:var(--space-3) var(--space-4)}
 .insp-still .insp-thumb-text .insp-text-body span{display:none}
-.insp-work-end{margin-top:72px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
+.insp-work-end{margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
 .insp-work-links{display:grid;gap:var(--space-6)}
 .insp-work-links:empty{display:none}
 .insp-topic{margin-top:0}
@@ -630,9 +631,9 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
  .insp-work-lead,.insp-work-body,.insp-work-end{grid-template-columns:minmax(0,1fr)}
  .insp-idea{margin:var(--space-4) 0 var(--space-5)}.insp-idea[data-size=body]{margin-top:var(--space-4);font-size:16px}
  .insp-work-act .insp-pill{flex:1}
- .insp-work-body{margin-top:var(--space-7);gap:40px}.inspiration-page .insp-work dl{gap:var(--space-5)}.inspiration-page .insp-work .insp-parts dd{font-size:16px}
- .insp-more-like{margin-top:56px}.insp-more-like>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-3)}
- .insp-work-end{margin-top:var(--space-7);gap:40px}
+ .insp-work-body{margin-top:var(--space-7);gap:var(--space-6)}.inspiration-page .insp-work dl{gap:var(--space-5)}.inspiration-page .insp-work .insp-parts dd{font-size:16px}
+ .insp-more-like{margin-top:var(--space-7)}.insp-more-like>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-3)}
+ .insp-work-end{margin-top:var(--space-7);gap:var(--space-6)}
 }
 /* Links in the facts stand in running text; on phones their line is tall enough to tap. */
 @media(max-width:650px){.inspiration-page .insp-screen :is(h1,h2):not(.insp-related h2){font-size:32px}.insp-detail .insp-crumbs a,.insp-detail dd a,.insp-detail .x-post figcaption a,.insp-detail .reference-permission a{display:inline-flex;align-items:center;min-height:44px}.insp-detail .x-post figcaption button{min-height:44px}}
