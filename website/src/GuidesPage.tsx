@@ -18,6 +18,8 @@ const m = {
   back: { zh: '返回指南', en: 'Back to guides' },
   start: { zh: '安装并开始使用', en: 'Install and get started' },
   updated: { zh: '发布于', en: 'Published' },
+  contents: { zh: '本页内容', en: 'On this page' },
+  next: { zh: '接着读', en: 'Read next' },
 } satisfies Record<string, Localized>;
 
 const hub = {
@@ -40,24 +42,32 @@ export function GuidesPage({ slug, base = '/guides' }: { slug?: string; base?: '
   const pool = base === '/docs' ? docsArticles : guides;
   const visible = pool.filter(g => showDrafts || !isDraft(g, language));
   const guide = visible.find(g => g.slug === slug), known = !slug || !!guide;
+  // The pages after this one in its own list, starting over at the end.
+  const at = guide ? visible.indexOf(guide) : 0, next = [...visible.slice(at + 1), ...visible.slice(0, at)].slice(0, 2);
+  const contents = guide?.sections.map(s => <a key={s.id} href={`#${s.id}`}>{t(s.heading, language)}</a>);
   const title = guide ? t(guide.title, language) : t(known ? (base === '/docs' ? hub.title : m.title) : m.missing, language);
   const docTitle = guide ? guideTitle(guide, language) : branded(known ? hubMeta[base].title[language] : title);
   useEffect(() => {
     document.title = docTitle; document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   }, [docTitle, language]);
-  return <main className="content-page"><SiteHeader language={language}/>
-    {guide ? <>
-      <header className="content-hero site-shell guide-hero"><p className="content-back"><a href={localePath(base,language)}>{t(base === '/docs' ? hub.title : m.title, language)}</a></p><h1>{title}</h1><p>{t(guide.answer, language)}</p><small>{t(m.updated, language)} {guide.publishedAt}</small></header>
-      <div className="site-shell docs-layout"><aside>{guide.sections.map(s => <a key={s.id} href={`#${s.id}`}>{t(s.heading, language)}</a>)}</aside>
-        <div className="content-reading">{guide.sections.map(s => <section id={s.id} key={s.id}><h2>{t(s.heading, language)}</h2>
-          {s.body.map(p => <p key={p.zh}>{t(p, language)}</p>)}
-          {s.list && <ul>{s.list.map(item => <li key={item.zh}>{t(item, language)}</li>)}</ul>}
-          {s.code && <pre className="guide-code"><code>{t(s.code, language)}</code></pre>}
-          {s.media && <div className="guide-media">{s.media.map(f => <figure key={f.src}>{f.src.endsWith('.mp4') ? <video src={f.src} poster={f.poster} width={f.width} height={f.height} controls muted loop playsInline preload="metadata" aria-label={t(f.alt, language)}/> : <img src={f.src} width={f.width} height={f.height} loading="lazy" alt={t(f.alt, language)}/>}{f.caption && <figcaption>{t(f.caption, language)}</figcaption>}</figure>)}</div>}
-          {s.link && linkShown(s.link.href) && <p className="content-link"><a href={localePath(s.link.href,language)}>{t(s.link.label, language)} →</a></p>}
-        </section>)}</div></div>
-      <section className="content-closing site-shell"><a className="content-button" href={localePath('/docs/install',language)}>{t(m.start, language)} ↗</a><a className="content-secondary" href={localePath(base,language)}>{t(base === '/docs' ? hub.title : m.back, language)} →</a></section>
-    </> : <>
+  return <main className={`content-page${guide ? ' article-page' : ''}`}><SiteHeader language={language}/>
+    {guide ? <div className="site-shell article">
+      <aside className="article-side"><nav aria-label={t(m.contents, language)}>{contents}</nav></aside>
+      <article>
+        <p className="article-crumb"><a href={localePath(base,language)}>{t(base === '/docs' ? hub.title : m.title, language)}</a><span aria-hidden="true">/</span><span>{t(m.updated, language)} <time dateTime={guide.publishedAt}>{guide.publishedAt}</time></span></p>
+        <h1>{title}</h1><p className="article-answer">{t(guide.answer, language)}</p>
+        <details className="article-contents"><summary>{t(m.contents, language)}</summary><nav aria-label={t(m.contents, language)}>{contents}</nav></details>
+        {guide.sections.map(s => <section id={s.id} key={s.id}><h2>{t(s.heading, language)}</h2>
+        {s.body.map(p => <p key={p.zh}>{t(p, language)}</p>)}
+        {s.list && <ul>{s.list.map(item => <li key={item.zh}>{t(item, language)}</li>)}</ul>}
+        {s.code && <pre className="guide-code"><code>{t(s.code, language)}</code></pre>}
+        {s.media && <div className="guide-media">{s.media.map(f => <figure key={f.src}>{f.src.endsWith('.mp4') ? <video src={f.src} poster={f.poster} width={f.width} height={f.height} controls muted loop playsInline preload="metadata" aria-label={t(f.alt, language)}/> : <img src={f.src} width={f.width} height={f.height} loading="lazy" alt={t(f.alt, language)}/>}{f.caption && <figcaption>{t(f.caption, language)}</figcaption>}</figure>)}</div>}
+        {s.link && linkShown(s.link.href) && <p className="content-link"><a href={localePath(s.link.href,language)}>{t(s.link.label, language)} →</a></p>}
+        </section>)}
+        <div className="article-end">{next.length > 0 && <><h2>{t(m.next, language)}</h2>{next.map(g => <a className="article-next" key={g.slug} href={localePath(guideRoute(g),language)}><b>{t(g.title, language)}</b><span>{t(g.answer, language)}</span></a>)}</>}
+          <p className="content-link"><a href={localePath('/docs/install',language)}>{t(m.start, language)}</a></p></div>
+      </article>
+    </div> : <>
       <header className="content-hero site-shell"><h1>{title}</h1>{known ? <p>{t(base === '/docs' ? hub.intro : m.intro, language)}</p> : <p><a href={localePath(base,language)}>{t(m.back, language)}</a></p>}</header>
       {known && <section className={`site-shell guide-list${base === '/docs' ? ' docs-hub' : ''}`}>
         {base === '/docs' && <article className="docs-start"><small>{t(hub.startLabel, language)}</small><h2><a href={localePath('/docs/install',language)}>{t(hub.installTitle, language)}</a></h2><p>{t(hub.installBody, language)}</p></article>}
