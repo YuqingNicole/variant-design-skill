@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T01:01:14.288Z",
+  "updatedAt": "2026-12-27T02:17:35.916Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -413,42 +413,8 @@
       "views": 0,
       "capturedAt": "2026-12-27T01:00:19.867Z",
       "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-20",
-      "status": "review",
+      "status": "rejected",
       "group": "weekly",
-      "reason": "Score 30/40 → review. Weakest: completeness 3 (The frames suggest an arrival, a face-off, a chase and an aftermath, but the ending and pacing cannot be confirmed from six stills.); idea 4 (A clear contrast: a mild cartoon fox farmer meets a fiery anime-style fight and answers with cartoon logic, ending on a deflated white figure.)",
-      "draft": {
-        "id": "x-iiamjeph-944736",
-        "name": "Fox Farmer vs. Anime Showdown",
-        "category": "practice",
-        "tag": "Animation",
-        "url": "https://x.com/iiamjeph/status/2135751836220944736",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让热血动漫式的对决撞上卡通逻辑，一个老实的狐狸农夫用滑稽的方式应付强敌。 素材：穿格子衬衫和背带裤的狐狸、菜田、红布；①白靴踏进燃烧的残骸 ②狐狸举起红布 ③侧转画面里悬空的大块土地 ④黑白怒目特写 ⑤田里交错的速度线 ⑥狐狸拉扯瘪掉的白色人形，旁边立着打气筒。 手法：作者注明用 Kling 4.5 Preview 制作；平涂卡通与粗粝的黑白墨线特写切换，俯拍用速度线和星星表现追打，狐狸的造型始终不变。",
-          "en": "Idea: A heated anime showdown runs into cartoon logic as a mild fox farmer handles a powerful foe the silly way. Elements: A fox in plaid and overalls, crop fields, a red cloth. ① a white boot lands in burning wreckage ② the fox holds up the cloth ③ a floating slab of land in a sideways frame ④ glaring eyes in black and white ⑤ speed lines across the field ⑥ the fox tugs a flattened white figure beside a pump. Technique: Made with Kling 4.5 Preview, per the author; flat cartoon shots cut to rough ink close-ups, an overhead view shows the chase as speed lines and stars, and the fox's design stays fixed."
-        },
-        "application": {
-          "zh": "动画短片与搞笑打斗：固定主角造型，只在情绪顶点切换画风，用反差制造笑点。",
-          "en": "Animated shorts and comic fights: keep the hero's design fixed and switch drawing style only at the peak, so the contrast lands the joke."
-        },
-        "publisher": "Jeph (@iiamjeph)",
-        "kind": "social-post",
-        "designer": "Jeph",
-        "checkedAt": "2026-12-27",
-        "addedAt": "2026-12-27T01:01:14.288Z",
-        "verification": "public-post",
-        "mobile": "not-tested",
-        "post": {
-          "id": "2135751836220944736",
-          "author": "Jeph",
-          "handle": "iiamjeph",
-          "date": "2026-12-23",
-          "lang": "en",
-          "text": "nobody is gonna pay a studio $500k for animation after watching this \n\nanime meets cartoon logic\n\nmade with Kling 4.5 Preview",
-          "hasMedia": true
-        },
-        "ai": true
-      },
       "screening": {
         "rubric": "video",
         "band": "review",
@@ -483,7 +449,9 @@
         },
         "at": "2026-12-27T01:01:14.288Z"
       },
-      "reviewedAt": "2026-12-27"
+      "reviewedAt": "2026-12-27",
+      "reason": "Rejected by the owner from the review band: Ending unclear; reads as a style-contrast sketch rather than a finished piece. Screening said: Score 30/40 → review. Weakest: completeness 3 (The frames suggest an arrival, a face-off, a chase and an aftermath, but the ending and pacing cannot be confirmed from six stills.); idea 4 (A clear contrast: a mild cartoon fox farmer meets a fiery anime-style fight and answers with cartoon logic, ending on a deflated white figure.)",
+      "decidedBy": "owner"
     },
     {
       "id": "2135791734441296009",
