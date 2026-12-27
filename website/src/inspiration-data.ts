@@ -17397,6 +17397,78 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "dontdodrugs",
+    "name": "Don't Do Drugs",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://dontdodrugs.co/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把警戒线的“禁止靠近”反过来用，变成一句鼓励：保持古怪。 素材：黑底上交错的黄色胶带，反复印着 \"STAY WEIRD\" → 中轴一列怪图：红色立体字母堆、撕纸上的灰色跑步人偶、绿底和洋红底的人物头像 → 正中一枚米色大开关，绿色圆钮停在右侧。 手法：整页是一个不滚动的固定场景；超粗窄体大写几乎撑满胶带高度，胶带以不同角度叠压，靠柔和投影分出前后；每条胶带在两句标语之间留出图片位，于是在画面中央连成一列；跑步人偶在三屏中姿势不同，给静止的版面留了一处动态。",
+      "en": "Idea: Turn caution tape's \"keep out\" into encouragement: stay weird. Elements: Crossed yellow tapes on black repeating \"STAY WEIRD\" → a central column of odd pictures: piled red 3D letters, a grey running figure on torn paper, heads on green and magenta → a big cream switch, its green knob at right. Technique: One fixed, non-scrolling scene. Ultra-bold condensed caps nearly fill each tape; angled overlaps and soft shadows set depth. Picture slots between slogans align mid-screen, and the runner's pose changes."
+    },
+    "application": {
+      "zh": "创意工作室单屏首页：把一种现实材料（如警戒线）同时当作文字载体和版面骨架，再只放一个超大控件，让视线有落点。",
+      "en": "One-screen studio homepages: let one real-world material, like caution tape, carry both type and layout, then add a single oversized control as the focal point."
+    },
+    "publisher": "Don't Do Drugs",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-27",
+    "addedAt": "2026-12-27T07:00:41.721Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://onepagelove.com/don"
+  },
+  {
+    "id": "tar",
+    "name": "TAR",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://tar.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“为 AI 供电”画成一片像素化的天空，让太阳能与计算出现在同一个画面里。 素材：蓝天白云首屏“Abundant Energy for the Age of Intelligence” → “AI needs new power. We build it.”与“Discuss a Site”按钮 → “From land to power.”等距分层图，标注选址、工程设计、采购物流 → “The fastest way to build.” 手法：云只用蓝白两色网点抖动表现明暗；标题逐词装进白色方块，词间露出细蓝缝；下方转为白底、细线与两栏网格，电站拆成层层叠放的线稿，首屏的蓝色只留给图中的电力线路。",
+      "en": "Idea: Picture “power for AI” as a pixelated sky, so solar energy and computing share one image. Elements: Blue cloud hero “Abundant Energy for the Age of Intelligence” → “AI needs new power. We build it.” → “From land to power.” with a layered isometric plant → “The fastest way to build.” Technique: Clouds are shaded with two-colour dithering; each headline word sits in its own white box; below, line-art layers keep the hero blue for power lines only."
+    },
+    "application": {
+      "zh": "能源、基建、硬件类官网：把复杂的服务流程拆成等距分层图，每层配一条标注，品牌色只用来标出关键线路。",
+      "en": "Energy, infrastructure and hardware sites: split a complex service into stacked isometric layers, label each one, and save the brand colour for the key path."
+    },
+    "publisher": "TAR",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-27",
+    "addedAt": "2026-12-27T07:00:41.721Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/tar/"
+  },
+  {
+    "id": "tile",
+    "name": "tile.",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://www.tile.pt/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把工作室名字 tile 落实为葡萄牙蓝白瓷砖，用传统手绘为深科技品牌服务建立记忆点。 素材：①首屏“we are tile. we engineer brands, feelings & other expensive-looking things”，右侧是手举葡萄的蓝色人物与散落瓷砖 → ②黑底“trusted by”客户标志表格，下接“powering what comes next”、“23”与“+ €15M” → ③浅底大字“deserves great storytelling”，配蓝色线描螃蟹。 手法：全页铺同一方格网，标志、按钮、客户表格和插画切片都对齐格线；人物被实色、留白和卷草纹方块局部替换；数字用瓷砖画填充；十字准星、坐标与“W 467”尺寸线带来工程制图感。",
+      "en": "Idea: Turn the studio's name into Portuguese blue-and-white tilework, giving a deep-tech brand studio a memorable, hand-drawn face. Elements: ① \"we are tile. we engineer brands, feelings & other expensive-looking things\" beside a blue figure raising grapes among loose tiles → ② \"trusted by\" logo table on black, then \"23\" and \"+ €15M\" → ③ \"deserves great storytelling\" with a line-drawn crab. Technique: One square grid sets logo, buttons, table and image tiles; solid, blank and scroll-pattern squares replace parts of the figure; tile art fills the numerals; crosshairs and a \"W 467\" dimension line add a drafting feel."
+    },
+    "application": {
+      "zh": "工作室官网与品牌首页：从名字里找一个基本单元，用它同时决定网格、按钮尺寸和插画切割方式。",
+      "en": "Studio sites and brand homepages: take one unit from the name and let it set the grid, the button size and how the illustration is cut."
+    },
+    "publisher": "tile.",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-27",
+    "addedAt": "2026-12-27T07:00:41.721Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/tile-v-20-a-porto-based-studio/19660/"
   }
 ];
 
