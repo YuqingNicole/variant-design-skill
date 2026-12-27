@@ -1498,8 +1498,11 @@ test('no detail scrolls sideways, and on phones every link and button of a detai
  const items=readLibrary().items,video=items.find(i=>i.category==='creative'&&i.post)??items.find(i=>i.id.startsWith('x-shfred0-')),post=items.find(i=>i.id==='x-areadnemaria-444419');
  for(const id of ['lemma','zed','leslie',post.id,video.id])for(const prefix of ['','/zh']){
   await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix}/inspiration/${id}`);await hydrated(page);
-  for(const width of [1440,1100,390]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${prefix}/${id} at ${width}`).toBeLessThanOrEqual(0)}
-  // (At 1024 the English site header itself is wider than the page, on every page; that is not the detail's.)
+  for(const width of [1440,390]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${prefix}/${id} at ${width}`).toBeLessThanOrEqual(0)}
+  // Between 1024 and about 1106 the English site header itself is wider than the page, on every page (how much depends on the
+  // system's fonts), so there only the detail's own boxes are measured.
+  await page.setViewportSize({width:1100,height:900});await expect.poll(()=>page.locator('.insp-page-detail *').evaluateAll(es=>es.filter(e=>e.checkVisibility()&&e.getBoundingClientRect().right>innerWidth+.5).map(e=>e.className||e.tagName)),`${prefix}/${id} at 1100`).toEqual([]);
+  await page.setViewportSize({width:390,height:900});
   // Collection links, breadcrumb, facts, similar works, toolbar; a collapsed <details> draws no box.
   const small=await page.locator('.insp-detail :is(a,button,summary)').evaluateAll(es=>es.filter(e=>e.checkVisibility()).flatMap(e=>{const r=e.getBoundingClientRect();return r.height<43.5?[`${e.textContent.trim().slice(0,30)||e.getAttribute('aria-label')}: ${Math.round(r.height)}px`]:[]}));
   expect(small,`${prefix}/${id}`).toEqual([]);

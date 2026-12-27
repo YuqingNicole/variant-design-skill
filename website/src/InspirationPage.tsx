@@ -146,6 +146,8 @@ export function prepare(route:string,locale:Locale){const p=new URLSearchParams(
  return Promise.all([useCards(locale),saved||authorizedReferences.length?loadIndex().catch(()=>{}):undefined]).then(()=>{})}
 export function InspirationPage({detail='',section:sectionProp=''}:{detail?:string;section?:string}){
  const language = useLocale();useSyncExternalStore(subscribe,snapshot,snapshot);// re-renders as section chunks arrive
+ // main.tsx loads the detail's parts before it renders one (prepare); a page mounted without that loads them here, then draws the detail.
+ const [,partsReady]=useState(false);useEffect(()=>{if(detail&&!detailMedia())loadDetailMedia().then(()=>partsReady(true),()=>{})},[detail]);
  // Videos is a page of its own (pageOf): on it only creative videos count; everywhere else (Inspiration) they are left out.
  // A detail belongs to the page of its reference, so one opened by address lands in the right place.
  const all=referencesFor(language),[page]=useState(()=>sectionById(sectionProp)?.ownPage?sectionProp:detail?pageOf(all.find(r=>r.id===detail)??{category:'',tag:''}):'');
