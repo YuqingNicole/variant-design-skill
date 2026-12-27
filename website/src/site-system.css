@@ -131,6 +131,7 @@ body:has(.version-pill) .site-footer-bottom{padding-bottom:96px}
 .site-feedback.content-page{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;width:auto;min-height:0;margin:0;padding:0;background:none}
 .site-feedback .site-feedback-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out)}
 .site-feedback-button span{display:none}
+.site-feedback .site-feedback-failed{position:absolute;right:0;bottom:calc(100% + 8px);width:220px;margin:0;padding:12px 16px;border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-paper);color:var(--site-ink);font-size:13px;line-height:1.5}
 .site-feedback .site-feedback-button:focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
 @media(hover:hover){.site-feedback .site-feedback-button:hover{border-color:var(--site-ink)}}
 @media(max-width:650px){.site-feedback.content-page{bottom:calc(64px + env(safe-area-inset-bottom))}body:has(.site-feedback) .search-dock.content-page{padding-right:64px}}

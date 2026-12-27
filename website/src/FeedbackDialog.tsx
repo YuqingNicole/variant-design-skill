@@ -40,6 +40,7 @@ export function FeedbackDialog({ language, open, onClose }: { language: Language
     if (found.message || found.email) { setStatus('idle'); (found.message ? text : mail).current!.focus(); return; }
     // A hidden field people never see; scripts that fill every field get a quiet "received" and nothing is stored.
     if (trap.current!.value) { setStatus('sent'); return; }
+    // The fields are read-only meanwhile, so nothing typed after this is lost when the form goes.
     setStatus('sending');
     try { await sendFeedback({ message, email, path: pagePath(), language }); setStatus('sent'); } catch { setStatus('failed'); }
   }
@@ -51,10 +52,10 @@ export function FeedbackDialog({ language, open, onClose }: { language: Language
       : <form method="post" noValidate onSubmit={submit}>
         <p>{l('lead')}</p>
         <label htmlFor="feedback-message">{l('message')}</label>
-        <textarea ref={text} id="feedback-message" rows={5} required aria-invalid={!!wrong.message} aria-describedby={wrong.message && 'feedback-message-error'} onChange={() => { if (wrong.message) setWrong({ email: wrong.email }); }}/>
+        <textarea ref={text} id="feedback-message" rows={5} required readOnly={status === 'sending'} aria-invalid={!!wrong.message} aria-describedby={wrong.message && 'feedback-message-error'} onChange={() => { if (wrong.message) setWrong({ email: wrong.email }); }}/>
         {wrong.message && <p className="feedback-error" id="feedback-message-error" role="alert">{l(wrong.message)}</p>}
         <label htmlFor="feedback-email">{l('email')}</label>
-        <input ref={mail} id="feedback-email" type="email" autoComplete="email" aria-invalid={!!wrong.email} aria-describedby={wrong.email && 'feedback-email-error'} onChange={() => { if (wrong.email) setWrong({ message: wrong.message }); }}/>
+        <input ref={mail} id="feedback-email" type="email" autoComplete="email" readOnly={status === 'sending'} aria-invalid={!!wrong.email} aria-describedby={wrong.email && 'feedback-email-error'} onChange={() => { if (wrong.email) setWrong({ message: wrong.message }); }}/>
         {wrong.email && <p className="feedback-error" id="feedback-email-error" role="alert">{l('badEmail')}</p>}
         <label className="sponsor-inquiry-trap" aria-hidden="true">Website<input ref={trap} name="website" tabIndex={-1} autoComplete="off"/></label>
         {status === 'failed' && <p className="account-error" role="alert">{l('failed')} <a href={issues} target="_blank" rel="noreferrer">{l('github')}</a></p>}
