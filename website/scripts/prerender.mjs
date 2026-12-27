@@ -110,7 +110,7 @@ const { topicLinks } = await importTs(path.join(here, '../src/topic-links.ts')),
 const onHome = references => references.filter(r => !sectionModule.pageOf(r));
 export const sectionPages = (references, englishReferences = references) => sectionModule.activeSections(references).map(c => ({ ...c, count: { zh: references.filter(r => sectionModule.sectionOf(r) === c.id).length, en: englishReferences.filter(r => sectionModule.sectionOf(r) === c.id).length } }));
 // Every record carries the default Curated order's rank (scripts/library-rank.mjs), ranked over the same records as the
-// browser's index, so a section's and a collection's list here is in the order its page shows.
+// browser's index, so a section's list here is in the order its page shows (a collection's is read from its page, asShown).
 const { curatedOrder } = await importTs(path.join(here, '../src/curated-order.ts'));
 export const withRanks = references => { const ranks = rankLibrary(baseReferences(), sectionModule.sectionOf, readScores()); return references.map(r => ranks[r.id] ? { ...r, ...ranks[r.id] } : r); };
 export const loadReferences=()=>withRanks(referenceRecords().published);
@@ -243,6 +243,8 @@ export function listData(section, references, site, lang) {
   const en = lang === 'en', url = site + pathIn(`/browse/${section.id}`, lang), items = curatedOrder(references.filter(r => sectionModule.sectionOf(r) === section.id), sectionModule.sectionOf);
   return { '@type': 'CollectionPage', name: section.title[lang], description: section.intro[lang], url, inLanguage: en ? 'en' : 'zh-CN', mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${r.id}`, lang), name: r.name })) } };
 }
+// A collection's members in the order its rendered page shows them: each group's lead comes first (src/collection-cards.ts).
+export const asShown = (c, html = '') => { const shown = [...html.matchAll(/class="collection-card" href="[^"]*\/inspiration\/([^"]+)"/g)].map(m => m[1]); return shown.length === c.items.length ? { ...c, items: shown } : c; };
 // A collection page: where it sits (BreadcrumbList) and what it lists (CollectionPage with an ItemList of reference pages).
 export function collectionData(c, names, site, lang) {
   const en = lang === 'en', url = site + pathIn(`/collections/${c.slug}`, lang);
@@ -298,7 +300,8 @@ export function renderSite(entries, template, site = defaultSite, references = [
   // collection left with too few is not in English at all (src/collections.ts englishDraftRoutes).
   for (const [lang, list] of [['zh', collections], ['en', englishCollections]]) { if (!list.length) continue;
     collectionPage(lang, '/collections', lang === 'en' ? 'Design collections — Variant Design' : '设计合集 — Variant Design', lang === 'en' ? 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' : '按行业、页面模式、交互技法和视觉风格整理的参考合集，每一条都附出处和我们的笔记。', collectionIndexData(list, site, lang), list.some(c => c.ready));
-    for (const c of list) collectionPage(lang, `/collections/${c.slug}`, collectionTitle(c, c.items.length, lang), describe(c.intro[lang]), collectionData(c, names, site, lang), c.ready);
+    const route = c => `/collections/${c.slug}`;
+    for (const c of list) collectionPage(lang, route(c), collectionTitle(c, c.items.length, lang), describe(c.intro[lang]), collectionData(asShown(c, (lang === 'en' ? english : rendered)[route(c)]), names, site, lang), c.ready);
   }
   // Decision topics (src/topics.ts): only a ready one gets a canonical link and stays indexable (so it reaches the sitemap);
   // a draft is built only in previews, noindex, with no canonical.
