@@ -1722,6 +1722,48 @@ test('a path with no page answers 404 with noindex, while every real page and ev
  const response=await page.goto('/nope');expect(response.status()).toBe(404);await expect(page.locator('h1')).toContainText('Not found');
 });
 
+// The feedback button (docs/design-system.md 12.29). This build has no Supabase project, so sending always ends in the error state,
+// which is what a visitor sees until the table exists; a stored message is covered in accounts.spec.mjs.
+test('the feedback button opens its dialog, which loads only then, and checks the message before sending',async({page})=>{
+ const scripts=[],errors=[];page.on('request',r=>{if(r.resourceType()==='script')scripts.push(new URL(r.url()).pathname)});page.on('pageerror',e=>errors.push(e.message));
+ for(const [route,name,close,email,short,bad,failed] of [['/','Feedback','Close',/^Email/,'Please write at least 5 characters.','This email address is not complete.','That did not go through'],['/zh','反馈','关闭',/^邮箱/,'请至少写 5 个字。','这个邮箱地址不完整。','没有发送成功']]){
+  scripts.length=0;await page.goto(route);await hydrated(page);const button=page.getByRole('button',{name,exact:true});await expect(button).toBeVisible();await page.waitForLoadState('networkidle');
+  expect(scripts.filter(s=>/feedback/i.test(s)),`${route} before the click`).toEqual([]);
+  await button.click();const dialog=page.getByRole('dialog',{name,exact:true}),message=dialog.locator('textarea'),send=dialog.locator('button[type=submit]');
+  await expect(message).toBeFocused();expect(scripts.some(s=>/\/FeedbackDialog-[\w-]+\.js$/.test(s)),`${route} after the click`).toBe(true);
+  // The rest of the page is inert: Tab never lands on it.
+  for(let i=0;i<8;i++){await page.keyboard.press('Tab');expect(await page.evaluate(()=>document.activeElement===document.body||!!document.activeElement.closest('dialog')),`${route} Tab ${i}`).toBe(true)}
+  await message.fill(' abcd ');await send.click();await expect(dialog.getByRole('alert')).toHaveText(short);await expect(message).toBeFocused();await expect(message).toHaveAttribute('aria-invalid','true');
+  await message.fill('x'.repeat(2001));await expect(dialog.getByRole('alert')).toHaveCount(0);await send.click();await expect(dialog.getByRole('alert')).toContainText('2000');
+  await message.fill('The filter forgets my choice');await dialog.getByLabel(email).fill('reader');await send.click();await expect(dialog.getByRole('alert')).toHaveText(bad);await expect(dialog.getByLabel(email)).toBeFocused();
+  await dialog.getByLabel(email).fill('');await send.click();await expect(dialog.getByRole('alert')).toContainText(failed);
+  // Escape closes it, focus goes back to the button, and what was typed is still there. So does the close button.
+  await page.keyboard.press('Escape');await expect(dialog).toBeHidden();await expect(button).toBeFocused();
+  await button.click();await expect(message).toHaveValue('The filter forgets my choice');await dialog.getByRole('button',{name:close}).click();await expect(dialog).toBeHidden();await expect(button).toBeFocused();
+ }
+ expect(errors).toEqual([]);
+});
+test('the feedback button stays outside the content on desktops, clear of the phone bars, and off the last lines of a page',async({page})=>{
+ const box=()=>page.evaluate(()=>{const r=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return{left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
+  return{button:r('.site-feedback-button'),shell:r('.site-nav.site-shell'),tabs:r('.site-tabbar'),dock:r('.search-dock button'),wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,clientWidth:document.documentElement.clientWidth}});
+ for(const route of ['/','/zh'])for(const width of [801,1024,1280,1376,1440,1920]){
+  await page.setViewportSize({width,height:900});if(width===801){await page.goto(route);await hydrated(page)}
+  const b=await box(),at=`${route} ${width}`;expect(b.button.left,`${at}: outside the content's edge`).toBeGreaterThanOrEqual(b.shell.right);expect(b.button.right,at).toBeLessThanOrEqual(b.clientWidth-4);expect(b.button.height,at).toBeGreaterThanOrEqual(44);expect(b.wide,at).toBeLessThanOrEqual(0);
+ }
+ for(const route of ['/','/zh'])for(const width of [360,390,430]){
+  await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);await expect(page.locator('.search-dock')).toBeVisible();
+  const b=await box(),at=`${route} ${width}`;expect([b.button.width,b.button.height],at).toEqual([44,44]);expect(b.button.bottom,at).toBeLessThanOrEqual(b.tabs.top);
+  expect(b.button.left-b.dock.right,`${at}: beside the search field`).toBeCloseTo(8,0);expect(b.button.top,at).toBeCloseTo(b.dock.top,0);expect(b.wide,at).toBeLessThanOrEqual(0);
+ }
+ // At the end of a page no footer text or link is under it. Short pages, so the home's feed does not have to load to its end.
+ for(const width of [390,700,1440])for(const route of ['/skills','/zh/privacy','/docs','/inspiration/linear']){
+  await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));
+  await expect.poll(()=>page.evaluate(()=>{const a=document.querySelector('.site-feedback-button').getBoundingClientRect();return [...document.querySelectorAll('.site-footer :is(a,p,b,h2,button)')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top}).map(e=>e.textContent)}),`${route} ${width}`).toEqual([]);
+ }
+ // The full-screen tools have no button.
+ await page.goto('/lab/canvas');await expect(page.locator('.lc-app')).toBeVisible();await expect(page.locator('.site-feedback')).toHaveCount(0);
+});
+
 // Lab budget (docs/research/2026-11-08-lab-performance.md). Third-party images are stubbed, so this describes our own HTML,
 // scripts and styles. CLS uses the "good" line of 0.1; LCP is held only on pages whose largest element is ours, because the
 // detail page's is a preview image from another site. Bytes are gzip sizes with about 15% headroom over today's.

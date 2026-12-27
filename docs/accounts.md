@@ -68,6 +68,18 @@
 - **邮件通知**：迁移 `20261116020000_sponsor_inquiry_email.sql` 加了一个触发器：每条新咨询写入后，数据库用 pg_net 调 Resend 的接口发一封通知邮件，回复这封邮件就能直接回复对方（`reply_to` 是对方邮箱）。发信是异步的，Resend 出错不影响咨询保存。密钥和收件地址存在 Supabase Vault 里，不进仓库：`resend_api_key`（必填）、`sponsor_notify_to`（必填）、`sponsor_notify_from`（可不填，默认 Resend 的测试发件人 `onboarding@resend.dev`，它只能发到 Resend 注册时的邮箱；验证了自己的域名后可以换成 `Variant Design <hello@你的域名>`）。缺必填项时只保存，不发信。发送记录在 `net._http_response` 表里（保留约 6 小时）。2026-11-16 在回滚事务里试跑过：没配密钥时不排队，配了以后排队一条请求，内容和引号、换行转义正确。
 - **开关**：没配 `VITE_SUPABASE_URL` 的构建（本地、CI）不显示表单，仍然只链接 GitHub。
 
+## 反馈
+
+每页右下角的「反馈」按钮（`website/src/FeedbackButton.tsx`，2026-12-27 维护者要求）打开一个小弹窗，不需要登录。
+
+- **代码**：弹窗 `website/src/FeedbackDialog.tsx`、校验和请求 `website/src/feedback.ts` 都在点击后才加载。没有自己的 API 路由：和赞助表单一样，页面用公开 key 直接 POST 到 `/rest/v1/rpc/submit_feedback`。
+- **配置**：迁移 `supabase/migrations/20261227000000_feedback.sql` **还没有推到线上**，要等【维护者】同意。没执行之前，按钮和弹窗照常显示，发送时提示没有成功，并给出 GitHub Issue 链接，写的内容不丢。
+- **参数**：`p_message`（去掉首尾空白后 5–2000 个字符）、`p_email`（可为 null，最长 320）、`p_path`（不带语言前缀和查询参数；格式不对的存成 `/other`）、`p_language`（`zh` 或 `en`）。成功返回 204；超出长度、邮箱格式不对或到了上限时返回错误。
+- **存什么**：`feedback` 表：留言、邮箱（可空）、页面路径、语言、时间。不存 IP、浏览器信息、cookie 或账号，登录后也一样。没有自动删除，由维护者手动删。
+- **怎么读**：Supabase 控制台的 Table Editor → `feedback`。公开 API 读不到也写不进这张表，只有 anon 能调用 `submit_feedback()`。没有邮件通知。
+- **防刷**：表单有一个访客看不到的字段，填了就不发送；全站 24 小时内最多 200 条，计数和写入在同一把事务锁里。代价是有人刷满之后，当天其他人的反馈也会失败。
+- 字段变了，要同时改迁移、弹窗说明和隐私页「反馈」一条。
+
 ## 搜索词与热搜
 
 手机搜索页（`website/src/SearchSheet.tsx`）的“热搜榜”来自真实的搜索次数（维护者 2026-11-23 要求加热搜）。不需要登录。

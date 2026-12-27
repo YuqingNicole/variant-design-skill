@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 import { useLocale, useRoute } from './i18n/LocaleProvider';
+import { toolRoute } from './tool-route';
 import { hasUpdate, recordSeen } from './release-notice';
 // The current skill release, read from VERSION and CHANGELOG.md at build time (vite.config.ts).
 declare const __RELEASE__: { version: string; id: string };
@@ -14,7 +15,7 @@ const markSeen = () => recordSeen(() => localStorage, version);
 // build of the site than the one it runs. It is part of the entry script because a chunk asked for after a deploy may be gone.
 // The full-screen tools hold unsaved work, so nothing floats over them or offers to reload them.
 export function VersionPill() {
-  const language = useLocale(), route = useRoute(), changelog = route === '/changelog', tool = /^\/(lab\/.|directions|showcase)/.test(route);
+  const language = useLocale(), route = useRoute(), changelog = route === '/changelog', tool = toolRoute(route);
   const [kind, setKind] = useState<'news' | 'deploy' | null>(update && !changelog && !tool ? 'news' : null), [said, setSaid] = useState(false);
   // Declining a refresh brings back a release still waiting to be read.
   const unread = useRef(kind === 'news');
