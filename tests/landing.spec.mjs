@@ -824,6 +824,7 @@ test('an article reads down one left edge with its title above its sections, in 
       expect([m.answer.color, m.p.color], `${at} ink`).toEqual([m.h1.color, m.h1.color]);
       expect(m.code.family, at).toMatch(/^"IBM Plex Mono"/);
       expect(m.h2.margin, `${at} space before a section`).toBe(phone ? 48 : 64);
+      expect(m.top - m.nav, `${at} clear of the header`).toBeGreaterThanOrEqual(0);
       expect(m.top - m.nav, `${at} top space`).toBeLessThanOrEqual(24);
       // The contents: a column on a wide screen, one closed control on a phone.
       const contents = page.locator('.article-contents');
