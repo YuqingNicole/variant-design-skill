@@ -189,10 +189,11 @@ test('the search index lists the published collections, found by title or intro 
   const all = searchCollections(library.items, library.facets, true), top = (q, locale) => searchGuides(all, q, { locale })[0]?.item.href;
   assert.equal(top('定价', 'zh'), '/collections/pricing-pages');
   assert.equal(top('pricing', 'zh'), '/collections/pricing-pages');
-  // A collection without an English page in production is flagged, so English search leaves it out there too.
-  const pricing = all.find(c => c.href === '/collections/pricing-pages');
-  assert.deepEqual(pricing.draft, ['en']);
-  assert.equal(searchGuides(all, 'pricing', { locale: 'en', drafts: false }).some(h => h.item === pricing), false);
+  // A collection without an English page in production is flagged, so English search leaves it out there too. Pricing has one since 2026-12-27; with its English back in draft it does not.
+  const pricingOf = list => list.find(c => c.href === '/collections/pricing-pages'), englishFinds = list => searchGuides(list, 'pricing', { locale: 'en', drafts: false }).some(h => h.item === pricingOf(list));
+  assert.ok(!pricingOf(all).draft?.length); assert.equal(englishFinds(all), true);
+  const drafted = searchCollections(library.items.map(r => library.facets[r.id]?.pageTypes?.includes('pricing') ? { ...r, translations: { en: { status: 'draft' } } } : r), library.facets, true);
+  assert.deepEqual(pricingOf(drafted).draft, ['en']); assert.equal(englishFinds(drafted), false);
 });
 
 test('a published authorized submission gets its collection links too; a withdrawn one does not', () => {
