@@ -310,7 +310,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-types button{display:inline-flex;align-items:center;flex:none;height:44px;padding:0;border:0;border-bottom:var(--editorial-rule-width) solid transparent;border-radius:0;font:inherit;font-size:16px;cursor:pointer;background:none;color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
 .insp-types button small{align-self:flex-start;margin:8px 0 0 3px;font-size:13px;font-variant-numeric:tabular-nums}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-types button:hover{color:var(--site-ink)}}
-.insp-types button[aria-pressed=true]{color:var(--site-ink);border-bottom-color:var(--site-ink)}
+.content-page .insp-types button[aria-pressed=true]{background:none;color:var(--site-ink);border-bottom-color:var(--site-ink)}
 @media(max-width:650px){.insp-types button{height:44px}}
 .insp-bar .insp-types-main{flex:1 1 auto;min-width:0;padding-bottom:0}
 @media(max-width:650px){.insp-bar .insp-types-main{grid-column:1/-1;flex-basis:100%}}

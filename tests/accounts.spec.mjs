@@ -42,7 +42,10 @@ let server,base;
 test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(path.join(dir,'src'),{recursive:true});fs.cpSync('../website/src',path.join(dir,'src'),{recursive:true});const modules=path.join(dir,'node_modules');if(!fs.existsSync(modules))fs.symlinkSync(path.resolve('../website/node_modules'),modules,'dir');
  fs.writeFileSync(path.join(dir,'fake-supabase.js'),fake);
  fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"><style>@layer base, site, lab, page;</style></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');
- fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {SkillsPage} from './src/SkillsPage';import {PrivacyPage} from './src/PrivacyPage';import {SubmitPage} from './src/SubmitPage';import {LibraryPage} from './src/LibraryPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{p.route==='/sponsor'?<SponsorPage/>:p.route==='/skills'?<SkillsPage/>:p.route==='/privacy'?<PrivacyPage/>:p.route==='/submit'?<SubmitPage/>:p.route==='/nope-xyz'?<LibraryPage view={{kind:'entry',slug:''}}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>}</LocaleProvider>);`);
+ fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {SkillsPage} from './src/SkillsPage';import {PrivacyPage} from './src/PrivacyPage';import {SubmitPage} from './src/SubmitPage';import {LibraryPage} from './src/LibraryPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);
+// Pages with header rules in their own sheets load only on their route, as in src/main.tsx.
+const own=p.route==='/about'?await import('./src/PaperLanding').then(m=><m.PaperLanding/>):p.route==='/pricing'?await import('./src/pricing').then(m=><m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>):p.route==='/docs'?await import('./src/GuidesPage').then(m=><m.GuidesPage base="/docs"/>):p.route==='/browse/videos'?<InspirationPage section="videos"/>:null;
+createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{own??(p.route==='/sponsor'?<SponsorPage/>:p.route==='/skills'?<SkillsPage/>:p.route==='/privacy'?<PrivacyPage/>:p.route==='/submit'?<SubmitPage/>:p.route==='/nope-xyz'?<LibraryPage view={{kind:'entry',slug:''}}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>)}</LocaleProvider>);`);
  server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin()],esbuild:{jsx:'automatic'},resolve:{alias:{'@supabase/supabase-js':path.join(dir,'fake-supabase.js')}},
   define:{__SHOW_TRANSLATION_DRAFTS__:'true',__SHOW_CASES__:'true',__BUILD_YEAR__:String(new Date().getUTCFullYear()),__SUPABASE__:JSON.stringify({url:'https://fake.supabase.test',key:'public-anon-key'})},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});
  await server.listen();base=`http://127.0.0.1:${server.httpServer.address().port}`;
@@ -284,6 +287,19 @@ test('a failed inquiry keeps the form and offers GitHub; the hidden field stops 
 
 // Review H1 (2026-12-14): the phone header with Sign in, and with the signed-in avatar, fits every common phone width in both
 // languages: no sideways panning, and the language link and the account button stay on screen.
+// Between the phone's tab bar and a full desktop (docs/design-system.md 12.25): the English row used to run up to 360px past the page.
+test('the header stays inside the page from 651 to 1280px, in both languages',async({page})=>{
+ for(const [url,own] of [['/','.insp-card'],['/zh','.insp-card'],['/about','main.paper-home'],['/docs','.docs-hub'],['/browse/videos','.insp-videos-page'],['/pricing','main.pricing-page']]){
+  await page.setViewportSize({width:1280,height:844});await page.goto(base+url);await expect(page.locator(own).first()).toBeVisible();await expect(page.locator('.site-nav .site-account')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
+  // The dev server shows the Cases link, which production leaves out (case-visibility.ts); measure the production row.
+  await page.addStyleTag({content:'.site-nav-links a[href$="/cases"]{display:none!important}'});
+  for(const width of [651,700,800,801,900,1000,1023,1024,1100,1160,1161,1200,1280]){
+   await page.setViewportSize({width,height:844});
+   const over=await page.evaluate(()=>{const n=document.querySelector('.site-nav').getBoundingClientRect();return [document.documentElement.scrollWidth-innerWidth,Math.max(...[...document.querySelectorAll('.site-nav-links a,.site-nav-end>*')].map(e=>Math.round(e.getBoundingClientRect().right-n.right)))]});
+   expect(over[0],`${url} ${width}px`).toBeLessThanOrEqual(0);expect(over[1],`${url} ${width}px`).toBeLessThanOrEqual(0);
+  }
+ }
+});
 test('the phone header fits signed out and signed in, from 360 to 430px, in both languages',async({page})=>{
  test.setTimeout(240000);
  for(const state of ['signed out','signed in'])for(const url of ['/zh','/','/zh/sponsor','/skills','/zh/privacy','/submit','/zh/nope-xyz','/nope-xyz']){
