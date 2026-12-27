@@ -661,3 +661,17 @@
 - **投放记录**：`website/src/sponsor-slots.json`，`"placement": "home"` 是首页，不写或写 `"cases"` 是案例页。图片必须是本站的文件（以 `/` 开头），放在赞助方服务器上的图片会让对方看到读者的请求；`scripts/sponsor-slots.test.mjs` 检查这一点以及日期、双语和 https。
 - **测试**：`scripts/feed-groups.test.mjs`（位置和顺序）、`scripts/sponsor-slots.test.mjs`（用示例投放渲染真实组件，检查标注和 `rel="sponsored"`）、`tests/landing.spec.mjs`（中英文 × 1440、390：第六个、标注、链接、和相邻卡片对齐，其他视图没有）、`tests/inspiration-browsing.spec.mjs`（整个首页的顺序）。
 - **未验证**：Safari、Firefox、真机、屏幕阅读器。
+
+### 12.29 反馈按钮（2026-12-27）
+
+每页一枚安静的「反馈 / Feedback」按钮，点开是一个小弹窗。组件是 `FeedbackButton.tsx` 和 `FeedbackDialog.tsx`，样式在 `site-system.css` 末尾；存储见 `docs/accounts.md`「反馈」。
+
+- **范围**：所有内容页；画布、工作台等全屏工具里没有（和版本胶囊同一条规则）。
+- **样子**：纸色底、1px `--site-line` 细线、墨色 13px 字的胶囊，悬停时细线变墨色。没有新增 token，没有阴影和动效。
+- **桌面（801px 起）**：字竖排，36px 宽，离底 24px，在内容右边缘以外的页边里左右居中，离屏幕边最多 24px。横排的胶囊比 1440px 宽时的页边（80px）还宽，会压住最右一列的图注，所以竖排；中文竖排是正的，英文顺时针转 90°。
+- **651–800px**：页边只有 20px，放不下，改成右下角 44px 的圆形图标；滚动时会经过最右一列上方。
+- **手机**：同一个 44px 圆形图标，在标签栏上方 8px。首页的底部搜索框让出 52px，两者同一行、相隔 8px，不多占一行高度。
+- **页尾**：页脚底部原有的留白比按钮高，滚到底时它不盖住任何文字和链接。
+- **弹窗**：外框、输入框和按钮用登录弹窗的（`account.css`），多行输入框圆角 `--radius-control`。原生 `<dialog>` 的 `showModal()`，焦点锁定和 Esc 由浏览器负责，关闭后焦点回到按钮。误关不丢已写的内容，发送成功后才清空。错误提示写在对应的输入框下面。
+- **预算**：弹窗的脚本点击后才加载，首页只多出按钮本身。
+- **测试**：`website/scripts/feedback.test.mjs`、`tests/landing.spec.mjs`（按需加载、校验、位置）、`tests/accounts.spec.mjs`（发送的内容、表不存在、隐藏字段）。**未验证**：Safari、Firefox、真机和真实的屏幕阅读器。

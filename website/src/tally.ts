@@ -13,16 +13,17 @@ const config = on && typeof __SUPABASE__ !== 'undefined' && __SUPABASE__?.url &&
 // 404.html, which is noindex and has no canonical link (scripts/prerender.mjs), whatever view the script then draws.
 const known = () => !document.querySelector('.not-found') && !(document.querySelector('meta[name=robots][content=noindex]') && !document.querySelector('link[rel=canonical]'));
 const here = () => parseLocale(location.pathname.replace(/\/+$/, '') || '/').route;
+// The page as counts and feedback (feedback.ts) name it: the path without the language, or /other for an address with no page.
+export const pagePath = () => { const route = here(); return /^\/[a-z0-9/_-]{0,119}$/.test(route) && known() ? route : '/other'; };
 
 export function countEvent(event: CountedEvent) {
   if (!config) return;
   try {
-    const route = here(), path = /^\/[a-z0-9/_-]{0,119}$/.test(route) && known() ? route : '/other';
     // keepalive: the click may leave the page. No cookies, no referrer, and never the visitor's session.
     fetch(`${config.url}/rest/v1/rpc/count_event`, {
       method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { apikey: config.key, 'content-type': 'application/json' },
-      body: JSON.stringify({ p_event: event, p_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en', p_path: path }),
+      body: JSON.stringify({ p_event: event, p_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en', p_path: pagePath() }),
     }).catch(() => {});
   } catch { /* a count never gets in the way of the page */ }
 }

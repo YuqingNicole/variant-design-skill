@@ -123,3 +123,23 @@ body:has(.version-pill) .site-footer-bottom{padding-bottom:96px}
 @media(prefers-reduced-motion:no-preference){.version-pill{animation:version-pill-in var(--dur-slow) var(--ease-out) both}@keyframes version-pill-in{from{opacity:0;translate:0 12px}}}
 @media(hover:hover){.version-pill a:hover{text-decoration:underline;text-underline-offset:3px}}
 }
+/* Feedback button (FeedbackButton.tsx). From 801px it is an upright pill centred in the page's right margin (48px, wider past 1376px),
+   at most 24px from the edge, so it stays outside the content. Below that the margin is too narrow: a round icon in the corner, and on
+   phones it sits above the tab bar, in the same row as the home's search field, which gives up that width. Under the dialogs and the
+   version pill. Page layer and .content-page for the same reasons as the pill above. */
+@layer page {
+.site-feedback.content-page{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;width:auto;min-height:0;margin:0;padding:0;background:none}
+.site-feedback .site-feedback-button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-ink);font:inherit;font-size:13px;line-height:1;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out)}
+.site-feedback-button span{display:none}
+.site-feedback .site-feedback-failed{position:absolute;right:0;bottom:calc(100% + 8px);width:220px;margin:0;padding:12px 16px;border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-paper);color:var(--site-ink);font-size:13px;line-height:1.5}
+.site-feedback .site-feedback-button:focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
+@media(hover:hover){.site-feedback .site-feedback-button:hover{border-color:var(--site-ink)}}
+@media(max-width:650px){.site-feedback.content-page{bottom:calc(64px + env(safe-area-inset-bottom))}body:has(.site-feedback) .search-dock.content-page{padding-right:64px}}
+@media(min-width:801px){.site-feedback.content-page{right:min(24px,(max(48px,(100% - 1280px)/2) - 36px)/2);bottom:24px}.site-feedback .site-feedback-button{width:36px;height:auto;padding:16px 0;writing-mode:vertical-rl}.site-feedback-button svg{display:none}.site-feedback-button span{display:block}}
+.feedback-dialog textarea{display:block;width:100%;min-height:132px;margin-bottom:16px;padding:12px 16px;border:1px solid var(--site-line);border-radius:var(--radius-control);background:var(--fill-1);color:var(--site-ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.feedback-dialog :is(input,textarea)[aria-invalid=true]{border-color:var(--site-ink)}
+.feedback-dialog .feedback-error{margin:-8px 0 16px;color:var(--site-ink)}
+.feedback-dialog input+.feedback-error{margin-top:8px}
+.feedback-dialog .account-error a{color:inherit}
+.feedback-dialog .account-primary{margin-top:16px}
+}

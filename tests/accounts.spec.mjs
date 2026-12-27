@@ -42,10 +42,10 @@ let server,base;
 test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(path.join(dir,'src'),{recursive:true});fs.cpSync('../website/src',path.join(dir,'src'),{recursive:true});const modules=path.join(dir,'node_modules');if(!fs.existsSync(modules))fs.symlinkSync(path.resolve('../website/node_modules'),modules,'dir');
  fs.writeFileSync(path.join(dir,'fake-supabase.js'),fake);
  fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"><style>@layer base, site, lab, page;</style></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');
- fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {SkillsPage} from './src/SkillsPage';import {PrivacyPage} from './src/PrivacyPage';import {SubmitPage} from './src/SubmitPage';import {LibraryPage} from './src/LibraryPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);
+ fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {SkillsPage} from './src/SkillsPage';import {PrivacyPage} from './src/PrivacyPage';import {SubmitPage} from './src/SubmitPage';import {LibraryPage} from './src/LibraryPage';import {FeedbackButton} from './src/FeedbackButton';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);
 // Pages with header rules in their own sheets load only on their route, as in src/main.tsx.
 const own=p.route==='/about'?await import('./src/PaperLanding').then(m=><m.PaperLanding/>):p.route==='/pricing'?await import('./src/pricing').then(m=><m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>):p.route==='/docs'?await import('./src/GuidesPage').then(m=><m.GuidesPage base="/docs"/>):p.route==='/browse/videos'?<InspirationPage section="videos"/>:null;
-createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{own??(p.route==='/sponsor'?<SponsorPage/>:p.route==='/skills'?<SkillsPage/>:p.route==='/privacy'?<PrivacyPage/>:p.route==='/submit'?<SubmitPage/>:p.route==='/nope-xyz'?<LibraryPage view={{kind:'entry',slug:''}}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>)}</LocaleProvider>);`);
+createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{own??(p.route==='/sponsor'?<SponsorPage/>:p.route==='/skills'?<SkillsPage/>:p.route==='/privacy'?<PrivacyPage/>:p.route==='/submit'?<SubmitPage/>:p.route==='/nope-xyz'?<LibraryPage view={{kind:'entry',slug:''}}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>)}<FeedbackButton/></LocaleProvider>);`);
  server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin()],esbuild:{jsx:'automatic'},resolve:{alias:{'@supabase/supabase-js':path.join(dir,'fake-supabase.js')}},
   define:{__SHOW_TRANSLATION_DRAFTS__:'true',__SHOW_CASES__:'true',__BUILD_YEAR__:String(new Date().getUTCFullYear()),__SUPABASE__:JSON.stringify({url:'https://fake.supabase.test',key:'public-anon-key'})},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});
  await server.listen();base=`http://127.0.0.1:${server.httpServer.address().port}`;
@@ -283,6 +283,22 @@ test('a failed inquiry keeps the form and offers GitHub; the hidden field stops 
  await expect(page.getByLabel('品牌')).toHaveValue('Acme');expect(calls).toBe(1);
  await page.locator('input[name="website"]').fill('spam',{force:true});await page.getByRole('button',{name:'发送咨询'}).click();
  await expect(page.getByRole('status')).toContainText('已收到');expect(calls).toBe(1);
+});
+
+// The feedback dialog (src/FeedbackDialog.tsx) posts to its own function, and copes with a project that does not have it yet.
+test('feedback is sent with the page path and language only; a missing table shows the error, and the hidden field sends nothing', async ({page})=>{
+ const sent=[];let reply={status:404,json:{code:'PGRST202',message:'Could not find the function public.submit_feedback'}};
+ await page.route(/fake\.supabase\.test\/rest\/v1\/rpc\/submit_feedback$/,async r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'}});sent.push({body:q.postDataJSON(),headers:await q.allHeaders()});if(reply.status===204){await expect(message).not.toBeEditable();await expect(dialog.getByLabel(/^邮箱/)).not.toBeEditable()}return r.fulfill({headers:{'access-control-allow-origin':'*'},...reply})});
+ await page.goto(base+'/zh/docs?from=mail#top');const button=page.getByRole('button',{name:'反馈',exact:true}),dialog=page.getByRole('dialog',{name:'反馈',exact:true}),message=dialog.locator('textarea'),send=dialog.locator('button[type=submit]');
+ await button.click();await message.fill('  目录点不开\n第二行 ');await send.click();
+ await expect(dialog.getByRole('alert')).toContainText('没有发送成功');await expect(dialog.getByRole('link',{name:'打开 GitHub Issue'})).toHaveAttribute('href',/issues\/new$/);await expect(message).toHaveValue('  目录点不开\n第二行 ');
+ reply={status:204,body:''};await dialog.getByLabel(/^邮箱/).fill('reader@example.test');await send.click();
+ await expect(dialog.getByRole('status')).toHaveText('已收到，谢谢。');await expect(dialog.getByRole('button',{name:'关闭'}).last()).toBeFocused();
+ expect(sent.map(s=>s.body)).toEqual([null,'reader@example.test'].map(p_email=>({p_message:'目录点不开\n第二行',p_email,p_path:'/docs',p_language:'zh'})));
+ for(const {headers} of sent){expect(headers.apikey).toBe('public-anon-key');for(const name of ['cookie','authorization','referer'])expect(headers[name],name).toBeUndefined()}
+ // The next message starts empty; a script that fills the hidden field gets the same answer and nothing is sent.
+ await page.keyboard.press('Escape');await expect(dialog).toBeHidden();await button.click();await expect(message).toHaveValue('');
+ await message.fill('buy now');await dialog.locator('input[name=website]').evaluate(e=>{e.value='spam'});await send.click();await expect(dialog.getByRole('status')).toHaveText('已收到，谢谢。');expect(sent).toHaveLength(2);
 });
 
 // Review H1 (2026-12-14): the phone header with Sign in, and with the signed-in avatar, fits every common phone width in both
