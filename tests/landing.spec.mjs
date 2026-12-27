@@ -606,9 +606,9 @@ test('a site detail shows the preview the link publishes and falls back when its
  await stubPreviews(page,['ramp']);
  await page.goto('/zh/inspiration/raycast?sort=curated');
  const shot=page.locator('.insp-detail-visual .insp-shot img');await expect(shot).toHaveAttribute('src',sized(previews.raycast.image,1280));await expect(shot).toHaveAttribute('alt',/^Raycast — 网站设计：.{4,}/);
- await expect(page.locator('.insp-shot figcaption')).toContainText(previews.raycast.description);await expect(page.locator('.insp-shot figcaption')).toContainText('www.raycast.com 为分享链接公开的预览');
+ await expect(page.locator('.insp-work-facts .insp-caption')).toContainText('raycast.com 为分享链接公开的预览');
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
- await page.goto('/zh/inspiration/raycast?sort=curated');await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-shot figcaption span')).toHaveAttribute('lang',previews.resend.lang);
+ await page.goto('/zh/inspiration/raycast?sort=curated');await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
  await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
 });
@@ -696,7 +696,7 @@ test('a reference opens as a dialog from the grid and as its own page from a dir
  await expect(page.locator('h1')).toHaveText('Raycast');await expect(page.getByRole('dialog')).toHaveCount(0);
  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',/^Raycast：/);
  await expect(page.getByRole('link',{name:'访问原站'})).toHaveAttribute('href','https://www.raycast.com/');
- await page.getByRole('link',{name:'全部参考'}).click();await expect(page).toHaveURL(/:\d+\/zh$/);await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
+ await page.locator('.insp-crumbs a').first().click();await expect(page).toHaveURL(/:\d+\/zh$/);await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
  await page.goto('/zh/inspiration/no-such-reference');await expect(page).toHaveURL(/:\d+\/zh$/);await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
 });
 
@@ -1456,16 +1456,66 @@ test('page crossfade is wired in, drops the shared card names while it runs, and
  expect(await q.evaluate(()=>window.__vt.reveal??false)).toBe(false);await calm.close();
 });
 
-test('a reference page names where it sits, links up to five like it and the install page, in both languages',async({page})=>{
+test('a reference page names where it sits, pictures four like it and links the install page, in both languages',async({page})=>{
  for(const [path,home,related,install] of [['/zh/inspiration/linear','灵感','同类参考','/zh/docs/install'],['/inspiration/linear','Inspiration','More like this','/docs/install']]){
   await page.goto(path);
   await expect(page.locator('.insp-crumbs a').first()).toHaveText(home);
   await expect(page.locator('.insp-crumbs a').nth(1)).toHaveAttribute('href',/\/browse\/web$/);
   const links=page.locator('.insp-related:not(.insp-topic) li a');
-  expect(await links.count()).toBeGreaterThanOrEqual(3);expect(await links.count()).toBeLessThanOrEqual(5);
+  await expect(links).toHaveCount(4);
+  // Each similar work has its picture, a still that waits for the scroll and asks the image service only for the size the feed's cards use.
+  const stills=page.locator('.insp-more-like .insp-still');await expect(stills).toHaveCount(4);expect(await stills.locator('img').count()).toBeGreaterThan(0);
+  for(const [src,loading] of await stills.locator('img').evaluateAll(is=>is.map(i=>[i.getAttribute('src'),i.loading]))){expect(loading).toBe('lazy');if(src.startsWith('/_vercel/image'))expect(src).toContain('&w=640&')}
+  await expect(stills.locator('video')).toHaveCount(0);
   await expect(page.locator('.insp-related:not(.insp-topic) h2')).toHaveText(related);
   for(const href of await links.evaluateAll(a=>a.map(x=>x.getAttribute('href'))))expect(href).not.toMatch(/inspiration\/linear$/);
   await expect(page.locator('.insp-yours a')).toHaveAttribute('href',install);
+ }
+});
+
+// The detail's layout (docs/design-system.md 12.21): the picture and our idea lead, the note is split into its labelled parts, and each
+// fact is said once. A note without the three parts is the lead as a whole.
+test('a design detail leads with the picture and the idea, labels the note\'s parts and says each fact once',async({page})=>{
+ const {noteBlocks}=await importTs(new URL('../website/src/card-text.ts',import.meta.url).pathname),items=readLibrary().items,lemma=items.find(i=>i.id==='lemma'),zed=items.find(i=>i.id==='zed');
+ for(const [prefix,lang,labels] of [['','en',['Elements','Technique','Where to use it']],['/zh','zh',['素材','手法','用在哪里']]]){
+  await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix}/inspiration/lemma`);await hydrated(page);
+  await expect(page.locator('.insp-parts dt')).toHaveText(labels);await expect(page.locator('.insp-idea')).toHaveText(noteBlocks(lemma.focus[lang],lang)[0].body);
+  const box=sel=>page.locator(sel).boundingBox(),[picture,idea,parts,facts]=await Promise.all(['.insp-detail-media','.insp-idea','.insp-parts','.insp-facts'].map(box));
+  expect(picture.x+picture.width).toBeLessThan(idea.x);expect(parts.x+parts.width).toBeLessThan(facts.x);expect(idea.y+idea.height,'the idea is on the first screen').toBeLessThan(900);
+  // Once each: the type and the source in the facts (the date may also be the preview's own); no second "unknown designer" row.
+  const text=await page.locator('.insp-work-body').innerText();await expect(page.locator('.insp-facts dd').first()).toHaveText(lemma.tag);await expect(page.locator('.insp-facts a[href="'+lemma.url+'"]')).toHaveCount(1);expect(text.split(lemma.checkedAt).length-1).toBeLessThanOrEqual(2);
+  expect(text.match(lang==='zh'?/设计者/g:/designer/gi)).toHaveLength(1);
+  await page.goto(`${prefix}/inspiration/zed`);await hydrated(page);
+  await expect(page.locator('.insp-idea')).toHaveText(zed.focus[lang]);await expect(page.locator('.insp-parts dt')).toHaveText(labels.slice(2));
+  // Phone: one toolbar row, then the picture, the name and the idea.
+  await page.setViewportSize({width:390,height:844});await page.goto(`${prefix}/inspiration/lemma`);await hydrated(page);
+  const row=await page.locator('.insp-work-top :is(a,button)').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.top+r.height/2)}));expect(Math.max(...row)-Math.min(...row),'one toolbar row').toBeLessThanOrEqual(2);
+  const ys=(await Promise.all(['.insp-work-top','.insp-detail-media','h1','.insp-idea'].map(box))).map(b=>b.y);expect(ys).toEqual([...ys].sort((a,b)=>a-b));expect(ys[2],'the name is near the top').toBeLessThan(420);
+ }
+});
+
+test('no detail scrolls sideways, and on phones every link and button of a detail is a 44px target',async({page})=>{
+ const items=readLibrary().items,video=items.find(i=>i.category==='creative'&&i.post)??items.find(i=>i.id.startsWith('x-shfred0-')),post=items.find(i=>i.id==='x-areadnemaria-444419');
+ for(const id of ['lemma','zed','leslie',post.id,video.id])for(const prefix of ['','/zh']){
+  await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix}/inspiration/${id}`);await hydrated(page);
+  for(const width of [1440,390]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${prefix}/${id} at ${width}`).toBeLessThanOrEqual(0)}
+  // Between 1024 and about 1106 the English site header itself is wider than the page, on every page (how much depends on the
+  // system's fonts), so there only the detail's own boxes are measured.
+  await page.setViewportSize({width:1100,height:900});await expect.poll(()=>page.locator('.insp-page-detail *').evaluateAll(es=>es.filter(e=>e.checkVisibility()&&e.getBoundingClientRect().right>innerWidth+.5).map(e=>e.className||e.tagName)),`${prefix}/${id} at 1100`).toEqual([]);
+  await page.setViewportSize({width:390,height:900});
+  // Collection links, breadcrumb, facts, similar works, toolbar; a collapsed <details> draws no box.
+  const small=await page.locator('.insp-detail :is(a,button,summary)').evaluateAll(es=>es.filter(e=>e.checkVisibility()).flatMap(e=>{const r=e.getBoundingClientRect();return r.height<43.5?[`${e.textContent.trim().slice(0,30)||e.getAttribute('aria-label')}: ${Math.round(r.height)}px`]:[]}));
+  expect(small,`${prefix}/${id}`).toEqual([]);
+ }
+});
+
+test('the English video toolbar fits its column: Next is whole at every desktop width, also while the copy button answers',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);const id=readLibrary().items.find(i=>i.id.startsWith('x-shfred0-')).id;
+ for(const prefix of ['','/zh'])for(const width of [1024,1280,1440,1600]){
+  await page.setViewportSize({width,height:900});await page.goto(`${prefix}/inspiration/${id}`);await hydrated(page);
+  const fits=()=>page.locator('.insp-screen-tools').evaluate(n=>{const r=n.getBoundingClientRect();return [...n.querySelectorAll('a,button')].every(e=>{const b=e.getBoundingClientRect();return b.left>=r.left&&b.right<=r.right})&&(innerWidth<1100||document.documentElement.scrollWidth<=innerWidth)});
+  expect(await fits(),`${prefix} ${width}`).toBe(true);
+  await page.locator('.insp-copy>button').click();await expect(page.locator('.insp-copy>button')).toHaveAttribute('aria-pressed','true');expect(await fits(),`${prefix} ${width}, copied`).toBe(true);
  }
 });
 
@@ -1601,7 +1651,7 @@ test('the home draws its first page from cards and fetches a card\'s notes only 
  const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.insp-line')).toContainText(first.focus.zh.replace(/^想法：/,'').slice(0,12));
  expect(chunks).toEqual(['cards-zh']);
  await card.locator('.insp-card-open').click();const dialog=page.locator('.insp-detail');await expect(dialog.locator('h2')).toHaveText(first.name);
- await expect(dialog.locator('dl')).toContainText(first.application.zh);expect(chunks).toEqual(['cards-zh','first']);
+ await expect(dialog.locator('.insp-parts')).toContainText(first.application.zh);expect(chunks).toEqual(['cards-zh','first']);
 });
 
 test('every page sits on one sheet of paper: no sky, no frosted panel, no pointer light, one outlined header button', async ({browser})=>{
@@ -1726,10 +1776,10 @@ test('an X post embed arriving does not move the notes above it, on a phone', as
  await page.goto('/zh/inspiration/x-areadnemaria-444419');await hydrated(page);
  // Page coordinates: tapping the button scrolls it into view, which moves everything in the viewport.
  const top=sel=>page.locator(sel).evaluate(e=>{const r=e.getBoundingClientRect();return {y:r.top+scrollY,height:r.height}});
- const before=await top('.insp-detail dl');
+ const before=await top('.insp-parts');
  await page.locator('.x-post figcaption button').click();
  await expect(page.locator('.x-post-embed > div')).toHaveCount(1,{timeout:8000});
- const after=await top('.insp-detail dl'),embed=await top('.x-post-embed');
+ const after=await top('.insp-parts'),embed=await top('.x-post-embed');
  expect(after.y,'notes moved when the embed arrived').toBe(before.y);
  expect(embed.y,'embed sits under the notes').toBeGreaterThan(after.y+after.height);
  await context.close();
@@ -1867,7 +1917,7 @@ test('a creative video reads as a video, not as a design reference', async ({pag
  await expect(dialog.getByRole('button',{name:'生成参考指令'})).toHaveCount(0);await expect(dialog.getByRole('button',{name:'加入参考包'})).toHaveCount(0);
  // Design references keep their tools.
  await page.goto('/zh/inspiration/linear');await hydrated(page);
- await expect(page.getByRole('button',{name:'生成参考指令'})).toHaveCount(1);await expect(page.locator('.insp-detail dt').first()).toHaveText('研究什么');
+ await expect(page.getByRole('button',{name:'生成参考指令'})).toHaveCount(1);await expect(page.locator('.insp-parts dt').last()).toHaveText('用在哪里');
 });
 
 test('the design-motion tab filters by design type in place, keeps the choice in the address and states each type\'s count', async ({page})=>{

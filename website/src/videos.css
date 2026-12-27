@@ -70,7 +70,7 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
 .inspiration-page .insp-stage-note{position:absolute;left:var(--space-4);bottom:var(--space-4);right:var(--space-4);margin:0;font-size:14px;line-height:1.6;color:var(--stage-text)}
 .inspiration-page .insp-stage-note a{color:var(--stage-text);text-underline-offset:3px}
 .inspiration-page .insp-screen .insp-side{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;border-left:1px solid var(--site-line)}
-/* Close and previous/next never shrink; the row fits the 340px side column. */
+/* Nothing in the row shrinks; the way back is an icon, so the row fits the 340px side column in both languages. */
 .inspiration-page .insp-screen .insp-screen-tools{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin:0;padding:var(--space-4);border-bottom:1px solid var(--site-line)}
 .inspiration-page .insp-screen .insp-tools-end{margin-left:auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:var(--space-2)}
 .inspiration-page .insp-screen .insp-tools-end>*{white-space:nowrap}
@@ -80,6 +80,10 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
 @media(prefers-reduced-motion:no-preference){.inspiration-page .insp-screen .insp-screen-tools :is(button,a):active{transform:scale(.96)}}
 .inspiration-page .insp-screen .insp-copy{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
 .inspiration-page .insp-screen .insp-copy-fallback{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;gap:var(--space-2);font-size:14px;color:var(--site-muted)}
+/* The row does not wrap, so when copying is refused the line and the address take a row of their own under the buttons. */
+.inspiration-page .insp-screen .insp-tools-end:has(.insp-copy-fallback){flex:1;flex-wrap:wrap;min-width:0}
+.inspiration-page .insp-screen .insp-copy:has(.insp-copy-fallback){display:contents}
+.inspiration-page .insp-screen .insp-tools-end .insp-copy-fallback{order:1;min-width:0;white-space:normal}
 .inspiration-page .insp-screen .insp-copy-fallback input{width:min(100%,360px);height:32px;padding:0 var(--space-2);border:1px solid var(--site-line);border-radius:var(--radius-control);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:14px}
 .inspiration-page .insp-screen .insp-side-body{min-height:0;overflow-y:auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
 .inspiration-page .insp-screen .insp-detail-notes{min-width:0;display:flex;flex-direction:column}
@@ -107,6 +111,7 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
 }
 @media(max-width:650px){
  .inspiration-page .insp-page-detail{--insp-edge:16px}
+ .inspiration-page .insp-stage-note a{display:inline-flex;align-items:center;min-height:44px}
  .inspiration-page .insp-screen .insp-tools-end .insp-tools-visit-text,.inspiration-page .insp-screen .insp-copy-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .inspiration-page .insp-screen .insp-tools-end{gap:var(--space-1)}
  .inspiration-page .insp-screen .insp-screen-tools :is(button,a){height:44px;min-width:44px}

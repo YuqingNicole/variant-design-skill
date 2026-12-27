@@ -50,14 +50,14 @@ test.describe('text card', () => {
       await expect(shot.locator('div.insp-thumb-text b')).toHaveText(site.name);
       await expect(shot.locator('.insp-swatches')).toHaveAttribute('aria-label', '主要颜色');
       await expect(shot.locator('.insp-swatches code')).toHaveText(site.palette);
-      await expect(shot.locator('figcaption')).toContainText('不展示原站的任何图片');
+      await expect(page.locator('.insp-caption')).toContainText('不展示原站的任何图片');
       await expect(page.locator('.insp-detail-media img')).toHaveCount(0);
       const seen = await read(shot.locator('div.insp-thumb-text'));
       expect(seen.name).toBe(site.name); expect(seen.font, 'the display serif').toMatch(/Newsreader/); expect(seen.tag).toContain(host(site.url)); expect(seen.swatches).toEqual(site.palette.map(rgb)); expect(seen.images).toBe(0); expect(seen.ink).not.toBe(seen.ground); expect(seen.inside).toBe(true);
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await info.attach(`detail-${viewport.width}-${colorScheme}`, { body: await shot.screenshot(), contentType: 'image/png' });
       await page.goto(`/inspiration/${site.id}`);
-      await expect(page.locator('.insp-text-shot figcaption')).toContainText('no image from the site is shown');
+      await expect(page.locator('.insp-caption')).toContainText('no image from the site is shown');
       expect(thirdParty.filter(u => u.includes(host(site.url))), 'nothing is loaded from the site itself').toEqual([]);
       await context.close();
     });
@@ -77,5 +77,5 @@ test('a collection page shows a site without a share image as a text card withou
   }
   await page.goto('/zh/inspiration/aesop');
   await expect(page.locator('.insp-text-shot div.insp-thumb-text b')).toHaveText('Aesop');
-  await expect(page.locator('.insp-text-shot figcaption')).toContainText('这里只用文字代替');
+  await expect(page.locator('.insp-caption')).toContainText('这里只用文字代替');
 });
