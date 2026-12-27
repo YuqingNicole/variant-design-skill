@@ -1656,7 +1656,7 @@ test('a detail page links its collections, browse pages and the footer link the 
   // A shared address that carries a feed parameter shows the same links.
   await page.goto(`${prefix}/inspiration/linear?sort=name`);await hydrated(page);await expect(link).toBeVisible();
   await page.setViewportSize({width:1280,height:900});await link.click();await expect(page).toHaveURL(new RegExp(`${prefix}/collections/dark-websites$`));
-  // The collection page's own script has to arrive before the next round empties the list, or it is counted against the home.
+  // Let the collection page finish loading, or its own script request is counted against the next language's home.
   await hydrated(page);
  }
 });
