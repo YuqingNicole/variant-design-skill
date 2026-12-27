@@ -1590,5 +1590,32 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-26"
+  },
+  "dontdodrugs": {
+    "image": "https://res.cloudinary.com/dlx4muqzx/image/upload/v1782998523/homepage_OG_umqzvy.webp",
+    "title": "Don't Do Drugs Ltd.",
+    "description": "They build your website to close a ticket. We build it to leave a mark. Don't Do Drugs Studio engineers striking web design and custom development.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-27"
+  },
+  "tar": {
+    "image": "https://www.tar.com/opengraph-image.png?opengraph-image.3t55lozcl_d5a.png",
+    "title": "TAR - Powering Abundance",
+    "description": "TAR manufactures, deploys, and operates solar-first, off-grid energy systems to power AI in months, not years.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-27"
+  },
+  "tile": {
+    "image": "https://tile.pt/site/v2/images/og/index.jpg",
+    "title": "tile. — brands, websites and 3D for deep tech",
+    "description": "tile. is a creative studio in Porto building brands, websites and 3D for companies in space, robotics, defense and AI: brand engineering, digital experiences, product visualization and brand activation.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-27"
   }
 }

@@ -10511,7 +10511,200 @@
         "at": "2026-12-26T07:00:31.423Z"
       },
       "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "onepagelove-dontdodrugs-co",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/don",
+      "link": "https://dontdodrugs.co/",
+      "title": "Don",
+      "publishedAt": "2026-12-26T11:52:27.000Z",
+      "foundAt": "2026-12-27T07:00:29.008Z",
+      "status": "published",
+      "entry": "dontdodrugs",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Caution tape that should warn you off instead orders you to \"STAY WEIRD\", a one-line joke that suits the name Don't Do Drugs and sticks after closing."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Heavy condensed capitals fill each tape edge to edge, and soft shadows make the overlaps read as real layers; the switch hides one picture almost completely."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Crossed tapes, painted-looking heads, a grey running figure and one giant toggle replace the usual studio hero; caution tape itself is a familiar motif."
+          },
+          "hierarchy": {
+            "score": 2,
+            "reason": "The slogan and the green switch grab the eye at once, but nothing says who this is, what they do or what the switch changes."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The page is built as one fixed scene, and yellow, black, one typeface and a central column of odd pictures hold it together as a single system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: tape strips used as both type carrier and layout, and a single oversized switch as the only visible control."
+          }
+        },
+        "at": "2026-12-27T07:00:41.721Z"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "minimalgallery-tar-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/tar/",
+      "link": "https://tar.com/",
+      "title": "TAR",
+      "publishedAt": "2026-12-27T03:57:08.000Z",
+      "foundAt": "2026-12-27T07:00:29.008Z",
+      "status": "published",
+      "entry": "tar",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 36,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "A one-bit sky stands for solar power meeting computing, and the plant is then explained as a stack of land-to-power layers; the idea is clear and specific to this company."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Crisp dither, a strict two-column grid, fine hairlines and carefully drawn isometric layers with aligned labels; some large empty areas in the lower screens feel less resolved."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The full-bleed blue dithered cloud with word-by-word white label boxes is distinctive for an energy company, though dither and isometric line art are both familiar current styles."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline reads first, the next screen says what TAR does in one sentence with a single 'Discuss a Site' button, and the diagram matches the copy."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One typeface, one blue and one grid carry through, with the hero blue returning as the power line in the diagram; the white sections are much quieter than the hero."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: a two-colour dithered photo as a brand image, and an exploded isometric stack that explains a service scope."
+          }
+        },
+        "at": "2026-12-27T07:00:41.721Z"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "csswinner-tile-pt",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/tile-v-20-a-porto-based-studio/19660/",
+      "link": "https://www.tile.pt/",
+      "title": "tile. [v. 2.0] a porto based studio",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "foundAt": "2026-12-27T07:00:29.008Z",
+      "status": "published",
+      "entry": "tile",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 5,
+            "reason": "The studio's name becomes the whole page: Portuguese blue-and-white tilework sets the grid, the buttons, the illustration and even the numerals."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Type, buttons, logo table and illustration all snap to one square grid with fine blue outlines; the dim client logos and faint coordinate label on black are weaker."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Azulejo figure painting broken into loose tiles and paired with CAD-style crosshairs and dimension lines is a fresh mix, though the logo wall and stats row are familiar."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The large headline, one-line service description and two clear buttons explain the studio at once; the third screen shows only part of a sentence."
+          },
+          "consistency": {
+            "score": 5,
+            "reason": "One cobalt blue, one typeface, one square grid and the same tile artwork carry through the light, dark and storytelling screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: let one tile size drive both layout and image cropping, and fill key numerals with the brand illustration."
+          }
+        },
+        "at": "2026-12-27T07:00:41.721Z"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "siiimple-schmittcompany-com",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/schmitt-company-napa/",
+      "link": "https://www.schmittcompany.com/",
+      "title": "Schmitt + Company",
+      "publishedAt": "2026-12-27T00:46:00.000Z",
+      "foundAt": "2026-12-27T07:00:29.008Z",
+      "status": "rejected",
+      "reason": "Score 20/45 → reject, below the floor on concept, craft, originality. Weakest: concept 2 (Full-bleed photos of finished houses under a centred serif line suit the builder, but any high-end builder or architect's logo could be swapped in.); craft 2 (The photography and serif are refined, but the faint 'LEARN MORE' and 'EXPLORE OUR PORTFOLIO' links nearly vanish into the images, text runs over busy windows, and the third screen is mostly empty black.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 20,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "Full-bleed photos of finished houses under a centred serif line suit the builder, but any high-end builder or architect's logo could be swapped in."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The photography and serif are refined, but the faint 'LEARN MORE' and 'EXPLORE OUR PORTFOLIO' links nearly vanish into the images, text runs over busy windows, and the third screen is mostly empty black."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Stacked full-screen photos with centred white text and side section ticks are a familiar portfolio-template layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline says at once what the company does and where, but the calls to action are too low in contrast to notice."
+          },
+          "consistency": {
+            "score": 3,
+            "reason": "The first two screens share the same serif, tracked caps and dusk photography, but the third falls away to a blank black area."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The main takeaway is letting strong dusk photography carry the page, which is a well-known move."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
+        ],
+        "at": "2026-12-27T07:00:41.721Z"
+      },
+      "reviewedAt": "2026-12-27"
     }
   ],
-  "updatedAt": "2026-12-26T11:31:42.877Z"
+  "updatedAt": "2026-12-27T07:00:41.721Z"
 }
