@@ -73,7 +73,7 @@
 每页右下角的「反馈」按钮（`website/src/FeedbackButton.tsx`，2026-12-27 维护者要求）打开一个小弹窗，不需要登录。
 
 - **代码**：弹窗 `website/src/FeedbackDialog.tsx`、校验和请求 `website/src/feedback.ts` 都在点击后才加载。没有自己的 API 路由：和赞助表单一样，页面用公开 key 直接 POST 到 `/rest/v1/rpc/submit_feedback`。
-- **配置**：迁移 `supabase/migrations/20261227000000_feedback.sql` **还没有推到线上**，要等【维护者】同意。没执行之前，按钮和弹窗照常显示，发送时提示没有成功，并给出 GitHub Issue 链接，写的内容不丢。
+- **配置**：迁移 `supabase/migrations/20261227000000_feedback.sql` 已于 2026-12-27 用 Supabase CLI 推到线上项目，只推了这一个。没执行迁移的项目里，按钮和弹窗照常显示，发送时提示没有成功，并给出 GitHub Issue 链接，写的内容不丢。
 - **参数**：`p_message`（去掉首尾空白后 5–2000 个字符）、`p_email`（可为 null，最长 320）、`p_path`（不带语言前缀和查询参数；格式不对的存成 `/other`）、`p_language`（`zh` 或 `en`）。成功返回 204；超出长度、邮箱格式不对或到了上限时返回错误。
 - **存什么**：`feedback` 表：留言、邮箱（可空）、页面路径、语言、时间。不存 IP、浏览器信息、cookie 或账号，登录后也一样。没有自动删除，由维护者手动删。
 - **怎么读**：Supabase 控制台的 Table Editor → `feedback`。公开 API 读不到也写不进这张表，只有 anon 能调用 `submit_feedback()`。没有邮件通知。
