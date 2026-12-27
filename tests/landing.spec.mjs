@@ -2057,7 +2057,8 @@ test('the design-motion tab filters by design type in place, keeps the choice in
 test('a YouTube video shows its thumbnail, loads nothing from YouTube but that picture, and starts the player only on press', async ({page})=>{
  const entry=readLibrary().items.find(i=>i.kind==='youtube-video');expect(entry,'the library has a YouTube video').toBeTruthy();
  const hosts=new Set();page.on('request',r=>hosts.add(new URL(r.url()).hostname));
- await page.route(/i\.ytimg\.com/,r=>r.fulfill({contentType:'image/png',body:pixel}));await page.route(/youtube-nocookie\.com/,r=>r.fulfill({contentType:'text/html',body:'<title>player</title>'}));
+ await page.route(/i\.ytimg\.com/,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"/>'}));await page.route(/youtube-nocookie\.com/,r=>r.fulfill({contentType:'text/html',body:'<title>player</title>'}));
+ // The stub has a real thumbnail's size: 120px or less reads as YouTube's placeholder (YouTubeEmbed.tsx).
  // The feed: a thumbnail card in the videos tab, credited to the channel, no player.
  // The video can sit past the first 30 or on a later page of 100, so open its page and mount all of it first.
  await page.goto(sectionPageOf(entry.id));await pressLoadMore(page,{all:true});
