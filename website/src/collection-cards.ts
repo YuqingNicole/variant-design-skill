@@ -47,14 +47,53 @@ export function groupWorks<T extends Work>(works: T[], locale: string): { work: 
   return out;
 }
 
-// The index's covers: each collection's first work whose picture no collection above it shows. `picture` answers with the picture's address,
-// '' for a work without one and undefined while its record is not here yet; those ids come back as `missing`, to load and ask again.
-export function pickCovers(list: { slug: string; items: string[] }[], picture: (id: string) => string | undefined) {
-  const covers = new Map<string, string>(), used = new Set<string>(), missing: string[] = [];
-  for (const c of list) for (const id of c.items) {
-    const src = picture(id);
-    if (src === undefined) { missing.push(id); break; }
-    if (src && !used.has(src)) { used.add(src); covers.set(c.slug, id); break; }
+// How a grid is hung: every row fills its width and its pictures share one frame, so the pictures and the titles under them each keep
+// one line across the row. `rowSizes` never leaves a short last row: the works left over make wider rows, which come first when the
+// columns are three (a lead, then two, then three) and last when they are two (a phone ends on one full-width work).
+export function rowSizes(n: number, columns: 2 | 3): number[] {
+  if (n < 1) return [];
+  if (columns === 2) return [...Array(Math.floor(n / 2)).fill(2), ...(n % 2 ? [1] : [])];
+  if (n === 1) return [1];
+  const wide = [0, 2, 1][n % 3];
+  return [...Array(wide).fill(2), ...Array((n - wide * 2) / 3).fill(3)];
+}
+// The frame of a row, from its pictures' shapes (width / height; undefined when a work has no known size). A frame may trim a sliver
+// off a picture: 8% of its width, where headlines sit, or 20% of its height. One that would lose more is shown whole on a mat. The
+// frame that trims and mats the least wins; a picture left small on its mat counts most. A note set in place of a picture needs some height, so its row is never flatter than `flattest`.
+export const trims = { width: .08, height: .2 };
+const frames = [1200 / 630, 16 / 9, 1.6, 1.5, 4 / 3, 1.25];
+export const matted = (shape: number, frame: number) => shape > frame ? 1 - frame / shape > trims.width + .001 : 1 - shape / frame > trims.height + .001;
+export function rowFrame(shapes: (number | undefined)[], flattest = Infinity): number {
+  const known = shapes.filter(s => s !== undefined);
+  const cost = (frame: number) => known.reduce((sum, s) => { const lost = 1 - Math.min(s / frame, frame / s); return sum + (matted(s, frame) ? .1 + 3 * lost ** 2 : lost); }, 0);
+  const open = frames.filter(f => f <= flattest);
+  return known.length ? open.reduce((best, f) => cost(f) < cost(best) - 1e-9 ? f : best) : open[0];
+}
+// Where each work hangs with three columns and with two: how many share its row, the row's frame, and whether it is matted in it. Leads
+// stand alone and split the works into runs.
+export type Hung = { of: number; frame: number; mat: boolean };
+type Shaped = { shape?: number; lead?: boolean; bare?: boolean };
+export function hang(works: Shaped[], columns: 2 | 3): (Hung | undefined)[] {
+  const out: (Hung | undefined)[] = [];
+  for (let i = 0; i < works.length;) {
+    if (works[i].lead) { out.push(undefined); i++; continue; }
+    let end = i; while (end < works.length && !works[end].lead) end++;
+    for (const of of rowSizes(end - i, columns)) {
+      const row = works.slice(i, i + of), frame = rowFrame(row.map(w => w.shape), row.some(w => w.bare) ? (columns === 2 ? 1.25 : 1.5) : Infinity);
+      for (const w of row) out.push({ of, frame, mat: w.shape !== undefined && matted(w.shape, frame) });
+      i += of;
+    }
   }
+  return out;
+}
+
+// The index's covers. A collection's own `cover` (collections.ts, chosen by eye) comes first; any other collection shows its first work
+// whose picture is not taken, so no picture appears twice. `picture` answers with the picture's address, '' for a work without one and
+// undefined while its record is not here yet; those ids come back as `missing`, to load and ask again.
+export function pickCovers(list: { slug: string; items: string[]; cover?: string }[], picture: (id: string) => string | undefined) {
+  const covers = new Map<string, string>(), used = new Set<string>(), missing: string[] = [];
+  const take = (slug: string, id: string) => { const src = picture(id); if (src === undefined) { missing.push(id); return true; } if (!src || used.has(src)) return false; used.add(src); covers.set(slug, id); return true; };
+  const settled = new Set(list.filter(c => c.cover && c.items.includes(c.cover) && take(c.slug, c.cover)).map(c => c.slug));
+  for (const c of list) if (!settled.has(c.slug)) c.items.some(id => take(c.slug, id));
   return { covers, missing };
 }

@@ -12,6 +12,9 @@ const layerOf = f => read(f).match(/^@layer (\w+) \{/m)?.[1];
 const labModules = ['App.tsx', 'LandingIntroduction.tsx', 'DirectionStage.tsx', 'GuidedDemo.tsx', 'CapabilityShowcase.tsx', 'ShowcasePage.tsx',
   'ExpressiveDirections.tsx', 'PaperLanding.tsx', 'pricing.tsx', 'LandingCanvas.tsx'];
 
+// The collection pages bring their own sheet with their chunk too; it styles public pages, so it stays in the page layer.
+const collectionSheet = 'collections.css', collectionModule = 'CollectionPage.tsx';
+
 test('index.html declares the cascade layers before any stylesheet', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /<style>@layer base, site, lab, page;<\/style>/);
@@ -21,20 +24,21 @@ test('index.html declares the cascade layers before any stylesheet', () => {
 test('shared sheets sit in base, site or page; every other sheet is a route sheet in lab', () => {
   for (const f of sheets) {
     if (f === 'newsreader.css') { assert.ok(shared.has(f)); assert.doesNotMatch(read(f).replace(/@font-face\{[^}]*\}/g, '').replace(/\/\*[\s\S]*?\*\//g, ''), /\{/, f); continue; }
+    if (f === collectionSheet) { assert.equal(layerOf(f), 'page'); assert.ok(!shared.has(f)); continue; }
     assert.ok(shared.has(f) ? ['base', 'site', 'page'].includes(layerOf(f)) : layerOf(f) === 'lab', `${f}: layer ${layerOf(f)}, ${shared.has(f) ? 'shared' : 'route sheet'}`);
   }
 });
 
 test('route sheets are imported only by the Lab, About and Pricing modules, which nothing public imports', () => {
   // A route sheet in a shared module would ship to every page again; a shared sheet left out of site-styles.ts would arrive late.
-  const wrong = modules.filter(f => f !== 'site-styles.ts').flatMap(f => cssImports(f).filter(c => !shared.has(c) && !labModules.includes(f)).map(c => `${f}: ${c}`));
+  const wrong = modules.filter(f => f !== 'site-styles.ts').flatMap(f => cssImports(f).filter(c => !shared.has(c) && !labModules.includes(f) && !(c === collectionSheet && f === collectionModule)).map(c => `${f}: ${c}`));
   assert.deepEqual(wrong, []);
   const lab = labModules.map(f => f.replace(/\.tsx$/, ''));
   const leaks = modules.filter(f => !labModules.includes(f) && f !== 'ssr-pages.tsx' && f !== 'main.tsx')
     .flatMap(f => [...read(f).matchAll(/^import (?!type )[^;]*from ['"]\.\/([\w-]+)['"]/gm)].filter(m => lab.includes(m[1])).map(m => `${f}: ${m[1]}`));
   assert.deepEqual(leaks, []);
   // main.tsx reaches them only through import(), so they stay out of the entry chunk.
-  for (const m of lab) assert.doesNotMatch(read('main.tsx'), new RegExp(`^import [^;]*from ['"]\\./${m}['"]`, 'm'), m);
+  for (const m of [...lab, 'CollectionPage']) assert.doesNotMatch(read('main.tsx'), new RegExp(`^import [^;]*from ['"]\\./${m}['"]`, 'm'), m);
 });
 
 test('the Lab sheets the workbench and About page load keep their old relative order', () => {

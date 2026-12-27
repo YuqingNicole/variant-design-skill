@@ -8,6 +8,7 @@ import { useLocale } from './i18n/LocaleProvider';
 import { isDraft, showDrafts } from './i18n/translations';
 import { referenceOf, subscribe, snapshot } from './reference-library';
 import { locales } from './i18n/locales';
+import { titleOf } from './title-zh';
 import { TopicDiagram } from './TopicDiagram';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
@@ -32,7 +33,7 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
   const at = showDrafts || !isDraft(topic, language) ? language : 'zh';
   const l = (k: keyof typeof m) => t(m[k], language), c = (v: Localized) => t(v, at), brief = c(topic.brief);
   async function copy() { try { if (!navigator.clipboard) throw new Error('no clipboard'); await navigator.clipboard.writeText(brief); setNotice(l('copied')); } catch { setNotice(l('copyFailed')); } }
-  const nameOf = (id: string) => referenceOf(id)?.name ?? id, title = examplesTitle(topic.examples.length, topic.subject[at], at);
+  const nameOf = (id: string) => { const r = referenceOf(id); return r ? titleOf(r, at) : id; }, title = examplesTitle(topic.examples.length, topic.subject[at], at);
   useEffect(() => { document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
   return <main className="content-page collection-page topic-page" lang={at === language ? undefined : 'zh-CN'}><SiteHeader language={language}/>
     <header className="content-hero site-shell collection-hero"><h1>{c(topic.title)}</h1><p className="collection-intro is-open">{c(topic.intro)}</p></header>
@@ -43,7 +44,7 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
       {topic.approaches.map(a => { const list = topic.examples.filter(e => e.approach === a.id); return list.length ? <div key={a.id} id={a.id} className="topic-approach">
         <h3>{c(a.name)}</h3><ul className="collection-feed topic-feed">{list.map(e => { const r = referenceOf(e.id); return r ? <li key={e.id}>
           <a className="collection-card" href={localePath(`/inspiration/${e.id}`, language)}><span className="collection-cover" style={{ aspectRatio: 1200 / 630 }}><TopicDiagram diagram={e.diagram} locale={language} alt={c(e.diagram.alt)}/></span>
-            <span className="collection-title"><b>{r.name}</b></span></a>
+            <span className="collection-title"><b>{titleOf(r, at)}</b></span></a>
           <dl className="topic-when"><dt>{l('use')}</dt><dd>{c(e.useWhen)}</dd><dt>{l('avoid')}</dt><dd>{c(e.avoidWhen)}</dd></dl></li> : null; })}</ul></div> : null; })}</section>
     <section className="site-shell topic-section"><h2>{l('compare')}</h2><p className="topic-note">{c(topic.comparison.note)}</p>
       <div className="topic-table" tabIndex={0} role="region" aria-label={l('compare')}><table><thead><tr><th scope="col">{l('page')}</th>{topic.comparison.columns.map(col => <th key={col.key} scope="col">{c(col.label)}</th>)}</tr></thead>

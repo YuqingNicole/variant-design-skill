@@ -20,7 +20,7 @@ export const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&
 const cover = e => { const d = e.directions.find(x => x.id === e.recommendation?.variant) ?? e.directions[0]; return { direction: d, image: d.media[0] }; };
 const order = entries => [...entries].sort((a, b) => Number(b.featured) - Number(a.featured) || b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 // Titles, descriptions and guide steps come from the modules the browser uses, so a tab keeps its name when the script runs.
-const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts'));
+const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts')), { titleOf } = await importTs(path.join(here, '../src/title-zh.ts'));
 const { guideTitle, guideSteps, hubMeta } = await importTs(path.join(here, '../src/guides-content.ts'));
 const { collectionTitle, examplesTitle } = await importTs(path.join(here, '../src/collections.ts'));
 const hub = (base, lang) => [branded(hubMeta[base].title[lang]), hubMeta[base].description[lang]];
@@ -70,7 +70,9 @@ export function notFoundPage(template, lang = 'en', body = `<main><h1>${lang ===
 // Pages whose module brings stylesheets the shared bundle leaves out (src/site-styles.ts): the browser loads them with the page's
 // chunk, and the prerendered HTML links them too, so its markup is styled before the script runs. Keys are public routes in either
 // language; values are the module's key in Vite's build manifest.
-export const routeModules = { '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx' };
+export const routeModules = { '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx', '/collections': 'src/CollectionPage.tsx' };
+// Every page under /collections shares one module.
+export const routeModule = route => { const at = route.replace(/^\/zh(?=\/|$)/, '') || '/'; return routeModules[at.startsWith('/collections/') ? '/collections' : at]; };
 // A module's stylesheets in the order Vite loads them: those of the chunks it imports first, then its own.
 export function moduleStyles(manifest, key, seen = new Set()) {
   if (seen.has(key)) return []; seen.add(key);
@@ -134,8 +136,8 @@ function referenceBody(r, references = [], sections = [], inCollections = []) {
   const analysis = a ? `<section><h2>${bd.breakdown} <small>${bd.checked} ${escape(a.checkedAt)}</small></h2><h3>${bd.structure}</h3><p>${escape(a.structure.zh)}</p><h3>${bd.measured}</h3><ul>${a.measured.zh.map(v => `<li>${escape(v)}</li>`).join('')}</ul><h3>${bd.learn}</h3><p>${escape(a.learn.zh)}</p><h3>${bd.avoid}</h3><p>${escape(a.avoid.zh)}</p><p>${bd.unchecked}</p></section>` : '';
   const tp = topicLinks[r.id], topic = tp ? `<section><h2>${zhText.topicGuide}</h2><a href="/zh/collections/${escape(tp.slug)}">${escape(tp.title.zh)}</a></section>` : '';
   const sets = inCollections.length ? `<section><h2>${zhText.collections}</h2><ul>${inCollections.map(c => `<li><a href="/zh/collections/${escape(c.slug)}">${escape(c.title)}</a></li>`).join('')}</ul></section>` : '';
-  const more = list.length ? `<section><h2>${zhText.related}</h2><ul>${list.map(x => `<li><a href="/zh/inspiration/${escape(x.id)}">${escape(x.name)}</a> <small>${escape(x.tag)}</small></li>`).join('')}</ul>${section ? `<a href="/zh/browse/${section.id}">${zhText.seeAll} (${total})</a>` : ''}</section>` : '';
-  return `<main>${crumbs}<h1>${escape(r.name)}</h1><p>${escape(new URL(r.url).hostname)}</p><p>${escape(notes ? notes[0].body : r.focus.zh)}</p><dl>${(notes ?? []).slice(1).map(n => `<dt>${escape(n.label)}</dt><dd>${escape(n.body)}</dd>`).join('')}<dt>用在哪里</dt><dd>${escape(r.application.zh)}</dd><dt>出处</dt><dd>${escape(r.publisher)} · ${escape(r.checkedAt)}${r.via ? ` · <a href="${escape(r.via)}">经 ${escape(new URL(r.via).hostname)} 发现</a>` : ''}</dd></dl>${permission}<p><a href="${escape(r.url)}">访问原站</a></p>${analysis}${more}${sets}${topic}<section><h2>${zhText.yours}</h2><p>${zhText.yoursNote}</p><a href="/zh/docs/install">${zhText.installSkill}</a></section></main>`;
+  const more = list.length ? `<section><h2>${zhText.related}</h2><ul>${list.map(x => `<li><a href="/zh/inspiration/${escape(x.id)}">${escape(titleOf(x, 'zh'))}</a> <small>${escape(x.tag)}</small></li>`).join('')}</ul>${section ? `<a href="/zh/browse/${section.id}">${zhText.seeAll} (${total})</a>` : ''}</section>` : '';
+  return `<main>${crumbs}<h1>${escape(titleOf(r, 'zh'))}</h1><p>${escape(new URL(r.url).hostname)}</p><p>${escape(notes ? notes[0].body : r.focus.zh)}</p><dl>${(notes ?? []).slice(1).map(n => `<dt>${escape(n.label)}</dt><dd>${escape(n.body)}</dd>`).join('')}<dt>用在哪里</dt><dd>${escape(r.application.zh)}</dd><dt>出处</dt><dd>${escape(r.publisher)} · ${escape(r.checkedAt)}${r.via ? ` · <a href="${escape(r.via)}">经 ${escape(new URL(r.via).hostname)} 发现</a>` : ''}</dd></dl>${permission}<p><a href="${escape(r.url)}">访问原站</a></p>${analysis}${more}${sets}${topic}<section><h2>${zhText.yours}</h2><p>${zhText.yoursNote}</p><a href="/zh/docs/install">${zhText.installSkill}</a></section></main>`;
 }
 // The install guide (src/docs-content.ts) as static HTML, so /docs reads without JavaScript.
 function docsBody(d, lang = 'zh') {
@@ -236,8 +238,8 @@ function page(template, { site, route, title, description, image: own, type = 'w
 export function referenceData(r, site, lang, sections) {
   const en = lang === 'en', section = sections.find(c => c.id === sectionModule.sectionOf(r)), url = site + pathIn(`/inspiration/${r.id}`, lang);
   return { '@graph': [
-    { '@type': 'BreadcrumbList', itemListElement: [[en ? 'Inspiration' : '灵感', site + pathIn('/', lang)], [section?.title[lang], site + pathIn(`/browse/${section?.id}`, lang)], [r.name, url]].filter(([n]) => n).map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
-    { '@type': 'CreativeWork', name: r.name, description: `${r.focus[lang]}`, url, inLanguage: en ? 'en' : 'zh-CN', keywords: r.tag, dateModified: r.checkedAt, isBasedOn: r.url, isPartOf: { '@id': `${site}/#website` } }] };
+    { '@type': 'BreadcrumbList', itemListElement: [[en ? 'Inspiration' : '灵感', site + pathIn('/', lang)], [section?.title[lang], site + pathIn(`/browse/${section?.id}`, lang)], [titleOf(r, lang), url]].filter(([n]) => n).map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+    { '@type': 'CreativeWork', name: titleOf(r, lang), description: `${r.focus[lang]}`, url, inLanguage: en ? 'en' : 'zh-CN', keywords: r.tag, dateModified: r.checkedAt, isBasedOn: r.url, isPartOf: { '@id': `${site}/#website` } }] };
 }
 export function listData(section, references, site, lang) {
   const en = lang === 'en', url = site + pathIn(`/browse/${section.id}`, lang), items = curatedOrder(references.filter(r => sectionModule.sectionOf(r) === section.id), sectionModule.sectionOf);
@@ -293,7 +295,7 @@ export function renderSite(entries, template, site = defaultSite, references = [
   for (const [route, [title, description]] of Object.entries(staticPages)) pages.set(route, zhPage({ route, title, description, body: rendered[route] ?? '', ...(route === '/docs/install' && docs ? { body: docsBody(docs), data: docsData(docs, site) } : {}), ...(route === '/skills' ? { data: skillData(site, version) } : {}), ...(hubMeta[route] ? { data: hubData(route, guides, site, 'zh') } : {}) }));
   for (const g of guides) pages.set(guideRoute(g), zhPage({ route: guideRoute(g), type: 'article', title: guideTitle(g, 'zh'), description: describe(g.answer.zh), data: guideData(g, site), body: rendered[guideRoute(g)] ?? '' }));
   // Collections: only what this build publishes is passed in; one that is not ready yet (a preview build) is noindex.
-  const names = new Map(references.map(r => [r.id, r.name]));
+  const namesIn = { zh: new Map(references.map(r => [r.id, titleOf(r, 'zh')])), en: new Map(references.map(r => [r.id, r.name])) };
   const collectionPage = (lang, route, title, description, data, ready) => { const options = { site, route, lang, title, description, data, translated: !!english[route], body: (lang === 'en' ? english : rendered)[route] ?? '' };
     if (lang === 'en' && !english[route]) return; const html = page(template, options); pages.set(lang === 'en' ? enKey(route) : route, ready ? html : withNoindex(html)); };
   // English has its own list: a reference whose English is a draft has no English page, so it is not in that list, and a
@@ -301,13 +303,13 @@ export function renderSite(entries, template, site = defaultSite, references = [
   for (const [lang, list] of [['zh', collections], ['en', englishCollections]]) { if (!list.length) continue;
     collectionPage(lang, '/collections', lang === 'en' ? 'Design collections — Variant Design' : '设计合集 — Variant Design', lang === 'en' ? 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' : '按行业、页面模式、交互技法和视觉风格整理的参考合集，每一条都附出处和我们的笔记。', collectionIndexData(list, site, lang), list.some(c => c.ready));
     const route = c => `/collections/${c.slug}`;
-    for (const c of list) collectionPage(lang, route(c), collectionTitle(c, c.items.length, lang), describe(c.intro[lang]), collectionData(asShown(c, (lang === 'en' ? english : rendered)[route(c)]), names, site, lang), c.ready);
+    for (const c of list) collectionPage(lang, route(c), collectionTitle(c, c.items.length, lang), describe(c.intro[lang]), collectionData(asShown(c, (lang === 'en' ? english : rendered)[route(c)]), namesIn[lang], site, lang), c.ready);
   }
   // Decision topics (src/topics.ts): only a ready one gets a canonical link and stays indexable (so it reaches the sitemap);
   // a draft is built only in previews, noindex, with no canonical.
   for (const tp of topics) for (const lang of ['zh', 'en']) { const route = `/collections/${tp.slug}`;
     if (lang === 'en' && !english[route]) continue;
-    const html = page(template, { site, route, lang, title: examplesTitle(tp.examples.length, tp.subject[lang], lang), description: describe(tp.intent[lang]), data: topicData(tp, names, site, lang), translated: !!english[route], canonical: tp.ready, body: (lang === 'en' ? english : rendered)[route] ?? '' });
+    const html = page(template, { site, route, lang, title: examplesTitle(tp.examples.length, tp.subject[lang], lang), description: describe(tp.intent[lang]), data: topicData(tp, namesIn[lang], site, lang), translated: !!english[route], canonical: tp.ready, body: (lang === 'en' ? english : rendered)[route] ?? '' });
     pages.set(lang === 'en' ? enKey(route) : route, tp.ready ? html : withNoindex(html)); }
 
   // English exists only where it rendered in full; a page without it stays Chinese-only and unlisted in hreflang.
@@ -546,7 +548,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const manifestFile = path.join(dist, '.vite', 'manifest.json'), manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   fs.rmSync(path.dirname(manifestFile), { recursive: true, force: true });
   for (const [route, page] of pages) {
-    const module = routeModules[route.replace(/^\/zh(?=\/|$)/, '') || '/'], html = module ? withStyles(page, moduleStyles(manifest, module)) : page;
+    const module = routeModule(route), html = module ? withStyles(page, moduleStyles(manifest, module)) : page;
     const file = route === '/' ? path.join(dist, 'index.html') : path.join(dist, route.slice(1), 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html);
   }
