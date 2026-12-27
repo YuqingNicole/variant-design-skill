@@ -12,6 +12,6 @@ export function HomeSponsor({language,slots=sponsorSlots}:{language:Locale;slots
  const slot=activeSponsorSlot('home',day,slots),l=(k:keyof typeof m)=>t(m[k],language),image=slot?.image;
  return <li className="insp-card insp-sponsor"><a className="insp-card-open" href={slot?slot.url:localePath('/sponsor',language)} {...slot?{target:'_blank',rel:'sponsored noopener noreferrer'}:{}}>
   {image?<div className="insp-thumb insp-thumb-media" style={{'--ar':`${image.width}/${image.height}`} as CSSProperties}><img src={image.src} width={image.width} height={image.height} alt={t(image.alt,language)} loading="lazy" decoding="async"/></div>
-   :<div className="insp-thumb insp-thumb-text insp-thumb-standin" style={{'--ar':'16/10'} as CSSProperties} aria-hidden="true"><div className="insp-text-body"><b>{slot?slot.brand:l('tile')}</b></div></div>}
+   :<div className="insp-thumb insp-thumb-standin" style={{'--ar':'16/10'} as CSSProperties} aria-hidden="true"><b style={{gridRow:4,alignSelf:'end'}}>{slot?slot.brand:l('tile')}</b></div>}
   <span className="insp-card-meta"><span><b>{slot?t(slot.title,language):l('title')}</b><span className="insp-line">{slot?t(slot.text,language):l('text')}</span><small><span>{l('label')}</span><span><i> · </i>{slot?slot.brand:l('about')}</span></small></span></span>
  </a></li>}
