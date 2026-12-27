@@ -19,6 +19,7 @@ import { portfolioName } from './portfolio-post';
 import { sized } from './image-proxy';
 import { cardNote, noteBlocks } from './card-text';
 import { cardOf, ensure, permissionOf, previewOf, type Preview, type Row } from './reference-library';
+import { titleOf } from './title-zh';
 import { sectionById, sectionOf, sectionPath, videoTypeOf, pageOf, relatedReferences } from './inspiration-sections';
 import type { Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
@@ -72,7 +73,7 @@ function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const 
  useEffect(()=>{if(ids)void ensure(ids.split(' '))},[ids]);
  const cards=list.flatMap(r=>cardOf(r.id)??[]);if(!list.length)return null;
  return <section className="insp-related insp-more-like" aria-labelledby={`related-${item.id}`}><header><h2 id={`related-${item.id}`}>{t(m.related,locale)}</h2><a href={localePath(sectionPath(sectionOf(item)),locale)}>{t(m.seeAll,locale)} ({total})</a></header>
-  <ul>{cards.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,locale)}><span className="insp-still" aria-hidden="true"><Still item={r} locale={locale}/></span><b>{r.name}</b><span className="insp-still-note">{cardNote(t(r.focus,locale))}</span></a></li>)}</ul></section>}
+  <ul>{cards.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,locale)}><span className="insp-still" aria-hidden="true"><Still item={r} locale={locale}/></span><b>{titleOf(r,locale)}</b><span className="insp-still-note">{cardNote(t(r.focus,locale))}</span></a></li>)}</ul></section>}
 
 // How large the lead text is set: an idea is a sentence, a note without the three parts can be a paragraph. Chinese says as much in about half the characters.
 const leadSize=(text:string,locale:Locale)=>{const n=text.length*(locale==='zh'?2.2:1);return n<=130?'large':n<=260?'medium':'body'};
@@ -92,7 +93,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
     <button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(-1)} aria-label={l('prev')}><Icon d={icons.prev}/></button><button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(1)} aria-label={l('next')}><Icon d={icons.next}/></button></nav></div>
   <div className="insp-work-lead">
    <div className={`insp-detail-visual${video?' insp-detail-visual-post':''}`}><div className="insp-detail-media" style={{viewTransitionName:`ref-${item.id}`} as CSSProperties}>{visual}</div></div>
-   <div className="insp-work-say"><H id={`detail-${item.id}`}>{item.name}</H><p className="inspiration-host">{host}</p>
+   <div className="insp-work-say"><H id={`detail-${item.id}`}>{titleOf(item,language)}</H><p className="inspiration-host">{host}</p>
     <p className="insp-idea" data-size={leadSize(lead,language)}>{lead}</p>
     <div className="insp-work-act"><a className="insp-pill insp-visit" href={item.url} target="_blank" rel="noreferrer">{l('visit')}<Icon d={icons.out}/></a><button type="button" className="insp-pill" onClick={onBrief}>{l('createBrief')}</button></div></div>
   </div>
@@ -146,7 +147,7 @@ function ScreenView(props:DetailProps){const {item,asPage,language,rows,onStep,o
     {asPage&&<Crumbs {...props}/>}
     <div className="insp-detail-notes">
      <p className="insp-detail-label">{!asPage&&<><span>{t(sectionById(sectionOf(item))!.name,language)}</span> </>}<span>{typeName?t(typeName,language):item.tag}</span> {aiMade(item)&&<><span className="insp-detail-ai">{l('aiMade')}</span> </>}{rights(item,language)}</p>
-     <H id={`detail-${item.id}`}>{item.name}</H><p className="inspiration-host">{new URL(item.url).hostname}</p>
+     <H id={`detail-${item.id}`}>{titleOf(item,language)}</H><p className="inspiration-host">{new URL(item.url).hostname}</p>
      {/* With three labelled parts the outer "fun" label is only for the definition list's structure: the parts name themselves. */}
      <dl><dt className={notes?'insp-visually-hidden':undefined}>{l('fun')}</dt><dd>{notes?notes.map(n=><div className="insp-note" key={n.label}><span className="insp-note-label">{n.label}</span><p>{upper(n.body)}</p></div>):t(item.focus,language)}</dd>
       <dt>{l('borrow')}</dt><dd>{t(item.application,language)}</dd>

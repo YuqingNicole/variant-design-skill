@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties } from 'react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { t, type Localized } from './i18n/localized';
 import { locales, type Locale } from './i18n/locales';
@@ -7,7 +7,8 @@ import { localePath, parseLocale } from './i18n/locale-route';
 import { isDraft, showDrafts } from './i18n/translations';
 import { references, referencesFor, referenceOf, permissionOf, previewOf, ensure, loadIndex, subscribe, snapshot } from './reference-library';
 import { ReferenceCover, mediaFor, platformOf, portfolioOf, youtubeOf } from './InspirationPage';
-import { cardIdea, groupWorks, pickCovers, weight, noteMax } from './collection-cards';
+import { cardIdea, groupWorks, hang, pickCovers, weight, noteMax, type Hung } from './collection-cards';
+import { titleOf } from './title-zh';
 import { visibleCollections, collectionTitle, collectionBySlug, collectionState, minimumReviewed } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
@@ -41,7 +42,7 @@ function pictureOf(id: string): { src: string; width?: number; height?: number }
     : poster ? { src: poster.url, width: poster.width, height: poster.height } : cover ? { src: cover.url, width: cover.width, height: cover.height }
     : preview && !platformOf(r) ? { src: preview.image, width: preview.width, height: preview.height } : { src: permissionOf(r) ? id : '' };
 }
-const coversOf = (list: { slug: string; items: string[] }[]) => pickCovers(list, id => pictureOf(id)?.src);
+const coversOf = (list: { slug: string; items: string[]; cover?: string }[]) => pickCovers(list, id => pictureOf(id)?.src);
 // Before the first render: the full records of the collection's members (the SSR build has them all), or of the index's covers.
 // Which works those are depends on their records, so the index asks until it has what it needs; a failed load does not ask twice.
 async function loadCovers() {
@@ -55,11 +56,19 @@ export function prepare(slug: string) { const c = collectionBySlug(slug), topic 
 // already refused a ready topic that fails the gate, so the status is enough here); previews show drafts too.
 const shownTopic = (slug: string) => { const topic = topicBySlug(slug); return topic && (showDrafts || topic.status === 'ready') ? topic : undefined; };
 
-// A cover keeps its picture's own shape, so no headline loses letters; one taller than 6:5 is trimmed to 6:5, so rows stay even.
-// Runtime-derived, hence inline. Without a stored size the picture is fitted whole into the usual share-image shape.
-function Cover({ id, locale, lead }: { id: string; locale: Locale; lead?: boolean }) {
-  const r = referenceOf(id), p = pictureOf(id), sized = p?.width && p.height; if (!r) return null;
-  return <span className={`collection-cover${sized ? '' : ' is-fitted'}`} style={{ aspectRatio: sized ? Math.max(6 / 5, p.width! / p.height!) : 1200 / 630 }}><ReferenceCover item={r} locale={locale} feed lead={lead}/></span>;
+// A picture's shape, when its size is stored.
+const shapeOf = (id: string) => { const p = pictureOf(id); return p?.src && p.width && p.height ? p.width / p.height : undefined; };
+// Where a work hangs (collection-cards.ts): its row's frame for three columns (--r) and for two (--p), and how wide it is in each.
+type Spot = { wide?: Hung; narrow?: Hung };
+const spots = (works: { shape?: number; lead?: boolean; bare?: boolean }[]): Spot[] => { const wide = hang(works, 3), narrow = hang(works, 2); return works.map((_, i) => ({ wide: wide[i], narrow: narrow[i] })); };
+const spotClass = ({ wide, narrow }: Spot) => [wide?.of === 2 && 'is-half', wide?.of === 1 && 'is-solo', narrow?.of === 1 && 'is-full'].filter(Boolean).join(' ') || undefined;
+const frameOf = ({ wide, narrow }: Spot) => wide && narrow ? { '--r': +wide.frame.toFixed(4), '--p': +narrow.frame.toFixed(4) } as CSSProperties : undefined;
+// A lead keeps its picture's own shape, trimmed to 5:4 when it is taller. Any other cover fills its row's frame, or hangs whole on a mat
+// there. Without a stored size the picture is fitted whole. A work wider than a third of the page asks for the lead's picture sizes.
+function Cover({ id, locale, spot }: { id: string; locale: Locale; spot?: Spot }) {
+  const r = referenceOf(id), shape = shapeOf(id); if (!r) return null;
+  const look = shape ? `${spot?.wide?.mat ? ' is-mat' : ''}${spot?.narrow?.mat ? ' is-mat-narrow' : ''}` : ' is-fitted';
+  return <span className={`collection-cover${look}`} style={spot ? frameOf(spot) : { aspectRatio: shape ? Math.max(5 / 4, shape) : 1200 / 630 }}><ReferenceCover item={r} locale={locale} feed lead={!spot || (spot.wide?.of ?? 3) < 3}/></span>;
 }
 
 export function CollectionPage({ slug = '' }: { slug?: string }) {
@@ -89,25 +98,27 @@ function FacetCollectionPage({ slug }: { slug: string }) {
   const crumbs = <nav className="collection-crumbs" aria-label={l('crumbs')}><a href={localePath('/', language)}>{l('home')}</a>{current && <><span aria-hidden="true">/</span><a href={localePath('/collections', language)}>{l('index')}</a></>}</nav>;
   const covers = current ? undefined : coversOf(list).covers;
   const works = current ? groupWorks(current.items.flatMap(id => { const r = referenceOf(id); return r ? [{ id, r, text: t(r.focus, language), size: pictureOf(id) }] : []; }), language) : [];
+  const hung = spots(works.map(({ work, lead }) => ({ shape: shapeOf(work.id), lead: lead >= 0, bare: !work.size?.src })));
+  const indexSpots = covers ? spots(list.map(c => ({ shape: shapeOf(covers.get(c.slug) ?? '') }))) : [];
   return <main className={`content-page collection-page collection-set${current ? ' collection-one' : ''}`}><SiteHeader language={language}/>
     {current ? <>
       <header className="site-shell collection-top">{crumbs}<h1>{t(current.title, language)}</h1><p className="collection-intro">{t(current.intro, language)}</p>
         <div className="collection-facts"><p>{t(count, language)(current.items.length)}</p><p className="collection-criteria">{l('criteria')}{t(current.criteria, language)}</p></div></header>
       {channels}
       {!current.ready && <div className="site-shell"><p className="collection-draft" role="note">{l('draft')} {t(reviewedCount, language)(current.reviewed)}</p></div>}
-      <ul className="site-shell collection-works">{works.map(({ work: { id, r, text, size }, lead }) => { const note = cardIdea(text, language), bare = !size?.src, leads = lead >= 0;
+      <ul className="site-shell collection-works">{works.map(({ work: { id, r, text, size }, lead }, i) => { const note = cardIdea(text, language), bare = !size?.src, leads = lead >= 0, spot = hung[i];
         // The whole card is one link to our notes (a large touch target); the source is one tap further, on that page.
-        return <li key={id} className={leads ? `is-lead${lead % 2 ? ' is-flipped' : ''}` : undefined}><a className="collection-card" href={localePath(`/inspiration/${id}`, language)}>
+        return <li key={id} className={leads ? `is-lead${lead % 2 ? ' is-flipped' : ''}` : spotClass(spot)}><a className="collection-card" href={localePath(`/inspiration/${id}`, language)}>
           {/* A work without a picture shows its note where the picture would be, and does not repeat it below. */}
-          {bare ? <span className={`collection-say${weight(note, language) > noteMax ? ' is-long' : ''}`}>{note}</span> : <Cover id={id} locale={language} lead={leads}/>}
-          <span className="collection-text">{leads && <span className="collection-idea">{note}</span>}<b>{r.name}</b>{!leads && !bare && <span className="collection-note">{note}</span>}
+          {bare ? <span className={`collection-say${weight(note, language) > noteMax ? ' is-long' : ''}`} style={frameOf(spot)}>{note}</span> : <Cover id={id} locale={language} spot={leads ? undefined : spot}/>}
+          <span className="collection-text">{leads && <span className="collection-idea">{note}</span>}<b>{titleOf(r, language)}</b>{!leads && !bare && <span className="collection-note">{note}</span>}
             <small>{sourceOf(r)}{facets[id]?.status === 'draft' && <em>{l('draftTag')}</em>}</small></span></a></li>; })}</ul>
       <section className="site-shell collection-end" id="all-collections" aria-labelledby="all-collections-title"><h2 id="all-collections-title">{l('everyOne')}</h2><ul>{list.map(c => <li key={c.slug}>{link(c)}</li>)}</ul>
         <div className="collection-yours"><p><b>{l('yours')}</b> {l('yoursNote')}</p><a href={localePath('/docs/install', language)}>{l('install')}</a></div></section>
     </> : <>
       <header className="site-shell collection-top">{crumbs}<h1>{l('index')}</h1><p className="collection-intro">{l('indexIntro')}</p>{list.length > 0 && <div className="collection-facts"><p>{t(collectionCount, language)(list.length)}</p></div>}</header>
-      {list.length ? <ul className="site-shell collection-works">{list.map(c => { const cover = covers?.get(c.slug);
-        return <li key={c.slug}><a className="collection-card" href={localePath(`/collections/${c.slug}`, language)}>{cover && <Cover id={cover} locale={language}/>}
+      {list.length ? <ul className="site-shell collection-works">{list.map((c, i) => { const cover = covers?.get(c.slug);
+        return <li key={c.slug} className={spotClass(indexSpots[i])}><a className="collection-card" href={localePath(`/collections/${c.slug}`, language)}>{cover && <Cover id={cover} locale={language} spot={indexSpots[i]}/>}
           <span className="collection-text"><b>{t(c.title, language)}</b><small>{t(count, language)(c.items.length)}{!c.ready && <em>{l('draftTag')}</em>}</small></span></a></li>; })}</ul>
         : <p className="site-shell">{l('empty')}</p>}
       {/* Decision topics published in this language (previews list drafts too, tagged): linked from here and from nowhere else in the feed. */}

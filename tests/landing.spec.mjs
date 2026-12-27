@@ -861,6 +861,10 @@ test('pages read without JavaScript, guides render in both languages, and unknow
 // Articles and guides (docs/design-system.md 12.23).
 test('an article reads down one left edge with its title above its sections, in the site mono, and ends on what to read next', async ({ page }) => {
   for (const [route, base, next, install] of [['/docs/check-ai-generated-ui-before-you-ship', '/docs', ['/docs/motion-rules-for-ai-generated-ui', '/docs/measure-layout-shift-in-ai-built-pages'], '/docs/install'], ['/zh/guides/compare-design-directions', '/zh/guides', ['/zh/guides/undo-ai-design-changes', '/zh/guides/avoid-generic-ai-ui'], '/zh/docs/install']]) {
+    // Just before and after the contents fold, the column is still in the middle.
+    await page.goto(route); for (const width of [1100, 1247, 1248]) { await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => { const r = document.querySelector('.article>article').getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2); }), `${route} ${width}px centred`).toBeLessThanOrEqual(1);
+      await expect(page.locator('.article-side')).toBeVisible({ visible: width === 1248 }); }
     for (const width of [1440, 390]) {
       const phone = width === 390, at = `${route} ${width}px`;
       await page.setViewportSize({ width, height: 900 }); await page.goto(route); await hydrated(page); await page.evaluate(() => document.fonts.ready);
@@ -869,6 +873,9 @@ test('an article reads down one left edge with its title above its sections, in 
         return { crumb: of('.article-crumb'), h1: of('.article h1'), answer: of('.article-answer'), h2: of('.article section h2'), p: of('.article section p'), code: of('.article pre code'), nav: document.querySelector('.site-nav').getBoundingClientRect().bottom, top: document.querySelector('.article-crumb').getBoundingClientRect().top };
       });
       expect(new Set([m.crumb, m.h1, m.answer, m.h2, m.p].map(e => e.left)).size, `${at} left edges`).toBe(1);
+      // The reading column sits in the middle of the page, the contents right beside it.
+      const mid = await page.evaluate(() => { const r = document.querySelector('.article>article').getBoundingClientRect(), side = document.querySelector('.article-side').getBoundingClientRect(); return { off: Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2), side: r.left - side.right }; });
+      expect(mid.off, `${at} centred`).toBeLessThanOrEqual(1); if (!phone) expect(mid.side, at).toBeCloseTo(64, 0);
       expect([m.h1.size, m.h2.size, m.p.size, m.answer.size], at).toEqual(phone ? [32, 24, 17, 17] : [48, 32, 18, 18]);
       expect([m.answer.color, m.p.color], `${at} ink`).toEqual([m.h1.color, m.h1.color]);
       expect(m.code.family, at).toMatch(/^"IBM Plex Mono"/);
@@ -928,12 +935,15 @@ test('the animation-tool guide serves our own clips with posters, prerendered an
   expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.05);
 });
 
-test('the submissions page says what it accepts, then has the form, then the rules, folded', async ({ page }) => {
-  for (const [route, accept, rules] of [['/zh/submit', '我们收录什么', '规则'], ['/submit', 'What we accept', 'Rules']]) {
-    await page.goto(route); await hydrated(page);
+test('the submissions page says what it accepts, then has the form, then the rules, folded; on a wide screen both sit beside the form', async ({ page }) => {
+  for (const [route, accept, rules, width] of [['/zh/submit', '我们收录什么', '规则', 390], ['/submit', 'What we accept', 'Rules', 1440]]) {
+    await page.setViewportSize({ width, height: 900 }); await page.goto(route); await hydrated(page);
     await expect(page.locator('.content-reading h2')).toHaveText([accept, /./, rules]);
-    const order = await page.evaluate(() => ['.submit-sources', '.submission-intake', '.submit-rules'].map(s => document.querySelector(s).getBoundingClientRect().top));
-    expect(order).toEqual([...order].sort((a, b) => a - b));
+    const [sources, form, help] = await page.evaluate(() => ['.submit-sources', '.submission-intake', '.submit-rules'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, bottom: r.bottom }; }));
+    expect(await page.evaluate(() => !!(document.querySelector('.submit-sources').compareDocumentPosition(document.querySelector('.submission-intake')) & Node.DOCUMENT_POSITION_FOLLOWING)), route).toBe(true);
+    expect(help.top, route).toBeGreaterThan(sources.bottom);
+    if (width === 390) expect([form.top > sources.bottom, help.top > form.bottom], route).toEqual([true, true]);
+    else { expect([sources.left, help.left].every(x => x > form.right), route).toBe(true); expect(help.bottom, route).toBeLessThan(form.bottom); }
     await expect(page.locator('.submit-rules details')).toHaveCount(4); await expect(page.locator('.submit-rules details[open]')).toHaveCount(0);
     await page.locator('.submit-rules summary').last().click(); await expect(page.locator('.submit-rules details').last().locator('li').first()).toBeVisible();
     await expect(page.locator('.site-footer-cta')).toBeHidden();
@@ -1811,7 +1821,13 @@ test('a collection page on a phone shows its own channel in the strip', async ({
  await ctx.close();
 });
 
-// The collection pages' layout (docs/design-system.md 12.24).
+// The rows of a collection grid that are not hung straight: pictures or titles off one line, or a row that stops short of the right edge.
+const uneven=page=>page.evaluate(()=>{const list=document.querySelector('.collection-works'),right=list.getBoundingClientRect().right,rows=new Map(),out=[];
+ for(const li of list.querySelectorAll(':scope>li:not(.is-lead)')){const top=Math.round(li.getBoundingClientRect().top);rows.set(top,[...(rows.get(top)??[]),li])}
+ for(const [top,row] of rows){const spread=s=>{const v=row.map(li=>li.querySelector(s).getBoundingClientRect().top);return Math.max(...v)-Math.min(...v)};
+  if(spread('.collection-card>:first-child')>1||spread('b')>1||right-row.at(-1).getBoundingClientRect().right>1)out.push(`${top}: ${row.map(li=>li.textContent.slice(0,20)).join(' | ')}`)}
+ return out});
+// The collection pages' layout (docs/design-system.md 12.24, 12.27).
 test('a collection shows whole pictures and whole notes under one lead per group, says how many, and ends on every collection and one link', async ({page})=>{
  for(const [prefix,width] of [['',1440],['/zh',390]]){
   const at=`${prefix} ${width}`,phone=width===390;await page.setViewportSize({width,height:900});await page.goto(`${prefix}/collections/still-life`);await hydrated(page);
@@ -1820,11 +1836,15 @@ test('a collection shows whole pictures and whole notes under one lead per group
   await expect(page.locator('.collection-facts p').first()).toHaveText(prefix?`${total} 条参考`:`${total} references`);
   const leads=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map((l,i)=>l.classList.contains('is-lead')?i:-1).filter(i=>i>=0));
   expect(leads[0],at).toBe(0);expect(leads.length,at).toBeGreaterThan(1);expect(leads.length,at).toBeLessThanOrEqual(Math.ceil(total/7));expect(leads.every(i=>i%7===0),`${at} ${leads}`).toBe(true);
-  // A frame has its picture's shape, or 6:5 when the picture is taller; no text is clamped and none carries the note's labels.
-  const look=await page.evaluate(()=>({frames:[...document.querySelectorAll('.collection-cover')].map(c=>{const m=c.querySelector('img[width],video'),r=c.getBoundingClientRect(),w=Number(m?.getAttribute('width')),h=Number(m?.getAttribute('height'));return w&&h?Math.abs(r.width/r.height-Math.max(1.2,w/h)):0}),
+  // A lead has its picture's shape (5:4 when it is taller). In any other row the pictures share one top, one height and one title line, the
+  // row fills the width, and a picture its frame would cut by more than 8% of its width or 20% of its height is shown whole. No text is
+  // clamped and none carries the note's labels.
+  const look=await page.evaluate(()=>({frames:[...document.querySelectorAll('.collection-cover')].map(c=>{const m=c.querySelector('img[width],video'),r=c.getBoundingClientRect(),shape=Number(m?.getAttribute('width'))/Number(m?.getAttribute('height')),frame=r.width/r.height;if(!shape)return 'ok';
+    if(c.closest('.is-lead'))return Math.abs(frame-Math.max(1.25,shape))<.03?'ok':`lead ${shape} in ${frame}`;
+    const cut=shape>frame?1-frame/shape>.09:1-shape/frame>.21,whole=getComputedStyle(m).objectFit==='contain';return cut===whole?'ok':`${shape} in ${frame}, whole: ${whole}`}).filter(x=>x!=='ok'),
    cut:[...document.querySelectorAll('.collection-note,.collection-idea,.collection-say')].filter(e=>e.scrollHeight>e.clientHeight+1||getComputedStyle(e).webkitLineClamp!=='none').length,
    labelled:[...document.querySelectorAll('.collection-card')].filter(c=>/(?:Idea|Elements|Technique|想法|素材|手法)\s*[:：]/.test(c.textContent)).length}));
-  expect(Math.max(...look.frames),at).toBeLessThan(.03);expect([look.cut,look.labelled],at).toEqual([0,0]);
+  expect(look.frames,at).toEqual([]);expect([look.cut,look.labelled],at).toEqual([0,0]);expect(await uneven(page),at).toEqual([]);
   // The strip fades where names continue; on a wide screen "See all" leads to the whole list at the end.
   const strip=page.locator('.collection-strip');await expect(strip).toHaveAttribute('data-before','');await strip.evaluate(s=>{s.scrollLeft=0});await expect(strip).not.toHaveAttribute('data-before','');await expect(strip).toHaveAttribute('data-after','');
   expect(await strip.evaluate(s=>getComputedStyle(s).maskImage)).toContain('gradient');
@@ -1844,7 +1864,28 @@ test('the collections index shows every collection with a picture of its own, af
   // The static page, read without running it: the same pictures, before hydration can change any.
   const served=await page.evaluate(h=>[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('.collection-works .collection-cover :is(img,video)')].map(m=>m.getAttribute('poster')??m.getAttribute('src')??''),html);
   expect(served,prefix).toHaveLength(pictures.length);expect(new Set(served).size,prefix).toBe(served.length);
+  for(const width of [1440,820,390]){await page.setViewportSize({width,height:900});expect(await uneven(page),`${prefix} ${width}`).toEqual([])}
+  await page.setViewportSize({width:1280,height:900});
  }
+});
+test('a small collection leaves no gap in its last row, and Chinese pages describe works in Chinese as the detail page does', async ({page})=>{
+ for(const [route,width] of [['/collections/pricing-pages',1440],['/zh/collections/pricing-pages',390],['/zh/collections/desktop-app-interfaces',1440],['/collections/ai-product-websites',820],...[320,390,950,1440].map(w=>['/collections/big-type-layouts',w])]){
+  await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);expect(await uneven(page),`${route} ${width}`).toEqual([]);
+ }
+ for(const [path,name] of [['/zh','Notion 定价页'],['','Notion Pricing']]){
+  await page.goto(`${path}/collections/pricing-pages`);await hydrated(page);await expect(page.locator(`.collection-card[href$="/notion-pricing"] b`)).toHaveText(name);
+  await page.goto(`${path}/inspiration/notion-pricing`);await hydrated(page);await expect(page.locator('h1')).toHaveText(name);await expect(page).toHaveTitle(new RegExp(`^${name}`));
+ }
+});
+test('on a phone the tab bar covers neither the end of a page nor a heading a link leads to', async ({browser})=>{
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),page=await ctx.newPage();
+ for(const route of ['/zh/collections/pricing-pages','/collections','/zh/submit','/inspiration/linear','/zh/changelog','/docs/check-ai-generated-ui-before-you-ship']){
+  await page.goto(route);await hydrated(page);
+  const gap=await page.evaluate(()=>{const top=()=>document.querySelector('.site-tabbar').getBoundingClientRect().top;scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});return top()-Math.max(...[...document.querySelectorAll('.site-footer :is(a,p)')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect().bottom))});
+  expect(gap,route).toBeGreaterThanOrEqual(24);
+ }
+ await page.goto('/zh/submit#display');await hydrated(page);await expect.poll(()=>page.evaluate(()=>document.querySelector('.site-tabbar').getBoundingClientRect().top-document.querySelector('#display summary').getBoundingClientRect().bottom)).toBeGreaterThan(0);
+ await ctx.close();
 });
 
 // English collections (2026-12-27): once the script runs, the page keeps the prerendered heading, criteria, count and title, on its own

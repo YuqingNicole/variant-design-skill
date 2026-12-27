@@ -3,9 +3,10 @@
 // not count in the home's script; a picture's alt text, which the home draws, is coverAlt in card-text.ts.
 import { cardNote, clip } from './card-text';
 import { sectionById, sectionOf } from './inspiration-sections';
+import { titleOf } from './title-zh';
 type Lang = 'zh' | 'en';
 type Copy = { zh: string; en: string };
-type Item = { name: string; category: string; tag: string; kind?: string; focus: Copy; application: Copy };
+type Item = { id?: string; name: string; category: string; tag: string; kind?: string; focus: Copy; application: Copy };
 // Result pages measure titles and descriptions by width: a Chinese character takes the room of two Latin ones.
 export const titleMax = 60, descriptionMax = 155;
 const wide = (c: string) => c > '\u2e7f' ? 2 : 1;
@@ -18,12 +19,12 @@ export const describe = (text: string) => { const cut = fit(text, descriptionMax
 const workOf = (item: Item, lang: Lang) => sectionById(sectionOf(item))!.work[lang];
 // "Linear — Website design inspiration and notes". A long name takes a shorter ending, and only then is cut.
 export function detailTitle(item: Omit<Item, 'focus' | 'application'>, lang: Lang) {
-  const work = workOf(item as Item, lang), ends = lang === 'en' ? [' inspiration and notes', ' inspiration', ''] : ['灵感与笔记', '灵感'];
-  const end = ' — ' + work + (ends.find(e => width(item.name + work + e) + 3 <= titleMax) ?? ends.at(-1));
-  return fit(item.name, titleMax - width(end)) + end;
+  const name = titleOf(item, lang), work = workOf(item as Item, lang), ends = lang === 'en' ? [' inspiration and notes', ' inspiration', ''] : ['灵感与笔记', '灵感'];
+  const end = ' — ' + work + (ends.find(e => width(name + work + e) + 3 <= titleMax) ?? ends.at(-1));
+  return fit(name, titleMax - width(end)) + end;
 }
 export const detailDescription = (item: Item, lang: Lang) => { const en = lang === 'en', end = en ? '.' : '。', stop = (v: string) => /[.。！？!?…]$/.test(v) ? v : v + end;
-  const base = stop(item.name + (en ? ': ' : '：') + cardNote(item.focus[lang])), full = `${base}${en ? ' Use it for: ' : '用在'}${stop(item.application[lang])}`;
+  const base = stop(titleOf(item, lang) + (en ? ': ' : '：') + cardNote(item.focus[lang])), full = `${base}${en ? ' Use it for: ' : '用在'}${stop(item.application[lang])}`;
   // The use is cut only where a readable part of it still fits.
   return width(base) + 45 > descriptionMax && width(full) > descriptionMax ? fit(base, descriptionMax) : fit(full, descriptionMax); };
 export const sectionTitle = (section: { title: Copy }, count: number, lang: Lang) => branded(section.title[lang] + (lang === 'en' ? ` (${count})` : `（${count}）`));
