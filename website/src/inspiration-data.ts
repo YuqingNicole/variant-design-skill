@@ -17263,6 +17263,39 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://www.csswinner.com/details/lemma-studio/19659/"
+  },
+  {
+    "id": "x-eizo_memo-400410",
+    "name": "OKAGE: a robot dog's pilgrimage to Ise",
+    "category": "practice",
+    "tag": "Live-action style",
+    "url": "https://x.com/eizo_memo/status/2130948399604400410",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把江户时代替主人去伊势参拜的“御荫犬”搬到现代，让一只机器狗靠路人帮忙充电走完旅程。素材：机身印着 OKAGE-03 的灰白色机器狗，挂着手写木牌“去伊势参拜，请帮忙充电”；①两名女学生蹲下问它充一次电能用多久 ②背包青年在街边说起退学 ③乡间路上众人围观拍照 ④夜里的卡车司机边开车边说话 ⑤一只手为它插上充电线。手法：用同一只机器狗和同一块木牌串起不同的人与地点，以写实的街景、自然光和日文对白字幕拍成公路片的样子，再用充电口特写把“善意”变成看得见的动作。",
+      "en": "Idea: Bring the okage dog, once sent to Ise on its owner's behalf, into the present as a robot dog that relies on strangers for power. Elements: A grey-white robot marked OKAGE-03 wears a wooden sign asking for a charge on its way to Ise. ① Two schoolgirls ask how long a charge lasts ② A young man mentions quitting school ③ A rural crowd takes photos ④ A trucker talks at night ⑤ A hand plugs in the cable. Technique: One robot and one sign link different people and places; realistic streets, natural light and subtitles give a road-movie feel, and the charging close-up makes kindness visible."
+    },
+    "application": {
+      "zh": "短片叙事：给主角一个必须求助他人的简单需求（如充电），每次相遇就自然成为一场戏",
+      "en": "Short-film storytelling: give the lead one simple need that others must meet, such as a charge, so each encounter becomes a scene"
+    },
+    "publisher": "大豆計画 (@eizo_memo)",
+    "kind": "social-post",
+    "designer": "大豆計画",
+    "checkedAt": "2026-12-27",
+    "addedAt": "2026-12-27T01:01:14.288Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2130948399604400410",
+      "author": "大豆計画",
+      "handle": "eizo_memo",
+      "date": "2026-12-10",
+      "lang": "ja",
+      "text": "【本編公開】\n国内外の映画祭で上映いただいてきた『おかげ／OKAGE』。\n\nフランス・パリの映画祭「Artefact AI Film Festival」への出品に合わせて、本日より本編を一般公開いたします。\n\n現代版「おかげ犬」を巡る5分間のAIショートストーリー。ひとりでも多くの方に見ていただければと思います。…",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 
