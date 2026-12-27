@@ -4693,17 +4693,17 @@ export const inspirationItems = [
     "url": "https://sentry.io/",
     "source": "link-only",
     "focus": {
-      "zh": "深紫星空底：一行大标题，「breaks,」是倾斜的粉色手写体 → 一句自嘲的说明 → 两个白框按钮 → 一个穿宇航服、拿着射线枪的插画角色，两侧是 Errors、Replays、Traces 面板和一块「Root Cause」推理卡 → 一个飞碟打着黄色光束照亮客户标志 → 「Developer first. Always.」和两张带霓虹边的卡：npm install 和 Root Cause",
-      "en": "A deep purple starfield: one big headline where “breaks,” is tilted pink script → one self-deprecating sentence → two outlined buttons → an illustrated character in a spacesuit holding a ray gun, flanked by Errors, Replays and Traces panels and a “Root Cause” reasoning card → a flying saucer lighting the customer logos with a yellow beam → “Developer first. Always.” and two neon-edged cards: npm install and Root Cause"
+      "zh": "想法：把“别再出 bug”画成一张漫画海报，用玩笑讲错误监控。 素材：浅灰底上满屏黑色手绘大字「QUIT BUGGIN'」，前面一只独眼粉紫色怪物趴在大键盘上，拿着放大镜和热饮 →「THE PART WHERE WE NAME-DROP CUSTOMERS」和几排客户标志 →「CATCH IT.」：卡通机器外框里装着真实的报错界面。 手法：浅灰、黑、紫、粉，加一点荧光绿；字母歪斜、大小不一，像手剪的；插画压在字上连成一幅画；深色产品截图是唯一写实的东西，所以显眼。",
+      "en": "Idea: Draw \"stop shipping bugs\" as a cartoon poster. Elements: \"QUIT BUGGIN'\" in huge hand-drawn black letters on pale grey, a one-eyed magenta creature over a giant keyboard with a magnifying glass and a hot drink → \"THE PART WHERE WE NAME-DROP CUSTOMERS\" over logos → \"CATCH IT.\": a real error screen in a cartoon machine. Technique: Pale grey, black, purple, pink; uneven letters look hand-cut; the drawing overlaps the type; dark product screens stand out."
     },
     "application": {
-      "zh": "用插画角色和一句玩笑定调的开发者工具首页",
-      "en": "Developer-tool homepages that set the tone with a character and a joke"
+      "zh": "用插画角色和一句玩笑定调的开发者工具首页：让插画压住大标题，把真实界面装进同一套画风的外框",
+      "en": "Developer-tool homepages that set the tone with a character and a joke: let the drawing overlap the headline, and frame the real interface in the same style"
     },
     "publisher": "Sentry",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-11-13",
+    "checkedAt": "2026-12-27",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:48:00+08:00"
@@ -4973,17 +4973,17 @@ export const inspirationItems = [
     "url": "https://magicspoon.com/",
     "source": "link-only",
     "focus": {
-      "zh": "紫色星光底：左侧一堆麦片盒和一只紫色碗，一枚「$49」价格贴 → 右侧「THIS WEEK ONLY」和两行白色粗体标题，两个白色药丸按钮 → 一排九个口味的小图和名字 → 淡紫底的订阅区：左边紫色标题和四条带图标的好处，右边一个打开的印花纸箱 → 「SHOP BEST SELLERS」和三张白卡",
-      "en": "A purple starlit ground: a pile of cereal boxes and a purple bowl on the left with a “$49” price sticker → “THIS WEEK ONLY” and a two-line bold white headline on the right with two white pill buttons → a row of nine flavour thumbnails with names → a subscription section on pale purple: a purple headline and four icon benefits on the left, an opened printed box on the right → “SHOP BEST SELLERS” with three white cards"
+      "zh": "想法：让包装盒当主角，整页的颜色都从盒子上来。 素材：淡紫底上斜放的 Cinnamon Crunch 麦片盒，麦片从盒口飞出，左边三枚圆形卖点章，右边「NEW Cinnamon Crunch Cereal」和两个白色药丸按钮 → 一排带名字的口味小图 → 订阅区：四条带图标的好处配一个打开的印花纸箱 →「SHOP BEST SELLERS」三张白卡。 手法：深浅几档紫色同时管字、按钮和底色，橙色留给食物和盒子；圆角粗体大字，口气像零食包装；白卡把商品从彩色底上托出来。",
+      "en": "Idea: Make the box the star and take the page's colour from it. Elements: A tilted Cinnamon Crunch box on lilac, cereal flying out, three round claim badges, \"NEW Cinnamon Crunch Cereal\" and two white pill buttons → named flavour thumbnails → a subscription section: four icon benefits, an opened printed box → \"SHOP BEST SELLERS\" on white cards. Technique: Several purples carry type, buttons and grounds; orange is kept for food and box; rounded bold type sounds like snack packaging."
     },
     "application": {
-      "zh": "单一品牌色上的促销式电商首页",
-      "en": "Promotion-led shop homepages on one brand colour"
+      "zh": "单一品牌色上的促销式电商首页：让包装定颜色，对比色只留给食物本身",
+      "en": "Promotion-led shop homepages on one brand colour: let the packaging set the palette and keep the contrasting colour for the food itself"
     },
     "publisher": "Magic Spoon",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-11-13",
+    "checkedAt": "2026-12-27",
     "verification": "official-public-source",
     "mobile": "not-tested",
     "addedAt": "2026-11-13T17:24:00+08:00"
@@ -7228,17 +7228,17 @@ export const inspirationItems = [
     "url": "https://www.raycast.com/ios",
     "source": "link-only",
     "focus": {
-      "zh": "近黑底上一部斜放的手机，屏幕边缘透出红光，下面「Power of Raycast, now on iOS.」和一行小字「AI, Notes, Snippets and Quicklinks always with you.」，右侧固定一个扫码下载的二维码 →「Your home away from home」：居中一块手机界面，顶部搜索框，下面 AI、Notes、Quicklinks、Snippets 四个图标和收藏列表 → 继续下滑，同一块屏幕滚到「Create Note」「iOS Dashboard」和底部的 Raycast AI 输入框",
-      "en": "A tilted phone on near-black with red light leaking from its edge, then \"Power of Raycast, now on iOS.\" and one small line, \"AI, Notes, Snippets and Quicklinks always with you.\", with a scan-to-download QR code pinned on the right → \"Your home away from home\": one phone screen in the centre, a search field at the top, AI, Notes, Quicklinks and Snippets icons and a favourites list below → scrolling on, the same screen moves to \"Create Note\", \"iOS Dashboard\" and the Raycast AI field at the bottom"
+      "zh": "想法：键盘就是产品：你每次打字都会用到它，所以首屏只放它。 素材：近黑底上半截手机、深色键盘和一条听写声波，配「The power of Raycast. At your fingertips.」→「A fully fledged keyboard.」：手机配 GIF Search 等七个功能标签，旁边是输入和听写两张卡 →「Your home away from home」：居中一块手机主屏，两侧淡出 Raycast 的条目。 手法：只有白字、灰字和小图标的颜色；手机上半截隐进黑里，视线落在键盘上；下载二维码一直停在右下角。",
+      "en": "Idea: The keyboard is the product: you use it every time you type, so the first screen shows only that. Elements: Half a phone on near-black, dark keys and a dictation waveform, \"The power of Raycast. At your fingertips.\" → \"A fully fledged keyboard.\" with seven feature tabs and two cards → \"Your home away from home\": one phone home screen, Raycast items fading at the sides. Technique: Colour only in small icons; the phone's top dissolves into black; the download QR code stays pinned."
     },
     "application": {
-      "zh": "桌面工具的移动版介绍页：只放一块手机屏，让它随滚动换内容，把桌面端的条目淡化在两侧做背景",
-      "en": "Mobile companion pages for desktop tools: keep one phone screen and change its content as you scroll, with the desktop items faded on either side"
+      "zh": "桌面工具的移动版介绍页：先挑一个每天都会碰到的部件，只放它的特写，其余功能留到后面",
+      "en": "Mobile companion pages for desktop tools: open on a close-up of the one part people touch every day and leave the rest for later"
     },
     "publisher": "Raycast",
     "kind": "official-site",
     "designer": null,
-    "checkedAt": "2026-12-02",
+    "checkedAt": "2026-12-27",
     "addedAt": "2026-12-02T12:03:00+08:00",
     "verification": "official-public-source",
     "mobile": "not-tested",

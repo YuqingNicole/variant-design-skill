@@ -27,7 +27,9 @@ export type Row=Pick<Link,'id'|'name'|'category'|'tag'|'source'|'addedAt'|'check
 export type Card=Row&Pick<Link,'url'|'focus'>&{post?:unknown;video?:unknown;thread?:unknown;portfolio?:unknown;ai?:boolean;technique?:string};
 // The preview a site publishes for shared links (scripts/link-preview.mjs).
 // width and height are the image's own, read when the preview was stored (scripts/image-size.mjs); older entries may lack them.
-export type Preview={image:string;title:string;description:string;lang:string;fetchedAt:string;width?:number;height?:number};
+// `capture`: the picture is our screenshot of the first screen, taken that day, because the site's own preview is dead or shows nothing
+// of the page; `source` is the address the site published (scripts/covers.mjs --capture).
+export type Preview={image:string;title:string;description:string;lang:string;fetchedAt:string;width?:number;height?:number;capture?:string;source?:string};
 export const inspirationTopics:typeof topicList=topics;
 // The SSR build checks the registry (a bad record fails the build); the browser trusts the file that check passed, so the
 // home's script does not carry the checker (2026-11-28).

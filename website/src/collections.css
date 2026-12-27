@@ -40,7 +40,10 @@
 .collection-works{list-style:none;margin-block:0;padding:0 0 var(--section);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--section) var(--g)}
 .collection-works>li{min-width:0;grid-column:span 2}.collection-works>.is-half{grid-column:span 3}
 .collection-works>:not(.is-lead) :is(.collection-cover,.collection-say){aspect-ratio:var(--r)}
-.collection-text{display:grid;gap:6px;padding-top:var(--editorial-caption-inset);overflow-wrap:anywhere}
+/* The cards of a row share its two tracks, picture and text, so a note longer than the frame makes every picture beside it as tall. */
+.collection-works>:not(.is-lead,.is-solo),.collection-works>:not(.is-lead,.is-solo)>.collection-card{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
+.collection-works>:not(.is-lead,.is-solo) :is(.collection-cover,.collection-say){align-self:stretch;width:100%;min-width:0}
+.collection-text{display:grid;align-content:start;gap:6px;padding-top:var(--editorial-caption-inset);overflow-wrap:anywhere}
 .collection-note{font-size:16px;line-height:1.55;color:var(--site-ink);text-wrap:pretty}
 .collection-text small{display:flex;align-items:center;gap:var(--space-2);font-size:var(--type-meta-size);line-height:1.5;color:var(--site-muted)}
 .collection-text em{flex:none;font-style:normal;padding:0 8px;border:1px solid var(--site-line);border-radius:var(--radius-pill)}

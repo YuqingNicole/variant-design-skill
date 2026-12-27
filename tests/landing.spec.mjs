@@ -5,15 +5,14 @@ import { probe, grade, defaults } from '../scripts/style-budget.mjs';
 import { measure, pages as labPages, fakeWidgets } from './perf-lab.mjs';
 import { probeFocus } from './focus-probe.mjs';
 import { importTs } from '../website/scripts/ts-module.mjs';
+import { coverRoute, downloaded, library as shown, own, sized } from './covers.mjs';
 import { pageSize, perPage, readLibrary, splitReferences } from '../website/scripts/inspiration-split.mjs';
 // The sections the home has to fetch once a reader reaches past its first page (a section whose references are all on that page is never fetched).
 const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
 // Where a reference sits in its section's default (Curated) order: the address of its page (src/feed-groups.ts perPage).
-// Third-party requests a no-JavaScript reader must not wait on. Preview images go through our /_vercel/image, which locally answers
-// with a redirect to the source; a route never sees that redirect's follow-up, so the local request itself is stopped too
-// (a slow source host held the page's load past the timeout on CI, 2026-12-04).
-const offline=u=>!['127.0.0.1','localhost'].includes(u.hostname)||u.pathname==='/_vercel/image';
+// Third-party requests a no-JavaScript reader must not wait on.
+const offline=u=>!['127.0.0.1','localhost'].includes(u.hostname);
 const sectionPageOf=await (async()=>{const {sectionOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),{curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname),{rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
  const items=readLibrary().items,ranks=rankLibrary(items,sectionOf,readScores());return id=>{const section=sectionOf(items.find(i=>i.id===id)),at=curatedOrder(items.filter(i=>sectionOf(i)===section).map(i=>({...i,...ranks[i.id]})),sectionOf).findIndex(i=>i.id===id),n=Math.floor(at/perPage)+1;return `/zh/browse/${section}${n>1?`?page=${n}`:''}`}})();
 const libraryCounts=await (async()=>{const {sectionOf,videoTypeOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),items=readLibrary().items;const by=key=>items.filter(i=>sectionOf(i)===key).length;const type=key=>items.filter(i=>sectionOf(i)==='design-motion'&&videoTypeOf(i)===key).length;const typeIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key).length;const aiIn=(section,key)=>items.filter(i=>sectionOf(i)===section&&videoTypeOf(i)===key&&i.ai===true).length;return{total:items.length,home:items.length-by('videos'),web:by('web'),by,type,typeIn,aiIn};})();
@@ -23,8 +22,8 @@ const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR
 test.beforeEach(async({page})=>{
  await page.route(/^https:\/\/(?:pbs|video)\.twimg\.com\//,r=>r.request().resourceType()==='media'?r.abort():r.fulfill({contentType:'image/png',body:pixel}));
  await page.route(/^https:\/\/platform\.twitter\.com\//,r=>r.abort());
- // Vercel's image service: locally a redirect to the source, which routes cannot follow, so it is stubbed too.
- await page.route(/\/_vercel\/image\?/,r=>r.fulfill({contentType:'image/png',body:pixel}));
+ // Our own copies of the covers; one test below loads the real files.
+ await page.route(coverRoute,r=>r.fulfill({contentType:'image/png',body:pixel}));
 });
 
 
@@ -65,7 +64,7 @@ test('video notes fade at the bottom edge while there is more, and show their la
 test('a YouTube video that is private or gone shows its text card, not YouTube\'s grey placeholder',async({page})=>{
  // YouTube answers with a 120x90 picture and status 404; browsers draw it all the same.
  await page.route('https://i.ytimg.com/**',r=>r.fulfill({status:404,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90"/>'}));
- const video=readLibrary().items.find(i=>i.kind==='youtube-video');await page.goto(`/browse/videos?q=${encodeURIComponent(video.name)}`);await hydrated(page);
+ const video=shown.items.find(i=>i.kind==='youtube-video'&&!i.video.cover);test.skip(!video,'every YouTube video has a copy of its thumbnail');await page.goto(`/browse/videos?q=${encodeURIComponent(video.name)}`);await hydrated(page);
  const card=page.locator(`.insp-card:has(a[href$="/inspiration/${video.id}"])`).first();await card.scrollIntoViewIfNeeded();
  await expect(card.locator('.insp-yt-frame')).toHaveCount(0);await expect(card).toContainText(video.name);
 });
@@ -427,18 +426,13 @@ test('inspiration references filter, create an original brief and recover from c
 });
 
 // External preview images are stubbed so the suite never depends on another site being up.
-const previews=JSON.parse(fs.readFileSync(new URL('../website/src/link-previews.json',import.meta.url),'utf8'));
-// Mirrors src/image-proxy.ts: a host past vercel.json's remotePatterns cap is resized through /api/thumb (server/thumb.mjs).
-const imageHosts=new Set(JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8')).images.remotePatterns.map(p=>p.hostname));
-const viaThumb=src=>/^https:/.test(src)&&!imageHosts.has(new URL(src).hostname)?`/api/thumb?u=${encodeURIComponent(src)}`:src;
-const sized=(src,w)=>`/_vercel/image?url=${encodeURIComponent(viaThumb(src))}&w=${w}&q=75`;
-const unsized=url=>{const s=new URL(url,'http://x').searchParams.get('url')||'';return s.startsWith('/api/thumb?')?new URL(s,'http://x').searchParams.get('u'):s};
-// Stands in for each source and for Vercel's resizer (redirects are not routed, so the local redirect cannot be stubbed); `fail` previews fail at both.
-const stubPreviews=async(page,fail=[])=>{const failed=src=>fail.some(id=>previews[id].image===src);
- await page.route(/\/_vercel\/image\?/,r=>failed(unsized(r.request().url()))?r.abort():r.fulfill({contentType:'image/png',body:pixel}));
+const previews=shown.previews;
+// Stands in for our copies and for the sources of the few works without one; `fail` previews fail.
+const stubPreviews=async(page,fail=[])=>{const failed=src=>fail.some(id=>own(previews[id].image)?src.includes(`${previews[id].image}-`):previews[id].image===src);
+ await page.route(coverRoute,r=>failed(r.request().url())?r.abort():r.fulfill({contentType:'image/png',body:pixel}));
  await page.route(u=>u.protocol==='https:'&&!['localhost','127.0.0.1'].includes(u.hostname)&&!/twitter|x\.com|twimg/.test(u.hostname),r=>r.request().resourceType()!=='image'?r.continue():failed(r.request().url())?r.abort():r.fulfill({contentType:'image/png',body:pixel}));};
 
-test('inspiration thumbnails map each link\'s own preview, resized from the source', async ({page})=>{
+test('inspiration thumbnails map each link\'s own preview, from our own resized copy', async ({page})=>{
  const imageRequests=[];page.on('request',r=>{if(r.resourceType()==='image'&&!new URL(r.url()).pathname.startsWith('/variant-mark'))imageRequests.push(r.url());});
  await stubPreviews(page,['linear']);
  // A short window keeps the load-more sentinel out of reach, so the first page and the fallback button can be checked.
@@ -461,9 +455,9 @@ test('inspiration thumbnails map each link\'s own preview, resized from the sour
  }
  await page.emulateMedia({reducedMotion:'reduce'});
  expect(await page.locator('.insp-card-open').first().evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.001);
- const posterMedia=JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json',import.meta.url),'utf8'));
+ const posterMedia=shown.media;
  // 1280 is a lead's: the prerendered page is in the default order, so it has leads until the address's sort applies.
- const allowed=new Set([...Object.values(previews).flatMap(p=>[p.image,...[640,1280].map(w=>new URL(sized(p.image,w),page.url()).href)]),...Object.values(posterMedia).flatMap(m=>[m.poster,`${m.poster}?format=webp&name=small`,m.avatar]).filter(Boolean).flatMap(u=>[u,new URL(sized(u,640),page.url()).href])]);
+ const allowed=new Set([...Object.values(previews).flatMap(p=>[640,1280].map(w=>new URL(sized(p.image,w),page.url()).href)),...Object.values(posterMedia).flatMap(m=>[640,1280].map(w=>sized(m.poster,w)).concat(m.avatar)).filter(Boolean).map(u=>new URL(u,page.url()).href)]);
  expect(imageRequests.filter(u=>!allowed.has(u))).toEqual([]);
  await expect(page.locator('.insp-card:has(a[href="/zh/inspiration/linear"]) .insp-thumb-media')).toHaveCount(0);
 });
@@ -478,7 +472,7 @@ test('a page downloads only its own code, with every stylesheet up front', async
 test('submission page states the three entry kinds, permissions and takedown process in both languages', async ({page})=>{
  await page.goto('/zh');await page.locator('.site-footer a[href="/zh/submit"]').click();await expect(page).toHaveURL(/\/zh\/submit$/);
  await expect(page.locator('h1')).toHaveText('投稿与授权');await expect(page.locator('.submit-sources li')).toHaveCount(3);
- await expect(page.locator('[data-source="link-only"]')).toContainText('只有我们的分析和原站链接');await expect(page.locator('#display')).toContainText('不转存对方的截图');await expect(page.getByRole('heading',{name:'撤下请求'})).toBeVisible();
+ await expect(page.locator('[data-source="link-only"]')).toContainText('只有我们的分析和原站链接');await expect(page.locator('#display')).toContainText('只存封面图的缩小副本');await expect(page.getByRole('heading',{name:'撤下请求'})).toBeVisible();
  await expect(page.locator('.content-reading a[href$="/issues/new/choose"]')).toBeVisible();
  await page.locator('.site-language').click();await expect(page.locator('h1')).toHaveText('Submissions & permissions');await expect(page.getByRole('heading',{name:'Takedown requests'})).toBeVisible();
  for(const width of [320,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
@@ -635,11 +629,11 @@ test('reference pack keeps per-item intentions and source links in its brief', a
  await expect(pack.locator('fieldset')).toHaveCount(1);
 });
 
-test('a site detail shows the preview the link publishes and falls back when its image fails', async ({page})=>{
+test('a site detail shows the preview the link publishes, or our dated screenshot, and falls back when its image fails', async ({page})=>{
  await stubPreviews(page,['ramp']);
  await page.goto('/zh/inspiration/raycast?sort=curated');
  const shot=page.locator('.insp-detail-visual .insp-shot img');await expect(shot).toHaveAttribute('src',sized(previews.raycast.image,1280));await expect(shot).toHaveAttribute('alt',/^Raycast — 网站设计：.{4,}/);
- await expect(page.locator('.insp-work-facts .insp-caption')).toContainText('raycast.com 为分享链接公开的预览');
+ await expect(page.locator('.insp-work-facts .insp-caption')).toContainText(new RegExp(`${previews.raycast.capture} 截取的 \\S*raycast\\.com 首屏`));// Raycast's own preview is dead, so its cover is our dated screenshot
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
  await page.goto('/zh/inspiration/raycast?sort=curated');await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
  await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
@@ -656,7 +650,7 @@ const pressLoadMore=async(page,{all=false}={})=>{await hydrated(page);await page
  for(let i=0;i<(all?10:1)&&await more.count();i++){const label=await more.textContent();await more.dispatchEvent('click',undefined,{timeout:5000});
   await expect.poll(async()=>!(await more.count())||await more.textContent()!==label).toBe(true);}};
 test('best practice shows each X post as its looping video, credits the author and falls back to the poster', async ({page})=>{
- const media=JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json',import.meta.url),'utf8'));
+ const media=shown.media;
  const xRequests=[];page.on('request',r=>{if(/twitter\.com|x\.com|twimg\.com/.test(new URL(r.url()).hostname))xRequests.push(r.url())});
  await page.route(/platform\.twitter\.com/,r=>r.abort());await page.route(/pbs\.twimg\.com/,r=>r.fulfill({contentType:'image/png',body:pixel}));
  // The ghost video fails; the sheep video stays pending, so the suite never streams from X.
@@ -694,7 +688,7 @@ test('best practice shows each X post as its looping video, credits the author a
  await sheep.locator('.insp-vcard-open').click();await expect(page).toHaveURL(/\/inspiration\/x-areadnemaria-444419\?type=interaction&in=design-motion$/);
  const dialog=page.getByRole('dialog');await expect(dialog.locator('.x-post blockquote')).toContainText('@AreadneMaria');await expect(dialog.locator('.x-post figcaption')).toContainText('点击后会从 x.com 加载内容');
  // The detail plays the post's video from X's file host itself and loads X's widget only when asked.
- await expect(dialog.locator('.x-post-video video')).toHaveAttribute('poster',sized(media['x-areadnemaria-444419'].poster,640));expect(await dialog.locator('.x-post-video video').evaluate(v=>v.controls&&v.muted)).toBe(true);
+ await expect(dialog.locator('.x-post-video video')).toHaveAttribute('poster',sized(media['x-areadnemaria-444419'].poster,1280));expect(await dialog.locator('.x-post-video video').evaluate(v=>v.controls&&v.muted)).toBe(true);
  await expect.poll(()=>dialog.locator('.x-post-video video').evaluate(v=>v.currentSrc)).toBe(media['x-areadnemaria-444419'].video);
  await page.keyboard.press('Escape');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
@@ -792,7 +786,7 @@ test('the about page lists testimonials with a laurelled organisation line and a
 test('how media is shown is explained once, on the submissions page, where the inspiration page links to it', async ({page})=>{
  await page.goto('/zh/submit#display');await expect(page.locator('#display summary')).toHaveText('展示方式与数据来源');
  await expect(page.locator('#display p')).toBeVisible();await expect(page.locator('#display summary')).toBeInViewport();
- await expect(page.locator('#display p')).toContainText('不在仓库里保存对方的截图');
+ await expect(page.locator('#display p')).toContainText('只保存每件作品封面图的缩小副本');
  await page.goto('/zh');await hydrated(page);await expect(page.locator('.inspiration-disclosure, .insp-counts')).toHaveCount(0);
 });
 test('reference pack restores locally and reports storage failures', async ({page})=>{
@@ -1203,7 +1197,7 @@ test('the first screen gets the body font early and feed videos wait for the pag
   // A looping clip is up to 1 MB: no feed video gets its file before the load event, and one on screen gets it after.
   await page.addInitScript(() => { window.__early = []; new MutationObserver(list => { if (document.readyState !== 'complete') for (const m of list) if (m.target.tagName === 'VIDEO' && m.target.getAttribute('src')) window.__early.push(m.target.getAttribute('src')); }).observe(document, { subtree: true, attributes: true, attributeFilter: ['src'] }); });
   const videoRequests = []; await page.route(/video\.twimg\.com/, r => { videoRequests.push(r.request().url()); });
-  await page.route(/pbs\.twimg\.com|\/_vercel\/image\?/, r => r.fulfill({ contentType: 'image/png', body: pixel }));
+  await page.route(/pbs\.twimg\.com|\/covers\//, r => r.fulfill({ contentType: 'image/png', body: pixel }));
   await page.setViewportSize({ width: 1280, height: 2400 }); await page.goto('/browse/design-motion');
   await expect.poll(() => page.evaluate(() => document.readyState)).toBe('complete');
   await expect.poll(() => page.locator('.insp-videos video[src]').count()).toBeGreaterThan(0);
@@ -1225,7 +1219,7 @@ test('phones loop the small file only on screen, at most three at once, and Save
     if (init) await context.addInitScript(init);
     const requested = [];
     await context.route(/video\.twimg\.com/, r => { requested.push(r.request().url()); return r.fulfill({ contentType: 'video/webm', body: clip }); });
-    await context.route(/pbs\.twimg\.com|\/_vercel\/image\?|platform\.twitter\.com/, r => r.fulfill({ contentType: 'image/png', body: pixel }));
+    await context.route(/pbs\.twimg\.com|\/covers\/|platform\.twitter\.com/, r => r.fulfill({ contentType: 'image/png', body: pixel }));
     const page = await context.newPage(); await page.goto('/browse/design-motion');
     await expect.poll(() => page.evaluate(() => document.readyState)).toBe('complete');
     return { context, page, requested };
@@ -1309,21 +1303,22 @@ test('the home page fetches only the Newsreader core and the headline italic, pr
   expect(await page.locator('.insp-title h1 em').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Newsreader Variable"/);
 });
 
-test('X posters and avatars fall back to X directly when the image service fails', async ({ page }) => {
-  const xMedia = JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json', import.meta.url), 'utf8'));
-  await page.route(/\/_vercel\/image\?/, r => r.abort());
-  await page.goto('/zh/browse/design-motion');
-  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content', 'no-referrer');
-  const card = page.locator('.insp-videos > li:not(.insp-lead,:has(img[src*="ytimg"]))').first(); // a lead asks for a larger poster; the newest card may be a YouTube one
-  const id = (await card.locator('.insp-card-open').getAttribute('href')).split('/').pop();
-  // The card may switch from <video poster> to <img src> when the video fails, so read whichever is shown.
-  await expect.poll(() => card.locator('.insp-vcard-media').evaluate(e => e.getAttribute(e.tagName === 'VIDEO' ? 'poster' : 'src'))).toBe(`${xMedia[id].poster}?format=webp&name=small`);
-  if (xMedia[id].avatar) await expect(card.locator('.insp-vcard-avatar')).toHaveAttribute('src', xMedia[id].avatar);
-  // The service path itself is checked in the best-practice video test, where the poster is the sized URL.
+test('covers, posters and avatars are our own files, on the home, a detail, a collection and Videos', async ({ page }) => {
+  test.skip(!downloaded, 'the media repository was not downloaded');
+  // The real files, not the stub: what a visitor who cannot reach X or the source sites sees (2026-12-27).
+  await page.unroute(coverRoute); const pictures = []; page.on('request', r => { if (r.resourceType() === 'image') pictures.push(r.url()); });
+  for (const route of ['/zh', '/inspiration/lemma', '/zh/collections/dark-websites', '/zh/browse/videos']) {
+    await page.goto(route); await hydrated(page);
+    const srcs = await page.locator('main img, main video[poster]').evaluateAll(els => els.map(e => e.getAttribute(e.tagName === 'VIDEO' ? 'poster' : 'src')));
+    expect(srcs.filter(s => s.startsWith('/covers/')).length, route).toBeGreaterThan(0);
+    const broken = await page.evaluate(async srcs => (await Promise.all([...new Set(srcs)].filter(s => s.startsWith('/covers/')).map(async src => { const i = new Image(); i.src = src; try { await i.decode(); return i.naturalWidth > 0 ? '' : src; } catch { return src; } }))).filter(Boolean), srcs);
+    expect(broken, route).toEqual([]);
+  }
+  expect(pictures.filter(u => /_vercel\/image|twimg\.com/.test(u))).toEqual([]);
 });
 
 test('X cards whose poster cannot load fall back to the analysis card, not a broken image', async ({ page }) => {
-  await page.route(/twimg\.com|platform\.twitter\.com/, r => r.abort());
+  await page.route(/twimg\.com|platform\.twitter\.com|\/covers\//, r => r.abort());
   await page.goto('/zh/browse/design-motion');
   const cards = page.locator('.insp-videos > li:not(:has(img[src*="ytimg"]))');
   await expect(cards.first().locator('.insp-vcard-open > .insp-thumb')).toBeVisible();
@@ -1591,7 +1586,7 @@ test('a reference page names where it sits, pictures four like it and links the 
   await expect(links).toHaveCount(4);
   // Each similar work has its picture, a still that waits for the scroll and asks the image service only for the size the feed's cards use.
   const stills=page.locator('.insp-more-like .insp-still');await expect(stills).toHaveCount(4);expect(await stills.locator('img').count()).toBeGreaterThan(0);
-  for(const [src,loading] of await stills.locator('img').evaluateAll(is=>is.map(i=>[i.getAttribute('src'),i.loading]))){expect(loading).toBe('lazy');if(src.startsWith('/_vercel/image'))expect(src).toContain('&w=640&')}
+  for(const [src,loading] of await stills.locator('img').evaluateAll(is=>is.map(i=>[i.getAttribute('src'),i.loading]))){expect(loading).toBe('lazy');if(own(src))expect(src).toMatch(/-640\.webp$/)}
   await expect(stills.locator('video')).toHaveCount(0);
   await expect(page.locator('.insp-related:not(.insp-topic) h2')).toHaveText(related);
   for(const href of await links.evaluateAll(a=>a.map(x=>x.getAttribute('href'))))expect(href).not.toMatch(/inspiration\/linear$/);
@@ -1853,7 +1848,7 @@ test('the collections index shows every collection with a picture of its own, af
  }
 });
 test('a small collection leaves no gap in its last row, and Chinese pages describe works in Chinese as the detail page does', async ({page})=>{
- for(const [route,width] of [['/collections/pricing-pages',1440],['/zh/collections/pricing-pages',390],['/zh/collections/desktop-app-interfaces',1440],['/collections/ai-product-websites',820]]){
+ for(const [route,width] of [['/collections/pricing-pages',1440],['/zh/collections/pricing-pages',390],['/zh/collections/desktop-app-interfaces',1440],['/collections/ai-product-websites',820],...[320,390,950,1440].map(w=>['/collections/big-type-layouts',w])]){
   await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);expect(await uneven(page),`${route} ${width}`).toEqual([]);
  }
  for(const [path,name] of [['/zh','Notion 定价页'],['','Notion Pricing']]){
@@ -2130,19 +2125,19 @@ test('the design-motion tab filters by design type in place, keeps the choice in
  await page.goto('/zh/browse/web');await hydrated(page);await expect(page.locator('.insp-types')).toHaveCount(0);
 });
 
-test('a YouTube video shows its thumbnail, loads nothing from YouTube but that picture, and starts the player only on press', async ({page})=>{
- const entry=readLibrary().items.find(i=>i.kind==='youtube-video');expect(entry,'the library has a YouTube video').toBeTruthy();
+test('a YouTube video shows our copy of its thumbnail, loads nothing from YouTube, and starts the player only on press', async ({page})=>{
+ const entry=shown.items.find(i=>i.kind==='youtube-video'&&i.video.cover);expect(entry,'the library has a YouTube video').toBeTruthy();
  const hosts=new Set();page.on('request',r=>hosts.add(new URL(r.url()).hostname));
- await page.route(/i\.ytimg\.com/,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"/>'}));await page.route(/youtube-nocookie\.com/,r=>r.fulfill({contentType:'text/html',body:'<title>player</title>'}));
- // The stub has a real thumbnail's size: 120px or less reads as YouTube's placeholder (YouTubeEmbed.tsx).
+ // The real file: the stub's single pixel reads as YouTube's grey placeholder (YouTubeEmbed.tsx).
+ await page.unroute(coverRoute);await page.route(/i\.ytimg\.com/,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"/>'}));await page.route(/youtube-nocookie\.com/,r=>r.fulfill({contentType:'text/html',body:'<title>player</title>'}));
  // The feed: a thumbnail card in the videos tab, credited to the channel, no player.
  // The video can sit past the first 30 or on a later page of 100, so open its page and mount all of it first.
  await page.goto(sectionPageOf(entry.id));await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
- await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();await expect(card.locator('img.insp-vcard-media')).toHaveAttribute('src',new RegExp(`i\\.ytimg\\.com/vi/${entry.video.id}/`));
+ await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();await expect(card.locator('img.insp-vcard-media')).toHaveAttribute('src',sized(entry.video.cover,640));
  await expect(card.locator('.insp-card-meta small')).toContainText(entry.video.channel);// on Videos the All view adds the type after it (videos.css)
  expect([...hosts].some(h=>/youtube/.test(h)&&h!=='i.ytimg.com'),'only the thumbnail host before play').toBe(false);
- // The detail: the same thumbnail behind a play button; the iframe appears on press and on no earlier moment.
+ // The detail: the same picture behind a play button; the iframe appears on press and on no earlier moment.
  await page.goto(`/zh/inspiration/${entry.id}`);await hydrated(page);
  await expect(page.locator('iframe')).toHaveCount(0);await expect(page.locator('.yt-embed')).toContainText('YouTube 可能记录这次访问');
  expect([...hosts].some(h=>/youtube-nocookie/.test(h))).toBe(false);
@@ -2172,13 +2167,13 @@ test('a Threads original loads its official player only on request and keeps its
  await page.goto('/privacy');await expect(page.getByText('Public posts on Threads')).toBeVisible();
 });
 
-// Videos from other platforms (website/src/platform-video.ts): Bilibili and Vimeo cards show the platform's own poster with no referrer,
+// Videos from other platforms (website/src/platform-video.ts): Bilibili and Vimeo cards show our copy of the platform's poster,
 // Douyin's (whose poster addresses expire) a text card; the detail loads only the platform's official player, and only on press.
 const platformHosts=/^https:\/\/(?:i[0-2]\.hdslb\.com|i\.vimeocdn\.com|player\.bilibili\.com|player\.vimeo\.com|open\.douyin\.com|www\.tiktok\.com|www\.instagram\.com)\//;
 const platformPlayers={bilibili:id=>`https://player.bilibili.com/player.html?bvid=${id}&autoplay=1&high_quality=1`,vimeo:id=>`https://player.vimeo.com/video/${id}?dnt=1&autoplay=1`,douyin:id=>`https://open.douyin.com/player/video?vid=${id}&autoplay=1`};
 const platformNames={bilibili:'哔哩哔哩',vimeo:'Vimeo',douyin:'抖音'};
 for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: poster or text card, credit, and the official player only on press`,async({page})=>{
- const entry=readLibrary().items.find(i=>i.kind==='platform-video'&&i.video.platform===platform);
+ const entry=shown.items.find(i=>i.kind==='platform-video'&&i.video.platform===platform);
  // The Bilibili and Douyin videos were Chinese-language and left with the 2026-12-07 takedown; both platforms stay sources, so their
  // cases run again once a video from them is collected. Vimeo must always have one.
  test.skip(!entry&&platform!=='vimeo',`no ${platform} video in the library since the 2026-12-07 Chinese-language takedown`);expect(entry,`the library has a ${platform} video`).toBeTruthy();
@@ -2188,7 +2183,7 @@ for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: po
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
  await expect(card.locator('.insp-card-meta small')).toContainText(`${entry.video.channel} · ${platformNames[platform]}`);
- if(entry.video.poster){const img=card.locator('img.insp-vcard-media');await expect(img).toHaveAttribute('src',entry.video.poster.url);await expect(img).toHaveAttribute('referrerpolicy','no-referrer');}
+ if(entry.video.poster){const img=card.locator('img.insp-vcard-media');await expect(img).toHaveAttribute('src',sized(entry.video.poster.url,640));await expect(img).toHaveAttribute('referrerpolicy','no-referrer');}
  else await expect(card.locator('img.insp-vcard-media')).toHaveCount(0);
  expect(requests.filter(r=>r.resourceType()!=='image').map(r=>r.url()),'no player before a press').toEqual([]);
  for(const colorScheme of ['light','dark'])for(const width of [1440,390]){
@@ -2209,12 +2204,12 @@ for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: po
  await page.goto('/zh/privacy');await expect(page.getByText('其他平台上的公开视频')).toBeVisible();
 });
 
-// Design work on portfolio platforms (website/src/portfolio-post.ts, 2026-12-04): the card shows the platform's own smaller copy of the
-// cover with no referrer, the detail shows the cover linked to the post with the maker's name and profile, and nothing is embedded.
+// Design work on portfolio platforms (website/src/portfolio-post.ts, 2026-12-04): the card shows our smaller copy of the
+// cover the platform publishes, the detail shows the cover linked to the post with the maker's name and profile, and nothing is embedded.
 const portfolioHosts=/^https:\/\/(?:mir-s3-cdn-cf\.behance\.net|cdn\.dribbble\.com|s3-alpha\.figma\.com|s3-figma-hubfile-images-production-cdn-cgi\.figma\.com)\//;
 test('a portfolio post: the platform cover on the card, credit and a link out on the detail, at 1440 and 390 in both themes',async({page})=>{
  const {portfolioCard,portfolioLarge}=await importTs(new URL('../website/src/portfolio-post.ts',import.meta.url).pathname);
- const entries=readLibrary().items.filter(i=>i.kind==='portfolio-post');expect(entries.length,'the library has portfolio posts').toBeGreaterThan(0);
+ const entries=shown.items.filter(i=>i.kind==='portfolio-post');expect(entries.length,'the library has portfolio posts').toBeGreaterThan(0);
  const requests=[];page.on('request',r=>{if(portfolioHosts.test(r.url()))requests.push(r)});
  await page.route(portfolioHosts,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.abort());
  const names={behance:'Behance',dribbble:'Dribbble','figma-community':'Figma 社区'},entry=entries[0],p=entry.portfolio;

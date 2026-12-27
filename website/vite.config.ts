@@ -59,8 +59,6 @@ export default defineConfig(({ mode, command }) => {
       __RELEASE__: JSON.stringify(currentRelease()),
       // The footer's © year is the year the site was built, so the prerendered HTML and the hydrated page agree.
       __BUILD_YEAR__: JSON.stringify(new Date().getUTCFullYear()),
-      // The hosts Vercel's image service resizes directly (src/image-proxy.ts); previews from any other host go through /api/thumb.
-      __IMAGE_HOSTS__: JSON.stringify((JSON.parse(fs.readFileSync(path.resolve("../vercel.json"), "utf8")).images?.remotePatterns ?? []).map((p: { hostname: string }) => p.hostname)),
       // Accounts (src/account.ts, docs/accounts.md): on only when both values are set; the key is Supabase's public anon key.
       __SUPABASE__: JSON.stringify({ url: env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || '', key: env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '' }) },
     // The manifest tells the prerender which stylesheets a page module brings (scripts/prerender.mjs); it deletes it after reading.

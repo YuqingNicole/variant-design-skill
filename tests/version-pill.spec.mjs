@@ -7,7 +7,7 @@ const seen = page => page.evaluate(k => localStorage.getItem(k), key);
 // Seeds once: later pages of the same test keep what the site wrote.
 const cameWith = (page, value) => page.addInitScript(([k, v]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, v); }, [key, value]);
 test.beforeEach(async ({ page }) => {
-  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || url.pathname === '/_vercel/image', r => r.abort());
+  await page.route(url => !['127.0.0.1', 'localhost'].includes(url.hostname) || url.pathname.startsWith('/covers/'), r => r.abort());
 });
 
 for (const [route, text, close, target] of [['/', `v${version} · What’s new`, 'Dismiss', '/changelog'], ['/zh', `v${version} · 新版本`, '关闭', '/zh/changelog']]) {

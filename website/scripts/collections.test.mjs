@@ -97,6 +97,8 @@ test('rows fill their width, keep the order and share one frame that never cuts 
   assert.equal(rowFrame([share, share], 1.5), 1.5); assert.equal(rowFrame([undefined]), share);
   const hung = hang([{ shape: share, lead: true }, ...Array(5).fill({ shape: share }), { shape: 1.5, lead: true }, { shape: .8 }], 3);
   assert.deepEqual(hung.map(h => h?.of ?? 0), [0, 2, 2, 3, 3, 3, 0, 1]); assert.equal(hung[7].mat, true);
+  // A note can make its row taller, so a picture beside one is on a mat even where its frame would fit.
+  assert.deepEqual(hang([{ bare: true }, { shape: 1.25 }], 2), [{ of: 2, frame: 1.25, mat: false }, { of: 2, frame: 1.25, mat: true }]);
   for (const h of [hung.slice(1, 3), hung.slice(3, 6)]) assert.equal(new Set(h.map(x => x.frame)).size, 1);
 });
 test('a collection\'s chosen cover comes first and is never taken by another; one that is not in the list falls back', () => {

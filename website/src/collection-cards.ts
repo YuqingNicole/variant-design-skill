@@ -79,8 +79,9 @@ export function hang(works: Shaped[], columns: 2 | 3): (Hung | undefined)[] {
     if (works[i].lead) { out.push(undefined); i++; continue; }
     let end = i; while (end < works.length && !works[end].lead) end++;
     for (const of of rowSizes(end - i, columns)) {
-      const row = works.slice(i, i + of), frame = rowFrame(row.map(w => w.shape), row.some(w => w.bare) ? (columns === 2 ? 1.25 : 1.5) : Infinity);
-      for (const w of row) out.push({ of, frame, mat: w.shape !== undefined && matted(w.shape, frame) });
+      const row = works.slice(i, i + of), note = row.some(w => w.bare), frame = rowFrame(row.map(w => w.shape), note ? (columns === 2 ? 1.25 : 1.5) : Infinity);
+      // A long note makes its row taller than the frame (collections.css), so a picture beside one is always whole.
+      for (const w of row) out.push({ of, frame, mat: w.shape !== undefined && (note || matted(w.shape, frame)) });
       i += of;
     }
   }
