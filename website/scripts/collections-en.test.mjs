@@ -82,7 +82,7 @@ test('English collection pages show no draft reference: not its note, not its li
     assert.ok(!html.slice(html.indexOf('<h1'), html.indexOf('<footer')).includes('lang="zh-CN"') && !html.includes('collection-draft'), route); }
   // Each card holds its own reference's English note.
   for (const c of en) { const html = pages.get(`/collections/${c.slug}`);
-    for (const id of c.items) { const card = decode(html.split(`class="collection-card" href="/inspiration/${id}"`)[1].split('</a>')[0]); assert.ok(card.includes(cardIdea(byId.get(id).focus.en, 'en')), `${c.slug}: ${id}`); assert.doesNotMatch(card, /Idea:|Elements:|Technique:/); }
+    for (const id of c.items) { const card = decode(html.split(`class="collection-card" href="/inspiration/${id}"`)[1].split('</a>')[0]); const note = card.match(/class="collection-(?:note|idea|say)(?: is-long)?">([^<]*)</)?.[1]; assert.equal(note, cardIdea(byId.get(id).focus.en, 'en'), `${c.slug}: ${id}`); assert.doesNotMatch(card, /Idea:|Elements:|Technique:/); }
     for (const v of [c.title.en, c.intro.en, c.criteria.en]) assert.ok(decode(html).includes(v), `${c.slug}: ${v}`); }
 });
 

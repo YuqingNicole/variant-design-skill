@@ -7,11 +7,13 @@ import { groupSize, landscape } from './feed-groups';
 const closed = (text: string) => {
   if ((text.match(/"/g) ?? []).length % 2) return false;
   const singles = (text.match(/(?<![\p{L}\p{N}])'(?=\S)/gu) ?? []).length - (text.match(/(?<=\S)'(?![\p{L}\p{N}])/gu) ?? []).length;
-  return singles <= 0 && ([['“', '”'], ['「', '」'], ['(', ')'], ['（', '）']] as const).every(([open, close]) => text.split(open).length <= text.split(close).length);
+  const curly = text.split('‘').length - (text.match(/’(?![\p{L}\p{N}])/gu) ?? []).length - 1;
+  return singles <= 0 && curly <= 0 && ([['“', '”'], ['「', '」'], ['(', ')'], ['（', '）']] as const).every(([open, close]) => text.split(open).length <= text.split(close).length);
 };
-// A quoted line can end in a full stop while the sentence around it goes on ('"Pick a plan." in serif → …').
+// A quoted line can end in a full stop while the sentence around it goes on ('"Pick a plan." in serif → …'). An opening
+// word or two ('Wordless.') says nothing alone, so it keeps the sentence after it.
 const sentence = (text: string) => {
-  for (const end of text.matchAll(/[。！？](?=[^」”])|[。！？]$|[.!?]['"”’]?(?=\s+[^\s\p{Ll}→(+,&]|$)/gu)) { const to = end.index + end[0].length; if (to > 12 && closed(text.slice(0, to))) return text.slice(0, to); }
+  for (const end of text.matchAll(/[。！？](?=[^」”])|[。！？]$|[.!?]['"”’]?(?=\s+[^\s\p{Ll}→(+,&]|$)/gu)) { const first = text.slice(0, end.index + end[0].length); if (first.length > 12 && closed(first)) return first; }
   return text;
 };
 // Chinese says as much in about half the characters (as on the detail page).

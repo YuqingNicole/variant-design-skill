@@ -1757,7 +1757,9 @@ test('the collections index shows every collection with a picture of its own, af
   const html=await(await request.get(`${prefix}/collections`)).text();await page.goto(`${prefix}/collections`);await hydrated(page);
   const pictures=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map(l=>{const m=l.querySelector('.collection-cover :is(img,video)');return m?.getAttribute('poster')??m?.getAttribute('src')??''}));
   expect(pictures.length).toBeGreaterThan(20);expect(pictures.every(Boolean)).toBe(true);expect(new Set(pictures).size,prefix).toBe(pictures.length);
-  expect(html.match(/class="collection-cover/g)).toHaveLength(pictures.length);
+  // The static page, read without running it: the same pictures, before hydration can change any.
+  const served=await page.evaluate(h=>[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('.collection-works .collection-cover :is(img,video)')].map(m=>m.getAttribute('poster')??m.getAttribute('src')??''),html);
+  expect(served,prefix).toHaveLength(pictures.length);expect(new Set(served).size,prefix).toBe(served.length);
  }
 });
 

@@ -58,6 +58,9 @@ test('a card note is one whole statement: the idea without its label, a sentence
   assert.equal(cardIdea('A folded letter reads \'Reading isn\'t dead. It moved.\' over the type. More.', 'en'), "A folded letter reads 'Reading isn't dead. It moved.' over the type.");
   assert.equal(cardIdea('"Revenue around the clock." in a serif above two buttons. More.', 'en'), '"Revenue around the clock." in a serif above two buttons.');
   assert.equal(cardIdea(`A wordmark → an input “Even a random thought →” → ${'a row of cards, '.repeat(9)}`, 'en'), 'A wordmark → an input “Even a random thought →”');
+  assert.equal(cardIdea('He calls it ‘Small. Quiet. It’s his.’ and keeps it on one line. More.', 'en'), 'He calls it ‘Small. Quiet. It’s his.’ and keeps it on one line.');
+  // An opening word or two says nothing alone, so the next sentence stays with it.
+  assert.equal(cardIdea('Wordless. A boy is led through a town by a dog. More.', 'en'), 'Wordless. A boy is led through a town by a dog.');
   const step = 'a serif headline over a hand-drawn night sky with mountains and a bullet train', long = [step, step, step].join(' → ');
   assert.equal(cardIdea(long, 'en'), step[0].toUpperCase() + step.slice(1));
   assert.equal(cardIdea(`A looping animation that swaps through eight app icons: ${'a soft blob, '.repeat(12)}a ghost`, 'en'), 'A looping animation that swaps through eight app icons');
