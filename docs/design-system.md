@@ -581,7 +581,7 @@
 
 ### 12.23 文章和指南：一条左边缘，一种读法（2026-12-27）
 
-范围：`/docs/<文章>` 和 `/guides/<指南>`，共用 `GuidesPage.tsx`；样式是 `content-pages.css` 里的 `.article`。安装页（`/docs/install`）和更新记录仍用 `.docs-layout`，没有改。
+范围：`/docs/<文章>` 和 `/guides/<指南>`，共用 `GuidesPage.tsx`；样式是 `content-pages.css` 里的 `.article`。安装页（`/docs/install`，`DocsGuide.tsx`）2026-12-27 起也用这种读法，见 12.25；更新记录仍用 `.docs-layout`。
 
 - **页顶**：面包屑（所在目录 / 发布日期，13px）、标题、一段回答，上方约 24px。标题 48px 字重 200，手机 32px。
 - **左边缘**：面包屑、标题、回答、章节标题和正文的 x 相同（1440 宽是 396px）。目录在左边 220px 一栏，滚动时停在顶部。
@@ -605,4 +605,17 @@
 - **页尾**：所有合集（四列，手机两列），然后一行说明和一个安装链接。页脚不显示收尾语，见 12.13。
 - **合集目录**：同样的页顶和三列卡片，没有名称栏（整页就是列表）。每个合集取它自己排序里第一件图片还没用过的作品做封面，所以没有重复。
 - **测试**：`website/scripts/collections.test.mjs`（评语、分组、封面）、`tests/landing.spec.mjs` 的「a collection shows whole pictures…」「the collections index shows…」、`tests/text-card.spec.mjs`。
+- **未验证**：Safari、Firefox、真机、屏幕阅读器。
+
+### 12.25 子页面小修（2026-12-27）
+
+- **安装页**：用 12.23 的 `.article`：面包屑、标题、开头和正文同一条左边缘，正文 18px 墨色（手机 17px），章节标题 32px（手机 24px），小节 24px（手机 20px）；窄屏目录收成「本页内容」。命令和指令仍在只读文本框里，16px 等宽；`field-sizing: content` 让文本框和内容一样高，不支持的浏览器用 `rows`。页尾和文章一样是 `.article-end`，页脚不显示收尾语（12.13）。
+- **页头 651–1160px**：英文页头原来在约 1140px 以下就超出页面（651px 宽时超出约 360px），中文在约 900px 以下超出。1160px 以下搜索框收成图标、链接间距 24px；1023px 以下链接自己占第二行，每个 44px 高。只有 CSS（`atmosphere.css`），所有页面共用；650px 以下仍是底部标签栏。
+- **视频详情**：宽屏右栏的笔记在栏内滚动，底边有 72px 淡出表示还有内容；滚到底时淡出落在最后一行下面的空白里，不盖住文字。YouTube 播放器下面的说明改用墨色底上的浅色字，画面在台面里上下居中。
+- **选中的标签**：视频页的类型标签和更新记录的筛选，选中时只有墨色文字和下划线，没有灰底，和首页分类一致。
+- **没有画面的 YouTube 视频**：视频被设为私享或删除后，YouTube 返回一张 120px 宽的灰色占位图。`YouTubeThumb` 看到这个宽度就改用文字卡片。
+- **Behance 封面**：窄于 1400px 的图没有 `1400_webp`，Behance 会给灰色占位图。这类封面按 `hd` 收录，卡片取 `hd_webp`。
+- **`/about` 页脚**：页脚里的段落不再被这个页面的 `p` 规则清掉上边距，署名和下面一段之间恢复 24px，收尾语的说明也和其他页面一致。
+- **指南目录**：801px 以上两列，列距 64px，和文档目录一致。
+- **测试**：`tests/landing.spec.mjs`（安装页、标签、页脚、视频笔记、YouTube 占位图）、`tests/accounts.spec.mjs`（页头 651–1280px）、`website/scripts/inspiration-data.test.mjs`（Behance 封面）。
 - **未验证**：Safari、Firefox、真机、屏幕阅读器。

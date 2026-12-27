@@ -131,6 +131,9 @@ test('a portfolio record that does not hold together is refused, and cards ask t
     { ...post, cover: { ...post.cover, url: 'https://evil.example/x.png' } }, { ...post, cover: { ...post.cover, width: 0 } }, { ...post, cover: undefined }])
     assert.equal(isPortfolioPost(bad), false, JSON.stringify(bad));
   assert.equal(portfolioCard(post), 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1d9a25245685841.6ac51de4a77c0.png');
+  // Behance has no 1400 copy of an image narrower than that; its cover is stored at `hd` and asks for the copy of that size.
+  assert.equal(portfolioCard({ ...post, cover: { url: 'https://mir-s3-cdn-cf.behance.net/project_modules/hd/5a4bb4259370847.6b104c280303e.png', width: 1080, height: 1920 } }), 'https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/5a4bb4259370847.6b104c280303e.png');
+  for (const i of items) if (i.portfolio?.platform === 'behance' && i.portfolio.cover.width < 1400) assert.doesNotMatch(portfolioCard(i.portfolio), /\/1400_webp\//, i.id);
   const shot = { platform: 'dribbble', id: '27695917', maker: 'B', makerUrl: 'https://dribbble.com/b', cover: { url: 'https://cdn.dribbble.com/userupload/48892584/file/1e20974cc13a6586ba413dd200819d7c.png?resize=1600x1200', width: 1600, height: 1200 } };
   assert.equal(isPortfolioPost(shot), true); assert.equal(portfolioMatches(shot, 'https://dribbble.com/shots/27695917-Auren-Branding-Product-Art-Direction'), true);
   assert.equal(portfolioCard(shot), 'https://cdn.dribbble.com/userupload/48892584/file/1e20974cc13a6586ba413dd200819d7c.png?format=webp&resize=800x600&vertical=center');

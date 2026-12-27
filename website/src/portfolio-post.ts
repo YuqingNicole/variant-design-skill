@@ -12,7 +12,8 @@ type Spec={name:Localized;id:RegExp;page:RegExp;profile:RegExp;cover:RegExp;card
 // platform's image host. `card` and `large` are the platform's own resized copies of the cover (Dribbble resizes and serves WebP from its
 // CDN, Behance keeps a WebP copy of each module), so a card does not download a 2 MB PNG; a platform without one gets the stored address.
 const query=(url:string,params:Record<string,string>)=>{const u=new URL(url);u.search='';for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);return u.href};
-const behanceWebp=(url:string)=>url.replace(/\/project_modules\/[^/]+\//,'/project_modules/1400_webp/').replace(/\/projects\/[^/]+\//,'/projects/max_808_webp/');
+// Behance makes no 1400 copy of a narrower image and answers with its grey placeholder; such a cover is stored at `hd`, its own size.
+const behanceWebp=(url:string)=>url.replace(/\/project_modules\/([^/]+)\//,(_,size)=>`/project_modules/${size==='hd'?'hd':'1400'}_webp/`).replace(/\/projects\/[^/]+\//,'/projects/max_808_webp/');
 const figmaWidth=(width:number)=>(url:string)=>url.replace(/\/cdn-cgi\/image\/[^/]+\//,`/cdn-cgi/image/format=auto,quality=auto,width=${width}/`);
 export const PORTFOLIO_PLATFORMS:Record<PortfolioPlatform,Spec>={
  dribbble:{name:{zh:'Dribbble',en:'Dribbble'},id:/^\d{5,10}$/,page:/^https:\/\/dribbble\.com\/shots\/(\d{5,10})(?:-[A-Za-z0-9-]+)?$/,profile:/^https:\/\/dribbble\.com\/[A-Za-z0-9_-]+$/,cover:/^https:\/\/cdn\.dribbble\.com\/userupload\/\d+\/file\/[^?#]+(?:\?[^#]*)?$/,

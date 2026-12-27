@@ -36,6 +36,39 @@ test('the install page opens with what the skill does and that every step can be
   await page.goto(route);await expect(page.locator('.docs-pitch p'),route).toHaveText(lines);
  }
 });
+test('the install page reads like an article: one left edge, the article sizes, whole commands and one ending',async({page})=>{
+ for(const route of ['/docs/install','/zh/docs/install'])for(const width of [1440,390]){
+  const phone=width===390,at=`${route} ${width}`;await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);await page.evaluate(()=>document.fonts.ready);
+  const m=await page.evaluate(()=>{const of=s=>{const e=document.querySelector(s),c=getComputedStyle(e);return{left:Math.round(e.getBoundingClientRect().left),size:parseFloat(c.fontSize),color:c.color}};
+   return{all:['.article-crumb','.article h1','.docs-pitch p','.article section h2','.article section>p','.docs-install textarea','.docs-install h3','.article-end'].map(of),cut:[...document.querySelectorAll('.docs-install textarea')].filter(t=>t.scrollHeight>t.clientHeight+1).length}});
+  expect(new Set(m.all.map(e=>e.left)).size,`${at} ${m.all.map(e=>e.left)}`).toBe(1);
+  expect(m.all.slice(1,5).map(e=>e.size),at).toEqual(phone?[32,17,24,17]:[48,18,32,18]);expect([m.all[2].color,m.all[4].color],at).toEqual([m.all[1].color,m.all[1].color]);
+  expect(m.cut,`${at} commands cut`).toBe(0);
+  await expect(page.locator('.article-side')).toBeVisible({visible:!phone});await expect(page.locator('.article-contents')).toBeVisible({visible:phone});
+  await expect(page.locator('.site-footer-cta')).toBeHidden();await expect(page.locator('.content-closing')).toHaveCount(0);
+ }
+});
+// Small items (docs/design-system.md 12.25).
+test('the selected tab on the videos page and the changelog is a line, not a block, and /about keeps the footer gap',async({page})=>{
+ for(const [route,tab] of [['/browse/videos','.insp-types'],['/changelog','.changelog-filters']]){
+  await page.goto(route);await hydrated(page);const s=await page.locator(`${tab} button[aria-pressed=true]`).evaluate(b=>{const c=getComputedStyle(b);return[c.backgroundColor,c.borderBottomColor===c.color]});expect(s,route).toEqual(['rgba(0, 0, 0, 0)',true]);
+ }
+ for(const route of ['/docs','/about']){await page.goto(route);await hydrated(page);expect(await page.locator('.site-footer-pitch').evaluate(p=>p.getBoundingClientRect().top-document.querySelector('.site-footer-brand').getBoundingClientRect().bottom),route).toBeCloseTo(24,0)}
+});
+test('video notes fade at the bottom edge while there is more, and show their last line whole at the end',async({page})=>{
+ await page.setViewportSize({width:1280,height:720});const id=readLibrary().items.find(i=>i.id.startsWith('x-shfred0-')).id;await page.goto(`/inspiration/${id}`);await hydrated(page);
+ const body=page.locator('.insp-side-body');expect(await body.evaluate(b=>b.scrollHeight>b.clientHeight)).toBe(true);
+ expect(await body.evaluate(b=>{const a=getComputedStyle(b,'::after');return[a.position,a.pointerEvents,a.backgroundImage.includes('gradient')]})).toEqual(['sticky','none',true]);
+ // At the end the 72px fade starts no higher than the end of the last block.
+ expect(await body.evaluate(b=>{b.scrollTop=b.scrollHeight;const last=[...b.children].filter(e=>e.getBoundingClientRect().height).at(-1).getBoundingClientRect().bottom;return b.getBoundingClientRect().bottom-72-last})).toBeGreaterThanOrEqual(-1);
+});
+test('a YouTube video that is private or gone shows its text card, not YouTube\'s grey placeholder',async({page})=>{
+ // YouTube answers with a 120x90 picture and status 404; browsers draw it all the same.
+ await page.route('https://i.ytimg.com/**',r=>r.fulfill({status:404,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90"/>'}));
+ const video=readLibrary().items.find(i=>i.kind==='youtube-video');await page.goto(`/browse/videos?q=${encodeURIComponent(video.name)}`);await hydrated(page);
+ const card=page.locator(`.insp-card:has(a[href$="/inspiration/${video.id}"])`).first();await card.scrollIntoViewIfNeeded();
+ await expect(card.locator('.insp-yt-frame')).toHaveCount(0);await expect(card).toContainText(video.name);
+});
 for(const route of ['/docs','/docs/install','/docs/check-ai-generated-ui-before-you-ship','/guides/compare-design-directions','/sponsor','/privacy'])test(`${route} keeps a consistent type and color scale in both languages`,async({page},info)=>{
  await page.emulateMedia({reducedMotion:'reduce'});const samples=[];
  for(const language of ['zh','en'])for(const width of [320,390,1440]){

@@ -284,6 +284,19 @@ test('a failed inquiry keeps the form and offers GitHub; the hidden field stops 
 
 // Review H1 (2026-12-14): the phone header with Sign in, and with the signed-in avatar, fits every common phone width in both
 // languages: no sideways panning, and the language link and the account button stay on screen.
+// Between the phone's tab bar and a full desktop (docs/design-system.md 12.25): the English row used to run up to 360px past the page.
+test('the header stays inside the page from 651 to 1280px, in both languages',async({page})=>{
+ for(const url of ['/','/zh','/about','/docs','/browse/videos','/pricing']){
+  await page.setViewportSize({width:1280,height:844});await page.goto(base+url);await expect(page.locator('.site-nav .site-account')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
+  // The dev server shows the Cases link, which production leaves out (case-visibility.ts); measure the production row.
+  await page.addStyleTag({content:'.site-nav-links a[href$="/cases"]{display:none!important}'});
+  for(const width of [651,700,800,801,900,1000,1023,1024,1100,1160,1161,1200,1280]){
+   await page.setViewportSize({width,height:844});
+   const over=await page.evaluate(()=>{const n=document.querySelector('.site-nav').getBoundingClientRect();return [document.documentElement.scrollWidth-innerWidth,Math.max(...[...document.querySelectorAll('.site-nav-links a,.site-nav-end>*')].map(e=>Math.round(e.getBoundingClientRect().right-n.right)))]});
+   expect(over[0],`${url} ${width}px`).toBeLessThanOrEqual(0);expect(over[1],`${url} ${width}px`).toBeLessThanOrEqual(0);
+  }
+ }
+});
 test('the phone header fits signed out and signed in, from 360 to 430px, in both languages',async({page})=>{
  test.setTimeout(240000);
  for(const state of ['signed out','signed in'])for(const url of ['/zh','/','/zh/sponsor','/skills','/zh/privacy','/submit','/zh/nope-xyz','/nope-xyz']){

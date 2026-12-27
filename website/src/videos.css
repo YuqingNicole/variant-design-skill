@@ -67,6 +67,8 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
 .inspiration-page .insp-screen .insp-stage{position:relative;flex:1 1 auto;min-width:0;height:100%;background:var(--stage-ink);color:var(--stage-text);border-radius:0;overflow:hidden}
 .inspiration-page .insp-screen .insp-stage>.insp-vcard-media,.inspiration-page .insp-screen .insp-stage>.insp-yt-frame,.inspiration-page .insp-screen .insp-stage>.yt-embed,.inspiration-page .insp-screen .insp-stage>.pv-embed,.inspiration-page .insp-screen .insp-stage>.pf-shot,.inspiration-page .insp-screen .insp-stage>.x-post{position:absolute;inset:0;width:100%;height:100%}
 .inspiration-page .insp-screen .insp-stage video.insp-vcard-media,.inspiration-page .insp-screen .insp-stage img.insp-vcard-media{object-fit:contain;border-radius:0;background:var(--stage-ink);max-width:none;aspect-ratio:auto}
+/* The player's caption sits on the ink stage, so it takes the stage's text colour. */
+.inspiration-page .insp-screen .insp-stage>.yt-embed{align-content:center}.inspiration-page .insp-screen .insp-stage>.yt-embed figcaption{padding-inline:var(--space-4);color:var(--stage-text)}
 .inspiration-page .insp-stage-note{position:absolute;left:var(--space-4);bottom:var(--space-4);right:var(--space-4);margin:0;font-size:14px;line-height:1.6;color:var(--stage-text)}
 .inspiration-page .insp-stage-note a{color:var(--stage-text);text-underline-offset:3px}
 .inspiration-page .insp-screen .insp-side{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;border-left:1px solid var(--site-line)}
@@ -86,6 +88,9 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
 .inspiration-page .insp-screen .insp-tools-end .insp-copy-fallback{order:1;min-width:0;white-space:normal}
 .inspiration-page .insp-screen .insp-copy-fallback input{width:min(100%,360px);height:32px;padding:0 var(--space-2);border:1px solid var(--site-line);border-radius:var(--radius-control);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:14px}
 .inspiration-page .insp-screen .insp-side-body{min-height:0;overflow-y:auto;padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5)}
+/* The notes scroll beside the video, often with no scrollbar shown. A fade stays at the bottom edge while there is more, and at the
+   end it rests in the empty space under the last line, so it never covers text there. */
+.inspiration-page .insp-screen .insp-side-body::after{content:"";position:sticky;bottom:calc(var(--space-5) * -1);flex:none;height:72px;margin:calc(var(--space-5) * -1) 0 calc(var(--space-5) * -1);background:linear-gradient(transparent,var(--site-paper));pointer-events:none}
 .inspiration-page .insp-screen .insp-detail-notes{min-width:0;display:flex;flex-direction:column}
 .inspiration-page .insp-screen dl{margin:var(--space-4) 0 0;font-size:14px;line-height:1.6}
 .inspiration-page .insp-screen dt{margin-top:var(--space-4)}
@@ -106,6 +111,7 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
  .inspiration-page .insp-screen .insp-stage{height:auto;min-height:0;background:var(--stage-ink)}
  .inspiration-page .insp-screen .insp-stage>.insp-vcard-media,.inspiration-page .insp-screen .insp-stage>.insp-yt-frame,.inspiration-page .insp-screen .insp-stage>.yt-embed,.inspiration-page .insp-screen .insp-stage>.pv-embed,.inspiration-page .insp-screen .insp-stage>.pf-shot,.inspiration-page .insp-screen .insp-stage>.x-post{position:static;height:auto}
  .inspiration-page .insp-screen .insp-stage video.insp-vcard-media,.inspiration-page .insp-screen .insp-stage img.insp-vcard-media{width:100%;aspect-ratio:var(--ar,1.78);max-height:72vh;margin-inline:auto;object-fit:contain}
+ .inspiration-page .insp-screen .insp-side-body::after{display:none}
  .inspiration-page .insp-screen .insp-side-body{order:2;overflow:visible;padding:var(--space-5) var(--space-4) var(--space-7)}
  .inspiration-page .insp-stage-note{position:static;padding:var(--space-3) var(--space-4)}
 }
