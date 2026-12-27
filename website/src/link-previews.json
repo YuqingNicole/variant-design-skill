@@ -9,13 +9,15 @@
     "height": 630
   },
   "raycast": {
-    "image": "https://www.raycast.com/opengraph-image-pwu6ef.png?opengraph-image.1f-98etzkaz5s.png",
     "title": "Raycast - Your shortcut to everything",
     "description": "A collection of powerful productivity tools all within an extendable launcher.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/raycast-12e17029",
+    "capture": "2026-12-27",
+    "source": "https://www.raycast.com/opengraph-image-pwu6ef.png?opengraph-image.1f-98etzkaz5s.png"
   },
   "resend": {
     "image": "https://resend.com/static/cover.jpg",
@@ -232,11 +234,15 @@
     "height": 627
   },
   "gregor-collienne": {
-    "image": "https://gregorcollienne.com/wp-content/themes/fstheme/assets/img/logo-symbole.svg",
     "title": "Gregor Collienne - Overview",
     "description": "Photographer working mainly in portrait,lifestyle, and commercial photography, either for advertising agencies ordirect clients of any size.",
     "lang": "en-US",
-    "fetchedAt": "2026-11-13"
+    "fetchedAt": "2026-11-13",
+    "image": "/covers/gregor-collienne-3512dc62",
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-27",
+    "source": "https://gregorcollienne.com/wp-content/themes/fstheme/assets/img/logo-symbole.svg"
   },
   "harry-atkins": {
     "image": "https://harryjatkins.com/share.jpg",
@@ -680,13 +686,15 @@
     "height": 630
   },
   "sentry": {
-    "image": "https://sentry.io/_astro/home-hero-meta.DJDejDMD.webp",
     "title": "Application Performance Monitoring & Error Tracking Software",
     "description": "Application performance monitoring for developers & software teams to see errors clearer, solve issues faster & continue learning continuously. Get started at sentry.io.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/sentry-f1c63ce4",
+    "capture": "2026-12-27",
+    "source": "https://sentry.io/_astro/home-hero-meta.DJDejDMD.webp"
   },
   "hume": {
     "image": "https://www.hume.ai/opengraph-image.jpg",
@@ -752,11 +760,15 @@
     "height": 1260
   },
   "magicspoon": {
-    "image": "https://magicspoon.com/cdn/shop/t/667/assets/og-image.jpg?v=227282",
     "title": "High Protein, Keto-Friendly, 0g Sugar Cereal | Magic Spoon Cereal",
     "description": "Magic Spoon is high-protein, keto-friendly, gluten-free cereal with 0g of sugar. Available in Cocoa, Frosted, Blueberry, Peanut Butter and Cinnamon.",
     "lang": "en",
-    "fetchedAt": "2026-11-13"
+    "fetchedAt": "2026-11-13",
+    "image": "/covers/magicspoon-13997ecc",
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-27",
+    "source": "https://magicspoon.com/cdn/shop/t/667/assets/og-image.jpg?v=227282"
   },
   "olipop": {
     "image": "https://cdn.shopify.com/s/files/1/0034/6610/0806/files/Website_-_Social_-_Share_-_V1.png?v=1639521624",
@@ -1038,13 +1050,15 @@
     "fetchedAt": "2026-12-02"
   },
   "waterworksproject": {
-    "image": "https://www.datocms-assets.com/150336/1738241570-waterworks_og.png?auto=format&fit=max&w=1200",
     "title": "Waterworks",
     "description": "Initiated by Field Records, Waterworks is an installation project covering Dutch waterworks developed across Japan during the Meiji era.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/waterworksproject-b242499a",
+    "capture": "2026-12-27",
+    "source": "https://www.datocms-assets.com/150336/1738241570-waterworks_og.png?auto=format&fit=max&w=1200"
   },
   "uff-cfda": {
     "image": "https://images.prismic.io/cfda-vogue/ajl_dVbRV8_QfvMK_2400x1260.png?w=1200&h=630&q=80&fit=crop",
@@ -1119,13 +1133,15 @@
     "fetchedAt": "2026-12-02"
   },
   "raycast-ios": {
-    "image": "https://www.raycast.com/ios/opengraph-image-19nkdy.jpg?opengraph-image.3pahz883z3kdu.jpg",
     "title": "Raycast for iOS: AI Chat, Notes and Keyboard for iPhone",
     "description": "Raycast on your iPhone: AI Chat and Commands, Notes, Snippets, Quicklinks and a keyboard with AI dictation, synced with your Mac.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/raycast-ios-cf288211",
+    "capture": "2026-12-27",
+    "source": "https://www.raycast.com/ios/opengraph-image-19nkdy.jpg?opengraph-image.3pahz883z3kdu.jpg"
   },
   "linear-changelog": {
     "image": "https://linear.app/api/og/generic?title=Changelog&v=5",
@@ -1558,11 +1574,15 @@
     "fetchedAt": "2026-12-24"
   },
   "tree-arecibo": {
-    "image": "https://tree.arecibo.studio/link-preview.jpg",
     "title": "Turn your words into a tree",
     "description": "Type a few words and spin them into a tree. Make, print and share your own poster.",
     "lang": "en",
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-24",
+    "image": "/covers/tree-arecibo-f7b27033",
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-27",
+    "source": "https://tree.arecibo.studio/link-preview.jpg"
   },
   "meysammotazedi": {
     "image": "https://framerusercontent.com/assets/jqNT6M8IHg9QXDd3dtQAjDDFV0.png",
@@ -1592,13 +1612,15 @@
     "fetchedAt": "2026-12-26"
   },
   "dontdodrugs": {
-    "image": "https://res.cloudinary.com/dlx4muqzx/image/upload/v1782998523/homepage_OG_umqzvy.webp",
     "title": "Don't Do Drugs Ltd.",
     "description": "They build your website to close a ticket. We build it to leave a mark. Don't Do Drugs Studio engineers striking web design and custom development.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-27"
+    "fetchedAt": "2026-12-27",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/dontdodrugs-11cc1f4b",
+    "capture": "2026-12-27",
+    "source": "https://res.cloudinary.com/dlx4muqzx/image/upload/v1782998523/homepage_OG_umqzvy.webp"
   },
   "tar": {
     "image": "https://www.tar.com/opengraph-image.png?opengraph-image.3t55lozcl_d5a.png",

@@ -1,6 +1,6 @@
 import type { Localized } from './i18n/localized';
 // An AI creative video kept on a platform other than X, YouTube or Threads (2026-11-30; research in
-// docs/research/2026-11-30-video-sources.md). Nothing is hosted or rehosted here. The card shows the platform's own poster
+// docs/research/2026-11-30-video-sources.md). The video is not hosted here. The card shows our copy of the platform's poster, from the
 // address when one is stable enough to store (Vimeo's, Bilibili's), otherwise a text card. The detail loads the platform's official player
 // only when the visitor asks for it. A platform with no official embed (Xiaohongshu) gets the poster and a link out.
 // This module is in the home's script, so it holds only identity, names and addresses; the player is PlatformPlayer.tsx (detail-media.ts).

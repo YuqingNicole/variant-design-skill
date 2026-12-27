@@ -1,11 +1,11 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
-import { proxied } from './image-proxy';
+import { own, sized } from './image-proxy';
 // The video of a shared X post, streamed from video.twimg.com (address read by scripts/x-media.mjs; reference-library.ts
 // hands each card its record) and played
-// muted on a loop while on screen. Nothing is hosted here; if X refuses or the file is gone, the poster stays,
-// and if the poster cannot load either the caller's fallback replaces the card. The poster is tried through the
-// image service first (reachable where pbs.twimg.com is not), then from X directly. A record without `video` is one picture of a
-// photo post (scripts/x-media.mjs): it shows as that picture, through the same poster sources, with no player. In the feed the
+// muted on a loop while on screen. The video is not hosted here; if X refuses or the file is gone, the poster stays,
+// and if the poster cannot load either the caller's fallback replaces the card. The poster is
+// our own copy (image-proxy.ts), or X's file where we have none. A record without `video` is one picture of a
+// photo post (scripts/x-media.mjs): it shows as that picture, from the same poster, with no player. In the feed the
 // picture is lazy, so React does not add a head preload for every card (landing test 'does not preload every avatar').
 // `feed` is the smallest file X offers, which feed cards loop on phones (scripts/x-media.mjs); wider screens and the player with
 // controls stream `video` (the small file is visibly soft in a 300px card on a 2x screen).
@@ -42,14 +42,11 @@ export function XVideo({media,alt='',fallback,controls=false,lead=false,onFail,o
  const [playing,setPlaying]=useState(false),[stalled,setStalled]=useState(false),[still,setStill]=useState(false);
  useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>setStill(m.matches||lean());sync();m.addEventListener('change',sync);return()=>m.removeEventListener('change',sync)},[]);
  const fail=()=>{setFailed(true);onFail?.()};
- // Poster sources in order: the image service resizing X's original (reachable where pbs.twimg.com is not), then X's own
- // small WebP directly; past the last one the fallback shows.
- // A lead (feed-groups.ts) is about 730px wide, so it asks for the next size up; every other card keeps the small one.
- const viaService=proxied(media.poster,lead?1280:640),direct=sizedPoster(media.poster,lead?'medium':'small');const sources=viaService===media.poster?[direct]:[viaService,direct];
- const [tries,setTries]=useState(0);const at=Math.min(tries,sources.length-1),poster=sources[at],posterFailed=tries>=sources.length;
- // The probe and the <img> can both fail on one source; either moves past it once, never twice.
- const next=()=>setTries(t=>t<=at?at+1:t);
- // <video poster> reports no load error, so each source is probed on its own (the browser reuses the response).
+ // Our own copy, or X's own WebP when we have none; if it fails the fallback shows.
+ // A lead (feed-groups.ts) is about 730px wide and a detail wider still, so they ask for the next size up; every other card keeps the small one.
+ const large=lead||controls,poster=own(media.poster)?sized(media.poster,large?1280:640):sizedPoster(media.poster,large?'medium':'small');
+ const [posterFailed,setPosterFailed]=useState(false),next=()=>setPosterFailed(true);
+ // <video poster> reports no load error, so it is probed on its own (the browser reuses the response).
  useEffect(()=>{if(posterFailed){onFail?.();return}let live=true;const img=new Image();img.referrerPolicy='no-referrer';img.onerror=()=>{if(live)next()};img.src=poster;return()=>{live=false;img.onerror=null}},[poster,posterFailed]);
  useEffect(()=>{const v=ref.current;if(!v)return;dropReferrer();
   // A feed card on a phone loops the small file; elsewhere, and in the player with controls, the larger one.

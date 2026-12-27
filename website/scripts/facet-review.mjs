@@ -1,6 +1,6 @@
 // A local page for the maintainer to review reference facets collection by collection: open the work, fix the values,
 // confirm. Confirming sets `status: "reviewed"` and today's `reviewedAt` in src/reference-facets.json; nothing else is
-// written. The server listens on localhost only; covers load from their sources (X, the sites' own previews), as on the site. Collections go public once six members are reviewed (src/collections.ts).
+// written. The server listens on localhost only; covers load from their sources (X, the sites' own previews); a cover that is our screenshot comes from public/covers. Collections go public once six members are reviewed (src/collections.ts).
 // node website/scripts/facet-review.mjs [--port 4800]   (or `npm run review:facets --prefix website`)
 import fs from 'node:fs';
 import http from 'node:http';
@@ -37,7 +37,7 @@ function state() {
   const collections = collectionsModule.collections.map(c => { const s = collectionsModule.collectionState(c, facets, rows);
     return { slug: c.slug, short: c.short, title: c.title, members: s.members, reviewed: s.reviewed.length }; });
   const items = Object.fromEntries(rows.map(r => [r.id, { id: r.id, name: r.name, url: r.url, tag: r.tag, section: sectionsModule.sectionOf(r), focus: r.focus, application: r.application,
-    post: r.post?.text ?? null, cover: media[r.id]?.poster ?? previews[r.id]?.image ?? null, facets: facets[r.id] }]));
+    post: r.post?.text ?? null, cover: media[r.id]?.poster ?? (previews[r.id]?.capture ? `${previews[r.id].image}-640.webp` : previews[r.id]?.image) ?? null, facets: facets[r.id] }]));
   return { vocab, collections, items, minimum: collectionsModule.minimumReviewed, limit: facetsModule.facetLimit, styleGroup: Object.fromEntries(Object.keys(facetsModule.styles).map(v => [v, facetsModule.styleGroupOf(v)])) };
 }
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
@@ -47,6 +47,7 @@ export function server() {
     const send = (code, body, type = 'application/json') => { res.writeHead(code, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store' }); res.end(type === 'application/json' ? JSON.stringify(body) : body); };
     if (req.method === 'GET' && req.url === '/') return send(200, page, 'text/html');
     if (req.method === 'GET' && req.url === '/api/state') return send(200, state());
+    if (req.method === 'GET' && /^\/covers\/[\w.-]+\.webp$/.test(req.url)) { const file = new URL(`../public${req.url}`, import.meta.url); if (!fs.existsSync(file)) return send(404, { ok: false }); res.writeHead(200, { 'content-type': 'image/webp' }); return res.end(fs.readFileSync(file)); }
     if (req.url === '/favicon.ico') { res.writeHead(204); return res.end(); }
     if (req.method === 'POST' && req.url === '/api/review') {
       // JSON only: a page elsewhere can send a plain-text POST to localhost without a preflight, but not this.

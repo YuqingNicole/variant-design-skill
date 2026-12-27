@@ -25,6 +25,11 @@ cd "$WORK"
 
 node website/scripts/youtube-discovery.mjs ${GROUPS_ARG:+--groups "$GROUPS_ARG"}
 OUT="$(mktemp)"; node website/scripts/youtube-publish.mjs --limit "$LIMIT" | tee "$OUT"
+# The throwaway worktree has no node_modules; covers.mjs needs sharp.
+npm ci --prefix website --silent --no-audit --no-fund
+# Our own copies of the new entries' pictures, pushed to YuqingNicole/variant-design-media (docs/covers.md) with this machine's git
+# login. A failure does not stop the job: the cards load their pictures from the source, and the next run tries again.
+node website/scripts/covers.mjs --publish 2>&1 | tee -a "$OUT"
 node --test website/scripts/inspiration-data.test.mjs website/scripts/screening-rubric.test.mjs website/scripts/youtube-discovery.test.mjs website/scripts/youtube-publish.test.mjs
 
 if git diff --quiet; then echo "Nothing to publish this week."; git branch -D "$BRANCH" >/dev/null 2>&1 || true; exit 0; fi

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Reads each reference's own link preview: the og:/twitter: title, description and image a site publishes so
 // that shared links unfurl. One request per link, like a chat app's unfurl; nothing else on the page is read.
-// We store only the image's address. On the site, Vercel fetches it and serves a resized copy, so each image host
-// must be listed in vercel.json `images.remotePatterns`; the CLI keeps that list in step.
-// Usage: node website/scripts/link-preview.mjs   (rewrites src/link-previews.json)
+// We store the image's address here; covers.mjs then makes our own resized copies of it, which is what the site shows.
+// A reference whose cover is our screenshot (`capture`, covers.mjs --capture) keeps it.
+// Usage: node website/scripts/link-preview.mjs   (rewrites src/link-previews.json; then run covers.mjs --publish)
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { fetchImageSize } from './image-size.mjs';
@@ -31,19 +31,6 @@ export function parseMeta(html, base) {
 }
 export const parsePreview = (html, base) => { const meta = parseMeta(html, base); return meta.image ? meta : null; };
 
-// The https image hosts of the previews, added to the existing remotePatterns (others are kept). Vercel accepts at most
-// 50 patterns, so once the list is full the hosts used by the most previews come first and the rest are left out: their
-// cards are resized through /api/thumb instead (src/image-proxy.ts, server/thumb.mjs), which answers only these preview addresses.
-export const imageHostCap = 50;
-export function withImageHosts(config, previews, cap = imageHostCap) {
-  const patterns = config.images?.remotePatterns ?? [];
-  const known = new Set(patterns.map(p => p.hostname));
-  const uses = {};
-  for (const p of Object.values(previews)) if (p.image?.startsWith('https://')) { const h = new URL(p.image).hostname; uses[h] = (uses[h] ?? 0) + 1; }
-  const added = Object.keys(uses).filter(h => !known.has(h)).sort((a, b) => uses[b] - uses[a] || a.localeCompare(b)).slice(0, Math.max(0, cap - patterns.length));
-  return { ...config, images: { ...config.images, remotePatterns: [...patterns, ...added.map(hostname => ({ protocol: 'https', hostname }))] } };
-}
-
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const source = fs.readFileSync(new URL('../src/inspiration-data.ts', import.meta.url), 'utf8');
   const from = source.indexOf('[', source.indexOf('export const inspirationItems = '));
@@ -52,6 +39,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const stored = JSON.parse(fs.readFileSync(new URL('../src/link-previews.json', import.meta.url), 'utf8'));
   const out = {}, today = new Date().toISOString().slice(0, 10);
   for (const i of items) {
+    if (stored[i.id]?.capture) { out[i.id] = stored[i.id]; continue; }
     try {
       const res = await fetch(i.url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; VariantDesignLinkPreview/1.0)', accept: 'text/html' }, signal: AbortSignal.timeout(15000) });
       const preview = res.ok ? parsePreview(await res.text(), res.url) : null;
@@ -62,6 +50,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } catch (e) { if (stored[i.id]) out[i.id] = stored[i.id]; console.error(`fail ${i.id} (${e.message})`); }
   }
   fs.writeFileSync(new URL('../src/link-previews.json', import.meta.url), `${JSON.stringify(out, null, 2)}\n`);
-  const vercel = new URL('../../vercel.json', import.meta.url);
-  fs.writeFileSync(vercel, `${JSON.stringify(withImageHosts(JSON.parse(fs.readFileSync(vercel, 'utf8')), out), null, 2)}\n`);
 }

@@ -1,4 +1,5 @@
 import { type CSSProperties, useState } from 'react';
+import { sized } from './image-proxy';
 import type { Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { formatLength } from './YouTubeEmbed';
@@ -12,7 +13,7 @@ const m={play:{zh:'播放',en:'Play'},notice:{zh:'点击播放后会从{p}加载
  open:{zh:'在{p}上观看',en:'Watch on {p}'},by:{zh:'作者',en:'Creator'}} satisfies Record<string,Localized>;
 export function PlatformPlayer({video,alt,title,url,locale}:{video:PlatformVideo;alt:string;title:string;url:string;locale:Locale}){const [playing,setPlaying]=useState(false),[failed,setFailed]=useState(false);
  const name=t(platformName(video),locale),l=(k:keyof typeof m)=>t(m[k],locale).replaceAll('{p}',locale==='zh'&&/^[A-Za-z]/.test(name)?` ${name} `:name).replace(/^ | (?=[，。：])|(?<=[，。：]) /g,''),src=platformEmbed(video,url),p=video.poster;
- const poster=p&&!failed?<img src={p.url} alt={alt} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<span className="pv-panel"><b>{name}</b><span>{title}</span></span>;
+ const poster=p&&!failed?<img src={sized(p.url,1280)} alt={alt} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<span className="pv-panel"><b>{name}</b><span>{title}</span></span>;
  return <figure className={`yt-embed pv-embed pv-${video.platform}`}>
   <div className="yt-embed-frame" style={{'--ar':platformRatio(video)} as CSSProperties}>{playing&&src
    ?<iframe src={src} title={`${title} — ${name}`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>

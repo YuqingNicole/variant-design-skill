@@ -5,6 +5,16 @@ Licensed under the MIT License (see LICENSE), except for the third-party files l
 Third-party files
 =================
 
+Covers of works in the inspiration library (not licensed)
+---------------------------------------------------------
+
+The site's build downloads images from https://github.com/YuqingNicole/variant-design-media
+into website/public/covers/. They are reduced copies of the previews, posters and
+avatars that the works' owners publish, and screenshots of their websites. They belong
+to their owners, are kept only to show each work next to its source on
+https://variantdesign.xyz, and are not covered by the MIT License. How to have one
+removed is in docs/covers.md.
+
 Impeccable design references (Apache License 2.0)
 -------------------------------------------------
 

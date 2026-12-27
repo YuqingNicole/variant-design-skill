@@ -61,7 +61,7 @@
 | Cookie | 站点代码里没有设置 cookie |
 | `localStorage` | `variant-inspiration-pack-v1`（用户的参考包和笔记，只在浏览器里）、`variant-heading-font`（标题字体选择）、`variant-language`、`variant-canvas-language`、`variant-canvas-project`、`variant-workspace-v2`（后三项属于 `/lab`） |
 | `sessionStorage` / `indexedDB` | `/lab` 画布使用 |
-| 第三方请求 | X 的视频和图片（`video.twimg.com`、`pbs.twimg.com`）和嵌入脚本（`platform.twitter.com`），X 可能记录这次访问；预览图经 Vercel 图片服务（`/_vercel/image`）从来源站取；字体是站内自带 |
+| 第三方请求 | X 的视频（`video.twimg.com`）和嵌入脚本（`platform.twitter.com`），X 可能记录这次访问；封面和头像是站内自带的缩小副本（`docs/covers.md`），少数没有副本的从来源站取；字体是站内自带 |
 | 匿名操作计数（2026-12-26 起） | 四种操作的每小时次数，按语言和路径合计，存在 Supabase；只发送操作名、语言和路径，没有访客标识（见 `docs/research/2026-12-26-anonymous-events.md`） |
 | 已有的说明 | 灵感页的"披露"一栏已经写了 X 记录访问和预览图来源 |
 

@@ -11,7 +11,7 @@ import type { Post } from './XPost';
 import type { ThreadPost } from './threads-post';
 import { detailMedia, loadDetailMedia } from './detail-media';
 import { XVideo } from './XVideo';
-import { sized, proxied } from './image-proxy';
+import { own, sized } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
@@ -56,7 +56,7 @@ export const viaOf=(item:Item)=>(item as Item&{via?:string}).via;
 // Three structural sketches per category, picked by id, so neighbouring cards do not repeat.
 const sketches:Record<string,number[]>={landing:[4,3,5],product:[6,5,7],flow:[3,4,3],motion:[5,4,6]};
 const variantOf=(id:string)=>[...id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%3;
-// Vercel shrinks each preview to the size it is shown at (vercel.json `images`). If that fails the original loads, then the analysis card.
+// A preview is our own resized copy (image-proxy.ts), or the original where we have none. If it fails, the analysis card shows.
 // Interface copy, one entry per message (RFC-005 §3.2). Formatters take the values they interpolate.
 // The home claim emphasises one word (docs/design-system.md §3): italic in English, the regular weight among thin Chinese.
 const marked=(text:string,word:string,language:Locale)=>{const i=text.indexOf(word);return i<0?text:<>{text.slice(0,i)}<em data-lang={language}>{word}</em>{text.slice(i+word.length)}</>};
@@ -98,13 +98,13 @@ export const altOf=(item:Drawn,locale:Locale)=>coverAlt(item,t(item.focus,locale
 const rightsLabel=(item:Drawn,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
 export const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
 // `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `lead`: the picture is about
-// 730px wide on a desktop, so the browser may choose the larger of the two sizes Vercel makes (the detail uses that one too).
+// 730px wide on a desktop, so the browser may choose the larger of our two sizes (the detail uses that one too).
 type Cover={item:Drawn;locale:Locale;feed?:boolean;lead?:boolean};
 const leadSizes='(max-width:650px) calc(100vw - 32px), (max-width:1376px) 56vw, 730px';
-export function Thumb({item,locale,feed,lead}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [tries,setTries]=useState(0),[loaded,setLoaded]=useState(false),[ratio,setRatio]=useState('');
+export function Thumb({item,locale,feed,lead}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false),[ratio,setRatio]=useState('');
  const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>;
  if(post)return <div className="insp-thumb insp-thumb-post" aria-hidden="true"><small className="insp-thumb-tag">{post.author} @{post.handle} · {post.date}</small><b lang={post.lang}>{cardPost(post.text)}</b></div>;
- if(preview&&tries<2)return <div className="insp-thumb insp-thumb-media" data-loaded={loaded} aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img srcSet={lead&&!tries?[640,1280].map(w=>`${sized(preview.image,w)} ${w}w`).join(', '):undefined} sizes={lead&&!tries?leadSizes:undefined} src={tries?preview.image:sized(preview.image,640)} alt={altOf(item,locale)} loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`);setLoaded(true)}} onError={()=>setTries(t=>t+1)}/></div>;
+ if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" data-loaded={loaded} aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img srcSet={lead&&own(preview.image)?([640,1280] as const).map(w=>`${sized(preview.image,w)} ${w}w`).join(', '):undefined} sizes={lead&&own(preview.image)?leadSizes:undefined} src={sized(preview.image,640)} alt={altOf(item,locale)} loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`);setLoaded(true)}} onError={()=>setFailed(true)}/></div>;
  if(!preview&&isSite(item))return <TextCard item={item} locale={locale}/>;
  return <AnalysisCard item={item} locale={locale} feed={feed} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
 // A reference's picture in a grid: its video, its YouTube thumbnail, or its link preview, falling back to the analysis card. Collection pages reuse it.
@@ -387,7 +387,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
     <a className={`insp-card-open${media||yt||pv?.poster||pf?' insp-vcard-open':''}${fills(media)||yt||fills(pv?.poster)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} style={{viewTransitionName:open?.mode==='modal'&&open.id===item.id?'none':`ref-${item.id}`}} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
      {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} lead={lead!==undefined}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
-     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={proxied(media.avatar,640)} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{const i=e.currentTarget;if(media.avatar&&i.dataset.direct!==''&&i.getAttribute('src')!==media.avatar){i.dataset.direct='';i.src=media.avatar}else i.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
+     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
       {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
       {technique&&<span className="insp-how"><i>{l('technique')}</i><span>{technique}</span></span>}</span></span>
     </a>
