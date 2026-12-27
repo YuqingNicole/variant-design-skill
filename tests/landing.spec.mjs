@@ -36,7 +36,7 @@ test('the install page opens with what the skill does and that every step can be
   await page.goto(route);await expect(page.locator('.docs-pitch p'),route).toHaveText(lines);
  }
 });
-for(const route of ['/docs','/docs/install','/sponsor','/privacy'])test(`${route} keeps a consistent type and color scale in both languages`,async({page},info)=>{
+for(const route of ['/docs','/docs/install','/docs/check-ai-generated-ui-before-you-ship','/guides/compare-design-directions','/sponsor','/privacy'])test(`${route} keeps a consistent type and color scale in both languages`,async({page},info)=>{
  await page.emulateMedia({reducedMotion:'reduce'});const samples=[];
  for(const language of ['zh','en'])for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});await page.goto((language==='en'?'':'/zh')+route);await expect(page.locator('footer')).toBeAttached();await page.evaluate(()=>document.fonts.ready);
@@ -809,6 +809,54 @@ test('pages read without JavaScript, guides render in both languages, and unknow
   expect(await (await request.get('/sitemap.xml')).text()).toContain('/guides/undo-ai-design-changes</loc>');
 });
 
+// Articles and guides (docs/design-system.md 12.23).
+test('an article reads down one left edge with its title above its sections, in the site mono, and ends on what to read next', async ({ page }) => {
+  for (const [route, base, next, install] of [['/docs/check-ai-generated-ui-before-you-ship', '/docs', ['/docs/motion-rules-for-ai-generated-ui', '/docs/measure-layout-shift-in-ai-built-pages'], '/docs/install'], ['/zh/guides/compare-design-directions', '/zh/guides', ['/zh/guides/undo-ai-design-changes', '/zh/guides/avoid-generic-ai-ui'], '/zh/docs/install']]) {
+    for (const width of [1440, 390]) {
+      const phone = width === 390, at = `${route} ${width}px`;
+      await page.setViewportSize({ width, height: 900 }); await page.goto(route); await hydrated(page); await page.evaluate(() => document.fonts.ready);
+      const m = await page.evaluate(() => {
+        const of = s => { const e = document.querySelector(s), c = getComputedStyle(e); return { left: Math.round(e.getBoundingClientRect().left), size: parseFloat(c.fontSize), color: c.color, family: c.fontFamily, margin: parseFloat(c.marginTop) }; };
+        return { crumb: of('.article-crumb'), h1: of('.article h1'), answer: of('.article-answer'), h2: of('.article section h2'), p: of('.article section p'), code: of('.article pre code'), nav: document.querySelector('.site-nav').getBoundingClientRect().bottom, top: document.querySelector('.article-crumb').getBoundingClientRect().top };
+      });
+      expect(new Set([m.crumb, m.h1, m.answer, m.h2, m.p].map(e => e.left)).size, `${at} left edges`).toBe(1);
+      expect([m.h1.size, m.h2.size, m.p.size, m.answer.size], at).toEqual(phone ? [32, 24, 17, 17] : [48, 32, 18, 18]);
+      expect([m.answer.color, m.p.color], `${at} ink`).toEqual([m.h1.color, m.h1.color]);
+      expect(m.code.family, at).toMatch(/^"IBM Plex Mono"/);
+      expect(m.h2.margin, `${at} space before a section`).toBe(phone ? 48 : 64);
+      expect(m.top - m.nav, `${at} clear of the header`).toBeGreaterThanOrEqual(0);
+      expect(m.top - m.nav, `${at} top space`).toBeLessThanOrEqual(24);
+      // The contents: a column on a wide screen, one closed control on a phone.
+      const contents = page.locator('.article-contents');
+      await expect(page.locator('.article-side')).toBeVisible({ visible: !phone }); await expect(contents).toBeVisible({ visible: phone });
+      if (phone) {
+        await expect(contents.locator('a').first()).toBeHidden(); await contents.locator('summary').click();
+        const link = contents.locator('a').last(), hash = await link.getAttribute('href');
+        expect(await link.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+        await link.click(); await expect(page.locator(hash)).toBeInViewport();
+      }
+      await expect(page.locator('.article-crumb a')).toHaveAttribute('href', base);
+      expect(await page.locator('.article-next').evaluateAll(a => a.map(x => x.getAttribute('href'))), at).toEqual(next);
+      await expect(page.locator('.article-end .content-link a')).toHaveAttribute('href', install);
+      // One ending: the footer keeps its links and leaves out its own headline here.
+      await expect(page.locator('.site-footer-cta')).toBeHidden(); await expect(page.locator('.site-footer-groups a').first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at).toBe(true);
+    }
+  }
+  // The last article starts the list over, and never offers itself.
+  await page.goto('/zh/docs/check-a-design-reference-is-still-true');
+  expect(await page.locator('.article-next').evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['/zh/docs/design-exploration-with-ai-coding-agents', '/zh/docs/check-ai-generated-ui-before-you-ship']);
+});
+
+test('the docs index keeps "Start here" clear of the cards, and neither index underlines its titles', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 }); await page.goto('/zh/docs');
+    const gap = await page.evaluate(() => document.querySelector('.docs-card').getBoundingClientRect().top - document.querySelector('.docs-start').getBoundingClientRect().bottom);
+    expect(gap, `${width}px`).toBeGreaterThanOrEqual(24);
+    for (const route of ['/zh/docs', '/zh/guides']) { await page.goto(route); await hydrated(page); await expect(page.locator('.guide-list h2 a').first(), route).toHaveCSS('text-decoration-line', 'none'); }
+  }
+});
+
 test('the animation-tool guide serves our own clips with posters, prerendered and after hydration', async ({ browser, page, request }) => {
   const route = '/zh/guides/choose-a-tool-for-ai-animation';
   const noScript = await browser.newContext({ javaScriptEnabled: false }), reader = await noScript.newPage();
@@ -1298,7 +1346,7 @@ test('without JavaScript the inspiration page links every reference, and with it
 test('on phones, links and fields are big enough to tap and read', async ({ page }) => {
   // 44px follows Apple and Material touch guidance (WCAG 2.5.8 only asks 24px); 16px fields stop iOS zooming on focus.
   await page.setViewportSize({ width: 375, height: 800 });
-  const targets = '.site-nav-links a, .site-footer > div a, .site-footer-action, .docs-layout > aside a, .content-back a, .content-link a, .content-secondary, .library-more a, .home-show-links a, .home-practice-head a, .home-case-brief > a, .insp-title .insp-links a, .insp-search, .paper-actions > a, .canvas-label > a';
+  const targets = '.site-nav-links a, .site-footer > div a, .site-footer-action, .docs-layout > aside a, .article-crumb a, .article-contents summary, .article-contents a, .article-next, .content-back a, .content-link a, .content-secondary, .library-more a, .home-show-links a, .home-practice-head a, .home-case-brief > a, .insp-title .insp-links a, .insp-search, .paper-actions > a, .canvas-label > a';
   for (const route of ['/', '/docs', '/zh/guides/git-or-snapshot-undo', '/zh/inspiration', '/zh/about', '/skills', '/zh/d/pulse', '/zh/changelog']) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1').first()).toBeVisible();

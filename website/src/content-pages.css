@@ -5,8 +5,7 @@
 .docs-layout>*{min-width:0}.content-reading{overflow-wrap:anywhere}
 .docs-tabs{margin:20px 0 4px}.docs-layout h3{font-size:20px;margin:34px 0 10px}.docs-layout section>p>a{font-size:13px;color:var(--site-ink);text-underline-offset:4px}.docs-commands{border-bottom:1px solid var(--site-line);margin-top:14px}.docs-command{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;border-top:1px solid var(--site-line);padding:14px 0}.docs-command code{font:12px/1.9 var(--font-mono);color:var(--site-ink)}.docs-command p{margin:0}
 @media(max-width:600px){.docs-command{grid-template-columns:1fr;gap:6px}}
-.guide-code{margin:18px 0;padding:16px 18px;overflow-x:auto;white-space:pre-wrap;font-size:13px;line-height:1.6;background:rgba(0,0,0,.04);border-radius:8px}.guide-list{display:grid;gap:34px;padding-block:20px 80px}.guide-list h2{margin:0 0 10px;font-size:26px}.guide-list a{color:inherit;text-underline-offset:4px}.guide-list p{margin:0;max-width:72ch}
-.guide-hero h1{font-size:clamp(34px,4.6vw,60px);line-height:1.15;text-wrap:balance}.guide-hero>p:not(.content-back){max-width:72ch}
+.guide-code{margin:18px 0;padding:16px 18px;overflow-x:auto;white-space:pre-wrap;font-size:13px;line-height:1.6;background:rgba(0,0,0,.04);border-radius:8px}.guide-list{display:grid;gap:34px;padding-block:20px 80px}.guide-list h2{margin:0 0 10px;font-size:26px}.guide-list a{color:inherit;text-decoration:none;text-underline-offset:4px}.guide-list p{margin:0;max-width:72ch}
 /* /sponsor: home-style sections (docs/design-system.md §4, §7): a top line per section, heading left, rows right. */
 .sponsor-hero{padding-block:64px 72px}.sponsor-hero h1{margin:0 0 24px}.sponsor-hero>p{font-size:16px;line-height:1.75;color:var(--site-ink);max-width:46ch;margin:0}
 .sponsor-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px;padding-block:72px;border-top:1px solid var(--site-line)}.sponsor-section>*{min-width:0}
@@ -92,7 +91,6 @@ html body .content-page .docs-layout>aside a{font-size:13px;line-height:1.5;tran
 html body .content-page .docs-layout section{margin-bottom:0}
 html body .content-page .docs-layout section:first-child>h2,html body .content-page .content-reading>h2:first-child{margin-top:0}
 html body .content-page:not(.changelog-page) .docs-layout h3{font-size:24px;font-weight:400;margin:var(--space-7) 0 var(--space-3)}
-html body .content-page .guide-hero h1{font-size:48px;line-height:1.08}
 .guide-code{background:var(--site-surface);border-radius:var(--radius-control)}
 .guide-list{gap:0;padding-block:0 120px}
 .guide-list>*{padding-block:var(--space-6);border-top:1px solid var(--site-line)}
@@ -105,7 +103,8 @@ html body .content-page .content-closing h2{font-size:var(--type-section-size);f
 html body .content-page .docs-hub{gap:0 64px}
 html body .content-page .docs-hub article{padding:var(--space-6) 0;border:0;border-top:1px solid var(--site-line);border-radius:0;background:none}
 html body .content-page .docs-hub article h2{font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh)}
-html body .content-page .docs-hub .docs-start{padding:var(--space-6);border:0;border-radius:var(--radius-control);background:var(--site-surface)}
+html body .content-page .docs-hub .docs-start{padding:var(--space-6);border:0;border-radius:var(--radius-control);background:var(--site-surface);margin-bottom:var(--space-6)}
+@media(hover:hover){.guide-list:not(.docs-hub) h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){html body .content-page .docs-hub :is(.docs-card,.docs-answers,.docs-changelog):hover{background:none;border-color:var(--site-ink)}}
 /* Filters and tabs on inner pages: outlined pills; the pressed one takes an ink outline instead of a fill. */
 html body .content-page :is(.content-filters,.content-directions,.docs-tabs) button,html body .content-page .content-filters a{border:1.5px solid var(--site-line);border-radius:999px;background:none;color:var(--site-muted)}
@@ -114,10 +113,44 @@ html body .content-page .docs-layout textarea{background:var(--site-surface);bor
 @media(max-width:800px){html body .content-page .docs-layout{grid-template-columns:1fr;gap:var(--space-6)}}
 @media(max-width:650px){
  html body .content-page .content-reading h2{margin:64px 0 20px}
- html body .content-page .guide-hero h1{font-size:32px}
  html body .content-page .content-closing{padding:64px 0}
  html body .content-page .docs-hub article{padding:var(--space-5) 0}
 }
+/* Articles and guides (GuidesPage.tsx, docs/design-system.md 12.23): title, answer and text share one left edge beside the contents.
+   Up to 1000px the contents fold into one control. The page ends on what to read next, so the footer keeps only its links. */
+.article{--gap:64px;display:grid;grid-template-columns:220px minmax(0,584px);column-gap:96px;padding-block:var(--space-5) 96px}
+.article>article{min-width:0;overflow-wrap:anywhere}
+.article-side nav{position:sticky;top:var(--space-5);display:grid;max-height:calc(100vh - 48px);overflow:auto}
+.article nav a{display:flex;align-items:center;min-height:36px;font-size:13px;line-height:1.4;color:var(--site-muted);text-decoration:none}
+.article-contents{display:none;margin-top:var(--space-5);border-block:1px solid var(--site-line)}
+.article-contents summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;cursor:pointer;list-style:none}.article-contents summary::-webkit-details-marker{display:none}
+.article-contents summary::after{content:"+";color:var(--site-muted)}.article-contents[open] summary::after{content:"\2212"}
+.article-contents nav{padding-bottom:var(--space-3)}.article .article-contents a{min-height:44px;font-size:16px}
+.article-crumb{display:flex;gap:var(--space-2);align-items:center;min-height:36px;margin:0;font-size:13px;color:var(--site-muted)}
+.article-crumb a,.article-next{text-decoration:none}
+.article :is(h1,h2){max-width:none}.article h1{margin:var(--space-2) 0 var(--space-5);font-size:48px;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+.article section{scroll-margin-top:var(--space-5)}
+.article section h2{margin:var(--gap) 0 var(--space-4);font-size:32px;font-weight:400;line-height:1.2;text-wrap:balance}
+.article .article-answer,.article section :is(p,li){margin:0 0 var(--space-4);font-size:18px;line-height:1.7;color:var(--site-ink)}
+.article .article-answer{margin:0}
+.article ul{margin:0 0 var(--space-4);padding-left:22px}.article section li{margin-bottom:var(--space-2)}
+.article :is(pre,code){font-family:var(--font-mono)}.article pre{margin:0 0 var(--space-4);padding-inline:14px;font-size:13px}
+.article .content-link{margin:0;font-size:16px}.article .content-link a{text-underline-offset:6px;text-decoration-thickness:1px}
+.article-end{margin-top:var(--gap);padding-top:var(--space-5);border-top:1px solid var(--site-line)}
+.article-end h2{margin:0;font:13px/1.5 var(--font-serif);letter-spacing:0;color:var(--site-muted)}
+.article-next{display:block;padding:20px 0;border-bottom:1px solid var(--site-line)}
+.article-next b{display:block;margin-bottom:6px;font:400 var(--type-card-title-size)/var(--type-card-title-lh) var(--font-display)}
+.article-next span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;line-height:1.6;color:var(--site-muted)}
+.article-end .content-link{margin-top:var(--space-5)}
+@media(hover:hover){.article nav a:hover{color:var(--site-ink)}.article-crumb a:hover,.article-next:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
+@media(max-width:1000px){.article{grid-template-columns:minmax(0,584px)}.article-side{display:none}.article-contents{display:block}}
+@media(max-width:650px){
+ .article{--gap:48px;padding-block:0 64px}.article-crumb a{display:inline-flex;align-items:center;min-height:44px}
+ .article h1{margin:0 0 var(--space-3);font-size:32px;line-height:1.12}.article section h2{margin-bottom:var(--space-3);font-size:24px}
+ .article .article-answer,.article section :is(p,li){font-size:17px}
+}
+.article-page .site-footer-cta{display:none}.article-page .site-footer>.site-footer-bottom{padding-top:96px}
+@media(max-width:650px){.article-page .site-footer>.site-footer-bottom{padding-top:64px}}
 /* Paper pass for the inner pages (docs/design-system.md §12.12, 2026-11-26): submissions, sponsor, changelog. Fields are outlined
    on the paper (no filled card), the submit action is the outlined pill and the rest are text buttons, and the changelog is a
    quiet dated list: one column, each change a hairline row with its title on the left. Scale: 48 / 24 / 16 / 13. */
