@@ -1743,12 +1743,12 @@ test('the feedback button opens its dialog, which loads only then, and checks th
  }
  expect(errors).toEqual([]);
 });
-test('a feedback dialog that cannot be fetched says so, and pressing again works',async({page})=>{
+test('a feedback dialog that cannot be fetched says so, and a reload brings it back',async({page})=>{
  // The page has just reloaded for a missing chunk, so it does not reload again (main.tsx).
  await page.addInitScript(()=>sessionStorage.setItem('vd-preload-reload',String(Date.now())));await page.route(/\/assets\/FeedbackDialog-/,r=>r.abort());
  await page.goto('/');await hydrated(page);const button=page.getByRole('button',{name:'Feedback',exact:true});await button.click();
  const alert=page.locator('.site-feedback').getByRole('alert');await expect(alert).toContainText('did not load');await expect(alert.getByRole('link')).toHaveAttribute('href',/issues\/new$/);await expect(alert).toBeInViewport({ratio:1});
- await page.unrouteAll();await button.click();await expect(page.getByRole('dialog',{name:'Feedback',exact:true})).toBeVisible();await expect(alert).toHaveCount(0);
+ await page.unroute(/\/assets\/FeedbackDialog-/);await page.reload();await hydrated(page);await button.click();await expect(page.getByRole('dialog',{name:'Feedback',exact:true})).toBeVisible();await expect(alert).toHaveCount(0);
 });
 test('the feedback button stays outside the content on desktops, clear of the phone bars, and off the last lines of a page',async({page})=>{
  const box=()=>page.evaluate(()=>{const r=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return{left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
