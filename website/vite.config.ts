@@ -59,6 +59,8 @@ export default defineConfig(({ mode, command }) => {
       __RELEASE__: JSON.stringify(currentRelease()),
       // The footer's © year is the year the site was built, so the prerendered HTML and the hydrated page agree.
       __BUILD_YEAR__: JSON.stringify(new Date().getUTCFullYear()),
+      // The day a sponsored card's dates are first read against (src/HomeSponsor.tsx), for the same reason.
+      __BUILD_DAY__: JSON.stringify(new Date().toISOString().slice(0, 10)),
       // Accounts (src/account.ts, docs/accounts.md): on only when both values are set; the key is Supabase's public anon key.
       __SUPABASE__: JSON.stringify({ url: env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || '', key: env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '' }) },
     // The manifest tells the prerender which stylesheets a page module brings (scripts/prerender.mjs); it deletes it after reading.

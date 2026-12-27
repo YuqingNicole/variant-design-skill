@@ -772,6 +772,27 @@ test('the cases grid keeps one labelled sponsor slot after the third case, and i
  await page.goto('/zh/c/landing');await expect(page.locator('.library-sponsor')).toHaveCount(0);
  await page.goto('/cases');await expect(page.locator('.library-sponsor b')).toHaveText('Sponsored');await expect(page.locator('.library-sponsor a')).toHaveAttribute('href','/sponsor');
 });
+// The home feed's sponsor place (owner, 2026-12-27): the sixth of the default home, never a lead, and only there.
+test('the default home feed keeps one labelled sponsor card in the sixth place, and nothing else gives way to it', async ({page})=>{
+ const slot=page.locator('.insp-feed>.insp-sponsor'),cards=page.locator('.insp-feed>.insp-card');
+ const today=new Date().toISOString().slice(0,10),booked=JSON.parse(fs.readFileSync(new URL('../website/src/sponsor-slots.json',import.meta.url),'utf8')).find(s=>s.placement==='home'&&s.from<=today&&today<s.until);
+ for(const [home,label,title,house] of [['/zh','赞助','这个位置可以赞助','/zh/sponsor'],['/','Sponsored','This spot is available','/sponsor']])for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});await page.goto(home);
+  // In the HTML before any script, so nothing moves when React takes over.
+  expect((await (await page.request.get(home)).text()).match(/insp-sponsor/g)).toHaveLength(1);
+  await hydrated(page);await expect(slot).toHaveCount(1);await expect(cards.nth(5)).toHaveClass(/insp-sponsor/);await expect(slot).not.toHaveClass(/insp-lead/);
+  await expect(slot.locator('small>span').first()).toHaveText(label);await expect(slot.locator('small>span').first()).toBeVisible();
+  if(booked){await expect(slot.locator('a')).toHaveAttribute('href',booked.url);await expect(slot.locator('a')).toHaveAttribute('rel',/sponsored/)}
+  else{await expect(slot.locator('a')).toHaveAttribute('href',house);await expect(slot.locator('.insp-card-meta b')).toHaveText(title)}
+  // The same column, caption line and type as the card beside it, and no hole left in the group: 3 columns on a desktop, 2 on a phone.
+  const at=await cards.evaluateAll(cs=>cs.slice(1,8).map(c=>{const r=c.getBoundingClientRect(),b=c.querySelector('.insp-card-meta b'),s=getComputedStyle(b);return {left:Math.round(r.left),width:Math.round(r.width),name:Math.round(b.getBoundingClientRect().top),type:[s.fontSize,s.fontWeight,s.color].join()}}));
+  expect(at[4].type).toBe(at[3].type);expect(at[4].width).toBe(at[3].width);
+  if(width===1440){expect(at[4].name).toBe(at[3].name);expect(at[4].name).toBe(at[5].name);await expect(cards.nth(7)).toHaveClass(/insp-lead/);expect(new Set(at.slice(0,6).map(c=>c.left)).size).toBe(3)}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ // Sections, topics, filters, searches, a chosen sort and later pages have none.
+ for(const url of ['/zh/browse/web','/zh/browse/videos','/zh?topic=saas-home','/zh?f=format:image','/zh?q=linear','/zh?sort=added','/zh?sort=curated','/zh?page=2']){await page.goto(url);await hydrated(page);await expect(cards.first()).toBeVisible();await expect(slot,url).toHaveCount(0)}
+});
 test('the about page lists testimonials with a laurelled organisation line and a dated source; drafts are marked', async ({page})=>{
  // Local builds show draft records, like preview deployments; production leaves them out (same switch as draft translations).
  const records=JSON.parse(fs.readFileSync(new URL('../website/src/testimonials.json',import.meta.url),'utf8')),drafts=records.filter(r=>r.status==='draft');

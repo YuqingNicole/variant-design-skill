@@ -12,8 +12,10 @@ import { readRegistry } from './reference-records.mjs';
 import { localise } from './covers.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
-const { groupLeads, landscape, pageSize, perPage } = await importTs(path.join(src, 'feed-groups.ts'));
-export { groupLeads, pageSize, perPage };
+const { groupLeads, landscape, pageSize, perPage, withSponsor } = await importTs(path.join(src, 'feed-groups.ts'));
+export { groupLeads, pageSize, perPage, withSponsor };
+// The works on the home's first batch: one of its places is the sponsor card's (src/feed-groups.ts withSponsor).
+export const homeWorks = pageSize - 1;
 // What the tabs, counts, sort orders, topics, pack and prev/next order need without the record itself.
 // `rank`, `by` and `gallery` are the default Curated order's inputs, computed here at build time (scripts/library-rank.mjs).
 // `translations` keeps only the languages whose text is a draft (RFC-005 §3.5), so the browser can leave those references
@@ -41,7 +43,7 @@ const focusIn = (r, locale) => cardLocales[locale].map(l => r.focus[l]).find(Boo
 export const cardOf = (r, locale, lead = false) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...(lead ? { technique: cardTechnique(focusIn(r, locale), locale) ?? '' } : {}) });
 // The leads of a first page, as InspirationPage picks them.
 export const canLead = ({ media, previews }, locale) => r => landscape(media[r.id] ?? previews[r.id]) && leadNote(focusIn(r, locale));
-export const leadsOf = (part, locale) => new Set(groupLeads(part.items, canLead(part, locale)).leads);
+export const leadsOf = (part, locale) => new Set(groupLeads(withSponsor(part.items), canLead(part, locale)).leads);
 // A card's X media without its fetch date. It keeps both files: phones loop the small `feed` one, wider screens `video`
 // (src/XVideo.tsx); the second address costs the home about 0.26 KB gzip.
 export const cardMedia = ({ fetchedAt, ...m }) => m;
@@ -78,7 +80,7 @@ export function splitReferences(items, sectionOf, { previews = {}, media = {}, f
   const part = list => ({ items: list, previews: Object.fromEntries(list.flatMap(r => previews[r.id] ? [[r.id, previews[r.id]]] : [])), media: Object.fromEntries(list.flatMap(r => media[r.id] ? [[r.id, media[r.id]]] : [])) });
   const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : k === 'fx' ? filterCodes(r, facets[r.id], media[r.id]) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
   for (const r of items) (sections[sectionOf(r)] ??= []).push(r);
-  const firsts = Object.fromEntries(Object.keys(cardLocales).map(l => [l, curatedOrder(index.filter(r => onHome(r) && (listed[l] ?? (() => true))(r)), sectionOf).slice(0, pageSize).map(r => record.get(r.id))]));
+  const firsts = Object.fromEntries(Object.keys(cardLocales).map(l => [l, curatedOrder(index.filter(r => onHome(r) && (listed[l] ?? (() => true))(r)), sectionOf).slice(0, homeWorks).map(r => record.get(r.id))]));
   return {
     index,
     first: part([...new Set(Object.values(firsts).flat())]),

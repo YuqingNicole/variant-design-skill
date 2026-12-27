@@ -145,6 +145,7 @@ npx skills add https://github.com/anthropics/skills --skill frontend-design
 
 ## 7. 决策记录与下一步
 
+- 已决定（维护者，2026-12-27）：首页默认作品流的第六个位置留作一个赞助位，案例页原有的一个保留。仍然不做广告系统：投放是 `website/src/sponsor-slots.json` 里一条带日期的记录，用 `placement` 指明首页或案例页；一律标注，链接带 `rel="sponsored"`，不改变收录和顺序，不加载第三方脚本，也不提供读者数据。细节见 `docs/design-system.md` 12.28。
 - 已决定：采用多个小闭环推进；首先探索发现和意图的交接。
 - 暂定：从现有 `/inspiration` 出发，以一个任务和约 10 条可追溯参考测试；主题及素材需先核验。
 - 待决定：持久化和版本的产品范围、具体客户端、目标市场与试点语言、语言 URL 迁移方案、品牌和独立产品边界；后续以观察结果决定。

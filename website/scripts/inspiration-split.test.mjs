@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, pageSize, readLibrary, rowFields, searchCollections, splitReferences, collectionMemberships, publishedRows } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, collectionMemberships, publishedRows } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
@@ -19,7 +19,7 @@ test('the index keeps every reference in file order with only the row fields', (
 
 const { curatedOrder } = await importTs(new URL('../src/curated-order.ts', import.meta.url).pathname);
 test('the first page is the home\'s first Curated page (no Videos), as the home sorts it, with its previews and media', () => {
-  const newest = curatedOrder(split.index.filter(r => !pageOf(r)), sectionOf).slice(0, pageSize);
+  const newest = curatedOrder(split.index.filter(r => !pageOf(r)), sectionOf).slice(0, homeWorks);
   assert.deepEqual(split.first.items.map(r => r.id), newest.map(r => r.id));
   for (const r of split.first.items) {
     assert.equal(split.first.previews[r.id], library.previews[r.id]);
@@ -94,7 +94,7 @@ test('a draft translation is flagged in its row and left off that language\'s ho
   for (const r of split.index) assert.deepEqual(r.translations, drafts.some(d => d.id === r.id) ? { en: { status: 'draft' } } : undefined, r.id);
   const options = libraryOptions(pageOf, false), prod = splitReferences(library.items, sectionOf, { ...library, ...options });
   const shown = r => !pageOf(r) && !drafts.some(d => d.id === r.id), en = homeSummary(prod.index, prod.firsts.en, sectionOf, r => options.onHome(r) && options.listed.en(r));
-  assert.deepEqual(prod.firsts.en.items.map(r => r.id), curatedOrder(prod.index.filter(shown), sectionOf).slice(0, pageSize).map(r => r.id));
+  assert.deepEqual(prod.firsts.en.items.map(r => r.id), curatedOrder(prod.index.filter(shown), sectionOf).slice(0, homeWorks).map(r => r.id));
   assert.equal(en.total, prod.index.filter(shown).length);
   for (const s of sections) assert.equal(en.counts[s.id] ?? 0, prod.index.filter(r => shown(r) && sectionOf(r) === s.id).length, s.id);
   assert.deepEqual(prod.firsts.zh.items.map(r => r.id), split.first.items.map(r => r.id));
