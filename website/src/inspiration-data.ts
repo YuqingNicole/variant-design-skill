@@ -6025,39 +6025,6 @@ export const inspirationItems = [
     "via": "https://www.threads.com/@niceaunties/post/DfugEc0jLH1"
   },
   {
-    "id": "yt-IvUHYgDjSl4",
-    "name": "Come Find Me: across a glass bridge",
-    "category": "practice",
-    "tag": "Live-action style",
-    "ai": true,
-    "url": "https://www.youtube.com/watch?v=IvUHYgDjSl4",
-    "source": "link-only",
-    "focus": {
-      "zh": "母亲寻找女儿的路变成熔岩峡谷间的玻璃桥。脚下蔓延的裂纹、俯视脚步与眼神近景，把焦虑变成一段能看见的旅程，最后落回新生与重逢。",
-      "en": "A mother’s search for her daughter becomes a glass bridge over a lava-filled chasm. Cracking glass, footstep POV shots and close-ups turn anxiety into a physical journey that returns to birth and reunion."
-    },
-    "application": {
-      "zh": "把情绪变成地形：脚下一步就裂的玻璃，比解释危险更直观。",
-      "en": "Turn emotion into terrain: glass cracking underfoot makes fear visible without an explanation."
-    },
-    "publisher": "Zoe Teo",
-    "kind": "youtube-video",
-    "designer": "Zoe Teo",
-    "checkedAt": "2026-11-29",
-    "addedAt": "2026-11-29T12:19:43.802Z",
-    "verification": "public-video",
-    "mobile": "not-tested",
-    "video": {
-      "platform": "youtube",
-      "id": "IvUHYgDjSl4",
-      "channel": "Zoe Teo",
-      "channelUrl": "https://www.youtube.com/@thezoeteo",
-      "date": "2026-11-27",
-      "seconds": 193
-    },
-    "via": "https://www.threads.com/@thezoeteo/post/DgNmatZkkQ3"
-  },
-  {
     "id": "threads-Dd_6-p_GLtF",
     "translations": {
       "en": {
