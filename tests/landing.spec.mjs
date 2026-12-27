@@ -689,7 +689,7 @@ test('a reference opens as a dialog from the grid and as its own page from a dir
  await expect(page.locator('.inspiration-pack fieldset')).toHaveCount(1);
  await expect(page).toHaveTitle('Variant Design — AI 时代最好的设计灵感');
  await page.goBack();await expect(page).toHaveURL(/\/about$/);
- await page.goto('/zh?topic=saas-home&sort=curated');await cards.first().locator('.insp-card-open').click();await expect(dialog).toHaveCount(1);
+ await page.goto('/zh?topic=saas-home&sort=curated');await hydrated(page);await cards.first().locator('.insp-card-open').click();await expect(dialog).toHaveCount(1);
  await page.goBack();await expect(page).toHaveURL(/:\d+\/zh\?topic=saas-home&sort=curated$/);await expect(dialog).toHaveCount(0);
  const response=await page.goto('/zh/inspiration/raycast');
  expect(await response.text()).toContain('<title>Raycast — 网站设计灵感与笔记</title>');

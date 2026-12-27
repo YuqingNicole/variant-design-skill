@@ -29,9 +29,18 @@ const production = () => built ??= (async () => {
 const hrefs = html => [...html.matchAll(/href="([^"#]+)"/g)].map(m => m[1]);
 
 test('English has its own list: only references with reviewed English, and only collections that still hold enough of them', () => {
-  assert.ok(en.length > 0 && hidden.length > 0);
+  assert.ok(en.length > 0);
   for (const c of en) { assert.ok(c.items.length >= minimumReviewed, c.slug); assert.ok(c.items.every(id => !isDraft(byId.get(id))), c.slug); }
   for (const slug of hidden) assert.ok(zh.find(c => c.slug === slug).items.filter(id => !isDraft(byId.get(id))).length < minimumReviewed, slug);
+});
+
+// Since 2026-12-27 every published Chinese collection has enough reviewed English, so the data alone no longer shows the rule: put drafts back.
+test('a collection that falls below the minimum of reviewed English loses its English page and nothing else does', () => {
+  const pricing = zh.find(c => c.slug === 'pricing-pages'), reviewed = references.filter(r => !isDraft(r)), own = reviewed.filter(r => pricing.items.includes(r.id));
+  const kept = n => { const out = new Set(own.slice(n).map(r => r.id)); return visibleCollections(facets, reviewed.filter(r => !out.has(r.id)), false); };
+  assert.ok(own.length >= minimumReviewed); assert.ok(kept(minimumReviewed).some(c => c.slug === 'pricing-pages'));
+  const below = kept(minimumReviewed - 1); assert.ok(!below.some(c => c.slug === 'pricing-pages'));
+  assert.ok(englishDraftRoutes(zh, below, []).includes('/collections/pricing-pages')); assert.ok(!englishDraftRoutes(zh, en, []).includes('/collections/pricing-pages'));
 });
 
 test('every collection has an English title, a two or three sentence intro and a one-line criterion', () => {

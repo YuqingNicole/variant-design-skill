@@ -7175,11 +7175,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "黑底首屏是一片红色光点散布的数据场，下面居中「Instant insights. Durable dashboards.」→ 左对齐的「Instant analytics for any stream of work」，配两块半透明的界面切片：一张可点到单元格的透视表、一张按状态着色的散点图（「Drill down on any data point」「Zoom out to narrow in」）→ 「Combine insights into dashboards」后是一整块仪表盘：红灰堆叠的问题量柱状图、按优先级列出的未关 bug、一个大号「58m」中位分诊时长",
-      "en": "Black first screen: a field of scattered red data points over \"Instant insights. Durable dashboards.\" → left-aligned \"Instant analytics for any stream of work\" with two translucent slices of the interface, a pivot table you can click into one cell and a status-coloured scatter plot (\"Drill down on any data point\", \"Zoom out to narrow in\") → \"Combine insights into dashboards\", then a whole dashboard: red-and-grey stacked bars of issue volume, open bugs by priority, and one big \"58m\" median triage time"
+      "en": "A black first screen, a field of scattered red data points, with \"Instant insights. Durable dashboards.\" → left-aligned \"Instant analytics for any stream of work\" with two translucent slices of the interface, a pivot table you can click into one cell and a status-coloured scatter plot (\"Drill down on any data point\", \"Zoom out to narrow in\") → \"Combine insights into dashboards\", then a whole dashboard: red-and-grey stacked bars of issue volume, open bugs by priority, and one big \"58m\" median triage time"
     },
     "application": {
       "zh": "仪表盘和分析功能页：先用数据本身做氛围，再把表格、散点和单个大数字分开讲，每块只回答一个问题",
-      "en": "Dashboard and analytics feature pages: let the data set the mood first, then show table, scatter and one big number separately, each answering one question"
+      "en": "Pages for dashboards and analytics: let the data itself set the mood first, then show the table, the scatter plot and one big number separately, each answering one question"
     },
     "publisher": "Linear",
     "kind": "official-site",
@@ -7190,7 +7190,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7203,11 +7204,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：任务应用的首页让产品自己说话：先看清每个视图，再看同一份列表在各种屏幕上。素材：蓝色勾选框图标、“Watch Introduction Video”，斜放的窗口特写（Inbox、黄星 Today、Upcoming、Anytime、Someday）和“Prepare Presentation”，“Simply Powerful”后的 iPhone、Mac 和 iPad。手法：每个视图一个固定颜色的图标，同一份 Today 列表在每种屏幕上重排。",
-      "en": "Idea: A task app's homepage that lets the product speak: first each view, then one list on every screen. Elements: a blue checkbox icon, \"Watch Introduction Video\", a tilted window close-up (Inbox, Today with a yellow star, Upcoming, Anytime, Someday) and \"Prepare Presentation\", then iPhone, Mac and iPad after \"Simply Powerful\". Technique: one fixed-colour icon per view, and the same Today list relaid for each screen."
+      "en": "Idea: A to-do app's homepage that lets the product speak: first each view, then one list on every screen. Elements: a blue checkbox icon, \"Watch Introduction Video\", a tilted close-up of the window (Inbox, Today with a yellow star, Upcoming, Anytime, Someday) and \"Prepare Presentation\", then an iPhone, a Mac and an iPad after \"Simply Powerful\". Technique: each view has an icon in one fixed colour, and the same Today list is laid out again for each screen."
     },
     "application": {
       "zh": "任务和清单类应用：每个视图一个固定颜色的图标，用同一份列表展示它在各种屏幕上怎么排",
-      "en": "Task and list apps: one fixed-colour icon per view, and the same list shown across every screen size"
+      "en": "Task and list apps: give each view an icon in one fixed colour, and show the same list laid out on every screen size"
     },
     "publisher": "Cultured Code",
     "kind": "official-site",
@@ -7218,7 +7219,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7235,7 +7237,7 @@ export const inspirationItems = [
     },
     "application": {
       "zh": "移动应用官网：按使用阶段（出发前、在机场、落地后）切换整屏，用真实的状态通知讲功能",
-      "en": "Mobile app sites: switch the whole screen by stage of use (before, at the airport, after landing) and explain features through real status notifications"
+      "en": "Mobile app sites: switch the whole screen by stage of use (before departure, at the airport, after landing) and explain features through real status notifications"
     },
     "publisher": "Flighty",
     "kind": "official-site",
@@ -7246,7 +7248,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7287,7 +7290,7 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：很长的更新日志也能一眼扫完。素材：大字“Now”、一行筛选、左列日期（当前条红点）、右列标题、产品图和说明。手法：每条后面的 Fixes、Improvements、API 等各收成一行可展开，下一条重复同一格式。",
-      "en": "Idea: A very long changelog that still scans at a glance. Elements: a big \"Now\", a filter row, dates in a left column (a red dot on the current one), a title, product image and text on the right. Technique: Fixes, Improvements, API and the rest each fold into one expandable row, and every update repeats the format."
+      "en": "Idea: A very long changelog you can still scan at a glance. Elements: a big \"Now\", a row of filters, dates in the left column (with a red dot on the current one), and a title, product image and text on the right. Technique: Fixes, Improvements, API and the rest each fold into one expandable row, and every update repeats the same format."
     },
     "application": {
       "zh": "更新日志页：日期单独一列，次要修复收成可展开的行",
@@ -7302,7 +7305,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7315,11 +7319,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：不列功能，让编辑器自己演示“几分钟做出好看的录屏”。素材：紫色图标、“Beautiful screen recordings, in minutes.”、录下的表格操作、人像画中画、黄色缩放轨。手法：首页嵌一段会播放的编辑器，画面跟着光标放大时，时间轴上的缩放段落同步走。",
-      "en": "Idea: Skip the feature list and let the editor show \"beautiful screen recordings, in minutes\". Elements: a violet icon, the headline, a recorded spreadsheet session, a webcam bubble, a yellow zoom track. Technique: the homepage embeds the editor playing, and as the frame zooms after the cursor the zoom segments on the timeline move in step."
+      "en": "Idea: Instead of listing features, the page lets the editor itself demonstrate \"Beautiful screen recordings, in minutes.\" Elements: a violet icon, the headline, a recorded spreadsheet session, a webcam picture-in-picture, a yellow zoom track. Technique: the homepage embeds the editor playing; as the picture zooms in after the cursor, the zoom segments on the timeline move with it."
     },
     "application": {
       "zh": "编辑器类产品首页：放一段能播放的编辑器，让时间轴和画面变化对得上",
-      "en": "Editor product homepages: embed the editor playing, with the timeline matching what happens in the frame"
+      "en": "Homepages for editing tools: embed the editor playing, with the timeline matching what happens in the picture"
     },
     "publisher": "Screen Studio",
     "kind": "official-site",
@@ -7330,7 +7334,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7347,7 +7352,7 @@ export const inspirationItems = [
     },
     "application": {
       "zh": "图片收藏和灵感类产品：首屏只给一个搜索框，功能卡里各放一个最小的界面片段",
-      "en": "Image collection and inspiration products: one search field in the first screen, and a minimal slice of interface inside each feature card"
+      "en": "Products for collecting images and inspiration: one search field on the first screen, and the smallest useful piece of interface inside each feature card"
     },
     "publisher": "Cosmos",
     "kind": "official-site",
@@ -7358,7 +7363,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7371,11 +7377,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "黑底左上一个「Pricing」，下面四列 Free、Basic、Business、Enterprise 平铺，没有卡片边框，只用细线和对勾列出功能，Basic 和 Business 各带一个「Billed yearly」开关，只有 Business 的「Get started」是浅色实心 → 「Trusted by more than 50,000 companies」和一排白色标志 → 对比表：顶部四个方案名吸顶跟随，左列功能名，悬停时整行变亮并弹出说明（如 Pulse），Business 才有的功能用灰叉区分",
-      "en": "\"Pricing\" top left on black, then four columns, Free, Basic, Business and Enterprise, laid out flat with no card borders, features listed with hairlines and ticks; Basic and Business each carry a \"Billed yearly\" toggle, and only Business has a light solid \"Get started\" → \"Trusted by more than 50,000 companies\" with a row of white logos → the comparison table: the four plan names stick to the top as you scroll, features down the left, a hovered row brightens and shows a note (for example Pulse), and grey crosses mark what only higher plans include"
+      "en": "\"Pricing\" top left on black, then four columns, Free, Basic, Business and Enterprise, laid out flat with no card borders, their features listed with hairlines and ticks; Basic and Business each carry a \"Billed yearly\" toggle, and only Business has a light solid \"Get started\" → \"Trusted by more than 50,000 companies\" with a row of white logos → the comparison table: the four plan names stick to the top as you scroll, features down the left, a hovered row brightens and shows a note (for example Pulse), and grey crosses show which plans lack a feature"
     },
     "application": {
       "zh": "定价页：方案列去掉卡片框，只靠对齐和一个实心按钮标出推荐方案；对比表的表头吸顶",
-      "en": "Pricing pages: drop the card frames from plan columns and mark the recommended plan with alignment and one solid button; keep the comparison header sticky"
+      "en": "Pricing pages: drop the frames around the plan columns, mark the recommended plan with alignment and one solid button, and keep the comparison header sticky"
     },
     "publisher": "Linear",
     "kind": "official-site",
@@ -7386,7 +7392,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7399,11 +7406,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "黑底顶部一道红色斜纹光，居中 Monthly / Yearly 分段开关（Yearly 带「-20%」）→ 三张深色卡：Raycast Free、Raycast Pro+、Teams Pro+；后两张卡里还各有一条 Pro / Plus / Max 的小分段，切换后价格和功能就地变化，中间那张卡更高、按钮是白色 → 每条功能下面一行灰字解释（如 Bring Your Own Key）→ Enterprise 单独一块，左边两列管理功能、右边「Custom Pricing」",
-      "en": "A red diagonal light streak across the top of a black page and a centred Monthly / Yearly switch (Yearly marked \"-20%\") → three dark cards, Raycast Free, Raycast Pro+ and Teams Pro+; the last two each hold a small Pro / Plus / Max switch that changes price and features in place, and the middle card stands taller with a white button → every feature has one grey line of explanation below it (for example Bring Your Own Key) → Enterprise sits in its own block, two columns of admin controls on the left and \"Custom Pricing\" on the right"
+      "en": "Red diagonal streaks of light across the top of a black page, over a centred Monthly / Yearly switch (Yearly marked \"-20%\") → three dark cards, Raycast Free, Raycast Pro+ and Teams Pro+; the last two each hold a small Pro / Plus / Max switch that changes the price and features in place, and the middle card is taller and has a white button → every feature has one grey line of explanation below it (for example Bring Your Own Key) → Enterprise sits in its own block, two columns of admin controls on the left and \"Custom Pricing\" on the right"
     },
     "application": {
       "zh": "档位多的定价页：把子档位做成卡片里的小开关，主卡片数量保持三张",
-      "en": "Pricing pages with many tiers: put sub-tiers in a small switch inside each card so the main cards stay at three"
+      "en": "Pricing pages with many tiers: put the sub-tiers in a small switch inside each card, so there are still only three main cards"
     },
     "publisher": "Raycast",
     "kind": "official-site",
@@ -7414,7 +7421,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7426,12 +7434,12 @@ export const inspirationItems = [
     "url": "https://vercel.com/pricing",
     "source": "link-only",
     "focus": {
-      "zh": "想法：功能很多的定价页也要马上找到自己那一行。素材：“Scale your app, control your costs”，Hobby / Pro（“Popular”）/ Enterprise 三列，按产品分组的对比表。手法：吸顶表头里放“Search feature...”搜索框，用量写成具体数字和单价。",
-      "en": "Idea: A pricing page with many features where you still find your row at once. Elements: \"Scale your app, control your costs\", Hobby / Pro (\"Popular\") / Enterprise columns, a comparison table grouped by product. Technique: a \"Search feature...\" field in the sticky header, and usage as exact numbers and unit prices."
+      "zh": "想法：功能很多的定价页也要马上找到自己那一行。素材：“Scale your app, control your costs”，Hobby / Pro / Enterprise 三列，按产品分组的对比表。手法：吸顶表头里放“Search feature…”搜索框，用量写成具体数字和单价。",
+      "en": "Idea: A pricing page with many features where you can still find your own row at once. Elements: \"Scale your app, control your costs\", three columns (Hobby, Pro, Enterprise) and a comparison table grouped by product. Technique: the sticky table header holds a \"Search feature…\" field, and usage is written as exact numbers and unit prices."
     },
     "application": {
       "zh": "行数很多的对比表：把搜索框放进吸顶表头，按产品分组",
-      "en": "Comparison tables with many rows: put a search field in the sticky header and group rows by product"
+      "en": "Long comparison tables: put a search field in the sticky header and group the rows by product"
     },
     "publisher": "Vercel",
     "kind": "official-site",
@@ -7442,7 +7450,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7455,11 +7464,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "白底左上一条绿色「NEW」提示，大标题「Pick your plan, choose your seats」，下面一排带彩色小图标的产品名，右侧货币选择器 → 四列方案，每个付费方案里再分 Full seat、Dev seat、Collab seat 三行价格，每种席位后面跟一串它包含的产品小图标 →「Choose Professional if you:」这样的适用人群清单 →「Compare all features」：可切换席位类型和「All features / Key features」，按产品分组、每行可展开",
-      "en": "A green \"NEW\" notice top left on white, the headline \"Pick your plan, choose your seats\", a row of product names with small coloured icons below and a currency picker on the right → four plan columns; inside each paid plan, three price rows for Full seat, Dev seat and Collab seat, each followed by a string of icons for the products that seat includes → \"Choose Professional if you:\" lists of who each plan suits → \"Compare all features\", with a seat-type picker and an \"All features / Key features\" switch, grouped by product with expandable rows"
+      "en": "A green \"NEW\" notice top left on white, the headline \"Pick your plan, choose your seats\", a row of product names with small coloured icons below and a currency picker on the right → four plan columns; inside each paid plan, three price rows for Full seat, Dev seat and Collab seat, each followed by a row of icons for the products that seat includes → lists of who each plan suits, such as \"Choose Professional if you:\" → \"Compare all features\", with a seat-type picker and an \"All features / Key features\" switch, grouped by product with expandable rows"
     },
     "application": {
       "zh": "按席位计费的定价页：用产品小图标说明每种席位包含什么，比文字清单更快",
-      "en": "Per-seat pricing pages: show what each seat includes with small product icons, faster to read than a text list"
+      "en": "Per-seat pricing pages: show what each seat includes with small product icons, which read faster than a text list"
     },
     "publisher": "Figma",
     "kind": "official-site",
@@ -7470,7 +7479,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7498,7 +7508,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7511,7 +7522,7 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "白底左对齐大标题「One tool to run your company.」，同一行接一排客户标志 → Pay monthly / Pay yearly 开关和右侧货币选择 → 四个方案分成两组：浅色底的「Essentials for staying organized.」（Free、Plus）和米色底、配 Notion 风格线描插画的「The AI workspace for work that matters.」（Business 带「Recommended」、Enterprise），Business 才有黑色实心按钮 → 一段 OpenAI 的衬线引语 → 对比表按 Content、Sharing & collaboration、Notion AI 分组，表头吸顶",
-      "en": "A left-aligned headline on white, \"One tool to run your company.\", with a row of customer logos on the same line → a Pay monthly / Pay yearly switch and a currency picker on the right → the four plans split into two groups: \"Essentials for staying organized.\" on a light ground (Free, Plus) and \"The AI workspace for work that matters.\" on beige with a Notion-style line illustration (Business, marked \"Recommended\", and Enterprise); only Business has a solid black button → a serif quote from OpenAI → a comparison table grouped into Content, Sharing & collaboration and Notion AI, with a sticky header"
+      "en": "A left-aligned headline on white, \"One tool to run your company.\", with a row of customer logos on the same line → a Pay monthly / Pay yearly switch and a currency picker on the right → the four plans split into two groups: \"Essentials for staying organized.\" on a light ground (Free, Plus) and \"The AI workspace for work that matters.\" on beige with a Notion-style line illustration (Business, marked \"Recommended\", and Enterprise); only Business has a solid black button → a quote from OpenAI set in a serif → a comparison table grouped into Content, Sharing & collaboration and Notion AI, with a sticky header"
     },
     "application": {
       "zh": "方案多时的定价页：按用途把方案分成两组底色，让访客先选组、再选档",
@@ -7526,7 +7537,8 @@ export const inspirationItems = [
     "mobile": "not-tested",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -7582,7 +7594,8 @@ export const inspirationItems = [
     "id": "x-yanliudesign-611902",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Peel. Cut. Uncover.: a die-cut collage made in Claude Design",
@@ -7592,12 +7605,12 @@ export const inspirationItems = [
     "url": "https://x.com/yanliudesign/status/2087010786430611902",
     "source": "link-only",
     "focus": {
-      "zh": "作者说是在 Claude Design 里做的：夹子夹着一页报纸版式，照片拼贴被剪成鸟、鱼、手形，可以一块块揭开；点 peel all，纸像模切卡一样整张翻走，露出底下的风景照。",
-      "en": "The maker says it was made in Claude Design: a binder clip holds a newspaper-style page whose photo collage is cut into birds, fish and hands you peel off piece by piece; peel all flips the sheet away like a die-cut card to show the landscape photos beneath."
+      "zh": "作者说是在 Claude Design 里做的：夹子夹着一页报纸版式，在纸上画一个封闭的形状，花、心或星形，那一块就被剪掉，露出底下的照片；点 peel all，满是洞的整张纸像模切卡一样翻走。",
+      "en": "The maker says it was made in Claude Design: a binder clip holds a page set like a newspaper. Draw a closed shape on it, a flower, a heart or a star, and that piece of paper is cut away to show the photographs underneath. Click \"peel all\" and the whole sheet, full of holes, flips aside like a die-cut card."
     },
     "application": {
-      "zh": "把纸张手感当交互：一个揭开动作，配两个按钮就够",
-      "en": "Paper as the interaction: one peel gesture and two buttons"
+      "zh": "把纸张手感当交互：一个剪开动作，配两个按钮就够",
+      "en": "Make the feel of paper the interaction: one cutting gesture and two buttons are enough"
     },
     "publisher": "Yan Liu (@yanliudesign)",
     "kind": "social-post",
@@ -7620,7 +7633,8 @@ export const inspirationItems = [
     "id": "x-soontiago-287739",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A designer portfolio rebuilt as the iOS App Store",
@@ -7631,11 +7645,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者把作品集改成 iOS App Store：每个项目是一张 Today 式大卡片和一个带 Play 按钮的 App 详情页，评分区放的是真实评论，About 页是开发者信息。作者说用 Cursor 做的 vibe design，细到每个微交互。",
-      "en": "The maker remade a portfolio as the iOS App Store: each project is a Today-style story card and an app page with a Play button, the ratings section holds real comments, and About is the developer page. Vibe-designed with Cursor, the maker says, down to each micro-interaction."
+      "en": "The maker rebuilt a portfolio as the iOS App Store: each project is a large card like the ones on the Today tab, plus an app page with a Play button; the ratings section holds real comments, and the About page is the developer information. The maker says it was vibe-designed with Cursor, down to each micro-interaction."
     },
     "application": {
       "zh": "借一个人人熟悉的界面当作品集框架，读者不用学怎么看",
-      "en": "Borrowing an interface everyone knows as the portfolio frame"
+      "en": "Use an interface everyone already knows as the frame of a portfolio, so readers do not have to learn how to look at it"
     },
     "publisher": "Soontiago (@soontiago)",
     "kind": "social-post",
@@ -7658,7 +7672,8 @@ export const inspirationItems = [
     "id": "x-saragordic-798589",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Eight garden fruits as risograph cards, made in Claude Design",
@@ -7669,11 +7684,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者在 Claude Design 里做的八张水果卡：无花果、西瓜、橘子、樱桃等，先是深蓝单色的版画网点，鼠标经过时换成各自的颜色，底下一段打字机字体的小回忆，写的是作者在黑山家里的园子。",
-      "en": "Eight fruit cards the maker made in Claude Design (fig, watermelon, mandarin, cherries and more), first printed in one navy halftone, each turning its own colour on hover, with a short typewriter-set memory of the maker's garden in Montenegro."
+      "en": "Eight fruit cards the maker made in Claude Design, with fig, watermelon, mandarin, cherries and more. They start as halftone prints in a single navy ink, and each takes on its own colour when the mouse passes over it. Below each is a short memory in typewriter type, about the maker's family garden in Montenegro."
     },
     "application": {
       "zh": "单色起手、悬停才上色，让一组卡片有节奏",
-      "en": "Start in one ink and colour only on hover to give a set rhythm"
+      "en": "Start in one ink and add colour only on hover, to give a set of cards some rhythm"
     },
     "publisher": "Sara Gordić (@saragordic)",
     "kind": "social-post",
@@ -7696,7 +7711,8 @@ export const inspirationItems = [
     "id": "x-dari_designs-460083",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "ARMEO: a foil-pouch nutrient shot, Midjourney to Seedance",
@@ -7707,11 +7723,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "一个 5 秒的包装转台：ARMEO 营养饮料装在压扁的铝箔软瓶里，正面只有品牌字、细框小字和 №1，背面是营养成分表和条码。作者写明流程：Midjourney 出图、Photoshop 修字和标签、Seedance 做成转动视频。",
-      "en": "A 5-second packaging turntable: the ARMEO nutrient shot comes in a crumpled foil flask, the front carrying only the wordmark, small boxed type and №1, the back a nutrition panel and barcode. The maker gives the pipeline: Midjourney for the image, Photoshop for type and label, Seedance for the spin."
+      "en": "A 5-second packaging turntable: the ARMEO nutrient shot comes in a crumpled foil flask, the front carrying only the wordmark, small boxed type and №1, the back a nutrition panel and barcode. The maker gives the workflow: Midjourney for the image, Photoshop to fix the type and label, Seedance to make it turn."
     },
     "application": {
       "zh": "生成图之后用 Photoshop 补真实可读的标签，再让视频模型转起来",
-      "en": "Fix readable labels in Photoshop before a video model spins it"
+      "en": "After generating the image, add a real, readable label in Photoshop, then let a video model turn it"
     },
     "publisher": "Daria_Surkova (@Dari_Designs)",
     "kind": "social-post",
@@ -7734,7 +7750,8 @@ export const inspirationItems = [
     "id": "x-gaanasrini-859194",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Sol & Structure: a personal site with a working turntable",
@@ -7745,11 +7762,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者周末用 Cursor 和 Claude 做的个人站：左边是磨砂灰的系统侧栏，分 Gallery、Vinyl、Viewfinder、Sketchbook；Vinyl 里是一台唱机，换歌时背景跟着封面变黑、粉、蓝，Gallery 是一堆可拖的照片。要开声音看。",
-      "en": "A personal site the maker vibe-designed and coded over a weekend in Cursor and Claude: a frosted grey sidebar holds Gallery, Vinyl, Viewfinder and Sketchbook; Vinyl is a turntable whose backdrop turns black, pink or blue with each record, and Gallery is a pile of photos to drag. Sound on."
+      "en": "A personal site made over a weekend with Cursor and Claude: a frosted grey sidebar lists Gallery, Vinyl, Viewfinder and Sketchbook. Vinyl is a turntable whose background turns black, pink or blue to match each record, and Gallery is a pile of photos you can drag. Best viewed with the sound on."
     },
     "application": {
       "zh": "用一件实物（唱机）装下个人趣味，背景跟着内容换色",
-      "en": "One physical object holds the personal taste; the backdrop follows the content"
+      "en": "Let one physical object, such as a turntable, hold your personal taste, and change the background with the content"
     },
     "publisher": "gaana! ✨ (@gaanasrini)",
     "kind": "social-post",
@@ -7772,7 +7789,8 @@ export const inspirationItems = [
     "id": "x-emishonowayi-284884",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A portfolio as a draggable cloud, built with Codex and Claude",
@@ -7783,11 +7801,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "一位金融科技产品设计师重做的作品集，作者说这次是用 Codex 和 Claude 自己搭的：首页一句介绍加按 Case Studies、Projects、Explorations 筛选的网格，切到空间模式后，几十张作品图散成一片可以拖动的云，点开一张就放大到中间。",
-      "en": "A fintech product designer's rebuilt portfolio, made this time with Codex and Claude, the maker says: one line of intro and a grid filtered by Case Studies, Projects and Explorations; switch to the spatial mode and dozens of pieces scatter into a cloud you drag around, any one opening large in the centre."
+      "en": "The rebuilt portfolio of a fintech product designer, who says this version was made with Codex and Claude: one line of introduction and a grid filtered by Case Studies, Projects and Explorations. Switch to the spatial mode and dozens of pieces scatter into a cloud you can drag; click one and it opens large in the centre."
     },
     "application": {
       "zh": "同一批作品给两种看法：网格给找东西的人，空间云给逛的人",
-      "en": "Two views of one body of work: a grid for finding, a cloud for wandering"
+      "en": "Offer two ways to see the same work: a grid for people looking for something, a cloud for people browsing"
     },
     "publisher": "Emisho (@Emishonowayi)",
     "kind": "social-post",
@@ -7810,7 +7828,8 @@ export const inspirationItems = [
     "id": "x-dari_designs-568987-02",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "bloom: a face-serum bottle with one painted flower",
@@ -7821,11 +7840,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "一个面部精华的包装概念：钴蓝方瓶上压一朵手绘感的白色大花，花心一个红点，和胖胖的红色滴管帽同色；正面只有小写的 bloom 字标、三行粗体的 Calming Face Serum 和三行功效小字。帖子另一张是穿同色蓝白毛衣的模特在滴精华。作者写明流程：Midjourney、Photoshop、Nano Banana Pro。",
-      "en": "A packaging concept for a face serum: one big hand-painted white flower on a cobalt square bottle, its red centre matching the chunky red dropper cap; the front carries only a lowercase bloom wordmark, Calming Face Serum in three bold lines and three small lines of benefits. The post’s other picture is a model in a matching blue-and-white jumper using the serum. The maker gives the pipeline: Midjourney, Photoshop and Nano Banana Pro."
+      "en": "A packaging concept for a face serum: one big hand-painted white flower on a cobalt square bottle, its red centre matching the chunky red dropper cap; the front carries only a lowercase bloom wordmark, Calming Face Serum in three bold lines and three small lines of benefits. The post’s other picture shows a model in a matching blue-and-white jumper using the serum. The maker lists the tools: Midjourney, Photoshop and Nano Banana Pro."
     },
     "application": {
       "zh": "一个图形加两种颜色撑起整个包装，瓶盖也算进配色",
-      "en": "Let one shape and two colours carry the pack, the cap included"
+      "en": "Let one shape and two colours carry the whole pack, and count the cap as part of the palette"
     },
     "publisher": "Daria_Surkova (@Dari_Designs)",
     "kind": "social-post",
@@ -7849,7 +7868,8 @@ export const inspirationItems = [
     "id": "x-jameygannon-101747-03",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Logo explorations for an AI start-up over blurred photos",
@@ -7860,11 +7880,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "给一家 AI 创业公司做的标志探索，四张图都是一个白色标志压在一张虚焦、带颗粒的照片上：草叶上的同心圆旋涡、跑步的腿上的 RUNNERS high（粗黑体配手写体）、云层上带弧线的圆环和 HURRICANE 字标、草丛里的墨点星形。作者说是用 Midjourney 和 Figma 做的。这里是云层上的 HURRICANE。",
-      "en": "Logo explorations for an AI start-up, each picture one white mark over a blurred, grainy photograph: concentric swirls over leaves, RUNNERS high (bold sans with a script word) over running legs, a ringed circle and HURRICANE wordmark over clouds, an ink-splat star in a flower bed. The maker says they were made in Midjourney and Figma. This one is HURRICANE over clouds."
+      "en": "Logo explorations for an AI start-up. In each of the four pictures a white mark meets a blurred, grainy photograph: swirls of concentric circles with leaves, RUNNERS high (bold sans with a handwritten word) over running legs, a ringed circle with arcs and a HURRICANE wordmark over clouds, and a star like an ink splat among flowers. The maker says they were made with Midjourney and Figma. The card shows HURRICANE."
     },
     "application": {
       "zh": "先生成一组有情绪的照片，再把白色标志放上去看哪个方向站得住",
-      "en": "Generate a set of moody photos, then test each mark on them in white"
+      "en": "Generate a set of photos with a mood first, then place the white mark on each one to see which direction holds up"
     },
     "publisher": "techbimbo (@jameygannon)",
     "kind": "social-post",
@@ -7888,7 +7908,8 @@ export const inspirationItems = [
     "id": "x-gizakdag-914922-02",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Bloomhead, a lily-headed brand",
@@ -7899,11 +7920,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者说标志用 Midjourney V8.2 生成、整套延展交给 Opus 5.5：一朵橙色百合从侧脸人头里长出来，边缘像喷漆一样发毛；橙黑两色铺到黑色易拉罐、公交站灯箱海报「LET YOUR HEAD BLOOM.」、帆布袋和刺绣棒球帽上。这里是第 2 张，手握的黑罐。",
-      "en": "The maker says the mark came from Midjourney V8.2 and the whole rollout from Opus 5.5: an orange lily growing out of a head in profile, its edges fuzzy like spray paint, carried in orange and black onto a black can, a bus-shelter poster reading 'LET YOUR HEAD BLOOM.', a tote and an embroidered cap. This is picture 2, the can held in a hand."
+      "en": "The maker says the mark was generated with Midjourney V8.2 and everything built from it was left to Opus 5.5: an orange lily grows out of a head in profile, its edges fuzzy like spray paint, and orange and black carry it onto a black can, a bus-shelter poster reading \"LET YOUR HEAD BLOOM.\", a tote bag and an embroidered cap. This is picture 2, the black can in a hand."
     },
     "application": {
       "zh": "图像模型只出标志，延展交给另一个模型，一橙一黑撑起整套",
-      "en": "One model for the mark, another for the rollout; orange and black hold it together"
+      "en": "Let an image model make only the mark and give the rest of the brand to another model; one orange and one black hold the set together"
     },
     "publisher": "Gizem Akdag (@gizakdag)",
     "kind": "social-post",
@@ -7966,7 +7987,8 @@ export const inspirationItems = [
     "id": "x-wozu_co-101043",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A pixel dog on a portfolio hero",
@@ -7977,11 +7999,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "白底首屏只有两行斜体衬线大标题、一段说明和两个按钮，底部一条像素画场景：沙发、绿植、坐在台灯下敲电脑的人；点沙发上的黑狗，它跳下来去闻绿植再跑回原位。作者说 Claude Code 写需求，Nano Banana 画像素图，Firefly 做动画。",
-      "en": "A white hero with only two lines of big italic serif, a short paragraph and two buttons, above a strip of pixel art: a sofa, a plant and a man typing under a desk lamp; click the black dog on the sofa and it hops down, sniffs the plant and runs back. The maker says Claude Code wrote the spec, Nano Banana drew the pixels and Firefly animated them."
+      "en": "A white first screen with only two lines of big italic serif, a short paragraph and two buttons, above a strip of pixel art: a sofa, a plant and a man typing under a desk lamp; click the black dog on the sofa and it hops down, sniffs the plant and runs back. The maker says Claude Code wrote the spec, Nano Banana drew the pixel art and Firefly animated it."
     },
     "application": {
       "zh": "干净的首屏留一个可点的小角色，图和动画分给不同的 AI 工具",
-      "en": "Leave one clickable character in a plain hero; split drawing and animation across AI tools"
+      "en": "Leave one small clickable character on a clean first screen, and split drawing and animation between different AI tools"
     },
     "publisher": "wozu (@wozu_co)",
     "kind": "social-post",
@@ -8004,7 +8026,8 @@ export const inspirationItems = [
     "id": "x-designerdaniyel-414535",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A portfolio of four folders",
@@ -8015,11 +8038,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者说是对 Claude（Opus 5.5）描述着做的作品集：浅灰底中央一句「I'm Dan / Product designer」，四周散着 About、Projects、Playground 三个彩色文件夹和一张黑色 Contact me 卡；打开 Playground 是一面可拖动、可缩放的作品墙，Projects 是三张大卡，About 页的人像线稿下有 Short、Long 等按钮切换造型。",
-      "en": "A portfolio the maker built by describing it to Claude (Opus 5.5): 'I'm Dan / Product designer' centred on light grey, with three coloured folders, About, Projects and Playground, and a black Contact me card scattered around it; Playground opens onto a wall of work you can drag and zoom, Projects onto three big cards, and buttons such as Short and Long restyle the line portrait on the About page."
+      "en": "A portfolio the maker says was built by describing it to Claude (Opus 5.5): \"I'm Dan / Product designer\" sits in the middle of a pale grey page, with three coloured folders, About, Projects and Playground, and a black Contact me card scattered around it. Playground opens onto a wall of work you can drag and zoom, Projects is three large cards, and on the About page buttons such as Short and Long restyle a line portrait."
     },
     "application": {
       "zh": "用桌面文件夹当导航，作品多的部分做成可拖动的画布",
-      "en": "Desktop folders as navigation, a draggable canvas for the bulk of the work"
+      "en": "Use desktop folders as the navigation, and make the section with the most work a canvas you can drag"
     },
     "publisher": "Dan | D33 (@designerdaniyel)",
     "kind": "social-post",
@@ -8104,7 +8127,8 @@ export const inspirationItems = [
     "id": "x-pacocoursey-323202",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Components that draw their own placeholder",
@@ -8114,11 +8138,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：组件自己负责加载态，不另画骨架屏。素材：一排深色控件，顶部“Placeholder / Disabled”切换。手法：打开 Placeholder，每个控件按自身尺寸变成灰块，关掉即恢复，布局不跳。",
-      "en": "Idea: Each component owns its loading state, no separate skeleton. Elements: a row of dark controls under a \"Placeholder / Disabled\" toggle. Technique: with Placeholder on, every control becomes a grey block at its own size; off, they return and nothing moves."
+      "en": "Idea: Each component handles its own loading state, with no separate skeleton to draw. Elements: a set of dark controls under a \"Placeholder / Disabled\" toggle. Technique: turn Placeholder on and every control becomes a grey block at its own size; turn it off and they come back, with no shift in the layout."
     },
     "application": {
       "zh": "组件库的加载态：组件按自身尺寸画占位，骨架和真实布局不会对不上",
-      "en": "Loading states in a component library: each component draws a placeholder at its own size, so the skeleton never drifts from the layout"
+      "en": "Loading states in a component library: let each component draw a placeholder at its own size, so the skeleton always matches the real layout"
     },
     "publisher": "Paco (@pacocoursey)",
     "kind": "social-post",
@@ -8141,7 +8165,8 @@ export const inspirationItems = [
     "id": "x-jordienr-983854",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Type a number, get a time range",
@@ -8151,11 +8176,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "敲“12”就给出最近 12 分钟、小时、天，超出套餐的那项挂 TEAM 标。",
-      "en": "Type “12” and get the last 12 minutes, hours or days, with a TEAM badge on the range your plan lacks."
+      "en": "Type \"12\" and get the last 12 minutes, hours or days, with a TEAM badge on the option your plan does not include."
     },
     "application": {
       "zh": "预设之外接受随手敲的数字，按几种单位解释给人挑；套餐限制写在选项上，而不是点了才报错",
-      "en": "Beside the presets, accept a bare number and offer it in several units; mark plan limits on the option instead of erroring after the click"
+      "en": "Beside the presets, accept a plain number and offer it in several units; show plan limits on the option itself instead of an error after the click"
     },
     "publisher": "jordi (@jordienr)",
     "kind": "social-post",
@@ -8178,7 +8203,8 @@ export const inspirationItems = [
     "id": "x-nonzeroexitcode-976190",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Hover that keeps up while you scroll",
@@ -8188,11 +8214,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "浏览器滚动时不更新悬停，这个库每帧检查光标下是哪一行，高亮跟着滚。",
-      "en": "Browsers skip hover updates while scrolling; this library checks the row under the cursor every frame."
+      "en": "Browsers mostly skip hover updates while you scroll; this library checks which row is under the cursor on every frame, so the highlight keeps up."
     },
     "application": {
       "zh": "长列表和表格里有悬停预览时，滚动中也让悬停跟上，否则看到的不是指着的那一行",
-      "en": "In long lists with hover previews, keep hover in step while scrolling, or what shows is not the row you point at"
+      "en": "In long lists and tables with hover previews, keep the hover up to date while scrolling, or the preview is not for the row you are pointing at"
     },
     "publisher": "daniel petho (@nonzeroexitcode)",
     "kind": "social-post",
@@ -8215,7 +8241,8 @@ export const inspirationItems = [
     "id": "x-mitchellh-112947",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A lock cursor at the password prompt",
@@ -8225,7 +8252,7 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "终端在问密码时光标变成小锁，打开安全输入，点盾牌图标看原因。",
-      "en": "At a password prompt the cursor becomes a lock, Secure Input turns on, and a shield icon explains why."
+      "en": "When Ghostty, a terminal, asks for a password, the cursor becomes a small lock, secure input switches on, and a shield icon explains why when you click it."
     },
     "application": {
       "zh": "安全状态变了就给一个看得见的标记，并在原地解释它，而不是悄悄开关",
@@ -8252,7 +8279,8 @@ export const inspirationItems = [
     "id": "x-shadcn-330858",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A command menu that says what Enter does",
@@ -8262,11 +8290,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "命令菜单底栏随选中项改写：颜色是 Enter 复制 OKLCH，组件是 ⌘C 复制安装命令。",
-      "en": "The footer changes with the selection: Enter copies OKLCH on a colour, ⌘C the install command on a component."
+      "en": "The footer of the command menu changes with the selection: on a colour, Enter copies its OKLCH value; on a component, ⌘C copies the install command."
     },
     "application": {
       "zh": "底栏随选中项改写快捷键说明，同一个列表里不同类型的结果就能各有各的主操作",
-      "en": "Rewrite the shortcut hints for the selected item, so each kind of result in one list gets its own main action"
+      "en": "Rewrite the shortcut hints for the selected item, so each kind of result in one list can have its own main action"
     },
     "publisher": "shadcn (@shadcn)",
     "kind": "social-post",
@@ -8289,7 +8317,8 @@ export const inspirationItems = [
     "id": "x-flornkm-503257",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Avatar upload that removes the background",
@@ -8299,11 +8328,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "上传头像时外圈刻度转着抠掉背景，再切到会员卡预览成品。",
-      "en": "A ring of ticks spins while the avatar’s background is removed, then a tab previews it on the member card."
+      "en": "A ring of ticks turns around the avatar while its background is removed; a second tab then previews the result on a member card."
     },
     "application": {
       "zh": "处理要几秒时，把进度放在结果会出现的位置，再顺手预览这张图会用在哪里",
-      "en": "When processing takes seconds, show progress where the result will appear, then preview where the image will be used"
+      "en": "When processing takes a few seconds, show progress where the result will appear, then preview where the image will be used"
     },
     "publisher": "Florian (@flornkm)",
     "kind": "social-post",
@@ -8326,7 +8355,8 @@ export const inspirationItems = [
     "id": "x-dev_ya-738364",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A code input from typo to verified",
@@ -8336,11 +8366,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：验证码从填错到通过，每步都说清现在怎样。素材：“Check your email”卡片、六格输入、“From Mail”胶囊、重发倒计时。手法：①一键从邮件填入 ②填错整排变红，写“2 attempts left” ③清空重填 ④通过变绿“Verified”。动画用 Motion。",
-      "en": "Idea: An OTP field from typo to verified, saying at each step what happened. Elements: a \"Check your email\" card, six boxes, a \"From Mail\" pill, a resend countdown. Technique: ① one tap fills from Mail ② a wrong code turns the row red with \"2 attempts left\" ③ it clears for a retry ④ success turns green, \"Verified\". Animated with Motion."
+      "en": "Idea: A one-time code field that goes from typo to verified and says what is happening at each step. Elements: a \"Check your email\" card, six boxes, a \"From Mail\" pill, a resend countdown. Technique: one tap fills in the code from Mail; a wrong code turns the whole row red with \"2 attempts left\"; the field clears for another try; the right code turns it green, then \"Verified\". Animated with Motion."
     },
     "application": {
       "zh": "登录和验证流程：错误提示写剩几次和下一步，代填的验证码标明来源",
-      "en": "Sign-in and verification flows: say how many tries remain and what to do next, and show where an auto-filled code came from"
+      "en": "Sign-in and verification: an error should say how many tries are left and what to do next, and a code filled in for the user should show where it came from"
     },
     "publisher": "Yanis Lebzar (@dev_ya)",
     "kind": "social-post",
@@ -8363,7 +8393,8 @@ export const inspirationItems = [
     "id": "x-obsdmd-239950",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Markdown Gamepad",
@@ -8373,11 +8404,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：手机上难的是选中和移动，不是打字。素材：Obsidian 移动端笔记、格式面板（H1–H5、列表）、方向键手柄、“Select all”。手法：键盘区就地换成格式面板或手柄，拇指不离原位就能移光标、选字、缩进。",
-      "en": "Idea: On a phone the hard part is selecting and moving, not typing. Elements: a note in Obsidian mobile, a format panel (H1–H5, lists), a d-pad, \"Select all\". Technique: the keyboard area swaps in place to the format panel or the d-pad, so the thumb moves, selects and indents without leaving its spot."
+      "en": "Idea: On a phone the hard part is selecting and moving, not typing. Elements: a note in Obsidian mobile, a format panel (H1–H5, lists), a gamepad of arrow keys, \"Select all\". Technique: the keyboard area changes in place to the format panel or the gamepad, so your thumb moves the cursor, selects text and indents without leaving its spot."
     },
     "application": {
       "zh": "移动端编辑器：把选中和移动做成键盘位置的专用面板",
-      "en": "Mobile editors: give selecting and moving a dedicated panel where the keyboard sits"
+      "en": "Mobile editors: give selecting and moving their own panel where the keyboard sits"
     },
     "publisher": "Obsidian (@obsdmd)",
     "kind": "social-post",
@@ -8400,7 +8431,8 @@ export const inspirationItems = [
     "id": "x-0xnichy-651948",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Show the first frame before it moves",
@@ -8410,11 +8442,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "先用 HTML 画出第一帧，再让脚本接着动，加载时不会是一块灰。",
-      "en": "Draw the first frame in HTML and let the script take over, so loading never shows a grey block."
+      "en": "Draw the first frame in HTML and let the script take over from there, so loading never shows a grey block."
     },
     "application": {
       "zh": "视频先挂海报图，动画先在 HTML 里渲染初始状态，动起来之前就有东西可看",
-      "en": "Give video a poster and render an animation’s initial state in HTML, so there is something to see before it moves"
+      "en": "Give a video a poster image and render an animation's first state in HTML, so there is something to see before it moves"
     },
     "publisher": "nichy (@0xnichy)",
     "kind": "social-post",
@@ -8437,7 +8469,8 @@ export const inspirationItems = [
     "id": "x-kvnkld-109241",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "An empty state that previews its agents",
@@ -8448,11 +8481,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "空状态后面一排半透明卡片轮流亮起示例，先让人看到填满后的样子。",
-      "en": "Faded cards behind the empty state light up one example at a time, showing what will fill it."
+      "en": "A row of faded cards behind the empty state lights up one example at a time, to show what it will look like once filled."
     },
     "application": {
       "zh": "空状态里放“填满之后的样子”，人先看到结果，再去点添加；作者说是用 Claude Code 做的",
-      "en": "Show the empty state what will fill it, so people see the result before they add the first one; the maker says it was built with Claude Code"
+      "en": "Show what the filled state looks like inside the empty one, so people see the result before they click to add; the maker says it was built with Claude Code"
     },
     "publisher": "Kevin (@kvnkld)",
     "kind": "social-post",
@@ -8475,7 +8508,8 @@ export const inspirationItems = [
     "id": "x-mbarvian-333605",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "NumberFlow",
@@ -8485,7 +8519,7 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：数字变化时让人看见哪几位变了、往哪边变。素材：步进器、股价涨跌徽章、滑块、点赞计数。手法：只滚动变化的那几位，涨往上、跌往下；格式交给 Intl.NumberFormat，动画用 Web Animations。",
-      "en": "Idea: When a number changes, show which digits moved and which way. Elements: a stepper, a price with a change badge, a slider, like counters. Technique: only the changed digits roll, up for a rise, down for a fall; Intl.NumberFormat formats and Web Animations moves them."
+      "en": "Idea: When a number changes, show which digits changed and in which direction. Elements: a stepper, a price with a change badge, a slider, like counters. Technique: only the digits that changed roll, up for a rise and down for a fall; Intl.NumberFormat handles the format and Web Animations the movement."
     },
     "application": {
       "zh": "计数、价格和仪表盘数字：只滚动变了的位，方向跟着涨跌走",
@@ -8512,7 +8546,8 @@ export const inspirationItems = [
     "id": "x-colmtuite-373562",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A switch whose colour travels with the thumb",
@@ -8522,7 +8557,7 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "开关底色放进伪元素和圆钮一起走，颜色不会先于圆钮到位。",
-      "en": "The switch fill lives in a pseudo-element that slides with the thumb, so colour never arrives first."
+      "en": "The colour of the switch sits in a pseudo-element that slides with the thumb, so it never arrives before the thumb does."
     },
     "application": {
       "zh": "状态色绑在会动的部件上，开关和分段控件就不会出现“颜色先到、位置后到”",
@@ -8549,7 +8584,8 @@ export const inspirationItems = [
     "id": "x-maybepratikk-033684",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A tooltip that flips when there is no room",
@@ -8559,11 +8595,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "一行 CSS 让提示气泡上方放不下时自动开到下方，不用 JavaScript 量位置。",
-      "en": "One line of CSS flips the tooltip below when there is no room above, with no JavaScript measuring."
+      "en": "One line of CSS opens the tooltip below when there is no room above, with no JavaScript to measure the position."
     },
     "application": {
       "zh": "贴着窗口边缘的按钮最容易让提示被裁掉，翻转交给浏览器",
-      "en": "Buttons at the window edge are where tooltips get clipped; let the browser do the flip"
+      "en": "Tooltips are most often cut off on buttons near the edge of the window; let the browser flip them"
     },
     "publisher": "Pratik (@maybepratikk)",
     "kind": "social-post",
@@ -8586,7 +8622,8 @@ export const inspirationItems = [
     "id": "x-nicolvsmvrx-483644",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Notifications that stretch like gum",
@@ -8596,11 +8633,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "通知叠成一串，往下拉像口香糖一样拉长，松手全部收起。",
-      "en": "Stacked notifications stretch like gum when pulled down and all close on release."
+      "en": "Notifications stack in a chain that stretches like gum when you pull it down; let go and they all close."
     },
     "application": {
       "zh": "一次关掉一堆通知用一个手势，拉伸本身告诉人“再拉就关”；弹性和黏度做成可调参数",
-      "en": "One gesture dismisses the whole stack, and the stretch itself says a little further will close it; stiffness and goo are tunable"
+      "en": "Clear a pile of notifications with one gesture: the stretch itself tells you that a little further will close them. Stiffness and gooeyness are adjustable settings"
     },
     "publisher": "Nicolas (@nicolvsmvrx)",
     "kind": "social-post",
@@ -8623,7 +8660,8 @@ export const inspirationItems = [
     "id": "x-sebjvidal-512197",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A tint picker that previews the app",
@@ -8637,7 +8675,7 @@ export const inspirationItems = [
     },
     "application": {
       "zh": "外观设置别只给色块，让人在真实界面上看到颜色会落在哪里",
-      "en": "Do not offer bare swatches in appearance settings; show where the colour lands in the real interface"
+      "en": "In appearance settings, do not offer bare swatches; show where the colour will land in the real interface"
     },
     "publisher": "Seb Vidal (@SebJVidal)",
     "kind": "social-post",
@@ -8660,7 +8698,8 @@ export const inspirationItems = [
     "id": "x-mike_matas-205700",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Electric Ferrari interior by LoveFrom",
@@ -8670,11 +8709,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "实体旋钮按键和数字仪表做成一套：表盘按 RANGE、PERFO 整块换色，中屏放时钟、气温和功率曲线。",
-      "en": "Physical knobs and keys and digital gauges made as one set: the dials recolour whole for RANGE and PERFO, and the centre screen holds a clock, temperature and power curves."
+      "en": "Physical knobs, keys and digital gauges designed as one set: whole dials change colour for RANGE and PERFO, and the centre screen shows a clock, the temperature and power curves."
     },
     "application": {
       "zh": "硬件和屏幕一起设计时，让屏幕图形借实体件的形状和刻度，模式切换用整块换色交代",
-      "en": "When hardware and screen are designed together, let the graphics borrow the physical parts’ shapes and scales, and signal a mode change by recolouring the whole dial"
+      "en": "When hardware and screen are designed together, let the graphics borrow the shapes and scales of the physical parts, and change the colour of a whole dial to signal a new mode"
     },
     "publisher": "Mike Matas (@mike_matas)",
     "kind": "social-post",
@@ -8697,7 +8736,8 @@ export const inspirationItems = [
     "id": "x-jeetnirnejak-591984",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Date range picker on a spring",
@@ -8707,11 +8747,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "点两天或选“周末”“2 周”，填充和端点在弹簧上走、颜色慢半拍，每个预设一种颜色。",
-      "en": "Tap two days or pick Weekend or 2 weeks; the fill and knobs move on a spring, the colour follows a beat later, one colour per preset."
+      "en": "Tap two days or pick \"Weekend\" or \"2 weeks\": the fill and end points move on a spring, the colour follows a beat later, and each preset has its own colour."
     },
     "application": {
       "zh": "范围选择里把常用时长做成快捷项，标题旁写出“几晚”；切换时让范围整体移动，而不是几处同时跳变",
-      "en": "Offer common lengths as shortcuts in a range picker and show the night count by the title; on a switch, move the range as one piece instead of changing several things at once"
+      "en": "In a range picker, offer common lengths as shortcuts and write the number of nights by the title; when the choice changes, move the range as one piece instead of changing several things at once"
     },
     "publisher": "Jeet (@jeetnirnejak)",
     "kind": "social-post",
@@ -8734,7 +8774,8 @@ export const inspirationItems = [
     "id": "x-samselikoff-101208",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "One spinner for buttons, inputs and text",
@@ -8744,11 +8785,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "同一个加载圈放进按钮、搜索框或文字旁，尺寸跟着字号走，按钮宽度不变。",
-      "en": "One spinner sits in a button, a search field or beside text, sized by the font, and the button keeps its width."
+      "en": "One spinner that works in a button, in a search field and beside text: it takes its size from the font, and the button keeps its width."
     },
     "application": {
       "zh": "加载圈按字号定尺寸，替换原位置的图标或文字，加载时按钮不变宽、输入框图标不跳",
-      "en": "Size the spinner from the font and swap it in for the icon or label it replaces, so buttons keep their width and the input’s icon stays put"
+      "en": "Size the spinner from the font and put it where the icon or label was, so a loading button keeps its width and the icon in the field stays put"
     },
     "publisher": "Sam Selikoff (@samselikoff)",
     "kind": "social-post",
@@ -8809,7 +8850,8 @@ export const inspirationItems = [
     "id": "x-guronnimo-085510",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Touch grass, a personal site in a meadow",
@@ -8820,7 +8862,7 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者用 Opus 5.5 一次做出的个人网站：整页是一片三维草地，山坡上一棵孤树，光标是一只手，划过去草会被拨开再弹回。顶部的“Morning / Golden / Night”开关切换清晨、黄昏和夜晚，天色、光线和草色一起变，夜里草丛中飞起萤火虫。",
-      "en": "A personal site the maker one-shotted with Opus 5.5: the whole page is a 3D meadow with a lone tree on the hill, and the cursor is a hand that parts the grass as it passes, the blades springing back after. A Morning / Golden / Night switch at the top changes the sky, light and grass colour together, and at night fireflies rise from the grass."
+      "en": "A personal site the maker says Opus 5.5 built in one go: the whole page is a 3D meadow with a lone tree on the hill. The cursor is a hand that parts the grass as it passes, and the grass springs back. A Morning / Golden / Night switch at the top changes the sky, light and grass colour together, and at night fireflies rise from the grass."
     },
     "application": {
       "zh": "让光标直接碰到场景里的东西，再用一个时段开关换整页的光线和氛围",
@@ -8964,7 +9006,8 @@ export const inspirationItems = [
     "id": "x-the_sycomore-451004-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Kido, a brand from three models",
@@ -8975,11 +9018,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者试着让每个模型只做它最擅长的：Recraft V4 出软糖一样的“Kido”字标，Midjourney 出彩色花瓣的视觉语言，GPT-Image-2 把两者拼成整套品牌手册（标志变体、图标、标语页、周边、户外广告、App 界面）。一张图把流程和成品都摆了出来。",
-      "en": "The maker tried giving each model only what it does best: Recraft V4 for the gummy “Kido” wordmark, Midjourney for the colourful petal language, and GPT-Image-2 to combine them into a full kit (logo variants, icons, a tagline page, merch, outdoor ads, app screens). One image shows both the process and the result."
+      "en": "The maker tried giving each model only what it does best: Recraft V4 for the “Kido” wordmark, soft like a gummy sweet, Midjourney for a visual language of colourful petals, and GPT-Image-2 to combine them into a full brand book (logo variants, icons, a tagline page, merch, outdoor ads, app screens). A single picture lays out both the process and the result."
     },
     "application": {
       "zh": "按模型分工：一个出标志、一个出视觉语言、一个拼成整套延展",
-      "en": "Split the work by model: one for the mark, one for the visual language, one to build the kit"
+      "en": "Divide the work by model: one makes the mark, one makes the visual language, and one puts them together into the full set"
     },
     "publisher": "Sycomore (@The_Sycomore)",
     "kind": "social-post",
@@ -9003,7 +9046,8 @@ export const inspirationItems = [
     "id": "x-grinkevych-900523-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Fifty tea-note icons",
@@ -9014,11 +9058,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "作者为一家日本茶店用 Midjourney 做了 50 多个茶味图标：花、果、坚果、木头、冰糖、矿石，白底、同样的角度和光线，像一组悬浮的产品照。串里写了做法：每个都保持一致的光和角度，糖和盐这类就拉近到微距，有些东西不写原名才画得对。",
-      "en": "Fifty-plus tea tasting-note icons the maker made with Midjourney for a Japanese tea shop: flowers, fruit, nuts, wood, rock sugar, minerals, on white with the same angle and light, like floating product shots. The thread explains the method: keep light and angle consistent, go macro for things like sugar and salt, and describe some things without their names to get them right."
+      "en": "More than fifty icons for tea tasting notes, made with Midjourney for a Japanese tea shop: flowers, fruit, nuts, wood, rock sugar and minerals on white, all in the same light and from the same angle, like product shots floating in space. The thread explains the method: keep the light and angle consistent, move in to macro for things like sugar and salt, and describe some things without naming them to get them drawn right."
     },
     "application": {
       "zh": "整套图标先定死角度、光线和背景，再一个个生成",
-      "en": "Fix angle, light and background for the whole set before generating each icon"
+      "en": "Fix the angle, light and background for the whole set before generating each icon"
     },
     "publisher": "dmytro (@grinkevych)",
     "kind": "social-post",
@@ -9085,11 +9129,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/245685841/Bizarre-Art-Wooden-Toys-Brand-Identity-%28AI%29",
     "focus": {
       "zh": "一个木质潮玩品牌：一排彩绘角色站在同一层展架上，标题“COLLECT THE ODD”。角色身上拼满波点、条纹和几何色块，标题字体也有意做得古怪，“怪”同时落在字和角色上。作者说，品牌想法就是把 AI 的不完美当成品牌基因：角色、图案和应用用 Midjourney 探索，再由她做美术指导。",
-      "en": "A wooden art-toy brand: painted characters stand on one shelf under “COLLECT THE ODD”. The figures are patchworks of dots, stripes and colour blocks, and the display type is deliberately odd too, so the quirk lives in the letters as well as the toys. The maker says the idea was to treat AI imperfection as the brand’s DNA: characters, patterns and applications were explored in Midjourney and art-directed by her."
+      "en": "A wooden art-toy brand: painted characters stand on one shelf under “COLLECT THE ODD”. The figures are patchworks of dots, stripes and colour blocks, and the display type is deliberately odd too, so the oddness is in the letters as well as the toys. The maker says the idea was to treat AI imperfection as the brand’s DNA: characters, patterns and applications were explored in Midjourney, then art-directed by the maker."
     },
     "application": {
       "zh": "潮玩、收藏品和以角色为核心的品牌识别",
-      "en": "Art toys, collectibles and character-led brand identities"
+      "en": "Art toys, collectibles and brand identities built around characters"
     },
     "publisher": "Anastasiia Galagan",
     "designer": "Anastasiia Galagan",
@@ -9107,7 +9151,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -9126,7 +9171,7 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/246592531/Sirens-Secret-Branding-Ai",
     "focus": {
       "zh": "一个以海妖为原型的珠宝品牌：水母标志的触须垂在字标上，窄衬线把正体“siren’s”和斜体“secret”排在一起；戒指插在纸浆蛋托里的海胆上，珊瑚枝形戒指放在绿色丝绒盒里。奶油底色和黑色标志贯穿吊牌、证书和手写卡片。作者说明模特和产品都由 AI 生成（Midjourney、Nano Banana），设计在 Figma 完成。",
-      "en": "A jewellery brand built on the siren as an archetype: a jellyfish mark trails its tentacles over the wordmark, and a condensed serif sets roman “siren’s” beside italic “secret”. Rings sit on sea urchins in a pulp egg carton; a coral-branch ring rests in a green velvet box. Cream grounds and a black mark run across tags, a certificate and a handwritten card. The maker says the models and products were generated with AI (Midjourney, Nano Banana), and the design was done in Figma."
+      "en": "A jewellery brand built on the siren as an archetype: the tentacles of a jellyfish mark hang over the wordmark, and a condensed serif sets roman “siren’s” beside italic “secret”. Rings sit on sea urchins in a pulp egg carton; a coral-branch ring rests in a green velvet box. Cream grounds and a black mark run across the tags, the certificate and a handwritten card. The maker says the models and products were generated with AI (Midjourney, Nano Banana), and the design was done in Figma."
     },
     "application": {
       "zh": "珠宝和小众品牌的识别与产品陈列",
@@ -9148,7 +9193,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -9596,11 +9642,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258499289/Tour-Posters-for-Artists-Who-Dont-Exist-%28Yet%29",
     "focus": {
       "zh": "想法：给五个还不存在的乐队做巡演海报，每张借一种日常格式来排日程。素材：①Uncle June 机场出发牌，带“ON TIME / SOLD OUT”状态列 ②Bodega Saints 超市小票 ③Aurelia Mourn 浮雕圣像追思卡 ④The Grave Choir 葬礼程序单 ⑤The Saint 寻人启事；每张配一页规格和色票。手法：格式本身决定版式和语气；作者在工具里列了 Midjourney 和 Photoshop。",
-      "en": "Idea: Tour posters for five acts that don't exist yet, each setting its dates in an everyday format. Elements: ① Uncle June, an airport departures board with an \"ON TIME / SOLD OUT\" status column ② Bodega Saints, a shop receipt ③ Aurelia Mourn, a memorial card with an embossed icon ④ The Grave Choir, a funeral programme ⑤ The Saint, a missing-person notice; each with a spec page and swatches. Technique: the borrowed format sets both the layout and the tone; the maker lists Midjourney and Photoshop as tools."
+      "en": "Idea: Tour posters for five acts that don't exist yet, each of which borrows an everyday format to list its dates. Elements: ① Uncle June, an airport departures board with an \"ON TIME / SOLD OUT\" status column ② Bodega Saints, a shop receipt ③ Aurelia Mourn, a memorial card with an embossed icon ④ The Grave Choir, a funeral programme ⑤ The Saint, a missing-person notice; each with a spec page and swatches. Technique: the borrowed format sets both the layout and the tone; the maker lists Midjourney and Photoshop as tools."
     },
     "application": {
       "zh": "巡演和活动海报：借一种人人认得的格式来排日期",
-      "en": "Tour and event posters: borrow a format everyone knows to set the dates"
+      "en": "Tour and event posters: borrow a format everyone recognises to list the dates"
     },
     "publisher": "Valderia Vonne",
     "designer": "Valderia Vonne",
@@ -9618,7 +9664,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -9637,11 +9684,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/254131395/ZHYTOMYR_ORIGIN-packaging-design-AI-campaign",
     "focus": {
       "zh": "想法：把 1935 年起就有的乌克兰袜子品牌 Zhytomyr Socks 的日用品做成收藏品。素材：装三双袜子的可重复用激光雕刻钢罐；等宽字体的工业规格单标签“ITEM: SOCKS / 3_PAIRS”“EST. 1935 / UKRAINE”、成分和洗涤说明；冷蓝灰棚拍里的放大镜、实验支架、穿皮衣的人。手法：标签按规格单写，场景按实验室拍；作者写明照片是 AI 生成的（AI photo production）。",
-      "en": "Idea: Turn a staple of Zhytomyr Socks, a Ukrainian brand since 1935, into a keepsake. Elements: a reusable laser-engraved steel tin holding three pairs; a monospaced spec-sheet label, \"ITEM: SOCKS / 3_PAIRS\", \"EST. 1935 / UKRAINE\", composition and care; a magnifier, a lab stand and a man in a leather coat in cold blue-grey studio shots. Technique: the label is written as a spec sheet and the scenes are shot like a lab; the maker credits the photography as AI photo production."
+      "en": "Idea: Turn an everyday item from Zhytomyr Socks, a Ukrainian brand since 1935, into something to keep. Elements: a reusable laser-engraved steel tin holding three pairs; a monospaced spec-sheet label, \"ITEM: SOCKS / 3_PAIRS\", \"EST. 1935 / UKRAINE\", with composition and care details; a magnifier, a lab stand and a man in a leather coat in cold blue-grey studio shots. Technique: the label is written as a spec sheet and the scenes are shot like a lab; the maker credits the photography as AI photo production."
     },
     "application": {
       "zh": "日用品包装：换一个耐用的容器，标签写成规格单",
-      "en": "Packaging for everyday goods: a durable container and a label written like a spec sheet"
+      "en": "Packaging for everyday goods: switch to a durable container and write the label like a spec sheet"
     },
     "publisher": "Daria Chaika",
     "designer": "Daria Chaika",
@@ -9659,7 +9706,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -9678,11 +9726,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/256409125/Perfume-Packaging-Design-MYCELIUM-No03",
     "focus": {
       "zh": "想法：一款从真菌长出来的概念小众香水。素材：铸成带菌褶蘑菇伞的瓶盖，烟橄榄色玻璃，像泥土的压制纤维外盒，孢子印图形；宣传图里缠上瓶身的菌丝和长满菌的蝉。手法：形状、材质和图形都取自同一种自然现象，宣传图一路长到香味落在皮肤上（“contact becomes growth”）；作者打了“Ai Art”标签，工具列了 Photoshop、Illustrator 和 Figma。",
-      "en": "Idea: A conceptual niche fragrance grown from fungi. Elements: a cap cast as a gilled mushroom, smoky olive glass, a box of soil-like pressed fibre, spore-print graphics; in the campaign, mycelium threading over the bottle and fungus-covered cicadas. Technique: shape, material and graphics all come from one natural phenomenon, and the campaign grows until the scent reaches skin (\"contact becomes growth\"); the maker tags it \"Ai Art\" and lists Photoshop, Illustrator and Figma."
+      "en": "Idea: A concept for a niche perfume that seems to grow from fungi. Elements: a cap cast as a gilled mushroom, smoky olive glass, a box of soil-like pressed fibre, spore-print graphics; in the campaign, mycelium threading over the bottle and fungus-covered cicadas. Technique: shape, material and graphics all come from one natural phenomenon, and the campaign images keep growing until the scent reaches the skin (\"contact becomes growth\"); the maker tags it \"Ai Art\" and lists Photoshop, Illustrator and Figma."
     },
     "application": {
       "zh": "香水和美妆包装：从一种自然现象里同时取形状、材质和图形",
-      "en": "Fragrance and beauty packaging: take shape, material and graphics from one natural phenomenon"
+      "en": "Fragrance and beauty packaging: take shape, material and graphics from the same natural phenomenon"
     },
     "publisher": "Kateryna Romashchenko",
     "designer": "Kateryna Romashchenko",
@@ -9700,7 +9748,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -9719,11 +9768,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258637447/Astraethetic-Retro-Zodiac-AI-70s-Illustration-Series",
     "focus": {
       "zh": "想法：用 1970 年代海报的语言给占星品牌 astræthetic 画十二星座。素材：雏菊、暖色、平面图形；每个星座的符号长在一圈花冠里（公羊角、狮子鬃毛、射手弓后的扇形羽毛）；封面写着“AI ART DIRECTION”。手法：一个固定构图装下十二种变化，对宫的两个星座放在同一个跨页上，成为一条轴的两端，共六条轴；作者列了 Nano Banana 和 Figma。",
-      "en": "Idea: Twelve zodiac signs for the brand astræthetic in the language of a 1970s poster. Elements: daisies, a warm palette, flat graphics; each sign's emblem growing inside a flower corona (ram's horns, a lion's mane, a fan of feathers behind the archer's bow); \"AI ART DIRECTION\" on the cover. Technique: one fixed frame holds twelve variations, and opposite signs share a spread as the two ends of one axis, six axes in all; the maker lists Nano Banana and Figma."
+      "en": "Idea: Twelve zodiac signs for the astrology brand astræthetic, drawn in the language of 1970s posters. Elements: daisies, a warm palette, flat graphics; each sign's emblem growing inside a ring of petals (ram's horns, a lion's mane, a fan of feathers behind the archer's bow); \"AI ART DIRECTION\" on the cover. Technique: one fixed composition holds twelve variations, and opposite signs share a spread as the two ends of one axis, six axes in all; the maker lists Nano Banana and Figma."
     },
     "application": {
       "zh": "系列插画：一个固定构图装下十二种变化，成对的两张放在一起",
-      "en": "Illustration series: one fixed frame holds twelve variations, with paired pieces shown together"
+      "en": "Illustration series: let one fixed composition hold twelve variations, and show paired pieces together"
     },
     "publisher": "Kseniya Kryukova",
     "designer": "Kseniya Kryukova",
@@ -9741,7 +9790,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -9790,7 +9840,8 @@ export const inspirationItems = [
     "id": "behance-259376003",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Anacapri Summer 27: sandals told by the ground",
@@ -9806,11 +9857,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/259376003/Anacapri-Verao-27-AI-Still-Life-Campaign",
     "focus": {
       "zh": "想法：让地面讲鞋从哪里来，“The floor tells the story”。素材：城市、乡野、海边三双凉鞋分别放在混凝土、棕榈叶和马赛克石子路上，同一俯拍角度和斜光，等宽小字 01 CITY / 02 COUNTRYSIDE / 03 BEACH；同组还有装满蜡笔的红鞋盒。手法：作者写明产品是真的、场景用 AI 做，先生成空场景再放进真鞋，鞋不交给模型改。",
-      "en": "Idea: Let the ground say where a shoe comes from: “The floor tells the story”. Elements: sandals for city, countryside and beach on concrete, palm fronds and mosaic pavement, one overhead angle and raking light, mono captions 01 CITY / 02 COUNTRYSIDE / 03 BEACH; the series adds a red shoebox of wax crayons. Technique: the maker says the product is real and the scenes are AI-made, the empty set generated first and the real shoe placed in it, so the model never redraws it."
+      "en": "Idea: Let the ground say where a shoe comes from: \"The floor tells the story\". Elements: three pairs of sandals, for city, countryside and beach, on concrete, palm leaves and mosaic paving, shot from the same overhead angle in raking light, with small monospaced captions, 01 CITY / 02 COUNTRYSIDE / 03 BEACH; the set also has a red shoebox full of wax crayons. Technique: the maker says the product is real and the scenes are made with AI: the empty scene is generated first and the real shoe is placed into it, so the model never redraws the shoe."
     },
     "application": {
       "zh": "鞋履和配饰静物：用场景的材质讲产地或用途",
-      "en": "Footwear and accessory still life: let the set’s material say origin or use"
+      "en": "Still lifes for shoes and accessories: let the material of the set tell where the product comes from or what it is for"
     },
     "publisher": "Yumi K",
     "designer": "Yumi K",
@@ -9831,7 +9882,8 @@ export const inspirationItems = [
     "id": "x-dari_designs-673329-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Herbal tea boxes carved like a folk woodcut",
@@ -9842,11 +9894,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：手采草本茶的包装像一块民间木刻。素材：绿色纸盒开窗，窗里是左右对称的花卉，花瓣一层层凸起在刀痕清楚的黑色木底上；一款橙底、一款蓝底，各配一套撞色。手法：作者写明 Midjourney 出图、Nano Banana Pro 修改、Photoshop 收尾；盒型和窗口固定，换图案和底色就是新口味。",
-      "en": "Idea: Herbal tea packed like a folk woodcut. Elements: a window in a green card box frames a mirror-symmetric flower whose petals rise in layers off a gouged black ground; one box on orange, one on blue, each with its own colour clash. Technique: the maker lists Midjourney for the image, Nano Banana Pro for edits and Photoshop to finish; box and window stay fixed, so a new pattern and ground make a new flavour."
+      "en": "Idea: Packaging for hand-picked herbal tea that looks like a folk woodcut. Elements: a window in a green card box frames a mirror-symmetric flower whose petals rise in layers off a gouged black ground; one box stands on orange, one on blue, each with its own clashing colours. Technique: the maker lists Midjourney for the image, Nano Banana Pro for edits and Photoshop to finish; box and window stay fixed, so a new pattern and ground make a new flavour."
     },
     "application": {
       "zh": "茶和手作食品包装：借一种传统工艺的质感撑起整个系列",
-      "en": "Tea and craft food packaging: let the texture of one traditional craft carry the range"
+      "en": "Tea and handmade food packaging: let the texture of one traditional craft carry the whole range"
     },
     "publisher": "Daria_Surkova (@Dari_Designs)",
     "kind": "social-post",
@@ -9870,7 +9922,8 @@ export const inspirationItems = [
     "id": "x-dari_designs-652950-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Body care wrapped in fur",
@@ -9880,12 +9933,12 @@ export const inspirationItems = [
     "url": "https://x.com/Dari_Designs/status/2002420410856652950/photo/1",
     "source": "link-only",
     "focus": {
-      "zh": "想法：“柔软”不写进文案，直接做成摸得到的绒毛包装。素材：精华瓶和盒子裹着绒面，蓝、绿剪纸状叶片铺满并绕过盒边；白色小标签只写 Warm Self Care、soft touch formula，品牌名 Purrr Furrr；绿墙粉台面，第二张换蓝底。手法：作者写明 Midjourney、Nano Banana Pro 和 Photoshop；近看瓶上小字发糊，是 AI 图还要手修的地方。",
-      "en": "Idea: Softness is not written in the copy but made into a fur you could touch. Elements: a serum bottle and box wrapped in pile, blue and green cut-paper leaves running over the box edges; a small white label with only Warm Self Care and soft touch formula, under the name Purrr Furrr; a green wall and pink top, blue in the second picture. Technique: the maker lists Midjourney, Nano Banana Pro and Photoshop; up close the small type on the bottle blurs, the part an AI image still needs fixed by hand."
+      "zh": "想法：“柔软”不写进文案，直接做成摸得到的绒毛包装。素材：精华瓶和盒子裹着绒面，蓝、绿剪纸状叶片铺满并绕过盒边；小字只写 Warm Self Care、soft touch formula，品牌名 Purrr Furrr；绿墙粉台面，第二张换蓝底。手法：作者写明 Midjourney、Nano Banana Pro 和 Photoshop；近看瓶上小字发糊，是 AI 图还要手修的地方。",
+      "en": "Idea: Softness is not written in the copy; it becomes a furry pack you could touch. Elements: a serum bottle and its box wrapped in pile, covered in blue and green leaves like paper cut-outs that run over the edges of the box; the small type says only Warm Self Care and Soft touch formula, and the brand is Purrr Furrr; a green wall and pink surface, changed to blue in the second picture. Technique: the maker lists Midjourney, Nano Banana Pro and Photoshop. Up close, the small type on the bottle is blurred, which is the part of an AI image that still needs fixing by hand."
     },
     "application": {
       "zh": "身体护理和礼品包装：用材质替文案说话",
-      "en": "Body care and gift packaging: let the material do the talking"
+      "en": "Body care and gift packaging: let the material speak in place of the copy"
     },
     "publisher": "Daria_Surkova (@Dari_Designs)",
     "kind": "social-post",
@@ -10016,11 +10069,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/256664547/Honey-Packaging-Design-Art-Direction-AI",
     "focus": {
       "zh": "想法：原蜜品牌 AMBR.，让蜂蜜本身当标签上的颜色。素材：多面切割的玻璃罐和软木塞，米色标签上挖出圆斑和方块形的窗，透出琥珀色蜂蜜；蜂巢、滴落的蜜、白衬衫模特；冷蓝灰的底和斜光。手法：标签图形是挖空而不是印色，冷色背景把暖色蜂蜜推到前面；作者写明 AI 用在创意和美术指导里，做出整套宣传图。",
-      "en": "Idea: AMBR., a raw honey brand that lets the honey be the label's colour. Elements: a faceted glass jar with a cork, a cream label cut with round spots and square windows that show the amber honey through it; honeycomb, dripping honey, a model in a white shirt; cool blue-grey grounds and raking light. Technique: the label graphics are cut out rather than printed, and the cool backdrop pushes the warm honey forward; the maker says AI was part of the creative and art direction process that built the campaign images."
+      "en": "Idea: AMBR., a raw honey brand that uses the honey itself as the colour on the label. Elements: a faceted glass jar with a cork, a cream label cut with round spots and square windows that show the amber honey through it; honeycomb, dripping honey, a model in a white shirt; cool blue-grey grounds and raking light. Technique: the label graphics are cut out rather than printed, and the cool backdrop pushes the warm honey forward; the maker says AI was part of the creative and art direction process that built the campaign images."
     },
     "application": {
       "zh": "透明容器的食品包装：在标签上挖窗，让内容物当图形的颜色",
-      "en": "Food packaging in clear containers: cut windows in the label so the contents become the graphic's colour"
+      "en": "Food in clear containers: cut windows in the label so the contents become the colour of the graphic"
     },
     "publisher": "Daria Sobol",
     "designer": "Daria Sobol",
@@ -10038,7 +10091,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10057,7 +10111,7 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258262949/Chatty-Social-Skills-App-UIUX-%28AI-Figma%29",
     "focus": {
       "zh": "想法：社交练习 App 不打分，教练是一只和你一样紧张的小恐龙 Momo，“Small talk feels scary. So we built a friend who's nervous too.”。素材：每天 3 分钟的情景对话（咖啡店点单、约同事吃午饭），Momo 的十二种表情，聊天卡、连胜卡、XP 奖励和徽章，29 屏 iOS 界面。手法：答错只说“not quite”、不打红叉，对话中途给一句更好的说法，每课结束留一个现实小任务；作者在 Figma 里设计，工具列 ChatGPT 和 Claude，封面写“Directed in ChatGPT”。",
-      "en": "Idea: A social skills app that never grades you, coached by Momo, a tiny dino as nervous as you are: \"Small talk feels scary. So we built a friend who's nervous too.\" Elements: three-minute daily scenes (ordering at a café, asking a coworker to lunch), twelve Momo expressions, chat cards, a streak card, XP rewards and badges, 29 iOS screens. Technique: a wrong answer gets \"not quite\", never a red X, Momo offers one better line mid-chat, and each lesson ends with a small real-life mission; designed in Figma, with ChatGPT and Claude listed as tools and \"Directed in ChatGPT\" on the cover."
+      "en": "Idea: A social skills app that never grades you, coached by Momo, a tiny dino as nervous as you are: \"Small talk feels scary. So we built a friend who's nervous too.\" Elements: three-minute daily scenes (ordering at a café, asking a colleague to lunch), twelve Momo expressions, chat cards, a streak card, XP rewards and badges, 29 iOS screens. Technique: a wrong answer gets \"not quite\", never a red X, Momo offers one better line mid-chat, and each lesson ends with a small real-life mission; designed in Figma, with ChatGPT and Claude listed as tools and \"Directed in ChatGPT\" on the cover."
     },
     "application": {
       "zh": "练习和学习类 App：用一个会紧张的角色代替评分，答错给提示不给红叉",
@@ -10079,7 +10133,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10098,11 +10153,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/255326957/kelpa-AI-Brand-Direction-Packaging",
     "focus": {
       "zh": "想法：海洋生物科技护肤品牌 kelpa.，首款产品是洁面泡沫 Purifying Foam+。素材：蓝绿渐变瓶和钴蓝泵头，小写字标“kelpa.”；外盒上只印瓶子的一个模糊剪影；不锈钢托盘、乳胶手套、实验台，泡沫和水珠的近景。手法：盒面不放产品照片而放失焦的瓶影，实验室道具撑起“生物科技”；作者写明产品、实验室和棚拍图全部由 AI 生成。近看瓶上部分小字是 AI 乱码。",
-      "en": "Idea: kelpa., a marine biotech skincare brand whose first product is the cleanser Purifying Foam+. Elements: a teal-gradient bottle with a cobalt pump and a lowercase \"kelpa.\" wordmark; a box printed with nothing but a blurred silhouette of the bottle; steel trays, latex gloves, a lab bench, close-ups of foam and droplets. Technique: the box carries an out-of-focus shadow of the bottle instead of a product photo, and lab props carry the \"biotech\" claim; the maker says the product, lab and studio images are all AI-generated. Up close, some of the small type on the bottle is AI gibberish."
+      "en": "Idea: Kelpa., a marine biotech skincare brand whose first product is the cleanser Purifying Foam+. Elements: a teal-gradient bottle with a cobalt pump and a lowercase \"kelpa.\" wordmark; an outer box printed with nothing but a blurred silhouette of the bottle; steel trays, latex gloves, a lab bench, close-ups of foam and droplets. Technique: the box carries an out-of-focus shadow of the bottle instead of a product photo, and the lab props back up the word \"biotech\"; the maker says the product, lab and studio images are all AI-generated. Up close, some of the small type on the bottle is AI gibberish."
     },
     "application": {
       "zh": "护肤和日化外盒：印产品的模糊剪影代替产品照片，配一套场景道具讲功效",
-      "en": "Skincare and personal-care boxes: print a blurred silhouette of the product instead of a photo, with one set of props to carry the claim"
+      "en": "Boxes for skincare and household products: print a blurred silhouette of the product instead of a photo, and let one set of props explain what it does"
     },
     "publisher": "Olha Moroz",
     "designer": "Olha Moroz",
@@ -10120,7 +10175,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10139,7 +10195,7 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/255252905/LAVARIUM-AI-Product-Brand-Design",
     "focus": {
       "zh": "想法：把熔岩灯做成香薰扩香器，“Scent shaped by form”。素材：玻璃灯罩里的红色蜡团、拉丝钢底座、插在顶上的藤条；拉丝金属铭牌写“MAGMA ■ / BLACK PEPPER · CEDARWOOD · AMBER”；深蓝烟雾里配黑胡椒、豆蔻和牛角。手法：每款香味配一个几何符号（这款是红方块），用作者说的包豪斯式平面、原色系统来区分；作者写明概念、指导和 AI 制作都由她完成，工具列 Midjourney 和 Nano Banana。展示里只看得到红方块这一款。",
-      "en": "Idea: A lava lamp turned into a fragrance diffuser: \"Scent shaped by form\". Elements: red wax blobs in a glass globe, a brushed-steel base, reeds standing in the top; a brushed-metal plate reading \"MAGMA ■ / BLACK PEPPER · CEDARWOOD · AMBER\"; black pepper, cardamom and a horn in dark-blue smoke. Technique: each scent gets a geometric sign (a red square here) in what the maker calls a Bauhaus system of flat planes and primary colour; she credits herself with concept, direction and AI production and lists Midjourney and Nano Banana. Only the red-square scent is shown."
+      "en": "Idea: A lava lamp turned into a fragrance diffuser: \"Scent shaped by form\". Elements: red wax blobs in a glass globe, a brushed-steel base, reeds standing in the top; a brushed-metal plate reading \"MAGMA ■ / BLACK PEPPER · CEDARWOOD · AMBER\"; black pepper, cardamom and a horn in dark-blue smoke. Technique: each scent gets a geometric sign (a red square here) in what the maker calls a Bauhaus system of flat planes and primary colour; the maker did the concept, direction and AI production, and lists Midjourney and Nano Banana. Only the red-square scent is shown."
     },
     "application": {
       "zh": "家居香氛和小电器：借一个人人认得的旧物件形状，每款味道配一个几何符号",
@@ -10161,7 +10217,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10180,11 +10237,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/256665951/AETHERIA-AI-Generated-Incense-Brand-Concept",
     "focus": {
       "zh": "想法：线香不承诺平静，而是给愤怒、紧张、欲望和喜悦一个出口；标语“Forming the unseen”。素材：揉皱的金属方罐和小盖、磨砂半透明外盒、黑色香签、冰杯里的线香；黑白棚拍里湿发模特咬着香签和外盒。手法：全片只用黑、白、银，揉皱的金属表面做品牌质感，模特的表情替文案说情绪；标题写明是 AI 生成的品牌概念。罐子表面在不同图里不完全一致。",
-      "en": "Idea: Incense that doesn't promise calm but gives anger, tension, desire and joy a way out, under the line \"Forming the unseen\". Elements: a crumpled metal tube with a small cap, a frosted translucent sleeve, black incense sticks, sticks in a glass of ice; in black-and-white studio shots a wet-haired model bites the sticks and the sleeve. Technique: only black, white and silver, the crumpled metal as the brand's texture, and the model's expressions saying the emotion the copy would; the title calls it an AI-generated brand concept. The tube's surface is not quite the same from picture to picture."
+      "en": "Idea: Incense that doesn't promise calm but gives anger, tension, desire and joy a way out, under the line \"Forming the unseen\". Elements: a crumpled metal tube with a small cap, a frosted translucent sleeve, black incense sticks, sticks in a glass of ice; in black-and-white studio shots a wet-haired model bites the sticks and the sleeve. Technique: only black, white and silver, the crumpled metal as the brand's texture, and the model's expressions convey the emotion in place of copy; the title calls it an AI-generated brand concept. The tube's surface is not quite the same from picture to picture."
     },
     "application": {
       "zh": "香氛和身心类品牌：反着品类惯例定位，用材质和人物表情讲情绪",
-      "en": "Fragrance and wellbeing brands: position against the category's habits and let material and facial expression carry the emotion"
+      "en": "Fragrance and wellbeing brands: go against the habits of the category, and let material and facial expression carry the emotion"
     },
     "publisher": "Katya Krutenko",
     "designer": "Katya Krutenko",
@@ -10202,7 +10259,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10221,11 +10279,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/257380855/The-Botanical-Lie-AI-Botanical-Sculptures",
     "focus": {
       "zh": "想法：如果自然开始模仿人造的东西？五朵常见的花用日常材料重做，“What if nature began imitating the things we create?”。素材：①假睫毛做的蒲公英 ②粉饼做的玫瑰插在化妆刷柄上 ③嘴唇形的红花 ④橘皮做的郁金香 ⑤白百合；作者列的材料还有牛奶盒、电线、羊毛和米。手法：纯白底、标本式居中，远看像真花，近看才露出材料；作者写明这些雕塑都不存在，由他的美术指导加生成式 AI 做出。",
-      "en": "Idea: What if nature began imitating the things we create? Five familiar flowers remade from everyday materials. Elements: ① a dandelion of false eyelashes ② a rose of pressed powder on a make-up brush handle ③ a red flower shaped like lips ④ a tulip of mandarin peel ⑤ a white lily; the maker's list also has milk cartons, cables, wool and rice. Technique: pure white grounds and specimen-style centring, so each reads as a real flower until you look closer; the maker says none of the sculptures exists and each came from his art direction and generative AI."
+      "en": "Idea: \"What if nature began imitating the things we create?\" Five familiar flowers are remade from everyday materials. Elements: ① a dandelion of false eyelashes ② a rose of pressed powder on a make-up brush handle ③ a red flower shaped like lips ④ a tulip of mandarin peel ⑤ a white lily; the maker's list also has milk cartons, cables, wool and rice. Technique: pure white grounds and specimen-style centring, so each reads as a real flower until you look closer; the maker says none of the sculptures exists and all came from the maker's art direction and generative AI."
     },
     "application": {
       "zh": "美妆和生活方式的概念视觉：用产品本身的材料重做一个自然物，白底标本式呈现",
-      "en": "Beauty and lifestyle concept images: rebuild a natural object from the product's own material and show it like a white-ground specimen"
+      "en": "Concept images for beauty and lifestyle: rebuild something natural from the product's own material and show it like a specimen on white"
     },
     "publisher": "Roman Leone",
     "designer": "Roman Leone",
@@ -10243,7 +10301,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10262,7 +10321,7 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/257202579/AI-Surreal-Still-Life-Tableware-Porcelain-Palace",
     "focus": {
       "zh": "想法：一座没人赶时间的瓷宫里，每件平常东西都藏着一个小奇迹，“The unusual in the ordinary”。素材：一杯咖啡里有海和灯塔、黄油雕成的神殿、蛋壳里的海上升起蛋黄太阳；白瓷、塞夫勒蓝、代尔夫特蓝、古金和蜂蜜黄的色票，金缮、天鹅绒和大理石。手法：一帧只放一个奇迹，其余都衬它；六帧沿宫里的房间排成一个早晨；作者展示了从“像家具目录”的首版到修改后成片的迭代，工具列 Google Flow、Nano Banana Pro 和 2.1、Veo（两帧做成动态），Claude 当创意助手。",
-      "en": "Idea: In a porcelain palace where no one hurries, every ordinary thing hides a small wonder: \"The unusual in the ordinary\". Elements: a sea with a lighthouse in a coffee cup, a temple carved from butter, a yolk sun rising over a sea in an eggshell; swatches of white porcelain, Sèvres blue, Delft blue, antique gold and honey; kintsugi, velvet and marble. Technique: one wonder per frame and everything else in support, six frames walking through the rooms as one morning; the maker shows the first, furniture-catalogue generation beside the edited frame and lists Google Flow, Nano Banana Pro and 2.1, Veo (two frames animated) and Claude as creative assistant."
+      "en": "Idea: In a porcelain palace where no one hurries, every ordinary thing hides a small wonder: \"The unusual in the ordinary\". Elements: a sea with a lighthouse in a coffee cup, a temple carved from butter, a yolk sun rising over a sea in an eggshell; swatches of white porcelain, Sèvres blue, Delft blue, antique gold and honey; kintsugi, velvet and marble. Technique: one wonder per frame and everything else in support, six frames walking through the rooms as one morning; the maker shows the first version, which looked like a furniture catalogue, next to the edited one, and lists Google Flow, Nano Banana Pro and 2.1, Veo (two frames animated) and Claude as creative assistant."
     },
     "application": {
       "zh": "系列静物和社媒轮播：一帧只放一个奇迹，用一套色板和一条时间线串起来",
@@ -10284,7 +10343,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10303,11 +10363,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258594849/Appetite-for-Gold-Conceptual-Jewelry-Campaign",
     "focus": {
       "zh": "想法：珠宝不是戴的，是端上桌的，“Jewelry is not worn. It is tasted.”。素材：标题页像杂志封面；第一章“The Table”里四枚金钻戒摆在金边餐盘上，配叉子、餐刀和揉皱的餐巾，金藤叶耳环戴在模特颈侧；橄榄绿底；后面还有“The Garden”“The Skin”两章。手法：借餐具语境换掉珠宝的惯常摆法，硬闪光、清楚的投影和胶片颗粒，橄榄绿把金色托出来；工具列 Midjourney 和 Photoshop。",
-      "en": "Idea: Jewelry isn't worn but served: \"Jewelry is not worn. It is tasted.\" Elements: a title page set like a magazine cover; in chapter one, \"The Table\", four gold diamond rings on a gold-rimmed plate with a fork, knife and crumpled napkin, and a gold vine earring on a model's neck; olive-green grounds; two more chapters, \"The Garden\" and \"The Skin\". Technique: dining props replace the usual way jewelry is staged, with hard flash, crisp shadows and film grain, and olive green setting off the gold; Midjourney and Photoshop are listed."
+      "en": "Idea: Jewellery is served at the table rather than worn: \"Jewelry is not worn. It is tasted.\" Elements: a title page set like a magazine cover; in the first chapter, \"The Table\", four gold and diamond rings on a gold-rimmed plate with a fork, a knife and a crumpled napkin, and a gold vine earring beside a model's neck; olive-green grounds; two more chapters, \"The Garden\" and \"The Skin\". Technique: tableware replaces the usual way of staging jewellery, with hard flash, crisp shadows and film grain, and the olive green sets off the gold. Midjourney and Photoshop are listed."
     },
     "application": {
       "zh": "珠宝和奢侈品画册：借另一个场景的道具（餐桌）换掉惯常摆法，分章节讲",
-      "en": "Jewelry and luxury lookbooks: borrow the props of another setting (the dinner table) to replace the usual staging, told in chapters"
+      "en": "Lookbooks for jewellery and luxury goods: replace the usual staging with props from another setting, such as a dinner table, and tell it in chapters"
     },
     "publisher": "Bohdana Ustynina",
     "designer": "Bohdana Ustynina",
@@ -10325,7 +10385,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10344,11 +10405,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/257891683/Precious-Margarita-AI-Jewelry-Visual-Study",
     "focus": {
       "zh": "想法：这枚碧玺戒指是从一片真金橘的压痕铸出来的，就把它放回金橘里，并用玻璃讲“珍贵”。素材：①戒指扣在倒置的玻璃杯下 ②混在一盒金橘里 ③戴在贴着玻璃杯的手上；白底、硬光，编号 (01)(02)(03) 和简短的说明文字页。手法：两条线：用果实讲来源，用玻璃的透明和罩住讲保存；作者写明美术指导、概念和 AI 图都由她完成，工具列 Higgsfield。戒指是 Atelier Margaux Toussaint 的产品，作者注明是个人练习、非品牌委托。",
-      "en": "Idea: This tourmaline ring is cast from the imprint of a real kumquat slice, so it goes back among kumquats, and glass speaks for \"precious\". Elements: ① the ring under an upturned glass ② in a punnet of kumquats ③ on a hand pressed against a glass; white grounds, hard light, numbered (01)(02)(03) and a short text page. Technique: two threads, the fruit for origin and the glass's transparency and cover for preservation; the maker credits herself with art direction, concept and the AI images and lists Higgsfield. The ring is by Atelier Margaux Toussaint; she notes it is a personal study, not commissioned by the brand."
+      "en": "Idea: A ring cast from the imprint of a kumquat slice goes back among kumquats, with glass to say \"precious\". Elements: ① the tourmaline ring under an upturned glass ② in a punnet of kumquats ③ on a hand pressed against a glass; white grounds, hard light, numbered (01)(02)(03) and a short text page. Technique: two threads, the fruit tells where the ring comes from, and the clear, covering glass tells of preserving it; the maker did the art direction, concept and AI images, and lists Higgsfield. The ring is by Atelier Margaux Toussaint; the maker notes that this is a personal study, not commissioned by the brand."
     },
     "application": {
       "zh": "单品珠宝和配饰静物：从产品的来源里找一个道具，再用一种材料讲它的价值",
-      "en": "Single-piece jewelry and accessory stills: find a prop in the product's origin, then let one material speak for its value"
+      "en": "Stills for a single piece of jewellery or an accessory: find a prop in the product's origin, then let one material speak for its value"
     },
     "publisher": "Sasha Zhuravleva",
     "designer": "Sasha Zhuravleva",
@@ -10366,7 +10427,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10385,11 +10447,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258981255/KAMAKURA-PACKAGING-DESIGN-ART-DIRECTION-AI",
     "focus": {
       "zh": "想法：抹茶品牌 Kamakura，用意外的配色和粗粝质感重讲日本茶道。素材：淡紫粉色的罐子和方盒，细长衬线字标“kamakura”被罐边截断；一只蛾停在满罐抹茶上，沾满抹茶粉的手掀开盖子，罐子立在龟裂的抹茶色土地上，竹林和茶筅。手法：软的粉色包装对生的绿粉和泥土，字标放大到跑出罐面；作者在标题写明用了 AI，工具列 Midjourney 和 ChatGPT。封面罐子和粉底的颜色不太协调。",
-      "en": "Idea: Kamakura, a matcha brand that retells the Japanese tea ritual with unexpected colour and raw texture. Elements: lilac-pink tins and a square box, a tall thin serif \"kamakura\" wordmark cropped by the tin's edge; a moth resting on a full tin of matcha, a hand coated in green powder lifting the lid, a tin on cracked matcha-green earth, bamboo and a whisk. Technique: soft pink packaging against raw green powder and soil, with the wordmark enlarged until it runs off the tin; the title says AI was used, and Midjourney and ChatGPT are listed. On the cover the tin and the pink ground don't quite sit together."
+      "en": "Idea: Kamakura, a matcha brand that retells the Japanese tea ritual with unexpected colour and raw texture. Elements: lilac-pink tins and a square box, a tall thin serif \"kamakura\" wordmark cropped by the tin's edge; a moth resting on a full tin of matcha, a hand coated in green powder lifting the lid, a tin on cracked matcha-green earth, bamboo and a whisk. Technique: soft pink packaging against raw green powder and soil, with the wordmark enlarged until it runs off the tin; the title says AI was used, and Midjourney and ChatGPT are listed. On the cover, the colours of the tin and the pink ground do not sit well together."
     },
     "application": {
       "zh": "茶和食品包装：用和内容物相反的颜色做包装，字标放大到被容器边截断",
-      "en": "Tea and food packaging: colour the pack against its contents and enlarge the wordmark until the container's edge crops it"
+      "en": "Tea and food packaging: give the pack the opposite colour to its contents, and enlarge the wordmark until the edge of the container crops it"
     },
     "publisher": "Polina Shpak",
     "designer": "Polina Shpak",
@@ -10407,7 +10469,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10426,11 +10489,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/259370847/Rouge-Absolu-Luxury-AI-Beetroot-Campaign",
     "focus": {
       "zh": "想法：如果一根甜菜根被当成高定口红来拍？产品保持原样，只换光、布景和情绪。素材：三张竖幅，衬线标题“Rouge Absolu”各配一句：①“The original rouge.”甜菜根切面挨着口红 ②“Cut like a ruby. Born in the dirt.”黑丝绒上配放大镜、镊子和红宝石 ③“Dressed in my own colour.”躺在酒红缎子上。手法：照搬奢侈品美妆广告的道具和暗红布光，甜菜根的形状、颜色和纹理不动；工具列 Leonardo AI、Canva 和 CapCut。",
-      "en": "Idea: What if a humble beetroot were shot like a couture lipstick? The product stays itself; only light, set and mood change. Elements: three vertical frames, each a serif \"Rouge Absolu\" with one line: ① \"The original rouge.\" a cut beet beside lipsticks ② \"Cut like a ruby. Born in the dirt.\" on black velvet with a loupe, tweezers and rubies ③ \"Dressed in my own colour.\" lying on burgundy satin. Technique: the props and deep-red lighting of a luxury beauty ad, with the beet's shape, colour and texture left untouched; Leonardo AI, Canva and CapCut are listed."
+      "en": "Idea: What if a beetroot were shot like a couture lipstick? The product stays itself; only light, set and mood change. Elements: three vertical frames, each a serif \"Rouge Absolu\" with one line: ① \"The original rouge.\" a cut beetroot beside lipsticks ② \"Cut like a ruby. Born in the dirt.\" on black velvet with a loupe, tweezers and rubies ③ \"Dressed in my own colour.\" lying on burgundy satin. Technique: the props and deep-red lighting of a luxury beauty ad, with the beetroot's shape, colour and texture left as they are; Leonardo AI, Canva and CapCut are listed."
     },
     "application": {
       "zh": "食品和日用品的广告：照搬奢侈品广告的道具和布光，产品本身不改",
-      "en": "Food and everyday product ads: borrow a luxury ad's props and lighting and leave the product itself untouched"
+      "en": "Ads for food and everyday products: borrow the props and lighting of a luxury ad and leave the product itself unchanged"
     },
     "publisher": "Mariia Brytova",
     "designer": "Mariia Brytova",
@@ -10448,7 +10511,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10467,11 +10531,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/257515239/AirPods-Kintsugi-Trilogy-Connection-Repair-Memory",
     "focus": {
       "zh": "想法：用日本金缮讲连接、修补和记忆，对象换成一副无线耳机。素材：①两只带金色裂纹的耳机被一条金链和一个金结连在一起 ②空充电座里一道金缮裂痕，上方挂着同样的金结 ③合上的充电盒立在黑石上，倒影里有一道金线。手法：三张同一块粗糙黑石、同一束顶光，金色只出现在裂缝和连接处，三张合成一个小故事；作者标了“Ai Art”，工具栏只写“AI”。拍的是苹果的产品，作者自己的概念作品，非品牌委托。",
-      "en": "Idea: Connection, repair and memory told through Japanese kintsugi, with a pair of wireless earbuds as the object. Elements: ① two earbuds with gold-filled cracks joined by a gold chain and a gold knot ② an empty charging cradle with one kintsugi crack and the same knot hanging above ③ the closed case on black stone, a gold line in its reflection. Technique: one rough black stone and one top light across all three, with gold only in the cracks and links, so the three frames make one small story; the maker tags it \"Ai Art\" and lists only \"AI\" as a tool. The product is Apple's; this is the maker's own concept piece, not a brand commission."
+      "en": "Idea: Tell a story of connection, repair and memory through Japanese kintsugi, using a pair of wireless earbuds. Elements: ① two earbuds with gold-filled cracks joined by a gold chain and a gold knot ② an empty charging cradle with one kintsugi crack and the same knot hanging above ③ the closed case on black stone, a gold line in its reflection. Technique: all three share one rough black stone and one light from above, with gold only in the cracks and links, so together they make one small story; the maker tags it \"Ai Art\" and lists only \"AI\" as a tool. The product is Apple's; this is the maker's own concept piece, not a brand commission."
     },
     "application": {
       "zh": "产品概念图和系列海报：借一种传统修补工艺讲情感，三张同一布景排成一个故事",
-      "en": "Product concept images and poster series: borrow a traditional repair craft for the emotion, with three frames on one set telling one story"
+      "en": "Product concept images and poster series: borrow a traditional repair craft for the emotion, and let three frames on one set tell one story"
     },
     "publisher": "Stellans F.",
     "designer": "Stellans F.",
@@ -10489,7 +10553,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10508,11 +10573,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/259168673/VAELI-Brand-Identity-Packaging-Art-Direction",
     "focus": {
       "zh": "想法：芬兰身体护理品牌，围绕一个词 väli：两样东西之间的空间，冷与热、皮肤与自然。素材：两人泡在雾中的冰湖、雪松林里石头上的一排瓶子；深酒红瓶身配木盖，产品名像一本芬兰小词典（LÖYLY、KIVI、TERVA、TUOHI）；字母 Ä 两点之间的距离做全套版式的间距单位。手法：瘦高的瓶子永远留出四周空白，“the gap is part of the form”；色板取自北方风景的染色纸。作者打了“ai”“artificial intelligence”标签，工具栏写 Photoshop 和“AI”，说明里没有写 AI 怎么用。",
-      "en": "Idea: A Finnish body care brand built on one word, väli: the space between two things, cold and warm, skin and nature. Elements: two people in a misty ice lake, a row of bottles on a rock in a snowy pine forest; deep burgundy bottles with wooden caps, product names like a small Finnish dictionary (LÖYLY, KIVI, TERVA, TUOHI); the distance between the two dots of Ä as the spacing unit of every layout. Technique: tall, thin bottles always stand with room around them, \"the gap is part of the form\", in a palette of dyed papers from the northern landscape. The makers tag it \"ai\" and \"artificial intelligence\" and list Photoshop and \"AI\"; the description doesn't say how AI was used."
+      "en": "Idea: A Finnish body care brand built on one word, väli: the space between two things, cold and warm, skin and nature. Elements: two people in a misty ice lake, a row of bottles on a rock in a snowy conifer forest; deep burgundy bottles with wooden caps, product names like a small Finnish dictionary (LÖYLY, KIVI, TERVA, TUOHI); the distance between the two dots of Ä as the spacing unit of every layout. Technique: tall, thin bottles always stand with empty space around them, because \"the gap is part of the form\"; the palette comes from dyed papers in the colours of the northern landscape. The maker tags it \"ai\" and \"artificial intelligence\" and lists Photoshop and \"AI\"; the description doesn't say how AI was used."
     },
     "application": {
       "zh": "护理和香氛品牌：从一个词里取出间距规则，让留白成为品牌的形状",
-      "en": "Body care and fragrance brands: take a spacing rule from one word and make empty space the brand's shape"
+      "en": "Body care and fragrance brands: take a spacing rule from one word and let empty space become the shape of the brand"
     },
     "publisher": "Kai Solar",
     "designer": "Kai Solar",
@@ -10530,7 +10595,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10549,11 +10615,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/256091545/HG26-Experimental-typeface",
     "focus": {
       "zh": "想法：把沙漏变成字体——字形是容器，粒子是填充其中的沙，由光标而非重力驱动。 素材：①沙漏单元在辅助网格上的推演：Hourglass→3×3、5×5、10×10 的「H」；②三种网格密度下的 A–Z、0–9 与标点全套，白点黑底。作者称粒子的吸引、排斥与漂移只在浏览器可视化中可见，静图无法呈现。 手法：圆点之间以收腰的沙漏颈相连，网格越密，笔画越细碎。作者用 Claude 协助编写参数化工具，网格、字重、宽度、粗细同时作用于所有字形，另有色轮调配色。",
-      "en": "Idea: Turn the hourglass into a typeface: letterforms are vessels and particles are sand, moved by the cursor instead of gravity. Elements: ① the hourglass module worked out on a guide grid: Hourglass → 'H' at 3×3, 5×5 and 10×10; ② full A–Z, 0–9 and punctuation at three grid densities, white dots on black. The maker says the particles' attract, repel and drift behaviour only shows in the browser visualizer, not in stills. Technique: Dots are joined by pinched hourglass necks, and denser grids make finer strokes. With Claude as coding partner, the maker built a parametric tool where grid, weight, width and thickness change every glyph at once, plus a colour wheel for palettes."
+      "en": "Idea: Turn the hourglass into a typeface: letterforms are vessels and particles are sand, moved by the cursor instead of gravity. Elements: ① the hourglass module worked out on a guide grid: Hourglass → \"H\" at 3×3, 5×5 and 10×10; ② the full A–Z, 0–9 and punctuation at three grid densities, white dots on black. The maker says the particles attract, repel and drift only in the browser version, which stills cannot show. Technique: Dots are joined by pinched hourglass necks, and denser grids make finer strokes. The maker built a parametric tool with help from Claude: grid, weight, width and thickness change every glyph at once, and a colour wheel sets the palette."
     },
     "application": {
       "zh": "实验字体与动态标识：从一个有寓意的单元形出发，用参数化工具同时驱动全部字形。",
-      "en": "Experimental type and dynamic identities: grow every glyph from one meaningful module shape and drive them all with a parametric tool."
+      "en": "Experimental type and moving identities: start from one shape that means something, and drive every glyph with a parametric tool"
     },
     "publisher": "Roger Oddone",
     "designer": "Roger Oddone",
@@ -10571,7 +10637,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10590,11 +10657,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/257581863/House-Rules-the-design-system-of-my-own-website",
     "focus": {
       "zh": "想法：把个人网站的设计系统写成十二条“家规”，每条只管一件事。素材：封面用作品截图拼贴，叠上大号压缩无衬线体“ANDRII SINHALEVYCH”（钴蓝），层级标签“1 · COLLAGE / 3 · BLUR + TINT / 5 · HALFTONE / 8 · NAME ON TOP”；长图列出“ONE ACCENT, ONE JOB”“THE CURSOR IS AN EYE”“EVERY PRICE HAS A SCOPE”等规则、手机版和“ELEVEN VERSIONS, THREE MONTHS”。作者称用 Claude Code 搭建。手法：首屏是八层叠加，作品截图经模糊、着色、半调处理后压在名字下面；每条规则配大号编号、短标题和示意组件。",
-      "en": "Idea: A personal site's design system written as twelve 'House Rules', each with one job. Elements: The cover is a collage of project screenshots under a huge condensed sans 'ANDRII SINHALEVYCH' in cobalt, with layer tags '1 · COLLAGE / 3 · BLUR + TINT / 5 · HALFTONE / 8 · NAME ON TOP'. The long sheet lists rules such as 'ONE ACCENT, ONE JOB', 'THE CURSOR IS AN EYE' and 'EVERY PRICE HAS A SCOPE', plus phone views and 'ELEVEN VERSIONS, THREE MONTHS'. The maker says it was built with Claude Code. Technique: The hero stacks eight layers: work screenshots blurred, tinted and halftoned under the name. Each rule gets a big numeral, a short title and a sample component."
+      "en": "Idea: The design system of a personal site, written as twelve \"House Rules\" that each cover one thing. Elements: The cover is a collage of project screenshots under a huge condensed sans \"ANDRII SINHALEVYCH\", the surname in cobalt, with layer tags \"1 · COLLAGE / 3 · BLUR + TINT / 5 · HALFTONE / 8 · NAME ON TOP\". The long sheet lists rules such as \"ONE ACCENT, ONE JOB\", \"THE CURSOR IS AN EYE\" and \"EVERY PRICE HAS A SCOPE\", plus phone views and \"ELEVEN VERSIONS, THREE MONTHS\". The maker says it was built with Claude Code. Technique: The first screen stacks eight layers, with screenshots of the work blurred, tinted and halftoned under the name. Each rule gets a big numeral, a short title and a sample component."
     },
     "application": {
       "zh": "作品集与设计系统案例：把规范写成一条一事的短规则，首屏用自己作品截图模糊、着色、半调后垫在名字下面。",
-      "en": "Portfolio and design-system case studies: write the rules short, one job each, and blur, tint and halftone your own work behind your name."
+      "en": "Portfolios and design-system case studies: write the rules short, one thing each, and put your own work, blurred, tinted and halftoned, behind your name"
     },
     "publisher": "Andrii Sinhalevych",
     "designer": "Andrii Sinhalevych",
@@ -10612,7 +10679,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10672,11 +10740,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258371463/Kalsang-An-Interactive-Ramen-Website-Concept",
     "focus": {
       "zh": "想法：把浏览菜单变成在餐桌上亲手配一碗拉面，让Kalsang的个性住进网站。素材：①笔记本里的首页：红底芥末黄大字“GOOD MOOD. BIG NOODLES.”，两侧Q版贴纸人物，韩文小标签 ②“OVERVIEW”超窄大字配说明 ③餐厅实拍与“The Idea”文字 ④筷子从碗里夹起面条盖过标题，下方“BUILD YOUR HAPPY BOWL.”，木质转盘配料、“KALSANG NOODLE CLUB”小票。作者说有逼真动画和实时价格，静帧看不到。手法：转盘可拖动或滚动旋转，点小碗加减配料，右侧小票实时累计价格；工具列Figma、Codex（标签“vibe coding”）、Premiere。",
-      "en": "Idea: Turn reading a menu into building a ramen bowl at the table, so Kalsang's personality lives in the site. Elements: ① home on a laptop: red and mustard, huge \"GOOD MOOD. BIG NOODLES.\", chibi stickers, Korean tags ② ultra-condensed \"OVERVIEW\" with copy ③ restaurant photo and \"The Idea\" ④ chopsticks lift noodles over the headline; \"BUILD YOUR HAPPY BOWL.\", wooden topping tray, \"KALSANG NOODLE CLUB\" receipt. The maker cites realistic animations and live pricing that stills can't show. Technique: drag or scroll to spin the tray, tap a bowl to add or remove a topping, and the receipt totals the price live; tools listed are Figma, Codex (tagged \"vibe coding\") and Premiere."
+      "en": "Idea: Turn browsing a menu into putting together a bowl of ramen at the table, so Kalsang's personality lives in the site. Elements: ① the homepage on a laptop: big mustard-yellow \"GOOD MOOD. BIG NOODLES.\" on red, chibi sticker characters on both sides, small Korean tags ② \"OVERVIEW\" in very condensed type with text beside it ③ a restaurant photo and \"The Idea\" ④ chopsticks lift noodles over the headline, with \"BUILD YOUR HAPPY BOWL.\", a wooden turntable of toppings and a \"KALSANG NOODLE CLUB\" receipt below. The maker mentions realistic animation and live pricing, which stills cannot show. Technique: drag or scroll to spin the turntable, tap a small bowl to add or remove a topping, and the receipt adds up the price as you go. Tools listed are Figma, Codex (tagged \"vibe coding\") and Premiere."
     },
     "application": {
       "zh": "餐饮点单与产品定制页：用可旋转的转盘做选择器，配一张实时累加的小票当订单摘要。",
-      "en": "Food ordering and product builders: use a spinning tray as the picker and a live receipt as the order summary."
+      "en": "Food ordering and product builders: use a turntable as the picker and a running receipt as the order summary"
     },
     "publisher": "Nishhita Singh",
     "designer": "Nishhita Singh",
@@ -10694,7 +10762,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10754,11 +10823,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258648347/TAANTIA-Shea-Body-Care-Brand-and-Packaging",
     "focus": {
       "zh": "想法：北加纳的乳木果大多被当作无名原料卖掉，概念品牌 TAANTIA 要把产地留在包装上。名字在达戈巴尼语里是“一棵乳木果树”。素材：①主视觉：琥珀瓶、白罐、深盖罐和润唇盒，背后是红黑白锯齿与菱形彩绘土墙 ②简报“Shea is one of the world's great skin ingredients. It is usually sold without a name.” ③数据页“A slow tree, a women's craft, a northern place.”：10–15 年才结果、能结 200 年、Tama-yile ④名字页：没有横杠的 A 做成土红三角标志。手法：字标的 A 和标志都取自墙上图案的三角，瓶颈和罐身套同一条纹带；用斜体衬线配小号宽距大写；页脚写明品牌是虚构的、数据有出处，并提醒名字要请达戈巴尼语母语者确认。作者写明图像用 Adobe Firefly 生成。",
-      "en": "Idea: Most shea leaves northern Ghana as a nameless raw material; the concept brand TAANTIA ('a single shea tree' in Dagbani) keeps the origin on the pack. Elements: ① hero: amber bottle, white tub, dark-lid jar and lip tin against a painted earth wall of red, black and white zigzags ② brief: 'Shea is one of the world's great skin ingredients. It is usually sold without a name.' ③ facts: 10–15 years to fruit, 200 years bearing ④ name page: crossbar-less A's and an earth-red triangle mark. Technique: the A and the mark come from the wall pattern's triangle, and one band wraps every neck and tub; italic serif with small wide-spaced caps; footers say the brand is fictional, the facts sourced, and the name needs a Dagbani speaker's check. Imagery made in Adobe Firefly, the maker says."
+      "en": "Idea: Most shea nuts from northern Ghana are sold as a nameless raw material; the concept brand TAANTIA keeps their origin on the pack. The name means \"a single shea tree\" in Dagbani. Elements: ① hero: amber bottle, white tub, dark-lid jar and lip tin against a painted earth wall of red, black and white zigzags ② brief: \"Shea is one of the world's great skin ingredients. It is usually sold without a name.\" ③ facts: 10–15 years to fruit, 200 years bearing ④ name page: the A loses its crossbar and becomes an earth-red triangle mark. Technique: the A and the mark come from the wall pattern's triangle, and one patterned band wraps every bottle neck and tub; italic serif with small wide-spaced caps; the footers say that the brand is fictional, that the facts are sourced and that a Dagbani speaker should check the name. The maker says the images were made with Adobe Firefly."
     },
     "application": {
       "zh": "产地型护理和食品品牌：从当地图案里切出字母和标志，用有出处的数据讲产地",
-      "en": "Origin-led care and food brands: cut the letters and mark from local pattern geometry, and tell the origin with sourced facts"
+      "en": "Care and food brands built on a place: cut the letters and the mark from local patterns, and tell the origin with sourced facts"
     },
     "publisher": "Faisal Agai",
     "designer": "Faisal Agai",
@@ -10776,7 +10845,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10836,11 +10906,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/258915737/Firstflake-Brand-Identity-Social-Packaging",
     "focus": {
       "zh": "想法：为一家只靠私信卖货的冬季家居品牌，做一片仍在下落的雪花，把十五件商品收成一个家。素材：①封面：衬线大字“The first flake.”与社媒卡片 ②简报：“A winter house that sells in one DM.” ③标志：六臂雪花，下臂加长，下方一颗余烬橙点 ④八色色板（Night ink 至 Ember）、十五款图案、Literata 与 Onest 两套字体。手法：标志画在六边形网格上，下落的臂长为 1.375 倍，34u 的橙点落在臂下 16u 处；每款图案只用两种墨色、一支圆头笔，并在角落藏一片小雪花；Literata 管标题，Onest 管说明。",
-      "en": "Idea: for a winter house that sells only through DMs, a snowflake still falling ties fifteen products into one home. Elements: ① cover with big serif \"The first flake.\" and social cards ② brief: \"A winter house that sells in one DM.\" ③ mark: six-arm flake, lower arm longer, an ember dot below ④ eight-colour palette (Night ink to Ember), 15 patterns, Literata + Onest. Technique: the mark sits on a hex grid, with the falling arm 1.375× long and a 34u ember dot 16u below it; each pattern uses two inks and one round brush, with a tiny snowflake hidden in a corner; Literata takes headlines, Onest explains."
+      "en": "Idea: For a winter homeware brand that sells only by direct message, one falling snowflake ties fifteen products together. Elements: ① cover with big serif \"The first flake.\" and social cards ② brief: \"A winter house that sells in one DM.\" ③ mark: a six-armed snowflake with a longer lower arm and an ember-orange dot below ④ eight-colour palette (Night ink to Ember), 15 patterns, Literata + Onest. Technique: the mark sits on a hex grid, with the falling arm 1.375× long and a 34u ember dot 16u below it; each pattern uses two inks and one round brush, with a tiny snowflake hidden in a corner; Literata sets the headlines, Onest the explanations."
     },
     "application": {
       "zh": "小型季节品牌识别：让标志的一处几何偏差讲出品牌故事，再用统一的图案规则把多款商品串成一个系统",
-      "en": "Small seasonal brand identities: let one geometric deviation in the mark tell the story, then tie many products together with one pattern rule"
+      "en": "Identities for small seasonal brands: let one geometric change in the mark tell the story, then use one pattern rule to tie many products into a system"
     },
     "publisher": "Aleksa Nemet",
     "designer": "Aleksa Nemet",
@@ -10858,7 +10928,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -10877,11 +10948,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/259176163/UMBER-Lamp-Gallery-Brand-Identity-AI",
     "focus": {
       "zh": "想法：虚构的限量灯具画廊 UMBER，每盏灯配一张专属黑胶，一句话收住：“Touch it. Listen to it. Watch it glow.”素材：①广告：女人伸手触碰一盏蛋形石材台灯，暗处暖光，下方椭圆字标和口号 ②挂在钢管椅上的压印吊牌“No. 03 of 5, hand assembled”配流苏 ③说明卡：“UMBER is a fictional brand concept and AI-driven creative campaign”，每批只做五盏，灯罩用生物材料 ④“LAMP GALLERY SESSIONS”唱片盒：盲压灯罩轮廓，嵌一块铜色灯座，旁边是琥珀色唱片。手法：U-M-B-E-R 在椭圆里高低错落组成标志；米白卡纸、棕铜色和压印贯穿每个物件；整组用低调暖光。作者写明概念与艺术指导由本人完成，图像由 AI 生成，工具 Midjourney、Magnific、Photoshop。",
-      "en": "Idea: UMBER, a fictional limited lamp gallery where each lamp comes with its own record: 'Touch it. Listen to it. Watch it glow.' Elements: ① ad: a woman reaches for an egg-shaped stone lamp in warm low light, oval wordmark and line below ② an embossed tag 'No. 03 of 5, hand assembled' with a tassel on a tubular chair ③ about card: five lamps per collection, shades from biomaterials ④ a 'LAMP GALLERY SESSIONS' record box with a blind-embossed shade and an inset bronze base. Technique: U-M-B-E-R steps up and down inside an oval to form the monogram; cream stock, umber and bronze, and embossing run through every piece. The card credits concept and art direction to the maker and calls it an 'AI-driven creative campaign'; tools are Midjourney, Magnific and Photoshop."
+      "en": "Idea: UMBER, a fictional gallery of limited-edition lamps where each lamp comes with its own record: \"Touch it. Listen to it. Watch it glow.\" Elements: ① an ad: a woman touches an egg-shaped stone lamp, warm light in the dark, with the oval wordmark and the line below ② an embossed tag, \"No. 03 of 5, hand assembled\", with a tassel, on a tubular chair ③ an information card: \"UMBER is a fictional brand concept and AI-driven creative campaign\", only five lamps per collection, shades made of biomaterials ④ a \"LAMP GALLERY SESSIONS\" record box with the lampshade blind-embossed and a bronze base set in, beside an amber record. Technique: the letters U-M-B-E-R sit at different heights inside an oval to form the mark; cream card, umber, bronze and embossing run through every piece. The maker did the concept and art direction, says the images are AI-generated, and lists Midjourney, Magnific and Photoshop."
     },
     "application": {
       "zh": "限量家居和灯具品牌：给产品配一件伴随物讲故事，用盲压把产品轮廓直接画在自己的盒子上",
-      "en": "Limited home and lighting brands: pair the product with a companion object to tell the story, and blind-emboss the product's outline onto its own box"
+      "en": "Limited-edition home and lighting brands: pair the product with a companion object that tells its story, and blind-emboss the product's outline on its own box"
     },
     "publisher": "Nadiia Martyniuk",
     "designer": "Nadiia Martyniuk",
@@ -10899,7 +10970,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -11000,11 +11072,11 @@ export const inspirationItems = [
     "url": "https://www.behance.net/gallery/259619757/Misoo-Brand-Design",
     "focus": {
       "zh": "想法：作者在咖啡馆喝到一杯加了味噌焦糖的饮品，回家做了味噌焦糖橙皮巧克力塔，朋友想买，于是设想围绕这只塔开一家甜品店 Misoo，口号“sweets with an umami side”。素材：①棕盒上的橙色单线字标，旁边是格纹包装纸上的一角塔 ②贴纸、味噌焦糖罐 ③纸袋和遮阳棚门店，墙面贴同一图案的瓷砖 ④门垫、杯盖、菜单、员工头巾和 T 恤。手法：字标照“从软管里挤出的一条味噌”来画，m 和 s 的弯连成一笔；图案取自日本艺术和木版印刷，半蓝半棕的圆放在粗网格上，能直接做成瓷砖和马赛克；颜色取味噌的土棕和味噌包装上的橘红。作者写明先在 Figma 做平面样机，配光线和情绪参考，再用 ChatGPT、Nano Banana 和 Magnific 生成最终图像。",
-      "en": "Idea: After a miso caramel drink at a café, the maker baked a miso caramel and orange chocolate tart, friends wanted slices, and so came a patisserie built around it: Misoo, 'sweets with an umami side'. Elements: ① orange monoline wordmark on a brown box beside a tart slice on patterned wrap ② sticker, caramel jars ③ paper bag and an awninged storefront tiled in the pattern ④ doormat, cup lid, menu, headband and tee. Technique: the wordmark is 'a ribbon of miso paste squeezed from a tube'; the pattern, from Japanese art and block printing, sets half-blue, half-brown circles on a coarse grid that turns straight into tiles; colours are miso brown and packaging red-orange. Flat Figma mockups plus light and mood references became the final images via ChatGPT, Nano Banana and Magnific."
+      "en": "Idea: Misoo is an imagined patisserie built around one tart: \"sweets with an umami side\". The maker had a drink with miso caramel in a café, baked a miso caramel, orange and chocolate tart at home, and friends wanted to buy it. Elements: ① an orange single-line wordmark on a brown box, beside a slice of tart on patterned paper ② a sticker and jars of miso caramel ③ a paper bag and a shopfront with an awning, tiled in the same pattern ④ a doormat, cup lid, menu, staff headband and T-shirt. Technique: the wordmark is drawn as a ribbon of miso squeezed from a tube, the curves of m and s joined in one stroke; the pattern, taken from Japanese art and woodblock printing, sets half-blue, half-brown circles on a coarse grid that can go straight into tiles; the colours are the brown of miso and the orange-red of its packaging. The maker says flat mock-ups came first in Figma, and ChatGPT, Nano Banana and Magnific turned them into the final images."
     },
     "application": {
       "zh": "小店和甜品品牌：用一条单线字标配一套能直接做成瓷砖的粗网格图案，覆盖从包装到门店的所有物件",
-      "en": "Small shop and dessert brands: pair a monoline wordmark with a coarse-grid pattern that becomes tiles, and carry both from packaging to storefront"
+      "en": "Small shops and dessert brands: pair a single-line wordmark with a coarse-grid pattern that can become tiles, and use both from packaging to shopfront"
     },
     "publisher": "Sofia Queiroga Zeltser",
     "designer": "Sofia Queiroga Zeltser",
@@ -11022,7 +11094,8 @@ export const inspirationItems = [
     },
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     }
   },
@@ -11030,7 +11103,8 @@ export const inspirationItems = [
     "id": "x-valentingalmand-181634",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Snatch splash screen: a loop that waits for the server",
@@ -11041,11 +11115,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：启动动画不按固定时长播，而是一直循环到服务器加载完成，再播退场。素材：荧光绿底上重画的 SNATCH 字标，底部 Sorare 标识；退场时一层层绿白波带扫过、字标闪一下，过渡到球员卡选秀界面。手法：待机循环和退场分成两个状态，以数据就绪为切换信号；作者说是用 Rive CLI 做的，标志由 Claude 重画以便做动画。录屏第一帧是 iOS 资源库，作品本身只有一个启动画面。",
-      "en": "Idea: A splash animation that doesn't run for a fixed time but loops until the server has loaded, then plays its exit. Elements: a redrawn SNATCH wordmark on bright lime with a Sorare mark at the bottom; on exit, layered lime and white bands sweep across, the logo flashes, and the player-card draft screen appears. Technique: the idle loop and the exit are two states, switched when data is ready; the maker says it was made with the Rive CLI and that Claude redrew the logo for more flexibility. The recording opens on the iOS App Library, and the work is a single splash screen."
+      "en": "Idea: Rather than running for a fixed time, the splash animation loops until the server has loaded, then plays its exit. Elements: a redrawn SNATCH wordmark on bright lime with a Sorare mark at the bottom; on exit, layered lime and white bands sweep across, the logo flashes, and the player-card draft screen appears. Technique: the idle loop and the exit are two states, and the data being ready is what switches them; the maker says it was made with the Rive CLI and that Claude redrew the logo so it could be animated more freely. The recording opens on the iOS App Library, and the work itself is only the splash screen."
     },
     "application": {
       "zh": "启动和加载动画：分成循环待机和退场两个状态，以数据就绪作为切换信号",
-      "en": "Launch and loading animations: split into an idle loop and an exit, switched when data is ready"
+      "en": "Launch and loading animations: split them into an idle loop and an exit, and switch when the data is ready"
     },
     "publisher": "hey.Valentin (@valentingalmand)",
     "kind": "social-post",
@@ -11068,7 +11142,8 @@ export const inspirationItems = [
     "id": "x-dari_designs-653268-02",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Dry gin label painted to match the glass",
@@ -11079,11 +11154,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：标签上的颜料呼应瓶子的玻璃，让标签和瓶身读成一件东西。素材：钴蓝玻璃瓶和软木塞，奶油色标签上厚涂五块红、蓝、黑色块，角上手写“DRY GIN / SMALL BATCH”“LONDON DRY / 40% ALC/VOL”；暖米色底。手法：限定三色，蓝色色块接住玻璃的蓝，手写字配笔触的质感；作者写明 Midjourney 出图、Nano Banana Pro 修改。这是帖子的第 2 张，第 1 张是整只手绘瓶。",
-      "en": "Idea: The paint on the label echoes the glass, so label and bottle read as one object. Elements: a cobalt glass bottle with a cork, a cream label with five thick painted shapes in red, blue and black, hand-lettered \"DRY GIN / SMALL BATCH\" and \"LONDON DRY / 40% ALC/VOL\" in the corners; a warm beige ground. Technique: three colours only, the blue shapes picking up the blue of the glass and the hand lettering matching the brush texture; the maker gives Midjourney for the image and Nano Banana Pro for edits. This is the post's second picture; the first is a fully hand-painted bottle."
+      "en": "Idea: The paint on the label echoes the glass, so label and bottle read as one object. Elements: a cobalt glass bottle with a cork, a cream label with five thick painted shapes in red, blue and black, hand-lettered \"DRY GIN / SMALL BATCH\" and \"LONDON DRY / 40% ALC/VOL\" in the corners; a warm beige ground. Technique: three colours only, the blue shapes picking up the blue of the glass and the hand lettering matching the brush texture; the maker used Midjourney for the image and Nano Banana Pro for edits. This is the post's second picture; the first is a fully hand-painted bottle."
     },
     "application": {
       "zh": "精酿烈酒和小批量饮品标签：让标签颜料呼应容器颜色，手写字配笔触",
-      "en": "Craft spirits and small-batch drink labels: let the label's paint echo the container's colour, with lettering that matches the brushwork"
+      "en": "Labels for craft spirits and small-batch drinks: let the paint on the label echo the colour of the container, with lettering that matches the brushwork"
     },
     "publisher": "Daria_Surkova (@Dari_Designs)",
     "kind": "social-post",
@@ -11107,7 +11182,8 @@ export const inspirationItems = [
     "id": "x-lilygcod-965620",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "A pink ring binder of illustrated movie ticket stubs",
@@ -11117,11 +11193,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把看过的电影收进一本能翻的实体票夹，每部片一张专门画的纪念票根。素材：一款手机 App（截图显示从 TestFlight 打开）。①粉色皮面活页夹打开，内袋插着“ADMIT TWO 票根 · 32 张”，金色活页环夹着透明插袋，一页四张；②点一张票，它抽出来放大成扇形一排，左右滑着看《爱乐之城》《寻梦环游记》等；③翻到背面是剧情、“能聊的”话题和“挂上”“聊这部”两个按钮；④合上露出烫金手写体封面。手法：每部片一种主色，配颗粒感的印章版画，用片中物件对称构图；票面有锯齿撕边和影厅、座位、票价、日期、时间字段；翻页、抽出、翻面都照实物的动作来做。",
-      "en": "Idea: Films you have seen, kept in a ring binder you can page through, each with its own illustrated ticket stub. Elements: a phone app (the screenshots show it opened from TestFlight). ① A pink leather binder opens on a pocket holding an \"ADMIT TWO · 32 stubs\" card and gold rings with clear sleeves, four tickets a page; ② tapping a ticket pulls it out into a fanned row you swipe through: La La Land, Coco and more; ③ its back holds the plot, talking points and two buttons, \"hang it up\" and \"talk about this one\"; ④ closed, the cover shows a gold script name. Technique: one main colour per film and a grainy stamp-print illustration built symmetrically from things in the film; serrated edges frame real ticket fields (hall, seat, price, date, time); turning, pulling out and flipping copy the physical object."
+      "en": "Idea: Keep the films you have seen in a ring binder you can page through, each with its own illustrated ticket stub. Elements: a phone app (the screenshots show it opened from TestFlight). ① A pink leather binder opens on a pocket holding an \"ADMIT TWO · 32 stubs\" card and gold rings with clear sleeves, four tickets a page; ② tapping a ticket pulls it out into a fanned row you swipe through: La La Land, Coco and more; ③ its back holds the plot, talking points and two buttons, \"hang it up\" and \"talk about this one\"; ④ closed, the cover shows a gold script name. Technique: one main colour per film and a grainy stamp-print illustration built symmetrically from things in the film; serrated edges frame real ticket fields (hall, seat, price, date, time); turning, pulling out and flipping copy the physical object."
     },
     "application": {
       "zh": "收藏和记录类 App：把每条记录做成一张有实物手感的票根，开合、抽出、翻面都照真东西来做",
-      "en": "Collection and logging apps: make each record a tactile ticket stub, and copy the real object for opening, pulling out and flipping"
+      "en": "Apps for collecting and logging: make each record a ticket stub that feels real, and copy the real object when it opens, slides out and flips"
     },
     "publisher": "リリ (@Lilygcod)",
     "kind": "social-post",
@@ -12377,7 +12453,8 @@ export const inspirationItems = [
     "id": "x-art_akshat-030314",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "In Bloom: interactive flower-blooming type tool",
@@ -12388,11 +12465,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：让打字本身变成一场开花，文字一边输入，玫瑰和藤蔓一边在字母周围生长，最后成为一张动态海报。 素材：黑底白色衬线字\"doubt is a part of creative process\"，光标一路输入；红色线描玫瑰和钴蓝藤叶沿基线蔓延；小白蝴蝶在字间飞；侧边面板提供多组配色预设；\"in bloom\"分别以墨绿底橙花、粉底酒红花、正红底白花黑藤呈现。 手法：花朵跟着输入和光标生成，盖住或缠绕字形；扁平的手绘玫瑰元件按大小随机组合；每个预设只用底色、花色、叶色三色，一套引擎就能换出不同调性的海报。作者说明代码由 Claude 编写。",
-      "en": "Idea: Turn typing into blooming: as each letter is typed, roses and vines grow around it until the line becomes a motion poster. Elements: White serif \"doubt is a part of creative process\" typed on black with a live cursor; red line-drawn roses and cobalt vines spreading along the baseline; small white butterflies drifting between words; a side panel of colour presets; \"in bloom\" shown as orange roses on deep green, wine roses on pink, and white blooms with black vines on red. Technique: Flowers spawn from the input and the cursor, overlapping and wrapping the glyphs; flat hand-drawn rose sprites are randomised in scale and cluster; each preset limits itself to ground, bloom and leaf colours, so one engine produces posters in distinct moods. The author says Claude wrote the code."
+      "en": "Idea: Turn typing into blooming: as you type, roses and vines grow around the letters until the line becomes a moving poster. Elements: a white serif \"doubt is a part of creative process\" typed on black with a live cursor; red line-drawn roses and cobalt vines spreading along the baseline; small white butterflies between the words; a side panel of colour presets; \"in bloom\" shown as orange flowers on deep green, wine-red flowers on pink, and white flowers with black vines on red. Technique: the flowers follow the typing and the cursor, covering or winding around the letters; flat, hand-drawn roses are combined at random sizes; each preset uses only three colours, for the ground, the flowers and the leaves, so one engine can make posters with different moods. The maker says Claude wrote the code."
     },
     "application": {
       "zh": "互动字体海报与品牌动效：让插画元素随输入实时生长在字形周围，再用三色预设一键换调性",
-      "en": "Interactive type posters and brand motion: grow illustrated sprites around glyphs as you type, then switch mood with three-colour presets"
+      "en": "Interactive type posters and brand motion: let illustrations grow around the letters as you type, then change the mood with a three-colour preset"
     },
     "publisher": "akshat agarwal. (@art_akshat)",
     "kind": "social-post",
@@ -12452,7 +12529,8 @@ export const inspirationItems = [
     "id": "x-kanayouzo-969641-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Kote horse mackerel identity and packaging",
@@ -12462,11 +12540,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：让鱼本身成为字体和包装，给竹荚鱼罐头一个复古又好记的形象。素材：①海军蓝描边、黄色的粗衬线字标「KOTE」，每个字母竖笔上都切出鳃状弧形缺口，下方是「PREMIUM HORSE MACKREL」 ②橙色瓦楞纸箱，铺满鱼鳞纹，侧面是网点印刷的竹荚鱼，标着「120g x 12」 ③蓝黄配色的易拉罐，标「PREMIUM HORSE MACKAREL FILLETS」 ④一台蓝绿色老式弹簧秤，作为陈列道具。手法：把鳃的弧线刻进字母，加一层错位的阴影做出立体感；把鱼鳞做成可平铺的底纹，配上半调版画风格的鱼；同一套元素在橙蓝、蓝黄两组配色之间切换。",
-      "en": "Idea: make the fish itself the type and the pack, giving a horse mackerel tin a retro, memorable face. Elements: ① a yellow slab-serif \"KOTE\" wordmark outlined in navy, with gill-like curved notches cut into each letter's stem, over \"PREMIUM HORSE MACKREL\" ② orange corrugated shipping boxes covered in a fish-scale pattern, halftone mackerel on the sides and \"120g x 12\" ③ blue-and-yellow ring-pull tins reading \"PREMIUM HORSE MACKAREL FILLETS\" ④ a teal vintage spring scale used as a prop. Technique: gill curves cut into the letterforms, with an offset navy shadow for depth; scales drawn as a tiling ground under halftone, engraving-style fish; the same kit swapped between an orange-and-navy and a blue-and-yellow colourway."
+      "en": "Idea: Make the fish itself the type and the pack, so a tin of horse mackerel gets a retro look that is easy to remember. Elements: ① a yellow slab-serif \"KOTE\" wordmark outlined in navy, with gill-like curved notches cut into each letter's stem, over \"PREMIUM HORSE MACKREL\" ② orange corrugated shipping boxes covered in a fish-scale pattern, halftone mackerel on the sides and \"120g x 12\" ③ blue-and-yellow ring-pull tins reading \"PREMIUM HORSE MACKAREL FILLETS\" ④ a teal vintage spring scale used as a prop. Technique: gill curves cut into the letterforms, with an offset navy shadow for depth; scales drawn as a tiling ground under halftone, engraving-style fish; the same elements switch between two palettes, orange with navy and blue with yellow."
     },
     "application": {
       "zh": "食品包装与字标：把产品本身的特征（鳃、鳞）直接刻进字母和底纹",
-      "en": "Food packaging and wordmarks: cut the product's own features, like gills and scales, into the letters and the background pattern"
+      "en": "Food packaging and wordmarks: cut features of the product itself, such as gills and scales, into the letters and the background pattern"
     },
     "publisher": "KANAYOUZO™ (@kanayouzo)",
     "kind": "social-post",
@@ -12490,7 +12568,8 @@ export const inspirationItems = [
     "id": "x-mr_ameji-508078-02",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "SpaceFund poster series: Orbital Migrations",
@@ -12500,11 +12579,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把真实的天文数据画成海报，让一家航天投资基金看起来像一份星图档案。素材：①黑底上的宇航员，带水平拖影 ②水星、金星、火星和太阳的地心轨迹，用虚线编织成团，配文“SKY OVER IBADAN” ③黄底上的点状彗星，标注“ION TAIL”“DUST TAIL”“NUCLEUS” ④红底上用粒子拼成的S形星系，下方是巨大的“SpaceFund”字标。手法：四角放等宽大写的说明块，内容是坐标、时间、依巴谷星表；主图用粒子点阵和数据曲线生成；黑、黄、红三种纯色做系列变体。",
-      "en": "Idea: Draw real astronomical data as posters, so a space fund looks like a star-chart archive. Elements: ① an astronaut on black with horizontal motion smear ② the geocentric paths of Mercury, Venus, Mars and the Sun woven into a cluster of dotted lines, \"SKY OVER IBADAN\" ③ a stippled comet on yellow labelled \"ION TAIL\", \"DUST TAIL\", \"NUCLEUS\" ④ a galaxy of particles shaped like an S on red, over a huge \"SpaceFund\" wordmark. Technique: Monospaced caps caption blocks in the four corners give coordinates, times and the Hipparcos catalogue; the main images are particle stipple and plotted data curves; black, yellow and red flat grounds make the series variants."
+      "en": "Idea: Draw real astronomical data as posters, so a space fund looks like a star-chart archive. Elements: ① an astronaut on black with a horizontal motion blur ② the geocentric paths of Mercury, Venus, Mars and the Sun woven into a cluster of dotted lines, \"SKY OVER IBADAN\" ③ a stippled comet on yellow labelled \"ION TAIL\", \"DUST TAIL\", \"NUCLEUS\" ④ a galaxy of particles shaped like an S on red, over a huge \"SpaceFund\" wordmark. Technique: caption blocks in monospaced capitals sit in the corners and give coordinates, times and the Hipparcos catalogue; the main images are particle stipple and plotted data curves; flat black, yellow and red grounds set the variations in the series."
     },
     "application": {
       "zh": "科技或研究品牌海报：用真实数据画成主图，四角放上目录式的说明文字",
-      "en": "Tech or research brand posters: draw real data as the main image and frame it with catalogue-style corner captions"
+      "en": "Posters for technology and research brands: draw real data as the main image, and put catalogue-style captions in the corners"
     },
     "publisher": "Tony Ameji (@mr_ameji)",
     "kind": "social-post",
@@ -12566,7 +12645,8 @@ export const inspirationItems = [
     "id": "x-benmingo-098119",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Atmos visual identity and social system",
@@ -12576,11 +12656,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：为气候与文化媒体 Atmos 打造编辑感身份，让自然议题读起来像文化杂志。素材：①视频：黑底白色窄距衬线人名（\"Tom Johnson\"\"Bjarke Ingels\"\"Robin Wall Kimmerer\"等）居中逐行堆叠、滚动、互相压叠；②竖排 ATMOS 字标置于米白底；③社交网格：甲虫、松果、鲸鱼、蜂鸟、人像与地貌摄影，配点阵\"biome\"副标、\"Coevolve\"\"Growth Is a Spiral\"重复字阵、引文卡与学术引用页。手法：一款高对比衬线以极紧字距横跨字标、标题与小字，用纪录片式自然摄影定调；动态里人名行距压到几乎重叠，随滚动累积成密集名单。",
-      "en": "Idea: An editorial identity for Atmos, a climate and culture outlet, so nature stories read like a culture magazine. Elements: ① Video: tightly tracked white serif names (\"Tom Johnson\", \"Bjarke Ingels\", \"Robin Wall Kimmerer\") stack centred on black, scroll and overlap. ② A vertical ATMOS wordmark on off-white. ③ Social grid: photos of beetles, pinecones, whales, a hummingbird, portraits and landscapes, with a dotted \"biome\" sub-mark, repeated \"Coevolve\" and \"Growth Is a Spiral\" lines, quote cards and citation pages. Technique: one high-contrast serif with very tight tracking runs from wordmark to headlines to fine print, set against documentary nature photos; in motion, line spacing shrinks until the names nearly collide and build into a dense roll."
+      "en": "Idea: An editorial identity for Atmos, a climate and culture publication, makes stories about nature read like a culture magazine. Elements: ① Video: tightly tracked white serif names (\"Tom Johnson\", \"Bjarke Ingels\", \"Robin Wall Kimmerer\") stack centred on black, scroll and overlap. ② A vertical ATMOS wordmark on off-white. ③ Social grid: photos of beetles, pinecones, whales, a hummingbird, portraits and landscapes, with a dotted \"biome\" sub-mark, repeated \"Coevolve\" and \"Growth Is a Spiral\" lines, quote cards and citation pages. Technique: one high-contrast serif with very tight tracking runs from wordmark to headlines to fine print, set against documentary nature photos; in motion, line spacing shrinks until the names nearly collide and build into a dense roll."
     },
     "application": {
       "zh": "编辑或媒体品牌：用一款紧字距衬线贯穿字标与正文，人名紧密堆叠滚动成动态名单",
-      "en": "Editorial or media brands: run one tightly tracked serif from wordmark to body, and stack names so they scroll into a moving roll"
+      "en": "Editorial and media brands: run one tightly spaced serif from the wordmark to the text, and stack names so they scroll into a moving list"
     },
     "publisher": "___________ (@benmingo)",
     "kind": "social-post",
@@ -12753,7 +12833,8 @@ export const inspirationItems = [
     "id": "x-kimrebeccaa-506732",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Conversate: motion details for a speaking-confidence app",
@@ -12763,11 +12844,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：一个帮助提升对话自信的学生毕业项目，把录音复盘中的每个反馈都做成清楚的动效细节。素材：①转录文本中给“um”加下划线，并弹出“Complex Word”标签 ②“How did you feel about it?”与“Rate your content quality”两个分段滑块，从 Bad 到 Great ③当前词放大显示（“talking”“company”“chili”），下方配波形刻度 ④Weekly/Monthly 进度卡，含日期条和 practice/community 圆点 ⑤同心圆 logo 收拢成“Conversate”字标。手法：粉紫渐变底配浅灰小字，统一的胶囊形控件；滑块按刻度吸附，当前词随语音逐个替换，进度卡在周与月之间切换。",
-      "en": "Idea: A senior capstone app for conversational confidence; each piece of feedback on a recorded talk becomes a clear motion detail. Elements: ① transcript with 'um' underlined and a 'Complex Word' tag popping in ② 'How did you feel about it?' and 'Rate your content quality' segmented sliders, Bad to Great ③ the live word shown large ('talking', 'company', 'chili') over a waveform scrubber ④ Weekly/Monthly progress cards with a date strip and practice/community dots ⑤ concentric-ring logo resolving into the 'Conversate' wordmark. Technique: pink-lavender gradient, light grey type, one pill shape for controls; sliders snap to stops, the word swaps with speech, progress toggles week and month."
+      "en": "Idea: A student's final project to build confidence in conversation, where each piece of feedback on a recorded talk becomes a clear motion detail. Elements: ① a transcript with \"um\" underlined and a \"Complex Word\" tag popping up ② two stepped sliders, \"How did you feel about it?\" and \"Rate your content quality\", from Bad to Great ③ the current word shown large (\"talking\", \"company\", \"chili\") over a waveform scale ④ a Weekly / Monthly progress card with a strip of dates and practice / community dots ⑤ a logo of concentric rings that closes up into the \"Conversate\" wordmark. Technique: a pink and lilac gradient with small pale grey type and pill-shaped controls throughout; the sliders snap to their steps, the current word changes with the voice, and the progress card switches between week and month."
     },
     "application": {
       "zh": "语音或学习类应用：在转录文本里直接标注口头禅和难词，并把当前词放大显示在波形上。",
-      "en": "Speech or learning apps: tag filler words and hard words inline in the transcript, and show the current word large over a waveform."
+      "en": "Speech or learning apps: mark filler words and difficult words directly in the transcript, and show the current word large over the waveform"
     },
     "publisher": "Rebecca Kim (@kimrebeccaa)",
     "kind": "social-post",
@@ -12864,7 +12945,8 @@ export const inspirationItems = [
     "id": "x-paulesteves28-274228-04",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Abstract wooden chess set advert styleframes",
@@ -12874,11 +12956,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：用流动的木材与雕塑般的造型，设想一支抽象、电影感的国际象棋广告。素材：①胡桃木薄片丝带在暗棕背景中卷曲交叠 ②深浅两色木方块在空中盘旋成漩涡 ③骑士、车、兵从散开的方格间浮现 ④白王被木丝带缠绕，悬在棋盘之上 ⑤胡桃木骑士以同样方式被丝带缠绕。手法：用Houdini建模、Redshift渲染；暖色侧光掠过木纹，浅景深加大块前景虚化；从抽象材质到具体棋子逐帧推进，作为动画前的风格帧；这里展示第四张。",
-      "en": "Idea: an abstract, cinematic chess set advert built from flowing wooden forms and sculptural shapes. Elements: ① walnut veneer ribbons curl and overlap on dark brown ② light and dark wood tiles swirl in mid-air ③ knight, rook and pawns emerge among the scattered squares ④ a maple king wrapped in a veneer ribbon floats above the board ⑤ a walnut knight wrapped the same way. Technique: built in Houdini, rendered in Redshift; warm side light rakes across the grain, with shallow depth of field and heavy foreground blur; the frames move from abstract material to concrete pieces, as styleframes ahead of animation; this entry shows the fourth."
+      "en": "Idea: An abstract, cinematic advert for a chess set, imagined with flowing wooden forms and sculptural shapes. Elements: ① walnut veneer ribbons curl and overlap on dark brown ② light and dark wooden squares swirl in mid-air ③ knight, rook and pawns emerge among the scattered squares ④ a white king wrapped in a wooden ribbon floats above the board ⑤ a walnut knight wrapped the same way. Technique: built in Houdini, rendered in Redshift; warm side light rakes across the grain, with shallow depth of field and heavy foreground blur; the frames move from abstract material to actual pieces, as styleframes ahead of animation. The card shows the fourth."
     },
     "application": {
       "zh": "产品广告风格帧：先用抽象材质镜头铺垫，再让同一种材质缠绕、引出产品本身。",
-      "en": "Product advert styleframes: open on abstract shots of the material, then let that same material wrap around the product to reveal it."
+      "en": "Styleframes for product adverts: open on abstract shots of the material, then let the same material wrap around the product and introduce it"
     },
     "publisher": "Paul Esteves (@PaulEsteves28)",
     "kind": "social-post",
@@ -13090,7 +13172,8 @@ export const inspirationItems = [
     "id": "x-10xshivam-965733",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Mobile navbar: the page blurs and the contents come into focus",
@@ -13100,7 +13183,7 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：手机导航不拉出抽屉，而是让页面原地虚化，目录直接浮在上面。素材：Gustavo 个人站 craft.gustavofior.com 的文章页“Image Outlines”；顶栏是汉堡图标和“Craft”；目录有 Index、GOATs、Resources，以及 Craft、Typography、Color、Layout、Motion、Sound 等分组，每组配一个彩色小图标，当前文章前有红点。手法：点开后汉堡变成 ×，正文模糊淡出，目录同时从模糊中变清晰，两层交叉虚化；目录可以滚动，部分条目置灰；关闭时同样的动作倒放回正文。9 秒录屏，无声。",
-      "en": "Idea: A mobile nav with no drawer: the page blurs in place and the table of contents appears on top of it. Elements: the article page \"Image Outlines\" on Gustavo's own site, craft.gustavofior.com; a top bar with a hamburger and \"Craft\"; a contents list with Index, GOATs and Resources, then groups such as Craft, Typography, Color, Layout, Motion and Sound, each with a small coloured icon, and a red dot on the current article. Technique: on tap the hamburger turns into an ×, the article blurs and fades while the list comes into focus out of a blur, so the two layers cross-blur; the list scrolls, some entries are greyed, and closing plays the same move back. A 9-second screen recording with no sound."
+      "en": "Idea: A mobile nav with no drawer: the page blurs in place and the table of contents appears on top of it. Elements: the article page \"Image Outlines\" on Gustavo's own site, craft.gustavofior.com; a top bar with a hamburger and \"Craft\"; a contents list with Index, GOATs and Resources, then groups such as Craft, Typography, Color, Layout, Motion and Sound, each with a small coloured icon, and a red dot on the current article. Technique: on tap the hamburger turns into an ×, the article blurs and fades while the list comes into focus out of a blur, so the two layers cross-blur; the list scrolls, some entries are greyed, and closing plays the same movement in reverse. A 9-second screen recording with no sound."
     },
     "application": {
       "zh": "内容站和文档站的移动端导航：用原地虚化代替侧滑抽屉，读者打开目录时仍能看到自己在读哪篇",
@@ -13127,7 +13210,8 @@ export const inspirationItems = [
     "id": "x-tonasy99-825399",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Drumtype: a variable-font drum machine",
@@ -13137,11 +13221,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：鼓机每打一下，就出现那个声音的字，节奏直接驱动字形。素材：米白、橙、荧光黄绿、钴蓝平涂底，巨大的“HAT”“SNARE”“CRASH”“KICK”，底部是 16 步网格。手法：DOM 加可变字体，由 Web Audio 触发；HAT 收窄、SNARE 倾斜、KICK 横向拉出画面，每个节奏型一套色板。",
-      "en": "Idea: each drum-machine hit shows its own word, so the rhythm drives the letterforms. Elements: flat cream, orange, chartreuse and cobalt grounds; huge \"HAT\", \"SNARE\", \"CRASH\", \"KICK\"; a 16-step grid below. Technique: DOM and a variable font driven by Web Audio; HAT narrows, SNARE tilts, KICK stretches off the frame, and each pattern has its own palette."
+      "en": "Idea: Each hit on the drum machine shows the word for its sound, so the rhythm drives the letterforms. Elements: flat cream, orange, chartreuse and cobalt grounds; huge \"HAT\", \"SNARE\", \"CRASH\", \"KICK\"; a 16-step grid below. Technique: DOM and a variable font driven by Web Audio; HAT narrows, SNARE tilts, KICK stretches off the frame, and each pattern has its own palette."
     },
     "application": {
       "zh": "音乐或交互网页：把音频事件绑定到可变字体的轴上，让每个声音有自己的变形方式。",
-      "en": "Music or interactive web pages: bind audio events to variable-font axes so each sound gets its own way of deforming the type."
+      "en": "Music or interactive pages: bind audio events to the axes of a variable font, so each sound bends the letters in its own way"
     },
     "publisher": "とな┇Web Creator ⧉ (@TONASY99)",
     "kind": "social-post",
@@ -13164,7 +13248,8 @@ export const inspirationItems = [
     "id": "x-inc_bullet-144031-04",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "富然 Fuzen sake packaging",
@@ -13174,11 +13259,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：隔着瓶身看〈富然〉二字，让它像立山连峰一样在眼前展开。素材：透明蓝瓶上的白色毛笔字“富然”，配“FUZEN”“暁”；白色长盒内衬由白渐变到海蓝；作为原型的雪山与海面。手法：书法丝印在透明玻璃上，笔画与背后的远景重叠；盒内衬印海天渐变，瓶放进去就成了一幅风景。展示的是第 4 张图。",
-      "en": "Idea: seen through the bottle, the name 富然 spreads out like the Tateyama range. Elements: a white brushed \"富然\" with \"FUZEN\" and \"暁\" on clear blue glass; a long white box whose lining shades from white to sea blue; the source view of snowy peaks over the sea. Technique: calligraphy screen-printed on clear glass so its strokes overlap the scene behind, and a sea-to-sky gradient on the lining, so the bottle becomes a landscape once boxed. The card shows picture 4."
+      "en": "Idea: Seen through the bottle, the name 富然 (Fuzen) spreads out like the Tateyama mountain range. Elements: white brush lettering, \"富然\", with \"FUZEN\" and \"暁\", on clear blue-tinted glass; a long white box whose lining shades from white to sea blue; the snowy peaks over the sea that inspired it. Technique: the calligraphy is screen-printed on clear glass, so its strokes overlap whatever is behind; the box lining is printed with a sea-to-sky gradient, so the bottle becomes a landscape once it is inside. The card shows picture 4."
     },
     "application": {
       "zh": "酒类与礼盒包装：把字印在透明容器上，与背后的图景叠成一幅风景",
-      "en": "Drinks and gift packaging: print type on a clear vessel so it merges with the scene behind into a landscape"
+      "en": "Drinks and gift packaging: print the lettering on a clear container so it joins the scene behind it into one landscape"
     },
     "publisher": "小玉 文 / Aya Codama (@inc_bullet)",
     "kind": "social-post",
@@ -13239,7 +13324,8 @@ export const inspirationItems = [
     "id": "x-david_rudnick-615492",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Rocastle: blackletter typeface for the Arsenal identity",
@@ -13249,11 +13335,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：从俱乐部历史里提炼出一款哥特体字族，作为阿森纳识别系统的第三套字体，让队徽、名字和号码说同一种语言。素材：红底巨幅白色字形、“Arsenal”字标、花饰大写 A、“N7”“1886”、刺绣的 A。手法：同一副哥特骨架分出实心和内描线两版，斜切笔端让传统字形更干净；红黑白快切，从图案用到刺绣。",
-      "en": "Idea: a blackletter family drawn from the club's history, the third typeface in Arsenal's identity, so crest, names and numbers speak one language. Elements: a huge cropped white letterform on red, the \"Arsenal\" wordmark, a swash A, \"N7\" and \"1886\", an embroidered A. Technique: one blackletter skeleton in solid and inline versions, with angled terminals that clean up the traditional form; fast red, black and white cuts take it from pattern to embroidery."
+      "en": "Idea: A blackletter family drawn from club history becomes Arsenal's third typeface, so crest, names and numbers match. Elements: a huge cropped white letterform on red, the \"Arsenal\" wordmark, a swash A, \"N7\" and \"1886\", an embroidered A. Technique: one blackletter skeleton in solid and inline versions, with angled terminals that clean up the traditional form; fast red, black and white cuts take it from pattern to embroidery."
     },
     "application": {
       "zh": "体育或文化品牌字体：同一字形骨架做实心和内描线两版，一套字覆盖队徽、图案、号码与名字",
-      "en": "Sports or heritage brand type: give one letter skeleton a solid and an inline cut so one family covers crest, pattern, numbers and names"
+      "en": "Type for sports and cultural brands: give one skeleton a solid and an inline version, so a single family covers the crest, patterns, numbers and names"
     },
     "publisher": "David Rudnick (@David_Rudnick)",
     "kind": "social-post",
@@ -13614,7 +13700,8 @@ export const inspirationItems = [
     "id": "x-kogisorio-539408-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "感情をサボらない CD packaging for おとなりにぎんが計画",
@@ -13624,11 +13711,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：用一束彩虹光的彗星撞进一颗心，把EP标题「感情をサボらない」变成“情绪全力击中”的画面。素材：①封面：棕色底上一颗薄荷绿与粉色手绘心，镭射彗星穿过，白星四散，右下角写着“おとなりにぎんが計画” ②钴蓝色光盘：镭射心形、爆炸星形和音符贴纸，碟片边缘排着罗马字团名 ③封底：镭射光束与四芒星 ④内托：星点填满的淡紫色心形 ⑤侧标（obi）与歌词本：天蓝色星空底，歌词页上点缀浅色的心和彗星。手法：哑光手绘颜料肌理配局部镭射烫印，只把彗星和星星做成镭射；一颗心、一种星形、一道光轨在所有部件里反复出现，文字保持小而克制。",
-      "en": "Idea: A rainbow foil comet smashes into a heart, turning the EP title 感情をサボらない (\"not slacking on feelings\") into feeling hitting full force. Elements: ① cover: a mint-and-pink painted heart on brown, pierced by a holographic comet that scatters white stars, with \"おとなりにぎんが計画\" bottom right ② cobalt disc: foil hearts, starbursts and a music-note heart, with the band name in romaji around the rim ③ back: foil beams and four-point stars ④ tray: a lilac heart filled with stars ⑤ obi and booklet: sky-blue starfield, lyric pages with faint hearts and comets. Technique: matte painted texture plus selective holographic foil, used only on the comet and stars; one heart, one star and one light trail repeat on every part, and the type stays small."
+      "en": "Idea: A foil comet hits a heart head-on, drawing the EP title 感情をサボらない (\"not slacking on feelings\"). Elements: ① cover: a mint-and-pink painted heart on brown, pierced by a holographic comet that scatters white stars, with \"おとなりにぎんが計画\" bottom right ② cobalt disc: foil hearts, starbursts and music notes, with the band name in romaji around the rim ③ back: foil beams and four-point stars ④ inlay: a pale lilac heart filled with small stars ⑤ obi and booklet: sky-blue starfield, lyric pages with faint hearts and comets. Technique: a matte painted texture with holographic foil kept to the comet and stars; one heart, one star and one light trail repeat on every part, and the type stays small."
     },
     "application": {
       "zh": "音乐包装、实体周边：在多个部件里重复一个母题，镭射只用在叙事的核心元素上",
-      "en": "Music packaging and merch: repeat one motif on every part, and save the foil for the element that carries the story"
+      "en": "Music packaging and merchandise: repeat one motif on every part, and save the foil for the element that carries the story"
     },
     "publisher": "𝗄𝗈𝗀𝗂𝗌𝗈𝗋𝗂𝗈 (@kogisorio)",
     "kind": "social-post",
@@ -14280,7 +14367,8 @@ export const inspirationItems = [
     "id": "x-sarialumut-630451-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Geotech data posters",
@@ -14290,11 +14378,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：给一家岩土科技初创做的数据可视化海报，把土芯、岩石样本放进满版的钻孔读数里。素材：①黑底上的圆柱土芯和白色深度数列，少数格子点成橙、红 ②米色底上的褶皱岩石 ③苔绿底上的方块土层剖面 ④灰底上滴水的土块。手法：满版等宽数字网格，用字重、底色和单格点色画出形状，中间留出负形框住抠图样本。展示的是第 1 张图。",
-      "en": "Idea: data-visualisation posters for a geotech startup that set soil cores and rock samples inside full-bleed borehole readings. Elements: ① a cylindrical core on black with white depth columns and a few cells in orange and red ② folded rock on cream ③ a cube of soil layers on moss green ④ a dripping soil block on grey. Technique: a full-bleed monospace number grid where weight, cell fills and single coloured cells draw the shapes, with a negative-space window around the cut-out sample. The card shows picture 1."
+      "en": "Idea: Data-visualisation posters for a geotech startup that set soil cores and rock samples inside full-bleed borehole readings. Elements: ① a cylindrical core on black with white depth columns and a few cells in orange and red ② folded rock on cream ③ a cube of soil layers on moss green ④ a dripping soil block on grey. Technique: a full-bleed monospace number grid where weight, cell fills and single coloured cells draw the shapes, with an empty window left around the cut-out sample. The card shows picture 1."
     },
     "application": {
       "zh": "科技和数据类品牌海报：在满版数字网格里用字重和色格画形状，中间留空框住主体",
-      "en": "Tech and data brand posters: draw shapes in a full-bleed number grid with weight and cell colour, leaving a window around the subject"
+      "en": "Posters for technology and data brands: draw shapes in a full-bleed number grid with weight and cell colour, and leave a window around the subject"
     },
     "publisher": "Umut (@SarialUmut)",
     "kind": "social-post",
@@ -14469,7 +14557,8 @@ export const inspirationItems = [
     "id": "x-motionigor-230357",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Drink Water",
@@ -14479,11 +14568,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把喝水记录做成两张卡片：先定一杯有多大，再一下下点加号，目标换算成“还剩几杯”。素材：Hydration 卡上的大号百分比、刻度尺进度条、“Goal 4 L”；Glass 卡上的“500 ml”、刻度尺选择器、−/+ 圆钮；记一杯后文案变成“6 glasses of 500 ml left”。手法：拨刻度时数字带模糊滚动；进度条和选择器用同一套竖线刻度；每点一次填充条前进、数字滚动，颜色从墨黑变蓝。",
-      "en": "Idea: water logging as two cards: set how big one glass is, tap + for each one, and see the goal as glasses left. Elements: a large percentage, a tick-ruler progress bar and \"Goal 4 L\" on the Hydration card; \"500 ml\", a ruler picker and −/+ buttons on the Glass card; after a tap, \"6 glasses of 500 ml left\". Technique: digits roll with motion blur as the ruler moves; the bar and the picker share one tick language; each tap pushes the fill and rolls the number, shifting from ink to blue."
+      "en": "Idea: Water logging as two cards: set how big one glass is, then tap + for each one, and the goal is counted in glasses left. Elements: a large percentage, a progress bar like a ruler and \"Goal 4 L\" on the Hydration card; \"500 ml\", a ruler picker and round −/+ buttons on the Glass card; after logging, a line such as \"6 glasses of 500 ml left\". Technique: the digits roll with a blur as the ruler moves; the bar and the picker share the same vertical ticks; each tap pushes the fill forward and rolls the number, and the colour goes from ink black to blue."
     },
     "application": {
       "zh": "习惯和健康记录：先让用户定一份有多大，再把目标换算成“还剩几份”，刻度和数字一起动",
-      "en": "Habit and health trackers: let people set one serving, then show the goal as servings left, with ticks and digits moving together"
+      "en": "Habit and health tracking: let people set the size of one portion, then show the goal as portions left, with the ticks and digits moving together"
     },
     "publisher": "Igor (@motionigor)",
     "kind": "social-post",
@@ -14678,7 +14767,8 @@ export const inspirationItems = [
     "id": "x-sashabirukoff-813885-01",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Paradigm identity system",
@@ -14688,11 +14778,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把电子表格的单元格当作品牌的基本单位，表现无尽、规模和重复。素材：黑、蓝两色和 70/50/30/10% 的透明度阶梯；Atacama 衬线配 Neue Montreal 的网页字号层级；“Infinite Cells”放射状塔形图形，分 Chaotic 和 Grid 两版；黑底“05 Layout”章节页；切掉一角的方块标志加“Paradigm”字标；直角网格图标。手法：塔形全部由 2D 矩形叠成，缩放时线宽不变，规定不许旋转、要换形状就重画；细线网格贯穿每一页。",
-      "en": "Idea: treat the spreadsheet cell as the brand's basic unit, standing for endlessness, scale and repetition. Elements: black and blue with 70/50/30/10% opacity steps; Atacama serif with Neue Montreal in a web type scale; 'Infinite Cells' radial towers in Chaotic and Grid versions; a black '05 Layout' divider; a square mark with one corner cut, beside the 'Paradigm' wordmark; sharp-cornered grid icons. Technique: the towers are built only from 2D rectangles, strokes stay the same at any scale, and the rules say never rotate a shape but redraw it; a hairline grid runs through every page."
+      "en": "Idea: Treat the spreadsheet cell as the brand's basic unit, standing for endlessness, scale and repetition. Elements: black and blue with 70/50/30/10% opacity steps; Atacama serif with Neue Montreal in a web type scale; \"Infinite Cells\" radial towers in Chaotic and Grid versions; a black \"05 Layout\" divider; a square mark with one corner cut, beside the \"Paradigm\" wordmark; sharp-cornered grid icons. Technique: the towers are built only from 2D rectangles, strokes stay the same at any scale, and the rules say never rotate a shape but redraw it; a hairline grid runs through every page."
     },
     "application": {
       "zh": "SaaS品牌识别：把产品最小的单位（单元格）堆叠成可延展的图形资产",
-      "en": "SaaS identity: stack the product's smallest unit (a cell) into a scalable graphic that the brand can extend"
+      "en": "Identities for SaaS: stack the product's smallest unit, here a cell, into a graphic the brand can keep extending"
     },
     "publisher": "sasha birukoff (@sashabirukoff)",
     "kind": "social-post",
@@ -14991,7 +15081,8 @@ export const inspirationItems = [
     "id": "x-terraformny-409851",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "MTS identity system",
@@ -15001,11 +15092,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：给直播节目 MTS「Monitoring The Situation」做一套像广播信号台一样「时刻监测」的身份系统。素材：①粗斜体无衬线「MTS」字标叠在构建网格上，「MTS Live」中 Live 用红色；三个黄/红/蓝条纹圆环组成的标志在黑底上发光；彩色放射式加载图标配「Monitoring The Situation」；点阵世界地图、蓝红点阵、红蓝条纹大圆；标题卡「THE CASE FOR L…」叠在红色模糊渐变上。②黄底上一组刺绣臂章：眼睛、望远镜星空、「OPTIMISM」、「SITUATION DETECTED」、「MTS RACING DIVISION」、「EST. 2026」。手法：字标逐笔画拆开做转场，圆环带辉光与扫描线质感；同一套红黄蓝延伸到刺绣臂章，臂章逐个落下堆叠成一组，再逐个移走。",
-      "en": "Idea: An identity for the live show MTS, \"Monitoring The Situation\", that looks like a broadcast signal desk always watching. Elements: ① A heavy italic sans \"MTS\" wordmark set on a construction grid, with \"Live\" in red in \"MTS Live\". A mark of three striped rings in yellow, red and blue glows on black. A coloured radial loader sits beside \"Monitoring The Situation\". There is a dot-matrix world map, blue and red dot fields, large striped red and blue circles, and a \"THE CASE FOR L…\" title card over a blurred red gradient. ② On yellow, a set of embroidered patches: an eye, a telescope under stars, \"OPTIMISM\", \"SITUATION DETECTED\", \"MTS RACING DIVISION\", \"EST. 2026\". Technique: The wordmark builds stroke by stroke as a transition, and the rings carry glow and scan-line texture. The same red, yellow and blue palette carries onto the patches, which drop in one by one into a pile, then lift away the same way."
+      "en": "Idea: An identity for the live show MTS, \"Monitoring The Situation\", that looks like a broadcast control desk, always watching. Elements: ① A heavy italic sans \"MTS\" wordmark set on a construction grid, with \"Live\" in red in \"MTS Live\". A mark of three striped rings in yellow, red and blue glows on black. A coloured radial loader sits beside \"Monitoring The Situation\". There is a dot-matrix world map, blue and red dot fields, large striped red and blue circles, and a \"THE CASE FOR L…\" title card over a blurred red gradient. ② On yellow, a set of embroidered patches: an eye, a telescope under stars, \"OPTIMISM\", \"SITUATION DETECTED\", \"MTS RACING DIVISION\", \"EST. 2026\". Technique: The wordmark builds stroke by stroke as a transition, and the rings carry glow and scan-line texture. The same red, yellow and blue palette carries onto the patches, which drop in one by one into a pile, then lift away the same way."
     },
     "application": {
       "zh": "媒体/节目品牌：把核心标志做成发光的信号元素，再把同一套配色延伸成刺绣臂章系列，用作周边。",
-      "en": "Media and show branding: turn the core mark into a glowing signal, then carry its palette onto a family of embroidered patches for merch."
+      "en": "Brands for media and shows: turn the core mark into a glowing signal, then carry its palette onto a family of embroidered patches for merchandise"
     },
     "publisher": "Terraform Studio (@terraformny)",
     "kind": "social-post",
@@ -15365,7 +15456,8 @@ export const inspirationItems = [
     "id": "x-raotoleaditya-626446",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Swipe buttons: zipper, coin and eraser",
@@ -15375,11 +15467,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把常见的“滑动确认”按钮做成真实的物件，让手势本身演出它要做的事。素材：三条胶囊形按钮，浅灰底。①橙红布面上的拉链，写着“Swipe to confirm”，拉链头拉到右端后换成绿色布面，印着“CONFIRMED”；②深蓝轨道，左端一枚金色代币，写着“Swipe to pay $4.50”，代币拖进右端的投币口后显示“Paid”；③米白轨道上一块印着“oops”的粉色橡皮，擦掉“Swipe to delete”，留下碎屑，再显示“Deleted”。作者在自己网站的 playground 页放了可以试玩的版本。手法：手柄沿轨道拖动，经过的文字跟着变：代币扫过处变成金色，橡皮擦过处被擦掉；三条共用一种胶囊形状、一种字体和一个单词的结束状态，靠布纹、金属和橡胶的质感和投影区分。27 秒桌面录屏。",
-      "en": "Idea: The familiar swipe-to-confirm button made as real objects, so the gesture acts out what it does. Elements: three pill buttons on a pale grey ground. ① A zipper on red-orange fabric, \"Swipe to confirm\"; once the pull reaches the right end the fabric turns green and reads \"CONFIRMED\". ② A navy track with a gold token on the left, \"Swipe to pay $4.50\"; dragged into the slot at the right end, it gives \"Paid\". ③ A pink eraser stamped \"oops\" on an off-white track rubs out \"Swipe to delete\", leaving crumbs, then shows \"Deleted\". A playable version is on the playground page of the maker's site. Technique: the handle is dragged along the track and the text it passes changes: gold where the token passes, erased where the eraser goes. The three share one pill shape, one typeface and a one-word end state, and are told apart by fabric, metal and rubber textures and shadows. A 27-second desktop screen recording."
+      "en": "Idea: The familiar swipe-to-confirm button is rebuilt as real objects, so the gesture acts out what it does. Elements: three pill buttons on a pale grey ground. ① A zipper on red-orange fabric, \"Swipe to confirm\"; once the pull reaches the right end the fabric turns green and reads \"CONFIRMED\". ② A navy track with a gold token on the left, \"Swipe to pay $4.50\"; dragged into the slot at the right end, it gives \"Paid\". ③ A pink eraser stamped \"oops\" on an off-white track rubs out \"Swipe to delete\", leaving crumbs, then shows \"Deleted\". The maker's site has a version to try on its playground page. Technique: the handle is dragged along the track and the text it passes changes: gold where the token passes, erased where the eraser goes. The three share one pill shape, one typeface and a one-word end state, and are told apart by fabric, metal and rubber textures and shadows. A 27-second desktop screen recording."
     },
     "application": {
       "zh": "付款、删除这类不能撤销的确认：把滑块手柄做成代表这个动作的物件，让经过的文字实时变化，显示进度",
-      "en": "Confirms that cannot be undone, such as paying or deleting: make the slider handle an object that stands for the action, and change the label as it passes to show progress"
+      "en": "Confirming something that cannot be undone, such as paying or deleting: make the slider handle an object that stands for the action, and change the label as the handle passes to show progress"
     },
     "publisher": "Adi. (@RaotoleAditya)",
     "kind": "social-post",
@@ -15668,7 +15760,8 @@ export const inspirationItems = [
     "id": "x-maelielusson-712486-02",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Figr brand identity",
@@ -15678,11 +15771,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：给 AI 购物助手 Figr 一种有修养、懂审美的馆藏气质，而不是冷冰冰的科技感。素材：①白色花体 F 字标居中压在古典港口油画的阴天天空上；②墨绿圆角卡片「The agent who can show you」配点阵与取景框图形，背景为海岸松树油画；③白色聊天窗「I can help you find what you need.」，底部「Powered by figr」；④室内照片上的灰色胶囊价签「Lampe $49」「Chair」。手法：用细衬线大标题和描边胶囊按钮配上带卷曲笔画的单线字标，与油画肌理形成古今对照；整体用低饱和大地色，让 UI 像浮在画布上的展签。",
-      "en": "Idea: Give Figr, an AI shopping agent, a cultured, curatorial character instead of a cold tech look. Elements: ① a white swash F monogram centred in the overcast sky of a classical harbour painting; ② a dark olive card, 'The agent who can show you', with a dot grid and viewfinder corners over a coastal pine landscape; ③ a white chat widget, 'I can help you find what you need.', signed 'Powered by figr'; ④ pill price tags ('Lampe $49', 'Chair') on an interior photo. Technique: A light serif, outlined pill buttons and a monoline monogram with curled strokes sit against oil-paint texture. A muted earth palette makes the UI read like gallery labels on canvas."
+      "en": "Idea: Give Figr, an AI shopping agent, the cultured feel of a gallery instead of a cold technology look. Elements: ① a white swash F monogram centred in the overcast sky of a classical harbour painting; ② a dark olive card, \"The agent who can show you\", with a dot grid and viewfinder corners over a coastal pine landscape; ③ a white chat widget, \"I can help you find what you need.\", signed \"Powered by figr\"; ④ pill price tags (\"Lampe $49\", \"Chair\") on an interior photo. Technique: A light serif, outlined pill buttons and a monoline monogram with curled strokes sit against oil-paint texture. Muted earth colours make the interface read like gallery labels floating on a canvas."
     },
     "application": {
       "zh": "AI 或科技品牌视觉：用古典油画做底，配极简衬线 UI 与花体字标，让产品显得温暖、有品位。",
-      "en": "AI or tech brand identities: set minimal serif UI and a swash monogram over classical paintings to make the product feel warm and tasteful."
+      "en": "Identities for AI and technology brands: put a minimal serif interface and a monogram with swashes over classical paintings, so the product feels warm and tasteful"
     },
     "publisher": "Maëlie (@MaelieLusson)",
     "kind": "social-post",
@@ -15743,7 +15836,8 @@ export const inspirationItems = [
     "id": "x-builtbysasha-339714",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Shredding a doc through the Dynamic Island",
@@ -15753,11 +15847,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把删除文件做成真实的碎纸动作，让用户看见文件去了哪里，也能一键找回。素材：iPhone 上的 PDF 预览「Lease-draft」（Residential Lease Agreement，3 页），右上角红色「Shred」按钮；文件缩小上移进入灵动岛，碎成纸条洒落，标题被划掉并显示「Shredded · 3 pages」，灵动岛展开为「Shredded」与「Undo」；点 Undo 后文件从岛中退出复原。手法：灵动岛充当碎纸机入口，缩放与位移连贯成一个动作，碎片用粒子下落；撤销沿原路径反向播放，状态文案同步变化。",
-      "en": "Idea: Deleting a file plays as real shredding, so the user sees where it went and can get it back in one tap. Elements: a PDF preview, \"Lease-draft\" (Residential Lease Agreement, 3 pages), with a red \"Shred\" button; the page shrinks up into the Dynamic Island and falls out as strips; the title is struck through with \"Shredded · 3 pages\"; the island expands to \"Shredded\" and \"Undo\"; Undo brings the page back out of the island. Technique: the island acts as the shredder's slot; scale and position move as one motion, strips fall as particles; Undo plays the same path in reverse while the status text updates."
+      "en": "Idea: Deleting a file looks like putting it through a real shredder, so the user sees where it went and can get it back in one tap. Elements: a PDF preview, \"Lease-draft\" (Residential Lease Agreement, 3 pages), with a red \"Shred\" button; the page shrinks up into the Dynamic Island and falls out as strips; the title is struck through with \"Shredded · 3 pages\"; the island expands to \"Shredded\" and \"Undo\"; Undo brings the page back out of the island. Technique: the island acts as the shredder's slot; shrinking and moving read as one action, and the strips fall as particles; Undo plays the same path in reverse while the status text updates."
     },
     "application": {
       "zh": "删除与撤销流程：用实体隐喻动画表现破坏性操作，并把撤销放在系统级提示里",
-      "en": "Delete and undo flows: show a destructive action as a physical metaphor and put Undo in a system-level toast"
+      "en": "Delete and undo: show a destructive action with a physical metaphor, and put Undo in a system-level notice"
     },
     "publisher": "Sasha (@builtbysasha)",
     "kind": "social-post",
@@ -15817,7 +15911,8 @@ export const inspirationItems = [
     "id": "x-tyka_dominik-531357",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "claimed® landing page",
@@ -15827,11 +15922,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：用一双真实的手把“去现场拍照、认领地标”的玩法直接演给你看。素材：浅灰白底，蓝色毛衣袖口的3D双手握着手机；屏幕从等距绿色地图切到圣家堂照片，再到认领卡片；磨砂灰步骤卡写着“Open the map and pick a landmark nearby”“Be there in person and snap it”“It goes on your map, for good”；巨大的浅灰标题“How it works”向两侧分开；后半段一只手托起地球，各国国旗环绕，标题为“Collection”。手法：滚动固定场景，每一步换手机屏幕和步骤卡；标题拆开，为手腾出位置；地球以粒子形式聚合出现。",
-      "en": "Idea: A pair of hands acts out the app: go to a landmark, snap it, claim it. Elements: 3D hands in a blue sweater hold a phone on off-white; the screen moves from an isometric green map to a Sagrada Família photo to a claim card; frosted cards read \"Open the map and pick a landmark nearby\", \"Be there in person and snap it\", \"It goes on your map, for good\"; a huge pale \"How it works\" splits apart; then one hand holds a globe ringed with flags under \"Collection\". Technique: A scroll-pinned scene swaps the screen and step card at each step, the heading parts to frame the hands, and the globe gathers in from particles."
+      "en": "Idea: A pair of realistic hands shows you how the app works: go to a landmark, photograph it, claim it. Elements: 3D hands in a blue sweater hold a phone on off-white; the screen moves from an isometric green map to a Sagrada Família photo to a claim card; frosted cards read \"Open the map and pick a landmark nearby\", \"Be there in person and snap it\", \"It goes on your map, for good\"; a huge pale \"How it works\" splits apart; later, one hand holds up a globe ringed with flags under \"Collection\". Technique: the scene stays pinned while you scroll, and each step changes the phone screen and the card; the heading parts to make room for the hands, and the globe forms out of particles."
     },
     "application": {
       "zh": "产品落地页“使用流程”板块：把场景固定在滚动中，用手持设备演示每一步，标题向两侧拆开为主体让位",
-      "en": "Product landing 'how it works' sections: pin a hand-held device demo to scroll and split the heading to frame it"
+      "en": "\"How it works\" sections on landing pages: pin the scene to the scroll, show each step on a hand-held device, and split the heading to make room for it"
     },
     "publisher": "Dominik Tyka (@tyka_dominik)",
     "kind": "social-post",
@@ -16432,7 +16527,8 @@ export const inspirationItems = [
     "id": "x-aadichowdhury7-592874",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Dithered dark mode toggle",
@@ -16442,11 +16538,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把明暗模式切换做成一次由开关带动的日落，整页随之入夜。 素材：奶油底上的橙色胶囊开关，白色抖动太阳旋钮；粗体“Light”/“Dark”标签；右侧“Sunset 6:42 pm”/“Sunrise 6:58 am”小字与图标；夜间为深蓝底、像素星星和流星，太阳变为月牙。 手法：有序抖动（点阵）渲染全部明暗过渡；一道半调边缘的黄昏前沿跟随旋钮横扫整页，奶油色→橙→深蓝；旋钮由太阳经半月变成新月，标签文字在前沿经过时逐字被覆盖替换。",
-      "en": "Idea: Turn the light/dark switch into a sunset driven by the toggle, with the whole page going to night. Elements: An orange pill switch on cream with a white dithered sun knob; a bold 'Light'/'Dark' label; small 'Sunset 6:42 pm'/'Sunrise 6:58 am' text with an icon at right; at night a navy ground with pixel stars and a shooting star, and the sun becomes a crescent moon. Technique: Ordered dithering renders every tonal transition. A halftone-edged dusk front follows the knob across the page, cream to orange to navy. The knob waxes from sun to half moon to crescent, and the label is overwritten letter by letter as the front passes."
+      "en": "Idea: Turn the light and dark switch into a sunset driven by the toggle, with night falling over the whole page. Elements: an orange pill switch on cream with a white dithered sun as its knob; a bold \"Light\" / \"Dark\" label; small \"Sunset 6:42 pm\" / \"Sunrise 6:58 am\" text with an icon on the right; at night, navy with pixel stars and a shooting star, and the sun becomes a crescent moon. Technique: ordered dithering draws every change of tone; a front of dusk with a halftone edge follows the knob across the page, from cream to orange to navy; the knob goes from sun to half moon to crescent, and the label is replaced letter by letter as the front passes."
     },
     "application": {
       "zh": "主题切换开关：让新主题从旋钮位置沿拖动方向扫过整页，用一种纹理统一过渡。",
-      "en": "Theme toggles: sweep the new theme across the page from the knob's position, using one texture for the whole transition."
+      "en": "Theme switches: sweep the new theme across the page from the knob, in the direction of the drag, with one texture for the whole transition"
     },
     "publisher": "aadi (@AadiChowdhury7)",
     "kind": "social-post",
@@ -16619,7 +16715,8 @@ export const inspirationItems = [
     "id": "x-edo_lunardi-419555",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Cards melting into currency symbols",
@@ -16629,11 +16726,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：滚动时数据卡片融化成货币符号，顺着蓝色漏斗流下，表达\"所有数据汇于一处\"。 素材：白底标题\"All your data in one place\"与四张卡片（银行、交易文件、市场数据、ERP）；像素符号雨；深色底蓝色V形渐变；\"Read-only by design\"\"The AI layer\"；标题\"Move your treasury forward, one module at a time\"。 手法：卡片随滚动淡出并碎成网格状符号下落，白底转入深色时由径向蓝色渐变衔接；卡片内容可以是Lottie、Rive、视频或图片，不用任何库。",
-      "en": "Idea: on scroll, data cards melt into currency symbols that pour down a blue funnel: all your data in one place. Elements: \"All your data in one place\" over four cards (banks, trade files, market data, ERP); a rain of pixel glyphs; a blue V-shaped gradient on dark; \"Read-only by design\", \"The AI layer\"; \"Move your treasury forward, one module at a time\". Technique: cards fade and break into grid glyphs that fall, and a radial blue gradient bridges white to dark; any content works (Lottie, Rive, video, image), no libraries."
+      "en": "Idea: On scroll, data cards melt into currency symbols that pour down a blue funnel, so all the data runs to one place. Elements: \"All your data in one place\" over four cards (banks, trade files, market data, ERP); a rain of pixel glyphs; a blue V-shaped gradient on dark; \"Read-only by design\", \"The AI layer\"; \"Move your treasury forward, one module at a time\". Technique: the cards fade and break into a grid of falling symbols, and a radial blue gradient links the white section to the dark one; the cards can hold Lottie, Rive, video or images, and no library is used."
     },
     "application": {
       "zh": "金融/SaaS落地页的分区过渡：把卡片内容拆成符号粒子顺着渐变流下，串起两个区块",
-      "en": "Fintech or SaaS landing pages: dissolve cards into glyph particles that flow down a gradient to link two sections"
+      "en": "Section transitions on fintech or SaaS landing pages: break the cards into symbols that flow down a gradient to join two sections"
     },
     "publisher": "Edo (@edo_lunardi)",
     "kind": "social-post",
@@ -16656,7 +16753,8 @@ export const inspirationItems = [
     "id": "x-nixyaka-327024",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Health concept: camera-control mode rail",
@@ -16666,11 +16764,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：借用 iPhone 相机控制键的思路，在侧边按键旁做一条模式切换栏，用来在健康应用的各项数据之间切换。素材：白底界面，大号细体数字“3,4”（能量）与“64 уд/мин”（脉搏）；琥珀、青柠、绿色模糊光斑；“Хорошо идёшь”方块热力图、5 天与 17 天连续记录；咖啡杯手绘卡片、能量柱状图、静息脉搏曲线、深绿“Фокус”开关卡；侧边弹出的心形、星形、月亮三图标栏。手法：从侧边按键处滑出竖向图标栏选择模式，背景光斑随之变色变形，卡片淡入；每个模式都以一个大数字开头，下面是模块化卡片网格。",
-      "en": "Idea: Borrow the iPhone camera-control idea and put a mode-switch rail by the side button to move between a health app's metrics. Elements: white UI with large thin numerals \"3,4\" (energy) and \"64 уд/мин\" (pulse); blurred amber, lime and green blobs; a \"Хорошо идёшь\" square heatmap with 5-day and 17-day streaks; a coffee-cup sketch card, energy bars, resting-pulse line, dark green \"Фокус\" toggle card; a side rail of heart, star and moon icons. Technique: a vertical icon rail slides out from the side button to pick a mode, the blob recolours and morphs, and the cards fade in; each mode leads with one big number over a modular card grid."
+      "en": "Idea: Borrow the iPhone camera-control idea and put a mode-switch rail by the side button to move between a health app's metrics. Elements: a white interface with large, thin numerals \"3,4\" (energy) and \"64 уд/мин\" (pulse); blurred amber, lime and green blobs; a \"Хорошо идёшь\" square heatmap with 5-day and 17-day streaks; a coffee-cup sketch card, energy bars, resting-pulse line, dark green \"Фокус\" toggle card; a side rail of heart, star and moon icons. Technique: a vertical icon rail slides out from the side button to pick a mode, the blurred shape behind changes colour and form, and the cards fade in; each mode leads with one big number over a modular card grid."
     },
     "application": {
       "zh": "多指标仪表盘：用贴着侧边按键的弹出栏切换模式，并让环境色随模式变化，告诉用户当前所在位置",
-      "en": "Multi-metric dashboards: switch modes from a pop-out rail by the side button, and let an ambient colour shift show which mode is active"
+      "en": "Dashboards with several metrics: switch modes from a strip that slides out by the side button, and let the background colour show which mode you are in"
     },
     "publisher": "Nix (@nixyaka)",
     "kind": "social-post",
@@ -16845,7 +16943,8 @@ export const inspirationItems = [
     "id": "x-benlgordon-958075",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Agent status loaders",
@@ -16855,11 +16954,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：给 AI 智能体的每种工作状态配一个专属的动态加载图标，让用户知道它在等什么。素材：深蓝紫渐变上的一张圆角卡片，六行白色标签“Thinking”“Searching”“Reading”“Planning”“On hold”“Delegating”，每行左侧一个线性小图标，行间有细分隔线。手法：所有图标都由同一个圆环包点的元素变化而来，各自循环一段动画：Thinking 圆环呼吸，Searching 圆环在点阵里扫过，Reading 圆点沿虚线文本行移动，Planning 勾选逐行出现，On hold 发出声波，Delegating 一个节点分成三个点。",
-      "en": "Idea: give each working state of an AI agent its own animated loader so users know what kind of waiting is happening. Elements: a rounded card on a deep blue-purple gradient with six white labels, \"Thinking\", \"Searching\", \"Reading\", \"Planning\", \"On hold\", \"Delegating\", each with a line icon on the left and thin dividers between rows. Technique: every icon is built from the same ringed dot, and each loops its own motion: Thinking's ring pulses, Searching's ring sweeps a dot grid, Reading's dot travels dashed text lines, Planning's checks tick down a list, On hold sends out sound waves, Delegating's node splits into three dots."
+      "en": "Idea: Give each working state of an AI agent its own animated loader so users know what it is waiting for. Elements: a rounded card on a deep blue-purple gradient with six white labels, \"Thinking\", \"Searching\", \"Reading\", \"Planning\", \"On hold\", \"Delegating\", each with a line icon on the left and thin dividers between rows. Technique: every icon grows out of the same ringed dot and loops its own motion: the ring pulses for Thinking and sweeps a dot grid for Searching, a dot travels along dashed text lines for Reading, checks appear row by row for Planning, sound waves go out for On hold, and one node splits into three for Delegating."
     },
     "application": {
       "zh": "AI 智能体状态界面：用同一个基础图形做出各状态专属的加载动画，取代通用的转圈图标",
-      "en": "AI agent status UI: build one loader per state from a single shared motif instead of using a generic spinner"
+      "en": "Status screens for AI agents: build one loader per state from a single shared shape instead of a generic spinner"
     },
     "publisher": "Ben Gordon (@benlgordon)",
     "kind": "social-post",
@@ -16882,7 +16981,8 @@ export const inspirationItems = [
     "id": "x-designer_elo-894897",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Walking-app leaderboard and badges: wear one, send one to a friend",
@@ -16892,11 +16992,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：给一款约朋友一起散步的应用做排行榜和徽章，名次、奖励和聊天都落在同一套卡通角色身上。素材：①地图上朋友的头像，各写着几分钟能到；②排行榜，按周、月、年切换，每人一根渐变色柱子，柱顶站着自己的角色，上方写“You're 6th · 0.4 km behind Callum”；③徽章底板，“4 of 9”，得到的是贴纸，没得到的是灰色，各自写明条件和进度；④和 Callum 的聊天。手法：点“Wear it”，徽章飞到排行榜上你的角色身上；点“Show a friend”选一个朋友，进入聊天，徽章作为贴纸发出去；聊天收起时缩回柱顶那个朋友的头像。40 秒模拟器录屏，无声。",
-      "en": "Idea: A leaderboard and badges for an app for walking with friends, with rank, rewards and chat on one cast of cartoon characters. Elements: ① a map of friends' avatars, each \"N min\" away; ② a leaderboard by week, month or year, one gradient column per person topped by their character, under \"You're 6th · 0.4 km behind Callum\"; ③ a badge sheet, \"4 of 9\": earned badges are stickers, the rest grey, each with its rule and progress; ④ a chat with Callum. Technique: \"Wear it\" flies the badge onto your character on the board; \"Show a friend\" picks a friend and opens the chat with the badge sent as a sticker; the closed chat shrinks back into that friend's avatar. A silent 40 s simulator recording."
+      "en": "Idea: In an app for walking with friends, rank, rewards and chat all sit on one cast of cartoon characters. Elements: ① a map of friends' avatars, each \"N min\" away; ② a leaderboard by week, month or year, one gradient column per person topped by their character, under \"You're 6th · 0.4 km behind Callum\"; ③ a badge sheet, \"4 of 9\": earned badges are stickers, the rest grey, each with its rule and progress; ④ a chat with Callum. Technique: \"Wear it\" flies the badge onto your character on the board; \"Show a friend\" picks a friend and opens the chat with the badge sent as a sticker; the closed chat shrinks back into that friend's avatar. A silent 40-second simulator recording."
     },
     "application": {
       "zh": "社交和运动类应用的奖励：不放进徽章墙，一点就把徽章戴到用户的角色上、带进排行榜和聊天，用动画让人看到它去了哪里",
-      "en": "Social and fitness app rewards: rather than a trophy case, one tap puts a badge on the user's character, the board and a chat, and motion shows where it went"
+      "en": "Rewards in social and fitness apps: instead of a trophy wall, one tap puts the badge on the user's character and takes it into the leaderboard and chat, with motion showing where it went"
     },
     "publisher": "Designer Elo (@Designer_Elo)",
     "kind": "social-post",
@@ -16967,7 +17067,8 @@ export const inspirationItems = [
     "id": "x-ianneo_ai-412739",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-27"
       }
     },
     "name": "Subscription calendar: tear to next month, and the total rolls with it",
@@ -16977,11 +17078,11 @@ export const inspirationItems = [
     "source": "link-only",
     "focus": {
       "zh": "想法：把每月的订阅扣费放进一本撕页日历，哪天扣、扣谁、一共多少，一页看清。素材：①顶部大字金额“$58.97 · Remaining this month”；②带金属线圈的月历，Notion、Spotify、Figma、Netflix 等应用图标直接占住扣费那天，日期缩到右下角，已扣的带小勾，今天是黑色圆点；③下方“Upcoming”列表，按日期写着应用和金额。手法：点右箭头，镜头推近，十二月那页从底边卷起、翻过线圈，露出一月；随后金额逐位滚动到 $73.96，说明换成“Due in January”，镜头拉回，列表也换成一月的扣费。5 秒，无声。",
-      "en": "Idea: Put monthly subscription charges on a tear-off calendar, so one page shows which day, which app and how much in all. Elements: ① a large total, \"$58.97 · Remaining this month\"; ② a wire-bound month where app icons (Notion, Spotify, Figma, Netflix) take over their billing days, the date shrunk to a corner, a small tick once paid, today a black dot; ③ an \"Upcoming\" list of apps and amounts by date. Technique: tap the right arrow and the view zooms in as the December page curls up from its bottom edge and over the rings to show January; the total then rolls digit by digit to $73.96, its label becomes \"Due in January\", and the view pulls back to January's list. 5 s, silent."
+      "en": "Idea: Put monthly subscription charges on a tear-off calendar, so one page shows which day, which app and how much in all. Elements: ① a large total, \"$58.97 · Remaining this month\"; ② a wire-bound month where app icons (Notion, Spotify, Figma, Netflix) take over their billing days, the date shrunk to a corner, a small tick once paid, today a black dot; ③ an \"Upcoming\" list of apps and amounts by date. Technique: tap the right arrow and the view zooms in as the December page curls up from its bottom edge and over the rings to show January; the total then rolls digit by digit to $73.96, its label becomes \"Due in January\", and the view pulls back to January's list. Five seconds, silent."
     },
     "application": {
       "zh": "记账、订阅管理和账单类应用：把扣费标在日历上，翻月时让总额和列表跟着一起变，用户能提前看到下个月要付多少",
-      "en": "Budgeting, subscription and billing apps: mark charges on a calendar and let the total and list change with the month, so users see next month's bill early"
+      "en": "Budgeting, subscription and billing apps: mark charges on a calendar and let the total and the list change with the month, so people see next month's bill in advance"
     },
     "publisher": "Ian (伊恩) (@ianneo_ai)",
     "kind": "social-post",
