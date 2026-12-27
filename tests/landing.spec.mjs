@@ -846,6 +846,10 @@ test('pages read without JavaScript, guides render in both languages, and unknow
 // Articles and guides (docs/design-system.md 12.23).
 test('an article reads down one left edge with its title above its sections, in the site mono, and ends on what to read next', async ({ page }) => {
   for (const [route, base, next, install] of [['/docs/check-ai-generated-ui-before-you-ship', '/docs', ['/docs/motion-rules-for-ai-generated-ui', '/docs/measure-layout-shift-in-ai-built-pages'], '/docs/install'], ['/zh/guides/compare-design-directions', '/zh/guides', ['/zh/guides/undo-ai-design-changes', '/zh/guides/avoid-generic-ai-ui'], '/zh/docs/install']]) {
+    // Just before and after the contents fold, the column is still in the middle.
+    await page.goto(route); for (const width of [1100, 1247, 1248]) { await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => { const r = document.querySelector('.article>article').getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2); }), `${route} ${width}px centred`).toBeLessThanOrEqual(1);
+      await expect(page.locator('.article-side')).toBeVisible({ visible: width === 1248 }); }
     for (const width of [1440, 390]) {
       const phone = width === 390, at = `${route} ${width}px`;
       await page.setViewportSize({ width, height: 900 }); await page.goto(route); await hydrated(page); await page.evaluate(() => document.fonts.ready);

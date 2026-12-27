@@ -342,7 +342,7 @@ export const titleZh: Record<string, string> = {
   'x-matiasperz_-751243': 'PortalGL 网站页脚',
   'x-adriankuleszo-282342-01': 'heySadie 系列海报',
   'x-aadichowdhury7-592874': '抖动网点的深色模式开关',
-  'x-oqworks-315848': '市谷轨迹字体计划',
+  'x-oqworks-315848': 'Ichigaya Trace Font Project：市谷轨迹字体计划',
   'x-edo_lunardi-419555': '融化成货币符号的卡片',
   'x-haonfest-614666-01': '设定海报：Arkship Artemis 与 Bello Valle',
   'x-benlgordon-958075': 'Agent 状态加载图标',

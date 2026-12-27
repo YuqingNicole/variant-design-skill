@@ -110,7 +110,7 @@ html body .content-page :is(.content-filters,.content-directions,.docs-tabs) but
  html body .content-page .docs-hub article{padding:var(--space-5) 0}
 }
 /* Articles and guides (GuidesPage.tsx, docs/design-system.md 12.23): title, answer and text share one left edge beside the contents.
-   Up to 1000px the contents fold into one control. The page ends on what to read next, so the footer keeps only its links. */
+   Below 1248px a 220px side no longer fits beside a centred column, so the contents fold into one control. The page ends on what to read next, so the footer keeps only its links. */
 .article{--gap:64px;display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,584px) minmax(0,1fr);column-gap:64px;padding-block:var(--space-5) 96px}
 .article>article{min-width:0;overflow-wrap:anywhere}
 .article-side{width:220px;justify-self:end}
@@ -137,7 +137,7 @@ html body .content-page :is(.content-filters,.content-directions,.docs-tabs) but
 .article-next span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;line-height:1.6;color:var(--site-muted)}
 .article-end .content-link{margin-top:var(--space-5)}
 @media(hover:hover){.article nav a:hover{color:var(--site-ink)}.article-crumb a:hover,.article-next:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
-@media(max-width:1000px){.article{grid-template-columns:minmax(0,584px);justify-content:center}.article-side{display:none}.article-contents{display:block}}
+@media(max-width:1247px){.article{grid-template-columns:minmax(0,584px);justify-content:center}.article-side{display:none}.article-contents{display:block}}
 @media(max-width:650px){
  .article{--gap:48px;padding-block:0 64px}.article-crumb a{display:inline-flex;align-items:center;min-height:44px}
  .article h1{margin:0 0 var(--space-3);font-size:32px;line-height:1.12}.article section h2{margin-bottom:var(--space-3);font-size:24px}

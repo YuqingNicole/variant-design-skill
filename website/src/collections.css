@@ -32,7 +32,7 @@
 .collection-cover>.insp-vcard-play{width:26px;height:26px}
 .collection-cover>*{width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0}.collection-cover :is(img,video){width:100%;height:100%;object-fit:cover;object-position:50% 30%}.collection-cover.is-fitted :is(img,video){object-fit:contain;object-position:center}
 /* A picture its row's frame would cut hangs whole on a mat (collection-cards.ts). */
-@media(min-width:901px){.collection-cover.is-mat :is(img,video){object-fit:contain;object-position:center;padding:var(--space-4)}}
+@media not all and (max-width:900px){.collection-cover.is-mat :is(img,video){object-fit:contain;object-position:center;padding:var(--space-4)}}
 @media(max-width:900px){.collection-cover.is-mat-narrow :is(img,video){object-fit:contain;object-position:center;padding:var(--space-2)}}
 .collection-title{padding:var(--editorial-caption-inset) 0 0}
 :is(.collection-title,.collection-text) b{display:block;font-family:var(--font-display);font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh);letter-spacing:-.01em;color:var(--site-ink)}
