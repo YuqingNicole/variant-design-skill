@@ -12,7 +12,7 @@ const ranks=rankLibrary(items,sectionOfItem,readScores()),curated=list=>curatedO
 // In the default order one reference of each seven leads its group (src/feed-groups.ts), so the feed shows the lead first.
 const {canLead,groupLeads,homeWorks,pageSize,perPage,readLibrary,withSponsor}=await import('../website/scripts/inspiration-split.mjs');
 const library=readLibrary(),asShown=(list,locale='zh')=>groupLeads(list,canLead(library,locale)).list;
-// The default home as it is drawn, one id per place: the sixth is the sponsor card, whose link ends in /sponsor.
+// The default home as it is drawn, one id per place: the sixth is the sponsor card, booked or not.
 const homeIds=(list,locale='zh')=>asShown(withSponsor(list),locale).map(i=>i?i.id:'sponsor');
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 test.beforeEach(async({page})=>{
@@ -24,12 +24,12 @@ test('the curated stream includes every kind on the home (Videos is its own page
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh?utm_source=regression');
  const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(pageSize);
  const expected=homeIds(curated(items.filter(i=>!pageOfItem(i))));
- expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()))).toEqual(expected.slice(0,pageSize));
+ expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()))).toEqual(expected.slice(0,pageSize));
  // Scrolling fills a page up to 98 cards (28 at a time); the rest are on numbered pages, so every reference is reachable and website
  // previews and X videos share the stream. A page's cards arrive as their section chunks land (reference-library.ts), so each round
  // reads the count once and waits for it to grow past that reading. Masonry puts the last card in the shortest column, so scroll to
  // the load-more marker as a reader does (a jump to the page's end can pass it between two frames).
- const ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()));
+ const ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()));
  const fill=async size=>{for(let count=await cards.count();count<size;count=await cards.count()){await page.evaluate(()=>document.querySelector('.insp-more')?.scrollIntoView({block:'end'}));await expect.poll(()=>cards.count()).toBeGreaterThan(count);}await expect(cards).toHaveCount(size)};
  const pages=Math.ceil(expected.length/perPage),seen=[];let videos=0;
  await expect(page.locator('.insp-pages [aria-label]')).toHaveCount(pages);
@@ -105,7 +105,7 @@ test('phones get a tab bar fixed to the bottom that marks the current page, and 
 // Owner, 2026-12-04: the default is Curated (score, freshness, no long runs of one section, tag, author or gallery); the old
 // default is Recently added (?sort=added) and ?sort=curated stays the editorial order, so old links keep their meaning.
 test('Curated mixes the first page and every sort is one switch away, kept in the address',async({page})=>{
- const cards=page.locator('.insp-feed>.insp-card'),ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.pathname.split('/').pop()));
+ const cards=page.locator('.insp-feed>.insp-card'),ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()));
  const home=items.filter(i=>!pageOfItem(i)),byId=new Map(items.map(i=>[i.id,i]));
  const added=[...home].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,pageSize).map(i=>i.id),editorial=home.slice(0,pageSize).map(i=>i.id),best=homeIds(curated(home)).slice(0,pageSize);
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh');await expect(cards).toHaveCount(pageSize);
