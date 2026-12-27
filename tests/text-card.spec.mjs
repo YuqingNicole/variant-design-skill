@@ -64,16 +64,16 @@ test.describe('text card', () => {
   }
 });
 
-// A collection page uses the same card. Lovable publishes no share image and has no measured colours: text only, no strip.
-test('a collection page shows a site without a share image as a text card without swatches', async ({ page }) => {
+// On a collection page the note itself stands where the picture would be, once. Lovable publishes no share image.
+test('a collection page shows the note of a site without a share image in place of its picture', async ({ page }) => {
   test.skip(previews.lovable, 'lovable has a share image again');
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/zh/collections/ai-product-websites');
-    const card = page.locator('a.collection-card[href="/zh/inspiration/lovable"] div.insp-thumb-text');
+    const card = page.locator('a.collection-card[href="/zh/inspiration/lovable"]');
     await expect(async () => { await card.scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(card).toBeInViewport({ timeout: 1000 }); }).toPass();
     await expect(card.locator('b')).toHaveText('Lovable');
-    await expect(card.locator('.insp-swatches')).toHaveCount(0); await expect(card.locator('img')).toHaveCount(0);
+    await expect(card.locator('.collection-say')).toHaveText(/\S{4}/); await expect(card.locator('.collection-note,.collection-cover,img')).toHaveCount(0);
   }
   await page.goto('/zh/inspiration/aesop');
   await expect(page.locator('.insp-text-shot div.insp-thumb-text b')).toHaveText('Aesop');

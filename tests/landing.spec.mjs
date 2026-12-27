@@ -1722,9 +1722,43 @@ test('a collection page on a phone shows its own channel in the strip', async ({
  const ctx=await browser.newContext({viewport:{width:390,height:844}}),page=await ctx.newPage();
  await page.goto('/zh/collections/playful-design');await hydrated(page);
  const on=page.locator('.collection-channels a[aria-current="page"]');await expect(on).toHaveCount(1);await expect(on).toHaveAttribute('href','/zh/collections/playful-design');
- await expect.poll(()=>page.evaluate(()=>{const s=document.querySelector('.collection-channels > div').getBoundingClientRect(),a=document.querySelector('.collection-channels a[aria-current="page"]').getBoundingClientRect();return a.left>=s.left-1&&a.right<=s.right+1})).toBe(true);
+ await expect.poll(()=>page.evaluate(()=>{const s=document.querySelector('.collection-strip').getBoundingClientRect(),a=document.querySelector('.collection-channels a[aria-current="page"]').getBoundingClientRect();return a.left>=s.left-1&&a.right<=s.right+1})).toBe(true);
  expect(await page.evaluate(()=>[scrollY,document.documentElement.scrollWidth<=innerWidth])).toEqual([0,true]);
  await ctx.close();
+});
+
+// The collection pages' layout (docs/design-system.md 12.24).
+test('a collection shows whole pictures and whole notes under one lead per group, says how many, and ends on every collection and one link', async ({page})=>{
+ for(const [prefix,width] of [['',1440],['/zh',390]]){
+  const at=`${prefix} ${width}`,phone=width===390;await page.setViewportSize({width,height:900});await page.goto(`${prefix}/collections/still-life`);await hydrated(page);
+  await expect(page.locator('.collection-crumbs a')).toHaveCount(2);await expect(page.locator('.collection-crumbs a').last()).toHaveAttribute('href',`${prefix}/collections`);
+  const cards=page.locator('.collection-works .collection-card'),total=await cards.count();
+  await expect(page.locator('.collection-facts p').first()).toHaveText(prefix?`${total} 条参考`:`${total} references`);
+  const leads=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map((l,i)=>l.classList.contains('is-lead')?i:-1).filter(i=>i>=0));
+  expect(leads[0],at).toBe(0);expect(leads.length,at).toBeGreaterThan(1);expect(leads.length,at).toBeLessThanOrEqual(Math.ceil(total/7));expect(leads.every(i=>i%7===0),`${at} ${leads}`).toBe(true);
+  // A frame has its picture's shape, or 6:5 when the picture is taller; no text is clamped and none carries the note's labels.
+  const look=await page.evaluate(()=>({frames:[...document.querySelectorAll('.collection-cover')].map(c=>{const m=c.querySelector('img[width],video'),r=c.getBoundingClientRect(),w=Number(m?.getAttribute('width')),h=Number(m?.getAttribute('height'));return w&&h?Math.abs(r.width/r.height-Math.max(1.2,w/h)):0}),
+   cut:[...document.querySelectorAll('.collection-note,.collection-idea,.collection-say')].filter(e=>e.scrollHeight>e.clientHeight+1||getComputedStyle(e).webkitLineClamp!=='none').length,
+   labelled:[...document.querySelectorAll('.collection-card')].filter(c=>/(?:Idea|Elements|Technique|想法|素材|手法)\s*[:：]/.test(c.textContent)).length}));
+  expect(Math.max(...look.frames),at).toBeLessThan(.03);expect([look.cut,look.labelled],at).toEqual([0,0]);
+  // The strip fades where names continue; on a wide screen "See all" leads to the whole list at the end.
+  const strip=page.locator('.collection-strip');await expect(strip).toHaveAttribute('data-before','');await strip.evaluate(s=>{s.scrollLeft=0});await expect(strip).not.toHaveAttribute('data-before','');await expect(strip).toHaveAttribute('data-after','');
+  expect(await strip.evaluate(s=>getComputedStyle(s).maskImage)).toContain('gradient');
+  const all=page.locator('.collection-see-all');await expect(all).toBeVisible({visible:!phone});
+  if(!phone){await all.click();await expect(page.locator('#all-collections-title')).toBeInViewport()}
+  const listed=await page.locator('.collection-end li a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));expect(listed).toEqual(await strip.locator('a').evaluateAll(a=>a.slice(1).map(x=>x.getAttribute('href'))));
+  if(phone)expect(Math.min(...await page.locator('.collection-end a,.collection-crumbs a').evaluateAll(a=>a.map(x=>x.getBoundingClientRect().height)))).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('.collection-yours a')).toHaveAttribute('href',`${prefix}/docs/install`);await expect(page.locator('.site-footer-cta')).toBeHidden();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at).toBe(true);
+ }
+});
+test('the collections index shows every collection with a picture of its own, after hydration too', async ({page,request})=>{
+ for(const prefix of ['','/zh']){
+  const html=await(await request.get(`${prefix}/collections`)).text();await page.goto(`${prefix}/collections`);await hydrated(page);
+  const pictures=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map(l=>{const m=l.querySelector('.collection-cover :is(img,video)');return m?.getAttribute('poster')??m?.getAttribute('src')??''}));
+  expect(pictures.length).toBeGreaterThan(20);expect(pictures.every(Boolean)).toBe(true);expect(new Set(pictures).size,prefix).toBe(pictures.length);
+  expect(html.match(/class="collection-cover/g)).toHaveLength(pictures.length);
+ }
 });
 
 // English collections (2026-12-27): once the script runs, the page keeps the prerendered heading, criteria, count and title, on its own
@@ -1733,7 +1767,7 @@ test('collection pages keep their prerendered copy and list after hydration, in 
  for(const [prefix,width] of [['',1440],['',390],['/zh',390]]){
   const ctx=await browser.newContext({viewport:{width,height:900}}),page=await ctx.newPage(),route=`${prefix}/collections/bento-grid-layouts`,html=await (await request.get(route)).text();
   await page.goto(route);await hydrated(page);
-  const cards=page.locator('.collection-feed .collection-card'),count=html.match(/class="collection-card"/g).length;
+  const cards=page.locator('.collection-works .collection-card'),count=html.match(/class="collection-card"/g).length;
   await expect(cards).toHaveCount(count);await expect(page).toHaveTitle(new RegExp(prefix?`^${count} 个便当格`:`^${count} bento grid layout examples`));
   await expect(page.locator('h1')).toHaveText(prefix?'便当格布局设计灵感':'Bento grid layout examples');
   await expect(page.locator('.collection-criteria')).toContainText(prefix?'收录标准：':'What is included: Pages that use a bento grid');
