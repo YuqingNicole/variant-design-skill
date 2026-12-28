@@ -17513,6 +17513,30 @@ export const inspirationItems = [
       "text": "subscription killer",
       "hasMedia": true
     }
+  },
+  {
+    "id": "folkkombucha",
+    "name": "Folk Kombucha",
+    "category": "landing",
+    "tag": "Commerce",
+    "url": "https://www.folkkombucha.dk/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把康普茶里的活菌当主角，让发酵的科学与手艺一眼可见。 素材：蓝色显微影像首屏 “REIMAGINING / THE CRAFT OF FERMENTATION” → 品牌故事 “ORGANIC, LIVING KOMBUCHA” 配接酒照片 → 蓝色标语条 “[AT FOLK, SCIENCE & TRADITION MEET]” → 四列瓶装产品。 手法：显微图统一染成品牌钴蓝，标题拆到左上与右下对角；顶部细线配 “℮ 240ml”，像瓶身标签；正文、导航与分栏线只用同一种蓝，彩色留给瓶标。",
+      "en": "Idea: Make the live culture in kombucha the hero, so the science and craft of fermentation show at a glance. Elements: blue micrograph hero \"REIMAGINING / THE CRAFT OF FERMENTATION\" → story \"ORGANIC, LIVING KOMBUCHA\" with a pouring photo → blue ticker \"[AT FOLK, SCIENCE & TRADITION MEET]\" → four-column bottle grid. Technique: microscopy tinted brand cobalt; headline split across opposite corners; a hairline and \"℮ 240ml\" echo a bottle label; one blue for text and rules, other colours left to the labels."
+    },
+    "application": {
+      "zh": "食品饮料品牌官网：把产品的微观影像染成品牌色做首屏，再把瓶标上的容量、细线等元素搬进版面。",
+      "en": "Food and drink brand sites: tint a microscopic view of the product in the brand colour for the hero, then bring bottle-label details such as the volume mark and hairlines into the layout."
+    },
+    "publisher": "Folk Kombucha",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-28",
+    "addedAt": "2026-12-28T07:26:07.583Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://siiimple.com/folk-kombucha/"
   }
 ];
 

@@ -5478,6 +5478,40 @@
         "handle": "The_3spy_Studio",
         "likes": 351
       }
+    },
+    {
+      "id": "site-siiimple-folkkombucha-dk",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-28 (#552, 33/45) and accepted by the owner: a complete brand language (hairline grid, one blue ink, label-style type); the main deduction was a third-party \"Join rewards\" pill covering the logo, which is a widget, not the design. (Folk Kombucha)",
+      "labelSource": "owner 2026-12-28 (review band, #552 gallery run)",
+      "candidate": {
+        "id": "siiimple-folkkombucha-dk",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/folk-kombucha/",
+        "link": "https://www.folkkombucha.dk/",
+        "title": "Folk Kombucha"
+      }
+    },
+    {
+      "id": "site-onepagelove-andikadevs-space",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-28 (#552, 33/45) and rejected by the owner: a familiar developer portfolio (cut-out portrait over a giant name) with no work shown in the first three screens. (Andika Dwi Saputra)",
+      "labelSource": "owner 2026-12-28 (review band, #552 gallery run)",
+      "candidate": {
+        "id": "onepagelove-andikadevs-space",
+        "source": "onepagelove",
+        "sourceName": "One Page Love",
+        "url": "https://onepagelove.com/andika-dwi-saputra",
+        "link": "https://andikadevs.space/",
+        "title": "Andika Dwi Saputra"
+      }
     }
   ]
 }

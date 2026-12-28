@@ -1639,5 +1639,16 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-27"
+  },
+  "folkkombucha": {
+    "title": "Organic Raw Kombucha from Copenhagen | Folk Kombucha",
+    "description": "Contemporary Copenhagen brewery crafting organic, raw, unpasteurized kombucha using traditional fermentation techniques blended with science. Shop living tea beverages made with organic berries, herbs, and flowers.",
+    "lang": "en",
+    "fetchedAt": "2026-12-28",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/folkkombucha-5d1e13dc",
+    "capture": "2026-12-28",
+    "source": "https://www.folkkombucha.dk/cdn/shop/files/folkkombucha-meta-image.png?v=1788722791&width=1200"
   }
 }
