@@ -349,6 +349,7 @@ export const titleZh: Record<string, string> = {
   'x-designer_elo-894897': '散步 App 的排行榜和徽章：戴一枚，送朋友一枚',
   'x-ianneo_ai-412739': '订阅日历：撕到下个月，总额跟着滚动',
   'x-unvalley_-648888': 'Ephe 剩余时间卡：每个时段一幅画',
+  'x-benjix-620135': '订阅杀手：一刀切掉贴纸，就退订了',
 };
 // The name a page shows in its language.
 export const titleOf = (r: { id?: string; name: string }, locale: Locale) => (locale === 'zh' && r.id && Object.hasOwn(titleZh, r.id) ? titleZh[r.id] : r.name);
