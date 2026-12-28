@@ -46,6 +46,19 @@
 - **账号菜单**：显示邮箱，可以退出登录或删除账号。删除账号要点两次确认，会同时删掉账号、全部收藏和搜索记录。
 - **性能**：Supabase 的库（压缩后约 59 KB）单独打包，只在用户点登录、或者浏览器里已经有登录状态时才加载。没登录过的访客，首页脚本不变。
 
+## 只给站长看的视频页
+
+2026-12-28 起，「视频」（`/browse/videos` 和它收录的每条视频）只对站长的账号显示。其他人，不管登没登录，在导航、手机底栏、快速跳转、搜索、合集、页脚和站点地图里都看不到它；直接打开地址得到的是普通的「页面不存在」（状态 404，`noindex`）。
+
+- **怎么认站长**：登录邮箱去掉首尾空格、转成小写后取 SHA-256，和 `website/src/owner.ts` 里存的哈希比较。仓库是公开的，所以只存哈希，不要在仓库、提交或 PR 里写明文邮箱。邮箱必须验证过（Supabase 的 `email_confirmed_at`，或邮箱一致的 Google 身份），否则不算。
+- **换一个账号**：构建时设 `VITE_OWNER_EMAIL_SHA256`，或改 `owner.ts` 里的哈希。哈希在本机算：`printf '%s' '<小写邮箱>' | shasum -a 256`。
+- **数据在哪里**：构建把视频的记录从所有公开文件里去掉，单独放进一个文件（`virtual:inspiration/videos`，`website/scripts/inspiration-split.mjs`）。页面自己的标题、介绍、类型名也在里面（`videos-section.ts`、`videos-part.ts`）。浏览器确认是站长之后才下载它（`website/src/videos-access.ts`），登录后不用刷新就出现，退出后消失。
+- **这不是访问控制**：那个文件的地址仍然是公开的，公开仓库里也有同样的数据。真要保护，得把数据放进数据库，用行级安全限制读取。
+- **收录照旧**：每日和每周的视频发现、审核和发布脚本不变，新视频照常写进 `inspiration-data.ts`，只是不公开显示。
+- **别的账号以前收藏过的视频**：页面上不显示，但收藏和笔记原样留在账号里，之后保存别的参考也不会冲掉。
+- **恢复公开**：去掉 `website/src/inspiration-sections.ts` 里 `videos` 的 `ownerOnly`，把 `videos-section.ts` 的内容放回去，再让 `SiteChrome.tsx`、`NotFoundPage.tsx` 的链接和 `main.tsx` 的 `/browse/videos` 不经过站长检查。
+- **测试**：`tests/videos-owner.spec.mjs`；带 `@owner` 标签的浏览器测试在一份用虚构站长构建的站点上跑（`tests/owner-site.mjs`）。
+
 ## 隐私
 
 完整说明见网站的 `/privacy`。登录框里写明了保存什么：

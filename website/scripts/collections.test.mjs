@@ -106,15 +106,15 @@ test('a collection\'s chosen cover comes first and is never taken by another; on
   assert.deepEqual([...pickCovers(list, id => id).covers].sort(), [['a', 'y'], ['b', 'x'], ['c', 'w']]);
 });
 test('every chosen cover is a member of its collection, also in English unless its English is a draft, and no two collections choose the same one', async () => {
-  const { readFacets } = await import('./reference-facets.mjs'), { loadReferences } = await import('./prerender.mjs');
-  const refs = loadReferences(), chosen = collections.filter(c => c.cover);
+  const { readFacets } = await import('./reference-facets.mjs'), { loadAllReferences } = await import('./prerender.mjs');
+  const refs = loadAllReferences(), chosen = collections.filter(c => c.cover);
   assert.ok(chosen.length > 0);
   for (const rows of [refs, refs.filter(r => r.translations?.en?.status !== 'draft')]) for (const c of visibleCollections(readFacets(), rows, true)) if (rows.some(r => r.id === c.cover)) assert.ok(c.items.includes(c.cover), `${c.slug}: ${c.cover}`);
   for (const c of chosen) assert.ok(refs.some(r => r.id === c.cover), `${c.slug}: ${c.cover}`);
   assert.equal(new Set(chosen.map(c => c.cover)).size, chosen.length);
 });
 test('Chinese titles belong to references in the library and are Chinese; English pages and proper names keep the stored name', async () => {
-  const { titleZh, titleOf } = await importTs(path.join(here, '../src/title-zh.ts')), { loadReferences } = await import('./prerender.mjs'), ids = new Set(loadReferences().map(r => r.id));
+  const { titleZh, titleOf } = await importTs(path.join(here, '../src/title-zh.ts')), { loadAllReferences } = await import('./prerender.mjs'), ids = new Set(loadAllReferences().map(r => r.id));
   assert.deepEqual(Object.keys(titleZh).filter(id => !ids.has(id)), []);
   assert.deepEqual(Object.entries(titleZh).filter(([, title]) => !/\p{Script=Han}/u.test(title)), []);
   const [id, title] = Object.entries(titleZh)[0];

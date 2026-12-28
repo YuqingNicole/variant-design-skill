@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { importTs } from './ts-module.mjs';
-import { quickJump, readLibrary, splitReferences, homeSummary, listedIn } from './inspiration-split.mjs';
+import { quickJump, readLibrary, publicSplit, splitReferences, homeSummary, listedIn } from './inspiration-split.mjs';
 const src = f => importTs(fileURLToPath(new URL(`../src/${f}`, import.meta.url)));
 const { sizeFor, placeFor, fan, middle, aimAt, aimByKey, piece, labelsOf, fitLabel, twoLines, margin, noAim, TAU, gap } = await src('quick-jump.ts');
 const { jumpSections, mostTags } = await src('quick-jump-data.ts');
@@ -61,10 +61,11 @@ test('segments are finite paths', () => {
 });
 
 test('sections, tags and counts are the pages’ own, in both languages', async () => {
-  const lib = readLibrary(), { index, firsts } = splitReferences(lib.items, sectionOf, lib);
-  for (const showDrafts of [true, false]) {
+  // Everyone's wheel, and the owner's, which has Videos too (src/videos-access.ts).
+  const lib = readLibrary();
+  for (const [{ index, firsts }, own] of [[publicSplit(lib, sectionOf), []], [splitReferences(lib.items, sectionOf, lib), ['/browse/videos']]]) for (const showDrafts of [true, false]) {
     const jump = await quickJump(index, lib.facets, showDrafts);
-    assert.deepEqual(jump.zh.map(s => s.href), ['/browse/web', '/browse/interface', '/browse/design-motion', '/browse/videos', '/collections', '/docs']);
+    assert.deepEqual(jump.zh.map(s => s.href), ['/browse/web', '/browse/interface', '/browse/design-motion', ...own, '/collections', '/docs']);
     for (const lang of ['zh', 'en']) {
       const { counts } = homeSummary(index, firsts[lang], sectionOf, listedIn(lang, showDrafts));
       for (const s of jump[lang]) {
@@ -77,8 +78,8 @@ test('sections, tags and counts are the pages’ own, in both languages', async 
 });
 
 test('every label fits inside its segment, level, on phones and desktops in both languages', async () => {
-  const lib = readLibrary(), { index } = splitReferences(lib.items, sectionOf, lib), misses = [];
-  for (const showDrafts of [true, false]) { const jump = await quickJump(index, lib.facets, showDrafts);
+  const lib = readLibrary(), misses = [];
+  for (const { index } of [publicSplit(lib, sectionOf), splitReferences(lib.items, sectionOf, lib)]) for (const showDrafts of [true, false]) { const jump = await quickJump(index, lib.facets, showDrafts);
     for (const [w, h] of [[320, 568], [360, 740], [390, 844], [844, 390], [1440, 900]]) for (const lang of ['zh', 'en']) { const s = sizeFor(w, h), of = e => labelsOf(e, s.font, measure(s.font));
       jump[lang].forEach((section, i, all) => {
         if (!fitLabel({ from: middle(i - .5, all.length), to: middle(i + .5, all.length) }, s.ring, of(section)).fits) misses.push(`${w} ${section.name}`);

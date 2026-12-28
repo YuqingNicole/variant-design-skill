@@ -99,9 +99,7 @@ test('the install guide, structured data and llms.txt are readable without JavaS
   // The home page is the inspiration feed; the skill is described on /skills.
   const [home] = data(pages.get('/zh'));
   assert.equal(home['@type'], 'WebSite');
-  // Videos is its own page, so the home counts only the references it lists.
   const listed = references.filter(r => !pageOf(r)).length;
-  assert.ok(listed < references.length || !references.some(r => sectionOf(r) === 'videos'));
   assert.ok(home.description.includes(`目前 ${listed} 条`) && pages.get('/zh').includes(`目前 ${listed} 条`));
   // Review M4 (2026-12-14): the English description and structured data count what the English home lists: no Videos page, no
   // draft English (a reference without an English page). They counted the Videos page too, 283 against the page's 263.
@@ -288,9 +286,9 @@ test('reference pages carry a breadcrumb and a CreativeWork, section pages an It
   assert.equal(crumbs[2].item, `https://example.test/zh/inspiration/${r.id}`);
   assert.equal(graph(zh)['@graph'][1].isBasedOn, r.url);
   assert.match(zh, /<h2>同类参考<\/h2>/);
-  const list = graph(pages.get('/browse/videos'));
+  const list = graph(pages.get('/browse/design-motion'));
   assert.equal(list['@type'], 'CollectionPage');
-  assert.equal(list.mainEntity.numberOfItems, references.filter(x => sectionOf(x) === 'videos').length);
+  assert.equal(list.mainEntity.numberOfItems, references.filter(x => sectionOf(x) === 'design-motion').length);
 });
 
 test('a prerendered About or Pricing page links the stylesheets its chunk brings, in the order Vite loads them', () => {

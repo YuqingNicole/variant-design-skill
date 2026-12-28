@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './owner-site.mjs';
 import fs from 'node:fs';
 import { probe, grade } from '../scripts/style-budget.mjs';
 import { importTs } from '../website/scripts/ts-module.mjs';
@@ -86,9 +87,8 @@ test('the slash key focuses the search, except while typing',async({page})=>{
 
 test('phones get a tab bar fixed to the bottom that marks the current page, and the vertical feed loads the next page by scrolling; wide screens and no-JavaScript visitors keep the header links',async({page,browser,baseURL})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/zh/browse/design-motion');
- // Design videos belong to 灵感; the 视频 tab appears once the first creative video has a page (2026-11-20).
- const hasVideos=fs.existsSync(new URL('../website/dist/zh/browse/videos/index.html',import.meta.url));
- const bar=page.locator('.site-tabbar');await expect(bar.locator('a')).toHaveCount(hasVideos?5:4);await expect(bar.locator('a[aria-current=page]')).toHaveText('灵感');
+ // Design videos belong to 灵感; the 视频 tab is the signed-in owner's only (videos-owner.spec.mjs).
+ const bar=page.locator('.site-tabbar');await expect(bar.locator('a')).toHaveCount(4);await expect(bar.locator('a[aria-current=page]')).toHaveText('灵感');
  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight/2));
  const box=await bar.boundingBox();expect(Math.round(box.y+box.height),'fixed to the viewport bottom').toBe(844);
  await expect(page.locator('.site-nav-links')).toBeHidden();
@@ -216,10 +216,11 @@ for(const mode of ['modal','page'])test(`rapid detail arrows preserve every navi
 // The prerendered page ignores input until React has taken it over.
 const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
 // Videos (2026-12-08): the compact masthead, the wider gallery, the screening room, its copy and keyboard rules, and the phone search.
+// Only the signed-in owner sees them (2026-12-28): `@owner` runs a test on the owner's site (owner-site.mjs).
 const videoItems=items.filter(i=>pageOfItem(i)==='videos');
 const noteIds=videoItems.filter(i=>['想法：','素材：','手法：'].every(l=>i.focus.zh.includes(l))).map(i=>i.id);
 const mediaIds=new Set(Object.keys(JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json',import.meta.url),'utf8'))));
-test('Videos: the first row of videos is on the first 1440x900 screen, and the rights line closes the page',async({page})=>{
+test('Videos: the first row of videos is on the first 1440x900 screen, and the rights line closes the page',{tag:'@owner'},async({page})=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');await hydrated(page);
  const first=page.locator('.insp-own .insp-card').first();await expect(first.locator('.insp-card-meta b')).toBeVisible();
  // Polled: the card is redrawn when its full record lands, and a box read in between is null.
@@ -230,20 +231,20 @@ test('Videos: the first row of videos is on the first 1440x900 screen, and the r
  for(const [left,right] of edges){expect(Math.abs(left-edges[0][0])).toBeLessThan(1);expect(Math.abs(right-edges[0][1])).toBeLessThan(1)}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
 });
-test('Videos: the gallery has four columns at 1440, five at 1920, two on phones and one at 320',async({page})=>{
+test('Videos: the gallery has four columns at 1440, five at 1920, two on phones and one at 320',{tag:'@owner'},async({page})=>{
  // Columns are the distinct left edges of the cards on the first row (masonry keeps each card in its column).
  const columns=async(width)=>{await page.setViewportSize({width,height:900});await page.goto('/zh/browse/videos');await hydrated(page);await expect(page.locator('.insp-own .insp-card').first()).toBeVisible();return page.locator('.insp-own .insp-card').evaluateAll(lis=>new Set(lis.map(li=>Math.round(li.getBoundingClientRect().left))).size)};
  expect(await columns(1440)).toBe(4);expect(await columns(1920)).toBe(5);expect(await columns(390)).toBe(2);expect(await columns(320)).toBe(1);
 });
-test('Videos on phones: search and sort are reachable from the page',async({page})=>{
+test('Videos on phones: search and sort are reachable from the page',{tag:'@owner'},async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/zh/browse/videos');await hydrated(page);
  await expect(page.locator('.search-dock .insp-search-open')).toBeVisible();await expect(page.locator('.insp-result-select')).toBeVisible();
 });
-test('Videos: an empty search says so and offers a way out',async({page})=>{
+test('Videos: an empty search says so and offers a way out',{tag:'@owner'},async({page})=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos?q=zzzzqqqq');await hydrated(page);
  const empty=page.locator('.inspiration-empty');await expect(empty).toBeVisible();await expect(empty.locator('.insp-empty-title')).toContainText('zzzzqqqq');await expect(empty.getByRole('button',{name:'清除筛选'})).toBeVisible();await expect(empty.locator('.insp-empty-types button')).not.toHaveCount(0);
 });
-test('Videos: the screening room puts the stage beside the notes on desktop and above them on phones, with the three labelled notes',async({page})=>{
+test('Videos: the screening room puts the stage beside the notes on desktop and above them on phones, with the three labelled notes',{tag:'@owner'},async({page})=>{
  const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
  await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);await hydrated(page);
  await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveCount(3);
@@ -255,7 +256,7 @@ test('Videos: the screening room puts the stage beside the notes on desktop and 
  const phoneStage=await page.locator('.insp-stage').boundingBox(),phoneNotes=await page.locator('.insp-detail-notes').boundingBox();
  expect(phoneStage.y).toBeLessThan(phoneNotes.y);expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
 });
-test('Videos on phones: the notes can be scrolled to, in the dialog and on the page of its own',async({page})=>{
+test('Videos on phones: the notes can be scrolled to, in the dialog and on the page of its own',{tag:'@owner'},async({page})=>{
  const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
  await page.setViewportSize({width:390,height:844});
  // The dialog: the last note starts below the first screen and a reader's scroll brings it in.
@@ -267,7 +268,7 @@ test('Videos on phones: the notes can be scrolled to, in the dialog and on the p
  await page.goto(`/zh/inspiration/${id}`);await hydrated(page);await expect(page.locator('.insp-screen .insp-detail-notes')).toBeVisible();
  expect(await page.locator('.insp-screen').evaluate(e=>e.scrollHeight-e.clientHeight)).toBeLessThanOrEqual(1);
 });
-test('Videos: copy link confirms once per click and, when the clipboard refuses, offers the address to copy by hand',async({page,context})=>{
+test('Videos: copy link confirms once per click and, when the clipboard refuses, offers the address to copy by hand',{tag:'@owner'},async({page,context})=>{
  const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
  await context.grantPermissions(['clipboard-read','clipboard-write']);await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);await hydrated(page);
  await page.getByRole('button',{name:'复制链接'}).click();await page.getByRole('button',{name:'链接已复制'}).click();
@@ -283,7 +284,7 @@ test('Videos: copy link confirms once per click and, when the clipboard refuses,
   await refused.getByRole('button',{name}).click();await expect(refused.getByRole('alert')).toBeVisible();
   expect(await refused.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${prefix||'/en'} at ${width}`).toBeLessThanOrEqual(0)}
 });
-test('Videos: arrow keys belong to a focused video and do not step to the next work',async({page})=>{
+test('Videos: arrow keys belong to a focused video and do not step to the next work',{tag:'@owner'},async({page})=>{
  const id=noteIds.find(n=>mediaIds.has(n));test.skip(!id,'no video with a file carries the note labels');
  await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);await hydrated(page);
  const video=page.locator('.insp-stage video');await expect(video).toHaveCount(1);await video.focus();
@@ -295,47 +296,47 @@ test('paging moves keyboard focus to the new page',async({page})=>{
  await next.click();await expect(page.locator('.inspiration-count[tabindex="-1"]')).toBeFocused();
 });
 const enNoteIds=videoItems.filter(i=>['Idea','Elements','Technique'].every(l=>i.focus.en.includes(l))).map(i=>i.id);
-test('Videos: the English screening room labels its notes Idea, Elements and Technique, at 16px',async({page})=>{
+test('Videos: the English screening room labels its notes Idea, Elements and Technique, at 16px',{tag:'@owner'},async({page})=>{
  const id=enNoteIds[0];test.skip(!id,'no video carries the three English note labels');
- await page.setViewportSize({width:1440,height:900});await page.goto(`/en/inspiration/${id}`);await hydrated(page);
+ await page.setViewportSize({width:1440,height:900});await page.goto(`/inspiration/${id}`);await hydrated(page);
  await expect(page.locator('.insp-detail-notes .insp-note-label')).toHaveText(['Idea','Elements','Technique']);
  // The labels are one kind of heading: the first two are hidden visually but stay in the tree for screen readers.
  await expect(page.locator('.insp-detail-notes dt').first()).toHaveClass(/insp-visually-hidden/);
  await expect(page.locator('.insp-note p').first()).toHaveCSS('font-size','16px');
 });
-test('Videos: dark mode keeps the screening room on an ink stage and the page without overflow',async({page})=>{
+test('Videos: dark mode keeps the screening room on an ink stage and the page without overflow',{tag:'@owner'},async({page})=>{
  const id=noteIds[0];test.skip(!id,'no video carries the three note labels');
  await page.emulateMedia({colorScheme:'dark'});await page.setViewportSize({width:1440,height:900});await page.goto(`/zh/inspiration/${id}`);await hydrated(page);
  await expect(page.locator('.insp-stage')).toBeVisible();
  expect(await page.locator('.insp-stage').evaluate(e=>getComputedStyle(e).backgroundColor)).toBe('rgb(29, 31, 35)');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
 });
-test('Videos: reduced motion shows the play glyph in place of autoplay and attaches no video file',async({page})=>{
+test('Videos: reduced motion shows the play glyph in place of autoplay and attaches no video file',{tag:'@owner'},async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');await hydrated(page);
  const cards=page.locator('.insp-own .insp-vcard');await expect(cards.first()).toBeVisible();
  await expect(cards.locator('.insp-vcard-play').first()).toBeVisible();
  expect(await cards.locator('video').evaluateAll(vs=>vs.filter(v=>v.getAttribute('src')||v.currentSrc).length)).toBe(0);
 });
-test('Videos: a failed section chunk says so and the retry loads the cards',async({page})=>{
- let blocked=true;await page.route(/section-videos-[^/]*\.js/,r=>blocked?r.abort():r.continue());
- await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');await hydrated(page);
+test('a failed section chunk says so and the retry loads the cards',async({page})=>{
+ let blocked=true;await page.route(/section-design-motion-[^/]*\.js/,r=>blocked?r.abort():r.continue());
+ await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/design-motion');await hydrated(page);
  const alert=page.locator('.insp-state[role=alert]');await expect(alert).toBeVisible();
  blocked=false;await alert.getByRole('button',{name:'重试'}).click();
- await expect(page.locator('.insp-own .insp-card').first()).toBeVisible();
+ await expect(page.locator('.insp-feed>.insp-card').first()).toBeVisible();
 });
-test('Videos: offline, a visited page opens from the service worker cache, with its query',async({browser})=>{
+test('offline, a visited page opens from the service worker cache, with its query',async({browser})=>{
  const context=await browser.newContext({serviceWorkers:'allow',baseURL:'http://127.0.0.1:4197'});
  try{
   const page=await context.newPage();await page.setViewportSize({width:1440,height:900});
-  await page.goto('/zh/browse/videos');await hydrated(page);
+  await page.goto('/zh/browse/design-motion');await hydrated(page);
   await page.waitForFunction(()=>navigator.serviceWorker.ready.then(()=>true));await page.reload();
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await context.setOffline(true);
-  await page.goto('/zh/browse/videos?q=offline-check');
+  await page.goto('/zh/browse/design-motion?q=offline-check');
   await expect(page.getByRole('heading',{level:1})).toBeVisible();
  }finally{await context.close()}
 });
-test('Videos: keyboard alone goes from filter to card, dialog, copy and back to the card',async({page,context})=>{
+test('Videos: keyboard alone goes from filter to card, dialog, copy and back to the card',{tag:'@owner'},async({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');await hydrated(page);
  const filter=page.locator('.insp-types button').nth(1);await filter.focus();await page.keyboard.press('Enter');

@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEntries } from './content.mjs';
-import { loadReferences, renderSite, sectionPages, sitemap, indexableRoutes, lastModified } from './prerender.mjs';
+import { loadAllReferences, loadReferences, renderSite, sectionPages, sitemap, indexableRoutes, lastModified } from './prerender.mjs';
 import { importTs } from './ts-module.mjs';
+await importTs(new URL('../src/videos-section.ts', import.meta.url).pathname);// fills in the Videos section's own words
 const { sections, sectionOf, sectionPath, activeSections, videoTypeOf, designTypeIds } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 
@@ -54,7 +55,7 @@ test('the publish scripts tag every accepted video with a creative type, so it l
 // AI made it may carry the marker too: Videos must, other sections may.
 test('Videos entries use the current tags, and the AI marker is a plain true, required on creative videos and optional on design', async () => {
   const { TAGS, CODE_TAG } = await import('./x-publish.mjs');
-  const refs = loadReferences(), videos = refs.filter(r => sectionOf(r) === 'videos');
+  const refs = loadAllReferences(), videos = refs.filter(r => sectionOf(r) === 'videos');
   for (const r of videos) assert.ok([...TAGS, CODE_TAG].includes(r.tag), `${r.id}: ${r.tag}`);
   for (const r of refs.filter(r => 'ai' in r)) assert.equal(r.ai, true, r.id);
   // The 2026-12-02 AI design batch (#394), the two image posts accepted from its review band, and the earlier owner-added post.

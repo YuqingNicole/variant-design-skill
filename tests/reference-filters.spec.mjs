@@ -41,12 +41,10 @@ test('the panel loads on first open, counts each value, narrows across groups an
  await expect(page).not.toHaveURL(/[?&]f=/);
 });
 
-test('a link with an unknown or malformed filter is ignored, and Videos has no filter button',async({page})=>{
+test('a link with an unknown or malformed filter is ignored',async({page})=>{
  await page.goto('/zh?f=tone:constructor,nonsense,format:image');await hydrated(page);
  await expect(page.locator('.filter-chips button')).toHaveCount(1);
  await expect(page.getByRole('button',{name:'去掉筛选：形式 · 图片'})).toBeVisible();
- await page.goto('/zh/browse/videos');await hydrated(page);
- await expect(page.getByRole('button',{name:'筛选',exact:true})).toHaveCount(0);
 });
 
 test('on a phone the panel is a full-screen sheet with 44px targets and a results button that closes it',async({page})=>{

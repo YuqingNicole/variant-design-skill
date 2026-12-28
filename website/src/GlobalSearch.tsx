@@ -17,6 +17,7 @@ import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
 import { useSearchHistory } from './search-history';
 import { useLeave } from './leave';
+import { useVideos } from './videos-access';
 
 const m = {
   dialog: { zh: '搜索全站', en: 'Search the site' }, placeholder: { zh: '搜索素材、作者、平台、标签或指南', en: 'Search references, makers, platforms, tags or guides' },
@@ -50,7 +51,8 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
   const layer = useRef<HTMLDivElement>(null); useLeave(layer);
   const load = () => { setFailed(false); loadSearchIndex().then(setDocs, () => setFailed(true)); loadSearchFilters().then(setFilters, () => {}); loadSearchCollections().then(setSets, () => {}); };
   const history = useSearchHistory(), used = () => { history.add(query, true); };
-  useEffect(load, []);
+  // Read again when the owner's Videos records arrive or leave.
+  useEffect(load, [useVideos()]);
   const other = language === 'zh' ? 'en' : 'zh';
   const { groups, options, total } = useMemo(() => {
     const options: Option[] = [], groups: { id: string; label: string; options: Option[] }[] = [];

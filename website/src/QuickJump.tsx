@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { sections as all } from 'virtual:inspiration/jump';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
+import { own } from './quick-jump-own';
 import type { Locale } from './i18n/locales';
 import { aimAt, aimByKey, fan, fitLabel, labelsOf, lineHeight, middle, noAim, piece, placeFor, sizeFor, TAU, type Aim } from './quick-jump';
 import { useLeave } from './leave';
@@ -20,7 +21,7 @@ const slop = 8;
 const plain = (e: ClickEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 
 export function QuickJump({ language, route, press, onClose }: { language: Locale; route: string; press?: Press; onClose: () => void }) {
-  const sections = all[language], l = (k: keyof typeof m) => t(m[k], language);
+  const sections = (own.sections ?? all)[language], l = (k: keyof typeof m) => t(m[k], language);
   const layer = useRef<HTMLDivElement>(null); useLeave(layer);
   const [view, setView] = useState(() => ({ w: innerWidth, h: innerHeight }));
   const size = useMemo(() => sizeFor(view.w, view.h), [view]), place = placeFor(view.w, view.h, size.radius, press);

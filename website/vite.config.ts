@@ -61,6 +61,8 @@ export default defineConfig(({ mode, command }) => {
       __BUILD_YEAR__: JSON.stringify(new Date().getUTCFullYear()),
       // The day a sponsored card's dates are first read against (src/HomeSponsor.tsx), for the same reason.
       __BUILD_DAY__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+      // The owner's account, as a hash of its address (src/owner.ts); empty means the one written there.
+      __OWNER_EMAIL_SHA256__: JSON.stringify(process.env.VITE_OWNER_EMAIL_SHA256 || env.VITE_OWNER_EMAIL_SHA256 || ''),
       // Accounts (src/account.ts, docs/accounts.md): on only when both values are set; the key is Supabase's public anon key.
       __SUPABASE__: JSON.stringify({ url: env.VITE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || '', key: env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '' }) },
     // The manifest tells the prerender which stylesheets a page module brings (scripts/prerender.mjs); it deletes it after reading.

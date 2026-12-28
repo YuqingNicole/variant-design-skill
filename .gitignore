@@ -27,6 +27,7 @@ website/.canvas-data/
 
 /tests/.submission-site/
 /tests/.accounts-site/
+/tests/.owner-site/
 /tests/.premium-eval/
 /supabase/.temp/
 
