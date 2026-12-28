@@ -145,6 +145,14 @@ test('a saved video is not shown to other accounts, and its notes survive the ne
  await expect(page.locator('.inspiration-pack fieldset')).toHaveCount(1);
 });
 
+test('a browser pack that holds a video is still imported, the hidden entry included', async ({page})=>{
+ const video='x-agonyframe-619743',note={use:'The timing',avoid:''};
+ await page.goto(base+'/zh');const id=await cardId(page),pack={[video]:note,[id]:{use:'Study the rhythm',avoid:''}};
+ await page.evaluate(pack=>{localStorage.setItem('variant-inspiration-pack-v1',JSON.stringify(pack));localStorage.setItem('sb-fake-auth-token','1')},pack);await page.reload();
+ await expect.poll(async()=>JSON.parse(await store(page,'fake-db')||'{}')['user-1']).toEqual(pack);
+ await expect.poll(()=>store(page,'variant-inspiration-pack-v1')).toBeNull();await expect(page.locator('.inspiration-pack fieldset')).toHaveCount(1);
+});
+
 test('a slow earlier write never overwrites a newer note', async ({page})=>{
  await page.goto(base+'/zh');await page.evaluate(()=>localStorage.setItem('sb-fake-auth-token','1'));await page.reload();
  const id=await cardId(page);await page.evaluate(()=>localStorage.setItem('fake-write-delays',JSON.stringify([1200,0])));

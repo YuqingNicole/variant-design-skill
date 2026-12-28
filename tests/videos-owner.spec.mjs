@@ -32,7 +32,7 @@ for (const [lang, prefix] of [['en', ''], ['zh', '/zh']]) test(`a visitor finds 
 
 test('video addresses answer 404 with noindex and the not-found page, and are in no list for search engines', async ({ page, request }) => {
   const map = await (await request.get('/sitemap.xml')).text(), feed = await (await request.get('/feed.xml')).text(), text = await (await request.get('/llms-full.txt')).text();
-  for (const list of [map, feed, text]) { expect(list).not.toContain('/browse/videos'); for (const v of videos) expect(list).not.toContain(`/inspiration/${v.id}<`); }
+  for (const list of [map, feed, text]) { expect(list).not.toContain('/browse/videos'); for (const v of videos) expect(list).not.toMatch(new RegExp(`/inspiration/${v.id}(?![\\w-])`)); }
   for (const [lang, prefix] of [['en', ''], ['zh', '/zh']]) for (const route of ['/browse/videos', '/browse/videos?type=animation', `/inspiration/${video.id}`]) {
     const response = await request.get(prefix + route), html = await response.text(); expect(response.status(), route).toBe(404); expect(html).toContain('content="noindex"'); expect(html).not.toContain(video.url);
     await page.goto(prefix + route); await ready(page); await gone(page, lang); await expect(page.locator('.site-nav')).toBeVisible();
@@ -58,7 +58,9 @@ test('the tab appears as the owner signs in and leaves as they sign out, without
   await page.addInitScript(key => localStorage.setItem(key + '-code-verifier', JSON.stringify('verifier')), tokenKey);
   const files = ownFiles(page); let loads = 0; page.on('load', () => loads++);
   await page.goto('/zh?code=fake'); await ready(page); await expect(nav(page)).toHaveCount(0); expect(files).toEqual([]);
-  answer(); await expect(nav(page)).toHaveCount(1); await expect(page.locator('.site-tabbar a')).toHaveCount(5); await expect(page.locator('.site-footer a[href="/zh/browse/videos"]')).toHaveCount(1); expect(files).toHaveLength(1);
+  // A wheel that is open meanwhile gets the section too.
+  await page.locator('.site-jump').click(); await expect(page.locator('.jump-ring a')).toHaveCount(5);
+  answer(); await expect(page.locator('.jump-ring a')).toHaveCount(6); await page.keyboard.press('Escape'); await expect(page.locator('.jump-ring')).toHaveCount(0); await expect(nav(page)).toHaveCount(1); await expect(page.locator('.site-tabbar a')).toHaveCount(5); await expect(page.locator('.site-footer a[href="/zh/browse/videos"]')).toHaveCount(1); expect(files).toHaveLength(1);
   await expect(page.locator('.insp-pills a').first()).toContainText(String(open));
   await page.locator('.site-account-menu button').first().click(); await page.getByRole('button', { name: '退出登录' }).click();
   await expect(nav(page)).toHaveCount(0); await expect(videoLinks(page)).toHaveCount(0); expect(loads).toBe(1);

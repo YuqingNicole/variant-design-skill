@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as KeyEvent, type MouseEvent as ClickEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as KeyEvent, type MouseEvent as ClickEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { sections as all } from 'virtual:inspiration/jump';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
-import { own } from './quick-jump-own';
+import { onOwn, own } from './quick-jump-own';
 import type { Locale } from './i18n/locales';
 import { aimAt, aimByKey, fan, fitLabel, labelsOf, lineHeight, middle, noAim, piece, placeFor, sizeFor, TAU, type Aim } from './quick-jump';
 import { useLeave } from './leave';
@@ -20,8 +20,11 @@ export type Press = { x: number; y: number; touch: boolean; up: boolean };
 const slop = 8;
 const plain = (e: ClickEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
 
-export function QuickJump({ language, route, press, onClose }: { language: Locale; route: string; press?: Press; onClose: () => void }) {
-  const sections = (own.sections ?? all)[language], l = (k: keyof typeof m) => t(m[k], language);
+type Props = { language: Locale; route: string; press?: Press; onClose: () => void };
+// Signing in or out as the owner while the wheel is open changes its sections; it then starts again with the new ones.
+export function QuickJump(props: Props) { const mine = useSyncExternalStore(onOwn, own); return <Wheel key={mine ? 'owner' : 'all'} {...props} sections={(mine ?? all)[props.language]}/>; }
+function Wheel({ language, route, press, onClose, sections }: Props & { sections: typeof all[Locale] }) {
+  const l = (k: keyof typeof m) => t(m[k], language);
   const layer = useRef<HTMLDivElement>(null); useLeave(layer);
   const [view, setView] = useState(() => ({ w: innerWidth, h: innerHeight }));
   const size = useMemo(() => sizeFor(view.w, view.h), [view]), place = placeFor(view.w, view.h, size.radius, press);

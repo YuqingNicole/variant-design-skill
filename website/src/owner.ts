@@ -13,4 +13,5 @@ export async function isOwner(user: Who, expected = OWNER_EMAIL_SHA256) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plain(user.email)));
   return [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('') === expected.toLowerCase();
 }
-export const openVideos = async (user: Who) => await isOwner(user) ? import('./videos-part') : null;
+// Null as well when the library has no video: the section then has no tab and no page, for the owner too.
+export const openVideos = async (user: Who) => { const part = await isOwner(user) ? await import('./videos-part') : null; return part?.any ? part : null; };

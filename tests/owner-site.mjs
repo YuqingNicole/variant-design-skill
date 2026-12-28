@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 // library keeps in localStorage, so the page runs its real sign-in and owner check; nothing here reaches Supabase.
 // `test` works as Playwright's own; a test tagged `@owner` has its `page` on that site, signed in as the owner.
 export const ownerEmail = 'owner@example.test', supabase = 'https://fake.supabase.test', tokenKey = 'sb-fake-auth-token';
-const website = fileURLToPath(new URL('../website/', import.meta.url)), out = fileURLToPath(new URL('.owner-site/', import.meta.url));
+const website = fileURLToPath(new URL('../website/', import.meta.url)), out = fileURLToPath(new URL(`.owner-site/${process.pid}/`, import.meta.url));// one per worker
 export const user = ({ email = ownerEmail, verified = true, provider = 'email' } = {}) => ({ id: '00000000-0000-4000-8000-000000000001', aud: 'authenticated', role: 'authenticated', email, created_at: '2026-12-01T00:00:00Z', app_metadata: { provider }, user_metadata: {},
   ...(verified ? { email_confirmed_at: '2026-12-01T00:00:00Z' } : {}), identities: [{ id: '1', user_id: '1', identity_id: '1', provider, identity_data: { email } }] });
 export const session = who => ({ access_token: 'e30.e30.c2ln', refresh_token: 'fake', token_type: 'bearer', expires_in: 360000, expires_at: Math.floor(Date.now() / 1000) + 360000, user: user(who) });

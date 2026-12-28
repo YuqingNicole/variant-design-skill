@@ -24,5 +24,3 @@ export const videosPart = () => part;
 export const onVideos = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export const useVideos = () => useSyncExternalStore(onVideos, videosPart, () => null);
 export const useVideosAccess = () => useSyncExternalStore(onVideos, () => access, (): Access => 'closed');
-// Resolves once it is known whether this visitor gets the videos.
-export const videosSettled = () => new Promise<void>(resolve => { if (access !== 'checking') return resolve(); const stop = onVideos(() => { if (access !== 'checking') { stop(); resolve(); } }); });

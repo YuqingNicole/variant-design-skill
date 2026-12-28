@@ -31,7 +31,7 @@ import { cardFocus, cardNote, cardPost, cardTechnique, leadNote, repeatsName, co
 import { groupLeads, landscape, pageSize, pageSlots, perPage, withSponsor } from './feed-groups';
 import { HomeSponsor } from './HomeSponsor';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
-import { videosPart, videosSettled } from './videos-access';
+import { videosPart } from './videos-access';
 export { hasPublicPage } from './reference-library';
 export type Item=Reference;
 // A video whose author says generative AI made a substantial part of it (frames, assets or the code that renders it) carries `ai: true`
@@ -125,12 +125,11 @@ export const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',clo
 const sortOf=(s:string|null)=>s==='name'||s==='checked'||s==='curated'||s==='added'?s:'default';
 // Everything the record does not establish goes into the brief as an explicit unknown (RFC-003 §3).
 export const unknowns=(item:Item,locale:Locale)=>[...(item.designer?[]:[m.unknownDesignerField]),...(item.mobile==='not-tested'?[m.unknownMobile]:[]),permissionOf(item)?m.unknownReuse:m.unknownRights].map(v=>t(v,locale)).join(t(m.listJoin,locale));
-// Before the index arrives no id can be ruled out, so nothing is dropped from a pack on that account.
+// A pack may name a reference this visitor is not shown: one taken off the site, or a video, which only the owner sees (2026-12-28).
+// Any well-formed id is therefore kept, on this browser and in the account, and the page lists only what it knows, so nobody's notes are lost.
+const wellFormed=(id:string)=>/^[a-z\d][\w-]*$/i.test(id);
 const known=(id:string)=>!indexReady()||references.some(item=>item.id===id)||withdrawnReferences.some(item=>item.id===id);
-function loadPack():{selection:Pack;error:boolean}{try{const raw=localStorage.getItem(packKey);if(!raw)return {selection:{},error:false};return {selection:parsePack(JSON.parse(raw),known),error:false}}catch{return {selection:{},error:true}}}
-// An account's pack may name a reference this visitor is not shown: one taken off the site, or a video, which only the owner sees
-// (2026-12-28). Such entries are left out of the page but written back as they were, so nobody's notes are lost.
-const entriesOf=(raw:unknown,shown:boolean)=>raw&&typeof raw==='object'&&!Array.isArray(raw)?Object.fromEntries(Object.entries(raw).filter(([id])=>known(id)===shown)) as Pack:{};
+function loadPack():{selection:Pack;error:boolean}{try{const raw=localStorage.getItem(packKey);if(!raw)return {selection:{},error:false};return {selection:parsePack(JSON.parse(raw),wellFormed),error:false}}catch{return {selection:{},error:true}}}
 // Before the first render: the records that render shows (main.tsx waits for it). The home's first page needs its cards; a
 // section page, a reference opened by address, and a sort, topic or query in the address load their records first.
 export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search),whole=p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1;
@@ -172,18 +171,18 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // `current` is the pack the visitor sees; edits made while the account's pack is still loading wait in `queued` and are
  // applied on top of it, so nothing done in that moment is lost.
  const current=useRef<Pack>(selection),queued=useRef<((p:Pack)=>Pack)[]>([]);
- const unseen=useRef<Pack>({}),forgetLocal=()=>{try{localStorage.removeItem(packKey)}catch{/* nothing left to import */}};
+ const forgetLocal=()=>{try{localStorage.removeItem(packKey)}catch{/* nothing left to import */}};
  const [writer]=useState(()=>createPackWriter(writePack,ok=>setSyncError(!ok),forgetLocal));
  useEffect(()=>{if(!accounts)return;synced.current='';queued.current=[];clearTimeout(pendingWrite.current);if(!userId){current.current={};setSelection({});return}let live=true;
-  Promise.all([readPack(userId),loadIndex().catch(()=>{}),videosSettled()]).then(([raw])=>{if(!live)return;unseen.current=entriesOf(raw,false);let mine:Pack={};try{mine=parsePack(entriesOf(raw,true),known)}catch{mine={}}
+  Promise.all([readPack(userId),loadIndex().catch(()=>{})]).then(([raw])=>{if(!live)return;let mine:Pack={};try{mine=parsePack(raw??{},wellFormed)}catch{mine={}}
    const local=loadPack(),hadLocal=!local.error&&Object.keys(local.selection).length>0,{pack,changed}=mergePacks(mine,local.error?{}:local.selection);
    const pending=takePending(),resumed=Boolean(pending&&known(pending)&&!pack[pending]);if(resumed)pack[pending!]={use:'',avoid:''};
    const edits=queued.current;queued.current=[];const next=edits.reduce((p,fn)=>fn(p),pack);
    current.current=next;setSelection(next);synced.current=userId;setSyncError(false);
-   if(changed||resumed||edits.length)writer.push(userId,{...unseen.current,...next},hadLocal&&changed);if(hadLocal&&!changed)forgetLocal()}).catch(()=>{if(live)setSyncError(true)});
+   if(changed||resumed||edits.length)writer.push(userId,next,hadLocal&&changed);if(hadLocal&&!changed)forgetLocal()}).catch(()=>{if(live)setSyncError(true)});
   return()=>{live=false}},[userId]);
  function edit(fn:(p:Pack)=>Pack){const next=fn(current.current);current.current=next;setSelection(next);
-  if(accounts){if(!userId)return;if(synced.current!==userId){queued.current.push(fn);return}clearTimeout(pendingWrite.current);pendingWrite.current=setTimeout(()=>writer.push(userId,{...unseen.current,...current.current}),400);return}
+  if(accounts){if(!userId)return;if(synced.current!==userId){queued.current.push(fn);return}clearTimeout(pendingWrite.current);pendingWrite.current=setTimeout(()=>writer.push(userId,current.current),400);return}
   try{if(initialPack.error)throw new Error();localStorage.setItem(packKey,JSON.stringify(next));setStorageError(false)}catch{setStorageError(true)}}
  // Saving and briefs need an account when accounts are on; the reference asked for is saved once the visitor is back signed in.
  const needAccount=(reason:'save'|'brief',id?:string)=>{if(!accounts||userId)return false;if(id)rememberPending(id);openSignIn(reason);return true};

@@ -1,7 +1,8 @@
 // Variant Design service worker. It does two things: shows an offline page when a navigation fails, and keeps hashed build files
 // so a repeat visit does not download them again. It never touches other origins, non-GET requests or /api/, never stores an
 // address with a query string (sign-in callbacks carry one), and never stores a page that was redirected or answered with an error.
-const VERSION = 'v1', SHELL = `vd-shell-${VERSION}`, PAGES = `vd-pages-${VERSION}`, ASSETS = `vd-assets-${VERSION}`, OFFLINE = '/offline.html';
+// v2 (2026-12-28) drops what earlier visits stored, because it could hold pages the site has since taken down (Videos).
+const VERSION = 'v2', SHELL = `vd-shell-${VERSION}`, PAGES = `vd-pages-${VERSION}`, ASSETS = `vd-assets-${VERSION}`, OFFLINE = '/offline.html';
 
 const storable = r => r.ok && r.type === 'basic' && !r.redirected;
 async function keep(name, request, response, max) {
@@ -26,6 +27,8 @@ async function navigate(e) {
   try {
     const response = await fetch(e.request);
     if (!u.search && storable(response)) e.waitUntil(keep(PAGES, e.request, response.clone(), 40));
+    // A page that is gone is not kept for offline either.
+    else if (response.status === 404) e.waitUntil(caches.open(PAGES).then(c => c.delete(e.request, { ignoreSearch: true })));
     return response;
   } catch {
     return (await caches.match(e.request, { cacheName: PAGES, ignoreSearch: true })) || (await caches.match(OFFLINE, { cacheName: SHELL })) || Response.error();
