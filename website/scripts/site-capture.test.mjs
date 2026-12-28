@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
-import { blankScreen, captureScreens, changed, decodePng, drawn, field, graphics, ink, launch, loaderOnly, moved, sheetHtml, sheetHeight, VIEWPORT, GAP } from './site-capture.mjs';
+import { blankScreen, captureScreens, changed, decodePng, drawn, field, graphics, ink, launch, loaderOnly, moved, sheetHtml, sheetHeight, sweep, VIEWPORT, GAP } from './site-capture.mjs';
 
 const chrome = [process.env.CHROME_BIN, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium']
   .find(file => file && existsSync(file));
@@ -592,4 +593,75 @@ test('two pictures count as changed by the share of pixels that clearly differ',
   assert.equal(changed(black, image(10, x => (x < 5 ? [255, 255, 255] : [0, 0, 0]))), 0.5);
   assert.equal(changed(black, image(10, () => [30, 30, 30])), 0, 'a slow fade is not a change');
   assert.equal(changed(black, image(5, () => [0, 0, 0])), 1);
+});
+
+// Three headless Chromes were left on the owner's Mac by 2026-12-28, from runs killed half-way. A wrapper notes the pid (exec keeps
+// it, so it is also the process group) and profile of every Chrome a capture starts, and `left` names those that are still there.
+const recorded = async check => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-')), log = path.join(dir, 'log'), wrapper = path.join(dir, 'chrome');
+  await fs.writeFile(wrapper, `#!/bin/sh\necho "$$ $*" >> "${log}"\nexec "${chrome}" "$@"\n`, { mode: 0o755 });
+  const started = async () => (await fs.readFile(log, 'utf8').catch(() => '')).trim().split('\n').filter(Boolean).map(line => ({ pid: Number(line.split(' ')[0]), profile: / --user-data-dir=(.*?\/site-capture-\w{6}) /.exec(line)[1] }));
+  const left = async () => (await started()).filter(({ pid, profile }) => alive(-pid) || existsSync(profile));
+  try { await check({ dir, wrapper, started, left }); } finally {
+    for (const { pid, profile } of await started()) { try { process.kill(-pid, 'SIGKILL'); } catch {} await fs.rm(profile, { recursive: true, force: true, maxRetries: 3 }).catch(() => {}); }
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+};
+const until = async (check, ms) => { for (const end = Date.now() + ms; Date.now() < end;) { if (await check()) return true; await new Promise(resolve => setTimeout(resolve, 100)); } return false; };
+
+test('no Chrome is left after a capture that worked, one that failed and one that timed out twice', { skip: !chrome && 'no Chrome on this machine', timeout: 180000 }, async () => {
+  await recorded(async ({ wrapper, started, left }) => {
+    await freezing(() => '', async capture => { await capture(); }, { chrome: wrapper });
+    assert.deepEqual([(await started()).length, await left()], [1, []], 'worked');
+    await assert.rejects(captureScreens('http://127.0.0.1:1/', path.join(os.tmpdir(), 'never.png'), { ...fast, chrome: wrapper }), /could not open the page/);
+    assert.deepEqual([(await started()).length, await left()], [2, []], 'failed');
+    await freezing(() => freeze, async capture => { await assert.rejects(capture(), /tried 2 times/); }, { chrome: wrapper });
+    assert.deepEqual([(await started()).length, await left()], [4, []], 'timed out');
+  });
+});
+
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGKILL']) test(`no Chrome is left when the capturing process gets ${signal} half-way`, { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  let asked = false;
+  const site = await serve(() => { asked = true; }); // never answers, so the capture is under way until it is killed
+  try {
+    await recorded(async ({ dir, wrapper, started, left }) => {
+      const code = `const { captureScreens } = await import(${JSON.stringify(new URL('./site-capture.mjs', import.meta.url).href)});
+await captureScreens(${JSON.stringify(site.url)}, ${JSON.stringify(path.join(dir, 'site.png'))}, ${JSON.stringify({ chrome: wrapper, args: sandbox })});`;
+      const run = spawn(process.execPath, ['--input-type=module', '-e', code], { stdio: 'ignore' });
+      const ended = new Promise(resolve => run.once('exit', (_, by) => resolve(by)));
+      try {
+        assert.ok(await until(() => asked, 60000), 'the capture reached the page');
+        assert.equal((await left()).length, 1, 'Chrome runs while the capture does');
+      } finally { run.kill(signal); }
+      assert.equal(await ended, signal);
+      await until(async () => !(await left()).length, 15000);
+      assert.deepEqual([(await started()).length, await left()], [1, []]);
+    });
+  } finally { site.close(); }
+});
+
+test('the sweep stops only a headless Chrome that has long been running on a profile of ours', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-')), fake = path.join(dir, 'chrome'), running = [];
+  await fs.writeFile(fake, '#!/bin/sh\nsleep 60 &\nwait\n', { mode: 0o755 });
+  const profile = async (name, args) => {
+    const at = path.join(dir, name); await fs.mkdir(at);
+    const child = spawn(fake, args(at), { stdio: 'ignore', detached: true }); running.push(child.pid);
+    await fs.symlink(`some-host.local-${child.pid}`, path.join(at, 'SingletonLock'));
+    return { at, pid: child.pid };
+  };
+  try {
+    const ours = await profile('site-capture-ours', at => ['--headless=new', `--user-data-dir=${at}`, 'about:blank']);
+    const reused = await profile('site-capture-reused', () => ['--headless=new', `--user-data-dir=${dir}/another`, 'about:blank']);
+    const window = await profile('site-capture-window', at => [`--user-data-dir=${at}`, 'about:blank']);
+    const other = await profile('someone-else', at => ['--headless=new', `--user-data-dir=${at}`, 'about:blank']);
+    await new Promise(resolve => setTimeout(resolve, 300));
+    await sweep(dir, { age: 0 });
+    assert.deepEqual([alive(-ours.pid), existsSync(ours.at)], [true, true], 'a capture under way keeps its Chrome and its profile');
+    await sweep(dir, { stuck: 0 });
+    assert.deepEqual([alive(-ours.pid), existsSync(ours.at)], [false, false], 'the leftover and its helpers are gone');
+    for (const { pid } of [reused, window, other]) assert.equal(alive(-pid), true);
+  } finally {
+    for (const pid of running) try { process.kill(-pid, 'SIGKILL'); } catch {}
+    await fs.rm(dir, { recursive: true, force: true });
+  }
 });
