@@ -17441,7 +17441,8 @@ export const inspirationItems = [
     "id": "x-punpuninuhime-007543",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-28"
       }
     },
     "name": "Seat Battle: Dog Princess vs the Class Rep",
