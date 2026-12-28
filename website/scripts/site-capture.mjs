@@ -7,7 +7,7 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import zlib from 'node:zlib';
 
 export const VIEWPORT = { width: 1280, height: 800 };
@@ -39,19 +39,51 @@ async function devtoolsPort(profile, child, ms) {
 const gone = pid => { try { process.kill(pid, 0); return false; } catch (error) { return error.code === 'ESRCH'; } };
 // Chrome runs in its own process group; killing only the browser process left its helpers writing into the profile after it
 // was deleted (33 such folders were left in TMPDIR by 2026-11-24). Kill the group, wait until it is gone, then delete.
-async function stop(child, profile) {
+async function stop(child, profile, guard) {
   if (child.pid) {
     try { process.kill(-child.pid, 'SIGKILL'); } catch { try { child.kill('SIGKILL'); } catch {} }
     for (const end = Date.now() + 5000; Date.now() < end && !gone(-child.pid);) await sleep(50);
   }
   await fs.rm(profile, { recursive: true, force: true, maxRetries: 3 }).catch(() => {});
+  guard?.kill('SIGKILL');
 }
 
-// Profiles a crashed or killed run could not delete; an hour is far longer than any capture.
-async function sweep(dir = os.tmpdir(), age = 3600000) {
+// No `finally` runs when this process is killed, and Chrome, in its own group, lived on: three were found on 2026-12-28, up to three
+// days old, from captures and test runs stopped half-way. So a small shell waits on a pipe only this process holds. However this
+// process ends (a signal, SIGKILL included, a crash, process.exit), the pipe closes and the shell does what `stop` would have done.
+const GUARD = `trap '' HUP INT TERM; read line; kill -KILL -- "-$1" 2>/dev/null; n=0
+while [ $n -lt 50 ] && kill -0 -- "-$1" 2>/dev/null; do sleep 0.1; n=$((n+1)); done; rm -rf -- "$2"`;
+function guardian(child, profile) {
+  if (!child.pid) return null;
+  const guard = spawn('/bin/sh', ['-c', GUARD, 'site-capture-guard', String(child.pid), profile], { stdio: ['pipe', 'ignore', 'ignore'], detached: true });
+  for (const side of [guard, guard.stdin]) side?.on('error', () => {});
+  guard.unref(); guard.stdin?.unref();
+  return guard;
+}
+
+// The Chrome still running on one of our profiles, with its age in ms, or null. The profile's lock names the process, and that
+// process must be a headless group leader started on this very profile, so a reused pid or the owner's own Chrome never matches.
+async function owner(profile) {
+  const pid = Number(/-(\d+)$/.exec(await fs.readlink(path.join(profile, 'SingletonLock')).catch(() => ''))?.[1]);
+  if (!(pid > 1)) return null;
+  const line = await new Promise(resolve => execFile('ps', ['-ww', '-o', 'pgid=,etime=,command=', '-p', String(pid)], (error, out) => resolve(error ? '' : out.trim())));
+  const [, pgid, days = 0, hours = 0, minutes, seconds, command] = /^(\d+)\s+(?:(?:(\d+)-)?(\d+):)?(\d+):(\d+)\s+(.*)$/s.exec(line) ?? [];
+  if (Number(pgid) !== pid || !command.includes(' --headless=new ') || !`${command} `.includes(` --user-data-dir=${profile} `)) return null;
+  return { pid, age: (((+days * 24 + +hours) * 60 + +minutes) * 60 + +seconds) * 1000 };
+}
+
+// What a run could not clean up itself (the guard was killed too): a Chrome of ours that has run for `stuck` ms, then profiles
+// nobody uses that are older than `age`. Both are far longer than any capture. A running Chrome keeps its profile's date fresh, so
+// its age is the process's own.
+export async function sweep(dir = os.tmpdir(), { age = 3600000, stuck = 3 * 3600000 } = {}) {
   const names = await fs.readdir(dir).catch(() => []);
   for (const name of names.filter(n => n.startsWith('site-capture-'))) {
-    const at = path.join(dir, name), stat = await fs.stat(at).catch(() => null);
+    const at = path.join(dir, name), running = await owner(at);
+    if (running) {
+      if (running.age >= stuck) await stop({ pid: running.pid, kill() {} }, at);
+      continue;
+    }
+    const stat = await fs.stat(at).catch(() => null);
     if (stat?.isDirectory() && Date.now() - stat.mtimeMs > age) await fs.rm(at, { recursive: true, force: true }).catch(() => {});
   }
 }
@@ -64,15 +96,16 @@ export async function launch({ chrome = defaultChrome, viewport = VIEWPORT, args
     const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'site-capture-'));
     const child = spawn(chrome, ['--headless=new', ...graphics(), '--hide-scrollbars', '--mute-audio', '--no-first-run', '--no-default-browser-check',
       `--window-size=${viewport.width},${viewport.height}`, '--remote-debugging-port=0', `--user-data-dir=${profile}`, ...args, 'about:blank'], { stdio: 'ignore', detached: true });
+    const guard = guardian(child, profile);
     // A missing or unrunnable binary fails the capture instead of crashing the process with an unhandled 'error' event.
     const failed = new Promise((_, reject) => child.once('error', error => reject(new Error(`Chrome could not start: ${error.message}`))));
     failed.catch(() => {});
     try {
       const endpoint = await Promise.race([devtoolsPort(profile, child, startup), failed]);
-      return { endpoint, pid: child.pid, profile, close: () => stop(child, profile) };
+      return { endpoint, pid: child.pid, profile, close: () => stop(child, profile, guard) };
     } catch (error) {
       last = error;
-      await stop(child, profile);
+      await stop(child, profile, guard);
       if (/could not start/.test(error.message)) break;
     }
   }
@@ -502,9 +535,10 @@ export async function captureScreens(url, file, { attempts = 2, ...options } = {
 }
 
 async function captureOnce(url, { screens = 3, viewport = VIEWPORT, chrome = defaultChrome, settle = 1200, intro = 2500, paint = 12000, timeout = 75000, hang = 30000, args = [], startup = 45000, idle = 15000, linger = 8000, retry = 30000, onward = 4, probe = 5000, limit = 30000, still = 8000 } = {}) {
-  sweep();
+  await sweep();
   const browser = await launch({ chrome, viewport, args, startup });
-  const client = connect(browser.endpoint, limit);
+  let client;
+  try { client = connect(browser.endpoint, limit); } catch (error) { await browser.close(); throw error; }
   let timer, late = false;
   let deadline = Date.now() + timeout; const left = () => deadline - Date.now();
   const budget = ms => { const rest = Math.max(0, Math.min(ms, left())); if (rest < ms) late = true; return rest; };
