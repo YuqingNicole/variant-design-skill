@@ -6,12 +6,11 @@
 .jump-wheel text{text-anchor:middle;fill:var(--site-ink);pointer-events:none}
 .jump-item{cursor:pointer;outline:none;text-decoration:none}
 .jump-item path{fill:var(--site-paper);transition:fill var(--dur-fast) var(--ease-out)}
-.jump-item .jump-line{fill:none;pointer-events:none}
 .jump-item text{font-weight:500;transition:fill var(--dur-fast) var(--ease-out)}
-.jump-item[data-on=part] path:not(.jump-line){fill:var(--site-wash)}
-.jump-item[data-on=true] path:not(.jump-line){fill:var(--site-ink)}
+.jump-item[data-on=part] path{fill:var(--site-wash)}
+.jump-item[data-on=true] path{fill:var(--site-ink)}
 .jump-item[data-on=true] text{fill:var(--site-on-ink)}
-.jump-item:focus-visible path:not(.jump-line){stroke:var(--site-paper);stroke-width:2;paint-order:stroke}
+.jump-item:focus-visible path{stroke:var(--site-paper);stroke-width:2;paint-order:stroke}
 .jump-hub{cursor:pointer}
 .jump-hub circle{fill:var(--site-paper)}
 .jump-hub :is(.jump-count,.jump-ask){font-family:var(--font-display);font-weight:300;letter-spacing:-.02em}

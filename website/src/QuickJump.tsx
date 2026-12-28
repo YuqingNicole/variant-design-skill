@@ -4,7 +4,7 @@ import { sections as all } from 'virtual:inspiration/jump';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 import type { Locale } from './i18n/locales';
-import { aimAt, aimByKey, fan, labelArc, middle, noAim, piece, placeFor, sizeFor, wrap, TAU, type Aim } from './quick-jump';
+import { aimAt, aimByKey, fan, fitLabel, labelsOf, lineHeight, middle, noAim, piece, placeFor, sizeFor, TAU, type Aim } from './quick-jump';
 import './quick-jump.css';
 // The quick-jump wheel (docs/design-system.md 12.30), loaded the first time JumpButton.tsx opens it. The first ring is the site's
 // sections, the second the highlighted section's tags; every segment is a real link. The idea and part of the geometry come from beUI's
@@ -27,10 +27,11 @@ export function QuickJump({ language, route, press, onClose }: { language: Local
   const [aim, setAim] = useState<Aim>(() => press ? noAim : { item: Math.max(0, sections.findIndex(s => [s, ...s.tags].some(e => route === e.href || route.startsWith(e.href + '/')))), tag: -1, out: false });
   const [touch, setTouch] = useState(press?.touch ?? false);
   const item = sections[aim.item], shown = item?.tags[aim.tag] ?? item;
-  const cells = useMemo(() => {
+  const { cells, labels } = useMemo(() => {
     const pen = document.createElement('canvas').getContext('2d');
     if (pen) pen.font = `500 ${size.font}px ${getComputedStyle(document.body).fontFamily}`;
-    return sections.map((s, i) => fan(middle(i, sections.length), s.tags.map(g => pen?.measureText(g.name).width ?? g.name.length * size.font), (size.band[0] + size.band[1]) / 2));
+    const measure = (text: string) => pen?.measureText(text).width ?? text.length * size.font, own = sections.map(s => [s, ...s.tags].map(e => labelsOf(e, size.font, measure)));
+    return { labels: own, cells: own.map(([, ...tags], i) => fan(middle(i, sections.length), tags, size.band)) };
   }, [sections, size]);
   // The window listeners read the latest render through this.
   const now = useRef({ aim, size, place, cells }); now.current = { aim, size, place, cells };
@@ -104,13 +105,14 @@ export function QuickJump({ language, route, press, onClose }: { language: Local
     if (Math.hypot(e.clientX - place.x, e.clientY - place.y) > size.radius) onClose();
   };
   const link = (i: number, tag: number) => { const s = sections[i], e = s.tags[tag] ?? s, on = aim.item === i && aim.tag === tag;
-    const cell = tag < 0 ? { from: middle(i - .5, sections.length), to: middle(i + .5, sections.length) } : cells[i][tag], ring = tag < 0 ? size.ring : size.band, id = `jump-${i}-${tag}`;
-    return <a key={id} href={localePath(e.href, language)} data-at={`${i},${tag}`} className="jump-item" data-on={on || (tag < 0 && aim.item === i ? 'part' : undefined)} tabIndex={on ? 0 : -1} draggable={false}
+    const cell = tag < 0 ? { from: middle(i - .5, sections.length), to: middle(i + .5, sections.length) } : cells[i][tag], ring = tag < 0 ? size.ring : size.band, { label, x, y } = fitLabel(cell, ring, labels[i][tag + 1]);
+    return <a key={tag} href={localePath(e.href, language)} data-at={`${i},${tag}`} className="jump-item" data-on={on || (tag < 0 && aim.item === i ? 'part' : undefined)} tabIndex={on ? 0 : -1} draggable={false}
       aria-label={`${tag < 0 ? '' : s.name + (language === 'zh' ? '，' : ', ')}${e.name}${language === 'zh' ? '，' : ', '}${e.n} ${e.note}`} onClick={c => { c.stopPropagation(); onLink(c, i, tag, e.href); }}
       onFocus={() => { if (!held.current && !(aim.item === i && aim.tag === tag)) point({ item: i, tag, out: tag >= 0 }); }}>
-      <path d={piece(cell, ring, tag < 0 ? 8 : 6)}/><path id={id} className="jump-line" d={labelArc(wrap((cell.from + cell.to) / 2), (ring[0] + ring[1]) / 2, size.font)}/>
-      <text fontSize={size.font}><textPath href={`#${id}`} startOffset="50%">{e.name}</textPath></text></a>; };
-  const { radius } = size;
+      <path d={piece(cell, ring, tag < 0 ? 8 : 6)}/>
+      <text fontSize={size.font}>{label.lines.map((line, k) => <tspan key={k} x={x} y={y + size.font * (.35 + lineHeight * (k - (label.lines.length - 1) / 2))}>{line}</tspan>)}</text></a>; };
+  // What the middle has room for: the full three lines, smaller ones, or just the count and its unit.
+  const { radius } = size, big = radius >= 200, roomy = radius >= 160, small = big ? 13 : 12;
   // On <body>, like the search dialog: a transformed ancestor would trap the fixed layer.
   return createPortal(<div ref={layer} className="jump-layer content-page" role="dialog" aria-modal="true" aria-label={l('title')} aria-describedby="jump-help" tabIndex={-1} onKeyDown={onKey} onClick={onLayer} onDragStart={e => e.preventDefault()}>
     <p id="jump-help" hidden>{l('help')}</p>
@@ -119,8 +121,8 @@ export function QuickJump({ language, route, press, onClose }: { language: Local
       <g className="jump-ring">{sections.map((_, i) => link(i, -1))}</g>
       <g className="jump-hub" aria-hidden="true" onClick={e => { if (shown && !swallow.current) { e.stopPropagation(); go(shown.href); } }}>
         <circle r={size.hub}/>
-        {shown ? <><text className="jump-count" y={touch ? 0 : 8} fontSize={radius < 200 ? 36 : 44}>{shown.n}</text><text className="jump-note" y={touch ? 20 : 32} fontSize="13">{shown.note}</text>{touch && <text className="jump-open" y="42" fontSize="13">{l('open')}</text>}</>
-          : <><text className="jump-ask" y={touch ? 6 : 0} fontSize={radius < 200 ? 20 : 24}>{l('ask')}</text>{!touch && <text className="jump-note" y="24" fontSize="13">{l('key')}</text>}</>}
+        {shown ? <><text className="jump-count" y={big ? touch ? 0 : 8 : roomy && touch ? -4 : roomy ? 4 : 0} fontSize={big ? 40 : roomy ? 28 : 22}>{shown.n}</text><text className="jump-note" y={big ? touch ? 20 : 32 : roomy && touch ? 12 : roomy ? 18 : 13} fontSize={small}>{shown.note}</text>{touch && roomy && <text className="jump-open" y={big ? 42 : 29} fontSize={small}>{l('open')}</text>}</>
+          : <><text className="jump-ask" y={touch || !big ? 5 : 0} fontSize={big ? 24 : roomy ? 17 : 13}>{l('ask')}</text>{!touch && big && <text className="jump-note" y="24" fontSize={small}>{l('key')}</text>}</>}
       </g>
     </svg>
     <button type="button" className="jump-close" onClick={e => { e.stopPropagation(); onClose(); }}>{l('close')}</button>

@@ -14,7 +14,8 @@
 // BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 // AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 // OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-export type JumpEntry = { name: string; href: string; n: number; note: string };
+// `short` stands in on the ring where the name does not fit.
+export type JumpEntry = { name: string; short?: string; href: string; n: number; note: string };
 export type JumpSection = JumpEntry & { tags: JumpEntry[] };
 // `item` is the section, `tag` one of its tags; -1 is none. `out` says the section's second ring is open.
 export type Aim = { item: number; tag: number; out: boolean };
@@ -26,23 +27,61 @@ export const TAU = Math.PI * 2;
 export const gap = 6;
 export const wrap = (a: number) => a - TAU * Math.round(a / TAU);
 
-// The wheel fits the smaller side of the window with 8px to spare, up to 448px across.
+// Clear space on every side of the open wheel, second ring included.
+export const margin = 16;
+// The wheel fits the smaller side of the window inside that margin, up to 496px across. The second ring is deep enough for a level
+// label at three o'clock, where the ring is only as wide as it is deep.
 export function sizeFor(width: number, height: number): Size {
-  const radius = Math.floor(Math.min(224, (Math.min(width, height) - 16) / 2)), thick = radius < 200 ? 36 : 40, outer = radius - thick - gap, hub = Math.round(outer * .46);
-  return { radius, hub, ring: [hub + gap, outer], band: [outer + gap, radius], font: radius < 200 ? 13 : 14 };
+  const radius = Math.floor(Math.min(248, Math.min(width, height) / 2 - margin)), deep = radius < 160 ? 58 : radius < 200 ? 66 : 84, outer = radius - deep - gap, hub = Math.round(outer * (radius < 200 ? .4 : .48));
+  return { radius, hub, ring: [hub + gap, outer], band: [outer + gap, radius], font: radius < 200 ? 12 : 14 };
 }
 // Beside the button that was pressed, moved in until the whole wheel is on screen. Without a button: the middle.
 export function placeFor(width: number, height: number, radius: number, near?: { x: number; y: number }) {
-  const fit = (v: number, side: number) => Math.min(Math.max(v, radius + 8), Math.max(side - radius - 8, side / 2));
+  const fit = (v: number, side: number) => Math.min(Math.max(v, radius + margin), Math.max(side - radius - margin, side / 2));
   return near ? { x: fit(near.x - radius - 32, width), y: fit(near.y, height) } : { x: width / 2, y: height / 2 };
 }
 
 export const middle = (i: number, count: number) => (i * TAU) / count;
-// The second ring: one cell per tag, as wide as its label needs (`widths`), side by side and centred on the section.
-export function fan(center: number, widths: number[], radius: number): Cell[] {
-  const wide = widths.map(w => Math.max(44, w + 24) + gap), total = wide.reduce((a, b) => a + b, 0), scale = Math.min(1, (TAU * radius) / total) / radius;
-  let at = center - (total * scale) / 2;
-  return wide.map(w => { const from = at; at += w * scale; return { from, to: at }; });
+// Labels are always level. A name goes on one line, else on two, else its short form; `measure` gives a text's width in pixels.
+export type Label = { lines: string[]; w: number; h: number; short?: boolean };
+const words = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter('zh', { granularity: 'word' }) : undefined;
+// The most even break: between words, and never leaving a line empty.
+export function twoLines(name: string): string[] {
+  const cuts = /[a-z] /i.test(name) ? [...name.matchAll(/ /g)].map(c => c.index) : words ? [...words.segment(name)].map(c => c.index).slice(1) : [Math.ceil(name.length / 2)];
+  if (!cuts.length || !/ |[\u4e00-\u9fff]/.test(name)) return [name];
+  const at = cuts.reduce((a, b) => Math.abs(b - name.length / 2) < Math.abs(a - name.length / 2) ? b : a);
+  return [name.slice(0, at).trim(), name.slice(at).trim()];
+}
+export const lineHeight = 1.2;
+export function labelsOf({ name, short }: Pick<JumpEntry, 'name' | 'short'>, font: number, measure: (text: string) => number): Label[] {
+  return [[name], twoLines(name), ...(short ? [[short]] : [])].map((lines, i) => ({ lines, w: Math.max(...lines.map(measure)), h: lines.length * font * lineHeight, short: i > 1 }));
+}
+// The first label whose level box stays inside the segment, and the distance from the centre it sits at.
+export function fitLabel(cell: Cell, [inner, outer]: [number, number], labels: Label[]): { label: Label; x: number; y: number; fits: boolean } {
+  const a = (cell.from + cell.to) / 2, mid = (inner + outer) / 2, put = (label: Label, r: number, fits: boolean) => ({ label, x: Math.sin(a) * r, y: -Math.cos(a) * r, fits });
+  for (const label of labels) for (const off of [0, 2, -2, 4, -4, 6, -6, 8, -8, 12, -12]) {
+    const at = put(label, mid + off, true);
+    if ([-1, 1].every(i => [-1, 1].every(j => { const x = at.x + i * label.w / 2, y = at.y + j * label.h / 2, r = Math.hypot(x, y);
+      return r <= outer - 2 && r >= inner + 2 && (Math.abs(wrap(Math.atan2(x, -y) - a)) < (cell.to - cell.from) / 2 - (gap / 2 + 2) / r); }))) return at;
+  }
+  return put(labels.at(-1)!, mid, false);
+}
+// The second ring: one cell per tag, side by side and centred on the section, each at least 44px along the ring. How wide a cell must
+// be for its level label depends on where it lands, so cells start narrow and those whose label does not fit grow, a little a round.
+// Short forms are used only when the full names cannot all fit.
+export function fan(center: number, tags: Label[][], band: [number, number]): Cell[] {
+  const full = grow(center, tags.map(labels => labels.filter(l => !l.short)), band);
+  return full.every((c, i) => fitLabel(c, band, tags[i].filter(l => !l.short)).fits) ? full : grow(center, tags, band);
+}
+function grow(center: number, tags: Label[][], band: [number, number]): Cell[] {
+  const radius = (band[0] + band[1]) / 2, wide = tags.map(() => 44 + gap), full = TAU * radius;
+  for (let round = 0; ; round++) {
+    const total = wide.reduce((a, b) => a + b, 0), scale = Math.min(1, full / total) / radius;
+    let at = center - (total * scale) / 2;
+    const cells = wide.map(w => { const from = at; at += w * scale; return { from, to: at }; }), tight = cells.flatMap((c, i) => fitLabel(c, band, tags[i]).fits ? [] : [i]);
+    if (!tight.length || total >= full || round > 40) return cells;
+    for (const i of tight) wide[i] = Math.min(wide[i] + 4, 130);
+  }
 }
 
 // What a pointer at angle `a`, distance `r` points at. Going past the middle of a section opens its second ring; the open ring stays
@@ -73,9 +112,4 @@ export function piece({ from, to }: Cell, [inner, outer]: [number, number], corn
   const i = gap / 2 / inner, o = gap / 2 / outer, ci = corner / inner, co = corner / outer, large = to - from > Math.PI ? 1 : 0;
   return `M${xy(from + o + co, outer)}A${outer} ${outer} 0 ${large} 1 ${xy(to - o - co, outer)}Q${xy(to - o, outer)} ${xy(to - o, outer - corner)}L${xy(to - i, inner + corner)}Q${xy(to - i, inner)} ${xy(to - i - ci, inner)}`
     + `A${inner} ${inner} 0 ${large} 0 ${xy(from + i + ci, inner)}Q${xy(from + i, inner)} ${xy(from + i, inner + corner)}L${xy(from + o, outer - corner)}Q${xy(from + o, outer)} ${xy(from + o + co, outer)}Z`;
-}
-// The line a label sits on, always read left to right: below the centre it runs the other way round.
-export function labelArc(center: number, radius: number, font: number) {
-  const under = Math.cos(center) < -.01, r = radius + (under ? .35 : -.35) * font, half = Math.PI * .45;
-  return `M${xy(center + (under ? half : -half), r)}A${r} ${r} 0 0 ${under ? 0 : 1} ${xy(center + (under ? -half : half), r)}`;
 }

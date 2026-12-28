@@ -21,8 +21,8 @@ test('press, drag to a tag and release goes there, and the page lists what the c
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto('/zh'); await ready(page);
   const b = await page.locator('.site-jump').boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down();
   await expect(page.locator('.jump-ask')).toHaveText('去哪里？');
-  await page.mouse.move(...await at(page, 120, .5), { steps: 4 }); await expect(page.locator('.jump-band')).toHaveCount(0);
-  await page.mouse.move(...await at(page, 120, .72), { steps: 4 }); await expect(page.locator('.jump-band a')).toHaveCount(7);
+  await page.mouse.move(...await at(page, 120, .42), { steps: 4 }); await expect(page.locator('.jump-band')).toHaveCount(0);
+  await page.mouse.move(...await at(page, 120, .6), { steps: 4 }); await expect(page.locator('.jump-band a')).toHaveCount(7);
   await page.mouse.move(...await at(page, 120, .9), { steps: 4 });
   const tag = page.locator('.jump-band [data-on=true]'); await expect(tag).toHaveCount(1); const href = await tag.getAttribute('href'), n = await count(page).textContent();
   expect(href).toMatch(/^\/zh\/browse\/design-motion\?type=/);
@@ -86,4 +86,22 @@ test('the button keeps clear of the content, the search field, Feedback, the ver
     expect(await over(chrome), `${route} ${width}`).toEqual([]);
     if (route !== '/') { await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); expect(await over(`${chrome},.site-footer :is(a,p,b,h2,button)`), `${route} ${width} footer`).toEqual([]); } }
   await page.goto('/lab/canvas'); await expect(page.locator('.lc-app')).toBeVisible(); await expect(page.locator('.site-jump')).toHaveCount(0);
+});
+
+// Every label is level and inside its own segment with the real fonts, and the wheel keeps 16px clear with either ring open.
+test('labels read level inside their segments, and the open wheel keeps 16px from every edge', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });// so positions are final at once
+  for (const [width, height] of [[320, 568], [360, 740], [390, 844], [844, 390], [1024, 768], [1440, 900]]) for (const route of ['/skills', '/zh/skills']) {
+    await page.setViewportSize({ width, height }); await page.goto(route); await ready(page); await page.locator('.site-jump').click(); await expect(wheel(page)).toBeVisible();
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press(i ? 'ArrowUp' : 'Home'); if (i) await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowDown'); await expect(page.locator(`[data-at="${i},0"]`)).toBeFocused();
+      const bad = await page.evaluate(() => [...document.querySelectorAll('.jump-item')].flatMap(a => { const path = a.querySelector('path'), text = a.querySelector('text'), b = path.getBoundingClientRect(), out = [];
+        if (b.left < 15.9 || b.top < 15.9 || b.right > innerWidth - 15.9 || b.bottom > innerHeight - 15.9) out.push(`${text.textContent}: edge`);
+        if (text.querySelector('textPath') || text.getAttribute('transform')) out.push(`${text.textContent}: turned`);
+        for (const line of text.querySelectorAll('tspan')) { const n = line.getNumberOfChars(), y = line.getStartPositionOfChar(0).y, size = parseFloat(getComputedStyle(line).fontSize);
+          if (![line.getStartPositionOfChar(0).x, line.getEndPositionOfChar(n - 1).x].every(x => [y, y - size * .7].every(y => path.isPointInFill(new DOMPoint(x, y))))) out.push(`${line.textContent}: outside`); }
+        return out; }));
+      expect(bad, `${route} ${width}x${height} section ${i}`).toEqual([]);
+    }
+  }
 });
