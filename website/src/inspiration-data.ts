@@ -17439,6 +17439,11 @@ export const inspirationItems = [
   },
   {
     "id": "x-punpuninuhime-007543",
+    "translations": {
+      "en": {
+        "status": "draft"
+      }
+    },
     "name": "Seat Battle: Dog Princess vs the Class Rep",
     "category": "practice",
     "tag": "Animation",
