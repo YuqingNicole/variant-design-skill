@@ -69,7 +69,7 @@ details[open]::details-content{height:auto;opacity:1}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-group(*){animation-duration:var(--dur-slow);animation-timing-function:var(--ease-out)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base)}
-.vt-cross::view-transition-old(root),::view-transition-old(bar):only-child{animation-duration:70ms}.vt-cross::view-transition-new(root){animation-delay:50ms}
+.vt-cross::view-transition-old(root),::view-transition-old(bar):only-child,::view-transition-old(tab):only-child,::view-transition-old(dot):only-child{animation-duration:70ms}.vt-cross::view-transition-new(root){animation-delay:50ms}
 .vt-cross .site-nav{view-transition-name:nav}.vt-cross .insp-bar{view-transition-name:bar}.vt-cross .site-tabbar{view-transition-name:dock}
 .vt-cross :is(.insp-pills,.collection-strip) a[aria-current=page]::after{view-transition-name:tab}
 .vt-cross .site-tabbar a[aria-current=page]::after{view-transition-name:dot}
