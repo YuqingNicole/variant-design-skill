@@ -1,8 +1,521 @@
 {
-  "updatedAt": "2026-12-27T02:17:35.916Z",
+  "updatedAt": "2026-12-28T01:01:17.483Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
+    {
+      "id": "2129942935399735495",
+      "url": "https://x.com/NYXEN_77/status/2129942935399735495",
+      "handle": "NYXEN_77",
+      "author": "NYXEN\n@NYXEN_77\n·\nDec 7",
+      "publishedAt": "2026-12-07T14:15:42.000Z",
+      "likes": 149,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-28",
+      "status": "rejected",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 26/40 → reject. Weakest: idea 3 (Two women and a mushroom creature explore a root-walled portrait gallery where a dark figure seems to appear in an empty frame; an intriguing mystery, but no clear twist or payoff is visible.); completeness 3 (The shots are cut and ordered in one location, from entering to facing the frame, but this is episode 7 and it appears to end on the open question of who the painted man is.)",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": 26,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "Two women and a mushroom creature explore a root-walled portrait gallery where a dark figure seems to appear in an empty frame; an intriguing mystery, but no clear twist or payoff is visible."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "The shots are cut and ordered in one location, from entering to facing the frame, but this is episode 7 and it appears to end on the open question of who the painted man is."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Costumes, candlelight, gold frames and the root-covered set stay consistent across wide shots and close-ups, with no obvious warping."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The glitter mushroom with a cracked porcelain mask is distinctive, but the gothic fairy-tale look and the blue-dressed blonde Alice feel familiar."
+          },
+          "shareability": {
+            "score": 3,
+            "reason": "The mood and the mushroom creature are attractive, but there is no visible laugh or standalone surprise for someone who does not follow the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2134889094891307146",
+      "url": "https://x.com/bigoma_x/status/2134889094891307146",
+      "handle": "bigoma_x",
+      "author": "big oma\n@bigoma_x\n·\nDec 21",
+      "publishedAt": "2026-12-21T05:49:59.000Z",
+      "likes": 2945,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-21",
+      "status": "review",
+      "group": "weekly",
+      "reason": "Score 31/40 → review. Weakest: originality 3 (The characters seem to be the author's own, but the glossy anime look is close to a model's stock style and the joke is well worn.); idea 4 (A clear gag with a payoff: she attacks the couple in the bed as cheaters, then finds her partner downstairs with tea and an older couple coming out in nightwear; the joke itself is a familiar one.)",
+      "draft": {
+        "id": "x-bigoma_x-307146",
+        "name": "Cheating Misunderstanding",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/bigoma_x/status/2134889094891307146",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：她以为抓到伴侣出轨，冲进卧室就打，结果床上的是一对老夫妇，愤怒瞬间变成尴尬。 素材：①被子下露出的脚；②穿黑皮衣的短发女子抡起枕头打向被子里的人；③她跑下旋转楼梯，撞见端着茶盘的黑衣男子；④穿睡袍的老先生和穿睡裙的老太太站在栏杆边；⑤她捂脸，男子端茶微笑。 手法：先用脚部特写和盖住的被子藏起身份，再用楼下的男子揭开误会；结尾从两位老人肩后俯拍，把她的窘态放在画面中间。动漫画风、暖色斜光和固定服装让各镜头连贯。作者注明用 HappyWan 在 Mosscreate 上制作。",
+          "en": "Idea: She thinks she has caught her partner cheating and attacks the bed, but an older couple was in it, so rage turns to embarrassment. Elements: ① feet under a sheet; ② a woman in a black leather jacket swings a pillow; ③ downstairs she meets a man with a tea tray; ④ an older couple in nightwear at the railing; ⑤ she hides her face as he smiles. Technique: A feet close-up and covered bodies hide who is in bed until the man downstairs reveals the mistake; the last shot looks down over the couple's shoulders at her. Warm light and fixed outfits link the shots. Made with HappyWan on Mosscreate."
+        },
+        "application": {
+          "zh": "短剧反转笑点：先用局部特写藏住关键身份，再换一个空间揭晓，最后从受害者的视角拍主角的尴尬。",
+          "en": "Twist-based comedy shorts: hide the key identity in a close-up, reveal it in another room, then end on the victims' view of the culprit."
+        },
+        "publisher": "big oma (@bigoma_x)",
+        "kind": "social-post",
+        "designer": "big oma",
+        "checkedAt": "2026-12-28",
+        "addedAt": "2026-12-28T01:01:17.483Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2134889094891307146",
+          "author": "big oma",
+          "handle": "bigoma_x",
+          "date": "2026-12-21",
+          "lang": "en",
+          "text": "CHEATING MISUNDERSTANDING.\n\nmade with HappyWan on Mosscreate.\n\natp, i might have to give Seedance 2.5 a break for a while.\n\nnever thought HappyWan could pull this off fr 😹",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A clear gag with a payoff: she attacks the couple in the bed as cheaters, then finds her partner downstairs with tea and an older couple coming out in nightwear; the joke itself is a familiar one."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "Setup, attack, reveal and embarrassed ending are all there in ordered shots, and it stands alone as a short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Faces, outfits, the staircase hall and the warm low light hold across the frames with no visible warping; motion and sound cannot be judged from stills."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The characters seem to be the author's own, but the glossy anime look is close to a model's stock style and the joke is well worn."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone gets the misunderstanding and the embarrassment without any insider knowledge."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2136332723472007543",
+      "url": "https://x.com/PUNPUNinuhime/status/2136332723472007543",
+      "handle": "PUNPUNinuhime",
+      "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art\n@PUNPUNinuhime\n·\nDec 25",
+      "publishedAt": "2026-12-25T05:26:27.000Z",
+      "likes": 57,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-28",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 31/40 → review. Weakest: originality 3 (The helmeted dog-princess is the author's own recurring character, but the class rep and the golden-hour classroom are close to stock anime.); idea 4 (A petty fight over the one free window seat is staged as a full anime battle, and it ends with the winner simply napping on the desk.)",
+      "draft": {
+        "id": "x-punpuninuhime-007543",
+        "name": "Seat Battle: Dog Princess vs the Class Rep",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/PUNPUNinuhime/status/2136332723472007543",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把放学后抢窗边最后一排座位这件小事，拍成一场热血动画对决。 素材：夕阳下的教室里，戴猫耳头盔、穿爪印堆堆袜的犬姬挥着扫帚进攻，戴眼镜的学级委员长举起椅子挡住，毫发无伤；随后出现“还剩3步”的倒数，桌椅漫天飞起，最后她趴在课桌上睡着。 手法：用粗黑大字“受”“無傷”和倒数数字当招式字幕，配合脚部特写与桌椅腾空的大远景切换；全片统一橙色逆光，结尾落到安静的睡姿，与前面的打斗形成反差。",
+          "en": "Idea: Turn the small matter of grabbing the back window seat after school into a full-blooded anime duel. Elements: In a sunset classroom, the dog princess, in a cat-eared helmet and paw-print slouch socks, attacks with a broom; the class rep in glasses blocks with a chair, unhurt. A \"3 steps left\" countdown follows, desks and chairs fly, and she ends up asleep on the desk. Technique: Heavy black kanji and a countdown numeral act as move captions, cut between a foot close-up and a wide shot of airborne desks; one orange backlight holds throughout, and the quiet nap contrasts with the fight."
+        },
+        "application": {
+          "zh": "搞笑动画短片：用格斗片的大字幕和倒数来拍一件日常小事，再用一个安静的画面收尾。",
+          "en": "Comic animated shorts: give an everyday squabble fight-scene title cards and a countdown, then end on one quiet shot."
+        },
+        "publisher": "🐶ぷんぷん犬姫🐶｜AI Video & Art (@PUNPUNinuhime)",
+        "kind": "social-post",
+        "designer": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
+        "checkedAt": "2026-12-28",
+        "addedAt": "2026-12-28T01:01:17.483Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2136332723472007543",
+          "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
+          "handle": "PUNPUNinuhime",
+          "date": "2026-12-25",
+          "lang": "ja",
+          "text": "窓際のいちばん後ろの席って欲しがる人いたよね( >_<)\n先に座った人のものなんてあったら…♡\n\n                席替えバトル🐾\n\n放課後の教室に空席はひとつだけ(⊙⊙)\nぷんぷん犬姫 vs 絶対に動じない学級委員長👓…",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 31,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A petty fight over the one free window seat is staged as a full anime battle, and it ends with the winner simply napping on the desk."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The frames run from clash to unhurt rival, a 'three steps left' countdown, a room of flying desks and a quiet ending at the seat, so it reads as a self-contained short."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The sunset classroom, the line work and the girl's cat-eared helmet and paw-print socks stay consistent, and the bold kanji cards are clean; motion cannot be checked from stills."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The helmeted dog-princess is the author's own recurring character, but the class rep and the golden-hour classroom are close to stock anime."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Anyone who wanted the back window seat at school gets the joke at once, though the title cards are in Japanese."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2136713401745416553",
+      "url": "https://x.com/Sen_Jyu00/status/2136713401745416553",
+      "handle": "Sen_Jyu00",
+      "author": "『占獣』-SenJyu- by Manabu\n@Sen_Jyu00\n·\nDec 26",
+      "publishedAt": "2026-12-26T06:39:07.000Z",
+      "likes": 419,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-21",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo, out-of-scope: The post is a step-by-step workflow breakdown (Suno, Grok Imagine, Midjourney), and the video is a labelled BEFORE/AFTER comparison of the 3D mannequin previz and the anime render with tool names on screen, not a finished music video.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo",
+          "out-of-scope"
+        ],
+        "scores": {},
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2136750393455722923",
+      "url": "https://x.com/mikky_8080/status/2136750393455722923",
+      "handle": "mikky_8080",
+      "author": "みっきー｜Wonders of Fairy\n@mikky_8080\n·\nDec 26",
+      "publishedAt": "2026-12-26T09:06:07.000Z",
+      "likes": 165,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-21",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto promo: The post is a workflow breakdown (Bible data into Claude, translation, Higgsfield, an automated pipeline, about 900,000 yen for a 3h10m anime) that sells the process and its low cost rather than presenting a story, and the frames look like excerpts from that long Bible adaptation, not a self-contained short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2136774468597059964",
+      "url": "https://x.com/The_3spy_Studio/status/2136774468597059964",
+      "handle": "The_3spy_Studio",
+      "author": "Jeff.Studio\n@The_3spy_Studio\n·\nDec 26",
+      "publishedAt": "2026-12-26T10:41:47.000Z",
+      "likes": 351,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(\"made with\" OR \"created with\" OR \"made using\" OR \"made in\") (sora OR veo OR kling OR runway OR hailuo OR pika OR midjourney OR seedance) (\"short film\" OR short OR story OR animation OR \"music video\" OR episode) -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:300 since:2026-12-21",
+      "status": "review",
+      "group": "weekly",
+      "reason": "Score 29/40 → review. Weakest: idea 3 (A lone swordfighter who came to bring someone back faces a red armoured giant: clear and dramatic, but a familiar duel premise with no visible twist.); originality 3 (The character and giant are not tied to any franchise I can identify, but the look is a familiar samurai-anime style.)",
+      "draft": {
+        "id": "x-the_3spy_studio-059964",
+        "name": "Little One, Why Do You Stand?",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/The_3spy_Studio/status/2136774468597059964",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：一名孤身剑客为带回某个人，迎战高大如塔的红甲巨人。 素材：黑色长辫、红衣白裤的剑客，金色草原，锈红色的巨型盔甲。①剑客说明来意 ②倒在草丛中 ③眼中映出巨人与红色交叉光痕 ④盔甲头部出现炽热斩痕 ⑤乌云下双手握刀 ⑥无头巨人立在光束中，剑客蹲伏在前。 手法：作者注明用 Kling 4.5 制作，花费 10 美元；以眼部特写、低角度和大远景交替突出体型悬殊，天色由晴转阴再透出阳光，对应战斗的起落。",
+          "en": "Idea: A lone swordfighter who came to bring someone back takes on a towering red armoured giant. Elements: A black-braided fighter in red, golden grassland, a huge rust-red suit of armour. ① states the goal ② lies in the grass ③ an eye reflects the giant and a red cross ④ a glowing slash on the helmet ⑤ grips the sword under dark clouds ⑥ crouches before the headless giant in sunbeams. Technique: Made with Kling 4.5 for $10, per the author; eye close-ups, low angles and wide shots stress the scale gap, while the sky goes from clear to stormy to sunlit with the fight."
+        },
+        "application": {
+          "zh": "动作短片分镜：用眼中倒影先交代巨大的对手，再切到大远景揭示体型差距，并让天色随战局变化。",
+          "en": "Action short storyboards: show the huge foe as a reflection in an eye, reveal its scale in a wide shot, and let the sky track the fight."
+        },
+        "publisher": "Jeff.Studio (@The_3spy_Studio)",
+        "kind": "social-post",
+        "designer": "Jeff.Studio",
+        "checkedAt": "2026-12-28",
+        "addedAt": "2026-12-28T01:01:17.483Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2136774468597059964",
+          "author": "Jeff.Studio",
+          "handle": "The_3spy_Studio",
+          "date": "2026-12-26",
+          "lang": "en",
+          "text": "I'm begging you, give me 45 seconds.\n\nThis is the best animation I've ever made, and I need to know what you think.\n\nMade with Kling 4.5. 10$ to make.",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 29,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 3,
+            "reason": "A lone swordfighter who came to bring someone back faces a red armoured giant: clear and dramatic, but a familiar duel premise with no visible twist."
+          },
+          "completeness": {
+            "score": 4,
+            "reason": "The frames run from a stated goal through a knockdown and a strike to a quiet aftermath with the giant headless, so it reads as a cut scene with an ending, though who is being brought back is not shown."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The braid, red robe and grassland stay consistent across close-up, low-angle, action and wide shots, and the light shifts with the story; motion and sound cannot be checked from stills."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The character and giant are not tied to any franchise I can identify, but the look is a familiar samurai-anime style."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "A small fighter against a towering giant is easy to grasp without context, and the final wide shot is striking."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2136827248976056715",
+      "url": "https://x.com/ikeuekeu897270/status/2136827248976056715",
+      "handle": "ikeuekeu897270",
+      "author": "웃고 / 웃고웃으면복이온다\n@ikeuekeu897270\n·\nDec 26",
+      "publishedAt": "2026-12-26T14:11:31.000Z",
+      "likes": 511,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-21",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto not-original: The post is a commentary on an overseas creator's viral 3-hour AI Bible anime, asking why that creator chose a Japanese anime style, so the poster is sharing someone else's video rather than their own work.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2137046770006036961",
+      "url": "https://x.com/hotahotasa45082/status/2137046770006036961",
+      "handle": "hotahotasa45082",
+      "author": "ちゃんほた🌸\n@hotahotasa45082\n·\n20h",
+      "publishedAt": "2026-12-27T04:43:49.000Z",
+      "likes": 614,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-21",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto not-original, promo: The poster reacts to the clip as a shocking example of AI-made video and voices worry for Japan's anime industry without claiming to have made it, so the author cannot be confirmed, and every frame carries a large \"HIGGSFIELD KLING 4.5\" badge that marks it as a tool and model showcase.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "not-original",
+          "promo"
+        ],
+        "scores": {},
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2137125336278093880",
+      "url": "https://x.com/guochen622/status/2137125336278093880",
+      "handle": "guochen622",
+      "author": "投喂猫\n@guochen622\n·\n15h",
+      "publishedAt": "2026-12-27T09:56:00.000Z",
+      "likes": 1249,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(AIアニメ OR AIショートフィルム OR AI短編 OR AI映画 OR AIショートアニメ OR AI自主制作 OR AIアニメーション) (作りました OR 新作 OR オリジナル OR 完成 OR 第1話 OR 公開 OR 受賞) -アプリ -codex -プロンプト -filter:replies -filter:quote -repos -github -prompt -prompts -tutorial -course -giveaway -trailer -\"who made\" -credit -fanart -fanmade -vs -#ad -sponsored -#dreaminacpp -masterpiece -\"early access\" -workflow -#dreaminadramastudio filter:videos min_faves:150 since:2026-12-21",
+      "status": "rejected",
+      "group": "weekly",
+      "reason": "Veto out-of-scope, not-original: The frames show a screen-shared talk about coding agents with a webcam speaker and bilingual subtitles, reposted by someone recommending another person's interview; it is an educational recording with no generative AI footage, not a creative AI short.",
+      "screening": {
+        "rubric": "video",
+        "band": "reject",
+        "total": null,
+        "max": 40,
+        "vetoes": [
+          "out-of-scope",
+          "not-original"
+        ],
+        "scores": {},
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "2137237051431104969",
+      "url": "https://x.com/MetacoGen/status/2137237051431104969",
+      "handle": "MetacoGen",
+      "author": "MΞTΛCO\n@MetacoGen\n·\n7h",
+      "publishedAt": "2026-12-27T17:19:55.000Z",
+      "likes": 265,
+      "views": 0,
+      "capturedAt": "2026-12-28T01:00:21.538Z",
+      "query": "(from:Andrew_McGivern OR from:KodogaAnimation OR from:GlennHasABeard OR from:NYXEN_77 OR from:byaiden_vu OR from:MarcoMagarioAI OR from:PJaccetturo OR from:documenteray OR from:NemPerez OR from:JossMonzoni OR from:k_matsumaru OR from:PUNPUNinuhime OR from:CharlieDFilm OR from:xinxuai OR from:akuai33 OR from:MetacoGen OR from:DiDi_OKK OR from:karim_yourself OR from:rgaudetteai OR from:Kavanthekid OR from:mikejmitch) -filter:replies -filter:quote filter:videos min_faves:50 since:2026-11-28",
+      "status": "review",
+      "watched": true,
+      "group": "authors",
+      "reason": "Score 30/40 → review. Weakest: completeness 3 (Cut shots move from high-rise action to a quiet face-to-face and a grin, but it may be a scene from the running NOOK series and a full ending cannot be confirmed.); idea 4 (A crush distracts a tough, spiky-jacketed crew member mid-mission: a clear, relatable contrast, though the frames show no strong twist.)",
+      "draft": {
+        "id": "x-metacogen-104969",
+        "name": "NOOK: A Crush in Mid-Mission",
+        "category": "practice",
+        "tag": "Animation",
+        "url": "https://x.com/MetacoGen/status/2137237051431104969",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：任务正紧张，心里却只想着暗恋对象，让硬汉外表和藏不住的心动形成反差。 素材：紫色狼形角色戴墨镜、穿带刺的 NOOK 外套，与穿白色上衣的花豹同在高楼工地；先是红色钢梁上的奔跑和近身动作，还有一个绿色条纹的壮硕角色，随后两人在天台相对，紫色角色露出傻笑。 手法：前段用低机位、前景遮挡和动态模糊制造速度，后段换成暖色天空下的过肩镜头和面部特写，让节奏慢下来，把笑点交给滑下的墨镜和表情；角色的轮廓、服装和紫色轮廓光在各镜头间保持一致。",
+          "en": "Idea: Mid-mission, all you can think about is your crush; a tough exterior plays against feelings that won't stay hidden. Elements: A purple wolf-like character in shades and a spiked NOOK jacket, and a leopard in a white top, on a high-rise site; running and close action on a red girder, a bulky green-striped figure, then a rooftop face-to-face and a goofy grin. Technique: Low angles, foreground blocking and motion blur build speed; a warm over-the-shoulder shot and close-up then slow it down, leaving the gag to slipped shades and expression. Silhouettes, outfits and purple rim light stay consistent."
+        },
+        "application": {
+          "zh": "角色动画短片：先用快速动作镜头积累紧张感，再切到安静的面部特写，让表情完成笑点。",
+          "en": "Character-led animated shorts: build tension with fast action shots, then cut to a quiet close-up and let the expression land the joke."
+        },
+        "publisher": "MΞTΛCO (@MetacoGen)",
+        "kind": "social-post",
+        "designer": "MΞTΛCO",
+        "checkedAt": "2026-12-28",
+        "addedAt": "2026-12-28T01:01:17.483Z",
+        "verification": "public-post",
+        "mobile": "not-tested",
+        "post": {
+          "id": "2137237051431104969",
+          "author": "MΞTΛCO",
+          "handle": "MetacoGen",
+          "date": "2026-12-27",
+          "lang": "en",
+          "text": "When you're on a mission but your crush is on your mind",
+          "hasMedia": true
+        },
+        "ai": true
+      },
+      "screening": {
+        "rubric": "video",
+        "band": "review",
+        "total": 30,
+        "max": 40,
+        "vetoes": [],
+        "scores": {
+          "idea": {
+            "score": 4,
+            "reason": "A crush distracts a tough, spiky-jacketed crew member mid-mission: a clear, relatable contrast, though the frames show no strong twist."
+          },
+          "completeness": {
+            "score": 3,
+            "reason": "Cut shots move from high-rise action to a quiet face-to-face and a grin, but it may be a scene from the running NOOK series and a full ending cannot be confirmed."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The purple character, the leopard and the painterly 3D look hold across shots with directed lighting; some fast-action frames are blurred and hard to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "The author's own NOOK cast, with distinctive chunky shapes and streetwear, though the stylised 3D animation look is familiar."
+          },
+          "shareability": {
+            "score": 4,
+            "reason": "Being distracted by a crush at the worst moment is instantly understood, and the goofy grin sells it without knowing the series."
+          }
+        },
+        "ai": {
+          "generated": true,
+          "humanChoices": true
+        },
+        "at": "2026-12-28T01:01:17.483Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
     {
       "id": "2129201012552708604",
       "url": "https://x.com/PUNPUNinuhime/status/2129201012552708604",
