@@ -51,8 +51,9 @@ async function stop(child, profile, guard) {
 // No `finally` runs when this process is killed, and Chrome, in its own group, lived on: three were found on 2026-12-28, up to three
 // days old, from captures and test runs stopped half-way. So a small shell waits on a pipe only this process holds. However this
 // process ends (a signal, SIGKILL included, a crash, process.exit), the pipe closes and the shell does what `stop` would have done.
-const GUARD = `trap '' HUP INT TERM; read line; kill -KILL -- "-$1" 2>/dev/null; n=0
-while [ $n -lt 50 ] && kill -0 -- "-$1" 2>/dev/null; do sleep 0.1; n=$((n+1)); done; rm -rf -- "$2"`;
+// No `--` before the group: dash, Ubuntu's /bin/sh, does not take it.
+const GUARD = `trap '' HUP INT TERM; read line; kill -KILL "-$1" 2>/dev/null; n=0
+while [ $n -lt 50 ] && kill -0 "-$1" 2>/dev/null; do sleep 0.1; n=$((n+1)); done; rm -rf -- "$2"`;
 function guardian(child, profile) {
   if (!child.pid) return null;
   const guard = spawn('/bin/sh', ['-c', GUARD, 'site-capture-guard', String(child.pid), profile], { stdio: ['pipe', 'ignore', 'ignore'], detached: true });

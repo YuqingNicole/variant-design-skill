@@ -600,7 +600,7 @@ test('two pictures count as changed by the share of pixels that clearly differ',
 const recorded = async check => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'capture-test-')), log = path.join(dir, 'log'), wrapper = path.join(dir, 'chrome');
   await fs.writeFile(wrapper, `#!/bin/sh\necho "$$ $*" >> "${log}"\nexec "${chrome}" "$@"\n`, { mode: 0o755 });
-  const started = async () => (await fs.readFile(log, 'utf8').catch(() => '')).trim().split('\n').filter(Boolean).map(line => ({ pid: Number(line.split(' ')[0]), profile: / --user-data-dir=(\S+)/.exec(line)[1] }));
+  const started = async () => (await fs.readFile(log, 'utf8').catch(() => '')).trim().split('\n').filter(Boolean).map(line => ({ pid: Number(line.split(' ')[0]), profile: / --user-data-dir=(.*?\/site-capture-\w{6}) /.exec(line)[1] }));
   const left = async () => (await started()).filter(({ pid, profile }) => alive(-pid) || existsSync(profile));
   try { await check({ dir, wrapper, started, left }); } finally {
     for (const { pid, profile } of await started()) { try { process.kill(-pid, 'SIGKILL'); } catch {} await fs.rm(profile, { recursive: true, force: true, maxRetries: 3 }).catch(() => {}); }
