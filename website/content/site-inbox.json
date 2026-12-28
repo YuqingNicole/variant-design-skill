@@ -10704,7 +10704,214 @@
         "at": "2026-12-27T07:00:41.721Z"
       },
       "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "onepagelove-andikadevs-space",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/andika-dwi-saputra",
+      "link": "https://andikadevs.space/",
+      "title": "Andika Dwi Saputra",
+      "publishedAt": "2026-12-27T11:28:23.000Z",
+      "foundAt": "2026-12-28T07:00:20.959Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: originality 3 (The talking monogram is its own, but a cut-out portrait over a giant name, a pill nav and a cloud backdrop are familiar portfolio moves.); hierarchy 3 (The hero states the role and two actions at once, but the next two screens only repeat the name and portrait, with no work in view.)",
+      "draft": {
+        "id": "andikadevs",
+        "name": "Andika Dwi Saputra",
+        "category": "landing",
+        "tag": "Developer",
+        "url": "https://andikadevs.space/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把名字首字母“a”做成会说话的角色，让开发者作品集有自己的性格。 素材：首屏“Developer who ships systems.”与大号“a”角色 → 云层间升起巨大的“Andika Saputra” → 西装人像站到名字前，云朵遮住下缘；角色缩到左上角，说“Almost home time. For you. Not for me.” 手法：同一行标题用粗细两种字重对比；云朵、文字、人像分层叠放，被人像挡住的字母改为细描边；导航滚动后收成只有姓名和“Let's talk”的胶囊。",
+          "en": "Idea: Turn the initial “a” into a talking character so a developer portfolio has a personality. Elements: “Developer who ships systems.” beside a large “a” mascot → a giant “Andika Saputra” among clouds → a blazer portrait in front of the name, clouds covering its base; the mascot, now in the corner, says “Almost home time. For you. Not for me.” Technique: Bold and light weights contrast in the type; clouds, letters and portrait are layered, with hidden letters kept as thin outlines; the nav shrinks to a name and “Let's talk” pill."
+        },
+        "application": {
+          "zh": "个人作品集与个人品牌站：把首字母标志做成角色，滚动后缩到角落，用短句气泡继续陪读者往下看。",
+          "en": "Personal portfolios: turn your monogram into a character that shrinks into the corner on scroll and keeps talking in short bubbles."
+        },
+        "publisher": "Andika Dwi Saputra",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-28",
+        "addedAt": "2026-12-28T07:00:34.143Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://onepagelove.com/andika-dwi-saputra"
+      },
+      "draftPreview": {
+        "image": "https://andikadevs.space/og/en/home.png",
+        "title": "Andika Dwi Saputra (andikadevs) — Fullstack Developer & Software Engineer",
+        "description": "Andika Dwi Saputra (andikadevs), fullstack developer and software engineer in Indonesia. TypeScript, NestJS, Laravel, Next.js: SSO, internal tools, AI pipelines.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-28"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The letter 'a' becomes a wisecracking mascot living in a blue sky, shrinks into the corner logo and keeps commenting; the sky itself says little about shipping systems."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Controlled heavy/light type contrast, layered clouds and a clean portrait cut-out; the thin letter outlines crossing the face and the faint first speech bubble are less resolved."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The talking monogram is its own, but a cut-out portrait over a giant name, a pill nav and a cloud backdrop are familiar portfolio moves."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The hero states the role and two actions at once, but the next two screens only repeat the name and portrait, with no work in view."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Blue sky, white bold/light type, mono labels, pill controls and the mascot carry across all three screens as one system."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear takeaways: a monogram that turns into a talking guide, and letters that switch to outlines where the portrait covers them."
+          }
+        },
+        "at": "2026-12-28T07:00:34.143Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "minimalgallery-ourlifeswork-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/our-lifes-work/",
+      "link": "https://ourlifeswork.com/",
+      "title": "Our Life’s Work",
+      "publishedAt": "2026-12-28T03:57:04.000Z",
+      "foundAt": "2026-12-28T07:00:20.959Z",
+      "status": "rejected",
+      "reason": "Score 31/45 → reject. Weakest: concept 3 (Opening on a client's logo construction drawing and an engraved lion mark gives some character, but no single idea runs through the page; below the hero it is a standard studio portfolio.); originality 3 (The full-screen logo construction hero and the size-ladder tile are distinctive, but the logo wall, two-column case grid and gradient text highlights are familiar agency patterns.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Opening on a client's logo construction drawing and an engraved lion mark gives some character, but no single idea runs through the page; below the hero it is a standard studio portfolio."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Tight grotesque type, a steady grid and well-prepared case images, though the fixed lion logo touches the intro copy and the nav runs over the case-study images."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The full-screen logo construction hero and the size-ladder tile are distinctive, but the logo wall, two-column case grid and gradient text highlights are familiar agency patterns."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The intro says who they are, where they are and what results they claim, then clients and cases follow in a clear order; the first screen alone shows a client's name rather than the studio's."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One typeface, neutral greys and shared margins hold the screens together while the client work brings the colour; the blue-to-red gradient text is the one outlier."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "Two moves to take away: showing a logo through its construction lines and size ladder, and tagging client logos that have a case study."
+          }
+        },
+        "at": "2026-12-28T07:00:34.143Z"
+      },
+      "reviewedAt": "2026-12-28"
+    },
+    {
+      "id": "siiimple-folkkombucha-dk",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/folk-kombucha/",
+      "link": "https://www.folkkombucha.dk/",
+      "title": "Folk Kombucha",
+      "publishedAt": "2026-12-28T00:48:00.000Z",
+      "foundAt": "2026-12-28T07:00:20.959Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: craft 3 (Hairline grid, single blue ink and label-style type are controlled, but the floating \"Join rewards\" pill covers the Folk logo on the first screen and a carousel arrow on the third.); hierarchy 3 (The headline and bottom bar read at once, but a long, evenly weighted text column delays the products until the third screen.)",
+      "draft": {
+        "id": "folkkombucha",
+        "name": "Folk Kombucha",
+        "category": "landing",
+        "tag": "Commerce",
+        "url": "https://www.folkkombucha.dk/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把康普茶里的活菌当主角，让发酵的科学与手艺一眼可见。 素材：蓝色显微影像首屏 “REIMAGINING / THE CRAFT OF FERMENTATION” → 品牌故事 “ORGANIC, LIVING KOMBUCHA” 配接酒照片 → 蓝色标语条 “[AT FOLK, SCIENCE & TRADITION MEET]” → 四列瓶装产品。 手法：显微图统一染成品牌钴蓝，标题拆到左上与右下对角；顶部细线配 “℮ 240ml”，像瓶身标签；正文、导航与分栏线只用同一种蓝，彩色留给瓶标。",
+          "en": "Idea: Make the live culture in kombucha the hero, so the science and craft show at a glance. Elements: blue micrograph hero \"REIMAGINING / THE CRAFT OF FERMENTATION\" → story \"ORGANIC, LIVING KOMBUCHA\" with a pouring photo → blue ticker → four-column bottle grid. Technique: microscopy tinted brand cobalt; headline split across opposite corners; a hairline and \"℮ 240ml\" echo a bottle label; one blue for text and rules, other colours left to the labels."
+        },
+        "application": {
+          "zh": "食品饮料品牌官网：把产品的微观影像染成品牌色做首屏，再把瓶标上的容量、细线等元素搬进版面。",
+          "en": "Food and drink brand sites: tint a microscopic view of the product in the brand colour for the hero, then borrow label details like volume marks and rules."
+        },
+        "publisher": "Folk Kombucha",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-28",
+        "addedAt": "2026-12-28T07:00:34.143Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://siiimple.com/folk-kombucha/"
+      },
+      "draftPreview": {
+        "image": "https://www.folkkombucha.dk/cdn/shop/files/folkkombucha-meta-image.png?v=1788722791&width=1200",
+        "title": "Organic Raw Kombucha from Copenhagen | Folk Kombucha",
+        "description": "Contemporary Copenhagen brewery crafting organic, raw, unpasteurized kombucha using traditional fermentation techniques blended with science. Shop living tea beverages made with organic berries, herbs, and flowers.",
+        "lang": "en",
+        "width": 1200,
+        "height": 628,
+        "fetchedAt": "2026-12-28"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Living culture is the image: a full-screen blue micrograph of microbes sits behind \"Reimagining the craft of fermentation\", though the long story section carries the idea only in words."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Hairline grid, single blue ink and label-style type are controlled, but the floating \"Join rewards\" pill covers the Folk logo on the first screen and a carousel arrow on the third."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "Selling a drink with microscopy instead of a bottle or fruit shot, framed like a label with \"℮ 240ml\", is distinctive; the ruled grid, bracketed captions and ticker below are more familiar."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and bottom bar read at once, but a long, evenly weighted text column delays the products until the third screen."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One cobalt blue, one sans, thin rules and bracketed captions run from hero to ticker to product grid, with label colours as the only accents."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear takeaways: tint scientific imagery into the brand colour, and carry packaging label conventions into the page layout."
+          }
+        },
+        "at": "2026-12-28T07:00:34.143Z"
+      },
+      "reviewedAt": "2026-12-28"
     }
   ],
-  "updatedAt": "2026-12-27T07:00:41.721Z"
+  "updatedAt": "2026-12-28T07:00:34.143Z"
 }
