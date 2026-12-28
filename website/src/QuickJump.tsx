@@ -28,11 +28,14 @@ export function QuickJump({ language, route, press, onClose }: { language: Local
   const [touch, setTouch] = useState(press?.touch ?? false);
   const item = sections[aim.item], shown = item?.tags[aim.tag] ?? item;
   const { cells, labels } = useMemo(() => {
+    // Measured in the face the wheel is drawn in, which is the page's, not the body's.
     const pen = document.createElement('canvas').getContext('2d');
-    if (pen) pen.font = `500 ${size.font}px ${getComputedStyle(document.body).fontFamily}`;
+    if (pen) pen.font = `500 ${size.font}px ${getComputedStyle(document.querySelector('.content-page') ?? document.body).fontFamily}`;
     const measure = (text: string) => pen?.measureText(text).width ?? text.length * size.font, own = sections.map(s => [s, ...s.tags].map(e => labelsOf(e, size.font, measure)));
     return { labels: own, cells: own.map(([, ...tags], i) => fan(middle(i, sections.length), tags, size.band)) };
   }, [sections, size]);
+  // Opened before the web font arrived: measure again once it has.
+  useEffect(() => { if (document.fonts.status === 'loading') void document.fonts.ready.then(() => setView(v => ({ ...v }))); }, []);
   // The window listeners read the latest render through this.
   const now = useRef({ aim, size, place, cells }); now.current = { aim, size, place, cells };
   const point = (next: Aim) => { now.current.aim = next; setAim(next); };
@@ -44,8 +47,9 @@ export function QuickJump({ language, route, press, onClose }: { language: Local
     const overflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = overflow; };
   }, []);
+  // Before the next key can arrive, or a quick Enter would open the link the arrows just left.
   const moved = useRef(false);
-  useEffect(() => { if (moved.current) { moved.current = false; focus(aim); } }, [aim]);
+  useLayoutEffect(() => { if (moved.current) { moved.current = false; focus(aim); } }, [aim]);
 
   const go = (href: string) => { onClose(); location.assign(localePath(href, language)); };
   // `held` is the press in progress: the one that opened the wheel, or a later one on it. A press that travels chooses where it ends.
