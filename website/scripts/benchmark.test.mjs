@@ -12,7 +12,9 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [187, 54, 92]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [187, 54, 96]);
+  // The weekly X run of 2026-12-28 (#548): the seat-battle short accepted; the other three held shorts rejected on the owner's reasons, no veto expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-28 (review band, #548 weekly X run)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus, i.expected]), [['PUNPUNinuhime', 'video', 'accept', 'confirmed', undefined], ['MetacoGen', 'video', 'reject', 'confirmed', undefined], ['bigoma_x', 'video', 'reject', 'confirmed', undefined], ['The_3spy_Studio', 'video', 'reject', 'confirmed', undefined]]);
   // The weekly X run of 2026-12-27 (#533): the held fox-farmer short rejected by the owner on quality (unclear ending), so no veto is expected.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-27 (review band, #533 weekly X run)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus, i.expected]), [['iiamjeph', 'video', 'reject', 'confirmed', undefined]]);
   // The #526 re-screen of the 403 week (owner 2026-12-26): both held X shorts rejected as promo (a large tool logo, a post praising the models).
@@ -144,7 +146,7 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
   const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen',
-    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern', 'fatboypink', 'Kashiko_AIart', 'hero_you__key', '__Ozioma', 'MiraMusic_AI', 'LucBerkefeld', 'iiamjeph']);
+    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern', 'fatboypink', 'Kashiko_AIart', 'hero_you__key', '__Ozioma', 'MiraMusic_AI', 'LucBerkefeld', 'iiamjeph', 'bigoma_x', 'The_3spy_Studio']);
   for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.
