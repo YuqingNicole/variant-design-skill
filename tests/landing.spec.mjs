@@ -1752,7 +1752,7 @@ test('a feedback dialog that cannot be fetched says so, and a reload brings it b
 });
 test('the feedback button stays outside the content on desktops, clear of the phone bars, and off the last lines of a page',async({page})=>{
  const box=()=>page.evaluate(()=>{const r=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return{left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height}};
-  return{button:r('.site-feedback-button'),shell:r('.site-nav.site-shell'),tabs:r('.site-tabbar'),dock:r('.search-dock button'),wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,clientWidth:document.documentElement.clientWidth}});
+  return{button:r('.site-feedback-button'),jump:r('.site-jump'),shell:r('.site-nav.site-shell'),tabs:r('.site-tabbar'),dock:r('.search-dock button'),wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,clientWidth:document.documentElement.clientWidth}});
  for(const route of ['/','/zh'])for(const width of [801,1024,1280,1376,1440,1920]){
   await page.setViewportSize({width,height:900});if(width===801){await page.goto(route);await hydrated(page)}
   const b=await box(),at=`${route} ${width}`;expect(b.button.left,`${at}: outside the content's edge`).toBeGreaterThanOrEqual(b.shell.right);expect(b.button.right,at).toBeLessThanOrEqual(b.clientWidth-4);expect(b.button.height,at).toBeGreaterThanOrEqual(44);expect(b.wide,at).toBeLessThanOrEqual(0);
@@ -1760,7 +1760,8 @@ test('the feedback button stays outside the content on desktops, clear of the ph
  for(const route of ['/','/zh'])for(const width of [360,390,430]){
   await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);await expect(page.locator('.search-dock')).toBeVisible();
   const b=await box(),at=`${route} ${width}`;expect([b.button.width,b.button.height],at).toEqual([44,44]);expect(b.button.bottom,at).toBeLessThanOrEqual(b.tabs.top);
-  expect(b.button.left-b.dock.right,`${at}: beside the search field`).toBeCloseTo(8,0);expect(b.button.top,at).toBeCloseTo(b.dock.top,0);expect(b.wide,at).toBeLessThanOrEqual(0);
+  // The search field, quick jump and Feedback share one row, 8px apart.
+  expect(b.jump.left-b.dock.right,`${at}: beside the search field`).toBeCloseTo(8,0);expect(b.button.left-b.jump.right,at).toBeCloseTo(8,0);expect(b.jump.top,at).toBeCloseTo(b.button.top,0);expect(b.button.top,at).toBeCloseTo(b.dock.top,0);expect(b.wide,at).toBeLessThanOrEqual(0);
  }
  // At the end of a page no footer text or link is under it. Short pages, so the home's feed does not have to load to its end.
  for(const width of [390,700,1440])for(const route of ['/skills','/zh/privacy','/docs','/inspiration/linear']){

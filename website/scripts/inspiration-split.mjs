@@ -122,6 +122,16 @@ export const searchCollections = (items, facets, showDrafts) => { const english 
 export const collectionMemberships = (items, facets, showDrafts) => Object.fromEntries(Object.keys(cardLocales).map(l => [l, memberships(visibleCollections(facets, items.filter(listedIn(l, showDrafts)), showDrafts), l)]));
 // What the collection pages list from: the index and the published authorized submissions (src/reference-library.ts withIndex).
 export const publishedRows = (index, registry = readRegistry()) => [...index, ...registry.filter(r => r.status === 'published')];
+// The quick-jump wheel's sections, tags and counts, per language (src/quick-jump-data.ts): the same rows, collections, articles and
+// releases its pages list. The skills page is JSX, so its entries are counted in its source.
+export async function quickJump(index, facets, showDrafts) {
+  const { jumpSections } = await importTs(path.join(src, 'quick-jump-data.ts')), { docsArticles } = await importTs(path.join(src, 'docs-articles.ts')), { guides } = await importTs(path.join(src, 'guides-content.ts')), { parseChangelog } = await importTs(path.join(src, 'changelog.ts'));
+  const page = fs.readFileSync(path.join(src, 'SkillsPage.tsx'), 'utf8'), skills = page.slice(page.indexOf('export const skills')).match(/^  \{ id: '/gm)?.length ?? 0;
+  if (!skills) throw new Error('quickJump: no skills found in SkillsPage.tsx');
+  const versions = parseChangelog(fs.readFileSync(path.join(src, '../../CHANGELOG.md'), 'utf8')).filter(r => r.date).length;
+  return Object.fromEntries(Object.keys(cardLocales).map(l => { const shown = listedIn(l, showDrafts), rows = publishedRows(index).filter(shown);
+    return [l, jumpSections({ rows, collections: visibleCollections(facets, rows, showDrafts), docs: docsArticles.filter(shown).length, guides: guides.filter(shown).length, skills, versions }, l)]; }));
+}
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
@@ -140,6 +150,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       if (what === 'rows') return indexSource(s.index);
       if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};export const collections=${JSON.stringify(searchCollections(s.items, s.facets, showDrafts))};`;
       if (what === 'collections') return `export const memberships=${JSON.stringify(collectionMemberships(publishedRows(s.index), s.facets, showDrafts))};`;
+      if (what === 'jump') return `export const sections=${JSON.stringify(await quickJump(s.index, s.facets, showDrafts))};`;
       // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
       if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.

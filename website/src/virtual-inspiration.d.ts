@@ -17,3 +17,4 @@ declare module 'virtual:inspiration/loader' { export const loadSection: (id: str
 declare module 'virtual:inspiration/sections' { export const active: string[]; }
 declare module 'virtual:inspiration/collections' { export const memberships: Record<import('./i18n/locales').Locale, import('./collection-links').Memberships>; }
 declare module 'virtual:inspiration/search' { export const docs: import('./global-search').SearchDoc[]; export const filters: import('./global-search').FilterDoc[]; export const collections: import('./global-search').GuideDoc[]; }
+declare module 'virtual:inspiration/jump' { export const sections: Record<import('./i18n/locales').Locale, import('./quick-jump').JumpSection[]>; }
