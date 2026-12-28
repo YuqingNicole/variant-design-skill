@@ -256,7 +256,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const fromGrid=useRef(!detail),dialogRef=useRef<HTMLDialogElement>(null);
  // The picture that travels between a card and its detail (view-transition.ts): the card's, unless a detail is showing its own.
  // Closing by Back carries no id, so it is the one last opened.
- const lastOpen=useRef(''),coverOf=(id=lastOpen.current)=>()=>{lastOpen.current=id;return dialogRef.current?.open?null:gridRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]>:first-child`)};
+ const lastOpen=useRef(''),coverOf=(id=lastOpen.current)=>{lastOpen.current=id;return()=>dialogRef.current?.open?null:gridRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]>:first-child`)};
  const remember=()=>{returnTo.current={x:scrollX,y:scrollY,opener:document.activeElement instanceof HTMLElement?document.activeElement:null}};
  useEffect(()=>{const onPop=()=>{const id=parseLocale(location.pathname).route.split('/')[2]??'';pushed.current=false;
   const valid=referencesFor(language).some(i=>i.id===id&&pageOf(i)===page);if(valid&&fromGrid.current&&!returnTo.current)remember();

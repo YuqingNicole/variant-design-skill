@@ -16,7 +16,7 @@ import { DetailLinks } from './DetailLinks';
 import { AuthorizationDetails, AuthorizedMedia } from './ReferencePermission';
 import { platformName } from './platform-video';
 import { portfolioName } from './portfolio-post';
-import { sized } from './image-proxy';
+import { own, sized } from './image-proxy';
 import { cardNote, noteBlocks } from './card-text';
 import { cardOf, ensure, permissionOf, previewOf, type Preview, type Row } from './reference-library';
 import { titleOf } from './title-zh';
@@ -58,7 +58,8 @@ function Source({item,language}:{item:Item;language:Locale}){const via=viaOf(ite
 function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),permission=permissionOf(item),common={alt:altOf(item,language),title:item.name,url:item.url,locale:language};
  return permission?<AuthorizedMedia key={item.id} record={permission}/>:yt?<YouTubeEmbed key={item.id} video={yt} {...common}/>:pv?<PlatformPlayer key={item.id} video={pv} {...common}/>:pf?<PortfolioShot key={item.id} post={pf} {...common}/>:thread?<ThreadsPost key={item.id} post={thread} title={item.name} url={item.url} locale={language}/>:null}
 // Opened from the feed, the card's picture (already here) stands in until the large one arrives, so the cover never blanks mid-way.
-const standIn=(url:string|undefined)=>url?{backgroundImage:`url("${url}")`,backgroundSize:'cover'}:undefined;
+// Our own files only: a CSS background cannot be told to send no referrer to another host.
+const standIn=(url:string|undefined)=>url&&own(url)?{backgroundImage:`url("${url}")`,backgroundSize:'cover'}:undefined;
 function LinkPreview({item,preview,locale,modal}:{item:Item;preview:Preview;locale:Locale;modal:boolean}){const [failed,setFailed]=useState(false);
  return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?sized(preview.image,640):undefined)}} onError={()=>setFailed(true)}/>}</figure>}
 
@@ -134,7 +135,7 @@ function StageVideo({media,alt,url,locale,standIn,fallback}:{standIn:boolean;med
 // A creative video (Videos) opens as a screening room: the picture is a stage, the notes sit beside it, and the original post text and the
 // X load control come after, as secondary. Order in the DOM is toolbar, stage, notes, rest, which is also the phone order and the keyboard order.
 function ScreenView(props:DetailProps){const {item,asPage,language,rows,onStep,onClose}=props,l=(k:keyof typeof m)=>t(m[k],language),H=asPage?'h1':'h2';
- const post=postOf(item),media=mediaFor(item),permission=permissionOf(item),own=sectionById(pageOf(item)),typeName=own?.types?.find(v=>v.id===videoTypeOf(item))?.name;
+ const post=postOf(item),media=mediaFor(item),permission=permissionOf(item),section=sectionById(pageOf(item)),typeName=section?.types?.find(v=>v.id===videoTypeOf(item))?.name;
  const notes=noteBlocks(t(item.focus,language),language),embed=embedOf(item,language);
  const stage=!embed&&post&&media?<StageVideo key={item.id} media={media} alt={altOf(item,language)} url={item.url} locale={language} standIn={!asPage} fallback={<AnalysisCard item={item} locale={language}/>}/>
   :<div className="insp-stage">{embed??(post?<XPost post={post} url={item.url} locale={language}/>:<Thumb key={item.id} item={item} locale={language}/>)}</div>;

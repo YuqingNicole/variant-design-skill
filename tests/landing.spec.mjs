@@ -891,7 +891,7 @@ test('an article reads down one left edge with its title above its sections, in 
       if (phone) {
         await expect(contents.locator('a').first()).toBeHidden(); await contents.locator('summary').click();
         const link = contents.locator('a').last(), hash = await link.getAttribute('href');
-        expect(await link.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+        await expect.poll(() => link.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
         await link.click(); await expect(page.locator(hash)).toBeInViewport();
       }
       await expect(page.locator('.article-crumb a')).toHaveAttribute('href', base);
@@ -1566,7 +1566,7 @@ test('feed motion stays inside the budget: a picture that gives without a zoom, 
  await page.goto('/zh/cases');await hydrated(page);
  // Case pictures on paper do not zoom (docs/design-system.md §12.12): a pointer hover underlines the name instead; touch never does.
  const link=page.locator('.library-card a').first();await link.hover();
- await expect.poll(()=>link.locator('strong').evaluate(e=>getComputedStyle(e).textDecorationColor===getComputedStyle(e).color)).toBe(true);
+ await expect.poll(()=>link.locator('strong').evaluate(e=>[getComputedStyle(e).textDecorationLine,getComputedStyle(e).textDecorationColor===getComputedStyle(e).color])).toEqual(['underline',true]);
  expect(await link.locator('img').first().evaluate(e=>getComputedStyle(e).transform)).toBe('none');
  const phone=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=await phone.newPage();
  await p.goto('/zh/cases');await hydrated(p);const tap=p.locator('.library-card a').first();await tap.hover();await p.waitForTimeout(400);

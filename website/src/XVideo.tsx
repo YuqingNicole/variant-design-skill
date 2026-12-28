@@ -78,7 +78,8 @@ export function XVideo({media,alt='',fallback,controls=false,lead=false,standIn=
  // size once the file attaches and push everything below it (CLS). --ar carries the stored proportions, and it is in the
  // prerendered HTML; styles that size the element read it (the feed's masonry covers, the detail player).
  // `standIn`: a player opened from the feed shows the card's poster, which is already here, until its own larger one arrives.
- const ratio={'--ar':`${media.width}/${media.height}`,...(standIn&&{background:`center/contain no-repeat url("${own(media.poster)?sized(media.poster,640):sizedPoster(media.poster)}")`})} as CSSProperties;
+ // Our own files only: a CSS background cannot be told to send no referrer to another host.
+ const ratio={'--ar':`${media.width}/${media.height}`,...(standIn&&own(media.poster)&&{background:`center/contain no-repeat url("${sized(media.poster,640)}")`})} as CSSProperties;
  // The glyph is decorative: the card is a link, and the visitor opens the work to play it with controls.
  const glyph=media.video&&!controls&&!playing&&(still||stalled)?<span className="insp-vcard-play" aria-hidden="true"/>:null;
  return failed||!media.video?<img className="insp-vcard-media" style={ratio} src={poster} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" onError={next}/>

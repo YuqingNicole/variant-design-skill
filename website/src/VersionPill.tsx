@@ -4,7 +4,6 @@ import { localePath } from './i18n/locale-route';
 import { useLocale, useRoute } from './i18n/LocaleProvider';
 import { toolRoute } from './tool-route';
 import { hasUpdate, recordSeen } from './release-notice';
-import { transition } from './view-transition';
 // The current skill release, read from VERSION and CHANGELOG.md at build time (vite.config.ts).
 declare const __RELEASE__: { version: string; id: string };
 const { version, id } = __RELEASE__;
@@ -44,7 +43,7 @@ export function VersionPill() {
     // The live region is on the page before its words, or screen readers skip them.
     const timer = setTimeout(() => setSaid(true), 300);
     // Capture, so an open dialog is still open here and Escape closes only that.
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target as Element).closest?.('input,textarea,select') && !document.querySelector('dialog[open],[role=dialog],.filter-panel')) closing.current(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target as Element).closest?.('input,textarea,select') && !document.querySelector('dialog[open],[role=dialog],.filter-panel:not(.is-leaving)')) closing.current(); };
     addEventListener('keydown', onKey, true);
     return () => { clearTimeout(timer); removeEventListener('keydown', onKey, true); };
   }, [kind]);
@@ -52,5 +51,5 @@ export function VersionPill() {
   const text = kind === 'news' ? `v${version} · ${t(m.news, language)}` : t(m.deploy, language);
   return <div className="version-pill content-page"><span role="status">{said && text}</span>
     {kind === 'news' ? <a href={`${localePath('/changelog', language)}#${id}`} onClick={close} onAuxClick={close}>{text} <i aria-hidden="true">→</i></a> : <button type="button" onClick={() => location.reload()}>{text} <i aria-hidden="true">↻</i></button>}
-    <button type="button" className="version-pill-close" aria-label={t(m.close, language)} onClick={() => transition(close)}>×</button></div>;
+    <button type="button" className="version-pill-close" aria-label={t(m.close, language)} onClick={close}>×</button></div>;
 }

@@ -27,6 +27,8 @@ test('a closed overlay leaves as an inert copy, focus is back at once, and reduc
 });
 
 test('a picture shown before the scripts arrive does not fade a second time when React takes the page over', async ({ page }) => {
+  // The covers may be missing here (docs/covers.md), so the pictures are our own fixture.
+  await page.route(u => u.pathname.startsWith('/covers/') || u.hostname !== '127.0.0.1', route => route.request().resourceType() === 'image' ? route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400"/></svg>' }) : route.abort());
   let release; const held = new Promise(r => { release = r; });
   await page.route('**/assets/*.js', async route => { await held; await route.continue(); });
   await page.goto('/zh/collections/pricing-pages', { waitUntil: 'commit' });
@@ -48,5 +50,27 @@ test('on a phone everything answers a press, nothing flashes grey, and small lin
   }
   // 21px above and below the wordmark's middle is still the wordmark.
   expect(await page.locator('.site-wordmark').first().evaluate(e => { const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; return [-21, 21].map(d => e.contains(document.elementFromPoint(x, y + d))); })).toEqual([true, true]);
+  // Footer links are 44px tall and touch each other: the last pixels of one must not belong to the next.
+  expect(await page.locator('.site-footer-groups nav').first().evaluate(nav => { const [a, b] = nav.querySelectorAll('a'); a.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = a.getBoundingClientRect(); return a.contains(document.elementFromPoint(r.left + 8, r.bottom - 3)) && b.getBoundingClientRect().top >= r.bottom - 1; })).toBe(true);
   await phone.close();
+});
+
+test('text tabs dim without shrinking, and reduced motion presses without scale', async ({ browser }) => {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const context = await browser.newContext({ reducedMotion }), page = await context.newPage(); await page.goto('/browse/videos'); await ready(page);
+    const cdp = await context.newCDPSession(page); await cdp.send('DOM.enable'); await cdp.send('CSS.enable'); const { root } = await cdp.send('DOM.getDocument');
+    const pressed = async selector => { const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector }); await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['active'] }); return () => page.locator(selector).first().evaluate(e => [getComputedStyle(e).scale, getComputedStyle(e).opacity]); };
+    await expect.poll(await pressed('.insp-types button')).toEqual(['none', reducedMotion === 'reduce' ? '0.6' : '0.5']);
+    await expect.poll(await pressed('.site-connect')).toEqual(reducedMotion === 'reduce' ? ['none', '0.6'] : ['0.97', '1']);
+    await context.close();
+  }
+});
+
+test('while a closed filter panel fades out, J already opens Quick jump', async ({ page }) => {
+  await page.goto('/zh'); await ready(page);
+  await page.locator('.insp-filter-open').click(); await expect(page.locator('.filter-panel')).toBeVisible();
+  // A copy that stays, so the check does not depend on the 200ms.
+  await page.locator('.filter-panel-close').click();
+  await page.evaluate(() => { const copy = document.createElement('section'); copy.className = 'filter-panel is-leaving'; document.body.append(copy); });
+  await page.keyboard.press('j'); await expect(page.getByRole('dialog')).toBeVisible();
 });

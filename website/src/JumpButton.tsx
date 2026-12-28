@@ -19,7 +19,7 @@ export function JumpButton({ language, route }: { language: Locale; route: strin
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() !== 'j' || e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || e.defaultPrevented) return;
-      if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select,video,iframe,[contenteditable]') || document.querySelector('dialog[open],[role=dialog],.filter-panel')) return;
+      if (e.target instanceof HTMLElement && e.target.closest('input,textarea,select,video,iframe,[contenteditable]') || document.querySelector('dialog[open],[role=dialog],.filter-panel:not(.is-leaving)')) return;
       e.preventDefault(); show();
     };
     addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey);
