@@ -16917,7 +16917,7 @@ export const inspirationItems = [
     "name": "Agent status loaders",
     "category": "practice",
     "tag": "Interaction",
-    "url": "https://x.com/benlgordon/status/2134694501704958075",
+    "url": "https://x.com/benjix/status/2134694501704958075",
     "source": "link-only",
     "focus": {
       "zh": "想法：给 AI 智能体的每种工作状态配一个专属的动态加载图标，让用户知道它在等什么。素材：深蓝紫渐变上的一张圆角卡片，六行白色标签“Thinking”“Searching”“Reading”“Planning”“On hold”“Delegating”，每行左侧一个线性小图标，行间有细分隔线。手法：所有图标都由同一个圆环包点的元素变化而来，各自循环一段动画：Thinking 圆环呼吸，Searching 圆环在点阵里扫过，Reading 圆点沿虚线文本行移动，Planning 勾选逐行出现，On hold 发出声波，Delegating 一个节点分成三个点。",
@@ -16927,17 +16927,17 @@ export const inspirationItems = [
       "zh": "AI 智能体状态界面：用同一个基础图形做出各状态专属的加载动画，取代通用的转圈图标",
       "en": "Status screens for AI agents: build one loader per state from a single shared shape instead of a generic spinner"
     },
-    "publisher": "Ben Gordon (@benlgordon)",
+    "publisher": "benji (@benjix)",
     "kind": "social-post",
-    "designer": "Ben Gordon",
+    "designer": "benji (@benjix)",
     "checkedAt": "2026-12-21",
     "addedAt": "2026-12-21T07:00:00.000Z",
     "verification": "public-post",
     "mobile": "not-tested",
     "post": {
       "id": "2134694501704958075",
-      "author": "Ben Gordon",
-      "handle": "benlgordon",
+      "author": "benji",
+      "handle": "benjix",
       "date": "2026-12-20",
       "lang": "en",
       "text": "loading",
@@ -17475,6 +17475,44 @@ export const inspirationItems = [
       "hasMedia": true
     },
     "ai": true
+  },
+  {
+    "id": "x-benjix-620135",
+    "translations": {
+      "en": {
+        "status": "complete",
+        "reviewedAt": "2026-12-28"
+      }
+    },
+    "name": "Subscription killer: slice a sticker to cancel it",
+    "category": "practice",
+    "tag": "Interaction",
+    "url": "https://x.com/benjix/status/2137324746387620135",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：取消订阅不点按钮，拿刀把它切掉。素材：①顶部卡片写着大字总额“$50.97 this month”，下面是 Monthly / Annual 切换和银行卡下拉菜单；②凹下去的托盘里散放着 Netflix、Spotify、iCloud+ 等贴纸，标志长了眼睛和嘴，各带名称、价格和扣费日；③光标是一把刀。手法：刀靠近，贴纸张嘴瞪眼；一刀划过，贴纸沿刀口裂成两半，翻滚着掉出托盘，旁边的贴纸吓得闭眼。总额只滚动变化的数字，状态从转圈的“Cancelling”变成打勾的“Cancelled”。换卡或切到年付，贴纸整组换掉；最后汇总“4 cancelled · $579.27 less a year”。13 秒，无声。",
+      "en": "Idea: Cancel a subscription by cutting it up with a knife instead of pressing a button. Elements: ① a top card with a large total, \"$50.97 this month\", a Monthly / Annual switch and a bank-card menu; ② a sunken tray of stickers (Netflix, Spotify, iCloud+), logos with eyes and a mouth, each with name, price and billing date; ③ a knife as the cursor. Technique: as the knife nears, a sticker gapes; one stroke splits it along the cut, the halves tumble out of the tray and its neighbours squeeze their eyes shut. Only the changed digits roll, and \"Cancelling\" with a spinner becomes \"Cancelled\" with a tick. Changing card or period swaps the whole set; the end sums up \"4 cancelled · $579.27 less a year\". 13 s, silent."
+    },
+    "application": {
+      "zh": "订阅管理、记账和清理类应用：把“删除”做成对物件本身的动作，马上显示省了多少；真的会取消服务时，要补上确认或撤销",
+      "en": "Subscription, budgeting and clean-up apps: make removal an action on the object itself and show at once what it saves; where it really cancels a service, add a confirmation or an undo"
+    },
+    "publisher": "benji (@benjix)",
+    "kind": "social-post",
+    "designer": "benji (@benjix)",
+    "checkedAt": "2026-12-28",
+    "addedAt": "2026-12-28T06:45:34.057Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2137324746387620135",
+      "author": "benji",
+      "handle": "benjix",
+      "date": "2026-12-27",
+      "lang": "en",
+      "text": "subscription killer",
+      "hasMedia": true
+    }
   },
   {
     "id": "folkkombucha",

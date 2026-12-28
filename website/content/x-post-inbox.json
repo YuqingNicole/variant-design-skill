@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T02:15:47.812Z",
+  "updatedAt": "2026-12-28T06:45:34.057Z",
   "source": "Ego Lite on X search",
   "reviewPolicy": "Candidates reach the library only through x-publish.mjs, which reads video frames and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one.",
   "candidates": [
@@ -29397,6 +29397,58 @@
           ],
           "by": "library re-score 2026-12-03"
         }
+      }
+    },
+    {
+      "id": "2137324746387620135",
+      "url": "https://x.com/benjix/status/2137324746387620135",
+      "handle": "benjix",
+      "author": "benji",
+      "publishedAt": "2026-12-27",
+      "likes": 39,
+      "capturedAt": "2026-12-28T06:45:34.057Z",
+      "query": "maintainer add (2026-12-28)",
+      "status": "published",
+      "entry": "x-benjix-620135",
+      "reviewedAt": "2026-12-28",
+      "decidedBy": "owner",
+      "note": "owner pick 2026-12-28. benji (bio: design engineer) posted the video themselves: the media is their own upload, with no credit to anyone else, and they answer a comment on it as the maker would. Same account as x-benlgordon-958075 (Ben Gordon), renamed since: that post now resolves to @benjix. A clean render of an interface with no audio, not filmed, so design-motion, not the Videos tab. No ai flag: nothing in the post, replies or frames says generative AI made it. Not an ad: two words, no link, product name, price or pitch. Netflix, Spotify, YouTube, Hulu and the other brands appear only as sample subscriptions, their logos drawn as stickers with faces; no fan IP and no real person. The knife cuts stickers only, no gore.",
+      "libraryScore": {
+        "rubric": "product",
+        "band": "accept",
+        "total": 39,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "clarity": {
+            "score": 4,
+            "reason": "The total is the largest text, the cancel status sits right beside it and each sticker carries its name, price and billing date; the scattered, tilted stickers are slower to compare than a list."
+          },
+          "craft": {
+            "score": 5,
+            "reason": "The sticker splits along the line of the stroke and both halves tumble away, the knife turns with its direction of travel, only the changed digits roll, and the status goes from a spinner to a tick."
+          },
+          "interaction": {
+            "score": 4,
+            "reason": "One stroke cancels, and the total, status and final yearly saving answer at once; but it is a destructive action and the clip shows no confirmation or undo."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Twelve brands become one family through the same eyes, white die-cut edge, name label and date badge; the title still reads \"December subscriptions\" in the Annual view."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "A reusable pattern: act out the removal on the object itself, then show at once what it saved."
+          },
+          "originality": {
+            "score": 5,
+            "reason": "A knife for a cursor and logos that look alarmed before they are cut are a treatment we have not seen for a subscription list."
+          }
+        },
+        "at": "2026-12-28T06:45:34.057Z",
+        "reason": "Score 39/45 → accept. Weakest: clarity 4 (scattered stickers are slower to compare than a list); interaction 4 (no confirmation or undo shown for a destructive action).",
+        "input": "13.5-second video at 1200x1500: a sheet of frames at 2 per second over the whole video, plus 12 per second from 0.4 s to 1.9 s for the first cut and 6 per second from 7 s to 10 s for the switch to Annual; no audio track",
+        "by": "owner pick 2026-12-28, scored against the screening-rubric.mjs product rubric (rubricFor: Interaction with a cursor)"
       }
     }
   ]
