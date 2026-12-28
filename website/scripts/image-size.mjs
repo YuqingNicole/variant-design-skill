@@ -3,6 +3,7 @@
 // Usage: node website/scripts/image-size.mjs   (adds width and height to src/link-previews.json entries that lack them)
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { webFetch } from './web-fetch.mjs';
 
 export function imageSize(buf) {
   const b = Buffer.from(buf), u16 = (o, le) => le ? b.readUInt16LE(o) : b.readUInt16BE(o), ok = (w, h) => w > 0 && h > 0 ? { width: w, height: h } : null;
@@ -32,7 +33,7 @@ export function imageSize(buf) {
 // The first 128 KB is enough for every header above (a JPEG with a large EXIF block is the longest); the server may ignore
 // the range and send the whole file, in which case reading stops at the same limit.
 export async function fetchImageSize(url, { limit = 131072, timeout = 15000 } = {}) {
-  const res = await fetch(url, { headers: { range: `bytes=0-${limit - 1}`, 'user-agent': 'Mozilla/5.0 (compatible; VariantDesignLinkPreview/1.0)' }, signal: AbortSignal.timeout(timeout), redirect: 'follow' });
+  const res = await webFetch(url, { headers: { range: `bytes=0-${limit - 1}` }, signal: AbortSignal.timeout(timeout) });
   if (!res.ok || !res.body) return null;
   const chunks = []; let size = 0;
   for await (const chunk of res.body) { chunks.push(chunk); size += chunk.length; if (size >= limit) break; }
