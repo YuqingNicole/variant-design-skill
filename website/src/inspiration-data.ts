@@ -17436,6 +17436,39 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://www.csswinner.com/details/tile-v-20-a-porto-based-studio/19660/"
+  },
+  {
+    "id": "x-punpuninuhime-007543",
+    "name": "Seat Battle: Dog Princess vs the Class Rep",
+    "category": "practice",
+    "tag": "Animation",
+    "url": "https://x.com/PUNPUNinuhime/status/2136332723472007543",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把放学后抢窗边最后一排座位这件小事，拍成一场热血动画对决。 素材：夕阳下的教室，戴猫耳头盔、穿爪印堆堆袜的犬姬，和始终不动声色的眼镜学级委员长。①两人隔桌对坐；②她挥扫帚，他举椅子挡；③她被一掌推飞到走廊尽头，他“無傷”；④她沿墙壁和天花板冲回来；⑤他离坐下只差 1 厘米时，她一击命中；⑥桌椅漫天飞起，她已趴在桌上睡着，他伸手替她拉上窗帘。 手法：粗黑日文大字当招式名和解说，“还剩 3 步、1 步、1 厘米”层层收紧；命中前先停在铃铛和眼睛的特写，再切成黑白黄剪影定格。全片统一橙色逆光，最后用安静的长镜头收尾。",
+      "en": "Idea: Turn the small matter of grabbing the back window seat after school into a full-blooded anime duel. Elements: A sunset classroom, a dog princess in a cat-eared helmet, an unshakeable class rep. ① they face off across a desk; ② her broom meets his chair; ③ one palm sends her down the corridor, and he is \"unhurt\"; ④ she runs back along wall and ceiling; ⑤ she strikes when he is 1 cm from sitting; ⑥ desks fly, she is asleep in the seat, and he draws the curtain for her. Technique: Heavy Japanese lettering names the moves, and \"3 steps, 1 step, 1 cm left\" tightens the race. A held close-up of a bell and his eye cuts to a black, white and yellow silhouette for the hit. One orange backlight runs throughout, and a long quiet shot ends it."
+    },
+    "application": {
+      "zh": "搞笑动画短片：用格斗片的大字幕和倒数来拍一件日常小事，打到最高点后，用对手一个体贴的小动作安静收尾。",
+      "en": "Comic animated shorts: give an everyday squabble fight-scene lettering and a countdown, then end quietly on a small kindness from the rival."
+    },
+    "publisher": "🐶ぷんぷん犬姫🐶｜AI Video & Art (@PUNPUNinuhime)",
+    "kind": "social-post",
+    "designer": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
+    "checkedAt": "2026-12-28",
+    "addedAt": "2026-12-28T02:15:47.409Z",
+    "verification": "public-post",
+    "mobile": "not-tested",
+    "post": {
+      "id": "2136332723472007543",
+      "author": "🐶ぷんぷん犬姫🐶｜AI Video & Art",
+      "handle": "PUNPUNinuhime",
+      "date": "2026-12-25",
+      "lang": "ja",
+      "text": "窓際のいちばん後ろの席って欲しがる人いたよね( >_<)\n先に座った人のものなんてあったら…♡\n\n                席替えバトル🐾\n\n放課後の教室に空席はひとつだけ(⊙⊙)\nぷんぷん犬姫 vs 絶対に動じない学級委員長👓…",
+      "hasMedia": true
+    },
+    "ai": true
   }
 ];
 

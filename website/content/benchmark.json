@@ -1,6 +1,6 @@
 {
   "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -5417,6 +5417,66 @@
         "url": "https://x.com/iiamjeph/status/2135751836220944736",
         "handle": "iiamjeph",
         "likes": 11453
+      }
+    },
+    {
+      "id": "x-2136332723472007543",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 31/40) and accepted by the owner (Seat Battle: Dog Princess vs the Class Rep)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2136332723472007543",
+        "url": "https://x.com/PUNPUNinuhime/status/2136332723472007543",
+        "handle": "PUNPUNinuhime",
+        "likes": 57
+      }
+    },
+    {
+      "id": "x-2137237051431104969",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 30/40) and rejected by the owner: A scene from a running series; the ending cannot be seen. (NOOK: A Crush in Mid-Mission)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2137237051431104969",
+        "url": "https://x.com/MetacoGen/status/2137237051431104969",
+        "handle": "MetacoGen",
+        "likes": 265
+      }
+    },
+    {
+      "id": "x-2134889094891307146",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 31/40) and rejected by the owner: Well-worn joke, and the bed and nightwear scenes lean suggestive, which the owner does not want. (Cheating Misunderstanding)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2134889094891307146",
+        "url": "https://x.com/bigoma_x/status/2134889094891307146",
+        "handle": "bigoma_x",
+        "likes": 2945
+      }
+    },
+    {
+      "id": "x-2136774468597059964",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 29/40) and rejected by the owner: Familiar samurai duel with no twist. (Little One, Why Do You Stand?)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2136774468597059964",
+        "url": "https://x.com/The_3spy_Studio/status/2136774468597059964",
+        "handle": "The_3spy_Studio",
+        "likes": 351
       }
     }
   ]
