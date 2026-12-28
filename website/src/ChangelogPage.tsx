@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import changelog from '../../CHANGELOG.md?raw';
 import currentVersionFile from '../../VERSION?raw';
 import { SiteHeader, SiteFooter } from './SiteChrome';
@@ -8,6 +8,7 @@ import { t, type Localized } from './i18n/localized';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
 import { useOpenTarget } from './open-target';
+import { settle } from './view-transition';
 import './content-pages.css';
 
 const m = {
@@ -69,7 +70,7 @@ function timeline(language: Lang) {
 
 export function ChangelogPage() {
   const language = useLocale(), title = t(m.title, language), years = timeline(language);
-  const [show, setShow] = useState<Show>('all');
+  const [show, setShow] = useState<Show>('all'), list = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(() => years[0]?.entries[0]?.key ?? '');
   useEffect(() => { document.title = `${title} — Variant Design`; document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'; }, [title, language]);
   // The version pill links to a release that sits below the unreleased entries, folded (tests/version-pill.spec.mjs).
@@ -98,8 +99,8 @@ export function ChangelogPage() {
       <aside aria-label={t(m.timeline, language)}>{years.map(y => <div key={y.year} className="changelog-year"><b>{y.year}</b>
         {y.entries.map(e => <a key={e.key} href={e.href} className={e.key === active ? 'changelog-nav-current' : undefined} aria-current={e.key === active ? 'location' : undefined}>{e.label}</a>)}</div>)}</aside>
       <div className="content-reading">
-        <div className="changelog-filters" role="group" aria-label={t(m.show, language)}>{(['all', 'skill', 'website'] as const).map(k => <button key={k} type="button" aria-pressed={show === k} onClick={() => setShow(k)}>{t(m[k], language)}</button>)}</div>
-        {groups.map(({ r, zh, lede, shown }, i) => {
+        <div className="changelog-filters" role="group" aria-label={t(m.show, language)}>{(['all', 'skill', 'website'] as const).map(k => <button key={k} type="button" aria-pressed={show === k} onClick={() => { setShow(k); settle(list.current); }}>{t(m[k], language)}</button>)}</div>
+        <div ref={list}>{groups.map(({ r, zh, lede, shown }, i) => {
           const isCurrent = r.version === currentVersion, unreleased = !r.date;
           return <section id={releaseId(r.version)} key={r.version} className="changelog-release" data-month={monthOf(r.date) ?? 'unreleased'}>
             {r.date && <p className="changelog-date"><time dateTime={r.date}>{formatDate(r.date, language)}</time></p>}
@@ -111,7 +112,7 @@ export function ChangelogPage() {
             <details className="changelog-more" open={i === 0}><summary>{shown.length === 1 ? t(m.one, language) : t(m.many, language).replace('{n}', String(shown.length))}</summary>
             <ul className="changelog-grid">{shown.map(it => <li key={it.en} className="changelog-item">{it.title && <h3><Text value={it.title}/></h3>}<p><Text value={it.body}/></p><small>{it.tag}</small></li>)}</ul></details>
           </section>;
-        })}
+        })}</div>
         <div className="article-end"><p className="content-link"><a href={localePath('/docs/install', language)}>{t(m.start, language)}</a></p>
           <p className="content-link"><a href="https://github.com/YuqingNicole/variant-design-skill/blob/master/CHANGELOG.md" target="_blank" rel="noreferrer">{t(m.source, language)} ↗</a></p></div></div></div>
     <SiteFooter language={language}/></main>;

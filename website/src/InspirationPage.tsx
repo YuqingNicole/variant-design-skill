@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { SiteHeader, SiteFooter } from './SiteChrome';
-import { transition } from './view-transition';
+import { settle, transition } from './view-transition';
 import { YouTubeThumb, isYouTube, type YouTubeVideo } from './YouTubeEmbed';
 import { PlatformThumb } from './PlatformThumb';
 import { PortfolioThumb } from './PortfolioThumb';
@@ -102,10 +102,10 @@ export const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-
 // 730px wide on a desktop, so the browser may choose the larger of our two sizes (the detail uses that one too).
 type Cover={item:Drawn;locale:Locale;feed?:boolean;lead?:boolean};
 const leadSizes='(max-width:650px) calc(100vw - 32px), (max-width:1376px) 56vw, 730px';
-export function Thumb({item,locale,feed,lead}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false),[ratio,setRatio]=useState('');
+export function Thumb({item,locale,feed,lead}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[ratio,setRatio]=useState('');
  const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>;
  if(post)return <div className="insp-thumb insp-thumb-post" aria-hidden="true"><small className="insp-thumb-tag">{post.author} @{post.handle} · {post.date}</small><b lang={post.lang}>{cardPost(post.text)}</b></div>;
- if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" data-loaded={loaded} aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img srcSet={lead&&own(preview.image)?([640,1280] as const).map(w=>`${sized(preview.image,w)} ${w}w`).join(', '):undefined} sizes={lead&&own(preview.image)?leadSizes:undefined} src={sized(preview.image,640)} alt={altOf(item,locale)} loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`);setLoaded(true)}} onError={()=>setFailed(true)}/></div>;
+ if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img srcSet={lead&&own(preview.image)?([640,1280] as const).map(w=>`${sized(preview.image,w)} ${w}w`).join(', '):undefined} sizes={lead&&own(preview.image)?leadSizes:undefined} src={sized(preview.image,640)} alt={altOf(item,locale)} loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`)}} onError={()=>setFailed(true)}/></div>;
  if(!preview&&isSite(item))return <TextCard item={item} locale={locale}/>;
  return <AnalysisCard item={item} locale={locale} feed={feed} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
 // A reference's picture in a grid: its video, its YouTube thumbnail, or its link preview, falling back to the analysis card. Collection pages reuse it.
@@ -254,12 +254,15 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  useEffect(()=>{if(sectionProp&&!globalQuery&&!tabs.some(s=>s.id===sectionProp))history.replaceState(null,'',localePath('/',language)+location.search)},[]);
  const pushed=useRef(false),returnTo=useRef<{x:number;y:number;opener:HTMLElement|null}|null>(null),afterClose=useRef<(()=>void)|null>(null);
  const fromGrid=useRef(!detail),dialogRef=useRef<HTMLDialogElement>(null);
+ // The picture that travels between a card and its detail (view-transition.ts): the card's, unless a detail is showing its own.
+ // Closing by Back carries no id, so it is the one last opened.
+ const lastOpen=useRef(''),coverOf=(id=lastOpen.current)=>()=>{lastOpen.current=id;return dialogRef.current?.open?null:gridRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]>:first-child`)};
  const remember=()=>{returnTo.current={x:scrollX,y:scrollY,opener:document.activeElement instanceof HTMLElement?document.activeElement:null}};
  useEffect(()=>{const onPop=()=>{const id=parseLocale(location.pathname).route.split('/')[2]??'';pushed.current=false;
   const valid=referencesFor(language).some(i=>i.id===id&&pageOf(i)===page);if(valid&&fromGrid.current&&!returnTo.current)remember();
   const next=valid?{id,mode:fromGrid.current?'modal' as const:'page' as const}:null;requestedOpen.current=next;
   const apply=()=>transition(()=>{setOpen(next&&referenceOf(next.id)&&detailMedia()?next:null);
-   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setFilters(page?[]:parseFilters(params.get('f')));setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setGlobalScope(params.get('search')==='global');setSort(sortOf(s));setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))});
+   const params=new URLSearchParams(location.search),s=params.get('sort');setTopic(params.get('topic')??'');setFilters(page?[]:parseFilters(params.get('f')));setType((sectionInfo?.types??[]).some(v=>v.id===params.get('type'))?params.get('type')!:'');setQuery(params.get('q')??'');setGlobalScope(params.get('search')==='global');setSort(sortOf(s));setPageNo(Math.max(1,Math.floor(Number(params.get('page')))||1))},coverOf(next?.id));
   // Whatever happens to the fetch, the visitor's Back press is answered: a detail whose record never arrives leaves the grid in place.
   if(next&&!(referenceOf(next.id)&&detailMedia()))Promise.all([ensure([next.id]),loadDetailMedia()]).then(()=>{if(requestedOpen.current===next)apply()},()=>{if(requestedOpen.current===next)apply()});else apply();
  };addEventListener('popstate',onPop);return()=>removeEventListener('popstate',onPop)},[]);
@@ -271,11 +274,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  function show(id:string,mode:'page'|'modal'){if(!requestedOpen.current&&mode==='modal')remember();const request={id,mode};requestedOpen.current=request;const address=localePath(`/inspiration/${id}`,language)+inQuery();const go=()=>transition(()=>{
   if(parseLocale(location.pathname).route!==`/inspiration/${id}`){if(open)history.replaceState(null,'',localePath(`/inspiration/${id}`,language)+inQuery());else{history.pushState(null,'',localePath(`/inspiration/${id}`,language)+inQuery());pushed.current=true}}
   setOpen({id,mode});if(dialogRef.current)dialogRef.current.scrollTop=0;
- });
+ },coverOf(id));
  // A record that did not arrive (its chunk failed) never opens as an empty layer: the address is followed instead, which loads the page on its own.
  const finish=()=>{if(requestedOpen.current!==request)return;if(referenceOf(id))go();else location.assign(address)};
  if(referenceOf(id)&&detailMedia())go();else Promise.all([ensure([id]),loadDetailMedia()]).then(finish,()=>{if(requestedOpen.current===request)location.assign(address)})}
- function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back()}else transition(()=>{history.replaceState(null,'',localePath(sectionPath(section),language)+inQuery(true));setOpen(null)})}
+ function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back()}else transition(()=>{history.replaceState(null,'',localePath(sectionPath(section),language)+inQuery(true));setOpen(null)},coverOf())}
  // Track requested navigation immediately: transition callbacks may lag behind several key presses.
  function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(places,canLead).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
@@ -289,7 +292,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // The filter panel (FilterPanel.tsx) loads the first time it opens or a link carries `?f=`; it needs the index for its counts.
   const loadPanel=()=>import('./FilterPanel').then(mod=>setPanel(mod));
  useEffect(()=>{if(filters.length&&!Panel)void loadPanel()},[filters.length>0]);
- const openFilters=()=>{if(filtering){setFiltering(false);return}void Promise.all([loadPanel(),loadIndex().catch(()=>{})]).then(()=>setFiltering(true))};
+ // On desktop the panel stands above the feed: when it goes, the feed glides up into its place.
+ const closeFilters=()=>{const h=document.getElementById('filter-panel')?.offsetHeight;setFiltering(false);if(h)settle(gridRef.current,{translate:[`0 ${h}px`,'0 0']})};
+ const openFilters=()=>{if(filtering){closeFilters();return}void Promise.all([loadPanel(),loadIndex().catch(()=>{})]).then(()=>setFiltering(true))};
  const changeFilters=(next:string[])=>filter(()=>setFilters(next));
  const fromSheet=(update:()=>void)=>{setSearching(false);scrollTo({top:0,behavior:'instant'});filter(update)};
  // Phones reach search from a field docked above the bottom tab bar, within thumb reach (maintainer, 2026-11-23). It is portalled
@@ -327,9 +332,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const feedMounted=open?.mode!=='page';
  useEffect(()=>{const el=moreRef.current;if(!el||!allShown||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&visible<pageLength)setVisible(v=>v+pageSize)},{rootMargin:'0px 0px 600px 0px'});io.observe(el);return()=>io.disconnect()},[visible,pageLength,allShown,feedMounted]);
  // Independent filter changes must apply immediately; the shared animation queue keeps only its latest update.
- const filter=(update:()=>void)=>{update();setVisible(pageSize);setPageNo(1)};
+ const filter=(update:()=>void)=>{update();setVisible(pageSize);setPageNo(1);settle(gridRef.current)};
  // A page is its own history entry, so Back returns to the page before; the URL effect above keeps the other filters.
- const goToPage=(n:number)=>{pageFocus.current=true;const url=new URL(location.href);if(n>1)url.searchParams.set('page',String(n));else url.searchParams.delete('page');history.pushState(history.state,'',url.pathname+url.search+url.hash);scrollTo({top:0,behavior:'instant'});setVisible(pageSize);setPageNo(n)};
+ const goToPage=(n:number)=>{pageFocus.current=true;const url=new URL(location.href);if(n>1)url.searchParams.set('page',String(n));else url.searchParams.delete('page');history.pushState(history.state,'',url.pathname+url.search+url.hash);scrollTo({top:0,behavior:'instant'});setVisible(pageSize);setPageNo(n);settle(gridRef.current)};
  // Every page number while there are few; with many, the first, the last and the current one with its neighbours.
  useEffect(()=>{if(pageFocus.current){pageFocus.current=false;countRef.current?.focus({preventScroll:true})}},[pageAt]);
  function brief(item:Item){if(needAccount('brief'))return;if(open?.mode==='modal'){afterClose.current=()=>useReference(item);close()}else useReference(item)}
@@ -375,7 +380,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     <div className="insp-result-sort" role="radiogroup" aria-label={l('sort')}>{([['default','curated'],['added','added'],['curated','original'],['checked','recent'],['name','byName']] as const).map(([value,key])=><button key={value} type="button" role="radio" aria-checked={sort===value} onClick={()=>filter(()=>setSort(value))}>{l(key)}</button>)}</div>
     {page&&<select className="insp-result-select" aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>}
    </div>}
-   {!page&&filtering&&Panel&&<div id="filter-panel"><Panel.FilterPanel language={language} rows={scoped} chosen={filters} results={counted} onChange={changeFilters} onClose={()=>setFiltering(false)}/></div>}
+   {!page&&filtering&&Panel&&<div id="filter-panel"><Panel.FilterPanel language={language} rows={scoped} chosen={filters} results={counted} onChange={changeFilters} onClose={closeFilters}/></div>}
    {!page&&Panel&&<Panel.FilterChips language={language} chosen={filters} onChange={changeFilters}/>}
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    {!page&&!globalWaiting&&countLine}
@@ -388,7 +393,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     const meta=page?[credit]:[!authorized&&repeatsName(item.name,credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
     const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
     return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
-    <a className={`insp-card-open${media||yt||pv?.poster||pf?' insp-vcard-open':''}${fills(media)||yt||fills(pv?.poster)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} style={{viewTransitionName:open?.mode==='modal'&&open.id===item.id?'none':`ref-${item.id}`}} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+    <a className={`insp-card-open${media||yt||pv?.poster||pf?' insp-vcard-open':''}${fills(media)||yt||fills(pv?.poster)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
      {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} lead={lead!==undefined}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
      <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
       {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}

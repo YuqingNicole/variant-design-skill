@@ -18,6 +18,7 @@ import { facetVocabulary } from './reference-facets';
 import { visibleCollections } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
+import { useLeave } from './leave';
 
 const historyMax = 12, historyFolded = 6;
 const m = {
@@ -51,6 +52,7 @@ export function SearchSheet({ language, query, topics, onSearch, onTopic, onClos
   onSearch: (q: string) => void; onTopic: (id: string) => void; onClose: () => void;
 }) {
   const l = (k: keyof typeof m) => t(m[k], language), input = useRef<HTMLInputElement>(null), root = useRef<HTMLDivElement>(null);
+  useLeave(root);
   const [value, setValue] = useState(query), [local, setLocal] = useState(readHistory), [unfolded, setUnfolded] = useState(false);
   // Signed in, the account's list replaces this browser's (search-history.ts); signed out, or before the account table exists, the browser's.
   const account = useSearchHistory(), history = account.on ? account.terms : local;

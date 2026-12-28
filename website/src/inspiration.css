@@ -19,7 +19,7 @@
 .insp-bar>.site-shell{display:flex;align-items:center;gap:var(--space-2);padding-block:var(--space-2)}
 .insp-pills{display:flex;gap:var(--space-1);overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
 .insp-pills::-webkit-scrollbar{display:none}
-.insp-pills a{display:inline-flex;align-items:center;text-decoration:none;flex:none;height:32px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);font-size:14px;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.insp-pills a{display:inline-flex;align-items:center;text-decoration:none;flex:none;height:32px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);font-size:14px}
 .inspiration-page .insp-pills a[aria-current=page]{background:var(--site-brand);color:var(--site-paper)}
 .insp-bar select,.insp-search{flex:none;height:32px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:14px}
 .insp-bar select{padding:0 var(--space-3);max-width:180px}
@@ -35,16 +35,13 @@
 .inspiration-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--space-5) var(--space-4)}
 .insp-card{position:relative;min-width:0}
 .insp-card-open{display:block;aspect-ratio:16/10;position:relative;border:0;border-radius:0;overflow:hidden;color:inherit;text-decoration:none}
-.insp-card-open>.insp-thumb,.insp-card-open>.insp-vcard-media{transform:scale(1);transition:transform var(--dur-base) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-card:is(:hover,:focus-within) .insp-card-open>.insp-thumb,.insp-card:is(:hover,:focus-within) .insp-card-open>.insp-vcard-media{transform:scale(1.025)}}
-.insp-card-tag,.insp-card-save,.insp-card-out{position:absolute;opacity:0;transition:opacity var(--dur-fast) var(--ease-out)}
+.insp-card-tag,.insp-card-save,.insp-card-out{position:absolute;opacity:0}
 .insp-card:is(:hover,:focus-within) :is(.insp-card-tag,.insp-card-save,.insp-card-out){opacity:1}
 @media(hover:none){.insp-card :is(.insp-card-tag,.insp-card-save,.insp-card-out){opacity:1}}
 .insp-card-tag{left:var(--space-2);bottom:var(--space-2);padding:2px var(--space-2);border-radius:var(--radius-pill);background:var(--site-card);border:1px solid var(--site-line);font-size:12px;color:var(--site-ink);pointer-events:none}
 .inspiration-link-only{font-style:normal;color:var(--site-muted);margin-left:var(--space-1)}
 .insp-card-save,.insp-card-out{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--site-line);background:var(--site-card);color:var(--site-ink);padding:0}
-.insp-card-save{right:var(--space-2);top:var(--space-2);transition:opacity var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-press) var(--ease-out)}
-@media(prefers-reduced-motion:no-preference){.insp-card-save:active{transform:scale(.94)}}
+.insp-card-save{right:var(--space-2);top:var(--space-2)}
 .insp-card-save[aria-pressed=true]{opacity:1;background:var(--site-brand);border-color:var(--site-brand);color:var(--site-paper)}
 .insp-card-out{right:var(--space-2);bottom:var(--space-2)}
 
@@ -97,11 +94,9 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .insp-page-detail{padding-block:var(--space-6) var(--space-7)}
 .insp-dialog{width:min(1240px,calc(100% - 48px));max-width:none;max-height:calc(100% - 48px);padding:var(--space-6);border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-paper);color:var(--site-ink);font-family:var(--font-serif);overflow:auto;overscroll-behavior:contain}
 .insp-dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:var(--site-scrim);backdrop-filter:blur(6px)}
-.insp-dialog[open]{animation:insp-in var(--dur-base) var(--ease-out)}
 /* A dialog is centred, so when an X embed makes it taller it would move up. For a post, anchor it near the top instead and let it grow downward. */
 .insp-dialog:has(.insp-detail-visual-post){margin-top:var(--space-6)}
-.insp-dialog[open]::backdrop{animation:insp-fade var(--dur-base) var(--ease-out)}
-@keyframes insp-in{from{opacity:0;transform:scale(.98)}}@keyframes insp-fade{from{opacity:0}}
+@keyframes insp-fade{from{opacity:0}}
 
 .inspiration-pack{border:1px solid var(--site-line);background:var(--site-card);padding:var(--space-6);border-radius:var(--radius-panel);margin:var(--space-6) 0}
 .inspiration-pack h2,.inspiration-brief h2{font-size:26px}
@@ -121,17 +116,14 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 
 @media(max-width:1023px){.insp-dialog{width:100%;height:100%;max-height:none;border-radius:0;border:0;padding:var(--space-4)}}
 @media(max-width:650px){.insp-bar>.site-shell{flex-wrap:wrap}.insp-pills{flex-basis:100%}.insp-search{flex:1}.insp-search input,.insp-search input:focus,.insp-search input:not(:placeholder-shown){width:100%}.inspiration-pack,.inspiration-brief{padding:18px}.inspiration-pack fieldset{grid-template-columns:1fr}:is(.insp-detail-media,.insp-shot)>.insp-thumb{padding:var(--space-4)}}
-@media(prefers-reduced-motion:reduce){.inspiration-page *{transition-property:opacity,color,background-color,border-color!important}.insp-dialog[open]{animation-name:insp-fade}}
-/* Show the reference note until its remote preview has loaded, then fade the image in. */
+@media(prefers-reduced-motion:reduce){.inspiration-page *{transition-property:opacity,color,background-color,border-color,fill,text-decoration-color!important}}
+/* The preview waits over its placeholder and fades in (motion.css); the analysis card takes its place when it fails. */
 div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;background:var(--site-surface)}
-.insp-thumb-media>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:1;transition:opacity var(--dur-base) var(--ease-out);background:var(--site-surface)}
-.insp-thumb-media[data-loaded=false]>img{opacity:0}
-.insp-thumb-media[data-loaded=true]>img{opacity:1}
+.insp-thumb-media>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:var(--site-surface)}
 .insp-thumb-media>.insp-thumb-fallback{position:absolute;inset:0;display:grid;grid-template-rows:auto auto auto 1fr;gap:6px;width:100%;height:100%;padding:var(--space-5);overflow:hidden;color:var(--site-ink);background:var(--site-card)}
 .insp-thumb-fallback .insp-thumb-tag{font-size:12px;color:var(--site-muted)}
 .insp-thumb-fallback b{font-family:var(--font-display);font-weight:400;font-size:20px;line-height:1.1;letter-spacing:-.01em}
 .insp-thumb-fallback span{font-size:12px;line-height:1.45;color:var(--site-muted);max-width:30ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.insp-thumb-media[data-loaded=true]>.insp-thumb-fallback{visibility:hidden}
 .insp-thumb-post b{font-size:18px;line-height:1.35;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* Preview images carry no recorded size: reserve the card ratio so the caption and footer do not jump when the image arrives (CLS 0.08 to 0.14 before). */
 .insp-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-surface)}
@@ -194,7 +186,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-bar>.site-shell{gap:var(--space-5);padding-block:0;border-bottom:1px solid var(--site-line)}
 .inspiration-page .insp-pills{gap:var(--space-6)}
 .inspiration-page .insp-pills a{height:56px;padding:0;background:none;box-shadow:none;border-radius:0;font-size:16px;color:var(--site-muted);border-bottom:var(--editorial-rule-width) solid transparent;margin-bottom:-1px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.inspiration-page .insp-pills a:hover{color:var(--site-ink)}}
+@media(hover:hover){.inspiration-page .insp-pills a:hover{color:var(--site-ink)}}
 .inspiration-page .insp-pills a[aria-current=page]{background:none;color:var(--site-ink);border-bottom-color:var(--site-ink)}
 .inspiration-page .insp-pills a small{align-self:flex-start;margin:15px 0 0 3px;font-size:13px;color:inherit;opacity:1}
 .inspiration-page .insp-pills a[aria-current=page] small{opacity:1}
@@ -202,7 +194,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-search input{font-size:16px}
 .inspiration-page .insp-search input::placeholder{color:var(--site-muted)}
 .content-page.inspiration-page .insp-bar select{border-color:transparent;font-size:16px;color:var(--site-muted)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page.inspiration-page .insp-bar select:hover{border-color:transparent;color:var(--site-ink)}}
+@media(hover:hover){.content-page.inspiration-page .insp-bar select:hover{border-color:transparent;color:var(--site-ink)}}
 .inspiration-page .inspiration-count{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* The feed is a vertical grid, newest first along each row: image first, name and note under it, never overlaid. Cards are at
    least 220px wide and fill the row; scrolling down loads the next page (maintainer, 2026-11-22: it replaced the three-row
@@ -226,7 +218,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-feed :is(.insp-card-save,.insp-card-out){top:auto;bottom:0;right:0;width:32px;height:32px;background:var(--site-paper);border-color:var(--site-line)}
 .inspiration-page .insp-feed .insp-card-out{right:40px}
 .inspiration-page .insp-feed .insp-card-save[aria-pressed=true]{background:var(--site-ink);border-color:var(--site-ink);color:var(--site-paper)}
-.inspiration-page .insp-feed .insp-card:is(:hover,:focus-within) .insp-card-open>:is(.insp-thumb,.insp-vcard-media){transform:none}
 /* Type budget (five tiers, docs/design-system.md §3): the analysis card, the closing and the small print join the tiers. */
 .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) b{font-size:24px;line-height:1.15}
 .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) :is(span,.insp-thumb-tag){font-size:13px}
@@ -307,9 +298,9 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 /* Design-type filter inside the videos tab: the same pills as the section tabs, as buttons because they filter in place. */
 .insp-types{display:flex;gap:var(--space-1);overflow-x:auto;scrollbar-width:none;padding-bottom:var(--space-2)}.insp-types::-webkit-scrollbar{display:none}
 .insp-types{gap:var(--space-5)}
-.insp-types button{display:inline-flex;align-items:center;flex:none;height:44px;padding:0;border:0;border-bottom:var(--editorial-rule-width) solid transparent;border-radius:0;font:inherit;font-size:16px;cursor:pointer;background:none;color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.insp-types button{display:inline-flex;align-items:center;flex:none;height:44px;padding:0;border:0;border-bottom:var(--editorial-rule-width) solid transparent;border-radius:0;font:inherit;font-size:16px;cursor:pointer;background:none;color:var(--site-muted)}
 .insp-types button small{align-self:flex-start;margin:8px 0 0 3px;font-size:13px;font-variant-numeric:tabular-nums}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-types button:hover{color:var(--site-ink)}}
+@media(hover:hover){.insp-types button:hover{color:var(--site-ink)}}
 .content-page .insp-types button[aria-pressed=true]{background:none;color:var(--site-ink);border-bottom-color:var(--site-ink)}
 @media(max-width:650px){.insp-types button{height:44px}}
 .insp-bar .insp-types-main{flex:1 1 auto;min-width:0;padding-bottom:0}
@@ -335,7 +326,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .yt-embed-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .yt-embed-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.72)}
 .yt-embed-play::after{content:"";position:absolute;left:25px;top:20px;border-left:20px solid #fff;border-block:12px solid transparent}
-.yt-embed-frame>button:is(:hover,:focus-visible) .yt-embed-play{background:rgba(0,0,0,.88)}
+@media(hover:hover){.yt-embed-frame>button:hover .yt-embed-play{background:rgba(0,0,0,.88)}}
 /* Videos on other platforms (PlatformPlayer.tsx): the frame takes the poster's or the platform's proportions; a vertical video stays phone-sized and centred. */
 .pv-embed .yt-embed-frame{aspect-ratio:var(--ar,16/9)}.pv-embed .yt-embed-frame>a{position:absolute;inset:0;display:block;color:inherit}
 .pv-embed:is(.pv-douyin,.pv-tiktok,.pv-instagram,.pv-xiaohongshu) .yt-embed-frame{width:min(100%,420px,calc(70vh * 9 / 16));margin-inline:auto}
@@ -515,8 +506,8 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
    page filled in ink. Same pill, fill and hairline as the filter pills, so the style budget holds. */
 .insp-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:var(--space-7) 0 64px}
 .insp-page-slot{display:inline-flex;align-items:center;gap:6px}
-.insp-pages button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 14px;border:1.5px solid transparent;border-radius:var(--radius-pill);background:none;color:var(--site-muted);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-pages button:not(:disabled):hover{color:var(--site-ink)}}
+.insp-pages button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 14px;border:1.5px solid transparent;border-radius:var(--radius-pill);background:none;color:var(--site-muted);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer}
+@media(hover:hover){.insp-pages button:not(:disabled):hover{color:var(--site-ink)}}
 .insp-pages button[aria-current=page]{color:var(--site-ink);border-color:var(--site-ink)}
 .insp-pages button:disabled{opacity:.4;cursor:default}
 .insp-pages button:focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
@@ -571,7 +562,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-pill-icon{width:44px;padding:0;flex:none}
 .insp-pill.insp-visit{border-color:var(--site-ink)}
 .inspiration-page .insp-pill[aria-pressed=true]{background:var(--site-brand);border-color:var(--site-brand);color:var(--site-paper)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-pill{transition:border-color var(--dur-fast) var(--ease-out)}.insp-pill:hover{border-color:var(--site-ink)}}
+@media(hover:hover){.insp-pill:hover{border-color:var(--site-ink)}}
 .insp-work{--work-gap:48px}
 .insp-work-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-bottom:var(--space-4)}
 .insp-work-tools{display:flex;gap:var(--space-2);margin-left:auto}
@@ -643,7 +634,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-filter-open{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 var(--space-2);border:0;background:none;color:var(--site-muted);font:inherit;font-size:16px;cursor:pointer}
 .insp-filter-open[aria-expanded=true],.insp-filter-open:has(small){color:var(--site-ink)}
 .insp-filter-open small{font-size:13px;font-variant-numeric:tabular-nums}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-filter-open:hover{color:var(--site-ink)}}
+@media(hover:hover){.insp-filter-open:hover{color:var(--site-ink)}}
 .filter-panel{margin-bottom:var(--space-5);padding-bottom:var(--space-4);border-bottom:1px solid var(--site-line)}
 .filter-panel-head{display:flex;align-items:center;gap:var(--space-3)}
 .filter-panel-head h2{margin:0;margin-right:auto;font-size:16px;font-weight:500}
@@ -658,7 +649,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .filter-values small{font-size:13px;color:var(--site-muted);font-variant-numeric:tabular-nums}
 .filter-values [aria-pressed=true]{border-color:var(--site-ink);box-shadow:inset 0 0 0 .5px var(--site-ink)}
 .filter-values .filter-more{border-style:dashed;color:var(--site-muted)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.filter-values button:hover,.filter-chips button:hover{border-color:var(--site-ink)}}
+@media(hover:hover){.filter-values button:hover,.filter-chips button:hover{border-color:var(--site-ink)}}
 .filter-panel-foot{display:none}
 .filter-chips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
 .filter-chip-group{color:var(--site-muted)}

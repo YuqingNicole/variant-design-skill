@@ -140,7 +140,7 @@ test('details share an element transition and restore focus, history and the scr
  const opener=page.locator('.insp-feed .insp-card-open').nth(12);await opener.scrollIntoViewIfNeeded();const before=await page.evaluate(()=>scrollY),href=await opener.getAttribute('href');await opener.click();
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();await expect(page).toHaveURL(new RegExp(href+'\\?sort=curated&in=web$'));
  await expect.poll(()=>page.evaluate(()=>window.transitions.some(r=>r.ready))).toBe(true);
- expect(await page.evaluate(()=>{const names=[...document.querySelectorAll('[style*="view-transition-name"]')].map(e=>getComputedStyle(e).viewTransitionName).filter(n=>n!=='none');return names.length===new Set(names).size})).toBe(true);
+ expect(await page.evaluate(()=>{return [...document.querySelectorAll('body *')].map(e=>[getComputedStyle(e).viewTransitionName,Boolean(e.closest('dialog'))]).filter(([n])=>n!=='none')}),'only the opened picture travels; the other cards stay in the page').toEqual([['cover',true]]);
  await page.keyboard.press('ArrowRight');await expect(page).not.toHaveURL(new RegExp(href+'\\?'));await page.keyboard.press('ArrowLeft');await expect(page).toHaveURL(new RegExp(href+'\\?'));
  await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(page).toHaveURL(/\/browse\/web\?sort=curated$/);await expect(opener).toBeFocused();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(before);
  // Native forward/back restores the dialog rather than leaving the detail URL over a closed list.

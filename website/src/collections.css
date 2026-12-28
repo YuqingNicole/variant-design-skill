@@ -18,8 +18,8 @@
 /* An edge fades only while names continue past it. */
 .collection-strip[data-after]{--after:72px}.collection-strip[data-before]{--before:72px}
 .collection-strip:is([data-after],[data-before]){mask-image:linear-gradient(90deg,transparent,#000 var(--before,0px),#000 calc(100% - var(--after,0px)),transparent)}
-.collection-channels a{flex:none;display:inline-flex;align-items:center;min-height:56px;font-size:16px;color:var(--site-muted);text-decoration:none;white-space:nowrap;border-bottom:var(--editorial-rule-width) solid transparent;transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.collection-channels a:hover{color:var(--site-ink)}}
+.collection-channels a{flex:none;display:inline-flex;align-items:center;min-height:56px;font-size:16px;color:var(--site-muted);text-decoration:none;white-space:nowrap;border-bottom:var(--editorial-rule-width) solid transparent}
+@media(hover:hover){.collection-channels a:hover{color:var(--site-ink)}}
 .collection-channels a[aria-current=page]{color:var(--site-ink);border-bottom-color:var(--site-ink)}.collection-channels .collection-see-all{color:var(--site-ink)}
 .collection-draft{border:1px dashed var(--site-line);border-radius:var(--radius-control);padding:var(--space-2) var(--space-3);font-size:13px;line-height:1.6;color:var(--site-muted);margin:0 0 var(--space-4)}
 .collection-feed{list-style:none;margin-block:0;padding:0;column-gap:32px}

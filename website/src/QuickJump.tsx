@@ -5,6 +5,7 @@ import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 import type { Locale } from './i18n/locales';
 import { aimAt, aimByKey, fan, fitLabel, labelsOf, lineHeight, middle, noAim, piece, placeFor, sizeFor, TAU, type Aim } from './quick-jump';
+import { useLeave } from './leave';
 import './quick-jump.css';
 // The quick-jump wheel (docs/design-system.md 12.30), loaded the first time JumpButton.tsx opens it. The first ring is the site's
 // sections, the second the highlighted section's tags; every segment is a real link. The idea and part of the geometry come from beUI's
@@ -20,7 +21,7 @@ const plain = (e: ClickEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.alt
 
 export function QuickJump({ language, route, press, onClose }: { language: Locale; route: string; press?: Press; onClose: () => void }) {
   const sections = all[language], l = (k: keyof typeof m) => t(m[k], language);
-  const layer = useRef<HTMLDivElement>(null);
+  const layer = useRef<HTMLDivElement>(null); useLeave(layer);
   const [view, setView] = useState(() => ({ w: innerWidth, h: innerHeight }));
   const size = useMemo(() => sizeFor(view.w, view.h), [view]), place = placeFor(view.w, view.h, size.radius, press);
   // By keyboard the wheel opens on the section this page is in, or the first.

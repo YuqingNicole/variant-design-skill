@@ -36,7 +36,7 @@ function claim(v:HTMLVideoElement){playingNow.delete(v);playingNow.add(v);const 
 // controls waits for the visitor, as under reduced motion.
 type Connection={saveData?:boolean;effectiveType?:string};
 export const lean=()=>{const c=(typeof navigator==='undefined'?undefined:(navigator as Navigator&{connection?:Connection}).connection);return Boolean(c?.saveData)||/^(slow-2g|2g|3g)$/.test(c?.effectiveType??'')};
-export function XVideo({media,alt='',fallback,controls=false,lead=false,onFail,onReady}:{media:VideoMedia;alt?:string;lead?:boolean;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
+export function XVideo({media,alt='',fallback,controls=false,lead=false,standIn=false,onFail,onReady}:{media:VideoMedia;alt?:string;lead?:boolean;standIn?:boolean;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
  // `playing` tells whether the file is moving; `still` is reduced motion; `stalled` is set when play() is refused for a reason other than a pause.
  // The play glyph shows only where the file will not move on its own (reduced motion, or a refused autoplay): a card waiting its turn shows none.
  const [playing,setPlaying]=useState(false),[stalled,setStalled]=useState(false),[still,setStill]=useState(false);
@@ -77,7 +77,8 @@ export function XVideo({media,alt='',fallback,controls=false,lead=false,onFail,o
  // A <video> without its file yet lays out at the default 300×150, not at its width/height attributes, so the box would change
  // size once the file attaches and push everything below it (CLS). --ar carries the stored proportions, and it is in the
  // prerendered HTML; styles that size the element read it (the feed's masonry covers, the detail player).
- const ratio={'--ar':`${media.width}/${media.height}`} as CSSProperties;
+ // `standIn`: a player opened from the feed shows the card's poster, which is already here, until its own larger one arrives.
+ const ratio={'--ar':`${media.width}/${media.height}`,...(standIn&&{background:`center/contain no-repeat url("${own(media.poster)?sized(media.poster,640):sizedPoster(media.poster)}")`})} as CSSProperties;
  // The glyph is decorative: the card is a link, and the visitor opens the work to play it with controls.
  const glyph=media.video&&!controls&&!playing&&(still||stalled)?<span className="insp-vcard-play" aria-hidden="true"/>:null;
  return failed||!media.video?<img className="insp-vcard-media" style={ratio} src={poster} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" onError={next}/>

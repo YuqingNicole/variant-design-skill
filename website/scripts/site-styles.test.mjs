@@ -19,7 +19,7 @@ const onDemand = { [collectionSheet]: collectionModule, 'quick-jump.css': 'Quick
 
 test('index.html declares the cascade layers before any stylesheet', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<style>@layer base, site, lab, page;<\/style>/);
+  assert.match(html, /<style>@layer base, site, lab, page, motion;<\/style>/);
   assert.ok(html.indexOf('@layer base') < html.indexOf('<script type="module"'));
 });
 
@@ -27,6 +27,8 @@ test('shared sheets sit in base, site or page; every other sheet is a route shee
   for (const f of sheets) {
     if (f === 'newsreader.css') { assert.ok(shared.has(f)); assert.doesNotMatch(read(f).replace(/@font-face\{[^}]*\}/g, '').replace(/\/\*[\s\S]*?\*\//g, ''), /\{/, f); continue; }
     if (onDemand[f]) { assert.equal(layerOf(f), 'page'); assert.ok(!shared.has(f)); continue; }
+    // How things move and answer lives in one sheet, in the last layer, so no page sheet overrides a press or a reduced-motion rule.
+    if (f === 'motion.css') { assert.ok(shared.has(f)); assert.equal(layerOf(f), 'motion'); continue; }
     assert.ok(shared.has(f) ? ['base', 'site', 'page'].includes(layerOf(f)) : layerOf(f) === 'lab', `${f}: layer ${layerOf(f)}, ${shared.has(f) ? 'shared' : 'route sheet'}`);
   }
 });
@@ -48,6 +50,11 @@ test('the Lab sheets the workbench and About page load keep their old relative o
   // Inside the lab layer the cascade follows load order, so these modules name their sheets in the order the single bundle had.
   const order = ['direction-stage.css', 'landing-introduction.css', 'styles.css', 'guided-demo.css', 'workbench-theme.css', 'capability-showcase.css', 'paper-landing.css'];
   for (const f of ['App.tsx', 'PaperLanding.tsx']) { const own = cssImports(f).filter(c => order.includes(c)); assert.deepEqual(own, [...own].sort((a, b) => order.indexOf(a) - order.indexOf(b)), f); }
+});
+
+test('motion.css uses the shared durations: no other number of milliseconds but the 60 of a press and the page change', () => {
+  const css = read('motion.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.deepEqual([...new Set(css.match(/(?<![\w.-])\d*\.?\d+m?s\b/g))].sort(), ['50ms', '60ms', '70ms']);
 });
 
 test('rules written to outrank the page sheets live in the page layer', () => {

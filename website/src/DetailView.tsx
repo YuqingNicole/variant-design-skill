@@ -57,8 +57,10 @@ function Source({item,language}:{item:Item;language:Locale}){const via=viaOf(ite
 // The player, cover or post a reference has, or nothing for a plain site or an X post, which the two layouts draw their own way.
 function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),permission=permissionOf(item),common={alt:altOf(item,language),title:item.name,url:item.url,locale:language};
  return permission?<AuthorizedMedia key={item.id} record={permission}/>:yt?<YouTubeEmbed key={item.id} video={yt} {...common}/>:pv?<PlatformPlayer key={item.id} video={pv} {...common}/>:pf?<PortfolioShot key={item.id} post={pf} {...common}/>:thread?<ThreadsPost key={item.id} post={thread} title={item.name} url={item.url} locale={language}/>:null}
-function LinkPreview({item,preview,locale}:{item:Item;preview:Preview;locale:Locale}){const [failed,setFailed]=useState(false);
- return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined} onError={()=>setFailed(true)}/>}</figure>}
+// Opened from the feed, the card's picture (already here) stands in until the large one arrives, so the cover never blanks mid-way.
+const standIn=(url:string|undefined)=>url?{backgroundImage:`url("${url}")`,backgroundSize:'cover'}:undefined;
+function LinkPreview({item,preview,locale,modal}:{item:Item;preview:Preview;locale:Locale;modal:boolean}){const [failed,setFailed]=useState(false);
+ return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?sized(preview.image,640):undefined)}} onError={()=>setFailed(true)}/>}</figure>}
 
 // A similar work's picture: always a still, so four cards never start four videos. Each address is the one the feed's card already
 // asks for (width 640), so a related card adds no new file. The alt text is for search; the link's own text names the work.
@@ -83,16 +85,16 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
  // The publisher of a shared post is usually its maker ("Name (@handle)"); then one row says both.
  const makerIsSource=Boolean(item.designer&&item.publisher.includes(item.designer));
  const video=post&&media&&!permission;
- const visual=embedOf(item,language)??(video?<div key={item.id} className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} alt={altOf(item,language)} controls fallback={<AnalysisCard item={item} locale={language}/>}/></div>
+ const visual=embedOf(item,language)??(video?<div key={item.id} className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} alt={altOf(item,language)} controls standIn={!asPage} fallback={<AnalysisCard item={item} locale={language}/>}/></div>
   :post?<Thumb key={item.id} item={item} locale={language}/>
-  :preview?<LinkPreview key={item.id} item={item} preview={preview} locale={language}/>
+  :preview?<LinkPreview key={item.id} item={item} preview={preview} locale={language} modal={!asPage}/>
   :site?<figure key={item.id} className="inspiration-demo insp-shot insp-text-shot"><TextCard item={item} locale={language} detail/></figure>:<Thumb key={item.id} item={item} locale={language}/>);
  return <article className="insp-detail insp-work" aria-labelledby={`detail-${item.id}`}>
   <div className="insp-work-top">{asPage?<Crumbs {...props}/>:<button type="button" className="insp-pill insp-pill-icon" onClick={onClose} aria-label={l('close')}><Icon d={icons.close}/></button>}
    <nav className="insp-work-tools" aria-label={l('refNav')}><button type="button" className="insp-pill insp-pill-save" onClick={onSave} aria-pressed={saved}><Icon d={icons.save}/><span>{l(saved?'removePack':'addPack')}</span></button>
     <button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(-1)} aria-label={l('prev')}><Icon d={icons.prev}/></button><button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(1)} aria-label={l('next')}><Icon d={icons.next}/></button></nav></div>
   <div className="insp-work-lead">
-   <div className={`insp-detail-visual${video?' insp-detail-visual-post':''}`}><div className="insp-detail-media" style={{viewTransitionName:`ref-${item.id}`} as CSSProperties}>{visual}</div></div>
+   <div className={`insp-detail-visual${video?' insp-detail-visual-post':''}`}><div className="insp-detail-media">{visual}</div></div>
    <div className="insp-work-say"><H id={`detail-${item.id}`}>{titleOf(item,language)}</H><p className="inspiration-host">{host}</p>
     <p className="insp-idea" data-size={leadSize(lead,language)}>{lead}</p>
     <div className="insp-work-act"><a className="insp-pill insp-visit" href={item.url} target="_blank" rel="noreferrer">{l('visit')}<Icon d={icons.out}/></a><button type="button" className="insp-pill" onClick={onBrief}>{l('createBrief')}</button></div></div>
@@ -126,16 +128,16 @@ function CopyLink({path,locale}:{path:string;locale:Locale}){const l=(k:keyof ty
   {state==='failed'&&<span className="insp-copy-fallback" role="alert"><span>{l('linkCopyFailed')}</span><input ref={field} readOnly aria-label={l('linkCopyManual')} value={new URL(path,location.href).href} onFocus={e=>e.currentTarget.select()}/></span>}</span>}
 // The stage of a video shared on X: the file at its own proportions, never cropped. Until it can play the poster stays and a line says so;
 // if it fails the line says so and offers the source. The status is a polite live region.
-function StageVideo({media,alt,url,locale,vtn,fallback}:{media:VideoMedia;alt:string;url:string;locale:Locale;vtn:string;fallback:ReactNode}){const l=(k:keyof typeof m)=>t(m[k],locale);const [state,setState]=useState<'loading'|'ready'|'failed'>('loading');
- return <div className="insp-stage" data-state={state} style={{viewTransitionName:vtn}}><XVideo media={media} alt={alt} controls onReady={()=>setState('ready')} onFail={()=>setState('failed')} fallback={fallback}/>
+function StageVideo({media,alt,url,locale,standIn,fallback}:{standIn:boolean;media:VideoMedia;alt:string;url:string;locale:Locale;fallback:ReactNode}){const l=(k:keyof typeof m)=>t(m[k],locale);const [state,setState]=useState<'loading'|'ready'|'failed'>('loading');
+ return <div className="insp-stage" data-state={state}><XVideo media={media} alt={alt} controls standIn={standIn} onReady={()=>setState('ready')} onFail={()=>setState('failed')} fallback={fallback}/>
   {state!=='ready'&&<p className="insp-stage-note" role="status">{state==='failed'?<>{l('stageFailed')} <a href={url} target="_blank" rel="noreferrer">{l('visit')}</a></>:l('stageLoading')}</p>}</div>}
 // A creative video (Videos) opens as a screening room: the picture is a stage, the notes sit beside it, and the original post text and the
 // X load control come after, as secondary. Order in the DOM is toolbar, stage, notes, rest, which is also the phone order and the keyboard order.
 function ScreenView(props:DetailProps){const {item,asPage,language,rows,onStep,onClose}=props,l=(k:keyof typeof m)=>t(m[k],language),H=asPage?'h1':'h2';
- const post=postOf(item),media=mediaFor(item),permission=permissionOf(item),own=sectionById(pageOf(item)),typeName=own?.types?.find(v=>v.id===videoTypeOf(item))?.name,vtn=`ref-${item.id}`;
+ const post=postOf(item),media=mediaFor(item),permission=permissionOf(item),own=sectionById(pageOf(item)),typeName=own?.types?.find(v=>v.id===videoTypeOf(item))?.name;
  const notes=noteBlocks(t(item.focus,language),language),embed=embedOf(item,language);
- const stage=!embed&&post&&media?<StageVideo key={item.id} media={media} alt={altOf(item,language)} url={item.url} locale={language} vtn={vtn} fallback={<AnalysisCard item={item} locale={language}/>}/>
-  :<div className="insp-stage" style={{viewTransitionName:vtn}}>{embed??(post?<XPost post={post} url={item.url} locale={language}/>:<Thumb key={item.id} item={item} locale={language}/>)}</div>;
+ const stage=!embed&&post&&media?<StageVideo key={item.id} media={media} alt={altOf(item,language)} url={item.url} locale={language} standIn={!asPage} fallback={<AnalysisCard item={item} locale={language}/>}/>
+  :<div className="insp-stage">{embed??(post?<XPost post={post} url={item.url} locale={language}/>:<Thumb key={item.id} item={item} locale={language}/>)}</div>;
  // On desktop the side column scrolls under its toolbar.
  return <article className="insp-detail insp-screen" aria-labelledby={`detail-${item.id}`}>
   <div className="insp-stage-col">{stage}</div>

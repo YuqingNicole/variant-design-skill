@@ -99,6 +99,6 @@ test('the page check finds what it is for', () => {
   assert.match(schemaProblems({ '@type': 'WebSite' }).join(), /@context/);
   assert.match(pageProblems('<h2>Sign in</h2><h1>Page</h1>').join(), /first heading is an h2/);
   assert.match(pageProblems('<h1>P</h1><a><img class="insp-vcard-media" src="x" alt=""></a>').join(), /1 reference pictures/);
-  assert.match(pageProblems('<h1>P</h1><div class="insp-thumb insp-thumb-media" data-loaded="false"><div class="insp-thumb-fallback">x</div><img src="x" alt=""/></div>').join(), /1 reference pictures/);
+  assert.match(pageProblems('<h1>P</h1><div class="insp-thumb insp-thumb-media"><div class="insp-thumb-fallback">x</div><img src="x" alt=""/></div>').join(), /1 reference pictures/);
   assert.deepEqual(pageProblems('<h1>P</h1><img class="insp-vcard-avatar" src="x" alt="">'), []);
 });

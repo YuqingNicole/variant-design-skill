@@ -7,6 +7,7 @@ import { t, type Localized } from './i18n/localized';
 import type { Locale } from './i18n/locales';
 import { filterCounts } from './filter-counts';
 import { byGroup, passes } from './filter-match';
+import { useLeave } from './leave';
 import { filterGroups, knownFilters, labelOf, groupById } from './reference-filters';
 
 const m = {
@@ -26,6 +27,7 @@ export function FilterPanel({ language, rows, chosen, results, onChange, onClose
   onChange: (next: string[]) => void; onClose: () => void;
 }) {
   const l = (k: keyof typeof m) => t(m[k], language), root = useRef<HTMLElement>(null), [open, setOpen] = useState<Set<string>>(new Set());
+  useLeave(root, 1);
   const counts = filterCounts(rows, chosen), picked = new Set(chosen);
   // Focus moves into the panel when it opens and back to the button that opened it when it closes; Escape closes it.
   useEffect(() => {
