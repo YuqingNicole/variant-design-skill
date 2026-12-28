@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readItems } from './x-publish.mjs';
 import { siteInLibrary } from './threads-publish.mjs';
+import { webFetch } from './web-fetch.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/site-inbox.json');
@@ -117,7 +118,7 @@ export function nameMatches(name, html) {
 }
 
 async function get(url) {
-  const res = await fetch(url, { headers: { 'user-agent': agent, accept: 'text/html,application/rss+xml,application/xml' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+  const res = await webFetch(url, { agent, plain: 'VariantDesignDiscovery/1.0 (+https://variantdesign.xyz/privacy)', headers: { accept: 'text/html,application/rss+xml,application/xml' }, signal: AbortSignal.timeout(20000) });
   // CSS Winner's feed is ISO-8859-1; res.text() would read every page as UTF-8.
   const charset = (res.headers.get('content-type')?.match(/charset="?([\w-]+)/i) || [])[1] ?? 'utf-8';
   let decoder; try { decoder = new TextDecoder(charset); } catch { decoder = new TextDecoder(); }

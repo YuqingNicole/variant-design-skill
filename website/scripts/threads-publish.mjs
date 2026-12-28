@@ -16,6 +16,7 @@ import { parseMeta } from './link-preview.mjs';
 import { paletteFromFile } from './site-palette.mjs';
 import { fetchImageSize } from './image-size.mjs';
 import { captureScreens } from './site-capture.mjs';
+import { webFetch } from './web-fetch.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost, noteRule, NOTE_FIELDS } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -172,7 +173,7 @@ export async function screenshot(url, dir) {
 
 // Exported so benchmark.mjs screens a site exactly as a weekly run does.
 export async function fetchPage(url) {
-  const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; VariantDesignLinkPreview/1.0)', accept: 'text/html' }, signal: AbortSignal.timeout(20000), redirect: 'follow' });
+  const res = await webFetch(url, { headers: { accept: 'text/html' }, signal: AbortSignal.timeout(20000) });
   return { status: res.status, url: res.url, html: res.ok ? await res.text() : '' };
 }
 // `size` reads the preview image's width and height so the feed can lay its cover out before it loads. `palette` reads the

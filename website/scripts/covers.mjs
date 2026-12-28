@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { webFetch } from './web-fetch.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const coversDir = path.resolve(here, '../public/covers');
@@ -86,7 +87,7 @@ export async function download(url) {
   for (const source of sourcesOf(url)) {
     try {
       // No referrer is sent: Bilibili's host refuses another site's.
-      const res = await fetch(source, { headers: { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', accept: 'image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8' }, signal: AbortSignal.timeout(30000) });
+      const res = await webFetch(source, { agent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', headers: { accept: 'image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8' }, signal: AbortSignal.timeout(30000) });
       if (!res.ok) { await res.body?.cancel(); throw new Error(`HTTP ${res.status}`); }
       if (Number(res.headers.get('content-length') ?? 0) > MAX_BYTES) { await res.body?.cancel(); throw new Error('too large'); }
       return Buffer.from(await res.arrayBuffer());
