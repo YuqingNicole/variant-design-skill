@@ -16917,7 +16917,7 @@ export const inspirationItems = [
     "name": "Agent status loaders",
     "category": "practice",
     "tag": "Interaction",
-    "url": "https://x.com/benlgordon/status/2134694501704958075",
+    "url": "https://x.com/benjix/status/2134694501704958075",
     "source": "link-only",
     "focus": {
       "zh": "想法：给 AI 智能体的每种工作状态配一个专属的动态加载图标，让用户知道它在等什么。素材：深蓝紫渐变上的一张圆角卡片，六行白色标签“Thinking”“Searching”“Reading”“Planning”“On hold”“Delegating”，每行左侧一个线性小图标，行间有细分隔线。手法：所有图标都由同一个圆环包点的元素变化而来，各自循环一段动画：Thinking 圆环呼吸，Searching 圆环在点阵里扫过，Reading 圆点沿虚线文本行移动，Planning 勾选逐行出现，On hold 发出声波，Delegating 一个节点分成三个点。",
@@ -16927,17 +16927,17 @@ export const inspirationItems = [
       "zh": "AI 智能体状态界面：用同一个基础图形做出各状态专属的加载动画，取代通用的转圈图标",
       "en": "Status screens for AI agents: build one loader per state from a single shared shape instead of a generic spinner"
     },
-    "publisher": "Ben Gordon (@benlgordon)",
+    "publisher": "benji (@benjix)",
     "kind": "social-post",
-    "designer": "Ben Gordon",
+    "designer": "benji (@benjix)",
     "checkedAt": "2026-12-21",
     "addedAt": "2026-12-21T07:00:00.000Z",
     "verification": "public-post",
     "mobile": "not-tested",
     "post": {
       "id": "2134694501704958075",
-      "author": "Ben Gordon",
-      "handle": "benlgordon",
+      "author": "benji",
+      "handle": "benjix",
       "date": "2026-12-20",
       "lang": "en",
       "text": "loading",
@@ -17480,7 +17480,8 @@ export const inspirationItems = [
     "id": "x-benjix-620135",
     "translations": {
       "en": {
-        "status": "draft"
+        "status": "complete",
+        "reviewedAt": "2026-12-28"
       }
     },
     "name": "Subscription killer: slice a sticker to cancel it",
