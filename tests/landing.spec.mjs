@@ -1703,7 +1703,8 @@ test('motion tokens, tabs without a hover lift, a save button that answers with 
  expect(await q.locator('.insp-card-meta').first().evaluate(m=>{const s=getComputedStyle(m);return [s.transitionProperty.includes('opacity'),s.transitionProperty.includes('transform'),parseFloat(s.transitionDuration)>0]})).toEqual([true,false,true]);
  expect(await q.locator('.insp-card-save').first().evaluate(b=>getComputedStyle(b).transitionProperty.includes('transform'))).toBe(false);
  await q.locator('.insp-card-open').first().click();await expect(q.getByRole('dialog')).toBeVisible();
- expect(await q.getByRole('dialog').evaluate(d=>[getComputedStyle(d).opacity,parseFloat(getComputedStyle(d).transitionDuration)<.01])).toEqual(['1',true]);await calm.close();
+ // Polled: the first frame after opening may still hold the starting opacity.
+  await expect.poll(()=>q.getByRole('dialog').evaluate(d=>[getComputedStyle(d).opacity,parseFloat(getComputedStyle(d).transitionDuration)<.01])).toEqual(['1',true]);await calm.close();
 });
 
 test('the lab preview frame no longer animates layout properties', async ()=>{
