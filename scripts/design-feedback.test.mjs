@@ -144,6 +144,25 @@ test('CLI reports escaped private text only on request and ignores no unexpected
   assert.match(run(['report','--zh']).stdout,/设计决策报告/);
 });
 
+test('pick reasons belong to the exact bytes and remain historical on same-version drift',t=>{
+  const {root,note,write,report}=setup(t);
+  write('variant-output/B.html','<link rel="stylesheet" href="shared.css"><p>B</p>');
+  write('variant-output/shared.css','p{color:blue}');
+  selectVariant(root,'B');
+  note('reason');
+  assert.equal(report().picks[0].current,true);
+  write('variant-output/shared.css','p{color:red}');
+  assert.throws(()=>note('reason'),/Selected artifact changed/);
+  assert.equal(report().picks[0].current,false);
+  assert.equal(nextReview(decisionReport(root)).directions[1].lastPick.current,false);
+  assert.match(renderReport(decisionReport(root)),/Historical pick/);
+  selectVariant(root,'B');
+  write('variant-output/B.html','<h1>New design</h1>');
+  assert.throws(()=>note('reason'),/Selected artifact changed/);
+  note('feedback');
+  assert.equal(report().entries.at(-1).kind,'feedback');
+});
+
 test('untracked source changes invalidate the current decision and do not infer a reason for an old pick',t=>{
   const {root,write,note,report}=setup(t);
   const state=readContext(root);

@@ -24,7 +24,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | Later turn | Example | Read |
 |---|---|---|
 | Variation action | `A vary strong`, `B remix colors`, `Mix A + B`, `Polish C`, `Refine premium B`, `Critique B`, `tokens A`, `C → mobile` | `skills/variant-generate/actions.md`, then `references/workflow/history.md` |
-| Reopen a decision, record feedback or explain a pick | `references/workflow/design-feedback.md` |
+| Reopen a decision, record feedback or explain a pick | Why did I pick B? | `references/workflow/design-feedback.md` |
 | Zone edit | `B vary subtle — hero`, `zones A` | `skills/variant-generate/zones.md`, then `references/workflow/history.md` |
 | Undo, recover | `undo B`, `recover` | `references/workflow/history.md` |
 | Pick | `pick B` | `references/workflow/history.md` (select), then `skills/variant-design-system/ROUTE.md` → Design system from a picked direction |

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID, createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { collectProjectDependencies } from './project-dependencies.mjs';
 import { tokenMap } from './ds-tokens.mjs';
 import { color } from './ds-export.mjs';
 
@@ -324,11 +325,23 @@ export const confirmSystem = (root, definition, project = path.dirname(path.reso
   return next;
 });
 export const undoVariant = (root, id) => withLock(root, () => undoUnlocked(root, id));
+// Selection is still allowed without a complete dependency inventory, but an
+// unidentified pick cannot receive a reason for a potentially different artifact.
+export function pickIdentity(root,state,id) {
+  const output=fs.realpathSync(root), project=path.dirname(output);
+  const files=owned(state,id);
+  const contents=files.map(file=>[file,digest(fs.readFileSync(localFile(output,file)))]);
+  const entries=files.map(file=>path.basename(output)+'/'+file);
+  const dependencies=collectProjectDependencies(project,[...entries,...Object.keys(systemFiles(state,project))]);
+  return digest(JSON.stringify(canonical({contents,dependencies,constraints:constraints(state,id)})));
+}
 export const selectVariant = (root, id) => withLock(root, () => {
   const state = readContext(root); owned(state, id);
+  let artifact=null;
+  try { artifact=pickIdentity(root,state,id); } catch { /* Missing evidence must not invent a reason. */ }
   state.selectedVariant = id;
   state.selectionHistory = [...(state.selectionHistory ?? []), {
-    id: randomUUID(), variant:id, version:state.variants[id].version, at:new Date().toISOString()
+    id: randomUUID(), variant:id, artifact, version:state.variants[id].version, at:new Date().toISOString()
   }];
   writeContext(root, state); return state;
 });

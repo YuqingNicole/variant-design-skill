@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { appendFeedback, feedbackFile, localFile, readContext, withHistoryLock } from './variant-history.mjs';
+import { appendFeedback, feedbackFile, pickIdentity, localFile, readContext, withHistoryLock } from './variant-history.mjs';
 import { fingerprintArtifact } from './artifact-verification.mjs';
 import { inspectDeliveryReceipt } from './delivery-receipt.mjs';
 import { main as referenceCheck } from './reference-check.mjs';
@@ -83,6 +83,8 @@ export function recordFeedback(root,input) {
     if (kind==='reason') {
       const selection=state.selectionHistory?.at(-1);
       need(state.selectedVariant===id && selection?.variant===id && selection.version===version,'Explain only an explicit pick of this revision');
+      need(selection.artifact && selection.artifact===pickIdentity(root,state,id),
+        'Selected artifact changed or lacks evidence. Save a dated feedback note instead.');
       event.selection=selection.id;
     }
     if (source!==undefined || verdict!==undefined) {
@@ -139,7 +141,16 @@ export function decisionReport(root) {
       try { current=identity(root,id); } catch { gaps.push('unavailable artifact '+id); }
       const entries=events.flatMap(e=>e.rows?e.rows.map(row=>({...row,kind:e.kind,at:e.at,scope:e.scope})):e)
         .filter(e=>e.variant===id).map(({artifact,...e})=>({...e,current:!!current && artifact===current && e.version===version}));
-      const picks=selections.filter(s=>s.variant===id).map(s=>({...s,reasons:entries.filter(e=>e.kind==='reason' && e.selection===s.id).map(e=>e.note)}));
+      const picked=selections.filter(s=>s.variant===id);
+      let key;
+      if (picked.length && current) {
+        try { key=pickIdentity(root,state,id); } catch { gaps.push('unavailable pick evidence '+id); }
+      }
+      const picks=picked.map(s=>{
+        const reasons=entries.filter(e=>e.kind==='reason' && e.selection===s.id);
+        return {...s,current:!!key && key===s.artifact && s.version===version && reasons.every(e=>e.current),
+          reasons:reasons.map(e=>e.note)};
+      });
       const last=entries.findLast(e=>['adopted','withdrawn'].includes(e.kind));
       const receipts=deliveries.items.filter(r=>r.variant===id);
       const adoption=gaps.some(k=>state.feedbackIds?.includes(k))?'unknown':!last?'unreported':last.current?last.kind:'historical';
@@ -171,7 +182,7 @@ export function nextReview(report) {
           current:decision.current && decision.borrow===e.borrow}};
     });
     const pick=d.picks.at(-1);
-    return {id:d.id,version:d.version,selected:d.selected,lastPick:pick && {version:pick.version,reasons:pick.reasons},
+    return {id:d.id,version:d.version,selected:d.selected,lastPick:pick && {version:pick.version,current:pick.current,reasons:pick.reasons},
       lastChange:d.edits.at(-1),adoption:d.adoption,integrated:d.integrated,
       feedback:d.entries.filter(e=>e.kind==='feedback' && !e.source).slice(-3).map(({note,version,current})=>({note,version,current})),references};
   });
@@ -199,7 +210,7 @@ export function renderReport(report,zh=false) {
       const evidence=e.checks?.map(c=>`<span>${label(c.viewport)} · ${escape(c.expect)} · ${label(c.status)}${Number.isFinite(c.value)?' ('+Number(c.value.toFixed(2))+')':''}</span>`).join('')??'';
       return line(stamp(e),`<b>${escape(e.title)}</b> · ${escape(e.borrow)}${e.avoid?'<br>'+t('Avoid','避免')+' '+escape(e.avoid):''}<br><code>${escape(e.url)}</code>${evidence}`,e.current?t('Current','当前版本'):t('Historical','历史版本'));
     });
-    const choices=d.picks.map(p=>line(stamp(p),escape(p.reasons.join(' / ')||t('No reason given','未提供理由')),t('Picked','明确选择')));
+    const choices=d.picks.map(p=>line(stamp(p),escape(p.reasons.join(' / ')||t('No reason given','未提供理由')),p.current?t('Picked','明确选择'):t('Historical pick','过往选择')));
     const notes=d.entries.filter(e=>e.note && e.kind!=='reason').map(e=>line(stamp(e),
       (e.source?'<b>'+label(e.verdict)+' · '+escape(e.source)+'</b><br>'+escape(e.borrow)+'<br>':'')+escape(e.note),
       label(e.kind)+(e.current?'':t(' (past)','（历史）'))));
