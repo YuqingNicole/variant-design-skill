@@ -36,3 +36,27 @@ test('display-only work, draft classifications and unapproved English stay out o
   assert.ok(!JSON.stringify([...files]).includes('unreviewed'));
   assert.throws(()=>libraryFiles([{...base,id:'../outside'}],'zh'));
 });
+
+test('measure stills independently from the editorial description',async ()=>{
+  const {describe}=await import('./reference-visuals.mjs');
+  const flat=describe(Buffer.alloc(36,255),4,3);
+  assert.equal(flat.meanLuma,255);
+  assert.deepEqual(flat.palette,[{hex:'#ffffff',percent:100}]);
+  assert.equal(flat.edgePercent,0);
+  const bands=describe(Buffer.concat([Buffer.alloc(24),Buffer.alloc(12,255)]),4,3);
+  assert.deepEqual(bands.edgeSharesTopMiddleBottom,[0,0,100]);
+  const visuals=new Map([['linear',{kind:'site-capture',width:360,height:200,...bands}]]);
+  const files=libraryFiles(all,'zh',undefined,visuals);
+  const {note}=adapt(files.get('linear'),'linear');
+  assert.equal(note.visual.strongestEdgeBand,'bottom');
+  assert.ok(note.observations.measured.length);
+  assert.equal(files.get('index').items.find(i=>i.id==='linear').signals.meanLuma,85);
+});
+
+test('intent search over real public text without literal terms',()=>{
+  for (const locale of ['zh','en']) {
+    const index=libraryFiles(all,locale).get('index');
+    for (const [query,id] of [['第一次不知道写什么','lovable'],['哪个方案划算','linear-pricing'],['克制、有艺术感、像一本独立杂志','albumcolors']])
+      assert.ok(search(index,query,5,'semantic').some(i=>i.id===id),locale+query);
+  }
+});

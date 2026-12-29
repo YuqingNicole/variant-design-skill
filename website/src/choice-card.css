@@ -1,0 +1,37 @@
+/* The card that asks about the optional counts (ChoiceCard.tsx, docs/design-system.md 12.32). Comes with its own chunk; in the page
+   layer because the card is itself a .content-page. Colours are the page's tokens, so dark mode needs no rules here. It counts in the
+   home's style budget (a first visit loads it), so the buttons, the close button and the hidden text use the site's shared classes. */
+@layer page {
+.choice-card.content-page{position:fixed;left:24px;bottom:24px;z-index:27;width:400px;min-height:0;max-height:calc(100dvh - 48px);padding:24px;overflow-y:auto;border:1px solid var(--site-line);border-radius:16px;background:var(--site-card);color:var(--site-ink);font-size:14px;line-height:1.6}
+.choice-card h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:24px;font-weight:300;outline:none}
+.choice-card p{margin:0 0 20px;color:var(--site-muted)}
+.choice-card p a{color:var(--site-ink);white-space:nowrap}
+.choice-actions{display:flex;gap:8px}
+.choice-actions .home-action-primary{flex:1;font-family:inherit}
+.choice-sliders{display:grid;place-items:center;width:44px;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink)}
+@media(hover:hover){.choice-sliders:hover{border-color:var(--site-ink)}}
+.choice-card ul{margin:0 0 20px;padding:0;list-style:none}
+.choice-card li{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:12px 0}
+.choice-card li+li{border-top:1px solid var(--site-line)}
+.choice-card b{font-weight:500}
+.choice-card small{color:var(--site-muted);font-size:13px;line-height:1.5}
+/* The whole row answers; the switch lies over that area so it still answers itself. */
+.choice-card label::after{content:"";position:absolute;inset:0}
+.choice-card input{appearance:none;position:relative;z-index:1;grid-area:1/2/3;width:44px;height:24px;margin:0;border:1.5px solid;color:var(--site-muted);border-radius:var(--radius-pill)}
+.choice-card input::before{content:"";display:block;width:15px;height:15px;margin:3px;border-radius:50%;background:currentcolor;transition:translate var(--dur-base) var(--ease-out)}
+.choice-card input:checked{color:var(--site-ink);background:var(--site-ink)}
+.choice-card input:checked::before{background:var(--site-card);translate:20px}
+.choice-card input:disabled{opacity:.5}
+@media(forced-colors:active){.choice-card input:checked::before{background:Highlight}}
+@media(prefers-reduced-motion:no-preference){.choice-card:not(.is-leaving){animation:insp-rise var(--dur-slow) var(--ease-out)}}
+/* While it is open: what the page focuses or ends on can be scrolled clear of it, and the version pill waits where both do not fit. */
+html:has(.choice-card){--choice-room:calc(var(--choice-height,0px) + 120px);scroll-padding-bottom:var(--choice-room)}
+html:has(.choice-card) .site-footer>.site-footer-bottom{padding-bottom:var(--choice-room)}
+@media(max-width:1100px){html:has(.choice-card) .version-pill{display:none}}
+/* Phones: a sheet that stands on the tab bar, with Jump, Feedback and the home's search field in a row above it. The row moves by
+   `translate`: moving it by `bottom` or a margin counts as layout shift. */
+@media(max-width:650px){
+.choice-card.content-page{left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));width:auto;max-height:calc(100dvh - 132px);padding:20px 16px 16px;border-width:1px 0 0;border-radius:16px 16px 0 0}
+html:has(.choice-card) :is(.site-feedback,.search-dock).content-page{translate:0 calc(-1*var(--choice-height,0px))}
+}
+}

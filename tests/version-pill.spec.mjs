@@ -36,7 +36,9 @@ test('someone who came before the pill existed is told apart by the service work
 test('the close button and Escape dismiss it for good; Escape in a dialog closes only the dialog', async ({ page }) => {
   await cameWith(page, '1.2.0'); const pill = page.locator('.version-pill');
   await page.goto('/skills'); await ready(page); await expect(pill).toBeVisible();
-  await page.locator('.site-search').click(); await expect(page.getByRole('dialog')).toBeVisible(); await page.keyboard.press('Escape');
+  await page.locator('.site-search').click(); await expect(page.getByRole('dialog')).toBeVisible();
+  // It listens for Escape from the moment it focuses its field, which can be just after it is drawn.
+  await expect(page.getByRole('dialog').locator('input')).toBeFocused(); await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0); await expect(pill).toBeVisible();
   // The keyboard reaches both controls.
   const close = pill.getByRole('button', { name: 'Dismiss' });

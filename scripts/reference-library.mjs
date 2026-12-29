@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Query text and pack notes stay local. Only public catalog paths go over the wire.
+import { intent, relevance } from './reference-concepts.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const origin = 'https://variantdesign.xyz';
-const help = `reference-library.mjs search "task or technique" [--limit 5]
+const help = `reference-library.mjs search "task or technique" [--limit 5] [--mode hybrid|semantic|keyword]
 reference-library.mjs get <id-or-detail-url> [--targets A,B]
 reference-library.mjs pack < pack.json
 All commands accept --language zh|en and --dir <local library/v1 directory>.
@@ -67,21 +68,26 @@ function terms(q) {
     .filter(w => !['a','the','for','to','and','an','of','with','in','my','一个','帮我','设计','工具'].includes(w) || w === normalize(q));
 }
 
-export function search(index, query, limit = 5) {
+export function search(index, query, limit = 5, mode = 'hybrid') {
   requireValue(text(query) && query.length <= 300 && Number.isInteger(limit) && limit >= 1 && limit <= 10, 'Use a short query and a limit from 1 to 10');
   requireValue(Array.isArray(index.items), 'Invalid search index');
-  const q = normalize(query), words = terms(q), results = [];
+  requireValue(['hybrid','semantic','keyword'].includes(mode),'Unknown search mode');
+  const q=normalize(query), request=intent(q);
+  const words=mode==='semantic' ? [] : terms(mode==='keyword' ? q : request.positive), results=[];
+
   for (const row of index.items) {
     requireValue(validId(row?.id) && [row.name,row.application,row.summary].every(text) && Array.isArray(row.tags) && row.tags.every(text), 'Invalid search row');
     const title = normalize(row.name), tags = row.tags.map(normalize), use = normalize(row.application), summary = normalize(row.summary);
-    let score = q === normalize(row.id) || q === title ? 500 : 0;
+    const semantic = mode==='keyword' ? {concepts:[],score:0} : relevance(request,tags,use,summary,row.signals);
+    if (semantic.blocked) continue;
+    let score = (q === normalize(row.id) || q === title ? 500 : 0) + semantic.score;
     const matches = [];
     for (const word of words) {
       const match = s => /\p{Script=Han}/u.test(word) ? s.includes(word) : s.split(/[^\p{L}\p{N}]+/u).includes(word);
       const weight = match(title) ? 12 : tags.includes(word) ? 10 : tags.some(match) ? 7 : match(use) ? 6 : match(summary) ? 3 : 0;
-      if (weight) { score += weight; matches.push(word); }
+      if (weight) { score += (mode==="hybrid" && request.wants.size ? weight*0.55 : weight); matches.push(word); }
     }
-    if (score) results.push({ id:row.id, name:row.name, page:page(index.locale,row.id), application:row.application, summary:row.summary, matches, score });
+    if (score) results.push({ id:row.id, name:row.name, page:page(index.locale,row.id), application:row.application, summary:row.summary, matches, concepts:semantic.concepts, score });
   }
   return results.sort((a,b) => b.score-a.score).slice(0,limit).map(({score,...hit}) => hit);
 }
@@ -90,6 +96,20 @@ function checkIntent(id, intent) {
   requireValue(validId(id) && object(intent) && Object.keys(intent).every(k => ['use','avoid','targets'].includes(k))
     && [intent.use,intent.avoid].every(v => typeof v === 'string') && (intent.targets === undefined || targetsOK(intent.targets)),
     'Each pack entry needs a public id, use and avoid strings, and optionally distinct targets A, B or C');
+}
+
+export function visualReading(v) {
+  if (v?.kind==='diagram') return {kind:'diagram'};
+  if (!['site-capture','share-card','artwork-preview','video-poster'].includes(v?.kind)) return {kind:'unavailable'};
+  const {kind,width,height,palette,meanLuma,meanChroma,edgePercent,edgeSharesTopMiddleBottom:bands}=v;
+  const within=(x,max)=>Number.isFinite(x) && x>=0 && x<=max;
+  requireValue([width,height].every(x=>Number.isInteger(x)&&x>0) && [meanLuma,meanChroma].every(x=>within(x,255))
+    && within(edgePercent,100) && Array.isArray(bands) && bands.length===3 && bands.every(x=>within(x,100))
+    && Array.isArray(palette) && palette.length>0 && palette.length<=4
+    && palette.every(p=>/^#[0-9a-f]{6}$/i.test(p?.hex) && within(p.percent,100)), 'Invalid preview measurements');
+  return { kind,width,height,orientation:width===height?'square':width>height?'landscape':'portrait',
+    palette:palette.map(({hex,percent})=>({hex,percent})), meanLuma,meanChroma,edgePercent,edgeSharesTopMiddleBottom:bands,
+    strongestEdgeBand:Math.max(...bands)<42 ? 'diffuse' : ['top','middle','bottom'][bands.indexOf(Math.max(...bands))] };
 }
 
 export function adapt(record, id, intent = {use:'',avoid:''}) {
@@ -106,6 +126,14 @@ export function adapt(record, id, intent = {use:'',avoid:''}) {
   const reference = { id:'library-' + id, title:name, url:record.url, usage:'inspiration', directions:intent.targets ?? ['A'],
     borrow:intent.use.trim() || technique || idea, rationale:application, constraints:constraint + avoid, review:{status:'unverified'} };
   const note = { id, page:page(locale,id), publisher, checkedAt, idea, technique, application, use:intent.use, avoid:intent.avoid };
+  // Do not forward arbitrary fields (or asset URLs) from a feed or offline mirror.
+  if (record.elements) note.elements=record.elements;
+  if (record.observations) {
+    const {structure,measured,checkedAt}=record.observations;
+    if (text(structure) && Array.isArray(measured) && measured.every(text) && text(checkedAt))
+      note.observations={structure,measured,checkedAt};
+  }
+  note.visual = visualReading(record.visual);
   return { reference, note };
 }
 
@@ -123,14 +151,14 @@ export async function resolvePack(pack, locale, dir) {
 }
 
 export async function main(args) {
-  const {values:v,positionals:p} = parseArgs({args,allowPositionals:true,options:{language:{type:'string'},dir:{type:'string'},limit:{type:'string'},targets:{type:'string'},help:{type:'boolean'}}});
+  const {values:v,positionals:p} = parseArgs({args,allowPositionals:true,options:{mode:{type:'string'},language:{type:'string'},dir:{type:'string'},limit:{type:'string'},targets:{type:'string'},help:{type:'boolean'}}});
   if (v.help) return help;
   const [op,value] = p;
   requireValue(['search','get','pack'].includes(op) && p.length === (op === 'pack' ? 1 : 2)
-    && (v.limit === undefined || op === 'search') && (v.targets === undefined || op === 'get'),help);
+    && (v.limit === undefined && v.mode === undefined || op === 'search') && (v.targets === undefined || op === 'get'),help);
   const item = op === 'get' ? identify(value) : null;
   const locale = v.language ?? item?.language ?? (/\p{Script=Han}/u.test(value || '') ? 'zh' : 'en');
-  if (op === 'search') return search(await read('index',locale,v.dir),value,Number(v.limit ?? 5));
+  if (op === 'search') return search(await read('index',locale,v.dir),value,Number(v.limit ?? 5),v.mode);
   if (item) return resolvePack({[item.id]:{use:'',avoid:'',targets:v.targets?.split(',')}},locale,v.dir);
   const pack = await bounded(process.stdin,128_000);
   let data;

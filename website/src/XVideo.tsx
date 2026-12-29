@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
-import { drawn, own, picture, sized } from './image-proxy';
+import { drawn, loads, own, picture, sized } from './image-proxy';
 // The video of a shared X post, streamed from video.twimg.com (address read by scripts/x-media.mjs; reference-library.ts
 // hands each card its record) and played
 // muted on a loop while on screen. The video is not hosted here; if X refuses or the file is gone, the poster stays,
@@ -36,7 +36,7 @@ function claim(v:HTMLVideoElement){playingNow.delete(v);playingNow.add(v);const 
 // controls waits for the visitor, as under reduced motion.
 type Connection={saveData?:boolean;effectiveType?:string};
 export const lean=()=>{const c=(typeof navigator==='undefined'?undefined:(navigator as Navigator&{connection?:Connection}).connection);return Boolean(c?.saveData)||/^(slow-2g|2g|3g)$/.test(c?.effectiveType??'')};
-export function XVideo({media,alt='',fallback,controls=false,sizes,standIn=false,onFail,onReady}:{media:VideoMedia;alt?:string;sizes?:string;standIn?:boolean;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
+export function XVideo({media,alt='',fallback,controls=false,sizes,first,standIn=false,onFail,onReady}:{media:VideoMedia;alt?:string;sizes?:string;first?:boolean;standIn?:boolean;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
  // `playing` tells whether the file is moving; `still` is reduced motion; `stalled` is set when play() is refused for a reason other than a pause.
  // The play glyph shows only where the file will not move on its own (reduced motion, or a refused autoplay): a card waiting its turn shows none.
  const [playing,setPlaying]=useState(false),[stalled,setStalled]=useState(false),[still,setStill]=useState(false);
@@ -81,7 +81,7 @@ export function XVideo({media,alt='',fallback,controls=false,sizes,standIn=false
  const ratio={'--ar':`${media.width}/${media.height}`,...(standIn&&own(media.poster)&&{background:`center/contain no-repeat url("${drawn(media.poster)}")`})} as CSSProperties;
  // The glyph is decorative: the card is a link, and the visitor opens the work to play it with controls.
  const glyph=media.video&&!controls&&!playing&&(still||stalled)?<span className="insp-vcard-play" aria-hidden="true"/>:null;
- const posterImage=(className?:string,style?:CSSProperties)=><img className={className} style={style} {...controls?{src:poster}:picture(media.poster,sizes,sizedPoster(media.poster))} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" onError={next}/>;
+ const posterImage=(className?:string,style?:CSSProperties)=><img className={className} style={style} {...controls?{src:poster}:picture(media.poster,sizes,sizedPoster(media.poster))} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} {...controls?{}:loads(first)} decoding="async" referrerPolicy="no-referrer" onError={next}/>;
  if(failed||!media.video)return posterImage('insp-vcard-media',ratio);
  const events={onLoadedData:()=>onReady?.(),onPlaying:()=>setPlaying(true),onPause:()=>setPlaying(false),onEmptied:()=>setPlaying(false),onError:fail};
  if(controls)return <video ref={ref} className="insp-vcard-media" style={ratio} poster={poster} width={media.width} height={media.height} muted loop playsInline controls aria-label={alt||undefined} preload="metadata" {...events}/>;

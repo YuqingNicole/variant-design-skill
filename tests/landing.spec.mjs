@@ -391,7 +391,7 @@ test('inspiration references filter, create an original brief and recover from c
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
  await page.goto('/zh/cases');
  await page.locator('.library-more a[href="/zh"]').click();
- // The prerendered page answers clicks only after React replaces it; its static reference index goes away then.
+ // The prerendered page answers clicks only after React takes it over; its static reference index goes away then.
  await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);
  const cards=page.locator('.inspiration-grid .insp-card');
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
@@ -492,7 +492,7 @@ test('privacy page is prerendered, linked from the footer and states what is kep
  const html=await (await request.get('/zh/privacy')).text();expect(html).toContain('<title>隐私说明 — Variant Design</title>');expect(html).toContain('variant-inspiration-pack-v1');
  await page.goto('/zh/sponsor');
  await page.locator('.site-footer a[href="/zh/privacy"]').click();await expect(page).toHaveURL(/\/zh\/privacy$/);await expect(page).toHaveTitle('隐私说明 — Variant Design');
- await expect(page.locator('h1')).toHaveText('隐私说明');await expect(page.locator('.privacy-page .sponsor-section')).toHaveCount(5);
+ await expect(page.locator('h1')).toHaveText('隐私说明');await expect(page.locator('.privacy-page .sponsor-section')).toHaveCount(6);await expect(page.locator('#choices')).toContainText('variant-choices');
  await expect(page.locator('#account')).toContainText('删除账号');await expect(page.locator('#account')).toContainText('最近的搜索词（最多 20 个，只有文字）');await expect(page.locator('#browser')).toContainText('variant-design:search-history');await expect(page.locator('#tracking')).toContainText('不向赞助方提供读者的个人数据');
  await page.locator('.site-language').click();await expect(page.locator('h1')).toHaveText('Privacy');await expect(page).toHaveTitle('Privacy — Variant Design');await expect(page.locator('.site-footer a[href="/privacy"]')).toHaveCount(1);
  await expect(page.locator('#account')).toContainText('your recent searches (at most 20, text only)');
@@ -622,10 +622,10 @@ test('history retains twelve entries and retry saves in-memory work without anot
 test('a brief whose file cannot be fetched says so and offers a reload', async ({page})=>{
  await page.route(/\/assets\/DetailMedia-/,r=>r.abort());
  await page.goto('/zh');await page.evaluate(()=>{localStorage.setItem('variant-inspiration-pack-v1',JSON.stringify({linear:{use:'',avoid:''}}))});await page.reload();await hydrated(page);
- // The first failure reloads the page once (main.tsx); the second is told.
+ // The first failure reloads the page once (main.tsx), and its message can show just before that; the second stays. So the words and
+ // the button are looked for together.
  const button=page.getByRole('button',{name:'生成参考包指令'}),alert=page.locator('.inspiration-pack [role=alert]');
- await expect(async()=>{await button.click();await expect(alert).toContainText('没有加载出来',{timeout:1500})}).toPass();
- await expect(alert.getByRole('button',{name:'重试'})).toBeVisible();
+ await expect(async()=>{await button.click();await expect(alert).toContainText('没有加载出来',{timeout:1500});await expect(alert.getByRole('button',{name:'重试'})).toBeVisible({timeout:1500})}).toPass();
 });
 
 test('reference pack keeps per-item intentions and source links in its brief', async ({page})=>{
@@ -1457,13 +1457,13 @@ test('without JavaScript the inspiration page links every reference, and with it
   await noScript.route(offline, r => r.abort());
   for (const [route, prefix] of [['/zh', '/zh/inspiration/'], ['/', '/inspiration/']]) {
     await reader.goto(route);
-    const links = await reader.locator(`#root a[href^="${prefix}"]`).evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
+    const links = await reader.locator(`a[href^="${prefix}"]`).evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
     // The crawler list under the cards links every public reference: no Videos, which are the owner's only (2026-12-28).
     expect(links.length, route).toBe(libraryCounts.home);
   }
   await noScript.close();
   await page.goto('/zh');
-  await expect(page.locator('#root nav[aria-label="全部参考"]')).toHaveCount(0);
+  await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);
   await expect(page.locator('.insp-card').first()).toBeVisible();
 });
 
@@ -1825,7 +1825,9 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  for(const mobile of [true,false])for(const path of labPages){
   const m=await measure(browser,{base,path,mobile});
   // One line per page in the test output, so a CI run that passes still shows what the figures were and which element the LCP was.
-  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js} css=${m.kb.css}`);
+  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js} css=${m.kb.css} card=${m.kb.card}`);
+  // The card about optional counts (script and styles together, measured 4.0) comes after the page's load event, on every page.
+  expect(m.kb.card,`${path} card gzip KB`).toBeGreaterThan(0);expect(m.kb.card,`${path} card gzip KB`).toBeLessThanOrEqual(4.5);expect(m.kb.cardEarly,`${path} asks for the card before load`).toBe(false);
   expect(m.cls,`${path} ${mobile?'phone':'desktop'} CLS`).toBeLessThanOrEqual(0.1);
   // Every page has the line, Linear's detail included: its preview image used to arrive through the resizer's local redirect, and the
   // exemption that covered that broke silently when the paths moved under /zh (#280). measure() now stubs the resizer itself.
@@ -1848,7 +1850,7 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  }
  // The Chinese home has its own cards chunk, and CJK text gzips less, so it is the larger of the two; it was over the line
  // (120.5 KB) while only the English home was measured (front-end review H3, 2026-12-14).
- const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js} css=${zh.kb.css}`);
+ const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js} css=${zh.kb.css} card=${zh.kb.card}`);
  expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);expect(zh.kb.css,'zh home gzip style KB').toBeLessThanOrEqual(33);
 });
 

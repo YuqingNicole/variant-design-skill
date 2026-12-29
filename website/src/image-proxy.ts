@@ -5,6 +5,8 @@
 export const own=(src:string)=>src.startsWith('/covers/');
 const widths=[360,640,960,1280] as const;
 export const sized=(src:string,w:typeof widths[number])=>own(src)&&!src.endsWith('.webp')?`${src}-${w}.webp`:src;
+// How a card's picture loads: lazily, except the feed's first one, which is the largest thing on a phone's first screen.
+export const loads=(first?:boolean)=>first?{loading:'eager',fetchPriority:'high'} as const:{loading:'lazy'} as const;
 // What a card's <img> asks for: every width we keep, and in `sizes` how wide the card draws it, so the browser takes the smallest file
 // that is sharp on its screen. A remote address has one size (`remote`, or the address itself).
 // The defaults are the feed's columns (inspiration.css .insp-notes): two up to 1023px, then three; a lead fills a phone and seven of

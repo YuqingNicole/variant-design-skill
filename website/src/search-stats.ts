@@ -1,6 +1,8 @@
 // Counts submitted searches and reads the trending terms (supabase/migrations/20261123000000_search_terms.sql). Plain fetches to
 // the RPC endpoints with the public key, so the page does not load the Supabase library. Only the term, the time and the language
 // are stored. Without a project configured at build time, or before the migration runs, nothing is sent and no list is shown.
+// A term is sent only from a visitor who allowed usage counts (choices.ts); reading the list sends nothing about them.
+import { allowed } from './choices';
 declare const __SUPABASE__: { url: string; key: string } | undefined;
 const raw = typeof __SUPABASE__ === 'undefined' ? undefined : __SUPABASE__;
 // A build without a project injects empty strings, so both values must be present.
@@ -9,7 +11,7 @@ const rpc = (name: string, body: unknown, keepalive = false) => fetch(`${config!
   method: 'POST', keepalive, headers: { apikey: config!.key, 'content-type': 'application/json' }, body: JSON.stringify(body),
 });
 export function logSearch(term: string, language: 'zh' | 'en') {
-  if (!config || term.trim().length < 2) return;
+  if (!config || term.trim().length < 2 || !allowed('usage')) return;
   // keepalive: the sheet closes and the feed re-renders right after; the count must not be cut off.
   rpc('log_search', { p_term: term, p_language: language }, true)
     .then(response => { if (!response.ok) console.warn('search not counted', response.status); })

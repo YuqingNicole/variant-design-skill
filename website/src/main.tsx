@@ -1,12 +1,16 @@
-import { StrictMode, type ReactNode } from "react";
-import { createRoot } from "react-dom/client";
+import { StrictMode, useLayoutEffect, type ReactNode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./site-styles";
 import { localePath, parseLocale } from "./i18n/locale-route";
 import { LocaleNotice, LocaleProvider } from "./i18n/LocaleProvider";
 import { VersionPill } from "./VersionPill";
 import { FeedbackButton } from "./FeedbackButton";
+import { ChoiceSlot } from "./ChoiceSlot";
 import { designTypeIds } from "./inspiration-sections";
 import { loadCards } from "virtual:inspiration/cards";
+import { hydrates, plainView } from "./hydration";
+import { accountsEnabled } from "./account";
+import { packKey } from "./pack";
 import { watchEvents } from "./tally";
 watchEvents();
 // Old paths keep working: the address is rewritten in place (Vercel also redirects them with 301).
@@ -53,7 +57,29 @@ const zhPage = parsed.locale === "zh";
 function chunkFailure() {
   return <main className="content-page chunk-failure" role="alert"><p>{zhPage ? "页面没有加载出来，可能是网络中断或刚刚更新过。" : "This page did not load. The network may have dropped or the site was just updated."}</p><button type="button" className="content-button" onClick={() => location.reload()}>{zhPage ? "重新加载" : "Reload"}</button></main>;
 }
-page.then(node => createRoot(document.getElementById("root")!).render(<StrictMode><LocaleProvider locale={parsed.locale} route={route}><LocaleNotice/><VersionPill/>{node}<FeedbackButton/></LocaleProvider></StrictMode>), () => createRoot(document.getElementById("root")!).render(chunkFailure()));
+const root = document.getElementById("root")!;
+// A prerendered page is taken over as it stands when its HTML was made for this very address (`data-prerendered`, scripts/prerender.mjs) and
+// nothing the browser already knows changes the first render: a filter in the address, or, without accounts, a pack saved in this browser.
+// Who is signed in never matters here: every page starts signed out (account.ts, videos-access.ts) and changes after the first render.
+const asPrerendered = () => {
+  if (!hydrates(route) || root.dataset.prerendered !== localePath(route, parsed.locale) || !plainView(location.search)) return false;
+  try { return accountsEnabled || !localStorage.getItem(packKey); } catch { return false; }
+};
+// An image that loaded or failed before React attached its handlers is reported to them now; index.html's script kept what happened.
+function Settled({ children }: { children: ReactNode }) {
+  useLayoutEffect(() => root.querySelectorAll<HTMLImageElement & { settled?: string }>("img").forEach(img => { const type = img.settled; img.settled = undefined; if (type) img.dispatchEvent(new Event(type)); }), []);
+  return children;
+}
+const wrap = (node: ReactNode) => <StrictMode><LocaleProvider locale={parsed.locale} route={route}>{node}</LocaleProvider></StrictMode>;
+// What depends on the visitor (a language offer, a new version) or needs the script (feedback, quick jump) is not in the HTML, so it lives in
+// roots of its own on either side of the page. They render first: the page's tab bar still says every listener is in place (SiteChrome.tsx).
+const beside = (place: "before" | "after", node: ReactNode) => { const box = document.createElement("div"); root[place](box); createRoot(box).render(wrap(node)); };
+page.then(node => {
+  // The full list of references under the home is for readers without JavaScript.
+  document.getElementById("all-references")?.remove();
+  beside("before", <><LocaleNotice/><VersionPill/><ChoiceSlot/></>); beside("after", <FeedbackButton/>);
+  if (asPrerendered()) hydrateRoot(root, wrap(<Settled>{node}</Settled>)); else { delete root.dataset.prerendered; createRoot(root).render(wrap(node)); }
+}, () => createRoot(root).render(chunkFailure()));
 // Vite reports a dynamic import or a preload that 404s (typically after a deploy) as vite:preloadError. The page reloads once to get the new
 // files; the sessionStorage stamp stops a reload loop if the new files fail too.
 addEventListener("vite:preloadError", event => {

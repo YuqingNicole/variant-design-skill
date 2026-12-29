@@ -55,6 +55,7 @@ a.site-language{display:inline-flex;align-items:center;justify-content:center;te
 .site-footer-main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:24px}
 .site-footer-groups{display:contents}
 .site-footer-groups nav{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.site-footer-groups button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
 .site-footer-groups b{margin-bottom:8px;color:var(--site-ink);font-weight:500}
 /* The brand column (owner request 2026-11-29, after a curation site's sidebar): who we are in one line, the sign-up pill with
    the member line under it (src/AccountSlot.tsx JoinBlock), and a quiet © row with Sponsor and Privacy. 16px and 13px only. */
@@ -74,7 +75,7 @@ a.site-language{display:inline-flex;align-items:center;justify-content:center;te
  .site-footer>.site-footer-bottom{padding-block:64px}.site-footer-cta+.site-footer-bottom{padding-top:56px}
  .site-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
  .site-footer-groups nav{gap:0}.site-footer-groups b{margin-bottom:4px}
- .site-footer-groups a{display:inline-flex;align-items:center;min-height:44px}
+ .site-footer-groups :is(a,button){display:inline-flex;align-items:center;min-height:44px}
  .site-footer-legal{margin-top:24px}.site-footer-legal a{display:inline-flex;align-items:center;min-height:44px}
 }
 /* Primary buttons share one finish: an outlined pill that fills with ink on hover (atmosphere.css carries the rule for every page
@@ -101,7 +102,7 @@ body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.
    old specificity decides again. */
 @layer page {
 :is(.site-footer-action,.site-footer-signup){color:var(--site-ink)!important}
-@media(hover:hover){.site-footer-legal a:hover,.site-footer-groups a:hover{color:var(--site-ink)}}
+@media(hover:hover){.site-footer-legal a:hover,.site-footer-groups :is(a,button):hover{color:var(--site-ink)}}
 }
 /* Version pill (VersionPill.tsx): ink on every page, bottom centre, under the dialogs. The header, the sticky filter bar and the
    phone's search dock and tab bar keep their places, so it sits above the last two. Page layer: it carries .content-page for the

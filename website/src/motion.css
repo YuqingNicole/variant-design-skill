@@ -83,8 +83,8 @@ html:not(.vt-cross) :is(.insp-stage,.insp-detail-media>.insp-thumb,.insp-detail-
 /* Fingers: what is drawn smaller than 44px answers in 44px. The area grows to exactly that and no further, so it
    does not cover a neighbour that has its own 44px; the layout does not move. */
 @media(pointer:coarse){
-:is(.site-wordmark,.insp-pills a,.insp-types button,.insp-crumbs a,.collection-crumbs a,.collection-strip a,.collection-end li a,.article-crumb a,.changelog-filters button,.site-footer-groups a,.site-footer-legal a,.skills-records a,.connect-foot .account-link,details>summary){position:relative}
-:is(.site-wordmark,.insp-pills a,.insp-types button,.insp-crumbs a,.collection-crumbs a,.collection-strip a,.collection-end li a,.article-crumb a,.changelog-filters button,.site-footer-groups a,.site-footer-legal a,.skills-records a,.connect-foot .account-link,details>summary)::before{content:"";position:absolute;inset:min(0px,(100% - 44px)/2)}
+:is(.site-wordmark,.insp-pills a,.insp-types button,.insp-crumbs a,.collection-crumbs a,.collection-strip a,.collection-end li a,.article-crumb a,.changelog-filters button,.site-footer-groups :is(a,button),.site-footer-legal a,.skills-records a,.connect-foot .account-link,details>summary){position:relative}
+:is(.site-wordmark,.insp-pills a,.insp-types button,.insp-crumbs a,.collection-crumbs a,.collection-strip a,.collection-end li a,.article-crumb a,.changelog-filters button,.site-footer-groups :is(a,button),.site-footer-legal a,.skills-records a,.connect-foot .account-link,details>summary)::before{content:"";position:absolute;inset:min(0px,(100% - 44px)/2)}
 :is(.docs-tabs button,.gs-chips button,.gs-clear,.gs-retry){min-height:44px}:is(.gs-recent .gs-remove,.search-chip-remove){width:44px}
 }
 }

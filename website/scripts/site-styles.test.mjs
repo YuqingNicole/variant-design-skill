@@ -14,8 +14,8 @@ const labModules = ['App.tsx', 'LandingIntroduction.tsx', 'DirectionStage.tsx', 
 
 // The collection pages bring their own sheet with their chunk too; it styles public pages, so it stays in the page layer.
 const collectionSheet = 'collections.css', collectionModule = 'CollectionParts.tsx';
-// So does the quick-jump wheel, which loads when it first opens.
-const onDemand = { 'material.css': 'MaterialTools.tsx', [collectionSheet]: collectionModule, 'quick-jump.css': 'QuickJump.tsx' };
+// So do the quick-jump wheel, which loads when it first opens, and the card about optional counts, which loads once the page is idle.
+const onDemand = { 'material.css': 'MaterialTools.tsx', [collectionSheet]: collectionModule, 'quick-jump.css': 'QuickJump.tsx', 'choice-card.css': 'ChoiceCard.tsx' };
 
 test('index.html declares the cascade layers before any stylesheet', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -43,7 +43,7 @@ test('route sheets are imported only by the Lab, About and Pricing modules, whic
   assert.deepEqual(leaks, []);
   // main.tsx reaches them only through import(), so they stay out of the entry chunk.
   for (const m of [...lab, 'CollectionPage', 'CollectionsIndex', 'CollectionParts']) assert.doesNotMatch(read('main.tsx'), new RegExp(`^import [^;]*from ['"]\\./${m}['"]`, 'm'), m);
-  for (const f of modules) assert.doesNotMatch(read(f), /^import (?!type )[^;]*from ['"]\.\/QuickJump['"]/m, f);
+  for (const f of modules) assert.doesNotMatch(read(f), /^import (?!type )[^;]*from ['"]\.\/(QuickJump|ChoiceCard)['"]/m, f);
 });
 
 test('the Lab sheets the workbench and About page load keep their old relative order', () => {

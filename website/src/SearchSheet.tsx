@@ -3,7 +3,7 @@
 // desktop field sets) and closes the sheet; the sort sits above the results (InspirationPage). Loaded on demand from InspirationPage,
 // so the home bundle stays the same. Signed out, recent searches stay in this browser only (localStorage); signed in, they are
 // kept in the account instead and follow the visitor across devices (search-history.ts). Either list can be cleared, or one
-// search removed. A submitted term is counted (search-stats.ts: term, time and language only) to build the trending list.
+// search removed. A submitted term is counted for visitors who allowed it (search-stats.ts: term, time and language only) to build the trending list.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { t, type Localized } from './i18n/localized';

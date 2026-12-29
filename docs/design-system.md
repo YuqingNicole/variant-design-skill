@@ -153,9 +153,9 @@
 - **按下**：每个能点的东西都有按下的反应，桌面和触屏一样。有形状的（按钮、胶囊）缩到 .97，文字链接变淡到 .5，卡片只有图片缩到 .985、文字不动。触屏没有系统的灰色闪块，也不会留下悬停的样子。
 - **悬停**：只在 `(hover: hover) and (pointer: fine)` 时生效。卡片名称的 1px 下划线按颜色淡入，图片透明度到 .92；图片不放大、卡片不上浮。描边按钮填墨，字标、面包屑这类文字变淡到 .65。触屏设备上，悬停才出现的控件一直显示。
 - **标签的线**：在页内筛选的一行标签只有一条线，移到选中的那一个（CSS anchor positioning，不支持时每个标签用自己的线）。换页的标签由页面过渡带着这条线走。
-- **图片**：文件到达前，盒子按原比例显示占位色，到达后用 `--dur-slow` 淡入。`index.html` 的内联脚本给到达的图片加 `data-in`；已经显示过的文件（React 替换预渲染的页面、取消筛选）标 `0`，不再淡入一次。
+- **图片**：文件到达前，盒子按原比例显示占位色，到达后用 `--dur-slow` 淡入。`index.html` 的内联脚本给到达的图片加 `data-in`；已经显示过的文件（React 替换预渲染的页面、取消筛选）标 `0`，不再淡入一次。首页、分区和详情页由 React 直接接管预渲染的内容，不再重画（`src/hydration.ts`）；接管前已经加载或失败的图片，接管时补报一次。作品流的第一张图立即加载，其余等靠近屏幕再取（`image-proxy.ts` 的 `loads()`）。
 - **弹层**：打开和关闭都有动画，背景同步淡入淡出。原生 `<dialog>` 用 `@starting-style`；React 自己的弹层卸载时由 `leave.ts` 留下一份不可点、读屏读不到的副本淡出，焦点在关闭的那一刻就已还回。
-- **卡片到详情**：只有被点开的那一张图片会移动，名字是 `cover`，由 `transition()` 临时加上，其余卡片留在页面里一起淡出。不要再给每张卡片命名：有名字的卡片会画在弹层上面。跨页面（合集、相关参考到详情页）不移动图片，因为 React 会整块替换预渲染的内容，可能打断过渡。
+- **卡片到详情**：只有被点开的那一张图片会移动，名字是 `cover`，由 `transition()` 临时加上，其余卡片留在页面里一起淡出。不要再给每张卡片命名：有名字的卡片会画在弹层上面。跨页面（合集、相关参考到详情页）不移动图片，因为大部分页面仍由 React 整块替换预渲染的内容，可能打断过渡。
 - **页面之间**：整页导航用跨文档 View Transitions。过渡期间 `<html>` 带 `vt-cross` 类，页头、筛选栏和手机标签栏保持不动，旧页先淡出、新页再淡入，两页的文字不会叠在一起。监听写在 `website/index.html` 的内联脚本里，因为 `pagereveal` 早于延迟加载的模块。
 - **减少动效**：去掉位移、缩放和展开，保留颜色和透明度的反馈；按钮按下时改为变淡。
 - **不动画布局属性**：`width`、`padding`、`margin`、`top` 不做过渡。例外两处：标签那条绝对定位的线（`left`、`right`，不影响别的元素），和折叠内容、桌面筛选面板的展开（`height`），因为下面的内容本来就要让位。搜索框宽度固定。
@@ -717,3 +717,19 @@
 Both the dialog and the detail page pair a preview with a design reading and an application. Keep existing three-part notes intact. For an older unstructured note, the optional `study.takeaway` adds an editorial interpretation. Its own `translations` keeps an English draft in preview without withdrawing the previously published entry. Measured breakdowns still require dated evidence and live separately in `analysis`.
 
 The date under a screenshot belongs to the capture. An earlier observation retains its date and a version warning. Preserve measured palettes even when the site gets a new screenshot. Where the two Xiaohongshu links have no public poster, a labelled spatial or typographic diagram accompanies the original link. It never counts as a platform poster or video frame. Long runs of original post text wrap within the figure.
+
+### 12.32 Cookie 设置卡片（2026-12-29）
+
+第一次访问时问一次能不能做可选的匿名统计。样式参照 Pomelo 的 Cookie 卡片（圆角卡片、饼干图标、一句话、设置按钮加两个答案），用本站的变量重画。组件是 `ChoiceSlot.tsx`（何时出现）和 `ChoiceCard.tsx`（卡片和设置），规则在 `choices.ts`，样式在 `choice-card.css`。
+
+- **分类**：必要（登录、语言、参考包、最近搜索、实验室项目等，始终开启）；使用统计（安装命令、GitHub、投稿的次数和搜索词）；推广（赞助入口的次数）。后两项默认关闭，`tally.ts` 和 `search-stats.ts` 每次发送前都问 `allowed()`。加新的统计要归到其中一类；某一类的内容变了，把 `choices.ts` 的 `policy` 加一，卡片会再问一次，隐私页同一次提交里改。
+- **文案说实话**：本站代码不设置 Cookie，卡片直接这么写，不照抄“我们使用 Cookie”。标题保留 Cookie 一词，因为人们用它找这个设置。
+- **两个答案一样重**：拒绝和接受是同一个描边按钮，同宽、同字重，悬停一样填墨。设置里的可选开关不预先打开。
+- **浏览器信号**：Global Privacy Control 或 Do Not Track 当作拒绝，不出现卡片，设置里的可选开关不可用并说明原因。
+- **样子**：`--site-card` 底、1px `--site-line`、16px 圆角（和登录弹窗相同）、24px 细衬线标题、没有阴影。开关是墨色和纸色，没有新增 token。
+- **位置**：桌面左下角 24px，宽 400px。手机是贴着标签栏的底部面板；反馈、跳转和首页搜索框移到它上面一行（用 `translate` 和 `--choice-height` 让位；改 `bottom` 或外边距会计入布局偏移），标签栏一直可用。1100px 以下它打开时，版本胶囊先不显示。
+- **加载**：页面 `load` 之后、浏览器空闲时才取卡片的脚本和样式，不影响首屏；固定定位，不推动内容。主包里只有读取选择、放行判断和卡片的占位。
+- **预算**：每次访问都加载的部分，首页脚本 gzip 后英文 115.1KB、中文 115.9KB（加卡片之前 114.5 和 115.2），样式 32.0KB（之前也约 32.0）。卡片自己的文件约 4.0KB，单独计，线是 4.5KB，而且必须在 `load` 之后才请求（`tests/perf-lab.mjs` 的 `kb.card`）；只有还没回答的访客才下载。
+- **键盘和读屏**：不挡页面，所以是带名字的区域，不是对话框；出现时不抢焦点，用状态区念出标题；在 DOM 里排在页面内容之前，Tab 很快能到。打开设置时焦点到标题，Esc 或关闭回到原处。画布等全屏工具里不出现。
+- **命名**：文件、类名和键名不用 cookie、consent，因为内容拦截器会拦这类名字，拦掉之后页脚的“Cookie 设置”就点不开。
+- **测试**：`website/scripts/choices.test.mjs`、`tests/choices.spec.mjs`、`tests/event-count.spec.mjs`。其他浏览器测试从“已拒绝”开始（`tests/landing.config.mjs`）。**未验证**：Safari、Firefox、真机和真实的屏幕阅读器。
