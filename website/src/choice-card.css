@@ -28,9 +28,10 @@
 html:has(.choice-card){--choice-room:calc(var(--choice-height,0px) + 120px);scroll-padding-bottom:var(--choice-room)}
 html:has(.choice-card) .site-footer>.site-footer-bottom{padding-bottom:var(--choice-room)}
 @media(max-width:1100px){html:has(.choice-card) .version-pill{display:none}}
-/* Phones: a sheet that stands on the tab bar, with Jump, Feedback and the home's search field in a row above it. */
+/* Phones: a sheet that stands on the tab bar, with Jump, Feedback and the home's search field in a row above it. The row moves by
+   `translate`: moving it by `bottom` or a margin counts as layout shift. */
 @media(max-width:650px){
 .choice-card.content-page{left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));width:auto;max-height:calc(100dvh - 132px);padding:20px 16px 16px;border-width:1px 0 0;border-radius:16px 16px 0 0}
-html:has(.choice-card) :is(.site-feedback,.search-dock).content-page{margin-bottom:var(--choice-height)}
+html:has(.choice-card) :is(.site-feedback,.search-dock).content-page{translate:0 calc(-1*var(--choice-height,0px))}
 }
 }

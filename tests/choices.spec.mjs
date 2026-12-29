@@ -64,7 +64,7 @@ for (const [width, height] of [[1440, 900], [801, 700], [651, 700], [390, 844], 
   await page.addInitScript(() => { window.shift = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.shift += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
   for (const route of ['/zh', '/privacy']) {
     const at = `${route} ${width}x${height}`; await page.setViewportSize({ width, height }); await page.goto(route); await ready(page); await expect(card(page), at).toBeVisible(); await page.waitForTimeout(500);
-    expect(await page.evaluate(() => window.shift), `${at}: layout shift`).toBeLessThan(.1);
+    expect(await page.evaluate(() => window.shift), `${at}: layout shift`).toBeLessThan(.01);
     const clear = async face => {
       const box = await card(page).boundingBox();
       expect(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height, `${at} ${face}: inside the window ${JSON.stringify(box)}`).toBe(true);
