@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { AnalysisCard, Icon, TextCard, Thumb, aiMade, altOf, hostOf, icons, isSite, mediaFor, paletteOf, platformOf, portfolioOf, postOf, rights, threadOf, unknowns, viaOf, youtubeOf, type Item } from './InspirationPage';
 import { PaletteCopy, MaterialActions, LeadNote, MaterialTags, PreviewZoom, MotionStudy } from './MaterialTools';
-import { isDraft, showDrafts, type Translations } from './i18n/translations';
+import { supplement } from './library-note';
+import { showDrafts } from './i18n/translations';
 import { kinds } from './briefs';
 import { YouTubeEmbed } from './YouTubePlayer';
 import { YouTubeThumb } from './YouTubeEmbed';
@@ -90,8 +91,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
  const post=postOf(item),media=mediaFor(item),preview=previewOf(item.id),permission=permissionOf(item),site=!preview&&isSite(item),host=hostOf(item.url);
  const notes=noteBlocks(t(item.focus,language),language),lead=upper(notes?notes[0].body:t(item.focus,language)),analysis=(item as {analysis?:Analysis}).analysis;
  // A supplementary reading may be in translation review while the underlying entry is already published.
- const study=(item as {study?:{takeaway:Localized;translations?:Translations}}).study;
- const takeaway=study&&(showDrafts||!isDraft(study,language))?t(study.takeaway,language):null;
+ const takeaway=supplement(item,language,showDrafts);
  // Combine the credit when the publisher already names the maker.
  const makerIsSource=Boolean(item.designer&&item.publisher.includes(item.designer));
  const video=post&&media&&!permission;

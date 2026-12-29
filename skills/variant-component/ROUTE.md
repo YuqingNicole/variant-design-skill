@@ -2,6 +2,8 @@
 
 > **variant-component**: Generate isolated UI components with all 8 states and variants — button systems, forms, cards, modals, nav. Design System-aware when a token set is confirmed. Load skills/shared/code-output.md for framework detection and output conventions. Triggers on: component, button system, form component, card component, modal, navigation component, design a button, input components, component library
 
+When the component brief includes a Variant Design inspiration link or reference pack, apply `references/sources/inspiration-library.md` to that component's states only.
+
 > Before generating code, load `skills/shared/code-output.md` for framework detection and `references/workflow/quality-baseline.md` for verification.
 >
 > For buttons, read the Button section of `references/ux/component-specs.md` before designing (variants, sizes, shape, label, derived states).

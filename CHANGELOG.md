@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.4.0 — 2026-12-29
+
+Give Variant Design a link from the inspiration library or a pack of references. The skill can also find examples by task and explain how a design decision would work in your project.
+
+### Design references
+- Search by task: The helper matches keywords and reviewed labels locally. Only the public index and selected records are requested. Search terms and personal notes stay out of those requests.
+- Apply a reference: Bring an observation, technique and use case into the design brief. Keep each reference’s use and avoid notes, assign it to specific directions and compare the resulting tradeoffs.
+
 ### Website
 - Website package `0.19.0`: Anonymous action counts: the site now counts how often four things happen: the install command is copied, a link to the GitHub repository is followed, a link to submit work is followed, and a sponsorship link is followed or an inquiry sent. Each count sends only the action, the page language and the page path; the database keeps hourly totals with no visitor, cookie, IP address or account, and there is still no third-party analytics script. The privacy page describes it. Only the production site counts.
 - Website package `0.19.1`: Page bar on phones: once the feed reaches six pages, the page bar shows only the first, current and last page numbers on a phone, plus the neighbouring one at either end, so it stays on one line.
@@ -22,6 +30,7 @@
 - Website package `0.31.2`: Smaller pictures on phones: every cover now comes in four sizes and the browser takes the one that fits its screen, so a phone's home page downloads far less, and covers on high-resolution desktop screens are sharper. A video's cover loads only when its card comes near the screen. The pages look the same.
 - Website package `0.31.3`: Working with design references: enlarge images, replay motion at slower speeds and follow reviewed tags to similar work. Edit and copy a brief inside the current reference without losing the feed.
 - Website package `0.31.4`: Reference previews: Reference pages now distinguish dated captures and editorial diagrams. New design notes explain how to reuse the techniques.
+- Website package `0.32.0`: Reference briefs: Copy the detail link and design notes alongside your instructions. Public editorial notes are also available by language for the skill.
 
 ## 1.3.0 — 2026-12-26
 

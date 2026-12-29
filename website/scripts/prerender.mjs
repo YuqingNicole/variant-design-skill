@@ -7,6 +7,7 @@ import { importTs } from './ts-module.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeLibrary } from './skill-library.mjs';
 import {referenceRecords, baseReferences} from './reference-records.mjs';
 import { rankLibrary, readScores } from './library-rank.mjs';
 import { contentRoot, loadEntries, toCard } from './content.mjs';
@@ -511,6 +512,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   for (const file of [shell, ...htmlIn(path.join(dist, 'variant-output')), ...htmlIn(path.join(dist, 'lab'))]) fs.writeFileSync(file, withNoindex(fs.readFileSync(file, 'utf8')));
   fs.cpSync(path.join(contentRoot, 'media'), path.join(dist, 'media'), { recursive: true });
   fs.mkdirSync(path.join(dist, 'd'), { recursive: true });
+  writeLibrary(dist, references);
   for (const entry of entries) fs.writeFileSync(path.join(dist, 'd', `${entry.slug}.json`), JSON.stringify(toCard(entry, site), null, 2) + '\n');
   // Which English addresses api/index.mjs (Vercel) and server.mjs (locally) answer with that redirect.
   fs.writeFileSync(path.join(dist, 'draft-english.json'), JSON.stringify(moved) + '\n');

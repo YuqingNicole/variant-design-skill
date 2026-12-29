@@ -641,6 +641,9 @@ test('reference pack keeps per-item intentions and source links in its brief', a
  const brief=page.getByRole('textbox',{name:'参考设计指令'});
  await expect(brief).toHaveValue(/信息层级/);
  await expect(brief).toHaveValue(/深色背景/);
+ await expect(brief).toHaveValue(/variantdesign\.xyz\/zh\/inspiration\/linear\n/);
+ await expect(brief).toHaveValue(/手法：.+/);
+ await expect(brief).toHaveValue(/适用：.+/);
  await expect(brief).toHaveValue(/https:\/\/linear.app\//);
  await expect(brief).toHaveValue(/出处：Linear · 官网，观察于 2026-11-20/);
  await expect(brief).toHaveValue(/未知：设计者、手机端表现、链接以外的使用权限/);
@@ -660,6 +663,9 @@ test('a site detail shows the preview the link publishes, or our dated screensho
  await page.goto('/zh/inspiration/aesop');if(previews.aesop){await expect(shot).toHaveAttribute('src',sized(previews.aesop.image,1280));await expect(page.locator('.material-source')).toContainText(previews.aesop.capture)}
  else await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
  await expect(page.locator('.material-study dd')).toContainText('礼物列表');
+ await hydrated(page);
+ await page.getByRole('button',{name:'生成参考指令'}).click();
+ await expect(page.getByRole('textbox',{name:'参考设计指令'})).toHaveValue(/手法：.*礼物列表/);
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
 });
 
@@ -999,10 +1005,10 @@ test('changelog folds older versions under their summary, and links to a version
 test('changelog runs on a month timeline with filters, titled items and the current skill version, in both languages', async ({ page }) => {
   const website = JSON.parse(fs.readFileSync(new URL('../website/package.json', import.meta.url), 'utf8')).version;
   // Right after a release the unreleased group is empty and not shown; it comes back with its first entry.
-  const { parseChangelog, monthOf, formatMonth } = await importTs(new URL('../website/src/changelog.ts', import.meta.url).pathname);
+  const { parseChangelog, releaseId, monthOf, formatMonth } = await importTs(new URL('../website/src/changelog.ts', import.meta.url).pathname);
   const log = parseChangelog(fs.readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8')).filter(r => r.blocks.length), pending = !log[0].date;
   const months = [...new Set(log.map(r => monthOf(r.date)))], labels = (language, unreleased) => months.map(month => month ? formatMonth(month, language) : unreleased);
-  const newest = page.locator(`#${pending ? 'unreleased' : 'v1-3-0'}`);
+  const newest = page.locator(`#${releaseId(log[0].version)}`);
   await page.goto('/zh/changelog');await hydrated(page);
   await expect(page.locator('.changelog-current').first()).toHaveText('当前');
   // The timeline lists the unreleased group and each month with a release under its year; the first entry is current until the reader scrolls.
@@ -2455,7 +2461,10 @@ test('the home description and structured data give the count the page shows',as
 test('a reference keeps the editable brief local and shares its own clean URL',async({page})=>{
  await page.goto('/zh/inspiration/linear?sort=curated');await hydrated(page);
  const trigger=page.getByRole('button',{name:'生成参考指令'});await trigger.click();
- const field=page.getByRole('textbox',{name:'参考设计指令'});await field.fill('为我的项目改写这段指令');
+ const field=page.getByRole('textbox',{name:'参考设计指令'});
+ await expect(field).toHaveValue(/variantdesign\.xyz\/zh\/inspiration\/linear\n/);
+ await expect(field).toHaveValue(/手法：.+/);
+ await field.fill('为我的项目改写这段指令');
  await field.press('Escape');await expect(trigger).toBeFocused();await expect(field).toHaveCount(0);
  await trigger.click();await page.getByRole('button',{name:'下一个'}).click();
  await expect(page).toHaveURL(/raycast\?sort=curated/);await expect(field).toHaveCount(0);
