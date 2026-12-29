@@ -63,6 +63,7 @@
 | `sessionStorage` / `indexedDB` | `/lab` 画布使用 |
 | 第三方请求 | X 的视频（`video.twimg.com`）和嵌入脚本（`platform.twitter.com`），X 可能记录这次访问；封面和头像是站内自带的缩小副本（`docs/covers.md`），少数没有副本的从来源站取；字体是站内自带 |
 | 匿名操作计数（2026-12-26 起） | 四种操作的每小时次数，按语言和路径合计，存在 Supabase；只发送操作名、语言和路径，没有访客标识（见 `docs/research/2026-12-26-anonymous-events.md`） |
+| 同意（2026-12-29 起） | 操作计数和搜索词计数只在访客允许后发送，选择存在 `localStorage` 的 `variant-choices`；完整清单以隐私页和 `docs/design-system.md` 12.32 为准 |
 | 已有的说明 | 灵感页的"披露"一栏已经写了 X 记录访问和预览图来源 |
 
 隐私页要覆盖的话：以上每一项一句话，再加统计工具这一项。措辞由维护者核对。

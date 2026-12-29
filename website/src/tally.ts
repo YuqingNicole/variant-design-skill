@@ -1,12 +1,14 @@
 import { parseLocale } from './i18n/locale-route';
+import { allowed, savedEvent, type Optional } from './choices';
 // Anonymous counts of four actions (supabase/migrations/20261226000000_event_counts.sql). A count sends the event's name, the
 // page language and the page path, nothing else; the database adds the hour. On only in a production deploy (vite.config.ts), so
-// development, CI and previews send nothing. The privacy page describes all of this: change it in the same commit.
+// development, CI and previews send nothing, and there only once the visitor has allowed the event's category (choices.ts). The privacy page describes all of this: change it in the same commit.
 // The file has a neutral name on purpose: its build chunk also carries shared code, and an ad blocker that stopped a chunk called
 // "event-…" or "analytics-…" would stop the page.
 declare const __COUNT_EVENTS__: boolean | undefined;
 declare const __SUPABASE__: { url: string; key: string } | undefined;
-export type CountedEvent = 'copy_install_command' | 'github_click' | 'submit_cta' | 'sponsor_cta';
+const categories = { copy_install_command: 'usage', github_click: 'usage', submit_cta: 'usage', sponsor_cta: 'marketing' } satisfies Record<string, Optional>;
+export type CountedEvent = keyof typeof categories;
 const on = typeof __COUNT_EVENTS__ !== 'undefined' && __COUNT_EVENTS__;
 const config = on && typeof __SUPABASE__ !== 'undefined' && __SUPABASE__?.url && __SUPABASE__.key ? __SUPABASE__ : undefined;
 // An address with no page behind it (a mistyped or made-up one) could hold anything, so it is never sent. The server answers it with
@@ -17,7 +19,7 @@ const here = () => parseLocale(location.pathname.replace(/\/+$/, '') || '/').rou
 export const pagePath = () => { const route = here(); return /^\/[a-z0-9/_-]{0,119}$/.test(route) && known() ? route : '/other'; };
 
 export function countEvent(event: CountedEvent) {
-  if (!config) return;
+  if (!config || !allowed(categories[event])) return;
   try {
     // keepalive: the click may leave the page. No cookies, no referrer, and never the visitor's session.
     fetch(`${config.url}/rest/v1/rpc/count_event`, {
@@ -46,8 +48,10 @@ function linkEvent(a: HTMLAnchorElement): CountedEvent | undefined {
 
 // One listener for every link, so a new link to the repository or to those pages is counted without more code. The copy listener
 // covers an install command selected and copied by hand (the skills page has no copy button); the text is only tested here.
+// Nothing listens until a category is allowed; countEvent asks again for each event, so turning one off works at once.
 export function watchEvents() {
   if (!config) return;
+  if (!allowed('usage') && !allowed('marketing')) { addEventListener(savedEvent, watchEvents, { once: true }); return; }
   const click = (e: MouseEvent) => {
     const a = e.button < 2 && e.target instanceof Element && e.target.closest<HTMLAnchorElement>('a[href]'), event = a && linkEvent(a);
     if (event) countEvent(event);
