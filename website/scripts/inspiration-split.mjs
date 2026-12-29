@@ -90,6 +90,13 @@ export function splitReferences(items, sectionOf, { previews = {}, media = {}, f
   };
 }
 
+// Videos are the owner's alone (owner, 2026-12-28; src/videos-access.ts). `publicSplit` is what every visitor's files are built from, and
+// `videosSplit` the rest. Both take their ranks from the whole library, so leaving the videos out moves no other reference.
+const { isOwnerOnly } = await importTs(path.join(src, 'inspiration-sections.ts'));
+await importTs(path.join(src, 'videos-section.ts'));// the section's own words, for its quick-jump tags
+export const publicItems = items => items.filter(r => !isOwnerOnly(r));
+export const publicSplit = (lib, sectionOf, options = {}) => splitReferences(publicItems(lib.items), sectionOf, { ...lib, ranks: rankLibrary(lib.items, sectionOf, readScores()), ...options });
+export const videosSplit = (lib, sectionOf) => splitReferences(lib.items.filter(isOwnerOnly), sectionOf, { ...lib, ranks: rankLibrary(lib.items, sectionOf, readScores()) });
 export const moduleSource = part => `export const items=${JSON.stringify(part.items)};export const previews=${JSON.stringify(part.previews)};export const media=${JSON.stringify(part.media)};`;
 // A card's link preview is its picture and size; the title, description and date are for the detail, which has the full record.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
@@ -134,9 +141,9 @@ export async function quickJump(index, facets, showDrafts) {
 }
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache;
-  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = splitReferences(lib.items, sectionOf, { ...lib, ...options });
+  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
-    return { ...split, summaries, topics: lib.topics, items: lib.items, facets: lib.facets, sectionOf, pageOf }; })();
+    return { ...split, summaries, topics: lib.topics, items: publicItems(lib.items), lib, facets: lib.facets, sectionOf, pageOf }; })();
   return {
     name: 'variant-inspiration-split',
     resolveId(id) { if (id.startsWith(prefix)) return '\0' + id; },
@@ -151,8 +158,10 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};export const collections=${JSON.stringify(searchCollections(s.items, s.facets, showDrafts))};`;
       if (what === 'collections') return `export const memberships=${JSON.stringify(collectionMemberships(publishedRows(s.index), s.facets, showDrafts))};`;
       if (what === 'jump') return `export const sections=${JSON.stringify(await quickJump(s.index, s.facets, showDrafts))};`;
-      // The sections that hold a reference, for the site navigation, which links to a section only when it has a page.
-      if (what === 'sections') return `export const active=${JSON.stringify([...new Set(s.index.map(r => s.sectionOf(r)))])};`;
+      // Asked for only after the owner check (src/videos-access.ts): everything the public files leave out. `whole` is the full index.
+      if (what === 'videos') { const v = videosSplit(s.lib, s.sectionOf), whole = splitReferences(s.lib.items, s.sectionOf, s.lib).index;
+        return indexSource(v.index) + moduleSource(v.all) + Object.entries({ at: s.lib.items.flatMap((r, i) => isOwnerOnly(r) ? [i] : []), docs: await searchIndex(v.all.items, s.sectionOf), jump: await quickJump(whole, s.facets, showDrafts),
+          memberships: collectionMemberships(publishedRows(whole), s.facets, showDrafts) }).map(([k, value]) => `export const ${k}=${JSON.stringify(value)};`).join(''); }
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.
       if (what === 'initial') return moduleSource(options?.ssr ? s.all : empty);
       if (what === 'cards') return `export const loadCards=l=>({${Object.keys(cardLocales).map(l => `${JSON.stringify(l)}:()=>import(${JSON.stringify(`${prefix}cards-${l}`)})`).join(',')}})[l]?.()??Promise.resolve(${JSON.stringify(empty)});`;

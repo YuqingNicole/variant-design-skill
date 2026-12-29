@@ -1,7 +1,7 @@
 import type { Language } from './direction-engine';
 import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
-import { active } from 'virtual:inspiration/sections';
+import { useVideos } from './videos-access';
 // What an address with nothing behind it says (review M3, 2026-12-14), inside LibraryPage's not-found view, which main.tsx shows for
 // any unknown route and which is prerendered as dist/404.html and dist/zh/404.html: a mistyped /zh/ address answers in Chinese, with
 // the normal header (search and the language link) like every other page.
@@ -14,8 +14,8 @@ const m={
 } satisfies Record<string,Localized>;
 
 export function NotFoundBody({ language }: { language: Language }) {
- const l=(k:keyof typeof m)=>t(m[k],language);
+ const hasVideos=useVideos()!==null,l=(k:keyof typeof m)=>t(m[k],language);
  return <header className="content-hero site-shell not-found"><h1>{l('title')}</h1><p>{l('lead')}</p>
-  <p className="not-found-links"><a href={localePath('/',language)}>{l('inspiration')}</a>{active.includes('videos')&&<> · <a href={localePath('/browse/videos',language)}>{l('videos')}</a></>}</p>
+  <p className="not-found-links"><a href={localePath('/',language)}>{l('inspiration')}</a>{hasVideos&&<> · <a href={localePath('/browse/videos',language)}>{l('videos')}</a></>}</p>
   <p>{l('search')}</p></header>;
 }

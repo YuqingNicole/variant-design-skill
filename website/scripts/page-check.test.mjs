@@ -32,7 +32,7 @@ test('on every page the h1 is the first heading, reference pictures have alt tex
   assert.ok(english['/'].includes('site-account'), 'accounts are on in this render');
   assert.deepEqual([...pages].filter(([, html]) => !html.includes('content="noindex"')).flatMap(([route, html]) => pageProblems(html).map(p => `${route}: ${p}`)), []);
   for (const [route, html] of pages) assert.ok(!html.includes('account-dialog') && !html.includes('Sign in to Variant Design') && !html.includes('登录 Variant Design'), route);
-  const alts = ['/', '/zh', '/browse/web', '/zh/browse/videos', '/zh/collections', '/inspiration/linear'].map(r => pictureAlts(pages.get(r)));
+  const alts = ['/', '/zh', '/browse/web', '/zh/browse/design-motion', '/zh/collections', '/inspiration/linear'].map(r => pictureAlts(pages.get(r)));
   for (const list of alts) { assert.ok(list.length > 0); assert.ok(list.every(a => decode(a).length <= altMax)); }
   assert.match(pictureAlts(pages.get('/inspiration/linear'))[0], /^Linear — Website design: /);
   assert.ok(pictureAlts(pages.get('/zh/browse/web')).every(a => / — 网站设计：/.test(a)));
@@ -67,7 +67,7 @@ test('titles and descriptions fit a result page, never repeat, and count what th
     assert.equal(new Set(list.map(([, html]) => titleOf(html))).size, list.length, `${lang} titles`); }
   for (const c of collections) for (const prefix of ['', '/zh']) { const html = pages.get(`${prefix}/collections/${c.slug}`), shown = html.match(/class="collection-card"/g).length;
     assert.equal(Number(/^\d+/.exec(titleOf(html))[0]), shown, c.slug); assert.equal(structuredData(html)[0]['@graph'][1].mainEntity.numberOfItems, shown, c.slug); }
-  for (const id of ['web', 'interface', 'design-motion', 'videos']) for (const prefix of ['', '/zh']) { const html = pages.get(`${prefix}/browse/${id}`);
+  for (const id of ['web', 'interface', 'design-motion']) for (const prefix of ['', '/zh']) { const html = pages.get(`${prefix}/browse/${id}`);
     assert.equal(/[(（](\d+)[)）]/.exec(titleOf(html))[1], /inspiration-count"[^>]*>\D*(\d+)/.exec(html)?.[1], `${prefix}/browse/${id}`); }
 });
 

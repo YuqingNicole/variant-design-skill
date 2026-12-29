@@ -2,7 +2,8 @@
 // so the home's script carries none of it. Two layouts: design work leads with its picture and our idea, then the labelled notes
 // with the facts beside them; a creative video (Videos) is a screening room (docs/design-system.md 12.17, 12.21).
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { AnalysisCard, Icon, TextCard, Thumb, aiMade, altOf, hostOf, icons, isSite, kinds, mediaFor, paletteOf, platformOf, portfolioOf, postOf, rights, threadOf, unknowns, viaOf, youtubeOf, type Item } from './InspirationPage';
+import { AnalysisCard, Icon, TextCard, Thumb, aiMade, altOf, hostOf, icons, isSite, mediaFor, paletteOf, platformOf, portfolioOf, postOf, rights, threadOf, unknowns, viaOf, youtubeOf, type Item } from './InspirationPage';
+import { kinds } from './briefs';
 import { YouTubeEmbed } from './YouTubePlayer';
 import { YouTubeThumb } from './YouTubeEmbed';
 import { PlatformPlayer } from './PlatformPlayer';

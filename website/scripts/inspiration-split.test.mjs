@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, collectionMemberships, publishedRows } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
 const library = localise(readLibrary()), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
+// What every visitor's files are built from: the library without the owner's Videos.
+const open = publicSplit(library, sectionOf, { onHome: r => !pageOf(r) });
 const gzipKb = text => zlib.gzipSync(Buffer.from(text)).length / 1024;
 
 test('the index keeps every reference in file order with only the row fields', () => {
@@ -46,7 +48,7 @@ test('the browser gets cards for the first page and the SSR build the whole libr
   assert.equal(id, '\0virtual:inspiration/initial');
   const context = { addWatchFile() {} }, load = (name, ssr = false) => plugin.load.call(context, '\0virtual:inspiration/' + name, { ssr });
   assert.equal(await load('initial'), moduleSource({ items: [], previews: {}, media: {} }));
-  assert.equal(await load('initial', true), moduleSource(split.all));
+  assert.equal(await load('initial', true), moduleSource(open.all));
   for (const locale of Object.keys(cardLocales)) {
     assert.equal(await load(`cards-${locale}`), cardsSource(split.firsts[locale], locale, homeSummary(split.index, split.firsts[locale], sectionOf, r => !pageOf(r))), locale);
     assert.equal(await load(`cards-${locale}`, true), cardsSource({ items: [], previews: {}, media: {} }, locale), `${locale} SSR`);
@@ -54,15 +56,37 @@ test('the browser gets cards for the first page and the SSR build the whole libr
   assert.ok((await load('cards')).includes('import("virtual:inspiration/cards-zh")'));
   assert.equal(await load('first'), moduleSource(split.first));
   const loader = await load('loader');
-  for (const section of Object.keys(split.sections)) assert.ok(loader.includes(`import("virtual:inspiration/section-${section}")`), section);
+  for (const section of Object.keys(open.sections)) assert.ok(loader.includes(`import("virtual:inspiration/section-${section}")`), section);
   assert.ok(loader.includes('"first":()=>import("virtual:inspiration/first")'));
-  assert.ok(!Object.keys(split.sections).includes('first'), 'no section may be called first');
-  assert.equal(await load('rows'), indexSource(split.index));
-  assert.equal(await load('home'), homeSource(split.index.length, library.topics));
-  assert.ok(!(await load('home')).includes(JSON.stringify(split.index.at(-1).id)), 'the browser\'s home module has no index');
-  assert.equal(await load('home', true), homeSource(split.index.length, library.topics, true));
+  assert.ok(!Object.keys(open.sections).includes('first'), 'no section may be called first');
+  assert.equal(await load('rows'), indexSource(open.index));
+  assert.equal(await load('home'), homeSource(open.index.length, library.topics));
+  assert.ok(!(await load('home')).includes(JSON.stringify(open.index.at(-1).id)), 'the browser\'s home module has no index');
+  assert.equal(await load('home', true), homeSource(open.index.length, library.topics, true));
   assert.ok((await load('home', true)).startsWith('export{index}from"virtual:inspiration/rows";'), 'the SSR build has the index from the start');
   assert.equal(plugin.resolveId('./inspiration-data'), undefined);
+});
+
+// Videos are the signed-in owner's only (2026-12-28, src/videos-access.ts): one chunk holds them, and no other file names one.
+test('the videos are in the owner\'s chunk and nowhere else, and taking them out moves nothing', async () => {
+  const plugin = inspirationPlugin(), context = { addWatchFile() {} }, load = (name, ssr = false) => plugin.load.call(context, '\0virtual:inspiration/' + name, { ssr });
+  const videos = library.items.filter(r => pageOf(r) === 'videos');
+  assert.ok(videos.length > 0);
+  for (const name of ['home', 'rows', 'search', 'collections', 'jump', 'initial', 'cards', 'cards-zh', 'cards-en', 'loader', 'first', ...Object.keys(open.sections).map(k => `section-${k}`)]) for (const ssr of [false, true]) {
+    const source = await load(name, ssr); for (const r of videos) assert.ok(!source.includes(JSON.stringify(r.id)), `${name} names ${r.id}`);
+    assert.ok(!source.includes('browse/videos') && !source.includes('section-videos'), name);
+  }
+  const owner = await import('data:text/javascript,' + encodeURIComponent(await load('videos')));
+  assert.deepEqual(owner.items.map(r => r.id), videos.map(r => r.id));
+  // The owner's library is the whole one again: rows with their ranks, search entries, wheel and collection links, in file order.
+  const back = (list, extra) => { const out = [...list]; extra.forEach((x, i) => out.splice(owner.at[i], 0, x)); return out; }, plain = v => JSON.parse(JSON.stringify(v));
+  assert.deepEqual(back(plain(open.index), owner.index), plain(split.index));
+  assert.deepEqual(back(await searchIndex(publicItems(library.items), sectionOf), owner.docs).map(d => d.id), library.items.map(r => r.id));
+  assert.deepEqual(owner.jump, plain(await quickJump(split.index, library.facets, true)));
+  assert.deepEqual(owner.memberships, plain(collectionMemberships(publishedRows(split.index), library.facets, true)));
+  // The home is exactly what it was with them.
+  for (const l of Object.keys(cardLocales)) assert.deepEqual(open.firsts[l].items.map(r => r.id), split.firsts[l].items.map(r => r.id));
+  assert.equal(videosSplit(library, sectionOf).index.length, videos.length);
 });
 
 test('the index module rebuilds exactly the rows it was given', async () => {

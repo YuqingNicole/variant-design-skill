@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './owner-site.mjs';
 // The quick-jump wheel (website/src/JumpButton.tsx, QuickJump.tsx). Its geometry, key rules and counts are unit-tested in
 // website/scripts/quick-jump.test.mjs; this checks the real page: loading, each way of using it, and where the button sits.
 const ready = page => page.waitForFunction(() => document.querySelector('nav.site-tabbar'));
@@ -59,8 +60,8 @@ test('on a phone a tap opens a section’s tags, a second tap goes there, and a 
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), page = await c.newPage();
   await page.goto('/zh/skills'); await ready(page); await page.locator('.site-jump').tap(); await expect(wheel(page)).toBeVisible(); await page.waitForTimeout(400);
   const box = await page.locator('.jump-wheel').boundingBox(); expect(box.x >= 0 && box.x + box.width <= 390 && box.y + box.height <= 844).toBe(true);
-  await page.touchscreen.tap(...await at(page, 180, .55)); await expect(page.locator('.jump-band a').first()).toBeVisible(); await expect(page).toHaveURL(/\/zh\/skills$/); await expect(page.locator('.jump-open')).toBeVisible();
-  await page.touchscreen.tap(...await at(page, 180, 0)); await expect(page).toHaveURL(/\/zh\/browse\/videos$/); await ready(page);
+  await page.touchscreen.tap(...await at(page, 144, .55)); await expect(page.locator('.jump-band a').first()).toBeVisible(); await expect(page).toHaveURL(/\/zh\/skills$/); await expect(page.locator('.jump-open')).toBeVisible();
+  await page.touchscreen.tap(...await at(page, 144, 0)); await expect(page).toHaveURL(/\/zh\/browse\/design-motion$/); await ready(page);
   // One finger from the button to a section, on a page opened by address: a page transition would hold the first touch.
   await page.goto('/zh/skills'); await ready(page);
   const cdp = await c.newCDPSession(page), b = await page.locator('.site-jump').boundingBox(), touch = (type, ...p) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p.length ? [{ x: p[0], y: p[1] }] : [] });
@@ -89,11 +90,13 @@ test('the button keeps clear of the content, the search field, Feedback, the ver
 });
 
 // Every label is level and inside its own segment with the real fonts, and the wheel keeps 16px clear with either ring open.
-test('labels read level inside their segments, and the open wheel keeps 16px from every edge', async ({ page }) => {
+// Everyone's wheel has five sections; the owner's has Videos too (videos-owner.spec.mjs).
+for (const [who, sections, tag] of [['a visitor', 5, []], ['the owner', 6, ['@owner']]]) test(`labels read level inside their segments, and the open wheel keeps 16px from every edge, for ${who}`, { tag }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });// so positions are final at once
   for (const [width, height] of [[320, 568], [360, 740], [390, 844], [844, 390], [1024, 768], [1440, 900]]) for (const route of ['/skills', '/zh/skills']) {
     await page.setViewportSize({ width, height }); await page.goto(route); await ready(page); await page.locator('.site-jump').click(); await expect(wheel(page)).toBeVisible();
-    for (let i = 0; i < 6; i++) {
+    await expect(page.locator('.jump-ring a')).toHaveCount(sections);
+    for (let i = 0; i < sections; i++) {
       await page.keyboard.press(i ? 'ArrowUp' : 'Home'); if (i) await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowDown'); await expect(page.locator(`[data-at="${i},0"]`)).toBeFocused();
       const bad = await page.evaluate(() => [...document.querySelectorAll('.jump-item')].flatMap(a => { const path = a.querySelector('path'), text = a.querySelector('text'), b = path.getBoundingClientRect(), out = [];
         if (b.left < 15.9 || b.top < 15.9 || b.right > innerWidth - 15.9 || b.bottom > innerHeight - 15.9) out.push(`${text.textContent}: edge`);

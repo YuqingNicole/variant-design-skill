@@ -8,18 +8,13 @@ export type VideoType = { id: string; name: Copy };
 // `work` is the kind of work a section holds, as a searcher would name it; it goes into each detail page's title and each picture's alt text (page-meta.ts, card-text.ts).
 // `types` is the filter row inside a video section; each type is read from the reference's tag. A section with `ownPage` stands
 // apart from Inspiration (2026-11-20): its references are not in the Inspiration feed, counts or tabs, and its page shows only its types.
-export type Section = { id: string; name: Copy; work: Copy; title: Copy; intro: Copy; videoGrid: boolean; types?: VideoType[]; ownPage?: boolean };
+// `ownerOnly` (owner, 2026-12-28): the section is shown to the signed-in owner alone (videos-access.ts). The build leaves its references
+// out of every public page, count, index and file, and ships them in one chunk the browser asks for after the owner check.
+export type Section = { id: string; name: Copy; work: Copy; title: Copy; intro: Copy; videoGrid: boolean; types?: VideoType[]; ownPage?: boolean; ownerOnly?: boolean };
 
 const designTypes: VideoType[] = [
   { id: 'interaction', name: { zh: '交互', en: 'Interaction' } }, { id: 'motion', name: { zh: '动效', en: 'Motion' } }, { id: 'web', name: { zh: '网页', en: 'Web' } },
   { id: 'branding', name: { zh: '品牌', en: 'Branding' } }, { id: 'illustration', name: { zh: '插画', en: 'Illustration' } }, { id: 'posters', name: { zh: '海报', en: 'Posters' } }, { id: 'print', name: { zh: '印刷', en: 'Print' } },
-];
-// Videos is AI creative work only (owner, 2026-11-30), filtered by form; the tags and their rules are x-publish.mjs TAGS and TAG_GUIDE.
-const creativeTypes: VideoType[] = [
-  { id: 'animation', name: { zh: '动画短片', en: 'Animation' } }, { id: 'live-action-style', name: { zh: '真人风格', en: 'Live-action style' } },
-  { id: 'music-video', name: { zh: '音乐短片', en: 'Music video' } }, { id: 'vfx', name: { zh: '特效合成', en: 'VFX' } },
-  // Films an AI rendered from code it wrote, with no image or video model (owner, 2026-12-08): x-publish.mjs CODE_TAG.
-  { id: 'code-to-video', name: { zh: '代码成片', en: 'Code to video' } },
 ];
 
 export const sections: Section[] = [
@@ -32,9 +27,8 @@ export const sections: Section[] = [
   { id: 'design-motion', name: { zh: '动态设计', en: 'Design in motion' }, work: { zh: '动态设计', en: 'Design in motion' }, videoGrid: true, types: designTypes,
     title: { zh: '动态设计灵感', en: 'Design in motion inspiration' },
     intro: { zh: '来自 X、YouTube、Vimeo、Dribbble、Behance 和 Figma 社区的设计作品：交互、动效、品牌、插画、海报和印刷。多数是短视频，看它怎么动、怎么响应；也有图片作品，看构图、质感和品牌细节。', en: 'Design work from X, YouTube, Vimeo, Dribbble, Behance and Figma Community: interaction, motion, brand, illustration, poster and print. Most are short videos showing how the work moves and responds; some are still images of composition, texture and brand detail.' } },
-  { id: 'videos', name: { zh: '视频', en: 'Videos' }, work: { zh: '创意视频', en: 'Creative video' }, videoGrid: true, types: creativeTypes, ownPage: true,
-    title: { zh: '创意视频', en: 'Creative videos' },
-    intro: { zh: '来自 X、YouTube、Threads、哔哩哔哩、抖音和 Vimeo 的 AI 创意短视频，和设计无关：用生成式 AI 做出来的动画短片、段子和奇思妙想，也有 AI 写代码渲染出来的片子。', en: 'AI creative short videos from X, YouTube, Threads, Bilibili, Douyin and Vimeo that have nothing to do with design: animated shorts, gags and odd ideas made with generative AI, plus films rendered from code that AI wrote.' } },
+  // Its title, intro and types are in videos-section.ts, which only the owner's file loads.
+  { id: 'videos', name: { zh: '视频', en: 'Videos' }, work: { zh: '创意视频', en: 'Creative video' }, videoGrid: true, ownPage: true, ownerOnly: true, title: { zh: '', en: '' }, intro: { zh: '', en: '' } },
 ];
 
 // `landing` is a website; `product` and `flow` are interface work; a social post or a YouTube video is a video, creative when
@@ -61,6 +55,8 @@ export const sectionPath = (id: string) => (id ? `/browse/${id}` : '/');
 export const sectionById = (id: string) => sections.find(s => s.id === id);
 // The page a reference is listed on: its own-page section (Videos), or '' for Inspiration.
 export const pageOf = (item: { category: string; tag: string; kind?: string }) => { const id = sectionOf(item); return sectionById(id)?.ownPage ? id : ''; };
+// Whether only the owner may see a reference.
+export const isOwnerOnly = (item: { category: string; tag: string; kind?: string }) => Boolean(sectionById(sectionOf(item))?.ownerOnly);
 // Only sections that have at least one reference get a tab and a page.
 export const activeSections = (items: { category: string; tag: string; kind?: string }[]) => {
   const used = new Set(items.map(sectionOf));
