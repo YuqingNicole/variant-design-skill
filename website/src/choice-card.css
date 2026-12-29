@@ -1,0 +1,46 @@
+/* The card that asks about the optional counts (ChoiceCard.tsx, docs/design-system.md 12.32). Comes with its own chunk; in the page
+   layer because the card is itself a .content-page. Colours are the page's tokens, so dark mode needs no rules here. */
+@layer page {
+.choice-card.content-page{position:fixed;left:calc(24px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));z-index:27;box-sizing:border-box;width:400px;min-height:0;max-height:calc(100dvh - 48px);margin:0;padding:24px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--site-line);border-radius:16px;background:var(--site-card);color:var(--site-ink);font-size:14px;line-height:1.6}
+.choice-card h2{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:24px;font-weight:300;line-height:1.3;outline:none}
+.choice-card h2 svg{flex:none}
+.choice-card p{margin:0 0 20px;color:var(--site-muted);text-wrap:pretty}
+.choice-card p a{color:var(--site-ink);text-underline-offset:3px;white-space:nowrap}
+.choice-card button{font:inherit;color:var(--site-ink);cursor:pointer}
+.choice-actions{display:flex;gap:8px}
+.choice-actions button{flex:1;min-height:44px;padding:0 16px;border:1.5px solid var(--site-ink);border-radius:var(--radius-pill);background:none;font-weight:500}
+.choice-actions .choice-sliders{display:grid;place-items:center;flex:none;width:44px;padding:0;border:1px solid var(--site-line)}
+@media(hover:hover){.choice-actions button:hover{background:var(--site-ink);color:var(--site-card)}.choice-actions .choice-sliders:hover{border-color:var(--site-ink);background:none;color:var(--site-ink)}.choice-close:hover{background:var(--site-surface)}}
+.choice-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--radius-pill);background:none}
+.choice-card ul{margin:0 0 20px;padding:0;list-style:none}
+.choice-card li{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:12px 0;border-top:1px solid var(--site-line)}
+.choice-card li:first-child{border-top:0}
+.choice-card li b{font-weight:500}
+.choice-card li small{grid-column:1;color:var(--site-muted);font-size:13px;line-height:1.5}
+/* The whole row answers, not only the switch. */
+.choice-card li label::after{content:"";position:absolute;inset:0;cursor:pointer}
+.choice-card li:has(:disabled) label::after{cursor:default}
+.choice-card input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;z-index:1;grid-column:2;grid-row:1/3;width:44px;height:24px;margin:0;border:1.5px solid var(--site-muted);border-radius:var(--radius-pill);background:none;transition:background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.choice-card input::before{content:"";display:block;width:15px;height:15px;margin:3px;border-radius:50%;background:var(--site-muted);transition:translate var(--dur-base) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.choice-card input:checked{border-color:var(--site-ink);background:var(--site-ink)}
+.choice-card input:checked::before{background:var(--site-card);translate:20px 0}
+.choice-card input:focus-visible{outline:2px solid var(--site-ink);outline-offset:2px}
+.choice-card input:not(:disabled){cursor:pointer}
+.choice-card input:disabled{opacity:.5}
+@media(forced-colors:active){.choice-card input::before{background:ButtonText}.choice-card input:checked::before{background:Highlight}}
+.choice-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){.choice-card:not(.is-leaving){animation:choice-in var(--dur-slow) var(--ease-out)}@keyframes choice-in{from{opacity:0;transform:translateY(12px)}}}
+/* While it is open: what the page focuses or ends on can be scrolled clear of it, and the version pill waits where both do not fit. */
+html:has(.choice-card){scroll-padding-bottom:calc(var(--choice-height,0px) + 48px)}
+body:has(.choice-card) .site-footer>.site-footer-bottom{padding-bottom:calc(var(--choice-height,0px) + 64px)}
+@media(max-width:1100px){body:has(.choice-card) .version-pill.content-page{display:none}}
+/* Phones: a sheet that stands on the tab bar, with Jump, Feedback and the home's search field in a row above it. */
+@media(max-width:650px){
+.choice-card.content-page{left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));width:auto;max-height:calc(100dvh - 132px - env(safe-area-inset-bottom));padding:20px 16px 16px;border-width:1px 0 0;border-radius:16px 16px 0 0}
+.choice-close{top:12px;right:8px}
+body:has(.choice-card) .site-feedback.content-page{bottom:calc(64px + var(--choice-height,0px) + env(safe-area-inset-bottom))}
+body:has(.choice-card) .search-dock.content-page{bottom:calc(56px + var(--choice-height,0px) + env(safe-area-inset-bottom))}
+html:has(.choice-card){scroll-padding-bottom:calc(var(--choice-height,0px) + 120px)}
+body:has(.choice-card) .site-footer>.site-footer-bottom{padding-bottom:calc(var(--choice-height,0px) + 120px)}
+}
+}

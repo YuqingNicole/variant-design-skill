@@ -4,6 +4,7 @@
 
 ### Website
 - Website package `0.32.1`: Faster first picture on phones: the home, section and reference pages are kept as they arrive instead of being drawn a second time by the script, and the first picture of a feed loads at once. In our slow-phone test the Chinese home's main picture came at about 1.7 s instead of 2.8 s, and that of Websites at 2.0 s instead of 2.7 s. In exchange those two pages answer taps 0.1 to 0.2 s later there, and a reference page opened by its address is as fast as before.
+- Website package `0.33.0`: Your choice on counting: a small card now asks, once, whether the site may count anonymously how it is used and how often its sponsorship links are opened. Nothing optional is counted before you accept, Decline and Accept carry the same weight, and a browser that sends Global Privacy Control or Do Not Track is taken as a decline. Cookie settings in the footer changes the answer at any time, and the privacy page lists what each category covers and everything the site keeps in your browser.
 
 ## 1.4.0 — 2026-12-29
 

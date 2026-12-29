@@ -15,7 +15,8 @@ export const median = list => [...list].sort((a, b) => a - b)[Math.floor(list.le
 export const fakeWidgets = `window.twttr={widgets:{createTweet:(id,box)=>new Promise(ok=>setTimeout(()=>{const el=document.createElement('div');el.style.cssText='width:100%;height:520px';box.appendChild(el);ok(el)},700))}};`;
 // `use: false` stops after the page has loaded (no card, no search) and waits for the network to go quiet, for a script budget.
 export async function measure(browser, { base, path, mobile = false, stub = true, use = true }) {
-  const context = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
+  // A first visit, with nothing stored: the card about optional counts (ChoiceSlot.tsx) loads and is measured too.
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] }, ...mobile ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } } });
   const page = await context.newPage(), origin = new URL(base).origin, bytes = { js: 0, css: 0, html: 0 }, files = {};
   // X's embed script is stood in for by one that adds a tall block 700ms after it is asked for (a shift within 500ms of an
   // input does not count, and the real widget takes longer than that),

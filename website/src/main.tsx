@@ -5,6 +5,7 @@ import { localePath, parseLocale } from "./i18n/locale-route";
 import { LocaleNotice, LocaleProvider } from "./i18n/LocaleProvider";
 import { VersionPill } from "./VersionPill";
 import { FeedbackButton } from "./FeedbackButton";
+import { ChoiceSlot } from "./ChoiceSlot";
 import { designTypeIds } from "./inspiration-sections";
 import { loadCards } from "virtual:inspiration/cards";
 import { hydrates, plainView } from "./hydration";
@@ -76,7 +77,7 @@ const beside = (place: "before" | "after", node: ReactNode) => { const box = doc
 page.then(node => {
   // The full list of references under the home is for readers without JavaScript.
   document.getElementById("all-references")?.remove();
-  beside("before", <><LocaleNotice/><VersionPill/></>); beside("after", <FeedbackButton/>);
+  beside("before", <><LocaleNotice/><VersionPill/><ChoiceSlot/></>); beside("after", <FeedbackButton/>);
   if (asPrerendered()) hydrateRoot(root, wrap(<Settled>{node}</Settled>)); else { delete root.dataset.prerendered; createRoot(root).render(wrap(node)); }
 }, () => createRoot(root).render(chunkFailure()));
 // Vite reports a dynamic import or a preload that 404s (typically after a deploy) as vite:preloadError. The page reloads once to get the new

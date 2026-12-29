@@ -15,8 +15,10 @@ test.afterAll(()=>{live?.stop();dev?.stop()});
 test.describe.configure({timeout:90000});
 const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
 // Every request to the counter, as sent. Links are stopped after the page's own listeners ran, so no test leaves the site.
-async function record(context,page,{status=204}={}){
+// `choice` is the visitor's stored answer (website/src/choices.ts); null leaves the question open.
+async function record(context,page,{status=204,choice={usage:true,marketing:true}}={}){
  const sent=[];
+ if(choice)await context.addInitScript(c=>{localStorage.getItem('variant-choices')||localStorage.setItem('variant-choices',JSON.stringify({policy:1,...c}))},choice);
  await context.route(/^https:\/\//,r=>r.abort());
  await context.route(/\/rpc\/count_event$/,async r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:cors});sent.push({url:q.url(),body:q.postDataJSON(),headers:await q.allHeaders()});return status?r.fulfill({status,headers:cors,body:''}):r.abort()});
  await context.route(/\/rpc\/submit_sponsor_inquiry$/,r=>r.fulfill({status:204,headers:cors,body:''}));
@@ -82,6 +84,22 @@ test('a failing counter changes nothing on the page',async({page,context})=>{
   await expect.poll(()=>sent.length).toBe(1);await context.unrouteAll();
  }
  expect(errors).toEqual([]);
+});
+
+// The one search term count goes through the same gate; it is sent from the phone's search page.
+test('nothing is counted before the visitor accepts, after a decline or in a category left off',async({page,context})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);await page.setViewportSize({width:390,height:844});
+ const sent=await record(context,page,{choice:null}),terms=[];await context.route(/\/rpc\/log_search$/,r=>{if(r.request().method()!=='OPTIONS')terms.push(r.request().postDataJSON().p_term);return r.fulfill({status:204,headers:cors,body:''})});
+ const search=async term=>{await page.locator('.insp-search-open').last().click();await page.locator('.search-sheet input').fill(term);await page.keyboard.press('Enter');await expect(page.locator('.search-sheet:not(.is-leaving)')).toHaveCount(0)};
+ const act=async term=>{for(const link of [github,'.site-footer a[href="/submit"]','.site-footer a[href="/sponsor"]'])await page.locator(link).click();await search(term);await page.waitForTimeout(400)};
+ const settings=async(...on)=>{await page.locator('.site-footer').getByRole('button',{name:'Cookie settings'}).click();for(const name of ['Usage counts','Marketing'])await page.getByRole('switch',{name}).setChecked(on.includes(name));await page.getByRole('button',{name:'Save'}).click();await expect(page.locator('.choice-card')).toHaveCount(0)};
+ await open(page,live.base+'/');await expect(page.locator('.choice-card')).toBeVisible();
+ await act('open question');expect([sent,terms],'no answer yet').toEqual([[],[]]);
+ await page.getByRole('button',{name:'Decline'}).click();await act('declined');expect([sent,terms],'declined').toEqual([[],[]]);
+ await settings('Usage counts');await act('usage');expect([events(sent).map(e=>e[0]),terms],'usage only').toEqual([['github_click','submit_cta'],['usage']]);
+ await settings('Marketing');sent.length=terms.length=0;await act('marketing');expect([events(sent).map(e=>e[0]),terms],'marketing only').toEqual([['sponsor_cta'],[]]);
+ await settings();sent.length=terms.length=0;await act('off again');expect([sent,terms],'turned off again').toEqual([[],[]]);
+ await page.evaluate(()=>localStorage.clear());await page.reload();await page.getByRole('button',{name:'Accept'}).click();await act('accepted');expect([events(sent).map(e=>e[0]),terms],'accepted').toEqual([['github_click','submit_cta','sponsor_cta'],['accepted']]);
 });
 
 test('development sends no counts',async({page,context})=>{
