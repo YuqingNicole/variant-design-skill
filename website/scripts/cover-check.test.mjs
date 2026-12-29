@@ -60,7 +60,7 @@ test('a published site with a faulty share image gets our first screen as its co
     assert.equal(stored.fine.image, 'https://cdn.example/og.png'); assert.equal(stored.fine.capture, undefined);
     assert.match(stored.dead.image, /^\/covers\/dead-[0-9a-f]{8}$/);
     assert.deepEqual([stored.dead.capture, stored.dead.source, stored.dead.width, stored.dead.height, stored.dead.title], ['2026-12-29', 'https://cdn.example/og.png', 1280, 800, 'Acme']);
-    const file = path.join(covers, path.basename(filesOf(stored.dead.image)[1]));
+    const file = path.join(covers, path.basename(filesOf(stored.dead.image).at(-1)));
     assert.deepEqual(imageSize(fs.readFileSync(file)), { width: 1280, height: 800 });
     const [r, , b] = (await sharp(file).stats()).channels.map(c => c.mean); assert.ok(r > 240 && b < 15, 'only the first screen');
     assert.match(coverLines(result.covers), /the cover of dead is our capture[^\n]*HTTP 404\)\n[^\n]*if accepted, its cover needs covers\.mjs --capture held/);

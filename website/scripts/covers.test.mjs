@@ -4,11 +4,11 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { avatarFile, coverBase, coversDir, encode, fetchCovers, filesOf, localise, picturesOf, publish, readStored, run, sourcesOf, usedFiles } from './covers.mjs';
+import { avatarFile, coverBase, coversDir, encode, fetchCovers, filesOf, localise, picturesOf, publish, readStored, run, sourcesOf, usedFiles, WIDTHS } from './covers.mjs';
 import { imageSize } from './image-size.mjs';
 import { importTs } from './ts-module.mjs';
 
-const { own, sized } = await importTs(new URL('../src/image-proxy.ts', import.meta.url).pathname);
+const { own, picture: pictureOf, sized } = await importTs(new URL('../src/image-proxy.ts', import.meta.url).pathname);
 const avatar = 'https://pbs.twimg.com/profile_images/1/a_bigger.jpg', x = 'https://pbs.twimg.com/media/p.jpg', og = 'https://site.example/og.png';
 const library = {
   items: [{ id: 'site' }, { id: 'x-a', post: {} }, { id: 'x-b', post: {} }, { id: 'yt', video: { platform: 'youtube', id: 'abc' } }, { id: 'vimeo', video: { platform: 'vimeo', poster: { url: 'https://i.vimeocdn.com/v.jpg' } } }, { id: 'be', portfolio: { cover: { url: 'https://mir-s3-cdn-cf.behance.net/c.jpg' } } }, { id: 'shot' }, { id: 'bare' }],
@@ -26,7 +26,7 @@ test('a remote address becomes ours only where every file exists; the rest keep 
   const none = localise(library, new Set()); assert.deepEqual(none, { ...library, previews: { ...library.previews, shot: { image: 'https://shot.example/og.png' } } });
   assert.equal(JSON.stringify(none).includes('/covers/'), false);
   assert.deepEqual(localise({ ...library, previews: { shot: { image: '/covers/shot-12345678', capture: '2026-12-27' } } }, new Set()).previews, {});
-  assert.equal(localise(library, new Set([`${coverBase('site', og)}-640.webp`])).previews.site.image, og, 'half a pair is not enough');
+  assert.equal(localise(library, new Set([`${coverBase('site', og)}-640.webp`])).previews.site.image, og, 'one size of four is not enough');
   const all = localise(library, usedFiles(library)), of = id => all.items.find(i => i.id === id);
   assert.equal(all.previews.site.image, coverBase('site', og)); assert.equal(all.media['x-a'].avatar, avatarFile(avatar));
   for (const url of [all.media['x-b'].poster, of('yt').video.cover, of('vimeo').video.poster.url, of('be').portfolio.cover.url]) assert.match(url, /^\/covers\/[\w-]+-[0-9a-f]{8}$/);
@@ -35,7 +35,9 @@ test('a remote address becomes ours only where every file exists; the rest keep 
 
 test('the page asks for the files the script writes, and leaves a remote address alone', () => {
   const base = coverBase('site', og);
-  assert.deepEqual([640, 1280].map(w => sized(base, w)), filesOf(base));
+  assert.deepEqual(WIDTHS.map(w => sized(base, w)), filesOf(base));
+  assert.deepEqual(pictureOf(base, '50vw'), { srcSet: WIDTHS.map(w => `${base}-${w}.webp ${w}w`).join(', '), sizes: '50vw', src: `${base}-640.webp` });
+  assert.deepEqual(pictureOf(og, '50vw'), { src: og }, 'a remote address has one size'); assert.deepEqual(pictureOf(og, '50vw', 'https://small.example/a'), { src: 'https://small.example/a' });
   assert.equal(sized(avatarFile(avatar), 640), avatarFile(avatar)); assert.equal(sized(og, 640), og); assert.equal(own(og), false);
 });
 
@@ -48,16 +50,22 @@ test('a run writes what is missing, deletes what nothing uses only when asked, a
     const first = await run({ library, dir, get, prune: true, log: () => {} });
     assert.deepEqual([first.pictures, first.made, first.removed, first.failed.map(f => f.id)], [7, 6, 1, ['site']]);
     assert.ok(fs.existsSync(path.join(dir, 'shot-12345678-640.webp')), 'our own screenshot stays');
-    assert.deepEqual(filesOf(coverBase('x-a', x)).map(f => imageSize(fs.readFileSync(path.join(dir, path.basename(f))))), [{ width: 640, height: 320 }, { width: 1280, height: 640 }]);
+    assert.deepEqual(filesOf(coverBase('x-a', x)).map(f => imageSize(fs.readFileSync(path.join(dir, path.basename(f))))), WIDTHS.map(width => ({ width, height: width / 2 })));
     asked.length = 0; const again = await run({ library, dir, get, log: () => {} });
     assert.equal(again.made, 0); assert.deepEqual(asked, [og], 'only the missing one is asked for again');
+    // A size added later comes from our largest copy, a captured cover's too, and the sizes already here stay as they are.
+    const large = f => path.join(dir, path.basename(f)), cover = filesOf(coverBase('x-a', x)), shot = filesOf('/covers/shot-12345678'), small = (await encode(await picture(800, 400), '/covers/a-1')).at(-1);
+    fs.writeFileSync(large(shot[3]), small); for (const f of [cover[0], cover[2], shot[0], shot[2]]) fs.rmSync(large(f)); fs.writeFileSync(large(cover[1]), 'kept'); asked.length = 0;
+    const later = await run({ library, dir, get, log: () => {} }), widths = l => l.map(f => imageSize(fs.readFileSync(large(f))).width);
+    assert.equal(later.made, 2); assert.deepEqual(asked, [og]); assert.deepEqual(widths([cover[0], cover[2], shot[0]]), [360, 960, 360]);
+    assert.equal(fs.readFileSync(large(cover[1]), 'utf8'), 'kept'); assert.ok(fs.readFileSync(large(shot[2])).equals(small), 'an 800px copy serves as the 960 one, not encoded twice');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('an SVG and a tiny placeholder are not covers, and a small picture is never enlarged', async () => {
   await assert.rejects(encode(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500"/>'), '/covers/a-1'), /not a photograph/);
   await assert.rejects(encode(await picture(120, 90), '/covers/a-1'), /placeholder/);
-  assert.deepEqual((await encode(await picture(800, 400), '/covers/a-1')).map(b => imageSize(b).width), [640, 800]);
+  assert.deepEqual((await encode(await picture(800, 400), '/covers/a-1')).map(b => imageSize(b).width), [360, 640, 800, 800]);
   assert.equal(imageSize((await encode(await picture(200, 200), '/covers/avatar-1.webp'))[0]).width, 84);
 });
 
