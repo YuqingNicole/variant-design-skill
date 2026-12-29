@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { AnalysisCard, Icon, TextCard, Thumb, aiMade, altOf, hostOf, icons, isSite, mediaFor, paletteOf, platformOf, portfolioOf, postOf, rights, threadOf, unknowns, viaOf, youtubeOf, type Item } from './InspirationPage';
 import { PaletteCopy, MaterialActions, LeadNote, MaterialTags, PreviewZoom, MotionStudy } from './MaterialTools';
+import { isDraft, showDrafts, type Translations } from './i18n/translations';
 import { kinds } from './briefs';
 import { YouTubeEmbed } from './YouTubePlayer';
 import { YouTubeThumb } from './YouTubeEmbed';
@@ -34,14 +35,14 @@ const m={refNav:{zh:'参考导航',en:'Reference navigation'},crumbs:{zh:'路径
  related:{zh:'同类参考',en:'More like this'},seeAll:{zh:'浏览这一类的所有条目',en:'Browse this whole section'},yours:{zh:'做出你的版本',en:'Make your version'},yoursNote:{zh:'把这条参考写进指令，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。',en:'Put this reference into a brief and let the variant-design skill generate three A/B/C directions in your own project.'},installSkill:{zh:'安装技能',en:'Install the skill'},
  breakdown:{zh:'拆解',en:'Breakdown'},bdChecked:{zh:'核对于',en:'Checked'},bdStructure:{zh:'页面怎么搭',en:'How the page is built'},bdMeasured:{zh:'实测',en:'Measured'},bdLearn:{zh:'最值得学的一个细节',en:'The detail most worth learning'},bdAvoid:{zh:'不建议照搬的一点',en:'What not to copy'},bdUnchecked:{zh:'只在桌面宽屏上看了页面结构和样式，没有在手机上看，也没有测交互、速度和无障碍。网站随时会改，以上是核对当天的样子；「我们的判断」没有经过实测。',en:'We looked at the page structure and styles on a wide desktop window only, not on a phone, and did not test interaction, speed or accessibility. Sites change; this is how it looked on the day checked, and anything marked as our reading was not tested.'},
  fullPage:{zh:'完整详情',en:'Full details'},sharePreview:{zh:'原站分享预览图',en:'Link preview'},capture:{zh:'原站首屏截图',en:'Site screenshot'},
- textOnly:{zh:'原站没有分享预览图',en:'No share image available'},notes:{zh:'设计笔记',en:'Design notes'},details:{zh:'素材信息',en:'Reference details'},
+ textOnly:{zh:'原站没有分享预览图',en:'No share image available'},reading:{zh:'设计分析',en:'Design analysis'},revision:{zh:'原笔记记录的是较早版本，页面可能已有变化。',en:'The original notes describe an earlier version. The page may have changed.'},linearUpdate:{zh:'新版增加了 Get started 和 Contact sales。下方拆解保留旧版的按钮布局。',en:'The new version adds Get started and Contact sales. The breakdown below documents the earlier layout.'},notes:{zh:'设计笔记',en:'Design notes'},details:{zh:'素材信息',en:'Reference details'},
  imageFailed:{zh:'图片暂时无法加载。',en:'The image could not load right now.'},
  copyLink:{zh:'复制链接',en:'Copy link'},linkCopied:{zh:'链接已复制',en:'Link copied'},linkCopyFailed:{zh:'没能自动复制，请选中下面的地址手动复制。',en:'Could not copy automatically. Select the address below to copy it.'},linkCopyManual:{zh:'链接地址',en:'Link'},stageLoading:{zh:'正在加载视频…',en:'Loading video…'},stageFailed:{zh:'这段视频暂时无法播放。',en:'This video cannot play right now.'}} satisfies Record<string,Localized>;
 const f={
  platformVideo:{zh:(p:string)=>`${p}${/^[A-Za-z]/.test(p)?' ':''}原视频`,en:(p:string)=>`${p} video`},
  portfolioPost:{zh:(p:string)=>`${p}${/^[A-Za-z]/.test(p)?' ':''}作品`,en:(p:string)=>`${p} post`},
  caption:{zh:(host:string,at:string)=>`${host} 为分享链接公开的预览图，我们存了一份缩小的副本，${at} 读取。`,en:(host:string,at:string)=>`The preview ${host} publishes for shared links, kept here as a smaller copy, read ${at}.`},
- captureCaption:{zh:(host:string,at:string)=>`这是我们在 ${at} 截取的 ${host} 首屏：它的分享预览图已经打不开，或者看不出页面的样子。`,en:(host:string,at:string)=>`Our screenshot of the first screen of ${host}, taken ${at}: the preview it publishes for shared links no longer loads or does not show the page.`},
+ captureCaption:{zh:(host:string,at:string)=>`这是我们在 ${at} 截取的 ${host} 首屏。`,en:(host:string,at:string)=>`Our screenshot of the first screen of ${host}, taken ${at}.`},
  textCaption:{zh:(host:string,at:string,swatches:boolean)=>`${host} 没有公开分享预览图，这里只用文字${swatches?`和色块代替：色块是我们筛选时在它前三屏量出的主要颜色（${at}）`:'代替'}，不展示原站的任何图片。`,en:(host:string,at:string,swatches:boolean)=>`${host} publishes no share image, so this card is text only${swatches?`: the swatches are the main colours we measured on its first three screens (${at})`:''}; no image from the site is shown.`},
  via:{zh:(host:string)=>`经 ${host} 发现`,en:(host:string)=>`found via ${host}`}};
 type Analysis={checkedAt:string;structure:Localized<string>;measured:Localized<string[]>;learn:Localized<string>;avoid:Localized<string>};
@@ -87,7 +88,10 @@ const leadSize=(text:string,locale:Locale)=>{const n=text.length*(locale==='zh'?
 function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSave,allowBrief,onStep,onClose}=props,l=(k:keyof typeof m)=>t(m[k],language),H=asPage?'h1':'h2',Sub=asPage?'h2':'h3';
  const post=postOf(item),media=mediaFor(item),preview=previewOf(item.id),permission=permissionOf(item),site=!preview&&isSite(item),host=hostOf(item.url);
  const notes=noteBlocks(t(item.focus,language),language),lead=upper(notes?notes[0].body:t(item.focus,language)),analysis=(item as {analysis?:Analysis}).analysis;
- // The publisher of a shared post is usually its maker ("Name (@handle)"); then one row says both.
+ // A supplementary reading may be in translation review while the underlying entry is already published.
+ const study=(item as {study?:{takeaway:Localized;translations?:Translations}}).study;
+ const takeaway=study&&(showDrafts||!isDraft(study,language))?t(study.takeaway,language):null;
+ // Combine the credit when the publisher already names the maker.
  const makerIsSource=Boolean(item.designer&&item.publisher.includes(item.designer));
  const video=post&&media&&!permission;
  const clip=(onFail?:()=>void)=>video?<div key={item.id} className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} alt={altOf(item,language)} controls onFail={onFail} standIn={!asPage} fallback={<AnalysisCard item={item} locale={language}/>}/>
@@ -103,9 +107,10 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
     <button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(-1)} aria-label={l('prev')}><Icon d={icons.prev}/></button><button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(1)} aria-label={l('next')}><Icon d={icons.next}/></button></nav></div>
   <div className="insp-work-lead">
    <div className={`insp-detail-visual${video?' insp-detail-visual-post':''}`}><div className="insp-detail-media">{visual}</div>
-    {isSite(item)&&<div className="material-source"><span>{l(site?'textOnly':preview?.capture?'capture':'sharePreview')}</span>
-      {site&&<PaletteCopy key={item.id} locale={language} colours={paletteOf(item)}/>}
-      {asPage&&analysis&&<a href={'#analysis-'+item.id}>{l('breakdown')} ↓</a>}</div>}</div>
+    {isSite(item)&&<div className="material-source"><span>{l(site?'textOnly':preview?.capture?'capture':'sharePreview')}{preview?.capture&&' · '+preview.capture}</span>
+      <PaletteCopy key={item.id} locale={language} colours={paletteOf(item)}/>
+      {asPage&&analysis&&<a href={'#analysis-'+item.id}>{l('breakdown')} ↓</a>}</div>}
+    {preview?.capture&&preview.capture>item.checkedAt&&<p className="material-revision">{l(item.id==='linear'?'linearUpdate':'revision')}</p>}</div>
    <div className="insp-work-say"><H id={`detail-${item.id}`}>{titleOf(item,language)}</H><p className="inspiration-host">{host}</p>
     <LeadNote key={item.id} id={item.id} text={lead} size={leadSize(lead,language)} locale={language}/>
     <MaterialTags codes={rows.find(row=>row.id===item.id)?.fx??[]} locale={language}/>
@@ -115,7 +120,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
     </MaterialActions></div>
   </div>
   <div className="insp-work-body">
-   <div className="insp-work-notes"><Sub className="material-heading">{l('notes')}</Sub><dl className="insp-parts">{notes?.slice(1).map(n=><div key={n.label}><dt>{n.label}</dt><dd>{upper(n.body)}</dd></div>)}<div><dt>{l('apply')}</dt><dd>{t(item.application,language)}</dd></div></dl>
+   <div className="insp-work-notes"><Sub className="material-heading">{l('notes')}</Sub><dl className="insp-parts">{takeaway&&<div className="material-study"><dt>{l('reading')}</dt><dd>{takeaway}</dd></div>}{notes?.slice(1).map(n=><div key={n.label}><dt>{n.label}</dt><dd>{upper(n.body)}</dd></div>)}<div><dt>{l('apply')}</dt><dd>{t(item.application,language)}</dd></div></dl>
     {post&&!permission&&<section className="insp-work-post" aria-label={l('originalPost')}><XPost key={item.id} post={post} url={item.url} locale={language}/></section>}
     {asPage&&analysis&&<section className="insp-analysis" aria-labelledby={`analysis-${item.id}`}><h2 id={`analysis-${item.id}`}>{l('breakdown')} <small>{l('bdChecked')} {analysis.checkedAt}</small></h2><h3>{l('bdStructure')}</h3><p>{t(analysis.structure,language)}</p><h3>{l('bdMeasured')}</h3><ul>{t(analysis.measured,language).map(v=><li key={v}>{v}</li>)}</ul><h3>{l('bdLearn')}</h3><p>{t(analysis.learn,language)}</p><h3>{l('bdAvoid')}</h3><p>{t(analysis.avoid,language)}</p><p className="insp-analysis-note">{l('bdUnchecked')}</p></section>}</div>
    <div className="insp-work-facts"><Sub className="material-heading">{l('details')}</Sub><dl className="insp-facts">

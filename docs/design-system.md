@@ -711,3 +711,9 @@
 - 公开的网站、产品界面和动态设计使用同一套详情。左侧媒体，右侧作品名、来源域名、观察、特征和操作。设计笔记和素材信息分栏。手机先看媒体，再读观察。素材名桌面 30–38px、手机 30px，观察正文按长度分 17 / 21px，手机 16 / 18px。长段落可展开。
 - 原站分享预览、首屏截图和纯文字占位分别标记。放大仅复用已显示的预览图或照片，未提供预览的条目保留文字和实测色值。站内原生视频提供重播、四分之一速、半速和原速。第三方播放器仍须点击加载。
 - 特征链接从已核对的筛选值生成，每组选一个，最多四个。复制链接只带当前语言与素材标识。参考指令可以就地编辑，复制失败选中文本，收起时焦点返回按钮。切换素材时清掉临时指令，参考包沿用原有存储和账号权限。
+
+### Reference content and source dates (2026-12-29)
+
+Both the dialog and the detail page pair a preview with a design reading and an application. Keep existing three-part notes intact. For an older unstructured note, the optional `study.takeaway` adds an editorial interpretation. Its own `translations` keeps an English draft in preview without withdrawing the previously published entry. Measured breakdowns still require dated evidence and live separately in `analysis`.
+
+The date under a screenshot belongs to the capture. An earlier observation retains its date and a version warning. Preserve measured palettes even when the site gets a new screenshot. Where the two Xiaohongshu links have no public poster, a labelled spatial or typographic diagram accompanies the original link. It never counts as a platform poster or video frame. Long runs of original post text wrap within the figure.

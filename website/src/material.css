@@ -5,7 +5,8 @@
 .insp-work .insp-work-say{min-width:0}
 .inspiration-page .insp-work-say>:is(h1,h2){font-size:clamp(30px,2.8vw,38px);line-height:1.14}
 .insp-work .inspiration-host,.material-source{font:400 13px/1.5 var(--font-serif);color:var(--site-muted)}
-.material-source{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.material-revision{margin:0;color:var(--site-muted);font-size:14px;line-height:1.55}
+.material-source{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .insp-work .insp-crumbs svg{display:none}
 .material-palette{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .material-palette button{background:none;border:0;padding:0;color:var(--site-ink);font:inherit;text-decoration:underline;text-underline-offset:4px;min-height:44px;cursor:pointer}

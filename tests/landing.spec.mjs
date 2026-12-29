@@ -450,7 +450,7 @@ test('inspiration thumbnails map each link\'s own preview, from our own resized 
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.web} 个参考`);// The web page also lists X videos; the thumbnail rules below are about its first website cards, which come first.
  const sites=page.locator('.inspiration-grid .insp-card:not(.insp-vcard)');await expect(sites).toHaveCount(pageSize);
  await expect(sites.locator('.insp-thumb-post')).toHaveCount(0);// Each is its published preview, or, without one, a typographic card: its note, large, and no picture.
- const bareSites=await sites.evaluateAll(cs=>cs.filter(c=>c.querySelector('.insp-say')).map(c=>c.querySelector('a').pathname.split('/').pop()));expect(bareSites.length).toBeGreaterThan(0);expect(bareSites.filter(id=>previews[id])).toEqual([]);
+ const bareSites=await sites.evaluateAll(cs=>cs.filter(c=>c.querySelector('.insp-say')).map(c=>c.querySelector('a').pathname.split('/').pop()));const siteIds=await sites.locator('a.insp-card-open').evaluateAll(es=>es.map(e=>e.dataset.id));expect(bareSites).toEqual(siteIds.filter(id=>!previews[id]));
  await expect(sites.locator('div.insp-thumb')).toHaveCount(pageSize-bareSites.length);
  const linear=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/linear"]')});await expect(linear.locator('div.insp-thumb-landing .insp-sketch')).toBeVisible();await expect(linear.locator('b')).toHaveText(['Linear']);
  for(const [href,src,policy] of await page.locator('.insp-card').evaluateAll(els=>els.flatMap(li=>{const img=li.querySelector('.insp-thumb-media img');return img?[[li.querySelector('.insp-card-open').getAttribute('href'),img.getAttribute('src'),img.getAttribute('referrerpolicy')]]:[]})))
@@ -655,7 +655,9 @@ test('a site detail shows the preview the link publishes, or our dated screensho
  await expect(page.locator('.insp-work-facts .insp-caption')).toContainText(new RegExp(`${previews.raycast.capture} 截取的 \\S*raycast\\.com 首屏`));// Raycast's own preview is dead, so its cover is our dated screenshot
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
  await page.goto('/zh/inspiration/raycast?sort=curated');await hydrated(page);await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
- await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
+ await page.goto('/zh/inspiration/aesop');if(previews.aesop){await expect(shot).toHaveAttribute('src',sized(previews.aesop.image,1280));await expect(page.locator('.material-source')).toContainText(previews.aesop.capture)}
+ else await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
+ await expect(page.locator('.material-study dd')).toContainText('礼物列表');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
 });
 
@@ -1640,7 +1642,7 @@ test('a design detail leads with the picture and the idea, labels the note\'s pa
   const text=await page.locator('.insp-work-body').innerText();await expect(page.locator('.insp-facts dd').first()).toHaveText(lemma.tag);await expect(page.locator('.insp-facts a[href="'+lemma.url+'"]')).toHaveCount(1);expect(text.split(lemma.checkedAt).length-1).toBeLessThanOrEqual(2);
   expect(text.match(lang==='zh'?/设计者/g:/designer/gi)).toHaveLength(1);
   await page.goto(`${prefix}/inspiration/zed`);await hydrated(page);
-  await expect(page.locator('.insp-idea')).toHaveText(zed.focus[lang]);await expect(page.locator('.insp-parts dt')).toHaveText(labels.slice(2));
+  await expect(page.locator('.insp-idea')).toHaveText(zed.focus[lang]);await expect(page.locator('.insp-parts dt')).toHaveText([lang==='zh'?'设计分析':'Design analysis',labels[2]]);await expect(page.locator('.material-study dd')).toHaveText(zed.study.takeaway[lang]);
   // Phone: one toolbar row, then the picture, the name and the idea.
   await page.setViewportSize({width:390,height:844});await page.goto(`${prefix}/inspiration/lemma`);await hydrated(page);
   const row=await page.locator('.insp-work-top :is(a,button)').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.top+r.height/2)}));expect(Math.max(...row)-Math.min(...row),'one toolbar row').toBeLessThanOrEqual(2);
@@ -1650,7 +1652,7 @@ test('a design detail leads with the picture and the idea, labels the note\'s pa
 
 test('no detail scrolls sideways, and on phones every link and button of a detail is a 44px target',async({page})=>{
  const items=readLibrary().items,video=items.find(i=>i.category==='creative'&&i.post)??items.find(i=>i.id.startsWith('x-shfred0-')),post=items.find(i=>i.id==='x-areadnemaria-444419');
- for(const id of ['lemma','zed','leslie',post.id,video.id])for(const prefix of ['','/zh']){
+ for(const id of ['lemma','zed','leslie','x-dn0t_-555159',post.id,video.id])for(const prefix of ['','/zh']){
   await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix}/inspiration/${id}`);await hydrated(page);
   for(const width of [1440,390]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${prefix}/${id} at ${width}`).toBeLessThanOrEqual(0)}
   // Between 1024 and about 1106 the English site header itself is wider than the page, on every page (how much depends on the

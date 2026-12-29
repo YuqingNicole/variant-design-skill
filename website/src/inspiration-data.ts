@@ -60,6 +60,17 @@ export const inspirationItems = [
       "zh": "核心入口与扩展能力的组织",
       "en": "Core entry point and extensions"
     },
+    "study": {
+      "takeaway": {
+        "zh": "下载按钮写明系统，安装条件紧跟在下面。先让访客确认能否使用，再用扩展案例说明同一个入口还能完成哪些事。",
+        "en": "Naming the platform on the download button and putting requirements beneath it resolves compatibility first. Extensions can then show how far that same shortcut goes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "讲清核心动作，再展开生态",
       "en": "Explain the core action before the ecosystem"
@@ -110,6 +121,17 @@ export const inspirationItems = [
       "zh": "单一受众的主张 → 代码接入 → 功能分段",
       "en": "Single-audience claim → code integration → feature sections"
     },
+    "study": {
+      "takeaway": {
+        "zh": "标题点名开发者，代码示例接着回答怎样接入。试着把示例缩到一次发信所需的最少几行，让读者能估算改造成本。",
+        "en": "The headline names developers. A minimal send example lets them estimate integration effort before exploring features."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "主张之后立刻展示接入方式",
       "en": "Show the integration right after the claim"
@@ -132,6 +154,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "代码场景与产品价值的连接",
       "en": "Connecting code scenarios to value"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "现在的首屏把下载和发布公告并排。介绍代码工具时，可以让公告链接直达一次修改的前后差异，给还没准备下载的人一条验证路径。",
+        "en": "Download and announcement links sit together. Link the announcement to a single code diff so visitors can assess the result before installing."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "用具体任务证明 AI 能力",
@@ -156,6 +189,17 @@ export const inspirationItems = [
       "zh": "开始创建与案例发现的顺序",
       "en": "Creation entry and example discovery"
     },
+    "study": {
+      "takeaway": {
+        "zh": "宽输入框把“做一个应用”变成写一句话。示例最好能填回同一个框，保留可修改的目标和对象，让第一次尝试从改几个词开始。",
+        "en": "The wide prompt turns building an app into writing a sentence. Let examples fill that same field so newcomers can start by changing a few words."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "给空白输入提供起点",
       "en": "Give blank inputs a starting point"
@@ -179,6 +223,17 @@ export const inspirationItems = [
       "zh": "前后对照演示：标出问题，再给出对应命令",
       "en": "Before/after demo that labels problems, then names the command"
     },
+    "study": {
+      "takeaway": {
+        "zh": "对照图里保持内容和视口不动，问题标记才会指向真正发生变化的地方。把修复命令放在标记旁，读者能逐项复现。",
+        "en": "Keep content and viewport fixed across comparisons. Pair each marker with its repair command so readers can reproduce one change at a time."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用一次可操作的对比证明产品价值",
       "en": "Prove the value with one interactive comparison"
@@ -201,6 +256,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "产品分类、内容叙事与购买入口",
       "en": "Categories, storytelling and purchase paths"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "节日照片负责交代送礼场景，画面下方的描边按钮把人带到礼物列表。顶部仍能按身体部位选购，熟客无需跟着活动走。",
+        "en": "The seasonal photograph sets up gifting. An outlined link leads to gifts while the persistent category row lets returning shoppers go straight to a body-care range."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "兼顾品牌叙事与商品发现",
@@ -248,6 +314,17 @@ export const inspirationItems = [
       "zh": "活动、品类与单品入口",
       "en": "Campaign, category and product entry points"
     },
+    "study": {
+      "takeaway": {
+        "zh": "耳机图占据深色背景中最亮的一块，活动文案和入口落在左下。换下一组产品时固定入口位置，让浏览者只需要重新辨认商品。",
+        "en": "The earbuds occupy the brightest patch of the dark stage. Keeping the lower-left link fixed across campaigns lets shoppers track the product as it changes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "让品牌活动通向具体商品",
       "en": "Connect campaigns to specific products"
@@ -270,6 +347,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "服务定位与项目证明的关系",
       "en": "Service positioning and project evidence"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "项目图并排出现在大字标下面。给每张图配一个说明交付物的短标题，访客就能从实物判断工作室擅长什么。",
+        "en": "The row of work beneath the wordmark can double as a service index. Caption each image with its deliverable to make expertise visible."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "以作品支持服务主张",
@@ -294,6 +382,17 @@ export const inspirationItems = [
       "zh": "大量作品的索引与发现",
       "en": "Indexing and discovering a broad portfolio"
     },
+    "study": {
+      "takeaway": {
+        "zh": "全屏作品轮播负责吸引目光，页头的 Work 和搜索负责精确查找。给每一帧保留项目名和位置提示，方便记住之后再找。",
+        "en": "The carousel invites browsing while Work and search support direct lookup. Keep the project name and slide position visible so a visitor can find it again."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "构建可持续扩展的案例库",
       "en": "Build an expandable case library"
@@ -316,6 +415,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "品牌表达与精选项目的编排",
       "en": "Brand expression and selected projects"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "字标压在整幅项目影像上，作品本身就承担品牌介绍。换片时优先检查字标下面最亮的一帧，必要时只在文字附近压暗。",
+        "en": "The project footage carries the studio identity beneath the wordmark. Check the brightest frame and darken only the area behind the lettering if needed."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "少量强案例建立记忆",
@@ -340,6 +450,17 @@ export const inspirationItems = [
       "zh": "客户数、节省金额和证言贯穿全页，首屏下方就是证据",
       "en": "Customer count, savings and quotes throughout, with proof right under the hero"
     },
+    "study": {
+      "takeaway": {
+        "zh": "客户数说明采用范围，金额说明收益，证言交代这些收益来自哪种工作。三种证据紧跟主张，金额旁还应注明计算周期。",
+        "en": "Customer counts show reach, savings show value and quotes explain the work behind it. Put the time period beside any savings figure."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "需要先建立信任的金融或企业产品首页",
       "en": "Homepages for finance or enterprise products that must earn trust first"
@@ -362,6 +483,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "用提醒卡片和可用时间模型直接展示产品在做什么",
       "en": "Reminder cards and an availability mock show the product at work"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "可用时段表示预约前能选什么，提醒卡片表示预约后会收到什么。两处使用同一个日期和人名，读者才能把它们连成一次预约。",
+        "en": "Available slots show the choice and the reminder shows the outcome. Repeat the same date and person to connect both states into one booking."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "工具类产品的功能说明和三步上手",
@@ -386,6 +518,17 @@ export const inspirationItems = [
       "zh": "首屏给可复制的 agent 提示，并写明何时该用 HTML 而不是 Rive",
       "en": "A copyable agent prompt up front, and an honest note on when HTML beats Rive"
     },
+    "study": {
+      "takeaway": {
+        "zh": "复制提示词降低了试做成本。把适用边界放在复制入口旁，例如普通文本可以交给 HTML，读者在动手之前就能选对工具。",
+        "en": "A copyable prompt makes trial easy. Put the boundary next to it, such as when plain HTML suits text, so readers can choose before they start."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "开发者工具首页的第一步行动和产品边界",
       "en": "First action and honest product limits on a developer-tool homepage"
@@ -408,6 +551,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "画布、协作与工具的功能分组",
       "en": "Canvas, collaboration and tool groups"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "画布是协作和工具共同作用的对象。用同一个组件串起绘制、同事批注和修改，读者就能看出工具分工以及交接位置。",
+        "en": "A canvas gives tools and collaborators a shared object. Follow one component through drawing, a teammate’s comment and revision to reveal the handoff."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "为编辑器建立清楚的能力层级",
@@ -459,6 +613,17 @@ export const inspirationItems = [
       "zh": "设计代理 → 可编辑画布 → 发布上线",
       "en": "Design agent → editable canvas → published site"
     },
+    "study": {
+      "takeaway": {
+        "zh": "从生成到发布之间插入一次手动编辑，能回答设计师最关心的问题。让同一段标题的修改出现在最终网页上，证明改动被保留。",
+        "en": "A manual edit between generation and launch makes creative control tangible. Carry a revised heading through to the live page."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "讲清从生成到交付的路径",
       "en": "Explain the path from generation to delivery"
@@ -481,6 +646,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "知识组织与内容可信度",
       "en": "Knowledge organization and trust"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "知识条目需要同时回答“放在哪里”和“现在还准吗”。把所属空间放在标题上方，把维护人和核对时间放在正文入口，方便读者判断。",
+        "en": "A wiki entry needs location and provenance. Put its space above the title and its maintainer and review date at the start of the article."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "让用户判断内容归属与可靠性",
@@ -505,6 +681,17 @@ export const inspirationItems = [
       "zh": "笔记、连接与知识导航",
       "en": "Notes, connections and navigation"
     },
+    "study": {
+      "takeaway": {
+        "zh": "笔记正文给出阅读起点，链接提供下一步。演示知识图谱时先选正文里的一个词，再定位对应节点，连线就有了具体语义。",
+        "en": "Start with one linked term in a note and locate its node on the graph. That gives an otherwise abstract connection a readable meaning."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "支持从局部内容回到整体结构",
       "en": "Connect local content to the overall structure"
@@ -527,6 +714,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "任务、项目与规划的层级",
       "en": "Issue, project and planning hierarchy"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "原功能页现跳转到首页，产品菜单按规划、开发和评审分组。借鉴任务层级时，可让同一条任务在侧栏项目、任务详情和规划时间线里保持同名，让人换视图后仍知道自己在追踪什么。",
+        "en": "The features URL now leads to the homepage, with planning, building and reviewing grouped in the product menu. Keep one issue’s name consistent across its project, detail and roadmap so people can follow it between views."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "避免所有对象挤在同一层",
@@ -551,6 +749,17 @@ export const inspirationItems = [
       "zh": "团队目标与工作管理的连接",
       "en": "Connecting team goals to work"
     },
+    "study": {
+      "takeaway": {
+        "zh": "目标和任务的粒度相差很大。先让读者看到某个目标的进度，再展开影响它的项目与责任人，最后才进入可勾选的任务。",
+        "en": "Bridge the gap between goals and tasks by opening a progress figure into contributing projects and owners, then into checkable work."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "把单个动作放回团队任务中",
       "en": "Connect individual actions to team work"
@@ -573,6 +782,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "分析问题、图表与下钻入口",
       "en": "Questions, charts and drill-downs"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "折线图里的异常点是一个具体问题。下钻时把日期、事件和人群带到明细页，让读者能对照总量找出变化来自哪一组。",
+        "en": "A spike is a concrete question. Carry its date, event and segment into the drill-down so readers can trace the change back to a group."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "让图表回答问题并支持下一步",
@@ -597,6 +817,17 @@ export const inspirationItems = [
       "zh": "核心指标与简化的分析界面",
       "en": "Core metrics and simplified analytics"
     },
+    "study": {
+      "takeaway": {
+        "zh": "指标和趋势图共用日期范围，读者能把总数放回时间里理解。切换指标时保持横轴稳定，峰值才能直接比较。",
+        "en": "A shared date range connects totals to the trend. Keep the time axis stable across metric changes so peaks remain comparable."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "明确默认展示与次级信息",
       "en": "Separate default and secondary information"
@@ -619,6 +850,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "首次创建的最小步骤",
       "en": "Minimum steps to first creation"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "文档用短视频演示建页。首次使用时可以把“在哪里点”和“点完出现什么”放进同一画面，等空白页出现后再讲内容块。",
+        "en": "The guide demonstrates creation on video. Show the trigger and resulting blank page together, then introduce blocks once there is a page to edit."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "让新用户完成第一个有意义的动作",
@@ -643,6 +885,17 @@ export const inspirationItems = [
       "zh": "项目创建、属性与持续管理",
       "en": "Project creation, properties and management"
     },
+    "study": {
+      "takeaway": {
+        "zh": "文档把项目属性和侧栏位置放在一起。设计创建流程时，先收集能区分项目的名称，保存后把人带到可继续填属性的详情页。",
+        "en": "The guide pairs project properties with sidebar location. Ask for a distinctive name first, then land on the saved project where properties can be filled in."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "让创建表单对齐后续工作",
       "en": "Align creation forms with later work"
@@ -665,6 +918,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "主张标题 → 带代码细节的产品界面",
       "en": "Headline → product UI with code detail"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "“密码重置失败”让抽象的可靠性承诺变成可定位的问题。保留左侧故障标题，再在右侧展开诊断过程，读者能随时核对分析对象。",
+        "en": "A broken password reset makes reliability concrete. Keep the incident title in view beside the diagnosis so readers can check what each finding refers to."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "让开发工具的首屏直接展示真实界面",
@@ -689,6 +953,17 @@ export const inspirationItems = [
       "zh": "一句话主张 → 一张真实感人像",
       "en": "One-line proposition → one lifelike portrait"
     },
+    "study": {
+      "takeaway": {
+        "zh": "真人感是产品主张最需要验证的部分。让脸部占据大面积，保留发丝和皮肤边缘，读者在首屏就有细节可以判断。",
+        "en": "A large portrait puts realism to the test. Leave hair and skin edges visible so visitors can inspect the claim at first glance."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "AI 内容工具用成品图展示效果",
       "en": "Let an AI content tool show its result instead of describing it"
@@ -711,6 +986,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "纯黑底 → 细线构图 → 发布会主题名",
       "en": "Pure black → thin-line composition → the edition’s title"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "细线先在黑底上划出构图边界，主题名出现时才有参照。即使跳过片头，也要在落点保留发布季和年份。",
+        "en": "Fine lines establish a frame for the edition title. Keep the season and year on the resting frame for viewers who skip the intro."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "产品发布专题页的氛围营造",
@@ -735,6 +1021,17 @@ export const inspirationItems = [
       "zh": "粗体字标 → 流体形状里透出的影像 → 一句话业务说明",
       "en": "Heavy wordmark → imagery showing through a fluid shape → a one-line service statement"
     },
+    "study": {
+      "takeaway": {
+        "zh": "厚重字形和流动影像采用相反的节奏。锁住字标的外轮廓，让影像在局部变化，读者仍能一眼读出名字。",
+        "en": "Give heavy lettering and flowing footage different rhythms. Lock the wordmark’s outline and confine motion to a small area to protect legibility."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "创意工作室首屏用素材蒙版代替全屏视频",
       "en": "A studio’s first screen that masks footage with a shape instead of a full-bleed video"
@@ -757,6 +1054,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "居中的名字字标 → 照片散落四周",
       "en": "Centred name → photographs scattered around it"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "照片分散在四周，名字占据视线回落的中心。响应式排版先划定名字的安全区，再决定边缘能裁掉多少照片。",
+        "en": "Scattered photos draw the eye back to a centered name. Reserve clear space for it before deciding how much of each edge photo to crop."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "摄影作品集首屏让作品围绕名字",
@@ -781,6 +1089,17 @@ export const inspirationItems = [
       "zh": "两个超大字母 → 带缩略图的项目索引",
       "en": "Two oversized letters → a project index with thumbnails"
     },
+    "study": {
+      "takeaway": {
+        "zh": "放大的首字母负责辨认作者，项目缩略图负责选作品。让每个缩略图紧贴对应的项目名，扫图和查字就能共用一套索引。",
+        "en": "Oversized initials identify the maker. Pair each thumbnail tightly with its project name so visual scanning and text lookup share one index."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "极简个人站用索引表而不是大图列表",
       "en": "A minimal personal site that uses an index table instead of a gallery of big images"
@@ -804,6 +1123,17 @@ export const inspirationItems = [
       "zh": "左右两列编号名单 → 中间一条竖向图片带",
       "en": "Two columns of numbered names → a vertical strip of images between them"
     },
+    "study": {
+      "takeaway": {
+        "zh": "名单分在两边，中间的图片就成了两列共用的预览区。切换作品时同步强调编号，避免读者猜图片属于哪边。",
+        "en": "Both lists share a central preview strip. Highlight the corresponding number whenever the image changes to make its column clear."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "作品集用编号名单加居中图片带，而不是缩略图网格",
       "en": "A portfolio built on a numbered name list and a central image strip instead of a thumbnail grid"
@@ -826,6 +1156,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "Map 与 Feed 两种发现模式用并列的移动端画面作对照",
       "en": "Map and Feed discovery modes compared side by side on mobile"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "同一批地点并排展示，地图回答离我多远，信息流回答值不值得去。切换时保留已选地点。",
+        "en": "The map shows distance and the feed shows appeal. Keep the same place selected when switching."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "让同一产品里的地图探索与内容浏览各自清晰，同时保持一致的视觉语言",
@@ -859,6 +1200,17 @@ export const inspirationItems = [
       "zh": "选中场景里的一只羊，尺寸和距离标注、状态工具条就贴在它旁边",
       "en": "Select one sheep and its size, distance and a state toolbar appear right beside it"
     },
+    "study": {
+      "takeaway": {
+        "zh": "尺寸线跟着羊移动，读数和对象就不会脱节。工具条应避开测量线的端点。",
+        "en": "Anchoring dimensions to the sheep keeps values attached to the object. Leave the line endpoints clear of controls."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "画布、地图、3D 场景里对单个对象的就地编辑",
       "en": "In-place editing of a single object on a canvas, map or 3D scene"
@@ -890,6 +1242,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "光标抓住半露的幽灵往外拖，拖拽变成角色登场，最后换成黑底并笑一下",
       "en": "Grabbing a half-hidden ghost drags it out; the drag becomes the character's entrance, ending on black with a smile"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "露出的一角暗示还能往外拉。把笑脸留到拖完才出现，让表情成为完成反馈。",
+        "en": "A peek invites a pull. Save the grin for the end of the drag to signal completion."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "空状态、彩蛋或节日小动画里让用户亲手把角色拉出来",
@@ -924,6 +1287,17 @@ export const inspirationItems = [
       "zh": "网页做成报纸：多栏衬线排版、蓝色网点插图，翻页时纸张卷起",
       "en": "A web page set as a newspaper: multi-column serif text, blue halftone illustrations and a curling page turn"
     },
+    "study": {
+      "takeaway": {
+        "zh": "多栏和网点先建立纸张的预期，卷页才显得自然。小屏可保留网点，把正文改为单栏。",
+        "en": "Columns and halftones set up the page curl. Keep the dots and collapse the text into one column on phones."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "长文、期刊或品牌故事页的版式与翻页",
       "en": "Layout and page turns for long reads, periodicals or brand stories"
@@ -956,6 +1330,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "同一套识别贯穿字标、发光 LAB 标志、绿色图形、大字口号、产品页和 3D 角色",
       "en": "One identity carried through wordmark, glowing LAB mark, green symbol, big-type slogan, product page and 3D character"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "在口号和角色之间重复同一抹绿，换媒介时仍有辨认依据。缩到图标尺寸再检验一次。",
+        "en": "Repeating green across slogans and characters connects the formats. Test whether that cue survives at icon size."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "面向大众的 AI 或游戏工具做品牌时，让产品页和角色延续同一套语言",
@@ -990,6 +1375,17 @@ export const inspirationItems = [
       "zh": "字体发布视频：先给构造线和坐标，再列全字符，最后用单个词展示，全片只用一种蓝",
       "en": "A typeface launch: construction lines and coordinates, then the full glyph set, then single-word specimens, all in one blue"
     },
+    "study": {
+      "takeaway": {
+        "zh": "构造线解释字形，整表显示覆盖范围，单词检验字距。单色让这三种尺度容易比较。",
+        "en": "Guides expose construction, the chart shows coverage and the word tests spacing. One blue ties the scales together."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "字体或设计系统发布页的展示顺序",
       "en": "The running order of a typeface or design-system launch page"
@@ -1022,6 +1418,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "开关、步进器、滑杆、分段按钮共用同一组尺寸和圆角，切换时彼此变形，旁边标注规格",
       "en": "Toggle, stepper, slider and segmented control share sizes and radii, morph into each other, and show their specs alongside"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "控件外沿相同时，内部滑块的位移最能说明状态。变形前后应保持点击范围稳定。",
+        "en": "Matching outlines make the moving thumb carry the state change. Keep the hit area stable during morphs."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "设计系统里一组表单控件的统一规则与过渡",
@@ -1056,6 +1463,17 @@ export const inspirationItems = [
       "zh": "把一长串新功能做成可以走进去的 3D 通道，每个领域一种颜色，键盘控制前进和速度",
       "en": "A long feature list turned into a 3D corridor you walk through, one colour per area, with keyboard controls for moving and speed"
     },
+    "study": {
+      "takeaway": {
+        "zh": "颜色把通道分段，速度交给观众。给每段加可直达的标题，熟客就能跳到关心的更新。",
+        "en": "Colour marks chapters in the corridor. Add named stops so returning viewers can jump directly to a release."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "发布会、更新日志或活动微站的浏览方式",
       "en": "How to browse a launch event, changelog or event microsite"
@@ -1088,6 +1506,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "画布工具条里，带子选项的工具就地展开成一排，选好后收回只留选中的那个",
       "en": "In a canvas toolbar, a tool with variants unfolds in place and folds back to show only the chosen one"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "选项从当前工具的位置展开，收起后又留下选择结果。让图标占用原来的槽位，方便再次调用。",
+        "en": "The picker opens from its tool and leaves the chosen icon in that slot, providing a reliable target for reuse."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "编辑器和白板工具条：工具多但想保持一行",
@@ -1122,6 +1551,17 @@ export const inspirationItems = [
       "zh": "用键帽字符拼出的鱼在深色背景里游动",
       "en": "Fish built from keycap-style characters swimming on a dark background"
     },
+    "study": {
+      "takeaway": {
+        "zh": "字符本身很硬，鱼尾摆动却很柔和。让相邻字符稍晚跟上前一个，轮廓就像在传递波浪。",
+        "en": "Stagger neighboring glyphs from head to tail. Rigid characters then carry a soft traveling wave."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "技术品牌的首屏背景或氛围动画",
       "en": "Hero backgrounds or ambient animation for a technical brand"
@@ -1154,6 +1594,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "手绘门打开，露出写着 HUMAN AI 的蓝色字符墙，把口号直接演出来",
       "en": "A hand-drawn door opens onto a blue wall of characters reading HUMAN AI, acting out the tagline"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "门框限定读字范围，推门决定揭晓时机。等门开足再停一拍，给蓝色字符留出阅读时间。",
+        "en": "The door controls how much text is exposed. Hold it open for a beat so the blue characters can be read."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "AI 公司品牌片头或首屏，用一个比喻讲清主张",
@@ -1188,6 +1639,17 @@ export const inspirationItems = [
       "zh": "外框和字标固定，内部图形和底色轮换，形成一组可以扩展的标志",
       "en": "The frame and wordmark stay fixed while the inner symbol and paper colour rotate, giving an extensible set of marks"
     },
+    "study": {
+      "takeaway": {
+        "zh": "外轮廓提供识别，内部变化负责区分版本。先把所有版本缩成单色剪影，检查能否认出同一家。",
+        "en": "The outline holds the identity while the filling signals variants. Compare monochrome silhouettes to test family resemblance."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "有多个子品牌、系列或活动需要同一个标志家族时",
       "en": "When sub-brands, series or events need one family of marks"
@@ -1220,6 +1682,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一长串照片像纸卷一样从卷筒展开，用实物比喻表现“无限”",
       "en": "A long run of photos unspools like a paper roll, a physical metaphor for infinite"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "卷筒固定，照片持续从同一条边冒出来，观众自然会推断还有下一张。末尾应给出明确终点。",
+        "en": "A fixed roll and a shared exit edge imply another photo is coming. Give a finite set a visible end."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "相册、动态流的加载或品牌动画",
@@ -1254,6 +1727,17 @@ export const inspirationItems = [
       "zh": "机械键轴的分解图：悬停高亮零件，点开看说明和尺寸参数",
       "en": "An exploded view of a key switch: hover highlights a part, clicking opens its description and measurements"
     },
+    "study": {
+      "takeaway": {
+        "zh": "悬停用来试探零件，点击才锁定参数。给触屏一个可保持的选中状态，读尺寸时不会丢掉高亮。",
+        "en": "Hover previews a part and clicking pins its specs. A persistent selection keeps the highlight visible on touchscreens."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "产品说明、硬件文档或教学页里的零件讲解",
       "en": "Explaining parts in product pages, hardware docs or teaching material"
@@ -1286,6 +1770,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "几百个彩色椭圆组成一个旋转的球体",
       "en": "Hundreds of coloured ellipses forming a rotating sphere"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "椭圆在球面边缘挤密，中心相对疏开。即使去掉颜色，间距变化也应足以交代体积。",
+        "en": "Tighter spacing near the rim suggests volume. Check that the sphere reads even with colour removed."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "首屏或空白区域的生成式视觉",
@@ -1320,6 +1815,17 @@ export const inspirationItems = [
       "zh": "Cloudflare 内部项目的识别：圆形徽章字、像素图标、警戒带和工牌",
       "en": "Identity for a Cloudflare internal programme: circular badge type, pixel icons, caution tape and a lanyard badge"
     },
+    "study": {
+      "takeaway": {
+        "zh": "徽章的圆周文字适合近看，警戒带适合远看。两种尺寸都重复像素符号，工牌和现场就能互认。",
+        "en": "Ring lettering rewards close viewing and stripes work at distance. Repeat the pixel mark across badges and signage."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "内部项目、活动或团队的品牌和周边",
       "en": "Branding and merch for an internal programme, event or team"
@@ -1352,6 +1858,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "加载时一只 3D 小猫转圈追自己的尾巴，配一句“正在追你的文件”",
       "en": "While loading, a 3D cat chases its own tail beside the line \"Chasing down your files\""
+    },
+    "study": {
+      "takeaway": {
+        "zh": "猫追尾巴的循环能容纳未知等待时间。文件迟迟没回来时，把玩笑换成实际状态和重试入口。",
+        "en": "The cat can loop for an unknown duration. On a long wait, replace the joke with status and a retry action."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "等待状态：用角色和一句话降低等待的焦虑",
@@ -1386,6 +1903,17 @@ export const inspirationItems = [
       "zh": "作品集里一个 3D 自己沿着横排作品走过，可切深浅色",
       "en": "A portfolio where a 3D avatar of the author walks past a row of projects, with a light/dark switch"
     },
+    "study": {
+      "takeaway": {
+        "zh": "角色走到哪件作品旁，就把那里当作当前阅读位置。切换明暗时保持人物和作品的相对距离。",
+        "en": "The walking figure acts as a reading marker. Preserve its position beside the work across theme changes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "个人作品集首页",
       "en": "A personal portfolio home page"
@@ -1418,6 +1946,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "纸团点开是一张小票，再揉回去扔进垃圾桶",
       "en": "A paper ball opens into a receipt, then crumples back and lands in a bin"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "展开纸团解释如何查看，揉成一团则暗示结束。把收起和扔掉分成两步，避免误删。",
+        "en": "Unfolding reveals the receipt and crumpling suggests closure. Keep closing separate from throwing it away."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "删除、归档、清空这类操作的实物化反馈",
@@ -1452,6 +1991,17 @@ export const inspirationItems = [
       "zh": "点插画卡片角上的垃圾桶，画面碎成彩色颗粒被吸走，下一张随即补上",
       "en": "Tap the bin on an illustration card and it breaks into colored dust that is swept away, then the next card takes its place"
     },
+    "study": {
+      "takeaway": {
+        "zh": "颗粒汇向垃圾桶说明去向，下一张补位说明列表变化。等碎片离开后再补位，避免连续误触。",
+        "en": "Particles show the destination. Delay replacement until they clear so a second tap cannot delete the next card."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "删除图片、卡片或草稿时，让删除过程看得见，又不打断浏览",
       "en": "Deleting images, cards or drafts so the removal is visible without breaking the flow"
@@ -1483,6 +2033,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "“今天感觉如何”用画一笔代替选项，可换颜色、撤销、回放",
       "en": "\"How are you feeling today?\" answered by drawing instead of choosing, with colours, undo and replay"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "线条速度和颜色能表达选项难以描述的情绪。回放保留落笔节奏，撤销则降低画第一笔的压力。",
+        "en": "Speed and colour capture nuance. Replay preserves the gesture’s rhythm and undo makes the first stroke easier."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "日记、情绪记录、打卡类应用的输入方式",
@@ -1517,6 +2078,17 @@ export const inspirationItems = [
       "zh": "按钮悬停时像液体一样被光标拉动变形，带渐变光晕",
       "en": "On hover the button stretches toward the cursor like liquid, with a gradient glow"
     },
+    "study": {
+      "takeaway": {
+        "zh": "让光晕和轮廓追随鼠标，文字与命中区保持原位，按钮就能有弹性又容易点中。",
+        "en": "Let the glow and edge follow the pointer while the label and target stay still for accurate clicks."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "首屏主按钮的悬停反馈",
       "en": "Hover feedback for a hero's primary button"
@@ -1549,6 +2121,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "桌面上升起一个玻璃质感的球和箭头，提醒把视线移开休息",
       "en": "A glassy orb and arrow rise on the desktop to remind you to look away and rest"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "球体吸引注意，箭头给视线一个离开屏幕的方向。提醒结束后让两者一起淡出，归还桌面空间。",
+        "en": "The sphere attracts attention and the arrow redirects it. Fade both away together to clear the desktop."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "系统级提醒、健康提示这类轻打扰的浮层",
@@ -1583,6 +2166,17 @@ export const inspirationItems = [
       "zh": "一个 3D 地球配刻度条，从 46 亿年前拖到今天，每段有一句说明",
       "en": "A 3D Earth with a tick scrubber from 4.6 billion years ago to today, one line of caption per stage"
     },
+    "study": {
+      "takeaway": {
+        "zh": "拖动时让刻度、地球和说明共用一个时间点。跨越漫长的空档时也要持续显示当前年代。",
+        "en": "Tie the scale, globe and caption to one date. Keep the year visible through long gaps between events."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用一个对象加时间轴讲长时间跨度的变化",
       "en": "Telling change over a long span with one object and a timeline"
@@ -1615,6 +2209,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "侧边栏线框下方按问题类型计数（圆角、对齐、间距、尺寸、分隔），逐类修掉",
       "en": "Under a sidebar wireframe, problems are counted by type (radius, alignment, spacing, sizes, dividers) and fixed one type at a time"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "分组计数把模糊的“不整齐”变成可检查的问题。每修一类就同步更新数字和侧栏对应位置。",
+        "en": "Group counts make unevenness inspectable. Update both the count and the relevant sidebar area after each fix."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "设计走查：把“乱”拆成可以数的问题逐项修",
@@ -1649,6 +2254,17 @@ export const inspirationItems = [
       "zh": "由圆润块面拼成的奔跑人形标志，配胶片照片、撕纸肌理和拼贴",
       "en": "A running-figure mark built from rounded blobs, paired with film photography, torn-paper texture and collage"
     },
+    "study": {
+      "takeaway": {
+        "zh": "人形的圆弧给画面稳定的运动方向，撕纸边缘补充速度感。保留四肢之间的空隙，缩小后仍看得出跑姿。",
+        "en": "Curves carry direction and torn edges add speed. Preserve gaps between limbs so the runner reads at small sizes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "需要温度和手作感的品牌识别",
       "en": "Brand identities that need warmth and a handmade feel"
@@ -1681,6 +2297,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "“已复制、已发送、已保存”这类状态按钮带一个会变表情的小脸",
       "en": "Status buttons such as Copied, Sent and Saved carry a small face whose expression changes"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "表情负责传达情绪，动词负责说明结果。复制和发送可以共用笑脸，但要分别写明完成了哪一步。",
+        "en": "The face conveys tone. Use distinct verbs for copied and sent so the same smile can confirm different outcomes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "操作成功后的确认反馈",
@@ -1715,6 +2342,17 @@ export const inspirationItems = [
       "zh": "整页文字被中间的黑洞弯曲、拉扯，像引力透镜",
       "en": "A page of text bent and pulled by a black hole in the middle, like a gravitational lens"
     },
+    "study": {
+      "takeaway": {
+        "zh": "文字越靠近中心变形越强，读者通过行距感到吸力。把必须读完的信息留在变形范围外。",
+        "en": "Tighter distortion toward the center suggests gravity. Keep essential text outside the warped area."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "编辑类网站或首屏的文字特效",
       "en": "Type effects for editorial sites or heroes"
@@ -1748,6 +2386,17 @@ export const inspirationItems = [
       "zh": "手绘风的俯瞰地图，小飞机掠过稻田和樱花，下面标地点、季节和经纬度",
       "en": "Illustrated aerial maps where a small plane passes paddies and blossom, captioned with place, season and coordinates"
     },
+    "study": {
+      "takeaway": {
+        "zh": "飞机提供移动参照，经纬度和季节给插画一个真实坐标。让这些文字停在画框边缘，方便跟踪航线。",
+        "en": "The plane gives motion a reference point. Anchor season and coordinates at the edge to keep the route clear."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "旅行、地点或季节主题的叙事页",
       "en": "Story pages about travel, places or seasons"
@@ -1780,6 +2429,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "点阵组成的分叉形态，一段白光沿着分支流动",
       "en": "A branching form drawn in dots, with a white pulse travelling along the branches"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "分叉先画出所有可能路径，亮点再指出当前一条。分岔口错开发光时间，走向会更容易追踪。",
+        "en": "The branches show possible routes. Stagger pulses at forks to reveal the active path."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "AI、计算或网络类产品表现“正在处理”的视觉",
@@ -1815,6 +2475,17 @@ export const inspirationItems = [
       "zh": "孔版印刷质感的迷幻动画：网点、错版和单色蓝在几种图案间切换",
       "en": "A psychedelic animation with risograph texture: halftone, misregistration and spot blue across several motifs"
     },
+    "study": {
+      "takeaway": {
+        "zh": "图案可以跳切，网点大小和蓝墨色保持连续。错位集中在边缘，中心形状仍然清楚。",
+        "en": "Constant dot size and blue ink connect abrupt cuts. Keep misregistration near edges to preserve the central shape."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "音乐、活动海报或品牌片的印刷质感动画",
       "en": "Print-textured animation for music, event posters or brand films"
@@ -1847,6 +2518,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一整套线性图标，每个都有自己的小动画",
       "en": "A full set of line icons, each with its own small animation"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "先看每个图标静止时能否辨认，再让最能说明用途的一笔动起来。整组同时播放容易抢走焦点。",
+        "en": "Test each icon at rest, then animate the stroke that explains its function. Trigger icons individually to limit distraction."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "产品界面里图标的悬停或状态动效",
@@ -1881,6 +2563,17 @@ export const inspirationItems = [
       "zh": "把金属银行卡拆成底色、拉丝、光泽、内高光几层，再合回去",
       "en": "A metal bank card pulled apart into base, brushed texture, sheen and inner highlight, then put back together"
     },
+    "study": {
+      "takeaway": {
+        "zh": "逐层叠加让人分清拉丝决定纹理方向，高光决定光源。试着单独关掉一层，检查材质丢失了什么。",
+        "en": "Brushing sets grain direction and highlights locate the light. Toggle one layer at a time to isolate its contribution."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "讲清楚拟物材质是怎么叠出来的；设计系统文档",
       "en": "Explaining how a realistic material is layered; design-system docs"
@@ -1913,6 +2606,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "线框床上的人在睡，月亮里落下日文字，铺满床和地面",
       "en": "A wireframe sleeper in bed while Japanese characters pour from the moon over the bed and floor"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "月亮是文字的起点，床面和地面交代落点。让字在不同高度停住，平面的诗句就有了空间深度。",
+        "en": "The moon supplies the origin. Letters settling at bed and floor heights give the poem depth."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "诗歌、文学或编辑类网站的文字动画",
@@ -1947,6 +2651,17 @@ export const inspirationItems = [
       "zh": "安全品牌的小型版式模块：彩色条纹、等宽小字、图标和条码",
       "en": "Small layout modules for a security brand: colour stripes, mono text, icons and barcodes"
     },
+    "study": {
+      "takeaway": {
+        "zh": "条纹让人从远处认出系列，等宽字和条码留给近距离阅读。缩小时优先保留色带比例。",
+        "en": "Stripes identify the series at distance. Reserve codes for close reading and preserve stripe proportions in miniature."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "技术品牌的细节层：标签、页脚、证书类元素",
       "en": "The detail layer of a tech brand: labels, footers, certificate-like elements"
@@ -1979,6 +2694,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "“II”标志和字标用在贴纸、T 恤、名片、站台广告和活动布景上",
       "en": "The \"II\" mark and wordmark applied to stickers, tees, cards, station posters and event banners"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "双竖线在远处仍有轮廓，字标在近处补足全名。按观看距离调节两者比例，适配名片和站台。",
+        "en": "The bars survive at distance and the wordmark supplies the name up close. Vary their ratio by viewing distance."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "检查一套识别在实物和环境里是否成立",
@@ -2013,6 +2739,17 @@ export const inspirationItems = [
       "zh": "作品集做成一墙 3D 小物件，点一个放大成作品本身",
       "en": "A portfolio as a wall of small 3D objects; clicking one enlarges it into the work"
     },
+    "study": {
+      "takeaway": {
+        "zh": "物件在原位放大，读者能追溯作品来自哪个格子。退出时沿同一路径缩回，方便接着浏览。",
+        "en": "Expanding in place ties the work to its slot. Return along the same path so browsing can resume."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "个人作品集：把项目变成可收集的物件",
       "en": "Personal portfolios that turn projects into collectible objects"
@@ -2045,6 +2782,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "步数从 0 滚到 19,538，弧形进度条同步填满，再弹出距离和热量",
       "en": "Steps roll from 0 to 19,538 as an arc fills, then distance and calories pop in"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "数字和圆弧同步到达终点，距离与热量随后出现。让衍生指标晚一步，主数字就有完整的阅读时间。",
+        "en": "Count and arc finish together. A slight delay before distance and calories gives the main figure time to register."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "健康和数据类应用的数字揭示",
@@ -2079,6 +2827,17 @@ export const inspirationItems = [
       "zh": "新手引导弹窗分三步（欢迎、连接工具、上传素材），背后是虚化的作品墙",
       "en": "A three-step onboarding modal (welcome, connect tools, upload assets) over a blurred wall of work"
     },
+    "study": {
+      "takeaway": {
+        "zh": "虚化墙先交代上传后的去处。每一步只强调一个动作，完成时让刚上传的内容出现在背景对应位置。",
+        "en": "The blurred wall previews the destination. Bring the uploaded work into focus in its final position on completion."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "创作类 AI 工具的首次使用引导",
       "en": "First-run onboarding for creative AI tools"
@@ -2111,6 +2870,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "作品缩略图组成旋转的圆环，再摊平成一排，项目页是情绪板",
       "en": "Project thumbnails form a rotating ring, then flatten into a row; project pages are moodboards"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "圆环适合感受整体，摊平后便于挑选。变形时保持缩略图顺序，选中的作品就不会跑丢。",
+        "en": "The ring gives an overview and the row supports selection. Preserve thumbnail order during the transition."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "设计工作室官网的作品浏览",
@@ -2145,6 +2915,17 @@ export const inspirationItems = [
       "zh": "穿过一个个传送门在不同的高斯泼溅 3D 场景之间跳转",
       "en": "Jumping through portals between gaussian-splat 3D scenes"
     },
+    "study": {
+      "takeaway": {
+        "zh": "门框把新场景提前露出一小块。穿越时保持视线高度，给观察者一个稳定的空间参照。",
+        "en": "A doorway previews the destination. Maintain eye height across the threshold to preserve orientation."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "沉浸式网页里场景之间的转场",
       "en": "Scene transitions in immersive web pages"
@@ -2177,6 +2958,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "产品指南首页：标志逐笔构造，下面十个主题卡片各带一个会动的线条小图",
       "en": "A product guide's front page: the logo builds stroke by stroke above ten topic cards, each with a small animated line diagram"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "标志和章节插图共用线条语言。让每张卡只演示一个主题动作，十个入口也能靠动作区分。",
+        "en": "Shared strokes connect the logo and chapters. Assign each card a single gesture that distinguishes its topic."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "技术产品的说明页或文档目录",
@@ -2212,6 +3004,17 @@ export const inspirationItems = [
       "zh": "一排挂在横杆上的画框，转过来露出名画和作者年份",
       "en": "A row of frames hanging from a rail that turn to reveal a painting with its artist and year"
     },
+    "study": {
+      "takeaway": {
+        "zh": "翻面前看画，翻面后读署名。让画框绕同一根横杆转动，标签就始终属于那幅画。",
+        "en": "A shared pivot keeps the artist and date attached to the painting as the frame turns."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "藏品、作品或卡片集的浏览方式",
       "en": "Browsing collections, works or card sets"
@@ -2244,6 +3047,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "同一节目的海报系列：手写标题固定，照片处理和图形每张不同",
       "en": "A poster series for one show: the handwritten title stays, the photo treatment and graphics change each time"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "固定手写标题的大小和落点，再轮换照片工艺。把几期并排缩小看，标题应先把系列串起来。",
+        "en": "Fix the handwritten title’s size and placement while varying photo treatments. Check the series at thumbnail scale."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "系列内容的封面系统",
@@ -2278,6 +3092,17 @@ export const inspirationItems = [
       "zh": "密码越长，腊肠狗身体越长，配一句毒舌评价",
       "en": "The longer the password, the longer the dachshund, with a cheeky line of feedback"
     },
+    "study": {
+      "takeaway": {
+        "zh": "狗身长度只能表示字符数量。另列密码要求和校验结果，避免把趣味反馈误读成强度判断。",
+        "en": "The dog visualizes length alone. Show requirements and validation separately so length cannot be mistaken for strength."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "密码强度、进度这类反馈",
       "en": "Feedback for password strength or progress"
@@ -2310,6 +3135,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "手绘像素风的横版滑板小游戏，跳过路障得分",
       "en": "A hand-drawn pixel-art side-scrolling skate game, jumping barriers to score"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "路障第一次出现的位置决定玩家能提前多久起跳。像素背景可慢速移动，让障碍轮廓始终突出。",
+        "en": "Obstacle entry sets reaction time. Move the pixel scenery slowly to preserve a clear silhouette for each jump."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "像素风插画和网页小游戏",
@@ -2344,6 +3180,17 @@ export const inspirationItems = [
       "zh": "团队成员卡片挂在一根线上，悬停翻面看联系方式和二维码",
       "en": "Team cards hang from a line and flip on hover to show contact details and a QR code"
     },
+    "study": {
+      "takeaway": {
+        "zh": "翻面把身份和联系方式装进同一张卡。扫二维码需要停留，允许点击固定背面并用键盘切回。",
+        "en": "A flip connects identity with contact details. Let people pin the back for scanning and return by keyboard."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "关于我们、团队介绍页",
       "en": "About and team pages"
@@ -2376,6 +3223,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "充值面板顶部一叠旋转的国旗和币种标志，下面是两种入金方式",
       "en": "An add-money sheet topped by a spinning stack of flags and coin logos above two ways to fund"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "旗帜引出币种，两种入金方式才是实际选择。保持金额和币种文字常驻，方便对比两条路径。",
+        "en": "Flags introduce currency. Keep the amount and currency code visible while comparing the two funding routes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "金融应用的入金和引导流程",
@@ -2410,6 +3268,17 @@ export const inspirationItems = [
       "zh": "个人组件实验室：网格里点开一张票据卡片，换图案、翻到背面",
       "en": "A personal component lab: open a ticket card from the grid, swap its artwork, turn it over"
     },
+    "study": {
+      "takeaway": {
+        "zh": "换图案和翻面都发生在同一张票上，轮廓是连续性线索。切到背面时保留当前选择。",
+        "en": "The ticket outline links customization and flipping. Carry the selected pattern through to the reverse."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "个人实验室或组件索引页",
       "en": "Personal labs or component index pages"
@@ -2442,6 +3311,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "下拉框每个选项对应一团像素粒子，切换时粒子散开再重组",
       "en": "A dropdown where each option has a pixel particle cloud that scatters and regroups on change"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "粒子散开表示离开旧选项，重新聚合表示新选择。文字先更新，慢设备上也能直接读到结果。",
+        "en": "Dispersal ends the old state and assembly reveals the next. Update the label first for slower devices."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "给普通表单控件加一点个性",
@@ -2476,6 +3356,17 @@ export const inspirationItems = [
       "zh": "滑杆滑块是一个大脑，拉到最高档轨道变成闪烁的像素星空",
       "en": "A slider whose thumb is a brain; at the top setting the track turns into twinkling pixel stars"
     },
+    "study": {
+      "takeaway": {
+        "zh": "星空只在最高档出现，让极值有明确边界。补上数值和静态刻度，关闭闪烁也能判断档位。",
+        "en": "Reserving stars for the maximum marks a boundary. Add a static scale and value so it survives reduced motion."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "AI 产品里“思考强度”这类档位设置",
       "en": "Setting levels such as thinking effort in AI products"
@@ -2509,6 +3400,17 @@ export const inspirationItems = [
       "zh": "旋钮中间的大脑随档位换材质和光晕，最高档向外放光",
       "en": "A knob whose central brain changes material and glow by level, bursting outward at the top"
     },
+    "study": {
+      "takeaway": {
+        "zh": "材质切换适合表达离散档位，旋转角度适合表达递增关系。给每一档留一个可停稳的刻度。",
+        "en": "Materials mark discrete modes and angle communicates progression. Give each mode a stable stop."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "同上，和滑杆版可以对照着看",
       "en": "As above; worth comparing with the slider version"
@@ -2541,6 +3443,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "皮质卡套里滑出几张模型卡片，后面一张写着“更多模型即将上线”",
       "en": "Model cards slide out of a leather sleeve, with a placeholder card for more models coming"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "从同一个卡套滑出，模型自然被读成一组。预告卡留在最后，视觉上和可用模型拉开差别。",
+        "en": "The shared sleeve groups the models. Give the final teaser a distinct treatment so it cannot be mistaken for an available model."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "展示一组可选项或会员权益的入场动画",
@@ -2607,6 +3520,17 @@ export const inspirationItems = [
       "zh": "深色登录窗口里，噪点纹理的背景把视线收向居中的一个登录按钮",
       "en": "A dark login window where a textured backdrop draws the eye to one centred sign-in button"
     },
+    "study": {
+      "takeaway": {
+        "zh": "周边噪点把视线收向中心。按钮周围留一圈安静底色，检查键盘焦点环能否从纹理中分离。",
+        "en": "Peripheral noise draws attention inward. A quiet margin around the button keeps the focus ring distinct."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "登录页和欢迎页的第一印象",
       "en": "The first impression on sign-in and welcome screens"
@@ -2639,6 +3563,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "Payment、Review、Confirm 三步用胶囊按钮排成一行，作者称之为 liquid（液态）效果",
       "en": "A Payment / Review / Confirm stepper of pill buttons that the author calls “liquid”"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "三个动词给出顺序。把当前步骤和可执行按钮分开标记，尤其让用户看清哪一步才会提交。",
+        "en": "Three verbs establish order. Distinguish the current stage from the action that makes the submission final."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "多步流程的步骤指示器",
@@ -2673,6 +3608,17 @@ export const inspirationItems = [
       "zh": "同心圆围着数据点，光标在其间移动，出自一个罕见病聚类的研究项目",
       "en": "Concentric rings around data points with a cursor moving between them, from a rare-disease clustering research project"
     },
+    "study": {
+      "takeaway": {
+        "zh": "同心圆把周边点纳入比较范围。为半径补上单位或图例，避免把视觉距离直接当成研究结论。",
+        "en": "Rings frame nearby points for comparison. Label the radius so visual distance is not mistaken for a finding."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "数据探索和研究型可视化里的光标反馈",
       "en": "Cursor feedback in data exploration and research visualisations"
@@ -2705,6 +3651,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "把 macOS 的 Genie 最小化动画重做到网页上，并说明可配合 Base UI 组件使用",
       "en": "The macOS Genie minimise rebuilt for the web, which the author says also works with Base UI components"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "窗口收向固定入口，顺便告诉人去哪里找回它。还原时反向展开，减少动效时仍把焦点交回入口。",
+        "en": "Funneling the window into its trigger teaches where to restore it. Return focus there even with reduced motion."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "窗口、面板和弹层的收起与恢复动效",
@@ -2739,6 +3696,17 @@ export const inspirationItems = [
       "zh": "表格下方的输入框里用一句话描述想要的内容，再点 Generate，让 AI 把表格填好",
       "en": "A prompt box under a spreadsheet: describe the rows in one sentence, press Generate, and the sheet is filled in"
     },
+    "study": {
+      "takeaway": {
+        "zh": "把输入放在表格旁，现有列名就成了写要求的提示。生成后先标出新增单元格，方便核对再接受。",
+        "en": "Visible headers help people write the prompt. Highlight proposed cells in place for review before acceptance."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "在已有界面里嵌入 AI 生成，而不是另开一个对话窗口",
       "en": "Embed AI generation inside an existing interface instead of opening a separate chat"
@@ -2771,6 +3739,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "深色背景上的一张行情小卡片：公司名、价格、涨幅和走势线放在同一行",
       "en": "A small stock card on a dark ground: company name, price, change and a sparkline on one line"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "数字提供当前值，折线交代过程。让涨幅和曲线使用同一时间范围，避免两种方向互相矛盾。",
+        "en": "The number gives the current value and the line gives context. Match the time windows for change and trend."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "行情、指标和数据卡片的紧凑表达",
@@ -2805,6 +3784,17 @@ export const inspirationItems = [
       "zh": "新站的开场帧是纯黑底上的一个红色 H，帖子宣布网站上线",
       "en": "The opening frame is a single red H on pure black; the post announces the site is live"
     },
+    "study": {
+      "takeaway": {
+        "zh": "单个红色字母给黑色开场一个注视点。进入正文时让它落到页头标志的位置，缩短辨认品牌的过程。",
+        "en": "A single red initial fixes attention. Carry it into the header mark to connect the intro to the site."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "品牌网站的开场动画",
       "en": "Opening animations for brand websites"
@@ -2838,6 +3828,17 @@ export const inspirationItems = [
       "zh": "压纹加全息质感的品牌卡片，画面上有光标，字标和三个药丸标签压在暗底上",
       "en": "An embossed, holographic brand card with a cursor on screen, a wordmark and three pill labels over a dark ground"
     },
+    "study": {
+      "takeaway": {
+        "zh": "压纹靠明暗辨认，全息靠色相变化。把反光限制在卡片表面，三个标签保持稳定对比度。",
+        "en": "Embossing uses lightness and foil uses hue. Confine reflections to the surface so all three labels stay readable."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "品牌卡片、会员卡和登录页上的质感表达",
       "en": "Material treatments for brand cards, membership cards and sign-in pages"
@@ -2870,6 +3871,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "文字逐句出现，末尾几个词带 RGB 错位的故障色边，灵感来自《蜘蛛侠：平行宇宙》",
       "en": "Text appears phrase by phrase and the last words carry an RGB-split glitch, inspired by Spider-Verse"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "故障色边落在句尾，像给最后几个词加重音。停留帧恢复清晰字形，让读者有机会读完。",
+        "en": "A colour split stresses the last words. Resolve it into crisp lettering on the hold frame."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "叙事类页面和引言的文字出场",
@@ -2937,6 +3949,17 @@ export const inspirationItems = [
       "zh": "功能介绍区用一块小而精的界面片段代替整屏截图，作者认为这样讲得更清楚",
       "en": "A feature section that uses one small, well-made UI fragment instead of a full screenshot, which the author argues explains more"
     },
+    "study": {
+      "takeaway": {
+        "zh": "小片段把注意力集中到一个动作。裁切时留住触发控件和改变后的结果，旁边的导航可以省去。",
+        "en": "Crop around the trigger and its outcome. The surrounding navigation can fall away without losing the action."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "产品落地页的功能介绍区",
       "en": "Feature sections on product landing pages"
@@ -2969,6 +3992,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "大字号标题配正文段落和纸张质感，作者说网页“太光滑了”，想让它更有物理感",
       "en": "Large headline type over body paragraphs with a paper-like feel; the author says the web has become “too smooth”"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "纸纹给大块留白提供尺度。把纹理压到正文笔画以下的对比度，尤其检查小字号的行间。",
+        "en": "Grain gives the margins scale. Keep its contrast below the text strokes, especially between small lines."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "编辑感强的长文页和品牌故事页",
@@ -3036,6 +4070,17 @@ export const inspirationItems = [
       "zh": "页脚写着“Leave a mark”，提示在页脚区域拖动即可滴下墨迹",
       "en": "A footer that says “Leave a mark” and invites you to drag across it to drop ink"
     },
+    "study": {
+      "takeaway": {
+        "zh": "“留下印记”既是结尾也是操作提示。让第一滴墨紧跟指针，访客才知道拖动会在页脚留下轨迹。",
+        "en": "The closing line doubles as an instruction. Put the first drop directly under the pointer to teach dragging."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "产品网站页脚的收尾互动",
       "en": "A closing interaction in a product site’s footer"
@@ -3068,6 +4113,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "给客户的提案做成可交互的网页：地球仪代表客户的世界，下方放相关电商案例",
       "en": "A client pitch built as an interactive page: a globe stands for the client’s world, with relevant e-commerce work below"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "地球仪先建立客户的视角，下方案例回答能交付什么。让每个案例标题点明对应的业务问题。",
+        "en": "The globe sets the client’s context. Name the business problem each case below it solves."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "代理商或自由职业者的提案页与案例展示",
@@ -3102,6 +4158,17 @@ export const inspirationItems = [
       "zh": "树林实拍画面上只叠一行字标，是一家品牌与动效工作室的开场",
       "en": "A single wordmark over footage of trees, the opening of a brand and motion studio"
     },
+    "study": {
+      "takeaway": {
+        "zh": "树叶的自然运动衬托静止字标。挑选明暗变化小的区域落字，避免镜头一动名字就消失。",
+        "en": "Moving leaves frame a still wordmark. Place it where brightness varies least throughout the shot."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "工作室官网和案例的开场",
       "en": "Openers for studio sites and case studies"
@@ -3135,6 +4202,17 @@ export const inspirationItems = [
       "zh": "应用详情页的图表：悬停时弹出黑色提示框，列出时间、时长和与平均值的倍数；图例按系列筛选，堆叠面积图下方用彩色短条和百分比汇总各来源占比",
       "en": "Charts on an app details page: hovering opens a dark tooltip with the time, the duration and the ratio to the average; the legend filters by series, and under the stacked area chart short coloured bars with percentages sum up each source"
     },
+    "study": {
+      "takeaway": {
+        "zh": "提示框解释一个时间点，底部占比概括整段。筛掉一个来源时同步更新两处，并写明百分比的分母。",
+        "en": "The tooltip describes one instant and the shares summarize the period. Update both when filtering and name the denominator."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "监控面板和分析页里的图表悬停、系列筛选与占比汇总",
       "en": "Hover states, series filters and share summaries for monitoring and analytics charts"
@@ -3166,6 +4244,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "灰底上一条斜向的白色长带，字母沿带子排成一列列；带子局部凸出一块，露出一句短句（如 Focus means saying no），句子逐条更换，整页只有这一个元素",
       "en": "A tilted white band across a grey ground, letters laid along it in columns; one stretch of the band bulges out to reveal a short line (such as “Focus means saying no”), the lines change one by one, and the page holds nothing else"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "凸起改变局部字母的朝向，读者会先看到短句。换句时保持带子的斜率和断句位置稳定。",
+        "en": "A raised fold redirects the letters into a phrase. Keep the ribbon angle and reading position stable between phrases."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "宣言、格言或关于页的字体化呈现，一句话一屏",
@@ -3200,6 +4289,17 @@ export const inspirationItems = [
       "zh": "六个不同行业的首屏都用一整张叙事插画铺底（青花瓷色的海岸、灯塔照向人群、牵线木偶、飞机驾驶舱），标题、一句说明和一个按钮压在画面上，导航极简；作者说明图像用 Higgsfield、Claude 和 Cursor 生成",
       "en": "Six first screens in different industries each sit on one full-bleed narrative illustration (a blue-and-white coast, a lighthouse over a crowd, a marionette, a cockpit) with a headline, one line and one button over the image and a minimal nav; the author says the imagery was made with Higgsfield, Claude and Cursor"
     },
+    "study": {
+      "takeaway": {
+        "zh": "插画承担行业语境，标题和按钮承担操作。先在构图里给文字留出低细节区域，再决定手机裁切位置。",
+        "en": "Illustration supplies the setting. Reserve a quiet patch for copy and actions before choosing a mobile crop."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用生成图像承担首屏时的构图、文字层级和按钮位置",
       "en": "Composition, text hierarchy and button placement when a generated image carries the first screen"
@@ -3231,6 +4331,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "金融品牌借古典币制讲故事：蜡封印章、邮票、神庙拱门和编号手册，米色、灰蓝与深橄榄三色贯穿整张网格拼贴",
       "en": "A finance brand told through ancient coinage: wax seals, stamps, temple arches and numbered booklets, with beige, grey-blue and dark olive carried across one grid collage"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "印章和编号都指向凭证，三种低饱和色把不同年代的物件串在一起。每张拼贴只选一个主符号。",
+        "en": "Seals and serial numbers suggest provenance. A muted palette unites the eras while one dominant symbol anchors each collage."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "需要历史感与可信感的金融或加密品牌",
@@ -3264,6 +4375,17 @@ export const inspirationItems = [
       "zh": "医疗科技品牌探索：淡蓝水墨状的体积数据图像做主视觉，白底细字标，手机界面只剩一条曲线、一个数字区间和两个按钮",
       "en": "A health-tech brand exploration: pale blue ink-like volumetric data imagery as the key visual, a thin wordmark on white, and a phone screen reduced to one curve, one number range and two buttons"
     },
+    "study": {
+      "takeaway": {
+        "zh": "品牌画面用体积感表达复杂性，手机界面收束成曲线和数值。为数值补单位和时间，保证可解释性。",
+        "en": "The volumetric image suggests complexity. The mobile chart simplifies it to a curve and range that need units and dates."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "医疗、科研类品牌的主视觉与界面配色",
       "en": "Key visuals and interface palettes for medical and research brands"
@@ -3295,6 +4417,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "研究实验室的概念首页：黑底上一个白色网格状的 3D 形体在旋转，导航词沿圆弧排列，背景穿插代码片段和荧光色块，整页套在彩色流体外框里",
       "en": "A concept homepage for a research lab: a white lattice form rotating on black, nav words set along an arc, code fragments and neon blocks drifting behind, the whole page inside a fluid colour frame"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "圆弧导航呼应旋转体。让标签位置固定，只有中心模型转动，读者就不必追着链接点。",
+        "en": "Curved navigation echoes the rotating object. Anchor the labels while the model spins to keep links easy to hit."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "科研、AI 实验室的概念型首页",
@@ -3329,6 +4462,17 @@ export const inspirationItems = [
       "zh": "把自己的公寓做成可浏览的 three.js 场景：顶部一排开关切换步行、线框、低角度阳光、傍晚等模式，书架、桌面和显示器都能走近看",
       "en": "The author’s apartment rebuilt as a browsable three.js scene: a row of toggles at the top switches walk, wireframe, low sun and evening modes, and the bookshelf, desk and monitor can be approached"
     },
+    "study": {
+      "takeaway": {
+        "zh": "在同一视点切换线框和光照，观众能看懂空间是怎么搭的。给走近物件的人一个回到全景的入口。",
+        "en": "Switch lighting and wireframe at one viewpoint to expose construction. Offer a return to the overview after close inspection."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用 3D 场景做教程背景或作品展示",
       "en": "3D scenes as tutorial backdrops or portfolio stages"
@@ -3360,6 +4504,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "两行超大标题 + 黑色三角标志 + 右侧三类受众各一行 → 客户标志 → 每个客户案例配一句带数字的说明、一张界面截图和功能清单",
       "en": "A two-line giant headline, the black triangle mark and three audience lines on the right → customer logos → each customer story gets one line with a number, one interface shot and a feature list"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "先按角色给读者一个入口，再用客户结果支撑承诺。角色链接最好直接定位到那个岗位熟悉的工作场景。",
+        "en": "Role links can lead straight to familiar tasks. Pair each task with a customer outcome to substantiate the claim."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "基础设施类产品用客户案例代替功能清单的首页",
@@ -3413,6 +4568,17 @@ export const inspirationItems = [
       "zh": "两行标题（第二行绿色）+ 右侧一段说明 → 七张产品卡拼成的便当格，每张一幅线描插图 → 标志墙 → 带标签页的后台演示",
       "en": "A two-line headline with the second line in green and a paragraph on the right → a bento grid of seven product cards, each with a line illustration → logo wall → a tabbed dashboard demo"
     },
+    "study": {
+      "takeaway": {
+        "zh": "标题第二行用绿色点出承诺，七张卡再把承诺拆成服务。卡片面积要反映使用顺序，先让读者找到第一步。",
+        "en": "Green highlights the promise and seven tiles unpack the services. Give the starting task the most prominent tile."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "多模块开发平台的便当格产品总览",
       "en": "Bento overviews for multi-module developer platforms"
@@ -3435,6 +4601,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "标题下直接嵌入可切换的真实登录组件（用户认证、多租户、企业、代理四个标签）→ 客户标志 → 转入黑色区块的功能卡",
       "en": "A live, tabbed sign-up component sits right under the headline (user, multi-tenant, enterprise and agent auth) → customer logos → feature cards in a black section"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "切换场景时让登录框在原处变化。读者可以对照新增字段判断组织登录和个人登录有哪些差别。",
+        "en": "Switching scenarios in one sign-in frame makes extra organization fields easy to compare against personal sign-in."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "把真实组件当首屏演示的开发者产品",
@@ -3459,6 +4636,17 @@ export const inspirationItems = [
       "zh": "黑底居中两行标题 + 一个新功能胶囊 → 客户标志 → 「像 Copilot 的 AI 助手、像 Google Docs 的批注、像 Linear 的收件箱」三张对照卡",
       "en": "A centred two-line headline on black with a new-feature pill → customer logos → three cards framed as “AI companion like Copilot, annotations like Google Docs, inbox like Linear”"
     },
+    "study": {
+      "takeaway": {
+        "zh": "多人协作必须看得出谁在改什么。示例里让两个光标围绕同一对象操作，再用一致的颜色标明归属。",
+        "en": "Two cursors working on the same object explain collaboration. Reuse each cursor colour to attribute changes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用熟悉产品做类比来解释底层能力",
       "en": "Explaining infrastructure through analogies to familiar products"
@@ -3481,6 +4669,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "手绘风的夜空、山脉和新干线做整页背景，衬线标题压在上面，产品界面嵌在画中 → 标志格 → 左侧时间轴串起功能段落",
       "en": "A hand-drawn night sky, mountains and a bullet train as the full-page backdrop, a serif headline on top and the product UI set into the scene → logo grid → a left-hand timeline threading the feature sections"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "铁路夜景给部署过程一个行进方向。界面进入前景后降低星空对比，让读者看清服务之间的连线。",
+        "en": "The night train gives deployment a direction. Dim the sky behind the interface so service connections remain legible."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "想用插画氛围区别于同类的开发者工具",
@@ -3505,6 +4704,17 @@ export const inspirationItems = [
       "zh": "等宽字体大标题 → 「fig. 1 — the factory」实时任务格：小方块按排队、工作、等待、完成四种状态变色并附图例 → 带文件树的 YAML 配置 → 01–08 编号功能",
       "en": "A monospace headline → “fig. 1 — the factory”, a live grid of small squares coloured by queued, working, waiting and shipped with a legend → a YAML config with its file tree → features numbered 01–08"
     },
+    "study": {
+      "takeaway": {
+        "zh": "任务格用颜色呈现并发量，图例负责翻译状态。再给等待中的格子加纹样，便于从运行项中迅速找出阻塞。",
+        "en": "The grid shows concurrency and the legend decodes state. Pattern waiting cells so blocked work remains easy to spot."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "把系统状态做成图表式首屏的开发者产品",
       "en": "Developer products that turn system state into a figure on the first screen"
@@ -3527,6 +4737,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "像公司年报：衬线「Zed Industries」+ 一句使命 → 两张并排产品卡（各带成立年份、一句话和下载按钮）→ 编辑器截图",
       "en": "Laid out like a company report: a serif “Zed Industries” and a mission line → two product cards side by side, each with an “Est.” year, one line and a download button → an editor screenshot"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "年报式刊头把编辑器放进团队使命里。紧接一个可验证的编辑动作，才能把抽象使命带回工具体验。",
+        "en": "The annual-report masthead frames the team’s mission. Follow it with a reproducible editing task to ground that claim."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "一家公司两个产品的并列首页",
@@ -3551,6 +4772,17 @@ export const inspirationItems = [
       "zh": "衬线大标题占左半屏，右侧是会议窗口和视频通话的拼贴 → 三条带线描图标的功能行 → 一整行巨字「For the doers」→ 深色标志墙",
       "en": "A serif headline fills the left half, a collage of the meeting window and a video call on the right → three feature rows with line icons → one giant line “For the doers” → a dark logo wall"
     },
+    "study": {
+      "takeaway": {
+        "zh": "通话窗口和笔记同时出现，暗示记录与会议并行。让一句发言在旁边形成对应的笔记，关系会更明确。",
+        "en": "Call and notes appear side by side. Carry a spoken phrase into the note to make their relationship explicit."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "想显得有编辑感的生产力工具",
       "en": "Productivity tools that want an editorial feel"
@@ -3573,6 +4805,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "3D 玩具景观（漏斗、放大镜、跷跷板）铺满首屏 → 标题与两个按钮 → 客户标志、引言和数字混排在一块圆角面板里 → 用例标签切换表格演示",
       "en": "A 3D toy landscape (funnel, magnifier, seesaw) fills the first screen → headline and two buttons → logos, quotes and numbers mixed inside one rounded panel → use-case tabs switching a spreadsheet demo"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "漏斗和放大镜能分别提示筛选与查找。让玩具的视线指向对应功能入口，场景也能承担导览。",
+        "en": "The funnel suggests filtering and the lens suggests search. Align each toy with its feature link to guide navigation."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "销售与数据类 SaaS 的证据面板",
@@ -3597,6 +4840,17 @@ export const inspirationItems = [
       "zh": "山谷晨雾中一张办公桌的照片做首屏，标题下是邮箱输入和两个按钮，底部一行监管声明 → 深色区块里左侧功能列表、右侧账户界面",
       "en": "A desk standing in a misty valley as the first screen, an email field with two buttons under the headline and a regulatory line at the bottom → a dark section with a feature list on the left and the accounts UI on the right"
     },
+    "study": {
+      "takeaway": {
+        "zh": "雾中书桌把工作场景缩成一个焦点。邮箱框和后续按钮要保持紧邻，避免访客输入后寻找提交方式。",
+        "en": "The desk anchors a misty landscape. Group email and submission controls tightly so the next step stays obvious."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "金融产品的首屏和合规声明摆放",
       "en": "First screens and compliance lines for finance products"
@@ -3619,6 +4873,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "两侧散落的卡通角色和贴纸围着居中标题 → 3×2 功能格，每格一个迷你界面（发送、备份、状态时间线）→ 三部手机分别演示发送、接收、兑换",
       "en": "Cartoon characters and stickers scattered on both sides of a centred headline → a 3×2 feature grid with one mini interface per cell (send, back-up, status timeline) → three phones demonstrating send, receive and swap"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "角色围在标题外侧，中心留给钱包用途。让每种贴纸在对应功能格里再次出现，读者容易建立关联。",
+        "en": "Characters frame the wallet message. Repeat each sticker in its feature tile to connect personality with function."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "想显得友好的钱包或消费金融 App 官网",
@@ -3643,6 +4908,17 @@ export const inspirationItems = [
       "zh": "蓝天、剪纸云和拼贴元素做首屏，衬线标题下是一个圆角产品窗口 → 五个线描图标的用途行 → 「How people use Craft」真人照片卡，每张写职业和用途",
       "en": "Blue sky, paper-cut clouds and collage pieces as the first screen with a rounded product window under the serif headline → five line-icon use cases → “How people use Craft” portrait cards, each with a role and what they use it for"
     },
+    "study": {
+      "takeaway": {
+        "zh": "纸云和拼贴预告创作自由，产品窗口交代实际边界。让其中一个拼贴元素出现在可编辑页面里，串起两层。",
+        "en": "Paper clouds promise creative freedom. Reuse one collage element inside the editable window to connect art and tool."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "笔记和个人工具的用户故事区块",
       "en": "User-story blocks for note-taking and personal tools"
@@ -3665,6 +4941,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "标题「Bringing technology to life」→ 三个标签页（Creative、Agents、API）里是彩色球体轮播，每个球代表一种声音 → 灰度标志墙 → 两平台并排截图",
       "en": "The headline “Bringing technology to life” → three tabs (Creative, Agents, API) holding a carousel of coloured spheres, one per voice → a greyscale logo wall → two platforms shown side by side"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "标签切换用途，播放键提供可听的证据。对比声音时使用同一句话，并让新试听自动停止上一段。",
+        "en": "Tabs switch use cases and play buttons supply evidence. Compare voices on one sentence and stop the previous sample on play."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "声音或无形产品的可视化首屏",
@@ -3689,6 +4976,17 @@ export const inspirationItems = [
       "zh": "橄榄绿底、青色标题、荧光绿按钮，像素碎片和撕纸贴图散在四周 → 标志行 → 三个彩色标签页切换 Model APIs / Serverless / Compute",
       "en": "Olive ground, cyan headline, neon-green buttons, with pixel fragments and torn-paper cut-outs around → logo row → three coloured tabs switching Model APIs / Serverless / Compute"
     },
+    "study": {
+      "takeaway": {
+        "zh": "碎片把目光带向标题，荧光色留给首要动作。检查按钮附近的碎片，避免出现第二个同样亮的落点。",
+        "en": "Fragments direct attention toward the headline. Reserve the brightest green near it for the main action."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "想用粗粝配色区别于黑白科技风的 AI 平台",
       "en": "AI platforms that want a rough palette instead of black-and-white tech"
@@ -3711,6 +5009,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "顶部滚动促销条 → 一张产品堆叠的静物大图 → 全大写粗体「THE GIFT EDIT」和两个方形按钮 → 带色卡和价格的商品轮播 → 三张竖图按品类分流",
       "en": "A scrolling promo bar → one large still life of stacked products → bold caps “THE GIFT EDIT” with two square buttons → a product carousel with colour chips and prices → three tall images splitting by category"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "促销条讲条件，产品静物讲搭配。把组合中每件单品的名称放在近处，便于从整套造型进入购买。",
+        "en": "The strip states the offer and the still life shows the set. Place names nearby so shoppers can open individual pieces."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "节日礼品导购页",
@@ -3735,6 +5044,17 @@ export const inspirationItems = [
       "zh": "细字导航 + 居中标志 → 两张满幅大图并排讲当季故事 → 三张同高的图，各配一行以斜杠收尾的衬线大写说明（「SLOW HOLIDAY MORNINGS /」）→ 再两张并排，说明同样写法",
       "en": "A thin nav with a centred logo → two large images side by side for the season's story → three equal images, each captioned in serif caps ending in a slash (“SLOW HOLIDAY MORNINGS /”) → two more side by side, captioned the same way"
     },
+    "study": {
+      "takeaway": {
+        "zh": "两张大图让人比较场景，等高小图让人比较商品。保持说明文字对齐，切换图片比例时仍有稳定阅读线。",
+        "en": "Large pairs compare settings and equal-height tiles compare goods. Align captions to preserve a reading line across scales."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "家具与生活方式品牌的编辑式首页",
       "en": "Editorial homepages for furniture and lifestyle brands"
@@ -3757,6 +5077,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "衬线标题「Wear your best life」在左，戴着戒指的手从右上伸进来 → 居中一句衬线主张 → 带类别胶囊的照片卡横向排开 → 「86% of Oura Members」衬线大数字",
       "en": "The serif headline “Wear your best life” on the left, a ringed hand reaching in from the top right → a centred serif claim → photo cards with category pills in a horizontal row → “86% of Oura Members” as a serif statistic"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "戒指靠近手部时能判断佩戴尺度，独立产品照适合比较表面处理。商品页可以把这两种视角连放。",
+        "en": "A hand establishes wearing scale and isolated shots reveal finishes. Pair both views on a product page."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "健康硬件的温和、有证据的首页",
@@ -3781,6 +5112,17 @@ export const inspirationItems = [
       "zh": "灰底上一台黄色掌机的大图和「Season 3」贴纸 → 三行口语化说明 → 一整屏的黄色巨字「play date」和紫色「Shop Now!!」→ 黄底的「The System.」「The Design.」分段",
       "en": "A yellow handheld on grey with a “Season 3” sticker → three lines of chatty copy → a full-screen yellow wordmark “play date” and a purple “Shop Now!!” → “The System.” and “The Design.” sections on yellow"
     },
+    "study": {
+      "takeaway": {
+        "zh": "明黄机身建立识别，季次贴纸交代本次更新。固定产品轮廓，只替换贴纸和游戏画面，老用户就能识别新品。",
+        "en": "Yellow hardware establishes identity. Change the season badge and game image while keeping the device silhouette familiar."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "单一硬件产品的玩味官网",
       "en": "Playful single-product hardware sites"
@@ -3803,6 +5145,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一屏一个产品：浅灰底居中产品照 + 小标题 + 黑色「Buy Now」胶囊，中间一条滚动公告，接着「Pocket in stock now」同样结构，再到蓝黑对角的两款机器",
       "en": "One product per screen: a centred product photo on pale grey with a small title and a black “Buy Now” pill, a scrolling announcement, then “Pocket in stock now” in the same structure, then two consoles on a blue-black diagonal"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "一屏只给一台设备和购买入口。让相邻型号在同一位置展示接口或尺寸，翻屏就能直接比较。",
+        "en": "Each screen pairs one device with its purchase link. Align ports or dimensions between models for direct comparison."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "多款硬件的逐屏展示",
@@ -3827,6 +5180,17 @@ export const inspirationItems = [
       "zh": "红色像素化人像铺满首屏，青色衬线与黑色无衬线混排标题 → 一枚冠军戒指照片配「Seven Years Running」→ 「Featured work」用整行的巨大衬线客户名做列表",
       "en": "A red pixelated portrait fills the first screen with a headline mixing cyan serif and black sans → a championship ring photo captioned “Seven Years Running” → “Featured work” as a list of giant serif client names"
     },
+    "study": {
+      "takeaway": {
+        "zh": "像素人像提供粗颗粒背景，细衬线字形成尺度反差。文字穿过面部时要单独检查笔画边缘。",
+        "en": "Fine serifs contrast with coarse portrait pixels. Check stroke edges where the headline crosses the face."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "想靠字体和一张图撑住首屏的工作室",
       "en": "Studios that carry the first screen with type and one image"
@@ -3849,6 +5213,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "左上标志、右侧一段自我介绍做页头 → 作品以不等宽的两列排布，每件下面是「Work」+ 项目名 + 一句话",
       "en": "The logo top left and a one-paragraph introduction as the header → work laid out in two uneven columns, each piece captioned “Work” + project name + one line"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "两列宽度差制造主次，统一的项目说明让视线重新对齐。宽列给需要看场景的作品，窄列给局部特写。",
+        "en": "Unequal widths establish hierarchy and captions realign the eye. Use the wide column for context and the narrow one for details."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "动画与品牌工作室的作品首页",
@@ -3873,6 +5248,17 @@ export const inspirationItems = [
       "zh": "衬线一句「Rewrite your worth.」居中，大片留白 → 一张圆角影片 → 「Programs」：Brand Refresh、Reposition 等每行一个名字配一句口号",
       "en": "A single serif line “Rewrite your worth.” centred in white space → one rounded video → “Programs”: Brand Refresh, Reposition and more, one name and one slogan per row"
     },
+    "study": {
+      "takeaway": {
+        "zh": "短句周围的留白拉长停顿，下一屏影片负责解释它。让影片上沿露出一点，暗示继续向下看。",
+        "en": "Space around the short claim creates a pause. Reveal the top of the film to invite the next scroll."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "以服务项目为结构的咨询型工作室",
       "en": "Consultancy-style studios structured by programme"
@@ -3895,6 +5281,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "三组两行的导航 → 「Hi. We are Ordinary Folk. We love good work.」带播放按钮 → 作品按不同尺寸错落排列，每件标客户名和项目名",
       "en": "Three two-line nav groups → “Hi. We are Ordinary Folk. We love good work.” with a play button → work staggered in different sizes, each labelled with client and project"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "播放键接在问候语末尾，读起来像一句话的句号。保持清晰的三角标记，让读者知道这里能播放。",
+        "en": "The play button punctuates the greeting. Keep the triangle distinct so it still reads as a control."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "动效工作室的错落作品墙",
@@ -3919,6 +5316,17 @@ export const inspirationItems = [
       "zh": "红色像素字体的「WHERE THINGS GET DEVELOPED」横贯黑底，下面是词典式的两条释义和一段等宽说明 → 第一件作品的霓虹街景影片占满宽度",
       "en": "“WHERE THINGS GET DEVELOPED” in red pixel type across black, two dictionary-style definitions and a monospace paragraph beneath → the first project's neon street film at full width"
     },
+    "study": {
+      "takeaway": {
+        "zh": "红色像素字同时承担标题和主视觉。长词在窄屏容易糊成一条，先按词分行再决定像素大小。",
+        "en": "Red pixel type doubles as artwork. Break at word boundaries before scaling pixels for narrow screens."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "工程型工作室的硬核首页",
       "en": "Hard-edged homepages for engineering-led studios"
@@ -3941,6 +5349,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "首屏是整屏影片，左下角两行「We're Koto / The Creative Company」，右上角显示当地时间 → 往下是客户项目的影片卡片",
       "en": "A full-screen film as the first screen, two lines “We're Koto / The Creative Company” bottom left and the local time top right → client project films as cards below"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "片段变化快，固定的左下署名给出稳定参照。为字幕和署名分配不同区域，避免两行文字撞上。",
+        "en": "The lower-left signature anchors fast cuts. Give subtitles their own area so the two never collide."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "用影片而不是文字开场的品牌工作室",
@@ -3965,6 +5384,17 @@ export const inspirationItems = [
       "zh": "左侧一把细刻度尺贯穿页面，顶部一条橙线和「Register now」小标 → 两栏引言（左边提问、右边定义）→ 一段径向时间轴的影片，注明全部影像录自 React 组件 → 正文 → 平台截图",
       "en": "A thin ruler runs down the left edge, an orange line and a small “Register now” tag at the top → a two-column opening (a question on the left, a definition on the right) → a radial-timeline film captioned as recorded from React components → body text → a screenshot of the platform"
     },
+    "study": {
+      "takeaway": {
+        "zh": "刻度线把长课程变成可感知的长度。把章节起点标在尺上，报名之前就能估算内容规模。",
+        "en": "The ruler makes course length tangible. Mark chapter starts on it to show scope before registration."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "课程或手册类产品的长文首页",
       "en": "Long-form homepages for courses and reference manuals"
@@ -3987,6 +5417,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "几十个 iOS 实时活动小组件在黑底上成列滚动：咖啡计时、外卖状态和地图、航班进度条、血糖曲线、心率波形、健身房倒计时，每个都在自己的小窗里走动，配色各自成组",
       "en": "Dozens of iOS Live Activity widgets scroll in columns on black: an espresso timer, delivery status with a map, a flight progress bar, a glucose curve, a heart-rate waveform, a gym countdown, each animating inside its own small window with its own colour set"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "计时和配送状态都装在窄条里。比较各组件时先找变化最快的数字，给它固定宽度避免横向抖动。",
+        "en": "In narrow activity strips, reserve fixed space for the fastest changing number to prevent horizontal jumps."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "锁屏和灵动岛类小组件的信息密度与动效",
@@ -4020,6 +5461,17 @@ export const inspirationItems = [
       "zh": "黑底首屏是一片绿色竖条噪波图 → 一行小等宽字说明归属 → 两行大标题，关键词带虚线下划线 → 两个药丸按钮 → 客户标志 → 编号 01、02 的章节：左侧超大灰色序号，右侧一句黑白双色的标题，五个产品各配一张小界面图错落排开",
       "en": "A field of green vertical noise bars on black → one small monospace line of ownership → a two-line headline with the key term dotted-underlined → two pill buttons → customer logos → chapters numbered 01 and 02: a huge grey numeral on the left, one two-tone sentence on the right, and five products each with a small interface shot staggered below"
     },
+    "study": {
+      "takeaway": {
+        "zh": "绿色竖条先建立数据流的意象，等宽小字补充背景。让标题靠近波形的低密度一侧，避免竖笔混进图案。",
+        "en": "Green bars evoke a stream of data. Place the heading near a sparse area so its stems stay distinct."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "产品线很多的开发者平台的章节式首页",
       "en": "Chaptered homepages for developer platforms with many products"
@@ -4043,6 +5495,17 @@ export const inspirationItems = [
       "zh": "黑底上全大写的压缩字体标题「ALL GAS NO BREAKAGES」，右侧一张给 AI 代理用的安装卡（复制提示词、npm 命令）→ 橙、红、紫三道粗条带从右上扫到左下 → 米色区块：客户标志、四条带勾选框的承诺、甘特图式的网格 → 回到黑底的三张组件卡，各带一行 npm install",
       "en": "A compressed all-caps headline “ALL GAS NO BREAKAGES” on black, with a setup card for AI agents (copy the prompt, npm command) on the right → three thick orange, red and purple stripes sweep from top right to bottom left → a cream band with customer logos, a four-item checklist of promises and a Gantt-like grid → back to black for three component cards, each with an npm install line"
     },
+    "study": {
+      "takeaway": {
+        "zh": "斜条纹强调速度，紧邻的安装卡把速度落到第一次操作。区分给代理的提示词和给终端的命令，防止复制错行。",
+        "en": "Stripes suggest speed and the install panel delivers a first action. Separate agent prompts from terminal commands to prevent copying the wrong line."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "面向开发者和代理的后端产品首页，用复古条纹做品牌记忆点",
       "en": "Backend product homepages for developers and agents, with retro stripes as the brand cue"
@@ -4065,6 +5528,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "整页用等宽字体排成一份技术文档：顶部一条黄色通告 → 一段带内链的正文代替大标题 → 「PlanetScale powers Tier 0 databases at:」下面是五列十八行、黑色细边框的客户标志表格 → 一段引用",
       "en": "The whole page set in monospace like a technical document: a yellow notice bar → a paragraph with inline links instead of a hero headline → “PlanetScale powers Tier 0 databases at:” over a five-column, eighteen-row table of customer logos in thin black borders → a pull quote"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "内链嵌在技术说明里，读者遇到陌生概念就能深入。给主要操作单独一行，避免它埋在文档链接里。",
+        "en": "Inline links support technical exploration. Set the main action on its own line so it stands out from definitions."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "用文档体和表格讲可信度的基础设施首页",
@@ -4122,6 +5596,17 @@ export const inspirationItems = [
       "zh": "白底左侧三行粗黑标题（fast 为洋红）和带 macOS/Windows 切换的安装命令框，右侧一张带标签页的基准测试卡，条形上站着 Bun 的吉祥物 → 「USED BY」标志条 → 四张工具卡，各贴一枚「REPLACES …」的彩色爆炸贴纸 → 左侧五步清单、右侧终端回放",
       "en": "On white, a three-line heavy headline on the left (“fast” in magenta) over an install box with a macOS/Windows toggle, and on the right a tabbed benchmark card whose bars carry Bun’s mascot → a “USED BY” logo strip → four tool cards, each with a coloured starburst sticker reading “REPLACES …” → a five-step list on the left and a terminal replay on the right"
     },
+    "study": {
+      "takeaway": {
+        "zh": "洋红色先强调速度，旁边的系统选项让人马上试装。切换平台要同步替换命令和剪贴板内容。",
+        "en": "Magenta stresses speed and platform tabs invite installation. Switch the displayed command and copy target together."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "以基准对比开场、用贴纸做功能卡的开发者工具首页",
       "en": "Benchmark-led first screens and sticker-style feature cards for developer tools"
@@ -4144,6 +5629,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "白底上铺着浅灰斜线网格，每段文字上方用小字印出它自己的工具类名（text-8xl text-gray-950 …）→ 三行超大标题 → 左侧代码编辑器、右侧它渲染出的卡片 → 「Supported by the best」下面是四列赞助商标志网格",
       "en": "A pale diagonal-hatched grid on white, and above every block of text the page prints its own utility classes in small type (text-8xl text-gray-950 …) → a three-line giant headline → a code editor on the left and the card it renders on the right → “Supported by the best” over a four-column sponsor grid"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "把类名标在它控制的段落上方，页面本身就成了样例。一次只强调一个属性，读者更容易看出效果。",
+        "en": "Printing utility names above their own examples makes the page a specimen. Highlight one property at a time."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "用产品自身的语法做装饰的框架首页",
@@ -4168,6 +5664,17 @@ export const inspirationItems = [
       "zh": "淡紫渐变的天空里是手绘插画：热气球、火箭和玻璃罩里的小岛 → 衬线标题第二行紫色斜体 → 橙色「Start free」→ 「Work with the agents and tools you already use」配 3×3 的代理工具格 → 浅蓝、浅紫的圆角卡讲用途 → 深紫区块里的框架标志网格",
       "en": "Hand-drawn illustration on a lilac gradient sky: hot-air balloons, a rocket and islands under glass domes → a serif headline whose second line is purple italic → an orange “Start free” → “Work with the agents and tools you already use” beside a 3×3 grid of agent tools → pale blue and lilac rounded cards for use cases → a framework logo grid on deep purple"
     },
+    "study": {
+      "takeaway": {
+        "zh": "天空和岛屿提供远近关系。用航线把相隔的服务节点串起来，地理隐喻才有助于理解部署位置。",
+        "en": "Sky and islands establish depth. Connect service nodes with routes to explain where deployments run."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用插画软化基础设施产品的首页",
       "en": "Illustration that softens an infrastructure homepage"
@@ -4191,6 +5698,17 @@ export const inspirationItems = [
       "zh": "米白底，标题中间嵌一面像素旗，四角是橙黄像素方块和像素小猫、城堡这类 8 位装饰 → 一张带链接的通告卡 → 五个客户标志平分一行，细线分隔 → 灰底上「No one else should hold the strings to your」下面是放射状的细线 → 左侧四项标签、中间说明、右侧一面绿色像素贴纸墙",
       "en": "Off-white, with a pixel flag set into the headline and 8-bit ornaments in the corners: orange and yellow pixel blocks, a pixel cat, a castle → an announcement card with a link → five customer logos sharing one row, hairline-divided → on grey, “No one else should hold the strings to your” over radiating thin lines → four tabs on the left, copy in the middle and a wall of green pixel stickers on the right"
     },
+    "study": {
+      "takeaway": {
+        "zh": "旗帜插进字行，角落的小角色延续像素尺度。移动端给旗帜留固定行高，避免图标撑开标题。",
+        "en": "The inline flag shares a pixel scale with the corner figures. Fit it to the line height on mobile."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用像素装饰做品牌个性的 AI 公司首页",
       "en": "AI company homepages that build personality from pixel ornaments"
@@ -4213,6 +5731,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "作者重画两年前的一幅插画：细线稿里一个男人站在帷幕旁，上下边框是一排帆船；先铺上米黄与深蓝的色块，再给皮肤、衬衫和帷幕加上纹理和阴影，最后换成红边框定稿",
       "en": "The author redraws an illustration begun two years earlier: a man beside a curtain in thin linework, with a row of sailing ships as the top and bottom border; flat cream and deep blue blocks go in first, then texture and shading on skin, shirt and curtain, and a red frame finishes it"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "帷幕给人物限定舞台，边框给两版重绘提供参照。对照时锁住人物比例，才能辨认线条的变化。",
+        "en": "Curtains frame the figure. Align its scale across both drawings to isolate changes in line work."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "编辑插画的线稿到上色流程与装饰边框",
@@ -4246,6 +5775,17 @@ export const inspirationItems = [
       "zh": "米色底、等宽小字导航和橙色描边按钮 → 首屏是一篇宣言：一句一段的浅灰大字从「Every customer served.」排到「Groq makes inference work at scale.」，四角散着橙色小方块 → 页脚之前两行占满宽度的黑色大字「PREMIER NEOCLOUD FOR FAST INFERENCE」",
       "en": "Beige ground, small monospace nav and an orange outlined button → the first screen is a manifesto: one sentence per paragraph in pale grey display type, from “Every customer served.” to “Groq makes inference work at scale.”, with small orange squares scattered in the corners → before the footer two lines of full-width black type, “PREMIER NEOCLOUD FOR FAST INFERENCE”"
     },
+    "study": {
+      "takeaway": {
+        "zh": "一句一段让宣言按停顿推进。把技术证据紧跟它要解释的那一句，避免读完整页才看到依据。",
+        "en": "One sentence per paragraph controls pace. Place technical evidence directly after the claim it supports."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "以宣言代替功能介绍的首页",
       "en": "Homepages that lead with a manifesto instead of features"
@@ -4268,6 +5808,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "白底粗黑标题，关键词下一道粉色手绘波浪线，四周散着手绘对话泡（「Yes!」「NOP.」）和涂鸦 → 一张表单编辑器截图 → 客户标志 → 「A form builder like no other」→ 粉色描边的特性卡，里面是一幅线描的海浪和人物 → 两栏说明卡，左边嵌着「/」命令菜单",
       "en": "A heavy black headline on white with a pink hand-drawn wave under the key word, and hand-drawn speech bubbles (“Yes!”, “NOP.”) and doodles scattered around → a form-editor screenshot → customer logos → “A form builder like no other” → a pink-outlined feature card holding a line drawing of a wave and figures → two explainer cards, the left one with a “/” command menu inside"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "手写下划线先指出关键词，对话泡再给出可能的回答。让气泡靠近它回应的文字，读者才容易跟上。",
+        "en": "The underline picks out a keyword. Keep each bubble near the phrase it answers to preserve the conversation."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "用涂鸦让工具类产品显得轻松",
@@ -4292,6 +5843,17 @@ export const inspirationItems = [
       "zh": "白底，特大的字标旁边是一只画成线稿的狗 → 一个搜索框和三条示例查询 → 一行「100% user funded. 0% advertising.」→ 「Take back control of search …」和五个功能标签 → 灰色图案面板中央一个带开关的「Lenses」大药丸 → 左标题右说明的两栏 → 四个彩色引号开头的用户评价",
       "en": "White, with an oversized wordmark and a line-drawn dog beside it → a search field and three sample queries → one line, “100% user funded. 0% advertising.” → “Take back control of search …” with five feature tabs → a grey patterned panel with a large “Lenses” pill and toggle at its centre → a two-column block, heading left and copy right → four testimonials opening with coloured quotation marks"
     },
+    "study": {
+      "takeaway": {
+        "zh": "线稿狗先让人记住品牌，三条例句再教人怎样搜索。选三种意图不同的查询，比换三个名词更有用。",
+        "en": "The dog establishes identity. Give the three sample queries different intentions to teach a wider range of searches."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "以搜索框为首屏的工具型产品首页",
       "en": "Tool homepages whose first screen is the search field itself"
@@ -4314,6 +5876,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "左侧三行标题、一段说明和两个带键盘提示（S、D）的按钮，右侧一棵珊瑚色的点云「树」，枝头用等宽小字标着 build audience、set voice and tone 这样的步骤 → 客户标志下各标一行「Case study」→ 「Orchestrate beautiful, cross-channel messaging」→ 工作流编辑器截图，右侧是代理配置面板 → 四格功能，底部用等宽字列出子项",
       "en": "A three-line headline, a paragraph and two buttons with keyboard hints (S, D) on the left, and on the right a coral point-cloud “tree” whose branches are labelled in small monospace with steps such as build audience and set voice and tone → customer logos each captioned “Case study” → “Orchestrate beautiful, cross-channel messaging” → a workflow-editor screenshot with an agent configuration panel → four feature cells with monospace sub-items along the bottom"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "点云树向外展开，左侧快捷键把注意力拉回具体动作。把按键提示贴着对应按钮，避免另设图例。",
+        "en": "The tree spreads outward while shortcuts bring attention back to the actions. Keep key hints beside their buttons."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "开发者产品用数据可视化代替主视觉",
@@ -4338,6 +5911,17 @@ export const inspirationItems = [
       "zh": "黄色首屏上是树叶的影子，一行衬线小标「More than a browser. A better workday.」和一个占满宽度的花体「DIA」→ 白色区块以弧线切入，黑色药丸按钮「Download Dia for free」→ 「Dia reads between the tabs」：左侧 01、02、03 三步，右侧两张浏览器截图，一张是配油画和竖排日期的「The Friday Brief」，一张是浅蓝的周报",
       "en": "Leaf shadows across a yellow first screen, a small serif line “More than a browser. A better workday.” and a full-width swash-serif “DIA” → the white section cuts in with a curve and a black pill “Download Dia for free” → “Dia reads between the tabs”: steps 01, 02, 03 on the left, and on the right two browser screenshots, one “The Friday Brief” with a painting and vertical dates, one a pale blue weekly recap"
     },
+    "study": {
+      "takeaway": {
+        "zh": "叶影让整块黄色有了时间感。让树影缓慢经过空白处，留出一块亮度稳定的标题区域。",
+        "en": "Leaf shadows give the yellow field a sense of time. Keep brightness stable behind the headline."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "消费类软件用一个字标和一种颜色开场",
       "en": "Consumer software that opens with one wordmark and one colour"
@@ -4360,6 +5944,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "整屏套在细边框里：左侧黑色无衬线「A safe haven」接珊瑚色衬线斜体「for digital collaboration」，右侧一组黑白像素画的办公物件（日历、文件夹、带笑脸的笔记本）→ 底部四格：三格文字特性，第四格是一个视频按钮，右下角透出暖色渐变 → 中间浮着「WHAT / WHY / WHO」的深色药丸",
       "en": "The whole screen sits inside a thin border: black sans “A safe haven” followed by coral serif italic “for digital collaboration” on the left, and a set of black-and-white pixel-art office objects (a calendar, folders, a laptop with a smiling face) on the right → four cells along the bottom, three text features and a video button, with a warm gradient showing in the corner → a dark “WHAT / WHY / WHO” pill floating in the middle"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "细框标出安全空间，斜体词改变语气。只在需要强调的词上切换字体，句子的主干就容易扫读。",
+        "en": "The frame suggests shelter and italics shift the tone. Restrict type changes to the words that deserve stress."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "混用无衬线与衬线斜体的标题",
@@ -4384,6 +5979,17 @@ export const inspirationItems = [
       "zh": "一个橙黄到粉红的巨大光晕圆盘顶着两行衬线标题「Remember everything. Organize nothing.」→ 一句话里嵌着五个彩色描边的词（notes、bookmarks、inspiration …）→ 平台按钮条 → 应用截图配手机 → 「OUR MANIFESTO」：衬线首字下沉的长文",
       "en": "A huge orange-to-pink glowing disc behind a two-line serif headline “Remember everything. Organize nothing.” → one sentence with five words set in coloured outline pills (notes, bookmarks, inspiration …) → a platform button strip → an app screenshot with a phone → “OUR MANIFESTO”: long serif text with a drop cap"
     },
+    "study": {
+      "takeaway": {
+        "zh": "光晕圆盘把两行标题聚拢。给文字与最亮的边缘留出间隙，避免粉黄过渡削弱细衬线。",
+        "en": "The disc gathers the two lines together. Keep its brightest rim away from fine serifs."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用光晕和宣言体讲产品价值观",
       "en": "A glow and a manifesto to carry a product’s values"
@@ -4406,6 +6012,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一套被否掉的品牌方案：四个圆形字形标分别代表 Code、Data、Review、Oncall，卡片在米白、荧光绿、橙红和深灰四种底色间切换，点阵式的横条和「Code [1]」「Oncall [4]」的编号做系统感",
       "en": "A rejected identity direction: four circular glyph marks stand for Code, Data, Review and Oncall, cards switch between off-white, lime, orange-red and dark grey grounds, and dotted bars with numbered labels such as “Code [1]” and “Oncall [4]” give it a system feel"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "四个圆形标记共用外轮廓，差别要靠内部负形表达。拿掉文字做一次配对测试，验证各功能是否可分。",
+        "en": "Four circular marks depend on inner negative space. Hide the labels and test whether the functions remain distinguishable."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "开发者工具的图形标与色卡系统",
@@ -4439,6 +6056,17 @@ export const inspirationItems = [
       "zh": "满屏煎炸的影像上压着衬线标题和一枚柠檬绿药丸按钮 → 一条跑马灯「Now Serving Olives from: Alentejo, Portugal」→ 柠檬绿区块：等宽小标、衬线标题「Get The Trio」和三只挤压瓶的照片 → 米色区块：一枚带水龙头的橄榄图标，两行衬线标语一左一右错开",
       "en": "A serif headline and a lime pill button over a full-bleed frying shot → a marquee line “Now Serving Olives from: Alentejo, Portugal” → a lime block with monospace labels, a serif heading “Get The Trio” and a photo of three squeeze bottles → a cream block with an olive-and-tap icon and a two-line serif slogan staggered left and right"
     },
+    "study": {
+      "takeaway": {
+        "zh": "煎炸画面直接说明油怎么用。柠檬绿按钮要避开最亮的油花，保证影片每一帧都有购买落点。",
+        "en": "Frying footage demonstrates use. Keep the lime action away from bright splashes so it remains visible throughout."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "食品品牌的影像首屏和高饱和色块",
       "en": "Food brands with a filmed first screen and saturated colour blocks"
@@ -4461,6 +6089,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一款调酒游戏的界面：暂停菜单是五只贴着 Calendar、Note、Relationship 标签的酒瓶，选中的瓶身变橙；调酒界面左边是基酒和调味的清单，右边一张「MENU」纸记录风味、强度、甜度的数值，倒酒时底部的进度条跟着走",
       "en": "Menus of a bartending game: the pause menu is five bottles labelled Calendar, Note, Relationship and so on, the chosen one turning orange; the mixing screen lists base spirits and mixers on the left and a “MENU” sheet on the right tracks flavour, intensity and sweetness, with a progress bar moving as the drink pours"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "酒瓶承担菜单导航，纸张记录调酒结果。用橙色追踪当前原料，并让数值跟着倒入量变化。",
+        "en": "Bottles navigate and the paper records results. Use orange to track the ingredient and update values as it pours."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "把菜单做成实物的游戏界面",
@@ -4494,6 +6133,17 @@ export const inspirationItems = [
       "zh": "深绿首屏：左侧衬线标题「The gift of all your notes in one place」和蓝色按钮，右侧三台系着绿丝带的纸质平板 → 一行三项购买保障 → 奶白区块居中衬线「Work better, not busier」（better 为斜体）→ 一张右对齐的高照片，下面一行加粗开头的图注",
       "en": "A deep green first screen: serif “The gift of all your notes in one place” and a blue button on the left, three paper tablets tied with green ribbon on the right → a row of three purchase assurances → on cream, centred serif “Work better, not busier” with “better” in italic → a tall right-aligned photo with a caption that opens in bold"
     },
+    "study": {
+      "takeaway": {
+        "zh": "礼物主张把设备放进送礼场景。让摊开的笔记和笔尖同框，购买者能据此理解收礼人会怎样使用。",
+        "en": "The gift framing addresses the buyer. Show a pen tip and an open note together to explain the recipient’s experience."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "硬件品牌的衬线标题与留白",
       "en": "Serif headlines and white space for hardware brands"
@@ -4517,6 +6167,17 @@ export const inspirationItems = [
       "zh": "单屏首页：黑底上一个紫色镀铬质感的巨大星形，左侧一列客户名药丸（Robinhood、Midjourney、Uber …），右上一段自述，右下衬线大字「We make interfaces」，右上角显示伦敦时间",
       "en": "A single-screen homepage: a huge purple chrome star on black, a column of client-name pills on the left (Robinhood, Midjourney, Uber …), a short statement top right, serif display “We make interfaces” bottom right, and the London time in the corner"
     },
+    "study": {
+      "takeaway": {
+        "zh": "金属星形吸引目光，客户名给它业务背景。选中一个名字时固定列表位置，让访客能连续切换案例。",
+        "en": "The chrome star attracts attention and client names provide context. Anchor the list while switching projects."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "工作室用一屏讲完自己",
       "en": "Studios that say it all on one screen"
@@ -4539,6 +6200,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "奶白底居中字标 → 一句「Ask us anything.」和一条只有下划线的输入框「Even a random thought →」→ 一排横向滚动的作品卡（绿色渐变数字、红底徽章、黑白剧院照、黄绿底吉祥物），各贴「NEW WORK」标签",
       "en": "A centred wordmark on cream → one line, “Ask us anything.”, and an underline-only input “Even a random thought →” → a horizontally scrolling row of work cards (a green gradient numeral, a badge on red, a black-and-white theatre photo, a mascot on yellow-green), each tagged “NEW WORK”"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "下划线邀请直接提问，作品卡给不知道问什么的人提供起点。问题提交后保留输入，便于继续追问。",
+        "en": "The underline invites questions and project cards suggest starting points. Retain the query for follow-ups."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "把提问框当首屏的工作室站",
@@ -4595,6 +6267,17 @@ export const inspirationItems = [
       "zh": "Cron 手机版的引导页：每页一个日历图标和一行标题，下面是半透明的界面片段，从「1 day」到「Schedule」的视图菜单、「Now / Before」的加载对比、一张「Dinner with Sam · Saved offline」的离线卡片，右下角一只线描小兔子趴在蓝色「Next」按钮上；最后进入十一月的周视图。作者说明这是 2021 年用 React Native 加自定义 Metal 渲染做的",
       "en": "Onboarding of Cron’s phone app: each page has a calendar glyph and one headline over a translucent interface fragment, a view menu from “1 day” to “Schedule”, a “Now / Before” loading comparison, a “Dinner with Sam · Saved offline” card, and a line-drawn rabbit resting on the blue “Next” button in the corner; it ends in November’s week view. The author notes it was built in 2021 with React Native and custom Metal rendering"
     },
+    "study": {
+      "takeaway": {
+        "zh": "每步只露出一块日历界面，用户能把标题和具体位置配对。最后一步展示这些局部怎样拼回完整日历。",
+        "en": "A cropped calendar ties each heading to a location. Reassemble those fragments in the final step."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "工具类应用的引导页和吉祥物",
       "en": "Onboarding pages and a mascot for a utility app"
@@ -4627,6 +6310,17 @@ export const inspirationItems = [
       "zh": "深灰底，橙红顶栏：左侧三行大写标题，最后一行「UNBREAKABLE.」只有描边 → 一段说明 → 「npm install inngest」等宽按钮和橙红按钮 → 右侧代码卡，三个 step.run 各连着一枚「COMPLETED | 1.2S」绿色标签 → 带橙点的客户标志行 → 居中的「The DX in durable execution」和两个按钮 → 一段产品界面视频 → 整屏钴蓝色块，右上角散落像素方块，白色大标题",
       "en": "Dark grey ground with a coral top bar: a three-line uppercase headline on the left, the last line “UNBREAKABLE.” in outline only → a paragraph → an “npm install inngest” monospace button and a coral button → a code card on the right where each of three step.run calls connects to a green “COMPLETED | 1.2S” tag → a customer-logo row with coral dots → a centred “The DX in durable execution” with two buttons → a product video → a full-bleed cobalt block with scattered pixel squares in the corner and a big white headline"
     },
+    "study": {
+      "takeaway": {
+        "zh": "空心字改变最后一行的视觉重量。让描边足够清晰，缩到窄屏时仍能先读出承诺中的关键词。",
+        "en": "The outlined last line shifts emphasis. Test its stroke at phone width so the promise remains readable."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "等宽字和状态标签构成的后端工具首页",
       "en": "Backend-tool homepages built from monospace type and status tags"
@@ -4650,6 +6344,17 @@ export const inspirationItems = [
       "zh": "紫色星空网格上的首屏：一行白色大标题，两行灰色说明，紫色主按钮和等宽文字按钮 → 黑底客户标志带 → 「Watch a Workflow recover from failure」：一块可操作的演示面板，左边是带语言 tab 的工作流代码和控制台，右边是事件时间线，顶部有「Pause」「Start Over」和三步进度 → 「Write code as if failure doesn't exist」三行大标题配像素风插画",
       "en": "A first screen on a purple starfield grid: one line of big white headline, two grey lines, a purple primary button and a monospace text button → a black customer-logo band → “Watch a Workflow recover from failure”: a working demo panel with workflow code and a console on the left (language tabs), an event timeline on the right, Pause and Start Over and a three-step progress at the top → “Write code as if failure doesn’t exist” in three lines beside pixel-style art"
     },
+    "study": {
+      "takeaway": {
+        "zh": "紫色主按钮和等宽文字入口适合分流试用与查阅。让星空网格在两处控件附近减弱，减少视觉干扰。",
+        "en": "The purple button and monospace link separate trial from reading. Fade the grid near both targets."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "把产品演示做进首页的开发者平台",
       "en": "Developer platforms that put a working demo on the homepage"
@@ -4672,6 +6377,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "白底，顶部一条细彩虹线：左侧两行衬线大标题，一段说明，等宽小字的公告条 → 右侧一只由 ASCII 字符组成的手 → 一张表格式的客户标志墙，左栏是「The biggest companies」「The fastest startups」的衬线标签 → 整行衬线大标题「The missing pieces in your company's AI rollout.」→ 三栏卡：各一个点阵图形、衬线标题、一句说明、三条等宽字的要点和一个下划线链接",
       "en": "White ground with a thin rainbow line on top: a two-line serif headline on the left, a paragraph, a monospace announcement bar → a hand drawn in ASCII characters on the right → a table-like wall of customer logos with serif row labels “The biggest companies” and “The fastest startups” → a full-width serif headline, “The missing pieces in your company’s AI rollout.” → three column cards, each with a dotted glyph, a serif title, one sentence, three monospace points and an underlined link"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "彩虹细线和字符手让品牌可辨，表格化标志墙给读者比较依据。让左栏标签与对应行共享基线。",
+        "en": "The rainbow rule and ASCII hand add character. Align each audience label with its row of logos for comparison."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "衬线加等宽字的企业级产品首页",
@@ -4719,6 +6435,17 @@ export const inspirationItems = [
       "zh": "一套给 Trava AI（YC26）的品牌识别：衬线字标先以描点的轮廓线出现，再填成实体；一个切角方块里的衬线 T 做图形标，在奶油黄和黑两种底色之间切换；两张逆光的人物侧脸上叠着字标和「The AI safety net for trade」；还有一组由线条和星点变形而来的 T",
       "en": "An identity for Trava AI (YC26): the serif wordmark appears first as a dotted outline, then fills solid; a serif T inside a chamfered square is the mark, switching between cream and black grounds; two backlit profile portraits carry the wordmark and “The AI safety net for trade”; and a set of Ts morphs out of lines and star dots"
     },
+    "study": {
+      "takeaway": {
+        "zh": "描点先显出字母骨架，再填实轮廓。让关键端点在转场中保持位置，观众才能看懂标志怎样生成。",
+        "en": "Control points reveal the skeleton before the letters fill. Anchor key endpoints across the transition."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "金融科技品牌的衬线字标与单一图形标",
       "en": "Serif wordmarks and a single mark for fintech brands"
@@ -4751,6 +6478,17 @@ export const inspirationItems = [
       "zh": "炭黑首屏：两行衬线标题浮在一片灰色像素点阵上 → 四行说明 → 白色药丸按钮 → 一块白色产品面板：左边淡紫背景上的「Customer Calls」音频卡，右边一张问题表格，每行一个问题和彩色答案格 → 一排统计卡：5 of 7、50+、100M+、10+ years，衬线大数 → 「There is more to voice than words.」左右分栏 → 一行人物照片，中间一张大图叠着 Tone、Expression、Context 三个评分卡",
       "en": "A charcoal first screen: a two-line serif headline floating over a field of grey pixel dots → four lines of copy → a white pill button → a white product panel: a “Customer Calls” audio card on lilac on the left, a question table on the right with a coloured answer cell per row → a row of stat cards (5 of 7, 50+, 100M+, 10+ years) in serif numerals → “There is more to voice than words.” split left and right → a row of portraits, the middle one large with Tone, Expression and Context score cards on top"
     },
+    "study": {
+      "takeaway": {
+        "zh": "点阵提供细微起伏，白按钮在暗底上给出明确落点。让点阵在正文后逐渐淡去，保护小字。",
+        "en": "Dots give the dark surface depth. Fade them beneath body copy so the white action remains the clearest target."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "语音 AI 产品的衬线加数据面板首页",
       "en": "Voice-AI homepages that pair serif type with data panels"
@@ -4773,6 +6511,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "Tessel 的标志动画：一块深灰的圆角形体被细线分成几个泡泡状的格子，各格标着 Prophase、Telophase 这样的细胞分裂阶段；形体转动、收成一个三叶的圆角三角，再变成字标旁的小图形；背景在黑和粉灰的渐变之间切换",
       "en": "A logo animation for Tessel: a dark grey rounded form is divided by thin lines into bubble-like cells labelled with division stages such as Prophase and Telophase; it turns, contracts into a three-lobed rounded triangle, and becomes the small mark beside the wordmark, while the background shifts between black and a pink-grey gradient"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "细胞分裂的分区最后汇入三叶图形。让其中一条分界线始终可追踪，观众就能理解形状之间的关系。",
+        "en": "Cell divisions resolve into three lobes. Keep one seam traceable to explain the transformation."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "由分割形体生成图形标的动态识别",
@@ -4806,6 +6555,17 @@ export const inspirationItems = [
       "zh": "灰白底上一张白色大卡：三组五星短评 → 两行紫到粉渐变的粗圆体标题 → 两行黑色粗体副标题 → 一个渐变药丸按钮和一句小字 → 一张紫粉渐变的收件箱截图，中央一个「See how HEY works」播放按钮，右侧探出一个「TRY HEY FREE」按钮 → 「People *really* like HEY」→ 三列浅蓝的对话气泡式证言，每条带头像和名字 → 「Screen emails like you screen your calls」渐变标题",
       "en": "A big white card on a grey ground: three five-star blurbs → a two-line headline in a rounded bold face with a purple-to-pink gradient → a two-line bold black subhead → a gradient pill button and a small line → an inbox screenshot on a purple-pink gradient with a “See how HEY works” play button in the middle and a “TRY HEY FREE” button poking in from the right → “People *really* like HEY” → three columns of light-blue speech-bubble testimonials with avatars and names → a gradient headline, “Screen emails like you screen your calls”"
     },
+    "study": {
+      "takeaway": {
+        "zh": "三组评价先给出可信线索，渐变标题再说承诺。让每条短评指向不同的邮件痛点，读者才能区分。",
+        "en": "Three reviews precede the gradient promise. Give each a different email problem so they contribute distinct evidence."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用对话气泡排证言的产品首页",
       "en": "Product homepages that lay testimonials out as speech bubbles"
@@ -4829,6 +6589,17 @@ export const inspirationItems = [
       "zh": "淡粉底：顶部居中的标志，两侧是登录和注册链接 → 一行蓝色下划线链接（Pricing、Features、Paths……和「105,432 people are using Basecamp right now」）→ 一个三分钟导览的小视频卡 → 两行粗黑标题和一句说明 → 六张项目界面截图叠在城市夜景和树林照片上，一句手写字「This is what Basecamp projects look like」→ 两个蓝色按钮 → 一封信：从「Hey there—」到创始人的签名、头像和邮箱",
       "en": "Pale pink ground: a centred logo with sign-in and sign-up links at the sides → a row of blue underlined links (Pricing, Features, Paths… and “105,432 people are using Basecamp right now”) → a small three-minute tour video card → a two-line bold headline and one sentence → six project screenshots laid over city-night and forest photos, with a handwritten “This is what Basecamp projects look like” → two blue buttons → a letter, from “Hey there—” to the founder’s signature, avatar and email address"
     },
+    "study": {
+      "takeaway": {
+        "zh": "登录和注册分列标志两侧，覆盖新老用户。定价入口用文字下划线突出，保留清楚的成本查询路径。",
+        "en": "Login and signup flank the mark for different audiences. Underlined pricing keeps cost research within reach."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用一封信代替功能列表的首页",
       "en": "Homepages that replace the feature list with a letter"
@@ -4851,6 +6622,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一对拇指向上、向下的反馈按钮：灰白胶囊并排，光标按下左边时按钮鼓起、泛出绿色，再松开；按右边时泛出红色，拇指图标跟着轻微翻转；没有文字，只有颜色和弹性",
       "en": "A pair of thumbs-up and thumbs-down feedback buttons: grey-white pills side by side; pressing the left one makes it swell and glow green, then settle; pressing the right one glows red and the thumb icon tilts slightly; no words, only colour and springiness"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "按下时膨胀强调选择，回落后仍需有选中态。让再次点击能够撤回，颜色之外保留图形差异。",
+        "en": "Expansion acknowledges the press. Retain a selected shape after release and let another press undo it."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "反馈按钮的按下反馈",
@@ -4884,6 +6666,17 @@ export const inspirationItems = [
       "zh": "亮绿底：三行深绿、压扁的大写粗体标题 → 两行说明 → 深绿和浅绿两个药丸按钮 → 三张圆角大卡：深绿底的卡片产品、黑底的汇款计算器（输入金额、到账金额、到账时间、费用）、浅蓝底的多币种账户 → 一块更大的绿色圆角面板：「SAVE UP TO 55% COMPARED TO MAJOR BANKS」和一张比较表，Wise 一行绿色高亮，下面是各家银行",
       "en": "Bright green ground: a three-line headline in condensed dark-green uppercase → two lines of copy → a dark and a light green pill button → three big rounded cards: the card product on dark green, a transfer calculator on black (amount, recipient gets, arrival, fees), multi-currency accounts on light blue → an even larger green rounded panel: “SAVE UP TO 55% COMPARED TO MAJOR BANKS” and a comparison table with the Wise row highlighted in green above the banks"
     },
+    "study": {
+      "takeaway": {
+        "zh": "压扁的粗体把长承诺压进有限高度。深浅按钮并排时，用更强对比标出最常见的汇款任务。",
+        "en": "Condensed capitals fit a long promise into a shallow area. Give the common transfer action the stronger contrast."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "单一品牌色和压扁大写字的金融首页",
       "en": "Fintech homepages built on one brand colour and condensed caps"
@@ -4906,6 +6699,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "白底窄栏，全部左对齐：一个星号标志 → 「Are.na is」后面接 a、b、c 三条定义，c 只是一个加号 → 一句带「15 years and 96 days」的说明 → 深蓝「Sign up」和灰色「Download the app」→ 一条细线 → 「How it works」：一张频道页截图和一部手机，右侧 Capture、Arrange、Search、Connect、Network 的竖排步骤 → 「No ads, no personalized recommendations」三段正文 → 一张带图片、引文和 PDF 的块级示例",
       "en": "A narrow white column, everything left-aligned: an asterisk mark → “Are.na is” followed by definitions a, b and c, where c is just a plus sign → one sentence with “15 years and 96 days” in it → a navy “Sign up” and a grey “Download the app” → a hairline → “How it works”: a channel-page screenshot and a phone, with Capture, Arrange, Search, Connect and Network as a vertical step list on the right → “No ads, no personalized recommendations” in three paragraphs → a block example with an image, a quotation and a PDF"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "a、b、c 把抽象定义拆成可以逐项读的句子。让每项从同一列起笔，留白就能替代卡片边框。",
+        "en": "Lettered clauses break a definition into parts. Align their starts so whitespace alone separates them."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "只用一栏文字和细线的产品首页",
@@ -4930,6 +6734,17 @@ export const inspirationItems = [
       "zh": "深绿公告卡「Meet Readwise Books」压在顶部 → 一块杏色渐变的圆角面板：两行衬线标题，「most」是斜体 → 一句说明，关键词黄色高亮 → 黑色药丸按钮 → 平板和手机的应用截图，周围散落着倾斜的高亮卡片 → 三个带彩色图标的步骤：Import Highlights、Review、Remember → 「Revisit your highlights」左文右图：带来源图标的高亮卡堆",
       "en": "A dark green announcement card, “Meet Readwise Books”, pressed against the top → a rounded apricot-gradient panel: a two-line serif headline with “most” in italic → one sentence with the key phrase highlighted yellow → a black pill button → tablet and phone screenshots with tilted highlight cards scattered around → three steps with coloured icons: Import Highlights, Review, Remember → “Revisit your highlights”, text left and a stack of highlight cards with source icons right"
     },
+    "study": {
+      "takeaway": {
+        "zh": "深绿公告和杏色主区分开近期更新与核心服务。收掉公告后，原有标题和入口应仍能独立说明用途。",
+        "en": "Green separates news from the apricot product area. The core heading and action should stand alone after dismissal."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "暖色渐变面板和衬线标题的阅读工具首页",
       "en": "Reading-tool homepages with a warm gradient panel and serif headlines"
@@ -4952,6 +6767,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "米黄底：顶部一个「Dictation / Notetaker」切换和淡紫按钮 → 两行衬线大标题，第二行斜体 → 两行说明 → 淡紫按钮和一行小字 → 一条句子的文字带绕成螺旋，另一条黑色文字带从右侧飘进，中央一个声波胶囊和「Grammar corrected」标签 → 黑色圆角区块的客户标志 → 深绿圆角区块：「4x faster than typing」衬线标题，左边「Keyboard 45 wpm」的空框、右边「Flow 220 wpm」的人物视频和飘动的文字带",
       "en": "Cream ground: a “Dictation / Notetaker” switch and a lilac button on top → a two-line serif headline with the second line italic → two lines of copy → a lilac button and a small line → one sentence as a ribbon of text curled into a spiral, another black ribbon sweeping in from the right, a waveform pill and a “Grammar corrected” tag in the middle → customer logos in a black rounded block → a deep green rounded block: a serif “4x faster than typing”, an empty “Keyboard 45 wpm” frame on the left and a “Flow 220 wpm” portrait video with drifting text ribbons on the right"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "口述和会议记录对应不同场景。切换时一起更新示例输入、结果和按钮文字，让用户知道将开启哪种模式。",
+        "en": "Dictation and meeting notes serve different tasks. Change input, output and action label together with the mode."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "把文字做成飘带的语音产品首页",
@@ -4999,6 +6825,17 @@ export const inspirationItems = [
       "zh": "Codevember 第五天的 three.js 作品「Moss」：深绿背景上一个由石块砌成的不可能三角（致敬 Oscar Reutersvärd），石面长出青苔和小草丛，整组缓缓旋转，角度变化时三角的错位重新接上",
       "en": "Day five of Codevember in three.js, “Moss”: an impossible triangle built from stone blocks on a deep green ground, after Oscar Reutersvärd, with moss and tufts of grass growing on the stones; the whole thing turns slowly and the illusion reconnects as the angle changes"
     },
+    "study": {
+      "takeaway": {
+        "zh": "石缝在某个视角重新接上，形成不可能三角。让旋转在接合点短暂停留，给观众发现错觉的时间。",
+        "en": "Stone seams align at one viewpoint. Pause the rotation there long enough for the impossible triangle to register."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "WebGL 里的材质和视错觉小品",
       "en": "Material and optical-illusion studies in WebGL"
@@ -5031,6 +6868,17 @@ export const inspirationItems = [
       "zh": "米白底，绿色促销条：首屏左半红底「Black Friday came early!」的粗圆体标题和绿色按钮，右半是深绿雪夜里一只装着三罐汽水的购物篮和「50% off」贴纸 → 「Shop our collections」和五个筛选胶囊 → 一排带「Sale」「Out of Stock」贴纸的易拉罐 → 「Why OLIPOP?」天空背景上五罐并排立在冰块上 → 深绿页脚",
       "en": "Off-white ground with a green promo bar: the first screen is split, a red half with a rounded-bold “Black Friday came early!” and a green button, a dark green snowy night on the other half with a shopping basket of three cans and a “50% off” sticker → “Shop our collections” with five filter pills → a row of cans with “Sale” and “Out of Stock” stickers → “Why OLIPOP?” with five cans standing on ice against a sky → a dark green footer"
     },
+    "study": {
+      "takeaway": {
+        "zh": "促销条给条件，红色主区给活动力度。把优惠适用的口味和购买按钮放在一起，减少来回核对。",
+        "en": "The strip states conditions and the red field announces the sale. Pair eligible flavors with the purchase action."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "饮料品牌的插画加产品照首页",
       "en": "Drink-brand homepages that mix illustration with product shots"
@@ -5054,6 +6902,17 @@ export const inspirationItems = [
       "zh": "洋红顶栏和一条滚动的绿色跑马灯 → 一张樱桃汽水的特写照片，中央是白色「prebiotics」字样，右下角一只「click me」的小罐 → 下面是一整面色块瓷砖墙：天空蓝的「sip. play. win.」、橙黄渐变上的易拉罐和「add to cart」、紫底的「SAVE WATER DRINK SODA」、橙底的「LOOKING juicy」、绿底的笑脸、樱桃和根啤的产品照 → 「we're popping up near you」和零售商标志",
       "en": "A magenta top bar and a scrolling green marquee → a close-up photo of cherry soda with “prebiotics” in white across the middle and a small “click me” can bottom right → then a whole wall of colour tiles: “sip. play. win.” on sky blue, a can with “add to cart” on an orange-yellow gradient, “SAVE WATER DRINK SODA” on purple, “LOOKING juicy” on orange, a smiley on green, product photos of cherries and root beer → “we’re popping up near you” with retailer logos"
     },
+    "study": {
+      "takeaway": {
+        "zh": "跑马灯在移动，樱桃特写提供静止参照。把口味名称留在照片上，用户无需等到下一轮滚动。",
+        "en": "The cherry close-up anchors the moving ticker. Keep the flavor on the photo so shoppers never have to wait for a loop."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "瓷砖式色块网格的品牌首页",
       "en": "Brand homepages laid out as a grid of colour tiles"
@@ -5076,6 +6935,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "把个人网站放进一台红色复古一体机的屏幕里：开机进度条之后，米白底的等宽字体菜单（socials、takes、projects、writings、journey、recs，每项带编号）逐项高亮，背景是开满波斯菊的草地",
       "en": "A personal site shown on the screen of a red retro all-in-one computer: after a boot progress bar, a cream monospaced menu (socials, takes, projects, writings, journey, recs, each numbered) highlights item by item, set in a field of cosmos flowers"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "进度条和等宽菜单共同建立开机感。重复访问时允许直接进入菜单，保留机身作为导航边界。",
+        "en": "The progress bar and monospace menu sell the boot sequence. Let returning visitors skip to the menu inside the casing."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "个人主页和作品集的展示与开场动效",
@@ -5173,6 +7043,17 @@ export const inspirationItems = [
       "zh": "研究深色背景下青绿色虹彩透明形体如何持续变形，网点纹理与粉色边缘高光如何营造诡异质感；标语出现后“moon math”被描边框突出，绿色胶囊按钮发光，悬停时顶部出现网点光弧。",
       "en": "Study how a translucent teal iridescent blob keeps morphing on a dark background, with dot-grid texture and pink rim highlights giving it an eerie feel; after the headline appears, 'moon math' gets an outlined highlight box, the green pill CTA glows, and a dotted light arc appears at the top on hover."
     },
+    "study": {
+      "takeaway": {
+        "zh": "粉色边缘描出透明体的外沿，网点提示曲面起伏。暂停在最薄的形态，检查轮廓是否依旧清楚。",
+        "en": "Pink edges define the transparent body and dots reveal curvature. Check the silhouette at its thinnest phase."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "科技品牌落地页首屏",
       "en": "Tech brand landing page hero"
@@ -5206,6 +7087,17 @@ export const inspirationItems = [
       "zh": "研究如何把一本橙色封面的3D书，借助特写的纸页边缘和翻页时的打光，展开成放射状的星形标志，再切到米色底上的平面标志与文字组合。",
       "en": "Study how a 3D book with an orange cover, shown through close-ups of paper edges and lit fanning pages, opens into a radial star mark, then cuts to the flat mark and wordmark on a cream background."
     },
+    "study": {
+      "takeaway": {
+        "zh": "书脊是放射构图的轴心。先让光线扫过单页厚度，再打开扇面，观众能理解密集线条从何而来。",
+        "en": "The spine anchors the fan. Light a single page edge before opening the book to explain the dense radial lines."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "品牌标志动画与片尾标志展示",
       "en": "Brand logo animation and end-card logo reveals"
@@ -5237,6 +7129,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "研究深绿底上的四个白色圆润剪影角色（一个8字形、一个云朵形、一个戴耳机带音符、一个小幽灵），只用两个椭圆眼睛表情，在动画里眨眼、眯眼、轻微晃动，让科技初创品牌显得不那么严肃。",
       "en": "Study four rounded white silhouette characters on deep green (a figure-8 shape, a cloud shape, one wearing headphones with a music note, a small ghost), each given expression only through two oval eyes, blinking, squinting and bobbing slightly in the animation to make a tech startup brand feel less serious."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "四个剪影靠不同外形区分，同样圆润的转角把它们归成一家。缩到单色小图检验耳机和音符。",
+        "en": "Distinct silhouettes share rounded corners. Check whether the headphones and notes survive in a tiny one-colour version."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "科技初创品牌的吉祥物系统与动态标识",
@@ -5270,6 +7173,17 @@ export const inspirationItems = [
       "zh": "研究如何在定稿前把一个由竖条组成的黑白标志放进多种真实场景中检验：不同尺寸的缩小测试、与字标的组合、macOS Dock 深浅色背景下的应用图标、名片、贴纸、3D 立体渲染、动效帧，以及彩色底与重复图案，从而判断标志在每种用途下是否依然清晰可辨。",
       "en": "Study how a black-and-white mark made of vertical bars is checked in many real contexts before it is chosen: shrinking it to small sizes, pairing it with the wordmark, app icons in a macOS dock on light and dark backgrounds, business cards, stickers, 3D renders, motion frames, colored tiles and repeat patterns, to see whether the mark stays readable in each use."
     },
+    "study": {
+      "takeaway": {
+        "zh": "竖条标志缩小时最先丢失的是条间白缝。把最小图标和实际印刷样张并排，再决定要不要减掉一根。",
+        "en": "White gaps close first as bars shrink. Compare the smallest icon with a print proof before dropping a bar."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "新项目的标志筛选与品牌系统验证",
       "en": "Choosing a logo and testing a brand system for a new project"
@@ -5301,6 +7215,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "研究如何把长文档拆成问答卡片图：每张卡片以问题为标题、一句话回答为摘要，点开某行后新卡片从右侧展开，上一层卡片淡出但仍可见，顶部面包屑显示路径，并有方向键、空格、esc 的键盘提示。",
       "en": "Study how a long document becomes a graph of Q&A cards: each card has a question title and a one-sentence answer. Opening a row slides a new card in from the right while the parent card fades but stays visible. A breadcrumb shows the path, and hints show arrow, space and esc keys."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "问题适合搜索，一句话回答适合扫读。展开卡片时保留原问题和文档出处，方便核对答案的上下文。",
+        "en": "Questions support lookup and one-line answers support scanning. Keep the question and source visible on expansion."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "长文档、技术方案和知识库的分层阅读界面",
@@ -5335,6 +7260,17 @@ export const inspirationItems = [
       "zh": "研究 charlota 如何用一个随手搭建的参数化工具探索点阵标志：深蓝圆点排成同心环，用滑块调整环数、每环点数、半径、间距和扭转角度，再把部分点关闭成浅灰，或把相邻圆点连成胶囊形，并把候选方案存为缩略图来比较。",
       "en": "Study how charlota explores dot-based logo marks with a throwaway parametric tool: navy dots set in concentric rings, sliders for ring count, dots per ring, radius, spacing and twist, some dots switched off to pale grey or joined to their neighbours as capsule shapes, and saved versions kept as thumbnails to compare."
     },
+    "study": {
+      "takeaway": {
+        "zh": "参数工具的价值在于隔离变量。固定点阵轮廓，只调间距或半径，把相邻结果并排比较。",
+        "en": "Hold the dot pattern fixed and vary spacing or radius alone. Neighboring outputs make the parameter’s effect visible."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "品牌标志早期探索与生成式标志系统",
       "en": "Early logo exploration and generative identity systems"
@@ -5366,6 +7302,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "研究一个黑白网格里的多种标志动画测试：“SUPER Every MOMENT”标语在椭圆括号中重新排列、收缩，括号打开露出图片，再变成圆环并组成 oppo 字标。每个变体对比都很克制，只靠时序和图形变化区分。",
       "en": "Study a black-and-white grid of logo animation tests. In each, the \"SUPER Every MOMENT\" tagline rearranges and shrinks inside oval brackets, the brackets open to reveal photos, then close into rings that form the oppo wordmark. Each variant uses minimal contrast and differs only in timing and shape."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "黑白网格消除了颜色干扰。让不同动画从同一静止标志起步，才能比较运动方向带来的性格差异。",
+        "en": "A monochrome grid removes colour bias. Start every motion test on the same mark to compare direction and character."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "品牌标志动画与片尾定版",
@@ -5423,6 +7370,17 @@ export const inspirationItems = [
       "zh": "极简单栏个人站：页眉为姓名与“Founder & Designer”，右侧绿点“Available” → 大号自我介绍，smalltribe 与 tribehouse 用波浪下划线标出链接 → “Now”小节写当前在 SUNRISE 的工作 → “Companies”两张浅灰卡片并排放置标志 → “Alongside, I build my own products”列出四个产品链接 → “Projects”中的 Sonoir 应用界面卡片，另一张卡片从右缘露出 → “Services”编号手风琴列表 01–04 → “Thoughts”",
       "en": "Minimal single-column personal site: header with name, “Founder & Designer” and a green-dot “Available” → large intro with squiggle-underlined links to smalltribe and tribehouse → “Now” note on current work at SUNRISE → “Companies” as two pale grey logo cards → “Alongside, I build my own products” with four linked names → “Projects” showing a Sonoir app UI card, with another card peeking in from the right edge → numbered “Services” accordion 01–04 → “Thoughts”"
     },
+    "study": {
+      "takeaway": {
+        "zh": "单栏里绿点很容易成为第一落点。让状态文字和它挨在一起，访客才知道是否适合发起合作。",
+        "en": "A green dot attracts attention in a single column. Pair it with explicit availability so visitors know when to reach out."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "设计师或独立创始人的极简作品集与服务页",
       "en": "Minimal portfolio and services page for a designer or solo founder"
@@ -5479,6 +7437,17 @@ export const inspirationItems = [
       "zh": "深色背景配荧光绿胶囊导航 → 大号细体标题\"Lyric video maker for Mac and Windows.\"，下方主按钮\"Buy Clips $59\"与次按钮\"Try it free\" → 薰衣草田实景中嵌入应用窗口，演示从\"Drop your song\"开始，依次出现片段缩略图和歌词面板，附\"Play with sound\"按钮 → 五个竖版成片排成一行，黄色粗体单词叠在人像上，分别标注 Verse 1、Pre、Chorus、Verse 2、Bridge",
       "en": "Dark page with lime pill nav → large thin headline \"Lyric video maker for Mac and Windows.\" over a lime \"Buy Clips $59\" and a grey \"Try it free\" → app window set in a lavender-field scene, its demo starting on \"Drop your song\" and moving on to clip thumbnails and a lyrics panel, with a \"Play with sound\" button → row of five vertical clips with bold yellow words over a portrait, labeled Verse 1, Pre, Chorus, Verse 2, Bridge"
     },
+    "study": {
+      "takeaway": {
+        "zh": "在实景里展示拖入歌曲，再把成片排成一行，输入和输出就能对上。试听应由用户主动开启。",
+        "en": "Dragging in a song and lining up finished clips connects input with output. Let the visitor opt into sound."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "桌面创意软件落地页与产品演示",
       "en": "Desktop creative-app landing pages and product demos"
@@ -5502,6 +7471,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "超大字号“KEVIN HIPKE”分列两侧，中间夹着胶囊导航（Index/About/Research/Store）→ 黑白人像大图 → 粗体宣言“Simple at the core. Never simplistic.”，下方是 Design、Creative Direction 等标签胶囊 → 一行本地时间与“LIGHT AT 08:00”的细线信息条 → “INDEX / 01 / SELECTED WORK”编号作品卡片，滚动时卡片缩小并错落排布（Kia、Gaggenau 等），全程以深色为底",
       "en": "Oversized \"KEVIN HIPKE\" split across the top, with a pill nav (Index/About/Research/Store) sitting between the two words → large black-and-white portrait → bold manifesto \"Simple at the core. Never simplistic.\" above pill tags like Design and Creative Direction → a thin status line showing local time and \"LIGHT AT 08:00\" → \"INDEX / 01 / SELECTED WORK\" numbered cards that shrink into a staggered grid on scroll (Kia, Gaggenau), all on a dark background"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "姓名从两侧包住导航，中心成为操作区。小屏先让姓名换行，保住胶囊链接之间的间距。",
+        "en": "The split name frames a central control area. Wrap the name first on small screens to protect spacing between links."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "设计师作品集与创意总监个人网站",
@@ -5527,6 +7507,17 @@ export const inspirationItems = [
       "zh": "极简白底，仅一行粗体宣言\"OPENINGHOURS is for the dreamers.\"与右上导航\"Work Research About\" → 滚动时宣言逐句替换为\"Those who see the world as it coul…\"\"Together, we craft brands and digital products worth…\"，导航收缩为\"Work\" → 下方案例卡片错落不对称排布，配小号标题如\"Launching a browser revolution with Opera\"\"Moving teamwork forward with Huddly\"，大面积留白衬托作品图。",
       "en": "Stark white page with one bold line, \"OPENINGHOURS is for the dreamers.\", and nav \"Work Research About\" → on scroll the line swaps to \"Those who see the world as it coul…\" then \"Together, we craft brands and digital products worth…\" while nav shrinks to \"Work\" → asymmetric, staggered case cards with small captions like \"Launching a browser revolution with Opera\" and \"Moving teamwork forward with Huddly\", generous whitespace."
     },
+    "study": {
+      "takeaway": {
+        "zh": "逐句替换让宣言有朗读节奏。保留右上导航，已经明确目的的访客可以直接看作品。",
+        "en": "Replacing one line at a time gives the statement cadence. Persistent navigation lets visitors go straight to work."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "设计工作室作品集首页与滚动叙事",
       "en": "Design studio portfolio homepages with scroll-driven statements"
@@ -5550,6 +7541,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "紫色新闻条与导航 → 超粗无衬线大标题\"SHOW & SELL MORE FURNITURE\"，配一句说明和紫色胶囊按钮\"Start building your catalog\" → \"Trusted by 100+ furniture teams\"浅色 logo 条 → 四张高饱和色块卡片（STUDIO、CATALOG、AI SEARCH、DAM），家具抠图放在有机形状里 → \"FASTER LAUNCHES. MORE SALES\"粉彩数据卡：\"+30%\"\"~50%\"\"10/10\" → 编号功能列表配产品界面截图。右侧悬浮的\"Book your demo\"表单遮住了第三屏一角。",
       "en": "Purple news bar and nav → heavy black display headline \"SHOW & SELL MORE FURNITURE\" with a one-line pitch and purple pill \"Start building your catalog\" → pale \"Trusted by 100+ furniture teams\" logo strip → four bold color-block cards (STUDIO, CATALOG, AI SEARCH, DAM) with furniture cut-outs in organic shapes → \"FASTER LAUNCHES. MORE SALES\" pastel stat cards \"+30%\", \"~50%\", \"10/10\" → numbered feature list beside a product UI screenshot."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "粗标题指向家具销售，新闻条给出近期变化。用一件商品从目录到展示的过程说明工具实际节省哪一步。",
+        "en": "The headline promises furniture sales. Trace one item from catalogue to display to show which step the tool saves."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "面向垂直行业的 B2B SaaS 落地页",
@@ -5598,6 +7600,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "两列错落的电影剧照网格，右侧固定信息栏写着“Daniel Vignal Director of Photography”，配“Work · About · Photo”导航和“All · Commercial · Music Video · Narrative”筛选 → 向下滚动时，左侧竖排大字显示项目与合作者（如“Orebella Elizaveta Porodina”“La Pistola Ramez Silyan”），黑色与灰色字重区分 → 图片高低不一，形成节奏，留白克制。",
       "en": "Staggered two-column grid of film stills; a fixed right rail reads \"Daniel Vignal Director of Photography\" with \"Work About Photo\" nav and \"All · Commercial · Music Video · Narrative\" filters → on scroll, a vertical left-edge label names the project and collaborator (\"Orebella Elizaveta Porodina\", \"La Pistola Ramez Silyan\") in black vs grey → mixed image heights set rhythm amid restrained whitespace."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "剧照错落适合比较镜头，固定栏适合核对署名。当前片名应跟着主要可见剧照更新，避免认错作品。",
+        "en": "Staggered stills invite comparison. Tie the fixed credits to the dominant frame so visitors can identify its film."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "摄影师、导演作品集的图片网格与固定侧栏",
@@ -5656,6 +7669,17 @@ export const inspirationItems = [
       "zh": "全宽 3D 柔光场景主视觉 → 底部大字号姓名“Gleb Kuznetsov”配标语“Technology should be a natural extension of your mind.”（红色句点点缀）及右侧职位与“Play reel, 1:15” → “The shift”章节：黑灰渐隐大标题“For decades, people learned the language of machines.”配白色胶囊内的手机渲染 → “Natural OS / An AI-driven operating system”项目区：深色手机图上叠加对话卡片（“Dinner for two on Friday. Somewhere quiet.”→“20:00 Ginza”，Change/Confirm 按钮）",
       "en": "Full-bleed soft-lit 3D hero → oversized \"Gleb Kuznetsov\" with tagline \"Technology should be a natural extension of your mind.\" (red period), titles and \"Play reel, 1:15\" at right → \"The shift\": fading headline \"For decades, people learned the language of machines.\" beside a phone in a white capsule → \"Natural OS\" case: phone shot overlaid with chat cards (\"Dinner for two on Friday…\" → \"20:00 Ginza\", Change/Confirm)"
     },
+    "study": {
+      "takeaway": {
+        "zh": "柔光场景先展示材质能力，底部署名给作品归属。让姓名占据低细节区域，别挡住反射最丰富的部分。",
+        "en": "Soft light demonstrates material work. Set the name in a quiet area to preserve the most informative reflections."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "设计师作品集、AI 产品概念展示",
       "en": "Designer portfolios and AI product concept showcases"
@@ -5679,6 +7703,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "黑底大号细体标题“DJing, reinvented. Live, free, on your Mac.”，下方是全宽像素点阵波形，叠着 Deck A“124.00”、Key“8A”、剩余“-3:39”读数，配橙色“Download for Mac”按钮 → 滚动的功能条（“Live stems on any track”“USB sticks ready for CDJs”）→ “01 Why Solea”宣言，文字随滚动逐渐变亮，“orange”一词标成橙色 → “02 Perform”：“Your set. Nothing else.”，配带倾斜透视的完整应用界面",
       "en": "Black hero with a large thin headline, \"DJing, reinvented. Live, free, on your Mac.\", over full-width pixel-dot waveforms with Deck A \"124.00\", Key \"8A\" and \"-3:39\" readouts, plus an orange \"Download for Mac\" button → scrolling feature strip (\"Live stems on any track\", \"USB sticks ready for CDJs\") → \"01 Why Solea\" statement that brightens as you scroll, with \"orange\" set in orange → \"02 Perform\": \"Your set. Nothing else.\" above a tilted full app UI"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "细体大字把节奏放慢，适合接一段节拍鲜明的现场演示。播放之前先标清声音开关和控制位置。",
+        "en": "Light display type creates a pause before a rhythmic demo. Identify sound controls before playback."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "音频/创意工具类产品落地页，单一强调色",
@@ -5736,6 +7771,17 @@ export const inspirationItems = [
       "zh": "一段循环的动图，八个 App 图标一个接一个换上来，每个都是一只只有两点眼睛的小角色：浅蓝渐变里鼓起的一团、黑底上彩虹色的炸毛球、紫色底上的小幽灵、荧光绿底上带速度线的白色刺团、蓝底上咧嘴笑的纸片、白底上紫色的软团、蓝底上像云又像花的白色笑脸、红底上一滴带尖角的白色水滴。每个角色只用一个外形加两点眼睛就有了表情，底色、渐变和阴影按 iOS 图标的圆角方块做。作者 Dmitri 是图标设计师，这是作者置顶的帖子；@morrre_dsgn 转发过作者的作品。",
       "en": "A looping animation that swaps through eight app icons, each a small character with nothing but two dot eyes: a soft blob rising out of a light-blue gradient, a rainbow spiky puff on black, a little ghost on purple, a white spiky burst with speed lines on neon green, a grinning card on blue, a lilac squish on white, a white cloud-like flower smiling on blue, and a white pointed droplet on red. Each character gets its expression from a single silhouette plus two dots, set in an iOS rounded square with its own ground, gradient and shadow. Dmitri is an icon designer and this is the pinned post on that account; @morrre_dsgn has shared the work."
     },
+    "study": {
+      "takeaway": {
+        "zh": "两点眼睛是八个图标之间的共同坐标。切换时对齐视线高度，角色变形也像同一个系列。",
+        "en": "Two eyes connect eight icons. Align their gaze across cuts so different characters still feel related."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用一个外形加两点眼睛给图标一个性格",
       "en": "Giving an icon a personality with one silhouette and two dot eyes"
@@ -5767,6 +7813,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一段 5 秒的方形视频，每一帧换一个 App 图标，放在和它配色一致的整幅背景上：一半是脸一半是骷髅的卡通头像、深蓝发光方块里的两只眼睛、绿色原子轨道围着的发光图标、红白条纹遮阳篷下张大嘴的方脸、一片绿色的抽象字形、黑底上的线框多面体、横条绿色里的半圆、粉色底上的黑色小怪兽。帖子另外三张图把这些图标整理成「吉祥物」和「图标」两组网格，排进 iPhone 主屏幕，再单独放大一只黑白的刺猬角色。作者 Moon 是产品和品牌设计师，@morrre_dsgn 转发过作者的作品。",
       "en": "A 5-second square video that changes app icon every frame, each on a full background in its own colours: a cartoon head that is half face and half skull, two eyes in a glowing dark-blue square, a glowing icon ringed by green atom orbits, a wide-mouthed square face under a red-and-white awning, an abstract green glyph, a wireframe polyhedron on black, a half circle in bands of green, and a small black monster on pink. Three more images in the post sort the icons into “mascot” and “icon” grids, place them on an iPhone home screen, and zoom in on a black-and-white hedgehog character. Moon is a product and brand designer; @morrre_dsgn has shared the work."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "图标与底色一起变化时容易失去参照。固定图标的尺寸和中心，让人专注比较轮廓。",
+        "en": "With backgrounds changing too, lock icon size and center to make silhouette differences visible."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "给每个图标配一整幅同色背景，单独看和放进主屏幕都成立",
@@ -5800,6 +7857,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "给 Claude 参考，让它出 10 个设计放进一个 artifact，再挑最好的。录屏里是同一个记日子 App 的十个方案，如一笔画、一窗一天的楼。提示词见后续帖子。",
       "en": "Give Claude references, ask for ten designs in an artifact, pick the winner. The recording shows ten takes on one day-logging app, such as a day in one line or a window per day. The prompt is in the follow-up post."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "让十个方案展示同一天的数据，才看得出一笔画和窗格各自怎样表达时间。挑选时再试跨月和漏记。",
+        "en": "Use the same date across all ten designs to compare the stroke and window metaphors. Test missing days and month boundaries."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "十个方向并排挑，比反复改一个快",
@@ -5857,6 +7925,17 @@ export const inspirationItems = [
       "zh": "首屏：深绿光影中的3D基座上悬浮着压印叶形标志的黑色肥料片，左上大标题\"Fertilizer, Reinvented.\"，右下\"For Your Crops. For the Planet.\"与描边按钮\"EXPLORE PRODUCTS\" → 深色条带陈列媒体与投资方标志 → 左右分屏：左侧玉米特写，右侧米色底上的绿色大字数据\"67% of nitrogen applied to cereals never reaches the crop.\"，附文献出处和线描作物插画 → 浅绿渐变屏提问\"How much could you grow — if nothing was wasted?\"，产品片居中，右下\"We found a better way\"引出CROPTAB™。",
       "en": "Hero: a dark tablet embossed with the leaf logo floats over 3D plinths in moody green light, with \"Fertilizer, Reinvented.\" top left and \"For Your Crops. For the Planet.\" plus an outlined \"EXPLORE PRODUCTS\" button bottom right → dark strip of press and investor logos → split screen: macro corn photo beside a cream panel with \"67% of nitrogen applied to cereals never reaches the crop.\", a cited source and line-art plant → soft green screen asks \"How much could you grow — if nothing was wasted?\", tablet centred, \"We found a better way\" introduces CROPTAB™."
     },
+    "study": {
+      "takeaway": {
+        "zh": "黑色肥料片悬在基座上，侧光让叶形压印可读。接一张手持或入土画面，可以补足真实尺度。",
+        "en": "Side light reveals the embossed leaf on the tablet. A hand or soil context can establish scale after the pedestal shot."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "实体产品发布页、农业与气候科技品牌的产品叙事",
       "en": "Physical product launches and agri or climate-tech brand storytelling"
@@ -5881,6 +7960,17 @@ export const inspirationItems = [
       "zh": "近黑色首屏：左上 \"PSYCHOACTIVE®\"，右侧等宽小字 \"CREATIVE WEB AGENCY FOR AMBITIOUS BRANDS\"，配大字 \"redefine\" 和描边胶囊按钮 \"START A PROJECT\"；中间横线标出坐标 \"-41.2925°\" / \"174.7783°\"，线上嵌一个带角点的小视频窗，标着 \"PLAY REEL\" 和秒数；左下是轮换的大字组合 \"Imagine scale\"、\"Venture shape\"，文字带乱码切换效果 → 继续滚动，小视频窗放大成圆角的全宽彩色流体视频，中间是 \"PLAY REEL\" 播放控件和 \"01:07 SEC\"",
       "en": "Near-black hero: \"PSYCHOACTIVE®\" top left; on the right, small mono text \"CREATIVE WEB AGENCY FOR AMBITIOUS BRANDS\" over a big word, \"redefine\", and an outlined pill button, \"START A PROJECT\". A thin line across the middle shows the coordinates \"-41.2925°\" / \"174.7783°\" and holds a small video window with corner marks, \"PLAY REEL\" and a seconds count. Bottom left, big word pairs rotate (\"Imagine scale\", \"Venture shape\") with a scrambled-text swap → on scroll, the video grows into a wide, rounded fluid-colour reel with \"PLAY REEL\" and \"01:07 SEC\""
     },
+    "study": {
+      "takeaway": {
+        "zh": "坐标横线固定视频窗的位置，四角标记暗示可进入。播放和发起项目是两种动作，入口保持分离。",
+        "en": "Coordinates locate the reel and corner marks suggest expansion. Keep playback separate from starting a project."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "工作室或代理公司首屏：滚动时展开作品视频",
       "en": "Studio or agency hero that expands a showreel on scroll"
@@ -5904,6 +7994,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "首屏左侧衬线体问句“Your company has evolved, but your brand hasn't?”，搭配下划线链接“We should talk.”，右侧是粗黑无衬线大标题，下方有 ENG/POL/CZE 胶囊标签和 Red Dot、Awwwards 奖项 → “Selected work”板块，每个项目先写一行成果说明，再接三联图片 → NETCRAFT SOLUTIONS 用条纹标志、FAQ 屏幕样机和团队合影 → OH MY BEAN 用云朵插画包装，图上悬浮“CASE STUDY”贴纸 → FOXDELI 是紫色品牌板，配“92% OF CUSTOMERS WON'T SHOP”海报。",
       "en": "Hero pairs a serif question, \"Your company has evolved, but your brand hasn't?\", and the underlined link \"We should talk.\" with a heavy sans headline, ENG/POL/CZE pill tags and Red Dot and Awwwards credits → \"Selected work\": each project gets a one-line result blurb above a three-image row → NETCRAFT SOLUTIONS: striped mark, FAQ screen mockup, team photo → OH MY BEAN: cloud-illustration packaging with a floating \"CASE STUDY\" sticker → FOXDELI: purple brand board and a \"92% OF CUSTOMERS WON'T SHOP\" poster."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "问句让潜在客户先识别自己的处境，下划线短句顺势邀请联系。把行业奖项放在第二层，避免打断问答。",
+        "en": "A question invites self-recognition and the underlined reply opens contact. Keep awards secondary to preserve the exchange."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "设计工作室作品集首页，以成果说明配三联图展示项目",
@@ -5953,6 +8054,17 @@ export const inspirationItems = [
       "zh": "全宽字标「Netcraft Solutions」，S 由像素块拼成 → 大写标语「CYBERSECURITY & NETWORK ARCHITECTURE THAT OUTSMARTS COMPLEXITY」配等宽正文，奶油色条纹线图像网络走线般错位重排 → 奶油底「WHY COMPANIES CHOOSE」五栏 USP，每栏带「1://B-FD」式编号 → 客户与技术 logo 网格 → 深蓝「OUR SERVICES」编号列表，每项配一幅条纹图形。全程网格线外露，珊瑚色按钮是唯一强调色。",
       "en": "Full-width wordmark 'Netcraft Solutions' with a pixel-block S → caps tagline 'CYBERSECURITY & NETWORK ARCHITECTURE THAT OUTSMARTS COMPLEXITY' over mono body text, with cream striped line art shifting like routed cables → cream 'WHY COMPANIES CHOOSE' row of five USPs, each tagged '1://B-FD' style → client and technology logo grid → blue 'OUR SERVICES' numbered list, each with its own stripe graphic. Grid lines stay visible; coral buttons are the only accent."
     },
+    "study": {
+      "takeaway": {
+        "zh": "字标里的像素和后面的线路图共用直角转折。用同一套网格约束线宽和间距，技术图就延续了品牌。",
+        "en": "The pixel letter and wiring share right angles. A common grid for thickness and spacing extends the mark into diagrams."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "B2B 技术服务、基础设施与安全类官网",
       "en": "B2B tech services, infrastructure and security sites"
@@ -5976,6 +8088,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "首屏：3D角色的头部是一条弧形作品带，展示Generator、Resonator、Autor等项目 → 滚动后作品带缩小，露出完整角色和“Small studio. Serious systems.”、大标题“I make Identity systems for growing brands.”及说明文案 → 第三屏换成蓝色渐变网格面板，标题“A mark, a language and the rules behind them, built as one.”，右上角为SPRINT、EXECUTION、ALWAYS ON三张服务卡片。导航栏始终显示实时时钟“CPH”和“Schedule a call”。",
       "en": "Hero: a 3D character whose head is a curved band of client work (Generator, Resonator, Autor) → on scroll the band shrinks to reveal the full figure, 'Small studio. Serious systems.' and 'I make Identity systems for growing brands.' → a blue gradient grid panel: 'A mark, a language and the rules behind them, built as one.' with SPRINT / EXECUTION / ALWAYS ON cards. The nav keeps a live 'CPH' clock and 'Schedule a call'."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "弧形作品带既是角色轮廓也是项目目录。缩小到全身时保留当前项目的标记，读者就能跟上镜头。",
+        "en": "The curved strip doubles as character and catalogue. Mark the current project as the view pulls back."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "设计工作室作品集首屏、带人物形象的品牌开场",
@@ -6520,6 +8643,17 @@ export const inspirationItems = [
       "zh": "首屏：黑白混凝土建筑摄影上，绿色和洋红方块各放一个楔形衬线字母，D 横躺、A 直立，D-A-D-A 沿对角线逐格下行出画；右上角衬线导航，「Billets」是紫色锯齿边的黄色票签 → 第二屏：方块走完，接主要合作伙伴 BARIL，大号衬线「De retour en 2027」「4415 St-Antoine O.」，细线分隔 → 第三屏：深灰底上蓝色与珊瑚红色块交叠，「DADA c'est quoi ?」和三行衬线宣言「Une expérience à habiter.」",
       "en": "Screen 1: over black-and-white photos of concrete architecture, green and magenta tiles each hold one wedge-serif letter, the D lying on its side and the A upright, and D-A-D-A steps down diagonally out of frame; serif nav top right, with 'Billets' as a yellow ticket label with a violet zigzag edge → Screen 2: the tiles end, then partner BARIL and big serif 'De retour en 2027' and '4415 St-Antoine O.' between hairline rules → Screen 3: overlapping blue and coral blocks on dark grey, 'DADA c'est quoi ?' and a three-line serif manifesto, 'Une expérience à habiter.'"
     },
+    "study": {
+      "takeaway": {
+        "zh": "字母横竖交替让静止建筑有了节拍。用方块边线对齐建筑结构，旋转后的字仍有稳定支点。",
+        "en": "Alternating letter angles animate the still architecture. Align tile edges to the building to ground rotated type."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "活动/展览首屏：把字标拆成沿对角线下行的彩色方块，压在建筑摄影上",
       "en": "Event or exhibition heroes: a wordmark split into colour tiles stepping diagonally over architectural photography"
@@ -6736,6 +8870,17 @@ export const inspirationItems = [
       "zh": "「KOMETA」与一句「We make fonts that AI couldn't invent. Singular. Expressive. Human.」→ 两幅斜阳下的印刷品照片：Attila 字重样张与橙红海报 → 灰字标签「KOMETA  Attila  1.3 Update」引出新版说明 →「KOMETA Retail Collection.」两张大字样张卡，卡下小号「Buy from €80」。",
       "en": "'KOMETA' and one line, 'We make fonts that AI couldn't invent. Singular. Expressive. Human.' → two photographs of print in raking sunlight: an Attila weight specimen and an orange poster → grey tabs 'KOMETA  Attila  1.3 Update' introduce the release → 'KOMETA Retail Collection.' with two big specimen cards, each with a small 'Buy from €80'."
     },
+    "study": {
+      "takeaway": {
+        "zh": "印刷样张把字体的承诺放到有光影和纸纹的环境里检验。紧随样张标明字重，方便从效果回查字体。",
+        "en": "Printed specimens test the type under real light. Label weights beside each sample so people can find the face."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "字体铸造厂官网、字体发布页、以印刷实物展示产品",
       "en": "Type foundry sites, font release pages, showing a product through print"
@@ -6784,6 +8929,17 @@ export const inspirationItems = [
       "zh": "黑底，左上「A piece of inspiration from EY Doberman」→ 杂志在画面中央快速翻页，下方白色衬线标题「A JOURNAL ON HOW TO WOW PEOPLE」→ 同一衬线居中宣言：「This is a design, business and everything in between magazine…」，主题 Audacity，点名 Volvo、Nothing、Vipps 等 → 摊开内页的平拍照片。",
       "en": "Black ground, 'A piece of inspiration from EY Doberman' top left → a magazine riffles open in the centre above the white serif title 'A JOURNAL ON HOW TO WOW PEOPLE' → the same serif, centred: 'This is a design, business and everything in between magazine…', on the theme of Audacity, naming Volvo, Nothing, Vipps and others → an open spread photographed flat."
     },
+    "study": {
+      "takeaway": {
+        "zh": "快速翻页先展示杂志的密度，停在衬线宣言时再让人阅读。给想细看的人留下静止跨页。",
+        "en": "A fast flip conveys density before the serif statement slows the pace. Offer a stationary spread for inspection."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "印刷杂志与书籍的产品页、代理商出版物推广",
       "en": "Product pages for print magazines and books, agency publications"
@@ -6807,6 +8963,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "米白底，正中字距拉开的衬线名字「PHILIPP HAFNER」，左上 FILM / PHOTO、右上 INFO → 页面中部一条横向电影剧照胶片带，下方小号大写「SELECTED WORKS」→ 滚动时胶片带横移，移到中央的那一帧放大成带「PLAY」的画面，下方换成片名与类型「WALLS AND WAVES / NARRATIVE」「BEFORE YOU LEAVE / NARRATIVE」。整页只有剧照和几行小字。",
       "en": "Off-white ground, a letterspaced serif 'PHILIPP HAFNER' centred, FILM / PHOTO top left, INFO top right → a horizontal strip of film stills across the middle, small caps 'SELECTED WORKS' below → scrolling slides the strip sideways; the still that reaches the centre grows into a larger frame marked 'PLAY', and the caption becomes its title and genre, 'WALLS AND WAVES / NARRATIVE', 'BEFORE YOU LEAVE / NARRATIVE'. Nothing on the page but stills and a few lines of small type."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "横向胶片带给作品等量的预览空间，分开的姓名让出画面中心。选中后就近显示片名，减少视线往返。",
+        "en": "A filmstrip gives projects equal preview space. Show the selected title nearby to limit eye travel."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "导演与摄影师作品集、视频作品列表",
@@ -6832,6 +8999,17 @@ export const inspirationItems = [
       "zh": "米白底中央一张小图，滚动后放大成全宽视频：车窗前方的澳洲内陆土路 → 浅灰底六栏网格，等宽字体的项目说明本身占一格，按帧号编排：「1.1–1.4 VIEL OBSCURA Photography, Motion — documents the 2025 filling of Kati Thanda – Lake Eyre」、「2.1–2.4 TRAVEL ASSOCIATES」、「3.1–3.3 OWN THE UNKNOWN」、「4.1–4.4 GULF COUNTRY」、「5.1–5.7 BUSH」→ 其余格子是对应照片：湖面航拍、水下潜水者、牛仔剪影、老人肖像。",
       "en": "A small image in the middle of an off-white screen grows on scroll into a full-width film: an outback dirt road through a car windscreen → a six-column grid on light grey where each project's mono caption takes one cell, numbered by frame range: '1.1–1.4 VIEL OBSCURA Photography, Motion — documents the 2025 filling of Kati Thanda – Lake Eyre', '2.1–2.4 TRAVEL ASSOCIATES', '3.1–3.3 OWN THE UNKNOWN', '4.1–4.4 GULF COUNTRY', '5.1–5.7 BUSH' → the other cells hold the photographs: aerial lake views, a free diver, a horse rider in silhouette, a stockman's portrait."
     },
+    "study": {
+      "takeaway": {
+        "zh": "小图扩展成全宽时，车窗视点自然变成观看入口。保持道路消失点稳定，放大才有向前走的感觉。",
+        "en": "Keep the road’s vanishing point fixed as the thumbnail expands. The windshield then feels like a way into the scene."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "摄影师作品索引、纪实项目归档页",
       "en": "Photographer indexes, documentary project archives"
@@ -6855,6 +9033,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "近黑底，左上表盘图标与「THE BLACK DIAL」，右上 ABOUT → 一整屏 112 张缩略图排成网格：手表、威士忌瓶、相机与器材 → 底部左侧筛选「WATCHES / STILL LIFE / GEAR」，右侧计数「112 IMAGES」→ 选中 WATCHES 后其余图片变暗，计数变为「46 / 72」；指针下的图片像放大镜一样膨胀，周围几张随之变大，中央出现「VIEW」。页面本身不滚动。",
       "en": "Near-black ground, a dial icon and 'THE BLACK DIAL' top left, ABOUT top right → one screen of 112 thumbnails in a grid: watches, whisky bottles, cameras and kit → filters 'WATCHES / STILL LIFE / GEAR' bottom left and a '112 IMAGES' count bottom right → with WATCHES chosen the other tiles dim and the count reads '46 / 72'; the tile under the pointer swells like a magnifier, its neighbours grow with it, and 'VIEW' appears. The page itself does not scroll."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "密集网格让人先看出作品分布。单张放大后要记住原格的位置，否则在上百张图里很难接着看。",
+        "en": "A dense grid reveals the range. Restore the original cell after enlargement so browsing can resume among hundreds of images."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "产品摄影作品集、大型图片档案的单屏浏览",
@@ -6880,6 +9069,17 @@ export const inspirationItems = [
       "zh": "黑屏上散布白点与各语言的「团队」：Equipo、Squadra、команда、Ομάδα、팀……像星图 → 白底衬线宣言「We perceive architecture as a deeply collaborative process…」，句中嵌灰色小标签「See Also · Work」→ 影棚灯下的团队合影 →「Team」：六人抠像半身像与职责，下列全部「other collaborators」。",
       "en": "A black screen scattered with dots and the word for team in many languages, Equipo, Squadra, команда, Ομάδα, 팀, like a star map → on white, a serif manifesto 'We perceive architecture as a deeply collaborative process…' with small grey tags 'See Also · Work' inside the sentence → group photos under studio lights → 'Team': six cut-out busts with roles, then every 'other collaborator'."
     },
+    "study": {
+      "takeaway": {
+        "zh": "多种语言共享一个词义，白点统一了不同文字的视觉重量。短词和长词都要留出独立可点的空间。",
+        "en": "Dots give different scripts a shared visual weight. Reserve distinct targets for both long and short translations."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "建筑与设计事务所的关于页、团队页、强调协作的工作室官网",
       "en": "About and team pages for architecture and design practices, collaborative studios"
@@ -6903,6 +9103,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "分割首屏：左边吊灯下的餐厅与字标「In Common With」，右边工坊里的玻璃工匠，一句「Old-world craft reimagined for contemporary spaces.」→「Our Catalog」横向卡片「Floor Lamps⁵」「Surface Mounts⁵⁰」「Chandeliers³」，悬停变酒红 → 深绿底「Murano Glass Up Down Sconce」，旁栏斜体写 goti de fornasa 等工艺，配「From $2,750.00」。",
       "en": "A split hero: a dining room under a pendant with the wordmark 'In Common With', a glassmaker in the workshop beside it, and 'Old-world craft reimagined for contemporary spaces.' → 'Our Catalog' cards 'Floor Lamps⁵', 'Surface Mounts⁵⁰', 'Chandeliers³', turning oxblood on hover → the 'Murano Glass Up Down Sconce' on dark green, a side column naming techniques such as goti de fornasa in italics, 'From $2,750.00'."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "餐厅讲使用结果，工坊讲制作过程。两张照片里若能找到同一盏灯，读者便能把工艺和成品对应起来。",
+        "en": "The restaurant shows use and the workshop shows process. Repeating a lamp in both images connects craft to outcome."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "家居与灯具电商、手工艺品牌的商品与系列页",
@@ -6952,6 +9163,17 @@ export const inspirationItems = [
       "zh": "整屏播放影片片段：舞蹈教室里的足球少年、船舱里倚栏的男人、黑底中的头盔人物 → 左侧项目列表像滚筒随滚动转动，两端渐隐，当前项亮白（「Magliano: Magliano」「Prada: Cass」）→ 右侧显示「Director / Production」署名 → 底部分类「Selected / Branded / Music / Special / Beauty」。",
       "en": "Full-screen film clips: a footballer in a dance studio, a man at a rail in a ship's hold, a helmeted figure on black → the project list on the left turns like a drum as you scroll, fading at both ends, the current title in white ('Magliano: Magliano', 'Prada: Cass') → 'Director / Production' credits on the right → categories 'Selected / Branded / Music / Special / Beauty' at the bottom."
     },
+    "study": {
+      "takeaway": {
+        "zh": "滚筒列表把当前片名移到亮区，署名落在另一侧。片名与署名应在同一帧更新，避免换片时错配。",
+        "en": "The reel brings the active title into focus. Update opposite credits on the same frame to avoid mismatches."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "摄影指导与导演作品集、视频作品全屏浏览",
       "en": "Cinematographer and director portfolios, full-screen video reels"
@@ -6975,6 +9197,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "颗粒日落渐变底上巨大窄体字「IMPACT / 2025 / REPORT」，年份装在两个相扣的椭圆里 → 暖灰底超大黑字「A QUICK LOOK AT」，带轻微色差 → 一张折过的信纸升起盖住大字，顶部创始人头像，正文「Reading isn't dead. The panic is mostly vibes…」。左上「Sound on for the best experience」，右上「Introduction」与进度点。",
       "en": "Huge condensed 'IMPACT / 2025 / REPORT' over a grainy sunset gradient, the year inside two linked ovals → giant black 'A QUICK LOOK AT' on warm grey with faint colour fringing → a folded letter rises over the type, the founder's portrait at its head: 'Reading isn't dead. The panic is mostly vibes…'. 'Sound on for the best experience' top left, 'Introduction' and progress dots top right."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "两个椭圆把年份夹在标题中间，年度成了版式的中心。沿用这个位置，读者能快速区分历年报告。",
+        "en": "Interlocking ovals put the year at the center. Reuse that position to distinguish editions at a glance."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "年度报告与影响力报告、创始人信、长篇品牌叙事",
@@ -7024,6 +9257,17 @@ export const inspirationItems = [
       "zh": "首屏是第五大道的街景影片：圣帕特里克大教堂与旁边的楼群，中央小号大写衬线「UNITED FLAGS of FASHION」与「SCROLL」→ 下方是十栏的旗帜网格，每面旗都拍出布料褶皱：「IDAHO」、加州熊旗的改写「CALIFAZTLAN」、「RI 13」、「MOUNTAIN MOMMAS」等 → 顶部细框标签「GRID / STATES / INDEX / MAP / SEARCH」，左上「ABOUT」，右上项目名。",
       "en": "A hero film of Fifth Avenue, St Patrick's Cathedral and the buildings beside it, with small caps serif 'UNITED FLAGS of FASHION' and 'SCROLL' in the centre → a ten-column grid of flags, each shot with real fabric folds: 'IDAHO', a reworked California bear flag 'CALIFAZTLAN', 'RI 13', 'MOUNTAIN MOMMAS' and more → thin framed tabs 'GRID / STATES / INDEX / MAP / SEARCH' on top, 'ABOUT' top left, the project name top right."
     },
+    "study": {
+      "takeaway": {
+        "zh": "街景给旗帜提供实际尺度，风动改变可读面积。把活动名称独立于旗面显示，布料卷起时仍能辨认。",
+        "en": "The street gives flags scale. Keep the event name separate so it remains readable when the cloth folds."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "文化机构项目档案、作品征集展示、多种视图切换的合集页",
       "en": "Archives for cultural institution projects, open-call showcases, collections with several views"
@@ -7047,6 +9291,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "黑白首屏视频：面包师从层架取下面团，三段窄体大字「UNE BOULANGERIE DE QUARTIER / POUR / LE QUARTIER」，底部两个门店按钮 → 整屏亮蓝：手写体旁注、橙色「À PROPOS」标签、大标题「PARISIENS, NOUS AVONS GRANDI EN ALLANT À LA BOULANGERIE TOUS LES JOURS.」与打字机字体的创立故事 → 白线法棍与黄油涂鸦 → 闪光灯拍摄的烤炉与可颂拼贴。",
       "en": "Black-and-white hero film of a baker lifting dough, three condensed lines 'UNE BOULANGERIE DE QUARTIER / POUR / LE QUARTIER' and two shop buttons → bright blue: a handwritten aside, an orange 'À PROPOS' tag, the headline 'PARISIENS, NOUS AVONS GRANDI EN ALLANT À LA BOULANGERIE TOUS LES JOURS.' and the founding story in a typewriter face → white line doodles of a baguette and butter → a flash-lit collage of ovens and croissants."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "黑白影像把注意力放在手和面团上。窄体字可以避开手部动作的路径，留出观察制作过程的窗口。",
+        "en": "Monochrome emphasizes hands and dough. Set condensed lettering clear of the kneading path."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "餐饮与面包店官网、多门店本地商家、手写元素点缀的品牌页",
@@ -7072,6 +9327,17 @@ export const inspirationItems = [
       "zh": "白底深蓝单色：大标题「2020 IS A SONG」与一行打字机字体「A time capsule of music that got us through 2020, as remembered by you.」→ 两段说明与「listen to the playlist」→ 一张长表：SONG TITLE / ARTIST / SUBMITTED BY / LOCATION / FILE UNDER，每行有展开加号和播放三角，如「Free — SAULT — Marisa — NYC — Joy」，FILE UNDER 可筛选。",
       "en": "Dark blue on white only: the title '2020 IS A SONG' and one typewriter line 'A time capsule of music that got us through 2020, as remembered by you.' → two short paragraphs and 'listen to the playlist' → one long table: SONG TITLE / ARTIST / SUBMITTED BY / LOCATION / FILE UNDER, each row with a plus to expand and a play triangle, such as 'Free — SAULT — Marisa — NYC — Joy'; FILE UNDER is a filter."
     },
+    "study": {
+      "takeaway": {
+        "zh": "打字机字体暗示私人记录，播放入口把回忆带回音乐。将投稿者的短句与对应曲目并排，形成时间线索。",
+        "en": "Typewriter captions suggest personal records. Pair each recollection with its track to give the playlist a time context."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用户投稿合集、播放列表与年度回顾页、以表格为主体的编辑型页面",
       "en": "Collections of submissions, playlist and year-in-review pages, editorial pages built on a table"
@@ -7095,6 +9361,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "浅灰底，Afrika Sans 六个字重两栏排开，一只绿底黑点的箭毒蛙趴在字上 →「Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.」配 Learn More / License Now → 「Discover our collection」两栏字体卡：「10Years SMBA WeShow Art」「HANS ULRICH OBRIST」「Ordinary…2017」上又爬着另一只箭毒蛙，每张卡下「X Sans available in N weights」，按钮颜色各不相同。顶部灰色标签导航，Commission 为绿色。",
       "en": "Light grey ground, Afrika Sans in six weights across two columns with a green, black-spotted dart frog sitting on the letters → 'Introducing Afrika Sans and 12 other fonts made for stories, titles and everything in between.' with Learn More / License Now → 'Discover our collection' as two-column font cards: '10Years SMBA WeShow Art', 'HANS ULRICH OBRIST', 'Ordinary…2017' with a second frog crossing it, each captioned 'X Sans available in N weights' with its own button colour. Grey tab nav on top, Commission in green."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "同样的文字并排能比较六种字重，青蛙给样张加入记忆点。至少保留一组完整字母不被遮挡。",
+        "en": "Matching text exposes weight differences. Leave a full set unobstructed by the frog for comparison."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "字体铸造厂首页、需要吉祥物打破目录感的产品列表",
@@ -7120,6 +9397,17 @@ export const inspirationItems = [
       "zh": "整页染成一张专辑封面的颜色（这一次是灰蓝），左上大号无衬线「ALBUM COLORS OF THE YEAR」，右侧「2020」→ 细线框内一句「A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.」→ 框中央是封面「ANNIVERSARY」，上面压着一个同色圆点 → 右侧竖排「REFRESH TO CHANGE COLOR」，左下竖排「© ALBUM COLORS 2020」，右上方形按钮。每次刷新换一张封面与整页颜色。",
       "en": "The whole page tinted with one album cover's colour (slate blue this time), a large sans 'ALBUM COLORS OF THE YEAR' top left and '2020' on the right → in a thin frame, 'A COLLECTION OF 150 ALBUM COVERS TO CELEBRATE THE COLORS IN MUSIC IN 2020.' → the cover 'ANNIVERSARY' in the middle with a flat circle of the same tint over it → 'REFRESH TO CHANGE COLOR' running down the right, '© ALBUM COLORS 2020' down the left, a square button top right. Each reload deals another cover and recolours the page."
     },
+    "study": {
+      "takeaway": {
+        "zh": "封面颜色扩展到整个页面，选中状态有了环境反馈。每次换色都要重新检查标题、年份和细线的可见度。",
+        "en": "Extending cover colour across the page signals selection. Recheck title, year and rule contrast on every change."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "年度盘点与合集页、按图片取色的主题化界面",
       "en": "Year-in-review and collection pages, interfaces themed from an image"
@@ -7143,6 +9431,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "黑底首屏是一片红色光点散布的数据场，下面居中「Instant insights. Durable dashboards.」→ 左对齐的「Instant analytics for any stream of work」，配两块半透明的界面切片：一张可点到单元格的透视表、一张按状态着色的散点图（「Drill down on any data point」「Zoom out to narrow in」）→ 「Combine insights into dashboards」后是一整块仪表盘：红灰堆叠的问题量柱状图、按优先级列出的未关 bug、一个大号「58m」中位分诊时长",
       "en": "A black first screen, a field of scattered red data points, with \"Instant insights. Durable dashboards.\" → left-aligned \"Instant analytics for any stream of work\" with two translucent slices of the interface, a pivot table you can click into one cell and a status-coloured scatter plot (\"Drill down on any data point\", \"Zoom out to narrow in\") → \"Combine insights into dashboards\", then a whole dashboard: red-and-grey stacked bars of issue volume, open bugs by priority, and one big \"58m\" median triage time"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "光点传达数据规模，下面的分析界面解释数据含义。让同一组点逐步归入图表，读者就有了追踪对象。",
+        "en": "The field suggests scale and charts explain meaning. Carry a subset of dots into a chart to make the transition traceable."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "仪表盘和分析功能页：先用数据本身做氛围，再把表格、散点和单个大数字分开讲，每块只回答一个问题",
@@ -7201,6 +9500,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "白底大标题「Get the truth when you travel」，下面两枚奖项（Apple Design Award 获奖、App of the Year 入围）→ 手握 iPhone 显示航线地图和「My Flights」，四周散着「Check in is now open」这样的状态卡，底部一条分段标签 Preflight / At the airport / After landing 切换整屏 → 切到深紫底的「My Flight Passport」：世界地图、454 次航班、93 931 km 等累计数字 → 媒体标志墙 →「See why you’re delayed. Finally!」用闪电夜景配一张「Delayed 30m」的红色状态卡",
       "en": "Big headline on white, \"Get the truth when you travel\", with two awards (Apple Design Award winner, App of the Year finalist) → a hand holding an iPhone with a route map and \"My Flights\", status cards such as \"Check in is now open\" scattered around it, and a segmented row at the bottom, Preflight / At the airport / After landing, that switches the whole screen → the deep-purple \"My Flight Passport\": a world map and running totals such as 454 flights and 93,931 km → a press logo wall → \"See why you’re delayed. Finally!\" over a lightning-lit night scene with a red \"Delayed 30m\" status card"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "手持手机交代看航班的场景，通知在周围补充时间变化。沿行程先后排列提醒，减少同时出现的消息。",
+        "en": "A handheld phone grounds the flight view. Sequence surrounding alerts by journey stage to avoid competing messages."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "移动应用官网：按使用阶段（出发前、在机场、落地后）切换整屏，用真实的状态通知讲功能",
@@ -7317,6 +9627,17 @@ export const inspirationItems = [
       "zh": "米白底上漂着一圈倾斜的小图块（色卡、相片、物件），中间「Find your next art obsession」，标题里嵌一张小图，下面一个搜索框写着「Search for art」和一个黑色「Join Cosmos for free」，右下角是带二维码的应用下载卡 →「Build your world, your way」四张功能卡：按颜色搜（#C0110F）、整理收藏、Hide AI（显示、模糊或隐藏 AI 图片）、以图找图 → 创作者卡片一排带 Follow 按钮，最后是标志墙",
       "en": "A ring of small tilted tiles (colour chips, photos, objects) floats on off-white around \"Find your next art obsession\", with a small image set into the headline, a search field reading \"Search for art\" and a black \"Join Cosmos for free\", and an app card with a QR code bottom right → \"Build your world, your way\": four feature cards, search by colour (#C0110F), organise collections, Hide AI (show, blur or hide AI images) and find similar → a row of creator cards with Follow buttons, then a logo wall"
     },
+    "study": {
+      "takeaway": {
+        "zh": "外围图块让人发现可能喜欢的东西，中心搜索框接住明确意图。别让漂浮图片进入输入框的点击范围。",
+        "en": "Floating samples encourage discovery while the central field supports intent. Keep drifting tiles outside its hit area."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "图片收藏和灵感类产品：首屏只给一个搜索框，功能卡里各放一个最小的界面片段",
       "en": "Products for collecting images and inspiration: one search field on the first screen, and the smallest useful piece of interface inside each feature card"
@@ -7346,6 +9667,17 @@ export const inspirationItems = [
       "zh": "黑底左上一个「Pricing」，下面四列 Free、Basic、Business、Enterprise 平铺，没有卡片边框，只用细线和对勾列出功能，Basic 和 Business 各带一个「Billed yearly」开关，只有 Business 的「Get started」是浅色实心 → 「Trusted by more than 50,000 companies」和一排白色标志 → 对比表：顶部四个方案名吸顶跟随，左列功能名，悬停时整行变亮并弹出说明（如 Pulse），Business 才有的功能用灰叉区分",
       "en": "\"Pricing\" top left on black, then four columns, Free, Basic, Business and Enterprise, laid out flat with no card borders, their features listed with hairlines and ticks; Basic and Business each carry a \"Billed yearly\" toggle, and only Business has a light solid \"Get started\" → \"Trusted by more than 50,000 companies\" with a row of white logos → the comparison table: the four plan names stick to the top as you scroll, features down the left, a hovered row brightens and shows a note (for example Pulse), and grey crosses show which plans lack a feature"
     },
+    "study": {
+      "takeaway": {
+        "zh": "套餐横向排开，纵向读单项权益。把价格、按钮和同类限制对齐，用户能沿一条横线找到升级差别。",
+        "en": "Columns describe plans vertically. Align prices, actions and matching limits so upgrades can be compared across a row."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "定价页：方案列去掉卡片框，只靠对齐和一个实心按钮标出推荐方案；对比表的表头吸顶",
       "en": "Pricing pages: drop the frames around the plan columns, mark the recommended plan with alignment and one solid button, and keep the comparison header sticky"
@@ -7374,6 +9706,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "黑底顶部一道红色斜纹光，居中 Monthly / Yearly 分段开关（Yearly 带「-20%」）→ 三张深色卡：Raycast Free、Raycast Pro+、Teams Pro+；后两张卡里还各有一条 Pro / Plus / Max 的小分段，切换后价格和功能就地变化，中间那张卡更高、按钮是白色 → 每条功能下面一行灰字解释（如 Bring Your Own Key）→ Enterprise 单独一块，左边两列管理功能、右边「Custom Pricing」",
       "en": "Red diagonal streaks of light across the top of a black page, over a centred Monthly / Yearly switch (Yearly marked \"-20%\") → three dark cards, Raycast Free, Raycast Pro+ and Teams Pro+; the last two each hold a small Pro / Plus / Max switch that changes the price and features in place, and the middle card is taller and has a white button → every feature has one grey line of explanation below it (for example Bring Your Own Key) → Enterprise sits in its own block, two columns of admin controls on the left and \"Custom Pricing\" on the right"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "年付折扣和周期切换靠在一起，能提示价格变化的原因。切换后同时写清折算月价和实际扣款周期。",
+        "en": "The discount beside the switch explains the change. Show both the monthly equivalent and actual billing interval."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "档位多的定价页：把子档位做成卡片里的小开关，主卡片数量保持三张",
@@ -7433,6 +9776,17 @@ export const inspirationItems = [
       "zh": "白底左上一条绿色「NEW」提示，大标题「Pick your plan, choose your seats」，下面一排带彩色小图标的产品名，右侧货币选择器 → 四列方案，每个付费方案里再分 Full seat、Dev seat、Collab seat 三行价格，每种席位后面跟一串它包含的产品小图标 →「Choose Professional if you:」这样的适用人群清单 →「Compare all features」：可切换席位类型和「All features / Key features」，按产品分组、每行可展开",
       "en": "A green \"NEW\" notice top left on white, the headline \"Pick your plan, choose your seats\", a row of product names with small coloured icons below and a currency picker on the right → four plan columns; inside each paid plan, three price rows for Full seat, Dev seat and Collab seat, each followed by a row of icons for the products that seat includes → lists of who each plan suits, such as \"Choose Professional if you:\" → \"Compare all features\", with a seat-type picker and an \"All features / Key features\" switch, grouped by product with expandable rows"
     },
+    "study": {
+      "takeaway": {
+        "zh": "方案和席位是两个决策。让相同席位在每列占据同一行，读者就能先固定岗位再比较方案。",
+        "en": "Plans and seats are separate decisions. Align each seat across columns so people can hold the role fixed while comparing tiers."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "按席位计费的定价页：用产品小图标说明每种席位包含什么，比文字清单更快",
       "en": "Per-seat pricing pages: show what each seat includes with small product icons, which read faster than a text list"
@@ -7462,6 +9816,17 @@ export const inspirationItems = [
       "zh": "白底居中「Revenue around the clock.」和 Monthly / Annual 分段开关（「Save 20%」）→ 四张圆角卡 Free、Plus、Pro、Ultra，每张左上一个小图标，Pro 卡描蓝边并带「Most popular」→ 「Compare plans and features ↓」后一面细线格子的客户标志墙 →「Compare plans」：吸顶表头在滚动后压缩成一行「Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo」，Pro 整列浅蓝底，按钮只有 Pro 是蓝色实心、Ultra 是黑色",
       "en": "\"Revenue around the clock.\" centred on white with a Monthly / Annual switch (\"Save 20%\") → four rounded cards, Free, Plus, Pro and Ultra, each with a small icon top left; Pro has a blue outline and \"Most popular\" → after \"Compare plans and features ↓\", a customer logo wall in a hairline grid → \"Compare plans\": the sticky header compresses on scroll into one line, \"Free $0 / Plus $40/mo / Pro $100/mo / Ultra $1,000/mo\", the whole Pro column is tinted pale blue, and only Pro has a solid blue button, Ultra a black one"
     },
+    "study": {
+      "takeaway": {
+        "zh": "蓝框让推荐方案先被看到，下面的比较表负责验证。让卡片标题和表头同序，用户就不必重新定位。",
+        "en": "The blue border suggests a starting point. Preserve card order in the comparison table for verification."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "定价对比表：推荐方案整列铺浅色底，滚动后表头压成一行价格",
       "en": "Pricing comparison tables: tint the whole recommended column and compress the header into one line of prices on scroll"
@@ -7490,6 +9855,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "白底左对齐大标题「One tool to run your company.」，同一行接一排客户标志 → Pay monthly / Pay yearly 开关和右侧货币选择 → 四个方案分成两组：浅色底的「Essentials for staying organized.」（Free、Plus）和米色底、配 Notion 风格线描插画的「The AI workspace for work that matters.」（Business 带「Recommended」、Enterprise），Business 才有黑色实心按钮 → 一段 OpenAI 的衬线引语 → 对比表按 Content、Sharing & collaboration、Notion AI 分组，表头吸顶",
       "en": "A left-aligned headline on white, \"One tool to run your company.\", with a row of customer logos on the same line → a Pay monthly / Pay yearly switch and a currency picker on the right → the four plans split into two groups: \"Essentials for staying organized.\" on a light ground (Free, Plus) and \"The AI workspace for work that matters.\" on beige with a Notion-style line illustration (Business, marked \"Recommended\", and Enterprise); only Business has a solid black button → a quote from OpenAI set in a serif → a comparison table grouped into Content, Sharing & collaboration and Notion AI, with a sticky header"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "先把方案按工作需求分组，再看组内价格，能缩小比较范围。周期切换应作用于两组，并保留原来的对齐。",
+        "en": "Grouping plans by need narrows the comparison. Apply the billing switch to both groups and keep rows aligned."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "方案多时的定价页：按用途把方案分成两组底色，让访客先选组、再选档",
@@ -7575,6 +9951,17 @@ export const inspirationItems = [
       "zh": "作者说是在 Claude Design 里做的：夹子夹着一页报纸版式，在纸上画一个封闭的形状，花、心或星形，那一块就被剪掉，露出底下的照片；点 peel all，满是洞的整张纸像模切卡一样翻走。",
       "en": "The maker says it was made in Claude Design: a binder clip holds a page set like a newspaper. Draw a closed shape on it, a flower, a heart or a star, and that piece of paper is cut away to show the photographs underneath. Click \"peel all\" and the whole sheet, full of holes, flips aside like a die-cut card."
     },
+    "study": {
+      "takeaway": {
+        "zh": "闭合轮廓是剪纸动作的完成条件。让起点在笔尖靠近时亮起，访客就知道何时会露出照片。",
+        "en": "A closed path completes the cut. Highlight the starting point as the pen approaches to signal the photo reveal."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "把纸张手感当交互：一个剪开动作，配两个按钮就够",
       "en": "Make the feel of paper the interaction: one cutting gesture and two buttons are enough"
@@ -7613,6 +10000,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "作者把作品集改成 iOS App Store：每个项目是一张 Today 式大卡片和一个带 Play 按钮的 App 详情页，评分区放的是真实评论，About 页是开发者信息。作者说用 Cursor 做的 vibe design，细到每个微交互。",
       "en": "The maker rebuilt a portfolio as the iOS App Store: each project is a large card like the ones on the Today tab, plus an app page with a Play button; the ratings section holds real comments, and the About page is the developer information. The maker says it was vibe-designed with Cursor, down to each micro-interaction."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "大卡负责发现，详情页负责动手体验，评论给出旁证。用项目自己的动词解释 Play 会启动什么。",
+        "en": "Large cards invite discovery and reviews add evidence. Name the project action behind Play so visitors know what will open."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "借一个人人熟悉的界面当作品集框架，读者不用学怎么看",
@@ -7653,6 +10051,17 @@ export const inspirationItems = [
       "zh": "作者在 Claude Design 里做的八张水果卡：无花果、西瓜、橘子、樱桃等，先是深蓝单色的版画网点，鼠标经过时换成各自的颜色，底下一段打字机字体的小回忆，写的是作者在黑山家里的园子。",
       "en": "Eight fruit cards the maker made in Claude Design, with fig, watermelon, mandarin, cherries and more. They start as halftone prints in a single navy ink, and each takes on its own colour when the mouse passes over it. Below each is a short memory in typewriter type, about the maker's family garden in Montenegro."
     },
+    "study": {
+      "takeaway": {
+        "zh": "单色版画把八张卡排成一组，恢复原色让一颗水果从回忆中浮现。触屏上可用轻点保留颜色和文字。",
+        "en": "Monochrome unites the set. Restoring colour singles out a memory, so let a tap pin both fruit and caption."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "单色起手、悬停才上色，让一组卡片有节奏",
       "en": "Start in one ink and add colour only on hover, to give a set of cards some rhythm"
@@ -7691,6 +10100,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一个 5 秒的包装转台：ARMEO 营养饮料装在压扁的铝箔软瓶里，正面只有品牌字、细框小字和 №1，背面是营养成分表和条码。作者写明流程：Midjourney 出图、Photoshop 修字和标签、Seedance 做成转动视频。",
       "en": "A 5-second packaging turntable: the ARMEO nutrient shot comes in a crumpled foil flask, the front carrying only the wordmark, small boxed type and №1, the back a nutrition panel and barcode. The maker gives the workflow: Midjourney for the image, Photoshop to fix the type and label, Seedance to make it turn."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "转台上的反光会扫过铝箔褶皱。让正面编号在转速最低的时刻朝向镜头，兼顾材质和识别。",
+        "en": "Light sweeps across foil creases. Face the serial number toward the camera at the slowest point for legibility."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "生成图之后用 Photoshop 补真实可读的标签，再让视频模型转起来",
@@ -7731,6 +10151,17 @@ export const inspirationItems = [
       "zh": "作者周末用 Cursor 和 Claude 做的个人站：左边是磨砂灰的系统侧栏，分 Gallery、Vinyl、Viewfinder、Sketchbook；Vinyl 里是一台唱机，换歌时背景跟着封面变黑、粉、蓝，Gallery 是一堆可拖的照片。要开声音看。",
       "en": "A personal site made over a weekend with Cursor and Claude: a frosted grey sidebar lists Gallery, Vinyl, Viewfinder and Sketchbook. Vinyl is a turntable whose background turns black, pink or blue to match each record, and Gallery is a pile of photos you can drag. Best viewed with the sound on."
     },
+    "study": {
+      "takeaway": {
+        "zh": "侧栏保持稳定，每个房间却有自己的操作方式。让唱片封面控制背景色，把播放状态留在固定区域。",
+        "en": "The sidebar stays constant across rooms. Let the record sleeve colour the background while playback state stays anchored."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用一件实物（唱机）装下个人趣味，背景跟着内容换色",
       "en": "Let one physical object, such as a turntable, hold your personal taste, and change the background with the content"
@@ -7770,6 +10201,17 @@ export const inspirationItems = [
       "zh": "一位金融科技产品设计师重做的作品集，作者说这次是用 Codex 和 Claude 自己搭的：首页一句介绍加按 Case Studies、Projects、Explorations 筛选的网格，切到空间模式后，几十张作品图散成一片可以拖动的云，点开一张就放大到中间。",
       "en": "The rebuilt portfolio of a fintech product designer, who says this version was made with Codex and Claude: one line of introduction and a grid filtered by Case Studies, Projects and Explorations. Switch to the spatial mode and dozens of pieces scatter into a cloud you can drag; click one and it opens large in the centre."
     },
+    "study": {
+      "takeaway": {
+        "zh": "网格适合按项目查找，空间模式适合随意发现。切换时保留选中的那张图和筛选范围，降低重新定位的成本。",
+        "en": "The grid supports lookup and the cloud supports discovery. Carry the selection and filters between both views."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "同一批作品给两种看法：网格给找东西的人，空间云给逛的人",
       "en": "Offer two ways to see the same work: a grid for people looking for something, a cloud for people browsing"
@@ -7808,6 +10250,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一个面部精华的包装概念：钴蓝方瓶上压一朵手绘感的白色大花，花心一个红点，和胖胖的红色滴管帽同色；正面只有小写的 bloom 字标、三行粗体的 Calming Face Serum 和三行功效小字。帖子另一张是穿同色蓝白毛衣的模特在滴精华。作者写明流程：Midjourney、Photoshop、Nano Banana Pro。",
       "en": "A packaging concept for a face serum: one big hand-painted white flower on a cobalt square bottle, its red centre matching the chunky red dropper cap; the front carries only a lowercase bloom wordmark, Calming Face Serum in three bold lines and three small lines of benefits. The post’s other picture shows a model in a matching blue-and-white jumper using the serum. The maker lists the tools: Midjourney, Photoshop and Nano Banana Pro."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "红色花心和滴管帽上下呼应，瓶身轮廓也参与图案。检查窄侧面朝前时还能否看出这对色点。",
+        "en": "The red center echoes the dropper cap. Rotate the bottle to check whether the colour pairing survives a side view."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "一个图形加两种颜色撑起整个包装，瓶盖也算进配色",
@@ -7849,6 +10302,17 @@ export const inspirationItems = [
       "zh": "给一家 AI 创业公司做的标志探索，四张图都是一个白色标志压在一张虚焦、带颗粒的照片上：草叶上的同心圆旋涡、跑步的腿上的 RUNNERS high（粗黑体配手写体）、云层上带弧线的圆环和 HURRICANE 字标、草丛里的墨点星形。作者说是用 Midjourney 和 Figma 做的。这里是云层上的 HURRICANE。",
       "en": "Logo explorations for an AI start-up. In each of the four pictures a white mark meets a blurred, grainy photograph: swirls of concentric circles with leaves, RUNNERS high (bold sans with a handwritten word) over running legs, a ringed circle with arcs and a HURRICANE wordmark over clouds, and a star like an ink splat among flowers. The maker says they were made with Midjourney and Figma. The card shows HURRICANE."
     },
+    "study": {
+      "takeaway": {
+        "zh": "虚焦照片把细节让给白标志。把四张图缩成小卡，逐张检查最亮区域有没有吞掉标志的负形。",
+        "en": "Blur gives the mark priority. Check every thumbnail for bright patches that erase the white mark’s negative space."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "先生成一组有情绪的照片，再把白色标志放上去看哪个方向站得住",
       "en": "Generate a set of photos with a mood first, then place the white mark on each one to see which direction holds up"
@@ -7889,6 +10353,17 @@ export const inspirationItems = [
       "zh": "作者说标志用 Midjourney V8.2 生成、整套延展交给 Opus 5.5：一朵橙色百合从侧脸人头里长出来，边缘像喷漆一样发毛；橙黑两色铺到黑色易拉罐、公交站灯箱海报「LET YOUR HEAD BLOOM.」、帆布袋和刺绣棒球帽上。这里是第 2 张，手握的黑罐。",
       "en": "The maker says the mark was generated with Midjourney V8.2 and everything built from it was left to Opus 5.5: an orange lily grows out of a head in profile, its edges fuzzy like spray paint, and orange and black carry it onto a black can, a bus-shelter poster reading \"LET YOUR HEAD BLOOM.\", a tote bag and an embroidered cap. This is picture 2, the black can in a hand."
     },
+    "study": {
+      "takeaway": {
+        "zh": "黑罐让橙色花朵成为第一落点。把人脸和花茎的连接处留在罐身正面，弧面转过去仍能认出轮廓。",
+        "en": "Orange leads on the black can. Keep the face-to-stem junction on the front so curvature preserves the silhouette."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "图像模型只出标志，延展交给另一个模型，一橙一黑撑起整套",
       "en": "Let an image model make only the mark and give the rest of the brand to another model; one orange and one black hold the set together"
@@ -7927,6 +10402,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "作者用 Midjourney 探索的香水品牌方向 SÉLEN：人像被拉成橙色和蓝紫色的光痕，五官都化开，只有手里那只竖纹玻璃瓶是清楚的；顶上一行细衬线品牌字，底部一句「Unseen • Yet unforgettable.」，四周留着圆角黑边。",
       "en": "SÉLEN, a perfume direction the maker explored in Midjourney: the figure smears into streaks of orange and blue-violet light until the face dissolves, and only the ribbed glass bottle in the hand stays sharp; a thin serif wordmark at the top, one line at the bottom, 'Unseen • Yet unforgettable.', inside a rounded black frame."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "橙色和蓝紫色光痕给气味一个运动方向。保留一处清楚的脸部边缘，模糊才有可供比较的尺度。",
+        "en": "Orange and violet trails suggest the drift of scent. Keep one facial edge sharp to give blur a reference."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "只让产品清楚，模糊本身就在说“看不见的香味”",
@@ -7968,6 +10454,17 @@ export const inspirationItems = [
       "zh": "白底首屏只有两行斜体衬线大标题、一段说明和两个按钮，底部一条像素画场景：沙发、绿植、坐在台灯下敲电脑的人；点沙发上的黑狗，它跳下来去闻绿植再跑回原位。作者说 Claude Code 写需求，Nano Banana 画像素图，Firefly 做动画。",
       "en": "A white first screen with only two lines of big italic serif, a short paragraph and two buttons, above a strip of pixel art: a sofa, a plant and a man typing under a desk lamp; click the black dog on the sofa and it hops down, sniffs the plant and runs back. The maker says Claude Code wrote the spec, Nano Banana drew the pixel art and Firefly animated it."
     },
+    "study": {
+      "takeaway": {
+        "zh": "像素房间贴在底部，主张上方保留足够空间。让人物动作朝向按钮，插画像一条轻微的阅读提示。",
+        "en": "The pixel room grounds the page. Aim the figure’s gesture toward the action to guide reading subtly."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "干净的首屏留一个可点的小角色，图和动画分给不同的 AI 工具",
       "en": "Leave one small clickable character on a clean first screen, and split drawing and animation between different AI tools"
@@ -8007,6 +10504,17 @@ export const inspirationItems = [
       "zh": "作者说是对 Claude（Opus 5.5）描述着做的作品集：浅灰底中央一句「I'm Dan / Product designer」，四周散着 About、Projects、Playground 三个彩色文件夹和一张黑色 Contact me 卡；打开 Playground 是一面可拖动、可缩放的作品墙，Projects 是三张大卡，About 页的人像线稿下有 Short、Long 等按钮切换造型。",
       "en": "A portfolio the maker says was built by describing it to Claude (Opus 5.5): \"I'm Dan / Product designer\" sits in the middle of a pale grey page, with three coloured folders, About, Projects and Playground, and a black Contact me card scattered around it. Playground opens onto a wall of work you can drag and zoom, Projects is three large cards, and on the About page buttons such as Short and Long restyle a line portrait."
     },
+    "study": {
+      "takeaway": {
+        "zh": "文件夹承载浏览任务，黑色联系卡提供直接动作。打开文件夹后提示当前位置，退出时回到同一桌面位置。",
+        "en": "Folders support browsing and the dark card offers contact. Preserve each folder’s desktop position when closing."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "用桌面文件夹当导航，作品多的部分做成可拖动的画布",
       "en": "Use desktop folders as the navigation, and make the section with the most work a canvas you can drag"
@@ -8044,6 +10552,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "作者只给 Claude Opus 5.5 下指令、自己不碰 Blender，搭出一间雨夜里的投币洗衣店：日光灯管、叠放的不锈钢烘干机和洗衣机、编号牌和价签、蓝色水桶、窗外斜落的雨；镜头慢慢推进。串里写了完整流程：先给目标图，再逐处指出哪里不像让它改。",
       "en": "A coin laundry on a rainy night that the maker built only by instructing Claude Opus 5.5, never touching Blender: strip lights, stacked steel dryers and washers with number plates and price tags, a blue bucket, rain slanting past the window, the camera slowly pushing in. The thread lays out the process: give it a target image, then point out what doesn't match until it fixes each part."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "雨夜透过窗户和室内灯光形成冷暖分区。先用固定镜头检查机器的间距与尺度，再加反射和细雨。",
+        "en": "Rain outside and warm light inside separate the spaces. Check machine spacing from a fixed camera before adding reflections."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "先给模型一张目标图，再一层层指出哪里不像，让它逐处改",
@@ -8145,6 +10664,17 @@ export const inspirationItems = [
       "zh": "敲“12”就给出最近 12 分钟、小时、天，超出套餐的那项挂 TEAM 标。",
       "en": "Type \"12\" and get the last 12 minutes, hours or days, with a TEAM badge on the option your plan does not include."
     },
+    "study": {
+      "takeaway": {
+        "zh": "输入一个数字同时展开三种单位，省去预选时间粒度。把套餐限制贴在对应行，选中前就能看到。",
+        "en": "One number fans out into three units. Attach plan limits to the affected row before selection."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "预设之外接受随手敲的数字，按几种单位解释给人挑；套餐限制写在选项上，而不是点了才报错",
       "en": "Beside the presets, accept a plain number and offer it in several units; show plan limits on the option itself instead of an error after the click"
@@ -8182,6 +10712,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "浏览器滚动时不更新悬停，这个库每帧检查光标下是哪一行，高亮跟着滚。",
       "en": "Browsers mostly skip hover updates while you scroll; this library checks which row is under the cursor on every frame, so the highlight keeps up."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "滚动时指针虽静止，下面的行却在变。高亮要跟随当前命中项，点击时也要以同一项为准。",
+        "en": "Rows move under a stationary pointer. Use the same current target for highlighting and clicking during scroll."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "长列表和表格里有悬停预览时，滚动中也让悬停跟上，否则看到的不是指着的那一行",
@@ -8221,6 +10762,17 @@ export const inspirationItems = [
       "zh": "终端在问密码时光标变成小锁，打开安全输入，点盾牌图标看原因。",
       "en": "When Ghostty, a terminal, asks for a password, the cursor becomes a small lock, secure input switches on, and a shield icon explains why when you click it."
     },
+    "study": {
+      "takeaway": {
+        "zh": "锁形光标在输入点说明当前状态，盾牌补充原因。退出敏感输入后及时恢复普通光标，避免误判。",
+        "en": "The lock signals state at the insertion point and the shield explains it. Restore the ordinary cursor when the prompt ends."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "安全状态变了就给一个看得见的标记，并在原地解释它，而不是悄悄开关",
       "en": "When a security state changes, show a visible sign and explain it in place instead of switching silently"
@@ -8259,6 +10811,17 @@ export const inspirationItems = [
       "zh": "命令菜单底栏随选中项改写：颜色是 Enter 复制 OKLCH，组件是 ⌘C 复制安装命令。",
       "en": "The footer of the command menu changes with the selection: on a colour, Enter copies its OKLCH value; on a component, ⌘C copies the install command."
     },
+    "study": {
+      "takeaway": {
+        "zh": "同一个菜单的复制对象会变化。把快捷键和复制内容一起更新，让用户按下前知道剪贴板里会是什么。",
+        "en": "When selection changes, update the shortcut and copied format together so users can predict the clipboard result."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "底栏随选中项改写快捷键说明，同一个列表里不同类型的结果就能各有各的主操作",
       "en": "Rewrite the shortcut hints for the selected item, so each kind of result in one list can have its own main action"
@@ -8296,6 +10859,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "上传头像时外圈刻度转着抠掉背景，再切到会员卡预览成品。",
       "en": "A ring of ticks turns around the avatar while its background is removed; a second tab then previews the result on a member card."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "刻度围着头像转动，视线一直停在处理对象上。切到会员卡时对齐脸部中心，方便确认裁切结果。",
+        "en": "The ring keeps attention on the face. Align its center with the membership card portrait for crop verification."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "处理要几秒时，把进度放在结果会出现的位置，再顺手预览这张图会用在哪里",
@@ -8411,6 +10985,17 @@ export const inspirationItems = [
       "zh": "先用 HTML 画出第一帧，再让脚本接着动，加载时不会是一块灰。",
       "en": "Draw the first frame in HTML and let the script take over from there, so loading never shows a grey block."
     },
+    "study": {
+      "takeaway": {
+        "zh": "静态首帧和动画起点共用构图。提前留好媒体比例，脚本接手时就不会挤动周围文字。",
+        "en": "Match initial markup to the animation’s first frame. Reserve its aspect ratio so the handoff leaves copy in place."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "视频先挂海报图，动画先在 HTML 里渲染初始状态，动起来之前就有东西可看",
       "en": "Give a video a poster image and render an animation's first state in HTML, so there is something to see before it moves"
@@ -8449,6 +11034,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "空状态后面一排半透明卡片轮流亮起示例，先让人看到填满后的样子。",
       "en": "A row of faded cards behind the empty state lights up one example at a time, to show what it will look like once filled."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "轮流亮起的卡片解释未来能填什么。标明哪些是示例，把真正可点的创建入口放在最前面。",
+        "en": "Cycling cards preview future content. Label examples and keep the real create action in front."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "空状态里放“填满之后的样子”，人先看到结果，再去点添加；作者说是用 Claude Code 做的",
@@ -8526,6 +11122,17 @@ export const inspirationItems = [
       "zh": "开关底色放进伪元素和圆钮一起走，颜色不会先于圆钮到位。",
       "en": "The colour of the switch sits in a pseudo-element that slides with the thumb, so it never arrives before the thumb does."
     },
+    "study": {
+      "takeaway": {
+        "zh": "底色边界和圆钮共享位移，避免出现颜色说已开、位置还在关的中间态。快速反向时也要同步。",
+        "en": "Colour and thumb share one displacement. Keep them synchronized even when toggled back mid-transition."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "状态色绑在会动的部件上，开关和分段控件就不会出现“颜色先到、位置后到”",
       "en": "Tie the state colour to the moving part, so switches and segmented controls never show the colour before the position"
@@ -8563,6 +11170,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一行 CSS 让提示气泡上方放不下时自动开到下方，不用 JavaScript 量位置。",
       "en": "One line of CSS opens the tooltip below when there is no room above, with no JavaScript to measure the position."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "换边时让箭头仍指向同一个控件。还要检查上下都放不下的情况，长提示需要可换行的宽度。",
+        "en": "Keep the arrow on its trigger when flipping. Allow wrapping when neither side has enough space."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "贴着窗口边缘的按钮最容易让提示被裁掉，翻转交给浏览器",
@@ -8602,6 +11220,17 @@ export const inspirationItems = [
       "zh": "通知叠成一串，往下拉像口香糖一样拉长，松手全部收起。",
       "en": "Notifications stack in a chain that stretches like gum when you pull it down; let go and they all close."
     },
+    "study": {
+      "takeaway": {
+        "zh": "拉伸幅度告诉人手势还在进行。松手后明确区分折叠和清除，保留未读数让人知道通知还在。",
+        "en": "Stretch shows the gesture in progress. Keep the unread count after collapse so people know the notifications remain."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "一次关掉一堆通知用一个手势，拉伸本身告诉人“再拉就关”；弹性和黏度做成可调参数",
       "en": "Clear a pile of notifications with one gesture: the stretch itself tells you that a little further will close them. Stiffness and gooeyness are adjustable settings"
@@ -8639,6 +11268,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "选主题色时，上方用真实组件拼的应用小样跟着换色。",
       "en": "As you pick a tint, an app preview built from real components changes colour with it."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "用按钮、文字和选中项同时试色，能看出同一颜色在不同面积上的差别。把禁用态也放进去比较。",
+        "en": "Preview the hue on buttons, text and selections at different scales. Include disabled states in the comparison."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "外观设置别只给色块，让人在真实界面上看到颜色会落在哪里",
@@ -8678,6 +11318,17 @@ export const inspirationItems = [
       "zh": "实体旋钮按键和数字仪表做成一套：表盘按 RANGE、PERFO 整块换色，中屏放时钟、气温和功率曲线。",
       "en": "Physical knobs, keys and digital gauges designed as one set: whole dials change colour for RANGE and PERFO, and the centre screen shows a clock, the temperature and power curves."
     },
+    "study": {
+      "takeaway": {
+        "zh": "换色让人从余光察觉模式改变。固定速度等关键读数的位置，让模式名也能独立说明变化。",
+        "en": "Colour signals a mode change peripherally. Anchor key readings and make the mode name explicit."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "硬件和屏幕一起设计时，让屏幕图形借实体件的形状和刻度，模式切换用整块换色交代",
       "en": "When hardware and screen are designed together, let the graphics borrow the shapes and scales of the physical parts, and change the colour of a whole dial to signal a new mode"
@@ -8715,6 +11366,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "点两天或选“周末”“2 周”，填充和端点在弹簧上走、颜色慢半拍，每个预设一种颜色。",
       "en": "Tap two days or pick \"Weekend\" or \"2 weeks\": the fill and end points move on a spring, the colour follows a beat later, and each preset has its own colour."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "两个端点先说明选中了哪几天，填充再连成区间。预设切换后立即显示起止日期，避免等待弹簧停稳。",
+        "en": "Endpoints define the dates and fill joins them. Show exact dates before the spring settles after a preset change."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "范围选择里把常用时长做成快捷项，标题旁写出“几晚”；切换时让范围整体移动，而不是几处同时跳变",
@@ -8754,6 +11416,17 @@ export const inspirationItems = [
       "zh": "同一个加载圈放进按钮、搜索框或文字旁，尺寸跟着字号走，按钮宽度不变。",
       "en": "One spinner that works in a button, in a search field and beside text: it takes its size from the font, and the button keeps its width."
     },
+    "study": {
+      "takeaway": {
+        "zh": "加载圈跟随字号，按钮宽度却由原标签保留。连续点击相邻操作时，指针下的目标不会横移。",
+        "en": "The spinner scales with type while the label reserves width. Adjacent targets stay put under the pointer."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "加载圈按字号定尺寸，替换原位置的图标或文字，加载时按钮不变宽、输入框图标不跳",
       "en": "Size the spinner from the font and put it where the icon or label was, so a loading button keeps its width and the icon in the field stays put"
@@ -8791,6 +11464,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "用 Opus 5.5 做的小咖啡店网站概念：左边一栋手绘感的三维街角小楼，右边是菜单、单品详情、活动日历和购物袋，衬线斜体标题、草莓红按钮和便签纸贴条把每一页都包成同一家店。作者先画了一张店的插画，再一页页和 Opus 来回商量、给设计意见。",
       "en": "A small coffee-shop site concept made with Opus 5.5: a hand-drawn-looking 3D corner building on the left, and on the right a menu, product details, an events calendar and a basket, with italic serif titles, strawberry-red buttons and paper-tape labels wrapping every page in the same shop. The maker drew the shop first, then went page by page with Opus, giving design feedback."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "左侧店铺固定地点感，右侧内容随点单步骤变化。让草莓红始终标记下一步，用户从菜单到购物袋都有线索。",
+        "en": "The storefront anchors the place. Reserve strawberry red for the next step from menu to bag."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "先画一张定调的插画，再逐页和模型商量，整站跟着那张图走",
@@ -8831,6 +11515,17 @@ export const inspirationItems = [
       "zh": "作者用 Opus 5.5 一次做出的个人网站：整页是一片三维草地，山坡上一棵孤树，光标是一只手，划过去草会被拨开再弹回。顶部的“Morning / Golden / Night”开关切换清晨、黄昏和夜晚，天色、光线和草色一起变，夜里草丛中飞起萤火虫。",
       "en": "A personal site the maker says Opus 5.5 built in one go: the whole page is a 3D meadow with a lone tree on the hill. The cursor is a hand that parts the grass as it passes, and the grass springs back. A Morning / Golden / Night switch at the top changes the sky, light and grass colour together, and at night fireflies rise from the grass."
     },
+    "study": {
+      "takeaway": {
+        "zh": "草被拨开后弹回，反馈集中在手指附近。切换昼夜时保持树和地平线的位置，让光照成为主要变量。",
+        "en": "Grass responds locally to the hand. Anchor the tree and horizon across day and night to isolate changes in light."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "让光标直接碰到场景里的东西，再用一个时段开关换整页的光线和氛围",
       "en": "Let the cursor touch something in the scene, and use one time-of-day switch to change the light and mood of the whole page"
@@ -8868,6 +11563,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "品牌设计师用 Midjourney 给 Polished Snow 做的品牌图片：希腊神庙、橄榄树、白屋和远山，全部做成点阵抖动的像素质感，色调是暖粉、赭石和淡蓝。这一张是神庙。",
       "en": "Brand imagery a brand designer made with Midjourney for Polished Snow: a Greek temple, olive trees, white houses and distant mountains, all rendered as dithered pixel texture in warm pink, ochre and pale blue. This picture is the temple."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "石柱的硬边和树叶的碎影提供两种触感。让光线保持同一方向，分开的场景也像来自同一地点。",
+        "en": "Stone edges and leaf shadows contrast in texture. A consistent light direction connects separate scenes."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "整套图统一成一种抖动点阵质感，题材再多也像同一个品牌",
@@ -8908,6 +11614,17 @@ export const inspirationItems = [
       "zh": "用 Figma 和 Midjourney 做的品牌延展，做成两枚邮票：一枚是橙红单色线描的地铁站台，压着大号无衬线小写字“stellar”；另一枚一半留白写一句标语，一半是车厢里看窗外的女孩。编号 01、02 让它像一套。",
       "en": "Branding work in progress made with Figma and Midjourney, shown as two stamps: one is a single-colour orange-red line drawing of a metro platform under a big lowercase sans “stellar”; the other is half blank space with a tagline and half a girl looking out of a train window. Numbers 01 and 02 make them a set."
     },
+    "study": {
+      "takeaway": {
+        "zh": "两枚邮票一张满版、一张留白，编号和齿边提供连续性。即使去掉字标，仍能靠边框认出系列。",
+        "en": "One stamp is dense and the other open. Numbers and perforations connect the pair even without the wordmark."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "AI 只出单色插图，排版、齿孔边和编号在 Figma 里收成一套",
       "en": "Let the AI make only single-colour drawings; type, perforated edges and numbering are set in Figma"
@@ -8946,6 +11663,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "设计工作室负责人用 Midjourney 给一个未公开客户做的品牌视觉探索：黑底上一条红色横带，一辆赛车的侧影压在红白交界处，背景是速度拉出的细横线。同组还有弯道俯视和低角度跟拍。",
       "en": "A brand visual exploration a studio founder made with Midjourney for an undisclosed client: a red band across black, a race car silhouette sitting on the line where red meets white, fine speed lines behind. The same set has a bird’s-eye curve and a low tracking shot."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "红白交界给赛车一条速度基线。让车身轮廓保持锐利，速度只由身后的细线表达。",
+        "en": "The colour boundary gives the car a baseline. Keep its silhouette crisp and put speed in the trailing lines."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "只用黑、白、一抹红，一组图靠同一种色块切分保持一致",
@@ -8987,6 +11715,17 @@ export const inspirationItems = [
       "zh": "作者试着让每个模型只做它最擅长的：Recraft V4 出软糖一样的“Kido”字标，Midjourney 出彩色花瓣的视觉语言，GPT-Image-2 把两者拼成整套品牌手册（标志变体、图标、标语页、周边、户外广告、App 界面）。一张图把流程和成品都摆了出来。",
       "en": "The maker tried giving each model only what it does best: Recraft V4 for the “Kido” wordmark, soft like a gummy sweet, Midjourney for a visual language of colourful petals, and GPT-Image-2 to combine them into a full brand book (logo variants, icons, a tagline page, merch, outdoor ads, app screens). A single picture lays out both the process and the result."
     },
+    "study": {
+      "takeaway": {
+        "zh": "软糖字标和花瓣都靠圆润转角建立亲和力。把两者缩到应用图标大小，检查手册里的形状规则能否延续。",
+        "en": "Rounded corners connect the candy lettering and petals. Test both at app-icon size to check the manual’s shape rules."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "按模型分工：一个出标志、一个出视觉语言、一个拼成整套延展",
       "en": "Divide the work by model: one makes the mark, one makes the visual language, and one puts them together into the full set"
@@ -9027,6 +11766,17 @@ export const inspirationItems = [
       "zh": "作者为一家日本茶店用 Midjourney 做了 50 多个茶味图标：花、果、坚果、木头、冰糖、矿石，白底、同样的角度和光线，像一组悬浮的产品照。串里写了做法：每个都保持一致的光和角度，糖和盐这类就拉近到微距，有些东西不写原名才画得对。",
       "en": "More than fifty icons for tea tasting notes, made with Midjourney for a Japanese tea shop: flowers, fruit, nuts, wood, rock sugar and minerals on white, all in the same light and from the same angle, like product shots floating in space. The thread explains the method: keep the light and angle consistent, move in to macro for things like sugar and salt, and describe some things without naming them to get them drawn right."
     },
+    "study": {
+      "takeaway": {
+        "zh": "五十多种风味要靠轮廓先区分大类。用统一视角画相近的果实，再用切面和种子形状区分品种。",
+        "en": "Use silhouettes for broad flavor families. Distinguish similar fruit with cross-sections and seeds at one viewing angle."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "整套图标先定死角度、光线和背景，再一个个生成",
       "en": "Fix the angle, light and background for the whole set before generating each icon"
@@ -9059,6 +11809,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一个手机 App 的四屏引导，背景是一片隔着磨砂玻璃看的花园：白色和紫色的花在风里慢慢漂，近处清楚、远处虚化，玻璃上有一层细颗粒。每点一次 Next，花园就换一个时辰：早晨的蓝天、金色黄昏、紫粉色的傍晚，最后是深色的夜里，标题跟着从“A window to slow down”换到“Let your mind bloom”，最后一屏的按钮变成 Get started。作者说是用 React Native、Expo 和 WebGPU 做的，也就是说这片花园是手机上实时渲染的，不是一段视频。",
       "en": "A four-screen onboarding for a mobile app, set over a garden seen through frosted glass: white and violet flowers drift slowly in the breeze, sharp up close and blurred further back, under a fine grain on the glass. Each tap on Next moves the garden to another time of day, from a blue morning to golden hour, a pink and violet dusk and finally a dark night, while the headline changes from \"A window to slow down\" to \"Let your mind bloom\" and the last button becomes Get started. The author says it is built with React Native, Expo and WebGPU, so the garden is rendered live on the phone rather than played back as a video."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "花朵在玻璃后缓慢移动，给四步引导连续的背景。固定正文区域的模糊强度，保证每一步都能读清。",
+        "en": "Drifting flowers link the four screens. Keep blur consistent behind the copy on every step."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "引导页不换插画，只换同一片花园的光线，几屏之间的进度就变成了一天的时间",
@@ -9097,6 +11858,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "一个木质潮玩品牌：一排彩绘角色站在同一层展架上，标题“COLLECT THE ODD”。角色身上拼满波点、条纹和几何色块，标题字体也有意做得古怪，“怪”同时落在字和角色上。作者说，品牌想法就是把 AI 的不完美当成品牌基因：角色、图案和应用用 Midjourney 探索，再由她做美术指导。",
       "en": "A wooden art-toy brand: painted characters stand on one shelf under “COLLECT THE ODD”. The figures are patchworks of dots, stripes and colour blocks, and the display type is deliberately odd too, so the oddness is in the letters as well as the toys. The maker says the idea was to treat AI imperfection as the brand’s DNA: characters, patterns and applications were explored in Midjourney, then art-directed by the maker."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "共用展架给木偶一个身高参照，彩绘差异就更明显。让脚底对齐，头顶保留不同高度。",
+        "en": "A shared shelf makes painted differences visible. Align feet while allowing varied heights above."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "潮玩、收藏品和以角色为核心的品牌识别",
@@ -9140,6 +11912,17 @@ export const inspirationItems = [
       "zh": "一个以海妖为原型的珠宝品牌：水母标志的触须垂在字标上，窄衬线把正体“siren’s”和斜体“secret”排在一起；戒指插在纸浆蛋托里的海胆上，珊瑚枝形戒指放在绿色丝绒盒里。奶油底色和黑色标志贯穿吊牌、证书和手写卡片。作者说明模特和产品都由 AI 生成（Midjourney、Nano Banana），设计在 Figma 完成。",
       "en": "A jewellery brand built on the siren as an archetype: the tentacles of a jellyfish mark hang over the wordmark, and a condensed serif sets roman “siren’s” beside italic “secret”. Rings sit on sea urchins in a pulp egg carton; a coral-branch ring rests in a green velvet box. Cream grounds and a black mark run across the tags, the certificate and a handwritten card. The maker says the models and products were generated with AI (Midjourney, Nano Banana), and the design was done in Figma."
     },
+    "study": {
+      "takeaway": {
+        "zh": "触须和窄衬线呼应珠宝的细度。缩成吊牌时先检查细线会不会粘连，必要时使用更简洁的印刷版。",
+        "en": "Tentacles and narrow serifs echo fine jewelry. Check lines for merging on small tags and simplify the print mark as needed."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "珠宝和小众品牌的识别与产品陈列",
       "en": "Identity and product staging for jewellery and niche brands"
@@ -9176,6 +11959,17 @@ export const inspirationItems = [
       "zh": "复古椭圆徽标与USDA/Kosher/Halal认证 → 橄榄绿与番茄红粗体标题\"Your Tomato Manufacturing Partner\"，两侧是番茄和罐头 → 红色滚动条，产品名实色与半透明交替\"Paste Tomato Puree Pizza Sauce\" → 美国地图虚线路线从加州连到新泽西，配\"California tomatoes. New Jersey canning.\"、农田照片、\"California Grown\"贴纸和倾斜的工厂照片 → \"Our Brands\"品牌标志行",
       "en": "Retro oval badge with USDA/Kosher/Halal marks → olive and tomato-red headline \"Your Tomato Manufacturing Partner\" between a tomato and a can → red marquee of product names in alternating solid and faded type, \"Paste Tomato Puree Pizza Sauce\" → US map with a dashed route from California to New Jersey under \"California tomatoes. New Jersey canning.\", farm photo, \"California Grown\" stamp, tilted factory photos → \"Our Brands\" row"
     },
+    "study": {
+      "takeaway": {
+        "zh": "椭圆徽标讲品牌沿革，认证标志回答采购资格。把认证与适用产品对应，方便采购方逐项核对。",
+        "en": "The oval suggests heritage while certification marks address eligibility. Tie each credential to the products it covers."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "食品制造与B2B供应链品牌官网",
       "en": "Food manufacturer and B2B supply-chain brand sites"
@@ -9199,6 +11993,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "首屏：深色背景上的抖动像素等距棋盘，棋子即导航，标签\"Socials\"\"About me\"\"Articles\"\"KeroKero\"，底部提示\"Drag to move around\" → 滚动后棋盘平移，棋子逐渐移出画面 → 只剩空棋盘，边缘以逐级变稀的抖动点融入黑色背景。可学习：用单色抖动统一插画与界面，把导航放进可探索的场景里。",
       "en": "First screen: a dithered isometric chessboard on black, where the pieces are the navigation, labelled \"Socials\", \"About me\", \"Articles\" and \"KeroKero\", with \"Drag to move around\" below → scrolling pans the board and the pieces slide out of frame → an empty board whose edges dissolve into black through gradually thinner dither. To study: one-colour dithering that ties illustration and UI together, and navigation placed inside a scene you explore."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "棋子把栏目变成空间地标，拖动提示说明探索方式。让标签跟住棋子，并为键盘用户保留同名导航。",
+        "en": "Pieces become landmarks and the drag cue teaches movement. Keep labels attached and offer equivalent keyboard navigation."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "个人作品集、创意开发者网站、探索式导航",
@@ -9227,6 +12032,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "黄色首屏，大写标题\"ONE [GOOD] THING LEADS TO ANOTHER\"中部分字母换成像素体和哥特体 → 底部胶囊导航\"Grants / Talks / Dispatches\"配表情图标 → 灰底宣言\"DROP DEAD GENEROUS IS A GLOBAL EXPERIMENT IN GENEROSITY\"，\"$500 GRANTS\"\"TALKS\"\"DISPATCHES\"分别用黄、紫、绿高亮，对应导航 → 系统窗口样式的\"ddg_launch_day.mp4\"装着表情包 GIF；右下角浮动订阅窗\"Kind $h*t. Emailed. Weekly. Ish.\"",
       "en": "Yellow hero, uppercase 'ONE [GOOD] THING LEADS TO ANOTHER' with some letters swapped for pixel and blackletter glyphs → emoji pill nav 'Grants / Talks / Dispatches' → grey manifesto 'DROP DEAD GENEROUS IS A GLOBAL EXPERIMENT IN GENEROSITY', with '$500 GRANTS', 'TALKS' and 'DISPATCHES' highlighted yellow, purple and green to match the nav → OS-window 'ddg_launch_day.mp4' holding a meme GIF; floating 'Kind $h*t. Emailed. Weekly. Ish.' newsletter window"
+    },
+    "study": {
+      "takeaway": {
+        "zh": "宣言中的三种高亮色提前介绍三个栏目。导航沿用同样的顺序和名称，单看文字也能找到对应入口。",
+        "en": "Three highlights introduce the sections. Repeat their order and wording in navigation so colour is optional."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "非营利或使命型网站：用高亮色把宣言关键词和导航分区对应起来",
@@ -9257,6 +12073,17 @@ export const inspirationItems = [
       "zh": "居中的窄体衬线标志「HYLL」配「BOOK NOW」按钮，下方是暖调圆角大图，壁灯照着扶手椅 → 滚动时图片散开、模糊景深，围绕一段固定的居中文字：小号大写标签「HYLL IS A HOTEL IN THE COTSWOLDS」，正文衬线中夹粗体无衬线大写「SLOW DOWN」「MAKE YOURSELF AT HOME」→ 弹珠、多米诺、壁炉等照片在文字周围漂入，焦点时虚时实",
       "en": "Centred condensed-serif 'HYLL' wordmark with a 'BOOK NOW' pill over a warm, rounded hero of a lamp-lit armchair → on scroll the photos scatter and blur around a pinned centred statement: small-caps 'HYLL IS A HOTEL IN THE COTSWOLDS', then serif body with bold sans caps for 'SLOW DOWN' and 'MAKE YOURSELF AT HOME' → photos of marbles, dominoes and a fireplace drift past the text, moving in and out of focus"
     },
+    "study": {
+      "takeaway": {
+        "zh": "照片向边缘散开，中央文字保持稳定，视线自然停在酒店介绍上。预订按钮应独立于这段滚动效果。",
+        "en": "Photos move outward around stable copy. Keep booking available independently of the scroll sequence."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "酒店、餐厅等讲究氛围的生活方式品牌官网",
       "en": "Hotel, restaurant and other mood-led lifestyle brand sites"
@@ -9280,6 +12107,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "白底首屏：超宽黑体\"DISTINCT / STARTS DEEP\"夹住一张品牌作品图，两侧衬线小字\"Beyond the surface\"\"In-depth branding\" → 黑底\"What we do\"：居中细衬线长句\"We are an international branding agency…\" → 黑底大标题\"WE REACH FOR YOUR CORE\"，下方开始出现图像；导航胶囊与\"09 : 10 Paris\"时钟始终固定在顶部。",
       "en": "White hero: extra-wide black grotesk \"DISTINCT / STARTS DEEP\" with a brand-work image wedged between and behind the lines, flanked by small serif \"Beyond the surface\" and \"In-depth branding\" → black \"What we do\": a centred light serif statement, \"We are an international branding agency…\" → black display headline \"WE REACH FOR YOUR CORE\" with imagery starting below; the pill nav and \"09 : 10 Paris\" clock stay fixed on top."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "上下两行粗字夹住一幅作品，读者读完标题也看完了例子。换图时给中间的图固定高度，避免推开文字。",
+        "en": "Heavy lines frame the example as part of the claim. Reserve its height so image changes leave the type in place."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "品牌/创意工作室官网首屏的大字排版",
@@ -9309,6 +12147,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "全屏建筑仰拍照片，中央白色\"KAAN Architecten\"字标（粗体KAAN配细体Architecten）→ 左栏固定的超大导航\"ABOUT / WORK / REPOSITORY\"，以细线分隔；右栏项目流，每个项目一行小号大写标题配地点（如\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\"）再接大图 → 滚动时项目标题行逐条叠成紧凑索引 → \"NEWS\"列表：日期加大写标题，右侧\"+\"展开。",
       "en": "Full-bleed upward photo of a building with a centred white \"KAAN Architecten\" wordmark (bold KAAN, light Architecten) → split screen: oversized \"ABOUT / WORK / REPOSITORY\" nav pinned on the left between hairline rules; on the right a project feed where each item has a small uppercase title and location (\"NETHERLANDS AMERICAN CEMETERY VISITOR CENTER — MARGRATEN, NL\") above a large photo → on scroll the title rows stack into a compact index → \"NEWS\" list: dates, uppercase headlines and \"+\" toggles."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "建筑大图吸引浏览，项目行叠成索引方便回查。保留项目地点和可点的行高，缩略后仍能区分同类建筑。",
+        "en": "Building photos invite browsing and stacked rows support retrieval. Retain location and usable row height when condensed."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "建筑、设计事务所的作品索引与新闻页",
@@ -9415,6 +12264,17 @@ export const inspirationItems = [
       "zh": "首屏：由“3,000 chicks”小鸡表情球组成的“Miku Endo”字标，带镜面倒影，配衬线标语“I make things that glow, on screen and in your hand.”→ 作品区：倾斜的3D卡片环，标注“09 WORKS”，可“DRAG TO SPIN · CLICK A CARD TO JUMP TO IT”，下方说明随卡片切换 → 案例页：一条带发光圆珠的细线引入“Mawaru”，宽体大标题、等宽小标签，配像素马赛克图片。",
       "en": "Hero: a \"Miku Endo\" wordmark made of \"3,000 chicks\" emoji spheres with a mirror reflection, and the serif line \"I make things that glow, on screen and in your hand.\" → Works: a tilted 3D card ring, \"09 WORKS\", \"DRAG TO SPIN · CLICK A CARD TO JUMP TO IT\", with a caption that changes per card → Case: a thin line with glowing beads leads into \"Mawaru\", a wide display title, mono labels and a pixel-mosaic image."
     },
+    "study": {
+      "takeaway": {
+        "zh": "小鸡组成大字，远看读名字，近看才发现颗粒。缩小时给字母内孔留出空间，避免角色连成一团。",
+        "en": "Tiny chicks resolve into a name at distance. Keep counters open so the flock stays legible when reduced."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "个人作品集、互动作品展示、趣味品牌首屏",
       "en": "Personal portfolios, interactive work showcases, playful hero sections"
@@ -9439,6 +12299,17 @@ export const inspirationItems = [
       "zh": "固定六宫格首页，无滚动 → “01 WHO I AM”洋红底，灰色像素大数字切入 → “02 MY WORK”灰度拼贴人像，画面会变换（出现“6:00”） → “03 WHAT I DO”蓝底，C/M/T 三张卡片 → “04 MY JOURNEY”绿底，时间线“Code · NZ · LISAA · Gedeon” → “05 WHAT'S NEXT”橙底，“I'm willing to …” → “06 CONTACT”洋红灰棋盘格，“Say hello →”",
       "en": "A fixed six-tile homepage that does not scroll → \"01 WHO I AM\" on magenta, with a giant grey pixel numeral cut into it → \"02 MY WORK\", a greyscale portrait collage that changes (a \"6:00\" appears) → \"03 WHAT I DO\" on blue, with three C/M/T cards → \"04 MY JOURNEY\" on green, with a timeline reading \"Code · NZ · LISAA · Gedeon\" → \"05 WHAT'S NEXT\" on orange, \"I'm willing to …\" → \"06 CONTACT\", a magenta and grey checkerboard with \"Say hello →\""
     },
+    "study": {
+      "takeaway": {
+        "zh": "六格同时展示全站范围，编号建立阅读次序。窄屏改成纵排时沿用这些编号，访客仍能按原顺序查找。",
+        "en": "Six tiles show scope and numbers establish order. Preserve that sequence when stacking on narrow screens."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
+    },
     "application": {
       "zh": "个人作品集首页、以编号分区的导航网格",
       "en": "Personal portfolio homepages and navigation grids built from numbered sections"
@@ -9462,6 +12333,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "首屏：巨大圆润橙色字标“HUMO”被真实瓶子遮断，橙色网格线外露 → 反差文案“LE PAUSE HANNO QUASI SEMPRE LO STESSO SAPORE. DOLCE.”接“HUMO NO.”，黄色胶囊按钮“Scopri di più” → 第二屏：瓶子转入左侧，瓶形贴纸压在大标题“LA NUOVA BEVANDA UMAMI, CON PROTEINE E COLLAGENE”上 → 第三屏：瓶子翻到成分面，配笑脸印章与成分大字“ACQUA DI POMODORO DATTERINO, FONDO DI POLLO…”。",
       "en": "Hero: a huge puffy orange \"HUMO\" wordmark cut through by the real bottle, with orange grid lines left visible → contrarian copy \"LE PAUSE HANNO QUASI SEMPRE LO STESSO SAPORE. DOLCE.\" then \"HUMO NO.\" and a yellow \"Scopri di più\" pill → the bottle moves left as a bottle-shaped sticker overlaps \"LA NUOVA BEVANDA UMAMI, CON PROTEINE E COLLAGENE\" → the bottle turns to its ingredients side beside a smiley seal and \"ACQUA DI POMODORO DATTERINO…\""
+    },
+    "study": {
+      "takeaway": {
+        "zh": "瓶子遮住部分字标，把商品推到最前面。先检查被挡住的字母还能否推断，再决定重叠面积。",
+        "en": "The bottle overlaps the wordmark to lead the composition. Test whether hidden letters can be inferred before fixing the overlap."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "食品饮料品牌落地页、滚动驱动的3D产品叙事",
@@ -16402,6 +19284,17 @@ export const inspirationItems = [
     "focus": {
       "zh": "先让人看到团队和 agent 怎样在同一块画布上做事，再讲功能。首屏用 Caramel 首页任务当样本，把 brief 和画布放在一起；往下每段只演示一个动作：在画布上留言、边指边讲，或从原型流程里发现没接上的页面。",
       "en": "Show how a team and an agent work on the same canvas before listing features. The hero pairs the canvas with a brief for Caramel’s homepage. Below, each section shows one action: leaving a comment on the canvas, talking while pointing, or spotting a missing step in a prototype flow."
+    },
+    "study": {
+      "takeaway": {
+        "zh": "把需求和画布并排放置，同事的评论就有了明确指向。演示评审时沿用同一处页面细节，直到改动出现在预览里。",
+        "en": "Placing the brief beside the canvas gives comments a target. Follow one detail through review until its change appears in preview."
+      },
+      "translations": {
+        "en": {
+          "status": "draft"
+        }
+      }
     },
     "application": {
       "zh": "协作工具首页：先用一个具体的 brief 让读者看懂工作在何处开始，再分段演示画布、评审和预览之间怎么交接。",

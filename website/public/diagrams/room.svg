@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+ <title>Diagram of spatial navigation through a study</title>
+ <rect width="800" height="500" fill="#302322"/>
+ <g fill="#ffdead" font-family="monospace" font-size="18" letter-spacing="2"><text x="34" y="44">01 / DIAGRAM</text><text x="766" y="44" text-anchor="end">SPATIAL NAVIGATION</text></g>
+ <path d="M140 340L400 222 660 340 400 463Z" fill="#ab7246"/>
+ <path fill="#684432" d="M140 340V155L400 44V222Z"/><path fill="#825036" d="M400 44L660 155V340L400 222Z"/>
+ <g transform="matrix(1 -.44 0 1 170 164)">
+  <rect width="157" height="142" fill="#432d25" stroke="#e4a560" stroke-width="7"/>
+  <path stroke="#e4a560" stroke-width="6" d="M0 48H157M0 96H157"/>
+  <g fill="#cc8259"><path d="M12 8h15v37H12zM34 14h20v31H34zM62 7h9v38h-9zM100 58h12v35h-12zM121 65h19v28h-19zM10 110h15v29H10zM30 105h11v34H30z"/></g>
+  <path fill="#fcdda9" d="M74 13l12 -3 9 32 -12 3zM39 83h51v10H39zM53 69h36v10H53zM110 104l12 1 -6 33h-12z"/>
+ </g>
+ <g transform="matrix(1 .45 0 1 441 95)">
+  <path fill="#ffdf9d" stroke="#3c2822" stroke-width="8" d="M0 0h165v99H0z"/>
+  <path fill="none" stroke="#ae693d" stroke-width="4" d="M82 0v100M0 45h165"/>
+ </g>
+ <g stroke="#402b21" stroke-width="7" fill="#794534"><path d="M278 299v64l178 81v-67zM456 377v67l108 -52v-65z"/><path fill="#ffce86" d="M278 299l103 -47 183 75 -108 50z"/></g>
+ <path d="M477 379l72 -34v33l-72 34Z" fill="#d89154"/><path d="M506 379l17 -8" stroke="#432d25" stroke-width="5"/>
+ <path d="M340 272v-77l68 30v77z" fill="#3d2721" stroke="#f6c398" stroke-width="7"/><path fill="#fa9e67" d="M350 262l23 -24 27 47z"/>
+ <g stroke="#fff0cc" stroke-width="2" fill="none"><path d="M236 194L133 102H36M370 244L540 191H761M514 385L648 407H761"/></g>
+ <g fill="#fff0cc" font-family="Arial,sans-serif" font-size="23" font-weight="bold"><circle cx="236" cy="194" r="7"/><circle cx="370" cy="244" r="7"/><circle cx="514" cy="385" r="7"/><text x="36" y="92">Research</text><text x="688" y="181">Detail</text><text x="660" y="397">Projects</text></g>
+</svg>

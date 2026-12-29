@@ -6,7 +6,7 @@ import { YouTubeThumb, isYouTube, type YouTubeVideo } from './YouTubeEmbed';
 import { PlatformThumb } from './PlatformThumb';
 import { PortfolioThumb } from './PortfolioThumb';
 import { isPortfolioPost, portfolioName, type PortfolioPost } from './portfolio-post';
-import { isPlatformVideo, platformName, type PlatformVideo } from './platform-video';
+import { diagramOf, isPlatformVideo, platformName, type PlatformVideo } from './platform-video';
 import type { Post } from './XPost';
 import type { ThreadPost } from './threads-post';
 import { detailMedia, loadDetailMedia } from './detail-media';
@@ -386,13 +386,14 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {globalWaiting&&(globalFailed?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}
    <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':' insp-notes'}`}>{cards.map(item=>{if(!item)return <HomeSponsor key="sponsor" language={language}/>;const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),authorized=permissionOf(item),lead=leadAt.get(item.id),note=page?'':cardNote(t(item.focus,language));
     // A reference with no picture at all is a typographic card: its note, set large, stands where the picture would.
-    const bare=!page&&!media&&!yt&&!pv?.poster&&!pf&&!authorized&&!previewOf(item.id);
+    const artwork=pv&&(pv.poster??diagramOf(pv));
+    const bare=!page&&!media&&!yt&&!artwork&&!pf&&!authorized&&!previewOf(item.id);
     const credit=authorized?authorized.credit.name:post?`@${post.handle}`:thread?`@${thread.handle}`:yt?yt.channel:pv?`${pv.channel} · ${t(platformName(pv),language)}`:pf?`${pf.maker} · ${t(portfolioName(pf),language)}`:new URL(item.url).hostname.replace(/^www\./,'');
     // Source, then section; the source is left out where it only repeats the name, the section where the tab already names it.
     const meta=page?[credit]:[!authorized&&repeatsName(item.name,credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
     const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
     return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
-    <a className={`insp-card-open${media||yt||pv?.poster||pf?' insp-vcard-open':''}${fills(media)||yt||fills(pv?.poster)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+    <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
      {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} lead={lead!==undefined}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
      <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
       {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
