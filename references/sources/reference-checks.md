@@ -49,3 +49,5 @@ Exit 0 means all supplied criteria were met, 2 means a miss or incomplete eviden
 ## Reporting
 
 Show each goal, result, viewport and evidence or gap. Repair misses in scope and repeat. When there is no registered artifact, Node or usable pack, follow the same review manually and disclose the missing automated checks. If the preview is unavailable, leave the effect unverified. Never promote source review, select a variant, or claim accessibility, usability gains or delivery acceptance from this report.
+
+To retain results in the project, follow `references/workflow/design-feedback.md` with the same pack, plan and observations. Record misses and incomplete evidence too.

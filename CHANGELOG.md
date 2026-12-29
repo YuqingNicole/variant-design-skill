@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.6.0 — 2026-12-30
+
+Keep a local account of why a design was picked, what changed, and which borrowed decisions deserve another look.
+
+### Design feedback
+- Decision history: Keep each explicit pick with its revision. Record reasons, source feedback and adoption privately alongside the project.
+- Evidence and outcomes: Bring reference checks, edits, undo and current integration receipts into one report. Export, selection, integration and user confirmation stay separate.
+- Next review: Reopen a project with the latest keep, adapt or drop notes and see which effects are missing evidence or need checking again.
+
+### Website
+- Website package `0.35.0`: Feedback guide: the bilingual guide shows how to explain a pick and ask for a local decision report.
+
 ## 1.5.0 — 2026-12-29
 
 Describe a design in your own words, inspect the reference and check what carried over to each direction.

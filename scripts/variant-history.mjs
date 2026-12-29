@@ -325,8 +325,39 @@ export const confirmSystem = (root, definition, project = path.dirname(path.reso
 });
 export const undoVariant = (root, id) => withLock(root, () => undoUnlocked(root, id));
 export const selectVariant = (root, id) => withLock(root, () => {
-  const state = readContext(root); owned(state, id); state.selectedVariant = id; writeContext(root, state); return state;
+  const state = readContext(root); owned(state, id);
+  state.selectedVariant = id;
+  state.selectionHistory = [...(state.selectionHistory ?? []), {
+    id: randomUUID(), variant:id, version:state.variants[id].version, at:new Date().toISOString()
+  }];
+  writeContext(root, state); return state;
 });
+// Keep user text outside the preview tree. Only publish the opaque pointer once
+// its private payload is durable. A failed context write leaves an unlinked file.
+export function appendFeedback(root, build) {
+  return withLock(root, () => {
+    const state = readContext(root), original = JSON.stringify(state);
+    const event = { ...build(structuredClone(state)), at:new Date().toISOString(), nonce:randomUUID() };
+    const payload = JSON.stringify(event), key = digest(payload);
+    if (Buffer.byteLength(payload)>512*1024) throw new Error('Feedback entry too large');
+    const file = feedbackFile(root,key);
+    fs.mkdirSync(path.dirname(file),{recursive:true,mode:0o700});
+    fs.writeFileSync(file,payload,{flag:'wx',mode:0o600,flush:true});
+    if (fs.readFileSync(file,'utf8')!==payload || JSON.stringify(readContext(root))!==original)
+      throw new Error('Feedback or context changed while saving');
+    state.feedbackIds = [...(state.feedbackIds ?? []), key];
+    writeContext(root,state);
+    return key;
+  });
+}
+export function feedbackFile(root,key) {
+  if (typeof key!=='string' || !/^[a-f0-9]{64}$/.test(key)) throw new Error('Invalid feedback id');
+  const out=fs.realpathSync(root);
+  if (path.resolve(root)!==out && fs.lstatSync(root).isSymbolicLink()) throw new Error('Symlink output refused');
+  const file=localFile(path.dirname(out),`.variant-work/decisions/${key}.json`);
+  if (file.startsWith(out+path.sep)) throw new Error('Feedback must be outside the preview');
+  return file;
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const [action, root = 'variant-output', id, candidate, metadata] = process.argv.slice(2);
   try {
