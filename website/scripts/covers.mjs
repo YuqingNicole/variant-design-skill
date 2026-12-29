@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Our own copies of the library's pictures: every link preview, X poster, video poster and portfolio cover at the two widths the
-// site draws (640 for a card, 1280 for a lead and a detail), and every X avatar, as WebP files in public/covers. The site used to
+// Our own copies of the library's pictures: every link preview, X poster, video poster and portfolio cover at four widths
+// (360 for a phone's two columns, 640 and 960 for a card, 1280 for a detail; the browser picks), and every X avatar, as WebP files in public/covers. The site used to
 // ask Vercel's image service to resize the remote originals; its quota ran out on 2026-12-27 and covers answered 402. Files of our
 // own need no quota, stay up when the source moves its image, and load where the source host does not (pbs.twimg.com in mainland China).
 // A file is named after its reference and its source address, so the build needs no list: `localise` (inspiration-split.mjs) swaps an
@@ -24,7 +24,7 @@ import { webFetch } from './web-fetch.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const coversDir = path.resolve(here, '../public/covers');
 const previewsPath = path.resolve(here, '../src/link-previews.json'), dataPath = path.resolve(here, '../src/inspiration-data.ts'), mediaPath = path.resolve(here, '../src/x-media.json');
-export const WIDTHS = [640, 1280];
+export const WIDTHS = [360, 640, 960, 1280]; // src/image-proxy.ts names the same ones
 const MEDIA = 'YuqingNicole/variant-design-media';
 const archive = process.env.VARIANT_MEDIA_ARCHIVE || `https://codeload.github.com/${MEDIA}/tar.gz/main`, mediaGit = `https://github.com/${MEDIA}.git`;
 // X's avatars are drawn at 28 CSS px, so 84 covers a 3x screen.
@@ -79,8 +79,10 @@ export function localise(library, files = present()) {
       return r;
     }) };
 }
-// Every file the library uses: its pictures' and those of the covers we captured (`image` is already a /covers/ address).
-export const usedFiles = library => new Set([...picturesOf(library).map(p => p.base), ...Object.values(library.previews).map(p => p.image).filter(u => u?.startsWith('/covers/'))].flatMap(filesOf));
+// The covers we captured: `image` is already a /covers/ address, and there is no source to fetch.
+const captured = library => Object.entries(library.previews).filter(([, p]) => p.image?.startsWith('/covers/')).map(([id, p]) => ({ id, base: p.image }));
+// Every file the library uses.
+export const usedFiles = library => new Set([...picturesOf(library), ...captured(library)].flatMap(p => filesOf(p.base)));
 
 export async function download(url) {
   let failure;
@@ -96,17 +98,17 @@ export async function download(url) {
   throw failure;
 }
 
-// The WebP files of one picture. Only photographs' formats are read: an SVG is a logo, not a cover, and could carry script.
-export async function encode(bytes, base) {
+// The WebP files of one picture, or only `files` of them. A picture no wider than a size is not enlarged, and our own copy (`ours`) is then used as it is. Only photographs' formats are read: an SVG is a logo, not a cover, and could carry script.
+export async function encode(bytes, base, { files = filesOf(base), ours = false } = {}) {
   const { default: sharp } = await import('sharp');
   const { format, width } = await sharp(bytes).metadata();
   if (!['jpeg', 'png', 'webp', 'gif', 'heif', 'avif'].includes(format)) throw new Error(`not a photograph format (${format})`);
   const avatar = base.endsWith('.webp');
   if (!avatar && width <= 120) throw new Error(`a ${width}px placeholder`); // YouTube's grey stand-in for a missing thumbnail
-  const at = w => sharp(bytes).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: QUALITY, effort: 6, smartSubsample: !avatar }).toBuffer();
-  return Promise.all((avatar ? [AVATAR] : WIDTHS).map(at));
+  const at = w => ours && width <= w ? bytes : sharp(bytes).rotate().resize({ width: w, withoutEnlargement: true }).webp({ quality: QUALITY, effort: 6, smartSubsample: !avatar }).toBuffer();
+  return Promise.all(files.map(f => at(avatar ? AVATAR : Number(f.match(/-(\d+)\.webp$/)[1]))));
 }
-const save = (base, buffers, dir = coversDir) => { fs.mkdirSync(dir, { recursive: true }); filesOf(base).forEach((f, i) => fs.writeFileSync(path.join(dir, path.basename(f)), buffers[i])); };
+const save = (files, buffers, dir = coversDir) => { fs.mkdirSync(dir, { recursive: true }); files.forEach((f, i) => fs.writeFileSync(path.join(dir, path.basename(f)), buffers[i])); };
 
 export function readStored() {
   const source = fs.readFileSync(dataPath, 'utf8'), from = source.indexOf('[', source.indexOf('export const inspirationItems = ')), json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -114,10 +116,14 @@ export function readStored() {
 }
 
 export async function run({ library = readStored(), dir = coversDir, get = download, jobs = 6, prune = false, log = console.error } = {}) {
-  const files = present(dir), pictures = picturesOf(library), todo = pictures.filter(p => !filesOf(p.base).every(f => files.has(f))), failed = [];
+  const files = present(dir), pictures = picturesOf(library), failed = [];
+  // A size added later is made from our largest copy: nothing is asked of the source, which may have moved or replaced its picture.
+  const largest = p => { const f = filesOf(p.base).at(-1); return files.has(f) && path.join(dir, path.basename(f)); };
+  const todo = [...pictures, ...captured(library).filter(largest)].filter(p => !filesOf(p.base).every(f => files.has(f)));
   let made = 0;
   await Promise.all(Array.from({ length: jobs }, async () => { for (let p; (p = todo.shift());) {
-    try { save(p.base, await encode(await get(p.url), p.base), dir); made++; } catch (error) { failed.push({ ...p, reason: error.message }); log(`no cover: ${p.id} (${error.message}) ${p.url}`); }
+    const own = largest(p), lacking = own ? filesOf(p.base).filter(f => !files.has(f)) : filesOf(p.base);
+    try { save(lacking, await encode(own ? fs.readFileSync(own) : await get(p.url), p.base, { files: lacking, ours: Boolean(own) }), dir); made++; } catch (error) { failed.push({ ...p, reason: error.message }); log(`no cover: ${p.id} (${error.message}) ${p.url}`); }
   } }));
   const used = usedFiles(library), stale = prune ? [...files].filter(f => !used.has(f)) : [];
   for (const f of stale) fs.rmSync(path.join(dir, path.basename(f)));
@@ -183,7 +189,7 @@ export async function publish({ library = readStored(), remote: to = mediaGit, d
 // `capture` says the picture is ours and when it was taken.
 export async function ownCover(id, bytes, { image, source, ...old } = {}, { at = new Date().toISOString().slice(0, 10), dir = coversDir } = {}) {
   const { default: sharp } = await import('sharp'), { width, height } = await sharp(bytes).metadata(), base = `/covers/${id}-${digest(bytes)}`, origin = source ?? image;
-  save(base, await encode(bytes, base), dir);
+  save(filesOf(base), await encode(bytes, base), dir);
   return { ...old, image: base, width, height, capture: at, ...(origin ? { source: origin } : {}) };
 }
 

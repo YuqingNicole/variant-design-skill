@@ -3,4 +3,14 @@
 // address for a local one, `/covers/<id>-<hash>`, when the files exist (scripts/inspiration-split.mjs); `sized` picks the width.
 // An address with no file of ours stays remote and loads from its source as it is.
 export const own=(src:string)=>src.startsWith('/covers/');
-export const sized=(src:string,w:640|1280)=>own(src)&&!src.endsWith('.webp')?`${src}-${w}.webp`:src;
+const widths=[360,640,960,1280] as const;
+export const sized=(src:string,w:typeof widths[number])=>own(src)&&!src.endsWith('.webp')?`${src}-${w}.webp`:src;
+// What a card's <img> asks for: every width we keep, and in `sizes` how wide the card draws it, so the browser takes the smallest file
+// that is sharp on its screen. A remote address has one size (`remote`, or the address itself).
+// The defaults are the feed's columns (inspiration.css .insp-notes): two up to 1023px, then three; a lead fills a phone and seven of
+// twelve columns on a wider screen.
+export const cardSizes='(max-width:650px) calc(50vw - 22px), (max-width:1023px) calc(50vw - 36px), (max-width:1376px) calc(33.3vw - 58px), 400px';
+export const leadSizes='(max-width:650px) calc(100vw - 32px), (max-width:1376px) 53vw, 730px';
+export const picture=(src:string,sizes=cardSizes,remote=src)=>own(src)?{srcSet:widths.map(w=>`${sized(src,w)} ${w}w`).join(', '),sizes,src:sized(src,640)}:{src:remote};
+// The file a card already shows for this picture, for a larger view to stand on while its own loads.
+export const drawn=(src:string)=>[...document.images].find(i=>i.currentSrc&&i.getAttribute('src')===sized(src,640))?.currentSrc??sized(src,640);

@@ -36,8 +36,8 @@ a:hover :is(.insp-card-meta b,.collection-title b,.collection-text b),.library-c
 /* Pictures. Until a file is here its box shows the placeholder colour at its own proportions (the content is parked outside the box,
    so nothing half-loaded shows); then it fades in. index.html marks it. */
 @media(scripting:enabled){
-:is(.insp-thumb-media>img,img.insp-vcard-media,video.insp-vcard-media:not([controls],[src]),.insp-still img,.collection-cover img,.library-card-image img,.yt-embed-frame img):not([data-in]){object-position:-200vw}
-:is(.insp-thumb-media>img,.insp-vcard-media:not([controls]),.insp-still img,.collection-cover img,.library-card-image img,.yt-embed-frame img)[data-in=""]{animation:insp-fade var(--dur-slow) var(--ease-out)}
+:is(.insp-thumb-media>img,img.insp-vcard-media,.insp-loop>img,.insp-still img,.collection-cover img,.library-card-image img,.yt-embed-frame img):not([data-in]){object-position:-200vw}
+:is(.insp-thumb-media>img,img.insp-vcard-media,.insp-loop>img,.insp-still img,.collection-cover img,.library-card-image img,.yt-embed-frame img)[data-in=""]{animation:insp-fade var(--dur-slow) var(--ease-out)}
 }
 /* The analysis card behind a preview is for a preview that fails; while one loads, its sketch and labels would only flash by. */
 .insp-thumb-media>.insp-thumb-fallback{visibility:hidden}
