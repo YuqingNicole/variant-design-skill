@@ -59,7 +59,8 @@ test('a missing /zh/ or /inspiration/ address gets the 404 page of its language 
   assert.equal(status, 404); assert.match(body, /页面不存在/);
 });
 test('the English address of a reference with draft English redirects to its Chinese page, and browsers do not keep the redirect', async () => {
-  for (const [url, to] of [['/inspiration/draft-one', '/zh/inspiration/draft-one'], ['/inspiration/draft-one/', '/zh/inspiration/draft-one'], ['/inspiration/draft-one?in=web', '/zh/inspiration/draft-one?in=web']]) {
+  for (const [url, to] of [['/inspiration/draft-one', '/zh/inspiration/draft-one'], ['/inspiration/draft-one/', '/zh/inspiration/draft-one'], ['/inspiration/draft-one?in=web', '/zh/inspiration/draft-one?in=web'],
+    ['/inspiration/draft-one?path=draft-one', '/zh/inspiration/draft-one'], ['/inspiration/draft-one?in=web&path=draft-one', '/zh/inspiration/draft-one?in=web']]) {
     const r = await miss(url, built);
     assert.equal(r.status, 308, url); assert.equal(r.headers.location, to); assert.match(r.headers['cache-control'], /max-age=0/);
   }
