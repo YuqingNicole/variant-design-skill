@@ -43,7 +43,9 @@ if [ -n "${JEV_URL:-}" ] && ! git diff --quiet website/src/inspiration-data.ts; 
 fi
 # Our own copies of the new entries' pictures, pushed to YuqingNicole/variant-design-media (docs/covers.md) with this machine's git
 # login. A failure does not stop the job: the cards load their pictures from the source, and the next run tries again.
-node website/scripts/covers.mjs --publish 2>&1 | tee -a "$OUT"
+# Only a cover that is our own capture has no source to go back to, so then the run stops here (weekly-guard.mjs covers).
+node website/scripts/covers.mjs --publish 2>&1 | tee -a "$OUT"; PUSHED=${pipestatus[1]}
+guard covers "$PUSHED"
 node --test website/scripts/inspiration-data.test.mjs website/scripts/screening-rubric.test.mjs website/scripts/reference-facets.test.mjs website/scripts/site-discovery.test.mjs website/scripts/threads-publish.test.mjs
 
 if git diff --quiet; then echo "Nothing to publish this week."; git branch -D "$BRANCH" >/dev/null 2>&1 || true; exit 0; fi

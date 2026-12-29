@@ -250,9 +250,10 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         // The share image does not open or shows nothing of the page (cover-check.mjs): the first screen the model just read is the cover. A held
         // row keeps only the finding, since the files of this run go nowhere until a card uses them; review-queue.mjs accept says what to run.
         if (fault) {
-          summary.covers.push([label, id, fault, scored.band === 'review']);
-          if (scored.band === 'review') card = { ...card, fault };
-          else if (!dryRun) card = await ownCover(id, await dep.first(shot), card, { at: today, dir: covers });
+          const state = scored.band === 'review' ? 'held' : dryRun ? 'planned' : 'captured';
+          if (state === 'held') card = { ...card, fault };
+          if (state === 'captured') card = await ownCover(id, await dep.first(shot), card, { at: today, dir: covers });
+          summary.covers.push([label, id, fault, state]); // only once the files are written
         }
         if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, ...(card ? { draftPreview: card } : {}), screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
         added.push(entry); if (card) newPreviews[id] = card;
@@ -274,7 +275,8 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
 
 // One report format for every source, review band included.
 export { report };
-export const coverLines = covers => covers.map(([label, id, fault, held]) => `▣ ${label}: ${held ? `if accepted, its cover needs covers.mjs --capture ${id}` : `the cover of ${id} is our capture of its first screen`} (share image: ${fault})`).join('\n');
+const coverStates = { captured: id => `the cover of ${id} is our capture of its first screen`, planned: id => `the cover of ${id} would be our capture of its first screen`, held: id => `if accepted, its cover needs covers.mjs --capture ${id}` };
+export const coverLines = covers => covers.map(([label, id, fault, state]) => `▣ ${label}: ${coverStates[state](id)} (share image: ${fault})`).join('\n');
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), at = flag => args[args.indexOf(flag) + 1];

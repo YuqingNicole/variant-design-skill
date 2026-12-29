@@ -50,7 +50,11 @@ test('a published site with a faulty share image gets our first screen as its co
     const io = { page: async url => { current = url; return { status: 200, url, html }; }, screenshot: async () => shot, size: async () => null, ask: () => answer(current.includes('held') ? MID : HIGH), fault: async () => (current.includes('fine') ? null : 'does not open, HTTP 404') };
     const options = { inbox, data, previews, covers, io, now: new Date('2026-12-29T07:00:00Z') };
     reset(); const dry = await run({ ...options, dryRun: true });
-    assert.equal(dry.covers.length, 2); assert.equal(fs.existsSync(covers), false, 'a dry run writes no picture');
+    assert.match(coverLines(dry.covers), /the cover of dead would be our capture/);
+    // A capture that cannot be written leaves the row pending, and the report claims no cover.
+    const broken = await run({ ...options, io: { ...io, first: async () => { throw new Error('unreadable capture'); } }, limit: 1, dryRun: false });
+    assert.deepEqual([broken.covers, broken.kept.length], [[], 1]); assert.equal(JSON.parse(fs.readFileSync(inbox, 'utf8')).candidates[0].status, 'pending');
+    assert.equal(fs.existsSync(covers), false, 'a dry run writes no picture');
 
     const result = await run(options), stored = JSON.parse(fs.readFileSync(previews, 'utf8'));
     assert.equal(stored.fine.image, 'https://cdn.example/og.png'); assert.equal(stored.fine.capture, undefined);
