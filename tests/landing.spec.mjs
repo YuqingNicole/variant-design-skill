@@ -622,10 +622,10 @@ test('history retains twelve entries and retry saves in-memory work without anot
 test('a brief whose file cannot be fetched says so and offers a reload', async ({page})=>{
  await page.route(/\/assets\/DetailMedia-/,r=>r.abort());
  await page.goto('/zh');await page.evaluate(()=>{localStorage.setItem('variant-inspiration-pack-v1',JSON.stringify({linear:{use:'',avoid:''}}))});await page.reload();await hydrated(page);
- // The first failure reloads the page once (main.tsx); the second is told.
+ // The first failure reloads the page once (main.tsx), and its message can show just before that; the second stays. So the words and
+ // the button are looked for together.
  const button=page.getByRole('button',{name:'生成参考包指令'}),alert=page.locator('.inspiration-pack [role=alert]');
- await expect(async()=>{await button.click();await expect(alert).toContainText('没有加载出来',{timeout:1500})}).toPass();
- await expect(alert.getByRole('button',{name:'重试'})).toBeVisible();
+ await expect(async()=>{await button.click();await expect(alert).toContainText('没有加载出来',{timeout:1500});await expect(alert.getByRole('button',{name:'重试'})).toBeVisible({timeout:1500})}).toPass();
 });
 
 test('reference pack keeps per-item intentions and source links in its brief', async ({page})=>{
