@@ -13,9 +13,10 @@ export const median = list => [...list].sort((a, b) => a - b)[Math.floor(list.le
 // `stub` answers every third-party image with one pixel and blocks other third-party requests, so the numbers describe our
 // own HTML, scripts and styles instead of other sites' images. Without it (production runs) the real network is used.
 export const fakeWidgets = `window.twttr={widgets:{createTweet:(id,box)=>new Promise(ok=>setTimeout(()=>{const el=document.createElement('div');el.style.cssText='width:100%;height:520px';box.appendChild(el);ok(el)},700))}};`;
-export async function measure(browser, { base, path, mobile = false, stub = true }) {
+// `use: false` stops after the page has loaded (no card, no search) and waits for the network to go quiet, for a script budget.
+export async function measure(browser, { base, path, mobile = false, stub = true, use = true }) {
   const context = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } });
-  const page = await context.newPage(), origin = new URL(base).origin, bytes = { js: 0, css: 0, html: 0 };
+  const page = await context.newPage(), origin = new URL(base).origin, bytes = { js: 0, css: 0, html: 0 }, files = {};
   // X's embed script is stood in for by one that adds a tall block 700ms after it is asked for (a shift within 500ms of an
   // input does not count, and the real widget takes longer than that),
   // so a layout that lets the embed push the page's text down shows up here instead of only on production.
@@ -27,7 +28,7 @@ export async function measure(browser, { base, path, mobile = false, stub = true
   page.on('response', r => {
     const type = r.request().resourceType(), key = type === 'script' ? 'js' : type === 'stylesheet' ? 'css' : type === 'document' ? 'html' : '';
     if (!key || new URL(r.url()).origin !== origin) return;
-    reads.push(r.body().then(body => { bytes[key] += zlib.gzipSync(body).length; }, () => { /* a response replaced mid-navigation has no body */ }));
+    reads.push(r.body().then(body => { const size = zlib.gzipSync(body).length; bytes[key] += size; if (key === 'js') files[new URL(r.url()).pathname.split('/').pop()] = size / 1024; }, () => { /* a response replaced mid-navigation has no body */ }));
   });
   await page.addInitScript(() => {
     const m = window.__m = { lcp: 0, lcpElement: '', cls: 0, fcp: 0, longMs: 0, slowest: 0 }, watch = (type, fn, extra = {}) => { try { new PerformanceObserver(l => l.getEntries().forEach(fn)).observe({ type, buffered: true, ...extra }); } catch { /* unsupported entry type */ } };
@@ -47,7 +48,9 @@ export async function measure(browser, { base, path, mobile = false, stub = true
   // `kb` is what the page loaded to render; `kbAfter` adds what using it fetched (since 2026-11-13 the home fetches the rest of
   // the reference library when the reader scrolls past the first page or searches, so the two differ there).
   const kb = async () => { await Promise.all(reads); return { js: +(bytes.js / 1024).toFixed(1), css: +(bytes.css / 1024).toFixed(1), html: +(bytes.html / 1024).toFixed(1) }; };
+  if (!use) await page.waitForLoadState('networkidle');
   const loaded = await kb();
+  if (!use) { await context.close(); return { lcp: Math.round(load.lcp), cls: +load.cls.toFixed(4), kb: loaded, files }; }
   // Then use the page the way a reader does: open a card, close it, search.
   const card = page.locator('.insp-card-open').first();
   if (await card.count()) { await card.click(); await page.waitForTimeout(1400); await page.keyboard.press('Escape'); await page.waitForTimeout(300); }

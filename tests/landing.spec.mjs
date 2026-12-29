@@ -1810,6 +1810,29 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);expect(zh.kb.css,'zh home gzip style KB').toBeLessThanOrEqual(33);
 });
 
+// Script budgets for the pages the home's line does not cover: gzip KB a page loads to render, before any click. The weekly jobs add
+// references almost daily and merge on green CI, so a fixed total would fail on content: `code` is the page's own fixed share, and
+// each reference in the sections the page may load, and in the library-wide lists, adds a small allowance. A page that starts to
+// load another section, or code it did not need, goes over. Measured 2026-12-29 at 543 references (both languages alike):
+// /collections 608.1, /browse/web 246.4, /inspiration/linear 261.8, /docs 155.3; the allowances are those figures plus 5–8%.
+// When a page gets lighter, lower its line in the same change.
+const perReference={web:.62,interface:.62,'design-motion':.78,videos:.87}; // a full record in its section's chunk
+const scriptBudgets={
+ '/collections':{code:190,sections:Object.keys(perReference),shared:.12}, // `shared`: the index, topic facets and Chinese titles, per library reference
+ '/browse/web':{code:115,sections:['web'],shared:.072},
+ '/inspiration/linear':{code:115,sections:['web'],shared:.102}, // plus the detail's media list
+ '/docs':{code:150,sections:[],shared:.024},
+};
+for(const [path,{code,sections,shared}] of Object.entries(scriptBudgets))test(`script budget: ${path} in both languages`,async({browser},info)=>{
+ const limit=code+libraryCounts.total*shared+sections.reduce((kb,id)=>kb+libraryCounts.by(id)*perReference[id],0);
+ for(const url of [path,`/zh${path}`]){
+  const m=await measure(browser,{base:info.project.use.baseURL,path:url,use:false}),largest=Object.entries(m.files).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,kb])=>`${name} ${kb.toFixed(1)}`).join(', ');
+  console.log(`script budget: ${url} ${m.kb.js} of ${limit.toFixed(1)} KB`);
+  expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeGreaterThan(0);
+  expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeLessThanOrEqual(limit);
+ }
+});
+
 // The home script carries a fixed summary and its first page's cards; the index (a light row per reference, 2026-12-10) arrives
 // with the reader's first interaction, and the rest of the library one section chunk at a time, each fetched once, only when the
 // reader asks for it (TODO §6, 2026-11-13). The prerendered HTML is unchanged, and a page whose first render needs more waits

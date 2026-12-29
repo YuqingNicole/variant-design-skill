@@ -1,0 +1,22 @@
+name: Site capture
+# The screenshot tool the discovery jobs use (website/scripts/site-capture.mjs). Its tests wait on real pages in Chrome for about
+# six minutes and concern no page of the site, so a pull request runs them only when it changes the tool or this file.
+on:
+  push:
+    branches: [master]
+  pull_request:
+    paths:
+      - website/scripts/site-capture*
+      - .github/workflows/site-capture.yml
+jobs:
+  site-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The tests use the runner's own Chrome and no package.
+      - run: node --test scripts/site-capture.test.mjs
+        working-directory: website
