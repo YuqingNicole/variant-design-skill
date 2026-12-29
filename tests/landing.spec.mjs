@@ -379,8 +379,8 @@ test('the docs hub lists the install guide, the articles and the quick answers, 
 
 test('docs recover from clipboard denial', async ({page})=>{
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
- await page.goto('/zh/d/harbor');await page.getByRole('button',{name:'复制指令'}).click();await expect(page.locator('.library-try [role="status"]')).toContainText('手动复制');
- await page.goto('/zh/docs/install');
+ await page.goto('/zh/d/harbor');await hydrated(page);await page.getByRole('button',{name:'复制指令'}).click();await expect(page.locator('.library-try [role="status"]')).toContainText('手动复制');
+ await page.goto('/zh/docs/install');await hydrated(page);
  await page.getByRole('button',{name:'复制安装命令'}).click();
  await expect(page.getByRole('status')).toContainText('手动复制');
  await expect(page.getByRole('textbox',{name:'安装命令'})).toHaveValue(/git clone.*variant-design/);
@@ -645,11 +645,11 @@ test('reference pack keeps per-item intentions and source links in its brief', a
 
 test('a site detail shows the preview the link publishes, or our dated screenshot, and falls back when its image fails', async ({page})=>{
  await stubPreviews(page,['ramp']);
- await page.goto('/zh/inspiration/raycast?sort=curated');
+ await page.goto('/zh/inspiration/raycast?sort=curated');await hydrated(page);
  const shot=page.locator('.insp-detail-visual .insp-shot img');await expect(shot).toHaveAttribute('src',sized(previews.raycast.image,1280));await expect(shot).toHaveAttribute('alt',/^Raycast — 网站设计：.{4,}/);
  await expect(page.locator('.insp-work-facts .insp-caption')).toContainText(new RegExp(`${previews.raycast.capture} 截取的 \\S*raycast\\.com 首屏`));// Raycast's own preview is dead, so its cover is our dated screenshot
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
- await page.goto('/zh/inspiration/raycast?sort=curated');await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
+ await page.goto('/zh/inspiration/raycast?sort=curated');await hydrated(page);await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
  await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
 });
@@ -1680,9 +1680,9 @@ test('a breakdown shows its date, what was measured, what to learn and what not 
 
 test('the reference brief rises into place, and only fades with reduced motion', async ({page,browser})=>{
  const calm=await browser.newContext({reducedMotion:'reduce'}),q=await calm.newPage();
- await q.goto('/zh/inspiration/linear');await q.getByRole('button',{name:'生成参考指令'}).click();
+ await q.goto('/zh/inspiration/linear');await hydrated(q);await q.getByRole('button',{name:'生成参考指令'}).click();
  expect(await q.locator('.inspiration-brief').evaluate(e=>getComputedStyle(e).animationName)).toBe('insp-fade');await calm.close();
- await page.goto('/zh/inspiration/linear');await page.getByRole('button',{name:'生成参考指令'}).click();
+ await page.goto('/zh/inspiration/linear');await hydrated(page);await page.getByRole('button',{name:'生成参考指令'}).click();
  expect(await page.locator('.inspiration-brief').evaluate(e=>[getComputedStyle(e).animationName,getComputedStyle(e).animationDuration])).toEqual(['insp-rise','0.2s']);
 });
 
