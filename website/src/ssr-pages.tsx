@@ -2,7 +2,8 @@
 // cannot drift from what the browser shows, in both languages.
 import './ssr-shim';
 import type { ReactNode } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { hydrates } from './hydration';
 import { ChangelogPage } from './ChangelogPage';
 import { ContentPages } from './ContentPages';
 import { GuidesPage } from './GuidesPage';
@@ -56,7 +57,8 @@ const drafts = { zh: draftIn('zh'), en: draftIn('en') };
 let at = '/';
 providePrerendered(locale => !drafts[locale].has(at));
 const render = (pages: Record<string, ReactNode>, locale: Locale) => Object.fromEntries(Object.entries(pages).map(([route, node]) =>
-  [at = route, renderToStaticMarkup(<LocaleProvider locale={locale} route={route}>{node}</LocaleProvider>)]));
+  // A page the browser hydrates keeps React's text markers.
+  [at = route, (hydrates(route) ? renderToString : renderToStaticMarkup)(<LocaleProvider locale={locale} route={route}>{node}</LocaleProvider>)]));
 export const renderPages = () => ({ zh: render(pages, 'zh'), en: render(pages, 'en') });
 
 // dist/404.html and dist/zh/404.html (scripts/prerender.mjs notFoundPage).

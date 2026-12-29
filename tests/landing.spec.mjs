@@ -391,7 +391,7 @@ test('inspiration references filter, create an original brief and recover from c
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
  await page.goto('/zh/cases');
  await page.locator('.library-more a[href="/zh"]').click();
- // The prerendered page answers clicks only after React replaces it; its static reference index goes away then.
+ // The prerendered page answers clicks only after React takes it over; its static reference index goes away then.
  await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);
  const cards=page.locator('.inspiration-grid .insp-card');
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
@@ -1457,13 +1457,13 @@ test('without JavaScript the inspiration page links every reference, and with it
   await noScript.route(offline, r => r.abort());
   for (const [route, prefix] of [['/zh', '/zh/inspiration/'], ['/', '/inspiration/']]) {
     await reader.goto(route);
-    const links = await reader.locator(`#root a[href^="${prefix}"]`).evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
+    const links = await reader.locator(`a[href^="${prefix}"]`).evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
     // The crawler list under the cards links every public reference: no Videos, which are the owner's only (2026-12-28).
     expect(links.length, route).toBe(libraryCounts.home);
   }
   await noScript.close();
   await page.goto('/zh');
-  await expect(page.locator('#root nav[aria-label="全部参考"]')).toHaveCount(0);
+  await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);
   await expect(page.locator('.insp-card').first()).toBeVisible();
 });
 

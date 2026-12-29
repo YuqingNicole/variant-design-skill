@@ -2,7 +2,8 @@
 // After `vite build`: write one HTML file per library route with its own title, description,
 // canonical link, share card, structured data and readable content, plus sitemap.xml, feed.xml
 // (RFC-002 §7) and llms.txt / llms-full.txt for AI search.
-// The browser still renders with React; createRoot replaces the static content on load.
+// The browser takes over the home, section and reference pages as they are (hydrateRoot, src/hydration.ts), so nothing here may change
+// or add to their React markup; on every other page createRoot replaces the static content on load.
 import { importTs } from './ts-module.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +22,7 @@ const cover = e => { const d = e.directions.find(x => x.id === e.recommendation?
 const order = entries => [...entries].sort((a, b) => Number(b.featured) - Number(a.featured) || b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 // Titles, descriptions and guide steps come from the modules the browser uses, so a tab keeps its name when the script runs.
 const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts')), { titleOf } = await importTs(path.join(here, '../src/title-zh.ts'));
+const { hydrates } = await importTs(path.join(here, '../src/hydration.ts'));
 const { guideTitle, guideSteps, hubMeta } = await importTs(path.join(here, '../src/guides-content.ts'));
 const { collectionTitle, examplesTitle } = await importTs(path.join(here, '../src/collections.ts'));
 const hub = (base, lang) => [branded(hubMeta[base].title[lang]), hubMeta[base].description[lang]];
@@ -120,10 +122,11 @@ export const withRanks = references => { const ranks = rankLibrary(baseReference
 export const loadAllReferences=()=>withRanks(referenceRecords().published);
 export const loadReferences=()=>loadAllReferences().filter(r=>!sectionModule.isOwnerOnly(r));
 export const loadWithdrawnReferences=()=>referenceRecords().withdrawn;
-// Without JavaScript the inspiration page shows only its first tab; this index links every reference page.
+// Without JavaScript the inspiration page shows only its first tab; this index links every reference page. It stands after #root,
+// which holds only what React drew; src/main.tsx removes it.
 export function referenceIndex(references, lang = 'zh') {
   const en = lang === 'en', href = id => pathIn(`/inspiration/${id}`, lang);
-  return `<nav aria-label="${en ? 'All references' : '全部参考'}"><h2>${en ? `All ${references.length} references` : `全部 ${references.length} 个参考`}</h2><ul>${references.map(r => `<li><a href="${href(escape(r.id))}">${escape(r.name)}</a></li>`).join('')}</ul></nav>`;
+  return `<nav id="all-references" aria-label="${en ? 'All references' : '全部参考'}"><h2>${en ? `All ${references.length} references` : `全部 ${references.length} 个参考`}</h2><ul>${references.map(r => `<li><a href="${href(escape(r.id))}">${escape(r.name)}</a></li>`).join('')}</ul></nav>`;
 }
 // English is the default and keeps unprefixed addresses; Chinese lives under /zh (maintainer, 2026-11-17).
 const pathIn = (route, lang) => lang === 'en' ? route : (route === '/' ? '/zh' : `/zh${route}`);
@@ -168,7 +171,7 @@ function hubData(base, guides, site, lang) {
 export const shareCard = { src: '/share-card.png', width: 1200, height: 630 };
 // The card's own text is English, so the alt text is too in both languages.
 const shareAlt = { zh: 'Variant Design: the best design inspiration. Every reference comes with its source and our notes.', en: 'Variant Design: the best design inspiration. Every reference comes with its source and our notes.' };
-function page(template, { site, route, title, description, image: own, type = 'website', body = '', data, lang = 'zh', translated = false, canonical = true }) {
+function page(template, { site, route, title, description, image: own, type = 'website', body = '', tail = '', data, lang = 'zh', translated = false, canonical = true }) {
   const url = site + pathIn(route, lang), image = own ?? { ...shareCard, alt: shareAlt[lang === 'en' ? 'en' : 'zh'] };
   // Every version names all versions including itself; x-default is the unprefixed address (RFC-005 §3.4).
   const versions = translated ? [['zh-CN', 'zh'], ['en', 'en'], ['x-default', 'en']].map(([tag, l]) => `<link rel="alternate" hreflang="${tag}" href="${escape(site + pathIn(route, l))}">`) : [];
@@ -183,7 +186,7 @@ function page(template, { site, route, title, description, image: own, type = 'w
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(title)}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${escape(description)}" />`)
     .replace('</head>', () => `    ${meta}\n  </head>`)
-    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root"${body && hydrates(route) ? ` data-prerendered="${escape(pathIn(route, lang))}"` : ''}>${body}</div>${tail}`);
   if (!html.includes(`<title>${escape(title)}</title>`) || !html.includes(`content="${escape(description)}"`)) throw new Error(`Could not place metadata for ${route}`);
   return unlisted.has(route) ? withNoindex(html) : html;
 }
@@ -225,13 +228,13 @@ export function collectionIndexData(list, site, lang) {
   return { '@type': 'CollectionPage', name: en ? 'Design collections' : '设计合集', url: site + pathIn('/collections', lang), inLanguage: en ? 'en' : 'zh-CN',
     mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/collections/${c.slug}`, lang), name: c.title[lang] })) } };
 }
-export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [], englishCollections = collections, topics = [], moved = [] } = {}) {
+export function renderSite(entries, template, site = defaultSite, references = [], { docs, version = '', guides = [], rendered = {}, english = {}, withdrawn = [], sections = [], collections = [], englishCollections = collections, topics = [], moved = [], indexes = {} } = {}) {
   const sorted = order(entries), pages = new Map();
   const zhPage = options => page(template, { site, translated: !!english[options.route], ...options });
   const enPage = options => { if (english[options.route]) pages.set(enKey(options.route), page(template, { site, lang: 'en', translated: true, body: english[options.route], ...options })); };
   const library = 'Variant Design 方向库';
   const homeTitle = 'Variant Design — AI 时代最好的设计灵感', homeDescription = `精选网站、界面和动效作品，每条都附出处和我们写的笔记：研究什么、用在哪里。目前 ${onHome(references).length} 条。`;
-  pages.set('/', zhPage({ route: '/', data: { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/zh`, name: 'Variant Design', description: homeDescription, inLanguage: ['zh-CN', 'en'] }, title: homeTitle, description: homeDescription, body: rendered['/'] ?? '' }));
+  pages.set('/', zhPage({ route: '/', data: { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/zh`, name: 'Variant Design', description: homeDescription, inLanguage: ['zh-CN', 'en'] }, title: homeTitle, description: homeDescription, body: rendered['/'] ?? '', tail: indexes.zh }));
   // One page per section: its own address, title, description and only its own references.
   for (const c of sections) pages.set(`/browse/${c.id}`, zhPage({ route: `/browse/${c.id}`, title: sectionTitle(c, c.count.zh, 'zh'), description: describe(c.intro.zh), body: rendered[`/browse/${c.id}`] ?? '', data: listData(c, references, site, 'zh') }));
   pages.set('/cases', zhPage({ route: '/cases', title: `A/B/C 案例 — ${library}`, description: '同一个任务的三个方向：每个方向说明优化什么、牺牲什么、适合什么场景。技能产出和概念作品分别标注。', body: rendered['/cases'] ?? '' }));
@@ -272,7 +275,7 @@ export function renderSite(entries, template, site = defaultSite, references = [
   // scripts/inspiration-split.mjs homeSummary), so without the Videos page and without draft English. It said 283 while the page said 263.
   const enHomeCount = onHome(englishReferences).length;
   const enHomeDescription = `Curated websites, interfaces and motion work, each with its source and our own notes on what to study and where to use it. ${enHomeCount} so far.`;
-  enPage({ route: '/', title: 'Variant Design — The best design inspiration in the AI era', description: enHomeDescription, data: { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Variant Design', description: enHomeDescription, inLanguage: ['zh-CN', 'en'] } });
+  enPage({ route: '/', tail: indexes.en, title: 'Variant Design — The best design inspiration in the AI era', description: enHomeDescription, data: { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: 'Variant Design', description: enHomeDescription, inLanguage: ['zh-CN', 'en'] } });
   enPage({ route: '/cases', title: `A/B/C cases — ${enLibrary}`, description: 'Three directions for one brief: what each optimizes, what it gives up and where it fits. Skill outputs and concept studies are labeled separately.' });
   for (const category of new Set(sorted.map(e => e.category))) { const name = enCategories[category] ?? category, count = sorted.filter(e => e.category === category).length; enPage({ route: `/c/${category}`, title: `${name} — ${enLibrary}`, description: `${name}: ${count} ${count === 1 ? 'entry' : 'entries'}, each with three directions for the same brief.` }); }
   for (const e of sorted) { const { image } = cover(e); enPage({ route: `/d/${e.slug}`, type: 'article', title: `${e.title[1]} — ${enLibrary}`, description: e.summary[1], image: { src: `/media/${e.slug}/${image.file}`, width: image.width, height: image.height, alt: image.alt[1] },
@@ -477,7 +480,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (drafts.length) console.log(`Draft English left out of production: ${drafts.join(', ')}`);
   // A reference whose English is a draft has only its Chinese page; its English address redirects there until the English is reviewed.
   const moved = references.map(r => `/inspiration/${r.id}`).filter(route => drafts.includes(route)), englishReferences = references.filter(r => !moved.includes(`/inspiration/${r.id}`));
-  rendered['/']+=referenceIndex(references);english['/']+=referenceIndex(englishReferences,'en');
+  const indexes = { zh: referenceIndex(references), en: referenceIndex(englishReferences, 'en') };
   const hideCases = process.env.VERCEL_ENV === 'production';
   if (hideCases) console.log('Case library hidden in production except the public Pulse example.');
   const listed = { guides: guides.filter(g => !drafts.includes(guideRoute(g))), entries: entries.filter(e => !hideCases || isPublicCase(`/d/${e.slug}`)).filter(e => !drafts.includes(`/d/${e.slug}`)) };
@@ -495,7 +498,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const collectionDrafts = process.env.VERCEL_ENV === 'production' ? englishDraftRoutes(collections, englishCollections, topics) : [];
   if (collectionDrafts.length) console.log(`Collections without enough reviewed English, left out of the English pages: ${collectionDrafts.join(', ')}`);
   console.log(`Collections: ${collections.filter(c => c.ready).length} public (${englishCollections.filter(c => c.ready).length} in English), ${collections.filter(c => !c.ready).length} preview-only (noindex).`);
-  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, englishCollections, topics, moved });
+  const template = fs.readFileSync(shell, 'utf8').replace(`    ${noindexTag}\n`, ''), pages = renderSite(entries, template, site, references, { docs, version, guides, rendered, english: withoutDrafts(english, [...drafts, ...collectionDrafts]), withdrawn, sections: sectionPages(references, englishReferences), collections, englishCollections, topics, moved, indexes });
   if (hideCases) withoutCases(pages);
   const broken = [...pages].filter(([, html]) => !html.includes(noindexTag)).flatMap(([route, html]) => pageProblems(html).map(p => `${route}: ${p}`));
   if (broken.length) { console.error(broken.join('\n')); process.exit(1); }
