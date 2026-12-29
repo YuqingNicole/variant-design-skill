@@ -11,7 +11,7 @@ import type { Post } from './XPost';
 import type { ThreadPost } from './threads-post';
 import { detailMedia, loadDetailMedia } from './detail-media';
 import { XVideo } from './XVideo';
-import { leadSizes, picture } from './image-proxy';
+import { leadSizes, loads, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
@@ -95,16 +95,16 @@ export const altOf=(item:Drawn,locale:Locale)=>coverAlt(item,t(item.focus,locale
 const rightsLabel=(item:Drawn,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
 export const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
 // `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `sizes`: how wide the picture is
-// drawn, when that is not a feed card's column (image-proxy.ts).
-type Cover={item:Drawn;locale:Locale;feed?:boolean;sizes?:string};
-export function Thumb({item,locale,feed,sizes}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[ratio,setRatio]=useState('');
+// drawn, when that is not a feed card's column. `first`: the feed's first card, whose picture does not wait (both image-proxy.ts).
+type Cover={item:Drawn;locale:Locale;feed?:boolean;sizes?:string;first?:boolean};
+export function Thumb({item,locale,feed,sizes,first}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[ratio,setRatio]=useState('');
  const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>;
  if(post)return <div className="insp-thumb insp-thumb-post" aria-hidden="true"><small className="insp-thumb-tag">{post.author} @{post.handle} · {post.date}</small><b lang={post.lang}>{cardPost(post.text)}</b></div>;
- if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img {...picture(preview.image,sizes)} alt={altOf(item,locale)} loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`)}} onError={()=>setFailed(true)}/></div>;
+ if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img {...picture(preview.image,sizes)} alt={altOf(item,locale)} {...loads(first)} referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`)}} onError={()=>setFailed(true)}/></div>;
  if(!preview&&isSite(item))return <TextCard item={item} locale={locale}/>;
  return <AnalysisCard item={item} locale={locale} feed={feed} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
 // A reference's picture in a grid: its video, its YouTube thumbnail, or its link preview, falling back to the analysis card. Collection pages reuse it.
-export function ReferenceCover({item,locale,feed,sizes}:Cover){const media=mediaFor(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item);return media?<XVideo media={media} alt={altOf(item,locale)} sizes={sizes} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:yt?<YouTubeThumb video={yt} sizes={sizes} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pv?<PlatformThumb video={pv} sizes={sizes} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pf?<PortfolioThumb post={pf} sizes={sizes} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:<Thumb item={item} locale={locale} feed={feed} sizes={sizes}/>}
+export function ReferenceCover({item,locale,feed,sizes,first}:Cover){const media=mediaFor(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item);return media?<XVideo media={media} alt={altOf(item,locale)} sizes={sizes} first={first} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:yt?<YouTubeThumb video={yt} sizes={sizes} first={first} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pv?<PlatformThumb video={pv} sizes={sizes} first={first} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pf?<PortfolioThumb post={pf} sizes={sizes} first={first} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:<Thumb item={item} locale={locale} feed={feed} sizes={sizes} first={first}/>}
 // `ratio`: the card stands in for a preview image that failed, so it keeps that image's proportions and the feed does not jump.
 // A site that publishes no share image gets a text card: its name, focus line and domain, and the main colours our screening
 // measured on its first screens (scripts/site-palette.mjs). Only hex values are stored; no capture of the site is ever shown (RFC-008 §6).
@@ -151,9 +151,10 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const pending=!indexReady();
  const rows=all.filter(r=>pageOf(r)===page),total=pending?homeSummary.total:rows.length,count=(c:string)=>pending?homeSummary.counts[c]??0:rows.filter(i=>sectionOf(i)===c).length,tabs=pending?sections.filter(s=>homeSummary.counts[s.id]):activeSections(rows),withdrawn=withdrawnReferences.find(r=>r.id===detail);const l=(k:keyof typeof m)=>t(m[k],language),fl=<K extends keyof typeof f>(k:K)=>t(f[k] as Localized<(typeof f)[K]['zh']>,language);// A section is the page's own address (/browse/<id>); a detail opened from one keeps it in `in` so Esc and the arrows stay inside it.
  // A reader can type into the prerendered search field while the section downloads.
- // createRoot replaces that field on commit, so pick up edits before it does.
+ // Where React draws the page again it replaces that field on commit, so pick up edits before it does. A page taken over as it stands
+ // (`data-prerendered` is still there, main.tsx) keeps the field, and its first render must match the HTML: the effect below reads it.
  const initialQuery=()=>{
-  const input=import.meta.env.SSR?null:document.querySelector<HTMLInputElement>('.insp-search input');
+  const input=import.meta.env.SSR?null:document.querySelector<HTMLInputElement>('#root:not([data-prerendered]) .insp-search input');
   return input&&input.value!==input.defaultValue?input.value:new URLSearchParams(location.search).get('q')??'';
  };
  const [section]=useState(()=>{const id=sectionProp||(detail?new URLSearchParams(location.search).get('in')??'':'');return tabs.some(s=>s.id===id)||(sectionProp&&new URLSearchParams(location.search).get('search')==='global'&&sectionById(id))?id:page});const sectionInfo=sectionById(section);const [query,setQuery]=useState(initialQuery);const [globalScope,setGlobalScope]=useState(()=>new URLSearchParams(location.search).get('search')==='global');const [prompt,setPrompt]=useState('');const [notice,setNotice]=useState('');const [topic,setTopic]=useState(()=>{const id=new URLSearchParams(location.search).get('topic');return inspirationTopics.some(t=>t.id===id)?id!:''});const activeTopic=inspirationTopics.find(t=>t.id===topic);const [type,setType]=useState(()=>{const id=new URLSearchParams(location.search).get('type');return (sectionInfo?.types??[]).some(v=>v.id===id)?id!:''});const [sort,setSort]=useState(()=>{const s=new URLSearchParams(location.search).get('sort');return sortOf(s)});const [filters,setFilters]=useState(()=>page?[]:parseFilters(new URLSearchParams(location.search).get('f')));const [visible,setVisible]=useState(pageSize);
@@ -289,7 +290,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   if(!open&&returnTo.current){const saved=returnTo.current;returnTo.current=null;saved.opener?.focus({preventScroll:true});scrollTo({left:saved.x,top:saved.y,behavior:'instant'});}
  },[open]);
  useEffect(()=>{if(open?.mode!=='page')return;const onKey=(e:KeyboardEvent)=>{if(e.defaultPrevented||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey||e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,video,iframe,[contenteditable="true"]'))return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[open,results]);
- const searchRef=useRef<HTMLInputElement>(null);
+ const searchRef=useRef<HTMLInputElement>(null),sortRef=useRef<HTMLSelectElement>(null);
+ // On a page taken over as it stands: what the reader typed or chose before the script ran.
+ useEffect(()=>{const typed=searchRef.current?.value,chosen=sortOf(sortRef.current?.value??null);if(typed&&typed!==query)setQuery(typed);if(sortRef.current&&chosen!==sort)setSort(chosen)},[]);
  // Phones search in a full-screen sheet (SearchSheet.tsx), fetched the first time it opens; desktop keeps the field in the bar.
  const [Sheet,setSheet]=useState<null|typeof import('./SearchSheet').SearchSheet>(null),[searching,setSearching]=useState(false);
  const openSearch=()=>Promise.all([import('./SearchSheet'),loadIndex().catch(()=>{})]).then(([mod])=>{setSheet(()=>mod.SearchSheet);setSearching(true)});
@@ -373,7 +376,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {page?typeRow:<nav className="insp-pills" aria-label={l('refType')} ref={pillsRef}>{[{id:'',name:{zh:'全部',en:'All'}},...tabs].map(c=><a key={c.id||'all'} href={localePath(sectionPath(c.id),language)} aria-current={section===c.id?'page':undefined} onPointerEnter={prefetch} onFocus={prefetch} onTouchStart={prefetch}>{t(c.name,language)} <small aria-hidden="true">{c.id?count(c.id):total}</small></a>)}</nav>}
    
    <label className="insp-search"><Icon d={icons.search}/><span className="insp-visually-hidden">{l('search')}</span><input ref={searchRef} type="search" value={query} onChange={e=>{setQuery(e.target.value);if(!e.target.value.trim())setGlobalScope(false);setVisible(pageSize);setPageNo(1)}} placeholder={l('searchHint')}/></label>
-   <select aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>
+   <select ref={sortRef} aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>
    {!page&&<button type="button" className="insp-filter-open" aria-expanded={filtering} aria-controls="filter-panel" onClick={openFilters}><Icon d={icons.filter}/>{l('filters')}{filters.length>0&&<><small aria-hidden="true">{filters.length}</small><span className="insp-visually-hidden">{t(chosenCount(filters.length),language)}</span></>}</button>}
   </div>{sectionInfo?.types&&!page&&<div className="site-shell">{typeRow}</div>}</div>
   <section className="site-shell insp-body">
@@ -399,7 +402,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
     return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
     <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
-     {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} sizes={lead===undefined?undefined:leadSizes}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
+     {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} sizes={lead===undefined?undefined:leadSizes} first={item===cards[0]}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
      <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
       {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
       {technique&&<span className="insp-how"><i>{l('technique')}</i><span>{technique}</span></span>}</span></span>

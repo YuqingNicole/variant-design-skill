@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { loadEntries, toCard } from './content.mjs';
 import { cardToReference, validateCard } from '../../scripts/direction-card.mjs';
 import { indexableRoutes, agentInstall, aiTrainingCrawlers, shareCard, draftRoutes, escape, llms, llmsFull, loadReferences, referenceIndex, renderSite, robots, rss, sitemap, sectionPages, isCaseRoute, withNoindex, withoutCases, withoutDrafts, moduleStyles, withStyles, routeModule, routeModules } from './prerender.mjs';
@@ -80,7 +80,7 @@ test('every reference gets its own detail page with an escaped title and the bod
     assert.ok(html.includes(`<title>${escape(detailTitle(r, 'zh'))}</title>`) && detailTitle(r, 'zh').includes(` — ${work[sectionOf(r)][0]}`), `${r.id}: ${html.match(/<title>[^<]*/)?.[0]}`);
     const en = pages.get(`/inspiration/${r.id}`);
     assert.ok(en.includes(`<title>${escape(detailTitle(r, 'en'))}</title>`) && detailTitle(r, 'en').includes(` — ${work[sectionOf(r)][1]}`), `${r.id}: ${en.match(/<title>[^<]*/)?.[0]}`);
-    assert.ok(html.includes('<div id="root"><main><h1>中文正文</h1></main></div>') && en.includes('<div id="root"><main><h1>English body</h1></main></div>'), r.id);
+    assert.ok(html.includes(`<div id="root" data-prerendered="/zh/inspiration/${r.id}"><main><h1>中文正文</h1></main></div>`) && en.includes(`<div id="root" data-prerendered="/inspiration/${r.id}"><main><h1>English body</h1></main></div>`), r.id);
   }
 });
 
@@ -196,6 +196,19 @@ test('the reference index links every reference page in each language', () => {
   assert.ok(!referenceIndex([{ id: 'x', name: '<b>&' }], 'zh').includes('<b>'));
 });
 
+test('a page the browser takes over holds only what React drew; the reference index stands after it (src/hydration.ts)', async () => {
+  const body = '<main><h1>x</h1></main>', indexes = { zh: '<nav id="all-references">zh</nav>', en: '<nav id="all-references">en</nav>' };
+  const pages = renderSite([], template, undefined, [], { rendered: { '/': body, '/about': body }, english: { '/': body, '/about': body }, indexes });
+  assert.ok(pages.get('/zh').includes(`<div id="root" data-prerendered="/zh">${body}</div>${indexes.zh}`));
+  assert.ok(pages.get('/').includes(`<div id="root" data-prerendered="/">${body}</div>${indexes.en}`));
+  assert.ok(pages.get('/about').includes(`<div id="root">${body}</div>`), 'other pages are drawn again');
+  // Every parameter the page's first render reads must send the address to a fresh render.
+  const { hydrates, plainView, viewParams } = await importTs(new URL('../src/hydration.ts', import.meta.url).pathname), source = readFileSync(new URL('../src/InspirationPage.tsx', import.meta.url), 'utf8');
+  const read = new Set([...source.matchAll(/(?:URLSearchParams\(location\.search\)|\bp(?:arams)?)\.get\('(\w+)'\)/g)].map(m => m[1]));
+  assert.ok(read.size >= 8); assert.deepEqual([...read].filter(k => !viewParams.includes(k)), []);
+  assert.ok(plainView('') && plainView('?utm_source=x') && !plainView('?sort=name') && !plainView('?utm_source=x&f=a'));
+  assert.deepEqual(['/', '/browse/web', '/inspiration/linear', '/about', '/collections/x', '/browse/'].map(hydrates), [true, true, true, false, false, false]);
+});
 
 test('draft English stays out of the English pages, hreflang and sitemap, and the Chinese page stays (RFC-005 §3.5)', async () => {
   const { guides } = await importTs(new URL('../src/guides-content.ts', import.meta.url).pathname), { entries } = loadEntries();
