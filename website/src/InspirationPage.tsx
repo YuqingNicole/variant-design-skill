@@ -243,12 +243,11 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  useEffect(()=>{if(pending&&pastDefault)void loadIndex().catch(()=>{})},[pending,pastDefault]);
  // A render that came without `prepare` (no summary yet) has nothing to show until the index is here.
  useEffect(()=>{if(pending&&!homeSummary.total)void loadIndex().catch(()=>{})},[]);
- function useReference(item:Item){setNotice('');setPrompt(t(detailMedia()!.briefs.useReference,language)(item))}
  async function copy(){try{await navigator.clipboard.writeText(prompt);setNotice(l('copied'))}catch{setNotice(l('copyManually'))}}
  useEffect(()=>{if(detail&&!withdrawn&&!all.some(i=>i.id===detail))history.replaceState(null,'',localePath('/',language)+location.search)},[detail]);
  // A section with no reference has no page; its address falls back to the feed instead of showing the feed twice.
  useEffect(()=>{if(sectionProp&&!globalQuery&&!tabs.some(s=>s.id===sectionProp))history.replaceState(null,'',localePath('/',language)+location.search)},[]);
- const pushed=useRef(false),returnTo=useRef<{x:number;y:number;opener:HTMLElement|null}|null>(null),afterClose=useRef<(()=>void)|null>(null);
+ const pushed=useRef(false),returnTo=useRef<{x:number;y:number;opener:HTMLElement|null}|null>(null);
  const fromGrid=useRef(!detail),dialogRef=useRef<HTMLDialogElement>(null);
  // The picture that travels between a card and its detail (view-transition.ts): the card's, unless a detail is showing its own.
  // Closing by Back carries no id, so it is the one last opened.
@@ -267,10 +266,14 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // A pointer over a card or focus on it starts fetching what its detail needs, so opening it seldom waits.
  const prefetchDetail=(id:string)=>{void ensure([id]);void loadDetailMedia()};
 // A reference outside the fetched sections is shown once its record is here; a newer request in the meantime wins.
- function show(id:string,mode:'page'|'modal'){if(!requestedOpen.current&&mode==='modal')remember();const request={id,mode};requestedOpen.current=request;const address=localePath(`/inspiration/${id}`,language)+inQuery();const go=()=>transition(()=>{
+ function show(id:string,mode:'page'|'modal'){if(!requestedOpen.current&&mode==='modal')remember();const request={id,mode};requestedOpen.current=request;const address=localePath(`/inspiration/${id}`,language)+inQuery();const go=()=>{const cover=coverOf(id);const update=()=>{
   if(parseLocale(location.pathname).route!==`/inspiration/${id}`){if(open)history.replaceState(null,'',localePath(`/inspiration/${id}`,language)+inQuery());else{history.pushState(null,'',localePath(`/inspiration/${id}`,language)+inQuery());pushed.current=true}}
-  setOpen({id,mode});if(dialogRef.current)dialogRef.current.scrollTop=0;
- },coverOf(id));
+  setOpen({id,mode});if(mode==='page')window.scrollTo({top:0,behavior:'instant'});else if(dialogRef.current)dialogRef.current.scrollTop=0;
+ };
+ // A new item replaces the contents of the same surface. Keep its controls live
+ // between rapid Next, Previous and Close clicks; animate only entry from the feed.
+ if(open)update();else transition(update,cover)};
+
  // A record that did not arrive (its chunk failed) never opens as an empty layer: the address is followed instead, which loads the page on its own.
  const finish=()=>{if(requestedOpen.current!==request)return;if(referenceOf(id))go();else location.assign(address)};
  if(referenceOf(id)&&detailMedia())go();else Promise.all([ensure([id]),loadDetailMedia()]).then(finish,()=>{if(requestedOpen.current===request)location.assign(address)})}
@@ -278,9 +281,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Track requested navigation immediately: transition callbacks may lag behind several key presses.
  function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(places,canLead).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
-  if(!open&&returnTo.current){const saved=returnTo.current;returnTo.current=null;saved.opener?.focus({preventScroll:true});scrollTo({left:saved.x,top:saved.y,behavior:'instant'});const next=afterClose.current;afterClose.current=null;next?.()}
+  if(!open&&returnTo.current){const saved=returnTo.current;returnTo.current=null;saved.opener?.focus({preventScroll:true});scrollTo({left:saved.x,top:saved.y,behavior:'instant'});}
  },[open]);
- useEffect(()=>{if(open?.mode!=='page')return;const onKey=(e:KeyboardEvent)=>{if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,video,iframe,[contenteditable="true"]'))return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[open,results]);
+ useEffect(()=>{if(open?.mode!=='page')return;const onKey=(e:KeyboardEvent)=>{if(e.defaultPrevented||document.querySelector('dialog[open]')||e.metaKey||e.ctrlKey||e.altKey||e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,video,iframe,[contenteditable="true"]'))return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[open,results]);
  const searchRef=useRef<HTMLInputElement>(null);
  // Phones search in a full-screen sheet (SearchSheet.tsx), fetched the first time it opens; desktop keeps the field in the bar.
  const [Sheet,setSheet]=useState<null|typeof import('./SearchSheet').SearchSheet>(null),[searching,setSearching]=useState(false);
@@ -333,9 +336,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const goToPage=(n:number)=>{pageFocus.current=true;const url=new URL(location.href);if(n>1)url.searchParams.set('page',String(n));else url.searchParams.delete('page');history.pushState(history.state,'',url.pathname+url.search+url.hash);scrollTo({top:0,behavior:'instant'});setVisible(pageSize);setPageNo(n);settle(gridRef.current)};
  // Every page number while there are few; with many, the first, the last and the current one with its neighbours.
  useEffect(()=>{if(pageFocus.current){pageFocus.current=false;countRef.current?.focus({preventScroll:true})}},[pageAt]);
- function brief(item:Item){if(needAccount('brief'))return;if(open?.mode==='modal'){afterClose.current=()=>useReference(item);close()}else useReference(item)}
  // The detail itself is in the on-demand part (DetailView.tsx); nothing opens one before that part is here.
- const detailView=(item:Item,asPage:boolean)=>{const parts=detailMedia();return parts&&<parts.DetailView item={item} asPage={asPage} language={language} section={section} rows={rows} saved={Boolean(selection[item.id])} onSave={()=>toggleSelection(item.id)} onBrief={()=>brief(item)} onStep={step} onClose={close}/>};
+ const detailView=(item:Item,asPage:boolean)=>{const parts=detailMedia();return parts&&<parts.DetailView item={item} asPage={asPage} language={language} section={section} rows={rows} saved={Boolean(selection[item.id])} onSave={()=>toggleSelection(item.id)} allowBrief={()=>!needAccount('brief')} onStep={step} onClose={close}/>};
  const tail=<>
   {unavailable.length>0&&<section className="inspiration-pack reference-removed-pack"><h2>{l('withdrawnPack')}</h2>{unavailable.map(r=><div key={r.id}><h3>{r.name}</h3><p>{l('withdrawnNote')}</p><p>{selection[r.id].use}</p><p>{selection[r.id].avoid}</p><button onClick={()=>toggleSelection(r.id)}>{l('remove')}</button></div>)}</section>}
   {storageError&&<p role="alert" className="inspiration-count">{l('storageError')}</p>}{syncError&&<p role="alert" className="inspiration-count">{l('syncError')}</p>}

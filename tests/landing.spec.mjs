@@ -404,14 +404,19 @@ test('inspiration references filter, create an original brief and recover from c
  await page.getByRole('searchbox').fill('Figma');
  const figma=cards.filter({has:page.locator('a[href="/zh/inspiration/figma"]')});await expect(figma).toHaveCount(1);
  await figma.locator('.insp-card-open').click();
- await page.getByRole('dialog').getByRole('button',{name:'生成参考指令'}).click();
- await expect(page.getByRole('dialog')).toHaveCount(0);
+ const openBrief=page.getByRole('dialog').getByRole('button',{name:'生成参考指令'});
+ await openBrief.click();
+ await expect(page.getByRole('dialog')).toBeVisible();
+ await expect(page).toHaveURL(/inspiration\/figma/);
  await expect(page.locator('.inspiration-brief')).toBeFocused();
  await expect(page.getByRole('textbox',{name:'参考设计指令'})).toHaveValue(/https:\/\/www.figma.com\/design\//);
  await expect(page.getByRole('textbox',{name:'参考设计指令'})).toHaveValue(/不复制其文案、商标与素材/);
  await page.getByRole('button',{name:'复制指令',exact:true}).click();
  await expect(page.locator('.inspiration-brief [role="status"]')).toContainText('手动复制');
  await page.getByRole('button',{name:'收起',exact:true}).click();
+ await expect(openBrief).toBeFocused();
+ await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(page.getByRole('searchbox')).toHaveValue('Figma');
  await page.getByRole('searchbox').fill('nonexistent-reference');
  await expect(cards).toHaveCount(0);
  await expect(page.locator('.inspiration-empty')).toBeVisible();
@@ -2440,4 +2445,38 @@ test('the home description and structured data give the count the page shows',as
   const described=await page.evaluate(()=>[document.querySelector('meta[name=description]').content,[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent)).find(d=>d['@type']==='WebSite').description].map(t=>t.match(/(\d+)(?: so far| 条)/)[1]));
   expect(described,url).toEqual([shown,shown]);
  }
+});
+
+test('a reference keeps the editable brief local and shares its own clean URL',async({page})=>{
+ await page.goto('/zh/inspiration/linear?sort=curated');await hydrated(page);
+ const trigger=page.getByRole('button',{name:'生成参考指令'});await trigger.click();
+ const field=page.getByRole('textbox',{name:'参考设计指令'});await field.fill('为我的项目改写这段指令');
+ await field.press('Escape');await expect(trigger).toBeFocused();await expect(field).toHaveCount(0);
+ await trigger.click();await page.getByRole('button',{name:'下一个'}).click();
+ await expect(page).toHaveURL(/raycast\?sort=curated/);await expect(field).toHaveCount(0);
+ await trigger.click();await expect(field).toHaveValue(/raycast\.com/);
+ await page.getByRole('button',{name:'收起',exact:true}).click();
+ await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+ await page.getByRole('button',{name:'复制链接'}).click();
+ await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toMatch(/\/zh\/inspiration\/raycast$/);
+});
+test('zoom uses the displayed preview and closes independently of the material dialog',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/zh?topic=saas-home&sort=curated');await hydrated(page);
+ await page.locator('.insp-card-open').first().click();
+ const zoom=page.getByRole('button',{name:'放大查看'});await zoom.click();
+ const viewer=page.locator('.material-viewer[open]');await viewer.getByRole('button',{name:'2×'}).click();
+ await expect.poll(()=>viewer.locator('.material-canvas').evaluate(e=>e.scrollWidth>e.clientWidth)).toBe(true);
+ await expect(viewer.locator('img')).toHaveAttribute('src',await page.locator('.insp-shot>img').getAttribute('src'));
+ await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);await expect(zoom).toBeFocused();
+ await expect(page.locator('.insp-dialog')).toBeVisible();
+});
+test('material notes expand, collapse and lead to a reviewed filter',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/zh/inspiration/notion-pricing');await hydrated(page);
+ await page.getByRole('button',{name:'展开完整笔记'}).click();
+ await expect(page.locator('.insp-idea')).toHaveAttribute('data-folded','false');
+ await page.getByRole('button',{name:'收起笔记'}).click();
+ await page.goto('/zh/inspiration/linear');await hydrated(page);
+ await page.locator('.material-tags').getByRole('link',{name:'深色'}).click();
+ await expect(page.getByRole('button',{name:'去掉筛选：色调 · 深色'})).toBeVisible();
 });

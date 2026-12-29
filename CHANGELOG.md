@@ -19,6 +19,7 @@
 - Website package `0.30.0`: Quick jump: a small button beside Feedback opens a wheel of the site's sections. Press and drag, click or tap, or press J. Going further out opens a second ring with the section's main tags, and the middle shows how many entries each one has. Arrow keys, Enter and Escape work, and it stands still with reduced motion. The existing links are unchanged, and the wheel loads only when it is first opened.
 - Website package `0.31.0`: Calmer, clearer responses: everything you can click now answers when you hover, press or tap it, in the same way on every page, and phones no longer flash grey. The line under the tabs moves to the one you chose, lists settle in after a filter, and pictures fade in over a placeholder of the same shape. Opening a work from the feed carries its picture into the detail and back in browsers that support it, without other cards showing through, and search, filters, dialogs and folds open and close smoothly. Small links and tabs are easier to hit on a phone, and with reduced motion things change at once.
 - Website package `0.31.1`: Lighter collections and articles: the collections page no longer downloads the whole library to draw its covers, and a guide or docs article downloads only its own text. The pages look and read the same.
+- Website package `0.31.2`: Working with design references: enlarge images, replay motion at slower speeds and follow reviewed tags to similar work. Edit and copy a brief inside the current reference without losing the feed.
 
 ## 1.3.0 — 2026-12-26
 

@@ -3,6 +3,7 @@
 // with the facts beside them; a creative video (Videos) is a screening room (docs/design-system.md 12.17, 12.21).
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { AnalysisCard, Icon, TextCard, Thumb, aiMade, altOf, hostOf, icons, isSite, mediaFor, paletteOf, platformOf, portfolioOf, postOf, rights, threadOf, unknowns, viaOf, youtubeOf, type Item } from './InspirationPage';
+import { PaletteCopy, MaterialActions, LeadNote, MaterialTags, PreviewZoom, MotionStudy } from './MaterialTools';
 import { kinds } from './briefs';
 import { YouTubeEmbed } from './YouTubePlayer';
 import { YouTubeThumb } from './YouTubeEmbed';
@@ -27,11 +28,13 @@ import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 
 const m={refNav:{zh:'参考导航',en:'Reference navigation'},crumbs:{zh:'路径',en:'Breadcrumb'},crumbHome:{zh:'灵感',en:'Inspiration'},allRefs:{zh:'全部参考',en:'All references'},close:{zh:'关闭',en:'Close'},prev:{zh:'上一个',en:'Previous'},next:{zh:'下一个',en:'Next'},
- addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},createBrief:{zh:'生成参考指令',en:'Create brief'},visit:{zh:'访问原站',en:'Visit source'},
+ addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},visit:{zh:'访问原站',en:'Visit source'},
  fun:{zh:'看点',en:'What makes it fun'},borrow:{zh:'可以借的点子',en:'Idea to borrow'},creator:{zh:'作者',en:'Creator'},apply:{zh:'用在哪里',en:'Where to use it'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},
  type:{zh:'类型',en:'Type'},source:{zh:'出处',en:'Source'},makerSource:{zh:'作者与出处',en:'Maker and source'},designer:{zh:'设计者',en:'Designer'},unknownDesigner:{zh:'未知',en:'Unknown'},stillUnknown:{zh:'还不知道',en:'Not known yet'},originalPost:{zh:'原帖正文',en:'Original post'},
  related:{zh:'同类参考',en:'More like this'},seeAll:{zh:'浏览这一类的所有条目',en:'Browse this whole section'},yours:{zh:'做出你的版本',en:'Make your version'},yoursNote:{zh:'把这条参考写进指令，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。',en:'Put this reference into a brief and let the variant-design skill generate three A/B/C directions in your own project.'},installSkill:{zh:'安装技能',en:'Install the skill'},
  breakdown:{zh:'拆解',en:'Breakdown'},bdChecked:{zh:'核对于',en:'Checked'},bdStructure:{zh:'页面怎么搭',en:'How the page is built'},bdMeasured:{zh:'实测',en:'Measured'},bdLearn:{zh:'最值得学的一个细节',en:'The detail most worth learning'},bdAvoid:{zh:'不建议照搬的一点',en:'What not to copy'},bdUnchecked:{zh:'只在桌面宽屏上看了页面结构和样式，没有在手机上看，也没有测交互、速度和无障碍。网站随时会改，以上是核对当天的样子；「我们的判断」没有经过实测。',en:'We looked at the page structure and styles on a wide desktop window only, not on a phone, and did not test interaction, speed or accessibility. Sites change; this is how it looked on the day checked, and anything marked as our reading was not tested.'},
+ fullPage:{zh:'完整详情',en:'Full details'},sharePreview:{zh:'原站分享预览图',en:'Link preview'},capture:{zh:'原站首屏截图',en:'Site screenshot'},
+ textOnly:{zh:'原站没有分享预览图',en:'No share image available'},notes:{zh:'设计笔记',en:'Design notes'},details:{zh:'素材信息',en:'Reference details'},
  imageFailed:{zh:'图片暂时无法加载。',en:'The image could not load right now.'},
  copyLink:{zh:'复制链接',en:'Copy link'},linkCopied:{zh:'链接已复制',en:'Link copied'},linkCopyFailed:{zh:'没能自动复制，请选中下面的地址手动复制。',en:'Could not copy automatically. Select the address below to copy it.'},linkCopyManual:{zh:'链接地址',en:'Link'},stageLoading:{zh:'正在加载视频…',en:'Loading video…'},stageFailed:{zh:'这段视频暂时无法播放。',en:'This video cannot play right now.'}} satisfies Record<string,Localized>;
 const f={
@@ -45,13 +48,13 @@ type Analysis={checkedAt:string;structure:Localized<string>;measured:Localized<s
 const upper=(s:string)=>s.charAt(0).toUpperCase()+s.slice(1);
 
 // `section` is the grid the detail came from: '' for the home, or a section's id. `rows` are the references of the detail's page.
-export type DetailProps={item:Item;asPage:boolean;language:Locale;section:string;rows:Row[];saved:boolean;onSave:()=>void;onBrief:()=>void;onStep:(by:number)=>void;onClose:()=>void};
+export type DetailProps={item:Item;asPage:boolean;language:Locale;section:string;rows:Row[];saved:boolean;onSave:()=>void;allowBrief:()=>boolean;onStep:(by:number)=>void;onClose:()=>void};
 export function DetailView(props:DetailProps){return pageOf(props.item)?<ScreenView {...props}/>:<WorkView {...props}/>}
 
 function Crumbs({item,language,section,onClose}:DetailProps){const id=sectionOf(item);
  // The crumb that names the grid this detail came from goes back to it as Esc does, with its filters; the other is a plain link.
  const back=(to:string)=>(e:MouseEvent)=>{if(to!==section||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onClose()};
- return <nav className="insp-crumbs" aria-label={t(m.crumbs,language)}><a href={localePath('/',language)} onClick={back('')}>{t(m.crumbHome,language)}</a> / <a href={localePath(sectionPath(id),language)} onClick={back(id)}>{t(sectionById(id)!.name,language)}</a></nav>}
+ return <nav className="insp-crumbs" aria-label={t(m.crumbs,language)}><a href={localePath('/',language)} onClick={back('')}><span>{t(m.crumbHome,language)}</span><Icon d={icons.prev}/></a> / <a href={localePath(sectionPath(id),language)} onClick={back(id)}>{t(sectionById(id)!.name,language)}</a></nav>}
 function sourceKind(item:Item,language:Locale){const pv=platformOf(item),pf=portfolioOf(item);return pv?t(f.platformVideo,language)(t(platformName(pv),language)):pf?t(f.portfolioPost,language)(t(portfolioName(pf),language)):t(kinds[item.kind],language)}
 function Source({item,language}:{item:Item;language:Locale}){const via=viaOf(item);return <><a href={item.url} target="_blank" rel="noreferrer">{item.publisher}</a> · {sourceKind(item,language)} · {item.checkedAt}{via&&<> · <a href={via} target="_blank" rel="noreferrer">{t(f.via,language)(new URL(via).hostname)}</a></>}</>}
 
@@ -62,7 +65,7 @@ function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),p
 // Our own files only: a CSS background cannot be told to send no referrer to another host.
 const standIn=(url:string|undefined)=>url&&own(url)?{backgroundImage:`url("${url}")`,backgroundSize:'cover'}:undefined;
 function LinkPreview({item,preview,locale,modal}:{item:Item;preview:Preview;locale:Locale;modal:boolean}){const [failed,setFailed]=useState(false);
- return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?sized(preview.image,640):undefined)}} onError={()=>setFailed(true)}/>}</figure>}
+ return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<><img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?sized(preview.image,640):undefined)}} onError={()=>setFailed(true)}/><PreviewZoom label={item.name} locale={locale}/></>}</figure>}
 
 // A similar work's picture: always a still, so four cards never start four videos. Each address is the one the feed's card already
 // asks for (width 640), so a related card adds no new file. The alt text is for search; the link's own text names the work.
@@ -81,31 +84,41 @@ function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const 
 
 // How large the lead text is set: an idea is a sentence, a note without the three parts can be a paragraph. Chinese says as much in about half the characters.
 const leadSize=(text:string,locale:Locale)=>{const n=text.length*(locale==='zh'?2.2:1);return n<=130?'large':n<=260?'medium':'body'};
-function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSave,onBrief,onStep,onClose}=props,l=(k:keyof typeof m)=>t(m[k],language),H=asPage?'h1':'h2';
+function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSave,allowBrief,onStep,onClose}=props,l=(k:keyof typeof m)=>t(m[k],language),H=asPage?'h1':'h2',Sub=asPage?'h2':'h3';
  const post=postOf(item),media=mediaFor(item),preview=previewOf(item.id),permission=permissionOf(item),site=!preview&&isSite(item),host=hostOf(item.url);
  const notes=noteBlocks(t(item.focus,language),language),lead=upper(notes?notes[0].body:t(item.focus,language)),analysis=(item as {analysis?:Analysis}).analysis;
  // The publisher of a shared post is usually its maker ("Name (@handle)"); then one row says both.
  const makerIsSource=Boolean(item.designer&&item.publisher.includes(item.designer));
  const video=post&&media&&!permission;
- const visual=embedOf(item,language)??(video?<div key={item.id} className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} alt={altOf(item,language)} controls standIn={!asPage} fallback={<AnalysisCard item={item} locale={language}/>}/></div>
+ const clip=(onFail?:()=>void)=>video?<div key={item.id} className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} alt={altOf(item,language)} controls onFail={onFail} standIn={!asPage} fallback={<AnalysisCard item={item} locale={language}/>}/>
+  {!media.video&&<PreviewZoom label={item.name} locale={language}/>}</div>:null;
+ const visual=embedOf(item,language)??(video?(media.video?<MotionStudy key={item.id} locale={language}>{clip}</MotionStudy>:clip())
   :post?<Thumb key={item.id} item={item} locale={language}/>
   :preview?<LinkPreview key={item.id} item={item} preview={preview} locale={language} modal={!asPage}/>
   :site?<figure key={item.id} className="inspiration-demo insp-shot insp-text-shot"><TextCard item={item} locale={language} detail/></figure>:<Thumb key={item.id} item={item} locale={language}/>);
  return <article className="insp-detail insp-work" aria-labelledby={`detail-${item.id}`}>
   <div className="insp-work-top">{asPage?<Crumbs {...props}/>:<button type="button" className="insp-pill insp-pill-icon" onClick={onClose} aria-label={l('close')}><Icon d={icons.close}/></button>}
+   {!asPage&&<a className="material-full" href={localePath('/inspiration/'+item.id,language)} target="_blank" rel="noreferrer">{l('fullPage')}<Icon d={icons.out}/></a>}
    <nav className="insp-work-tools" aria-label={l('refNav')}><button type="button" className="insp-pill insp-pill-save" onClick={onSave} aria-pressed={saved}><Icon d={icons.save}/><span>{l(saved?'removePack':'addPack')}</span></button>
     <button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(-1)} aria-label={l('prev')}><Icon d={icons.prev}/></button><button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(1)} aria-label={l('next')}><Icon d={icons.next}/></button></nav></div>
   <div className="insp-work-lead">
-   <div className={`insp-detail-visual${video?' insp-detail-visual-post':''}`}><div className="insp-detail-media">{visual}</div></div>
+   <div className={`insp-detail-visual${video?' insp-detail-visual-post':''}`}><div className="insp-detail-media">{visual}</div>
+    {isSite(item)&&<div className="material-source"><span>{l(site?'textOnly':preview?.capture?'capture':'sharePreview')}</span>
+      {site&&<PaletteCopy key={item.id} locale={language} colours={paletteOf(item)}/>}
+      {asPage&&analysis&&<a href={'#analysis-'+item.id}>{l('breakdown')} ↓</a>}</div>}</div>
    <div className="insp-work-say"><H id={`detail-${item.id}`}>{titleOf(item,language)}</H><p className="inspiration-host">{host}</p>
-    <p className="insp-idea" data-size={leadSize(lead,language)}>{lead}</p>
-    <div className="insp-work-act"><a className="insp-pill insp-visit" href={item.url} target="_blank" rel="noreferrer">{l('visit')}<Icon d={icons.out}/></a><button type="button" className="insp-pill" onClick={onBrief}>{l('createBrief')}</button></div></div>
+    <LeadNote key={item.id} id={item.id} text={lead} size={leadSize(lead,language)} locale={language}/>
+    <MaterialTags codes={rows.find(row=>row.id===item.id)?.fx??[]} locale={language}/>
+    <MaterialActions key={'actions-'+item.id} item={item} locale={language} allow={allowBrief}>
+      <a className="insp-pill insp-visit" href={item.url} target="_blank" rel="noreferrer">{l('visit')}<Icon d={icons.out}/></a>
+      <CopyLink path={localePath('/inspiration/'+item.id,language)} locale={language}/>
+    </MaterialActions></div>
   </div>
   <div className="insp-work-body">
-   <div className="insp-work-notes"><dl className="insp-parts">{notes?.slice(1).map(n=><div key={n.label}><dt>{n.label}</dt><dd>{upper(n.body)}</dd></div>)}<div><dt>{l('apply')}</dt><dd>{t(item.application,language)}</dd></div></dl>
+   <div className="insp-work-notes"><Sub className="material-heading">{l('notes')}</Sub><dl className="insp-parts">{notes?.slice(1).map(n=><div key={n.label}><dt>{n.label}</dt><dd>{upper(n.body)}</dd></div>)}<div><dt>{l('apply')}</dt><dd>{t(item.application,language)}</dd></div></dl>
     {post&&!permission&&<section className="insp-work-post" aria-label={l('originalPost')}><XPost key={item.id} post={post} url={item.url} locale={language}/></section>}
     {asPage&&analysis&&<section className="insp-analysis" aria-labelledby={`analysis-${item.id}`}><h2 id={`analysis-${item.id}`}>{l('breakdown')} <small>{l('bdChecked')} {analysis.checkedAt}</small></h2><h3>{l('bdStructure')}</h3><p>{t(analysis.structure,language)}</p><h3>{l('bdMeasured')}</h3><ul>{t(analysis.measured,language).map(v=><li key={v}>{v}</li>)}</ul><h3>{l('bdLearn')}</h3><p>{t(analysis.learn,language)}</p><h3>{l('bdAvoid')}</h3><p>{t(analysis.avoid,language)}</p><p className="insp-analysis-note">{l('bdUnchecked')}</p></section>}</div>
-   <div className="insp-work-facts"><dl className="insp-facts">
+   <div className="insp-work-facts"><Sub className="material-heading">{l('details')}</Sub><dl className="insp-facts">
      <div><dt>{l('type')}</dt><dd>{item.tag}{aiMade(item)&&<> · <span className="insp-detail-ai">{l('aiMade')}</span></>}</dd></div>
      <div><dt>{l(makerIsSource?'makerSource':'source')}</dt><dd><Source item={item} language={language}/></dd></div>
      {item.designer&&!makerIsSource&&<div><dt>{l('designer')}</dt><dd>{item.designer}</dd></div>}
@@ -125,7 +138,7 @@ function CopyLink({path,locale}:{path:string;locale:Locale}){const l=(k:keyof ty
  async function copy(){const href=new URL(path,location.href).href;clearTimeout(timer.current);
   try{if(!navigator.clipboard)throw new Error('no clipboard');await navigator.clipboard.writeText(href);setState('copied');timer.current=setTimeout(()=>setState('idle'),2000)}
   catch{setState('failed');requestAnimationFrame(()=>{field.current?.focus();field.current?.select()})}}
- return <span className="insp-copy"><button type="button" onClick={copy} aria-pressed={state==='copied'}><span className="insp-copy-text">{l(state==='copied'?'linkCopied':'copyLink')}</span><span className="insp-copy-icon"><Icon d={icons.copy}/></span></button>
+ return <span className="insp-copy"><button type="button" title={l(state==='copied'?'linkCopied':'copyLink')} onClick={copy} aria-pressed={state==='copied'}><span className="insp-copy-text">{l(state==='copied'?'linkCopied':'copyLink')}</span><span className="insp-copy-icon"><Icon d={state==='copied'?'M2.5 8l3.5 3.5L13 4':icons.copy}/></span></button>
   <span role="status" aria-live="polite" className="insp-visually-hidden">{state==='copied'?l('linkCopied'):''}</span>
   {state==='failed'&&<span className="insp-copy-fallback" role="alert"><span>{l('linkCopyFailed')}</span><input ref={field} readOnly aria-label={l('linkCopyManual')} value={new URL(path,location.href).href} onFocus={e=>e.currentTarget.select()}/></span>}</span>}
 // The stage of a video shared on X: the file at its own proportions, never cropped. Until it can play the poster stays and a line says so;
