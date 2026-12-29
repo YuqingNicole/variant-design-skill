@@ -1650,5 +1650,21 @@
     "image": "/covers/folkkombucha-5d1e13dc",
     "capture": "2026-12-28",
     "source": "https://www.folkkombucha.dk/cdn/shop/files/folkkombucha-meta-image.png?v=1788722791&width=1200"
+  },
+  "ilcapoproduction": {
+    "image": "https://www.ilcapoproduction.com/images/REEL.png",
+    "title": "Il Capo Production - Industrial Cinema 2.0",
+    "description": "Industrial Cinema 2.0",
+    "lang": "en",
+    "fetchedAt": "2026-12-29"
+  },
+  "sylvainmonchoce": {
+    "image": "https://www.sylvainmonchoce.com/sites/default/files/styles/1_1_m/public/uploads/images/DSCF5782nb_0.png.jpg?h=43a749f2&itok=MFssuHOg",
+    "title": "Sylvain Monchocé — Multi-instrumentalist improviser",
+    "description": "Sylvain Monchocé is a multi-instrumentalist improviser playing the flutes, the gayageum, the saxophones and the daegeum.",
+    "lang": "en",
+    "width": 640,
+    "height": 640,
+    "fetchedAt": "2026-12-29"
   }
 }
