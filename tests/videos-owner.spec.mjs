@@ -80,6 +80,14 @@ test('the owner has Videos everywhere it was: pages, wheel, search, collections,
   await page.locator('.site-account-menu button').first().click(); await page.getByRole('button', { name: 'Sign out' }).click(); await gone(page, 'en'); await expect(page).toHaveTitle(/^Not found/);
 });
 
+test('signing out in another tab while search is open leaves the chosen result on one that exists', { tag: '@owner' }, async ({ page }) => {
+  await page.goto('/zh'); await expect(nav(page)).toHaveCount(1); await page.keyboard.press('ControlOrMeta+k'); const field = page.locator('.gs-field input'), options = page.locator('.gs-option');
+  await field.fill(video.name); await expect(page.locator(`.gs-option[href$="/inspiration/${video.id}"]`)).toHaveCount(1); await field.press('ArrowUp'); const before = await options.count();
+  await page.evaluate(key => new BroadcastChannel(key).postMessage({ event: 'SIGNED_OUT', session: null }), tokenKey);
+  await expect(page.locator(`.gs-option[href$="/inspiration/${video.id}"]`)).toHaveCount(0); const after = await options.count(); expect(after).toBeLessThan(before);
+  if (after) await expect(page.locator('.gs-option[aria-selected=true]')).toHaveCount(1); else await expect(field).not.toHaveAttribute('aria-activedescendant');
+});
+
 test('with the Videos tab the owner’s header still fits from 651 to 1280px', { tag: '@owner' }, async ({ page }) => {
   for (const url of ['/', '/zh', '/browse/videos']) { await page.setViewportSize({ width: 1280, height: 844 }); await page.goto(url); await expect(nav(page)).toHaveCount(1); await expect(page.locator('.site-account-menu')).toBeVisible(); await page.evaluate(() => document.fonts.ready);
     // Production leaves the Cases link out (case-visibility.ts).

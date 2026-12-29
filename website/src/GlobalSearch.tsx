@@ -87,6 +87,8 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
     return { groups, options, total };
   }, [query, docs, filters, sets, language]);
   useEffect(() => setActive(0), [query]);
+  // The list can also shrink under the same query, when the owner's Videos leave with a sign-out.
+  useEffect(() => setActive(a => a < options.length ? a : 0), [options]);
   // Keep the highlighted row in view while the arrows move through a long list.
   useEffect(() => { list.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' }); }, [active, options]);
   // A modal: focus starts in the field, Tab wraps inside the dialog, Escape closes it, and focus returns to what opened it.
