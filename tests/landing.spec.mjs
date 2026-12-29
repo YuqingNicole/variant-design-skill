@@ -1108,7 +1108,7 @@ test('the footer is one ink slab in both colour schemes, with five equal columns
 // The brand column after the owner's reference of 2026-11-29: one line on who we are, then a quiet © row with Sponsor and
 // Privacy. This build has no accounts, so there is no sign-up pill and no member line (accounts.spec.mjs covers both).
 test('the footer brand column says who we are and ends on a © row, with no invented member numbers', async ({ browser }) => {
-  for (const [route, pitch, sponsor, privacy] of [['/zh/guides', '为用 AI 和 Claude Code 做设计的人，挑选网站、设计和创意视频灵感。', '/zh/sponsor', '/zh/privacy'], ['/docs', 'Hand-picked websites, design and creative video for people who design with AI and Claude Code.', '/sponsor', '/privacy']]) for (const width of [1440, 390]) {
+  for (const [route, pitch, sponsor, privacy] of [['/zh/guides', '为用 AI 和 Claude Code 做设计的人，挑选网站和设计灵感。', '/zh/sponsor', '/zh/privacy'], ['/docs', 'Hand-picked websites and design for people who design with AI and Claude Code.', '/sponsor', '/privacy']]) for (const width of [1440, 390]) {
     const context = await browser.newContext({ viewport: { width, height: 900 } }), page = await context.newPage();
     await page.goto(route); await hydrated(page);
     const about = page.locator('.site-footer-about');

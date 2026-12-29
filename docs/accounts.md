@@ -56,7 +56,7 @@
 - **这不是访问控制**：那个文件的地址仍然是公开的，公开仓库里也有同样的数据。真要保护，得把数据放进数据库，用行级安全限制读取。
 - **收录照旧**：每日和每周的视频发现、审核和发布脚本不变，新视频照常写进 `inspiration-data.ts`，只是不公开显示。
 - **别的账号以前收藏过的视频**：页面上不显示，但收藏和笔记原样留在账号里，之后保存别的参考也不会冲掉。
-- **恢复公开**：去掉 `website/src/inspiration-sections.ts` 里 `videos` 的 `ownerOnly`，把 `videos-section.ts` 的内容放回去，再让 `SiteChrome.tsx`、`NotFoundPage.tsx` 的链接和 `main.tsx` 的 `/browse/videos` 不经过站长检查。
+- **恢复公开**：页脚那句介绍也在 2026-12-29 去掉了“创意视频”；去掉 `website/src/inspiration-sections.ts` 里 `videos` 的 `ownerOnly`，把 `videos-section.ts` 的内容放回去，再让 `SiteChrome.tsx`、`NotFoundPage.tsx` 的链接和 `main.tsx` 的 `/browse/videos` 不经过站长检查。
 - **测试**：`tests/videos-owner.spec.mjs`；带 `@owner` 标签的浏览器测试在一份用虚构站长构建的站点上跑（`tests/owner-site.mjs`）。
 
 ## 隐私

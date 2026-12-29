@@ -268,7 +268,7 @@ test('the footer join block signs up through the same dialog and shows only real
  // Below the database's threshold: no number, the line says what an account is for, and no member pictures anywhere.
  await expect(join.locator('.site-footer-note')).toHaveText('收藏的参考换设备也在，还能一键生成参考指令。');
  await expect(page.locator('.site-footer-about img:not(.site-brandmark)')).toHaveCount(0);
- await expect(page.locator('.site-footer-pitch')).toHaveText('为用 AI 和 Claude Code 做设计的人，挑选网站、设计和创意视频灵感。');
+ await expect(page.locator('.site-footer-pitch')).toHaveText('为用 AI 和 Claude Code 做设计的人，挑选网站和设计灵感。');
  await expect(page.locator('.site-footer-legal')).toContainText(`© ${new Date().getUTCFullYear()}`);
  await join.getByRole('button',{name:'注册'}).click();
  const dialog=page.getByRole('dialog',{name:'登录 Variant Design'});await expect(dialog).toContainText('注册和登录是同一步');
