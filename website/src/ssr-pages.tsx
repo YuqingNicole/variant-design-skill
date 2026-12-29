@@ -8,9 +8,10 @@ import { ContentPages } from './ContentPages';
 import { GuidesPage } from './GuidesPage';
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
+import { guideCard, guidePart, type Guide } from './guide-meta';
 import { LocaleProvider } from './i18n/LocaleProvider';
 import type { Locale } from './i18n/locales';
-import { isDraft, providePrerendered } from './i18n/translations';
+import { isDraft, providePrerendered, showDrafts } from './i18n/translations';
 import { InspirationPage } from './InspirationPage';
 import * as detailParts from './DetailMedia';
 import { provideDetailMedia } from './detail-media';
@@ -25,22 +26,25 @@ import { PrivacyPage } from './PrivacyPage';
 import { SkillsPage } from './SkillsPage';
 import { SponsorPage } from './SponsorPage';
 import { CollectionPage } from './CollectionPage';
+import { CollectionsIndex } from './CollectionsIndex';
+import { TopicPage } from './TopicPage';
 import { collections } from './collections';
 import { topics } from './topics';
 import { SubmitPage } from './SubmitPage';
 
 // Modules the browser loads on demand render into the HTML as they did before they were split off (2026-11-28).
 provideDetailMedia(detailParts);
+// The guides and docs with the data the browser fetches per page (scripts/articles-split.mjs).
+const guidePages = (base: '/guides' | '/docs', pool: Guide[]) => ({ [base]: <GuidesPage base={base} list={pool.map(guideCard)}/>, ...Object.fromEntries(pool.map(g => [`${base}/${g.slug}`, <GuidesPage base={base} slug={g.slug} part={guidePart(pool, g.slug, showDrafts)}/>])) });
 const pages: Record<string, ReactNode> = {
   ...Object.fromEntries(references.map(i => [`/inspiration/${i.id}`, <InspirationPage detail={i.id}/>])),
   ...Object.fromEntries(withdrawnReferences.map(i=>[`/inspiration/${i.id}`,<WithdrawnReferencePage record={i}/>])),
   '/about': <PaperLanding/>, '/pricing': <PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>,
-  '/skills': <SkillsPage/>, '/submit': <SubmitPage/>, '/sponsor': <SponsorPage/>, '/privacy': <PrivacyPage/>, '/guides': <GuidesPage/>, '/changelog': <ChangelogPage/>, '/': <InspirationPage/>, ...Object.fromEntries(activeSections(references).map(c=>[`/browse/${c.id}`,<InspirationPage section={c.id}/>])), '/cases': <LibraryPage view={{ kind: 'feed' }}/>,
-  ...Object.fromEntries(guides.map(g => [`/guides/${g.slug}`, <GuidesPage slug={g.slug}/>])),
+  '/skills': <SkillsPage/>, '/submit': <SubmitPage/>, '/sponsor': <SponsorPage/>, '/privacy': <PrivacyPage/>, '/changelog': <ChangelogPage/>, '/': <InspirationPage/>, ...Object.fromEntries(activeSections(references).map(c=>[`/browse/${c.id}`,<InspirationPage section={c.id}/>])), '/cases': <LibraryPage view={{ kind: 'feed' }}/>,
+  ...guidePages('/guides', guides), ...guidePages('/docs', docsArticles),
   // Every defined collection renders; the prerender decides which ones a build publishes (src/collections.ts).
-  '/collections': <CollectionPage/>, ...Object.fromEntries(collections.map(c => [`/collections/${c.slug}`, <CollectionPage slug={c.slug}/>])),
-  ...Object.fromEntries(topics.map(tp => [`/collections/${tp.slug}`, <CollectionPage slug={tp.slug}/>])),
-  '/docs': <GuidesPage base="/docs"/>, ...Object.fromEntries(docsArticles.map(g => [`/docs/${g.slug}`, <GuidesPage base="/docs" slug={g.slug}/>])),
+  '/collections': <CollectionsIndex/>, ...Object.fromEntries(collections.map(c => [`/collections/${c.slug}`, <CollectionPage slug={c.slug} otherwise={<CollectionsIndex/>}/>])),
+  ...Object.fromEntries(topics.map(tp => [`/collections/${tp.slug}`, <TopicPage topic={tp} ready={tp.status === 'ready'}/>])),
   '/docs/install': <ContentPages page="docs"/>,
   ...Object.fromEntries(categories.filter(c => entries.some(e => e.category === c.id)).map(c => [`/c/${c.id}`, <LibraryPage view={{ kind: 'category', id: c.id }}/>])),
   ...Object.fromEntries(entries.map(e => [`/d/${e.slug}`, <LibraryPage view={{ kind: 'entry', slug: e.slug }}/>])),

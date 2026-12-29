@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
 
 const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
@@ -72,7 +72,7 @@ test('the videos are in the owner\'s chunk and nowhere else, and taking them out
   const plugin = inspirationPlugin(), context = { addWatchFile() {} }, load = (name, ssr = false) => plugin.load.call(context, '\0virtual:inspiration/' + name, { ssr });
   const videos = library.items.filter(r => pageOf(r) === 'videos');
   assert.ok(videos.length > 0);
-  for (const name of ['home', 'rows', 'search', 'collections', 'jump', 'initial', 'cards', 'cards-zh', 'cards-en', 'loader', 'first', ...Object.keys(open.sections).map(k => `section-${k}`)]) for (const ssr of [false, true]) {
+  for (const name of ['home', 'rows', 'search', 'collections', 'collection-index', 'jump', 'initial', 'cards', 'cards-zh', 'cards-en', 'loader', 'first', ...Object.keys(open.sections).map(k => `section-${k}`)]) for (const ssr of [false, true]) {
     const source = await load(name, ssr); for (const r of videos) assert.ok(!source.includes(JSON.stringify(r.id)), `${name} names ${r.id}`);
     assert.ok(!source.includes('browse/videos') && !source.includes('section-videos'), name);
   }
@@ -227,4 +227,27 @@ test('a published authorized submission gets its collection links too; a withdra
   const { zh, en } = collectionMemberships(publishedRows(split.index, registry), facets, false);
   assert.ok(zh.of.linear.length > 0);
   for (const m of [zh, en]) { assert.deepEqual(m.of['sub-published'], m.of.linear); assert.equal(m.of['sub-withdrawn'], undefined); }
+});
+
+// /collections (src/CollectionsIndex.tsx) draws from one small file; every other page's counts come from visibleCollections itself.
+test('the collections index is one small file whose counts, covers and drafts are the collection pages\' own', async () => {
+  const { visibleCollections } = await importTs(new URL('../src/collections.ts', import.meta.url).pathname), { pictureFor } = await importTs(new URL('../src/cover-picture.ts', import.meta.url).pathname);
+  const rows = publishedRows(open.index), items = publishedRows(publicItems(library.items));
+  for (const drafts of [false, true]) {
+    const plugin = inspirationPlugin({ showDrafts: drafts }), source = await plugin.load.call({ addWatchFile() {} }, '\0virtual:inspiration/collection-index');
+    const { index } = await import('data:text/javascript,' + encodeURIComponent(source)), used = new Set();
+    assert.ok(gzipKb(source) < 14, `${gzipKb(source).toFixed(1)} KB gzip`);
+    for (const l of Object.keys(cardLocales)) {
+      const shown = visibleCollections(library.facets, rows.filter(listedIn(l, drafts)), drafts), { list, topics } = index[l];
+      assert.deepEqual(list.map(c => [c.slug, c.title, c.count, !c.draft]), shown.map(c => [c.slug, c.title[l], c.items.length, c.ready]), l);
+      assert.ok(list.length > 20); assert.equal(new Set(list.map(c => c.picture.src)).size, list.length, 'no picture twice');
+      list.forEach((c, i) => { assert.ok(shown[i].items.includes(c.cover), `${c.slug}: its cover is one of its works`); used.add(c.cover);
+        assert.deepEqual(c.picture, JSON.parse(JSON.stringify(pictureFor(items.find(r => r.id === c.cover), library.media[c.cover], library.previews[c.cover])))); });
+      if (!drafts) assert.ok(topics.every(tp => !tp.draft));
+    }
+    assert.deepEqual(new Set(Object.keys(index.records)), used); for (const id of [...Object.keys(index.previews), ...Object.keys(index.media)]) assert.ok(used.has(id), id);
+  }
+  // The owner's index counts the videos too.
+  const whole = collectionIndex({ ...library, items: publishedRows(library.items) }, publishedRows(split.index), library.facets, true), sum = i => i.zh.list.reduce((n, c) => n + c.count, 0);
+  assert.ok(sum(whole) > sum(collectionIndex({ ...library, items }, rows, library.facets, true)));
 });

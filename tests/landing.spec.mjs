@@ -1840,15 +1840,17 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
 // references almost daily and merge on green CI, so a fixed total would fail on content: `code` is the page's own fixed share, and
 // each reference in the sections the page may load, and in the library-wide lists, adds a small allowance. A page that starts to
 // load another section, or code it did not need, goes over. Measured 2026-12-29 at 543 references (both languages alike):
-// /collections 567.9, /browse/web 243.2, /inspiration/linear 259.8, /docs 155.3 (CI's gzip adds about 1%); the lines are 5–9% above.
+// /browse/web 243.2, /inspiration/linear 259.8 (CI's gzip adds about 1%); the lines are 5–9% above. The collections index, the docs
+// index and the articles load no library data and no other article (same day; /collections was 567.9 and /docs 155.3), so theirs are fixed.
 // Videos are on none of these pages: their data loads for the signed-in owner only (#557).
 // When a page gets lighter, lower its line in the same change.
 const perReference={web:.62,interface:.62,'design-motion':.78}; // a full record in its section's chunk
 const scriptBudgets={
- '/collections':{code:190,sections:Object.keys(perReference),shared:.12}, // `shared`: the index, topic facets and Chinese titles, per library reference
- '/browse/web':{code:115,sections:['web'],shared:.072},
+ '/collections':{code:127,sections:[],shared:0},
+ '/browse/web':{code:115,sections:['web'],shared:.072}, // `shared`: the library-wide lists, per reference
  '/inspiration/linear':{code:115,sections:['web'],shared:.102}, // plus the detail's media list
- '/docs':{code:150,sections:[],shared:.024},
+ '/docs':{code:101,sections:[],shared:0},
+ '/guides/compare-design-directions':{code:101,sections:[],shared:0},
 };
 for(const [path,{code,sections,shared}] of Object.entries(scriptBudgets))test(`script budget: ${path} in both languages`,async({browser},info)=>{
  const limit=code+libraryCounts.total*shared+sections.reduce((kb,id)=>kb+libraryCounts.by(id)*perReference[id],0);
@@ -1972,6 +1974,20 @@ test('the collections index shows every collection with a picture of its own, af
   await page.setViewportSize({width:1280,height:900});
  }
 });
+// Each of these pages loads its own data and nothing of its neighbours (2026-12-29): the index had the whole library and every article, and
+// an article every other one.
+test('the collections index loads no library and no article, and a guide or docs page only its own text', async ({page})=>{
+ const files=[];page.on('request',r=>{const f=/\/assets\/([\w-]+)-[\w-]{8}\.js/.exec(r.url());if(f)files.push(f[1])});
+ const heavy=/^(?:section-|rows$|first$|cards-|reference-facets$|docs-articles$|docs-content$|guides-content$|title-zh$|TopicPage$|list-)/;
+ for(const prefix of ['','/zh']){
+  files.length=0;await page.goto(`${prefix}/collections`);await hydrated(page);expect(files).toContain('CollectionsIndex');expect(files.filter(f=>heavy.test(f)),prefix).toEqual([]);
+  for(const [route,own] of [['/guides/compare-design-directions','compare-design-directions'],['/docs/check-ai-generated-ui-before-you-ship','check-ai-generated-ui-before-you-ship']]){
+   files.length=0;await page.goto(prefix+route);await hydrated(page);await expect(page.locator('.article h1')).toBeVisible();expect(files).toContain(own);expect(files.filter(f=>heavy.test(f)),prefix+route).toEqual([]);
+   const links=await page.locator('.article-next').evaluateAll(a=>a.map(x=>x.getAttribute('href').split('/').pop()));expect(links).toHaveLength(2);expect(files.filter(f=>links.includes(f))).toEqual([]);
+  }
+  files.length=0;await page.goto(`${prefix}/guides`);await hydrated(page);expect(files.filter(f=>f.startsWith('list-'))).toEqual(['list-guides']);expect(files).not.toContain('compare-design-directions');
+ }
+});
 test('a small collection leaves no gap in its last row, and Chinese pages describe works in Chinese as the detail page does', async ({page})=>{
  for(const [route,width] of [['/collections/pricing-pages',1440],['/zh/collections/pricing-pages',390],['/zh/collections/desktop-app-interfaces',1440],['/collections/ai-product-websites',820],...[320,390,950,1440].map(w=>['/collections/big-type-layouts',w])]){
   await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);expect(await uneven(page),`${route} ${width}`).toEqual([]);
@@ -2008,7 +2024,7 @@ test('collection pages keep their prerendered copy and list after hydration, in 
  }
 });
 test('a detail page links its collections, browse pages and the footer link the index, and the home loads no collection code', async ({page})=>{
- const scripts=[];page.on('request',r=>{if(/\/assets\/(CollectionPage|DetailMedia)-/.test(r.url()))scripts.push(r.url())});
+ const scripts=[];page.on('request',r=>{if(/\/assets\/(Collection(?:Page|sIndex|Parts)|DetailMedia)-/.test(r.url()))scripts.push(r.url())});
  for(const prefix of ['','/zh']){
   scripts.length=0;await page.goto(prefix||'/');await hydrated(page);expect(scripts).toEqual([]);
   await expect(page.locator(`.site-footer a[href="${prefix}/collections"]`)).toHaveCount(1);

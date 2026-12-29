@@ -1,19 +1,14 @@
 // Browser titles and meta descriptions, one source for the prerender (scripts/prerender.mjs) and the client, so a page's tab never
 // changes its name once the script runs. The home fetches this module only when a detail opens (InspirationPage.tsx), so it does
 // not count in the home's script; a picture's alt text, which the home draws, is coverAlt in card-text.ts.
-import { cardNote, clip } from './card-text';
+import { cardNote } from './card-text';
 import { sectionById, sectionOf } from './inspiration-sections';
 import { titleOf } from './title-zh';
+import { branded, descriptionMax, fit, titleMax, width } from './title-width';
+export { branded, descriptionMax, titleMax, width } from './title-width';
 type Lang = 'zh' | 'en';
 type Copy = { zh: string; en: string };
 type Item = { id?: string; name: string; category: string; tag: string; kind?: string; focus: Copy; application: Copy };
-// Result pages measure titles and descriptions by width: a Chinese character takes the room of two Latin ones.
-export const titleMax = 60, descriptionMax = 155;
-const wide = (c: string) => c > '\u2e7f' ? 2 : 1;
-export const width = (text: string) => [...text].reduce((n, c) => n + wide(c), 0);
-const fit = (text: string, max: number) => { if (width(text) <= max) return text; let n = 0, i = 0; for (const c of text) { if ((n += wide(c)) >= max) break; i += c.length; } return clip(text + '  ', i + 1); };
-// The site's name closes a title only where it fits; the search engine shows the site name beside the result anyway.
-export const branded = (title: string) => width(title) + 17 > titleMax ? title : `${title} — Variant Design`;
 // Whole sentences where they fill at least half the room, else a cut at a word.
 export const describe = (text: string) => { const cut = fit(text, descriptionMax); if (cut === text) return text; const whole = /^.*(?:[。！？]|[.!?](?=\s))/su.exec(cut)?.[0] ?? ''; return width(whole) * 2 > descriptionMax ? whole : cut; };
 const workOf = (item: Item, lang: Lang) => sectionById(sectionOf(item))!.work[lang];

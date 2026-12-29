@@ -28,6 +28,7 @@ export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'z
 const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
 const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-filters.ts'));
 const { visibleCollections } = await importTs(path.join(src, 'collections.ts')), { memberships } = await importTs(path.join(src, 'collection-links.ts'));
+const { topics: decisionTopics } = await importTs(path.join(src, 'topics.ts')), { pickCovers } = await importTs(path.join(src, 'collection-cards.ts')), { pictureFor } = await importTs(path.join(src, 'cover-picture.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, and the made-with-AI flag its corner label reads. The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
@@ -127,6 +128,20 @@ export const searchCollections = (items, facets, showDrafts) => { const english 
 }); };
 // The collections each reference is in, per language, for its detail page (src/DetailLinks.tsx): only what that language publishes.
 export const collectionMemberships = (items, facets, showDrafts) => Object.fromEntries(Object.keys(cardLocales).map(l => [l, memberships(visibleCollections(facets, items.filter(listedIn(l, showDrafts)), showDrafts), l)]));
+// The collections index page (src/CollectionsIndex.tsx), per language: each collection it publishes with its count and cover, and the
+// decision topics. A cover's work comes as a card with its focus line in both languages; its picture and size are chosen here once.
+export function collectionIndex({ items, previews, media }, rows, facets, showDrafts) {
+  const byId = new Map(items.map(r => [r.id, r])), picture = id => pictureFor(byId.get(id), media[id], previews[id]), covered = new Set();
+  const pages = Object.fromEntries(Object.keys(cardLocales).map(l => {
+    const list = visibleCollections(facets, rows.filter(listedIn(l, showDrafts)), showDrafts), { covers } = pickCovers(list, id => picture(id).src);
+    for (const id of covers.values()) covered.add(id);
+    return [l, { list: list.map(c => { const cover = covers.get(c.slug); return { slug: c.slug, title: c.title[l], count: c.items.length, ...(c.ready ? {} : { draft: true }), ...(cover ? { cover, picture: picture(cover) } : {}) }; }),
+      topics: decisionTopics.flatMap(tp => { const draft = tp.status !== 'ready' || !listedIn(l, false)(tp); return draft && !showDrafts ? [] : [{ slug: tp.slug, title: tp.title[l], ...(draft ? { draft: true } : {}) }]; }) }]; }));
+  const ids = [...covered], pick = (from, fn) => Object.fromEntries(ids.flatMap(id => from[id] ? [[id, fn(from[id])]] : []));
+  // An author-permission record is drawn whole (its media and its alt text); any other as the home's cards are.
+  const record = r => r.source === 'permission' ? r : { ...Object.fromEntries(['id', 'name', 'category', 'tag', 'source', 'kind'].flatMap(k => r[k] === undefined ? [] : [[k, r[k]]])), ...cardOf(r, 'zh'), focus: Object.fromEntries(Object.entries(r.focus).map(([l, text]) => [l, cardFocus(text)])) };
+  return { records: Object.fromEntries(ids.map(id => [id, record(byId.get(id))])), previews: pick(previews, cardPreview), media: pick(media, cardMedia), ...pages };
+}
 // What the collection pages list from: the index and the published authorized submissions (src/reference-library.ts withIndex).
 export const publishedRows = (index, registry = readRegistry()) => [...index, ...registry.filter(r => r.status === 'published')];
 // The quick-jump wheel's sections, tags and counts, per language (src/quick-jump-data.ts): the same rows, collections, articles and
@@ -157,11 +172,12 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       if (what === 'rows') return indexSource(s.index);
       if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};export const collections=${JSON.stringify(searchCollections(s.items, s.facets, showDrafts))};`;
       if (what === 'collections') return `export const memberships=${JSON.stringify(collectionMemberships(publishedRows(s.index), s.facets, showDrafts))};`;
+      if (what === 'collection-index') return `export const index=${JSON.stringify(collectionIndex({ ...s.lib, items: publishedRows(s.items) }, publishedRows(s.index), s.facets, showDrafts))};`;
       if (what === 'jump') return `export const sections=${JSON.stringify(await quickJump(s.index, s.facets, showDrafts))};`;
       // Asked for only after the owner check (src/videos-access.ts): everything the public files leave out. `whole` is the full index.
       if (what === 'videos') { const v = videosSplit(s.lib, s.sectionOf), whole = splitReferences(s.lib.items, s.sectionOf, s.lib).index;
         return indexSource(v.index) + moduleSource(v.all) + Object.entries({ at: s.lib.items.flatMap((r, i) => isOwnerOnly(r) ? [i] : []), docs: await searchIndex(v.all.items, s.sectionOf), jump: await quickJump(whole, s.facets, showDrafts),
-          memberships: collectionMemberships(publishedRows(whole), s.facets, showDrafts) }).map(([k, value]) => `export const ${k}=${JSON.stringify(value)};`).join(''); }
+          memberships: collectionMemberships(publishedRows(whole), s.facets, showDrafts), collectionIndex: collectionIndex({ ...s.lib, items: publishedRows(s.lib.items) }, publishedRows(whole), s.facets, showDrafts) }).map(([k, value]) => `export const ${k}=${JSON.stringify(value)};`).join(''); }
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.
       if (what === 'initial') return moduleSource(options?.ssr ? s.all : empty);
       if (what === 'cards') return `export const loadCards=l=>({${Object.keys(cardLocales).map(l => `${JSON.stringify(l)}:()=>import(${JSON.stringify(`${prefix}cards-${l}`)})`).join(',')}})[l]?.()??Promise.resolve(${JSON.stringify(empty)});`;

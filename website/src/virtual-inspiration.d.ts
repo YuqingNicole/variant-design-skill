@@ -20,7 +20,12 @@ declare module 'virtual:inspiration/videos' {
   export const at: number[]; export const index: SplitRow[]; export const items: SplitPart['items']; export const previews: SplitPart['previews']; export const media: SplitPart['media'];
   export const docs: import('./global-search').SearchDoc[]; export const jump: Record<import('./i18n/locales').Locale, import('./quick-jump').JumpSection[]>;
   export const memberships: Record<import('./i18n/locales').Locale, import('./collection-links').Memberships>;
+  export const collectionIndex: CollectionIndex;
 }
+// The collections index: per language its collections and decision topics, and the cards of the works on its covers.
+type CollectionIndex = { records: Record<string, import('./reference-library').Card>; previews: SplitPart['previews']; media: SplitPart['media'] }
+  & Record<import('./i18n/locales').Locale, { list: { slug: string; title: string; count: number; draft?: true; cover?: string; picture?: import('./cover-picture').Picture }[]; topics: { slug: string; title: string; draft?: true }[] }>;
+declare module 'virtual:inspiration/collection-index' { export const index: CollectionIndex; }
 declare module 'virtual:inspiration/collections' { export const memberships: Record<import('./i18n/locales').Locale, import('./collection-links').Memberships>; }
 declare module 'virtual:inspiration/search' { export const docs: import('./global-search').SearchDoc[]; export const filters: import('./global-search').FilterDoc[]; export const collections: import('./global-search').GuideDoc[]; }
 declare module 'virtual:inspiration/jump' { export const sections: Record<import('./i18n/locales').Locale, import('./quick-jump').JumpSection[]>; }

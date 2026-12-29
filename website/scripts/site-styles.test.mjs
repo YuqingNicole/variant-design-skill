@@ -13,7 +13,7 @@ const labModules = ['App.tsx', 'LandingIntroduction.tsx', 'DirectionStage.tsx', 
   'ExpressiveDirections.tsx', 'PaperLanding.tsx', 'pricing.tsx', 'LandingCanvas.tsx'];
 
 // The collection pages bring their own sheet with their chunk too; it styles public pages, so it stays in the page layer.
-const collectionSheet = 'collections.css', collectionModule = 'CollectionPage.tsx';
+const collectionSheet = 'collections.css', collectionModule = 'CollectionParts.tsx';
 // So does the quick-jump wheel, which loads when it first opens.
 const onDemand = { [collectionSheet]: collectionModule, 'quick-jump.css': 'QuickJump.tsx' };
 
@@ -42,7 +42,7 @@ test('route sheets are imported only by the Lab, About and Pricing modules, whic
     .flatMap(f => [...read(f).matchAll(/^import (?!type )[^;]*from ['"]\.\/([\w-]+)['"]/gm)].filter(m => lab.includes(m[1])).map(m => `${f}: ${m[1]}`));
   assert.deepEqual(leaks, []);
   // main.tsx reaches them only through import(), so they stay out of the entry chunk.
-  for (const m of [...lab, 'CollectionPage']) assert.doesNotMatch(read('main.tsx'), new RegExp(`^import [^;]*from ['"]\\./${m}['"]`, 'm'), m);
+  for (const m of [...lab, 'CollectionPage', 'CollectionsIndex', 'CollectionParts']) assert.doesNotMatch(read('main.tsx'), new RegExp(`^import [^;]*from ['"]\\./${m}['"]`, 'm'), m);
   for (const f of modules) assert.doesNotMatch(read(f), /^import (?!type )[^;]*from ['"]\.\/QuickJump['"]/m, f);
 });
 
