@@ -179,21 +179,25 @@ export async function publish({ library = readStored(), remote: to = mediaGit, d
   }
 }
 
+// Our screenshot as a reference's cover: writes its files and returns the preview record. `source` keeps the address the site published;
+// `capture` says the picture is ours and when it was taken.
+export async function ownCover(id, bytes, { image, source, ...old } = {}, { at = new Date().toISOString().slice(0, 10), dir = coversDir } = {}) {
+  const { default: sharp } = await import('sharp'), { width, height } = await sharp(bytes).metadata(), base = `/covers/${id}-${digest(bytes)}`, origin = source ?? image;
+  save(base, await encode(bytes, base), dir);
+  return { ...old, image: base, width, height, capture: at, ...(origin ? { source: origin } : {}) };
+}
+
 // Replaces a reference's cover with a screenshot of its first screen, for a site whose own preview is dead or shows nothing of the page.
-// `source` keeps the address the site published; `capture` says the picture is ours and when it was taken.
 export async function capture(id, url, { shoot } = {}) {
   const library = readStored(), item = library.items.find(i => i.id === id); if (!item) throw new Error(`No reference ${id}`);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cover-'));
   try {
     shoot ??= async (u, f) => { const { captureScreens } = await import('./site-capture.mjs'); const shot = await captureScreens(u, f, { screens: 1 }); if (shot.loader === 'stuck') throw new Error('the capture showed only a loader'); return shot; };
     const { file } = await shoot(url ?? item.url, path.join(dir, 'site.png'));
-    const bytes = fs.readFileSync(file), at = new Date().toISOString().slice(0, 10), base = `/covers/${id}-${digest(bytes)}`;
-    const { default: sharp } = await import('sharp'), { width, height } = await sharp(bytes).metadata();
-    save(base, await encode(bytes, base));
-    const { image, source, ...old } = library.previews[id] ?? {}, origin = source ?? image;
-    library.previews[id] = { title: item.name, description: '', lang: '', fetchedAt: at, ...old, image: base, width, height, capture: at, ...(origin ? { source: origin } : {}) };
+    const at = new Date().toISOString().slice(0, 10), record = await ownCover(id, fs.readFileSync(file), { title: item.name, description: '', lang: '', fetchedAt: at, ...library.previews[id] }, { at });
+    library.previews[id] = record;
     fs.writeFileSync(previewsPath, `${JSON.stringify(library.previews, null, 2)}\n`);
-    return { base, width, height };
+    return { base: record.image, width: record.width, height: record.height };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 

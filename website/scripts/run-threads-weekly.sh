@@ -31,10 +31,10 @@ trap 'cd "$ROOT"; git worktree remove --force "$WORK" 2>/dev/null || true; git b
 cd "$WORK"
 
 node website/scripts/threads-discovery.mjs ${GROUPS_ARG:+--groups "$GROUPS_ARG"}
+# The throwaway worktree has no node_modules; checking a share image (cover-check.mjs) and covers.mjs need sharp.
+npm ci --prefix website --silent --no-audit --no-fund
 OUT="$(mktemp)"; node website/scripts/threads-publish.mjs --limit "$LIMIT" | tee "$OUT"
 guard results "$OUT"   # mostly unread candidates mean the machine or network failed: no pull request
-# The throwaway worktree has no node_modules; covers.mjs needs sharp.
-npm ci --prefix website --silent --no-audit --no-fund
 # Our own copies of the new entries' pictures, pushed to YuqingNicole/variant-design-media (docs/covers.md) with this machine's git
 # login. A failure does not stop the job: the cards load their pictures from the source, and the next run tries again.
 node website/scripts/covers.mjs --publish 2>&1 | tee -a "$OUT"
