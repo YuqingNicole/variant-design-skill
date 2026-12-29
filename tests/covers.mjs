@@ -3,7 +3,8 @@ import { localise } from '../website/scripts/covers.mjs';
 import { readLibrary } from '../website/scripts/inspiration-split.mjs';
 export const library = localise(readLibrary());
 export const own = src => src.startsWith('/covers/');
-// Mirrors website/src/image-proxy.ts.
+// Mirror website/src/image-proxy.ts.
+export const widths = [360, 640, 960, 1280];
 export const sized = (src, w) => own(src) && !src.endsWith('.webp') ? `${src}-${w}.webp` : src;
 export const coverRoute = /\/covers\/[\w.-]+\.webp$/;
 // The build downloaded our files. When GitHub refused, it shows the source addresses instead (docs/covers.md) and there is nothing of ours to load.

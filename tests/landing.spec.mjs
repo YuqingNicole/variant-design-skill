@@ -6,7 +6,7 @@ import { probe, grade, defaults } from '../scripts/style-budget.mjs';
 import { measure, pages as labPages, fakeWidgets } from './perf-lab.mjs';
 import { probeFocus } from './focus-probe.mjs';
 import { importTs } from '../website/scripts/ts-module.mjs';
-import { coverRoute, downloaded, library as shown, own, sized } from './covers.mjs';
+import { coverRoute, downloaded, library as shown, own, sized, widths } from './covers.mjs';
 import { pageSize, perPage, readLibrary, splitReferences } from '../website/scripts/inspiration-split.mjs';
 // The sections the home has to fetch once a reader reaches past its first page (a section whose references are all on that page is never fetched).
 const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf,isOwnerOnly}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items.filter(r=>!isOwnerOnly(r)),sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
@@ -466,8 +466,8 @@ test('inspiration thumbnails map each link\'s own preview, from our own resized 
  await page.emulateMedia({reducedMotion:'reduce'});
  expect(await page.locator('.insp-card-open').first().evaluate(el=>parseFloat(getComputedStyle(el).transitionDuration))).toBeLessThan(0.001);
  const posterMedia=shown.media;
- // 1280 is a lead's: the prerendered page is in the default order, so it has leads until the address's sort applies.
- const allowed=new Set([...Object.values(previews).flatMap(p=>[640,1280].map(w=>new URL(sized(p.image,w),page.url()).href)),...Object.values(posterMedia).flatMap(m=>[640,1280].map(w=>sized(m.poster,w)).concat(m.avatar)).filter(Boolean).map(u=>new URL(u,page.url()).href)]);
+ // The browser picks a size by the screen (image-proxy.ts).
+ const allowed=new Set([...Object.values(previews).flatMap(p=>widths.map(w=>new URL(sized(p.image,w),page.url()).href)),...Object.values(posterMedia).flatMap(m=>widths.map(w=>sized(m.poster,w)).concat(m.avatar)).filter(Boolean).map(u=>new URL(u,page.url()).href)]);
  expect(imageRequests.filter(u=>!allowed.has(u))).toEqual([]);
  await expect(page.locator('.insp-card:has(a[href="/zh/inspiration/linear"]) .insp-thumb-media')).toHaveCount(0);
 });
@@ -703,7 +703,7 @@ test('best practice shows each X post as its looping video, credits the author a
  // Videos far below the fold attach their file only as they near the screen.
  expect(await cards.last().locator('video').evaluate(v=>v.getAttribute('src'))).toBeNull();
  await expect(async()=>{await sheep.scrollIntoViewIfNeeded()}).toPass();
- const video=sheep.locator('video');await expect(video).toHaveAttribute('poster',sized(media['x-areadnemaria-444419'].poster,640));
+ const video=sheep.locator('video');await expect(video).toHaveCount(1);await expect(sheep.locator('.insp-loop>img')).toHaveAttribute('src',sized(media['x-areadnemaria-444419'].poster,640));
  await expect.poll(()=>video.evaluate(v=>v.currentSrc)).toBe(media['x-areadnemaria-444419'].video);
  expect(await video.evaluate(v=>v.muted&&v.loop&&v.playsInline)).toBe(true);
  await expect(sheep.locator('.insp-vcard-avatar')).toHaveAttribute('alt','');await expect(sheep.locator('small')).toContainText('@AreadneMaria');
@@ -1354,9 +1354,10 @@ test('covers, posters and avatars are our own files, on the home, a detail, a co
   await page.unroute(coverRoute); const pictures = []; page.on('request', r => { if (r.resourceType() === 'image') pictures.push(r.url()); });
   for (const route of ['/zh', '/inspiration/lemma', '/zh/collections/dark-websites', '/zh/browse/design-motion']) {
     await page.goto(route); await hydrated(page);
-    const srcs = await page.locator('main img, main video[poster]').evaluateAll(els => els.map(e => e.getAttribute(e.tagName === 'VIDEO' ? 'poster' : 'src')));
+    const srcs = await page.locator('main img, main video[poster]').evaluateAll(els => els.flatMap(e => e.tagName === 'VIDEO' ? [e.getAttribute('poster')] : [e.getAttribute('src'), ...(e.getAttribute('srcset') ?? '').split(', ').filter(Boolean).map(s => s.split(' ')[0])]));
     expect(srcs.filter(s => s.startsWith('/covers/')).length, route).toBeGreaterThan(0);
-    const broken = await page.evaluate(async srcs => (await Promise.all([...new Set(srcs)].filter(s => s.startsWith('/covers/')).map(async src => { const i = new Image(); i.src = src; try { await i.decode(); return i.naturalWidth > 0 ? '' : src; } catch { return src; } }))).filter(Boolean), srcs);
+    // One at a time: a page now names over a hundred files, and a CI runner refused some when all were decoded at once.
+    const broken = await page.evaluate(async srcs => { const bad = []; for (const src of new Set(srcs.filter(s => s.startsWith('/covers/')))) { const i = new Image(); i.src = src; try { await i.decode(); if (!i.naturalWidth) bad.push(src); } catch { bad.push(src); } } return bad; }, srcs);
     expect(broken, route).toEqual([]);
   }
   expect(pictures.filter(u => /_vercel\/image|twimg\.com/.test(u))).toEqual([]);
@@ -1974,10 +1975,10 @@ test('a collection shows whole pictures and whole notes under one lead per group
 test('the collections index shows every collection with a picture of its own, after hydration too', async ({page,request})=>{
  for(const prefix of ['','/zh']){
   const html=await(await request.get(`${prefix}/collections`)).text();await page.goto(`${prefix}/collections`);await hydrated(page);
-  const pictures=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map(l=>{const m=l.querySelector('.collection-cover :is(img,video)');return m?.getAttribute('poster')??m?.getAttribute('src')??''}));
+  const pictures=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map(l=>{const m=l.querySelector('.collection-cover :is(img,video[poster])');return m?.getAttribute('poster')??m?.getAttribute('src')??''}));
   expect(pictures.length).toBeGreaterThan(20);expect(pictures.every(Boolean)).toBe(true);expect(new Set(pictures).size,prefix).toBe(pictures.length);
   // The static page, read without running it: the same pictures, before hydration can change any.
-  const served=await page.evaluate(h=>[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('.collection-works .collection-cover :is(img,video)')].map(m=>m.getAttribute('poster')??m.getAttribute('src')??''),html);
+  const served=await page.evaluate(h=>[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('.collection-works .collection-cover :is(img,video[poster])')].map(m=>m.getAttribute('poster')??m.getAttribute('src')??''),html);
   expect(served,prefix).toHaveLength(pictures.length);expect(new Set(served).size,prefix).toBe(served.length);
   for(const width of [1440,820,390]){await page.setViewportSize({width,height:900});expect(await uneven(page),`${prefix} ${width}`).toEqual([])}
   await page.setViewportSize({width:1280,height:900});

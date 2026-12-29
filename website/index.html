@@ -36,11 +36,7 @@
         var done = function (e) { var i = e.target; if (i.tagName === "IMG") { mark(i, i.src); seen[i.src] = 1; } };
         d.addEventListener("load", done, true); d.addEventListener("error", done, true);
         new MutationObserver(function () {
-          d.querySelectorAll("img:not([data-in]),video[poster]:not([data-in])").forEach(function (e) {
-            var url = e.poster || e.src, p;
-            if (seen[url]) mark(e, url);
-            else if (e.poster && !e.probe) { p = e.probe = new Image(); p.referrerPolicy = "no-referrer"; p.onload = p.onerror = function () { mark(e, url); seen[url] = 1; }; p.src = url; }
-          });
+          d.querySelectorAll("img:not([data-in])").forEach(function (e) { if (seen[e.src]) mark(e, e.src); });
         }).observe(d, { childList: true, subtree: true });
         d.addEventListener("touchstart", function () {}, { passive: true });
         addEventListener("pageswap", function (e) { if (e.viewTransition) cl.add("vt-cross"); });

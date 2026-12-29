@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
-import { own, sized } from './image-proxy';
+import { drawn, own, picture, sized } from './image-proxy';
 // The video of a shared X post, streamed from video.twimg.com (address read by scripts/x-media.mjs; reference-library.ts
 // hands each card its record) and played
 // muted on a loop while on screen. The video is not hosted here; if X refuses or the file is gone, the poster stays,
@@ -36,18 +36,17 @@ function claim(v:HTMLVideoElement){playingNow.delete(v);playingNow.add(v);const 
 // controls waits for the visitor, as under reduced motion.
 type Connection={saveData?:boolean;effectiveType?:string};
 export const lean=()=>{const c=(typeof navigator==='undefined'?undefined:(navigator as Navigator&{connection?:Connection}).connection);return Boolean(c?.saveData)||/^(slow-2g|2g|3g)$/.test(c?.effectiveType??'')};
-export function XVideo({media,alt='',fallback,controls=false,lead=false,standIn=false,onFail,onReady}:{media:VideoMedia;alt?:string;lead?:boolean;standIn?:boolean;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
+export function XVideo({media,alt='',fallback,controls=false,sizes,standIn=false,onFail,onReady}:{media:VideoMedia;alt?:string;sizes?:string;standIn?:boolean;fallback?:ReactNode;controls?:boolean;onFail?:()=>void;onReady?:()=>void}){const ref=useRef<HTMLVideoElement>(null);const [failed,setFailed]=useState(false);
  // `playing` tells whether the file is moving; `still` is reduced motion; `stalled` is set when play() is refused for a reason other than a pause.
  // The play glyph shows only where the file will not move on its own (reduced motion, or a refused autoplay): a card waiting its turn shows none.
  const [playing,setPlaying]=useState(false),[stalled,setStalled]=useState(false),[still,setStill]=useState(false);
  useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)');const sync=()=>setStill(m.matches||lean());sync();m.addEventListener('change',sync);return()=>m.removeEventListener('change',sync)},[]);
  const fail=()=>{setFailed(true);onFail?.()};
- // Our own copy, or X's own WebP when we have none; if it fails the fallback shows.
- // A lead (feed-groups.ts) is about 730px wide and a detail wider still, so they ask for the next size up; every other card keeps the small one.
- const large=lead||controls,poster=own(media.poster)?sized(media.poster,large?1280:640):sizedPoster(media.poster,large?'medium':'small');
+ // Our own copy, or X's own WebP when we have none; if it fails the fallback shows. The player with controls is wide and asks for the large one.
+ const poster=own(media.poster)?sized(media.poster,1280):sizedPoster(media.poster,'medium');
  const [posterFailed,setPosterFailed]=useState(false),next=()=>setPosterFailed(true);
- // <video poster> reports no load error, so it is probed on its own (the browser reuses the response).
- useEffect(()=>{if(posterFailed){onFail?.();return}let live=true;const img=new Image();img.referrerPolicy='no-referrer';img.onerror=()=>{if(live)next()};img.src=poster;return()=>{live=false;img.onerror=null}},[poster,posterFailed]);
+ // <video poster> reports no load error, so it is probed on its own (the browser reuses the response). A card's poster is an <img>.
+ useEffect(()=>{if(posterFailed){onFail?.();return}if(!controls)return;let live=true;const img=new Image();img.referrerPolicy='no-referrer';img.onerror=()=>{if(live)next()};img.src=poster;return()=>{live=false;img.onerror=null}},[poster,posterFailed,controls]);
  useEffect(()=>{const v=ref.current;if(!v)return;dropReferrer();
   // A feed card on a phone loops the small file; elsewhere, and in the player with controls, the larger one.
   const file=controls||!phone()?media.video:media.feed??media.video;
@@ -79,12 +78,14 @@ export function XVideo({media,alt='',fallback,controls=false,lead=false,standIn=
  // prerendered HTML; styles that size the element read it (the feed's masonry covers, the detail player).
  // `standIn`: a player opened from the feed shows the card's poster, which is already here, until its own larger one arrives.
  // Our own files only: a CSS background cannot be told to send no referrer to another host.
- const ratio={'--ar':`${media.width}/${media.height}`,...(standIn&&own(media.poster)&&{background:`center/contain no-repeat url("${sized(media.poster,640)}")`})} as CSSProperties;
+ const ratio={'--ar':`${media.width}/${media.height}`,...(standIn&&own(media.poster)&&{background:`center/contain no-repeat url("${drawn(media.poster)}")`})} as CSSProperties;
  // The glyph is decorative: the card is a link, and the visitor opens the work to play it with controls.
  const glyph=media.video&&!controls&&!playing&&(still||stalled)?<span className="insp-vcard-play" aria-hidden="true"/>:null;
- return failed||!media.video?<img className="insp-vcard-media" style={ratio} src={poster} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" onError={next}/>
-  :<>
-   <video ref={ref} className="insp-vcard-media" style={ratio} poster={poster} width={media.width} height={media.height} muted loop playsInline controls={controls} aria-label={controls&&alt?alt:undefined} preload="metadata" onLoadedData={()=>onReady?.()} onPlaying={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onEmptied={()=>setPlaying(false)} onError={fail}/>
-   {glyph}
-  </>;
+ const posterImage=(className?:string,style?:CSSProperties)=><img className={className} style={style} {...controls?{src:poster}:picture(media.poster,sizes,sizedPoster(media.poster))} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" onError={next}/>;
+ if(failed||!media.video)return posterImage('insp-vcard-media',ratio);
+ const events={onLoadedData:()=>onReady?.(),onPlaying:()=>setPlaying(true),onPause:()=>setPlaying(false),onEmptied:()=>setPlaying(false),onError:fail};
+ if(controls)return <video ref={ref} className="insp-vcard-media" style={ratio} poster={poster} width={media.width} height={media.height} muted loop playsInline controls aria-label={alt||undefined} preload="metadata" {...events}/>;
+ // `poster` takes one address, so a card's poster is an <img> under the video: the browser picks its size and loads it only near the
+ // screen. The video is transparent until its file plays, and again once the file is released.
+ return <><span className="insp-vcard-media insp-loop" style={ratio}>{posterImage()}<video ref={ref} width={media.width} height={media.height} muted loop playsInline preload="metadata" {...events}/></span>{glyph}</>;
 }

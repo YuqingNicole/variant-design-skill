@@ -11,7 +11,7 @@ import type { Post } from './XPost';
 import type { ThreadPost } from './threads-post';
 import { detailMedia, loadDetailMedia } from './detail-media';
 import { XVideo } from './XVideo';
-import { own, sized } from './image-proxy';
+import { leadSizes, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
@@ -94,18 +94,17 @@ const screen={loading:{zh:'正在加载作品…',en:'Loading works…'},loadFai
 export const altOf=(item:Drawn,locale:Locale)=>coverAlt(item,t(item.focus,locale),locale);
 const rightsLabel=(item:Drawn,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
 export const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
-// `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `lead`: the picture is about
-// 730px wide on a desktop, so the browser may choose the larger of our two sizes (the detail uses that one too).
-type Cover={item:Drawn;locale:Locale;feed?:boolean;lead?:boolean};
-const leadSizes='(max-width:650px) calc(100vw - 32px), (max-width:1376px) 56vw, 730px';
-export function Thumb({item,locale,feed,lead}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[ratio,setRatio]=useState('');
+// `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `sizes`: how wide the picture is
+// drawn, when that is not a feed card's column (image-proxy.ts).
+type Cover={item:Drawn;locale:Locale;feed?:boolean;sizes?:string};
+export function Thumb({item,locale,feed,sizes}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[ratio,setRatio]=useState('');
  const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>;
  if(post)return <div className="insp-thumb insp-thumb-post" aria-hidden="true"><small className="insp-thumb-tag">{post.author} @{post.handle} · {post.date}</small><b lang={post.lang}>{cardPost(post.text)}</b></div>;
- if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img srcSet={lead&&own(preview.image)?([640,1280] as const).map(w=>`${sized(preview.image,w)} ${w}w`).join(', '):undefined} sizes={lead&&own(preview.image)?leadSizes:undefined} src={sized(preview.image,640)} alt={altOf(item,locale)} loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`)}} onError={()=>setFailed(true)}/></div>;
+ if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img {...picture(preview.image,sizes)} alt={altOf(item,locale)} loading="lazy" referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`)}} onError={()=>setFailed(true)}/></div>;
  if(!preview&&isSite(item))return <TextCard item={item} locale={locale}/>;
  return <AnalysisCard item={item} locale={locale} feed={feed} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
 // A reference's picture in a grid: its video, its YouTube thumbnail, or its link preview, falling back to the analysis card. Collection pages reuse it.
-export function ReferenceCover({item,locale,feed,lead}:Cover){const media=mediaFor(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item);return media?<XVideo media={media} alt={altOf(item,locale)} lead={lead} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:yt?<YouTubeThumb video={yt} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pv?<PlatformThumb video={pv} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pf?<PortfolioThumb post={pf} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:<Thumb item={item} locale={locale} feed={feed} lead={lead}/>}
+export function ReferenceCover({item,locale,feed,sizes}:Cover){const media=mediaFor(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item);return media?<XVideo media={media} alt={altOf(item,locale)} sizes={sizes} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:yt?<YouTubeThumb video={yt} sizes={sizes} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pv?<PlatformThumb video={pv} sizes={sizes} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pf?<PortfolioThumb post={pf} sizes={sizes} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:<Thumb item={item} locale={locale} feed={feed} sizes={sizes}/>}
 // `ratio`: the card stands in for a preview image that failed, so it keeps that image's proportions and the feed does not jump.
 // A site that publishes no share image gets a text card: its name, focus line and domain, and the main colours our screening
 // measured on its first screens (scripts/site-palette.mjs). Only hex values are stored; no capture of the site is ever shown (RFC-008 §6).
@@ -400,7 +399,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
     return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
     <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
-     {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} lead={lead!==undefined}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
+     {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} sizes={lead===undefined?undefined:leadSizes}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
      <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
       {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
       {technique&&<span className="insp-how"><i>{l('technique')}</i><span>{technique}</span></span>}</span></span>

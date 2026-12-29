@@ -19,7 +19,7 @@ import { DetailLinks } from './DetailLinks';
 import { AuthorizationDetails, AuthorizedMedia } from './ReferencePermission';
 import { platformName } from './platform-video';
 import { portfolioName } from './portfolio-post';
-import { own, sized } from './image-proxy';
+import { drawn, own, picture, sized } from './image-proxy';
 import { cardNote, noteBlocks } from './card-text';
 import { cardOf, ensure, permissionOf, previewOf, type Preview, type Row } from './reference-library';
 import { titleOf } from './title-zh';
@@ -66,16 +66,17 @@ function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),p
 // Our own files only: a CSS background cannot be told to send no referrer to another host.
 const standIn=(url:string|undefined)=>url&&own(url)?{backgroundImage:`url("${url}")`,backgroundSize:'cover'}:undefined;
 function LinkPreview({item,preview,locale,modal}:{item:Item;preview:Preview;locale:Locale;modal:boolean}){const [failed,setFailed]=useState(false);
- return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<><img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?sized(preview.image,640):undefined)}} onError={()=>setFailed(true)}/><PreviewZoom label={item.name} locale={locale}/></>}</figure>}
+ return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<><img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?drawn(preview.image):undefined)}} onError={()=>setFailed(true)}/><PreviewZoom label={item.name} locale={locale}/></>}</figure>}
 
-// A similar work's picture: always a still, so four cards never start four videos. Each address is the one the feed's card already
-// asks for (width 640), so a related card adds no new file. The alt text is for search; the link's own text names the work.
+// A similar work's picture: always a still, so four cards never start four videos. Each comes from the same set of files as the feed's
+// card, so on a phone, where both are drawn equally wide, a related card adds no new file. The alt text is for search; the link's own text names the work.
+const stillSizes='(max-width:800px) calc(50vw - 22px), (max-width:1376px) 21vw, 296px';
 function Still({item,locale}:{item:NonNullable<ReturnType<typeof cardOf>>;locale:Locale}){const [failed,setFailed]=useState(false),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),media=mediaFor(item),alt=altOf(item,locale),fallback=<AnalysisCard item={item} locale={locale}/>;
- if(yt)return <YouTubeThumb video={{...yt,seconds:undefined}} alt={alt} fallback={fallback}/>;
- if(pv)return <PlatformThumb video={{...pv,seconds:undefined}} alt={alt} fallback={fallback}/>;
- if(pf)return <PortfolioThumb post={pf} alt={alt} fallback={fallback}/>;
- if(!media)return <Thumb item={item} locale={locale}/>;
- return !failed?<img className="insp-vcard-media" src={sized(media.poster,640)} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:fallback}
+ if(yt)return <YouTubeThumb video={{...yt,seconds:undefined}} sizes={stillSizes} alt={alt} fallback={fallback}/>;
+ if(pv)return <PlatformThumb video={{...pv,seconds:undefined}} sizes={stillSizes} alt={alt} fallback={fallback}/>;
+ if(pf)return <PortfolioThumb post={pf} sizes={stillSizes} alt={alt} fallback={fallback}/>;
+ if(!media)return <Thumb item={item} locale={locale} sizes={stillSizes}/>;
+ return !failed?<img className="insp-vcard-media" {...picture(media.poster,stillSizes)} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:fallback}
 function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const {list,total}=relatedReferences(item,rows),ids=list.map(r=>r.id).join(' ');
  // They share the detail's section, whose records came with it; anything still missing is fetched and appears when it lands.
  useEffect(()=>{if(ids)void ensure(ids.split(' '))},[ids]);
