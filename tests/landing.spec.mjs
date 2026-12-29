@@ -1347,7 +1347,8 @@ test('covers, posters and avatars are our own files, on the home, a detail, a co
     await page.goto(route); await hydrated(page);
     const srcs = await page.locator('main img, main video[poster]').evaluateAll(els => els.flatMap(e => e.tagName === 'VIDEO' ? [e.getAttribute('poster')] : [e.getAttribute('src'), ...(e.getAttribute('srcset') ?? '').split(', ').filter(Boolean).map(s => s.split(' ')[0])]));
     expect(srcs.filter(s => s.startsWith('/covers/')).length, route).toBeGreaterThan(0);
-    const broken = await page.evaluate(async srcs => (await Promise.all([...new Set(srcs)].filter(s => s.startsWith('/covers/')).map(async src => { const i = new Image(); i.src = src; try { await i.decode(); return i.naturalWidth > 0 ? '' : src; } catch { return src; } }))).filter(Boolean), srcs);
+    // One at a time: a page now names over a hundred files, and a CI runner refused some when all were decoded at once.
+    const broken = await page.evaluate(async srcs => { const bad = []; for (const src of new Set(srcs.filter(s => s.startsWith('/covers/')))) { const i = new Image(); i.src = src; try { await i.decode(); if (!i.naturalWidth) bad.push(src); } catch { bad.push(src); } } return bad; }, srcs);
     expect(broken, route).toEqual([]);
   }
   expect(pictures.filter(u => /_vercel\/image|twimg\.com/.test(u))).toEqual([]);
