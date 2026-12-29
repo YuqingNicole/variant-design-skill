@@ -58,7 +58,7 @@
 - [ ] 技能的三处记录问题（2026-11-13 案例运行里发现，见 `docs/research/2026-11-13-case-series.md`）：`.variant-context.json` 的 `recommendation.reason` 应跟随对话语言（ledger 运行里对话和方向说明都是中文，理由记成了英文，中文案例页只能原样显示）；每个方向应记录名字（ledger 的 context 没有 `name`，bakery 有）；`evals/README.md` 要写明运行器隔离不了机器上已有的 node 模块（bakery 运行借用了本机另一个项目里的 Playwright 做自检）。
 - [ ] 真实跑一次技能后半程：用 `harbor-chain` 和 `native-vite` 两个多轮夹具跑 `pick`、设计系统、`apply`、`undo`、接入和回滚，这些步骤最近的案例都没覆盖到。
 - [ ] 比较页加旋钮：每版声明 0–4 个驱动 CSS 变量的参数（密度、强调色用量、圆角等），比较页给出滑块，调整不用重新生成；`pick` 或接入时把值写死。先写 RFC，再动手。
-- [ ] 【维护者】确认“在比较页上直接选某个区域”的做法。建议：做，但只在我们生成的比较页和预览页里，不往用户项目注入脚本，不依赖本地端口（Codex 沙箱绑不了端口）。第一版点选一个区域后生成一句可复制的命令（如 `B vary subtle — hero`），对应已有的 zone；Claude Code 里点完自动开始留到第二版。Impeccable 的 Live Mode 会在预览期间往用户源码写临时标记，和我们“接入之前不碰用户文件”冲突，不照搬。
+- [x] 比较预览的 Live Mode（维护者 2026-11-29 明确要求接入，本分支完成）：点选已有区域、Agent 生成三个隔离候选、实际预览、接受与一次撤销。仅服务生成的预览，不改业务源码；HTML/可移植 React 使用可选本地服务，端口受限仍用静态比较和聊天。已做真实 Codex worker + 浏览器接受/撤销；范围与证据见 `docs/research/2026-11-29-live-mode.md`。
 - [ ] 【维护者】Codex 实测：本机安装 Codex 后，用同样的夹具跑一遍。最近所有运行都只有 Claude Code。
 - [ ] 【维护者】换掉安装页主句。“Tell it what you want to make better…”和 Impeccable `/designing/` 的介绍语几乎一样，中文是对应的翻译，应换成我们自己的说法，比如落在“一次出三个方向、并排比较”上。改时同步改 `website/src/docs-content.ts` 的 `pitch` 和 `tests/landing.spec.mjs`。
 

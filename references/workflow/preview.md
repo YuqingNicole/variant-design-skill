@@ -87,6 +87,10 @@ If the runtime cannot open a browser, provide the exact file path or preview URL
 
 Sandboxed agents often cannot bind a port or open `file://` pages. HTML output still opens by double-click, so give its path. React output needs a server; build the self-contained snapshot with `react-preview.mjs ... --static` as described above, and give its `file://` paths. Never ask the user to wire up a preview by hand.
 
+## Live Mode
+
+For point-and-pick generation, read [live-mode.md](live-mode.md). The optional Live server adds controls only to served comparison/preview responses, prepares three isolated candidates, and waits for the coding agent to generate them. Previewing does not change variant source; accepting reuses guarded history apply, preserves the final winner, and supports one-step undo. The default static comparison remains read-only.
+
 ## Live preview server (optional)
 
 If the user asks for live preview or says "watch mode", start the bundled static server:

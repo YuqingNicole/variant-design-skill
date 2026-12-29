@@ -155,6 +155,8 @@ The optional release check runs at most once per 24 hours, reports an available 
 - Design-system checks report measured pairs and unverified coverage separately. Generated colors use explicit pairs or surface notes; only `--brand` files use legacy naming. Component tokens alias semantic tokens. DTCG exports keep type grouping by default, with `--group-by layer` available; neither format proves rendered accessibility.
 - Precedence: user constraints → product task and existing design system → accessibility → style advice. Report unresolved accessibility conflicts. Brand-locked output retains fonts/tokens; free exploration may vary them. There is no animation quota.
 
+**Live Mode:** say `live mode` in your coding agent after A/B/C exist. Open the returned local comparison, pick a marked region, and request three alternatives. The agent writes prepared candidates; previewing keeps source unchanged, Accept applies one with snapshot undo, and the final selected direction stays unchanged. HTML and portable React are supported; React reuses your project's Vite. A live server and a polling agent are required. In a sandbox without ports, use the existing static comparison and chat commands. [Setup, recovery and limits](references/workflow/live-mode.md).
+
 Implementation and verification: [preview](references/workflow/preview.md), [history](references/workflow/history.md), [export and integration](skills/shared/export.md), [context schema](references/workflow/project-context.md), [regression tests](tests/README.md). Existing route-first routing, local zones, and Product Integrity Gate remain in place.
 
 ---

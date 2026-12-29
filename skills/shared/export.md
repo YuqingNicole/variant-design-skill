@@ -2,6 +2,8 @@
 
 # Export and integrate
 
+Live Mode acceptance updates an existing direction only. It does not choose the final winner, export files or authorize business-source writes. Continue through this integration workflow when requested; see `references/workflow/live-mode.md`.
+
 Export the explicitly named direction, otherwise `selectedVariant`. If neither exists, ask which one; do not silently use `activeVariant`. Exporting or integrating never selects: run `select` (`references/workflow/history.md`) only when the user picks.
 
 ## Export

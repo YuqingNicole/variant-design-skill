@@ -49,7 +49,7 @@ def package_files(root=ROOT):
     # All paths inside the existing router remain relative to its own skill root.
     required = ('SKILL.md', 'skills/variant-generate/ROUTE.md', 'skills/shared/code-output.md',
                 'references/workflow/project-context.md', 'scripts/variant-history.mjs', 'scripts/build-preview.mjs',
-                'scripts/react-preview.mjs', 'scripts/preview-files.mjs', 'scripts/variant-integrate.mjs', 'scripts/quality-gate.mjs', 'scripts/artifact-verification.mjs',
+                'scripts/react-preview.mjs', 'scripts/live-mode.mjs', 'scripts/live-browser.mjs', 'references/workflow/live-mode.md', 'scripts/preview-files.mjs', 'scripts/variant-integrate.mjs', 'scripts/quality-gate.mjs', 'scripts/artifact-verification.mjs',
                 'scripts/browser-verification.mjs', 'scripts/verification-plan.mjs', 'scripts/project-profile.mjs', 'scripts/project-dependencies.mjs', 'scripts/dependency-references.mjs', 'scripts/design-task.mjs', 'references/workflow/project-discovery.md',
                 'scripts/direction-card.mjs', 'references/sources/direction-cards.md', 'scripts/delivery-check.mjs', 'scripts/delivery-receipt.mjs', 'scripts/ds-export.mjs', 'scripts/ds-check.mjs', 'scripts/ds-tokens.mjs', 'scripts/style-budget.mjs', 'references/workflow/adjective-translation.md',
                 'references/workflow/preview.md', 'references/workflow/history.md', 'skills/shared/export.md',
