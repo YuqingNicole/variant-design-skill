@@ -43,6 +43,13 @@ test('the section chunks partition the library and carry only their own previews
   assert.equal(Object.keys(split.all.previews).length, Object.keys(library.previews).filter(id => library.items.some(r => r.id === id)).length);
 });
 
+test('detail chunks keep the preview and its dates without shipping unused publisher copy', async () => {
+  const previews = { sample: { image: '/covers/sample', width: 1280, height: 800, capture: '2026-12-29', fetchedAt: '2026-12-28' } };
+  const raw = { ...previews.sample, source: 'https://example.org/image', title: 'Title', description: 'Description', lang: 'en' };
+  const code = moduleSource({ items: [], previews: { sample: raw }, media: {} });
+  assert.deepEqual((await import('data:text/javascript,' + encodeURIComponent(code))).previews, previews);
+});
+
 test('the browser gets cards for the first page and the SSR build the whole library', async () => {
   const plugin = inspirationPlugin(), id = plugin.resolveId('virtual:inspiration/initial');
   assert.equal(id, '\0virtual:inspiration/initial');

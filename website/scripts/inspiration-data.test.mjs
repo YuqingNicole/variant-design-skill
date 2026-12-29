@@ -180,3 +180,25 @@ test('every breakdown is dated and complete in both languages', () => {
     assert.ok([...a.measured.zh, ...a.measured.en].every(v => v.trim()), id);
   }
 });
+
+test('each public reference has a design reading, a use case and a preview source', async () => {
+  const { noteBlocks } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
+  const { diagramOf } = await importTs(new URL('../src/platform-video.ts', import.meta.url).pathname);
+  const data = file => JSON.parse(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'));
+  const previews = data('link-previews.json'), media = data('x-media.json');
+  const seen = {zh:new Set(), en:new Set()};
+  for (const i of items.filter(i => sectionOf(i) !== 'videos')) {
+    for (const l of ['zh', 'en']) {
+      const id = i.id + '.' + l, study = i.study?.takeaway[l];
+      assert.ok(i.application[l].trim() && i.focus[l].trim(), id);
+      if (i.study) {
+        assert.ok(study?.trim() && study !== i.focus[l] && study !== i.application[l], id);
+        assert.ok(!seen[l].has(study), id);
+        seen[l].add(study);
+      } else assert.ok(noteBlocks(i.focus[l], l) || i.analysis, id);
+    }
+    const diagram = i.video && diagramOf(i.video);
+    if (diagram) assert.ok(fs.existsSync(new URL('../public' + diagram.url, import.meta.url)), i.id);
+    else assert.ok(previews[i.id]?.image || media[i.id]?.poster || i.portfolio?.cover.url || i.video?.poster || i.video?.platform === 'youtube', i.id);
+  }
+});

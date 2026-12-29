@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+ <title>Diagram of mixed type aligned to a common cap height and baseline</title>
+ <rect width="800" height="500" fill="#171613"/>
+ <g font-family="monospace" font-size="18" letter-spacing="2" fill="#f4ead8">
+  <text x="36" y="44">02 / DIAGRAM</text><text x="764" y="44" text-anchor="end">MIXED TYPE</text>
+  <text x="36" y="111">CAP HEIGHT</text><text x="36" y="363">BASELINE</text>
+ </g>
+ <path fill="#fd7855" d="M55 147h162v187H55z"/><path fill="#f39fc5" d="M244 110h135v187H244z"/>
+ <path fill="#a792fc" d="M413 159h170v187H413z"/><path fill="#4dcbb7" d="M620 113h142v187H620z"/>
+ <path stroke="#fff" stroke-dasharray="5 6" d="M36 132h728M36 319h728"/>
+ <g fill="#fff6df">
+  <path d="M44 132h171v46h-55v141H99V178H44Z"/>
+  <path d="M221 132h77v6h-18l44 79 40 -79h-19v-6h51v6h-20l-49 92v82h24v7h-90v-7h24v-82l-52-92h-12Z"/>
+  <path fill-rule="evenodd" d="M454 132h77c80 0 62 125-19 125h-34l-13 62h-51Zm43 42-10 43h22c32 0 37-43 12-43Z"/>
+  <path d="M608 132h128v16H626v66h94v16h-94v73h112v16H608Z"/>
+ </g>
+ <g transform="translate(0 422) rotate(-3)" fill="#ffc63c"><rect x="-8" width="820" height="56"/><text x="34" y="38" font-size="28" font-weight="bold" fill="#1e1c18" font-family="Arial,sans-serif" letter-spacing="4">TALK  /  WORKSHOP  /  OPEN STAGE  /  TALK</text></g>
+</svg>

@@ -401,17 +401,24 @@ test('inspiration references filter, create an original brief and recover from c
   await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${count} 个参考`);
  }
  await page.getByRole('link',{name:'产品界面',exact:true}).click();
+ await hydrated(page);
  await page.getByRole('searchbox').fill('Figma');
+ await expect(page).toHaveURL(/[?&]q=Figma(?:&|$)/);
  const figma=cards.filter({has:page.locator('a[href="/zh/inspiration/figma"]')});await expect(figma).toHaveCount(1);
  await figma.locator('.insp-card-open').click();
- await page.getByRole('dialog').getByRole('button',{name:'生成参考指令'}).click();
- await expect(page.getByRole('dialog')).toHaveCount(0);
+ const openBrief=page.getByRole('dialog').getByRole('button',{name:'生成参考指令'});
+ await openBrief.click();
+ await expect(page.getByRole('dialog')).toBeVisible();
+ await expect(page).toHaveURL(/inspiration\/figma/);
  await expect(page.locator('.inspiration-brief')).toBeFocused();
  await expect(page.getByRole('textbox',{name:'参考设计指令'})).toHaveValue(/https:\/\/www.figma.com\/design\//);
  await expect(page.getByRole('textbox',{name:'参考设计指令'})).toHaveValue(/不复制其文案、商标与素材/);
  await page.getByRole('button',{name:'复制指令',exact:true}).click();
  await expect(page.locator('.inspiration-brief [role="status"]')).toContainText('手动复制');
  await page.getByRole('button',{name:'收起',exact:true}).click();
+ await expect(openBrief).toBeFocused();
+ await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(page.getByRole('searchbox')).toHaveValue('Figma');
  await page.getByRole('searchbox').fill('nonexistent-reference');
  await expect(cards).toHaveCount(0);
  await expect(page.locator('.inspiration-empty')).toBeVisible();
@@ -445,7 +452,7 @@ test('inspiration thumbnails map each link\'s own preview, from our own resized 
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.web} 个参考`);// The web page also lists X videos; the thumbnail rules below are about its first website cards, which come first.
  const sites=page.locator('.inspiration-grid .insp-card:not(.insp-vcard)');await expect(sites).toHaveCount(pageSize);
  await expect(sites.locator('.insp-thumb-post')).toHaveCount(0);// Each is its published preview, or, without one, a typographic card: its note, large, and no picture.
- const bareSites=await sites.evaluateAll(cs=>cs.filter(c=>c.querySelector('.insp-say')).map(c=>c.querySelector('a').pathname.split('/').pop()));expect(bareSites.length).toBeGreaterThan(0);expect(bareSites.filter(id=>previews[id])).toEqual([]);
+ const bareSites=await sites.evaluateAll(cs=>cs.filter(c=>c.querySelector('.insp-say')).map(c=>c.querySelector('a').pathname.split('/').pop()));const siteIds=await sites.locator('a.insp-card-open').evaluateAll(es=>es.map(e=>e.dataset.id));expect(bareSites).toEqual(siteIds.filter(id=>!previews[id]));
  await expect(sites.locator('div.insp-thumb')).toHaveCount(pageSize-bareSites.length);
  const linear=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/linear"]')});await expect(linear.locator('div.insp-thumb-landing .insp-sketch')).toBeVisible();await expect(linear.locator('b')).toHaveText(['Linear']);
  for(const [href,src,policy] of await page.locator('.insp-card').evaluateAll(els=>els.flatMap(li=>{const img=li.querySelector('.insp-thumb-media img');return img?[[li.querySelector('.insp-card-open').getAttribute('href'),img.getAttribute('src'),img.getAttribute('referrerpolicy')]]:[]})))
@@ -650,7 +657,9 @@ test('a site detail shows the preview the link publishes, or our dated screensho
  await expect(page.locator('.insp-work-facts .insp-caption')).toContainText(new RegExp(`${previews.raycast.capture} 截取的 \\S*raycast\\.com 首屏`));// Raycast's own preview is dead, so its cover is our dated screenshot
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
  await page.goto('/zh/inspiration/raycast?sort=curated');await hydrated(page);await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
- await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
+ await page.goto('/zh/inspiration/aesop');if(previews.aesop){await expect(shot).toHaveAttribute('src',sized(previews.aesop.image,1280));await expect(page.locator('.material-source')).toContainText(previews.aesop.capture)}
+ else await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
+ await expect(page.locator('.material-study dd')).toContainText('礼物列表');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
 });
 
@@ -1636,7 +1645,7 @@ test('a design detail leads with the picture and the idea, labels the note\'s pa
   const text=await page.locator('.insp-work-body').innerText();await expect(page.locator('.insp-facts dd').first()).toHaveText(lemma.tag);await expect(page.locator('.insp-facts a[href="'+lemma.url+'"]')).toHaveCount(1);expect(text.split(lemma.checkedAt).length-1).toBeLessThanOrEqual(2);
   expect(text.match(lang==='zh'?/设计者/g:/designer/gi)).toHaveLength(1);
   await page.goto(`${prefix}/inspiration/zed`);await hydrated(page);
-  await expect(page.locator('.insp-idea')).toHaveText(zed.focus[lang]);await expect(page.locator('.insp-parts dt')).toHaveText(labels.slice(2));
+  await expect(page.locator('.insp-idea')).toHaveText(zed.focus[lang]);await expect(page.locator('.insp-parts dt')).toHaveText([lang==='zh'?'设计分析':'Design analysis',labels[2]]);await expect(page.locator('.material-study dd')).toHaveText(zed.study.takeaway[lang]);
   // Phone: one toolbar row, then the picture, the name and the idea.
   await page.setViewportSize({width:390,height:844});await page.goto(`${prefix}/inspiration/lemma`);await hydrated(page);
   const row=await page.locator('.insp-work-top :is(a,button)').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.top+r.height/2)}));expect(Math.max(...row)-Math.min(...row),'one toolbar row').toBeLessThanOrEqual(2);
@@ -1646,7 +1655,7 @@ test('a design detail leads with the picture and the idea, labels the note\'s pa
 
 test('no detail scrolls sideways, and on phones every link and button of a detail is a 44px target',async({page})=>{
  const items=readLibrary().items,video=items.find(i=>i.category==='creative'&&i.post)??items.find(i=>i.id.startsWith('x-shfred0-')),post=items.find(i=>i.id==='x-areadnemaria-444419');
- for(const id of ['lemma','zed','leslie',post.id,video.id])for(const prefix of ['','/zh']){
+ for(const id of ['lemma','zed','leslie','x-dn0t_-555159',post.id,video.id])for(const prefix of ['','/zh']){
   await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix}/inspiration/${id}`);await hydrated(page);
   for(const width of [1440,390]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),`${prefix}/${id} at ${width}`).toBeLessThanOrEqual(0)}
   // Between 1024 and about 1106 the English site header itself is wider than the page, on every page (how much depends on the
@@ -2441,4 +2450,38 @@ test('the home description and structured data give the count the page shows',as
   const described=await page.evaluate(()=>[document.querySelector('meta[name=description]').content,[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent)).find(d=>d['@type']==='WebSite').description].map(t=>t.match(/(\d+)(?: so far| 条)/)[1]));
   expect(described,url).toEqual([shown,shown]);
  }
+});
+
+test('a reference keeps the editable brief local and shares its own clean URL',async({page})=>{
+ await page.goto('/zh/inspiration/linear?sort=curated');await hydrated(page);
+ const trigger=page.getByRole('button',{name:'生成参考指令'});await trigger.click();
+ const field=page.getByRole('textbox',{name:'参考设计指令'});await field.fill('为我的项目改写这段指令');
+ await field.press('Escape');await expect(trigger).toBeFocused();await expect(field).toHaveCount(0);
+ await trigger.click();await page.getByRole('button',{name:'下一个'}).click();
+ await expect(page).toHaveURL(/raycast\?sort=curated/);await expect(field).toHaveCount(0);
+ await trigger.click();await expect(field).toHaveValue(/raycast\.com/);
+ await page.getByRole('button',{name:'收起',exact:true}).click();
+ await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+ await page.getByRole('button',{name:'复制链接'}).click();
+ await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toMatch(/\/zh\/inspiration\/raycast$/);
+});
+test('zoom uses the displayed preview and closes independently of the material dialog',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/zh?topic=saas-home&sort=curated');await hydrated(page);
+ await page.locator('.insp-card-open').first().click();
+ const zoom=page.getByRole('button',{name:'放大查看'});await zoom.click();
+ const viewer=page.locator('.material-viewer[open]');await viewer.getByRole('button',{name:'2×'}).click();
+ await expect.poll(()=>viewer.locator('.material-canvas').evaluate(e=>e.scrollWidth>e.clientWidth)).toBe(true);
+ await expect(viewer.locator('img')).toHaveAttribute('src',await page.locator('.insp-shot>img').evaluate(img=>img.currentSrc||img.src));
+ await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);await expect(zoom).toBeFocused();
+ await expect(page.locator('.insp-dialog')).toBeVisible();
+});
+test('material notes expand, collapse and lead to a reviewed filter',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/zh/inspiration/notion-pricing');await hydrated(page);
+ await page.getByRole('button',{name:'展开完整笔记'}).click();
+ await expect(page.locator('.insp-idea')).toHaveAttribute('data-folded','false');
+ await page.getByRole('button',{name:'收起笔记'}).click();
+ await page.goto('/zh/inspiration/linear');await hydrated(page);
+ await page.locator('.material-tags').getByRole('link',{name:'深色'}).click();
+ await expect(page.getByRole('button',{name:'去掉筛选：色调 · 深色'})).toBeVisible();
 });

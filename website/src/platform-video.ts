@@ -23,6 +23,12 @@ export const PLATFORMS:Record<Platform,Spec>={
 export const isPlatformVideo=(value:unknown):value is PlatformVideo=>{const v=value as PlatformVideo;return Boolean(v&&typeof v==='object'&&Object.hasOwn(PLATFORMS,v.platform)&&typeof v.id==='string'&&PLATFORMS[v.platform].id.test(v.id))};
 // The player address for a stored video, or null when the platform has no official embed or the record does not hold together.
 export function platformEmbed(video:PlatformVideo,url:string):string|null{const spec=PLATFORMS[video.platform];if(!spec?.embed||!spec.id.test(video.id)||spec.page.exec(url)?.[1]!==video.id)return null;return spec.embed(video.id)}
-// The frame's proportions: the stored poster's, or the platform's usual shape (vertical phone video or 16:9).
+// Editorial diagrams are separate from platform artwork. Only these two studies have one.
+export function diagramOf(v:PlatformVideo){
+ if(v.platform!=='xiaohongshu'||v.poster)return;
+ const file=v.id==='6af818f8000000002501cced'?'room':v.id==='6af4295a000000002b0268a9'?'type':null;
+ return file?{url:'/diagrams/'+file+'.svg',width:800,height:500}:undefined;
+}
+// The frame uses the platform's usual shape when no poster is available.
 export const platformRatio=(video:PlatformVideo)=>video.poster?`${video.poster.width}/${video.poster.height}`:PLATFORMS[video.platform].vertical?'9/16':'16/9';
 export const platformName=(video:Pick<PlatformVideo,'platform'>)=>PLATFORMS[video.platform].name;

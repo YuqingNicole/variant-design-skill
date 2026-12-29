@@ -98,8 +98,12 @@ await importTs(path.join(src, 'videos-section.ts'));// the section's own words, 
 export const publicItems = items => items.filter(r => !isOwnerOnly(r));
 export const publicSplit = (lib, sectionOf, options = {}) => splitReferences(publicItems(lib.items), sectionOf, { ...lib, ranks: rankLibrary(lib.items, sectionOf, readScores()), ...options });
 export const videosSplit = (lib, sectionOf) => splitReferences(lib.items.filter(isOwnerOnly), sectionOf, { ...lib, ranks: rankLibrary(lib.items, sectionOf, readScores()) });
-export const moduleSource = part => `export const items=${JSON.stringify(part.items)};export const previews=${JSON.stringify(part.previews)};export const media=${JSON.stringify(part.media)};`;
-// A card's link preview is its picture and size; the title, description and date are for the detail, which has the full record.
+// Keep the publisher's raw metadata and original image URL in link-previews.json for
+// maintenance. The UI uses only the local picture, its dimensions and the caption dates.
+const displayPreviews = previews => Object.fromEntries(Object.entries(previews).map(([id, { image, width, height, fetchedAt, capture }]) =>
+  [id, { image, width, height, fetchedAt, capture }]));
+export const moduleSource = part => `export const items=${JSON.stringify(part.items)};export const previews=${JSON.stringify(displayPreviews(part.previews))};export const media=${JSON.stringify(part.media)};`;
+// A card's link preview is its picture and size; the dates are only for the detail.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
 export const cardsSource = (part, locale, summary = null) => { const leads = leadsOf(part, locale); return moduleSource({ ...part, items: part.items.map(r => cardOf(r, locale, leads.has(r))), media: Object.fromEntries(Object.entries(part.media).map(([id, m]) => [id, cardMedia(m)])), previews: Object.fromEntries(Object.entries(part.previews).map(([id, p]) => [id, cardPreview(p)])) }) + `export const summary=${JSON.stringify(summary)};`; };
 // `showDrafts` is the build's (vite.config.ts): production leaves draft translations off the home's first page and counts.

@@ -69,9 +69,12 @@ export function notFoundPage(template, lang = 'en', body = `<main><h1>${lang ===
 // Pages whose module brings stylesheets the shared bundle leaves out (src/site-styles.ts): the browser loads them with the page's
 // chunk, and the prerendered HTML links them too, so its markup is styled before the script runs. Keys are public routes in either
 // language; values are the module's key in Vite's build manifest.
-export const routeModules = { '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx', '/collections': 'src/CollectionsIndex.tsx', '/collections/': 'src/CollectionPage.tsx' };
-// Every page under /collections/ shares one module; the index has its own.
-export const routeModule = route => { const at = route.replace(/^\/zh(?=\/|$)/, '') || '/'; return routeModules[at.startsWith('/collections/') ? '/collections/' : at]; };
+export const routeModules = { '/inspiration/': 'src/DetailMedia.tsx', '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx', '/collections': 'src/CollectionsIndex.tsx', '/collections/': 'src/CollectionPage.tsx' };
+// Prefix entries style a family of detail pages. Their indexes use different modules.
+export const routeModule = route => {
+  const at = route.replace(/^\/zh(?=\/|$)/, '') || '/';
+  return routeModules[Object.keys(routeModules).find(key => key.endsWith('/') && at.startsWith(key)) ?? at];
+};
 // A module's stylesheets in the order Vite loads them: those of the chunks it imports first, then its own.
 export function moduleStyles(manifest, key, seen = new Set()) {
   if (seen.has(key)) return []; seen.add(key);

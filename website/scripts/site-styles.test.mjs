@@ -15,7 +15,7 @@ const labModules = ['App.tsx', 'LandingIntroduction.tsx', 'DirectionStage.tsx', 
 // The collection pages bring their own sheet with their chunk too; it styles public pages, so it stays in the page layer.
 const collectionSheet = 'collections.css', collectionModule = 'CollectionParts.tsx';
 // So does the quick-jump wheel, which loads when it first opens.
-const onDemand = { [collectionSheet]: collectionModule, 'quick-jump.css': 'QuickJump.tsx' };
+const onDemand = { 'material.css': 'MaterialTools.tsx', [collectionSheet]: collectionModule, 'quick-jump.css': 'QuickJump.tsx' };
 
 test('index.html declares the cascade layers before any stylesheet', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');

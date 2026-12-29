@@ -1,12 +1,14 @@
 {
   "linear": {
-    "image": "https://linear.app/api/og/main?title=Linear&v=4",
     "title": "Linear – The system for product development",
     "description": "Purpose-built for planning and building products with AI agents.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-4bc3cfcb",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/main?title=Linear&v=4"
   },
   "raycast": {
     "title": "Raycast - Your shortcut to everything",
@@ -29,13 +31,15 @@
     "height": 630
   },
   "cursor": {
-    "image": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png",
     "title": "AI Coding Agent for Building Ambitious Software | Cursor",
     "description": "Built to make you extraordinarily productive, agents turn ideas into code. Accelerate development by handing off tasks to Cursor.",
     "lang": "en-US",
     "fetchedAt": "2026-11-13",
-    "width": 2401,
-    "height": 1260
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/cursor-de899b6a",
+    "capture": "2026-12-29",
+    "source": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png"
   },
   "impeccable": {
     "image": "https://impeccable.style/og-image-v6.png",
@@ -65,13 +69,15 @@
     "height": 630
   },
   "pentagram": {
-    "image": "https://www.pentagram.com/pentagram_social.png",
     "title": "Pentagram — The world’s largest independent design consultancy",
     "description": "Pentagram is the world’s largest independent design consultancy. The firm is owned and run by 24 partners, each of whom are leaders in their individual fields.",
     "lang": "en-US",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/pentagram-f8c80afe",
+    "capture": "2026-12-29",
+    "source": "https://www.pentagram.com/pentagram_social.png"
   },
   "basic": {
     "image": "https://cdn.sanity.io/images/8nn8fua5/production/d300e3dee1aa4ff7768bbaa9be1df0fd07986ad7-1200x630.png",
@@ -137,22 +143,26 @@
     "height": 635
   },
   "obsidian": {
-    "image": "https://obsidian.md/images/banner.png",
     "title": "Obsidian - Sharpen your thinking",
     "description": "The free and flexible app for your private thoughts.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 688
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/obsidian-f8cbf4f0",
+    "capture": "2026-12-29",
+    "source": "https://obsidian.md/images/banner.png"
   },
   "linear-features": {
-    "image": "https://linear.app/api/og/generic?title=Features&v=5",
     "title": "Features – Linear",
     "description": "Linear is the system for modern product development. Streamline work across the entire development cycle, from roadmap to release.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 628
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-features-39fd9d7e",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Features&v=5"
   },
   "asana": {
     "image": "https://assets.asana.biz/transform/8f92fea7-093e-47f7-a498-cbf1122f79df/CN24-web-product-ui-overlay-goals",
@@ -182,40 +192,48 @@
     "height": 628
   },
   "first-page": {
-    "image": "https://images.ctfassets.net/spoqsaf9291f/3NOGXxdVV5dIdTht2gwssh/ba46b20f8bdf31aad2957d2905c74656/creating-a-page.png",
     "title": "Creating a page",
     "description": "New to Notion? Learn how to get started by adding a new page to your Notion workspace.",
     "lang": "en-us",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/first-page-31c9605a",
+    "capture": "2026-12-29",
+    "source": "https://images.ctfassets.net/spoqsaf9291f/3NOGXxdVV5dIdTht2gwssh/ba46b20f8bdf31aad2957d2905c74656/creating-a-page.png"
   },
   "new-project": {
-    "image": "https://linear.app/api/og/docs?title=Projects",
     "title": "Projects – Linear Docs",
     "description": "Create Projects for features or large units of work.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 628
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/new-project-e716a507",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/docs?title=Projects"
   },
   "interfere": {
-    "image": "https://interfere.com/og/opengraph-image.png",
     "title": "Production visibility for teams that ship fast › Interfere",
     "description": "Interfere empowers engineers, product managers and designers with real-time understanding of previously unseen bugs and issues.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/interfere-e0102ec1",
+    "capture": "2026-12-29",
+    "source": "https://interfere.com/og/opengraph-image.png"
   },
   "orior": {
-    "image": "https://www.oriorai.com/opengraph-image?e89efaff61b314ad",
     "title": "Orior AI | Create Photorealistic UGC Characters & Post Everywhere",
     "description": "Create an AI character that keeps the same face in every photo and video, copy any pose onto it, and post to Instagram, TikTok, X, Threads and YouTube. Works in ChatGPT, Claude and Grok too.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/orior-98bc7861",
+    "capture": "2026-12-29",
+    "source": "https://www.oriorai.com/opengraph-image?e89efaff61b314ad"
   },
   "shopify-editions-winter-26": {
     "image": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/share.png?v=1765212809",
@@ -371,13 +389,15 @@
     "height": 630
   },
   "elevenlabs": {
-    "image": "https://elevenlabs.io/cover.png",
     "title": "Free AI Voice Generator & Voice Agents Platform | ElevenLabs",
     "description": "Create lifelike speech with our AI voice generator and voice agents platform. Access 17,500+ voices in 90+ languages with secure APIs and SDKs.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/elevenlabs-d7e80a09",
+    "capture": "2026-12-29",
+    "source": "https://elevenlabs.io/cover.png"
   },
   "fal": {
     "image": "https://cdn.prod.website-files.com/6a72ef21c470312422dea9b3/6adaf88699e6546368a8ed62_fal-opengraph-full-stack-cyan-pink-1200x630.png",
@@ -398,22 +418,26 @@
     "height": 800
   },
   "hay": {
-    "image": "https://www.hay.com/Frontend/Graphics/fallback/logo-hay-1-1.png",
     "title": "HAY.com – latest products, designer news and retailer info",
     "description": "View HAY.com’s range of designer furniture, find local dealers, learn more about the designers’ backgrounds and be updated on the latest design news here.",
     "lang": "en-US",
-    "width": 346,
-    "height": 346,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/hay-7cc3630b",
+    "capture": "2026-12-29",
+    "source": "https://www.hay.com/Frontend/Graphics/fallback/logo-hay-1-1.png"
   },
   "oura": {
-    "image": "https://ouraring.com/assets/icons/opengraph-400x400.png",
     "title": "Oura Ring. Smart Ring for Fitness, Stress, Sleep & Health.",
     "description": "Enhance your health journey with Oura. The Oura Ring provides round-the-clock insights into sleep, fitness, and stress for wellness. Now HSA/FSA eligible.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 400,
-    "height": 400
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/oura-0279e8a9",
+    "capture": "2026-12-29",
+    "source": "https://ouraring.com/assets/icons/opengraph-400x400.png"
   },
   "playdate": {
     "image": "https://play.date/static/images/social-card-3.d239ab818725.jpg",
@@ -443,31 +467,37 @@
     "height": 630
   },
   "buck": {
-    "image": "https://buck.co/social.png",
     "title": "BUCK",
     "description": "BUCK is a global creative company that brings brands, stories, and experiences to life through art, design, and technology.",
     "lang": "",
     "fetchedAt": "2026-11-13",
-    "width": 1600,
-    "height": 900
+    "width": 1280,
+    "height": 642,
+    "image": "/covers/buck-28f049ad",
+    "capture": "2026-12-29",
+    "source": "https://buck.co/social.png"
   },
   "collins": {
-    "image": "https://cdn.sanity.io/images/fmzd4n68/production/e2ee60a94e1ccaae172c0c8304c59572d6316bb2-1200x630.png",
     "title": "COLLINS",
     "description": "Make your company as valuable as it is unignorable.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/collins-667fbafa",
+    "capture": "2026-12-29",
+    "source": "https://cdn.sanity.io/images/fmzd4n68/production/e2ee60a94e1ccaae172c0c8304c59572d6316bb2-1200x630.png"
   },
   "ordinary-folk": {
-    "image": "https://media.ordinary.co/wf/63fd47110890ceb28d955f1d_open-graph-image.jpg",
     "title": "Ordinary Folk – Motion Design & Animation Studio, Vancouver",
     "description": "Vancouver motion design studio making motion graphics, explainer animation, brand videos, 2D and character animation for Google, Webflow and TED.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/ordinary-folk-83b79b58",
+    "capture": "2026-12-29",
+    "source": "https://media.ordinary.co/wf/63fd47110890ceb28d955f1d_open-graph-image.jpg"
   },
   "darkroom": {
     "image": "https://darkroom.engineering/_next/static/immutable/media/opengraph-image.1k8toaqiviy56.png",
@@ -479,13 +509,15 @@
     "height": 1260
   },
   "koto": {
-    "image": "https://cdn.sanity.io/images/sbsn7wuy/production/5ca8fb4194fcd82fbe6b83b6d701f1f8cfc7f163-1200x630.png",
     "title": "Koto, an international creative agency building impactful brands",
     "description": "​​Meet Koto — a creative studio that partners with brands to shape the future with optimism, collaboration, and craft. Come see what we’re building.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/koto-cd684658",
+    "capture": "2026-12-29",
+    "source": "https://cdn.sanity.io/images/sbsn7wuy/production/5ca8fb4194fcd82fbe6b83b6d701f1f8cfc7f163-1200x630.png"
   },
   "devouring-details": {
     "image": "https://devouringdetails.com/og/main.png",
@@ -650,13 +682,15 @@
     "height": 630
   },
   "dixonbaxi": {
-    "image": "https://www.datocms-assets.com/160962/1756372926-homepage_thumbnail.webp?auto=format&fit=max&w=1200",
     "title": "DixonBaxi",
     "description": "Brave brands change the world. We help create them.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/dixonbaxi-9f6ddc63",
+    "capture": "2026-12-29",
+    "source": "https://www.datocms-assets.com/160962/1756372926-homepage_thumbnail.webp?auto=format&fit=max&w=1200"
   },
   "inngest": {
     "image": "https://www.inngest.com/assets/homepage/open-graph-2026.png",
@@ -724,22 +758,26 @@
     "height": 1260
   },
   "wise": {
-    "image": "https://wise.com/public-resources/assets/icons/wise-personal/share_landscape.png",
     "title": "Wise: The international account | Money without borders | Wise Japan",
     "description": "150+ countries, 40 currencies, one account. Save when you send, spend and manage your money internationally.",
     "lang": "en-GB",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/wise-6c3cef9c",
+    "capture": "2026-12-29",
+    "source": "https://wise.com/public-resources/assets/icons/wise-personal/share_landscape.png"
   },
   "arena": {
-    "image": "https://www.are.na/og-image.png",
     "title": "Are.na",
     "description": "Are.na is a platform for connecting ideas and building knowledge.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 1200
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/arena-c417907c",
+    "capture": "2026-12-29",
+    "source": "https://www.are.na/og-image.png"
   },
   "readwise": {
     "image": "https://d34adp677peecb.cloudfront.net/static/images/landing2/share-card.2874a5b7ba41.jpg",
@@ -978,13 +1016,15 @@
     "fetchedAt": "2026-12-02"
   },
   "philipphafner": {
-    "image": "https://admin.philipphafner.com/uploads/Frame_24985_76a285f741.jpg",
     "title": "Philipp Hafner",
     "description": "Portfolio website of Philipp Hafner, a cinematographer working internationally.",
     "lang": "en",
+    "fetchedAt": "2026-12-02",
     "width": 1280,
     "height": 720,
-    "fetchedAt": "2026-12-02"
+    "image": "/covers/philipphafner-a2056873",
+    "capture": "2026-12-29",
+    "source": "https://admin.philipphafner.com/uploads/Frame_24985_76a285f741.jpg"
   },
   "samthies": {
     "image": "https://samthies.com/share.jpg",
@@ -1005,13 +1045,15 @@
     "fetchedAt": "2026-12-02"
   },
   "equipo-exe": {
-    "image": "https://equipo-exe.com/wp-content/uploads/2025/03/Practice-main-2-300x157.png",
     "title": "Exe",
     "description": "",
     "lang": "en-US",
-    "width": 300,
-    "height": 157,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/equipo-exe-49e54fa6",
+    "capture": "2026-12-29",
+    "source": "https://equipo-exe.com/wp-content/uploads/2025/03/Practice-main-2-300x157.png"
   },
   "incommonwith": {
     "image": "https://cdn.shopify.com/s/files/1/2998/2346/files/InCommonWith_Showroom_PhotoCreditWilliamJessLaird_02_1.jpg?v=1694616273",
@@ -1032,13 +1074,15 @@
     "fetchedAt": "2026-12-02"
   },
   "kaiblamey": {
-    "image": "https://kaiblamey.com/share.jpg",
     "title": "Kai Blamey Nguyen — Cinematographer & Photographer",
     "description": "Kai Blamey Nguyen is a cinematographer and photographer blending technical precision with a distinct visual language shaped by film history, culture, and contemporary storytelling.",
     "lang": "en",
-    "width": 763,
-    "height": 762,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/kaiblamey-347435ed",
+    "capture": "2026-12-29",
+    "source": "https://kaiblamey.com/share.jpg"
   },
   "2025-driftime": {
     "image": "https://cdn.sanity.io/images/w8gjon27/production/792d778f4290a8d5c7650e07062e6f5af23c0458-1200x630.png?w=1200&h=630&fm=webp&fit=crop",
@@ -1061,13 +1105,15 @@
     "source": "https://www.datocms-assets.com/150336/1738241570-waterworks_og.png?auto=format&fit=max&w=1200"
   },
   "uff-cfda": {
-    "image": "https://images.prismic.io/cfda-vogue/ajl_dVbRV8_QfvMK_2400x1260.png?w=1200&h=630&q=80&fit=crop",
     "title": "United Flags of Fashion",
     "description": "United Flags of Fashion by CFDA x Vogue x Rockefeller Center x America250 in celebration of the 250th anniversary of the signing of the United States Declaration of Independence.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/uff-cfda-da67b3d6",
+    "capture": "2026-12-29",
+    "source": "https://images.prismic.io/cfda-vogue/ajl_dVbRV8_QfvMK_2400x1260.png?w=1200&h=630&q=80&fit=crop"
   },
   "unionboulangerie": {
     "image": "https://unionboulangerie.com/cdn/shop/files/OG_IMAGE_UNION.png?v=1777441333&width=1200",
@@ -1106,13 +1152,15 @@
     "fetchedAt": "2026-12-02"
   },
   "linear-insights": {
-    "image": "https://linear.app/api/og/generic?title=Insights&v=5",
     "title": "Insights – Linear",
     "description": "Instant analytics and customizable dashboards for product and engineering teams.",
     "lang": "en",
-    "width": 1200,
-    "height": 628,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-insights-3248bcf3",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Insights&v=5"
   },
   "things": {
     "image": "https://culturedcode.com/things/2024-01-20/images/meettheallnewthings2-io75.jpg",
@@ -1144,13 +1192,15 @@
     "source": "https://www.raycast.com/ios/opengraph-image-19nkdy.jpg?opengraph-image.3pahz883z3kdu.jpg"
   },
   "linear-changelog": {
-    "image": "https://linear.app/api/og/generic?title=Changelog&v=5",
     "title": "Changelog – Linear",
     "description": "New updates and improvements to Linear.",
     "lang": "en",
-    "width": 1200,
-    "height": 628,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-changelog-2477ff1f",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Changelog&v=5"
   },
   "screen-studio": {
     "image": "https://screen.studio/opengraph-image?4dbb513afe306dc0",
@@ -1171,13 +1221,15 @@
     "fetchedAt": "2026-12-02"
   },
   "linear-pricing": {
-    "image": "https://linear.app/api/og/generic?title=Pricing&v=5",
     "title": "Pricing – Linear",
     "description": "Use Linear for free with your whole team. Upgrade to enable unlimited issues, enhanced security controls, and additional features.",
     "lang": "en",
-    "width": 1200,
-    "height": 628,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-pricing-d73a6b9e",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Pricing&v=5"
   },
   "raycast-pricing": {
     "image": "https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg",
@@ -1216,13 +1268,15 @@
     "fetchedAt": "2026-12-02"
   },
   "notion-pricing": {
-    "image": "https://www.notion.com/front-static/meta/global-evergreen-01.png",
     "title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise.",
     "description": "Learn more about our different pricing plans. We support everyone, from free personal accounts to enterprise businesses.",
     "lang": "en-us",
-    "width": 1220,
-    "height": 635,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/notion-pricing-cb05bfb0",
+    "capture": "2026-12-29",
+    "source": "https://www.notion.com/front-static/meta/global-evergreen-01.png"
   },
   "danielyesung": {
     "image": "https://www.danielyesung.com/og.jpg",
@@ -1333,13 +1387,15 @@
     "fetchedAt": "2026-12-09"
   },
   "grillitype": {
-    "image": "https://cdn.sanity.io/images/tbwz6awp/production/d755e410b0e0bcc7223acfa14eb537b79738fbc7-1200x630.png?w=1200&h=630&fm=jpg&q=80",
     "title": "Grilli Type",
     "description": "Grilli Type offers original retail and custom typefaces with a contemporary aesthetic in the Swiss tradition.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-09"
+    "fetchedAt": "2026-12-09",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/grillitype-88af1b7c",
+    "capture": "2026-12-29",
+    "source": "https://cdn.sanity.io/images/tbwz6awp/production/d755e410b0e0bcc7223acfa14eb537b79738fbc7-1200x630.png?w=1200&h=630&fm=jpg&q=80"
   },
   "rebarbizops": {
     "image": "https://cdn.prod.website-files.com/6a830d33512b08d28a1ed9d9/6a8f1eed57a57bb230f1362c_OG%20image.png",
@@ -1683,5 +1739,125 @@
     "image": "/covers/figaro-a01ab914",
     "capture": "2026-12-29",
     "source": "https://cdn.sanity.io/images/65uf7qkw/production/0a66a08ea60dc8036a0ff2e6e45afbb2b7b0ca29-1200x630.png?fm=jpg&fit=crop&w=1200&h=630&q=80"
+  },
+  "aesop": {
+    "title": "Aesop",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/aesop-18b6c33c",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "atmos": {
+    "title": "Atmos",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/atmos-a5d036b6",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "callmelord": {
+    "title": "LORD",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/callmelord-40fab4bc",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "dapan": {
+    "title": "Damián Panes",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/dapan-57a582c3",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "dropdeadgenerous": {
+    "title": "Drop Dead Generous",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/dropdeadgenerous-a62934cd",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "kaanarchitecten": {
+    "title": "KAAN Architecten",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/kaanarchitecten-897babd7",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "kite-new": {
+    "title": "Kite",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/kite-new-7ca726e9",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "leslie": {
+    "title": "LESLIE.WORLD",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/leslie-f4883c22",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "nothing": {
+    "title": "Nothing",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/nothing-c8fe1ebd",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "tacaloa": {
+    "title": "Tacaloa",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/tacaloa-35608284",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "thismanslife-co": {
+    "title": "thismanslife /archive",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/thismanslife-co-d7584269",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "lovable": {
+    "title": "Lovable",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/lovable-fef65455",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
   }
 }
