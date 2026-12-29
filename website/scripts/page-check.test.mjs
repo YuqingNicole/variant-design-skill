@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { importTs } from './ts-module.mjs';
 import { loadEntries } from './content.mjs';
 import { readFacets } from './reference-facets.mjs';
-import { guideRoute, loadReferences, renderSite, sectionPages } from './prerender.mjs';
+import { escape, guideRoute, loadReferences, renderSite, sectionPages } from './prerender.mjs';
 import { pageProblems, pageTypes, pictureAlts, schemaProblems, structuredData } from './page-check.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), source = f => importTs(path.join(root, 'src', f));
 const meta = await source('page-meta.ts'), { altMax } = await source('card-text.ts'), { visibleCollections, collectionTitle, examplesTitle } = await source('collections.ts'), { guides, guideTitle, guideSteps } = await source('guides-content.ts'), { docsArticles } = await source('docs-articles.ts'), { topics } = await source('topics.ts');
@@ -36,6 +36,24 @@ test('on every page the h1 is the first heading, reference pictures have alt tex
   for (const list of alts) { assert.ok(list.length > 0); assert.ok(list.every(a => decode(a).length <= altMax)); }
   assert.match(pictureAlts(pages.get('/inspiration/linear'))[0], /^Linear — Website design: /);
   assert.ok(pictureAlts(pages.get('/zh/browse/web')).every(a => / — 网站设计：/.test(a)));
+});
+
+// Site audit Q1 (2026-12-28): Chinese details, cases and the install guide had their own short template, unlike the page readers get.
+test('Chinese pages are the React pages, header and content included, as the English ones are', async () => {
+  const { pages } = await site(), { topicLinks } = await source('topic-links.ts'), text = route => decode(pages.get(route).replace(/<script[\s\S]*?<\/script>/g, ''));
+  const entries = loadEntries().entries, routes = [...references.map(r => `/inspiration/${r.id}`), ...entries.flatMap(e => [`/d/${e.slug}`, `/c/${e.category}`]), '/docs/install'];
+  for (const route of routes) for (const at of [route, `/zh${route}`]) assert.ok(pages.get(at).includes('<nav class="site-nav') && pages.get(at).includes('<footer') && pages.get(at).includes('<main class="content-page'), at);
+  for (const r of references) { const html = pages.get(`/zh/inspiration/${r.id}`); assert.ok(html.includes('href="/zh"') && decode(html).includes(`href="${r.url}"`), r.id); }
+  assert.match(pages.get('/zh/inspiration/linear'), />同类参考<\/h2>/);
+  for (const e of entries) for (const d of e.directions) assert.ok(text(`/zh/d/${e.slug}`).includes(d.name[0]), `${e.slug} ${d.id}`);
+  assert.match(pages.get('/zh/d/pulse'), /这三版怎么选？/); assert.match(pages.get('/zh/d/pulse'), /<a href="\/zh\/docs\/install">用自己的任务比较三版<\/a>/);
+  const guide = text('/zh/docs/install');
+  assert.ok(guide.includes(docs.installCommand) && guide.includes(docs.prompts.first.zh));
+  // Commands for one agent at a time, as in English; the reader picks another, and /llms-full.txt lists them all.
+  assert.ok(docs.agents.some(a => guide.includes(docs.verify(a.path, true))));
+  for (const [q, a] of docs.faq) assert.ok(guide.includes(q.zh) && guide.includes(a.zh), q.en);
+  for (const [id, link] of Object.entries(topicLinks)) assert.ok(pages.get(`/zh/inspiration/${id}`).includes(`href="/zh/collections/${escape(link.slug)}"`), id);
+  assert.ok(!pages.get('/zh/inspiration/figma-pricing').includes('href="/zh/collections/saas-pricing-page-examples"'));
 });
 
 test('docs, guides and their index pages carry the right structured data', async () => {

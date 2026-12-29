@@ -96,6 +96,7 @@ test('production publishes the pricing topic in Chinese only: self canonical, no
 });
 
 // Entry pages link to a topic only from a couple of the examples it is built on, with the topic's own title and English status.
+// That the entry pages show the link is checked on the rendered site (page-check.test.mjs).
 test('topic links from entry pages point at a ready topic that uses that entry', async () => {
   const { topicLinks } = await importTs(path.join(here, '../src/topic-links.ts'));
   const ids = Object.keys(topicLinks);
@@ -104,7 +105,4 @@ test('topic links from entry pages point at a ready topic that uses that entry',
     assert.equal(tp?.status, 'ready', id); assert.ok(topicGate(tp, real).valid.includes(id), id);
     assert.deepEqual(link.title, tp.title, id); assert.deepEqual(link.translations ?? {}, tp.translations ?? {}, id); }
   for (const tp of topics) assert.ok(ids.filter(id => topicLinks[id].slug === tp.slug).length <= 2, `${tp.slug}: at most two entry pages link to it`);
-  const pages = renderSite([], template, 'https://example.test', references, {}), href = 'href="/zh/collections/saas-pricing-page-examples"';
-  for (const id of ids) assert.ok(pages.get(`/zh/inspiration/${id}`).includes(href), id);
-  assert.ok(!pages.get('/zh/inspiration/figma-pricing').includes(href));
 });

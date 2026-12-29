@@ -12,5 +12,8 @@ declare const __SHOW_TRANSLATION_DRAFTS__: boolean | undefined;
 export const showDrafts = typeof __SHOW_TRANSLATION_DRAFTS__ === 'undefined' || __SHOW_TRANSLATION_DRAFTS__;
 // In production a page offers another language only when its prerendered head lists that version;
 // the prerender leaves drafts out of hreflang, so the switch and notice never lead to an unlisted page.
-export const listsLanguage = (locale: Locale) => showDrafts || typeof document === 'undefined'
-  || !!document.querySelector(`link[rel="alternate"][hreflang="${locales[locale].htmlLang}"]`);
+// The prerender has no head to read, so it says itself (ssr-pages.tsx): the HTML then has the same header as the live page.
+let prerendered = (_: Locale) => true;
+export const providePrerendered = (lists: typeof prerendered) => { prerendered = lists; };
+export const listsLanguage = (locale: Locale) => showDrafts || (typeof document === 'undefined' ? prerendered(locale)
+  : !!document.querySelector(`link[rel="alternate"][hreflang="${locales[locale].htmlLang}"]`));
