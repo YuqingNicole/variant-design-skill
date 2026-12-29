@@ -56,3 +56,7 @@ Preference persistence is best-effort. Overwriting an artifact requires a succes
 
 - `show context`: print `variant-output/.variant-context.json` as one summary line, for example `✦ Context: Amber Warm · Editorial · Instrument Serif + Instrument Sans · editing B · selected none · B revision 4`, then framework, scenario and notes. If the file does not exist, say no context is saved yet.
 - `reset context`: resolve the exact path `variant-output/.variant-context.json`, delete only that file, and print `✦ Context cleared — next generation starts fresh.` Snapshots, history and generated files stay.
+
+## Optional decision metadata
+
+Schema v2 may also carry `selectionHistory` (ordered explicit picks with id, variant, version, artifact digest and time) and `feedbackIds` (ordered opaque keys for private records). Preserve both on edits. Older contexts remain valid. Never invent missing picks, migrate old choices implicitly or include personal notes in the context. See `references/workflow/design-feedback.md`.

@@ -117,3 +117,5 @@ Preview cleanup also preserves `.integrations/recovery/` intents. For interrupte
 After building the actual preview, automatically author and run task-specific checks following `references/workflow/runtime-plans.md`. Resolve stable controls from the actual task/DOM/source. Confirm rebuilt preview identity in the ready adapter; a URL alone is insufficient. Missing browser/project tools or expectations stay unverified. Capture real scope baseline observations before editing and retain sealed plans/reports through cleanup.
 
 When reporting failed project checks, preserve actual structured diagnostics and compare them individually using `references/workflow/artifact-verification.md`. Keep original logs and old/new classifications; an observed-before failure still fails and never establishes delivery acceptance.
+
+Keep private feedback and decision reports outside the preview root. On resume use `references/workflow/design-feedback.md` to find prior intent and stale effect checks. Do not put notes in comparison metadata.

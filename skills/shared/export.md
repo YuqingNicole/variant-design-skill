@@ -139,3 +139,5 @@ For a system derived from the picked page, confirmation and adoption are separat
 For automatic task-specific runtime checks, follow `references/workflow/runtime-plans.md` at the actual preview/verification step. Keep source-bound plans, genuine before/after observations and explicit gaps with the delivery receipt. Include integrated targets among source dependencies; a candidate preview plan does not prove the installed application. Changed plans, drafts or baseline inputs stale dependent reports.
 
 When reporting failed project checks, preserve actual structured diagnostics and compare them individually using `references/workflow/artifact-verification.md`. Keep original logs and old/new classifications; an observed-before failure still fails and never establishes delivery acceptance.
+
+After a successful export record the format via `references/workflow/design-feedback.md`. For integrations, generate the existing delivery receipt then refresh the report. Export and integration never count as explicit adoption. Refresh again after rollback.
