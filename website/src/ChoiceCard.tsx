@@ -50,23 +50,23 @@ export function ChoiceCard({ language, view, onSettings, onClose }: { language: 
   }, [view, onClose]);
   const answer = (choice: Record<Optional, boolean>) => { saveChoice(choice); onClose(); };
   return <section ref={card} className="choice-card content-page" aria-labelledby="choice-title">
-    <span className="choice-said" role="status">{said && view === 'ask' && l('title')}</span>
+    <span className="insp-visually-hidden" role="status">{said && view === 'ask' && l('title')}</span>
     {view === 'ask' ? <>
       <h2 id="choice-title"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a9 9 0 1 0 9 9 3.6 3.6 0 0 1-4.3-3.7A3.8 3.8 0 0 1 12 3z"/><path d="M8.5 9.5h.01M8 14.5h.01M12.5 12.5h.01M14.5 16.5h.01" strokeWidth="2"/></svg>{l('title')}</h2>
       <p>{l('text')} <a href={localePath('/privacy', language) + '#choices'}>{l('privacy')}</a></p>
       <div className="choice-actions">
         <button ref={sliders} type="button" className="choice-sliders" aria-label={l('settings')} title={l('settings')} onClick={onSettings}><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M3 6.5h7M15 6.5h2M3 13.5h2M10 13.5h7"/><circle cx="12.5" cy="6.5" r="2.25"/><circle cx="7.5" cy="13.5" r="2.25"/></svg></button>
-        <button type="button" onClick={() => answer({ usage: false, marketing: false })}>{l('decline')}</button>
-        <button type="button" onClick={() => answer({ usage: true, marketing: true })}>{l('accept')}</button>
+        <button type="button" className="home-action-primary" onClick={() => answer({ usage: false, marketing: false })}>{l('decline')}</button>
+        <button type="button" className="home-action-primary" onClick={() => answer({ usage: true, marketing: true })}>{l('accept')}</button>
       </div>
     </> : <form method="post" onSubmit={e => { e.preventDefault(); if (off) onClose(); else answer(on); }}>
       <h2 id="choice-title" ref={heading} tabIndex={-1}>{l('settings')}</h2>
-      <button type="button" className="choice-close" aria-label={l('close')} onClick={onClose}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round"/></svg></button>
+      <button type="button" className="account-close" aria-label={l('close')} onClick={onClose}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round"/></svg></button>
       {off && <p>{l('refused')}</p>}
       <ul>{rows.map(({ id, name, text }) => <li key={id}><label htmlFor={`choice-${id}`}><b>{t(name, language)}</b></label>
         <input id={`choice-${id}`} type="checkbox" role="switch" aria-describedby={`choice-${id}-text`} disabled={id === 'necessary' || off} checked={id === 'necessary' || !off && on[id]} onChange={e => { if (id !== 'necessary') setOn({ ...on, [id]: e.target.checked }); }}/>
         <small id={`choice-${id}-text`}>{t(text, language)}</small></li>)}</ul>
-      <div className="choice-actions"><button type="submit">{l('save')}</button></div>
+      <div className="choice-actions"><button type="submit" className="home-action-primary">{l('save')}</button></div>
     </form>}
   </section>;
 }
