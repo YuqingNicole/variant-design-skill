@@ -1825,7 +1825,9 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  for(const mobile of [true,false])for(const path of labPages){
   const m=await measure(browser,{base,path,mobile});
   // One line per page in the test output, so a CI run that passes still shows what the figures were and which element the LCP was.
-  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js} css=${m.kb.css}`);
+  console.log(`lab: ${path} ${mobile?'phone':'desktop'} lcp=${m.lcp} (${m.lcpElement}) cls=${m.cls} kb=${m.kb.js} css=${m.kb.css} card=${m.kb.card}`);
+  // The card about optional counts (script and styles together, measured 4.0) comes after the page's load event, on every page.
+  expect(m.kb.card,`${path} card gzip KB`).toBeGreaterThan(0);expect(m.kb.card,`${path} card gzip KB`).toBeLessThanOrEqual(4.5);expect(m.kb.cardEarly,`${path} asks for the card before load`).toBe(false);
   expect(m.cls,`${path} ${mobile?'phone':'desktop'} CLS`).toBeLessThanOrEqual(0.1);
   // Every page has the line, Linear's detail included: its preview image used to arrive through the resizer's local redirect, and the
   // exemption that covered that broke silently when the paths moved under /zh (#280). measure() now stubs the resizer itself.
@@ -1848,7 +1850,7 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  }
  // The Chinese home has its own cards chunk, and CJK text gzips less, so it is the larger of the two; it was over the line
  // (120.5 KB) while only the English home was measured (front-end review H3, 2026-12-14).
- const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js} css=${zh.kb.css}`);
+ const zh=await measure(browser,{base,path:'/zh'});console.log(`lab: /zh desktop kb=${zh.kb.js} css=${zh.kb.css} card=${zh.kb.card}`);
  expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);expect(zh.kb.css,'zh home gzip style KB').toBeLessThanOrEqual(33);
 });
 

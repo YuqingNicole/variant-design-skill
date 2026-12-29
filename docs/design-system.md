@@ -728,7 +728,8 @@ The date under a screenshot belongs to the capture. An earlier observation retai
 - **浏览器信号**：Global Privacy Control 或 Do Not Track 当作拒绝，不出现卡片，设置里的可选开关不可用并说明原因。
 - **样子**：`--site-card` 底、1px `--site-line`、16px 圆角（和登录弹窗相同）、24px 细衬线标题、没有阴影。开关是墨色和纸色，没有新增 token。
 - **位置**：桌面左下角 24px，宽 400px。手机是贴着标签栏的底部面板；反馈、跳转和首页搜索框移到它上面一行（用 `translate` 和 `--choice-height` 让位；改 `bottom` 或外边距会计入布局偏移），标签栏一直可用。1100px 以下它打开时，版本胶囊先不显示。
-- **加载**：页面 `load` 之后、浏览器空闲时才取卡片的脚本和样式，不影响首屏；固定定位，不推动内容。
+- **加载**：页面 `load` 之后、浏览器空闲时才取卡片的脚本和样式，不影响首屏；固定定位，不推动内容。主包里只有读取选择、放行判断和卡片的占位。
+- **预算**：每次访问都加载的部分，首页脚本 gzip 后英文 115.1KB、中文 115.9KB（加卡片之前 114.5 和 115.2），样式 32.0KB（之前也约 32.0）。卡片自己的文件约 4.0KB，单独计，线是 4.5KB，而且必须在 `load` 之后才请求（`tests/perf-lab.mjs` 的 `kb.card`）；只有还没回答的访客才下载。
 - **键盘和读屏**：不挡页面，所以是带名字的区域，不是对话框；出现时不抢焦点，用状态区念出标题；在 DOM 里排在页面内容之前，Tab 很快能到。打开设置时焦点到标题，Esc 或关闭回到原处。画布等全屏工具里不出现。
 - **命名**：文件、类名和键名不用 cookie、consent，因为内容拦截器会拦这类名字，拦掉之后页脚的“Cookie 设置”就点不开。
 - **测试**：`website/scripts/choices.test.mjs`、`tests/choices.spec.mjs`、`tests/event-count.spec.mjs`。其他浏览器测试从“已拒绝”开始（`tests/landing.config.mjs`）。**未验证**：Safari、Firefox、真机和真实的屏幕阅读器。
