@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const ready = page => page.waitForFunction(() => document.querySelector('nav.site-tabbar'));
 
 test('one line under the filter tabs travels to the chosen tab', async ({ page }) => {
-  await page.goto('/browse/videos'); await ready(page);
+  await page.goto('/browse/design-motion'); await ready(page);
   const at = () => page.locator('.insp-types').evaluate(row => { const chosen = row.querySelector('[aria-pressed=true]'); return [parseFloat(getComputedStyle(row, '::after').left), chosen.offsetLeft]; });
   const [from] = await at(), tab = page.locator('.insp-types button').nth(2);
   // Hold the transition half way: the line is then between the two tabs, not on either.
@@ -57,7 +57,7 @@ test('on a phone everything answers a press, nothing flashes grey, and small lin
 
 test('text tabs dim without shrinking, and reduced motion presses without scale', async ({ browser }) => {
   for (const reducedMotion of ['no-preference', 'reduce']) {
-    const context = await browser.newContext({ reducedMotion }), page = await context.newPage(); await page.goto('/browse/videos'); await ready(page);
+    const context = await browser.newContext({ reducedMotion }), page = await context.newPage(); await page.goto('/browse/design-motion'); await ready(page);
     const cdp = await context.newCDPSession(page); await cdp.send('DOM.enable'); await cdp.send('CSS.enable'); const { root } = await cdp.send('DOM.getDocument');
     const pressed = async selector => { const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector }); await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['active'] }); return () => page.locator(selector).first().evaluate(e => [getComputedStyle(e).scale, getComputedStyle(e).opacity]); };
     await expect.poll(await pressed('.insp-types button')).toEqual(['none', reducedMotion === 'reduce' ? '0.6' : '0.5']);

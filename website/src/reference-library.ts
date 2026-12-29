@@ -17,6 +17,7 @@ import records from './authorized-references.json';
 import { parseRegistry, type Authorized, type RegistryRecord, type Withdrawn } from './submission-model';
 import { isDraft, showDrafts, type Translations } from './i18n/translations';
 import { sectionOf } from './inspiration-sections';
+import { joinLibrary } from './videos-access';
 import type { Locale } from './i18n/locales';
 import type { XMedia } from './XVideo';
 export type Link=typeof links[number];
@@ -40,6 +41,8 @@ const withIndex=(index:Row[])=>{const ids=new Set(index.map(r=>r.id));for(const 
 // The home's first render without the index: its first page's rows in order, how many references it lists and how many each tab holds.
 export type HomeSummary={first:Row[];total:number;counts:Record<string,number>};
 export let homeSummary:HomeSummary={first:[],total:0,counts:{}};
+// The public index as it arrived; `extend` puts the owner's Videos rows back among it while they are here (videos-part.ts).
+let publicIndex:Row[]=[],extend=(index:Row[])=>index;
 export let references:Row[]=ssrIndex?withIndex(ssrIndex):[...authorizedReferences];
 let ready=Boolean(ssrIndex);
 // False only in the browser before the index arrives; then `references` is the home's first page, nothing more.
@@ -60,22 +63,28 @@ export const cardOf=(id:string):Reference|Card|undefined=>store.get(id)??cards.g
 let cardsLoading:Promise<void>|undefined;
 // A card's preview is only its picture (scripts/inspiration-split.mjs), so it never replaces one a full record brought.
 // Without the index, the cards bring the home's rows and summary first; a failed fetch falls back to the index.
-export const useCards=(locale:Locale)=>cardsLoading??=loadCards(locale).then(part=>{const summary=(part as {summary?:HomeSummary|null}).summary;if(summary&&!ready){homeSummary=summary;references=[...summary.first,...authorizedReferences];rows=new Map(references.map(r=>[r.id,r]))}for(const c of part.items as unknown as Card[]){const row=rows.get(c.id);if(row)cards.set(c.id,{...row,...c});if(store.has(c.id))continue;if(part.previews[c.id])previews[c.id]=part.previews[c.id];if(part.media[c.id])media[c.id]=part.media[c.id]}version++;listeners.forEach(fn=>fn())},()=>{cardsLoading=undefined;return loadIndex().catch(()=>{})});
+export const useCards=(locale:Locale)=>cardsLoading??=loadCards(locale).then(part=>{const summary=(part as {summary?:HomeSummary|null}).summary;if(summary&&!ready){homeSummary=summary;references=[...summary.first,...authorizedReferences];rows=new Map(references.map(r=>[r.id,r]))}for(const c of part.items as unknown as Card[]){const row=rows.get(c.id);if(row)cards.set(c.id,{...row,...c});if(store.has(c.id))continue;if(part.previews[c.id])previews[c.id]=part.previews[c.id];if(part.media[c.id])media[c.id]=part.media[c.id]}told()},()=>{cardsLoading=undefined;return loadIndex().catch(()=>{})});
 export const previewOf=(id:string):Preview|undefined=>previews[id];
 export const mediaOf=(id:string):XMedia|undefined=>media[id];
 export const loadedReferences=()=>references.flatMap(r=>store.get(r.id)??[]);
 export const loaded=(ids:Iterable<string>)=>{for(const id of ids)if(rows.has(id)&&!store.has(id))return false;return true};
 let rows=new Map(references.map(r=>[r.id,r]));const loading=new Map<string,Promise<void>>(),listeners=new Set<()=>void>();
-let version=0;
+let version=0;const told=()=>{version++;listeners.forEach(fn=>fn())};
 // Fetched once; a failure is forgotten so the next call tries again, and shows as a failed chunk until then.
 let indexLoading:Promise<void>|undefined;
-export const loadIndex=():Promise<void>=>ready?Promise.resolve():indexLoading??=importIndex().then(m=>{references=withIndex(m.index);rows=new Map(references.map(r=>[r.id,r]));ready=true;failed.delete('index');version++;listeners.forEach(fn=>fn())},error=>{indexLoading=undefined;failed.add('index');console.error('Reference index failed to load');version++;listeners.forEach(fn=>fn());throw error});
+export const loadIndex=():Promise<void>=>ready?Promise.resolve():indexLoading??=importIndex().then(m=>{publicIndex=m.index;ready=true;listRows();failed.delete('index');told()},error=>{indexLoading=undefined;failed.add('index');console.error('Reference index failed to load');told();throw error});
+const listRows=()=>{references=withIndex(extend(publicIndex));rows=new Map(references.map(r=>[r.id,r]))};
+// Adds records only this visitor is shown to the library, or takes them away again (videos-part.ts).
+export const extendLibrary=(fn:typeof extend,part:Parameters<typeof take>[0],on:boolean)=>{extend=fn;if(on)take(part);else for(const r of part.items)store.delete(r.id);if(ready)listRows();told()};
+joinLibrary(extendLibrary);
+// Whether an address under /inspiration/ has a page anyone may open (main.tsx); without the index nothing can be ruled out.
+export const hasPublicPage=(id:string)=>!ready||[...publicIndex,...registry].some(r=>r.id===id);
 export const subscribe=(fn:()=>void)=>{listeners.add(fn);return()=>{listeners.delete(fn)}};
 export const snapshot=()=>version;
 // A section is fetched once; a failed fetch is forgotten so the next request tries again, and nothing renders for its records until then.
 // The failure is kept in `failed` (the page shows it with a retry) and logged with the section name only: no record or URL.
 const failed=new Set<string>();
-function load(section:string){let p=loading.get(section);if(!p){p=loadSection(section).then(part=>{take(part);failed.delete(section);version++;listeners.forEach(fn=>fn())},()=>{loading.delete(section);failed.add(section);console.error(`Reference section failed to load: ${section}`);version++;listeners.forEach(fn=>fn())});loading.set(section,p)}return p}
+function load(section:string){let p=loading.get(section);if(!p){p=loadSection(section).then(part=>{take(part);failed.delete(section);told()},()=>{loading.delete(section);failed.add(section);console.error(`Reference section failed to load: ${section}`);told()});loading.set(section,p)}return p}
 // True while some chunk the browser asked for has failed and not yet loaded on a retry.
 export const chunkFailed=()=>failed.size>0;
 // Resolves once every listed id that has a row has its record. A first-page card whose section is not otherwise asked for

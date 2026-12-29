@@ -93,7 +93,7 @@ test('a detail page links exactly the published collections it is in, in both la
       const own = hrefs(html).filter(h => h.startsWith(`${prefix}/collections/`) && !h.endsWith('/saas-pricing-page-examples')), expected = list.filter(c => c.items.includes(r.id)).map(c => `${prefix}/collections/${c.slug}`);
       assert.deepEqual(own, expected, `${prefix}/inspiration/${r.id}`); linked += expected.length; if (expected.length) assert.ok(html.includes(prefix ? '所在合集' : 'In collections')); }
     assert.equal(linked, list.reduce((n, c) => n + c.items.length, 0));
-    const browse = [...pages.keys()].filter(r => r.startsWith('/browse/') && r !== '/browse/videos'); assert.ok(browse.length > 1);
+    const browse = [...pages.keys()].filter(r => r.startsWith('/browse/')); assert.ok(browse.length > 1);
     for (const route of browse) { const html = pages.get(`${prefix}${route}`), end = html.indexOf('<footer'); for (const part of [html.slice(0, end), html.slice(end)]) assert.ok(hrefs(part).includes(`${prefix}/collections`), prefix + route); }
     assert.ok(hrefs(pages.get(prefix || '/').split('<footer')[1]).includes(`${prefix}/collections`)); }
 });

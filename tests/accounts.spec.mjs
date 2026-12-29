@@ -44,7 +44,7 @@ test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,forc
  fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"><style>@layer base, site, lab, page;</style></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');
  fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {SkillsPage} from './src/SkillsPage';import {PrivacyPage} from './src/PrivacyPage';import {SubmitPage} from './src/SubmitPage';import {LibraryPage} from './src/LibraryPage';import {FeedbackButton} from './src/FeedbackButton';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);
 // Pages with header rules in their own sheets load only on their route, as in src/main.tsx.
-const own=p.route==='/about'?await import('./src/PaperLanding').then(m=><m.PaperLanding/>):p.route==='/pricing'?await import('./src/pricing').then(m=><m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>):p.route==='/docs'?await import('./src/GuidesPage').then(m=><m.GuidesPage base="/docs"/>):p.route==='/browse/videos'?<InspirationPage section="videos"/>:null;
+const own=p.route==='/about'?await import('./src/PaperLanding').then(m=><m.PaperLanding/>):p.route==='/pricing'?await import('./src/pricing').then(m=><m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>):p.route==='/docs'?await import('./src/GuidesPage').then(m=><m.GuidesPage base="/docs"/>):p.route==='/browse/design-motion'?<InspirationPage section="design-motion"/>:null;
 createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{own??(p.route==='/sponsor'?<SponsorPage/>:p.route==='/skills'?<SkillsPage/>:p.route==='/privacy'?<PrivacyPage/>:p.route==='/submit'?<SubmitPage/>:p.route==='/nope-xyz'?<LibraryPage view={{kind:'entry',slug:''}}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>)}<FeedbackButton/></LocaleProvider>);`);
  server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin()],esbuild:{jsx:'automatic'},resolve:{alias:{'@supabase/supabase-js':path.join(dir,'fake-supabase.js')}},
   define:{__SHOW_TRANSLATION_DRAFTS__:'true',__SHOW_CASES__:'true',__BUILD_YEAR__:String(new Date().getUTCFullYear()),__SUPABASE__:JSON.stringify({url:'https://fake.supabase.test',key:'public-anon-key'})},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});
@@ -134,6 +134,23 @@ test('a save made while the account pack is still loading is kept and written', 
  await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
  await expect.poll(async()=>JSON.parse(await store(page,'fake-db'))['user-1'],{timeout:6000}).toEqual({[id]:{use:'',avoid:''}});
  await expect(card(page,id).locator('.insp-card-save')).toHaveAttribute('aria-pressed','true');
+});
+
+// Videos are the owner's only since 2026-12-28 (src/videos-access.ts), and an account may have saved one before.
+test('a saved video is not shown to other accounts, and its notes survive the next save', async ({page})=>{
+ const video='x-agonyframe-619743',note={use:'The timing',avoid:''};
+ await page.goto(base+'/zh');await page.evaluate(([video,note])=>{localStorage.setItem('fake-db',JSON.stringify({'user-1':{[video]:note}}));localStorage.setItem('sb-fake-auth-token','1')},[video,note]);await page.reload();
+ const id=await cardId(page);await card(page,id).locator('.insp-card-save').click();
+ await expect.poll(async()=>JSON.parse(await store(page,'fake-db'))['user-1']).toEqual({[video]:note,[id]:{use:'',avoid:''}});
+ await expect(page.locator('.inspiration-pack fieldset')).toHaveCount(1);
+});
+
+test('a browser pack that holds a video is still imported, the hidden entry included', async ({page})=>{
+ const video='x-agonyframe-619743',note={use:'The timing',avoid:''};
+ await page.goto(base+'/zh');const id=await cardId(page),pack={[video]:note,[id]:{use:'Study the rhythm',avoid:''}};
+ await page.evaluate(pack=>{localStorage.setItem('variant-inspiration-pack-v1',JSON.stringify(pack));localStorage.setItem('sb-fake-auth-token','1')},pack);await page.reload();
+ await expect.poll(async()=>JSON.parse(await store(page,'fake-db')||'{}')['user-1']).toEqual(pack);
+ await expect.poll(()=>store(page,'variant-inspiration-pack-v1')).toBeNull();await expect(page.locator('.inspiration-pack fieldset')).toHaveCount(1);
 });
 
 test('a slow earlier write never overwrites a newer note', async ({page})=>{
@@ -251,7 +268,7 @@ test('the footer join block signs up through the same dialog and shows only real
  // Below the database's threshold: no number, the line says what an account is for, and no member pictures anywhere.
  await expect(join.locator('.site-footer-note')).toHaveText('收藏的参考换设备也在，还能一键生成参考指令。');
  await expect(page.locator('.site-footer-about img:not(.site-brandmark)')).toHaveCount(0);
- await expect(page.locator('.site-footer-pitch')).toHaveText('为用 AI 和 Claude Code 做设计的人，挑选网站、设计和创意视频灵感。');
+ await expect(page.locator('.site-footer-pitch')).toHaveText('为用 AI 和 Claude Code 做设计的人，挑选网站和设计灵感。');
  await expect(page.locator('.site-footer-legal')).toContainText(`© ${new Date().getUTCFullYear()}`);
  await join.getByRole('button',{name:'注册'}).click();
  const dialog=page.getByRole('dialog',{name:'登录 Variant Design'});await expect(dialog).toContainText('注册和登录是同一步');
@@ -305,7 +322,7 @@ test('feedback is sent with the page path and language only; a missing table sho
 // languages: no sideways panning, and the language link and the account button stay on screen.
 // Between the phone's tab bar and a full desktop (docs/design-system.md 12.25): the English row used to run up to 360px past the page.
 test('the header stays inside the page from 651 to 1280px, in both languages',async({page})=>{
- for(const [url,own] of [['/','.insp-card'],['/zh','.insp-card'],['/about','main.paper-home'],['/docs','.docs-hub'],['/browse/videos','.insp-videos-page'],['/pricing','main.pricing-page']]){
+ for(const [url,own] of [['/','.insp-card'],['/zh','.insp-card'],['/about','main.paper-home'],['/docs','.docs-hub'],['/browse/design-motion','.insp-card'],['/pricing','main.pricing-page']]){
   await page.setViewportSize({width:1280,height:844});await page.goto(base+url);await expect(page.locator(own).first()).toBeVisible();await expect(page.locator('.site-nav .site-account')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
   // The dev server and previews show the Cases link, which production leaves out (case-visibility.ts): measure the row with it, then without.
   const cases=page.locator('.site-nav-links a[href$="/cases"]');await expect(cases).toHaveCount(1);

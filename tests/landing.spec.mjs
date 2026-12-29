@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './owner-site.mjs';
 import fs from 'node:fs';
 import http from 'node:http';
 import { probe, grade, defaults } from '../scripts/style-budget.mjs';
@@ -8,7 +9,7 @@ import { importTs } from '../website/scripts/ts-module.mjs';
 import { coverRoute, downloaded, library as shown, own, sized } from './covers.mjs';
 import { pageSize, perPage, readLibrary, splitReferences } from '../website/scripts/inspiration-split.mjs';
 // The sections the home has to fetch once a reader reaches past its first page (a section whose references are all on that page is never fetched).
-const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
+const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf,isOwnerOnly}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items.filter(r=>!isOwnerOnly(r)),sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
 // Where a reference sits in its section's default (Curated) order: the address of its page (src/feed-groups.ts perPage).
 // Third-party requests a no-JavaScript reader must not wait on.
@@ -28,7 +29,8 @@ test.beforeEach(async({page})=>{
 
 
 // The inspiration styles load with the page's script chunk: read computed styles only after React has taken over the prerendered page.
-const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
+// The owner's video pages say 正在加载 while the owner check and the videos file are on their way (VideosGate.tsx).
+const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar')&&!document.querySelector('.content-hero[role=status]'));
 test('the install page opens with what the skill does and that every step can be undone',async({page,request})=>{
  for(const [route,lines] of [['/zh/docs/install',['说出你想改进的地方。它和你一起把设计想清楚，再一路落到代码里。','只改你选中的部分，每一步都能撤回。']],['/docs/install',['Tell it what you want to make better. It works out the design with you, then carries it through to code.','Changes only what you pick, and every step can be undone.']]]){
   const html=await(await request.get(route)).text();for(const line of lines)expect(html,route).toContain(line);
@@ -48,21 +50,21 @@ test('the install page reads like an article: one left edge, the article sizes, 
  }
 });
 // Small items (docs/design-system.md 12.25).
-test('the selected tab on the videos page and the changelog is a line, not a block, and /about keeps the footer gap',async({page})=>{
- for(const [route,tab] of [['/browse/videos','.insp-types'],['/changelog','.changelog-filters']]){
+test('the selected tab on a section with types and the changelog is a line, not a block, and /about keeps the footer gap',async({page})=>{
+ for(const [route,tab] of [['/browse/design-motion','.insp-types'],['/changelog','.changelog-filters']]){
   await page.goto(route);await hydrated(page);const s=await page.locator(`${tab} button[aria-pressed=true]`).evaluate(b=>{const row=b.parentElement,l=getComputedStyle(row,'::after'),r=b.getBoundingClientRect();return[getComputedStyle(b).backgroundColor,l.backgroundColor===getComputedStyle(b).color,Math.abs(parseFloat(l.left)-(r.left-row.getBoundingClientRect().left-row.clientLeft))<1&&Math.abs(parseFloat(l.width)-r.width)<1]});
   expect(s,`${route}: one line under the chosen tab, as wide as it`).toEqual(['rgba(0, 0, 0, 0)',true,true]);
  }
  for(const route of ['/docs','/about']){await page.goto(route);await hydrated(page);expect(await page.locator('.site-footer-pitch').evaluate(p=>p.getBoundingClientRect().top-document.querySelector('.site-footer-brand').getBoundingClientRect().bottom),route).toBeCloseTo(24,0)}
 });
-test('video notes fade at the bottom edge while there is more, and show their last line whole at the end',async({page})=>{
+test('video notes fade at the bottom edge while there is more, and show their last line whole at the end',{tag:'@owner'},async({page})=>{
  await page.setViewportSize({width:1280,height:720});const id=readLibrary().items.find(i=>i.id.startsWith('x-shfred0-')).id;await page.goto(`/inspiration/${id}`);await hydrated(page);
  const body=page.locator('.insp-side-body');expect(await body.evaluate(b=>b.scrollHeight>b.clientHeight)).toBe(true);
  expect(await body.evaluate(b=>{const a=getComputedStyle(b,'::after');return[a.position,a.pointerEvents,a.backgroundImage.includes('gradient')]})).toEqual(['sticky','none',true]);
  // At the end the 72px fade starts no higher than the end of the last block.
  expect(await body.evaluate(b=>{b.scrollTop=b.scrollHeight;const last=[...b.children].filter(e=>e.getBoundingClientRect().height).at(-1).getBoundingClientRect().bottom;return b.getBoundingClientRect().bottom-72-last})).toBeGreaterThanOrEqual(-1);
 });
-test('a YouTube video that is private or gone shows its text card, not YouTube\'s grey placeholder',async({page})=>{
+test('a YouTube video that is private or gone shows its text card, not YouTube\'s grey placeholder',{tag:'@owner'},async({page})=>{
  // YouTube answers with a 120x90 picture and status 404; browsers draw it all the same.
  await page.route('https://i.ytimg.com/**',r=>r.fulfill({status:404,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90"/>'}));
  const video=shown.items.find(i=>i.kind==='youtube-video'&&!i.video.cover);test.skip(!video,'every YouTube video has a copy of its thumbnail');await page.goto(`/browse/videos?q=${encodeURIComponent(video.name)}`);await hydrated(page);
@@ -610,6 +612,15 @@ test('history retains twelve entries and retry saves in-memory work without anot
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('variant-workspace-v2')));expect(saved[0].schemaVersion).toBe(2);expect(saved[0].selectedVariant).toBeUndefined();
 });
 
+test('a brief whose file cannot be fetched says so and offers a reload', async ({page})=>{
+ await page.route(/\/assets\/DetailMedia-/,r=>r.abort());
+ await page.goto('/zh');await page.evaluate(()=>{localStorage.setItem('variant-inspiration-pack-v1',JSON.stringify({linear:{use:'',avoid:''}}))});await page.reload();await hydrated(page);
+ // The first failure reloads the page once (main.tsx); the second is told.
+ const button=page.getByRole('button',{name:'生成参考包指令'}),alert=page.locator('.inspiration-pack [role=alert]');
+ await expect(async()=>{await button.click();await expect(alert).toContainText('没有加载出来',{timeout:1500})}).toPass();
+ await expect(alert.getByRole('button',{name:'重试'})).toBeVisible();
+});
+
 test('reference pack keeps per-item intentions and source links in its brief', async ({page})=>{
  await page.goto('/zh?topic=saas-home&sort=curated');await hydrated(page); // a click on the prerendered page, before it is live, is lost
  const cards=page.locator('.inspiration-grid .insp-card');
@@ -727,7 +738,8 @@ test('a reference opens as a dialog from the grid and as its own page from a dir
  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content',/^Raycast：/);
  await expect(page.getByRole('link',{name:'访问原站'})).toHaveAttribute('href','https://www.raycast.com/');
  await page.locator('.insp-crumbs a').first().click();await expect(page).toHaveURL(/:\d+\/zh$/);await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
- await page.goto('/zh/inspiration/no-such-reference');await expect(page).toHaveURL(/:\d+\/zh$/);await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
+ // An address without a page says so; it cannot send the reader home, or a hidden video's address would tell itself apart (2026-12-28).
+ await page.goto('/zh/inspiration/no-such-reference');await expect(page.locator('h1')).toHaveText('页面不存在');await expect(page).toHaveURL(/\/zh\/inspiration\/no-such-reference$/);
 });
 
 test('the footer links the feed in both languages, and the feed answers', async ({page,request})=>{
@@ -794,7 +806,7 @@ test('the default home feed keeps one labelled sponsor card in the sixth place, 
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
  // Sections, topics, filters, searches, a chosen sort and later pages have none.
- for(const url of ['/zh/browse/web','/zh/browse/videos','/zh?topic=saas-home','/zh?f=format:image','/zh?q=linear','/zh?sort=added','/zh?sort=curated','/zh?page=2']){await page.goto(url);await hydrated(page);await expect(cards.first()).toBeVisible();await expect(slot,url).toHaveCount(0)}
+ for(const url of ['/zh/browse/web','/zh/browse/design-motion','/zh?topic=saas-home','/zh?f=format:image','/zh?q=linear','/zh?sort=added','/zh?sort=curated','/zh?page=2']){await page.goto(url);await hydrated(page);await expect(cards.first()).toBeVisible();await expect(slot,url).toHaveCount(0)}
 });
 test('the about page lists testimonials with a laurelled organisation line and a dated source; drafts are marked', async ({page})=>{
  // Local builds show draft records, like preview deployments; production leaves them out (same switch as draft translations).
@@ -1105,7 +1117,7 @@ test('the footer is one ink slab in both colour schemes, with five equal columns
 // The brand column after the owner's reference of 2026-11-29: one line on who we are, then a quiet © row with Sponsor and
 // Privacy. This build has no accounts, so there is no sign-up pill and no member line (accounts.spec.mjs covers both).
 test('the footer brand column says who we are and ends on a © row, with no invented member numbers', async ({ browser }) => {
-  for (const [route, pitch, sponsor, privacy] of [['/zh/guides', '为用 AI 和 Claude Code 做设计的人，挑选网站、设计和创意视频灵感。', '/zh/sponsor', '/zh/privacy'], ['/docs', 'Hand-picked websites, design and creative video for people who design with AI and Claude Code.', '/sponsor', '/privacy']]) for (const width of [1440, 390]) {
+  for (const [route, pitch, sponsor, privacy] of [['/zh/guides', '为用 AI 和 Claude Code 做设计的人，挑选网站和设计灵感。', '/zh/sponsor', '/zh/privacy'], ['/docs', 'Hand-picked websites and design for people who design with AI and Claude Code.', '/sponsor', '/privacy']]) for (const width of [1440, 390]) {
     const context = await browser.newContext({ viewport: { width, height: 900 } }), page = await context.newPage();
     await page.goto(route); await hydrated(page);
     const about = page.locator('.site-footer-about');
@@ -1327,11 +1339,11 @@ test('the home page fetches only the Newsreader core and the headline italic, pr
   expect(await page.locator('.insp-title h1 em').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Newsreader Variable"/);
 });
 
-test('covers, posters and avatars are our own files, on the home, a detail, a collection and Videos', async ({ page }) => {
+test('covers, posters and avatars are our own files, on the home, a detail, a collection and a section', async ({ page }) => {
   test.skip(!downloaded, 'the media repository was not downloaded');
   // The real files, not the stub: what a visitor who cannot reach X or the source sites sees (2026-12-27).
   await page.unroute(coverRoute); const pictures = []; page.on('request', r => { if (r.resourceType() === 'image') pictures.push(r.url()); });
-  for (const route of ['/zh', '/inspiration/lemma', '/zh/collections/dark-websites', '/zh/browse/videos']) {
+  for (const route of ['/zh', '/inspiration/lemma', '/zh/collections/dark-websites', '/zh/browse/design-motion']) {
     await page.goto(route); await hydrated(page);
     const srcs = await page.locator('main img, main video[poster]').evaluateAll(els => els.map(e => e.getAttribute(e.tagName === 'VIDEO' ? 'poster' : 'src')));
     expect(srcs.filter(s => s.startsWith('/covers/')).length, route).toBeGreaterThan(0);
@@ -1430,8 +1442,8 @@ test('without JavaScript the inspiration page links every reference, and with it
   for (const [route, prefix] of [['/zh', '/zh/inspiration/'], ['/', '/inspiration/']]) {
     await reader.goto(route);
     const links = await reader.locator(`#root a[href^="${prefix}"]`).evaluateAll(as => [...new Set(as.map(a => a.getAttribute('href').split(/[?#]/)[0]))]);
-    // The cards are the home's own (no Videos); the crawler list under them still links every reference, Videos included.
-    expect(links.length, route).toBe(libraryCounts.total);
+    // The crawler list under the cards links every public reference: no Videos, which are the owner's only (2026-12-28).
+    expect(links.length, route).toBe(libraryCounts.home);
   }
   await noScript.close();
   await page.goto('/zh');
@@ -1472,15 +1484,9 @@ test('home leads with the inspiration feed, cases have their own page, and the s
  await expect(page.locator('h1')).toHaveText('AI 时代最好的设计灵感。');
  await expect(page.locator('.insp-title')).toContainText('每条附出处和我们的笔记');
  await expect(page.locator('.inspiration-grid .insp-card').first()).toBeInViewport();
- // 视频 is creative videos only (2026-11-20); the navigation names it once the first one is published.
- const hasVideos=libraryCounts.by('videos')>0;
- await expect(page.locator('.site-nav-links a')).toHaveText(['灵感',...(hasVideos?['视频']:[]),'案例','技能','文档','投稿']);
+ // 视频 is the signed-in owner's only (videos-owner.spec.mjs).
+ await expect(page.locator('.site-nav-links a')).toHaveText(['灵感','案例','技能','文档','投稿']);
  await expect(page.locator('.site-nav-links a').first()).toHaveAttribute('aria-current','page');
- if(hasVideos){
-  await page.locator('.site-nav-links a',{hasText:'视频'}).click();
-  await expect(page).toHaveURL(/\/browse\/videos$/);await expect(page.locator('h1')).toHaveText('创意视频');await expect(page.locator('.insp-pills')).toHaveCount(0);await expect(page.locator('.insp-types button').first()).toHaveAttribute('aria-pressed','true');
-  await page.locator('.site-nav-links a').first().click();await expect(page.locator('.site-nav-links a').first()).toHaveAttribute('aria-current','page');await expect(page.locator('.site-nav-links a',{hasText:'视频'})).not.toHaveAttribute('aria-current','page');
- }
  for(const [group,links] of [['Variant Design 技能',['/zh/docs','/zh/about','/zh/pricing','/zh/changelog','/lab']],['资源',['/zh/skills','/zh/guides','/zh/submit']]])
   for(const href of links)await expect(page.getByRole('navigation',{name:group}).locator(`a[href="${href}"]`)).toHaveCount(1);
  await page.goto('/zh?utm_source=practice');
@@ -1535,7 +1541,6 @@ test('old category links and empty sections land on the right page', async ({pag
  await go('/browse/videos?type=print&sort=name','/browse/design-motion?type=print&sort=name');
  await go('/zh/inspiration/linear?category=landing','/zh/inspiration/linear?in=web');
  await go('/zh/browse/zzz','/zh'); // a section that does not exist goes home
- if(!libraryCounts.by('videos'))await go('/zh/browse/videos','/zh'); // no creative video yet, so Videos has no page
 });
 
 test('on a phone the tabs stay in one row with the current one in view, and the filters no longer pin over the list', async ({page})=>{
@@ -1653,7 +1658,7 @@ test('no detail scrolls sideways, and on phones every link and button of a detai
  }
 });
 
-test('the English video toolbar fits its column: Next is whole at every desktop width, also while the copy button answers',async({page,context})=>{
+test('the English video toolbar fits its column: Next is whole at every desktop width, also while the copy button answers',{tag:'@owner'},async({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);const id=readLibrary().items.find(i=>i.id.startsWith('x-shfred0-')).id;
  for(const prefix of ['','/zh'])for(const width of [1024,1280,1440,1600]){
   await page.setViewportSize({width,height:900});await page.goto(`${prefix}/inspiration/${id}`);await hydrated(page);
@@ -1698,7 +1703,8 @@ test('motion tokens, tabs without a hover lift, a save button that answers with 
  expect(await q.locator('.insp-card-meta').first().evaluate(m=>{const s=getComputedStyle(m);return [s.transitionProperty.includes('opacity'),s.transitionProperty.includes('transform'),parseFloat(s.transitionDuration)>0]})).toEqual([true,false,true]);
  expect(await q.locator('.insp-card-save').first().evaluate(b=>getComputedStyle(b).transitionProperty.includes('transform'))).toBe(false);
  await q.locator('.insp-card-open').first().click();await expect(q.getByRole('dialog')).toBeVisible();
- expect(await q.getByRole('dialog').evaluate(d=>[getComputedStyle(d).opacity,parseFloat(getComputedStyle(d).transitionDuration)<.01])).toEqual(['1',true]);await calm.close();
+ // Polled: the first frame after opening may still hold the starting opacity.
+  await expect.poll(()=>q.getByRole('dialog').evaluate(d=>[getComputedStyle(d).opacity,parseFloat(getComputedStyle(d).transitionDuration)<.01])).toEqual(['1',true]);await calm.close();
 });
 
 test('the lab preview frame no longer animates layout properties', async ()=>{
@@ -2098,7 +2104,7 @@ test('the service worker serves a stored page and then the offline page once the
 });
 
 // Videos holds creative videos only (2026-11-20), AI-made only since 2026-11-30, and filters them by form.
-test('the videos tab filters AI creative videos by form, with the data\'s own counts', async ({page})=>{
+test('the videos tab filters AI creative videos by form, with the data\'s own counts',{tag:'@owner'},async ({page})=>{
  test.skip(!libraryCounts.by('videos'),'no creative video published yet');
  await page.goto('/zh/browse/videos');await hydrated(page);
  await expect(page.locator('h1')).toHaveText('创意视频');
@@ -2121,7 +2127,7 @@ test('the videos tab filters AI creative videos by form, with the data\'s own co
 });
 
 // The AI corner label sat on the byline of text-only covers (Threads posts, 2026-11-30): it must not overlap any cover text, at either width.
-test('the AI label never covers the text of a card cover', async ({page})=>{
+test('the AI label never covers the text of a card cover',{tag:'@owner'},async ({page})=>{
  test.skip(!libraryCounts.by('videos'),'no creative video published yet'); // every entry in Videos is AI-made
  for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});await page.goto('/browse/videos');await hydrated(page);
@@ -2158,7 +2164,7 @@ test('AI-made design cards carry the label without covering their cover or autho
 });
 
 // Videos has few entries and is not design work (2026-11-20): a wrapping grid with whole titles, notes about what is fun, no design-brief tools.
-test('a creative video reads as a video, not as a design reference', async ({page})=>{
+test('a creative video reads as a video, not as a design reference',{tag:'@owner'},async ({page})=>{
  test.skip(!libraryCounts.by('videos'),'no creative video published yet');
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');await hydrated(page);
  const feed=page.locator('.insp-feed');
@@ -2198,7 +2204,7 @@ test('the design-motion tab filters by design type in place, keeps the choice in
  await page.goto('/zh/browse/web');await hydrated(page);await expect(page.locator('.insp-types')).toHaveCount(0);
 });
 
-test('a YouTube video shows our copy of its thumbnail, loads nothing from YouTube, and starts the player only on press', async ({page})=>{
+test('a YouTube video shows our copy of its thumbnail, loads nothing from YouTube, and starts the player only on press',{tag:'@owner'}, async ({page})=>{
  const entry=shown.items.find(i=>i.kind==='youtube-video'&&i.video.cover);expect(entry,'the library has a YouTube video').toBeTruthy();
  const hosts=new Set();page.on('request',r=>hosts.add(new URL(r.url()).hostname));
  // The real file: the stub's single pixel reads as YouTube's grey placeholder (YouTubeEmbed.tsx).
@@ -2221,7 +2227,7 @@ test('a YouTube video shows our copy of its thumbnail, loads nothing from YouTub
  await page.goto('/privacy');await expect(page.getByText('Public videos on YouTube')).toBeVisible();
 });
 
-test('a Threads original loads its official player only on request and keeps its source on a narrow page',async({page})=>{
+test('a Threads original loads its official player only on request and keeps its source on a narrow page',{tag:'@owner'},async({page})=>{
  const entry=readLibrary().items.find(i=>i.kind==='threads-post');expect(entry,'the library has an original Threads video').toBeTruthy();
  const requests=[];page.on('request',r=>{if(new URL(r.url()).hostname==='www.threads.com')requests.push(r.url())});
  await page.route('https://www.threads.com/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Threads official post</title>'}));
@@ -2245,7 +2251,7 @@ test('a Threads original loads its official player only on request and keeps its
 const platformHosts=/^https:\/\/(?:i[0-2]\.hdslb\.com|i\.vimeocdn\.com|player\.bilibili\.com|player\.vimeo\.com|open\.douyin\.com|www\.tiktok\.com|www\.instagram\.com)\//;
 const platformPlayers={bilibili:id=>`https://player.bilibili.com/player.html?bvid=${id}&autoplay=1&high_quality=1`,vimeo:id=>`https://player.vimeo.com/video/${id}?dnt=1&autoplay=1`,douyin:id=>`https://open.douyin.com/player/video?vid=${id}&autoplay=1`};
 const platformNames={bilibili:'哔哩哔哩',vimeo:'Vimeo',douyin:'抖音'};
-for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: poster or text card, credit, and the official player only on press`,async({page})=>{
+for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: poster or text card, credit, and the official player only on press`,{tag:'@owner'},async({page})=>{
  const entry=shown.items.find(i=>i.kind==='platform-video'&&i.video.platform===platform);
  // The Bilibili and Douyin videos were Chinese-language and left with the 2026-12-07 takedown; both platforms stay sources, so their
  // cases run again once a video from them is collected. Vimeo must always have one.
@@ -2346,18 +2352,18 @@ test('the phone header fits from 375 to 430px with Sign in, in both languages, a
 });
 
 // Review M3 (2026-12-14): a mistyped /zh/ address answered in English with a bare page. Both 404 pages now carry the normal header
-// (search and the language link) and point to Inspiration and Videos, before and after the script runs.
-test('a missing address gets a 404 in its own language with the normal header and links to Inspiration and Videos',async({page,request})=>{
- for(const [url,lang,title,home,videos] of [['/zh/nope-xyz','zh-CN','页面不存在','/zh','/zh/browse/videos'],['/nope-xyz','en','Not found','/','/browse/videos']]){
+// (search and the language link) and point to Inspiration, before and after the script runs.
+test('a missing address gets a 404 in its own language with the normal header and a link to Inspiration',async({page,request})=>{
+ for(const [url,lang,title,home] of [['/zh/nope-xyz','zh-CN','页面不存在','/zh'],['/nope-xyz','en','Not found','/']]){
   const response=await request.get(url),html=await response.text();
   expect(response.status(),url).toBe(404);
   expect(html,url).toContain(`<html lang="${lang}">`);expect(html,url).toContain(`<title>${title} — Variant Design</title>`);expect(html,url).toContain('noindex');
   expect(html,url).toContain('site-language');expect(html,url).toContain('site-search');expect(html,url).not.toContain('Back to the cases');
-  expect(html,url).toContain(`href="${home}"`);expect(html,url).toContain(`href="${videos}"`);
+  expect(html,url).toContain(`href="${home}"`);expect(html,url).not.toContain('/browse/videos');
   await page.goto(url);await hydrated(page);
   await expect(page.locator('h1')).toHaveText(title);expect(await page.evaluate(()=>document.documentElement.lang)).toBe(lang);
   await expect(page.locator('.site-nav .site-search')).toBeVisible();
-  await expect(page.locator('.not-found-links a').first()).toHaveAttribute('href',home);await expect(page.locator(`.not-found-links a[href="${videos}"]`)).toHaveCount(1);
+  await expect(page.locator('.not-found-links a').first()).toHaveAttribute('href',home);await expect(page.locator('.not-found-links a')).toHaveCount(1);
  }
  // A case that does not exist says the same, not "Back to the cases".
  await page.goto('/d/nope');await hydrated(page);await expect(page.locator('.not-found-links a').first()).toHaveAttribute('href','/');

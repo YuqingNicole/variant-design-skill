@@ -115,7 +115,10 @@ export const sectionPages = (references, englishReferences = references) => sect
 // browser's index, so a section's list here is in the order its page shows (a collection's is read from its page, asShown).
 const { curatedOrder } = await importTs(path.join(here, '../src/curated-order.ts'));
 export const withRanks = references => { const ranks = rankLibrary(baseReferences(), sectionModule.sectionOf, readScores()); return references.map(r => ranks[r.id] ? { ...r, ...ranks[r.id] } : r); };
-export const loadReferences=()=>withRanks(referenceRecords().published);
+// Everything public is built from `loadReferences`: videos are the owner's alone (2026-12-28), so they get no page, sitemap line, feed
+// item or mention here. `loadAllReferences` is the whole library, for checks on the data itself.
+export const loadAllReferences=()=>withRanks(referenceRecords().published);
+export const loadReferences=()=>loadAllReferences().filter(r=>!sectionModule.isOwnerOnly(r));
 export const loadWithdrawnReferences=()=>referenceRecords().withdrawn;
 // Without JavaScript the inspiration page shows only its first tab; this index links every reference page.
 export function referenceIndex(references, lang = 'zh') {

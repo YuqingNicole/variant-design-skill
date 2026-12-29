@@ -29,11 +29,15 @@ if (route === "/browse/videos" && designTypeIds.includes(new URLSearchParams(loc
 if (moved) { history.replaceState(null, "", localePath(moved, parsed.locale) + (moved.startsWith("/lab/") || route === "/inspiration" ? location.search : "") + location.hash); route = moved; }
 // The home's first page arrives as cards (reference-library.ts); asking now fetches them beside the page's script, not after it.
 if (route === "/") void loadCards(parsed.locale);
+const gate = () => import("./VideosGate").then(m => <m.VideosGate route={route} locale={parsed.locale}/>);
 const page: Promise<ReactNode> = route === "/lab/canvas" ? import("./LandingCanvas").then(m => <m.LandingCanvas/>) : route === "/lab/workbench" ? import("./App").then(m => <m.default/>)
   : route === "/lab" ? import("./LabPage").then(m => <m.LabPage/>) : route === "/skills" ? import("./SkillsPage").then(m => <m.SkillsPage/>) : route === "/about" ? import("./PaperLanding").then(m => <m.PaperLanding/>)
   // The inspiration pages wait for the records their first render shows (reference-library.ts), so the prerendered cards are never replaced by a gap.
+  // Videos belong to the signed-in owner (videos-access.ts); an address nobody may open, and a video's for anyone else, gets the not-found page.
+  : route === "/browse/videos" ? gate()
   : route.startsWith("/browse/") ? import("./InspirationPage").then(m => m.prepare(route, parsed.locale).then(() => <m.InspirationPage section={route.slice(8)}/>))
-  : route === "/" || route.startsWith("/inspiration/") ? import("./InspirationPage").then(m => m.prepare(route, parsed.locale).then(() => <m.InspirationPage detail={route === "/" ? undefined : route.slice(13)}/>))
+  : route === "/" || route.startsWith("/inspiration/") ? import("./InspirationPage").then(m => m.prepare(route, parsed.locale).then(() => route === "/" || m.hasPublicPage(route.slice(13)) ? <m.InspirationPage detail={route === "/" ? undefined : route.slice(13)}/>
+    : gate()))
   : route === "/collections" || route.startsWith("/collections/") ? import("./CollectionPage").then(m => { const slug = route.slice(13); return m.prepare(slug).then(() => <m.CollectionPage slug={slug}/>); })
   : route === "/changelog" ? import("./ChangelogPage").then(m => <m.ChangelogPage/>)
   : route === "/docs" || route.startsWith("/docs/") && route !== "/docs/install" ? import("./GuidesPage").then(m => <m.GuidesPage base="/docs" slug={route === "/docs" ? undefined : route.slice(6)}/>)
