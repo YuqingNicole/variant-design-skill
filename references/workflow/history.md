@@ -85,3 +85,5 @@ Candidate baselines now cover every design-system extension and any binding. Art
 Before a scoped edit, derive/record a runtime baseline with `references/workflow/runtime-plans.md` when tools are available. The edit/undo stales the old bundle; after semantic review seal a new comparison against the original measured actions/expectations. Do not rewrite a baseline to match the new output. Preserve plan bundles and report input hashes; they neither authorize selection nor replace content snapshots.
 
 When reporting failed project checks, preserve actual structured diagnostics and compare them individually using `references/workflow/artifact-verification.md`. Keep original logs and old/new classifications; an observed-before failure still fails and never establishes delivery acceptance.
+
+After explicit selection, record a user-supplied reason for that revision through `references/workflow/design-feedback.md`. Selection is complete even without a reason. Edit and undo summaries already appear in the report. Never log them twice.

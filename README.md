@@ -199,6 +199,10 @@ reproduce the visual style of [site you described] — dark navy, monospace, swi
 
 **Tip:** the more constraints you name (direction + palette + layout pattern), the more targeted the output. The more open the prompt, the more divergent the three variations will be.
 
+### Remember decisions in this project
+
+Try “Pick B because the plan limits are easier to scan. Keep the aligned rows, drop the animation, and show the decision report.” When you return, ask “What did we change and what still needs checking?” Explicit picks keep their revision. A local report combines source notes, edits, undo, effect checks and current integration receipts. Only report adoption when a user confirms it. No feedback is sent to the library. Keep private reports and `.variant-work/` out of version control and shared previews. See [the feedback workflow](references/workflow/design-feedback.md).
+
 ### Start from a design reference
 
 Paste a [library link](https://variantdesign.xyz/inspiration/linear-pricing), a brief or a reference pack into your agent. Try “Use the comparison table in this reference for A. Keep our fonts and light theme. Make it possible to compare two plans on a phone.” You can also ask for examples by task before choosing a direction.

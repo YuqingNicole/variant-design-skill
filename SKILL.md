@@ -1,6 +1,6 @@
 ---
 name: variant-design
-description: Create, vary, review, or extend product interfaces. Find design references or adapt Variant Design inspiration links and reference packs. Routes design generation, design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, and anti-AI copywriting to focused references while preserving project context and producing runnable code when requested.
+description: Create, vary, review, or extend product interfaces. Review design decisions and record project feedback. Find design references or adapt Variant Design inspiration links and reference packs. Routes design generation, design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, and anti-AI copywriting to focused references while preserving project context and producing runnable code when requested.
 ---
 
 # Variant Design
@@ -25,6 +25,7 @@ Choose one route and read its file. Each route file has a load map: read the oth
 | WeChat article layout | `references/tasks/wechat.md` |
 | Chinese cultural or Wu Xing brand color | `references/tasks/wuxing-colors.md` |
 | Copywriting or removing AI tone | `references/tasks/voice.md` |
+| Record feedback, confirm or withdraw adoption, review previous design decisions, or get a local decision report | `references/workflow/design-feedback.md` |
 | Checking for skill updates | run `node <skill-root>/scripts/check-update.mjs --quiet` (contacts GitHub) and give the command it prints; Codex and Claude Code plugin installs update through their plugin manager. Never edit the installed files |
 
 ## Rules for every route

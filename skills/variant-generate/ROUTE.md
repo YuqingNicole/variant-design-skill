@@ -24,6 +24,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | Later turn | Example | Read |
 |---|---|---|
 | Variation action | `A vary strong`, `B remix colors`, `Mix A + B`, `Polish C`, `Refine premium B`, `Critique B`, `tokens A`, `C → mobile` | `skills/variant-generate/actions.md`, then `references/workflow/history.md` |
+| Reopen a decision, record feedback or explain a pick | Why did I pick B? | `references/workflow/design-feedback.md` |
 | Zone edit | `B vary subtle — hero`, `zones A` | `skills/variant-generate/zones.md`, then `references/workflow/history.md` |
 | Undo, recover | `undo B`, `recover` | `references/workflow/history.md` |
 | Pick | `pick B` | `references/workflow/history.md` (select), then `skills/variant-design-system/ROUTE.md` → Design system from a picked direction |
@@ -34,6 +35,8 @@ Read files only at the step that names them, and only the section you need. Do n
 ## 1. Context and fast path
 
 Read `variant-output/.variant-context.json` when it exists and apply its known values as soft constraints; the current request overrides them. In an existing project, run the discovery in `references/workflow/project-discovery.md` before generating.
+
+When resuming a project with feedbackIds or selectionHistory, consult the project-local next review in `references/workflow/design-feedback.md` before proposing changes. Apply only still-relevant choices consistent with this brief.
 
 **An existing page keeps its job.** When the project already has the page (a members screen, a billing page, a dashboard), every direction is still that page inside that product: its noun title, the project's own description and copy, the app's navigation around it. Directions change how the page does its job, not what kind of page it is: no marketing hero, tagline or promotional card on a product page.
 
@@ -105,7 +108,7 @@ Use the preview reference's ownership protocol before creating native adapters; 
 
 ## 6. Check
 
-For borrowed decisions, run the scoped desktop and mobile checks in `references/sources/reference-checks.md`. Report evidence separately for each target and exclusion.
+For borrowed decisions, run the scoped desktop and mobile checks in `references/sources/reference-checks.md`. Report evidence separately for each target and exclusion. Save the used references and check outcomes once via `references/workflow/design-feedback.md` unless the user declines local records. Use the same guide after a pick, feedback, export or integration. Never infer adoption.
 
 ```bash
 node <skill-root>/scripts/quality-gate.mjs variant-output --strict
