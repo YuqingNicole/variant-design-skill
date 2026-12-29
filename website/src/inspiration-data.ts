@@ -17537,6 +17537,54 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://siiimple.com/folk-kombucha/"
+  },
+  {
+    "id": "ilcapoproduction",
+    "name": "Il Capo Production",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://www.ilcapoproduction.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把制片公司塑造成有家徽的“老大”，用一枚鹰与猎豹纹章和一种血红色统领所有影片。 素材：全屏时尚影像上压着巨幅“ILCAPO”，两角是“CONTACTS”“MENU” → 黑底的“MAISON MARGIELA”与龟裂地表画面 → 红底的“JUVENTUS - ARTISSIMA”，编号“02”，球场画面上叠着红色衬线片名和“VIEW”标签。 手法：版画式纹章固定在顶部居中，三屏中猎豹的跑姿各不相同；粗黑无衬线字标与窄长高对比衬线字形成反差；片名字母沿下坠的弧线错落出现；项目底色由黑切换为红，同一种红从文字变成整块背景。",
+      "en": "Idea: Cast a production company as a boss with a family crest, letting one eagle-and-leopard emblem and one blood red rule every film. Elements: Full-bleed fashion footage under a giant “ILCAPO” → “MAISON MARGIELA” on black over cracked earth → “JUVENTUS - ARTISSIMA” on red, with “02”, a stadium still and a “VIEW” tag. Technique: The engraved crest stays top centre as the leopard's stride changes; title letters stagger along a falling curve."
+    },
+    "application": {
+      "zh": "影视制作公司或导演作品集：让徽标常驻画面并随屏变换姿态，再用单一强调色从文字铺到整屏背景，把风格各异的影片统一起来。",
+      "en": "Film studio and director portfolios: keep a crest on screen that changes pose, and let one accent colour grow from type to full background to unite mixed work."
+    },
+    "publisher": "Il Capo Production",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-29",
+    "addedAt": "2026-12-29T07:00:38.097Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://siiimple.com/il-capo-production/"
+  },
+  {
+    "id": "sylvainmonchoce",
+    "name": "Sylvain Monchocé",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://sylvainmonchoce.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把即兴演奏变成排版，让乐手的名字像音符一样散落在页面上。 素材：首屏蓝色大字“Syl / vain / Mon / cho / cé”与抱琴演奏的黑白抠图，旁有环形“LISTEN”按钮 → 简介“multi-instrumentalist improviser”与环形“MORE” → 圆形萨克斯肖像 → 拆开的大字“Lis / ten” → 专辑 Interfolding、Quark、Duo。 手法：按音节拆词，各段对齐不同的栏线，留出大片空白；人物压在“Mon”上制造前后层次；浅灰纸纹底上只用黑与纯蓝，彩色留给专辑封面。",
+      "en": "Idea: turn improvisation into layout, scattering the musician's name like notes. Elements: blue \"Syl / vain / Mon / cho / cé\" with a black-and-white cutout of him playing and a circular \"LISTEN\" button → \"multi-instrumentalist improviser\" intro, circular \"MORE\" → round sax portrait → split \"Lis / ten\" → albums Interfolding, Quark, Duo. Technique: words split by syllable onto column lines with wide gaps; the figure overlaps \"Mon\"; black and pure blue on pale grain."
+    },
+    "application": {
+      "zh": "音乐人、演出者的个人网站：把名字按音节拆开，对齐不同栏线，用间距做出节奏",
+      "en": "Musician and performer sites: split the name by syllable, set each part on a different column line and let the gaps create rhythm"
+    },
+    "publisher": "Sylvain Monchocé",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-29",
+    "addedAt": "2026-12-29T07:00:38.097Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/sylvain-monchoce/"
   }
 ];
 
