@@ -105,6 +105,8 @@ Use the preview reference's ownership protocol before creating native adapters; 
 
 ## 6. Check
 
+For borrowed decisions, run the scoped desktop and mobile checks in `references/sources/reference-checks.md`. Report evidence separately for each target and exclusion.
+
 ```bash
 node <skill-root>/scripts/quality-gate.mjs variant-output --strict
 node <skill-root>/scripts/delivery-check.mjs variant-output
