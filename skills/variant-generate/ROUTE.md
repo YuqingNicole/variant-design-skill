@@ -11,6 +11,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | When | Read |
 |---|---|
 | Existing project, before generating | `references/workflow/project-discovery.md` |
+| An inspiration link, pasted reference pack or open brief that would benefit from examples | `references/sources/inspiration-library.md` |
 | The user points to a direction card | `references/sources/direction-cards.md` |
 | Writing code | `skills/shared/code-output.md` |
 | Vue, Astro or Svelte output | `skills/shared/frameworks.md` |
@@ -37,6 +38,8 @@ Read `variant-output/.variant-context.json` when it exists and apply its known v
 **An existing page keeps its job.** When the project already has the page (a members screen, a billing page, a dashboard), every direction is still that page inside that product: its noun title, the project's own description and copy, the app's navigation around it. Directions change how the page does its job, not what kind of page it is: no marketing hero, tagline or promotional card on a product page.
 
 Use the fast path when the brief or repository already reveals the product, audience, tone and constraints: state consequential assumptions in one line and generate. Ask at most two questions, only when the answers would materially change the result. An explicit request to build or generate needs no separate confirmation turn. If the user says "surprise me", choose three maximally different directions and proceed.
+
+For a Variant Design inspiration link or pack, follow `references/sources/inspiration-library.md`. When the brief leaves a consequential design decision open and examples would help, search the library for that decision before proposing directions. Respect offline requests. Use the existing project's constraints to choose what transfers.
 
 If the user points to a direction card (a library `/d/<slug>` page or its `.json`), follow `references/sources/direction-cards.md` and add the card to the task brief before generating.
 
