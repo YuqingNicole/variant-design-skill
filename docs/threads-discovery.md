@@ -54,7 +54,7 @@ node website/scripts/threads-discovery.mjs --plan --groups all # 不连网，只
 `website/scripts/threads-publish.mjs` 处理收件箱里的 `pending`：
 - 没有附带网址的帖子、网址已在库里的站点（含 `www.` 和路径不同的）、打不开（非 200）或没有分享预览图的，直接拒；
 - 其余在无头 Chrome 里打开一次（1280×800，前三屏拼成一张图），交给 `claude -p`（只许读这张图）。2026-11-28 起按素材识别标准的设计六维逐项打分并报一票否决（拦截页、验证或订阅闸门、停业公告算 `broken`，模板演示站算 `template`），代码算加权分：≥ 34/45 收并写中英文笔记，27–33 进待审（收件箱状态 `review`，不上线，PR 里一行一条等维护者回“收”或“拒”），其余拒；建站平台二级域名不打开直接拒。详见 `docs/benchmark.md`。答案不合格式时带原因重试一次；
-- 收的条目追加进 `inspiration-data.ts`（`via` 指向 Threads 帖子），分享预览写进 `link-previews.json`；
+- 收的条目追加进 `inspiration-data.ts`（`via` 指向 Threads 帖子），分享预览写进 `link-previews.json`；预览图打不开或只是标志、人像时，封面改用我们截的首屏（`docs/covers.md`）；
 - 读不到的（网络、Chrome、模型出错）留在 `pending` 等下一次。
 
 `website/scripts/run-threads-weekly.sh` 把搜索、筛选和测试串起来，在临时 worktree 里开 `codex/threads-weekly-<日期>` 分支并自动开 PR，CI 通过后由 `website/scripts/merge-weekly-pr.sh` 自动合并上线（维护者 2026-11-19 决定不再等人合并）；CI 失败先重跑一次，仍失败就留着 PR 等人看。合并后 dev 快进到 master。只看了前三屏，没有交互和手机视图；新站的预览图由 `covers.mjs` 存成我们自己的缩小副本（`docs/covers.md`）。

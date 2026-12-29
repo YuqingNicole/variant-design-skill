@@ -58,7 +58,7 @@ test('a run records every decision, adds the preview or the measured colours, an
   const asked = [], palettes = [];
   const io = {
     page: async url => url.includes('gone') ? { status: 404, url, html: '' } : url.includes('flaky') ? Promise.reject(new Error('timeout')) : { status: 200, url, html: url.includes('bare') ? '<html></html>' : html },
-    screenshot: () => '/s.png', size: async () => ({ width: 1200, height: 630 }), palette: async shot => { palettes.push(shot); return ['#f4f1ea', '#111111', '#c8452d']; },
+    screenshot: () => '/s.png', fault: async () => null, size: async () => ({ width: 1200, height: 630 }), palette: async shot => { palettes.push(shot); return ['#f4f1ea', '#111111', '#c8452d']; },
     ask: prompt => { asked.push(prompt); return prompt.includes('gate.example') ? '{"vetoes": ["broken"], "reason": "A verification gate covers the page."}' : prompt.includes('maybe.example') ? scored(MID, { ...good, name: 'Maybe' }) : scored(HIGH); },
   };
   const result = await run({ inbox, data, previews, io, now: new Date('2026-11-17T01:00:00Z') });
@@ -90,7 +90,7 @@ test('a dry run, and two posts for one site, publish once and write nothing', as
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   const body = JSON.stringify({ candidates: [cand('1', 'https://acme.example/'), cand('2', 'https://www.acme.example/pricing')] });
   await fs.writeFile(inbox, body); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
-  const io = { page: async url => ({ status: 200, url, html }), screenshot: () => '/s.png', ask: () => scored(HIGH), size: async () => null };
+  const io = { page: async url => ({ status: 200, url, html }), screenshot: () => '/s.png', ask: () => scored(HIGH), fault: async () => null, size: async () => null };
   const r = await run({ inbox, data, previews, io, dryRun: true });
   assert.equal(r.accepted.length, 1); assert.equal(r.rejected.length, 1);
   assert.equal(await fs.readFile(inbox, 'utf8'), body); assert.equal(await fs.readFile(data, 'utf8'), source); assert.equal(await fs.readFile(previews, 'utf8'), '{}');
@@ -140,7 +140,7 @@ test('a portfolio lead is screened on its cover, publishes a portfolio-post entr
   ];
   await fs.writeFile(inbox, JSON.stringify({ candidates })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
   const covers = [];
-  const io = { page: () => { throw new Error('the post page must not be loaded'); }, screenshot: () => { throw new Error('no capture'); }, size: async () => null,
+  const io = { page: () => { throw new Error('the post page must not be loaded'); }, screenshot: () => { throw new Error('no capture'); }, fault: async () => null, size: async () => null,
     cover: async (url, file) => { covers.push(url); return `${file}.png`; },
     ask: prompt => prompt.includes('Maybe') ? scored({ ...MID, learnability: 3, hierarchy: 3 }, { ...work, name: 'Maybe', ai: false }) : scored(HIGH, work) };
   const result = await run({ inbox, data, previews, io, now: new Date('2026-12-04T01:00:00Z') });
@@ -163,7 +163,7 @@ test('a held site with no share image keeps its colours in the draft and has no 
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://plain.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
-  const io = { page: async url => ({ status: 200, url, html: '<title>Plain</title>' }), screenshot: () => ({ file: '/s.png', moved: [null, true, true] }), ask: () => scored(MID, { ...good, name: 'Plain' }), palette: async () => ['#ffffff', '#000000', '#3355ff'], size: async () => { throw new Error('no image to size'); } };
+  const io = { page: async url => ({ status: 200, url, html: '<title>Plain</title>' }), screenshot: () => ({ file: '/s.png', moved: [null, true, true] }), ask: () => scored(MID, { ...good, name: 'Plain' }), palette: async () => ['#ffffff', '#000000', '#3355ff'], fault: async () => null, size: async () => { throw new Error('no image to size'); } };
   await run({ inbox, data, previews, io, now: new Date('2026-12-04T01:00:00Z') });
   const row = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates[0];
   assert.deepEqual([row.status, row.draft.palette, row.draftPreview], ['review', ['#ffffff', '#000000', '#3355ff'], undefined]);
@@ -182,7 +182,7 @@ test('a capture stuck on a loader is not scored and stays pending behind fresh r
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://loader.example/'), cand('2', 'https://fresh.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
   const asked = [], order = [];
-  const io = (loader) => ({ page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', moved: [null, true, true], loader: url.includes('loader') ? loader : null }; }, ask: () => { asked.push(1); return scored(HIGH); }, size: async () => null });
+  const io = (loader) => ({ page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', moved: [null, true, true], loader: url.includes('loader') ? loader : null }; }, ask: () => { asked.push(1); return scored(HIGH); }, fault: async () => null, size: async () => null });
   const first = await run({ inbox, data, previews, io: io('stuck'), limit: 1, now: new Date('2026-12-11T01:00:00Z') });
   assert.equal(asked.length, 0, 'the model is not asked');
   assert.match(first.recapture[0][1], /only a loader/);
@@ -203,7 +203,7 @@ test('a capture with a blank screen is not scored, and a screen reached by scrol
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://blank.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
-  const asked = [], io = shot => ({ page: async url => ({ status: 200, url, html }), screenshot: () => ({ file: '/s.png', moved: [null, true, true], loader: null, ...shot }), ask: p => { asked.push(p); return scored(HIGH); }, size: async () => null });
+  const asked = [], io = shot => ({ page: async url => ({ status: 200, url, html }), screenshot: () => ({ file: '/s.png', moved: [null, true, true], loader: null, ...shot }), ask: p => { asked.push(p); return scored(HIGH); }, fault: async () => null, size: async () => null });
   const first = await run({ inbox, data, previews, io: io({ offsets: [0, 4000, 4800], blank: [2, 3], further: [2] }), now: new Date('2026-12-14T01:00:00Z') });
   assert.equal(asked.length, 0, 'the model is not asked');
   assert.deepEqual(first.recapture.map(r => r[1]), [BLANK_SCREEN]);
@@ -230,7 +230,7 @@ test('rows waiting for a recapture take turns, the longest-waiting first', async
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('a', 'https://a.example/', { needsCapture: { at: '2026-12-18T01:00:00.000Z', attempts: 2 } }), cand('b', 'https://b.example/', { needsCapture: { at: '2026-12-11T01:00:00.000Z', attempts: 1 } })] }));
   await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
-  const order = [], io = { page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', loader: 'stuck' }; }, ask: () => scored(HIGH), size: async () => null };
+  const order = [], io = { page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', loader: 'stuck' }; }, ask: () => scored(HIGH), fault: async () => null, size: async () => null };
   await run({ inbox, data, previews, io, limit: 1, now: new Date('2026-12-25T01:00:00Z') });
   await run({ inbox, data, previews, io, limit: 1, now: new Date('2027-01-01T01:00:00Z') });
   assert.deepEqual(order, ['https://b.example/', 'https://a.example/']);

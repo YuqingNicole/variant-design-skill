@@ -71,3 +71,12 @@ test('the command line exits 0 to go on, 3 to skip with one log line, 2 on bad u
   const err = console.error; console.error = () => {};
   try { assert.equal(await main(['memory', '--tries', '0'], io), 2); assert.equal(await main(['nope'], io), 2); } finally { console.error = err; }
 });
+
+// An automatic capture exists only in the job's worktree until it is pushed: a failed push must not leave a pull request that names it.
+test('a failed picture push stops the run only when a cover is our own capture', async () => {
+  const lines = [], ask = (status, text) => main(['covers', status], { log: l => lines.push(l), diff: async () => text });
+  const own = '+    "image": "/covers/a-12345678",\n+    "capture": "2026-12-29",\n', theirs = '+    "image": "https://a.example/og.png",\n     "capture": "2026-12-28",\n';
+  assert.deepEqual([await ask('0', own), await ask('1', theirs), await ask('1', own)], [0, 0, SKIP]);
+  assert.equal(lines.length, 1); assert.match(lines[0], /stay pending/);
+  assert.equal(await main(['covers', 'x'], { log() {} }), 2);
+});
