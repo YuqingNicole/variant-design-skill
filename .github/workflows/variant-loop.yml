@@ -1,6 +1,9 @@
 name: Variant loop regressions
+# A branch is checked once, by its pull request; pushes run only on master. The weekly jobs merge on `gh pr checks`
+# (website/scripts/merge-weekly-pr.sh), which waits for every job here and in site-capture.yml and stops on any failure.
 on:
   push:
+    branches: [master]
   pull_request:
 jobs:
   loop:
@@ -49,8 +52,10 @@ jobs:
       # The library's pictures, from their own repository (docs/covers.md); a failure is only reported.
       - run: node scripts/covers.mjs --fetch
         working-directory: website
-      - run: npm test
+      # Every website unit test except the screenshot tool's, which has its own job (site-capture.yml).
+      - name: Website unit tests
         working-directory: website
+        run: node --test server/*.test.mjs $(ls scripts/*.test.mjs | grep -vx scripts/site-capture.test.mjs)
       - run: npm run build
         working-directory: website
       - run: npm ci
@@ -62,7 +67,71 @@ jobs:
         working-directory: tests
         timeout-minutes: 12
         run: for attempt in 1 2; do timeout 300 npx playwright install chromium && exit 0; done; exit 1
-      - run: npm run test:landing
-        working-directory: tests
       - run: npx playwright test -c canvas.config.mjs
         working-directory: tests
+
+  # The browser suite in two halves. --fully-parallel lets a half begin in the middle of a file (landing.spec.mjs holds most of
+  # the tests); each half still runs one test at a time.
+  landing-browser:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+        working-directory: website
+      # The library's pictures, from their own repository (docs/covers.md); a failure is only reported.
+      - run: node scripts/covers.mjs --fetch
+        working-directory: website
+      - run: npm run build
+        working-directory: website
+      - run: npm ci
+        working-directory: tests
+      - name: Install Playwright Chromium
+        working-directory: tests
+        timeout-minutes: 12
+        run: for attempt in 1 2; do timeout 300 npx playwright install chromium && exit 0; done; exit 1
+      - run: npm run test:landing -- --fully-parallel --shard=${{ matrix.shard }}/2
+        working-directory: tests
+
+  # Report only: the figures go to the job summary, and no step after the checkout can block a merge: not a slow reading, a crash or a failed download.
+  slow-phone:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        continue-on-error: true
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+        continue-on-error: true
+        working-directory: website
+      # The library's pictures, from their own repository (docs/covers.md); a failure is only reported.
+      - run: node scripts/covers.mjs --fetch
+        continue-on-error: true
+        working-directory: website
+      - run: npm run build
+        continue-on-error: true
+        working-directory: website
+      - run: npm ci
+        continue-on-error: true
+        working-directory: tests
+      - name: Install Playwright Chromium
+        continue-on-error: true
+        working-directory: tests
+        timeout-minutes: 12
+        run: for attempt in 1 2; do timeout 300 npx playwright install chromium && exit 0; done; exit 1
+      - name: Measure on a slow phone
+        continue-on-error: true
+        working-directory: tests
+        timeout-minutes: 8
+        run: node slow-phone.mjs
