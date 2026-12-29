@@ -101,31 +101,37 @@ jobs:
       - run: npm run test:landing -- --fully-parallel --shard=${{ matrix.shard }}/2
         working-directory: tests
 
-  # Report only: the figures go to the job summary, and neither a slow reading nor a crash of the measurement blocks a merge.
+  # Report only: the figures go to the job summary, and no step after the checkout can block a merge: not a slow reading, a crash or a failed download.
   slow-phone:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
+        continue-on-error: true
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci
+        continue-on-error: true
         working-directory: website
       # The library's pictures, from their own repository (docs/covers.md); a failure is only reported.
       - run: node scripts/covers.mjs --fetch
+        continue-on-error: true
         working-directory: website
       - run: npm run build
+        continue-on-error: true
         working-directory: website
       - run: npm ci
+        continue-on-error: true
         working-directory: tests
       - name: Install Playwright Chromium
+        continue-on-error: true
         working-directory: tests
         timeout-minutes: 12
         run: for attempt in 1 2; do timeout 300 npx playwright install chromium && exit 0; done; exit 1
       - name: Measure on a slow phone
+        continue-on-error: true
         working-directory: tests
         timeout-minutes: 8
-        continue-on-error: true
         run: node slow-phone.mjs

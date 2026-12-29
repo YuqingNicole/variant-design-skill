@@ -51,9 +51,10 @@ async function measure(browser, base, path) {
     const response = await page.goto(base + path, { waitUntil: 'load', timeout: 60000 });
     if (response.status() !== 200) throw new Error(`${path} answered ${response.status()}`);
     await page.waitForFunction(() => Object.keys(document.getElementById('root')).some(k => k.startsWith('__reactContainer')), null, { timeout: 30000 });
-    await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => { /* a looping video keeps the network busy; the reading stands */ });
+    // A looping video can keep the network busy: the reading stands, but its byte totals are marked as incomplete.
+    const settled = await page.waitForLoadState('networkidle', { timeout: 30000 }).then(() => true, () => false);
     const { lcp, element, cls } = await page.evaluate(() => window.__slow);
-    return { lcp: Math.round(lcp), element, cls: +cls.toFixed(4), scriptKB: Math.round(bytes.script / 1024), allKB: Math.round(bytes.all / 1024) };
+    return { lcp: Math.round(lcp), element, cls: +cls.toFixed(4), scriptKB: Math.round(bytes.script / 1024), allKB: Math.round(bytes.all / 1024), settled };
   } finally { await context.close(); }
 }
 
@@ -70,10 +71,10 @@ try {
     const samples = [];
     for (let i = 0; i < runs; i++) samples.push(await measure(browser, base, path));
     const mid = [...samples].sort((a, b) => a.lcp - b.lcp)[Math.floor(runs / 2)], cls = median(samples.map(s => s.cls));
-    rows.push({ path, lcp: mid.lcp, lcpRuns: samples.map(s => s.lcp), element: mid.element, cls, scriptKB: mid.scriptKB, allKB: mid.allKB, over: [mid.lcp > limits.lcp && 'LCP', cls > limits.cls && 'CLS'].filter(Boolean) });
+    rows.push({ path, lcp: mid.lcp, lcpRuns: samples.map(s => s.lcp), element: mid.element, cls, scriptKB: mid.scriptKB, allKB: mid.allKB, settled: samples.every(s => s.settled), over: [mid.lcp > limits.lcp && 'LCP', cls > limits.cls && 'CLS'].filter(Boolean) });
   }
   const table = [`### Slow phone (slow 4G, 4x CPU slowdown; median of ${runs})`, '', '| Page | LCP | LCP runs | LCP element | CLS | Scripts | All transferred | |', '|---|---|---|---|---|---|---|---|',
-    ...rows.map(r => `| ${r.path} | ${(r.lcp / 1000).toFixed(2)} s | ${r.lcpRuns.map(ms => (ms / 1000).toFixed(2)).join(', ')} | ${r.element.replaceAll('|', '\\|')} | ${r.cls} | ${r.scriptKB} KB | ${r.allKB} KB | ${r.over.length ? `over: ${r.over.join(', ')}` : 'ok'} |`),
+    ...rows.map(r => `| ${r.path} | ${(r.lcp / 1000).toFixed(2)} s | ${r.lcpRuns.map(ms => (ms / 1000).toFixed(2)).join(', ')} | ${r.element.replaceAll('|', '\\|')} | ${r.cls} | ${r.scriptKB} KB | ${r.allKB} KB | ${r.over.length ? `over: ${r.over.join(', ')}` : 'ok'}${r.settled ? '' : '; bytes incomplete (network still busy after 30 s)'} |`),
     '', `Report only. Lines: LCP ${limits.lcp / 1000} s, CLS ${limits.cls}. Transferred bytes are brotli-compressed, our own files only.`].join('\n');
   console.log(table);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, table + '\n');

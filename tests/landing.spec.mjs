@@ -1820,9 +1820,10 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
 // references almost daily and merge on green CI, so a fixed total would fail on content: `code` is the page's own fixed share, and
 // each reference in the sections the page may load, and in the library-wide lists, adds a small allowance. A page that starts to
 // load another section, or code it did not need, goes over. Measured 2026-12-29 at 543 references (both languages alike):
-// /collections 608.1, /browse/web 246.4, /inspiration/linear 261.8, /docs 155.3; the allowances are those figures plus 5–8%.
+// /collections 567.9, /browse/web 243.2, /inspiration/linear 259.8, /docs 155.3 (CI's gzip adds about 1%); the lines are 5–9% above.
+// Videos are on none of these pages: their data loads for the signed-in owner only (#557).
 // When a page gets lighter, lower its line in the same change.
-const perReference={web:.62,interface:.62,'design-motion':.78,videos:.87}; // a full record in its section's chunk
+const perReference={web:.62,interface:.62,'design-motion':.78}; // a full record in its section's chunk
 const scriptBudgets={
  '/collections':{code:190,sections:Object.keys(perReference),shared:.12}, // `shared`: the index, topic facets and Chinese titles, per library reference
  '/browse/web':{code:115,sections:['web'],shared:.072},
@@ -1835,6 +1836,8 @@ for(const [path,{code,sections,shared}] of Object.entries(scriptBudgets))test(`s
   const m=await measure(browser,{base:info.project.use.baseURL,path:url,use:false}),largest=Object.entries(m.files).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,kb])=>`${name} ${kb.toFixed(1)}`).join(', ');
   console.log(`script budget: ${url} ${m.kb.js} of ${limit.toFixed(1)} KB`);
   expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeGreaterThan(0);
+  // A small section would fit in the headroom, so which sections were loaded is checked by name.
+  expect(Object.keys(m.files).map(name=>/^section-(.+)-[\w-]{8}\.js$/.exec(name)?.[1]).filter(id=>id&&!sections.includes(id)),`${url} loads only its own sections`).toEqual([]);
   expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeLessThanOrEqual(limit);
  }
 });
