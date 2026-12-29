@@ -43,7 +43,7 @@ export function VersionPill() {
     // The live region is on the page before its words, or screen readers skip them.
     const timer = setTimeout(() => setSaid(true), 300);
     // Capture, so an open dialog is still open here and Escape closes only that.
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target as Element).closest?.('input,textarea,select') && !document.querySelector('dialog[open],[role=dialog],.filter-panel')) closing.current(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target as Element).closest?.('input,textarea,select') && !document.querySelector('dialog[open],[role=dialog],.filter-panel:not(.is-leaving)')) closing.current(); };
     addEventListener('keydown', onKey, true);
     return () => { clearTimeout(timer); removeEventListener('keydown', onKey, true); };
   }, [kind]);

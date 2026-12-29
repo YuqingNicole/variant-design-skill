@@ -76,10 +76,9 @@ dialog.insp-dialog:has(.insp-screen){padding:0;overflow:hidden;height:min(880px,
 .inspiration-page .insp-screen .insp-screen-tools{display:flex;flex-wrap:nowrap;align-items:center;gap:var(--space-2);margin:0;padding:var(--space-4);border-bottom:1px solid var(--site-line)}
 .inspiration-page .insp-screen .insp-tools-end{margin-left:auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:var(--space-2)}
 .inspiration-page .insp-screen .insp-tools-end>*{white-space:nowrap}
-.inspiration-page .insp-screen .insp-screen-tools :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);flex:none;height:40px;min-width:40px;margin:0;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),transform var(--dur-press) var(--ease-out)}
+.inspiration-page .insp-screen .insp-screen-tools :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);flex:none;height:40px;min-width:40px;margin:0;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer}
 .inspiration-page .insp-screen .insp-screen-tools :is(.insp-copy>button,a){padding:0 var(--space-3)}
 @media(hover:hover){.inspiration-page .insp-screen .insp-screen-tools :is(button,a):hover{border-color:var(--site-ink)}}
-@media(prefers-reduced-motion:no-preference){.inspiration-page .insp-screen .insp-screen-tools :is(button,a):active{transform:scale(.96)}}
 .inspiration-page .insp-screen .insp-copy{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
 .inspiration-page .insp-screen .insp-copy-fallback{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;gap:var(--space-2);font-size:14px;color:var(--site-muted)}
 /* The row does not wrap, so when copying is refused the line and the address take a row of their own under the buttons. */

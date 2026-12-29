@@ -417,7 +417,7 @@ main[data-language="zh"] h2 em { font-style: normal; }
 .directions-section { background: #0d0f11; }
 .heading-note span { color: #d7d8da; font-size: 1rem; }
 .contact-sheet { gap: 1rem; }
-.direction-card { padding: .75rem; color: #d9dbde; background: #111315; border: var(--border); border-radius: 1.125rem; box-shadow: none; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.direction-card { padding: .75rem; color: #d9dbde; background: #111315; border: var(--border); border-radius: 1.125rem; box-shadow: none; transition: var(--dur-base) var(--ease-out); transition-property: border-color, background, transform; }
 .direction-card:hover { transform: translateY(-2px); background: #141719; border-color: rgba(255,255,255,.2); }
 .direction-card.is-selected { outline: none; border-color: rgba(169,255,104,.42); box-shadow: 0 0 0 1px rgba(169,255,104,.08), 0 1.5rem 4rem rgba(0,0,0,.16); }
 .direction-meta { min-height: 3.75rem; border-color: var(--color-line); }

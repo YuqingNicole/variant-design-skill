@@ -16,9 +16,9 @@
 .pricing-hero-aside>p{font-size:16px;line-height:1.7;color:var(--site-muted);margin:0 0 var(--space-5);max-width:46ch}
 /* The billing switch reads like the category labels: text with an underline on the chosen one, on one hairline. */
 .billing-switch{display:flex;gap:28px;width:fit-content;border-bottom:1px solid var(--site-line)}
-.billing-switch button{display:flex;align-items:baseline;gap:var(--space-2);min-height:44px;padding:0;margin-bottom:-1px;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--site-muted);font:16px var(--font-serif);cursor:pointer;transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.billing-switch button{display:flex;align-items:baseline;gap:var(--space-2);min-height:44px;padding:0;margin-bottom:-1px;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--site-muted);font:16px var(--font-serif);cursor:pointer}
 .billing-switch button[aria-pressed=true]{color:var(--site-ink);border-bottom-color:var(--site-ink)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.billing-switch button:hover{color:var(--site-ink)}}
+@media(hover:hover){.billing-switch button:hover{color:var(--site-ink)}}
 .billing-switch span{font-size:13px;color:var(--site-muted)}
 /* Tiers: unframed columns under one hairline, separated by white space; the proposed tier is marked by an ink top line. */
 .pricing-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-7);padding:0 0 120px}
@@ -92,7 +92,6 @@
 
 /* Phones: 44px touch target for the secondary link in the closing section. */
 @media(max-width:650px){.pricing-final .shell>div>a:not(.pricing-button){display:inline-flex;align-items:center;min-height:44px}}
-@media(prefers-reduced-motion:reduce){.billing-switch button{transition:none}}
 
 /* The paper layer for .pricing-page, moved from atmosphere.css (2026-12-14) so this page's sheet carries it. It sits after this sheet's
    own rules, where atmosphere.css used to load, so the same rules win as when every page loaded every sheet. Its header rules follow
@@ -103,7 +102,7 @@ html:has(.pricing-page) body{background:transparent}
  min-height:100vh;background:var(--site-paper)}
 .pricing-page :is(h1,h2){text-wrap:balance;font-synthesis:none}
 .pricing-page h3{font-weight:400}
-html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body .pricing-page .pricing-card.is-accent .pricing-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body .pricing-page .pricing-card.is-accent .pricing-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none}
 @media(hover:hover){
  html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):hover,html body .pricing-page .pricing-card.is-accent .pricing-button:hover{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}
 }
@@ -123,8 +122,8 @@ html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.s
 .pricing-page .site-nav{height:88px}
 .pricing-page .site-brandmark{width:28px;height:28px}
 .pricing-page .site-nav-links{gap:32px;font-size:16px}
-.pricing-page .site-nav-links a{color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.pricing-page .site-nav-links a{color:var(--site-muted)}
+@media(hover:hover){
  .pricing-page .site-nav-links a:hover{color:var(--site-ink)}
 }
 .pricing-page .site-nav-links a[aria-current=page]{color:var(--site-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
@@ -133,17 +132,14 @@ html body .pricing-page :is(.content-button,.paper-button,.site-footer-action,.s
 }
 .pricing-page .site-nav-end{display:flex;align-items:center;gap:8px}
 html body .pricing-page .site-nav-end :is(.site-connect,.site-language){min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--site-ink);font-size:16px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
+@media(hover:hover){
  html body .pricing-page .site-nav-end :is(.site-connect,.site-language):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 }
-html body .pricing-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
+html body .pricing-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none}
+@media(hover:hover){
  html body .pricing-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))):hover{background:var(--site-ink);color:var(--site-paper);text-decoration:none}
 }
 @media(max-width:650px){
  .pricing-page .site-nav{height:auto;padding-bottom:4px}
-}
-@media(prefers-reduced-motion:reduce){
- .pricing-page :is(.site-nav-links a,.site-nav-end>*){transition:none}
 }
 }

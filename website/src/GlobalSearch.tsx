@@ -16,6 +16,7 @@ import { loadSearchCollections, loadSearchFilters, loadSearchIndex } from './glo
 import { guides } from './guides-content';
 import { docsArticles } from './docs-articles';
 import { useSearchHistory } from './search-history';
+import { useLeave } from './leave';
 
 const m = {
   dialog: { zh: '搜索全站', en: 'Search the site' }, placeholder: { zh: '搜索素材、作者、平台、标签或指南', en: 'Search references, makers, platforms, tags or guides' },
@@ -46,6 +47,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
   const l = (k: keyof typeof m) => t(m[k], language), input = useRef<HTMLInputElement>(null), root = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
   const [value, setValue] = useState(''), query = useDeferredValue(value.trim()), [docs, setDocs] = useState<SearchDoc[] | null>(null), [failed, setFailed] = useState(false), [active, setActive] = useState(0);
   const [filters, setFilters] = useState<FilterDoc[]>([]), [sets, setSets] = useState<GuideDoc[]>([]);
+  const layer = useRef<HTMLDivElement>(null); useLeave(layer);
   const load = () => { setFailed(false); loadSearchIndex().then(setDocs, () => setFailed(true)); loadSearchFilters().then(setFilters, () => {}); loadSearchCollections().then(setSets, () => {}); };
   const history = useSearchHistory(), used = () => { history.add(query, true); };
   useEffect(load, []);
@@ -109,7 +111,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
   const id = (i: number) => `gs-option-${i}`, loading = !docs && !failed && Boolean(query);
   let index = -1;
   // Rendered on <body>, like the phone search sheet: a transformed ancestor would otherwise trap the fixed layer.
-  return createPortal(<div className="gs-layer content-page" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
+  return createPortal(<div ref={layer} className="gs-layer content-page" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div ref={root} className="gs-panel" role="dialog" aria-modal="true" aria-label={l('dialog')}>
       <div className="gs-field">
         <Glyph d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5"/>

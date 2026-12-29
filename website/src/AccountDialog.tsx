@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import type { Language } from './direction-engine';
 import { t, type Localized } from './i18n/localized';
 import { closeSignIn, dismissSignIn, deleteAccount, sendSignInLink, signInWithGoogle, signOut, useAccountState } from './account';
 import { localePath } from './i18n/locale-route';
 import { SignInButton } from './AccountSlot';
+import { useLeave } from './leave';
 // The sign-in dialog and the signed-in account menu (src/account.ts), loaded on demand by AccountSlot.tsx when accounts are on.
 const m = {
   title: { zh: '登录 Variant Design', en: 'Sign in to Variant Design' },
@@ -62,6 +63,7 @@ export function AccountDialog({ language }: { language: Language }) {
   </dialog>;
 }
 
+function Panel({ children }: { children: ReactNode }) { const ref = useRef<HTMLDivElement>(null); useLeave(ref); return <div ref={ref} className="site-account-panel">{children}</div>; }
 // A signed-in visitor's menu; signed out (or while the session loads) it is the plain sign-in button (AccountSlot.tsx).
 export function AccountMenu({ language }: { language: Language }) {
   const { account } = useAccountState();
@@ -83,13 +85,13 @@ export function AccountMenu({ language }: { language: Language }) {
     <button type="button" className="site-language site-account" aria-expanded={open} aria-haspopup="true" aria-label={`${l('account')}: ${u.email}`} onClick={() => setOpen(v => !v)}>
       {u.avatar ? <img src={u.avatar} alt="" width="24" height="24" referrerPolicy="no-referrer"/> : <span aria-hidden="true">{initial}</span>}
     </button>
-    {open && <div className="site-account-panel">
+    {open && <Panel>
       <p>{u.email}</p>
       <button type="button" onClick={() => { setOpen(false); void signOut(); }}>{l('signOut')}</button>
       {confirming
         ? <><p className="account-error">{l('removeNote')}</p><button type="button" className="account-danger" onClick={() => deleteAccount().then(() => setOpen(false), () => setError(l('removeFailed')))}>{l('confirm')}</button></>
         : <button type="button" onClick={() => setConfirming(true)}>{l('remove')}</button>}
       {error && <p role="alert" className="account-error">{error}</p>}
-    </div>}
+    </Panel>}
   </div>;
 }

@@ -14,7 +14,7 @@
 .connect-code{margin:0 0 8px;padding:12px 14px;border:1px solid var(--site-line);border-radius:12px;background:var(--fill-1);color:var(--site-ink);font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
 .connect-note{font-size:12px!important}
 .connect-copy{min-height:44px;padding:0 20px;border:1px solid var(--site-line);border-radius:999px;background:var(--fill-1);color:var(--site-ink);font-size:14px;cursor:pointer}
-.connect-copy:hover{background:var(--fill-2)}
+@media(hover:hover){:is(.connect-copy,.connect-agents button):hover{border-color:var(--site-ink)}}
 .connect-status{min-height:1.6em;margin:12px 0 0!important;color:var(--site-ink)!important}
 .connect-foot{margin:8px 0 0!important;padding-top:16px;border-top:1px solid var(--site-line);font-size:12px!important;overflow-wrap:anywhere}
 .connect-foot a,.connect-foot .account-link{color:var(--site-ink)}

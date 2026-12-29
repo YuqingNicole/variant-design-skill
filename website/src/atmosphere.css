@@ -15,16 +15,16 @@ html:has(.content-page) body{background:transparent}
 .content-page .site-nav{height:88px}
 .content-page .site-brandmark{width:28px;height:28px}
 .content-page .site-nav-links{gap:32px;font-size:16px}
-.content-page .site-nav-links a{color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page .site-nav-links a:hover{color:var(--site-ink)}}
+.content-page .site-nav-links a{color:var(--site-muted)}
+@media(hover:hover){.content-page .site-nav-links a:hover{color:var(--site-ink)}}
 .content-page .site-nav-links a[aria-current=page]{color:var(--site-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
 @media(min-width:651px){.content-page .site-wordmark{font-family:var(--font-display);font-size:24px;font-weight:400;letter-spacing:-.01em}}
 .content-page .site-nav-end{display:flex;align-items:center;gap:8px}
 /* Connect and the language switch are text; Sign in is the single outlined pill. Without accounts, Connect takes the outline. */
 html body .content-page .site-nav-end :is(.site-connect,.site-language){min-height:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--site-ink);font-size:16px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){html body .content-page .site-nav-end :is(.site-connect,.site-language):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
-html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))):hover{background:var(--site-ink);color:var(--site-paper);text-decoration:none}}
+@media(hover:hover){html body .content-page .site-nav-end :is(.site-connect,.site-language):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}}
+html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))){padding:0 22px;border:1.5px solid var(--site-ink);font-weight:500;text-decoration:none}
+@media(hover:hover){html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~:is(.site-account,.site-account-menu)))):hover{background:var(--site-ink);color:var(--site-paper);text-decoration:none}}
 
 /* Between the phone's tab bar and a full desktop the row has less room than its parts need (English more than Chinese): first the
    search box becomes its icon and the links move closer, then the links take a row of their own. The parts keep their names. */
@@ -40,7 +40,7 @@ html body .content-page .site-nav-end :is(.site-account,.site-connect:not(:has(~
 /* Primary actions are outlined pills that fill with ink on hover; no shadow, no glow (the shadow budget is now zero). The extra
    weight beats the 3-class shared finish in site-system.css and the pages' own button colours. */
 html body .content-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button),html body .content-page .pricing-card.is-accent .pricing-button{
- display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;background:transparent;color:var(--site-ink)!important;font-size:16px;font-weight:500;box-shadow:none;transform:none}
 /* Hover fills only where a pointer can hover. Pressing fills on every device, including touch, where :hover never applies.
    Both are colour changes, so they stay under reduced motion (docs/design-system.md 第 6 节). */
 @media(hover:hover){html body .content-page :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-button):hover,html body .content-page .pricing-card.is-accent .pricing-button:hover{background:var(--site-ink);color:var(--site-paper)!important;box-shadow:none;transform:none}}
@@ -65,8 +65,8 @@ html body .content-page :is(.content-button,.paper-button,.site-footer-action,.s
    open list the same paper; other browsers keep their native list. */
 .content-page select{appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--site-ink);
  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
- border:1px solid var(--site-line);padding-right:40px;transition:border-color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page select:hover{border-color:var(--site-ink)}}
+ border:1px solid var(--site-line);padding-right:40px}
+@media(hover:hover){.content-page select:hover{border-color:var(--site-ink)}}
 .content-page .submission-fields select{min-height:48px;padding-inline:var(--space-3) 40px;border-radius:var(--radius-control)}
 .content-page .insp-bar select{padding-inline:var(--space-4) 36px;background-position:right 13px center}
 @supports (appearance:base-select){
@@ -77,11 +77,10 @@ html body .content-page :is(.content-button,.paper-button,.site-footer-action,.s
  .content-page .submission-fields select{padding-inline:var(--space-3)}
  .content-page select::picker(select){margin-top:6px;padding:6px;border:1px solid var(--site-line);border-radius:6px;background:var(--site-paper)}
  .content-page select option{padding:8px 12px;border-radius:4px;color:var(--site-ink)}
- @media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page select option:hover{background:var(--site-surface)}}
+ @media(hover:hover){.content-page select option:hover{background:var(--site-surface)}}
  .content-page select option:checked{background:var(--site-surface);font-weight:500}
  .content-page select option::checkmark{display:none}
 }
-@media(prefers-reduced-motion:reduce){.content-page select,.content-page :is(.site-nav-links a,.site-nav-end>*){transition:none}}
 
 /* Dark: ink paper with paper-coloured type. Only the tokens change (docs/design-system.md §2 and §12.6), so rules stay put. */
 @media(prefers-color-scheme:dark){

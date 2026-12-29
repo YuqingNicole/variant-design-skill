@@ -50,7 +50,8 @@ test('the install page reads like an article: one left edge, the article sizes, 
 // Small items (docs/design-system.md 12.25).
 test('the selected tab on the videos page and the changelog is a line, not a block, and /about keeps the footer gap',async({page})=>{
  for(const [route,tab] of [['/browse/videos','.insp-types'],['/changelog','.changelog-filters']]){
-  await page.goto(route);await hydrated(page);const s=await page.locator(`${tab} button[aria-pressed=true]`).evaluate(b=>{const c=getComputedStyle(b);return[c.backgroundColor,c.borderBottomColor===c.color]});expect(s,route).toEqual(['rgba(0, 0, 0, 0)',true]);
+  await page.goto(route);await hydrated(page);const s=await page.locator(`${tab} button[aria-pressed=true]`).evaluate(b=>{const row=b.parentElement,l=getComputedStyle(row,'::after'),r=b.getBoundingClientRect();return[getComputedStyle(b).backgroundColor,l.backgroundColor===getComputedStyle(b).color,Math.abs(parseFloat(l.left)-(r.left-row.getBoundingClientRect().left-row.clientLeft))<1&&Math.abs(parseFloat(l.width)-r.width)<1]});
+  expect(s,`${route}: one line under the chosen tab, as wide as it`).toEqual(['rgba(0, 0, 0, 0)',true,true]);
  }
  for(const route of ['/docs','/about']){await page.goto(route);await hydrated(page);expect(await page.locator('.site-footer-pitch').evaluate(p=>p.getBoundingClientRect().top-document.querySelector('.site-footer-brand').getBoundingClientRect().bottom),route).toBeCloseTo(24,0)}
 });
@@ -496,14 +497,16 @@ test('the header Connect button opens a dialog with the install command for Clau
  await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
  // The chosen agent is filled with ink: the pages' own pressed-button rule (content-pages.css) must not override it.
  const pressed=()=>dialog.locator('.connect-agents button[aria-pressed=true]').evaluate(b=>[getComputedStyle(b).backgroundColor,getComputedStyle(b).color]);
- expect(await pressed()).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
+ await expect.poll(pressed).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
  await expect(dialog.locator('.connect-code').first()).toContainText('claude plugin marketplace add YuqingNicole/variant-design-skill');await expect(dialog.locator('.connect-code').first()).toContainText('claude plugin install variant-design@variant-design');
  await dialog.getByRole('button',{name:'Codex'}).click();await expect(dialog.locator('.connect-code').first()).toContainText('git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design');
- expect(await pressed()).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
+ await expect.poll(pressed).toEqual(['rgb(29, 31, 35)','rgb(246, 243, 236)']);
  await dialog.locator('.connect-copy').first().click();await expect(dialog.locator('.connect-status')).toHaveText('Copied: Codex');
  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('git clone https://github.com/YuqingNicole/variant-design-skill.git ~/.codex/skills/variant-design');
  await expect(dialog.locator('.connect-foot')).toContainText('https://variantdesign.xyz/install/agent.md');await expect(dialog.locator('.connect-foot a')).toHaveAttribute('href','/docs/install');
- await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ await page.keyboard.press('Escape');await expect(dialog).toBeHidden();await expect(page.locator('.site-connect')).toBeFocused();
+ // It opens fresh each time: the agent chosen before is not remembered.
+ await page.locator('.site-connect').click();await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
  await page.goto('/zh');await hydrated(page);await page.locator('.site-connect').click();
  await expect(page.locator('dialog.connect-dialog h2')).toHaveText('接入技能');await expect(page.locator('.connect-foot a')).toHaveAttribute('href','/zh/docs/install');
 });
@@ -888,7 +891,7 @@ test('an article reads down one left edge with its title above its sections, in 
       if (phone) {
         await expect(contents.locator('a').first()).toBeHidden(); await contents.locator('summary').click();
         const link = contents.locator('a').last(), hash = await link.getAttribute('href');
-        expect(await link.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+        await expect.poll(() => link.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
         await link.click(); await expect(page.locator(hash)).toBeInViewport();
       }
       await expect(page.locator('.article-crumb a')).toHaveAttribute('href', base);
@@ -1301,12 +1304,12 @@ test('public pages load none of the Lab stylesheets, and the Lab pages still get
 });
 
 test('every stylesheet rule sits in a declared cascade layer, in the declared order', async ({ page }) => {
-  // index.html declares base, site, lab, page before any sheet, so a sheet that arrives late with a page chunk still lands where it belongs.
+  // index.html declares base, site, lab, page, motion before any sheet, so a sheet that arrives late with a page chunk still lands where it belongs.
   await page.goto('/about'); await page.waitForLoadState('networkidle');
   const layers = await page.evaluate(() => { const names = new Set(); const walk = rules => { for (const r of rules) { if (r instanceof CSSLayerBlockRule) names.add(r.name); if (r.cssRules && !(r instanceof CSSLayerBlockRule)) walk(r.cssRules); } };
     for (const s of document.styleSheets) { try { walk(s.cssRules); } catch {} } return [...names]; });
-  expect(layers.sort()).toEqual(['base', 'lab', 'page', 'site']);
-  expect(await page.evaluate(() => [...document.querySelectorAll('style')].some(s => s.textContent.trim() === '@layer base, site, lab, page;'))).toBe(true);
+  expect(layers.sort()).toEqual(['base', 'lab', 'motion', 'page', 'site']);
+  expect(await page.evaluate(() => [...document.querySelectorAll('style')].some(s => s.textContent.trim() === '@layer base, site, lab, page, motion;'))).toBe(true);
 });
 
 test('the home page fetches only the Newsreader core and the headline italic, preloading the core', async ({ page, request }) => {
@@ -1554,30 +1557,29 @@ test('a tab is fetched as soon as the pointer or finger is on it, once', async (
  await expect(page.locator('link[rel=prefetch]')).toHaveCount(1);
 });
 
-test('feed motion stays inside the budget: 200ms card zoom, a fixed-width search box, hover only where hover exists', async ({page,browser})=>{
+test('feed motion stays inside the budget: a picture that gives without a zoom, a fixed-width search box, hover only where hover exists', async ({page,browser})=>{
  await page.goto('/zh/browse/design-motion');await hydrated(page);
- expect(await page.locator('.insp-card-open').first().evaluate(a=>{const c=a.querySelector('.insp-thumb,.insp-vcard-media');const s=getComputedStyle(c);return [s.transitionProperty,s.transitionDuration]})).toEqual(['transform','0.2s']);
+ expect(await page.locator('.insp-card-open').first().evaluate(a=>{const c=a.querySelector('.insp-thumb,.insp-vcard-media');const s=getComputedStyle(c);return [s.transitionProperty.includes('opacity'),s.transitionProperty.includes('scale'),s.transitionProperty.includes('transform'),parseFloat(s.transitionDuration)<=.2,s.transform]})).toEqual([true,true,false,true,'none']);
  const search=page.locator('.insp-search input'),width=await search.evaluate(e=>e.getBoundingClientRect().width);
  expect(await search.evaluate(e=>getComputedStyle(e).transitionProperty.includes('width'))).toBe(false);
  await search.focus();await search.fill('x');expect(await search.evaluate(e=>e.getBoundingClientRect().width)).toBe(width);
  await page.goto('/zh/cases');await hydrated(page);
  // Case pictures on paper do not zoom (docs/design-system.md §12.12): a pointer hover underlines the name instead; touch never does.
  const link=page.locator('.library-card a').first();await link.hover();
- await expect.poll(()=>link.locator('strong').evaluate(e=>getComputedStyle(e).textDecorationLine)).toBe('underline');
+ await expect.poll(()=>link.locator('strong').evaluate(e=>[getComputedStyle(e).textDecorationLine,getComputedStyle(e).textDecorationColor===getComputedStyle(e).color])).toEqual(['underline',true]);
  expect(await link.locator('img').first().evaluate(e=>getComputedStyle(e).transform)).toBe('none');
  const phone=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),p=await phone.newPage();
  await p.goto('/zh/cases');await hydrated(p);const tap=p.locator('.library-card a').first();await tap.hover();await p.waitForTimeout(400);
  expect(await tap.locator('strong').evaluate(e=>getComputedStyle(e).textDecorationLine)).toBe('none');await phone.close();
 });
 
-test('page crossfade is wired in, drops the shared card names while it runs, and stays off with reduced motion', async ({page,browser})=>{
- const watch=()=>{window.__vt={};addEventListener('pagereveal',e=>{if(!e.viewTransition)return;window.__vt.reveal=true;e.viewTransition.ready.then(()=>{const el=document.querySelector('.insp-card-open');window.__vt.cross=document.documentElement.classList.contains('vt-cross');window.__vt.name=el&&getComputedStyle(el).viewTransitionName});e.viewTransition.finished.then(()=>window.__vt.finished=true)})};
+test('page crossfade is wired in, holds the shared parts still while it runs, and stays off with reduced motion', async ({page,browser})=>{
+ const watch=()=>{window.__vt={};addEventListener('pagereveal',e=>{if(!e.viewTransition)return;window.__vt.reveal=true;e.viewTransition.ready.then(()=>{const el=document.querySelector('.insp-card-open');window.__vt.cross=document.documentElement.classList.contains('vt-cross');window.__vt.names=[el,...['.site-nav','.insp-bar'].map(s=>document.querySelector(s))].map(e=>e&&getComputedStyle(e).viewTransitionName)});e.viewTransition.finished.then(()=>window.__vt.finished=true)})};
  // Deterministic part: the opt-in rule and the listeners ship in the build.
  const dist=new URL('../website/dist/',import.meta.url),html=fs.readFileSync(new URL('index.html',dist),'utf8');
  for(const word of ['pageswap','pagereveal','vt-cross'])expect(html,`index.html mentions ${word}`).toContain(word);
  const css=fs.readdirSync(new URL('assets/',dist)).filter(f=>f.endsWith('.css')).map(f=>fs.readFileSync(new URL(`assets/${f}`,dist),'utf8')).join('\n');
  expect(css).toMatch(/prefers-reduced-motion:\s*no-preference\)\s*\{\s*@view-transition\s*\{\s*navigation:\s*auto/);
- expect(css).toContain('.vt-cross [style*=view-transition-name]');
  // A cross-document transition is best effort: a busy machine may skip it. Hold its details only when the browser really ran one.
  await page.addInitScript(watch);
  let seen=false;
@@ -1587,9 +1589,9 @@ test('page crossfade is wired in, drops the shared card names while it runs, and
   seen=await page.waitForFunction(()=>window.__vt.finished===true,null,{timeout:5000}).then(()=>true,()=>false);
  }
  if(seen){
-  expect(await page.evaluate(()=>({reveal:window.__vt.reveal,cross:window.__vt.cross,name:window.__vt.name}))).toEqual({reveal:true,cross:true,name:'none'});
-  // After the transition the cards get their shared names back, and the class is gone.
-  expect(await page.evaluate(()=>[document.documentElement.classList.contains('vt-cross'),getComputedStyle(document.querySelector('.insp-card-open')).viewTransitionName.startsWith('ref-')])).toEqual([false,true]);
+  expect(await page.evaluate(()=>({reveal:window.__vt.reveal,cross:window.__vt.cross,names:window.__vt.names}))).toEqual({reveal:true,cross:true,names:['none','nav','bar']});
+  // After the transition nothing on the page is named, and the class is gone.
+  expect(await page.evaluate(()=>[document.documentElement.classList.contains('vt-cross'),[...document.querySelectorAll('body *')].filter(e=>getComputedStyle(e).viewTransitionName!=='none').length])).toEqual([false,0]);
  }else test.info().annotations.push({type:'not observed',description:'the browser did not run a cross-document transition in three tries; only the build checks above ran'});
  // Reduced motion never starts a transition, so this holds on any machine.
  const calm=await browser.newContext({reducedMotion:'reduce'}),q=await calm.newPage();await q.addInitScript(watch);
@@ -1689,14 +1691,14 @@ test('motion tokens, tabs without a hover lift, a save button that answers with 
  // Saving a card: no keyframes to replay; the fill and the press are transitions that can reverse mid-way.
  const card=page.locator('.insp-card').first(),save=card.locator('.insp-card-save');await card.hover();
  const props=await save.evaluate(b=>({name:getComputedStyle(b).animationName,transition:getComputedStyle(b).transitionProperty}));
- expect(props.name).toBe('none');for(const p of ['background-color','color','transform'])expect(props.transition).toContain(p);
+ expect(props.name).toBe('none');for(const p of ['background-color','color','scale'])expect(props.transition).toContain(p);
  await save.click();await expect(save).toHaveAttribute('aria-pressed','true');expect(await save.evaluate(b=>getComputedStyle(b).animationName)).toBe('none');
- // Reduced motion: movement goes, opacity and colour feedback stay, and the dialog still fades in.
+ // Reduced motion: movement goes and colour feedback stays; the dialog is there at once.
  const calm=await browser.newContext({reducedMotion:'reduce'}),q=await calm.newPage();await q.goto('/zh/browse/design-motion');await hydrated(q);
  expect(await q.locator('.insp-card-meta').first().evaluate(m=>{const s=getComputedStyle(m);return [s.transitionProperty.includes('opacity'),s.transitionProperty.includes('transform'),parseFloat(s.transitionDuration)>0]})).toEqual([true,false,true]);
  expect(await q.locator('.insp-card-save').first().evaluate(b=>getComputedStyle(b).transitionProperty.includes('transform'))).toBe(false);
  await q.locator('.insp-card-open').first().click();await expect(q.getByRole('dialog')).toBeVisible();
- expect(await q.getByRole('dialog').evaluate(d=>getComputedStyle(d).animationName)).toBe('insp-fade');await calm.close();
+ expect(await q.getByRole('dialog').evaluate(d=>[getComputedStyle(d).opacity,parseFloat(getComputedStyle(d).transitionDuration)<.01])).toEqual(['1',true]);await calm.close();
 });
 
 test('the lab preview frame no longer animates layout properties', async ()=>{

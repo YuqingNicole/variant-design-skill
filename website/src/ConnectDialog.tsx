@@ -26,14 +26,14 @@ const m={
 } satisfies Record<string,Localized>;
 const agents=[{id:'claude',label:'Claude Code',command:claudeCommand},{id:'codex',label:'Codex',command:installCommand}] as const;
 
-export default function ConnectDialog({language,onClose}:{language:Language;onClose:()=>void}){
+export default function ConnectDialog({language}:{language:Language}){
  const ref=useRef<HTMLDialogElement>(null);
  const [agent,setAgent]=useState<(typeof agents)[number]['id']>('claude');
  const [notice,setNotice]=useState('');
  useEffect(()=>{const d=ref.current;if(d&&!d.open)d.showModal()},[]);
  const current=agents.find(a=>a.id===agent)!;
  async function copy(value:string,what:string){try{await navigator.clipboard.writeText(value);if(value===current.command)countEvent('copy_install_command');setNotice(`${t(m.copied,language)}: ${what}`)}catch{setNotice(t(m.manual,language))}}
- return <dialog ref={ref} className="connect-dialog" aria-labelledby="connect-title" onClose={onClose} onClick={e=>{if(e.target===ref.current)ref.current?.close()}}>
+ return <dialog ref={ref} className="connect-dialog" aria-labelledby="connect-title" onClick={e=>{if(e.target===ref.current)ref.current?.close()}}>
   <button type="button" className="account-close" onClick={()=>ref.current?.close()} aria-label={t(m.close,language)}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round"/></svg></button>
   <h2 id="connect-title">{t(m.title,language)}</h2>
   <p>{t(m.lead,language)}</p>
