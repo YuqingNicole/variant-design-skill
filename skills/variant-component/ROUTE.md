@@ -4,6 +4,8 @@
 
 When the component brief includes a Variant Design inspiration link or reference pack, apply `references/sources/inspiration-library.md` to that component's states only.
 
+Check each borrowed behavior and exclusion in the rendered component using `references/sources/reference-checks.md`.
+
 > Before generating code, load `skills/shared/code-output.md` for framework detection and `references/workflow/quality-baseline.md` for verification.
 >
 > For buttons, read the Button section of `references/ux/component-specs.md` before designing (variants, sizes, shape, label, derived states).

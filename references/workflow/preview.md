@@ -1,5 +1,7 @@
 # Preview and comparison
 
+When checking borrowed decisions on a running preview, use `references/sources/reference-checks.md` for each intended direction. Keep this evidence separate from delivery verification.
+
 Read this when building or reopening previews: after the first generation, after every edit, undo or selection, and for `open B` or `compare`.
 
 For a generated design-system preview, run `ds-check.mjs <generated.css> --used-by <preview.html>` before presenting it; pass existing brand files with `--brand <file>`. Its JSON separates checked contrast pairs, failures, unverified pairs and component-layer errors. Fix failures and unused tokens; resolve unverified pairs with rendered evidence or report the limitation. A zero-pair report is not contrast validation.

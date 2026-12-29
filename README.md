@@ -205,6 +205,8 @@ Paste a [library link](https://variantdesign.xyz/inspiration/linear-pricing), a 
 
 The helper searches a public index locally and reads individual editorial notes on demand. It sends no query text or pack notes to the library. Paste notes to work offline. The skill explains which decisions transfer and keeps reuse rights separate. See [library commands and pack format](references/sources/inspiration-library.md).
 
+Try “Understated and artistic, like an independent magazine.” Local search combines bilingual design concepts, reviewed labels and measured preview signals. The agent inspects the still when vision is available, then [checks the borrowed effect](references/sources/reference-checks.md) on desktop and mobile. Unobserved effects remain unverified.
+
 ### Start from a direction card
 
 The [direction library](https://variantdesign.xyz/) publishes each entry as a card at `/d/<slug>.json`: one brief and its A/B/C directions with what each optimizes, trades off and fits. Point the skill at a card to make your own A/B/C from it:

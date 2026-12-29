@@ -81,3 +81,24 @@ test('invalid, restricted, missing and mismatched records fail closed',async t=>
   t.mock.method(globalThis,'fetch',async()=>Response.json({...item,locale:'en'}));
   await assert.rejects(main(['get','demo','--language','zh']),/language/);
 });
+
+test('semantic mode crosses languages, explains matches and honors simple exclusions',async t=>{
+  const items=[
+    {id:'one',name:'One',tags:['Editorial','Minimal','Culture and arts'],summary:'A',application:'B'},
+    {id:'two',name:'Two',tags:['Editorial','Dark'],summary:'A',application:'B'},
+    {id:'three',name:'Three',tags:[],signals:{meanLuma:40},summary:'A',application:'B'}
+  ];
+  const results=search({items,locale:'en'},'克制、有艺术感、像一本独立杂志，不要深色',5,'semantic');
+  assert.deepEqual(results.map(r=>r.id),['one']);
+  assert.deepEqual(results[0].matches,[]);
+  assert.deepEqual(results[0].concepts.sort(),['artistic','editorial','quiet']);
+  assert.deepEqual(search({items,locale:'en'},'杂志',5,'keyword'),[]);
+  assert.equal(search({items,locale:'en'},'暗色',5,'semantic')[1].id,'three');
+  await assert.rejects(main(['search','定价页','--dir',library(t),'--mode','bad']),/search mode/);
+});
+
+test('old feeds, diagrams and malformed stills cannot invent visual evidence',()=>{
+  assert.deepEqual(adapt(item,'demo').note.visual,{kind:'unavailable'});
+  assert.deepEqual(adapt({...item,visual:{kind:'diagram',width:2}},'demo').note.visual,{kind:'diagram'});
+  assert.throws(()=>adapt({...item,visual:{kind:'site-capture',palette:[]}},'demo'),/measurements/);
+});
