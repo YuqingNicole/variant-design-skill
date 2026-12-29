@@ -1840,15 +1840,17 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
 // references almost daily and merge on green CI, so a fixed total would fail on content: `code` is the page's own fixed share, and
 // each reference in the sections the page may load, and in the library-wide lists, adds a small allowance. A page that starts to
 // load another section, or code it did not need, goes over. Measured 2026-12-29 at 543 references (both languages alike):
-// /collections 567.9, /browse/web 243.2, /inspiration/linear 259.8, /docs 155.3 (CI's gzip adds about 1%); the lines are 5–9% above.
+// /browse/web 243.2, /inspiration/linear 259.8 (CI's gzip adds about 1%); the lines are 5–9% above. The collections index, the docs
+// index and the articles load no library data and no other article (same day; /collections was 567.9 and /docs 155.3), so theirs are fixed.
 // Videos are on none of these pages: their data loads for the signed-in owner only (#557).
 // When a page gets lighter, lower its line in the same change.
 const perReference={web:.62,interface:.62,'design-motion':.78}; // a full record in its section's chunk
 const scriptBudgets={
- '/collections':{code:190,sections:Object.keys(perReference),shared:.12}, // `shared`: the index, topic facets and Chinese titles, per library reference
- '/browse/web':{code:115,sections:['web'],shared:.072},
+ '/collections':{code:127,sections:[],shared:0},
+ '/browse/web':{code:115,sections:['web'],shared:.072}, // `shared`: the library-wide lists, per reference
  '/inspiration/linear':{code:115,sections:['web'],shared:.102}, // plus the detail's media list
- '/docs':{code:150,sections:[],shared:.024},
+ '/docs':{code:101,sections:[],shared:0},
+ '/guides/compare-design-directions':{code:101,sections:[],shared:0},
 };
 for(const [path,{code,sections,shared}] of Object.entries(scriptBudgets))test(`script budget: ${path} in both languages`,async({browser},info)=>{
  const limit=code+libraryCounts.total*shared+sections.reduce((kb,id)=>kb+libraryCounts.by(id)*perReference[id],0);
