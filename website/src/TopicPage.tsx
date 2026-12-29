@@ -10,10 +10,13 @@ import { referenceOf, subscribe, snapshot } from './reference-library';
 import { locales } from './i18n/locales';
 import { titleOf } from './title-zh';
 import { TopicDiagram } from './TopicDiagram';
-import { guides } from './guides-content';
-import { docsArticles } from './docs-articles';
+import { titles as guideTitles } from 'virtual:articles/titles';
 import { examplesTitle } from './collections';
-import type { Topic } from './topics';
+import { topicBySlug, type Topic } from './topics';
+// A decision topic shares the /collections address space (CollectionPage.tsx asks here for a slug that names no collection). Production
+// shows only one a person marked ready (the prerender has already refused a ready topic that fails the gate, so the status is enough
+// here); previews show drafts too.
+export const shownTopic = (slug: string) => { const topic = topicBySlug(slug); return topic && (showDrafts || topic.status === 'ready') ? topic : undefined; };
 const m = {
   draft: { zh: '预览：这一页是初稿，正式站不会显示，也不会被搜索引擎收录。', en: 'Preview: this page is a draft. The live site does not show it and search engines do not index it.' },
   intent: { zh: '这一页帮你决定', en: 'The decision' }, approaches: { zh: '有哪几种做法', en: 'The approaches' }, examples: { zh: '案例', en: 'Examples' },
@@ -24,7 +27,6 @@ const m = {
   copy: { zh: '复制需求', en: 'Copy brief' }, copied: { zh: '已复制', en: 'Copied' }, copyFailed: { zh: '无法访问剪贴板，请选中上面的文字手动复制。', en: 'Clipboard unavailable. Select the text above and copy it by hand.' },
   guides: { zh: '相关指南', en: 'Related guides' },
 } satisfies Record<string, Localized>;
-const guideTitles = new Map<string, Localized>([...guides.map(g => [`/guides/${g.slug}`, g.title] as const), ...docsArticles.map(g => [`${g.base ?? '/docs'}/${g.slug}`, g.title] as const)]);
 const count = { zh: (n: number) => `${n} 个案例`, en: (n: number) => `${n} ${n === 1 ? 'example' : 'examples'}` };
 
 export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
@@ -51,6 +53,6 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
         <tbody>{topic.comparison.rows.map(row => <tr key={row.id}><th scope="row"><a href={localePath(`/inspiration/${row.id}`, language)}>{nameOf(row.id)}</a></th>{topic.comparison.columns.map(col => <td key={col.key}>{c(row.cells[col.key])}</td>)}</tr>)}</tbody></table></div></section>
     <section className="site-shell topic-section"><h2>{l('brief')}</h2><p className="topic-note">{l('briefNote')}</p>
       <pre className="guide-code topic-brief">{brief}</pre><button type="button" className="topic-copy" onClick={copy}>{l('copy')}</button><p className="topic-notice" role="status" aria-live="polite">{notice}</p></section>
-    {topic.guides.length > 0 && <section className="site-shell topic-section collection-yours"><h2>{l('guides')}</h2><ul className="topic-guides">{topic.guides.map(g => { const title = guideTitles.get(g); return title ? <li key={g}><a href={localePath(g, language)}>{t(title, language)}</a></li> : null; })}</ul></section>}
+    {topic.guides.length > 0 && <section className="site-shell topic-section collection-yours"><h2>{l('guides')}</h2><ul className="topic-guides">{topic.guides.map(g => { const title = guideTitles[g]; return title ? <li key={g}><a href={localePath(g, language)}>{t(title, language)}</a></li> : null; })}</ul></section>}
     <SiteFooter language={language}/></main>;
 }

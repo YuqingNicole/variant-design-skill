@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { sized } from './image-proxy';
+import type { YouTubeVideo } from './youtube-video';
+export { isYouTube, type YouTubeVideo } from './youtube-video';
 // A YouTube video in the library. The video is not hosted here: the cards show our copy of YouTube's thumbnail
 // (`cover`, set at build time; without one, i.ytimg.com's own), and the player
 // (youtube-nocookie.com, YouTubePlayer.tsx) loads only when the visitor presses play, so opening a reference sends nothing to YouTube (or, without our copy, only the picture's request).
-export type YouTubeVideo={platform:'youtube';id:string;channel:string;channelUrl:string|null;date?:string;seconds?:number;cover?:string};
-export const isYouTube=(value:unknown):value is YouTubeVideo=>Boolean(value&&typeof value==='object'&&(value as YouTubeVideo).platform==='youtube'&&typeof (value as YouTubeVideo).id==='string');
 // mqdefault is 16:9 with no black bars; maxresdefault exists only for HD uploads, so the detail falls back to it.
 export const youtubeThumb=(id:string,size:'mqdefault'|'maxresdefault'|'hqdefault'='mqdefault')=>`https://i.ytimg.com/vi/${id}/${size}.jpg`;
 // A video added by address alone has no recorded length; the badge and the length are then left out.

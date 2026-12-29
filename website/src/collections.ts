@@ -7,7 +7,7 @@ import type { FacetName, ReferenceFacets } from './reference-facets';
 import { sectionOf } from './inspiration-sections';
 import { curatedOrder, type Ranked } from './curated-order';
 import type { Translations } from './i18n/translations';
-import { branded } from './page-meta';
+import { branded } from './title-width';
 type Copy = { zh: string; en: string };
 // `section` narrows a collection to one library section (inspiration-sections.ts), e.g. sites only for a "websites" page.
 // `cover` is the work whose picture stands for the collection on the index, chosen by eye: a wide picture that shows the work,

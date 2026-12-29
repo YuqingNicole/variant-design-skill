@@ -588,7 +588,7 @@
 
 ### 12.23 文章和指南：一条左边缘，一种读法（2026-12-27）
 
-范围：`/docs/<文章>` 和 `/guides/<指南>`，共用 `GuidesPage.tsx`；样式是 `content-pages.css` 里的 `.article`。安装页（`/docs/install`，`DocsGuide.tsx`）2026-12-27 起也用这种读法，见 12.25；更新记录仍用 `.docs-layout`，页顶和页尾见 12.26。
+范围：`/docs/<文章>` 和 `/guides/<指南>`，共用 `GuidesPage.tsx`，每页只下载自己的正文（`scripts/articles-split.mjs`）；样式是 `content-pages.css` 里的 `.article`。安装页（`/docs/install`，`DocsGuide.tsx`）2026-12-27 起也用这种读法，见 12.25；更新记录仍用 `.docs-layout`，页顶和页尾见 12.26。
 
 - **页顶**：面包屑（所在目录 / 发布日期，13px）、标题、一段回答，上方约 24px。标题 48px 字重 200，手机 32px。
 - **左边缘**：面包屑、标题、回答、章节标题和正文的 x 相同。目录在正文左边一栏，滚动时停在顶部。位置在 12.27 改为正文居中。
@@ -602,7 +602,7 @@
 
 ### 12.24 合集：完整的图，完整的一句话（2026-12-27）
 
-范围：`/collections` 和 `/collections/<合集>`（`CollectionPage.tsx`，样式 `collections.css`，挑选逻辑 `collection-cards.ts`，都不进首页脚本；样式表随共用样式加载）。设计决策页（`TopicPage.tsx`）没有改。
+范围：`/collections`（`CollectionsIndex.tsx`）和 `/collections/<合集>`（`CollectionPage.tsx`），共用的封面和样式 `collections.css` 在 `CollectionParts.tsx`，挑选逻辑在 `collection-cards.ts`，都不进首页脚本。索引页的封面和数量在构建时算好（`scripts/inspiration-split.mjs` 的 `collectionIndex`），不下载作品库。设计决策页（`TopicPage.tsx`）没有改。
 
 - **页顶**：面包屑（灵感 / 设计合集）、标题 48px（手机 32px）、一段导语（16px 墨色，手机上也完整显示，不再有「展开」）；右栏 13px 写条数和收录标准。上方约 24px。
 - **合集名称栏**：仍然吸顶、可横向滚动，当前项居中。哪一侧还有名称，哪一侧就淡出 72px；桌面右端固定一个「查看全部 N 个」，跳到页尾的完整列表，因为鼠标不方便横向滚动。手机不显示它。

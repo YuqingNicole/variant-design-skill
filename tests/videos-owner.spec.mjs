@@ -74,6 +74,9 @@ test('the owner has Videos everywhere it was: pages, wheel, search, collections,
   await page.locator('.site-jump').click(); await expect(page.locator('.jump-ring a')).toHaveCount(6); await expect(page.locator('.jump-ring a[href="/zh/browse/videos"]')).toHaveAttribute('aria-label', new RegExp(`${videos.length} 条参考`)); await page.keyboard.press('Escape');
   await page.keyboard.press('ControlOrMeta+k'); await page.locator('.gs-field input').fill(video.name); await expect(page.locator(`.gs-option[href="/zh/inspiration/${video.id}"]`)).toHaveCount(1); await page.keyboard.press('Escape');
   const member = videos.find(v => v.id === 'x-agonyframe-619743') ?? video; await page.goto('/zh/collections/playful-design'); await ready(page); await expect(page.locator(`.collection-card[href="/zh/inspiration/${member.id}"]`)).toHaveCount(1);
+  // The index counts them too (its numbers are worked out at build time, one set for visitors and one for the owner).
+  const total = await page.locator('.collection-works .collection-card').count(), card = page.locator('.collection-card[href="/zh/collections/playful-design"] small');
+  await page.goto('/zh/collections'); await ready(page); await expect(card).toHaveText(new RegExp(`^${total} 条参考`));
   await page.goto(`/inspiration/${video.id}`); await ready(page); await expect(page.locator('.insp-page-detail h1')).toBeVisible();
   await page.goto('/inspiration/no-such-reference'); await expect(page.locator('h1')).toHaveText('Not found');
   await page.goto('/browse/videos'); await expect(page.locator('.insp-own .insp-card').first()).toBeVisible();

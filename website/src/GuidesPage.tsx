@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { Language } from './direction-engine';
 import { SiteHeader, SiteFooter } from './SiteChrome';
-import { guides, guideRoute, guideTitle, hubMeta } from './guides-content';
-import { docsArticles } from './docs-articles';
-import { branded } from './page-meta';
+import { guideListed, guideRoute, guideTitle, hubMeta, type GuideCard, type GuidePart } from './guide-meta';
+import { branded } from './title-width';
+import { loadArticle, loadList } from 'virtual:articles/loader';
 import { t, type Localized } from './i18n/localized';
 import './content-pages.css';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
-import { isDraft, showDrafts } from './i18n/translations';
+import { showDrafts } from './i18n/translations';
 import { linkShown } from './case-visibility';
 
 const m = {
@@ -37,13 +37,16 @@ const hub = {
   changelogBody: { zh: '技能和网站的改动按版本分组，标出当前版本和日期。', en: 'Skill and website changes grouped by version, with the current version and dates.' },
 } satisfies Record<string, Localized>;
 
-export function GuidesPage({ slug, base = '/guides' }: { slug?: string; base?: '/guides' | '/docs' }) {
-  const language = useLocale();
-  const pool = base === '/docs' ? docsArticles : guides;
-  const visible = pool.filter(g => showDrafts || !isDraft(g, language));
-  const guide = visible.find(g => g.slug === slug), known = !slug || !!guide;
-  // The pages after this one in its own list, starting over at the end.
-  const at = guide ? visible.indexOf(guide) : 0, next = [...visible.slice(at + 1), ...visible.slice(0, at)].slice(0, 2);
+type Base = '/guides' | '/docs';
+// The page for an address: an article's own file (scripts/articles-split.mjs), or the index's titles and summaries.
+export async function guidesPage(base: Base, slug?: string) {
+  const pool = base === '/docs' ? 'docs' : 'guides';
+  return slug ? <GuidesPage base={base} slug={slug} part={await loadArticle(pool, slug)}/> : <GuidesPage base={base} list={await loadList(pool)}/>;
+}
+export function GuidesPage({ slug, base = '/guides', part, list = [] }: { slug?: string; base?: Base; part?: GuidePart; list?: GuideCard[] }) {
+  const language = useLocale(), visible = list.filter(g => guideListed(g, language, showDrafts));
+  // The two pages after this one in its own list; none when this language does not publish it.
+  const next = part?.next[language] ?? [], guide = part?.next[language] ? part.guide : undefined, known = !slug || !!guide;
   const contents = guide?.sections.map(s => <a key={s.id} href={`#${s.id}`}>{t(s.heading, language)}</a>);
   const title = guide ? t(guide.title, language) : t(known ? (base === '/docs' ? hub.title : m.title) : m.missing, language);
   const docTitle = guide ? guideTitle(guide, language) : branded(known ? hubMeta[base].title[language] : title);

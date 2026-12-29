@@ -303,6 +303,6 @@ test('a prerendered About or Pricing page links the stylesheets its chunk brings
   const html = withStyles('<head>\n    <link rel="stylesheet" crossorigin href="/assets/main.css">\n  </head>', styles);
   assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]), styles);
   assert.throws(() => moduleStyles(manifest, 'src/pricing.tsx'), /not in the build manifest/);
-  assert.deepEqual(Object.keys(routeModules).sort(), ['/about', '/collections', '/pricing']);
-  assert.deepEqual(['/zh/collections/still-life', '/collections', '/zh/pricing', '/zh', '/collections-old'].map(routeModule), ['src/CollectionPage.tsx', 'src/CollectionPage.tsx', 'src/pricing.tsx', undefined, undefined]);
+  assert.deepEqual(Object.keys(routeModules).sort(), ['/about', '/collections', '/collections/', '/pricing']);
+  assert.deepEqual(['/zh/collections/still-life', '/collections', '/zh/pricing', '/zh', '/collections-old'].map(routeModule), ['src/CollectionPage.tsx', 'src/CollectionsIndex.tsx', 'src/pricing.tsx', undefined, undefined]);
 });

@@ -3,7 +3,7 @@
 // Every claim here must trace to a file in this repository (a reference, a script, or a dated record in docs/research/ or CHANGELOG.md).
 // The English of the first four was reviewed against the repository files on 2026-11-10, so they ship in both languages.
 // The English of the Codex article and of the lessons, premium and recheck articles is unreviewed and marked draft: production leaves that English page out until someone reviews it.
-import type { Guide } from './guides-content';
+import type { Guide } from './guide-meta';
 import { installCommand, prompts, repository } from './docs-content';
 
 const blob = `${repository}/blob/master`;

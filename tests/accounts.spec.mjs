@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createServer} from 'vite';
+import {articlesPlugin} from '../website/scripts/articles-split.mjs';
 import {inspirationPlugin} from '../website/scripts/inspiration-split.mjs';
 // Accounts on (src/account.ts): the inspiration page built with a Supabase project configured, against a stand-in for
 // @supabase/supabase-js that keeps its session and its tables in localStorage (reference_packs in 'fake-db', any other table in
@@ -44,9 +45,9 @@ test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,forc
  fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"><style>@layer base, site, lab, page;</style></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');
  fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {SponsorPage} from './src/SponsorPage';import {SkillsPage} from './src/SkillsPage';import {PrivacyPage} from './src/PrivacyPage';import {SubmitPage} from './src/SubmitPage';import {LibraryPage} from './src/LibraryPage';import {FeedbackButton} from './src/FeedbackButton';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);
 // Pages with header rules in their own sheets load only on their route, as in src/main.tsx.
-const own=p.route==='/about'?await import('./src/PaperLanding').then(m=><m.PaperLanding/>):p.route==='/pricing'?await import('./src/pricing').then(m=><m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>):p.route==='/docs'?await import('./src/GuidesPage').then(m=><m.GuidesPage base="/docs"/>):p.route==='/browse/design-motion'?<InspirationPage section="design-motion"/>:null;
+const own=p.route==='/about'?await import('./src/PaperLanding').then(m=><m.PaperLanding/>):p.route==='/pricing'?await import('./src/pricing').then(m=><m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>):p.route==='/docs'?await import('./src/GuidesPage').then(m=>m.guidesPage('/docs')):p.route==='/browse/design-motion'?<InspirationPage section="design-motion"/>:null;
 createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{own??(p.route==='/sponsor'?<SponsorPage/>:p.route==='/skills'?<SkillsPage/>:p.route==='/privacy'?<PrivacyPage/>:p.route==='/submit'?<SubmitPage/>:p.route==='/nope-xyz'?<LibraryPage view={{kind:'entry',slug:''}}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>)}<FeedbackButton/></LocaleProvider>);`);
- server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin()],esbuild:{jsx:'automatic'},resolve:{alias:{'@supabase/supabase-js':path.join(dir,'fake-supabase.js')}},
+ server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin(),articlesPlugin()],esbuild:{jsx:'automatic'},resolve:{alias:{'@supabase/supabase-js':path.join(dir,'fake-supabase.js')}},
   define:{__SHOW_TRANSLATION_DRAFTS__:'true',__SHOW_CASES__:'true',__BUILD_YEAR__:String(new Date().getUTCFullYear()),__SUPABASE__:JSON.stringify({url:'https://fake.supabase.test',key:'public-anon-key'})},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});
  await server.listen();base=`http://127.0.0.1:${server.httpServer.address().port}`;
 });

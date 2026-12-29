@@ -4,6 +4,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { variantApiPlugin } from "./server/api-handler.mjs";
 import { contentPlugin } from "./scripts/content.mjs";
+import { articlesPlugin } from "./scripts/articles-split.mjs";
 import { inspirationPlugin } from "./scripts/inspiration-split.mjs";
 import { parseChangelog, releaseId } from "./src/changelog";
 
@@ -51,7 +52,7 @@ export default defineConfig(({ mode, command }) => {
     if (env[key]) process.env[key] = env[key];
   }
   return {
-    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), preloadFonts(), versionFile()],
+    plugins: [react(), variantApiPlugin(), contentPlugin(), inspirationPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), articlesPlugin({ showDrafts: process.env.VERCEL_ENV !== 'production' }), preloadFonts(), versionFile()],
     // RFC-005 §3.5: draft translations stay out of production and show everywhere else.
     define: { __SHOW_TRANSLATION_DRAFTS__: JSON.stringify(process.env.VERCEL_ENV !== 'production'), __SHOW_CASES__: JSON.stringify(process.env.VERCEL_ENV !== 'production'),
       // Anonymous event counts (src/tally.ts): only in the build Vercel makes for production, never in development, CI or a preview.

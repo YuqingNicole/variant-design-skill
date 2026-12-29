@@ -64,6 +64,8 @@ let cardsLoading:Promise<void>|undefined;
 // A card's preview is only its picture (scripts/inspiration-split.mjs), so it never replaces one a full record brought.
 // Without the index, the cards bring the home's rows and summary first; a failed fetch falls back to the index.
 export const useCards=(locale:Locale)=>cardsLoading??=loadCards(locale).then(part=>{const summary=(part as {summary?:HomeSummary|null}).summary;if(summary&&!ready){homeSummary=summary;references=[...summary.first,...authorizedReferences];rows=new Map(references.map(r=>[r.id,r]))}for(const c of part.items as unknown as Card[]){const row=rows.get(c.id);if(row)cards.set(c.id,{...row,...c});if(store.has(c.id))continue;if(part.previews[c.id])previews[c.id]=part.previews[c.id];if(part.media[c.id])media[c.id]=part.media[c.id]}told()},()=>{cardsLoading=undefined;return loadIndex().catch(()=>{})});
+// Pictures for a page that draws works it carries itself (CollectionsIndex.tsx); a loaded record's own are never replaced.
+export const lendPictures=(part:{previews:Record<string,Preview>;media:Record<string,XMedia>})=>{for(const [id,p] of Object.entries(part.previews))previews[id]??=p;for(const [id,m] of Object.entries(part.media))media[id]??=m};
 export const previewOf=(id:string):Preview|undefined=>previews[id];
 export const mediaOf=(id:string):XMedia|undefined=>media[id];
 export const loadedReferences=()=>references.flatMap(r=>store.get(r.id)??[]);

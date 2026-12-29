@@ -38,10 +38,10 @@ const page: Promise<ReactNode> = route === "/lab/canvas" ? import("./LandingCanv
   : route.startsWith("/browse/") ? import("./InspirationPage").then(m => m.prepare(route, parsed.locale).then(() => <m.InspirationPage section={route.slice(8)}/>))
   : route === "/" || route.startsWith("/inspiration/") ? import("./InspirationPage").then(m => m.prepare(route, parsed.locale).then(() => route === "/" || m.hasPublicPage(route.slice(13)) ? <m.InspirationPage detail={route === "/" ? undefined : route.slice(13)}/>
     : gate()))
-  : route === "/collections" || route.startsWith("/collections/") ? import("./CollectionPage").then(m => { const slug = route.slice(13); return m.prepare(slug).then(() => <m.CollectionPage slug={slug}/>); })
+  : route === "/collections" ? import("./CollectionsIndex").then(m => <m.CollectionsIndex/>) : route.startsWith("/collections/") ? import("./CollectionPage").then(m => m.collectionPage(route.slice(13)))
   : route === "/changelog" ? import("./ChangelogPage").then(m => <m.ChangelogPage/>)
-  : route === "/docs" || route.startsWith("/docs/") && route !== "/docs/install" ? import("./GuidesPage").then(m => <m.GuidesPage base="/docs" slug={route === "/docs" ? undefined : route.slice(6)}/>)
-  : route === "/guides" || route.startsWith("/guides/") ? import("./GuidesPage").then(m => <m.GuidesPage slug={route === "/guides" ? undefined : route.slice(8)}/>)
+  : route === "/docs" || route.startsWith("/docs/") && route !== "/docs/install" ? import("./GuidesPage").then(m => m.guidesPage("/docs", route.slice(6)))
+  : route === "/guides" || route.startsWith("/guides/") ? import("./GuidesPage").then(m => m.guidesPage("/guides", route.slice(8)))
   : route === "/submit" ? import("./SubmitPage").then(m => <m.SubmitPage/>) : route === "/sponsor" ? import("./SponsorPage").then(m => <m.SponsorPage/>) : route === "/privacy" ? import("./PrivacyPage").then(m => <m.PrivacyPage/>) : route === "/docs/install" ? import("./ContentPages").then(m => <m.ContentPages page="docs"/>)
   : route === "/directions" ? import("./ExpressiveDirections").then(m => <m.ExpressiveDirections/>) : route === "/showcase" ? import("./ShowcasePage").then(m => <m.ShowcasePage/>)
   : route === "/pricing" ? import("./pricing").then(m => <m.PricingPage repositoryUrl="https://github.com/YuqingNicole/variant-design-skill"/>)
