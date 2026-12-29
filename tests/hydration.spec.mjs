@@ -23,12 +23,17 @@ test.describe('with React’s development build', () => {
     try {
       await context.route(elsewhere, r => r.request().url().startsWith(supabase) ? r.fulfill({ contentType: 'application/json', body: '[]' }) : r.abort());
       if (who !== 'signed out') await signIn(context);
-      for (const address of site.addresses) {
+      // `interactive` comes before the page's script, so the heading marked here is the server's.
+      await context.addInitScript(() => document.addEventListener('readystatechange', () => { const h = document.querySelector('#root h1'); if (document.readyState === 'interactive' && h) h.kept = true; }));
+      // A campaign tag or a fragment is taken over too, and the HTML knows neither.
+      for (const address of [...site.addresses, '/?utm_source=x#top', '/zh/browse/web?utm_source=x', '/inspiration/linear#top']) {
         const page = await context.newPage(), found = problems(page);
         await page.goto(site.url + address, { waitUntil: 'domcontentloaded' }); await ready(page);
         // The owner's Videos link comes after the page, never with it.
         if (who !== 'signed out') await expect(page.locator('.site-nav-links a[href$="/browse/videos"]'), address).toHaveCount(1);
         expect(found, address).toEqual([]);
+        expect(await page.evaluate(() => !!document.querySelector('#root h1').kept), `${address} was drawn again`).toBe(true);
+        const { search, hash } = new URL(address, site.url); if (search || hash) await expect(page.locator('.site-nav a.site-language'), address).toHaveAttribute('href', new RegExp(`${search.replace('?', '\\?')}${hash}$`));
         await page.close();
       }
     } finally { await context.close(); }
