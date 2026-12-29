@@ -1965,10 +1965,10 @@ test('a collection shows whole pictures and whole notes under one lead per group
 test('the collections index shows every collection with a picture of its own, after hydration too', async ({page,request})=>{
  for(const prefix of ['','/zh']){
   const html=await(await request.get(`${prefix}/collections`)).text();await page.goto(`${prefix}/collections`);await hydrated(page);
-  const pictures=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map(l=>{const m=l.querySelector('.collection-cover :is(img,video)');return m?.getAttribute('poster')??m?.getAttribute('src')??''}));
+  const pictures=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map(l=>{const m=l.querySelector('.collection-cover :is(img,video[poster])');return m?.getAttribute('poster')??m?.getAttribute('src')??''}));
   expect(pictures.length).toBeGreaterThan(20);expect(pictures.every(Boolean)).toBe(true);expect(new Set(pictures).size,prefix).toBe(pictures.length);
   // The static page, read without running it: the same pictures, before hydration can change any.
-  const served=await page.evaluate(h=>[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('.collection-works .collection-cover :is(img,video)')].map(m=>m.getAttribute('poster')??m.getAttribute('src')??''),html);
+  const served=await page.evaluate(h=>[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('.collection-works .collection-cover :is(img,video[poster])')].map(m=>m.getAttribute('poster')??m.getAttribute('src')??''),html);
   expect(served,prefix).toHaveLength(pictures.length);expect(new Set(served).size,prefix).toBe(served.length);
   for(const width of [1440,820,390]){await page.setViewportSize({width,height:900});expect(await uneven(page),`${prefix} ${width}`).toEqual([])}
   await page.setViewportSize({width:1280,height:900});

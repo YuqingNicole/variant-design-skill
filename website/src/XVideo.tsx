@@ -81,7 +81,7 @@ export function XVideo({media,alt='',fallback,controls=false,sizes,standIn=false
  const ratio={'--ar':`${media.width}/${media.height}`,...(standIn&&own(media.poster)&&{background:`center/contain no-repeat url("${drawn(media.poster)}")`})} as CSSProperties;
  // The glyph is decorative: the card is a link, and the visitor opens the work to play it with controls.
  const glyph=media.video&&!controls&&!playing&&(still||stalled)?<span className="insp-vcard-play" aria-hidden="true"/>:null;
- const posterImage=(className?:string,style?:CSSProperties)=><img className={className} style={style} {...controls?{src:poster}:picture(media.poster,sizes,sizedPoster(media.poster))} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" ref={i=>{if(i?.currentSrc&&i.complete&&!i.naturalWidth)next()}} onError={next}/>;
+ const posterImage=(className?:string,style?:CSSProperties)=><img className={className} style={style} {...controls?{src:poster}:picture(media.poster,sizes,sizedPoster(media.poster))} width={media.width} height={media.height} alt={alt} aria-hidden={!controls&&alt?true:undefined} loading={controls?undefined:'lazy'} decoding="async" referrerPolicy="no-referrer" onError={next}/>;
  if(failed||!media.video)return posterImage('insp-vcard-media',ratio);
  const events={onLoadedData:()=>onReady?.(),onPlaying:()=>setPlaying(true),onPause:()=>setPlaying(false),onEmptied:()=>setPlaying(false),onError:fail};
  if(controls)return <video ref={ref} className="insp-vcard-media" style={ratio} poster={poster} width={media.width} height={media.height} muted loop playsInline controls aria-label={alt||undefined} preload="metadata" {...events}/>;
