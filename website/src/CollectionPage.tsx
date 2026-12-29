@@ -1,85 +1,84 @@
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { t, type Localized } from './i18n/localized';
-import { locales } from './i18n/locales';
+import { locales, type Locale } from './i18n/locales';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
-import { isDraft, showDrafts, type Translations } from './i18n/translations';
-import { references, referencesFor, referenceOf, mediaOf, ensure, subscribe, snapshot } from './reference-library';
-import { ReferenceCover } from './InspirationPage';
-import { proxied } from './image-proxy';
-import { visibleCollections, collectionBySlug, collectionState, minimumReviewed, indexTranslations } from './collections';
+import { showDrafts } from './i18n/translations';
+import { references, referencesFor, referenceOf, mediaOf, previewOf, ensure, loadIndex, subscribe, snapshot } from './reference-library';
+import { Cover, copy, count, frameOf, shapeOf, spotClass, spots } from './CollectionParts';
+import { pictureFor } from './cover-picture';
+import { cardIdea, groupWorks, weight, noteMax } from './collection-cards';
+import { titleOf } from './title-zh';
+import { visibleCollections, collectionTitle, collectionBySlug, collectionState, minimumReviewed } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
-import './content-pages.css';
-import './collections.css';
 const facets = facetData as Record<string, ReferenceFacets>;
 const m = {
-  index: { zh: '设计合集', en: 'Design collections' }, indexTitle: { zh: '设计合集 — Variant Design', en: 'Design collections — Variant Design' },
-  indexIntro: { zh: '按行业、页面模式、交互技法和视觉风格整理的参考合集。每一条都附出处和我们的笔记。', en: 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' },
-  all: { zh: '全部', en: 'All' }, more: { zh: '展开', en: 'More' }, less: { zh: '收起', en: 'Less' },
+  ...copy, all: { zh: '全部', en: 'All' }, everyOne: { zh: '所有合集', en: 'All collections' },
   draft: { zh: '预览：这一页的属性还是初稿，没有人打开作品核对过，正式站不会显示这一页。', en: 'Preview: the attributes on this page are drafts nobody has checked against the work yet. The live site does not show this page.' },
   yours: { zh: '做出你的版本', en: 'Make your version' }, yoursNote: { zh: '挑几条加入参考包，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。', en: 'Pick a few for your reference pack and let the variant-design skill generate three A/B/C directions in your own project.' },
-  draftTag: { zh: '初稿', en: 'draft' }, install: { zh: '安装技能', en: 'Install the skill' }, empty: { zh: '还没有可以公开的合集。', en: 'No collections are public yet.' },
+  criteria: { zh: '收录标准：', en: 'What is included: ' },
+  install: { zh: '安装技能', en: 'Install the skill' },
 } satisfies Record<string, Localized>;
 // Who published it: the X handle for a post, the channel for a video, the host for a site.
 const sourceOf = (r: { url: string; post?: { handle: string }; video?: { channel?: string } }) => r.post ? `@${r.post.handle}` : r.video?.channel ?? new URL(r.url).hostname.replace(/^www\./, '');
-const count = { zh: (n: number) => `${n} 条参考`, en: (n: number) => `${n} references` };
+const seeAll = { zh: (n: number) => `查看全部 ${n} 个`, en: (n: number) => `See all ${n}` };
 const reviewedCount = { zh: (n: number) => `${n} 条已核对，满 ${minimumReviewed} 条才会上线`, en: (n: number) => `${n} reviewed; ${minimumReviewed} needed to go live` };
 
-// Before the first render: the full records of the collection's members (the SSR build has them all).
-// The index shows each collection's first member as its cover.
-export function prepare(slug: string) { const c = collectionBySlug(slug);
-  return ensure(c ? collectionState(c, facets, references).members : visibleCollections(facets, references, showDrafts).flatMap(x => x.items.slice(0, 1))); }
-
-// Covers keep the shape of their media, clamped between 3:4 and 4:3, so the two-column feed staggers like a notes app;
-// a site preview or analysis card is 4:3. Runtime-derived, hence inline.
-const coverRatio = (id: string) => { const media = mediaOf(id); return media?.width && media.height ? Math.min(4 / 3, Math.max(3 / 4, media.width / media.height)) : 4 / 3; };
-// The X avatar through the image proxy, then directly, then the first letter of the source (as the Inspiration cards do).
-function Avatar({ id, label }: { id: string; label: string }) {
-  const src = mediaOf(id)?.avatar, [tries, setTries] = useState(0);
-  return src && tries < 2 ? <img className="collection-avatar" src={tries ? src : proxied(src, 640)} width="20" height="20" loading="lazy" decoding="async" alt="" referrerPolicy="no-referrer" onError={() => setTries(n => n + 1)}/>
-    : <span className="collection-avatar" aria-hidden="true">{label.replace(/^@/, '').slice(0, 1).toUpperCase()}</span>;
+const pictureOf = (id: string) => { const r = referenceOf(id); return r && pictureFor(r, mediaOf(id), previewOf(id)); };
+// What an address shows when we publish nothing under it. It carries its own data, so it loads only then.
+const CollectionsIndex = lazy(() => import('./CollectionsIndex').then(m => ({ default: m.CollectionsIndex })));
+const unpublished = <Suspense fallback={null}><CollectionsIndex/></Suspense>;
+// The page for a slug, once the records its first render shows are here (the SSR build has them all). A slug that names no collection is
+// a decision topic, whose texts and diagrams load only then, or nothing we publish, which shows the index.
+export async function collectionPage(slug: string) {
+  const c = collectionBySlug(slug);
+  if (!c) { const { TopicPage, shownTopic } = await import('./TopicPage'), topic = shownTopic(slug); if (!topic) return unpublished;
+    await ensure(topic.examples.map(e => e.id)); return <TopicPage topic={topic} ready={topic.status === 'ready'}/>; }
+  // The membership is read from the index, so it comes first.
+  await loadIndex().then(() => ensure(collectionState(c, facets, references).members), () => {});
+  return <CollectionPage slug={slug}/>;
 }
 
-export function CollectionPage({ slug = '' }: { slug?: string }) {
-  const language = useLocale(); useSyncExternalStore(subscribe, snapshot, snapshot);
-  const l = (k: keyof typeof m) => t(m[k], language), rows = referencesFor(language), [expanded, setExpanded] = useState(false);
-  // Collection copy whose English is an unreviewed draft falls back to Chinese where drafts are hidden (production), as the
-  // prerender does for those addresses; previews show the draft English.
-  const copyIn = (item: { translations?: Translations }) => showDrafts || !isDraft(item, language) ? language : 'zh';
-  const copy = (item: { translations?: Translations }, value: Localized) => { const at = copyIn(item); return at === language ? t(value, at) : <span lang="zh-CN">{t(value, at)}</span>; };
-  const indexItem = { translations: indexTranslations };
-  const list = visibleCollections(facets, rows, showDrafts), current = list.find(c => c.slug === slug);
-  const title = current ? `${t(current.title, copyIn(current))} — Variant Design` : t(m.indexTitle, copyIn(indexItem));
-  useEffect(() => { document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
-  // With 19 collections the current chip can sit past the phone's edge: centre it in the strip (sideways only, the page stays put).
-  useEffect(() => { const strip = document.querySelector<HTMLElement>('.collection-channels > div'), on = strip?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (strip && on) strip.scrollLeft += on.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - on.offsetWidth) / 2; }, [slug]);
-  // Channels: every collection one tap away, the current one marked, scrolling sideways on a phone.
-  const channels = <nav className="collection-channels" aria-label={l('index')}><div className="site-shell"><a href={localePath('/collections', language)} aria-current={current ? undefined : 'page'}>{l('all')}</a>
-    {list.map(c => <a key={c.slug} href={localePath(`/collections/${c.slug}`, language)} aria-current={c.slug === slug ? 'page' : undefined}>{copy(c, c.short)}</a>)}</div></nav>;
-  const intro = (text: ReactNode) => <><p className={`collection-intro${expanded ? ' is-open' : ''}`}>{text}</p><button type="button" className="collection-more" aria-expanded={expanded} onClick={() => setExpanded(v => !v)}>{l(expanded ? 'less' : 'more')}</button></>;
-  return <main className="content-page collection-page"><SiteHeader language={language}/>
-    {current ? <>
-      <header className="content-hero site-shell collection-hero"><h1>{copy(current, current.title)}</h1>{intro(copy(current, current.intro))}</header>
-      {channels}
-      {!current.ready && <div className="site-shell"><p className="collection-draft" role="note">{l('draft')} {t(reviewedCount, language)(current.reviewed)}</p></div>}
-      <ul className="site-shell collection-feed">{current.items.map(id => { const r = referenceOf(id); if (!r) return null; const source = sourceOf(r);
-        // The whole card is one link to our notes (a large touch target); the source is one tap further, on that page.
-        return <li key={id}><a className="collection-card" href={localePath(`/inspiration/${id}`, language)}>
-          <span className="collection-cover" style={{ aspectRatio: coverRatio(id) }}><ReferenceCover item={r} locale={language}/></span>
-          <span className="collection-title"><b>{r.name}</b> {t(r.focus, language)}</span>
-          <span className="collection-foot"><Avatar id={id} label={source}/><span>{source}</span>{facets[id]?.status === 'draft' && <em>{l('draftTag')}</em>}</span></a></li>; })}</ul>
-      <section className="site-shell collection-yours"><h2>{l('yours')}</h2><p>{l('yoursNote')}</p><a href={localePath('/docs/install', language)}>{l('install')}</a></section>
-    </> : <>
-      <header className="content-hero site-shell collection-hero"><h1>{copy(indexItem, m.index)}</h1><p className="collection-intro is-open">{copy(indexItem, m.indexIntro)}</p></header>
-      {list.length ? <>{channels}<ul className="site-shell collection-feed">{list.map(c => { const first = referenceOf(c.items[0] ?? '');
-        return <li key={c.slug}><a className="collection-card" href={localePath(`/collections/${c.slug}`, language)}>
-          {first && <span className="collection-cover" style={{ aspectRatio: coverRatio(first.id) }}><ReferenceCover item={first} locale={language}/></span>}
-          <span className="collection-title"><b>{copy(c, c.title)}</b></span>
-          <span className="collection-foot"><span>{t(count, language)(c.items.length)}</span>{!c.ready && <em>{l('draftTag')}</em>}</span></a></li>; })}</ul></>
-        : <p className="site-shell">{l('empty')}</p>}
-    </>}
+// `otherwise` replaces the lazy index in the SSR build, which cannot wait for it.
+export function CollectionPage({ slug, otherwise = unpublished }: { slug: string; otherwise?: ReactNode }) {
+  const asked = useLocale(); useSyncExternalStore(subscribe, snapshot, snapshot);
+  const strip = useRef<HTMLDivElement>(null), publishes = (at: Locale) => visibleCollections(facets, referencesFor(at), showDrafts);
+  // A collection with too few references in reviewed English has no English page: that address serves the Chinese one (the
+  // prerender, noindex), so the script renders the same rather than draft text.
+  const own = publishes(asked), language = !own.some(c => c.slug === slug) && publishes('zh').some(c => c.slug === slug) ? 'zh' : asked;
+  const l = (k: keyof typeof m) => t(m[k], language), list = language === asked ? own : publishes(language), current = list.find(c => c.slug === slug);
+  const title = current && collectionTitle(current, current.items.length, language);
+  useEffect(() => { if (!title) return; document.title = title; document.documentElement.lang = locales[language].htmlLang; }, [language, title]);
+  // Centre the current name in the strip (sideways only, the page stays put), and fade each edge that has more names past it.
+  useEffect(() => { const box = strip.current, on = box?.querySelector<HTMLElement>('[aria-current="page"]'); if (!box) return;
+    if (on) box.scrollLeft += on.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - on.offsetWidth) / 2;
+    const fade = () => { box.toggleAttribute('data-before', box.scrollLeft > 1); box.toggleAttribute('data-after', box.scrollLeft < box.scrollWidth - box.clientWidth - 1); };
+    fade(); box.addEventListener('scroll', fade, { passive: true }); const size = new ResizeObserver(fade); size.observe(box);
+    return () => { box.removeEventListener('scroll', fade); size.disconnect(); }; }, [slug, language]);
+  // Nothing published under this name: the index, which sets its own title.
+  if (!current) return otherwise;
+  const link = (c: typeof list[number]) => <a key={c.slug} href={localePath(`/collections/${c.slug}`, language)} aria-current={c.slug === slug ? 'page' : undefined}>{t(c.short, language)}</a>;
+  // The strip keeps the other collections one tap away. "See all" leads to the whole list at the end: a mouse cannot easily scroll sideways.
+  const channels = <nav className="collection-channels" aria-label={l('index')}><div className="site-shell"><div className="collection-strip" ref={strip}><a href={localePath('/collections', language)}>{l('all')}</a>{list.map(link)}</div>
+    <a className="collection-see-all" href="#all-collections">{t(seeAll, language)(list.length)}</a></div></nav>;
+  const crumbs = <nav className="collection-crumbs" aria-label={l('crumbs')}><a href={localePath('/', language)}>{l('home')}</a><span aria-hidden="true">/</span><a href={localePath('/collections', language)}>{l('index')}</a></nav>;
+  const works = groupWorks(current.items.flatMap(id => { const r = referenceOf(id); return r ? [{ id, r, text: t(r.focus, language), size: pictureOf(id) }] : []; }), language);
+  const hung = spots(works.map(({ work, lead }) => ({ shape: shapeOf(work.size), lead: lead >= 0, bare: !work.size?.src })));
+  return <main className="content-page collection-page collection-set collection-one"><SiteHeader language={language}/>
+    <header className="site-shell collection-top">{crumbs}<h1>{t(current.title, language)}</h1><p className="collection-intro">{t(current.intro, language)}</p>
+      <div className="collection-facts"><p>{t(count, language)(current.items.length)}</p><p className="collection-criteria">{l('criteria')}{t(current.criteria, language)}</p></div></header>
+    {channels}
+    {!current.ready && <div className="site-shell"><p className="collection-draft" role="note">{l('draft')} {t(reviewedCount, language)(current.reviewed)}</p></div>}
+    <ul className="site-shell collection-works">{works.map(({ work: { id, r, text, size }, lead }, i) => { const note = cardIdea(text, language), bare = !size?.src, leads = lead >= 0, spot = hung[i];
+      // The whole card is one link to our notes (a large touch target); the source is one tap further, on that page.
+      return <li key={id} className={leads ? `is-lead${lead % 2 ? ' is-flipped' : ''}` : spotClass(spot)}><a className="collection-card" href={localePath(`/inspiration/${id}`, language)}>
+        {/* A work without a picture shows its note where the picture would be, and does not repeat it below. */}
+        {bare ? <span className={`collection-say${weight(note, language) > noteMax ? ' is-long' : ''}`} style={frameOf(spot)}>{note}</span> : <Cover item={r} shape={shapeOf(size)} locale={language} spot={leads ? undefined : spot}/>}
+        <span className="collection-text">{leads && <span className="collection-idea">{note}</span>}<b>{titleOf(r, language)}</b>{!leads && !bare && <span className="collection-note">{note}</span>}
+          <small>{sourceOf(r)}{facets[id]?.status === 'draft' && <em>{l('draftTag')}</em>}</small></span></a></li>; })}</ul>
+    <section className="site-shell collection-end" id="all-collections" aria-labelledby="all-collections-title"><h2 id="all-collections-title">{l('everyOne')}</h2><ul>{list.map(c => <li key={c.slug}>{link(c)}</li>)}</ul>
+      <div className="collection-yours"><p><b>{l('yours')}</b> {l('yoursNote')}</p><a href={localePath('/docs/install', language)}>{l('install')}</a></div></section>
     <SiteFooter language={language}/></main>;
 }

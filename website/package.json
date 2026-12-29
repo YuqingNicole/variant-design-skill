@@ -1,7 +1,7 @@
 {
   "name": "variant-design-landing",
   "private": true,
-  "version": "0.14.0",
+  "version": "0.32.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -9,8 +9,8 @@
     "test": "node --test server/*.test.mjs scripts/*.test.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "start": "node server.mjs",
-    "predev": "node ../scripts/build-preview.mjs variant-output",
-    "prebuild": "node ../scripts/build-preview.mjs variant-output",
+    "predev": "node scripts/covers.mjs --fetch && node ../scripts/build-preview.mjs variant-output",
+    "prebuild": "node scripts/covers.mjs --fetch && node ../scripts/build-preview.mjs variant-output",
     "export:landing": "node scripts/export-landing.mjs",
     "review:facets": "node scripts/facet-review.mjs"
   },
@@ -28,6 +28,7 @@
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.4",
+    "sharp": "0.35.6",
     "typescript": "^5.9.2",
     "vite": "^7.1.7"
   }

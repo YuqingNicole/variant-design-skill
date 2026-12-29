@@ -8,7 +8,8 @@ declare const __SUPABASE__: { url: string; key: string } | undefined;
 const config = typeof __SUPABASE__ === 'undefined' ? undefined : __SUPABASE__;
 export const accountsEnabled = Boolean(config?.url && config?.key);
 
-export type User = { id: string; email: string; name?: string; avatar?: string };
+// `proof` is what says the address is the visitor's own (owner.ts): when it was confirmed, and the accounts it signs in with.
+export type User = { id: string; email: string; proof?: Pick<Session['user'], 'email_confirmed_at' | 'identities'>; name?: string; avatar?: string };
 export type Account = { status: 'off' | 'loading' | 'signed-out' | 'signed-in'; user: User | null; error: string };
 type Reason = 'save' | 'brief' | 'header' | 'join';
 type State = { account: Account; dialog: Reason | null };
@@ -19,6 +20,9 @@ const set = (next: Partial<State>) => { state = { ...state, ...next }; listeners
 const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 export const useAccountState = () => useSyncExternalStore(subscribe, () => state, () => server);
 export const useAccount = () => useAccountState().account;
+// For modules that follow the account outside React (videos-access.ts).
+export const currentAccount = () => state.account;
+export const onAccount = subscribe;
 export const openSignIn = (reason: Reason) => set({ dialog: reason });
 export const closeSignIn = () => set({ dialog: null });
 // The visitor closed the dialog without signing in: the action that opened it is not resumed later.
@@ -27,15 +31,20 @@ export const dismissSignIn = () => { try { localStorage.removeItem('variant-acco
 let client: Promise<SupabaseClient> | null = null;
 function getClient() {
   return client ??= import('@supabase/supabase-js').then(({ createClient }) => {
-    const c = createClient(config!.url, config!.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } });
+    const c = createClient(config!.url, config!.key, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }, global: { fetch: keepWrites } });
     c.auth.onAuthStateChange((_event, session) => apply(session));
     return c;
   });
 }
+// A search-history write is often sent as the page navigates to the result just opened (GlobalSearch.tsx); keepalive lets it
+// finish after the page is gone. Only that table: keepalive caps the body at 64 KB, and a reference pack can be larger.
+const keepWrites: typeof fetch = (input, init) => fetch(input, init?.method && init.method !== 'GET' && String(input instanceof Request ? input.url : input).includes('/rest/v1/search_history') ? { ...init, keepalive: true } : init);
+// The client for modules that load later (search-history.ts); it is only asked for once someone is signed in.
+export const accountClient = () => getClient();
 function apply(session: Session | null) {
   if (!session) { set({ account: { status: 'signed-out', user: null, error: state.account.error } }); return; }
   const u = session.user, meta = u.user_metadata ?? {};
-  set({ account: { status: 'signed-in', error: '', user: { id: u.id, email: u.email ?? '', name: meta.full_name ?? meta.name, avatar: meta.avatar_url } }, dialog: null });
+  set({ account: { status: 'signed-in', error: '', user: { id: u.id, email: u.email ?? '', proof: u, name: meta.full_name ?? meta.name, avatar: meta.avatar_url } }, dialog: null });
 }
 // Supabase keeps the session under `sb-<project>-auth-token`; its presence is the only reason to load the library on a plain visit.
 const stored = () => { try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.includes('-auth-token')); } catch { return false; } };

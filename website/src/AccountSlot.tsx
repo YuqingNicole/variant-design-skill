@@ -9,9 +9,6 @@ import { memberStats, type MemberStats } from './member-stats';
 const AccountDialog = lazy(() => import('./AccountDialog').then(m => ({ default: m.AccountDialog })));
 const AccountMenu = lazy(() => import('./AccountDialog').then(m => ({ default: m.AccountMenu })));
 const preload = () => { void import('./AccountDialog'); };
-// The SSR build hands the module over up front, so the prerendered HTML keeps the closed dialog it always had (ssr-pages.tsx).
-let eager: typeof import('./AccountDialog') | undefined;
-export const provideAccountDialog = (parts: typeof import('./AccountDialog')) => { eager = parts; };
 const signIn = { zh: '登录', en: 'Sign in' };
 
 export function SignInButton({ language, busy }: { language: Language; busy: boolean }) {
@@ -29,10 +26,10 @@ export function AccountButton({ language }: { language: Language }) {
 }
 
 // Mounted the first time the dialog is asked for and kept, so it opens itself (showModal) on that first render.
+// The prerendered HTML has no dialog: its heading would come before the page's own h1 (checked in scripts/page-check.mjs).
 export function AccountDialogSlot({ language }: { language: Language }) {
   const { dialog } = useAccountState(), [wanted, setWanted] = useState(false);
   useEffect(() => { if (dialog) setWanted(true); }, [dialog]);
-  if (eager) return <eager.AccountDialog language={language}/>;
   return wanted ? <Suspense fallback={null}><AccountDialog language={language}/></Suspense> : null;
 }
 

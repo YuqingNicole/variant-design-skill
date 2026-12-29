@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { importTs } from './ts-module.mjs';
 const { PLATFORMS, isPlatformVideo, platformEmbed } = await importTs(new URL('../src/platform-video.ts', import.meta.url).pathname);
+const { sectionOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { PORTFOLIO_PLATFORMS, isPortfolioPost, portfolioMatches, portfolioCard, portfolioLarge } = await importTs(new URL('../src/portfolio-post.ts', import.meta.url).pathname);
 // The data module is plain JSON literals, so CI on Node 22 can read it without a TS loader.
 const source = fs.readFileSync(new URL('../src/inspiration-data.ts', import.meta.url), 'utf8');
@@ -63,11 +64,23 @@ test('Threads video entries retain an original public post identity and no X or 
  }
 });
 
+// The Videos tab is AI creative work only (owner, 2026-11-30), so a platform video filed there must carry `ai: true`. A human-made
+// motion piece from a video platform (Vimeo and the like) may sit in Design in motion with a design tag (owner, 2026-12-11).
+const platformVideoNeedsAi = i => sectionOf(i) === 'videos';
+test('a platform video needs ai: true only when its tag files it under the Videos tab', () => {
+  const v = tag => ({ kind: 'platform-video', category: 'practice', tag });
+  for (const tag of ['Animation', 'Live-action style', 'Music video', 'VFX', 'Code to video']) assert.equal(platformVideoNeedsAi(v(tag)), true, tag);
+  for (const tag of ['Motion', 'Interaction', 'Branding', 'Poster', 'Web']) assert.equal(platformVideoNeedsAi(v(tag)), false, tag);
+  const human = items.filter(i => i.kind === 'platform-video' && !i.ai);
+  assert.ok(human.length >= 1 && human.every(i => sectionOf(i) === 'design-motion'), 'human-made platform videos sit in Design in motion');
+});
+
 // A video on another platform (platform-video.ts): the link is that platform's page for the stored id, so the official player can only
 // load that video; a poster, when stored, is the platform's own HTTPS address with its real size. Nothing is hosted here.
 test('platform video entries hold their platform, id, credit and an address that matches them', () => {
   for (const i of items.filter(i => i.kind === 'platform-video')) {
-    assert.ok(isPlatformVideo(i.video), i.id); assert.ok(!i.post && !i.thread, i.id); assert.equal(i.category, 'practice', i.id); assert.equal(i.ai, true, i.id);
+    assert.ok(isPlatformVideo(i.video), i.id); assert.ok(!i.post && !i.thread, i.id); assert.equal(i.category, 'practice', i.id);
+    if (platformVideoNeedsAi(i)) assert.equal(i.ai, true, `${i.id}: a platform video on the Videos tab is AI-made`);
     const v = i.video, spec = PLATFORMS[v.platform]; assert.equal(spec.page.exec(i.url)?.[1], v.id, i.id); assert.equal(i.id, `${v.platform}-${v.id}`, i.id);
     if (spec.embed) assert.ok(platformEmbed(v, i.url), i.id); else assert.equal(platformEmbed(v, i.url), null, i.id);
     assert.ok(v.channel?.trim(), i.id); if (v.channelUrl) assert.equal(new URL(v.channelUrl).protocol, 'https:', i.id);
@@ -118,6 +131,9 @@ test('a portfolio record that does not hold together is refused, and cards ask t
     { ...post, cover: { ...post.cover, url: 'https://evil.example/x.png' } }, { ...post, cover: { ...post.cover, width: 0 } }, { ...post, cover: undefined }])
     assert.equal(isPortfolioPost(bad), false, JSON.stringify(bad));
   assert.equal(portfolioCard(post), 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1d9a25245685841.6ac51de4a77c0.png');
+  // Behance has no 1400 copy of an image narrower than that; its cover is stored at `hd` and asks for the copy of that size.
+  assert.equal(portfolioCard({ ...post, cover: { url: 'https://mir-s3-cdn-cf.behance.net/project_modules/hd/5a4bb4259370847.6b104c280303e.png', width: 1080, height: 1920 } }), 'https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/5a4bb4259370847.6b104c280303e.png');
+  for (const i of items) if (i.portfolio?.platform === 'behance' && i.portfolio.cover.width < 1400) assert.doesNotMatch(portfolioCard(i.portfolio), /\/1400_webp\//, i.id);
   const shot = { platform: 'dribbble', id: '27695917', maker: 'B', makerUrl: 'https://dribbble.com/b', cover: { url: 'https://cdn.dribbble.com/userupload/48892584/file/1e20974cc13a6586ba413dd200819d7c.png?resize=1600x1200', width: 1600, height: 1200 } };
   assert.equal(isPortfolioPost(shot), true); assert.equal(portfolioMatches(shot, 'https://dribbble.com/shots/27695917-Auren-Branding-Product-Art-Direction'), true);
   assert.equal(portfolioCard(shot), 'https://cdn.dribbble.com/userupload/48892584/file/1e20974cc13a6586ba413dd200819d7c.png?format=webp&resize=800x600&vertical=center');
@@ -162,5 +178,27 @@ test('every breakdown is dated and complete in both languages', () => {
     for (const key of ['structure', 'learn', 'avoid']) { assert.deepEqual(Object.keys(a[key]), ['zh', 'en'], `${id}.${key}`); assert.ok(a[key].zh.trim() && a[key].en.trim(), `${id}.${key}`); assert.ok(/[㐀-鿿]/.test(a[key].zh) && /[A-Za-z]{3}/.test(a[key].en), `${id}.${key} languages`); }
     assert.ok(a.measured.zh.length >= 2 && a.measured.zh.length === a.measured.en.length, `${id}.measured`);
     assert.ok([...a.measured.zh, ...a.measured.en].every(v => v.trim()), id);
+  }
+});
+
+test('each public reference has a design reading, a use case and a preview source', async () => {
+  const { noteBlocks } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
+  const { diagramOf } = await importTs(new URL('../src/platform-video.ts', import.meta.url).pathname);
+  const data = file => JSON.parse(fs.readFileSync(new URL('../src/' + file, import.meta.url), 'utf8'));
+  const previews = data('link-previews.json'), media = data('x-media.json');
+  const seen = {zh:new Set(), en:new Set()};
+  for (const i of items.filter(i => sectionOf(i) !== 'videos')) {
+    for (const l of ['zh', 'en']) {
+      const id = i.id + '.' + l, study = i.study?.takeaway[l];
+      assert.ok(i.application[l].trim() && i.focus[l].trim(), id);
+      if (i.study) {
+        assert.ok(study?.trim() && study !== i.focus[l] && study !== i.application[l], id);
+        assert.ok(!seen[l].has(study), id);
+        seen[l].add(study);
+      } else assert.ok(noteBlocks(i.focus[l], l) || i.analysis, id);
+    }
+    const diagram = i.video && diagramOf(i.video);
+    if (diagram) assert.ok(fs.existsSync(new URL('../public' + diagram.url, import.meta.url)), i.id);
+    else assert.ok(previews[i.id]?.image || media[i.id]?.poster || i.portfolio?.cover.url || i.video?.poster || i.video?.platform === 'youtube', i.id);
   }
 });

@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadEntries } from './content.mjs';
-import { loadReferences, renderSite, sectionPages, sitemap, indexableRoutes, lastModified } from './prerender.mjs';
+import { loadAllReferences, loadReferences, renderSite, sectionPages, sitemap, indexableRoutes, lastModified } from './prerender.mjs';
 import { importTs } from './ts-module.mjs';
+await importTs(new URL('../src/videos-section.ts', import.meta.url).pathname);// fills in the Videos section's own words
 const { sections, sectionOf, sectionPath, activeSections, videoTypeOf, designTypeIds } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 
@@ -54,11 +55,12 @@ test('the publish scripts tag every accepted video with a creative type, so it l
 // AI made it may carry the marker too: Videos must, other sections may.
 test('Videos entries use the current tags, and the AI marker is a plain true, required on creative videos and optional on design', async () => {
   const { TAGS, CODE_TAG } = await import('./x-publish.mjs');
-  const refs = loadReferences(), videos = refs.filter(r => sectionOf(r) === 'videos');
+  const refs = loadAllReferences(), videos = refs.filter(r => sectionOf(r) === 'videos');
   for (const r of videos) assert.ok([...TAGS, CODE_TAG].includes(r.tag), `${r.id}: ${r.tag}`);
   for (const r of refs.filter(r => 'ai' in r)) assert.equal(r.ai, true, r.id);
   // The 2026-12-02 AI design batch (#394), the two image posts accepted from its review band, and the earlier owner-added post.
-  const aiDesign = ['x-yanliudesign-611902', 'x-soontiago-287739', 'x-saragordic-798589', 'x-oluwaphilemon1-018438', 'x-gaanasrini-859194', 'x-dari_designs-460083',
+  // Silencio (x-oluwaphilemon1-018438) left the batch on 2026-12-12, taken down as a laptop screen filmed at an angle.
+  const aiDesign = ['x-yanliudesign-611902', 'x-soontiago-287739', 'x-saragordic-798589', 'x-gaanasrini-859194', 'x-dari_designs-460083',
     'x-emishonowayi-284884', 'x-dari_designs-568987-02', 'x-jameygannon-101747-03', 'x-jaimintf-959134'];
   for (const id of aiDesign) { const r = refs.find(r => r.id === id); assert.ok(r, id); assert.equal(r.ai, true, id); assert.notEqual(sectionOf(r), 'videos', id); }
   // Second's post only documents the brand of an AI product and never says AI made it, so it stays unmarked.
@@ -72,6 +74,8 @@ test('Videos entries use the current tags, and the AI marker is a plain true, re
   // has the same scope gate (screening-rubric.mjs `aiOnly`), every entry in the tab carries the marker.
   for (const id of ['x-kuro_40-017411', 'x-worldofio-344364', 'x-kanizo_cg_vfx-634349', 'x-kanetaaaaa-263840', 'x-thomasma_labs-829114', 'x-beigesthetic_-342738', 'x-picassotrigger8-728741']) assert.ok(!refs.some(r => r.id === id), id);
   for (const r of videos) assert.equal(r.ai, true, `${r.id} is in Videos without the AI marker`);
+  // Come Find Me was taken down once its YouTube video went private (owner, 2026-12-27).
+  assert.ok(!refs.some(r => r.id === 'yt-IvUHYgDjSl4'));
   // No Chinese-language videos (owner, 2026-12-07; docs/research/2026-12-07-chinese-video-takedown.md): the twenty taken down that day, and the
   // six first held as uncertain and then taken down by the owner, stay out.
   for (const id of ['bilibili-BV19iLv6bEKh', 'bilibili-BV1KTwCzsEqR', 'bilibili-BV1grgf61Ejx', 'douyin-7636435487360634483', 'bilibili-BV1kBNm6nEVG', 'bilibili-BV1a3th65EQb', 'bilibili-BV1fZJ26mEiY', 'bilibili-BV1VKwSzJEhC', 'bilibili-BV1CTApzoEVd', 'bilibili-BV1tFApzYEPb', 'bilibili-BV1dGJQ69EfM', 'bilibili-BV19R1xz8ETr', 'bilibili-BV13Eeb6pET4', 'bilibili-BV1sWsH6YEW4', 'bilibili-BV1T317zZErt', 'bilibili-BV1aQWB6sEEM', 'xiaohongshu-6b11675100000000160081f4', 'xiaohongshu-6ad12575000000000a01da25', 'xiaohongshu-6990980d000000000e03f6ff', 'xiaohongshu-6aedd96700000000240304f0',
@@ -98,7 +102,7 @@ test('each section page has its own address, title, description and canonical, l
     assert.ok(zh && en, s.id);
     assert.ok(zh.includes(`<link rel="canonical" href="https://example.test/zh/browse/${s.id}">`));
     assert.ok(en.includes(`<link rel="canonical" href="https://example.test/browse/${s.id}">`));
-    assert.ok(zh.includes(`<title>${s.title.zh} — Variant Design</title>`));
+    assert.ok(zh.includes(`<title>${s.title.zh}（${s.count.zh}） — Variant Design</title>`));
     titles.add(s.title.zh); descriptions.add(zh.match(/name="description" content="([^"]*)"/)[1]);
   }
   assert.equal(titles.size, list.length); assert.equal(descriptions.size, list.length);

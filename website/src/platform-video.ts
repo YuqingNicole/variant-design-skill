@@ -1,6 +1,6 @@
 import type { Localized } from './i18n/localized';
 // An AI creative video kept on a platform other than X, YouTube or Threads (2026-11-30; research in
-// docs/research/2026-11-30-video-sources.md). Nothing is hosted or rehosted here. The card shows the platform's own poster
+// docs/research/2026-11-30-video-sources.md). The video is not hosted here. The card shows our copy of the platform's poster, from the
 // address when one is stable enough to store (Vimeo's, Bilibili's), otherwise a text card. The detail loads the platform's official player
 // only when the visitor asks for it. A platform with no official embed (Xiaohongshu) gets the poster and a link out.
 // This module is in the home's script, so it holds only identity, names and addresses; the player is PlatformPlayer.tsx (detail-media.ts).
@@ -23,6 +23,12 @@ export const PLATFORMS:Record<Platform,Spec>={
 export const isPlatformVideo=(value:unknown):value is PlatformVideo=>{const v=value as PlatformVideo;return Boolean(v&&typeof v==='object'&&Object.hasOwn(PLATFORMS,v.platform)&&typeof v.id==='string'&&PLATFORMS[v.platform].id.test(v.id))};
 // The player address for a stored video, or null when the platform has no official embed or the record does not hold together.
 export function platformEmbed(video:PlatformVideo,url:string):string|null{const spec=PLATFORMS[video.platform];if(!spec?.embed||!spec.id.test(video.id)||spec.page.exec(url)?.[1]!==video.id)return null;return spec.embed(video.id)}
-// The frame's proportions: the stored poster's, or the platform's usual shape (vertical phone video or 16:9).
+// Editorial diagrams are separate from platform artwork. Only these two studies have one.
+export function diagramOf(v:PlatformVideo){
+ if(v.platform!=='xiaohongshu'||v.poster)return;
+ const file=v.id==='6af818f8000000002501cced'?'room':v.id==='6af4295a000000002b0268a9'?'type':null;
+ return file?{url:'/diagrams/'+file+'.svg',width:800,height:500}:undefined;
+}
+// The frame uses the platform's usual shape when no poster is available.
 export const platformRatio=(video:PlatformVideo)=>video.poster?`${video.poster.width}/${video.poster.height}`:PLATFORMS[video.platform].vertical?'9/16':'16/9';
 export const platformName=(video:Pick<PlatformVideo,'platform'>)=>PLATFORMS[video.platform].name;

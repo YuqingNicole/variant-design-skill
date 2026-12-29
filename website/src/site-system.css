@@ -1,5 +1,20 @@
+@layer site {
+/* Metric-matched stand-ins for the web fonts while they load (font-display: swap), so the swap moves no text (CLS). Each is a
+   local system face scaled to the web font's width and line metrics, measured from the woff2 files (size-adjust: average width
+   of Latin text; overrides: the web font's ascent and descent divided by size-adjust). Latin only, so Chinese text still falls
+   through to PingFang / YaHei. Once the web font loads it covers these characters and the stand-in is never used. */
+@font-face{font-family:"Hanken Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:101.2%;ascent-override:98.8%;descent-override:30%;line-gap-override:0%;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:"Newsreader Fallback";src:local("Georgia");size-adjust:99%;ascent-override:74.2%;descent-override:26.8%;line-gap-override:0%;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:"Newsreader Fallback";font-style:italic;src:local("Georgia Italic"),local("Georgia-Italic");size-adjust:92%;ascent-override:79.9%;descent-override:28.8%;line-gap-override:0%;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:"Newsreader Fallback Times";src:local("Times New Roman"),local("Liberation Serif");size-adjust:110%;ascent-override:66.8%;descent-override:24.1%;line-gap-override:0%;unicode-range:U+0000-024F,U+2000-206F}
+/* Shared finish for editorial covers, navigation rules and keyboard focus. Keep color on the work. */
+:root{--editorial-cover-radius:4px;--editorial-caption-inset:12px;--editorial-caption-inset-compact:8px;--editorial-title-underline:5px;--editorial-rule-width:1.5px;--editorial-focus-gap:3px}
+/* The motion tokens; every rule that uses them is in motion.css. */
 :root{--ease-out:cubic-bezier(.22,1,.36,1);--dur-press:160ms;--dur-fast:140ms;--dur-base:200ms;--dur-slow:340ms}
-:is(.paper-home,.pricing-page,.site-workbench,.content-page,.site-language-notice,.site-tabbar,.lc-app){--site-paper:#f6f3ec;--site-surface:#ebe7de;--site-ink:#1d1f23;--site-muted:#5a5852;--site-line:rgba(29,31,35,.15);--site-accent:#e8e4da;--site-card:#fbf9f4;--site-brand:var(--site-ink);--site-wash:#e0dbd0;--site-surface-2:#e2ded4;--site-on-ink:#f6f3ec;--site-hot:#c42a3c;--site-on-hot:#fff;--fill-1:rgba(251,249,244,.9);--fill-2:rgba(251,249,244,.72);--fill-3:rgba(29,31,35,.04);--fill-4:rgba(29,31,35,.02);--edge:var(--site-line);--site-scrim:rgba(29,31,35,.4);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--radius-control:6px;--radius-card:8px;--radius-panel:12px;--radius-pill:999px;--color-paper:var(--site-paper);--color-surface:var(--site-surface);--color-ink:var(--site-ink);--color-muted:var(--site-muted);--color-line:#2528221c;--color-line-strong:#25282240;--font-serif:"Hanken Grotesk Variable","PingFang SC","Microsoft YaHei",sans-serif;--font-display:"Newsreader Variable","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;--font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;color:var(--site-ink);background:var(--site-paper);font-family:var(--font-serif);line-height:1.65;-webkit-font-smoothing:antialiased}
+:is(.paper-home,.pricing-page,.site-workbench,.content-page,.site-language-notice,.site-tabbar,.lc-app){--site-paper:#f6f3ec;--site-surface:#ebe7de;--site-ink:#1d1f23;--site-muted:#5a5852;--site-line:rgba(29,31,35,.15);--site-accent:#e8e4da;--site-card:#fbf9f4;--site-brand:var(--site-ink);--site-wash:#e0dbd0;--site-surface-2:#e2ded4;--site-on-ink:#f6f3ec;--site-hot:#c42a3c;--site-on-hot:#fff;--fill-1:rgba(251,249,244,.9);--fill-2:rgba(251,249,244,.72);--fill-3:rgba(29,31,35,.04);--fill-4:rgba(29,31,35,.02);--edge:var(--site-line);--site-scrim:rgba(29,31,35,.4);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--radius-control:6px;--radius-card:8px;--radius-panel:12px;--radius-pill:999px;--color-paper:var(--site-paper);--color-surface:var(--site-surface);--color-ink:var(--site-ink);--color-muted:var(--site-muted);--color-line:#2528221c;--color-line-strong:#25282240;--font-serif:"Hanken Grotesk Variable","Hanken Fallback","PingFang SC","Microsoft YaHei",sans-serif;--font-display:"Newsreader Variable","Newsreader Fallback","Newsreader Fallback Times","PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;--font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;--type-section-size:48px;--type-section-lh:1.1;--type-card-title-size:24px;--type-card-title-lh:1.2;--type-intro-lh:1.7;--type-note-lh:1.65;--type-meta-size:13px;color:var(--site-ink);background:var(--site-paper);font-family:var(--font-serif);line-height:1.65;-webkit-font-smoothing:antialiased}
+/* Type roles shared by every tab (docs/design-system.md §3, 2026-12-21): section heading, card title, card meta and intro line-height.
+   Pages read these tokens instead of restating sizes, so Inspiration, Videos, Collections, Skills, Docs, Guides, Submit and Lab match. */
+@media(max-width:650px){:is(.paper-home,.pricing-page,.site-workbench,.content-page,.site-language-notice,.site-tabbar,.lc-app){--type-section-size:32px;--type-card-title-size:17px;--type-card-title-lh:1.25;--type-intro-lh:1.6;--type-meta-size:12px}}
 html:has(:is(.pricing-page,.site-workbench,.content-page,.paper-home,.lc-app)){color-scheme:light dark;background:#f6f3ec}
 .site-shell{width:min(1280px,calc(100% - 96px));margin-inline:auto}.site-nav{height:94px;display:flex;align-items:center;justify-content:space-between;gap:28px}.site-wordmark{display:flex;align-items:center;gap:7px;text-decoration:none;font-size:23px;letter-spacing:-1px;white-space:nowrap;color:var(--site-ink)!important}.site-brandmark{display:block;flex-shrink:0;object-fit:contain}.site-wordmark{gap:9px}.site-wordmark-light{color:var(--site-muted)}.site-nav-links{display:flex;gap:32px;font-size:14px}.site-nav-links a{text-decoration:none;color:var(--site-ink)}.site-nav-links a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}.site-language{border:0;border-radius:var(--radius-control);padding:8px 0 8px 12px;font-size:14px;background:transparent;min-height:44px;cursor:pointer;color:var(--site-ink);font-family:inherit}:is(.site-nav,.site-footer) :is(a,button):focus-visible{outline:2px solid var(--site-brand);outline-offset:4px}
 @media(max-width:800px){.site-shell{width:calc(100% - 40px)}.site-nav{height:76px;gap:12px}.site-wordmark{font-size:18px}.site-nav-links{gap:16px;font-size:12px}}
@@ -10,11 +25,8 @@ html:has(:is(.pricing-page,.site-workbench,.content-page,.paper-home,.lc-app)){c
 @media(max-width:650px){.site-nav-links{overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none}.site-nav-links::-webkit-scrollbar{display:none}.site-nav-links>a:first-child{display:block}.site-wordmark{flex-shrink:0}}
 
 /* Browser surfaces carry the palette: selection, caret, native controls and keyboard focus. */
-.content-page ::selection{background:var(--site-surface);color:var(--site-ink)}.content-page{caret-color:var(--site-ink);accent-color:var(--site-ink)}.content-page :focus-visible{outline:2px solid var(--site-ink);outline-offset:2px}
-@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-.vt-cross [style*=view-transition-name]{view-transition-name:none!important}
-::view-transition-group(*){animation-duration:var(--dur-slow);animation-timing-function:var(--ease-out)}::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page :is(p,dd,li) a{transition:text-decoration-thickness var(--dur-base),text-underline-offset var(--dur-base)}.content-page :is(p,dd,li) a:hover{text-decoration-thickness:2px;text-underline-offset:.18em}}
+.content-page ::selection{background:var(--site-surface);color:var(--site-ink)}.content-page{caret-color:var(--site-ink);accent-color:var(--site-ink)}.content-page :focus-visible{outline:2px solid var(--site-ink);outline-offset:var(--editorial-focus-gap)}
+@media(hover:hover){.content-page :is(p,dd,li) a:hover{text-decoration-thickness:2px;text-underline-offset:.18em}}
 .site-language-notice{display:flex;align-items:center;justify-content:center;gap:var(--space-3);padding:var(--space-2) var(--space-4);font-size:13px;background:var(--site-ink);color:var(--site-paper)}.site-language-notice a{color:inherit;text-underline-offset:3px}.site-language-notice button{border:0;background:none;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:var(--space-1)}
 a.site-language{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 /* Narrow screens: links get their own row, so every link (Get started last) is visible without a hidden scroll. */
@@ -35,9 +47,9 @@ a.site-language{display:inline-flex;align-items:center;justify-content:center;te
  color-scheme:dark;position:relative;z-index:6;display:block;width:100%;margin:0;padding:0;border:0;background:var(--site-paper);color:var(--site-muted);font-size:16px;line-height:1.5}
 .site-footer a{color:inherit;text-decoration:none}
 .site-footer-cta-inner{display:flex;flex-direction:column;align-items:flex-start;gap:32px;padding-block:96px 0}
-.site-footer-cta h2{max-width:none;margin:0;text-wrap:balance;font-feature-settings:'halt';font-synthesis:none;color:var(--site-ink);font-family:var(--font-display);font-size:48px;font-weight:200;line-height:1.1;letter-spacing:-.015em}
+.site-footer-cta h2{max-width:none;margin:0;text-wrap:balance;font-feature-settings:'halt';font-synthesis:none;color:var(--site-ink);font-family:var(--font-display);font-size:var(--type-section-size,48px);font-weight:200;line-height:var(--type-section-lh,1.1);letter-spacing:-.015em}
 .site-footer-copy{max-width:56ch;margin:16px 0 0;color:var(--site-muted);font-size:16px;line-height:1.6}
-:is(.site-footer-action,.site-footer-signup){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;color:var(--site-ink)!important;font-size:16px;font-weight:500}
+:is(.site-footer-action,.site-footer-signup){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1.5px solid var(--site-ink);border-radius:999px;font-size:16px;font-weight:500}
 .site-footer>.site-footer-bottom{display:block;padding-block:96px}
 .site-footer-cta+.site-footer-bottom{padding-top:80px}
 .site-footer-main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:24px}
@@ -52,14 +64,10 @@ a.site-language{display:inline-flex;align-items:center;justify-content:center;te
 .site-footer-signup{background:transparent;font-family:inherit;cursor:pointer}
 .site-footer-note{max-width:32ch;margin:0;color:var(--site-muted);font-size:13px;line-height:1.5;text-wrap:pretty}
 .site-footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:32px;font-size:13px;color:var(--site-muted)}
-.site-footer-legal a{transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover){.site-footer-legal a:hover{color:var(--site-ink)}}
 .site-footer-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:16px;color:var(--site-ink)!important}
 .site-footer-brand .site-brandmark{width:28px;height:28px}
 .site-footer-name{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
 .site-footer-brand .site-credit{display:block;margin-top:4px;font-family:var(--font-serif);font-size:13px;letter-spacing:0;color:var(--site-muted)}
-.site-footer-groups a{transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover){.site-footer-groups a:hover{color:var(--site-ink)}}
 @media(max-width:1000px){.site-footer-main{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:48px}.site-footer-about{grid-column:1/-1}}
 @media(max-width:650px){
  .site-footer-cta-inner{gap:24px;padding-top:64px}.site-footer-cta h2{font-size:32px}
@@ -70,7 +78,65 @@ a.site-language{display:inline-flex;align-items:center;justify-content:center;te
  .site-footer-legal{margin-top:24px}.site-footer-legal a{display:inline-flex;align-items:center;min-height:44px}
 }
 /* Primary buttons share one finish: an outlined pill that fills with ink on hover (atmosphere.css carries the rule for every page
-   on paper). No shadow and no glow; the colour change is the only transition. */
-body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-card.is-accent .pricing-button){box-shadow:none;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+   on paper). No shadow and no glow; motion.css times the colour change. */
+body :is(.content-button,.paper-button,.site-footer-action,.site-footer-signup,.home-action-primary,.pricing-card.is-accent .pricing-button){box-shadow:none}
 /* Installed as an app (or on a phone in landscape) the page runs under the notch and home bar: keep content inside the safe area. */
 @supports (padding: max(0px)) { body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); } }
+/* Site-wide search button (SiteChrome.tsx SearchButton): a filled pill with its shortcut, no outline, so Connect stays the one
+   outlined header button. Phones show the magnifier alone, at a 44px target. */
+.site-search{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px 0 14px;border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-muted);font:inherit;font-size:14px;cursor:pointer}
+@media(hover:hover){.site-search:hover{color:var(--site-ink);background:var(--site-wash)}}
+.site-search:focus-visible{outline:2px solid var(--site-brand);outline-offset:var(--editorial-focus-gap)}
+.site-search svg{flex:none}
+.site-search-label{min-width:56px;text-align:left}
+.site-search kbd{font:inherit;font-size:inherit;line-height:1;padding:3px 8px;border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-muted)}
+@media(max-width:800px){.site-search-label{min-width:0}}
+@media(max-width:650px){.site-search{width:44px;min-height:44px;padding:0;justify-content:center;background:none;color:var(--site-ink)}.site-search-label,.site-search kbd{display:none}}
+}
+
+/* Footer colours the page sheets must not outrank, in the page layer with them. The pages' own link reset
+   (`.content-page a{color:inherit}`, content-pages.css) would beat these hover colours from the site layer, and an
+   !important declaration in an earlier layer beats one in a later layer, so from here the pill's ink would also win over
+   the page sheets' hover fill (atmosphere.css, paper-landing.css, pricing.css: paper text on ink). In the page layer the
+   old specificity decides again. */
+@layer page {
+:is(.site-footer-action,.site-footer-signup){color:var(--site-ink)!important}
+@media(hover:hover){.site-footer-legal a:hover,.site-footer-groups a:hover{color:var(--site-ink)}}
+}
+/* Version pill (VersionPill.tsx): ink on every page, bottom centre, under the dialogs. The header, the sticky filter bar and the
+   phone's search dock and tab bar keep their places, so it sits above the last two. Page layer: it carries .content-page for the
+   tokens and has to undo that class's page box. The footer grows by its height, so nothing at the end stays under it. */
+@layer page {
+.version-pill.content-page{--lift:24px;position:fixed;left:50%;bottom:env(safe-area-inset-bottom);z-index:28;display:flex;width:max-content;max-width:calc(100% - 32px);min-height:0;margin:0;padding:0 4px 0 20px;border-radius:var(--radius-pill);background:var(--site-ink);color:var(--site-paper);font-size:13px;line-height:1;transform:translate(-50%,calc(-1*var(--lift)))}
+.version-pill [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.version-pill :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;border-radius:var(--radius-pill);background:none;color:inherit;font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}
+.version-pill i{font-style:normal}
+.version-pill .version-pill-close{justify-content:center;width:44px;font-size:18px}
+.version-pill.content-page :focus-visible{outline:2px solid var(--site-paper);outline-offset:-6px}
+.version-pill :is(a,button):not(.version-pill-close):focus-visible{outline-offset:-2px;border-radius:4px}
+body:has(.version-pill) .site-footer-bottom{padding-bottom:96px}
+@media(max-width:650px){.version-pill.content-page{--lift:68px}body:has(.search-dock) .version-pill{--lift:128px}body:has(.version-pill):has(.search-dock) .site-footer>.site-footer-bottom{padding-bottom:188px}}
+@media(prefers-reduced-motion:no-preference){.version-pill{animation:version-pill-in var(--dur-slow) var(--ease-out) both}@keyframes version-pill-in{from{opacity:0;translate:0 12px}}}
+@media(hover:hover){.version-pill a:hover{text-decoration:underline;text-underline-offset:3px}}
+}
+/* Feedback button (FeedbackButton.tsx). From 801px it is an upright pill centred in the page's right margin (48px, wider past 1376px),
+   at most 24px from the edge, so it stays outside the content. Below that the margin is too narrow: a round icon in the corner, and on
+   phones it sits above the tab bar, in the same row as the home's search field, which gives up that width. Under the dialogs and the
+   version pill. The quick-jump button (JumpButton.tsx) is the same pill, 8px above it, or as an icon 8px to its left, in the same row. Page layer and .content-page for the same reasons as the pill above. */
+@layer page {
+.site-feedback.content-page{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:8px;width:auto;min-height:0;margin:0;padding:0;background:none}
+.site-feedback>button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-ink);font:inherit;font-size:13px;line-height:1;cursor:pointer}
+.site-feedback>button span{display:none}
+.site-feedback .site-feedback-failed{position:absolute;right:0;bottom:calc(100% + 8px);width:220px;margin:0;padding:12px 16px;border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-paper);color:var(--site-ink);font-size:13px;line-height:1.5}
+.site-feedback>button:focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
+@media(hover:hover){.site-feedback>button:hover{border-color:var(--site-ink)}}
+@media(max-width:650px){.site-feedback.content-page{bottom:calc(64px + env(safe-area-inset-bottom))}body:has(.site-feedback) .search-dock.content-page{padding-right:116px}body:has(.site-feedback):not(:has(.search-dock)) .version-pill.content-page{--lift:120px}body:has(.version-pill) .site-footer>.site-footer-bottom{padding-bottom:180px}}
+@media(min-width:801px){.site-feedback.content-page{right:min(24px,(max(48px,(100% - 1280px)/2) - 36px)/2);bottom:24px;flex-direction:column}.site-feedback>button{width:36px;height:auto;padding:16px 0;writing-mode:vertical-rl}.site-feedback>button svg{display:none}.site-feedback>button span{display:block}}
+.site-feedback>.site-jump{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.feedback-dialog textarea{display:block;width:100%;min-height:132px;margin-bottom:16px;padding:12px 16px;border:1px solid var(--site-line);border-radius:var(--radius-control);background:var(--fill-1);color:var(--site-ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.feedback-dialog :is(input,textarea)[aria-invalid=true]{border-color:var(--site-ink)}
+.feedback-dialog .feedback-error{margin:-8px 0 16px;color:var(--site-ink)}
+.feedback-dialog input+.feedback-error{margin-top:8px}
+.feedback-dialog .account-error a{color:inherit}
+.feedback-dialog .account-primary{margin-top:16px}
+}

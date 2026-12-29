@@ -1,0 +1,90 @@
+@layer motion {
+/* How the site moves and responds (docs/design-system.md §6), in one place and in the last layer, so a page sheet only draws.
+   Tokens: site-system.css. fast 140ms for colour, press 160ms, base 200ms for things that appear, slow 340ms for things that
+   travel; one curve, --ease-out. legacy-base.css cuts every duration to nothing under reduced motion. */
+html{interpolate-size:allow-keywords;-webkit-tap-highlight-color:transparent}
+:is(a:not(.direction-sheet),button,summary,select,input,textarea,.docs-hub>*,.gs-recent li,.insp-card-meta b,.collection-card b,.library-card strong,.insp-more-like b,.insp-card-open>:first-child,.collection-cover,.insp-still){transition:var(--dur-fast) var(--ease-out);transition-property:color,background-color,border-color,text-decoration-color,fill,opacity,scale}
+:is(button,summary,select,label:has(input)):not(:disabled){cursor:pointer}
+
+/* Press. A shape gives a little, text dims, a card's picture gives and its words stay. No page needs :hover for this, so touch has it too. */
+:is(button,.insp-pill,.content-button,.paper-button,.pricing-button,.home-action-primary,.site-footer-action,.insp-card-out,.insp-screen-tools a,.site-connect,.site-account,.search-chips a):not(:disabled):active{scale:.97;transition-duration:60ms}
+:is(a,summary,.insp-types button,.changelog-filters button,.billing-switch button,.insp-result-sort button,.submission-actions button):not(:disabled):active{opacity:.5;scale:none;transition-duration:60ms}
+:is(.insp-pill,.content-button,.paper-button,.pricing-button,.home-action-primary,.site-footer-action,.insp-card-out,.insp-screen-tools a,.search-chips a,.submission-actions [type=submit],.insp-card-open,.collection-card,.library-card a,.insp-more-like li a,.jump-item):active{opacity:1}
+:is(.insp-card-open:active>:first-child,.collection-card:active .collection-cover,.insp-more-like a:active .insp-still){scale:.985}
+@media(prefers-reduced-motion:reduce){:is(button,a,.collection-cover,.insp-still,.insp-card-open>:first-child){scale:none!important}:is(button,.insp-pill,.content-button,.paper-button,.pricing-button,.home-action-primary,.site-footer-action,.insp-card-out,.insp-screen-tools a,.search-chips a,.insp-card-open,.collection-card,.library-card a,.insp-more-like li a):not(:disabled):active{opacity:.6}}
+
+/* Hover, only where a pointer hovers. A card's name takes its underline by colour, so the line fades in; its picture dims a touch. */
+@media(hover:hover) and (pointer:fine){
+:is(.insp-feed .insp-card-meta b,.collection-card :is(.collection-title,.collection-text) b,.library-card strong,.insp-more-like li b){text-decoration:underline 1px transparent;text-underline-offset:var(--editorial-title-underline)}
+a:hover :is(.insp-card-meta b,.collection-title b,.collection-text b),.library-card a:hover strong,.insp-more-like li a:hover b{text-decoration-color:currentcolor}
+.insp-card-open:hover>:first-child:not(.insp-say),.collection-card:hover .collection-cover,.insp-more-like li a:hover .insp-still{opacity:.92}
+:is(.site-wordmark,.site-footer-brand,.content-secondary,.insp-crumbs a,.insp-topic a,.insp-more-like>header a,.content-link a,.collection-topics a,.collection-see-all,.collection-yours a,.docs-start a,.home-action-secondary,summary):hover:not(:active){opacity:.65}
+:is(.insp-card-save,.insp-card-out,.insp-more button,.inspiration-empty button,.insp-result-select):hover{border-color:var(--site-ink)}
+.insp-visit:hover{background:var(--site-ink);color:var(--site-paper)}
+}
+
+/* Tabs. In a row that filters in place one line moves to the chosen tab (CSS anchor positioning; elsewhere each tab keeps its own
+   line). A row of links to other pages does the same through the page transition below. */
+@supports(left:anchor(left)){
+:is(.insp-types,.changelog-filters,.billing-switch){position:relative}
+.content-page :is(.insp-types,.changelog-filters) [aria-pressed=true],.billing-switch [aria-pressed=true]{anchor-name:--tab;border-bottom-color:transparent}
+:is(.insp-types,.changelog-filters,.billing-switch)::after{content:"";position:absolute;position-anchor:--tab;left:anchor(left);right:anchor(right);top:calc(anchor(bottom) - var(--editorial-rule-width));height:var(--editorial-rule-width);background:var(--site-ink);pointer-events:none;transition:left var(--dur-slow) var(--ease-out),right var(--dur-slow) var(--ease-out)}
+}
+:is(.insp-pills,.collection-strip) a[aria-current=page]{position:relative;border-bottom-color:transparent}
+:is(.insp-pills,.collection-strip) a[aria-current=page]::after{content:"";position:absolute;inset:auto 0 calc(-1*var(--editorial-rule-width));height:var(--editorial-rule-width);background:var(--site-ink)}
+
+/* Pictures. Until a file is here its box shows the placeholder colour at its own proportions (the content is parked outside the box,
+   so nothing half-loaded shows); then it fades in. index.html marks it. */
+@media(scripting:enabled){
+:is(.insp-thumb-media>img,img.insp-vcard-media,.insp-loop>img,.insp-still img,.collection-cover img,.library-card-image img,.yt-embed-frame img):not([data-in]){object-position:-200vw}
+:is(.insp-thumb-media>img,img.insp-vcard-media,.insp-loop>img,.insp-still img,.collection-cover img,.library-card-image img,.yt-embed-frame img)[data-in=""]{animation:insp-fade var(--dur-slow) var(--ease-out)}
+}
+/* The analysis card behind a preview is for a preview that fails; while one loads, its sketch and labels would only flash by. */
+.insp-thumb-media>.insp-thumb-fallback{visibility:hidden}
+
+/* Layers. A native dialog enters and leaves by itself; React's own overlays leave as a copy (leave.ts). */
+dialog{opacity:0;scale:.98;transition:var(--dur-base) var(--ease-out) allow-discrete;transition-property:opacity,scale,display,overlay}
+dialog::backdrop{opacity:0;transition:var(--dur-base) var(--ease-out) allow-discrete;transition-property:opacity,display,overlay}
+dialog[open],dialog[open]::backdrop{opacity:1;scale:none}
+@starting-style{dialog[open]{opacity:0;scale:.98}dialog[open]::backdrop{opacity:0}}
+/* The detail is emptied as it closes, so it does not linger; a view transition fades it both ways where there is one. */
+.insp-dialog:not([open]),html:active-view-transition .insp-dialog,.insp-dialog:not([open])::backdrop,html:active-view-transition .insp-dialog::backdrop{transition:none}
+.site-account-panel{animation:gs-rise var(--dur-base) var(--ease-out)}
+.is-leaving{pointer-events:none;animation:leave var(--dur-fast) var(--ease-out) forwards}.is-leaving *{animation:none!important}
+@keyframes leave{to{opacity:0}}
+@media(min-width:651px){
+.filter-panel.is-leaving{display:none}
+#filter-panel{overflow:clip;overflow-clip-margin:4px;transition:var(--dur-slow) var(--ease-out);transition-property:height,opacity;@starting-style{height:0;opacity:0}}
+}
+@media(max-width:650px){:is(.search-sheet,.filter-panel):not(.is-leaving){animation:insp-rise var(--dur-base) var(--ease-out)}}
+@supports(appearance:base-select){
+select::picker(select){opacity:0;translate:0 -4px;transition:var(--dur-fast) var(--ease-out) allow-discrete;transition-property:opacity,translate,display,overlay}
+select:open::picker(select){opacity:1;translate:none;@starting-style{opacity:0;translate:0 -4px}}
+}
+/* A fold opens to its own height. */
+details::details-content{height:0;opacity:0;overflow:clip;overflow-clip-margin:4px;transition:var(--dur-slow) var(--ease-out) allow-discrete;transition-property:height,opacity,content-visibility}
+details[open]::details-content{height:auto;opacity:1}
+/* legacy-base.css reaches elements, ::before and ::after, not these two. */
+@media(prefers-reduced-motion:reduce){select::picker(select),details::details-content{transition:none}}
+
+/* Page to page (index.html adds vt-cross while it runs). The header, the filter bar and the phone's tab bar hold still, the current
+   tab's line travels, and the old page is gone before the new one is up, so two texts never overlap. */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-group(*){animation-duration:var(--dur-slow);animation-timing-function:var(--ease-out)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base)}
+.vt-cross::view-transition-old(root),::view-transition-old(bar):only-child,::view-transition-old(tab):only-child,::view-transition-old(dot):only-child{animation-duration:70ms}.vt-cross::view-transition-new(root){animation-delay:50ms}
+.vt-cross .site-nav{view-transition-name:nav}.vt-cross .insp-bar{view-transition-name:bar}.vt-cross .site-tabbar{view-transition-name:dock}
+.vt-cross :is(.insp-pills,.collection-strip) a[aria-current=page]::after{view-transition-name:tab}
+.vt-cross .site-tabbar a[aria-current=page]::after{view-transition-name:dot}
+/* The one picture that travels between a card and its detail; the card's end is named by view-transition.ts. */
+html:not(.vt-cross) :is(.insp-stage,.insp-detail-media>.insp-thumb,.insp-detail-media .insp-shot>:first-child,.insp-detail-media .yt-embed-frame,.x-post-video>:first-child){view-transition-name:cover}
+::view-transition-group(cover){z-index:1;overflow:clip;border-radius:4px}
+
+/* Fingers: what is drawn smaller than 44px answers in 44px. The area grows to exactly that and no further, so it
+   does not cover a neighbour that has its own 44px; the layout does not move. */
+@media(pointer:coarse){
+:is(.site-wordmark,.insp-pills a,.insp-types button,.insp-crumbs a,.collection-crumbs a,.collection-strip a,.collection-end li a,.article-crumb a,.changelog-filters button,.site-footer-groups a,.site-footer-legal a,.skills-records a,.connect-foot .account-link,details>summary){position:relative}
+:is(.site-wordmark,.insp-pills a,.insp-types button,.insp-crumbs a,.collection-crumbs a,.collection-strip a,.collection-end li a,.article-crumb a,.changelog-filters button,.site-footer-groups a,.site-footer-legal a,.skills-records a,.connect-foot .account-link,details>summary)::before{content:"";position:absolute;inset:min(0px,(100% - 44px)/2)}
+:is(.docs-tabs button,.gs-chips button,.gs-clear,.gs-retry){min-height:44px}:is(.gs-recent .gs-remove,.search-chip-remove){width:44px}
+}
+}

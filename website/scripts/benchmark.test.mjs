@@ -3,19 +3,61 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE } from './benchmark.mjs';
-import { VETOES, CALIBRATION, familyOf } from './screening-rubric.mjs';
+import { agreement, format, screenItem, designPostPrompt, run, SCREENABLE, rescore } from './benchmark.mjs';
+import { pickMedia, pickPhoto, fromFxtwitter } from './x-media.mjs';
+import { VETOES, CALIBRATION, RUBRICS, familyOf } from './screening-rubric.mjs';
 
 const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/benchmark.json');
 
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [92, 45, 62]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [191, 54, 96]);
+  // The gallery run of 2026-12-29 (#561): FIGARO accepted for its arc of frames, Lorenzo Dossi rejected as a familiar portfolio; no veto expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-29 (review band, #561 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-minimalgallery-figaro-work', 'design', 'accept', 'confirmed', undefined], ['site-onepagelove-lorenzodossi-com', 'design', 'reject', 'confirmed', undefined]]);
+  // The gallery run of 2026-12-28 (#552): Folk Kombucha accepted (the pill over its logo is a third-party widget), Andika Dwi Saputra rejected; no veto expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-28 (review band, #552 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-siiimple-folkkombucha-dk', 'design', 'accept', 'confirmed', undefined], ['site-onepagelove-andikadevs-space', 'design', 'reject', 'confirmed', undefined]]);
+  // The weekly X run of 2026-12-28 (#548): the seat-battle short accepted; the other three held shorts rejected on the owner's reasons, no veto expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-28 (review band, #548 weekly X run)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus, i.expected]), [['PUNPUNinuhime', 'video', 'accept', 'confirmed', undefined], ['MetacoGen', 'video', 'reject', 'confirmed', undefined], ['bigoma_x', 'video', 'reject', 'confirmed', undefined], ['The_3spy_Studio', 'video', 'reject', 'confirmed', undefined]]);
+  // The weekly X run of 2026-12-27 (#533): the held fox-farmer short rejected by the owner on quality (unclear ending), so no veto is expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-27 (review band, #533 weekly X run)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus, i.expected]), [['iiamjeph', 'video', 'reject', 'confirmed', undefined]]);
+  // The #526 re-screen of the 403 week (owner 2026-12-26): both held X shorts rejected as promo (a large tool logo, a post praising the models).
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-26 (review band, #526 re-screen)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus, i.expected.vetoes.join()]), [['PUNPUNinuhime', 'video', 'reject', 'confirmed', 'promo'], ['LucBerkefeld', 'video', 'reject', 'confirmed', 'promo']]);
+  // Design-motion batch 9 (#494, owner 2026-12-16): 雪 accepted from the held accepts; the other five held accepts and the nine review-band rows rejected.
+  assert.deepEqual(['held accepts', 'review band'].map(b => items.filter(i => i.labelSource === `owner 2026-12-16 (${b}, design-motion batch 9)`).map(i => i.label).sort().join()), ['accept,reject,reject,reject,reject,reject', Array(9).fill('reject').join()]);
+  // Design-motion batch 10 (#497, owner 2026-12-16): 煮るヴァーナ and 恍惚 accepted from the held accepts, the other four rejected; the published
+  // GPT-made dark mode toggle taken back as a model output showcase, scored on the product rubric.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-16 (held accepts, design-motion batch 10)').map(i => [i.candidate.handle, i.rubric, i.label]), [['pocadama_poca', 'design', 'accept'], ['nishi024_', 'design', 'accept'], ['desdivj', 'product', 'reject'], ['its_sasikanth', 'product', 'reject'], ['XAFODIAN', 'design', 'reject'], ['ichika_czn', 'design', 'reject']]);
+  assert.deepEqual(['rubric', 'label', 'labelStatus', 'labelSource'].map(k => items.find(i => i.id === 'x-2131776178218561556')[k]), ['product', 'reject', 'confirmed', 'owner 2026-12-16 (takedown, design-motion batch 10)']);
+  // The filmed-video audit (owner 2026-12-16): five posts whose video is phone or camera footage (a process filmed at a desk, prints held up,
+  // tilted or flipped by hand) taken down as confirmed rejects with the new filmed veto expected; the lenticular poster is its calibration item.
+  const filmed = items.filter(i => i.labelSource === 'owner 2026-12-16 (takedown: filmed footage)');
+  assert.deepEqual(filmed.map(i => i.candidate.handle), ['JamesJeanArt', 'posterlad', 'touhubook', 'yone_ru', 'aosorayuri24']);
+  assert.ok(filmed.every(i => i.rubric === 'design' && i.label === 'reject' && i.labelStatus === 'confirmed' && i.expected.vetoes.join() === 'filmed'));
+  assert.deepEqual(filmed.filter(i => i.calibration).map(i => i.candidate.handle), ['posterlad']);
+  // The audit's unsure list (owner 2026-12-17): five more filmed posts taken down, two of them kept by the owner on 2026-12-12 and one accepted
+  // on 2026-12-11 before the rule existed; the BayCurrent walkthrough kept as a confirmed accept (the Ferrari interior already was one).
+  const filmed2 = items.filter(i => i.labelSource === 'owner 2026-12-17 (takedown: filmed footage)');
+  assert.deepEqual(filmed2.map(i => i.candidate.handle), ['Jakubantalik', 'meylin_room', 'freshnfits', '____foxy____', 'okaphotoart']);
+  assert.ok(filmed2.every(i => i.rubric === 'design' && i.label === 'reject' && i.labelStatus === 'confirmed' && i.expected.vetoes.join() === 'filmed' && !i.calibration));
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-17 (filmed-video audit: kept)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus]), [['daijimachine', 'design', 'accept', 'confirmed']]);
+  assert.deepEqual(['label', 'labelStatus'].map(k => items.find(i => i.id === 'x-2020850857819205700')[k]), ['accept', 'confirmed']);
+  // #496 gallery run review band (owner 2026-12-16): Julie Richoz and Equinox rejected as common patterns with no memorable idea; Aveen stays.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-16 (review band, #496 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['Julie Richoz', 'reject', 'confirmed', false], ['Equinox', 'reject', 'confirmed', false]]);
+  // Owner 2026-12-21 (#500-#503): Kashiko's CapCut campaign short taken down as promo; three held X videos and four held gallery sites rejected.
+  assert.deepEqual(['rubric', 'label', 'labelStatus', 'labelSource'].map(k => items.find(i => i.id === 'x-2133323415692198053')[k]).concat([items.find(i => i.id === 'x-2133323415692198053').expected.vetoes]), ['video', 'reject', 'confirmed', 'owner 2026-12-21 (takedown: tool campaign)', ['promo']]);
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)').map(i => [i.candidate.handle ?? i.candidate.title, i.rubric, i.label, i.labelStatus, !!i.expected]), [['MetacoGen', 'video', 'reject', 'confirmed', false], ['hero_you__key', 'video', 'reject', 'confirmed', false], ['__Ozioma', 'video', 'reject', 'confirmed', false], ['Vale.Rocks', 'design', 'reject', 'confirmed', false], ['Nick Fouquet', 'design', 'reject', 'confirmed', false], ['Format-3', 'design', 'reject', 'confirmed', false], ['The Hapax', 'design', 'reject', 'confirmed', false]]);
+  // Owner 2026-12-24 (#504, #508, #510, #514): six held rows decided, This Man's Life the only accept.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-24 (review band, #504, #508, #510 and #514)').map(i => [i.candidate.handle ?? i.candidate.title, i.rubric, i.label, i.labelStatus, !!i.expected]), [['Meyers', 'design', 'reject', 'confirmed', false], ['hinoki_kikiki', 'design', 'reject', 'confirmed', false], ['michaelmicasso', 'design', 'reject', 'confirmed', false], ['This Man’s Life Archive', 'design', 'accept', 'confirmed', false], ['Mario Alcalá', 'design', 'reject', 'confirmed', false], ['Stratejinji', 'design', 'reject', 'confirmed', false]]);
+  // Owner 2026-12-25 (#516 gallery run, applied in #517): all five held sites rejected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-25 (review band, #516 gallery run)').map(i => [i.candidate.title, i.rubric, i.label, i.labelStatus]).sort(), ['Filip Zrnzević', 'Greenlock', 'Híbrido', 'One. by Humanise Digital', 'Tom Mussak'].map(t => [t, 'design', 'reject', 'confirmed']));
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-26 (review band, #517 re-capture)').map(i => [i.id, i.label, i.labelStatus]), [['site-csswinner-shiki-v2-4cs-ad-co-jp', 'reject', 'confirmed'], ['site-siiimple-pierre-io', 'reject', 'confirmed']]);
+  // Owner 2026-12-26: the four X rows held under the old thresholds, all under the reject lines of #519.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-26 (review band, held under the old thresholds)').map(i => [i.candidate.handle, i.rubric, i.label, i.labelStatus]), [['byaiden_vu', 'video'], ['MiraMusic_AI', 'video'], ['MetacoGen', 'video'], ['KarimBeyrouti', 'design']].map(r => [...r, 'reject', 'confirmed']));
   for (const i of items) {
     assert.ok(['accept', 'review', 'reject'].includes(i.label), i.id);
     assert.ok(['draft', 'confirmed'].includes(i.labelStatus), i.id);
-    assert.ok(['x', 'site', 'vimeo', 'bilibili', 'behance'].includes(i.source) && i.candidate && i.basis, i.id);
+    assert.ok(['x', 'site', 'vimeo', 'bilibili', 'behance', 'xiaohongshu'].includes(i.source) && i.candidate && i.basis, i.id);
     for (const v of i.expected?.vetoes ?? []) assert.ok(VETOES.some(x => x.code === v && x.kinds.includes(familyOf(i.rubric))), `${i.id} ${v}`);
   }
   for (const kind of ['design', 'product', 'video']) {
@@ -26,6 +68,58 @@ test('the benchmark set holds labelled design and video items, with draft labels
   const by = id => items.find(i => i.id === id);
   assert.equal(by('site-csswinner-snapa-sites-uprock-pro').label, 'reject'); assert.equal(by('x-2125370608468775114').label, 'reject');
   assert.equal(by('x-2126107363191234774').label, 'accept');
+  // The 2026-12-10 review band (two X accepts, nine X and one site rejects) and the Javelina takedown as a trailer.
+  assert.deepEqual(['label', 'labelStatus'].map(k => by('x-2121834058267156701')[k]), ['accept', 'confirmed']);
+  assert.deepEqual(by('x-2123595377198915877').expected.vetoes, ['out-of-scope']);
+  // Same day: Ceres Heart Ep. 6 taken down as a serial episode (no veto, like the earlier episode rejects), and the two re-screen holds rejected.
+  assert.deepEqual(['label', 'labelSource'].map(k => by('x-2121868688244838855')[k]), ['reject', 'owner 2026-12-10 (takedown: serial episode)']);
+  assert.equal(by('x-2121868688244838855').expected, undefined);
+  // 2026-12-12: Spending as work hours taken down as a blurry phone recording of a screen; no veto covers it, so none is expected.
+  assert.deepEqual(['rubric', 'label', 'labelStatus', 'labelSource'].map(k => by('x-2119720404960903540')[k]), ['design', 'reject', 'confirmed', 'owner 2026-12-12 (takedown: phone recording of a screen)']);
+  assert.equal(by('x-2119720404960903540').expected, undefined);
+  // The audit that followed: three more screen captures taken down with the same label (owner 2026-12-12).
+  for (const id of ['x-2112507370496741468', 'x-2055889315801018438', 'x-2112573858754494746']) {
+    assert.deepEqual(['rubric', 'label', 'labelStatus', 'labelSource'].map(k => by(id)[k]), ['design', 'reject', 'confirmed', 'owner 2026-12-12 (takedown: phone recording of a screen)']);
+    assert.equal(by(id).expected, undefined);
+  }
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, re-screen after the video English note cap)').map(i => i.candidate.handle), ['k_matsumaru', 'byaiden_vu']);
+  // #479 and #487 gallery run review bands (owner 2026-12-13 in #481, 2026-12-14): Candela Office and Frank Bach rejected, no reason given.
+  assert.deepEqual(items.filter(i => /^owner 2026-12-1[34] \(review band, #4(79|87) gallery run\)$/.test(i.labelSource)).map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['Candela Office', 'reject', 'confirmed', false], ['Frank Bach', 'reject', 'confirmed', false]]);
+  // #487 and #492 gallery run review bands (owner 2026-12-15): premotio (re-screened 32/45 in #488) and Ryodgie Barnatia rejected, as recommended, no reason given.
+  assert.deepEqual(items.filter(i => /^owner 2026-12-15 \(review band, #4(87|92) gallery run\)$/.test(i.labelSource)).map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['premotio', 'reject', 'confirmed', false], ['Ryodgie', 'reject', 'confirmed', false]]);
+  // #483 gallery run review band (owner 2026-12-13): Goalkeeper accepted against the recommendation to reject, no reason given.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-13 (review band, #483 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus, !!i.expected]), [['Goalkeeper', 'accept', 'confirmed', false]]);
+  // #467 gallery run review band (owner 2026-12-11): BLOND and Unfiltrd Studio rejected, no reason given.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, #467 gallery run)').map(i => [i.candidate.title, i.label, i.labelStatus]), [['BLOND', 'reject', 'confirmed'], ['Unfiltrd Studio', 'reject', 'confirmed']]);
+  // #475 weekly X run review band (owner 2026-12-12): Going, Going, Gone accepted; the Conspiracy Ep. V origin excerpt and Jesus Heals the Leper rejected, no reasons given.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-12 (review band, #475 X run)').map(i => [i.candidate.handle, i.label, i.labelStatus, !!i.expected]), [['fatboypink', 'accept', 'confirmed', false], ['Andrew_McGivern', 'reject', 'confirmed', false], ['byaiden_vu', 'reject', 'confirmed', false]]);
+  // #450 gallery run review band (owner 2026-12-10): Niall Hodson and Unhued rejected; Unhued on what was captured (loader and intro only).
+  const g450 = items.filter(i => i.labelSource === 'owner 2026-12-10 (review band, #450 gallery run)');
+  assert.deepEqual(g450.map(i => [i.candidate.title, i.label, i.labelStatus]), [['Niall Hodson', 'reject', 'confirmed'], ['Unhued', 'reject', 'confirmed']]);
+  assert.match(by('site-csswinner-unhued-4wide-jp').basis, /on what was captured/);
+  // Design-motion batch 6 (#464, owner 2026-12-11): the nine accept-scored posts held only over the batch target published (Paul Esteves's
+  // styleframes as one Illustration picture), the five review-band rows rejected with no reason, and shiritori, a human-made Vimeo piece,
+  // published in Design in motion once such videos were allowed there.
+  const held6 = items.filter(i => i.labelSource === 'owner 2026-12-11 (held accepts, design-motion batch 6)');
+  assert.deepEqual([held6.length, held6.filter(i => i.rubric === 'product').map(i => i.candidate.handle)], [9, ['kimrebeccaa']]);
+  assert.ok(held6.every(i => i.label === 'accept' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
+  const band6 = items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, design-motion batch 6)');
+  assert.deepEqual(band6.map(i => i.candidate.handle ?? i.candidate.title), ['juliachaigneau', 'Temaca333', 'bolteau', 'alanomrv', 'The Power of Tape']);
+  assert.ok(band6.every(i => i.label === 'reject' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
+  assert.deepEqual(['rubric', 'source', 'label'].map(k => by('vimeo-1231622682')[k]), ['design', 'vimeo', 'accept']);
+  // AI design batch 5 (#460, owner 2026-12-11): the two Xiaohongshu holds published (the no-Chinese rule is for the Videos tab), émffos
+  // (only an "AI" tool tag) and CHAMÉ (untraced reference images) rejected, and all sixteen review-band rows rejected, none a veto.
+  const held5 = items.filter(i => i.labelSource === 'owner 2026-12-11 (held accepts, AI design batch 5)');
+  assert.deepEqual(held5.map(i => [i.id, i.label]), [['xiaohongshu-6af818f8000000002501cced', 'accept'], ['xiaohongshu-6af4295a000000002b0268a9', 'accept'], ['behance-259561393', 'reject'], ['behance-258024125', 'reject']]);
+  assert.deepEqual(held5.map(i => i.expected?.vetoes), [undefined, undefined, ['out-of-scope'], ['not-original']]);
+  const band5 = items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, AI design batch 5)');
+  assert.deepEqual(['behance', 'xiaohongshu', 'x'].map(s => band5.filter(i => i.source === s).length), [13, 2, 1]);
+  assert.ok(band5.every(i => i.label === 'reject' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
+  assert.deepEqual(band5.filter(i => i.rubric === 'product').map(i => i.candidate.title), ['An app that turns small objects into creatures', 'E-bikes simulator', 'ONLY DND']);
+  // #461 X run (owner 2026-12-11): Hanuman taken down as CapCut creator-programme content (like @BGKuaci), the Conspiracy Ep. V teaser rejected as a serial excerpt.
+  assert.deepEqual(['label', 'labelSource'].map(k => by('x-2121436410276380752')[k]), ['reject', 'owner 2026-12-11 (takedown: creator programme)']);
+  assert.deepEqual(by('x-2121436410276380752').expected.vetoes, ['promo']);
+  assert.match(by('x-2127976468512944466').basis, /serial episode excerpt/); assert.equal(by('x-2127976468512944466').expected, undefined);
   // Nova Pharmaceuticals (#413 review band, owner 2026-12-04): well made, but the concept is only hinted and the hero is a familiar agency layout.
   assert.deepEqual(['label', 'labelStatus', 'labelSource'].map(k => by('site-csswinner-novapharm-com-au')[k]), ['reject', 'confirmed', 'owner 2026-12-04 (review band)']);
   // #415 text-card re-screen review band (owner 2026-12-04): LORD and KAAN Architecten accepted, the other four rejected.
@@ -55,7 +149,8 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.equal(owner.length, 11); assert.ok(owner.every(i => i.rubric === 'video' && i.label === 'reject' && i.labelStatus === 'confirmed'));
   // AI-only scope (owner, 2026-11-30): every human-made video is a reject whose expected veto includes out-of-scope, so a run can
   // tell a scope rejection from a quality one; the AI items keep their own labels.
-  const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen']);
+  const ai = new Set(['Nexoxh', 'niceaunties', 'Gossip_Goblin', 'seiiiiiiiiiiru', 'japan_nobunaga', 'lushustj', 'keshiAIart', 'CaptainHaHaa', 'CharlieDFilm', 'AIwithJessica', 'piichanmanz', 'RoxaHQ', 'JulienPrevostFR', 'muchu2922', 'NemPerez', 'MetacoGen',
+    'ChrisGwinnLA', 'Uncanny_Harry', 'k_matsumaru', 'byaiden_vu', 'JoshDaws', 'BGKuaci', 'tunevostudios', 'studio_oneroom', 'PUNPUNinuhime', 'RatteSub', 'minstorylab01', 'Andrew_McGivern', 'fatboypink', 'Kashiko_AIart', 'hero_you__key', '__Ozioma', 'MiraMusic_AI', 'LucBerkefeld', 'iiamjeph', 'bigoma_x', 'The_3spy_Studio']);
   for (const i of items.filter(i => i.rubric === 'video' && i.source === 'x' && !ai.has(i.candidate.handle))) assert.ok(i.label === 'reject' && i.expected.vetoes.includes('out-of-scope'), i.id);
   assert.equal(items.filter(i => i.labelSource === 'owner 2026-11-30 (Videos tab is AI creative only)').length, 15);
   // Fishbowl Spartacus (owner takedown 2026-11-30): suggestive framing without nudity is a confirmed shock reject.
@@ -146,7 +241,11 @@ test('agreement counts bands, collect-or-not, vetoes and per-dimension separatio
   assert.deepEqual([a.screened, a.errors, v.n, v.same, v.independent, v.sameIndependent, v.collect, v.vetoItems, v.vetoHits, v.totalGap], [4, 1, 4, 3, 3, 2, 3, 1, 1, 2]);
   assert.equal(v.confusion.accept.review, 1);
   assert.deepEqual(v.dims.find(d => d.key === 'idea'), { key: 'idea', accept: 4, review: null, reject: 2, gap: 2 });
+  // Precision: how often the owner agrees with the model's decision; recall: how much of the owner's the model finds.
+  assert.deepEqual(v.decisions, { accept: { said: 1, owner: 2, both: 1 }, reject: { said: 2, owner: 2, both: 2 } });
+  assert.deepEqual([v.distribution[32], v.distribution[20]], [{ accept: 1, review: 0, reject: 0 }, { accept: 0, review: 0, reject: 1 }]);
   const text = format(results, a);
+  assert.match(text, /accept: precision 1\/1 \(100%\), recall 1\/2 \(50%\)/); assert.match(text, /20: 0\+1, 27: 1\+0, 32: 1\+0/);
   assert.match(text, /≠ b \[video\] label accept → review 27\/40/); assert.match(text, /\? e .*timeout/);
   assert.match(text, /video: band agreement 3\/4 \(75%\); without calibration items 2\/3 \(67%\); collect-or-not 3\/4 \(75%\)/);
 });
@@ -214,4 +313,62 @@ test('a product item is screened on the product rubric, for X posts and sites al
   for (const r of [post, site]) assert.deepEqual([r.band, r.total, r.max], ['accept', 37, 45]);
   for (const p of asked) { assert.match(p, /This is product UI/); assert.match(p, /- interaction \(interaction and usability/); assert.doesNotMatch(p, /extensibility instead of hierarchy/); }
   assert.match(asked[1], /scores low on clarity and consistency/);
+});
+
+// A site capture stuck on a loader (site-capture.mjs) is not scored: the item counts as an error, and the model is not asked.
+test('a site capture stuck on a loader is an error, not a score', async () => {
+  const asked = [];
+  const dep = { page: async url => ({ status: 200, url, html: '<title>Loader</title>' }), screenshot: async () => ({ file: '/s.png', moved: [null, false, false], loader: 'stuck' }), ask: async () => { asked.push(1); return '{}'; } };
+  await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, dep, '/tmp'), /only a loader/);
+  // A screen still showing only the page background after its retry (premotio, #487) is an error the same way.
+  const blank = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: null, blank: [2, 3] }) };
+  await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, blank, '/tmp'), /only the page background on screen 2 and 3/);
+  assert.equal(asked.length, 0);
+  // The control: a capture whose loader cleared is screened as usual.
+  const cleared = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: 'cleared' }), ask: async () => { asked.push(1); return JSON.stringify({ vetoes: [], scores: Object.fromEntries(['concept', 'craft', 'originality', 'hierarchy', 'consistency', 'learnability'].map(k => [k, { score: 4, reason: `${k} line` }])), accept: true, name: 'Loader', tag: 'Studio', focus: { zh: '想法：一页讲完', en: 'Idea: one page' }, application: { zh: '工作室首页', en: 'Studio homepages' } }); } };
+  const done = await screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, cleared, '/tmp');
+  assert.equal(asked.length, 1);
+  assert.ok(Number.isFinite(done.total));
+});
+
+test('rescoring stored results applies today\'s thresholds and labels to the stored scores, without a model', () => {
+  const four = { concept: 4, craft: 4, originality: 4, hierarchy: 4, consistency: 4, learnability: 4 }, three = Object.fromEntries(Object.keys(four).map(k => [k, 3]));
+  const stored = [
+    { item: item('a', 'design', 'accept'), screening: { ...s('review', 1, four), max: 45 } },
+    { item: item('b', 'design', 'accept'), screening: { ...s('accept', 1, three), max: 45 } },
+    { item: item('c', 'design', 'reject'), screening: s('reject', null, {}, ['promo']) },
+    { item: item('d', 'design', 'reject'), error: 'gone' },
+    { item: item('dropped', 'design', 'reject'), screening: s('reject', null, {}, ['promo']) },
+  ];
+  const out = rescore(stored, [item('a', 'design', 'accept'), item('b', 'design', 'reject'), item('c', 'design', 'reject'), item('d', 'design', 'reject')]);
+  assert.deepEqual(out.map(r => [r.item.id, r.item.label, r.screening?.band, r.screening?.total]), [['a', 'accept', 'accept', 36], ['b', 'reject', 'reject', 27], ['c', 'reject', 'reject', null], ['d', 'reject', undefined, undefined]]);
+  assert.ok(RUBRICS.design.review > 27 && RUBRICS.design.accept <= 36);
+});
+
+test('a photo post is screened from its pictures, the named one or the first four, read through either media source', async () => {
+  const photo = n => ({ type: 'photo', url: `https://pbs.twimg.com/media/${n}.jpg`, width: 10, height: 10 });
+  const json = fromFxtwitter({ tweet: { media: { all: [1, 2, 3, 4, 5].map(photo) } } });
+  assert.equal(pickMedia(json), null); assert.equal(pickPhoto(json, 5).poster, 'https://pbs.twimg.com/media/5.jpg');
+  const film = fromFxtwitter({ tweet: { media: { all: [{ type: 'gif', url: 'x', thumbnail_url: 'https://pbs.twimg.com/t.jpg', width: 720, height: 720, variants: [{ content_type: 'video/mp4', url: 'https://video.twimg.com/a/720x720/v.mp4' }] }] } } });
+  assert.equal(pickMedia(film).video, 'https://video.twimg.com/a/720x720/v.mp4');
+  const asked = [], sheets = [];
+  const dep = {
+    ask: p => { asked.push(p); return ok; }, syndication: () => json, pictures: urls => { sheets.push(urls.length); return '/s.jpg'; }, sheet: () => { throw new Error('no video'); },
+    oembed: () => ({ author_name: 'D', html: '<blockquote><p lang="en">icons</p>&mdash; D (@d) <a href="https://twitter.com/d/status/1">November 1, 2026</a></blockquote>' }),
+  };
+  const post = { id: '2100000000000000001', url: 'https://x.com/d/status/2100000000000000001', handle: 'd' };
+  await screenItem({ id: 'x-1', rubric: 'design', source: 'x', candidate: post }, dep, '/tmp');
+  await screenItem({ id: 'x-1', rubric: 'design', source: 'x', candidate: { ...post, photo: 4 } }, dep, '/tmp');
+  assert.deepEqual(sheets, [4, 1]);
+  assert.match(asked[0], /4 pictures, left to right/); assert.match(asked[1], /one picture from the post/); assert.doesNotMatch(asked[1], /six frames/);
+});
+
+test('a confirmed-only run skips drafts, and a resumed one keeps finished items and screens the rest', async () => {
+  const dir = await fs.mkdtemp(path.join((await import('node:os')).tmpdir(), 'bm-test-')), set = path.join(dir, 'set.json');
+  const site = (id, labelStatus) => ({ id, rubric: 'design', source: 'site', label: 'reject', labelStatus, candidate: { link: `https://${id}.sites.uprock.pro/` } });
+  await fs.writeFile(set, JSON.stringify({ items: [site('a', 'confirmed'), site('b', 'draft'), site('c', 'confirmed'), site('d', 'confirmed')] }));
+  const kept = { band: 'reject', total: 20, max: 45, vetoes: [], scores: {} };
+  const results = await run({ set, confirmed: true, done: [{ item: { id: 'a' }, screening: kept }, { item: { id: 'c' }, error: 'timeout' }] });
+  assert.deepEqual(results.map(r => r.item.id), ['a', 'c', 'd']);
+  assert.equal(results[0].screening, kept); assert.deepEqual(results[1].screening.vetoes, ['template']);
 });

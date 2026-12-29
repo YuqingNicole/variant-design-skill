@@ -16,6 +16,9 @@ import { parseMeta } from './link-preview.mjs';
 import { paletteFromFile } from './site-palette.mjs';
 import { fetchImageSize } from './image-size.mjs';
 import { captureScreens } from './site-capture.mjs';
+import { coverFault, firstScreen } from './cover-check.mjs';
+import { coversDir, ownCover } from './covers.mjs';
+import { webFetch } from './web-fetch.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost, noteRule, NOTE_FIELDS } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -47,9 +50,13 @@ export function buildPrompt(candidate, preview, shot, { rubric = 'design' } = {}
   const sheet = typeof shot === 'string' ? shot : shot.file;
   const still = (shot.moved ?? []).flatMap((went, i) => (went === false ? [i + 1] : []));
   const stuck = still.length ? `\nThe capture checked this: the page did not move to reach screen ${still.join(' or ')}, even after a second wheel pass and the Page Down key, so the repeat is how the page behaves (a fixed hero, a drag or click-to-explore scene), not a capture fault.` : '';
+  const on = (shot.further ?? []).map(n => `screen ${n}${typeof shot.offsets?.[n - 1] === 'number' ? ` (${shot.offsets[n - 1]}px from the top)` : ''}`);
+  const skipped = on.length ? `\nThe capture checked this: one screen height further down, the page showed only its background, so it waited and then scrolled on to the next content for ${on.join(' and ')}. That empty stretch is how the page scrolls (a scroll-driven transition), not missing content.` : '';
   const door = shot.gate ? `\nBefore the first screen the capture clicked the page's full-screen entry button ${JSON.stringify(shot.gate)} once, as a visitor would, so the screens show the page behind that entry screen.` : '';
+  const cookie = shot.consent?.length ? `\nBefore the first screen the capture accepted the page's cookie-consent banner (${shot.consent.map(t => JSON.stringify(t)).join(', then ')}), as a visitor would, so the screens show the page without it; the banner itself is not part of the design to judge.` : '';
+  const popup = shot.closed?.length ? `\nThe capture closed what covered the page (${shot.closed.map(t => JSON.stringify(t)).join(', then ')}), such as a promo pop-up or a sound choice, as a visitor would, and it is not part of the design to judge, even if it came back on a later screen.` : '';
   return `You are screening one website for Variant Design's design inspiration library. Entries that score in the collect band go live without a person reviewing them.
-Read the image at ${sheet}: the first three screens of ${candidate.link} in a 1280×800 browser window, one above the other with a thin grey line between them. Each screen was reached by scrolling the mouse wheel one screen height and waiting for the page to settle, so a screen that repeats the one above means the page did not scroll further (or swapped a slide in place).${stuck}${door} You cannot interact with the site or see it on a phone, so describe only what the screens show.
+Read the image at ${sheet}: the first three screens of ${candidate.link} in a 1280×800 browser window, one above the other with a thin grey line between them. Each screen was reached by scrolling the mouse wheel one screen height and waiting for the page to settle, so a screen that repeats the one above means the page did not scroll further (or swapped a slide in place).${stuck}${skipped}${cookie}${popup}${door} You cannot interact with the site or see it on a phone, so describe only what the screens show.
 
 ${candidate.source ? `It was picked by ${candidate.sourceName}, a curated website gallery, as ${JSON.stringify(candidate.title)}; a gallery pick is a lead, not proof of quality.` : `It was found in a Threads post by @${candidate.username ?? 'unknown'}: ${JSON.stringify(candidate.text)}`}
 Its share preview title: ${JSON.stringify(preview.title)}
@@ -75,8 +82,15 @@ export function parseVerdict(output, tags = SITE_TAGS) {
   if (v.accept !== true) throw new Error('"accept" must be true or false');
   if (!text(v.name, 60)) throw new Error('"name" must be 1–60 characters');
   if (!tags.includes(v.tag)) throw new Error(`"tag" must be one of ${tags.join(', ')}`);
+  // An over-long note says how long and asks for a shorter one, so screen()'s one retry can fix it (as x-publish.mjs does); with
+  // only "needs ... at most 700" the model rewrote Candela Office at the same length twice and the row was left pending (#479).
   for (const [key, max] of [['focus', 700], ['application', 240]]) {
-    if (!text(v[key]?.zh, max) || !text(v[key]?.en, max)) throw new Error(`"${key}" needs zh and en text of at most ${max} characters`);
+    for (const lang of ['zh', 'en']) {
+      const value = v[key]?.[lang];
+      if (!text(value, max)) throw new Error(typeof value === 'string' && value.trim().length > max
+        ? `"${key}" ${lang} is ${value.trim().length} characters; shorten it to under ${max} characters, keeping the three parts`
+        : `"${key}" needs zh and en text of at most ${max} characters`);
+    }
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
   }
   return { accept: true, name: v.name.trim(), tag: v.tag, focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };
@@ -94,7 +108,7 @@ export function entryFor(candidate, verdict, id, at, palette) {
 
 // `draft` and `draftPreview` are what a review-band row would publish (review-queue.mjs); a new decision replaces them.
 export function review(candidate, patch, today) {
-  const { reason, entry, draft, draftPreview, ...rest } = candidate;
+  const { reason, entry, draft, draftPreview, needsCapture, ...rest } = candidate;
   return { ...rest, ...patch, reviewedAt: today };
 }
 
@@ -127,7 +141,7 @@ ${rubricBlock('design', { still: true, outOfScope: 'not design work its poster m
 
 Card fields: write notes a designer can use. ${noteRule({ elements: 'what the cover shows (objects, materials, type, colour, real copy in quotes), plus what the description says the cover cannot show', focusMax: 450 })} "ai" is true only when the description, title or listed tools say a generative model or tool (Midjourney, Nano Banana, Figma Make, Firefly, Stable Diffusion, an LLM...) made a substantial part of the work; a look alone is not evidence. Do not invent names, claims or tools.
 
-${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, ${NOTE_FIELDS}`)}`;
+${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, ${NOTE_FIELDS}`, { still: true })}`;
 }
 export function parsePortfolioVerdict(output) {
   const v = parseVerdict(output, PORTFOLIO_TAGS);
@@ -161,22 +175,34 @@ export async function screenshot(url, dir) {
 
 // Exported so benchmark.mjs screens a site exactly as a weekly run does.
 export async function fetchPage(url) {
-  const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; VariantDesignLinkPreview/1.0)', accept: 'text/html' }, signal: AbortSignal.timeout(20000), redirect: 'follow' });
+  const res = await webFetch(url, { headers: { accept: 'text/html' }, signal: AbortSignal.timeout(20000) });
   return { status: res.status, url: res.url, html: res.ok ? await res.text() : '' };
 }
 // `size` reads the preview image's width and height so the feed can lay its cover out before it loads. `palette` reads the
 // capture of a site with no share image; the capture stays in the run's temporary folder and is deleted with it.
-const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover, palette: shot => paletteFromFile(typeof shot === 'string' ? shot : shot.file) };
+const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover, fault: coverFault, first: firstScreen, palette: shot => paletteFromFile(typeof shot === 'string' ? shot : shot.file) };
+
+// A capture that still showed only a loader, an intro or a blank page after its one longer wait (site-capture.mjs `loader`) is
+// not scored: Unhued (#450) and Benoît Nihant (#467) were rejected on a loader screen. The row stays `pending`, marked
+// `needsCapture`, and later runs try it again after the rows that were never tried, the longest-waiting first. The report counts it
+// apart ("awaiting recapture"): the site, not the machine, failed, so weekly-guard.mjs does not count it as unread.
+export const LOADER_ONLY = 'The capture showed only a loader, an intro or a blank page, even after a longer wait; not scored, left for a later capture';
+// The same holds for a capture whose screen below the first still showed only the page's background after its retry
+// (site-capture.mjs `blank`): premotio (#487) was rejected 23/45 on two empty grey screens of a scroll-pinned page.
+export const BLANK_SCREEN = 'A screen below the first showed only the page background, even after a longer wait and further scrolling; not scored, left for a later capture';
+// Why a capture cannot be scored, or null when it can.
+export const unscoreable = shot => (shot?.loader === 'stuck' ? LOADER_ONLY : shot?.blank?.length ? BLANK_SCREEN : null);
 
 // A candidate that cannot be read this time (network, Chrome, the model) stays `pending`; only a decision changes it.
-export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
+export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, covers = coversDir, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
   const dep = { ...defaults, ...io };
   const inbox = JSON.parse(await fs.readFile(inboxFile, 'utf8'));
   let source = await fs.readFile(dataFile, 'utf8');
   const items = readItems(source), today = now.toISOString().slice(0, 10), stamp = now.toISOString();
   const previews = JSON.parse(await fs.readFile(previewsFile, 'utf8')), newPreviews = {};
-  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [] };
-  const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).slice(0, limit);
+  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [], recapture: [], covers: [] };
+  const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).sort((a, b) => Boolean(a.needsCapture) - Boolean(b.needsCapture) || String(a.needsCapture?.at ?? '').localeCompare(String(b.needsCapture?.at ?? ''))).slice(0, limit);
+  let marked = 0;
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'threads-publish-'));
   const decide = (candidate, patch) => { inbox.candidates[inbox.candidates.indexOf(candidate)] = review(candidate, patch, today); };
   const reject = (candidate, label, reason) => { decide(candidate, { status: 'rejected', reason }); summary.rejected.push([label, reason]); };
@@ -191,7 +217,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
           const id = `${post.platform}-${post.id}`;
           if ([...items, ...added].some(i => i.id === id)) { reject(candidate, label, `The library already has this post (${id})`); continue; }
           const image = await dep.cover(post.cover.url, path.join(dir, id));
-          const scored = await screen(dep.ask, buildPortfolioPrompt(candidate, post, image), dir, 'design', parsePortfolioVerdict), screening = record('design', scored, stamp);
+          const scored = await screen(dep.ask, buildPortfolioPrompt(candidate, post, image), dir, 'design', parsePortfolioVerdict, { still: true }), screening = record('design', scored, stamp);
           if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
           const entry = portfolioEntryFor(candidate, post, scored.notes, stamp);
           if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
@@ -209,12 +235,26 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         const meta = parseMeta(page.html, page.url), preview = meta.image ? meta : null;
         if (siteInLibrary([...items, ...added], page.url)) { reject(candidate, label, 'The link redirects to a site the library already has'); continue; }
         const shot = await dep.screenshot(candidate.link, dir);
+        const unscored = unscoreable(shot);
+        if (unscored) {
+          inbox.candidates[inbox.candidates.indexOf(candidate)] = { ...candidate, status: 'pending', needsCapture: { at: stamp, attempts: (candidate.needsCapture?.attempts ?? 0) + 1 } };
+          marked++; summary.recapture.push([label, unscored]); continue;
+        }
         const prompt = buildPrompt(candidate, meta, shot);
         const scored = await screen(dep.ask, prompt, dir, 'design', parseVerdict), screening = record('design', scored, stamp);
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const id = idFor(candidate.link, new Set([...items, ...added].map(i => i.id)));
         const palette = preview ? null : await dep.palette(shot);
-        const entry = entryFor(candidate, scored.notes, id, stamp, palette), card = preview && { ...preview, ...(await dep.size(preview.image) ?? {}), fetchedAt: today };
+        const entry = entryFor(candidate, scored.notes, id, stamp, palette), fault = preview && await dep.fault(preview.image, shot, dir, dep.ask);
+        let card = preview && { ...preview, ...(await dep.size(preview.image) ?? {}), fetchedAt: today };
+        // The share image does not open or shows nothing of the page (cover-check.mjs): the first screen the model just read is the cover. A held
+        // row keeps only the finding, since the files of this run go nowhere until a card uses them; review-queue.mjs accept says what to run.
+        if (fault) {
+          const state = scored.band === 'review' ? 'held' : dryRun ? 'planned' : 'captured';
+          if (state === 'held') card = { ...card, fault };
+          if (state === 'captured') card = await ownCover(id, await dep.first(shot), card, { at: today, dir: covers });
+          summary.covers.push([label, id, fault, state]); // only once the files are written
+        }
         if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, ...(card ? { draftPreview: card } : {}), screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
         added.push(entry); if (card) newPreviews[id] = card;
         decide(candidate, { status: 'published', entry: id, screening });
@@ -222,7 +262,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
       } catch (error) { summary.kept.push([label, error.message]); }
     }
   } finally { await fs.rm(dir, { recursive: true, force: true }); }
-  if (!dryRun && (added.length || summary.rejected.length || summary.review.length)) {
+  if (!dryRun && (added.length || summary.rejected.length || summary.review.length || marked)) {
     await fs.writeFile(dataFile, appendItems(source, added));
     if (added.length) await fs.writeFile(previewsFile, `${JSON.stringify({ ...previews, ...newPreviews }, null, 2)}\n`);
     inbox.updatedAt = stamp;
@@ -235,10 +275,13 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
 
 // One report format for every source, review band included.
 export { report };
+const coverStates = { captured: id => `the cover of ${id} is our capture of its first screen`, planned: id => `the cover of ${id} would be our capture of its first screen`, held: id => `if accepted, its cover needs covers.mjs --capture ${id}` };
+export const coverLines = covers => covers.map(([label, id, fault, state]) => `▣ ${label}: ${coverStates[state](id)} (share image: ${fault})`).join('\n');
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), at = flag => args[args.indexOf(flag) + 1];
   const limit = args.includes('--limit') ? Number(at('--limit')) : 10;
   if (!Number.isInteger(limit) || limit < 1) { console.error('Usage: threads-publish.mjs [--inbox file] [--limit n] [--dry-run]'); process.exit(2); }
-  console.log(report(await run({ limit, dryRun: args.includes('--dry-run'), ...(args.includes('--inbox') ? { inbox: path.resolve(at('--inbox')) } : {}) })));
+  const result = await run({ limit, dryRun: args.includes('--dry-run'), ...(args.includes('--inbox') ? { inbox: path.resolve(at('--inbox')) } : {}) });
+  console.log([report(result), coverLines(result.covers)].filter(Boolean).join('\n'));
 }

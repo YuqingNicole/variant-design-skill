@@ -1,21 +1,25 @@
 {
   "linear": {
-    "image": "https://linear.app/api/og/main?title=Linear&v=4",
     "title": "Linear – The system for product development",
     "description": "Purpose-built for planning and building products with AI agents.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-4bc3cfcb",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/main?title=Linear&v=4"
   },
   "raycast": {
-    "image": "https://www.raycast.com/opengraph-image-pwu6ef.png?opengraph-image.1f-98etzkaz5s.png",
     "title": "Raycast - Your shortcut to everything",
     "description": "A collection of powerful productivity tools all within an extendable launcher.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/raycast-12e17029",
+    "capture": "2026-12-27",
+    "source": "https://www.raycast.com/opengraph-image-pwu6ef.png?opengraph-image.1f-98etzkaz5s.png"
   },
   "resend": {
     "image": "https://resend.com/static/cover.jpg",
@@ -27,13 +31,15 @@
     "height": 630
   },
   "cursor": {
-    "image": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png",
     "title": "AI Coding Agent for Building Ambitious Software | Cursor",
     "description": "Built to make you extraordinarily productive, agents turn ideas into code. Accelerate development by handing off tasks to Cursor.",
     "lang": "en-US",
     "fetchedAt": "2026-11-13",
-    "width": 2401,
-    "height": 1260
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/cursor-de899b6a",
+    "capture": "2026-12-29",
+    "source": "https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png"
   },
   "impeccable": {
     "image": "https://impeccable.style/og-image-v6.png",
@@ -63,13 +69,15 @@
     "height": 630
   },
   "pentagram": {
-    "image": "https://www.pentagram.com/pentagram_social.png",
     "title": "Pentagram — The world’s largest independent design consultancy",
     "description": "Pentagram is the world’s largest independent design consultancy. The firm is owned and run by 24 partners, each of whom are leaders in their individual fields.",
     "lang": "en-US",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/pentagram-f8c80afe",
+    "capture": "2026-12-29",
+    "source": "https://www.pentagram.com/pentagram_social.png"
   },
   "basic": {
     "image": "https://cdn.sanity.io/images/8nn8fua5/production/d300e3dee1aa4ff7768bbaa9be1df0fd07986ad7-1200x630.png",
@@ -135,22 +143,26 @@
     "height": 635
   },
   "obsidian": {
-    "image": "https://obsidian.md/images/banner.png",
     "title": "Obsidian - Sharpen your thinking",
     "description": "The free and flexible app for your private thoughts.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 688
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/obsidian-f8cbf4f0",
+    "capture": "2026-12-29",
+    "source": "https://obsidian.md/images/banner.png"
   },
   "linear-features": {
-    "image": "https://linear.app/api/og/generic?title=Features&v=5",
     "title": "Features – Linear",
     "description": "Linear is the system for modern product development. Streamline work across the entire development cycle, from roadmap to release.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 628
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-features-39fd9d7e",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Features&v=5"
   },
   "asana": {
     "image": "https://assets.asana.biz/transform/8f92fea7-093e-47f7-a498-cbf1122f79df/CN24-web-product-ui-overlay-goals",
@@ -180,40 +192,48 @@
     "height": 628
   },
   "first-page": {
-    "image": "https://images.ctfassets.net/spoqsaf9291f/3NOGXxdVV5dIdTht2gwssh/ba46b20f8bdf31aad2957d2905c74656/creating-a-page.png",
     "title": "Creating a page",
     "description": "New to Notion? Learn how to get started by adding a new page to your Notion workspace.",
     "lang": "en-us",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/first-page-31c9605a",
+    "capture": "2026-12-29",
+    "source": "https://images.ctfassets.net/spoqsaf9291f/3NOGXxdVV5dIdTht2gwssh/ba46b20f8bdf31aad2957d2905c74656/creating-a-page.png"
   },
   "new-project": {
-    "image": "https://linear.app/api/og/docs?title=Projects",
     "title": "Projects – Linear Docs",
     "description": "Create Projects for features or large units of work.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 628
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/new-project-e716a507",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/docs?title=Projects"
   },
   "interfere": {
-    "image": "https://interfere.com/og/opengraph-image.png",
     "title": "Production visibility for teams that ship fast › Interfere",
     "description": "Interfere empowers engineers, product managers and designers with real-time understanding of previously unseen bugs and issues.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/interfere-e0102ec1",
+    "capture": "2026-12-29",
+    "source": "https://interfere.com/og/opengraph-image.png"
   },
   "orior": {
-    "image": "https://www.oriorai.com/opengraph-image?e89efaff61b314ad",
     "title": "Orior AI | Create Photorealistic UGC Characters & Post Everywhere",
     "description": "Create an AI character that keeps the same face in every photo and video, copy any pose onto it, and post to Instagram, TikTok, X, Threads and YouTube. Works in ChatGPT, Claude and Grok too.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/orior-98bc7861",
+    "capture": "2026-12-29",
+    "source": "https://www.oriorai.com/opengraph-image?e89efaff61b314ad"
   },
   "shopify-editions-winter-26": {
     "image": "https://cdn.shopify.com/s/files/1/0951/3130/4218/files/share.png?v=1765212809",
@@ -232,11 +252,15 @@
     "height": 627
   },
   "gregor-collienne": {
-    "image": "https://gregorcollienne.com/wp-content/themes/fstheme/assets/img/logo-symbole.svg",
     "title": "Gregor Collienne - Overview",
     "description": "Photographer working mainly in portrait,lifestyle, and commercial photography, either for advertising agencies ordirect clients of any size.",
     "lang": "en-US",
-    "fetchedAt": "2026-11-13"
+    "fetchedAt": "2026-11-13",
+    "image": "/covers/gregor-collienne-3512dc62",
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-27",
+    "source": "https://gregorcollienne.com/wp-content/themes/fstheme/assets/img/logo-symbole.svg"
   },
   "harry-atkins": {
     "image": "https://harryjatkins.com/share.jpg",
@@ -365,13 +389,15 @@
     "height": 630
   },
   "elevenlabs": {
-    "image": "https://elevenlabs.io/cover.png",
     "title": "Free AI Voice Generator & Voice Agents Platform | ElevenLabs",
     "description": "Create lifelike speech with our AI voice generator and voice agents platform. Access 17,500+ voices in 90+ languages with secure APIs and SDKs.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/elevenlabs-d7e80a09",
+    "capture": "2026-12-29",
+    "source": "https://elevenlabs.io/cover.png"
   },
   "fal": {
     "image": "https://cdn.prod.website-files.com/6a72ef21c470312422dea9b3/6adaf88699e6546368a8ed62_fal-opengraph-full-stack-cyan-pink-1200x630.png",
@@ -392,22 +418,26 @@
     "height": 800
   },
   "hay": {
-    "image": "https://www.hay.com/Frontend/Graphics/fallback/logo-hay-1-1.png",
     "title": "HAY.com – latest products, designer news and retailer info",
     "description": "View HAY.com’s range of designer furniture, find local dealers, learn more about the designers’ backgrounds and be updated on the latest design news here.",
     "lang": "en-US",
-    "width": 346,
-    "height": 346,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/hay-7cc3630b",
+    "capture": "2026-12-29",
+    "source": "https://www.hay.com/Frontend/Graphics/fallback/logo-hay-1-1.png"
   },
   "oura": {
-    "image": "https://ouraring.com/assets/icons/opengraph-400x400.png",
     "title": "Oura Ring. Smart Ring for Fitness, Stress, Sleep & Health.",
     "description": "Enhance your health journey with Oura. The Oura Ring provides round-the-clock insights into sleep, fitness, and stress for wellness. Now HSA/FSA eligible.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 400,
-    "height": 400
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/oura-0279e8a9",
+    "capture": "2026-12-29",
+    "source": "https://ouraring.com/assets/icons/opengraph-400x400.png"
   },
   "playdate": {
     "image": "https://play.date/static/images/social-card-3.d239ab818725.jpg",
@@ -437,31 +467,37 @@
     "height": 630
   },
   "buck": {
-    "image": "https://buck.co/social.png",
     "title": "BUCK",
     "description": "BUCK is a global creative company that brings brands, stories, and experiences to life through art, design, and technology.",
     "lang": "",
     "fetchedAt": "2026-11-13",
-    "width": 1600,
-    "height": 900
+    "width": 1280,
+    "height": 642,
+    "image": "/covers/buck-28f049ad",
+    "capture": "2026-12-29",
+    "source": "https://buck.co/social.png"
   },
   "collins": {
-    "image": "https://cdn.sanity.io/images/fmzd4n68/production/e2ee60a94e1ccaae172c0c8304c59572d6316bb2-1200x630.png",
     "title": "COLLINS",
     "description": "Make your company as valuable as it is unignorable.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/collins-667fbafa",
+    "capture": "2026-12-29",
+    "source": "https://cdn.sanity.io/images/fmzd4n68/production/e2ee60a94e1ccaae172c0c8304c59572d6316bb2-1200x630.png"
   },
   "ordinary-folk": {
-    "image": "https://media.ordinary.co/wf/63fd47110890ceb28d955f1d_open-graph-image.jpg",
     "title": "Ordinary Folk – Motion Design & Animation Studio, Vancouver",
     "description": "Vancouver motion design studio making motion graphics, explainer animation, brand videos, 2D and character animation for Google, Webflow and TED.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/ordinary-folk-83b79b58",
+    "capture": "2026-12-29",
+    "source": "https://media.ordinary.co/wf/63fd47110890ceb28d955f1d_open-graph-image.jpg"
   },
   "darkroom": {
     "image": "https://darkroom.engineering/_next/static/immutable/media/opengraph-image.1k8toaqiviy56.png",
@@ -473,13 +509,15 @@
     "height": 1260
   },
   "koto": {
-    "image": "https://cdn.sanity.io/images/sbsn7wuy/production/5ca8fb4194fcd82fbe6b83b6d701f1f8cfc7f163-1200x630.png",
     "title": "Koto, an international creative agency building impactful brands",
     "description": "​​Meet Koto — a creative studio that partners with brands to shape the future with optimism, collaboration, and craft. Come see what we’re building.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/koto-cd684658",
+    "capture": "2026-12-29",
+    "source": "https://cdn.sanity.io/images/sbsn7wuy/production/5ca8fb4194fcd82fbe6b83b6d701f1f8cfc7f163-1200x630.png"
   },
   "devouring-details": {
     "image": "https://devouringdetails.com/og/main.png",
@@ -644,13 +682,15 @@
     "height": 630
   },
   "dixonbaxi": {
-    "image": "https://www.datocms-assets.com/160962/1756372926-homepage_thumbnail.webp?auto=format&fit=max&w=1200",
     "title": "DixonBaxi",
     "description": "Brave brands change the world. We help create them.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/dixonbaxi-9f6ddc63",
+    "capture": "2026-12-29",
+    "source": "https://www.datocms-assets.com/160962/1756372926-homepage_thumbnail.webp?auto=format&fit=max&w=1200"
   },
   "inngest": {
     "image": "https://www.inngest.com/assets/homepage/open-graph-2026.png",
@@ -680,13 +720,15 @@
     "height": 630
   },
   "sentry": {
-    "image": "https://sentry.io/_astro/home-hero-meta.DJDejDMD.webp",
     "title": "Application Performance Monitoring & Error Tracking Software",
     "description": "Application performance monitoring for developers & software teams to see errors clearer, solve issues faster & continue learning continuously. Get started at sentry.io.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/sentry-f1c63ce4",
+    "capture": "2026-12-27",
+    "source": "https://sentry.io/_astro/home-hero-meta.DJDejDMD.webp"
   },
   "hume": {
     "image": "https://www.hume.ai/opengraph-image.jpg",
@@ -716,22 +758,26 @@
     "height": 1260
   },
   "wise": {
-    "image": "https://wise.com/public-resources/assets/icons/wise-personal/share_landscape.png",
     "title": "Wise: The international account | Money without borders | Wise Japan",
     "description": "150+ countries, 40 currencies, one account. Save when you send, spend and manage your money internationally.",
     "lang": "en-GB",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/wise-6c3cef9c",
+    "capture": "2026-12-29",
+    "source": "https://wise.com/public-resources/assets/icons/wise-personal/share_landscape.png"
   },
   "arena": {
-    "image": "https://www.are.na/og-image.png",
     "title": "Are.na",
     "description": "Are.na is a platform for connecting ideas and building knowledge.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 1200
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/arena-c417907c",
+    "capture": "2026-12-29",
+    "source": "https://www.are.na/og-image.png"
   },
   "readwise": {
     "image": "https://d34adp677peecb.cloudfront.net/static/images/landing2/share-card.2874a5b7ba41.jpg",
@@ -752,11 +798,15 @@
     "height": 1260
   },
   "magicspoon": {
-    "image": "https://magicspoon.com/cdn/shop/t/667/assets/og-image.jpg?v=227282",
     "title": "High Protein, Keto-Friendly, 0g Sugar Cereal | Magic Spoon Cereal",
     "description": "Magic Spoon is high-protein, keto-friendly, gluten-free cereal with 0g of sugar. Available in Cocoa, Frosted, Blueberry, Peanut Butter and Cinnamon.",
     "lang": "en",
-    "fetchedAt": "2026-11-13"
+    "fetchedAt": "2026-11-13",
+    "image": "/covers/magicspoon-13997ecc",
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-27",
+    "source": "https://magicspoon.com/cdn/shop/t/667/assets/og-image.jpg?v=227282"
   },
   "olipop": {
     "image": "https://cdn.shopify.com/s/files/1/0034/6610/0806/files/Website_-_Social_-_Share_-_V1.png?v=1639521624",
@@ -966,13 +1016,15 @@
     "fetchedAt": "2026-12-02"
   },
   "philipphafner": {
-    "image": "https://admin.philipphafner.com/uploads/Frame_24985_76a285f741.jpg",
     "title": "Philipp Hafner",
     "description": "Portfolio website of Philipp Hafner, a cinematographer working internationally.",
     "lang": "en",
+    "fetchedAt": "2026-12-02",
     "width": 1280,
     "height": 720,
-    "fetchedAt": "2026-12-02"
+    "image": "/covers/philipphafner-a2056873",
+    "capture": "2026-12-29",
+    "source": "https://admin.philipphafner.com/uploads/Frame_24985_76a285f741.jpg"
   },
   "samthies": {
     "image": "https://samthies.com/share.jpg",
@@ -993,13 +1045,15 @@
     "fetchedAt": "2026-12-02"
   },
   "equipo-exe": {
-    "image": "https://equipo-exe.com/wp-content/uploads/2025/03/Practice-main-2-300x157.png",
     "title": "Exe",
     "description": "",
     "lang": "en-US",
-    "width": 300,
-    "height": 157,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/equipo-exe-49e54fa6",
+    "capture": "2026-12-29",
+    "source": "https://equipo-exe.com/wp-content/uploads/2025/03/Practice-main-2-300x157.png"
   },
   "incommonwith": {
     "image": "https://cdn.shopify.com/s/files/1/2998/2346/files/InCommonWith_Showroom_PhotoCreditWilliamJessLaird_02_1.jpg?v=1694616273",
@@ -1020,13 +1074,15 @@
     "fetchedAt": "2026-12-02"
   },
   "kaiblamey": {
-    "image": "https://kaiblamey.com/share.jpg",
     "title": "Kai Blamey Nguyen — Cinematographer & Photographer",
     "description": "Kai Blamey Nguyen is a cinematographer and photographer blending technical precision with a distinct visual language shaped by film history, culture, and contemporary storytelling.",
     "lang": "en",
-    "width": 763,
-    "height": 762,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/kaiblamey-347435ed",
+    "capture": "2026-12-29",
+    "source": "https://kaiblamey.com/share.jpg"
   },
   "2025-driftime": {
     "image": "https://cdn.sanity.io/images/w8gjon27/production/792d778f4290a8d5c7650e07062e6f5af23c0458-1200x630.png?w=1200&h=630&fm=webp&fit=crop",
@@ -1038,22 +1094,26 @@
     "fetchedAt": "2026-12-02"
   },
   "waterworksproject": {
-    "image": "https://www.datocms-assets.com/150336/1738241570-waterworks_og.png?auto=format&fit=max&w=1200",
     "title": "Waterworks",
     "description": "Initiated by Field Records, Waterworks is an installation project covering Dutch waterworks developed across Japan during the Meiji era.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/waterworksproject-b242499a",
+    "capture": "2026-12-27",
+    "source": "https://www.datocms-assets.com/150336/1738241570-waterworks_og.png?auto=format&fit=max&w=1200"
   },
   "uff-cfda": {
-    "image": "https://images.prismic.io/cfda-vogue/ajl_dVbRV8_QfvMK_2400x1260.png?w=1200&h=630&q=80&fit=crop",
     "title": "United Flags of Fashion",
     "description": "United Flags of Fashion by CFDA x Vogue x Rockefeller Center x America250 in celebration of the 250th anniversary of the signing of the United States Declaration of Independence.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/uff-cfda-da67b3d6",
+    "capture": "2026-12-29",
+    "source": "https://images.prismic.io/cfda-vogue/ajl_dVbRV8_QfvMK_2400x1260.png?w=1200&h=630&q=80&fit=crop"
   },
   "unionboulangerie": {
     "image": "https://unionboulangerie.com/cdn/shop/files/OG_IMAGE_UNION.png?v=1777441333&width=1200",
@@ -1092,13 +1152,15 @@
     "fetchedAt": "2026-12-02"
   },
   "linear-insights": {
-    "image": "https://linear.app/api/og/generic?title=Insights&v=5",
     "title": "Insights – Linear",
     "description": "Instant analytics and customizable dashboards for product and engineering teams.",
     "lang": "en",
-    "width": 1200,
-    "height": 628,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-insights-3248bcf3",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Insights&v=5"
   },
   "things": {
     "image": "https://culturedcode.com/things/2024-01-20/images/meettheallnewthings2-io75.jpg",
@@ -1119,22 +1181,26 @@
     "fetchedAt": "2026-12-02"
   },
   "raycast-ios": {
-    "image": "https://www.raycast.com/ios/opengraph-image-19nkdy.jpg?opengraph-image.3pahz883z3kdu.jpg",
     "title": "Raycast for iOS: AI Chat, Notes and Keyboard for iPhone",
     "description": "Raycast on your iPhone: AI Chat and Commands, Notes, Snippets, Quicklinks and a keyboard with AI dictation, synced with your Mac.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/raycast-ios-cf288211",
+    "capture": "2026-12-27",
+    "source": "https://www.raycast.com/ios/opengraph-image-19nkdy.jpg?opengraph-image.3pahz883z3kdu.jpg"
   },
   "linear-changelog": {
-    "image": "https://linear.app/api/og/generic?title=Changelog&v=5",
     "title": "Changelog – Linear",
     "description": "New updates and improvements to Linear.",
     "lang": "en",
-    "width": 1200,
-    "height": 628,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-changelog-2477ff1f",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Changelog&v=5"
   },
   "screen-studio": {
     "image": "https://screen.studio/opengraph-image?4dbb513afe306dc0",
@@ -1155,13 +1221,15 @@
     "fetchedAt": "2026-12-02"
   },
   "linear-pricing": {
-    "image": "https://linear.app/api/og/generic?title=Pricing&v=5",
     "title": "Pricing – Linear",
     "description": "Use Linear for free with your whole team. Upgrade to enable unlimited issues, enhanced security controls, and additional features.",
     "lang": "en",
-    "width": 1200,
-    "height": 628,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/linear-pricing-d73a6b9e",
+    "capture": "2026-12-29",
+    "source": "https://linear.app/api/og/generic?title=Pricing&v=5"
   },
   "raycast-pricing": {
     "image": "https://www.raycast.com/opengraph-image-pwu6ef.jpg?opengraph-image.1lt0n-zysh9lm.jpg",
@@ -1200,13 +1268,15 @@
     "fetchedAt": "2026-12-02"
   },
   "notion-pricing": {
-    "image": "https://www.notion.com/front-static/meta/global-evergreen-01.png",
     "title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise.",
     "description": "Learn more about our different pricing plans. We support everyone, from free personal accounts to enterprise businesses.",
     "lang": "en-us",
-    "width": 1220,
-    "height": 635,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/notion-pricing-cb05bfb0",
+    "capture": "2026-12-29",
+    "source": "https://www.notion.com/front-static/meta/global-evergreen-01.png"
   },
   "danielyesung": {
     "image": "https://www.danielyesung.com/og.jpg",
@@ -1317,12 +1387,477 @@
     "fetchedAt": "2026-12-09"
   },
   "grillitype": {
-    "image": "https://cdn.sanity.io/images/tbwz6awp/production/d755e410b0e0bcc7223acfa14eb537b79738fbc7-1200x630.png?w=1200&h=630&fm=jpg&q=80",
     "title": "Grilli Type",
     "description": "Grilli Type offers original retail and custom typefaces with a contemporary aesthetic in the Swiss tradition.",
     "lang": "en",
+    "fetchedAt": "2026-12-09",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/grillitype-88af1b7c",
+    "capture": "2026-12-29",
+    "source": "https://cdn.sanity.io/images/tbwz6awp/production/d755e410b0e0bcc7223acfa14eb537b79738fbc7-1200x630.png?w=1200&h=630&fm=jpg&q=80"
+  },
+  "rebarbizops": {
+    "image": "https://cdn.prod.website-files.com/6a830d33512b08d28a1ed9d9/6a8f1eed57a57bb230f1362c_OG%20image.png",
+    "title": "Run Your Business Without Running It | REBAR",
+    "description": "REBAR builds the systems and trains your team so the business runs without you. Book a discovery call with victor to start.",
+    "lang": "en",
     "width": 1200,
     "height": 630,
-    "fetchedAt": "2026-12-09"
+    "fetchedAt": "2026-12-10"
+  },
+  "brik": {
+    "image": "https://brik.space/images/og/og-home.jpg",
+    "title": "AI Design Platform & Design Tools for Designers | Brik",
+    "description": "Brik is an AI design platform. Create motion, 3D, graphic and interactive design on a contextual canvas with 1,000+ tools, or have Brik build the one you need.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-11"
+  },
+  "cielia": {
+    "image": "https://www.cielia.com/m/special/compass/img/og-image.png",
+    "title": "CIELIA COMPASS｜自分らしい暮らしに出会う、住まいのサロン",
+    "description": "自分らしい暮らしに出会う、住まいのサロン「CIELIA COMPASS」。ご希望やライフスタイルをお聞きしながら、住まい探しをサポートします。",
+    "lang": "ja",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-11"
+  },
+  "moneyincheck": {
+    "image": "https://moneyincheck.org/og-image.png",
+    "title": "Money in Check — A novel by Óscar Pérez",
+    "description": "Not a finance textbook. Not just a novel. A story that teaches you how money really works.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-11"
+  },
+  "ahm": {
+    "image": "https://ahmetbugra.com/assets/og-poster.jpg",
+    "title": "Ahmet Bugra Avcilar",
+    "description": "Paris-based product designer currently working at Photoroom.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-12"
+  },
+  "niacreative": {
+    "image": "https://c-p.rmcdn.net/63e14b8149927b0031aada40/Image-4cc26a75-7fb6-48b7-878a-6c0a26b7c914.png",
+    "title": "Nia Creative | Full-Service Creative Agency for Hospitality",
+    "description": "Discover how we help hospitality brands stand out — with strategy, design, and digital experiences that guests remember. Explore our work! #HospitalityBrands",
+    "lang": "",
+    "width": 2048,
+    "height": 1160,
+    "fetchedAt": "2026-12-12"
+  },
+  "ennisz": {
+    "image": "https://ennisz.com/opengraph-image.png?opengraph-image.3z-a6nq--b26h.png",
+    "title": "Ennis Zhuang",
+    "description": "Ennis Zhuang, design engineer at TikTok. Design systems at scale, crafted to the pixel, tuned to the millisecond, built in code.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-12"
+  },
+  "supercharge": {
+    "image": "https://www.datocms-assets.com/65092/1738767543-meta.png?auto=format&fit=max&w=1200",
+    "title": "End-to-End Software Engineering for Regulated Businesses | Supercharge",
+    "description": "Radically pragmatic software engineering and end-to-end custom software development for regulated businesses. Build intelligent, connected and automated systems that are reliable, secure and built for real-world complexity.",
+    "lang": "en-GB",
+    "width": 1200,
+    "height": 675,
+    "fetchedAt": "2026-12-13"
+  },
+  "heygoalkeeper": {
+    "image": "https://www.heygoalkeeper.in/assets/og.jpg",
+    "title": "Goalkeeper · Say it and it’s ready",
+    "description": "Say what you need, the way you’d tell a friend. Goalkeeper sets it up in the apps you already use, so all that’s left is one tap from you.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-13"
+  },
+  "sybiosme": {
+    "image": "https://www.sybiosme.com/media/og/sybiosme-en.jpg?v=20261007",
+    "title": "Your custom website, live in 10 days. A team behind your growth.",
+    "description": "A custom website, live in 10 days with no setup fees. Our team provides ongoing support from US$119/month. You own your site from month 13.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-15"
+  },
+  "aveen": {
+    "image": "https://aveen.co/og.png",
+    "title": "Aveen — Landing Page Studio",
+    "description": "A boutique landing page and marketing website studio. We craft distinctive digital experiences with bespoke design and custom frontend engineering.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-16"
+  },
+  "kaitamaki": {
+    "image": "https://kaitamaki.com/og/site.jpg",
+    "title": "田巻 海 — 写真家 | Kai Tamaki, Photographer, Tokyo",
+    "description": "田巻海（Kai Tamaki）— 東京を拠点とする写真家。広告・音楽・展示の撮影と、個人作品のアーカイブ。",
+    "lang": "ja",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-16"
+  },
+  "band5051": {
+    "image": "https://rock-band-site.vercel.app/images/og-image.png",
+    "title": "5051 — Punk Rock Band",
+    "description": "A pixel-art journey through NYC with a 3-piece punk band. Horizontal scroll, hidden secrets, 8-bit sound — built for rockers and explorers.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-16"
+  },
+  "shahstudios": {
+    "image": "https://shahstudios.xyz/images/social-sharing.png",
+    "title": "Shah Studios",
+    "description": "Priyam Shah — motion design, 3D and direction. Selected work and experiments.",
+    "lang": "en",
+    "width": 1080,
+    "height": 1080,
+    "fetchedAt": "2026-12-17"
+  },
+  "edgedrop": {
+    "image": "https://www.edgedrop.app/og-image.webp",
+    "title": "Edge Drop — Free Windows Clipboard Manager",
+    "description": "Edge Drop is a free, open-source clipboard manager for Windows. Everything you copy waits on a shelf at your screen edge: click to paste, drag files anywhere.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-17"
+  },
+  "vivianrosenthal": {
+    "image": "https://cdn.prod.website-files.com/6b0b99c77008610d6393c08e/6b0f9f47f379a9afe4fb596f_og-home.jpg",
+    "title": "Breathwork, Sound and Healing in NYC — Vivian Rosenthal",
+    "description": "Breathwork facilitator and co‑founder of Frequency Breathwork: group circles in New York, private sessions, retreats and corporate events.",
+    "lang": "en-US",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-17"
+  },
+  "yanndo": {
+    "image": "https://yanndo.com/share.jpg",
+    "title": "JUNGLE — Studio Yann Do",
+    "description": "Independent graphic design and art direction studio in Neuchâtel. Small on purpose.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-17"
+  },
+  "ofici": {
+    "image": "https://www.ofici.studio/og/ofici-es.png",
+    "title": "Ofici · Redes sociales con IA sin perder tu marca | Boc.Studio®",
+    "description": "Ofici crea los posts de tu marca con IA y Boc.Studio® los revisa uno a uno: tu tono, tus colores, tu estilo de foto. IA de empresa y datos en Europa.",
+    "lang": "es",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-18"
+  },
+  "thatsjimmy": {
+    "image": "https://cdn.sanity.io/images/k92i8wi6/production/4d2ffae52779e08be9f0f2e0f8519b50457505d6-1920x1080.jpg",
+    "title": "JIMMY",
+    "description": "JIMMY is where brands meet the world's best AI and CGI artists. A studio and collective making branded content worth watching.",
+    "lang": "en",
+    "width": 1920,
+    "height": 1080,
+    "fetchedAt": "2026-12-18"
+  },
+  "lio": {
+    "image": "https://lio.studio/opengraph-image.jpg?opengraph-image.2kb5kxjytn1qv.jpg",
+    "title": "Lio Studio — Beautiful, human software.",
+    "description": "Lio Studio is an independent app studio. We design, build and run our own apps, like Gotcha, the real-life animal collecting game.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-19"
+  },
+  "texthyper": {
+    "image": "https://texthyper.com/og-image-yellow.png",
+    "title": "Texthyper · Build a library of good ideas",
+    "description": "Build a library of good ideas. Texthyper is a read-it-later app: save articles, highlight the ideas worth keeping, and share them with Claude and ChatGPT.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-20"
+  },
+  "allo-joshpuckett": {
+    "image": "https://allo.joshpuckett.me/og.png",
+    "title": "Allo, your friendly neighborhood font",
+    "description": "Allo is a free, friendly open source font family with full variable weights, roundness axis, optical size, real obliques, icons, contextual and stylistic alternatives, and support for 70+ languages.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-21"
+  },
+  "audienceful": {
+    "image": "https://cms-worker.spoolcdn.workers.dev/i/a0e6a91b-8a65-43db-b008-0a10919f06bc/177949c1-b350-47a0-aba7-6c573409a96f/original.jpg",
+    "title": "Audienceful: Agentic Email Marketing Automation",
+    "description": "One platform for email marketing, automated flows, newsletters and transactional email, run by your team or by AI agents like Claude and ChatGPT over MCP.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-21"
+  },
+  "pokerbot-sequoiacap": {
+    "image": "https://pokerbot.sequoiacap.com/og.png",
+    "title": "No Limit: A Bot Building Tournament",
+    "description": "Teams of 1 or 2 get 60 minutes to build a pokerbot from scratch. Thousands of games. Top teams fly to the SF finals for a $100K grand prize.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-24"
+  },
+  "office-of-otto": {
+    "image": "https://cdn.prod.website-files.com/68946d3cc954770e7de49eee/68ec7c934d1bb72a265b5653_office_of_otto.avif",
+    "title": "Office of Otto • Portfolio of Alexander Otto",
+    "description": "Alexander Otto is a Creative Director and Designer working at the intersection of Branding and Digital Experiences, clients incl. Nike, Spotify, Netflix & more.",
+    "lang": "",
+    "fetchedAt": "2026-12-24"
+  },
+  "logo-daartlab": {
+    "image": "https://www.daartlab.com/og/identity.jpg",
+    "title": "Dā Art Lab Identity: Colour, Type, Motion and Sound",
+    "description": "The identity around the Dā Art Lab logo: eight flat colours, D’ART and Khand type, motion on a 120 beat and original music, on one full-screen page.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-24"
+  },
+  "tree-arecibo": {
+    "title": "Turn your words into a tree",
+    "description": "Type a few words and spin them into a tree. Make, print and share your own poster.",
+    "lang": "en",
+    "fetchedAt": "2026-12-24",
+    "image": "/covers/tree-arecibo-f7b27033",
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-27",
+    "source": "https://tree.arecibo.studio/link-preview.jpg"
+  },
+  "meysammotazedi": {
+    "image": "https://framerusercontent.com/assets/jqNT6M8IHg9QXDd3dtQAjDDFV0.png",
+    "title": "Meysam Motazedi — Filmmaker, Photographer, Actor, Writer",
+    "description": "I write of the fallen, the down-on-their-luck drifters, the ones getting after it like it's the 'last call' and it's between them and the devil and no 'nother-go-rounds' ever.",
+    "lang": "en",
+    "width": 1440,
+    "height": 800,
+    "fetchedAt": "2026-12-25"
+  },
+  "inge-sofiasalud": {
+    "image": "https://sofia-inge.vercel.app/og.jpg",
+    "title": "INGE · El inge que arregla los bugs de Sofía",
+    "description": "INGE (Inteligencia Neural Godínez Electrónica) es el agente de IA que arregla los bugs de Sofía. Lo llamas en Slack con @inge. Sin junta, sin mute, sin «¿me escuchan?».",
+    "lang": "es-MX",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-26"
+  },
+  "lemma": {
+    "image": "https://cdn.prod.website-files.com/63af5395359373757534d22a/6b1dfab96200e6cb9f751f4f_og-home-v3.jpg",
+    "title": "Design & Technology Studio ▪ Le:mma Studio",
+    "description": "Le:mma is a design and technology studio based in Belgrade and New York. Brand identity, websites, motion and 3D, made by one team since 2022.",
+    "lang": "en-US",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-26"
+  },
+  "dontdodrugs": {
+    "title": "Don't Do Drugs Ltd.",
+    "description": "They build your website to close a ticket. We build it to leave a mark. Don't Do Drugs Studio engineers striking web design and custom development.",
+    "lang": "en",
+    "fetchedAt": "2026-12-27",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/dontdodrugs-11cc1f4b",
+    "capture": "2026-12-27",
+    "source": "https://res.cloudinary.com/dlx4muqzx/image/upload/v1782998523/homepage_OG_umqzvy.webp"
+  },
+  "tar": {
+    "image": "https://www.tar.com/opengraph-image.png?opengraph-image.3t55lozcl_d5a.png",
+    "title": "TAR - Powering Abundance",
+    "description": "TAR manufactures, deploys, and operates solar-first, off-grid energy systems to power AI in months, not years.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-27"
+  },
+  "tile": {
+    "image": "https://tile.pt/site/v2/images/og/index.jpg",
+    "title": "tile. — brands, websites and 3D for deep tech",
+    "description": "tile. is a creative studio in Porto building brands, websites and 3D for companies in space, robotics, defense and AI: brand engineering, digital experiences, product visualization and brand activation.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-27"
+  },
+  "folkkombucha": {
+    "title": "Organic Raw Kombucha from Copenhagen | Folk Kombucha",
+    "description": "Contemporary Copenhagen brewery crafting organic, raw, unpasteurized kombucha using traditional fermentation techniques blended with science. Shop living tea beverages made with organic berries, herbs, and flowers.",
+    "lang": "en",
+    "fetchedAt": "2026-12-28",
+    "width": 1280,
+    "height": 720,
+    "image": "/covers/folkkombucha-5d1e13dc",
+    "capture": "2026-12-28",
+    "source": "https://www.folkkombucha.dk/cdn/shop/files/folkkombucha-meta-image.png?v=1788722791&width=1200"
+  },
+  "ilcapoproduction": {
+    "title": "Il Capo Production - Industrial Cinema 2.0",
+    "description": "Industrial Cinema 2.0",
+    "lang": "en",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/ilcapoproduction-b537806b",
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-29",
+    "source": "https://www.ilcapoproduction.com/images/REEL.png"
+  },
+  "sylvainmonchoce": {
+    "title": "Sylvain Monchocé — Multi-instrumentalist improviser",
+    "description": "Sylvain Monchocé is a multi-instrumentalist improviser playing the flutes, the gayageum, the saxophones and the daegeum.",
+    "lang": "en",
+    "fetchedAt": "2026-12-29",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/sylvainmonchoce-ed0ce6c3",
+    "capture": "2026-12-29",
+    "source": "https://www.sylvainmonchoce.com/sites/default/files/styles/1_1_m/public/uploads/images/DSCF5782nb_0.png.jpg?h=43a749f2&itok=MFssuHOg"
+  },
+  "figaro": {
+    "title": "FIGARO — A 1-Stop Hub for Creativity, Sound & Visual services",
+    "description": "A 1-Stop Hub for Creativity, Sound & Visual services. Selected work in direction, moving image and post-production.",
+    "lang": "en",
+    "fetchedAt": "2026-12-29",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/figaro-a01ab914",
+    "capture": "2026-12-29",
+    "source": "https://cdn.sanity.io/images/65uf7qkw/production/0a66a08ea60dc8036a0ff2e6e45afbb2b7b0ca29-1200x630.png?fm=jpg&fit=crop&w=1200&h=630&q=80"
+  },
+  "aesop": {
+    "title": "Aesop",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/aesop-18b6c33c",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "atmos": {
+    "title": "Atmos",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/atmos-a5d036b6",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "callmelord": {
+    "title": "LORD",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/callmelord-40fab4bc",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "dapan": {
+    "title": "Damián Panes",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/dapan-57a582c3",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "dropdeadgenerous": {
+    "title": "Drop Dead Generous",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/dropdeadgenerous-a62934cd",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "kaanarchitecten": {
+    "title": "KAAN Architecten",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/kaanarchitecten-897babd7",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "kite-new": {
+    "title": "Kite",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/kite-new-7ca726e9",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "leslie": {
+    "title": "LESLIE.WORLD",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/leslie-f4883c22",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "nothing": {
+    "title": "Nothing",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/nothing-c8fe1ebd",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "tacaloa": {
+    "title": "Tacaloa",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/tacaloa-35608284",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "thismanslife-co": {
+    "title": "thismanslife /archive",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/thismanslife-co-d7584269",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
+  },
+  "lovable": {
+    "title": "Lovable",
+    "description": "",
+    "lang": "",
+    "fetchedAt": "2026-12-29",
+    "image": "/covers/lovable-fef65455",
+    "width": 1280,
+    "height": 720,
+    "capture": "2026-12-29"
   }
 }

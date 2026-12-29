@@ -19,13 +19,26 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <!-- Cascade layers, lowest first (src/site-styles.ts): resets, then the shared site sheets, then the sheets a page's own chunk loads.
+         Declared before any stylesheet so the order holds whichever file arrives first. -->
+    <style>@layer base, site, lab, page, motion;</style>
     <title>Variant Design — The first draft is not the answer.</title>
     <script>
-      // Page-to-page navigation crossfades (@view-transition in src/site-system.css). It must listen here: pagereveal fires before
-      // the deferred module runs. Cards carry `ref-<id>` names for the same-page card-to-detail morph; while a cross-document
-      // transition runs, `vt-cross` drops them so one reference on two pages does not fly across the screen.
+      // Page-to-page navigation crossfades (@view-transition in src/motion.css). It must listen here: pagereveal fires before the
+      // deferred module runs. While one runs, `vt-cross` names the parts both pages share (header, filter bar, current tab).
+      // A picture is marked once it is here (or failed), so motion.css can fade it in over its placeholder. Load events do not
+      // bubble, hence the capture; a <video> poster has none, so it is probed (the browser reuses the response). One whose file was
+      // already shown (React replacing the prerendered page, a filter undone) is marked 0 and does not fade again.
+      // The empty touch listener makes iOS Safari apply :active.
       (function () {
-        var cl = document.documentElement.classList;
+        var d = document, cl = d.documentElement.classList, seen = {};
+        var mark = function (e, url) { if (!e.hasAttribute("data-in")) e.setAttribute("data-in", seen[url] ? "0" : ""); };
+        var done = function (e) { var i = e.target; if (i.tagName === "IMG") { mark(i, i.src); seen[i.src] = 1; } };
+        d.addEventListener("load", done, true); d.addEventListener("error", done, true);
+        new MutationObserver(function () {
+          d.querySelectorAll("img:not([data-in])").forEach(function (e) { if (seen[e.src]) mark(e, e.src); });
+        }).observe(d, { childList: true, subtree: true });
+        d.addEventListener("touchstart", function () {}, { passive: true });
         addEventListener("pageswap", function (e) { if (e.viewTransition) cl.add("vt-cross"); });
         addEventListener("pagereveal", function (e) { if (e.viewTransition) { cl.add("vt-cross"); e.viewTransition.finished.then(function () { cl.remove("vt-cross"); }, function () { cl.remove("vt-cross"); }); } });
         addEventListener("pageshow", function (e) { if (e.persisted) cl.remove("vt-cross"); });

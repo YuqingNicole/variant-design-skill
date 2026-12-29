@@ -2,15 +2,10 @@
 // Plain data only: the prerender imports this file without a TS loader for JSX.
 // Every claim here must trace to the skill's own docs or a dated record in docs/research/.
 import type { Localized } from './i18n/localized';
-import type { Translations } from './i18n/translations';
+import type { Guide } from './guide-meta';
 import { deliver, installCommand, prompts, repository, refine } from './docs-content';
 
-// `media` is our own output, served from public/: a still (image) or a short clip (video, with a poster still).
-export type GuideMedia = { src: string; poster?: string; width: number; height: number; alt: Localized; caption?: Localized };
-export type GuideSection = { id: string; heading: Localized; body: Localized[]; list?: Localized[]; code?: Localized; media?: GuideMedia[]; link?: { href: string; label: Localized } };
-// `base` is the route a page lives under: the Q&A answers at /guides, the longer articles at /docs.
-export type Guide = { slug: string; base?: '/guides' | '/docs'; title: Localized; answer: Localized; publishedAt: string; sections: GuideSection[]; translations?: Translations };
-export const guideRoute = (g: Pick<Guide, 'slug' | 'base'>) => `${g.base ?? '/guides'}/${g.slug}`;
+export * from './guide-meta';
 
 const records = `${repository}/blob/master/docs/research`;
 const shorthand = (rows: typeof refine, names: string[]) => names.map(name => {
@@ -25,11 +20,23 @@ export const guides: Guide[] = [
     slug: 'compare-design-directions',
     publishedAt: '2026-11-02',
     title: { zh: '怎么在现有项目里比较三个设计方向', en: 'How to compare three design directions in an existing project' },
+    metaTitle: { zh: '怎么在现有项目里比较三个设计方向', en: 'How to compare three design directions in a project' },
+    steps: true,
     answer: {
       zh: '在 Claude Code 或 Codex 里安装 Variant Design，然后把任务发给 Agent。它先检查项目的页面结构和设计系统，再在你的项目里生成 A/B/C 三个完整版本，并给出比较页。三版的核心任务、数据和必要功能相同，差别在设计取舍。',
       en: 'Install Variant Design in Claude Code or Codex, then give your agent the brief. It inspects your page structure and design system first, then builds three complete versions, A/B/C, in your project with a comparison page. All three keep the same core task, data and necessary functions; they differ in their design tradeoffs.',
     },
     sections: [
+      // Reuse the published Pulse brief and comparison copy rather than inventing a new example.
+      { id: 'pulse-example', heading: { zh: "Pulse：周报的三种读法", en: "Pulse: three ways to read a weekly report" },
+        body: [{ zh: "为订阅类产品的每周数据报告重新设计，读者是周一早上的产品负责人；品牌字体和颜色已锁定。", en: "Redesign the weekly analytics report of a subscription app for the product lead on Monday morning, with brand fonts and colors locked." },
+          { zh: "同一周的数据和锁定的品牌，分别先列出要处理的事、并排比较指标，或追查异常的原因。", en: "The same week of data under a locked brand, leading with what to act on, a side-by-side comparison, or tracing why." }],
+        list: [
+          { zh: "A. Monday Briefing：两条异常作为编号要点置顶，附带对应指标与日期，可逐条标记“已看”。单栏阅读，一屏看不到全部数字。", en: "A. Monday Briefing: the two anomalies come first as numbered items with their metric and date, each can be marked as reviewed. Single-column reading, so not every number fits on one screen." },
+          { zh: "B. Scorecard：4 个 KPI 同屏并标注 Better/Worse，DAU 图可逐日查看并带均值线，渠道表可按试用、转化、估算付费数排序并显示占比。信息密度最高，异常降为侧栏，需要读者自己判断优先级。", en: "B. Scorecard: four KPIs side by side marked Better/Worse, a day-by-day DAU chart with an average line, and a channel table sortable by trials, conversion and estimated paid with share bars. Highest density; anomalies move to a side panel so readers judge priority themselves." },
+          { zh: "C. Evidence Trace：选中一条异常后按“信号 → 时间 → 来源”展开证据，高亮对应 KPI、日期与渠道。需要点选才能看到完整图表和渠道表（“Full week overview” 页签）。", en: "C. Evidence Trace: selecting an anomaly expands its evidence as signal → when → where, highlighting the KPI, date and channel. The full chart and channel table need a click (Full week overview tab)." },
+        ],
+        link: { href: '/d/pulse', label: { zh: '查看 Pulse 的三个方向', en: 'See the three Pulse directions' } } },
       { id: 'install', heading: { zh: '1. 安装完整技能目录', en: '1. Install the complete directory' },
         body: [{ zh: '需要 Git 和 Node.js 22 或以上。仅复制 SKILL.md 不够。Claude Code 的安装路径不同，见安装指南。', en: 'You need Git and Node.js 22 or later. Copying SKILL.md alone is not enough. Claude Code uses a different path; see the install guide.' }],
         code: same(installCommand), link: { href: '/docs/install', label: { zh: '查看完整安装指南', en: 'Read the full install guide' } } },
@@ -113,6 +120,7 @@ export const guides: Guide[] = [
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-02',
     title: { zh: 'Agent 改了仓库里的设计，用 git 撤回还是用快照撤回', en: 'Undoing an agent’s design edits in your repository: git or snapshots' },
+    metaTitle: { zh: '怎么撤回 Agent 改的设计：用 git 还是快照', en: 'How to undo an agent’s design edits: git or snapshots?' },
     answer: {
       zh: '两者配合使用。git 记录仓库历史；Variant Design 的 undo B 按请求撤回 B，rollback 撤回一次接入，发现文件后来又被编辑就拒绝执行。让 Agent 动手前先检查并保存自己的工作；探索时用 undo，确认接入结果后再提交。使用 git restore 前要看清恢复来源和目标，它可能覆盖尚未保存的编辑。',
       en: 'Use both. Git records repository history; Variant Design’s undo B reverts B by request, and rollback reverses an integration. Both refuse when files were edited afterwards. Inspect and save your work before the agent starts, use undo while exploring, and commit the integration once reviewed. Before using git restore, check its source and destination: it can overwrite edits you have not saved.',
@@ -232,6 +240,7 @@ export const guides: Guide[] = [
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-23',
     title: { zh: '怎么让 AI 只改界面的一部分，不动别的', en: 'How to have AI change one part of a UI without touching the rest' },
+    metaTitle: { zh: '怎么让 AI 只改界面的一部分，不动别的', en: 'How to have AI change one part of a UI and nothing else' },
     answer: {
       zh: '用 Variant Design 时，在命令后面加上区域名，例如 B vary subtle — hero，就只改 B 的首屏。区域在代码里用一对起止标记划出来；修改先在一份候选副本里做，写回时工具会检查：标记以外的改动直接拒绝，没有这个区域标记的文件必须一个字节都不变。改完能用 undo B 撤回，A、C 和最终选择都不受影响。字节没变不等于页面看起来没变，所以还要对比改动前后渲染出来的其他区域。',
       en: 'With Variant Design, add a region name after the command, for example B vary subtle — hero, and only B’s hero changes. A region is marked in the code with a pair of start and end markers. The edit is made in a candidate copy first, and when it is written back the tool checks it: a change outside the markers is rejected, and every file without that region’s markers must stay byte-for-byte identical. undo B reverts it, and A, C and the final pick are untouched. Unchanged bytes do not prove the page looks unchanged, so the other regions are also compared before and after rendering.',
@@ -279,6 +288,7 @@ export const guides: Guide[] = [
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-27',
     title: { zh: '让 AI 做动画，选 Python、Motion Canvas、Three.js 还是 Blender', en: 'Python, Motion Canvas, Three.js or Blender: which tool to have AI animate with' },
+    metaTitle: { zh: '让 AI 做动画，用 Python、Three.js 还是 Blender', en: 'Python, Three.js or Blender: which should AI animate with?' },
     answer: {
       zh: '我们用同一句需求让 Claude Code 在四种工具里各做一段 4 秒的纸飞机动画。只写内容不写风格时，工具决定了默认的样子：Python 和 Motion Canvas 都给出扁平的剪贴画，Three.js 和 Blender 给出有光照的 3D。加上一段具体的风格要求后，Python 和 Three.js 做出来几乎一样。所以工具主要决定成本和能做什么，画面的质感要靠需求写出来。下面是原样的需求、成品、用时和选择建议。',
       en: 'We gave Claude Code the same brief in four tools and had each make a 4-second paper-plane animation. With content but no style, the tool set the default look: Python and Motion Canvas both gave flat clip art, Three.js and Blender gave lit 3D. With one specific style paragraph added, Python and Three.js came out almost the same. So the tool mostly decides cost and what is possible, and the look has to be written into the brief. Below are the exact brief, the results, the times and how to choose.',

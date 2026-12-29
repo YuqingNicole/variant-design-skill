@@ -14,7 +14,7 @@ These checks confirm the deployed files and page metadata only. They do not esta
 
 ## Search Console access
 
-The connected Google account (`yuqingchen02@gmail.com`) has existing properties for other sites, but no property for `variant-design-skill.vercel.app`. The OpenSEO property list also has no project for this site. No sitemap was submitted and no indexing or international-targeting report was available.
+The owner's Google account, which is connected, has existing properties for other sites, but no property for `variant-design-skill.vercel.app`. The OpenSEO property list also has no project for this site. No sitemap was submitted and no indexing or international-targeting report was available.
 
 Adding a URL-prefix property still requires a Google verification method. The existing account does not own the `vercel.app` DNS zone, so domain-level DNS verification is unavailable. A URL-prefix HTML verification token must be created in Search Console and added to the site before verification can complete. No verification token was obtained in this run.
 

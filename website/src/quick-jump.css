@@ -1,0 +1,34 @@
+/* The quick-jump wheel (QuickJump.tsx). Comes with its own chunk, the first time the wheel opens; in the page layer because the
+   overlay is itself a .content-page. Colours are the page's tokens, so dark mode needs no rules here. */
+@layer page {
+.jump-layer.content-page{position:fixed;inset:0;z-index:60;min-height:0;margin:0;background:var(--site-scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--site-ink);outline:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.jump-wheel{position:absolute;display:block;overflow:visible}
+.jump-wheel text{text-anchor:middle;fill:var(--site-ink);pointer-events:none}
+.jump-item{cursor:pointer;outline:none;text-decoration:none}
+.jump-item path{fill:var(--site-paper);transition:fill var(--dur-fast) var(--ease-out)}
+.jump-item text{font-weight:500;transition:fill var(--dur-fast) var(--ease-out)}
+.jump-item[data-on=part] path{fill:var(--site-wash)}
+.jump-item[data-on=true] path{fill:var(--site-ink)}
+.jump-item[data-on=true] text{fill:var(--site-on-ink)}
+.jump-item:focus-visible path{stroke:var(--site-paper);stroke-width:2;paint-order:stroke}
+.jump-hub{cursor:pointer}
+.jump-hub circle{fill:var(--site-paper)}
+.jump-hub :is(.jump-count,.jump-ask){font-family:var(--font-display);font-weight:300;letter-spacing:-.02em}
+.jump-hub .jump-note{fill:var(--site-muted)}
+.jump-hub .jump-open{font-weight:500}
+/* Close is for keyboards and screen readers (a pointer closes by pressing outside the wheel), so it shows while it has focus. */
+.jump-close{position:absolute;left:50%;top:16px;translate:-50% 0;min-height:44px;padding:0 20px;border:0;border-radius:var(--radius-pill);background:var(--site-paper);color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
+.jump-close:not(:focus-visible){width:1px;min-height:0;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.jump-close:focus-visible{outline:2px solid var(--site-ink);outline-offset:-6px}
+@media(prefers-reduced-motion:no-preference){
+.jump-layer{animation:jump-fade var(--dur-fast) var(--ease-out)}
+.jump-ring{animation:jump-turn var(--dur-slow) var(--ease-out)}
+.jump-hub{animation:jump-grow var(--dur-slow) var(--ease-out)}
+.jump-band{animation:jump-out var(--dur-base) var(--ease-out)}
+@keyframes jump-fade{from{opacity:0}}
+@keyframes jump-turn{from{transform:rotate(-24deg) scale(.7)}}
+@keyframes jump-grow{from{transform:scale(.5)}}
+@keyframes jump-out{from{opacity:0;transform:scale(.86)}}
+}
+@media(prefers-reduced-motion:reduce){.jump-item :is(path,text){transition:none}}
+}

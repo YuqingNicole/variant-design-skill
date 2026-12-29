@@ -65,7 +65,8 @@ node evals/run.mjs --agent claude --fixture pulse       # one real, graded agent
 ```
 
 - Use `PLAYWRIGHT_CHANNEL=chrome` when the Playwright browser is not downloaded. CI downloads Playwright's own Chromium without `--with-deps`, because installing its system dependencies there hangs intermittently; the runner image already has them.
-- CI (`.github/workflows/variant-loop.yml`) runs a `loop` job and a `landing` job on Node 22. When you add a `scripts/*.test.mjs` file, add it to the `node --test` line there.
+- CI (`.github/workflows/variant-loop.yml`) runs on pull requests and on `master`, on Node 22: `loop`; `landing` (website unit tests, build, canvas); `landing-browser` (the landing browser suite in two halves); and `slow-phone`, which only reports LCP, CLS and bytes in the job summary. `site-capture.yml` runs the screenshot tool's six-minute tests when a pull request changes that tool. A push to any other branch without a pull request runs nothing. When you add a `scripts/*.test.mjs` file, add it to the `node --test` line there.
+- After a push to `master` is deployed, `.github/workflows/indexnow.yml` sends the changed pages to IndexNow (`website/scripts/indexnow.mjs`). A failure there is a warning only.
 - When you add a runtime script that the skill depends on, add it to `required` in `scripts/build-plugin.py`.
 
 ## Conventions
@@ -75,6 +76,7 @@ node evals/run.mjs --agent claude --fixture pulse       # one real, graded agent
   - Skill files, references, scripts and the README: English.
   - `README_CN.md`, PRDs and RFCs: Chinese.
   - Website copy: both languages. New copy is keyed by language, `{ zh, en }`, and read with `t()` from `website/src/i18n/` (RFC-005); data not yet migrated still uses positional `[zh, en]` pairs. The two languages are translations of each other: when one changes, change the other in the same commit, plus any test or prerender title that pins the text (maintainer's rule, 2026-11-12). When you write or machine-translate the English of a guide or library entry and nobody has reviewed it, mark it `translations: { en: { status: 'draft' } }`: production then leaves that English page out (RFC-005 §3.5), and previews still show it.
+- **Library covers.** Pictures of library entries are our own files, kept in the public repository `YuqingNicole/variant-design-media` because every skill install copies this one whole (`docs/covers.md`). `npm run dev` and `npm run build` download them into the git-ignored `website/public/covers/`; never commit them here. After adding or changing an entry by hand, run `node website/scripts/covers.mjs --publish`; the scheduled jobs do this themselves.
 - **The skill's own text is the product.** When you change behavior in `scripts/`, update every place that describes it in the same change: `references/workflow/preview.md`, `references/workflow/history.md`, `skills/shared/export.md`, `skills/shared/code-output.md`, the relevant `skills/*/ROUTE.md`, and user-facing docs (`website/src/DocsGuide.tsx`, `README.md`, `README_CN.md`).
 - **Progressive loading.** `SKILL.md` routes to one sub-skill. Each sub-skill opens with a load map that names which file to read at which step; split files by the phase that needs them (first generation, edit, export), not only by topic. Do not add "read everything" or "always load" instructions. `node evals/run.mjs` reports the skill text each run read; check it when you change what a route loads.
 - **Rule precedence** across routes: user constraints → product task and existing design system → accessibility → style suggestions.

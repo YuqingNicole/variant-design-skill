@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApi } from "./server/api-handler.mjs";
+import { draftRedirect } from "./server/draft-redirect.mjs";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const envPath = join(projectRoot, ".env");
@@ -25,20 +26,18 @@ function redirectFor(pathname, search) {
   }
   return null;
 }
+const draftEnglish = () => { try { return JSON.parse(readFileSync(join(root, "draft-english.json"), "utf8")); } catch { return []; } };
 const clientRoutes = new Set((vercel.rewrites ?? []).filter(r => r.destination === "/app.html").map(r => r.source));
-const mime = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".txt": "text/plain", ".xml": "application/xml" };
+const mime = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".txt": "text/plain", ".xml": "application/xml" };
 
 createServer(async (request, response) => {
   if (await handleApi(request, response)) return;
   const pathname = decodeURIComponent(new URL(request.url || "/", "http://localhost").pathname);
-  // Vercel resizes remote previews at /_vercel/image; locally the original is served instead.
-  if (pathname === "/_vercel/image") {
-    const source = new URL(request.url, "http://localhost").searchParams.get("url") || "";
-    response.writeHead(source.startsWith("https://") ? 302 : 400, source.startsWith("https://") ? { location: source } : {});
-    return response.end();
-  }
   const moved = redirectFor(pathname, new URL(request.url || "/", "http://localhost").search);
   if (moved) { response.writeHead(301, { location: moved }); return response.end(); }
+  // A reference whose English is a draft: the same redirect to its Chinese page as api/index.mjs gives on Vercel.
+  const chinese = draftRedirect(new URL(request.url || "/", "http://localhost"), draftEnglish());
+  if (chinese) { response.writeHead(308, { location: chinese }); return response.end(); }
   const candidate = normalize(join(root, pathname === "/" ? "index.html" : pathname));
   // Prerendered routes are directories with index.html; other routes fall back to the app shell and,
   // as on Vercel (vercel.json), a missing file with an extension is a 404.
@@ -47,7 +46,9 @@ createServer(async (request, response) => {
   // Only the routes vercel.json rewrites to the app shell are client-only pages; any other path is a real 404.
   const shell = existsSync(join(root, "app.html")) ? join(root, "app.html") : join(root, "index.html");
   const notFound = !page && !clientRoutes.has(pathname.replace(/\/+$/, "") || "/");
-  const file = page ?? (notFound && existsSync(join(root, "404.html")) ? join(root, "404.html") : shell);
+  // A miss under /zh/ gets the Chinese 404 page, as api/index.mjs does on Vercel.
+  const missing = join(root, /^\/zh(\/|$)/.test(pathname) && existsSync(join(root, "zh", "404.html")) ? "zh/404.html" : "404.html");
+  const file = page ?? (notFound && existsSync(missing) ? missing : shell);
   response.writeHead(notFound ? 404 : 200, { "content-type": `${mime[extname(file)] || "application/octet-stream"}; charset=utf-8` });
   createReadStream(file).pipe(response);
 }).listen(port, "127.0.0.1", () => console.log(`Variant Design running at http://127.0.0.1:${port}`));

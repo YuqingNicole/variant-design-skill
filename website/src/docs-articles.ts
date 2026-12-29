@@ -3,7 +3,7 @@
 // Every claim here must trace to a file in this repository (a reference, a script, or a dated record in docs/research/ or CHANGELOG.md).
 // The English of the first four was reviewed against the repository files on 2026-11-10, so they ship in both languages.
 // The English of the Codex article and of the lessons, premium and recheck articles is unreviewed and marked draft: production leaves that English page out until someone reviews it.
-import type { Guide } from './guides-content';
+import type { Guide } from './guide-meta';
 import { installCommand, prompts, repository } from './docs-content';
 
 const blob = `${repository}/blob/master`;
@@ -14,6 +14,7 @@ export const docsArticles: Guide[] = [
     base: '/docs',
     publishedAt: '2026-11-09',
     title: { zh: '用 AI 编码 Agent 做设计探索：一个可以撤回的流程', en: 'Design exploration with AI coding agents: a loop you can undo' },
+    metaTitle: { zh: '怎么用 AI 编码 Agent 做设计探索', en: 'How to explore design directions with AI coding agents' },
     answer: {
       zh: '在 Claude Code 或 Codex 里，让 Agent 在你自己的项目里一次做出三个取舍不同的方向，并排比较，只改你选中的那一个，改坏了能撤回，选定后再接入。关键不是生成得更快，而是每一步都不会覆盖你没看过的改动。下面是这个流程和它保证的边界。',
       en: 'In Claude Code or Codex, have the agent build three directions with different tradeoffs inside your own project, compare them side by side, edit only the one you choose, and undo what goes wrong. Integrate only after you pick. The point is not faster generation; it is that no step overwrites work you have not seen. Below are the loop and the limits of what it promises.',
@@ -59,6 +60,7 @@ export const docsArticles: Guide[] = [
     base: '/docs',
     publishedAt: '2026-11-09',
     title: { zh: '交付前怎么检查 AI 生成的界面：三层设计审查', en: 'How to check AI-generated UI before you ship: a three-layer design audit' },
+    metaTitle: { zh: '交付前怎么检查 AI 生成的界面', en: 'How to check AI-generated UI before you ship' },
     answer: {
       zh: '分三层：先跑脚本做机械检查，再看渲染出来的页面，最后用键盘和减弱动效设置真的操作一遍。脚本只能发现已知的缺陷，一个设计是否连贯、有没有个性，要靠看。下面是技能里写明的检查项，以及每一层不能说明什么。',
       en: 'Check in three layers: run the scanner, look at the rendered page, then actually operate it with a keyboard and with reduced motion on. The scanner only finds known defects; whether a design is coherent and has a point of view takes a look. Below are the checks the skill states, and what each layer cannot tell you.',
@@ -101,6 +103,7 @@ export const docsArticles: Guide[] = [
     base: '/docs',
     publishedAt: '2026-11-09',
     title: { zh: '给 AI 生成的界面定动效规则', en: 'Motion rules for AI-generated interfaces' },
+    metaTitle: { zh: '怎么给 AI 生成的界面定动效规则', en: 'How to set motion rules for AI-generated interfaces' },
     answer: {
       zh: '先问用户多久遇到这个元素一次，再决定要不要动。高频的操作不加动效，只留颜色变化；偶尔出现的弹层用 150–300 毫秒；只有第一次或很少发生的时刻才可以夸张。下面是技能里的动效规则，以及我们对它做过的一次检查和这次检查的局限。',
       en: 'Ask how often the user meets the element before deciding whether it moves. Frequent actions get no motion beyond a colour change; occasional overlays get 150–300ms; only rare or first-time moments may be expressive. Below are the skill’s motion rules, plus the one check we ran on them and its limits.',
@@ -140,6 +143,7 @@ export const docsArticles: Guide[] = [
     base: '/docs',
     publishedAt: '2026-11-09',
     title: { zh: '测一测 AI 做的页面会不会跳：版面位移实例', en: 'Measure whether an AI-built page jumps: a layout shift case' },
+    metaTitle: { zh: '怎么测 AI 做的页面会不会跳', en: 'How to measure layout shift in AI-built pages' },
     answer: {
       zh: '看起来没问题的页面，也可能在内容晚到时把读者正在看的东西推走。浏览器的 layout-shift 记录能量出这个位移，预算是 0.1。我们自己的网站就遇到过：一条来自 X 的嵌入内容让桌面端首页在生产环境测得 0.36。下面是怎么量、原因、怎么改，以及这些数字的局限。',
       en: 'A page that looks fine can still push away what the reader is looking at when late content arrives. The browser’s layout-shift entries measure it, with a budget of 0.1. Our own site hit this: an embedded X post made the desktop home page measure 0.36 on production. Below are how we measured, the cause, the fix and the limits of these numbers.',
@@ -174,6 +178,8 @@ export const docsArticles: Guide[] = [
     publishedAt: '2026-11-14',
     translations: { en: { status: 'draft' } },
     title: { zh: '在 Codex 里做前端设计：安装技能、比较三个方向、在沙箱里预览', en: 'Frontend design in Codex: install the skill, compare three directions, preview in the sandbox' },
+    metaTitle: { zh: '怎么在 Codex 里做前端设计', en: 'How to do frontend design in Codex' },
+    steps: true,
     answer: {
       zh: '把 Variant Design 克隆到 Codex 的技能目录，重新打开会话，再把任务发给它：它在你的项目里做出 A/B/C 三个方向并给出推荐，但不替你选定。Codex 的沙箱不能监听端口，所以预览是一份可以直接双击打开的静态快照。下面的步骤和结论来自 2026-10-26、10-27 用 Codex CLI 0.163.0 做的实测，之后没有用 Codex 重跑过。',
       en: 'Clone Variant Design into Codex’s skills folder, reopen the session and give it the brief: it builds three directions, A/B/C, inside your project and recommends one without selecting it for you. The Codex sandbox cannot bind a port, so the preview is a static snapshot you open by double-click. The steps and findings below come from runs with Codex CLI 0.163.0 on 2026-10-26 and 2026-10-27; we have not rerun them with Codex since.',
@@ -222,6 +228,7 @@ export const docsArticles: Guide[] = [
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
     title: { zh: 'AI 从选定的方向提炼设计系统：我们踩过的坑', en: 'Turning a chosen direction into a design system with an AI agent: what went wrong' },
+    metaTitle: { zh: '怎么让 AI 从选定的方向提炼设计系统', en: 'How to turn a chosen direction into a design system with AI' },
     answer: {
       zh: '我们让 Codex 在 pick B 之后，从被选中的方向提炼设计系统。第一次得到 108 个 token，其中 27 个是色块，预览页是色板网格和字号阶梯，维护者看后认为“AI 味儿太重”。原因都在技能自己的说明里：它在填模板、把方向里的套路原样固化、没有立场。改成先写决策、审查来源、按实际用量定规模之后，同一个项目的 token 降到 34 个，没用到的 token 为 0。这是一次 Codex 运行，不是对照实验。',
       en: 'After pick B, we had Codex extract a design system from the chosen direction. The first run produced 108 tokens, 27 of them colour swatches, and a preview that was a colour grid and a type ladder; the maintainer found it too AI-looking. The causes were all in the skill’s own instructions: it was filling a template, it froze the direction’s habits into tokens, and it took no position. After we changed it to write decisions first, review where values come from and size the system by real use, the same project came out at 34 tokens with none unused. That is one Codex run, not a controlled comparison.',
@@ -274,6 +281,7 @@ export const docsArticles: Guide[] = [
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
     title: { zh: '三个 AI 方向为什么长得一样：一个成员页的例子', en: 'Why three AI design directions look alike: a members-page example' },
+    metaTitle: { zh: '三个 AI 方向为什么长得一样', en: 'Why three AI design directions look alike' },
     answer: {
       zh: '2026-11-03，同一天几次 Codex 生成的 Harbor 成员页 A/B/C 用的是同一副骨架：大写眉标、自编口号、右上角巨大的“04 members”、一张宣传卡片。三个方向只换了配色，而原页面只有标题“Members”和一句说明。原因在技能自己的说明里，不在模型。我们改了说明，加了三条只提示不阻断的检查，复测一次后，两个 Agent 的产出都保留了原标题，但结构差异的程度不同。',
       en: 'On 2026-11-03, several Codex runs of the Harbor members page produced A/B/C on the same skeleton: an uppercase eyebrow, an invented slogan, a huge “04 members” at the top right and a promotional card. The three directions changed only the colours, while the original page had just the heading “Members” and one sentence. The cause was in the skill’s own instructions, not the model. We changed the instructions, added three checks that flag without blocking, and in one retest both agents kept the original heading, though their directions differed by different amounts.',
@@ -324,6 +332,7 @@ export const docsArticles: Guide[] = [
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
     title: { zh: '让 AI 把界面做得“高级”：把这个词拆成能数的东西', en: 'Asking an AI to make a UI “premium”: turn the word into things you can count' },
+    metaTitle: { zh: '怎么让 AI 把界面做得高级', en: 'How to ask AI to make a UI look premium' },
     answer: {
       zh: '“做高级点”这句话，Agent 最容易的读法是深色底加金色加衬线，这是最廉价的一种读法。我们把“高级”拆成克制、精确、字体细节、素材、文案和动效六件事，其中“克制”可以直接计数：字体不超过 2 种、字号不超过 7 种、字重不超过 3 种、文字颜色不超过 5 种、圆角不超过 3 种、阴影不超过 2 种。用这套预算量我们自己的首页，字号从 15 种收到 7 种。计数下降只说明更克制，不证明更好看。',
       en: 'Told to “make it premium”, an agent’s easiest reading is a dark background, gold and a serif, which is the cheapest reading of the request. We split “premium” into six things: restraint, precision, type craft, material, copy and motion. Restraint can be counted directly: at most 2 font families, 7 sizes, 3 weights, 5 text colours, 3 radii and 2 shadows. Measured against that budget, our own home page went from 15 type sizes to 7. A lower count shows restraint, not that it looks better.',
@@ -396,6 +405,7 @@ export const docsArticles: Guide[] = [
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
     title: { zh: '怎么核对一条设计参考笔记还对不对：打开页面，别只看 200', en: 'How to check that a design reference note is still true: open the page, not just a 200' },
+    metaTitle: { zh: '怎么核对一条设计参考笔记还对不对', en: 'How to check that a design reference note is still true' },
     answer: {
       zh: '链接返回 HTTP 200 只说明页面打得开，不说明它还和笔记写的一样。我们的做法是在浏览器里打开页面，读标题、二级标题、首屏的按钮，再和笔记逐条对照。2026-10-29 打开 9 个页面，8 个能核对：7 个一致、1 个（Framer）已经过时；另 1 个（Lovable）被验证页挡住，没法核对；2026-11-20 又核对 5 条，1 条（Notion）部分过时、1 条（Vercel）只核对了一半。这是一个人对首屏和标题结构的判断，不是第二人复核过的结论。',
       en: 'A link that returns HTTP 200 only shows the page opens, not that it still matches the note. We open the page in a browser, read the headings, the second-level headings and the first-screen buttons, and compare them with the note one by one. On 2026-10-29 we opened 9 pages and could check 8: 7 matched and 1 (Framer) was out of date; 1 more (Lovable) was blocked by a verification page and could not be checked. On 2026-11-20 we checked 5 more: 1 (Notion) was partly out of date and 1 (Vercel) was only half checked. That is one person’s reading of the first screen and the headings, not a second-reviewed finding.',

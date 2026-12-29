@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { readItems } from './x-publish.mjs';
-import { parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, SITE_TAGS, portfolioLink, buildPortfolioPrompt, parsePortfolioVerdict, PORTFOLIO_TAGS } from './threads-publish.mjs';
+import { parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, BLANK_SCREEN, SITE_TAGS, portfolioLink, buildPortfolioPrompt, parsePortfolioVerdict, PORTFOLIO_TAGS } from './threads-publish.mjs';
 import { screen } from './screening-rubric.mjs';
 
 const good = { accept: true, name: 'Acme', tag: 'SaaS', focus: { zh: '主张 → 产品界面 → 定价', en: 'Proposition → interface → pricing' }, application: { zh: '软件产品首页', en: 'Software product homepages' } };
@@ -32,7 +32,7 @@ test('parseVerdict takes site tags only and needs both languages', () => {
   const p = buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, '/s.png');
   assert.match(p, /broken: the page itself fails: a block page[\s\S]*SaaS/);
   // The material benchmark (owner, 2026-11-28): design dimensions, bands and calibration items.
-  assert.match(p, /concept \(concept and memorability, weight ×2\)/); assert.match(p, /extensibility/); assert.match(p, /34 or more is collected, 27–33 goes to a person for review/);
+  assert.match(p, /concept \(concept and memorability, weight ×2\)/); assert.match(p, /extensibility/); assert.match(p, /34 or more is collected, 32–33 goes to a person for review/);
   assert.match(p, /Gleb Kuznetsov's personal site: [^\n]*36\/45 → accept/); assert.match(p, /Snapa[^\n]*veto template/);
 });
 
@@ -58,7 +58,7 @@ test('a run records every decision, adds the preview or the measured colours, an
   const asked = [], palettes = [];
   const io = {
     page: async url => url.includes('gone') ? { status: 404, url, html: '' } : url.includes('flaky') ? Promise.reject(new Error('timeout')) : { status: 200, url, html: url.includes('bare') ? '<html></html>' : html },
-    screenshot: () => '/s.png', size: async () => ({ width: 1200, height: 630 }), palette: async shot => { palettes.push(shot); return ['#f4f1ea', '#111111', '#c8452d']; },
+    screenshot: () => '/s.png', fault: async () => null, size: async () => ({ width: 1200, height: 630 }), palette: async shot => { palettes.push(shot); return ['#f4f1ea', '#111111', '#c8452d']; },
     ask: prompt => { asked.push(prompt); return prompt.includes('gate.example') ? '{"vetoes": ["broken"], "reason": "A verification gate covers the page."}' : prompt.includes('maybe.example') ? scored(MID, { ...good, name: 'Maybe' }) : scored(HIGH); },
   };
   const result = await run({ inbox, data, previews, io, now: new Date('2026-11-17T01:00:00Z') });
@@ -90,7 +90,7 @@ test('a dry run, and two posts for one site, publish once and write nothing', as
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   const body = JSON.stringify({ candidates: [cand('1', 'https://acme.example/'), cand('2', 'https://www.acme.example/pricing')] });
   await fs.writeFile(inbox, body); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
-  const io = { page: async url => ({ status: 200, url, html }), screenshot: () => '/s.png', ask: () => scored(HIGH), size: async () => null };
+  const io = { page: async url => ({ status: 200, url, html }), screenshot: () => '/s.png', ask: () => scored(HIGH), fault: async () => null, size: async () => null };
   const r = await run({ inbox, data, previews, io, dryRun: true });
   assert.equal(r.accepted.length, 1); assert.equal(r.rejected.length, 1);
   assert.equal(await fs.readFile(inbox, 'utf8'), body); assert.equal(await fs.readFile(data, 'utf8'), source); assert.equal(await fs.readFile(previews, 'utf8'), '{}');
@@ -101,8 +101,11 @@ test('an answer that fails validation is retried once with the reason, then the 
   const seen = [];
   const bad = scored(HIGH, { ...good, focus: { zh: '长'.repeat(800), en: 'long' } });
   assert.equal((await screen(p => { seen.push(p); return seen.length === 1 ? bad : scored(HIGH); }, 'P', '/d', 'design', parseVerdict)).notes.name, 'Acme');
-  assert.match(seen[1], /previous answer was rejected: "focus" needs/i);
-  await assert.rejects(screen(() => bad, 'P', '/d', 'design', parseVerdict), /"focus" needs/);
+  assert.match(seen[1], /previous answer was rejected: "focus" zh is 800 characters; shorten it to under 700 characters/i);
+  await assert.rejects(screen(() => bad, 'P', '/d', 'design', parseVerdict), /"focus" zh is 800 characters/);
+  // English over the limit names its own length; an empty note keeps the plain message.
+  assert.throws(() => parseVerdict(JSON.stringify({ ...good, accept: true, focus: { zh: good.focus.zh, en: 'x'.repeat(701) } })), /"focus" en is 701 characters; shorten it to under 700/);
+  assert.throws(() => parseVerdict(JSON.stringify({ ...good, accept: true, application: { zh: '', en: 'Use it' } })), /"application" needs zh and en text of at most 240/);
 });
 
 // A lead that points to a Dribbble, Behance or Figma Community post (owner 2026-12-04) is screened as an image on its recorded cover; the
@@ -121,7 +124,7 @@ test('portfolio links are recognised per platform, and the verdict takes design 
   assert.ok(PORTFOLIO_TAGS.includes('Poster'));
   const p = buildPortfolioPrompt({ link: 'https://www.behance.net/gallery/1234567/x', title: 'Bizarre', description: 'Made with Midjourney.' }, post('1234567'), '/c.png');
   assert.match(p, /Read the image at \/c\.png: the cover Behance publishes/); assert.match(p, /posted by Ana \(https:\/\/www\.behance\.net\/ana\) on 2026-08-02/);
-  assert.match(p, /Made with Midjourney/); assert.match(p, /not a website: read "page" in the dimensions as "the work"/); assert.match(p, /34 or more is collected/); assert.doesNotMatch(p, /1280×800/);
+  assert.match(p, /Made with Midjourney/); assert.match(p, /not a website: read "page" in the dimensions as "the work"/); assert.match(p, /34 or more is collected, 30–33 goes/); assert.match(p, /total is below 30/); assert.doesNotMatch(p, /1280×800/);
 });
 
 test('a portfolio lead is screened on its cover, publishes a portfolio-post entry, and never loads the post page', async () => {
@@ -132,13 +135,14 @@ test('a portfolio lead is screened on its cover, publishes a portfolio-post entr
     { id: 'a', link: link('1111111'), title: 'Bizarre', description: 'Midjourney art direction', portfolio: post('1111111'), status: 'pending' },
     { id: 'b', link: link('2222222'), title: 'Bare', status: 'pending' },
     { id: 'c', link: link('3333333'), title: 'Wrong', portfolio: post('4444444'), status: 'pending' },
+    // 30/45: under the review line for a site, held for a person as a still cover.
     { id: 'd', link: link('5555555'), title: 'Maybe', portfolio: post('5555555'), status: 'pending' },
   ];
   await fs.writeFile(inbox, JSON.stringify({ candidates })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
   const covers = [];
-  const io = { page: () => { throw new Error('the post page must not be loaded'); }, screenshot: () => { throw new Error('no capture'); }, size: async () => null,
+  const io = { page: () => { throw new Error('the post page must not be loaded'); }, screenshot: () => { throw new Error('no capture'); }, fault: async () => null, size: async () => null,
     cover: async (url, file) => { covers.push(url); return `${file}.png`; },
-    ask: prompt => prompt.includes('Maybe') ? scored(MID, { ...work, name: 'Maybe', ai: false }) : scored(HIGH, work) };
+    ask: prompt => prompt.includes('Maybe') ? scored({ ...MID, learnability: 3, hierarchy: 3 }, { ...work, name: 'Maybe', ai: false }) : scored(HIGH, work) };
   const result = await run({ inbox, data, previews, io, now: new Date('2026-12-04T01:00:00Z') });
   assert.deepEqual(covers, ['https://mir-s3-cdn-cf.behance.net/project_modules/1400/1111111.png', 'https://mir-s3-cdn-cf.behance.net/project_modules/1400/5555555.png']);
   const stored = JSON.parse(await fs.readFile(inbox, 'utf8')), by = id => stored.candidates.find(c => c.id === id);
@@ -159,7 +163,7 @@ test('a held site with no share image keeps its colours in the draft and has no 
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
   const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
   await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://plain.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
-  const io = { page: async url => ({ status: 200, url, html: '<title>Plain</title>' }), screenshot: () => ({ file: '/s.png', moved: [null, true, true] }), ask: () => scored(MID, { ...good, name: 'Plain' }), palette: async () => ['#ffffff', '#000000', '#3355ff'], size: async () => { throw new Error('no image to size'); } };
+  const io = { page: async url => ({ status: 200, url, html: '<title>Plain</title>' }), screenshot: () => ({ file: '/s.png', moved: [null, true, true] }), ask: () => scored(MID, { ...good, name: 'Plain' }), palette: async () => ['#ffffff', '#000000', '#3355ff'], fault: async () => null, size: async () => { throw new Error('no image to size'); } };
   await run({ inbox, data, previews, io, now: new Date('2026-12-04T01:00:00Z') });
   const row = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates[0];
   assert.deepEqual([row.status, row.draft.palette, row.draftPreview], ['review', ['#ffffff', '#000000', '#3355ff'], undefined]);
@@ -169,4 +173,65 @@ const PROMPTS = () => [buildPrompt(cand('1', 'https://a.example/'), { title: 'A'
 test('the prompt asks for the three-part note (idea, elements, technique)', () => {
   for (const p of PROMPTS()) { assert.match(p, /想法：<[\s\S]*素材：<[\s\S]*手法：</); assert.match(p, /Idea: … Elements: … Technique: …/); assert.match(p, /short line per frame or screen/); assert.match(p, /"application" is "<where it fits>/); assert.doesNotMatch(p, /"focus": \{"zh": "<what/); }
   assert.match(PROMPTS()[0], /素材：<the page top to bottom with an arrow/); assert.match(PROMPTS()[1], /素材：<what the cover shows/);
+});
+
+// Benoît Nihant (#467) was rejected at 9/45 on three screens of a loading ring. A capture still stuck on a loader is not scored:
+// the row stays pending, marked needsCapture, and goes behind rows never tried; a later capture that clears is scored as usual.
+test('a capture stuck on a loader is not scored and stays pending behind fresh rows', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://loader.example/'), cand('2', 'https://fresh.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const asked = [], order = [];
+  const io = (loader) => ({ page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', moved: [null, true, true], loader: url.includes('loader') ? loader : null }; }, ask: () => { asked.push(1); return scored(HIGH); }, fault: async () => null, size: async () => null });
+  const first = await run({ inbox, data, previews, io: io('stuck'), limit: 1, now: new Date('2026-12-11T01:00:00Z') });
+  assert.equal(asked.length, 0, 'the model is not asked');
+  assert.match(first.recapture[0][1], /only a loader/);
+  assert.match(report(first), /^Accepted 0, rejected 0, left pending 0, held for review 0, awaiting recapture 1\.\n↻ /);
+  let rows = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.deepEqual([rows[0].status, rows[0].needsCapture, rows[0].screening], ['pending', { at: '2026-12-11T01:00:00.000Z', attempts: 1 }, undefined]);
+  order.length = 0;
+  await run({ inbox, data, previews, io: io('cleared'), now: new Date('2026-12-18T01:00:00Z') });
+  assert.deepEqual(order, ['https://fresh.example/', 'https://loader.example/'], 'the row never tried goes first');
+  rows = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.equal(rows[0].status, 'published');
+  assert.equal(rows[0].needsCapture, undefined, 'a decision clears the mark');
+});
+
+// premotio (#487) was rejected 23/45 on two empty grey screens. A capture with a screen still blank after its retry
+// (site-capture.mjs `blank`) is not scored either; one whose retry scrolled on to content is scored, and the prompt says why.
+test('a capture with a blank screen is not scored, and a screen reached by scrolling on is explained', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('1', 'https://blank.example/')] })); await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const asked = [], io = shot => ({ page: async url => ({ status: 200, url, html }), screenshot: () => ({ file: '/s.png', moved: [null, true, true], loader: null, ...shot }), ask: p => { asked.push(p); return scored(HIGH); }, fault: async () => null, size: async () => null });
+  const first = await run({ inbox, data, previews, io: io({ offsets: [0, 4000, 4800], blank: [2, 3], further: [2] }), now: new Date('2026-12-14T01:00:00Z') });
+  assert.equal(asked.length, 0, 'the model is not asked');
+  assert.deepEqual(first.recapture.map(r => r[1]), [BLANK_SCREEN]);
+  let [row] = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.deepEqual([row.status, row.needsCapture, row.screening], ['pending', { at: '2026-12-14T01:00:00.000Z', attempts: 1 }, undefined]);
+  await run({ inbox, data, previews, io: io({ offsets: [0, 3200, 4000], blank: [], further: [2] }), now: new Date('2026-12-15T01:00:00Z') });
+  assert.equal(asked.length, 1);
+  assert.match(asked[0], /scrolled on to the next content for screen 2 \(3200px from the top\)/);
+  [row] = JSON.parse(await fs.readFile(inbox, 'utf8')).candidates;
+  assert.equal(row.status, 'published');
+  assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { file: '/s.png', moved: [null, true, true], offsets: [0, 800, 1600], further: [] }), /scrolled on/);
+});
+
+test('a capture that accepted a cookie banner says so in the prompt, and one that did not stays silent', () => {
+  const shot = consent => ({ file: '/s.png', moved: [null, true, true], offsets: [0, 800, 1600], further: [], consent });
+  assert.match(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, shot(['Tillad alle'])), /accepted the page's cookie-consent banner \("Tillad alle"\)/);
+  assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, shot([])), /cookie-consent banner/);
+  assert.match(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { ...shot([]), closed: ['Just look'] }), /closed what covered the page \("Just look"\)/);
+  assert.doesNotMatch(buildPrompt(cand('1', 'https://a.example/'), { title: 'A' }, { ...shot([]), closed: [] }), /closed what covered/);
+});
+
+test('rows waiting for a recapture take turns, the longest-waiting first', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'tp-test-'));
+  const inbox = path.join(dir, 'inbox.json'), data = path.join(dir, 'data.ts'), previews = path.join(dir, 'previews.json');
+  await fs.writeFile(inbox, JSON.stringify({ candidates: [cand('a', 'https://a.example/', { needsCapture: { at: '2026-12-18T01:00:00.000Z', attempts: 2 } }), cand('b', 'https://b.example/', { needsCapture: { at: '2026-12-11T01:00:00.000Z', attempts: 1 } })] }));
+  await fs.writeFile(data, source); await fs.writeFile(previews, '{}');
+  const order = [], io = { page: async url => ({ status: 200, url, html }), screenshot: url => { order.push(url); return { file: '/s.png', loader: 'stuck' }; }, ask: () => scored(HIGH), fault: async () => null, size: async () => null };
+  await run({ inbox, data, previews, io, limit: 1, now: new Date('2026-12-25T01:00:00Z') });
+  await run({ inbox, data, previews, io, limit: 1, now: new Date('2027-01-01T01:00:00Z') });
+  assert.deepEqual(order, ['https://b.example/', 'https://a.example/']);
 });

@@ -142,7 +142,9 @@ test('online model requests omit embedded images and reject invalid drafts witho
 test('canvas shares the site palette and typography in light and dark, including mobile dialogs',async({page})=>{
  for(const scheme of ['light','dark']){
   await page.emulateMedia({colorScheme:scheme});await page.setViewportSize({width:1440,height:900});await page.goto('/docs');
-  const site=await page.locator('.content-page').first().evaluate(el=>{const s=getComputedStyle(el);return {paper:s.getPropertyValue('--site-paper').trim(),ink:s.getPropertyValue('--site-ink').trim(),surface:s.getPropertyValue('--site-surface').trim(),font:s.fontFamily,background:s.backgroundColor,color:s.color};});
+  // The client render replaces the prerendered page; a read that lands on the old, detached node returns empty styles, so read until it is live.
+  const readSite=()=>page.locator('.content-page').first().evaluate(el=>{const s=getComputedStyle(el);return {paper:s.getPropertyValue('--site-paper').trim(),ink:s.getPropertyValue('--site-ink').trim(),surface:s.getPropertyValue('--site-surface').trim(),font:s.fontFamily,background:s.backgroundColor,color:s.color};});
+  await expect.poll(async()=>(await readSite()).paper).not.toBe('');const site=await readSite();
   const display=await page.locator('.content-page h1').first().evaluate(el=>getComputedStyle(el).fontFamily),siteBrand=await page.locator('.site-wordmark').boundingBox();
   await page.goto('/lab/canvas?new=1&storage=browser');await expect(page.locator('.lc-onboarding')).toBeVisible();
   const canvas=await page.locator('.lc-app').evaluate(el=>{const s=getComputedStyle(el);return {paper:s.getPropertyValue('--site-paper').trim(),ink:s.getPropertyValue('--site-ink').trim(),surface:s.getPropertyValue('--site-surface').trim(),font:s.fontFamily,background:s.backgroundColor,color:s.color};});expect(canvas).toEqual(site);expect((await page.locator('.lc-brand').boundingBox()).x).toBe(siteBrand.x);

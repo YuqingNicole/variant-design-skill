@@ -1,15 +1,15 @@
+@layer page {
 /* Reference library: a title row, a sticky filter bar, an image-first grid and a detail layer.
    Thumbnails map the link itself (its published preview or the post's text); analysis cards are the fallback. */
 .inspiration-page{--radius-control:6px;--radius-card:4px;--radius-panel:6px}
-.inspiration-page :is(a,button,select,input,textarea,summary):focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
+.inspiration-page :is(a,button,select,input,textarea,summary):focus-visible{outline:2px solid var(--site-brand);outline-offset:var(--editorial-focus-gap)}
 .insp-head{display:grid;gap:var(--space-2);padding-block:var(--space-6) var(--space-5)}
 .insp-title{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-3) var(--space-6)}
 .insp-title h1{grid-column:1/-1;max-width:none;font-size:clamp(32px,4.2vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.insp-title p{margin:0;color:var(--site-muted);font-size:16px;line-height:1.7;max-width:52ch}
+.insp-title p{margin:0;color:var(--site-muted);font-size:16px;line-height:var(--type-intro-lh,1.7);max-width:52ch}
 @media(max-width:650px){.insp-title{grid-template-columns:minmax(0,1fr)}}
 .insp-title a{color:var(--site-brand);font-size:14px;text-underline-offset:4px}
 .insp-title .insp-links{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;max-width:none}
-.insp-rights{margin:0;padding-top:var(--space-2);border-top:1px solid var(--site-line);font-size:13px;line-height:1.6;color:var(--site-muted);text-wrap:pretty}.insp-rights a{color:inherit;text-underline-offset:3px;white-space:nowrap}
 .insp-pills a small{font-size:12px;margin-left:6px;color:var(--site-muted);font-variant-numeric:tabular-nums}.insp-pills a[aria-current=page] small{color:inherit;opacity:.75}
 .inspiration-page .inspiration-disclosure{font-size:12px;color:var(--site-muted);max-width:none}
 .inspiration-disclosure summary{cursor:pointer;width:fit-content;padding-block:var(--space-1)}
@@ -19,7 +19,7 @@
 .insp-bar>.site-shell{display:flex;align-items:center;gap:var(--space-2);padding-block:var(--space-2)}
 .insp-pills{display:flex;gap:var(--space-1);overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
 .insp-pills::-webkit-scrollbar{display:none}
-.insp-pills a{display:inline-flex;align-items:center;text-decoration:none;flex:none;height:32px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);font-size:14px;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.insp-pills a{display:inline-flex;align-items:center;text-decoration:none;flex:none;height:32px;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--site-surface);color:var(--site-ink);font-size:14px}
 .inspiration-page .insp-pills a[aria-current=page]{background:var(--site-brand);color:var(--site-paper)}
 .insp-bar select,.insp-search{flex:none;height:32px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font:inherit;font-size:14px}
 .insp-bar select{padding:0 var(--space-3);max-width:180px}
@@ -35,16 +35,13 @@
 .inspiration-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--space-5) var(--space-4)}
 .insp-card{position:relative;min-width:0}
 .insp-card-open{display:block;aspect-ratio:16/10;position:relative;border:0;border-radius:0;overflow:hidden;color:inherit;text-decoration:none}
-.insp-card-open>.insp-thumb,.insp-card-open>.insp-vcard-media{transform:scale(1);transition:transform var(--dur-base) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-card:is(:hover,:focus-within) .insp-card-open>.insp-thumb,.insp-card:is(:hover,:focus-within) .insp-card-open>.insp-vcard-media{transform:scale(1.025)}}
-.insp-card-tag,.insp-card-save,.insp-card-out{position:absolute;opacity:0;transition:opacity var(--dur-fast) var(--ease-out)}
+.insp-card-tag,.insp-card-save,.insp-card-out{position:absolute;opacity:0}
 .insp-card:is(:hover,:focus-within) :is(.insp-card-tag,.insp-card-save,.insp-card-out){opacity:1}
 @media(hover:none){.insp-card :is(.insp-card-tag,.insp-card-save,.insp-card-out){opacity:1}}
 .insp-card-tag{left:var(--space-2);bottom:var(--space-2);padding:2px var(--space-2);border-radius:var(--radius-pill);background:var(--site-card);border:1px solid var(--site-line);font-size:12px;color:var(--site-ink);pointer-events:none}
 .inspiration-link-only{font-style:normal;color:var(--site-muted);margin-left:var(--space-1)}
 .insp-card-save,.insp-card-out{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--site-line);background:var(--site-card);color:var(--site-ink);padding:0}
-.insp-card-save{right:var(--space-2);top:var(--space-2);transition:opacity var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-press) var(--ease-out)}
-@media(prefers-reduced-motion:no-preference){.insp-card-save:active{transform:scale(.94)}}
+.insp-card-save{right:var(--space-2);top:var(--space-2)}
 .insp-card-save[aria-pressed=true]{opacity:1;background:var(--site-brand);border-color:var(--site-brand);color:var(--site-paper)}
 .insp-card-out{right:var(--space-2);bottom:var(--space-2)}
 
@@ -77,18 +74,11 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .insp-sk-motion-1{grid-template-columns:repeat(4,1fr)}.insp-sk-motion-1 i:nth-child(2){background:color-mix(in srgb,var(--site-ink) 75%,transparent)}
 .insp-sk-motion-2{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}.insp-sk-motion-2 i:nth-child(2){grid-column:span 2}.insp-sk-motion-2 i:nth-child(5){grid-column:span 2}
 .insp-more{display:flex;justify-content:center;padding:var(--space-6) 0}
-.insp-more button,.inspiration-empty button,.inspiration-dismiss,.inspiration-pack fieldset button,.insp-detail-brief{height:32px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px}
+.insp-more button,.inspiration-empty button,.inspiration-dismiss,.inspiration-pack fieldset button{height:32px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px}
 .inspiration-empty{padding:60px 0;color:var(--site-muted)}
 .inspiration-empty button{margin-left:var(--space-2)}
 
-/* Detail: notes on the left, the visual and the way out on the right. */
-.insp-detail{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:var(--space-7);align-items:start}
 .insp-detail-notes{display:flex;flex-direction:column;min-width:0}
-.insp-detail-tools{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-6)}
-.insp-detail-tools>span{margin-left:auto;display:flex;gap:var(--space-1)}
-.insp-detail-tools :is(a,button){display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--space-3);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px;text-decoration:none}
-.insp-detail-tools>span button,.insp-detail-tools>button:first-child{width:32px;padding:0;justify-content:center}
-.inspiration-page .insp-detail-tools button[aria-pressed=true]{background:var(--site-brand);border-color:var(--site-brand);color:var(--site-paper)}
 .insp-detail-label{margin:0;font-size:12px;color:var(--site-muted)}
 .insp-detail :is(h1,h2){font-size:clamp(30px,3.2vw,44px);line-height:1.1;margin:var(--space-2) 0 var(--space-1)}
 .inspiration-host{margin:0;font-size:14px;color:var(--site-muted);overflow-wrap:anywhere}
@@ -96,23 +86,17 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .insp-detail dt{font-size:12px;color:var(--site-muted);margin-top:var(--space-3)}
 .insp-detail dd{margin:2px 0 0;color:var(--site-ink)}
 .insp-detail dd a{color:var(--site-brand);text-underline-offset:3px}
-.insp-detail-brief{align-self:start}
 .insp-detail-visual{display:grid;gap:var(--space-4);min-width:0}
 :is(.insp-detail-media,.insp-shot)>.insp-thumb{aspect-ratio:16/10;border:1px solid var(--site-line);border-radius:var(--radius-panel);height:auto;padding:var(--space-6)}
 :is(.insp-detail-media,.insp-shot)>div.insp-thumb b{font-size:clamp(32px,4vw,56px)}
 :is(.insp-detail-media,.insp-shot)>div.insp-thumb span{font-size:16px;max-width:40ch;-webkit-line-clamp:3}
-.insp-visit{justify-self:start;display:inline-flex;align-items:center;gap:var(--space-2)}
 .inspiration-demo{margin:0}.inspiration-demo figcaption{margin-top:var(--space-2);font-size:12px;line-height:1.6;color:var(--site-muted)}
 .insp-page-detail{padding-block:var(--space-6) var(--space-7)}
 .insp-dialog{width:min(1240px,calc(100% - 48px));max-width:none;max-height:calc(100% - 48px);padding:var(--space-6);border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-paper);color:var(--site-ink);font-family:var(--font-serif);overflow:auto;overscroll-behavior:contain}
 .insp-dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background:var(--site-scrim);backdrop-filter:blur(6px)}
-.insp-dialog[open]{animation:insp-in var(--dur-base) var(--ease-out)}
 /* A dialog is centred, so when an X embed makes it taller it would move up. For a post, anchor it near the top instead and let it grow downward. */
 .insp-dialog:has(.insp-detail-visual-post){margin-top:var(--space-6)}
-/* The link out sits above the post at every width: the embed is the part that changes height, so nothing a reader can see is left below it. */
-.insp-detail-visual-post .insp-visit{order:-1}
-.insp-dialog[open]::backdrop{animation:insp-fade var(--dur-base) var(--ease-out)}
-@keyframes insp-in{from{opacity:0;transform:scale(.98)}}@keyframes insp-fade{from{opacity:0}}
+@keyframes insp-fade{from{opacity:0}}
 
 .inspiration-pack{border:1px solid var(--site-line);background:var(--site-card);padding:var(--space-6);border-radius:var(--radius-panel);margin:var(--space-6) 0}
 .inspiration-pack h2,.inspiration-brief h2{font-size:26px}
@@ -130,24 +114,21 @@ div.insp-thumb{position:relative;display:grid;grid-template-rows:auto auto auto 
 .inspiration-brief textarea{display:block;margin:20px 0;font:13px/1.8 var(--font-mono)}
 .inspiration-dismiss{margin-left:var(--space-3)}
 
-@media(max-width:1023px){.insp-detail{grid-template-columns:1fr;gap:0}.insp-detail-notes{display:contents}.insp-detail-tools{order:-2}.insp-detail-visual{order:-1;margin-bottom:var(--space-5)}.insp-dialog{width:100%;height:100%;max-height:none;border-radius:0;border:0;padding:var(--space-4)}.insp-detail-tools{margin-bottom:var(--space-4)}.insp-detail-visual-post{order:1;display:flex;flex-direction:column;gap:var(--space-3);margin:var(--space-5) 0 0}}
+@media(max-width:1023px){.insp-dialog{width:100%;height:100%;max-height:none;border-radius:0;border:0;padding:var(--space-4)}}
 @media(max-width:650px){.insp-bar>.site-shell{flex-wrap:wrap}.insp-pills{flex-basis:100%}.insp-search{flex:1}.insp-search input,.insp-search input:focus,.insp-search input:not(:placeholder-shown){width:100%}.inspiration-pack,.inspiration-brief{padding:18px}.inspiration-pack fieldset{grid-template-columns:1fr}:is(.insp-detail-media,.insp-shot)>.insp-thumb{padding:var(--space-4)}}
-@media(prefers-reduced-motion:reduce){.inspiration-page *{transition-property:opacity,color,background-color,border-color!important}.insp-dialog[open]{animation-name:insp-fade}}
-/* Show the reference note until its remote preview has loaded, then fade the image in. */
+@media(prefers-reduced-motion:reduce){.inspiration-page *{transition-property:opacity,color,background-color,border-color,fill,text-decoration-color!important}}
+/* The preview waits over its placeholder and fades in (motion.css); the analysis card takes its place when it fails. */
 div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;background:var(--site-surface)}
-.insp-thumb-media>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:1;transition:opacity var(--dur-base) var(--ease-out);background:var(--site-surface)}
-.insp-thumb-media[data-loaded=false]>img{opacity:0}
-.insp-thumb-media[data-loaded=true]>img{opacity:1}
+.insp-thumb-media>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:var(--site-surface)}
 .insp-thumb-media>.insp-thumb-fallback{position:absolute;inset:0;display:grid;grid-template-rows:auto auto auto 1fr;gap:6px;width:100%;height:100%;padding:var(--space-5);overflow:hidden;color:var(--site-ink);background:var(--site-card)}
 .insp-thumb-fallback .insp-thumb-tag{font-size:12px;color:var(--site-muted)}
 .insp-thumb-fallback b{font-family:var(--font-display);font-weight:400;font-size:20px;line-height:1.1;letter-spacing:-.01em}
 .insp-thumb-fallback span{font-size:12px;line-height:1.45;color:var(--site-muted);max-width:30ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.insp-thumb-media[data-loaded=true]>.insp-thumb-fallback{visibility:hidden}
 .insp-thumb-post b{font-size:18px;line-height:1.35;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* Preview images carry no recorded size: reserve the card ratio so the caption and footer do not jump when the image arrives (CLS 0.08 to 0.14 before). */
 .insp-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-surface)}
 /* A shared X post: its text first, X's own embed on request. */
-.x-post{margin:0;display:grid;gap:var(--space-3)}
+.x-post{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);overflow-wrap:anywhere}
 .x-post blockquote{margin:0;padding:var(--space-5);border:1px solid var(--site-line);border-radius:var(--radius-panel);background:var(--site-card)}
 .x-post blockquote p{margin:0 0 var(--space-3);font-size:18px;line-height:1.5;white-space:pre-line}
 .x-post blockquote footer{font-size:14px;color:var(--site-muted)}.x-post blockquote b{font-weight:500;color:var(--site-ink)}
@@ -160,6 +141,8 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-feed.insp-videos{columns:auto}
 .insp-vcard{margin-bottom:0}
 .insp-vcard-media{display:block;width:100%;height:100%;object-fit:contain}
+/* A looping card (XVideo.tsx): its poster, and over it the video, which is transparent until it plays. */
+.insp-loop{position:relative;overflow:hidden}.insp-loop>*{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:inherit}
 .insp-card-meta{position:absolute;inset:auto 44px var(--space-2) var(--space-2);display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2);background:var(--site-card);color:var(--site-ink);opacity:0;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-out);min-width:0}
 .insp-card-meta>span{display:grid;min-width:0}.insp-card-meta b,.insp-card-meta small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:var(--font-serif)}
 .insp-card-meta b{font-size:14px;font-weight:500;line-height:1.3}.insp-card-meta small{font-size:12px;color:var(--site-muted)}
@@ -197,7 +180,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-title p{max-width:52ch}
 .inspiration-page .insp-title .insp-links{font-size:16px;max-width:none}
 .inspiration-page .insp-title a{font-size:16px}
-.inspiration-page .insp-rights{border-top:0;padding-top:0}
 .inspiration-page .insp-body{padding-top:var(--space-7)}
 /* Sticky stays (a tested contract), but the bar is only a faint tint: a blurred white band cut the frosted panel in two. */
 /* The bar stays sticky (a tested contract) on opaque paper, so cards scrolling under it disappear cleanly. Channels are text
@@ -205,8 +187,8 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-bar{background:var(--site-paper);border-block:0}
 .inspiration-page .insp-bar>.site-shell{gap:var(--space-5);padding-block:0;border-bottom:1px solid var(--site-line)}
 .inspiration-page .insp-pills{gap:var(--space-6)}
-.inspiration-page .insp-pills a{height:56px;padding:0;background:none;box-shadow:none;border-radius:0;font-size:16px;color:var(--site-muted);border-bottom:1.5px solid transparent;margin-bottom:-1px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.inspiration-page .insp-pills a:hover{color:var(--site-ink)}}
+.inspiration-page .insp-pills a{height:56px;padding:0;background:none;box-shadow:none;border-radius:0;font-size:16px;color:var(--site-muted);border-bottom:var(--editorial-rule-width) solid transparent;margin-bottom:-1px}
+@media(hover:hover){.inspiration-page .insp-pills a:hover{color:var(--site-ink)}}
 .inspiration-page .insp-pills a[aria-current=page]{background:none;color:var(--site-ink);border-bottom-color:var(--site-ink)}
 .inspiration-page .insp-pills a small{align-self:flex-start;margin:15px 0 0 3px;font-size:13px;color:inherit;opacity:1}
 .inspiration-page .insp-pills a[aria-current=page] small{opacity:1}
@@ -214,7 +196,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-search input{font-size:16px}
 .inspiration-page .insp-search input::placeholder{color:var(--site-muted)}
 .content-page.inspiration-page .insp-bar select{border-color:transparent;font-size:16px;color:var(--site-muted)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.content-page.inspiration-page .insp-bar select:hover{border-color:transparent;color:var(--site-ink)}}
+@media(hover:hover){.content-page.inspiration-page .insp-bar select:hover{border-color:transparent;color:var(--site-ink)}}
 .inspiration-page .inspiration-count{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* The feed is a vertical grid, newest first along each row: image first, name and note under it, never overlaid. Cards are at
    least 220px wide and fill the row; scrolling down loads the next page (maintainer, 2026-11-22: it replaced the three-row
@@ -225,10 +207,10 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-feed>.insp-card{background:none;border:0;border-radius:0;padding:0}
 .inspiration-page .insp-feed .insp-card-open{aspect-ratio:auto;overflow:visible;background:none}
 .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){background:var(--site-surface)}
-.inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/3;height:auto;border-radius:4px;overflow:hidden}
-.inspiration-page .insp-feed .insp-card-meta{position:static;opacity:1;padding:14px 80px 0 0;background:none;min-height:0;align-items:flex-start}
-.inspiration-page .insp-feed .insp-card-meta b{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.inspiration-page .insp-feed .insp-card-meta small{margin-top:4px;font-size:13px}
+.inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/3;height:auto;border-radius:var(--editorial-cover-radius);overflow:hidden}
+.inspiration-page .insp-feed .insp-card-meta{position:static;opacity:1;padding:var(--editorial-caption-inset) 80px 0 0;background:none;min-height:0;align-items:flex-start}
+.inspiration-page .insp-feed .insp-card-meta b{font-family:var(--font-display);font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh);letter-spacing:-.01em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.inspiration-page .insp-feed .insp-card-meta small{margin-top:4px;font-size:var(--type-meta-size)}
 .inspiration-page .insp-feed .insp-card-meta{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 8px}
 .inspiration-page .insp-feed .insp-card-meta>span{display:contents}
 .inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1}
@@ -238,40 +220,32 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .insp-feed :is(.insp-card-save,.insp-card-out){top:auto;bottom:0;right:0;width:32px;height:32px;background:var(--site-paper);border-color:var(--site-line)}
 .inspiration-page .insp-feed .insp-card-out{right:40px}
 .inspiration-page .insp-feed .insp-card-save[aria-pressed=true]{background:var(--site-ink);border-color:var(--site-ink);color:var(--site-paper)}
-.inspiration-page .insp-feed .insp-card:is(:hover,:focus-within) .insp-card-open>:is(.insp-thumb,.insp-vcard-media){transform:none}
 /* Type budget (five tiers, docs/design-system.md §3): the analysis card, the closing and the small print join the tiers. */
 .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) b{font-size:24px;line-height:1.15}
 .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) :is(span,.insp-thumb-tag){font-size:13px}
 .inspiration-page .inspiration-count,.inspiration-page .content-closing .content-secondary{font-size:13px}
 .inspiration-page .insp-more button{height:44px;padding:0 22px;background:none;font-size:16px}
 .inspiration-page .content-closing h2{font-size:48px}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.inspiration-page .insp-feed .insp-card:hover .insp-card-meta b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
-/* Detail: the study and apply notes read as sentences, the labels as small capitals. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.inspiration-page .insp-feed .insp-card:hover .insp-card-meta b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--editorial-title-underline)}}
+/* Detail titles and labels; a video's side column uses these, design work overrides them below (.insp-work). */
 .inspiration-page .insp-detail :is(h1,h2){font-size:48px;font-weight:200;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin:var(--space-5) 0 var(--space-2)}
 .inspiration-page :is(.insp-detail-label,.insp-detail dt){font-size:13px;letter-spacing:.02em}
-/* Detail type on the tiers: the two notes at 24px (body face, read as statements), everything else 16px, the small print 13px;
+/* Detail type on the tiers: 16px, the small print 13px;
    weights 200 / 400 / 500 only. */
-.inspiration-page .insp-detail dl,.inspiration-page .insp-detail dd,.inspiration-page .insp-detail-tools :is(a,button),.inspiration-page .insp-detail-brief,.inspiration-page .insp-detail :is(.insp-analysis h3,.insp-analysis p,.insp-analysis li){font-size:16px}
+.inspiration-page .insp-detail dl,.inspiration-page .insp-detail dd,.inspiration-page .insp-detail :is(.insp-analysis h3,.insp-analysis p,.insp-analysis li){font-size:16px}
 .inspiration-page .inspiration-host,.inspiration-page .insp-related small,.inspiration-page .inspiration-demo figcaption{font-size:13px}
 .inspiration-page .inspiration-demo figcaption b{font-weight:500}
 .inspiration-page .insp-detail :is(.insp-related,.insp-yours,.insp-analysis) h2,.inspiration-page .insp-detail .insp-analysis h3{font-weight:500}
-.inspiration-page .insp-detail-tools :is(a,button),.inspiration-page .insp-detail-brief{height:40px}
-.inspiration-page .insp-detail-tools>span button,.inspiration-page .insp-detail-tools>button:first-child{width:40px}
-@media(max-width:650px){.inspiration-page .insp-detail-tools :is(a,button),.inspiration-page .insp-detail-brief{height:44px}.inspiration-page .insp-detail-tools>span button,.inspiration-page .insp-detail-tools>button:first-child{width:44px}}
 /* The tag row is a set of outlined chips: section, type and the rights note. */
 .inspiration-page .insp-detail-label{display:flex;flex-wrap:wrap;gap:6px}
 .inspiration-page .insp-detail-label>*{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--site-line);border-radius:999px;margin:0;color:var(--site-muted)}
 .inspiration-page .insp-detail dl{margin:var(--space-7) 0}
 .inspiration-page .insp-detail dt{margin-top:var(--space-6)}
 .inspiration-page .insp-detail dt:first-of-type{margin-top:0}
-/* The two notes are read, not glanced at: body face, 24px (the card-name tier), generous leading, about 28 characters a line in Chinese. The display face stays on the title only. */
-.inspiration-page .insp-detail dd:nth-of-type(-n+2){font-size:24px;line-height:1.5;max-width:28em;text-wrap:pretty}
 .inspiration-page .insp-detail-media{background:none;border:0;border-radius:0;padding:0}
 .inspiration-page :is(.insp-detail-media,.insp-shot)>.insp-thumb,.inspiration-page .insp-shot img{border-radius:4px;border:0}
 /* Radius budget: pill for controls, 6px for dialogs and sheets, 4px for images and sketch lines. */
 .inspiration-page .insp-sketch i{border-radius:4px}
-.inspiration-page :is(.insp-detail-tools :is(a,button),.insp-detail-brief){background:none;border-color:var(--site-line)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.inspiration-page :is(.insp-detail-tools :is(a,button),.insp-detail-brief):hover{border-color:var(--site-ink)}}
 /* The dialog is opaque paper: through a translucent fill the blurred cards behind it smudged the notes. */
 .insp-dialog{border-radius:6px;background:var(--site-paper)}
 .inspiration-page .inspiration-pack{background:var(--site-surface);border-color:transparent;border-radius:6px}
@@ -299,10 +273,10 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 @media(max-width:650px){
  .inspiration-page .inspiration-grid.insp-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;grid-auto-columns:auto;gap:12px 10px;overflow:visible;scroll-snap-type:none;padding:4px 0 8px;margin-inline:0;align-items:start}
  .inspiration-page .insp-feed>.insp-card{padding:0;border:0;background:none;border-radius:0;scroll-snap-align:none}
- .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/5;border-radius:4px}
- .inspiration-page .insp-feed .insp-card-meta{padding:8px 44px 0 2px;min-height:0;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:4px 6px}
+ .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/5;border-radius:var(--editorial-cover-radius)}
+ .inspiration-page .insp-feed .insp-card-meta{padding:var(--editorial-caption-inset-compact) 44px 0 2px;min-height:0;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:4px 6px}
  .inspiration-page .insp-feed .insp-card-meta>span{display:contents}
- .inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:17px;line-height:1.25}
+ .inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
  .inspiration-page .insp-feed .insp-card-meta .insp-vcard-avatar{grid-column:1;grid-row:2;width:20px;height:20px}
  .inspiration-page .insp-feed .insp-card-meta small{grid-column:2;grid-row:2;line-height:20px}
  .inspiration-page .insp-feed .insp-card-meta:not(:has(.insp-vcard-avatar)) small{grid-column:1/-1}
@@ -319,17 +293,17 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .site-tabbar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-size:13px;position:relative;color:var(--site-muted);text-decoration:none}
  .site-tabbar a[aria-current=page]{color:var(--site-brand);font-weight:500}
  .site-tabbar a[aria-current=page]::after{content:"";position:absolute;bottom:8px;width:4px;height:4px;border-radius:50%;background:var(--site-brand)}
- body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:72px}
 }
 @media(min-width:651px){.site-tabbar{display:none}}
 
 /* Design-type filter inside the videos tab: the same pills as the section tabs, as buttons because they filter in place. */
 .insp-types{display:flex;gap:var(--space-1);overflow-x:auto;scrollbar-width:none;padding-bottom:var(--space-2)}.insp-types::-webkit-scrollbar{display:none}
 .insp-types{gap:var(--space-5)}
-.insp-types button{display:inline-flex;align-items:center;flex:none;height:44px;padding:0;border:0;border-bottom:1.5px solid transparent;border-radius:0;font:inherit;font-size:16px;cursor:pointer;background:none;color:var(--site-muted);transition:color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.insp-types button{display:inline-flex;align-items:center;flex:none;height:44px;padding:0;border:0;border-bottom:var(--editorial-rule-width) solid transparent;border-radius:0;font:inherit;font-size:16px;cursor:pointer;background:none;color:var(--site-muted)}
 .insp-types button small{align-self:flex-start;margin:8px 0 0 3px;font-size:13px;font-variant-numeric:tabular-nums}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-types button:hover{color:var(--site-ink)}}
-.insp-types button[aria-pressed=true]{color:var(--site-ink);border-bottom-color:var(--site-ink)}
+@media(hover:hover){.insp-types button:hover{color:var(--site-ink)}}
+.content-page .insp-types button[aria-pressed=true]{background:none;color:var(--site-ink);border-bottom-color:var(--site-ink)}
 @media(max-width:650px){.insp-types button{height:44px}}
 .insp-bar .insp-types-main{flex:1 1 auto;min-width:0;padding-bottom:0}
 @media(max-width:650px){.insp-bar .insp-types-main{grid-column:1/-1;flex-basis:100%}}
@@ -354,10 +328,11 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .yt-embed-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .yt-embed-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.72)}
 .yt-embed-play::after{content:"";position:absolute;left:25px;top:20px;border-left:20px solid #fff;border-block:12px solid transparent}
-.yt-embed-frame>button:is(:hover,:focus-visible) .yt-embed-play{background:rgba(0,0,0,.88)}
+@media(hover:hover){.yt-embed-frame>button:hover .yt-embed-play{background:rgba(0,0,0,.88)}}
 /* Videos on other platforms (PlatformPlayer.tsx): the frame takes the poster's or the platform's proportions; a vertical video stays phone-sized and centred. */
 .pv-embed .yt-embed-frame{aspect-ratio:var(--ar,16/9)}.pv-embed .yt-embed-frame>a{position:absolute;inset:0;display:block;color:inherit}
 .pv-embed:is(.pv-douyin,.pv-tiktok,.pv-instagram,.pv-xiaohongshu) .yt-embed-frame{width:min(100%,420px,calc(70vh * 9 / 16));margin-inline:auto}
+.pv-embed.pv-study .yt-embed-frame{width:100%}
 .pv-panel{position:absolute;inset:0;display:grid;align-content:start;padding-top:18%;justify-items:center;gap:var(--space-2);padding:var(--space-6);text-align:center;background:var(--site-surface);color:var(--site-ink)}.pv-panel b{font-size:20px}.pv-panel span{color:var(--site-muted);font-size:14px;max-width:28ch}
 /* A portfolio post (PortfolioShot): its cover at the cover's own proportions, never taller than the viewport allows, linked to the post. */
 .pf-shot .yt-embed-frame{aspect-ratio:var(--ar,4/3);width:min(100%,calc(72vh * var(--ar,4/3)));margin-inline:auto}.pf-shot .yt-embed-frame>a{position:absolute;inset:0;display:block;color:inherit}.pf-shot .yt-embed-frame img{object-fit:contain}
@@ -397,7 +372,10 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
    Cards become notes: the cover flush with a light card, the title and the author inside it. Desktop is unchanged. Every size, radius
    and shadow reuses a value the page already had, so the style budget (scripts/style-budget.mjs) holds; touch targets stay 44px and
    fields 16px. */
-.insp-end{display:none}
+/* The rights notice closes the page on every width (owner, 2026-12-25); the links stay under the title on wider screens. */
+.insp-end{display:grid;gap:var(--space-2);padding-block:var(--space-4) var(--space-5);font-size:16px;line-height:1.6;color:var(--site-muted)}
+.insp-end .insp-end-rights{font-size:13px}
+.insp-end p{margin:0}.insp-end a{color:inherit;text-underline-offset:3px}.insp-end-links{display:none}
 @media(max-width:650px){
  .site-nav{flex-wrap:nowrap}
  .site-nav .site-nav-end{gap:4px;flex-wrap:nowrap;min-width:0}
@@ -409,11 +387,11 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .inspiration-page .insp-head{padding-block:28px 24px;gap:var(--space-3)}
  .inspiration-page .insp-title{row-gap:var(--space-3)}
  .inspiration-page .insp-title h1{font-size:44px;line-height:1.08;letter-spacing:-.02em}
- .inspiration-page .insp-title>p:not(.insp-links){font-size:16px;line-height:1.6}
- .inspiration-page .insp-head :is(.insp-links,.insp-rights){display:none}
+ .inspiration-page .insp-title>p:not(.insp-links){font-size:16px;line-height:var(--type-intro-lh)}
+ .inspiration-page .insp-head .insp-links{display:none}
  .inspiration-page .insp-bar>.site-shell{grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:4px;padding-block:0 8px}
  .inspiration-page .insp-pills{grid-column:1/-1;grid-row:1;gap:20px}
- .inspiration-page .insp-pills a{height:44px;padding:0;background:none;box-shadow:none;border-radius:0;font-size:16px;color:var(--site-muted);border-bottom:1.5px solid transparent;margin-bottom:0}
+ .inspiration-page .insp-pills a{height:44px;padding:0;background:none;box-shadow:none;border-radius:0;font-size:16px;color:var(--site-muted);border-bottom:var(--editorial-rule-width) solid transparent;margin-bottom:0}
  .inspiration-page .insp-pills a[aria-current=page]{background:none;color:var(--site-ink);font-weight:400;border-bottom-color:var(--site-ink)}
  .inspiration-page .insp-pills a small{display:none}
  .inspiration-page .insp-search{grid-column:1;grid-row:2}
@@ -421,18 +399,16 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .inspiration-page .inspiration-grid.insp-feed{gap:24px 12px;padding-top:0}
  .inspiration-page .insp-body{padding-top:20px}
  .inspiration-page .insp-feed>.insp-card{background:none;border-radius:0;overflow:visible}
- .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){border-radius:4px}
+ .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){border-radius:var(--editorial-cover-radius)}
  /* Videos fill the cover edge to edge like a note's photo; link previews keep their mat, since cropping would cut the page they show. */
  .inspiration-page .insp-feed>.insp-card .insp-vcard-media{padding:0;object-fit:cover;background:var(--site-surface)}
- .inspiration-page .insp-feed .insp-card-meta{padding:8px 36px 0 0}
+ .inspiration-page .insp-feed .insp-card-meta{padding:var(--editorial-caption-inset-compact) 36px 0 0}
  .inspiration-page .insp-feed .insp-card-meta small{font-size:12px;margin-top:0}
  .inspiration-page .insp-feed :is(.insp-card-save){right:-10px;bottom:-12px;background:none;border:0}
- .insp-end{display:grid;gap:var(--space-2);padding-block:var(--space-4) var(--space-5);font-size:16px;line-height:1.6;color:var(--site-muted)}
- .insp-end .insp-end-rights{font-size:12px}
  .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) b{font-size:17px}
  .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) :is(span,.insp-thumb-tag){font-size:12px}
  .inspiration-page .content-closing h2{font-size:32px}
- .insp-end p{margin:0}.insp-end-links{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}.insp-end a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
+ .insp-end-links{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}.insp-end a{display:inline-flex;align-items:center;min-height:44px}
 }
 /* The smallest phones (320px): the wordmark stays whole (a phone requirement in tests/landing.spec.mjs); the buttons get tighter and,
    with Sign in as a third button, the header may wrap to a second row as it did before. */
@@ -475,6 +451,11 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .search-chips{display:flex;flex-wrap:wrap;gap:8px}
 .search-chips>:is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
 .search-chips>[aria-checked=true]{border-color:var(--site-ink);font-weight:500}
+.search-chip-term{display:inline-flex;align-items:center;max-width:100%;border:1px solid var(--site-line);border-radius:var(--radius-pill)}
+.search-chip-term>button{min-width:0;min-height:44px;border:0;background:none;color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer;border-radius:var(--radius-pill)}
+.search-chip-term>button:first-child{padding:0 2px 0 16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.search-chip-remove{display:grid;place-items:center;flex:none;width:40px;padding:0;color:var(--site-muted)!important}
+.search-sheet-unsaved{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--site-muted)}
 .search-chip-fold{width:44px;justify-content:center;padding:0!important}
 .search-sheet-icon{color:var(--site-muted);margin-right:-12px}
 .search-suggestions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
@@ -487,6 +468,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
    becomes masonry only once InspirationPage has measured every card (.is-masonry); before that it is the plain grid. */
 .inspiration-page .inspiration-grid.insp-feed{--masonry-gap:44px}
 .inspiration-page .inspiration-grid.insp-feed.is-masonry{grid-auto-rows:1px;row-gap:0;align-items:start}
+.inspiration-grid.is-masonry>.insp-card{grid-row-end:span var(--span,1)}
 .inspiration-page .insp-feed .insp-card-open>.insp-vcard-media{aspect-ratio:var(--ar,auto);height:auto;object-fit:cover}
 .inspiration-page .insp-feed>.insp-card .insp-vcard-media{padding:0}
 .inspiration-page .insp-feed .insp-card-open>.insp-thumb.insp-thumb-media{aspect-ratio:var(--ar,1200/630);height:auto}
@@ -527,15 +509,17 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
    page filled in ink. Same pill, fill and hairline as the filter pills, so the style budget holds. */
 .insp-pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:var(--space-7) 0 64px}
 .insp-page-slot{display:inline-flex;align-items:center;gap:6px}
-.insp-pages button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 14px;border:1.5px solid transparent;border-radius:var(--radius-pill);background:none;color:var(--site-muted);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;transition:color var(--dur-fast) var(--ease-out)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.insp-pages button:not(:disabled):hover{color:var(--site-ink)}}
+.insp-pages button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 14px;border:1.5px solid transparent;border-radius:var(--radius-pill);background:none;color:var(--site-muted);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer}
+@media(hover:hover){.insp-pages button:not(:disabled):hover{color:var(--site-ink)}}
 .insp-pages button[aria-current=page]{color:var(--site-ink);border-color:var(--site-ink)}
 .insp-pages button:disabled{opacity:.4;cursor:default}
 .insp-pages button:focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
 .insp-pages svg{width:14px;height:14px}
 .insp-page-gap{color:var(--site-muted);font-size:16px}
-/* Phones: the arrows alone, so previous, the numbers and next stay on one line; the words remain for screen readers. */
-@media(max-width:650px){.insp-pages button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.insp-pages button{padding:0 12px}}
+.insp-page-gap[data-phone]{display:none}
+/* Phones: the arrows alone, so previous, the numbers and next stay on one line; the words remain for screen readers.
+   From six pages on, fewer numbers too (feed-groups.ts pageSlots). */
+@media(max-width:650px){.insp-pages button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.insp-pages button{padding:0 12px}.insp-pages,.insp-page-slot{gap:2px}.insp-page-slot[data-wide]{display:none}.insp-page-gap[data-phone]{display:inline}}
 /* Text card (2026-12-04): a site with no share image shows its domain, name and focus on paper, and a strip of the main colours our
    screening measured on its first screens, edge to edge like a paint chip. The swatch colours are the site's (data), not tokens. */
 div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:0;background:var(--site-card)}
@@ -575,5 +559,187 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 /* A YouTube picture is framed so its length badge sits on the picture, not on the card's text below it. */
 .insp-yt-frame{position:relative;display:block}
 .insp-yt-frame>.insp-vcard-media{display:block;width:100%;height:auto;aspect-ratio:var(--ar,16/9);object-fit:cover}
-/* Phone detail toolbar: labels stay on one line and the row wraps, instead of squeezing "All references" into two lines. */
-@media(max-width:650px){.inspiration-page .insp-detail-tools{flex-wrap:wrap;row-gap:var(--space-2)}.inspiration-page .insp-detail-tools :is(a,button){white-space:nowrap;flex:none}}
+/* A design reference's detail (DetailView.tsx WorkView, 2026-12-27): the picture and our idea side by side, then the labelled notes with
+   the facts beside them, then similar work, then collections and "make your version". One column on phones, in the same order. */
+.insp-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;padding:0 20px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:500 16px/1.2 var(--font-serif);text-decoration:none;white-space:nowrap}
+.insp-pill-icon{width:44px;padding:0;flex:none}
+.insp-pill.insp-visit{border-color:var(--site-ink)}
+.inspiration-page .insp-pill[aria-pressed=true]{background:var(--site-brand);border-color:var(--site-brand);color:var(--site-paper)}
+@media(hover:hover){.insp-pill:hover{border-color:var(--site-ink)}}
+.insp-work{--work-gap:48px}
+.insp-work-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-bottom:var(--space-4)}
+.insp-work-tools{display:flex;gap:var(--space-2);margin-left:auto}
+.insp-page-detail:has(.insp-work){padding-top:var(--space-2)}
+.insp-work .insp-crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.insp-work-lead,.insp-work-body,.insp-work-end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--work-gap);align-items:start}
+.insp-work-body{margin-top:64px}
+.inspiration-page .insp-work-say :is(h1,h2){max-width:none;margin:0;font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}
+.insp-work-say .inspiration-host{margin-top:var(--space-1)}
+.insp-idea{margin:28px 0 var(--space-6);font-family:var(--font-display);font-weight:200;font-size:40px;line-height:1.15;letter-spacing:-.015em;text-wrap:pretty;overflow-wrap:anywhere}
+.insp-idea[data-size=medium]{font-size:28px;line-height:1.3;letter-spacing:-.01em}
+.insp-idea[data-size=body]{margin-top:var(--space-5);font-family:var(--font-serif);font-weight:400;font-size:18px;line-height:1.65;letter-spacing:0}
+.insp-work-act{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.inspiration-page .insp-work dl{margin:0;display:grid;gap:var(--space-6)}
+.inspiration-page .insp-work dt{margin:0 0 6px}
+.inspiration-page .insp-work dd{margin:0;overflow-wrap:anywhere}
+.inspiration-page .insp-work .insp-parts dd{max-width:62ch;font-size:18px;line-height:1.65;text-wrap:pretty}
+.inspiration-page .insp-work .insp-facts{gap:14px}
+.inspiration-page .insp-work .insp-facts dt{margin:0}
+.inspiration-page .insp-work .insp-facts dd{max-width:48ch;line-height:1.6}
+.insp-caption{max-width:48ch;margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--site-muted)}
+.insp-work-post,.insp-work .insp-analysis{max-width:62ch;margin-top:var(--space-7)}
+.insp-work .insp-analysis{gap:var(--space-2)}.inspiration-page .insp-work .insp-analysis h3{margin-top:var(--space-4)}.insp-work .insp-analysis li+li{margin-top:var(--space-1)}
+.insp-more-like{display:block;margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
+.insp-more-like>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--space-4);margin-bottom:var(--space-4)}
+.inspiration-page .insp-work :is(.insp-more-like,.insp-work-end) h2{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
+.insp-more-like>header a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:6px}
+.insp-more-like>ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
+.insp-more-like li{min-width:0}
+.insp-more-like li a{display:block;text-decoration:none}
+.insp-more-like li b{display:block;margin-top:var(--space-3);font:400 16px/1.3 var(--font-serif);overflow-wrap:anywhere}
+.insp-still-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:var(--space-1);font-size:13px;line-height:1.5;color:var(--site-muted);overflow-wrap:anywhere}
+@media(hover:hover){.insp-more-like li a:hover b{text-decoration:underline;text-underline-offset:4px}}
+.insp-still{position:relative;display:block;aspect-ratio:1200/630;border-radius:4px;overflow:hidden;background:var(--site-surface)}
+.insp-still>*{width:100%;height:100%}
+.insp-still .insp-vcard-media,.insp-still .insp-thumb-media>img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.insp-still .insp-text-body{padding:var(--space-3) var(--space-4)}
+.insp-still .insp-thumb-text .insp-text-body span{display:none}
+.insp-work-end{margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
+.insp-work-links{display:grid;gap:var(--space-6)}
+.insp-work-links:empty{display:none}
+.insp-topic{margin-top:0}
+.insp-topic a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:6px}
+.insp-topic>ul{gap:0}
+.insp-work .insp-yours{margin-top:0;justify-items:start;gap:var(--space-4)}
+.insp-work .insp-yours p{max-width:44ch;font-size:16px;line-height:1.65;color:var(--site-muted)}
+.insp-yours .insp-pill{text-decoration:none}
+/* The video's side column is narrow: two similar works a row, and no rule above them. */
+.insp-screen .insp-more-like{margin-top:0;padding-top:0;border-top:0}
+.insp-screen .insp-more-like>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3)}
+@media(max-width:1023px){.insp-work{--work-gap:32px}.insp-idea{font-size:28px;line-height:1.2}.insp-idea[data-size=medium]{font-size:24px}}
+@media(max-width:800px){
+ .insp-work{--work-gap:20px}
+ .insp-page-detail:has(.insp-work){padding-top:0}
+ .insp-work-top{padding-bottom:var(--space-2)}
+ .insp-pill-save{width:44px;padding:0}.insp-pill-save>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .insp-work-lead,.insp-work-body,.insp-work-end{grid-template-columns:minmax(0,1fr)}
+ .insp-idea{margin:var(--space-4) 0 var(--space-5)}.insp-idea[data-size=body]{margin-top:var(--space-4);font-size:16px}
+ .insp-work-act .insp-pill{flex:1}
+ .insp-work-body{margin-top:var(--space-7);gap:var(--space-6)}.inspiration-page .insp-work dl{gap:var(--space-5)}.inspiration-page .insp-work .insp-parts dd{font-size:16px}
+ .insp-more-like{margin-top:var(--space-7)}.insp-more-like>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-3)}
+ .insp-work-end{margin-top:var(--space-7);gap:var(--space-6)}
+}
+/* Links in the facts stand in running text; on phones their line is tall enough to tap. */
+@media(max-width:650px){.inspiration-page .insp-screen :is(h1,h2):not(.insp-related h2){font-size:32px}.insp-detail .insp-crumbs a,.insp-detail dd a,.insp-detail .x-post figcaption a,.insp-detail .reference-permission a{display:inline-flex;align-items:center;min-height:44px}.insp-detail .x-post figcaption button{min-height:44px}}
+/* Filter panel (FilterPanel.tsx, 2026-12-12): every facet group as a row of values with counts. It reuses the bar's sizes and
+   colours (16px labels, 14px values, 13px counts, ink and muted, pill radius) so the style budget holds; targets stay 44px on phones.
+   Desktop: it opens under the bar, in the flow. Phones: a full-screen sheet like the search sheet, with a "show results" button. */
+.insp-filter-open{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 var(--space-2);border:0;background:none;color:var(--site-muted);font:inherit;font-size:16px;cursor:pointer}
+.insp-filter-open[aria-expanded=true],.insp-filter-open:has(small){color:var(--site-ink)}
+.insp-filter-open small{font-size:13px;font-variant-numeric:tabular-nums}
+@media(hover:hover){.insp-filter-open:hover{color:var(--site-ink)}}
+.filter-panel{margin-bottom:var(--space-5);padding-bottom:var(--space-4);border-bottom:1px solid var(--site-line)}
+.filter-panel-head{display:flex;align-items:center;gap:var(--space-3)}
+.filter-panel-head h2{margin:0;margin-right:auto;font-size:16px;font-weight:500}
+.filter-panel-head h2:focus{outline:none}
+.filter-panel-clear,.filter-chips-clear{min-height:32px;padding:0;border:0;background:none;color:var(--site-muted);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.filter-panel-close{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--site-ink);cursor:pointer}
+.filter-panel-note{margin:var(--space-1) 0 var(--space-3);font-size:13px;color:var(--site-muted)}
+.filter-group{display:grid;grid-template-columns:8em minmax(0,1fr);gap:var(--space-3);align-items:baseline;padding-block:var(--space-2)}
+.filter-group h3{margin:0;font-size:14px;font-weight:500;color:var(--site-muted)}
+.filter-values{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.filter-values button,.filter-chips button:not(.filter-chips-clear){display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
+.filter-values small{font-size:13px;color:var(--site-muted);font-variant-numeric:tabular-nums}
+.filter-values [aria-pressed=true]{border-color:var(--site-ink);box-shadow:inset 0 0 0 .5px var(--site-ink)}
+.filter-values .filter-more{border-style:dashed;color:var(--site-muted)}
+@media(hover:hover){.filter-values button:hover,.filter-chips button:hover{border-color:var(--site-ink)}}
+.filter-panel-foot{display:none}
+.filter-chips{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3)}
+.filter-chip-group{color:var(--site-muted)}
+.filter-chip-group::after{content:'·';margin-left:4px}
+@media(max-width:650px){
+ .inspiration-page .insp-bar>.site-shell{grid-template-columns:minmax(0,1fr) auto}
+ .inspiration-page .insp-bar .insp-filter-open{grid-column:2;grid-row:1;height:44px;padding-inline:8px 0}
+ .filter-panel{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;margin:0;padding:env(safe-area-inset-top) 0 0;border:0;background:var(--site-paper);color:var(--site-ink)}
+ .filter-panel-head{padding:4px 4px 4px 16px;border-bottom:1px solid var(--site-line)}
+ .filter-panel-clear,.filter-panel-close,.filter-chips-clear{min-height:44px}.filter-panel-close{width:44px;height:44px}
+ .filter-panel-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 16px}
+ .filter-group{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+ .filter-values button,.filter-chips button:not(.filter-chips-clear){min-height:44px}
+ .filter-panel-foot{display:block;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--site-line)}
+ .filter-panel-foot button{width:100%;min-height:44px;border:1px solid var(--site-ink);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:16px;cursor:pointer}
+}
+
+/* The note speaks (owner, 2026-12-25; docs/design-system.md §12.20): every view but Videos. A card is its picture, its name, our
+   note in ink and one grey line of source and section. One reference of every seven leads its group: the picture on seven of twelve
+   columns, the note as a light headline, the sides alternating. Rows are real rows here, not masonry: each card is two rows of the
+   grid (picture, caption), so pictures stand on one line and captions start on one line. Phones keep the two packed columns. */
+.insp-notes{--note-gap:40px}
+.insp-notes .insp-line{color:var(--site-ink);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}
+.insp-notes .insp-say,.insp-notes .insp-lead .insp-line{font-family:var(--font-display);font-weight:200;letter-spacing:-.02em;text-wrap:balance}
+.insp-notes .insp-say{font-size:40px;line-height:1.12;color:var(--site-ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.insp-notes .insp-say:has(+.insp-card-ai){margin-bottom:var(--space-6)}
+.inspiration-page .insp-notes .insp-card-meta b{grid-column:1/-1;grid-row:1}
+.inspiration-page .insp-notes .insp-card-meta .insp-line{grid-column:1/-1;grid-row:2}
+.inspiration-page .insp-notes .insp-card-meta .insp-vcard-avatar{grid-row:3}
+.inspiration-page .insp-notes .insp-card-meta small{grid-row:3;font-size:13px;line-height:20px;white-space:normal;overflow-wrap:anywhere}
+/* Seven sizes at most on a page (scripts/style-budget.mjs): the small labels join the 13px line. */
+.insp-notes .insp-card-open{--insp-ai-size:13px}
+.inspiration-page .insp-notes :is(.insp-thumb,.insp-thumb-fallback) :is(.insp-thumb-tag,.inspiration-link-only){font-size:13px}
+.insp-notes .insp-how{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--site-line);font-size:13px;line-height:1.7;color:var(--site-muted)}
+.insp-notes :is(.insp-how,small) i{font-style:normal}
+@media(min-width:651px){
+ .inspiration-page .inspiration-grid.insp-feed.insp-notes{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:0 var(--note-gap);align-items:stretch}
+ .inspiration-page .insp-notes>.insp-card{grid-row:span 2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;padding-bottom:72px}
+ .inspiration-page .insp-notes .insp-card-open{position:relative;grid-row:1/-1;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
+ .inspiration-page .insp-notes .insp-card-open>:is(.insp-thumb,.insp-vcard-media){align-self:end;width:min(100%,calc(360px*var(--ar,1200/630)))}
+ .insp-notes .insp-say{align-self:end}
+ .inspiration-page .insp-notes .insp-card-meta{align-self:start;padding:14px 0 0}
+ .inspiration-page .insp-notes>:not(.insp-lead) .insp-card-meta b{padding-right:80px}
+ .insp-notes .insp-line{margin-top:var(--space-2);font-size:16px;line-height:1.55;max-width:38ch}
+ .inspiration-page .insp-notes .insp-card-meta :is(small,.insp-vcard-avatar){margin-top:var(--space-3)}
+ /* An absolute item is placed by both grid lines: a missing end line would mean the card's edge. Controls belong to the caption's first line; on a lead, to the picture's corner. The AI label and the play mark stand on the
+    picture's foot, the edge every picture in a row shares. */
+ .inspiration-page .insp-notes :is(.insp-card-save,.insp-card-out){grid-row:2/3;grid-column:1/2;top:12px;bottom:auto}
+ .insp-notes .insp-card-ai,.insp-notes .insp-vcard-play{grid-row:1/2;grid-column:1/2;top:auto;bottom:8px}
+ .insp-notes .insp-vcard-play+.insp-card-ai{left:42px}
+ .insp-notes .insp-say+.insp-card-ai{left:0}
+ .inspiration-page .insp-notes>.insp-lead{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;column-gap:var(--note-gap);padding-bottom:96px}
+ .inspiration-page .insp-notes>.insp-lead:not(:first-child){padding-top:var(--space-5)}
+ .inspiration-page .insp-notes .insp-lead .insp-card-open{grid-row:1;grid-template-columns:subgrid;grid-template-rows:auto;align-items:start}
+ .inspiration-page .insp-notes .insp-lead .insp-card-open>:is(.insp-thumb,.insp-vcard-media){grid-column:1/span 7;grid-row:1;width:100%;align-self:start}
+ .inspiration-page .insp-notes .insp-lead .insp-card-meta{grid-column:8/-1;grid-row:1;padding:0}
+ .inspiration-page .insp-notes .insp-flip .insp-card-open>:is(.insp-thumb,.insp-vcard-media){grid-column:6/-1}
+ .inspiration-page .insp-notes .insp-flip .insp-card-meta{grid-column:1/span 5}
+ .insp-notes .insp-lead .insp-line{margin:-2px 0 var(--space-6);max-width:none;font-size:40px;line-height:1.12;-webkit-line-clamp:7}
+ .inspiration-page .insp-notes .insp-lead .insp-card-meta b{grid-row:2}
+ .inspiration-page .insp-notes .insp-lead .insp-card-meta .insp-line{grid-row:1}
+ .insp-notes .insp-lead :is(.insp-card-ai,.insp-vcard-play){grid-column:1/8;top:8px;bottom:auto}
+ .insp-notes .insp-flip :is(.insp-card-ai,.insp-vcard-play){grid-column:6/-1}
+ .inspiration-page .insp-notes .insp-lead :is(.insp-card-save,.insp-card-out){grid-row:1/2;grid-column:1/8;top:8px;right:8px}
+ .inspiration-page .insp-notes .insp-flip :is(.insp-card-save,.insp-card-out){grid-column:6/-1}
+ .inspiration-page .insp-notes .insp-lead .insp-card-out{right:48px}
+}
+@media(min-width:651px) and (max-width:1023px){
+ .insp-notes{--note-gap:24px}
+ .inspiration-page .inspiration-grid.insp-feed.insp-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .insp-notes .insp-lead .insp-line{font-size:28px;margin:-2px 0 var(--space-5);line-height:1.15}
+ .insp-notes .insp-say{font-size:28px;line-height:1.15}
+ .insp-notes .insp-how{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:650px){
+ .insp-notes>.insp-lead{grid-column:1/-1}
+ /* Only the last line shares its row with the save button; the name and the note take the full column. Source and section stack. */
+ .inspiration-page .insp-notes .insp-card-meta{padding-right:0}
+ .inspiration-page .insp-notes .insp-card-meta small{padding-right:36px}
+ .inspiration-page .insp-notes .insp-card-meta b{-webkit-line-clamp:3}
+ .insp-notes small>span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.insp-notes small i{display:none}
+ .inspiration-page .insp-notes .insp-card-meta .insp-vcard-avatar{align-self:start}
+ .insp-notes .insp-line{font-size:13px;line-height:1.5}
+ .insp-notes .insp-say{font-size:24px;line-height:1.2}
+ .insp-notes .insp-lead .insp-line{margin-bottom:var(--space-1);font-size:28px;line-height:1.18;-webkit-line-clamp:7}
+ .inspiration-page .insp-notes .insp-lead .insp-card-meta b{grid-row:2}
+ .inspiration-page .insp-notes .insp-lead .insp-card-meta .insp-line{grid-row:1}
+ .insp-notes .insp-how{display:none}
+}
+}

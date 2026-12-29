@@ -32,11 +32,20 @@
     {
       "source": "/showcase",
       "destination": "/app.html"
+    },
+    {
+      "source": "/inspiration/:path*",
+      "destination": "/api"
+    },
+    {
+      "source": "/zh/:path*",
+      "destination": "/api"
     }
   ],
   "functions": {
     "api/index.mjs": {
-      "maxDuration": 300
+      "maxDuration": 300,
+      "includeFiles": "website/dist/{404.html,zh/404.html,draft-english.json}"
     }
   },
   "redirects": [
@@ -152,218 +161,6 @@
       "permanent": true
     }
   ],
-  "images": {
-    "sizes": [
-      640,
-      1280
-    ],
-    "formats": [
-      "image/webp"
-    ],
-    "minimumCacheTTL": 604800,
-    "remotePatterns": [
-      {
-        "protocol": "https",
-        "hostname": "a-us.storyblok.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "a.storyblok.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "assets.asana.biz"
-      },
-      {
-        "protocol": "https",
-        "hostname": "assets.teenage.engineering"
-      },
-      {
-        "protocol": "https",
-        "hostname": "cdn.sanity.io"
-      },
-      {
-        "protocol": "https",
-        "hostname": "framerusercontent.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "help.figma.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "images.ctfassets.net"
-      },
-      {
-        "protocol": "https",
-        "hostname": "impeccable.style"
-      },
-      {
-        "protocol": "https",
-        "hostname": "linear.app"
-      },
-      {
-        "protocol": "https",
-        "hostname": "next.ramp.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "obsidian.md"
-      },
-      {
-        "protocol": "https",
-        "hostname": "pbs.twimg.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "plausible.io"
-      },
-      {
-        "protocol": "https",
-        "hostname": "ptht05hbb1ssoooe.public.blob.vercel-storage.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "res.cloudinary.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "resend.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "v0.app"
-      },
-      {
-        "protocol": "https",
-        "hostname": "www.notion.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "www.pentagram.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "www.raycast.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "cal.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "cdn.shopify.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "displace.agency"
-      },
-      {
-        "protocol": "https",
-        "hostname": "gregorcollienne.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "harryjatkins.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "interfere.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "nothing-to-watch.port80.ch"
-      },
-      {
-        "protocol": "https",
-        "hostname": "www.datocms-assets.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "www.oriorai.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "astrodither.robertborghesi.is"
-      },
-      {
-        "protocol": "https",
-        "hostname": "cdn.prod.website-files.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "amie.so"
-      },
-      {
-        "protocol": "https",
-        "hostname": "buck.co"
-      },
-      {
-        "protocol": "https",
-        "hostname": "clerk.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "d3phaj0sisr2ct.cloudfront.net"
-      },
-      {
-        "protocol": "https",
-        "hostname": "darkroom.engineering"
-      },
-      {
-        "protocol": "https",
-        "hostname": "devouringdetails.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "elevenlabs.io"
-      },
-      {
-        "protocol": "https",
-        "hostname": "family.co"
-      },
-      {
-        "protocol": "https",
-        "hostname": "lishhsx6kmthaacj.public.blob.vercel-storage.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "liveblocks.io"
-      },
-      {
-        "protocol": "https",
-        "hostname": "media.ordinary.co"
-      },
-      {
-        "protocol": "https",
-        "hostname": "media.rapha.cc"
-      },
-      {
-        "protocol": "https",
-        "hostname": "ouraring.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "play.date"
-      },
-      {
-        "protocol": "https",
-        "hostname": "railway.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "supabase.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "superhumanstatic.com"
-      },
-      {
-        "protocol": "https",
-        "hostname": "www.analogue.co"
-      }
-    ]
-  },
   "headers": [
     {
       "source": "/sw.js",
@@ -385,6 +182,15 @@
     },
     {
       "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/covers/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

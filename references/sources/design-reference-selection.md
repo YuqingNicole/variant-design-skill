@@ -4,6 +4,8 @@ Use after project discovery and task definition, before generating A/B/C, when r
 
 ## Discover, inspect, then decide
 
+For Variant Design inspiration links and packs, or to find examples for an open design decision, use `references/sources/inspiration-library.md`. Its helper returns records in the task format below.
+
 [Designeer](https://www.designeer.xyz/) is a discovery directory, not a source of verified implementation or reuse rights. Its [components](https://www.designeer.xyz/components) and [visuals](https://www.designeer.xyz/visuals) sections can help find implementation materials; its homepage lists galleries and interface references. Visit relevant original sources before claiming compatibility, availability or license terms. Sponsor placement is not a quality signal.
 
 Choose a small set around the task: for pricing, references might support quick comparison, value explanation, or usage estimation. Describe a concrete decision to borrow—information hierarchy, interaction feedback, layout or type scale. Keep the same core task/data/actions across A/B/C. Existing brand and project constraints outrank reference styles.
@@ -34,4 +36,4 @@ Unresolved implementation dependencies belong in task `unknowns`; mark blocking 
 
 Explain which reference supports each direction's tradeoff. Reference records are included in the task digest, so changing them invalidates task-bound observations. External pages can change independently; a task digest does not certify the live source. Recheck relevant original sources before reuse.
 
-Direction cards from the Variant Design library convert into these records with `scripts/direction-card.mjs`; see `references/sources/direction-cards.md`. This contract does not implement automatic resource retrieval or a paid resource library.
+Direction cards from the Variant Design library convert into these records with `scripts/direction-card.mjs`; see `references/sources/direction-cards.md`. The task validator itself never downloads sources.

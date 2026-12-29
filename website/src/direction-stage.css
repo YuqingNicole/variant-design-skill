@@ -1,3 +1,4 @@
+@layer lab {
 .direction-stage { width: 100%; min-width: 0; text-align: left; }
 .stage-caption { display: flex; justify-content: space-between; color: var(--color-muted); font: .65rem var(--font-mono); letter-spacing: .08em; }
 .stage-canvas { position: relative; height: 400px; margin-block: 1.5rem; isolation: isolate; }
@@ -20,7 +21,7 @@
 .sheet-C .art-disc { background: #242820; border-radius: 50% 50% 0 0; width: 76px; left: calc(50% - 38px); }
 .art-line { position: absolute; height: 1px; background: #24282050; top: 54px; width: 100%; }.art-line:last-child { transform: rotate(90deg); }
 .stage-annotation { position: absolute; bottom: 0; width: 100%; text-align: center; font-style: italic; color: #a1a49b; font-size: .85rem; }
-.stage-controls { display: flex; gap: .5rem; }.stage-controls button { flex: 1; min-height: 44px; border: 1px solid var(--color-line-strong); border-radius: 99px; background: transparent; color: var(--color-muted); font: .75rem var(--font-serif); cursor: pointer; transition: background 180ms, color 180ms; }.stage-controls button span { margin-right: .5rem; font-family: var(--font-mono); }.stage-controls button[aria-pressed="true"] { color: var(--color-paper); background: var(--color-ink); }
+.stage-controls { display: flex; gap: .5rem; }.stage-controls button { flex: 1; min-height: 44px; border: 1px solid var(--color-line-strong); border-radius: 99px; background: transparent; color: var(--color-muted); font: .75rem var(--font-serif); cursor: pointer; }.stage-controls button span { margin-right: .5rem; font-family: var(--font-mono); }.stage-controls button[aria-pressed="true"] { color: var(--color-paper); background: var(--color-ink); }
 .stage-note { text-align: center; color: var(--color-muted); font-size: .7rem; margin-bottom: 0; }
 .direction-stage :is(a,button):focus-visible { outline: 2px solid #f2f0eb; outline-offset: 5px; }
 @media(max-width: 1050px) and (min-width:801px) { .direction-sheet { width: 190px; left: calc(50% - 95px); }.sheet-A { transform: translate(-60px,25px) rotate(-13deg); }.sheet-C { transform: translate(60px,32px) rotate(13deg); } }
@@ -32,4 +33,5 @@
   .sheet-C { transform: translate(35px,25px) rotate(10deg); }
   .stage-canvas[data-active="0"] .sheet-B { transform: translate(35px,18px) rotate(8deg); }
   .stage-canvas[data-active="2"] .sheet-B { transform: translate(-35px,18px) rotate(-8deg); }
+}
 }

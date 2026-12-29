@@ -11,7 +11,7 @@ const { PLATFORMS, isPlatformVideo, platformEmbed } = await importTs(new URL('..
 
 const good = { name: 'Paper city', tag: 'Animation', focus: { zh: '纸折质感的城市一格一格立起来，再被一阵风吹平', en: 'A paper-look city rises shot by shot, then a gust flattens it' }, application: { zh: '一个画面里的起落节奏', en: 'Rise and fall in one scene' } };
 const scored = (scores, extra = {}) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ai: true, humanChoices: true, ...good, ...extra });
-const HIGH = { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 4 }, MID = { idea: 3, completeness: 3, craft: 4, originality: 3, shareability: 3 };
+const HIGH = { idea: 5, completeness: 4, craft: 4, originality: 4, shareability: 4 }, MID = { idea: 4, completeness: 3, craft: 4, originality: 4, shareability: 3 };
 const id = n => String(1000000000 + n);
 const cand = (n, extra = {}) => ({ id: id(n), url: `https://vimeo.com/${id(n)}`, title: `T${n}`, channel: `Maker${n}`, channelUrl: `https://vimeo.com/maker${n}`, text: 'An AI animated short film.', seconds: 90, publishedAt: '2026-11-30T10:00:00.000Z', poster: { url: `https://i.vimeocdn.com/video/${n}-d_640?region=us`, width: 640, height: 360 }, capturedAt: '2026-12-01T00:00:00.000Z', feed: 'aivideo', status: 'pending', aiEvidence: 'AI animated short film', ...extra });
 

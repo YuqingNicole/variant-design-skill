@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourcePath = path.join(root, 'TODO.md');
-const outputPath = process.argv[2] ? path.resolve(process.cwd(), process.argv[2]) : path.join(root, 'website', 'public', 'backlog.html');
+// A local view of an internal list: never under website/public, which is deployed.
+const outputPath = process.argv[2] ? path.resolve(process.cwd(), process.argv[2]) : path.join(root, '.variant-work', 'backlog.html');
 
 function escapeHtml(value) {
   return value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);

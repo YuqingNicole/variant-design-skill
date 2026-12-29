@@ -3,20 +3,21 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { loadEntries, toCard } from './content.mjs';
 import { cardToReference, validateCard } from '../../scripts/direction-card.mjs';
-import { indexableRoutes, agentInstall, aiTrainingCrawlers, shareCard, draftRoutes, escape, llms, llmsFull, loadReferences, referenceIndex, renderSite, robots, rss, sitemap, sectionPages, isCaseRoute, withNoindex, withoutCases, withoutDrafts } from './prerender.mjs';
+import { indexableRoutes, agentInstall, aiTrainingCrawlers, shareCard, draftRoutes, escape, llms, llmsFull, loadReferences, referenceIndex, renderSite, robots, rss, sitemap, sectionPages, isCaseRoute, withNoindex, withoutCases, withoutDrafts, moduleStyles, withStyles, routeModule, routeModules } from './prerender.mjs';
 import { importTs } from './ts-module.mjs';
-const { detailTitle, sectionOf, sections, pageOf, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
+const { detailTitle } = await importTs(new URL('../src/page-meta.ts', import.meta.url).pathname);
+const { sectionOf, sections, pageOf, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 
 test('every entry and category gets its own page with metadata and readable content', () => {
-  const { entries } = loadEntries(), pages = renderSite(entries, template, 'https://example.test');
+  const { entries } = loadEntries(), rendered = Object.fromEntries(entries.map(e => [`/d/${e.slug}`, `<main><h1>${e.slug}</h1></main>`])), pages = renderSite(entries, template, 'https://example.test', [], { rendered });
   for (const e of entries) {
     const html = pages.get(`/zh/d/${e.slug}`);
     assert.ok(html.includes(`<title>${escape(e.title[0])} — Variant Design 方向库</title>`));
     assert.ok(html.includes(`<meta name="description" content="${escape(e.summary[0])}" />`));
     assert.ok(html.includes(`<link rel="canonical" href="https://example.test/zh/d/${e.slug}">`));
     assert.ok(html.includes('og:image" content="https://example.test/media/'));
-    for (const d of e.directions) assert.ok(html.includes(escape(d.name[0])));
+    assert.ok(html.includes(`<div id="root"><main><h1>${e.slug}</h1></main></div>`), 'the React page is the body');
     assert.equal(html.match(/<title>/g).length, 1);
   }
   for (const category of new Set(entries.map(e => e.category))) assert.ok(pages.has(`/zh/c/${category}`));
@@ -62,46 +63,47 @@ const work = {
 
 test('a detail title names the work after the reference, in both languages, for every section', () => {
   assert.deepEqual(sections.map(s => [s.id, [s.work.zh, s.work.en]]), Object.entries(work));
-  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'zh'), 'Linear — 网站设计灵感 — Variant Design');
-  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'en'), 'Linear — Website design inspiration — Variant Design');
-  assert.equal(detailTitle({ name: 'Blue cat zine', category: 'practice', tag: 'Print', kind: 'social-post' }, 'zh'), 'Blue cat zine — 动态设计灵感 — Variant Design');
-  assert.equal(detailTitle({ name: 'Figma · Export', category: 'flow', tag: 'Delivery' }, 'en'), 'Figma · Export — Product interface design inspiration — Variant Design');
-  assert.equal(detailTitle({ name: 'Pencil portrait timelapse', category: 'practice', tag: 'Illustration', kind: 'social-post' }, 'en'), 'Pencil portrait timelapse — Design in motion inspiration — Variant Design');
-  assert.equal(detailTitle({ name: 'Clay chase', category: 'practice', tag: 'Craft', kind: 'youtube-video' }, 'zh'), 'Clay chase — 创意视频灵感 — Variant Design');
+  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'zh'), 'Linear — 网站设计灵感与笔记');
+  assert.equal(detailTitle({ name: 'Linear', category: 'landing', tag: 'SaaS' }, 'en'), 'Linear — Website design inspiration and notes');
+  assert.equal(detailTitle({ name: 'Blue cat zine', category: 'practice', tag: 'Print', kind: 'social-post' }, 'zh'), 'Blue cat zine — 动态设计灵感与笔记');
+  assert.equal(detailTitle({ name: 'Figma · Export', category: 'flow', tag: 'Delivery' }, 'en'), 'Figma · Export — Product interface design inspiration');
+  assert.equal(detailTitle({ name: 'Pencil portrait timelapse', category: 'practice', tag: 'Illustration', kind: 'social-post' }, 'en'), 'Pencil portrait timelapse — Design in motion inspiration');
+  assert.equal(detailTitle({ name: 'Clay chase', category: 'practice', tag: 'Craft', kind: 'youtube-video' }, 'zh'), 'Clay chase — 创意视频灵感与笔记');
 });
 
-test('every reference gets its own detail page with an escaped title and a link back to the library', () => {
-  const references = loadReferences(), english = Object.fromEntries(references.map(r => [`/inspiration/${r.id}`, '<main><h1>English body</h1></main>']));
-  const pages = renderSite([], template, 'https://example.test', references, { english });
+test('every reference gets its own detail page with an escaped title and the body React rendered, in both languages', () => {
+  const references = loadReferences(), [rendered, english] = ['中文正文', 'English body'].map(words => Object.fromEntries(references.map(r => [`/inspiration/${r.id}`, `<main><h1>${words}</h1></main>`])));
+  const pages = renderSite([], template, 'https://example.test', references, { rendered, english });
   for (const r of references) {
     const html = pages.get(`/zh/inspiration/${r.id}`);
     assert.ok(html, r.id);
-    assert.ok(html.includes(`<title>${escape(r.name)} — ${work[sectionOf(r)][0]}灵感 — Variant Design</title>`), `${r.id}: ${html.match(/<title>[^<]*/)?.[0]}`);
+    assert.ok(html.includes(`<title>${escape(detailTitle(r, 'zh'))}</title>`) && detailTitle(r, 'zh').includes(` — ${work[sectionOf(r)][0]}`), `${r.id}: ${html.match(/<title>[^<]*/)?.[0]}`);
     const en = pages.get(`/inspiration/${r.id}`);
-    assert.ok(en.includes(`<title>${escape(r.name)} — ${work[sectionOf(r)][1]} inspiration — Variant Design</title>`), `${r.id}: ${en.match(/<title>[^<]*/)?.[0]}`);
-    assert.ok(html.includes('href="/zh"') && html.includes(`href="${escape(r.url)}"`), r.id);
+    assert.ok(en.includes(`<title>${escape(detailTitle(r, 'en'))}</title>`) && detailTitle(r, 'en').includes(` — ${work[sectionOf(r)][1]}`), `${r.id}: ${en.match(/<title>[^<]*/)?.[0]}`);
+    assert.ok(html.includes('<div id="root"><main><h1>中文正文</h1></main></div>') && en.includes('<div id="root"><main><h1>English body</h1></main></div>'), r.id);
   }
 });
 
-test('the install guide, structured data and llms.txt are readable without JavaScript', async () => {
+test('the install guide\'s structured data and llms.txt are readable without JavaScript', async () => {
   const { importTs } = await import('./ts-module.mjs'), docs = await importTs(new URL('../src/docs-content.ts', import.meta.url).pathname);
   const { entries } = loadEntries(), references = loadReferences(), site = 'https://example.test';
   const pages = renderSite(entries, template, site, references, { docs, version: '9.9.9' });
   const data = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-  const guide = pages.get('/zh/docs/install'), body = guide.replace(/<script[\s\S]*?<\/script>/g, '');
-  assert.ok(body.includes(escape(docs.installCommand)) && body.includes(escape(docs.prompts.first.zh)));
-  for (const a of docs.agents) assert.ok(body.includes(escape(docs.verify(a.path, true))), a.id);
-  for (const [q, a] of docs.faq) assert.ok(body.includes(escape(q.zh)) && body.includes(escape(a.zh)), q.en);
+  const guide = pages.get('/zh/docs/install');
   const [howTo, faqPage] = data(guide)[0]['@graph'];
   assert.equal(howTo['@type'], 'HowTo');
   assert.equal(faqPage.mainEntity.length, docs.faq.length);
   // The home page is the inspiration feed; the skill is described on /skills.
   const [home] = data(pages.get('/zh'));
   assert.equal(home['@type'], 'WebSite');
-  // Videos is its own page, so the home counts only the references it lists.
   const listed = references.filter(r => !pageOf(r)).length;
-  assert.ok(listed < references.length || !references.some(r => sectionOf(r) === 'videos'));
   assert.ok(home.description.includes(`目前 ${listed} 条`) && pages.get('/zh').includes(`目前 ${listed} 条`));
+  // Review M4 (2026-12-14): the English description and structured data count what the English home lists: no Videos page, no
+  // draft English (a reference without an English page). They counted the Videos page too, 283 against the page's 263.
+  const draft = references.find(r => !pageOf(r)), english = Object.fromEntries(['/', ...references.filter(r => r !== draft).map(r => `/inspiration/${r.id}`)].map(route => [route, '<main><h1>x</h1></main>']));
+  const enListed = references.filter(r => !pageOf(r) && r !== draft).length, enHome = renderSite(entries, template, site, references, { docs, english }).get('/');
+  assert.ok(enHome.includes(`${enListed} so far.`), enHome.match(/\d+ so far\./)?.[0]);
+  assert.equal(data(enHome)[0].description.match(/(\d+) so far/)[1], String(enListed));
   const [skill] = data(pages.get('/zh/skills'));
   assert.equal(skill['@type'], 'SoftwareSourceCode');
   assert.equal(skill.version, '9.9.9');
@@ -216,6 +218,17 @@ test('draft English stays out of the English pages, hreflang and sitemap, and th
   assert.equal(Object.keys(english).length, routes.length, 'withoutDrafts leaves its input unchanged');
 });
 
+test('a reference with draft English has only its Chinese page: no English one, no hreflang and no English sitemap line', () => {
+  const references = loadReferences().slice(0, 3), route = r => `/inspiration/${r.id}`, body = '<main><h1>x</h1></main>', [draft, ...reviewed] = references;
+  const pages = renderSite([], template, 'https://example.test', references, { rendered: Object.fromEntries(references.map(r => [route(r), body])), english: Object.fromEntries(reviewed.map(r => [route(r), body])), moved: [route(draft)] });
+  assert.ok(!pages.has(route(draft)), 'the server redirects this address (api/index.mjs)');
+  const zh = pages.get(`/zh${route(draft)}`);
+  assert.ok(!zh.includes('hreflang') && !zh.includes('noindex') && zh.includes(`<link rel="canonical" href="https://example.test/zh${route(draft)}">`));
+  for (const r of reviewed) assert.ok(pages.get(route(r)).includes('hreflang="zh-CN"') && !pages.get(route(r)).includes('noindex'), r.id);
+  const map = sitemap(indexableRoutes(pages), 'https://example.test');
+  assert.ok(map.includes(`<loc>https://example.test/zh${route(draft)}</loc>`) && !map.includes(`https://example.test${route(draft)}`));
+});
+
 test('robots.txt refuses AI training crawlers but keeps search engines and user-requested AI access', () => {
   const text = robots('https://example.test'), groups = text.split(/\n\s*\n/);
   for (const agent of aiTrainingCrawlers) assert.ok(groups.some(g => g.trim().startsWith(`User-agent: ${agent}\nDisallow: /`)), agent);
@@ -224,14 +237,18 @@ test('robots.txt refuses AI training crawlers but keeps search engines and user-
   assert.ok(text.trimEnd().endsWith('Sitemap: https://example.test/sitemap.xml'));
 });
 
-test('production can leave the A/B/C cases out while keeping every other page', async () => {
+test('production lists only Pulse while keeping the case library and other cases hidden', async () => {
   for (const route of ['/cases', '/zh/cases', '/c/landing', '/zh/c/landing', '/d/pulse', '/zh/d/pulse']) assert.equal(isCaseRoute(route), true, route);
   for (const route of ['/', '/zh', '/docs/install', '/cases-study', '/changelog', '/browse/motion', '/inspiration/linear', '/docs']) assert.equal(isCaseRoute(route), false, route);
-  const pages = withoutCases(new Map([['/', 'a'], ['/cases', 'b'], ['/zh/d/pulse', 'c'], ['/c/landing', 'd'], ['/skills', 'e']]));
-  assert.deepEqual([...pages.keys()], ['/', '/skills']);
-  const docs = await importTs(new URL('../src/docs-content.ts', import.meta.url).pathname), text = llms([], docs, 'https://example.test');
-  assert.ok(!text.includes('## Cases') && !text.includes('/d/'), 'llms.txt has no case section without entries');
-  assert.ok(text.includes('## Library'));
+  const site = 'https://example.test', { entries } = loadEntries();
+  const pages = withoutCases(renderSite(entries, template, site, [], { english: { '/d/pulse': '<h1>Pulse</h1>' } }));
+  assert.ok(pages.has('/d/pulse') && pages.has('/zh/d/pulse'));
+  for (const route of ['/cases', '/zh/cases', '/c/data', '/zh/c/data', '/d/harbor', '/zh/d/harbor']) assert.equal(pages.has(route), false, route);
+  const map = sitemap(indexableRoutes(pages), site);
+  assert.match(map, /<loc>https:\/\/example\.test\/d\/pulse<\/loc>/);
+  assert.doesNotMatch(map, /<loc>[^<]*\/(?:cases|d\/harbor|c\/data)<\/loc>/);
+  const docs = await importTs(new URL('../src/docs-content.ts', import.meta.url).pathname), text = llms(entries.filter(e => e.slug === 'pulse'), docs, site);
+  assert.ok(text.includes('## Cases') && text.includes('/d/pulse') && !text.includes('/d/harbor'));
 });
 
 test('the agent install page uses the guide\'s commands, asks before writing and says what was checked', async () => {
@@ -251,17 +268,17 @@ test('the share card is the size the pages declare', async () => {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [shareCard.width, shareCard.height]);
 });
 
-test('every reference page links to up to five others of its kind, never itself, and says where it sits', () => {
+test('every reference page links to up to four others of its kind, never itself, and says where it sits', () => {
   const references = loadReferences();
   for (const r of references) {
     const { list, total } = relatedReferences(r, references);
-    assert.ok(list.length <= 5 && !list.some(x => x.id === r.id), r.id);
+    assert.ok(list.length <= 4 && !list.some(x => x.id === r.id), r.id);
     assert.ok(list.every(x => sectionOf(x) === sectionOf(r) && (sectionOf(r) !== 'videos' || videoTypeOf(x) === videoTypeOf(r))), r.id);
-    assert.equal(list.length, Math.min(5, total - 1), `${r.id} lists every other one when there are fewer than five`);
+    assert.equal(list.length, Math.min(4, total - 1), `${r.id} lists every other one when there are fewer than four`);
   }
 });
 
-test('reference pages carry a breadcrumb and a CreativeWork, section pages an ItemList, and the Chinese body links related references', () => {
+test('reference pages carry a breadcrumb and a CreativeWork, section pages an ItemList', () => {
   const references = loadReferences(), sections = sectionPages(references);
   const pages = renderSite([], template, 'https://example.test', references, { sections, english: {} });
   const graph = html => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
@@ -272,8 +289,22 @@ test('reference pages carry a breadcrumb and a CreativeWork, section pages an It
   assert.deepEqual(crumbs.map(c => c.position), [1, 2, 3]);
   assert.equal(crumbs[2].item, `https://example.test/zh/inspiration/${r.id}`);
   assert.equal(graph(zh)['@graph'][1].isBasedOn, r.url);
-  assert.match(zh, /<h2>同类参考<\/h2>/);
-  const list = graph(pages.get('/browse/videos'));
+  const list = graph(pages.get('/browse/design-motion'));
   assert.equal(list['@type'], 'CollectionPage');
-  assert.equal(list.mainEntity.numberOfItems, references.filter(x => sectionOf(x) === 'videos').length);
+  assert.equal(list.mainEntity.numberOfItems, references.filter(x => sectionOf(x) === 'design-motion').length);
+});
+
+test('a prerendered About or Pricing page links the stylesheets its chunk brings, in the order Vite loads them', () => {
+  // These sheets left the shared bundle (src/site-styles.ts); without the links the static markup would show unstyled until the script ran.
+  const manifest = { 'index.html': { file: 'assets/main.js', css: ['assets/main.css'] }, '_shared.js': { file: 'assets/shared.js', css: ['assets/guided.css'], imports: ['index.html'] },
+    'src/PaperLanding.tsx': { file: 'assets/PaperLanding.js', isDynamicEntry: true, imports: ['index.html', '_shared.js'], css: ['assets/PaperLanding.css'] } };
+  const styles = moduleStyles(manifest, 'src/PaperLanding.tsx');
+  assert.deepEqual(styles, ['/assets/main.css', '/assets/guided.css', '/assets/PaperLanding.css']);
+  const html = withStyles('<head>\n    <link rel="stylesheet" crossorigin href="/assets/main.css">\n  </head>', styles);
+  assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m => m[1]), styles);
+  assert.throws(() => moduleStyles(manifest, 'src/pricing.tsx'), /not in the build manifest/);
+  assert.deepEqual(Object.keys(routeModules).sort(), ['/about', '/collections', '/collections/', '/inspiration/', '/pricing']);
+  assert.deepEqual(['/inspiration/linear', '/zh/inspiration/figma', '/zh/browse/web', '/inspiration-old'].map(routeModule),
+    ['src/DetailMedia.tsx', 'src/DetailMedia.tsx', undefined, undefined]);
+  assert.deepEqual(['/zh/collections/still-life', '/collections', '/zh/pricing', '/zh', '/collections-old'].map(routeModule), ['src/CollectionPage.tsx', 'src/CollectionsIndex.tsx', 'src/pricing.tsx', undefined, undefined]);
 });

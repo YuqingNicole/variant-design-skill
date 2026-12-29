@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { readItems } from './x-publish.mjs';
-import { list, decide } from './review-queue.mjs';
+import { list, decide, INBOXES } from './review-queue.mjs';
 
 const source = 'export const inspirationItems = [\n  {\n    "id": "old"\n  }\n];\n\nexport const inspirationTopics = [];\n';
 const screening = { rubric: 'video', band: 'review', total: 27, max: 40, vetoes: [], scores: {} };
@@ -61,4 +61,22 @@ test('only a held row can be decided, and a taken entry id is refused with nothi
   const before = await fs.readFile(file, 'utf8');
   await assert.rejects(decide({ ...io, id: '1', action: 'accept' }), /already has an entry old/);
   assert.equal(await fs.readFile(file, 'utf8'), before); assert.equal(await fs.readFile(io.data, 'utf8'), source);
+});
+
+// The committed inboxes and the library agree (batch 7 decisions, 2026-12-12): a published row names an entry the library
+// has, nothing is left half-decided with a draft, and a post the owner rejected never reaches the library by another row.
+test('the real inboxes and the library agree on what was published and what the owner rejected', async () => {
+  const here = path.dirname(new URL(import.meta.url).pathname), items = readItems(await fs.readFile(path.join(here, '../src/inspiration-data.ts'), 'utf8'));
+  const ids = new Set(items.map(i => i.id)), posts = new Set(items.flatMap(i => i.post?.id ? [i.post.id] : []));
+  for (const { inbox, row } of await list()) assert.ok(row.draft?.id && !ids.has(row.draft.id), `${inbox} ${row.id} is held with a draft the library does not have`);
+  for (const name of INBOXES) {
+    let inbox; try { inbox = JSON.parse(await fs.readFile(path.join(here, '../content', name), 'utf8')); } catch (error) { if (error.code === 'ENOENT') continue; throw error; }
+    for (const row of inbox.candidates) {
+      if (row.status === 'published') assert.ok(ids.has(row.entry), `${name} ${row.id}: ${row.entry} is not in the library`);
+      if (row.status === 'rejected' && row.decidedBy === 'owner') {
+        assert.equal(row.draft, undefined, `${name} ${row.id} keeps a draft`);
+        if (name === 'x-post-inbox.json') assert.ok(!posts.has(row.id), `${row.id} was rejected by the owner but is in the library`);
+      }
+    }
+  }
 });

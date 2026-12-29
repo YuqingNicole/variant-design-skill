@@ -38,6 +38,9 @@ test('a run where nothing or at least half could be screened opens no pull reque
   assert.equal(resultsVerdict('Accepted 2, rejected 1, left pending 0.').ok, true);
   // Candidates held for review were scored, so they count as decided (material benchmark, 2026-11-28).
   assert.equal(resultsVerdict('Accepted 0, rejected 0, left pending 1, held for review 3.').ok, true);
+  // A site whose capture showed only a loader was read; the site failed, not the machine (2026-12-11).
+  assert.equal(resultsVerdict('Accepted 1, rejected 0, left pending 1, held for review 0, awaiting recapture 2.').ok, true);
+  assert.match(resultsVerdict('Accepted 0, rejected 0, left pending 3, held for review 0, awaiting recapture 1.').reason, /3 of 4/);
   assert.match(resultsVerdict('Accepted 0, rejected 1, left pending 4, held for review 1.').reason, /4 of 6/);
   assert.match(resultsVerdict('').reason, /no summary/);
   assert.equal(resultsVerdict('Error: claude not found\n    at run').ok, false);
@@ -67,4 +70,13 @@ test('the command line exits 0 to go on, 3 to skip with one log line, 2 on bad u
   await fs.rm(dir, { recursive: true, force: true });
   const err = console.error; console.error = () => {};
   try { assert.equal(await main(['memory', '--tries', '0'], io), 2); assert.equal(await main(['nope'], io), 2); } finally { console.error = err; }
+});
+
+// An automatic capture exists only in the job's worktree until it is pushed: a failed push must not leave a pull request that names it.
+test('a failed picture push stops the run only when a cover is our own capture', async () => {
+  const lines = [], ask = (status, text) => main(['covers', status], { log: l => lines.push(l), diff: async () => text });
+  const own = '+    "image": "/covers/a-12345678",\n+    "capture": "2026-12-29",\n', theirs = '+    "image": "https://a.example/og.png",\n     "capture": "2026-12-28",\n';
+  assert.deepEqual([await ask('0', own), await ask('1', theirs), await ask('1', own)], [0, 0, SKIP]);
+  assert.equal(lines.length, 1); assert.match(lines[0], /stay pending/);
+  assert.equal(await main(['covers', 'x'], { log() {} }), 2);
 });

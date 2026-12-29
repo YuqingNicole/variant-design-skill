@@ -2,7 +2,7 @@
 
 视频 tab 的 X 候选每天由 `website/scripts/run-x-weekly.sh` 找（定时任务 `xyz.variantdesign.x-weekly`，每天 10:00）。2026-11-28 起先读**作者名单**里的人最近发的视频，关键词搜索只补剩下的名额（维护者 2026-11-28 批准）。原因：#336、#337、#344、#350 四次只收了 4/18、1/3、0/6、0/8，大多数候选是别人 IP 的同人作品，正文里带作品名、不带同人标签，关键词搜索绕不开。筛选规则（`IP_RULE`，#338）和预过滤（#345）都起了作用，问题出在候选池。
 
-2026-12-01 起同一个每日任务还跑 Vimeo（RSS 和 oEmbed，见 `docs/vimeo-discovery.md`），结果写在同一个 PR 的「Vimeo」一节。
+2026-12-01 起同一个每日任务还跑 Vimeo（RSS 和 oEmbed，见 `docs/vimeo-discovery.md`），结果写在同一个 PR 的「Vimeo」一节；2026-12-11 起 Vimeo 默认关闭（30 天 2 条候选、0 条能收），加 `--vimeo` 或 `VIMEO_DISCOVERY=1` 才跑，X 不受影响。
 
 ## 一次运行做什么
 
@@ -98,3 +98,17 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 ## 代码成片（2026-12-08）
 
 维护者 2026-12-08 要求视频页收一批 X 上的 code-to-video 作品：AI 写代码渲染出来、不用图像或视频模型的片子。这一类用单独的标签 `Code to video`（页面上叫“代码成片”），首批 11 条手工挑选。它只手工添加：标签不在 `x-publish.mjs` 的 `TAGS` 里（单列为 `CODE_TAG`），周扫描的筛选规则没改，仍把纯代码渲染的视频挡在外面。挑选时沿用原有规则：不收同人 IP、不收中文视频、不收仓库合集和教程帖。要不要让周扫描也收这一类，另行决定。
+
+## 去掉模型测试和推广账号（2026-12-10）
+
+维护者 2026-12-10 点名 11 个账号：12 月 8 日到 10 日的每日跑里它们的帖子大多被按模型测试、赞助展示、教程或产品推广否决。按 `x-post-inbox.json` 里的记录逐个看：
+
+- **移出名单并进 `skipHandles`（6 个）**：@Diesol（3 条全是 `promo`：HappyWan 测试、Seedance 4K 额度测试、Claude MCP 剪辑工作流）、@cfryant（3 条全拒：Wan 4.0 模型帖、拿别人 TikTok 做底的 `not-original`、21/40 的特效测试）、@studio_oneroom（2 条模型测试 `promo`，1 条维护者从待审拒）、@JoshDaws（4 条全拒：CapCut 出品的剧集、第 5 集预告、Seedance 赞助展示、维护者拒的第 4 集）、@BGKuaci（2 条：CapCut 里的 Seedance 推广，维护者拒的系列终章）、@NVTDanh（1 条：讲 AI 公司创作者计划的科普动画）。都没有被收过的作品。
+- **只进 `skipHandles`（4 个，本来就不在名单里，从关键词搜索进来）**：@AI_employee_（Claude Code 导 Premiere 的工作流讲解）、@__ramu0e__（自家 LLM 的产品演示）、@lmlm1523（付费课程招生）、@FlowMinds_AI（自家桌面应用发版），各 1 条，都是 `promo`。
+- **留下（1 个）**：@RatteSub，3 条里 2 条被否（#PR 提示词教程、获奖字卡），但《Ceres Heart》第 6 集这次重筛被收（`x-rattesub-838855`）。配置里没有降权的字段；它进了库，名单搜索和预过滤本来就跳过库里的作者，等于不再搜它。
+
+维护者 2026-12-10 当天稍后把《Ceres Heart》第 6 集（`x-rattesub-838855`）下架：连载中的一集，单看不成立。@RatteSub 的 3 条因此全部被否，没有收进库的作品，名单搜索不会再因为“已在库里”而跳过它，所以移出名单、进 `skipHandles`。
+
+维护者 2026-12-11：#461 收进来的《Where Your Name Is Sung: Hanuman Stays Behind》（`x-minstorylab01-380752`）下架。帖子没有 X 的“Paid partnership”标，但正文末尾是 CapCut 的推广句（“You can now create 4K videos with Seedance 2.5 directly in @capcutapp”），每帧都有 CapCut Seedance 2.5 水印，账号简介写着 “CPP: Topview, Capcut, OpenArt, Dreamina, Cuddler.ai, ImagineArt”（创作者合作计划），最近的帖子多数标了 Paid partnership（Cuddler、Higgsfield HappyWan）。按 @BGKuaci 的先例算创作者计划内容，@minstorylab01 移出名单、进 `skipHandles`。
+
+维护者 2026-12-21：@hero_you__key 移出名单、进 `skipHandles`。收件箱里它的 8 条帖子没有一条收进库：7 条被否（Fortnite、Dead by Daylight 的游戏录屏，拍孩子拆宝可梦卡包的家庭视频，按 `out-of-scope` 或 `fan-work`），《新ひーろー》第 8 集进待审后被维护者拒（#500）。同一天 #500 收进来的 @Kashiko_AIart《かし子、ママの代わりに出勤》下架：正文带 @capcutapp_jp 和 #CapCutAllinOne，是工具活动投稿，按 `promo` 算。这个账号不在名单里，没有进 `skipHandles`。

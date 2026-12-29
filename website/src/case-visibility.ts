@@ -1,6 +1,11 @@
-// The A/B/C cases are not public yet (maintainer, 2026-11-15). Production builds leave out their pages and every link to them;
-// local builds, previews and the dev deployment (behind Vercel Authentication) keep them. scripts/prerender.mjs uses the same switch.
+import { pulseRoute } from './pulse-case';
+// Production keeps the case library hidden (maintainer, 2026-11-15). Pulse is the only proposed public example;
+// previews retain the full case library. scripts/prerender.mjs shares this rule.
 declare const __SHOW_CASES__: boolean | undefined;
 export const showCases = typeof __SHOW_CASES__ === 'undefined' || __SHOW_CASES__;
-// Same test as isCaseRoute in scripts/prerender.mjs: a link to a case page, which production must not show.
-export const linkShown = (href: string) => showCases || !/^\/(?:cases$|c\/|d\/)/.test(href);
+export const isCaseRoute = (route: string) => /^(?:\/zh)?\/(?:cases$|c\/|d\/)/.test(route);
+export const isPublicCase = (route: string) => route.replace(/^\/zh(?=\/)/, '') === pulseRoute;
+export const linkShown = (href: string) => {
+  const route = href.split(/[?#]/, 1)[0];
+  return showCases || !isCaseRoute(route) || isPublicCase(route);
+};

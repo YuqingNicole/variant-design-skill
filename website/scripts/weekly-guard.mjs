@@ -4,7 +4,7 @@
 // within 45s") while swap stood at ~28 GB on this 8 GB Mac, and 8 of the 10 were already in the still-open #342. So a run
 // now stops before it starts when the machine is short on memory or the last weekly pull request is still open, and opens
 // no pull request when most candidates could not be read. A skip changes nothing: the candidates stay for the next run.
-// Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file>
+// Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file> | covers <publish-status>
 // Exit status: 0 go on, 3 skip this run (the reason is printed), 2 bad usage.
 import fs from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -55,13 +55,14 @@ export async function waitForMemory({ tries = 3, wait = 600000, read = readMemor
 }
 
 // `report` is threads-publish.mjs or x-publish.mjs output; its first line is "Accepted a, rejected r, left pending k, held for review v."
-// (older reports end after the pending count). A candidate held for review was decided: the model scored it.
+// (older reports end after the pending count), optionally followed by ", awaiting recapture c". A candidate held for review was decided:
+// the model scored it. A site whose capture showed only a loader (threads-publish.mjs) was read: the site failed, not the machine.
 // A run where nothing was decided, or at least half was left pending, is a machine or network fault, not a week's result.
 // No summary means the publisher died first (the wrappers pipe it through `tee`, which hides its exit status).
 export function resultsVerdict(report) {
-  const m = /Accepted (\d+), rejected (\d+), left pending (\d+)(?:, held for review (\d+))?\./.exec(String(report ?? ''));
+  const m = /Accepted (\d+), rejected (\d+), left pending (\d+)(?:, held for review (\d+))?(?:, awaiting recapture (\d+))?\./.exec(String(report ?? ''));
   if (!m) return { ok: false, reason: 'the screening step printed no summary, so it did not finish' };
-  const [accepted, rejected, kept, held = 0] = m.slice(1).map(n => Number(n ?? 0)), decided = accepted + rejected + held, total = decided + kept;
+  const [accepted, rejected, kept, held = 0, recapture = 0] = m.slice(1).map(n => Number(n ?? 0)), decided = accepted + rejected + held + recapture, total = decided + kept;
   if (!kept) return { ok: true, reason: '' };
   if (!decided) return { ok: false, reason: `none of ${total} candidates could be screened` };
   if (kept * 2 >= total) return { ok: false, reason: `${kept} of ${total} candidates could not be screened` };
@@ -74,13 +75,18 @@ export function openWeeklyPr(prs, source) {
   return prs.find(pr => String(pr.headRefName ?? '').startsWith(prefix)) ?? null;
 }
 
+// Whether a run's change to link-previews.json (a `git diff`) adds a cover that is our own capture (threads-publish.mjs). Its files exist
+// only in the job's temporary worktree until covers.mjs --publish has pushed them; a site's own image can be fetched again later.
+export const addsCapture = diff => /^\+\s*"capture":/m.test(String(diff));
+const previewsDiff = async () => (await run('git', ['diff', '--', 'website/src/link-previews.json'], { timeout: 30000, maxBuffer: 64 * 1024 * 1024 })).stdout;
+
 async function listOpenPrs() {
   // Every page of open pull requests, so a weekly one can never fall outside a result cap.
   const { stdout } = await run('gh', ['api', '--paginate', 'repos/{owner}/{repo}/pulls?state=open&per_page=100', '--jq', '.[] | {number, headRefName: .head.ref}'], { timeout: 120000 });
   return stdout.split('\n').filter(Boolean).map(line => JSON.parse(line));
 }
 
-export async function main(argv, { log = console.log, read = readMemory, pause = sleep, prs = listOpenPrs } = {}) {
+export async function main(argv, { log = console.log, read = readMemory, pause = sleep, prs = listOpenPrs, diff = previewsDiff } = {}) {
   const [command, ...rest] = argv, at = flag => rest[rest.indexOf(flag) + 1];
   if (command === 'memory') {
     const tries = rest.includes('--tries') ? Number(at('--tries')) : 3, wait = rest.includes('--wait') ? Number(at('--wait')) : 600;
@@ -102,7 +108,12 @@ export async function main(argv, { log = console.log, read = readMemory, pause =
     log(`No pull request this run: ${verdict.reason}, most likely Chrome or the network failing on this machine. They stay pending for the next run.`);
     return SKIP;
   }
-  console.error('Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file>');
+  if (command === 'covers' && /^\d+$/.test(rest[0] ?? '')) {
+    if (rest[0] === '0' || !addsCapture(await diff())) return 0;
+    log('No pull request this run: the pictures could not be pushed to the media repository, and a cover among them is our own capture, which would be lost with this worktree. The candidates stay pending for the next run.');
+    return SKIP;
+  }
+  console.error('Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file> | covers <publish-status>');
   return 2;
 }
 

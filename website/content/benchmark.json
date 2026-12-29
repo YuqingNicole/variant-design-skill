@@ -1,6 +1,6 @@
 {
-  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made video item is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Vimeo and Bilibili items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-07",
+  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
+  "updatedAt": "2026-12-28",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -1034,7 +1034,7 @@
       "source": "site",
       "label": "accept",
       "labelStatus": "confirmed",
-      "basis": "held in the review band by the weekly gallery run (32/45) and accepted by the owner (DADA 2026, #366)",
+      "basis": "held in the review band by the weekly gallery run (#439, 32/45) and accepted by the owner (DADA 2026, #366)",
       "labelSource": "owner 2026-11-30 (review band)",
       "candidate": {
         "id": "minimalgallery-dada-montreal-ca",
@@ -1306,7 +1306,8 @@
         "id": "1932899293314101747",
         "url": "https://x.com/jameygannon/status/1932899293314101747",
         "handle": "jameygannon",
-        "likes": 413
+        "likes": 413,
+        "photo": 3
       }
     },
     {
@@ -1322,7 +1323,8 @@
         "id": "2013232145217568987",
         "url": "https://x.com/Dari_Designs/status/2013232145217568987",
         "handle": "Dari_Designs",
-        "likes": 2183
+        "likes": 2183,
+        "photo": 2
       }
     },
     {
@@ -3273,7 +3275,2276 @@
         "id": "2011455765970653268",
         "url": "https://x.com/Dari_Designs/status/2011455765970653268",
         "handle": "Dari_Designs",
-        "likes": 1600
+        "likes": 1600,
+        "photo": 2
+      }
+    },
+    {
+      "id": "x-2121834058267156701",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (29/40) and accepted by the owner: Treasure of the Himalayas, Part One",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2121834058267156701",
+        "url": "https://x.com/ChrisGwinnLA/status/2121834058267156701",
+        "handle": "ChrisGwinnLA",
+        "likes": 819
+      }
+    },
+    {
+      "id": "x-2123029861769809962",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (29/40) and accepted by the owner: A fisherman’s story",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2123029861769809962",
+        "url": "https://x.com/Uncanny_Harry/status/2123029861769809962",
+        "handle": "Uncanny_Harry",
+        "likes": 86
+      }
+    },
+    {
+      "id": "x-2122253728745140583",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (26/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2122253728745140583",
+        "url": "https://x.com/k_matsumaru/status/2122253728745140583",
+        "handle": "k_matsumaru",
+        "likes": 1549
+      }
+    },
+    {
+      "id": "x-2129607554443468888",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (26/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2129607554443468888",
+        "url": "https://x.com/MetacoGen/status/2129607554443468888",
+        "handle": "MetacoGen",
+        "likes": 918
+      }
+    },
+    {
+      "id": "x-2121185851141144766",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (29/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2121185851141144766",
+        "url": "https://x.com/byaiden_vu/status/2121185851141144766",
+        "handle": "byaiden_vu",
+        "likes": 710
+      }
+    },
+    {
+      "id": "x-2124847007646851243",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (26/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2124847007646851243",
+        "url": "https://x.com/JoshDaws/status/2124847007646851243",
+        "handle": "JoshDaws",
+        "likes": 420
+      }
+    },
+    {
+      "id": "x-2129608459419304267",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (28/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2129608459419304267",
+        "url": "https://x.com/BGKuaci/status/2129608459419304267",
+        "handle": "BGKuaci",
+        "likes": 190
+      }
+    },
+    {
+      "id": "x-2129674921718566930",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (29/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2129674921718566930",
+        "url": "https://x.com/tunevostudios/status/2129674921718566930",
+        "handle": "tunevostudios",
+        "likes": 504
+      }
+    },
+    {
+      "id": "x-2129720703692030396",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (26/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2129720703692030396",
+        "url": "https://x.com/ChrisGwinnLA/status/2129720703692030396",
+        "handle": "ChrisGwinnLA",
+        "likes": 79
+      }
+    },
+    {
+      "id": "x-2126095530178879613",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (26/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2126095530178879613",
+        "url": "https://x.com/studio_oneroom/status/2126095530178879613",
+        "handle": "studio_oneroom",
+        "likes": 85
+      }
+    },
+    {
+      "id": "x-2125775156190777534",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (26/40) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "2125775156190777534",
+        "url": "https://x.com/PUNPUNinuhime/status/2125775156190777534",
+        "handle": "PUNPUNinuhime",
+        "likes": 75
+      }
+    },
+    {
+      "id": "site-minimalgallery-burbia-studio",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#439, 32/45) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, daily X runs 12-08 to 12-10 and the #439 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-burbia-studio",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/burbia/",
+        "link": "https://burbia.studio/",
+        "title": "Burbia"
+      }
+    },
+    {
+      "id": "x-2123595377198915877",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-10: a trailer, not a finished short (Javelina – Quest of the Shadow Realm, published by #444: 1:15 of about 25 quick shots with the title card at both ends and a synopsis that stops before the ending; #DreaminaCPP)",
+      "labelSource": "owner 2026-12-10 (takedown: trailer)",
+      "candidate": {
+        "id": "2123595377198915877",
+        "url": "https://x.com/ChrisGwinnLA/status/2123595377198915877",
+        "handle": "ChrisGwinnLA",
+        "likes": 79
+      },
+      "expected": {
+        "vetoes": [
+          "out-of-scope"
+        ]
+      }
+    },
+    {
+      "id": "x-2121868688244838855",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-10: a serial episode that does not stand alone (Ceres Heart Ep. 6: The Angel Snaps for the First Time, published by #448 after the re-screen accepted it at 30/40)",
+      "labelSource": "owner 2026-12-10 (takedown: serial episode)",
+      "candidate": {
+        "id": "2121868688244838855",
+        "url": "https://x.com/RatteSub/status/2121868688244838855",
+        "handle": "RatteSub",
+        "likes": 811
+      }
+    },
+    {
+      "id": "x-2125516971068551417",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the #448 re-screen (28/40) and rejected by the owner, no reason given: ARK∀IVE",
+      "labelSource": "owner 2026-12-10 (review band, re-screen after the video English note cap)",
+      "candidate": {
+        "id": "2125516971068551417",
+        "url": "https://x.com/k_matsumaru/status/2125516971068551417",
+        "handle": "k_matsumaru",
+        "likes": 432
+      }
+    },
+    {
+      "id": "x-2122263829946278036",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the #448 re-screen (29/40) and rejected by the owner, no reason given: The Crazy Switch",
+      "labelSource": "owner 2026-12-10 (review band, re-screen after the video English note cap)",
+      "candidate": {
+        "id": "2122263829946278036",
+        "url": "https://x.com/byaiden_vu/status/2122263829946278036",
+        "handle": "byaiden_vu",
+        "likes": 79
+      }
+    },
+    {
+      "id": "site-minimalgallery-niallhodsonphotography-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#450, 30/45) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-10 (review band, #450 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-niallhodsonphotography-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/niall-hodson/",
+        "link": "https://niallhodsonphotography.com/",
+        "title": "Niall Hodson"
+      }
+    },
+    {
+      "id": "site-csswinner-unhued-4wide-jp",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#450, 28/45) and rejected by the owner on what was captured: the capture showed only the loader and the intro, not the experience past the quality chooser",
+      "labelSource": "owner 2026-12-10 (review band, #450 gallery run)",
+      "candidate": {
+        "id": "csswinner-unhued-4wide-jp",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/unhued/19621/",
+        "link": "https://unhued.4wide.jp/en/",
+        "title": "Unhued"
+      }
+    },
+    {
+      "id": "xiaohongshu-6af818f8000000002501cced",
+      "rubric": "design",
+      "source": "xiaohongshu",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by AI design batch 5 (#460) only because the video and post are in Chinese, and published by the owner: the no-Chinese rule is for the Videos tab, design work is fine (owner 2026-12-11)",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "candidate": {
+        "id": "6af818f8000000002501cced",
+        "url": "https://www.xiaohongshu.com/explore/6af818f8000000002501cced",
+        "title": "A 3D study you walk through as a personal site",
+        "author": "Voyager"
+      }
+    },
+    {
+      "id": "xiaohongshu-6af4295a000000002b0268a9",
+      "rubric": "design",
+      "source": "xiaohongshu",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by AI design batch 5 (#460) for its mostly Chinese post text (holdChineseText), and published by the owner: the no-Chinese rule is for the Videos tab, design work is fine (owner 2026-12-11)",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "candidate": {
+        "id": "6af4295a000000002b0268a9",
+        "url": "https://www.xiaohongshu.com/explore/6af4295a000000002b0268a9",
+        "title": "AI Creative Open Day: a mixed-weight kinetic poster",
+        "author": "UntitledProject未命名计划"
+      }
+    },
+    {
+      "id": "behance-259561393",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by AI design batch 5 (#460) and rejected by the owner: the only AI evidence is an \"AI\" tool tag, which may be Adobe Illustrator: émffos reed diffuser identity",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "expected": {
+        "vetoes": [
+          "out-of-scope"
+        ]
+      },
+      "candidate": {
+        "id": "259561393",
+        "url": "https://www.behance.net/gallery/259561393/mffos-Reed-Diffuser-Brand-Identity-Packaging",
+        "title": "émffos reed diffuser identity",
+        "maker": "Julia Tretyak"
+      }
+    },
+    {
+      "id": "behance-258024125",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by AI design batch 5 (#460) and rejected by the owner: the maker says some images were made from other brands' and creators' Pinterest images whose authors could not all be traced: CHAMÉ Matcha x Yerba Mate",
+      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "expected": {
+        "vetoes": [
+          "not-original"
+        ]
+      },
+      "candidate": {
+        "id": "258024125",
+        "url": "https://www.behance.net/gallery/258024125/CHAME-Matcha-x-Yerba-Mate",
+        "title": "CHAMÉ Matcha x Yerba Mate",
+        "maker": "Renata Faustina"
+      }
+    },
+    {
+      "id": "xiaohongshu-6a5f25a400000000010000b0",
+      "rubric": "product",
+      "source": "xiaohongshu",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "6a5f25a400000000010000b0",
+        "url": "https://www.xiaohongshu.com/explore/6a5f25a400000000010000b0",
+        "title": "An app that turns small objects into creatures",
+        "author": "isChow"
+      }
+    },
+    {
+      "id": "behance-259647059",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given: TERRÉN",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259647059",
+        "url": "https://www.behance.net/gallery/259647059/TERREN-Wellness-Branding-Supplement-Package-Design",
+        "title": "TERRÉN",
+        "maker": "Adeliia Sharipova"
+      }
+    },
+    {
+      "id": "behance-258747647",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given: Yerde 3.1 AI product teaser",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258747647",
+        "url": "https://www.behance.net/gallery/258747647/Yerde-31-AI-product-teaser",
+        "title": "Yerde 3.1 AI product teaser",
+        "maker": "Kate Andrievskikh"
+      }
+    },
+    {
+      "id": "behance-257364563",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 33/45) and rejected by the owner with the whole band, no reason given: Here I Am",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "257364563",
+        "url": "https://www.behance.net/gallery/257364563/Here-I-Am",
+        "title": "Here I Am",
+        "maker": "Catherine Ashlock"
+      }
+    },
+    {
+      "id": "behance-244919381",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: AI 3D Typography",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "244919381",
+        "url": "https://www.behance.net/gallery/244919381/AI-3D-Typography",
+        "title": "AI 3D Typography",
+        "maker": "Julia Pronina"
+      }
+    },
+    {
+      "id": "behance-251531135",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: Lag BaOmer Calligraphy Collection",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "251531135",
+        "url": "https://www.behance.net/gallery/251531135/Lag-BaOmer-Calligraphy-Collection",
+        "title": "Lag BaOmer Calligraphy Collection",
+        "maker": "Sari Orange"
+      }
+    },
+    {
+      "id": "behance-258059533",
+      "rubric": "product",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: E-bikes simulator",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258059533",
+        "url": "https://www.behance.net/gallery/258059533/E-bikes-simulator",
+        "title": "E-bikes simulator",
+        "maker": "Renato Foan82"
+      }
+    },
+    {
+      "id": "behance-259608641",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: Treasures of the Cellar",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259608641",
+        "url": "https://www.behance.net/gallery/259608641/Treasures-of-the-Cellar-The-Only-Pearl-You-Need",
+        "title": "Treasures of the Cellar",
+        "maker": "Mariia Brytova"
+      }
+    },
+    {
+      "id": "behance-253064661",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 31/45) and rejected by the owner with the whole band, no reason given: I, Robot: Documented Encounter",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "253064661",
+        "url": "https://www.behance.net/gallery/253064661/I-Robot-Documented-Encounter",
+        "title": "I, Robot: Documented Encounter",
+        "maker": "Anton Kosheliuk"
+      }
+    },
+    {
+      "id": "behance-259297851",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 31/45) and rejected by the owner with the whole band, no reason given: Portfolio 26",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259297851",
+        "url": "https://www.behance.net/gallery/259297851/Portfolio-26-Designed-by-me-built-with-Claude-Code",
+        "title": "Portfolio 26",
+        "maker": "Jithin Raj P R"
+      }
+    },
+    {
+      "id": "behance-258756157",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 29/45) and rejected by the owner with the whole band, no reason given: INPULSE",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258756157",
+        "url": "https://www.behance.net/gallery/258756157/INPULSE-Editorial-Poster-Series",
+        "title": "INPULSE",
+        "maker": "Hripsime Lalayan"
+      }
+    },
+    {
+      "id": "behance-259619845",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 29/45) and rejected by the owner with the whole band, no reason given: Static Fest",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259619845",
+        "url": "https://www.behance.net/gallery/259619845/Static-Fest-A-full-campaign-in-five-days",
+        "title": "Static Fest",
+        "maker": "Bruno Trevisan"
+      }
+    },
+    {
+      "id": "behance-258966105",
+      "rubric": "product",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 28/45) and rejected by the owner with the whole band, no reason given: ONLY DND",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "258966105",
+        "url": "https://www.behance.net/gallery/258966105/ONLY-DND-Virtual-Tabletop-Campaign-Tools",
+        "title": "ONLY DND",
+        "maker": "Samet Kılıç"
+      }
+    },
+    {
+      "id": "behance-259646433",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 28/45) and rejected by the owner with the whole band, no reason given: GOAT / 2027",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "259646433",
+        "url": "https://www.behance.net/gallery/259646433/GOAT-2027-Russian-Folk-Reimagined",
+        "title": "GOAT / 2027",
+        "maker": "Екатерина Шитикова"
+      }
+    },
+    {
+      "id": "x-2130951249252294861",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 32/45) and rejected by the owner with the whole band, no reason given: Midjourney v9 engraved initials",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "2130951249252294861",
+        "url": "https://x.com/helloshinko/status/2130951249252294861",
+        "handle": "helloshinko",
+        "likes": 1
+      }
+    },
+    {
+      "id": "xiaohongshu-6a4c4216000000001700b99d",
+      "rubric": "design",
+      "source": "xiaohongshu",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of AI design batch 5 (#460, 28/45) and rejected by the owner with the whole band, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, AI design batch 5)",
+      "candidate": {
+        "id": "6a4c4216000000001700b99d",
+        "url": "https://www.xiaohongshu.com/explore/6a4c4216000000001700b99d",
+        "title": "A portfolio rebuilt with Claude Code",
+        "author": "JING."
+      }
+    },
+    {
+      "id": "x-2121436410276380752",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-11: CapCut creator-programme content (a Seedance 2.5 in CapCut plug in the post, CapCut on the account's CPP list, a CapCut Seedance watermark on every frame), published by #461 at 30/40: Where Your Name Is Sung: Hanuman Stays Behind",
+      "labelSource": "owner 2026-12-11 (takedown: creator programme)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2121436410276380752",
+        "url": "https://x.com/minstorylab01/status/2121436410276380752",
+        "handle": "minstorylab01",
+        "likes": 2077
+      }
+    },
+    {
+      "id": "x-2127976468512944466",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run (#461, 27/40) and rejected by the owner: a serial episode excerpt (Conspiracy Ep. V teaser)",
+      "labelSource": "owner 2026-12-11 (review band, #461 X run)",
+      "candidate": {
+        "id": "2127976468512944466",
+        "url": "https://x.com/Andrew_McGivern/status/2127976468512944466",
+        "handle": "Andrew_McGivern",
+        "likes": 5989
+      }
+    },
+    {
+      "id": "x-2109024841290654186",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: The Architecture of the Second Skin",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2109024841290654186",
+        "url": "https://x.com/premiumtantan/status/2109024841290654186",
+        "handle": "premiumtantan",
+        "likes": 773
+      }
+    },
+    {
+      "id": "x-2128489438338855204",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: Bahguncamag Expo",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2128489438338855204",
+        "url": "https://x.com/julianocavila/status/2128489438338855204",
+        "handle": "julianocavila",
+        "likes": 287
+      }
+    },
+    {
+      "id": "x-2120404468781171005",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: Observation Series",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2120404468781171005",
+        "url": "https://x.com/theajdesign/status/2120404468781171005",
+        "handle": "theajdesign",
+        "likes": 117
+      }
+    },
+    {
+      "id": "x-2130110174744506732",
+      "rubric": "product",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45, product rubric) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: Conversate",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2130110174744506732",
+        "url": "https://x.com/kimrebeccaa/status/2130110174744506732",
+        "handle": "kimrebeccaa",
+        "likes": 421
+      }
+    },
+    {
+      "id": "x-2124565402126868695",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: retro-futurist city",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2124565402126868695",
+        "url": "https://x.com/Pinckus102xz/status/2124565402126868695",
+        "handle": "Pinckus102xz",
+        "likes": 1655
+      }
+    },
+    {
+      "id": "x-2130421644518646191",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: 想いを捨てられ",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2130421644518646191",
+        "url": "https://x.com/bushisterine/status/2130421644518646191",
+        "handle": "bushisterine",
+        "likes": 228
+      }
+    },
+    {
+      "id": "x-2127758546511274228",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 6 (#464) over its tag: a post of rendered 3D styleframes that fit no still tag; published by the owner as one picture (the fourth) tagged Illustration: Abstract wooden chess set",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2127758546511274228",
+        "url": "https://x.com/PaulEsteves28/status/2127758546511274228",
+        "handle": "PaulEsteves28",
+        "likes": 128,
+        "photo": 4
+      }
+    },
+    {
+      "id": "x-2126548692987769318",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: heaven or hell",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2126548692987769318",
+        "url": "https://x.com/gane0wav/status/2126548692987769318",
+        "handle": "gane0wav",
+        "likes": 290
+      }
+    },
+    {
+      "id": "x-2127417160658190820",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 6 (#464) only because the batch was over its 10–15 target, and published by the owner: RADAR poster",
+      "labelSource": "owner 2026-12-11 (held accepts, design-motion batch 6)",
+      "candidate": {
+        "id": "2127417160658190820",
+        "url": "https://x.com/tdeser/status/2127417160658190820",
+        "handle": "tdeser",
+        "likes": 1475,
+        "photo": 1
+      }
+    },
+    {
+      "id": "x-2128157252410622089",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 33/45) and rejected by the owner with the whole band, no reason given: juliachaigneau",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2128157252410622089",
+        "url": "https://x.com/juliachaigneau/status/2128157252410622089",
+        "handle": "juliachaigneau",
+        "likes": 324
+      }
+    },
+    {
+      "id": "x-2125794172099498421",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 33/45) and rejected by the owner with the whole band, no reason given: Temaca333",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2125794172099498421",
+        "url": "https://x.com/Temaca333/status/2125794172099498421",
+        "handle": "Temaca333",
+        "likes": 1642
+      }
+    },
+    {
+      "id": "x-2128111944766726572",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 31/45) and rejected by the owner with the whole band, no reason given: bolteau",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2128111944766726572",
+        "url": "https://x.com/bolteau/status/2128111944766726572",
+        "handle": "bolteau",
+        "likes": 375
+      }
+    },
+    {
+      "id": "x-2084627412457845178",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 31/45, product rubric) and rejected by the owner with the whole band, no reason given: alanomrv",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "2084627412457845178",
+        "url": "https://x.com/alanomrv/status/2084627412457845178",
+        "handle": "alanomrv",
+        "likes": 263
+      }
+    },
+    {
+      "id": "behance-254653363",
+      "rubric": "design",
+      "source": "behance",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 6 (#464, 30/45; no inbox row) and rejected by the owner with the whole band, no reason given: The Power of Tape",
+      "labelSource": "owner 2026-12-11 (review band, design-motion batch 6)",
+      "candidate": {
+        "id": "254653363",
+        "url": "https://www.behance.net/gallery/254653363",
+        "title": "The Power of Tape"
+      }
+    },
+    {
+      "id": "vimeo-1231622682",
+      "rubric": "design",
+      "source": "vimeo",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held by design-motion batch 6 (#464) at 37/45 only because a platform-video entry had to be AI-made; published by the owner in Design in motion once human-made motion from video platforms was allowed there (the Videos tab stays AI only): shiritori, a Vimeo Staff Pick",
+      "labelSource": "owner 2026-12-11 (human-made platform video, design-motion batch 6)",
+      "candidate": {
+        "id": "1231622682",
+        "url": "https://vimeo.com/1231622682",
+        "title": "shiritori",
+        "author": "Hitoshi Morita"
+      }
+    },
+    {
+      "id": "site-minimalgallery-blond-cc",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#467, 33/45) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, #467 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-blond-cc",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/blond/",
+        "link": "https://blond.cc/",
+        "title": "BLOND"
+      }
+    },
+    {
+      "id": "site-minimalgallery-unfiltrdstudio-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#467, 30/45) and rejected by the owner, no reason given",
+      "labelSource": "owner 2026-12-11 (review band, #467 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-unfiltrdstudio-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/unfiltrd-studio/",
+        "link": "https://unfiltrdstudio.com/",
+        "title": "Unfiltrd Studio"
+      }
+    },
+    {
+      "id": "x-2131040106236784981",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run (#475, 29/40) and accepted by the owner, no reason given: Going, Going, Gone",
+      "labelSource": "owner 2026-12-12 (review band, #475 X run)",
+      "candidate": {
+        "id": "2131040106236784981",
+        "url": "https://x.com/fatboypink/status/2131040106236784981",
+        "handle": "fatboypink",
+        "likes": 133
+      }
+    },
+    {
+      "id": "x-2122555609719718044",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run (#475, 27/40) and rejected by the owner, no reason given: Conspiracy Ep. V: Bob Tinkerman's Origin",
+      "labelSource": "owner 2026-12-12 (review band, #475 X run)",
+      "candidate": {
+        "id": "2122555609719718044",
+        "url": "https://x.com/Andrew_McGivern/status/2122555609719718044",
+        "handle": "Andrew_McGivern",
+        "likes": 783
+      }
+    },
+    {
+      "id": "x-2122606745822564574",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run (#475, 28/40) and rejected by the owner, no reason given: Jesus Heals the Leper",
+      "labelSource": "owner 2026-12-12 (review band, #475 X run)",
+      "candidate": {
+        "id": "2122606745822564574",
+        "url": "https://x.com/byaiden_vu/status/2122606745822564574",
+        "handle": "byaiden_vu",
+        "likes": 160
+      }
+    },
+    {
+      "id": "x-2119720404960903540",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a blurry handheld phone recording of a screen, no finished design or motion piece (Spending as work hours, in the library since 2026-11-11; the 2026-12-03 re-score accepted it at 39/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2119720404960903540",
+        "url": "https://x.com/uxuisavitskiy/status/2119720404960903540",
+        "handle": "uxuisavitskiy"
+      }
+    },
+    {
+      "id": "x-2112507370496741468",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a blurry handheld phone recording of an app, filmed outdoors, posted as work in progress (\"wip core pack\") (Core Pack widgets, in the library since 2026-11-02; library score 27/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2112507370496741468",
+        "url": "https://x.com/24QWapp/status/2112507370496741468",
+        "handle": "24QWapp"
+      }
+    },
+    {
+      "id": "x-2055889315801018438",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a laptop screen filmed at an angle, washed out under a caption overlay; the site itself cannot be seen up close (Silencio: an agency site of 3D shelf products, built with Claude, in the library since 2026-12-02; library score 35/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2055889315801018438",
+        "url": "https://x.com/Oluwaphilemon1/status/2055889315801018438",
+        "handle": "Oluwaphilemon1"
+      }
+    },
+    {
+      "id": "x-2112573858754494746",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-12: a handheld phone recording of a shader experiment, not a finished piece (Procedural grass, in the library since 2026-11-02; library score 27/45)",
+      "labelSource": "owner 2026-12-12 (takedown: phone recording of a screen)",
+      "candidate": {
+        "id": "2112573858754494746",
+        "url": "https://x.com/MSchwaibold/status/2112573858754494746",
+        "handle": "MSchwaibold"
+      }
+    },
+    {
+      "id": "site-onepagelove-heygoalkeeper-in",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#483, 32/45) and accepted by the owner against the recommendation to reject, no reason given",
+      "labelSource": "owner 2026-12-13 (review band, #483 gallery run)",
+      "candidate": {
+        "id": "onepagelove-heygoalkeeper-in",
+        "source": "onepagelove",
+        "sourceName": "One Page Love",
+        "url": "https://onepagelove.com/goalkeeper",
+        "link": "https://www.heygoalkeeper.in/",
+        "title": "Goalkeeper"
+      }
+    },
+    {
+      "id": "site-minimalgallery-candelaoffice-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#479, re-screened 33/45 in #480) and rejected by the owner in #481, no reason given",
+      "labelSource": "owner 2026-12-13 (review band, #479 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-candelaoffice-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/candela-office/",
+        "link": "https://candelaoffice.com/",
+        "title": "Candela Office"
+      }
+    },
+    {
+      "id": "site-minimalgallery-francoisbach-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#487, 32/45) and rejected by the owner, as recommended, no reason given",
+      "labelSource": "owner 2026-12-14 (review band, #487 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-francoisbach-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/frank-bach/",
+        "link": "https://francoisbach.com/",
+        "title": "Frank Bach"
+      }
+    },
+    {
+      "id": "site-onepagelove-premotio-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#487, re-screened 32/45 in #488) and rejected by the owner, as recommended, no reason given",
+      "labelSource": "owner 2026-12-15 (review band, #487 gallery run)",
+      "candidate": {
+        "id": "onepagelove-premotio-com",
+        "source": "onepagelove",
+        "sourceName": "One Page Love",
+        "url": "https://onepagelove.com/premotio",
+        "link": "https://premotio.com/",
+        "title": "premotio"
+      }
+    },
+    {
+      "id": "site-minimalgallery-ryodgie-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#492, 31/45) and rejected by the owner, as recommended, no reason given",
+      "labelSource": "owner 2026-12-15 (review band, #492 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-ryodgie-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/ryodgie/",
+        "link": "https://ryodgie.com/",
+        "title": "Ryodgie"
+      }
+    },
+    {
+      "id": "x-2129914679107678536",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and published by the owner: 雪",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2129914679107678536",
+        "url": "https://x.com/_sn_design/status/2129914679107678536",
+        "handle": "_sn_design",
+        "likes": 156
+      }
+    },
+    {
+      "id": "x-2131959034467258877",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: rrrillustration",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2131959034467258877",
+        "url": "https://x.com/rrrillustration/status/2131959034467258877",
+        "handle": "rrrillustration",
+        "likes": 146
+      }
+    },
+    {
+      "id": "x-2127038514546307511",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: DmxUe582154",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2127038514546307511",
+        "url": "https://x.com/DmxUe582154/status/2127038514546307511",
+        "handle": "DmxUe582154",
+        "likes": 72
+      }
+    },
+    {
+      "id": "x-2127590316366876727",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: jaimederringer",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2127590316366876727",
+        "url": "https://x.com/jaimederringer/status/2127590316366876727",
+        "handle": "jaimederringer",
+        "likes": 112
+      }
+    },
+    {
+      "id": "x-2128884929346044129",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (34/45) by design-motion batch 9 (#494) only because the batch reached its 10–15 target, and rejected by the owner, no reason given: zahrigani",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2128884929346044129",
+        "url": "https://x.com/zahrigani/status/2128884929346044129",
+        "handle": "zahrigani",
+        "likes": 58
+      }
+    },
+    {
+      "id": "x-2131332460000550926",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 9 (#494) because the gallery shows fashion portraits of real models the maker did not shoot, and rejected by the owner: CorentinBerndu",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 9)",
+      "candidate": {
+        "id": "2131332460000550926",
+        "url": "https://x.com/CorentinBerndu/status/2131332460000550926",
+        "handle": "CorentinBerndu",
+        "likes": 131
+      }
+    },
+    {
+      "id": "x-2131710655728103815",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 33/45) and rejected by the owner with the whole band, no reason given: DesignTwoday",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2131710655728103815",
+        "url": "https://x.com/DesignTwoday/status/2131710655728103815",
+        "handle": "DesignTwoday",
+        "likes": 208
+      }
+    },
+    {
+      "id": "x-2126709254002561379",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 32/45) and rejected by the owner with the whole band, no reason given: rronberishagrit",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2126709254002561379",
+        "url": "https://x.com/rronberishagrit/status/2126709254002561379",
+        "handle": "rronberishagrit",
+        "likes": 136
+      }
+    },
+    {
+      "id": "x-2130313297069326617",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 32/45) and rejected by the owner with the whole band, no reason given: Kezzardrix",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2130313297069326617",
+        "url": "https://x.com/Kezzardrix/status/2130313297069326617",
+        "handle": "Kezzardrix",
+        "likes": 91
+      }
+    },
+    {
+      "id": "x-2129228550603415645",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 31/45) and rejected by the owner with the whole band, no reason given: haojihaojigo",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2129228550603415645",
+        "url": "https://x.com/haojihaojigo/status/2129228550603415645",
+        "handle": "haojihaojigo",
+        "likes": 1627
+      }
+    },
+    {
+      "id": "x-2129878600732070104",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 31/45) and rejected by the owner with the whole band, no reason given: yu1dot",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2129878600732070104",
+        "url": "https://x.com/yu1dot/status/2129878600732070104",
+        "handle": "yu1dot",
+        "likes": 748
+      }
+    },
+    {
+      "id": "x-2125820055070102009",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 30/45) and rejected by the owner with the whole band, no reason given: Harzdzn",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2125820055070102009",
+        "url": "https://x.com/Harzdzn/status/2125820055070102009",
+        "handle": "Harzdzn",
+        "likes": 1090
+      }
+    },
+    {
+      "id": "x-2128875806063739121",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 30/45) and rejected by the owner with the whole band, no reason given: generativelight",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2128875806063739121",
+        "url": "https://x.com/generativelight/status/2128875806063739121",
+        "handle": "generativelight",
+        "likes": 201
+      }
+    },
+    {
+      "id": "x-2126247596008362159",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 29/45 on the product rubric) and rejected by the owner with the whole band, no reason given: uixamjad",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2126247596008362159",
+        "url": "https://x.com/uixamjad/status/2126247596008362159",
+        "handle": "uixamjad",
+        "likes": 159
+      }
+    },
+    {
+      "id": "x-2128480196550676613",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band of design-motion batch 9 (#494, 29/45) and rejected by the owner with the whole band, no reason given: junkiyoshi",
+      "labelSource": "owner 2026-12-16 (review band, design-motion batch 9)",
+      "candidate": {
+        "id": "2128480196550676613",
+        "url": "https://x.com/junkiyoshi/status/2128480196550676613",
+        "handle": "junkiyoshi",
+        "likes": 63
+      }
+    },
+    {
+      "id": "x-2130256073059955014",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and published by the owner: 煮るヴァーナ",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2130256073059955014",
+        "url": "https://x.com/pocadama_poca/status/2130256073059955014",
+        "handle": "pocadama_poca",
+        "likes": 144
+      }
+    },
+    {
+      "id": "x-2130235761719161146",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (36/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and published by the owner: 恍惚",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2130235761719161146",
+        "url": "https://x.com/nishi024_/status/2130235761719161146",
+        "handle": "nishi024_",
+        "likes": 47
+      }
+    },
+    {
+      "id": "x-2131706048168046900",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended (a common fintech flow, originality 3): desdivj",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2131706048168046900",
+        "url": "https://x.com/desdivj/status/2131706048168046900",
+        "handle": "desdivj",
+        "likes": 644
+      }
+    },
+    {
+      "id": "x-2130510926906552545",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended (a familiar shared-element pattern, originality 3): its_sasikanth",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2130510926906552545",
+        "url": "https://x.com/its_sasikanth/status/2130510926906552545",
+        "handle": "its_sasikanth",
+        "likes": 119
+      }
+    },
+    {
+      "id": "x-2129444346395021759",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended, no reason given: XAFODIAN",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2129444346395021759",
+        "url": "https://x.com/XAFODIAN/status/2129444346395021759",
+        "handle": "XAFODIAN",
+        "likes": 109
+      }
+    },
+    {
+      "id": "x-2132115432505323747",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held at an accept score (35/45) by design-motion batch 10 (#497) only because the batch reached its 10–15 target, and rejected by the owner as recommended (a game UI with a crowded HUD, hierarchy 3): ichika_czn",
+      "labelSource": "owner 2026-12-16 (held accepts, design-motion batch 10)",
+      "candidate": {
+        "id": "2132115432505323747",
+        "url": "https://x.com/ichika_czn/status/2132115432505323747",
+        "handle": "ichika_czn",
+        "likes": 1065
+      }
+    },
+    {
+      "id": "x-2131776178218561556",
+      "rubric": "product",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published by design-motion batch 10 (#497) at an accept score (35/45) and taken back by the owner before merge: a model output showcase (the post names the model), not the maker's own design craft: matteodotsui",
+      "labelSource": "owner 2026-12-16 (takedown, design-motion batch 10)",
+      "candidate": {
+        "id": "2131776178218561556",
+        "url": "https://x.com/matteodotsui/status/2131776178218561556",
+        "handle": "matteodotsui",
+        "likes": 12947
+      }
+    },
+    {
+      "id": "site-minimalgallery-julierichoz-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#496, 29/45) and rejected by the owner, as recommended: common patterns, no memorable idea",
+      "labelSource": "owner 2026-12-16 (review band, #496 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-julierichoz-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/julie-richoz/",
+        "link": "https://julierichoz.com/",
+        "title": "Julie Richoz"
+      }
+    },
+    {
+      "id": "site-mindsparkle-equinox-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#496, 31/45) and rejected by the owner, as recommended: common patterns, no memorable idea",
+      "labelSource": "owner 2026-12-16 (review band, #496 gallery run)",
+      "candidate": {
+        "id": "mindsparkle-equinox-com",
+        "source": "mindsparkle",
+        "sourceName": "Mindsparkle Mag",
+        "url": "https://mindsparklemag.com/website/equinox",
+        "link": "https://www.equinox.com/",
+        "title": "Equinox"
+      }
+    },
+    {
+      "id": "x-2119812756052549951",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: behind-the-scenes phone footage of the process: a pencil sketch on paper, then an iPad and a laptop screen filmed at an angle, before the finished poster, filmed footage rather than the work's own output (Hunger Games poster process, in the library since 2026-11-13; library score 37/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2119812756052549951",
+        "url": "https://x.com/JamesJeanArt/status/2119812756052549951",
+        "handle": "JamesJeanArt"
+      }
+    },
+    {
+      "id": "x-2115772638316339220",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: the maker filmed in his room holding up and tilting a printed lenticular poster, filmed footage rather than the work's own output (Lenticular gradient poster, in the library since 2026-11-13; library score 35/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "calibration": true,
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2115772638316339220",
+        "url": "https://x.com/posterlad/status/2115772638316339220",
+        "handle": "posterlad"
+      }
+    },
+    {
+      "id": "x-2113621316821733613",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: a handheld phone video of a printed lenticular card tilted in front of a houseplant, filmed footage rather than the work's own output (Lenticular illustrated card with a figure that moves on tilt, in the library since 2026-11-19; library score 28/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2113621316821733613",
+        "url": "https://x.com/touhubook/status/2113621316821733613",
+        "handle": "touhubook"
+      }
+    },
+    {
+      "id": "x-2111786398437314726",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: hands flipping a printed zine on a desk, filmed with a phone, filmed footage rather than the work's own output (Blue cat zine, in the library since 2026-11-13; library score 36/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2111786398437314726",
+        "url": "https://x.com/yone_ru/status/2111786398437314726",
+        "handle": "yone_ru"
+      }
+    },
+    {
+      "id": "x-2129500831213130101",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-16: hands flipping a printed artbook, filmed handheld with a phone, filmed footage rather than the work's own output (天使たちの白い箱庭, in the library since 2026-12-12; library score 40/45)",
+      "labelSource": "owner 2026-12-16 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2129500831213130101",
+        "url": "https://x.com/aosorayuri24/status/2129500831213130101",
+        "handle": "aosorayuri24"
+      }
+    },
+    {
+      "id": "x-2112572046505087424",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: a phone filmed on a desk while a hand moves a magnet over it, filmed footage rather than the work's own output (Magnetic UI, in the library since 2026-11-02; library score 34/45; kept by the owner on 2026-12-12 (#477), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2112572046505087424",
+        "url": "https://x.com/Jakubantalik/status/2112572046505087424",
+        "handle": "Jakubantalik"
+      }
+    },
+    {
+      "id": "x-2118294715326214540",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: hands flipping printed spiral-bound zines, filmed with a phone, filmed footage rather than the work's own output (Meylin Land freestyle collage ZINE, spiral-bound, in the library since 2026-11-19; library score 31/45; kept by the owner on 2026-12-12 (#477), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2118294715326214540",
+        "url": "https://x.com/meylin_room/status/2118294715326214540",
+        "handle": "meylin_room"
+      }
+    },
+    {
+      "id": "x-2114332745946235004",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: a handheld phone flip-through of a printed fan magazine, filmed footage rather than the work's own output (Fresh 'n Fits physical fan zine flip-through, in the library since 2026-11-19; library score 30/45; kept by the owner on 2026-12-12 (#477), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2114332745946235004",
+        "url": "https://x.com/freshnfits/status/2114332745946235004",
+        "handle": "freshnfits"
+      }
+    },
+    {
+      "id": "x-2112066426060366332",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: a hand holding the printed box up in a strawberry greenhouse, filmed with a phone, filmed footage rather than the work's own output (Amaou strawberry box with retro bunny mascot, in the library since 2026-12-11; library score 36/45; accepted by the owner on 2026-12-11 (design-motion batch 7), now reversed under the filmed-footage rule)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2112066426060366332",
+        "url": "https://x.com/____foxy____/status/2112066426060366332",
+        "handle": "____foxy____"
+      }
+    },
+    {
+      "id": "x-2132344517202530729",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "owner takedown 2026-12-17, from the filmed-video audit's unsure list: camera footage of a real clothespin kanji hung outdoors in the wind, filmed footage rather than the work's own output (洗濯バサミ漢字「嵐」, in the library since 2026-12-16; library score 40/45)",
+      "labelSource": "owner 2026-12-17 (takedown: filmed footage)",
+      "expected": {
+        "vetoes": [
+          "filmed"
+        ]
+      },
+      "candidate": {
+        "id": "2132344517202530729",
+        "url": "https://x.com/okaphotoart/status/2132344517202530729",
+        "handle": "okaphotoart"
+      }
+    },
+    {
+      "id": "x-2130531821628924233",
+      "rubric": "design",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "kept by the owner 2026-12-17 after the filmed-video audit listed it as unsure: a clean walkthrough of a lobby LED column whose content is the work, not handheld footage (BayCurrent office Monolith and Infoboard; library score 36/45)",
+      "labelSource": "owner 2026-12-17 (filmed-video audit: kept)",
+      "candidate": {
+        "id": "2130531821628924233",
+        "url": "https://x.com/daijimachine/status/2130531821628924233",
+        "handle": "daijimachine"
+      }
+    },
+    {
+      "id": "x-2133323415692198053",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "published by the daily X run of 2026-12-18 (#500, 31/40) and taken down by the owner: a tool campaign post (@capcutapp_jp, #CapCutAllinOne) — promo, not the maker's own short (Kashiko Goes to the Office in Mum's Place)",
+      "labelSource": "owner 2026-12-21 (takedown: tool campaign)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2133323415692198053",
+        "url": "https://x.com/Kashiko_AIart/status/2133323415692198053",
+        "handle": "Kashiko_AIart",
+        "likes": 555
+      }
+    },
+    {
+      "id": "x-2133274107894530121",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-18 (#500, 28/40) and rejected by the owner, no reason given: He Did Not Sign Up for This: Monster Show Getaway",
+      "labelSource": "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)",
+      "candidate": {
+        "id": "2133274107894530121",
+        "url": "https://x.com/MetacoGen/status/2133274107894530121",
+        "handle": "MetacoGen",
+        "likes": 288
+      }
+    },
+    {
+      "id": "x-2127877902762975603",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-18 (#500, 29/40) and rejected by the owner, no reason given: New Heroes Ep. 8: A Kind Gift",
+      "labelSource": "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)",
+      "candidate": {
+        "id": "2127877902762975603",
+        "url": "https://x.com/hero_you__key/status/2127877902762975603",
+        "handle": "hero_you__key",
+        "likes": 258
+      }
+    },
+    {
+      "id": "x-2133239133057515954",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-18 (#500, 26/40) and rejected by the owner, no reason given: Best Friend's Betrayal at the Wedding, Episode 2",
+      "labelSource": "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)",
+      "candidate": {
+        "id": "2133239133057515954",
+        "url": "https://x.com/__Ozioma/status/2133239133057515954",
+        "handle": "__Ozioma",
+        "likes": 317
+      }
+    },
+    {
+      "id": "site-siiimple-vale-rocks",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#501, 33/45) and rejected by the owner, no reason given: Vale.Rocks",
+      "labelSource": "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)",
+      "candidate": {
+        "id": "siiimple-vale-rocks",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/vale-rocks/",
+        "link": "https://vale.rocks/",
+        "title": "Vale.Rocks"
+      }
+    },
+    {
+      "id": "site-minimalgallery-nickfouquet-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#501, 32/45) and rejected by the owner, no reason given: Nick Fouquet",
+      "labelSource": "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)",
+      "candidate": {
+        "id": "minimalgallery-nickfouquet-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/nick-fouquet/",
+        "link": "https://nickfouquet.com/",
+        "title": "Nick Fouquet"
+      }
+    },
+    {
+      "id": "site-csswinner-format-3-co",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#503, 30/45) and rejected by the owner, no reason given: Format-3",
+      "labelSource": "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)",
+      "candidate": {
+        "id": "csswinner-format-3-co",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/format-3/19640/",
+        "link": "https://format-3.co/",
+        "title": "Format-3"
+      }
+    },
+    {
+      "id": "site-csswinner-the-hapax-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#503, 29/45) and rejected by the owner, no reason given: The Hapax",
+      "labelSource": "owner 2026-12-21 (review band, #500 daily X run and the #501/#503 gallery runs)",
+      "candidate": {
+        "id": "csswinner-the-hapax-com",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/the-hapax/19637/",
+        "link": "https://the-hapax.com/en/",
+        "title": "The Hapax"
+      }
+    },
+    {
+      "id": "site-siiimple-meyers-dk",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "re-screened with its cookie banner accepted (#504, 33/45), held in the review band and rejected by the owner, no reason given: Meyers",
+      "labelSource": "owner 2026-12-24 (review band, #504, #508, #510 and #514)",
+      "candidate": {
+        "id": "siiimple-meyers-dk",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/meyers/",
+        "link": "https://meyers.dk/",
+        "title": "Meyers"
+      }
+    },
+    {
+      "id": "x-2131690534293090616",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "above the line in design and motion batch 11 (#508, 35/45), held and rejected by the owner: the same word and rotating-lettering trick (「勘違い」) as the accepted @rasen1541R piece",
+      "labelSource": "owner 2026-12-24 (review band, #504, #508, #510 and #514)",
+      "candidate": {
+        "id": "2131690534293090616",
+        "url": "https://x.com/hinoki_kikiki/status/2131690534293090616",
+        "handle": "hinoki_kikiki",
+        "likes": 63
+      }
+    },
+    {
+      "id": "x-2132058252347384242",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "above the line in design and motion batch 11 (#508, 34/45), held and rejected by the owner: the maker marks it as work in progress (Sanrok Sans)",
+      "labelSource": "owner 2026-12-24 (review band, #504, #508, #510 and #514)",
+      "candidate": {
+        "id": "2132058252347384242",
+        "url": "https://x.com/michaelmicasso/status/2132058252347384242",
+        "handle": "michaelmicasso",
+        "likes": 215
+      }
+    },
+    {
+      "id": "site-siiimple-thismanslife-co-uk",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#510, 33/45) and accepted by the owner, no reason given: This Man's Life /archive",
+      "labelSource": "owner 2026-12-24 (review band, #504, #508, #510 and #514)",
+      "candidate": {
+        "id": "siiimple-thismanslife-co-uk",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/this-mans-life-archive/",
+        "link": "https://www.thismanslife.co.uk/archive/",
+        "title": "This Man’s Life Archive"
+      }
+    },
+    {
+      "id": "site-minimalgallery-marioalcala-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#510, 27/45) and rejected by the owner, no reason given: Mario Alcalá",
+      "labelSource": "owner 2026-12-24 (review band, #504, #508, #510 and #514)",
+      "candidate": {
+        "id": "minimalgallery-marioalcala-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/mario-alcala/",
+        "link": "https://marioalcala.com/",
+        "title": "Mario Alcalá"
+      }
+    },
+    {
+      "id": "site-csswinner-allhero-co-jp",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the weekly gallery run (#514, 31/45) and rejected by the owner, no reason given: Stratejinji",
+      "labelSource": "owner 2026-12-24 (review band, #504, #508, #510 and #514)",
+      "candidate": {
+        "id": "csswinner-allhero-co-jp",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/stratejinji/19655/",
+        "link": "https://allhero.co.jp/consulting-lp/",
+        "title": "Stratejinji"
+      }
+    },
+    {
+      "id": "site-csswinner-one-humanisedigital-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 28/45) and rejected by the owner, no reason given: One. by Humanise Digital",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "csswinner-one-humanisedigital-com",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/one-by-humanise-digital/19648/",
+        "link": "https://one.humanisedigital.com/",
+        "title": "One. by Humanise Digital"
+      }
+    },
+    {
+      "id": "site-minimalgallery-tommu-services",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 32/45) and rejected by the owner, no reason given: Tom Mussak",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-tommu-services",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/tom-mussak/",
+        "link": "https://tommu.services/",
+        "title": "Tom Mussak"
+      }
+    },
+    {
+      "id": "site-mindsparkle-greenlock-io",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 29/45) and rejected by the owner, no reason given: Greenlock",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "mindsparkle-greenlock-io",
+        "source": "mindsparkle",
+        "sourceName": "Mindsparkle Mag",
+        "url": "https://mindsparklemag.com/website/greenlock",
+        "link": "https://www.greenlock.io/",
+        "title": "Greenlock"
+      }
+    },
+    {
+      "id": "site-minimalgallery-hibrido-co",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 33/45) and rejected by the owner, no reason given: Híbrido",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-hibrido-co",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/hibrido/",
+        "link": "https://hibrido.co/",
+        "title": "Híbrido"
+      }
+    },
+    {
+      "id": "site-minimalgallery-filip-fyi",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band by the gallery run (#516, 33/45) and rejected by the owner, no reason given: Filip Zrnzević",
+      "labelSource": "owner 2026-12-25 (review band, #516 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-filip-fyi",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/filip-zrnzevic/",
+        "link": "https://filip.fyi/",
+        "title": "Filip Zrnzević"
+      }
+    },
+    {
+      "id": "site-csswinner-shiki-v2-4cs-ad-co-jp",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band after its re-capture in #517 (33/45) and rejected by the owner, no reason given: SHIKI",
+      "labelSource": "owner 2026-12-26 (review band, #517 re-capture)",
+      "candidate": {
+        "id": "csswinner-shiki-v2-4cs-ad-co-jp",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/shiki-4cs-ad-portfolio/19658/",
+        "link": "https://shiki-v2.4cs-ad.co.jp/",
+        "title": "SHIKI - 4C's AD Portfolio"
+      }
+    },
+    {
+      "id": "site-siiimple-pierre-io",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held in the review band after its re-capture in #517 (29/45) and rejected by the owner, no reason given: Pierre",
+      "labelSource": "owner 2026-12-26 (review band, #517 re-capture)",
+      "candidate": {
+        "id": "siiimple-pierre-io",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/pierre/",
+        "link": "https://pierre.io/",
+        "title": "Pierre"
+      }
+    },
+    {
+      "id": "x-2131110226674016677",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-14 (25/40), below the reject line since #519, and rejected by the owner: Go Harder: an underdog boxer's grind",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2131110226674016677",
+        "url": "https://x.com/byaiden_vu/status/2131110226674016677",
+        "handle": "byaiden_vu",
+        "likes": 75
+      }
+    },
+    {
+      "id": "x-2131950906929541572",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-14 (26/40), below the reject line since #519, and rejected by the owner: GHOSTLINE Episode 1",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2131950906929541572",
+        "url": "https://x.com/MiraMusic_AI/status/2131950906929541572",
+        "handle": "MiraMusic_AI",
+        "likes": 441
+      }
+    },
+    {
+      "id": "x-2132159777975292329",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the daily X run of 2026-12-14 (27/40), below the reject line since #519, and rejected by the owner: NOOK: The Raccoon Boss Deal",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2132159777975292329",
+        "url": "https://x.com/MetacoGen/status/2132159777975292329",
+        "handle": "MetacoGen",
+        "likes": 63
+      }
+    },
+    {
+      "id": "x-2129009812599939127",
+      "rubric": "design",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by design and motion batch 8 (#478) (31/45), below the reject line since #519, and rejected by the owner: Procedural IK house centipede",
+      "labelSource": "owner 2026-12-26 (review band, held under the old thresholds)",
+      "candidate": {
+        "id": "2129009812599939127",
+        "url": "https://x.com/KarimBeyrouti/status/2129009812599939127",
+        "handle": "KarimBeyrouti",
+        "likes": 485
+      }
+    },
+    {
+      "id": "site-csswinner-lemma-studio",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-26 (33/45) and accepted by the owner, although the model and the bot leaned reject: Le:mma Studio",
+      "labelSource": "owner 2026-12-26 (review band, #525 gallery run)",
+      "candidate": {
+        "id": "csswinner-lemma-studio",
+        "source": "csswinner",
+        "sourceName": "CSS Winner",
+        "url": "https://www.csswinner.com/details/lemma-studio/19659/",
+        "link": "https://lemma.studio/",
+        "title": "Le:mma Studio"
+      }
+    },
+    {
+      "id": "site-siiimple-britbennett-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-26 (32/45) and rejected by the owner: Brit Bennett",
+      "labelSource": "owner 2026-12-26 (review band, #525 gallery run)",
+      "candidate": {
+        "id": "siiimple-britbennett-com",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/brit-bennett/",
+        "link": "https://britbennett.com/",
+        "title": "Brit Bennett"
+      }
+    },
+    {
+      "id": "x-2130076238933016597",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the re-screen of the 403 week (#526, 31/40) and rejected by the owner: promo: tool logo or model praise (A Rusty Robot Plays the City Back at Night: a large Higgsfield logo)",
+      "labelSource": "owner 2026-12-26 (review band, #526 re-screen)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2130076238933016597",
+        "url": "https://x.com/PUNPUNinuhime/status/2130076238933016597",
+        "handle": "PUNPUNinuhime",
+        "likes": 58
+      }
+    },
+    {
+      "id": "x-2133865728541417887",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the re-screen of the 403 week (#526, 31/40) and rejected by the owner: promo: tool logo or model praise (9 Lives: A Cat Knight's Charge: the post praises GPT 6.3 Astra and Runway)",
+      "labelSource": "owner 2026-12-26 (review band, #526 re-screen)",
+      "expected": {
+        "vetoes": [
+          "promo"
+        ]
+      },
+      "candidate": {
+        "id": "2133865728541417887",
+        "url": "https://x.com/LucBerkefeld/status/2133865728541417887",
+        "handle": "LucBerkefeld",
+        "likes": 514
+      }
+    },
+    {
+      "id": "x-2135751836220944736",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-27 (#533, 30/40) and rejected by the owner: Ending unclear; reads as a style-contrast sketch rather than a finished piece. (Fox Farmer vs. Anime Showdown)",
+      "labelSource": "owner 2026-12-27 (review band, #533 weekly X run)",
+      "candidate": {
+        "id": "2135751836220944736",
+        "url": "https://x.com/iiamjeph/status/2135751836220944736",
+        "handle": "iiamjeph",
+        "likes": 11453
+      }
+    },
+    {
+      "id": "x-2136332723472007543",
+      "rubric": "video",
+      "source": "x",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 31/40) and accepted by the owner (Seat Battle: Dog Princess vs the Class Rep)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2136332723472007543",
+        "url": "https://x.com/PUNPUNinuhime/status/2136332723472007543",
+        "handle": "PUNPUNinuhime",
+        "likes": 57
+      }
+    },
+    {
+      "id": "x-2137237051431104969",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 30/40) and rejected by the owner: A scene from a running series; the ending cannot be seen. (NOOK: A Crush in Mid-Mission)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2137237051431104969",
+        "url": "https://x.com/MetacoGen/status/2137237051431104969",
+        "handle": "MetacoGen",
+        "likes": 265
+      }
+    },
+    {
+      "id": "x-2134889094891307146",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 31/40) and rejected by the owner: Well-worn joke, and the bed and nightwear scenes lean suggestive, which the owner does not want. (Cheating Misunderstanding)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2134889094891307146",
+        "url": "https://x.com/bigoma_x/status/2134889094891307146",
+        "handle": "bigoma_x",
+        "likes": 2945
+      }
+    },
+    {
+      "id": "x-2136774468597059964",
+      "rubric": "video",
+      "source": "x",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the weekly X run of 2026-12-28 (#548, 29/40) and rejected by the owner: Familiar samurai duel with no twist. (Little One, Why Do You Stand?)",
+      "labelSource": "owner 2026-12-28 (review band, #548 weekly X run)",
+      "candidate": {
+        "id": "2136774468597059964",
+        "url": "https://x.com/The_3spy_Studio/status/2136774468597059964",
+        "handle": "The_3spy_Studio",
+        "likes": 351
+      }
+    },
+    {
+      "id": "site-siiimple-folkkombucha-dk",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-28 (#552, 33/45) and accepted by the owner: a complete brand language (hairline grid, one blue ink, label-style type); the main deduction was a third-party \"Join rewards\" pill covering the logo, which is a widget, not the design. (Folk Kombucha)",
+      "labelSource": "owner 2026-12-28 (review band, #552 gallery run)",
+      "candidate": {
+        "id": "siiimple-folkkombucha-dk",
+        "source": "siiimple",
+        "sourceName": "Siiimple",
+        "url": "https://siiimple.com/folk-kombucha/",
+        "link": "https://www.folkkombucha.dk/",
+        "title": "Folk Kombucha"
+      }
+    },
+    {
+      "id": "site-onepagelove-andikadevs-space",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-28 (#552, 33/45) and rejected by the owner: a familiar developer portfolio (cut-out portrait over a giant name) with no work shown in the first three screens. (Andika Dwi Saputra)",
+      "labelSource": "owner 2026-12-28 (review band, #552 gallery run)",
+      "candidate": {
+        "id": "onepagelove-andikadevs-space",
+        "source": "onepagelove",
+        "sourceName": "One Page Love",
+        "url": "https://onepagelove.com/andika-dwi-saputra",
+        "link": "https://andikadevs.space/",
+        "title": "Andika Dwi Saputra"
+      }
+    },
+    {
+      "id": "site-minimalgallery-figaro-work",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-29 (#561, 33/45) and accepted by the owner: the whole reel rides one large arc, a clear, memorable device. (FIGARO)",
+      "labelSource": "owner 2026-12-29 (review band, #561 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-figaro-work",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/figaro/",
+        "link": "https://figaro.work/",
+        "title": "FIGARO"
+      }
+    },
+    {
+      "id": "site-onepagelove-lorenzodossi-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-29 (#561, 32/45) and rejected by the owner: a familiar white minimalist portfolio. (Lorenzo Dossi)",
+      "labelSource": "owner 2026-12-29 (review band, #561 gallery run)",
+      "candidate": {
+        "id": "onepagelove-lorenzodossi-com",
+        "source": "onepagelove",
+        "sourceName": "One Page Love",
+        "url": "https://onepagelove.com/lorenzo-dossi",
+        "link": "https://www.lorenzodossi.com/",
+        "title": "Lorenzo Dossi"
       }
     }
   ]

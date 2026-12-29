@@ -1,5 +1,7 @@
+@layer page {
 /* Call-to-action pair shared by content pages such as /sponsor. The primary is the paper's outlined pill (atmosphere.css draws
    it); the secondary is a text link. Neither fills with ink at rest. */
 .home-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .home-actions a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;text-decoration:none;font-size:16px}
 .content-page .home-actions .home-action-secondary{color:var(--site-ink)}
+}

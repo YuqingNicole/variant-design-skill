@@ -1,3 +1,4 @@
+@layer lab {
 /* Canvas uses the site's shared paper palette, type, spacing and radii (design-system.md §12.14). */
 .lc-app{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;min-width:0;color:var(--site-ink);background:var(--site-paper);font:400 16px/1.6 var(--font-serif);font-synthesis:none;caret-color:var(--site-ink);accent-color:var(--site-ink)}
 .lc-app *{box-sizing:border-box}
@@ -187,3 +188,41 @@
 @media(max-width:650px){.lc-onboarding,.lc-comparison{width:calc(100% - 32px);padding-block:40px 64px}.lc-onboarding h1,.lc-section-heading h1,.lc-library>h2,.lc-delivery>h2{font-size:32px}.lc-onboarding .lc-import{display:flex;margin-left:0;min-height:44px}.lc-section-heading{margin-bottom:32px}.lc-brand b{font-size:24px}.lc-modal{max-height:92dvh}.lc-preview-tabs{gap:16px}.lc-variation-cards{gap:32px}.lc-fan{gap:16px}.lc-fan figcaption{gap:8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.lc-app *{transition:none!important;scroll-behavior:auto!important}}
 .lc-intro>small+.lc-import{margin-left:0}
+
+/* The paper layer for .lc-app, moved from atmosphere.css (2026-12-14) so this page's sheet carries it. It sits after this sheet's
+   own rules, where atmosphere.css used to load, so the same rules win as when every page loaded every sheet. */
+html:has(.lc-app){background:#f6f3ec}
+html:has(.lc-app) body{background:transparent}
+.lc-app{--glass:var(--site-paper);--hair:var(--site-line);--card-g:var(--site-surface);--radius-card:4px;--radius-panel:6px;--radius-control:6px;
+ min-height:100vh;background:var(--site-paper)}
+.lc-app select{appearance:none;-webkit-appearance:none;cursor:pointer;color:var(--site-ink);
+ background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px;
+ border:1px solid var(--site-line);padding-right:40px;transition:border-color var(--dur-fast) var(--ease-out)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .lc-app select:hover{border-color:var(--site-ink)}
+}
+@supports (appearance:base-select){
+ .lc-app select,.lc-app select::picker(select){appearance:base-select}
+ .lc-app select{background-image:none;padding-right:var(--space-3);align-items:center;gap:var(--space-2)}
+ .lc-app select::picker-icon{content:"";flex:none;width:12px;height:8px;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235a5852' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:none}
+ .lc-app select::picker(select){margin-top:6px;padding:6px;border:1px solid var(--site-line);border-radius:6px;background:var(--site-paper)}
+ .lc-app select option{padding:8px 12px;border-radius:4px;color:var(--site-ink)}
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .lc-app select option:hover{background:var(--site-surface)}
+ }
+ .lc-app select option:checked{background:var(--site-surface);font-weight:500}
+ .lc-app select option::checkmark{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .lc-app select{transition:none}
+}
+@media(prefers-color-scheme:dark){
+ html:has(.lc-app){color-scheme:dark;background:#141518}
+ .lc-app{--site-paper:#141518;--site-surface:#1e1f23;--site-surface-2:#26272c;--site-card:#1a1b1f;--site-ink:#ece9e1;--site-muted:#a4a29b;--site-on-ink:#141518;--site-hot:#ff8a8a;--site-on-hot:#14161a;--site-line:rgba(236,233,225,.16);--site-accent:#222327;--site-wash:#2a2b30;--site-scrim:rgba(0,0,0,.6);--fill-1:rgba(26,27,31,.9);--fill-2:rgba(26,27,31,.72);--fill-3:rgba(236,233,225,.06);--fill-4:rgba(236,233,225,.03);--edge:var(--site-line)}
+ .lc-app select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
+ @supports (appearance:base-select){
+  .lc-app select{background-image:none}
+  .lc-app select::picker-icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a4a29b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E")}
+ }
+}
+}

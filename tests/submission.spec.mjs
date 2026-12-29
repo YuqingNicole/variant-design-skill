@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createServer} from 'vite';
 import {model} from '../website/scripts/reference-records.mjs';
+import {articlesPlugin} from '../website/scripts/articles-split.mjs';
 import {inspirationPlugin} from '../website/scripts/inspiration-split.mjs';
 import {draft,editorial} from '../website/scripts/submission-fixtures.mjs';
 const pixel=fs.readFileSync(new URL('./fixtures/inspiration-image.png',import.meta.url));
@@ -10,9 +11,9 @@ const fixtureDir=path.resolve('.submission-site');
 let server,base;
 test.beforeAll(async()=>{const dir=fixtureDir;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(path.join(dir,'src'),{recursive:true});fs.cpSync('../website/src',path.join(dir,'src'),{recursive:true});const modules=path.join(dir,'node_modules');if(!fs.existsSync(modules))fs.symlinkSync(path.resolve('../website/node_modules'),modules,'dir');
  const reviewed=(kind,id,complete=true)=>model.reviewSubmission(draft(kind),editorial(id,complete),'2099-01-01T00:00:00Z');const removed=model.withdrawReference(reviewed('image','removed-author-work'),{date:'2026-11-04',reason:{zh:'测试作者撤回',en:'Test author withdrew permission'}});fs.writeFileSync(path.join(dir,'src/authorized-references.json'),JSON.stringify([reviewed('image','authorized-image'),reviewed('video','authorized-video'),reviewed('image','draft-english',false),removed]));
- fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {GuidesPage} from './src/GuidesPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname);createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{p.route.startsWith('/guides')?<GuidesPage slug={p.route==='/guides'?undefined:p.route.slice(8)}/>:<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>}</LocaleProvider>);`);
+ fs.writeFileSync(path.join(dir,'index.html'),'<html><head><meta name="description" content="Fixture"></head><body style="margin:0"><div id="root"></div><script type="module" src="/main.tsx"></script></body></html>');fs.writeFileSync(path.join(dir,'main.tsx'),`import {createRoot} from 'react-dom/client';import './src/site-styles';import {InspirationPage} from './src/InspirationPage';import {guidesPage} from './src/GuidesPage';import {LocaleProvider} from './src/i18n/LocaleProvider';import {parseLocale} from './src/i18n/locale-route';const p=parseLocale(location.pathname),guide=p.route.startsWith('/guides')?await guidesPage('/guides',p.route.slice(8)):null;createRoot(document.getElementById('root')!).render(<LocaleProvider locale={p.locale} route={p.route}>{guide??<InspirationPage detail={p.route==='/'?undefined:p.route.split('/')[2]}/>}</LocaleProvider>);`);
  // The reference library reaches the page through the split plugin (links from the real data file, the registry from this copy).
- server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin()],esbuild:{jsx:'automatic'},define:{__SHOW_TRANSLATION_DRAFTS__:'false',__SHOW_CASES__:'false'},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});await server.listen();const address=server.httpServer.address();base=`http://127.0.0.1:${address.port}`;
+ server=await createServer({root:dir,configFile:false,plugins:[inspirationPlugin(),articlesPlugin({showDrafts:false})],esbuild:{jsx:'automatic'},define:{__SHOW_TRANSLATION_DRAFTS__:'false',__SHOW_CASES__:'false'},server:{host:'127.0.0.1',port:0,fs:{allow:[dir,path.resolve('../website/node_modules')]}}});await server.listen();const address=server.httpServer.address();base=`http://127.0.0.1:${address.port}`;
 });
 test.afterAll(async()=>{await server?.close();fs.rmSync(fixtureDir,{recursive:true,force:true})});
 test.beforeEach(async({page})=>{await page.route(/^https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());});
@@ -37,9 +38,9 @@ test('invalid consent, insecure URLs and missing video posters cannot become a d
 test('reviewed image/video media render with distinct permission, credit, scoped briefs and draft-language filtering',async({page})=>{
  // The fixtures are the newest references; an authorized submission has no library score, so Curated (the default) puts it
  // mid-list (src/curated-order.ts) and Recently added is the order that shows them first.
- await page.goto(base+'/zh?sort=added');await expect(page.locator('.insp-rights')).toContainText('作者授权');await page.evaluate(()=>document.fonts.ready);const image=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/authorized-image"]')});await expect(image.locator('.insp-card-meta')).toContainText('作者授权');await expect(image.locator('.insp-card-meta')).toContainText('Test artist');await expect(image.locator('img')).toHaveAttribute('src','https://media.example/image');await image.locator('.insp-card-open').click();const dialog=page.getByRole('dialog');await expect(dialog.locator('.reference-permission')).toContainText('仅限本站');await expect(dialog.locator('a[href="https://artist.example/"]')).toBeVisible();await expect(dialog.locator('a[href="https://github.com/example/art/issues/1"]')).toBeVisible();await expect(dialog.locator('.insp-detail-media img')).toHaveAttribute('alt','自有纯色色块测试图');await dialog.getByRole('button',{name:'加入参考包'}).click();await page.keyboard.press('Escape');await page.getByRole('button',{name:'生成参考包指令'}).click();await expect(page.getByRole('textbox',{name:'参考设计指令'})).toHaveValue(/权限：仅限本站展示/);
+ await page.goto(base+'/zh?sort=added');await expect(page.locator('.insp-end-rights')).toContainText('作者授权');await page.evaluate(()=>document.fonts.ready);const image=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/authorized-image"]')});await expect(image.locator('.insp-card-meta')).toContainText('作者授权');await expect(image.locator('.insp-card-meta')).toContainText('Test artist');await expect(image.locator('img')).toHaveAttribute('src','https://media.example/image');await image.locator('.insp-card-open').click();const dialog=page.getByRole('dialog');await expect(dialog.locator('.reference-permission')).toContainText('仅限本站');await expect(dialog.locator('a[href="https://artist.example/"]')).toBeVisible();await expect(dialog.locator('a[href="https://github.com/example/art/issues/1"]')).toBeVisible();await expect(dialog.locator('.insp-detail-media img')).toHaveAttribute('alt','自有纯色色块测试图');await dialog.getByRole('button',{name:'加入参考包'}).click();await page.keyboard.press('Escape');await page.getByRole('button',{name:'生成参考包指令'}).click();await expect(page.getByRole('textbox',{name:'参考设计指令'})).toHaveValue(/权限：仅限本站展示/);
  await page.goto(base+'/zh/inspiration/authorized-video');await expect.poll(()=>page.locator('.insp-detail-media video').evaluate(v=>!v.paused&&v.currentTime>0)).toBe(true);await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('.insp-detail-media video')).not.toHaveAttribute('src');
- await page.goto(base+'/?sort=added');await expect(page.locator('.insp-card-open[href="/inspiration/draft-english"]')).toHaveCount(0);await expect(page.locator('.insp-card-open[href="/inspiration/authorized-image"]')).toHaveAttribute('aria-label',/Author permission/);
+ await page.goto(base+'/?sort=added');await expect(page.locator('.insp-card-open[href="/inspiration/draft-english"]')).toHaveCount(0);await expect(page.locator('.insp-card-open[href="/inspiration/authorized-image"]')).toContainText('Author permission');
 });
 
 test('withdrawn details retain a notice, never request media, and stay out of the stream',async({page})=>{
@@ -50,13 +51,22 @@ test('withdrawn details retain a notice, never request media, and stay out of th
 test('production guide lists and direct client routes respect draft English while keeping Chinese',async({page})=>{
  const draftSlugs=['undo-ai-design-changes','git-or-snapshot-undo','design-references-with-sources','write-a-design-brief-for-ai','edit-one-part-of-a-ui-with-ai','choose-a-tool-for-ai-animation'];
  await page.goto(base+'/guides');await expect(page.locator('.guide-list article')).toHaveCount(2);await expect(page.locator('.guide-list a[href="/guides/compare-design-directions"]')).toBeVisible();
- for(const slug of draftSlugs){await expect(page.locator(`.guide-list a[href="/guides/${slug}"]`)).toHaveCount(0);await page.goto(base+'/guides/'+slug);await expect(page.locator('h1')).toHaveText('Not found');await expect(page.locator('.content-reading')).toHaveCount(0)}
+ for(const slug of draftSlugs){await expect(page.locator(`.guide-list a[href="/guides/${slug}"]`)).toHaveCount(0);await page.goto(base+'/guides/'+slug);await expect(page.locator('h1')).toHaveText('Not found');await expect(page.locator('.article section')).toHaveCount(0)}
  await page.goto(base+'/zh/guides');await expect(page.locator('.guide-list article')).toHaveCount(8);
- for(const slug of draftSlugs){await page.goto(base+'/zh/guides/'+slug);await expect(page.locator('.content-reading')).toBeVisible();await expect(page.locator('h1')).not.toHaveText('页面不存在')}
+ for(const slug of draftSlugs){await page.goto(base+'/zh/guides/'+slug);await expect(page.locator('.article section').first()).toBeVisible();await expect(page.locator('h1')).not.toHaveText('页面不存在')}
 });
 
-test('production hides every link to the A/B/C cases',async({page})=>{
+test('production keeps the A/B/C library out of navigation and links only to the exact Pulse case from guides',async({page})=>{
  const caseLinks='a[href$="/cases"],a[href*="/d/"],a[href*="/c/"]';
- for(const route of ['/zh','/','/zh/guides/avoid-generic-ai-ui','/guides/avoid-generic-ai-ui']){await page.goto(base+route);await expect(page.locator('h1').first()).toBeVisible();await expect(page.locator('.site-nav-links a').first()).toBeVisible();await expect(page.locator(caseLinks),route).toHaveCount(0)}
+ for(const locale of ['','/zh'])for(const route of ['/','/guides/avoid-generic-ai-ui','/guides/compare-design-directions']){
+  const url=locale && route==='/'?locale:locale+route;
+  await page.goto(base+url);await expect(page.locator('h1').first()).toBeVisible();await expect(page.locator('.site-nav-links a').first()).toBeVisible();
+  // The comparison guide's new example ships independently; if present, its link is subject to the same exact allowlist.
+  const pulseExpected=route==='/guides/avoid-generic-ai-ui'||(route==='/guides/compare-design-directions'&&await page.locator('#pulse-example').count()>0);
+  const links=page.locator(caseLinks);
+  await expect(links,url).toHaveCount(pulseExpected?1:0);
+  if(pulseExpected)await expect(links,url).toHaveAttribute('href',locale+'/d/pulse');
+  await expect(page.locator('.site-nav-links').locator(caseLinks),url).toHaveCount(0);
+ }
 });
 

@@ -89,6 +89,7 @@ export function has(value: Localized<unknown>, locale: Locale): boolean
 - 每个数据条目可以写 `translations: { en: { status: 'complete' | 'draft', reviewedAt: '2026-11-01' } }`。只有 `complete` 的语言版本会被预渲染、写入 sitemap 和出现在语言切换器里。
 - 机器翻译只能标 `draft`，人工审过才能改成 `complete`；`draft` 在本地和预览环境可见，线上不可收录。
 - 实现（2026-11-02）：生产构建（`VERCEL_ENV=production`）里，`prerender.mjs` 的 `draftRoutes()` 找出草稿，不输出这些页面的英文版，中文页不再带 `hreflang`，sitemap 和 `llms.txt` 也不列出；中文页本身照常发布。浏览器里，语言切换和语言提示只在页面头部列出了对应语言版本时出现（`i18n/translations.ts` 的 `listsLanguage`），本地和预览构建一律显示。没写状态的条目按已发布处理。灵感参考的条目还没有接这个字段。
+- 灵感条目的草稿英文地址（2026-12-28 维护者决定）：生产构建不再在 `/inspiration/<id>` 放一份中文副本，而是用 308 跳到 `/zh/inspiration/<id>`，查询参数保留。名单由 `prerender.mjs` 写进 `dist/draft-english.json`，Vercel 上由 `api/index.mjs` 回答，本地由 `website/server.mjs` 回答。浏览器不缓存这个跳转（`max-age=0`）：英文审过、标成 `complete` 之后，下一次部署这个地址就是英文页。预览构建照常显示草稿，不跳转。指南、文档和案例的草稿地址不变。
 - 界面消息（按钮、导航）用测试保证所有 `published` 语言都齐全，缺一条测试就失败。
 
 ### 3.6 第三方内容和引文

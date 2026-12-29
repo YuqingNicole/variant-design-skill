@@ -1,3 +1,4 @@
+@layer base {
 :root {
   color: #f2f0eb;
   background: #0a0b0c;
@@ -72,4 +73,5 @@ h1, h2, h3 { font-weight: var(--weight-heading); }
 
 @media (max-width: 640px) {
   .shell { width: min(100% - 1.5rem, var(--content-width)); }
+}
 }

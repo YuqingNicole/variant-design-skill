@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The review band of the material benchmark (docs/benchmark.md): candidates that scored 60–75% are not published by the weekly
+// The review band of the material benchmark (docs/benchmark.md): candidates that scored between the review and accept lines are not published by the weekly
 // runs but kept in their inbox as `review`, with the card they would publish (`draft`, plus `draftPreview` for a site). The weekly
 // pull request lists them one line each; the owner answers 收 (accept) or 拒 (reject) per id, and this applies the answer.
 // Usage: node website/scripts/review-queue.mjs list
@@ -44,7 +44,7 @@ export async function decide({ id, action, reason = '', content = defaults.conte
   const [{ file, inbox, row }] = found;
   if (row.status !== 'review') throw new Error(`${id} is ${row.status ?? 'pending'}, not held for review`);
   const today = now.toISOString().slice(0, 10), { draft, draftPreview, reason: held, ...rest } = row;
-  let next;
+  let next, coverFault;
   if (action === 'accept') {
     if (!draft?.id) throw new Error(`${id} has no draft card to publish`);
     const source = await fs.readFile(data, 'utf8');
@@ -52,7 +52,8 @@ export async function decide({ id, action, reason = '', content = defaults.conte
     const entry = { ...draft, checkedAt: today, addedAt: now.toISOString() };
     if (draftPreview) {
       const all = JSON.parse(await fs.readFile(previews, 'utf8'));
-      await writeJson(previews, { ...all, [entry.id]: draftPreview });
+      const { fault, ...preview } = draftPreview; coverFault = fault;
+      await writeJson(previews, { ...all, [entry.id]: preview });
     }
     await fs.writeFile(data, appendItems(source, [entry]));
     next = { ...rest, status: 'published', entry: entry.id, reviewedAt: today, decidedBy: 'owner' };
@@ -62,7 +63,8 @@ export async function decide({ id, action, reason = '', content = defaults.conte
   inbox.candidates[inbox.candidates.indexOf(row)] = next;
   inbox.updatedAt = now.toISOString();
   await writeJson(file, inbox);
-  return next;
+  // The run found the share image unusable (cover-check.mjs): the caller is told, the row does not keep it.
+  return coverFault ? { ...next, coverFault } : next;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -75,7 +77,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       for (const { inbox, row } of rows) console.log(`~ ${row.id} [${inbox}] ${row.screening ? `${row.screening.total}/${row.screening.max} ` : ''}${row.draft?.name ?? ''}\n  ${row.url ?? row.link ?? ''}\n  ${row.reason ?? ''}`);
     } else if (action && id) {
       const row = await decide({ id, action, reason: words.join(' ') });
-      console.log(row.status === 'published' ? `Published ${row.entry}.${/^\d+$/.test(id) ? ' Run node website/scripts/x-media.mjs for its video record.' : ''}` : `Rejected ${id}.`);
+      console.log(row.status === 'published' ? `Published ${row.entry}.${/^\d+$/.test(id) ? ' Run node website/scripts/x-media.mjs for its video record.' : ''}${row.coverFault ? ` Its share image cannot be the cover (${row.coverFault}): run node website/scripts/covers.mjs --capture ${row.entry} and look at the picture.` : ''} Then run node website/scripts/covers.mjs --publish for its cover files.` : `Rejected ${id}.`);
     } else {
       console.error('Usage: review-queue.mjs list | accept|收 <id> | reject|拒 <id> [reason]'); process.exit(2);
     }

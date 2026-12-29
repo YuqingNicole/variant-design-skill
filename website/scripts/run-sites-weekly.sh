@@ -31,6 +31,9 @@ git worktree add -q -b "$BRANCH" "$WORK" origin/master
 trap 'cd "$ROOT"; git worktree remove --force "$WORK" 2>/dev/null || true; git branch -D "$BRANCH" >/dev/null 2>&1 || true' EXIT
 cd "$WORK"
 
+# The throwaway worktree has no node_modules. Screening needs sharp to check each share image (cover-check.mjs), and
+# reference-facets.test.mjs loads TypeScript; without this every run failed at the tests (2026-11-24 and 11-25).
+npm ci --prefix website --silent --no-audit --no-fund
 node website/scripts/site-discovery.mjs ${SOURCES_ARG:+--sources "$SOURCES_ARG"}
 OUT="$(mktemp)"; node website/scripts/threads-publish.mjs --inbox website/content/site-inbox.json --limit "$LIMIT" | tee "$OUT"
 guard results "$OUT"   # mostly unread candidates mean the machine or network failed: no pull request
@@ -38,9 +41,11 @@ guard results "$OUT"   # mostly unread candidates mean the machine or network fa
 if [ -n "${JEV_URL:-}" ] && ! git diff --quiet website/src/inspiration-data.ts; then
   node website/scripts/jev-facets.mjs --limit 20 | tee -a "$OUT" || echo "Jev facets failed; publishing without drafts."
 fi
-# The throwaway worktree has no node_modules, and reference-facets.test.mjs loads TypeScript through ts-module.mjs; without
-# this every run failed here, after screening, and nothing was published (2026-11-24 and 11-25).
-npm ci --prefix website --silent --no-audit --no-fund
+# Our own copies of the new entries' pictures, pushed to YuqingNicole/variant-design-media (docs/covers.md) with this machine's git
+# login. A failure does not stop the job: the cards load their pictures from the source, and the next run tries again.
+# Only a cover that is our own capture has no source to go back to, so then the run stops here (weekly-guard.mjs covers).
+node website/scripts/covers.mjs --publish 2>&1 | tee -a "$OUT"; PUSHED=${pipestatus[1]}
+guard covers "$PUSHED"
 node --test website/scripts/inspiration-data.test.mjs website/scripts/screening-rubric.test.mjs website/scripts/reference-facets.test.mjs website/scripts/site-discovery.test.mjs website/scripts/threads-publish.test.mjs
 
 if git diff --quiet; then echo "Nothing to publish this week."; git branch -D "$BRANCH" >/dev/null 2>&1 || true; exit 0; fi

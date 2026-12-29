@@ -27,5 +27,10 @@ website/.canvas-data/
 
 /tests/.submission-site/
 /tests/.accounts-site/
+/tests/.owner-site/
 /tests/.premium-eval/
 /supabase/.temp/
+
+# The library covers live in their own repository (docs/covers.md); the build downloads them.
+/website/public/covers/
+/website/.media-etag
