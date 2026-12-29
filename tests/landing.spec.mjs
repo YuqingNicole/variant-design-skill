@@ -401,7 +401,9 @@ test('inspiration references filter, create an original brief and recover from c
   await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${count} 个参考`);
  }
  await page.getByRole('link',{name:'产品界面',exact:true}).click();
+ await hydrated(page);
  await page.getByRole('searchbox').fill('Figma');
+ await expect(page).toHaveURL(/[?&]q=Figma(?:&|$)/);
  const figma=cards.filter({has:page.locator('a[href="/zh/inspiration/figma"]')});await expect(figma).toHaveCount(1);
  await figma.locator('.insp-card-open').click();
  const openBrief=page.getByRole('dialog').getByRole('button',{name:'生成参考指令'});
@@ -2469,7 +2471,7 @@ test('zoom uses the displayed preview and closes independently of the material d
  const zoom=page.getByRole('button',{name:'放大查看'});await zoom.click();
  const viewer=page.locator('.material-viewer[open]');await viewer.getByRole('button',{name:'2×'}).click();
  await expect.poll(()=>viewer.locator('.material-canvas').evaluate(e=>e.scrollWidth>e.clientWidth)).toBe(true);
- await expect(viewer.locator('img')).toHaveAttribute('src',await page.locator('.insp-shot>img').getAttribute('src'));
+ await expect(viewer.locator('img')).toHaveAttribute('src',await page.locator('.insp-shot>img').evaluate(img=>img.currentSrc||img.src));
  await page.keyboard.press('Escape');await expect(viewer).toHaveCount(0);await expect(zoom).toBeFocused();
  await expect(page.locator('.insp-dialog')).toBeVisible();
 });

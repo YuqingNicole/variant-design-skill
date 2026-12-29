@@ -128,7 +128,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
      <div><dt>{l(makerIsSource?'makerSource':'source')}</dt><dd><Source item={item} language={language}/></dd></div>
      {item.designer&&!makerIsSource&&<div><dt>{l('designer')}</dt><dd>{item.designer}</dd></div>}
      <div><dt>{l('stillUnknown')}</dt><dd>{upper(unknowns(item,language))}</dd></div></dl>
-    {(preview&&isSite(item)||site)&&<p className="insp-caption">{preview?t(preview.capture?f.captureCaption:f.caption,language)(host,preview.capture??preview.fetchedAt):t(f.textCaption,language)(host,item.checkedAt,paletteOf(item).length>0)}</p>}
+    {(preview&&isSite(item)||site)&&<p className="insp-caption">{preview?t(preview.capture?f.captureCaption:f.caption,language)(host,preview.capture??preview.fetchedAt??item.checkedAt):t(f.textCaption,language)(host,item.checkedAt,paletteOf(item).length>0)}</p>}
     {permission&&<AuthorizationDetails record={permission}/>}</div>
   </div>
   {asPage&&<Related item={item} rows={rows} locale={language}/>}

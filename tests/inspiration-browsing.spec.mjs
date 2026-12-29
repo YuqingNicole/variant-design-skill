@@ -388,13 +388,17 @@ test('the longest and shortest notes fit their cards in both languages, and a re
   const length=i=>cardNote(i.focus[locale]||i.focus.zh).length,places=asShown(withSponsor(curated(items.filter(i=>!pageOfItem(i)))),locale),home=places.filter(Boolean),sorted=[...home].sort((a,b)=>length(a)-length(b));
   // The extremes sit deep in the feed, so their pages are opened whole.
   const at=i=>Math.floor(places.indexOf(i)/perPage)+1,ends=[sorted[0],sorted.at(-1)],bare=home.find(i=>!library.previews[i.id]&&!library.media[i.id]&&!i.video&&!i.portfolio&&!i.post&&!i.thread);
-  for(const n of new Set([...ends,bare].map(at))){
+  // A complete preview inventory has no text-only site. Exercise a pictured site in that case.
+  const sample=bare??home.find(i=>library.previews[i.id]&&!i.video&&!i.portfolio&&!i.post&&!i.thread&&!library.media[i.id]);
+  expect(sample).toBeTruthy();
+  for(const n of new Set([...ends,sample].map(at))){
    await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix||'/'}?page=${n}`);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
    const cards=page.locator('.insp-feed>.insp-card'),want=Math.min(perPage,places.length-(n-1)*perPage);
    await expect(async()=>{const more=page.locator('.insp-more button');if(await more.count())await more.dispatchEvent('click',undefined,{timeout:1000}).catch(()=>{});expect(await cards.count()).toBe(want)}).toPass();
    for(const width of [1440,820,390,320]){await page.setViewportSize({width,height:900});await expect.poll(async()=>(await layout(page)).bad,`${locale} page ${n} at ${width}`).toEqual([])}
    for(const i of ends.filter(i=>at(i)===n)){const line=page.locator(`.insp-card:has(a[href$="/inspiration/${i.id}"]) :is(.insp-line,.insp-say)`);await expect(line).not.toHaveText('');const lines=await line.evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight)));expect(lines).toBeGreaterThan(0);expect(lines).toBeLessThanOrEqual(8)}
-   if(at(bare)===n){const card=page.locator(`.insp-card:has(a[href$="/inspiration/${bare.id}"])`);await expect(card.locator('.insp-say')).toBeVisible();await expect(card.locator('.insp-line,.insp-thumb,img')).toHaveCount(0);expect((await card.locator('.insp-card-open').innerText()).split(bare.name).length-1).toBe(1)}
+   if(!bare&&at(sample)===n)await expect(page.locator(`.insp-card:has(a[href$="/inspiration/${sample.id}"]) .insp-thumb img`)).toHaveCount(1);
+   if(bare&&at(bare)===n){const card=page.locator(`.insp-card:has(a[href$="/inspiration/${bare.id}"])`);await expect(card.locator('.insp-say')).toBeVisible();await expect(card.locator('.insp-line,.insp-thumb,img')).toHaveCount(0);expect((await card.locator('.insp-card-open').innerText()).split(bare.name).length-1).toBe(1)}
   }
  }
 });
