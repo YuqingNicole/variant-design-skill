@@ -10893,41 +10893,7 @@
       "title": "Lorenzo Dossi",
       "publishedAt": "2026-12-28T11:23:31.000Z",
       "foundAt": "2026-12-29T07:00:19.708Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: concept 3 (Case studies annotated one interaction at a time suit a design engineer, but the white minimalist shell could belong to many portfolios; the ceramic shard is the only odd personal note.); originality 3 (The sticky project card with a dot tracking the current feature is a thoughtful touch, but the neutral sans on white with grey labels is a familiar portfolio look.)",
-      "draft": {
-        "id": "lorenzodossi",
-        "name": "Lorenzo Dossi",
-        "category": "landing",
-        "tag": "Developer",
-        "url": "https://www.lorenzodossi.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把作品集写成逐条注解的交互说明，让人看懂每个动效为何存在。 素材：大字自我介绍 “independent design engineer and motion designer” → 服务、蓝白瓷片、奖项与联系方式分栏 → luisaruzzenenti.com 案例：①散落图片的开场动画 ②索引页的 “Reveal animations”。 手法：左侧宽幅浅灰面板每次只演示一个功能，下配简短说明；右侧项目卡随滚动停留，“Summary” 列表用小圆点标出当前功能；顶部名字在不同屏显示为不同的字母片段。",
-          "en": "Idea: Treat a portfolio as annotated interaction notes, so each animation's purpose is clear. Elements: Large intro, “independent design engineer and motion designer” → columns with services, a blue-and-white ceramic shard, awards, contact → luisaruzzenenti.com case: ① scattered-image intro ② index page, “Reveal animations”. Technique: Wide grey panels show one captioned feature each; the project card stays in view and a dot in “Summary” marks the current one."
-        },
-        "application": {
-          "zh": "开发者或动效设计师作品集：把案例拆成单个功能的演示，用常驻摘要卡上的圆点标出正在看的那一项。",
-          "en": "Developer or motion portfolios: split a case study into single-feature demos and mark the current one with a dot on a sticky summary card."
-        },
-        "publisher": "Lorenzo Dossi",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-29",
-        "addedAt": "2026-12-29T07:00:38.097Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://onepagelove.com/lorenzo-dossi"
-      },
-      "draftPreview": {
-        "image": "https://www.lorenzodossi.com/meta/og.jpg",
-        "title": "Lorenzo Dossi — Selected Works",
-        "description": "Lorenzo Dossi is an independent design engineer and motion designer based in Bristol, UK. working worldwide.",
-        "lang": "en",
-        "width": 1440,
-        "height": 753,
-        "fetchedAt": "2026-12-29"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -10962,7 +10928,9 @@
         },
         "at": "2026-12-29T07:00:38.097Z"
       },
-      "reviewedAt": "2026-12-29"
+      "reviewedAt": "2026-12-29",
+      "reason": "Rejected by the owner from the review band: a familiar white minimalist portfolio.. Screening said: Score 32/45 → review. Weakest: concept 3 (Case studies annotated one interaction at a time suit a design engineer, but the white minimalist shell could belong to many portfolios; the ceramic shard is the only odd personal note.); originality 3 (The sticky project card with a dot tracking the current feature is a thoughtful touch, but the neutral sans on white with grey labels is a familiar portfolio look.)",
+      "decidedBy": "owner"
     },
     {
       "id": "minimalgallery-sylvainmonchoce-com",
@@ -11091,41 +11059,7 @@
       "title": "FIGARO",
       "publishedAt": "2026-12-29T03:57:06.000Z",
       "foundAt": "2026-12-29T07:00:19.708Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: concept 3 (The whole reel of work rides one large arc, which is a clear and memorable device, but another production studio's logo could sit on it without feeling wrong.); hierarchy 3 (The eye goes to the top of the arc and the tagline says what the studio does, but no frame shows a project title, client or cue to interact.)",
-      "draft": {
-        "id": "figaro",
-        "name": "FIGARO",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://figaro.work/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把创意、声音与影像作品排成一道大弧线，像转动的片盘一样浏览。 素材：顶部固定栏，字标 “FIGARO”、“Work / About / Archive / Filters / Order” 与 “A 1-Stop Hub for Creativity, Sound & Visual services” → 近黑底上的弧形画面：皮具、人像、黑白短片、动画。 手法：所有画面同为 3:2、同一尺寸且保持水平，沿弧线错位叠压，两端被窗口裁切；滚动时页面不动，画面沿弧线更替，中下方始终留空。",
-          "en": "Idea: Creative, sound and visual work set on one big arc, browsed like a turning reel. Elements: Fixed header with the “FIGARO” wordmark, “Work / About / Archive / Filters / Order” and “A 1-Stop Hub for Creativity, Sound & Visual services” → an arc of frames on near-black: leather bags, portraits, black-and-white film, animation. Technique: Equal, level 3:2 frames overlap along the curve, cropped at the edges; on scroll the page stays put and the frames change."
-        },
-        "application": {
-          "zh": "影像工作室或摄影师作品集首页：把同尺寸画面沿弧线叠压排列，中间留空，让风格各异的项目读成一组。",
-          "en": "film studio or photographer portfolios: overlap equal-size frames along an arc and leave the centre empty, so mixed projects read as one set."
-        },
-        "publisher": "FIGARO",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-29",
-        "addedAt": "2026-12-29T07:00:38.097Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/figaro/"
-      },
-      "draftPreview": {
-        "image": "https://cdn.sanity.io/images/65uf7qkw/production/0a66a08ea60dc8036a0ff2e6e45afbb2b7b0ca29-1200x630.png?fm=jpg&fit=crop&w=1200&h=630&q=80",
-        "title": "FIGARO — A 1-Stop Hub for Creativity, Sound & Visual services",
-        "description": "A 1-Stop Hub for Creativity, Sound & Visual services. Selected work in direction, moving image and post-production.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-29"
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -11160,8 +11094,10 @@
         },
         "at": "2026-12-29T07:00:38.097Z"
       },
-      "reviewedAt": "2026-12-29"
+      "reviewedAt": "2026-12-29",
+      "entry": "figaro",
+      "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-29T07:00:38.097Z"
+  "updatedAt": "2026-12-29T14:10:52.323Z"
 }

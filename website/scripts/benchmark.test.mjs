@@ -12,7 +12,9 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [189, 54, 96]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [191, 54, 96]);
+  // The gallery run of 2026-12-29 (#561): FIGARO accepted for its arc of frames, Lorenzo Dossi rejected as a familiar portfolio; no veto expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-29 (review band, #561 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-minimalgallery-figaro-work', 'design', 'accept', 'confirmed', undefined], ['site-onepagelove-lorenzodossi-com', 'design', 'reject', 'confirmed', undefined]]);
   // The gallery run of 2026-12-28 (#552): Folk Kombucha accepted (the pill over its logo is a third-party widget), Andika Dwi Saputra rejected; no veto expected.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-28 (review band, #552 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-siiimple-folkkombucha-dk', 'design', 'accept', 'confirmed', undefined], ['site-onepagelove-andikadevs-space', 'design', 'reject', 'confirmed', undefined]]);
   // The weekly X run of 2026-12-28 (#548): the seat-battle short accepted; the other three held shorts rejected on the owner's reasons, no veto expected.

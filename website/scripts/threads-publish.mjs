@@ -16,6 +16,8 @@ import { parseMeta } from './link-preview.mjs';
 import { paletteFromFile } from './site-palette.mjs';
 import { fetchImageSize } from './image-size.mjs';
 import { captureScreens } from './site-capture.mjs';
+import { coverFault, firstScreen } from './cover-check.mjs';
+import { coversDir, ownCover } from './covers.mjs';
 import { webFetch } from './web-fetch.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost, noteRule, NOTE_FIELDS } from './screening-rubric.mjs';
 
@@ -178,7 +180,7 @@ export async function fetchPage(url) {
 }
 // `size` reads the preview image's width and height so the feed can lay its cover out before it loads. `palette` reads the
 // capture of a site with no share image; the capture stays in the run's temporary folder and is deleted with it.
-const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover, palette: shot => paletteFromFile(typeof shot === 'string' ? shot : shot.file) };
+const defaults = { page: fetchPage, screenshot, ask: askClaude, size: url => fetchImageSize(url).catch(() => null), cover: fetchCover, fault: coverFault, first: firstScreen, palette: shot => paletteFromFile(typeof shot === 'string' ? shot : shot.file) };
 
 // A capture that still showed only a loader, an intro or a blank page after its one longer wait (site-capture.mjs `loader`) is
 // not scored: Unhued (#450) and Benoît Nihant (#467) were rejected on a loader screen. The row stays `pending`, marked
@@ -192,13 +194,13 @@ export const BLANK_SCREEN = 'A screen below the first showed only the page backg
 export const unscoreable = shot => (shot?.loader === 'stuck' ? LOADER_ONLY : shot?.blank?.length ? BLANK_SCREEN : null);
 
 // A candidate that cannot be read this time (network, Chrome, the model) stays `pending`; only a decision changes it.
-export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
+export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataPath, previews: previewsFile = previewsPath, covers = coversDir, limit = 10, dryRun = false, now = new Date(), io = {} } = {}) {
   const dep = { ...defaults, ...io };
   const inbox = JSON.parse(await fs.readFile(inboxFile, 'utf8'));
   let source = await fs.readFile(dataFile, 'utf8');
   const items = readItems(source), today = now.toISOString().slice(0, 10), stamp = now.toISOString();
   const previews = JSON.parse(await fs.readFile(previewsFile, 'utf8')), newPreviews = {};
-  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [], recapture: [] };
+  const added = [], summary = { accepted: [], rejected: [], kept: [], review: [], recapture: [], covers: [] };
   const queue = inbox.candidates.filter(c => c.status === 'pending' || !c.status).sort((a, b) => Boolean(a.needsCapture) - Boolean(b.needsCapture) || String(a.needsCapture?.at ?? '').localeCompare(String(b.needsCapture?.at ?? ''))).slice(0, limit);
   let marked = 0;
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'threads-publish-'));
@@ -243,7 +245,16 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const id = idFor(candidate.link, new Set([...items, ...added].map(i => i.id)));
         const palette = preview ? null : await dep.palette(shot);
-        const entry = entryFor(candidate, scored.notes, id, stamp, palette), card = preview && { ...preview, ...(await dep.size(preview.image) ?? {}), fetchedAt: today };
+        const entry = entryFor(candidate, scored.notes, id, stamp, palette), fault = preview && await dep.fault(preview.image, shot, dir, dep.ask);
+        let card = preview && { ...preview, ...(await dep.size(preview.image) ?? {}), fetchedAt: today };
+        // The share image does not open or shows nothing of the page (cover-check.mjs): the first screen the model just read is the cover. A held
+        // row keeps only the finding, since the files of this run go nowhere until a card uses them; review-queue.mjs accept says what to run.
+        if (fault) {
+          const state = scored.band === 'review' ? 'held' : dryRun ? 'planned' : 'captured';
+          if (state === 'held') card = { ...card, fault };
+          if (state === 'captured') card = await ownCover(id, await dep.first(shot), card, { at: today, dir: covers });
+          summary.covers.push([label, id, fault, state]); // only once the files are written
+        }
         if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, ...(card ? { draftPreview: card } : {}), screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
         added.push(entry); if (card) newPreviews[id] = card;
         decide(candidate, { status: 'published', entry: id, screening });
@@ -264,10 +275,13 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
 
 // One report format for every source, review band included.
 export { report };
+const coverStates = { captured: id => `the cover of ${id} is our capture of its first screen`, planned: id => `the cover of ${id} would be our capture of its first screen`, held: id => `if accepted, its cover needs covers.mjs --capture ${id}` };
+export const coverLines = covers => covers.map(([label, id, fault, state]) => `▣ ${label}: ${coverStates[state](id)} (share image: ${fault})`).join('\n');
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), at = flag => args[args.indexOf(flag) + 1];
   const limit = args.includes('--limit') ? Number(at('--limit')) : 10;
   if (!Number.isInteger(limit) || limit < 1) { console.error('Usage: threads-publish.mjs [--inbox file] [--limit n] [--dry-run]'); process.exit(2); }
-  console.log(report(await run({ limit, dryRun: args.includes('--dry-run'), ...(args.includes('--inbox') ? { inbox: path.resolve(at('--inbox')) } : {}) })));
+  const result = await run({ limit, dryRun: args.includes('--dry-run'), ...(args.includes('--inbox') ? { inbox: path.resolve(at('--inbox')) } : {}) });
+  console.log([report(result), coverLines(result.covers)].filter(Boolean).join('\n'));
 }

@@ -20478,6 +20478,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/sylvain-monchoce/"
+  },
+  {
+    "id": "figaro",
+    "name": "FIGARO",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://figaro.work/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把创意、声音与影像作品全部排在一道大弧线上，像转动的片盘一样浏览。 素材：顶部固定栏，字标 “FIGARO”、“Work / About / Archive / Filters / Order” 与 “A 1-Stop Hub for Creativity, Sound & Visual services” → 近黑底上的弧形画面：皮具、人像、黑白短片、动画。 手法：所有画面同为 3:2、同一尺寸且保持水平，沿弧线错位叠压，两端被窗口裁切；滚动时页面不动，画面沿弧线更替，中下方始终留空。",
+      "en": "Idea: Set all the creative, sound and visual work on one large arc and browse it like a turning reel. Elements: Fixed header with the “FIGARO” wordmark, “Work / About / Archive / Filters / Order” and “A 1-Stop Hub for Creativity, Sound & Visual services” → an arc of frames on near-black: leather bags, portraits, black-and-white film, animation. Technique: Every frame is 3:2, the same size and level, staggered and overlapping along the curve and cropped by the window at both ends; on scroll the page stays put, the frames change along the arc, and the space below the centre stays empty."
+    },
+    "application": {
+      "zh": "影像工作室或摄影师作品集首页：把同尺寸画面沿弧线叠压排列，中间留空，让风格各异的项目读成一组。",
+      "en": "Film studio or photographer portfolio home pages: overlap equal-size frames along an arc and leave the centre empty, so projects in different styles read as one set."
+    },
+    "publisher": "FIGARO",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-29",
+    "addedAt": "2026-12-29T14:10:52.167Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/figaro/"
   }
 ];
 

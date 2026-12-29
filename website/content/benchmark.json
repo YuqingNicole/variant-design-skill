@@ -5512,6 +5512,40 @@
         "link": "https://andikadevs.space/",
         "title": "Andika Dwi Saputra"
       }
+    },
+    {
+      "id": "site-minimalgallery-figaro-work",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-29 (#561, 33/45) and accepted by the owner: the whole reel rides one large arc, a clear, memorable device. (FIGARO)",
+      "labelSource": "owner 2026-12-29 (review band, #561 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-figaro-work",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/figaro/",
+        "link": "https://figaro.work/",
+        "title": "FIGARO"
+      }
+    },
+    {
+      "id": "site-onepagelove-lorenzodossi-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "reject",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-29 (#561, 32/45) and rejected by the owner: a familiar white minimalist portfolio. (Lorenzo Dossi)",
+      "labelSource": "owner 2026-12-29 (review band, #561 gallery run)",
+      "candidate": {
+        "id": "onepagelove-lorenzodossi-com",
+        "source": "onepagelove",
+        "sourceName": "One Page Love",
+        "url": "https://onepagelove.com/lorenzo-dossi",
+        "link": "https://www.lorenzodossi.com/",
+        "title": "Lorenzo Dossi"
+      }
     }
   ]
 }

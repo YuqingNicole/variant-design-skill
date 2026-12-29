@@ -4,7 +4,7 @@
 // within 45s") while swap stood at ~28 GB on this 8 GB Mac, and 8 of the 10 were already in the still-open #342. So a run
 // now stops before it starts when the machine is short on memory or the last weekly pull request is still open, and opens
 // no pull request when most candidates could not be read. A skip changes nothing: the candidates stay for the next run.
-// Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file>
+// Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file> | covers <publish-status>
 // Exit status: 0 go on, 3 skip this run (the reason is printed), 2 bad usage.
 import fs from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -75,13 +75,18 @@ export function openWeeklyPr(prs, source) {
   return prs.find(pr => String(pr.headRefName ?? '').startsWith(prefix)) ?? null;
 }
 
+// Whether a run's change to link-previews.json (a `git diff`) adds a cover that is our own capture (threads-publish.mjs). Its files exist
+// only in the job's temporary worktree until covers.mjs --publish has pushed them; a site's own image can be fetched again later.
+export const addsCapture = diff => /^\+\s*"capture":/m.test(String(diff));
+const previewsDiff = async () => (await run('git', ['diff', '--', 'website/src/link-previews.json'], { timeout: 30000, maxBuffer: 64 * 1024 * 1024 })).stdout;
+
 async function listOpenPrs() {
   // Every page of open pull requests, so a weekly one can never fall outside a result cap.
   const { stdout } = await run('gh', ['api', '--paginate', 'repos/{owner}/{repo}/pulls?state=open&per_page=100', '--jq', '.[] | {number, headRefName: .head.ref}'], { timeout: 120000 });
   return stdout.split('\n').filter(Boolean).map(line => JSON.parse(line));
 }
 
-export async function main(argv, { log = console.log, read = readMemory, pause = sleep, prs = listOpenPrs } = {}) {
+export async function main(argv, { log = console.log, read = readMemory, pause = sleep, prs = listOpenPrs, diff = previewsDiff } = {}) {
   const [command, ...rest] = argv, at = flag => rest[rest.indexOf(flag) + 1];
   if (command === 'memory') {
     const tries = rest.includes('--tries') ? Number(at('--tries')) : 3, wait = rest.includes('--wait') ? Number(at('--wait')) : 600;
@@ -103,7 +108,12 @@ export async function main(argv, { log = console.log, read = readMemory, pause =
     log(`No pull request this run: ${verdict.reason}, most likely Chrome or the network failing on this machine. They stay pending for the next run.`);
     return SKIP;
   }
-  console.error('Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file>');
+  if (command === 'covers' && /^\d+$/.test(rest[0] ?? '')) {
+    if (rest[0] === '0' || !addsCapture(await diff())) return 0;
+    log('No pull request this run: the pictures could not be pushed to the media repository, and a cover among them is our own capture, which would be lost with this worktree. The candidates stay pending for the next run.');
+    return SKIP;
+  }
+  console.error('Usage: weekly-guard.mjs memory [--tries n] [--wait seconds] | open-pr <source> | results <report-file> | covers <publish-status>');
   return 2;
 }
 
