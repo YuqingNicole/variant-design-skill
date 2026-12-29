@@ -337,7 +337,7 @@ test('direction library pages are prerendered, browsable and keep old links work
  await page.goto('/showcase');await expect(page).toHaveURL(/\/cases$/);await expect(cards).toHaveCount(8);
  // A verified case with a run record shows how it was made, in Chinese and English; a concept case does not.
  await page.goto('/zh/d/bakery');await expect(page.locator('.library-run h2')).toHaveText('怎么做出来的');await expect(page.locator('.library-run dl')).toContainText('Claude Code 2.1.323');await expect(page.locator('.library-run dl')).toContainText('$5.89');await expect(page.locator('.library-run ol li')).toHaveCount(5);
- expect(await(await request.get('/zh/d/bakery')).text()).toContain('<h2>怎么做出来的</h2>');
+ expect(await(await request.get('/zh/d/bakery')).text()).toContain('>怎么做出来的</h2>');
  await page.goto('/d/bakery');await expect(page.locator('.library-run h2')).toHaveText('How it was made');await expect(page.locator('.library-run textarea')).toHaveValue(/^Use the full Variant Design skill/);
  await page.goto('/zh/d/offscript');await expect(page.locator('.library-run')).toHaveCount(0);
  await page.goto('/showcase?direction=B');await expect(page.locator('[data-showcase-direction]')).toHaveAttribute('data-showcase-direction','B');
@@ -379,8 +379,8 @@ test('the docs hub lists the install guide, the articles and the quick answers, 
 
 test('docs recover from clipboard denial', async ({page})=>{
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}}));
- await page.goto('/zh/d/harbor');await page.getByRole('button',{name:'复制指令'}).click();await expect(page.locator('.library-try [role="status"]')).toContainText('手动复制');
- await page.goto('/zh/docs/install');
+ await page.goto('/zh/d/harbor');await hydrated(page);await page.getByRole('button',{name:'复制指令'}).click();await expect(page.locator('.library-try [role="status"]')).toContainText('手动复制');
+ await page.goto('/zh/docs/install');await hydrated(page);
  await page.getByRole('button',{name:'复制安装命令'}).click();
  await expect(page.getByRole('status')).toContainText('手动复制');
  await expect(page.getByRole('textbox',{name:'安装命令'})).toHaveValue(/git clone.*variant-design/);
@@ -645,11 +645,11 @@ test('reference pack keeps per-item intentions and source links in its brief', a
 
 test('a site detail shows the preview the link publishes, or our dated screenshot, and falls back when its image fails', async ({page})=>{
  await stubPreviews(page,['ramp']);
- await page.goto('/zh/inspiration/raycast?sort=curated');
+ await page.goto('/zh/inspiration/raycast?sort=curated');await hydrated(page);
  const shot=page.locator('.insp-detail-visual .insp-shot img');await expect(shot).toHaveAttribute('src',sized(previews.raycast.image,1280));await expect(shot).toHaveAttribute('alt',/^Raycast — 网站设计：.{4,}/);
  await expect(page.locator('.insp-work-facts .insp-caption')).toContainText(new RegExp(`${previews.raycast.capture} 截取的 \\S*raycast\\.com 首屏`));// Raycast's own preview is dead, so its cover is our dated screenshot
  await page.goto('/zh/inspiration/ramp');await expect(page.locator('.insp-shot img')).toHaveCount(0);await expect(page.locator('.insp-shot figcaption')).toContainText('图片暂时无法加载');await expect(page.locator('.insp-shot > div.insp-thumb b')).toHaveText('Ramp');
- await page.goto('/zh/inspiration/raycast?sort=curated');await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
+ await page.goto('/zh/inspiration/raycast?sort=curated');await hydrated(page);await page.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(/\/inspiration\/resend\?sort=curated$/);await expect(page.locator('.insp-shot img')).toHaveAttribute('src',sized(previews.resend.image,1280));await expect(page.locator('.insp-caption')).toContainText('resend.com 为分享链接公开的预览');
  await page.goto('/zh/inspiration/aesop');await expect(page.locator('.insp-detail-media > figure.insp-text-shot > div.insp-thumb-text b')).toHaveText('Aesop');
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)}
 });
@@ -1680,9 +1680,9 @@ test('a breakdown shows its date, what was measured, what to learn and what not 
 
 test('the reference brief rises into place, and only fades with reduced motion', async ({page,browser})=>{
  const calm=await browser.newContext({reducedMotion:'reduce'}),q=await calm.newPage();
- await q.goto('/zh/inspiration/linear');await q.getByRole('button',{name:'生成参考指令'}).click();
+ await q.goto('/zh/inspiration/linear');await hydrated(q);await q.getByRole('button',{name:'生成参考指令'}).click();
  expect(await q.locator('.inspiration-brief').evaluate(e=>getComputedStyle(e).animationName)).toBe('insp-fade');await calm.close();
- await page.goto('/zh/inspiration/linear');await page.getByRole('button',{name:'生成参考指令'}).click();
+ await page.goto('/zh/inspiration/linear');await hydrated(page);await page.getByRole('button',{name:'生成参考指令'}).click();
  expect(await page.locator('.inspiration-brief').evaluate(e=>[getComputedStyle(e).animationName,getComputedStyle(e).animationDuration])).toEqual(['insp-rise','0.2s']);
 });
 
@@ -1715,7 +1715,7 @@ test('the lab preview frame no longer animates layout properties', async ()=>{
 });
 
 test('a path with no page answers 404 with noindex, while every real page and every sitemap address answers 200', async ({page,request})=>{
- for(const path of ['/nope','/nope','/zh/inspiration/does-not-exist','/zh/d/nope','/zh/c/nope','/zh/guides/nope','/zh/browse/zzz','/missing.txt']){
+ for(const path of ['/nope','/inspiration/does-not-exist','/zh/inspiration/does-not-exist','/zh/d/nope','/zh/c/nope','/zh/guides/nope','/zh/browse/zzz','/missing.txt']){
   const r=await request.get(path);expect(r.status(),path).toBe(404);
   if(!path.endsWith('.txt')){const html=await r.text();expect(html,path).toContain(path.startsWith('/zh/')?'<title>页面不存在 — Variant Design</title>':'<title>Not found — Variant Design</title>');expect(html,path).toContain('name="robots" content="noindex"');expect(html,path).not.toContain('rel="canonical"')}
  }
@@ -1728,6 +1728,26 @@ test('a path with no page answers 404 with noindex, while every real page and ev
  expect(vercel.rewrites.filter(r=>r.destination==='/app.html').map(r=>r.source)).toEqual(['/lab/canvas','/lab/workbench','/directions','/showcase']);
  // The shell still boots on a 404 and tells the reader so.
  const response=await page.goto('/nope');expect(response.status()).toBe(404);await expect(page.locator('h1')).toContainText('Not found');
+});
+
+// Site audit Q1 (2026-12-28): Chinese detail pages and the install guide were prerendered from a separate short template, without the
+// header, the picture or the layout, so a slow phone showed unstyled text on the old dark base until the script ran.
+test('Chinese detail and install pages are prerendered as the page React draws, like the English ones',async({browser,page,request})=>{
+ const ids=[...(await(await request.get('/sitemap.xml')).text()).matchAll(/<loc>[^<]*(\/zh\/(?:inspiration|d|c)\/[^<]+|\/zh\/docs\/install)<\/loc>/g)].map(m=>m[1]);
+ expect(ids.length).toBeGreaterThan(400);
+ for(const path of ids){const html=await(await request.get(path)).text();expect(html.includes('<nav class="site-nav')&&html.includes('<footer')&&/<main class="content-page/.test(html),path).toBe(true)}
+ const bare=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}}),reader=await bare.newPage();
+ const shape=(p,at)=>p.locator(at).evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect(),c=getComputedStyle(el);return [Math.round(r.top),Math.round(r.width),c.color,c.fontSize].join(' ')}));
+ try{await page.setViewportSize({width:390,height:844});
+  for(const [path,parts] of [['/zh/inspiration/linear','.site-nav,.insp-detail h1,.insp-detail-media img,.insp-idea'],['/zh/docs/install','.site-nav,h1']]){
+   await reader.goto(path);await page.goto(path);await hydrated(page);
+   for(const p of [reader,page])await p.evaluate(()=>document.fonts.ready);
+   const before=await shape(reader,parts);expect(before.length,path).toBeGreaterThan(1);
+   // What the HTML shows is what the live page shows, in the same place: nothing moves when the script takes over.
+   await expect.poll(()=>shape(page,parts),path).toEqual(before);
+   expect(await reader.evaluate(()=>getComputedStyle(document.querySelector('main')).backgroundColor),path).toBe(await page.evaluate(()=>getComputedStyle(document.querySelector('main')).backgroundColor));
+  }
+ }finally{await bare.close()}
 });
 
 // The feedback button (docs/design-system.md 12.29). This build has no Supabase project, so sending always ends in the error state,

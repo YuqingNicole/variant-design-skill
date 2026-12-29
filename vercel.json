@@ -34,6 +34,10 @@
       "destination": "/app.html"
     },
     {
+      "source": "/inspiration/:path*",
+      "destination": "/api"
+    },
+    {
       "source": "/zh/:path*",
       "destination": "/api"
     }
@@ -41,7 +45,7 @@
   "functions": {
     "api/index.mjs": {
       "maxDuration": 300,
-      "includeFiles": "website/dist/zh/404.html"
+      "includeFiles": "website/dist/{404.html,zh/404.html,draft-english.json}"
     }
   },
   "redirects": [

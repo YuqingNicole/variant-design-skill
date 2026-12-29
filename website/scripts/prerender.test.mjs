@@ -10,14 +10,14 @@ const { sectionOf, sections, pageOf, relatedReferences, videoTypeOf } = await im
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 
 test('every entry and category gets its own page with metadata and readable content', () => {
-  const { entries } = loadEntries(), pages = renderSite(entries, template, 'https://example.test');
+  const { entries } = loadEntries(), rendered = Object.fromEntries(entries.map(e => [`/d/${e.slug}`, `<main><h1>${e.slug}</h1></main>`])), pages = renderSite(entries, template, 'https://example.test', [], { rendered });
   for (const e of entries) {
     const html = pages.get(`/zh/d/${e.slug}`);
     assert.ok(html.includes(`<title>${escape(e.title[0])} — Variant Design 方向库</title>`));
     assert.ok(html.includes(`<meta name="description" content="${escape(e.summary[0])}" />`));
     assert.ok(html.includes(`<link rel="canonical" href="https://example.test/zh/d/${e.slug}">`));
     assert.ok(html.includes('og:image" content="https://example.test/media/'));
-    for (const d of e.directions) assert.ok(html.includes(escape(d.name[0])));
+    assert.ok(html.includes(`<div id="root"><main><h1>${e.slug}</h1></main></div>`), 'the React page is the body');
     assert.equal(html.match(/<title>/g).length, 1);
   }
   for (const category of new Set(entries.map(e => e.category))) assert.ok(pages.has(`/zh/c/${category}`));
@@ -71,28 +71,25 @@ test('a detail title names the work after the reference, in both languages, for 
   assert.equal(detailTitle({ name: 'Clay chase', category: 'practice', tag: 'Craft', kind: 'youtube-video' }, 'zh'), 'Clay chase — 创意视频灵感与笔记');
 });
 
-test('every reference gets its own detail page with an escaped title and a link back to the library', () => {
-  const references = loadReferences(), english = Object.fromEntries(references.map(r => [`/inspiration/${r.id}`, '<main><h1>English body</h1></main>']));
-  const pages = renderSite([], template, 'https://example.test', references, { english });
+test('every reference gets its own detail page with an escaped title and the body React rendered, in both languages', () => {
+  const references = loadReferences(), [rendered, english] = ['中文正文', 'English body'].map(words => Object.fromEntries(references.map(r => [`/inspiration/${r.id}`, `<main><h1>${words}</h1></main>`])));
+  const pages = renderSite([], template, 'https://example.test', references, { rendered, english });
   for (const r of references) {
     const html = pages.get(`/zh/inspiration/${r.id}`);
     assert.ok(html, r.id);
     assert.ok(html.includes(`<title>${escape(detailTitle(r, 'zh'))}</title>`) && detailTitle(r, 'zh').includes(` — ${work[sectionOf(r)][0]}`), `${r.id}: ${html.match(/<title>[^<]*/)?.[0]}`);
     const en = pages.get(`/inspiration/${r.id}`);
     assert.ok(en.includes(`<title>${escape(detailTitle(r, 'en'))}</title>`) && detailTitle(r, 'en').includes(` — ${work[sectionOf(r)][1]}`), `${r.id}: ${en.match(/<title>[^<]*/)?.[0]}`);
-    assert.ok(html.includes('href="/zh"') && html.includes(`href="${escape(r.url)}"`), r.id);
+    assert.ok(html.includes('<div id="root"><main><h1>中文正文</h1></main></div>') && en.includes('<div id="root"><main><h1>English body</h1></main></div>'), r.id);
   }
 });
 
-test('the install guide, structured data and llms.txt are readable without JavaScript', async () => {
+test('the install guide\'s structured data and llms.txt are readable without JavaScript', async () => {
   const { importTs } = await import('./ts-module.mjs'), docs = await importTs(new URL('../src/docs-content.ts', import.meta.url).pathname);
   const { entries } = loadEntries(), references = loadReferences(), site = 'https://example.test';
   const pages = renderSite(entries, template, site, references, { docs, version: '9.9.9' });
   const data = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
-  const guide = pages.get('/zh/docs/install'), body = guide.replace(/<script[\s\S]*?<\/script>/g, '');
-  assert.ok(body.includes(escape(docs.installCommand)) && body.includes(escape(docs.prompts.first.zh)));
-  for (const a of docs.agents) assert.ok(body.includes(escape(docs.verify(a.path, true))), a.id);
-  for (const [q, a] of docs.faq) assert.ok(body.includes(escape(q.zh)) && body.includes(escape(a.zh)), q.en);
+  const guide = pages.get('/zh/docs/install');
   const [howTo, faqPage] = data(guide)[0]['@graph'];
   assert.equal(howTo['@type'], 'HowTo');
   assert.equal(faqPage.mainEntity.length, docs.faq.length);
@@ -221,6 +218,17 @@ test('draft English stays out of the English pages, hreflang and sitemap, and th
   assert.equal(Object.keys(english).length, routes.length, 'withoutDrafts leaves its input unchanged');
 });
 
+test('a reference with draft English has only its Chinese page: no English one, no hreflang and no English sitemap line', () => {
+  const references = loadReferences().slice(0, 3), route = r => `/inspiration/${r.id}`, body = '<main><h1>x</h1></main>', [draft, ...reviewed] = references;
+  const pages = renderSite([], template, 'https://example.test', references, { rendered: Object.fromEntries(references.map(r => [route(r), body])), english: Object.fromEntries(reviewed.map(r => [route(r), body])), moved: [route(draft)] });
+  assert.ok(!pages.has(route(draft)), 'the server redirects this address (api/index.mjs)');
+  const zh = pages.get(`/zh${route(draft)}`);
+  assert.ok(!zh.includes('hreflang') && !zh.includes('noindex') && zh.includes(`<link rel="canonical" href="https://example.test/zh${route(draft)}">`));
+  for (const r of reviewed) assert.ok(pages.get(route(r)).includes('hreflang="zh-CN"') && !pages.get(route(r)).includes('noindex'), r.id);
+  const map = sitemap(indexableRoutes(pages), 'https://example.test');
+  assert.ok(map.includes(`<loc>https://example.test/zh${route(draft)}</loc>`) && !map.includes(`https://example.test${route(draft)}`));
+});
+
 test('robots.txt refuses AI training crawlers but keeps search engines and user-requested AI access', () => {
   const text = robots('https://example.test'), groups = text.split(/\n\s*\n/);
   for (const agent of aiTrainingCrawlers) assert.ok(groups.some(g => g.trim().startsWith(`User-agent: ${agent}\nDisallow: /`)), agent);
@@ -233,13 +241,9 @@ test('production lists only Pulse while keeping the case library and other cases
   for (const route of ['/cases', '/zh/cases', '/c/landing', '/zh/c/landing', '/d/pulse', '/zh/d/pulse']) assert.equal(isCaseRoute(route), true, route);
   for (const route of ['/', '/zh', '/docs/install', '/cases-study', '/changelog', '/browse/motion', '/inspiration/linear', '/docs']) assert.equal(isCaseRoute(route), false, route);
   const site = 'https://example.test', { entries } = loadEntries();
-  const pages = withoutCases(renderSite(entries, template, site, [], { hideLibrary: true, english: { '/d/pulse': '<h1>Pulse</h1>' } }));
+  const pages = withoutCases(renderSite(entries, template, site, [], { english: { '/d/pulse': '<h1>Pulse</h1>' } }));
   assert.ok(pages.has('/d/pulse') && pages.has('/zh/d/pulse'));
   for (const route of ['/cases', '/zh/cases', '/c/data', '/zh/c/data', '/d/harbor', '/zh/d/harbor']) assert.equal(pages.has(route), false, route);
-  const html = pages.get('/zh/d/pulse');
-  assert.match(html, /这三版怎么选？/);
-  assert.match(html, /<a href="\/zh\/docs\/install">用自己的任务比较三版<\/a>/);
-  assert.doesNotMatch(html, /href="\/zh\/(?:cases|c\/data)"/);
   const map = sitemap(indexableRoutes(pages), site);
   assert.match(map, /<loc>https:\/\/example\.test\/d\/pulse<\/loc>/);
   assert.doesNotMatch(map, /<loc>[^<]*\/(?:cases|d\/harbor|c\/data)<\/loc>/);
@@ -274,7 +278,7 @@ test('every reference page links to up to four others of its kind, never itself,
   }
 });
 
-test('reference pages carry a breadcrumb and a CreativeWork, section pages an ItemList, and the Chinese body links related references', () => {
+test('reference pages carry a breadcrumb and a CreativeWork, section pages an ItemList', () => {
   const references = loadReferences(), sections = sectionPages(references);
   const pages = renderSite([], template, 'https://example.test', references, { sections, english: {} });
   const graph = html => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
@@ -285,7 +289,6 @@ test('reference pages carry a breadcrumb and a CreativeWork, section pages an It
   assert.deepEqual(crumbs.map(c => c.position), [1, 2, 3]);
   assert.equal(crumbs[2].item, `https://example.test/zh/inspiration/${r.id}`);
   assert.equal(graph(zh)['@graph'][1].isBasedOn, r.url);
-  assert.match(zh, /<h2>同类参考<\/h2>/);
   const list = graph(pages.get('/browse/design-motion'));
   assert.equal(list['@type'], 'CollectionPage');
   assert.equal(list.mainEntity.numberOfItems, references.filter(x => sectionOf(x) === 'design-motion').length);

@@ -19,6 +19,8 @@ const read = card => card.evaluate(el => {
 });
 const rgb = h => `rgb(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ')})`;
 
+// The prerendered card is replaced when React takes over the page; a style read on the old node comes back empty.
+const hydrated = page => page.waitForFunction(() => document.querySelector('nav.site-tabbar'));
 test.describe('text card', () => {
   test.skip(!site, 'no site with measured colours in the library yet');
   for (const { viewport, colorScheme } of views) {
@@ -45,7 +47,7 @@ test.describe('text card', () => {
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await info.attach(`${path.replace(/\W+/g, '-')}-${viewport.width}-${colorScheme}`, { body: await card.screenshot(), contentType: 'image/png' });
       }
-      await page.goto(`/zh/inspiration/${site.id}`);
+      await page.goto(`/zh/inspiration/${site.id}`); await hydrated(page);
       const shot = page.locator('.insp-detail-media figure.insp-text-shot');
       await expect(shot.locator('div.insp-thumb-text b')).toHaveText(site.name);
       await expect(shot.locator('.insp-swatches')).toHaveAttribute('aria-label', '主要颜色');
@@ -75,7 +77,7 @@ test('a collection page shows the note of a site without a share image in place 
     await expect(card.locator('b')).toHaveText('Lovable');
     await expect(card.locator('.collection-say')).toHaveText(/\S{4}/); await expect(card.locator('.collection-note,.collection-cover,img')).toHaveCount(0);
   }
-  await page.goto('/zh/inspiration/aesop');
+  await page.goto('/zh/inspiration/aesop'); await hydrated(page);
   await expect(page.locator('.insp-text-shot div.insp-thumb-text b')).toHaveText('Aesop');
   await expect(page.locator('.insp-caption')).toContainText('这里只用文字代替');
 });
