@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Website
+- Website package `0.32.1`: Faster first picture on phones: the home, section and reference pages are kept as they arrive instead of being drawn a second time by the script, and the first picture of a feed loads at once. In our slow-phone test the Chinese home's main picture came at about 1.7 s instead of 2.8 s, and that of Websites at 2.0 s instead of 2.7 s. In exchange those two pages answer taps 0.1 to 0.2 s later there, and a reference page opened by its address is as fast as before.
+
 ## 1.4.0 — 2026-12-29
 
 Give Variant Design a link from the inspiration library or a pack of references. The skill can also find examples by task and explain how a design decision would work in your project.
