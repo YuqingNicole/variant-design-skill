@@ -481,6 +481,8 @@ test('a card has the title its page has, in both languages, and the search finds
 
 // M7: the header said 接入 / Connect. The words are those of the install page; phones show the first word and keep the whole name.
 test('the header offers to install the skill, and fits, at every width',async({page})=>{
+ // An English header over a page whose text is Chinese only: the short label follows the button's language.
+ await page.setViewportSize({width:800,height:844});await page.goto('/');await hydrated(page);await page.evaluate(()=>{document.documentElement.lang='zh-CN'});expect(await page.locator('.site-connect>span').evaluate(s=>s.getBoundingClientRect().width)).toBe(0);
  for(const [route,name,short] of [['/zh','安装技能','安装'],['/','Install the skill','Install']])for(const width of [320,360,390,430,651,768,1024,1241,1440]){
   await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);const button=page.locator('.site-connect'),at=`${route} ${width}`;
   await expect(page.locator('.site-nav').getByRole('button',{name,exact:true}),at).toHaveCount(1);await expect(button,at).toBeVisible();
