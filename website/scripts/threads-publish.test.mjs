@@ -4,10 +4,10 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { readItems } from './x-publish.mjs';
-import { parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, BLANK_SCREEN, SITE_TAGS, portfolioLink, buildPortfolioPrompt, parsePortfolioVerdict, PORTFOLIO_TAGS } from './threads-publish.mjs';
+import { entryFor, portfolioEntryFor, parseVerdict, buildPrompt, idFor, siteInLibrary, run, report, BLANK_SCREEN, SITE_TAGS, portfolioLink, buildPortfolioPrompt, parsePortfolioVerdict, PORTFOLIO_TAGS } from './threads-publish.mjs';
 import { screen } from './screening-rubric.mjs';
 
-const good = { accept: true, name: 'Acme', tag: 'SaaS', focus: { zh: '主张 → 产品界面 → 定价', en: 'Proposition → interface → pricing' }, application: { zh: '软件产品首页', en: 'Software product homepages' } };
+const good = { accept: true, name: 'Acme', tag: 'SaaS', official: false, focus: { zh: '主张 → 产品界面 → 定价', en: 'Proposition → interface → pricing' }, application: { zh: '软件产品首页', en: 'Software product homepages' } };
 // Scored answers in the material-benchmark shape (screening-rubric.mjs): 36/45 collects, 32/45 is held for review.
 const HIGH = { concept: 4, craft: 5, originality: 5, hierarchy: 3, consistency: 3, learnability: 2 }, MID = { concept: 3, craft: 4, originality: 3, hierarchy: 4, consistency: 4, learnability: 4 };
 const scored = (scores, card = good) => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, n]) => [k, { score: n, reason: `${k} line` }])), ...card });
@@ -33,7 +33,19 @@ test('parseVerdict takes site tags only and needs both languages', () => {
   assert.match(p, /broken: the page itself fails: a block page[\s\S]*SaaS/);
   // The material benchmark (owner, 2026-11-28): design dimensions, bands and calibration items.
   assert.match(p, /concept \(concept and memorability, weight ×2\)/); assert.match(p, /extensibility/); assert.match(p, /34 or more is collected, 32–33 goes to a person for review/);
-  assert.match(p, /Gleb Kuznetsov's personal site: [^\n]*36\/45 → accept/); assert.match(p, /Snapa[^\n]*veto template/);
+  assert.match(p, /Gleb Kuznetsov's personal site: veto profile → reject/); assert.match(p, /Snapa[^\n]*veto template/);
+});
+
+test('an accepted site answers whether it shows an official product, and the answer picks its tab', async () => {
+  const { importTs } = await import('./ts-module.mjs'), { sectionOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
+  const lead = cand('1', 'https://acme.example/features'), at = '2026-12-30T00:00:00.000Z', file = v => entryFor(lead, parseVerdict(JSON.stringify(v)), 'acme', at);
+  const landing = file(good), product = file({ ...good, official: true });
+  assert.deepEqual([landing.category, 'official' in landing, sectionOf(landing)], ['landing', false, 'web']);
+  assert.deepEqual([product.category, product.official, sectionOf(product)], ['product', true, 'interface']);
+  for (const official of [undefined, 'yes']) assert.throws(() => parseVerdict(JSON.stringify({ ...good, official })), /"official" must be true or false/);
+  const p = buildPrompt(lead, { title: 'A' }, '/s.png');
+  assert.match(p, /"official": <true or false>/); assert.match(p, /profile: the main subject of the page or post is one individual introducing themselves/);
+  assert.match(p, /not a website for a real product, brand, studio or project/);
 });
 
 test('the prompt says when the capture checked that the page did not move, and stays silent otherwise', () => {
@@ -119,6 +131,9 @@ test('portfolio links are recognised per platform, and the verdict takes design 
   assert.deepEqual(await portfolioLink('https://www.figma.com/community/file/1529932739396860076/fortune-cookie'), { platform: 'figma-community', id: '1529932739396860076' });
   for (const url of ['https://dribbble.com/ana', 'https://www.behance.net/ana', 'https://acme.example/', null]) assert.equal(await portfolioLink(url), null, url);
   assert.equal(parsePortfolioVerdict(JSON.stringify(work)).ai, true);
+  // A company's own portfolio post lands in Official products; a designer's stays design work and carries no field.
+  const draft = v => portfolioEntryFor({ link: 'https://dribbble.com/shots/1' }, { platform: 'dribbble', id: '1', maker: 'Acme' }, parsePortfolioVerdict(JSON.stringify(v)), '2026-12-30T00:00:00.000Z');
+  assert.equal(draft({ ...work, official: true }).official, true); assert.ok(!('official' in draft(work)));
   assert.throws(() => parsePortfolioVerdict(JSON.stringify({ ...work, ai: 'yes' })), /"ai" must be true or false/);
   assert.throws(() => parsePortfolioVerdict(JSON.stringify({ ...work, tag: 'SaaS' })), /"tag" must be one of Branding/);
   assert.ok(PORTFOLIO_TAGS.includes('Poster'));

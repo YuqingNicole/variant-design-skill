@@ -33,7 +33,7 @@ test('a share image that does not open, or that the model says shows nothing of 
 });
 
 const html = '<html lang="en"><head><meta property="og:image" content="https://cdn.example/og.png"><meta property="og:title" content="Acme"></head></html>';
-const notes = { name: 'Acme', tag: 'SaaS', focus: { zh: '主张 → 产品界面 → 定价', en: 'Proposition → interface → pricing' }, application: { zh: '软件产品首页', en: 'Software product homepages' } };
+const notes = { name: 'Acme', tag: 'SaaS', official: false, focus: { zh: '主张 → 产品界面 → 定价', en: 'Proposition → interface → pricing' }, application: { zh: '软件产品首页', en: 'Software product homepages' } };
 const answer = scores => JSON.stringify({ vetoes: [], scores: Object.fromEntries(Object.entries(scores).map(([k, score]) => [k, { score, reason: `${k} line` }])), ...notes });
 const HIGH = { concept: 4, craft: 5, originality: 5, hierarchy: 3, consistency: 3, learnability: 2 }, MID = { concept: 3, craft: 4, originality: 3, hierarchy: 4, consistency: 4, learnability: 4 };
 

@@ -161,7 +161,7 @@ export function marks(text: string, query: string): string[] {
 }
 
 // --- Build time: one compact record per reference (scripts/inspiration-split.mjs serves them as `virtual:inspiration/search`).
-type Rec = { id: string; name: string; category: string; tag: string; url: string; publisher?: string | null; designer?: string | null; kind?: string;
+type Rec = { id: string; name: string; category: string; tag: string; url: string; publisher?: string | null; designer?: string | null; kind?: string; official?: boolean;
   focus?: Partial<Copy>; application?: Partial<Copy>; translations?: Record<string, { status?: string }>;
   post?: { author?: string; handle?: string; text?: string }; thread?: { author?: string; handle?: string; text?: string };
   video?: { platform?: string; channel?: string }; portfolio?: { platform?: string; maker?: string } };

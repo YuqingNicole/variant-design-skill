@@ -23,7 +23,7 @@ import type { XMedia } from './XVideo';
 export type Link=typeof links[number];
 export type Reference=Link|Authorized;
 // `rank`, `by` and `gallery` feed the default Curated order (src/curated-order.ts); an authorized submission has none of them.
-export type Row=Pick<Link,'id'|'name'|'category'|'tag'|'source'|'addedAt'|'checkedAt'>&Partial<Pick<Link,'kind'>>&{translations?:Translations;rank?:number;by?:number;gallery?:number;fx?:string[]};
+export type Row=Pick<Link,'id'|'name'|'category'|'tag'|'source'|'addedAt'|'checkedAt'>&Partial<Pick<Link,'kind'>>&{official?:boolean;translations?:Translations;rank?:number;by?:number;gallery?:number;fx?:string[]};
 // What a card draws: its row, its link, its focus line (only the page's language, under the source key) and a post's or video's fields.
 export type Card=Row&Pick<Link,'url'|'focus'>&{post?:unknown;video?:unknown;thread?:unknown;portfolio?:unknown;ai?:boolean;technique?:string};
 // The preview a site publishes for shared links (scripts/link-preview.mjs).

@@ -50,7 +50,7 @@ test('the calibration items land in the bands the standard gives them', () => {
   const totals = { 'Linear Pricing (plan columns and comparison table)': 37, 'Linear · Projects (a docs page on creating a project)': 36, 'Screen Studio (an editor shown playing on its own homepage)': 39, 'Raycast Pricing': 39,
     "jeetnirnejak's booking date range picker (UI detail, video frames)": 36, "samselikoff's one spinner for buttons, inputs and text (UI detail, video frames)": 34,
     'A download button that morphs into a progress bar with percent and time left (UI detail, video frames)': 26, 'A nurse-station dashboard sidebar that drags wider or collapses to an icon rail, on synthetic data (UI detail, video frames)': 26,
-    "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, "Gleb Kuznetsov's personal site": 36, 'AI felt-look pirate short': 28,
+    "Mimo's one scene in four tools (motion design video)": 38, "Ayush Soni's Second identity (brand)": 37, 'AI felt-look pirate short': 28,
     "Jamey Gannon's logo explorations for an AI start-up, made in Midjourney and Figma (image post)": 35, "Dari_Designs' bloom face-serum packaging, Midjourney + Photoshop + Nano Banana (image post)": 36, 'Truly Type (type foundry site)': 34,
     "Andrew Salter's JAILBIRD: prison through a chicken's eyes (AI short)": 33, "Kurt Loy's Ziela: superhuman reflexes, ordinary lunch problems (AI short)": 32, "niceaunties' Nice Shower: a jelly-faced bathroom (AI short)": 31 };
   // Every scored video example is AI-made, and the human-made crosswalk that used to be an accept is now an out-of-scope example.
@@ -61,6 +61,16 @@ test('the calibration items land in the bands the standard gives them', () => {
     assert.equal(r.band, c.band, c.name);
     if (c.scores) assert.equal(r.total, totals[c.name], c.name);
   }
+});
+
+// Profile-type material is no longer collected (owner, 2026-12-30), whichever source found it.
+test('a profile or portfolio is vetoed on every rubric, and the rejected list says so in plain words', () => {
+  for (const kind of ['design', 'product', 'video']) {
+    const r = parseScreening('{"vetoes": ["profile"], "reason": "A designer\'s personal site."}', kind, notes);
+    assert.deepEqual([r.band, r.vetoes, r.reason], ['reject', ['profile'], "Veto profile / portfolio: A designer's personal site."]);
+    assert.match(rubricBlock(kind, { outOfScope: 'x' }), /- profile: the main subject[^\n]*Not this veto: the homepage of a studio or agency/);
+  }
+  assert.equal(CALIBRATION.design.filter(c => c.vetoes?.includes('profile')).length, 2);
 });
 
 test('parseScreening checks every dimension, the veto codes and the reasons, and asks for card notes only when not rejected', () => {

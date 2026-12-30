@@ -29,4 +29,4 @@ export const repeatsName=(name:string,source:string)=>{const plain=(v:string)=>v
 // A picture's alt text, from fields a card already has: "<name> — <kind of work>: <what the note says first>". `focus` is the text
 // the page shows, already in its language.
 export const altMax=125;
-export const coverAlt=(item:{name:string;category:string;tag:string;kind?:string},focus:string,locale:'zh'|'en')=>clip(`${item.name} — ${sectionById(sectionOf(item))!.work[locale]}${locale==='zh'?'：':': '}${cardNote(focus)}`,altMax);
+export const coverAlt=(item:{name:string;category:string;tag:string;kind?:string;official?:boolean},focus:string,locale:'zh'|'en')=>clip(`${item.name} — ${sectionById(sectionOf(item))!.work[locale]}${locale==='zh'?'：':': '}${cardNote(focus)}`,altMax);

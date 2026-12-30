@@ -16,10 +16,16 @@ test('every reference belongs to exactly one section, so no tab repeats another'
   assert.equal(new Set(Object.values(byId).flat().map(r => r.id)).size, refs.length);
 });
 
-test('mapping rules: landing is web, product and flow are interface, a video is creative or design work by its tag', () => {
+test('mapping rules: landing is web, official entries are official products, a video is creative or design work by its tag', () => {
   assert.equal(sectionOf({ category: 'landing', tag: 'SaaS' }), 'web');
-  assert.equal(sectionOf({ category: 'product', tag: 'Editor' }), 'interface');
-  assert.equal(sectionOf({ category: 'flow', tag: 'History' }), 'interface');
+  // `official` alone decides the Official products tab (owner, 2026-12-30), for a product page and a post alike.
+  assert.equal(sectionOf({ category: 'product', tag: 'Editor', kind: 'product-page', official: true }), 'interface');
+  assert.equal(sectionOf({ category: 'flow', tag: 'History', kind: 'documentation', official: true }), 'interface');
+  for (const kind of ['social-post', 'threads-post', 'youtube-video', 'platform-video', 'portfolio-post']) for (const tag of ['Motion', 'Branding', 'Web']) assert.equal(sectionOf({ category: 'practice', tag, kind, official: true }), 'interface', kind);
+  // Interface work nobody marked official is a designer's, so it is design work and never fills the official tab by its category.
+  assert.equal(sectionOf({ category: 'product', tag: 'Editor' }), 'design-motion');
+  // Videos is the owner's alone: a creative tag keeps an entry there even if someone marks it official.
+  assert.equal(sectionOf({ category: 'practice', tag: 'Animation', kind: 'social-post', official: true }), 'videos');
   for (const kind of ['social-post', 'youtube-video', 'threads-post', 'platform-video']) {
     for (const tag of ['Motion', 'Interaction', 'Branding', 'Web', 'Illustration', 'Poster', 'Print', 'Anything else']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'design-motion', tag);
     for (const tag of ['Animation', 'Live-action style', 'Music video', 'VFX', 'Craft', 'Generative', 'Real-time', 'Live action', 'Humor']) assert.equal(sectionOf({ category: 'practice', tag, kind }), 'videos', tag);
@@ -27,9 +33,10 @@ test('mapping rules: landing is web, product and flow are interface, a video is 
   assert.equal(sectionOf({ category: 'practice', tag: 'Motion' }), 'web');
   // A portfolio post (Dribbble, Behance, Figma Community) is a still of design work: always Design in motion, even with a creative tag.
   for (const tag of ['Branding', 'Poster', 'Illustration', 'Animation']) assert.equal(sectionOf({ category: 'practice', tag, kind: 'portfolio-post' }), 'design-motion', tag);
-  // One picture of a photo post is a still of a page or an interface, so it is filed by its category.
+  // One picture of a photo post is a still: of a website in Web, of an interface by whether the product's own team posted it.
   assert.equal(sectionOf({ category: 'landing', tag: 'SaaS', kind: 'social-post' }), 'web');
-  assert.equal(sectionOf({ category: 'product', tag: 'SaaS', kind: 'social-post' }), 'interface');
+  assert.equal(sectionOf({ category: 'product', tag: 'SaaS', kind: 'social-post' }), 'design-motion');
+  assert.equal(sectionOf({ category: 'product', tag: 'SaaS', kind: 'social-post', official: true }), 'interface');
   // Inside a video section the type is the tag; an unknown design tag is a web video.
   for (const [tag, id] of [['Motion', 'motion'], ['Interaction', 'interaction'], ['Branding', 'branding'], ['Brand', 'branding'], ['Web', 'web'], ['Illustration', 'illustration'], ['Poster', 'posters'], ['Print', 'print'], ['Anything else', 'web'],
     ['Animation', 'animation'], ['Live-action style', 'live-action-style'], ['Music video', 'music-video'], ['VFX', 'vfx'], ['Code to video', 'code-to-video'],
@@ -80,6 +87,17 @@ test('Videos entries use the current tags, and the AI marker is a plain true, re
   // six first held as uncertain and then taken down by the owner, stay out.
   for (const id of ['bilibili-BV19iLv6bEKh', 'bilibili-BV1KTwCzsEqR', 'bilibili-BV1grgf61Ejx', 'douyin-7636435487360634483', 'bilibili-BV1kBNm6nEVG', 'bilibili-BV1a3th65EQb', 'bilibili-BV1fZJ26mEiY', 'bilibili-BV1VKwSzJEhC', 'bilibili-BV1CTApzoEVd', 'bilibili-BV1tFApzYEPb', 'bilibili-BV1dGJQ69EfM', 'bilibili-BV19R1xz8ETr', 'bilibili-BV13Eeb6pET4', 'bilibili-BV1sWsH6YEW4', 'bilibili-BV1T317zZErt', 'bilibili-BV1aQWB6sEEM', 'xiaohongshu-6b11675100000000160081f4', 'xiaohongshu-6ad12575000000000a01da25', 'xiaohongshu-6990980d000000000e03f6ff', 'xiaohongshu-6aedd96700000000240304f0',
     'bilibili-BV1E8hi67EiZ', 'xiaohongshu-69ac239f0000000015021934', 'xiaohongshu-6af43061000000002b005285', 'xiaohongshu-6ad4f792000000001400c800', 'x-haileyailabs-007302', 'x-aura_uniiiii-234774']) assert.ok(!refs.some(r => r.id === id), id);
+});
+
+// The owner's decision of 2026-12-30: official product posts left Design in motion, and work by designers, studios and makers stayed.
+test('official products hold every product page and the official posts moved out of Design in motion', () => {
+  const refs = loadAllReferences(), byId = new Map(refs.map(r => [r.id, r]));
+  for (const r of refs) if ('official' in r) assert.equal(r.official, true, `${r.id}: leave the field out when it is not official`);
+  // An authorised submission is its maker's own work and has no such field: whatever its category, it is never an official product.
+  assert.equal(sectionOf({ category: 'product', tag: 'Editor', source: 'permission' }), 'design-motion');
+  for (const r of refs.filter(r => r.source === 'link-only' && ['product', 'flow'].includes(r.category) && r.kind !== 'social-post')) assert.equal(r.official, true, `${r.id}: a product's own page is official`);
+  for (const id of ['x-obsdmd-239950', 'x-polar_sh-195565', 'x-tobi-802567', 'x-hellohex-159441', 'x-evilrabbit_-563665', 'x-raphaelschaad-757747', 'x-jakubkrehel-379386', 'x-pontusab-141433', 'x-specials3241-701099']) assert.equal(sectionOf(byId.get(id)), 'interface', id);
+  assert.equal(refs.filter(r => r.official && r.tag && sectionOf(r) !== 'interface').length, 0);
 });
 
 test('a section with no reference has no tab and no page until one exists', () => {

@@ -1,6 +1,6 @@
 {
-  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
-  "updatedAt": "2026-12-28",
+  "about": "Benchmark set for the material standard (docs/benchmark.md). Labels are drafts for the owner to correct: owner-added entries are accept, owner takedowns are reject (labelStatus confirmed, labelSource names the decision), the rest follow the current inbox decision, except where the standard's own calibration table says otherwise (basis says so). `calibration: true` marks items whose scores also appear in the screening prompt as calibration examples, so agreement on them is not independent. Since the Videos tab became AI creative only (owner, 2026-11-30), every human-made item on the video rubric is labelled reject with the expected veto out-of-scope: a scope rejection, not a quality one. Human-made motion design from a video platform is judged on the design rubric and may be accepted for Design in motion (owner, 2026-12-11). Since profile-type material is no longer collected (owner, 2026-12-30), items whose main subject is an individual's personal site or portfolio are labelled reject with the expected veto profile, again a scope rejection; the ones the owner did not name are drafts. Studio and agency homepages are still collected. Vimeo, Bilibili, Behance and Xiaohongshu items hold owner decisions the benchmark cannot screen yet (it screens X posts and sites); a run skips them and says how many. Items with rubric \"product\" are scored on the product-UI rubric (owner, 2026-12-04; screening-rubric.mjs rubricFor). Run: node website/scripts/benchmark.mjs",
+  "updatedAt": "2026-12-30",
   "items": [
     {
       "id": "x-2124169434998939918",
@@ -98,12 +98,14 @@
       "id": "site-minimalgallery-glebich-com",
       "rubric": "design",
       "source": "site",
-      "label": "accept",
+      "label": "reject",
       "labelStatus": "draft",
-      "basis": "published by the weekly gallery run",
+      "basis": "profile / portfolio: out of scope since 2026-12-30, not a quality reject (was accept: published by the weekly gallery run)",
       "calibration": true,
       "expected": {
-        "total": 36
+        "vetoes": [
+          "profile"
+        ]
       },
       "candidate": {
         "id": "minimalgallery-glebich-com",
@@ -112,7 +114,8 @@
         "url": "https://minimal.gallery/gleb-kuznetsov/",
         "link": "https://glebich.com/",
         "title": "Gleb Kuznetsov"
-      }
+      },
+      "labelSource": "owner 2026-12-30 (profile-type material is no longer collected)"
     },
     {
       "id": "site-onepagelove-geoform-co",
@@ -150,9 +153,9 @@
       "id": "site-onepagelove-justinschueler-com",
       "rubric": "design",
       "source": "site",
-      "label": "accept",
+      "label": "reject",
       "labelStatus": "draft",
-      "basis": "published by the weekly gallery run",
+      "basis": "profile / portfolio: out of scope since 2026-12-30, not a quality reject (was accept: published by the weekly gallery run)",
       "candidate": {
         "id": "onepagelove-justinschueler-com",
         "source": "onepagelove",
@@ -160,6 +163,12 @@
         "url": "https://onepagelove.com/justin-schuler",
         "link": "https://justinschueler.com/",
         "title": "Justin Schüler"
+      },
+      "labelSource": "owner 2026-12-30 (profile-type material is no longer collected)",
+      "expected": {
+        "vetoes": [
+          "profile"
+        ]
       }
     },
     {
@@ -2003,16 +2012,22 @@
       "id": "x-2108095076929085510",
       "rubric": "design",
       "source": "x",
-      "label": "accept",
+      "label": "reject",
       "labelStatus": "confirmed",
-      "basis": "held in the review band of AI design batch 3 (#404, 31/45 by the rubric, 36 from frames) and accepted by the owner: a grass-meadow personal site one-shotted with Opus 5.5; the cursor parts the grass, a Morning / Golden / Night switch relights the scene, fireflies at night",
-      "labelSource": "owner 2026-12-04 (review band, AI design batch 3)",
+      "basis": "profile / portfolio: out of scope since 2026-12-30, not a quality reject (was accept: held in the review band of AI design batch 3 (#404, 31/45 by the rubric, 36 from frames) and accepted by the owner: a grass-meadow personal site one-shotted with Opus 5.5; the cursor parts the grass, a Morning / Golden / Night switch relights the scene, fireflies at night; owner 2026-12-04 (review band, AI design batch 3))",
+      "labelSource": "owner 2026-12-30 (profile-type material is no longer collected)",
       "candidate": {
         "id": "2108095076929085510",
         "url": "https://x.com/Guronnimo/status/2108095076929085510",
         "handle": "Guronnimo",
         "likes": 5759
-      }
+      },
+      "expected": {
+        "vetoes": [
+          "profile"
+        ]
+      },
+      "calibration": true
     },
     {
       "id": "x-1939264469848264740",
@@ -3564,15 +3579,20 @@
       "id": "xiaohongshu-6af818f8000000002501cced",
       "rubric": "design",
       "source": "xiaohongshu",
-      "label": "accept",
-      "labelStatus": "confirmed",
-      "basis": "held at an accept score (35/45) by AI design batch 5 (#460) only because the video and post are in Chinese, and published by the owner: the no-Chinese rule is for the Videos tab, design work is fine (owner 2026-12-11)",
-      "labelSource": "owner 2026-12-11 (held accepts, AI design batch 5)",
+      "label": "reject",
+      "labelStatus": "draft",
+      "basis": "profile / portfolio: out of scope since 2026-12-30, not a quality reject (was accept: held at an accept score (35/45) by AI design batch 5 (#460) only because the video and post are in Chinese, and published by the owner: the no-Chinese rule is for the Videos tab, design work is fine (owner 2026-12-11); owner 2026-12-11 (held accepts, AI design batch 5))",
+      "labelSource": "owner 2026-12-30 (profile-type material is no longer collected)",
       "candidate": {
         "id": "6af818f8000000002501cced",
         "url": "https://www.xiaohongshu.com/explore/6af818f8000000002501cced",
         "title": "A 3D study you walk through as a personal site",
         "author": "Voyager"
+      },
+      "expected": {
+        "vetoes": [
+          "profile"
+        ]
       }
     },
     {

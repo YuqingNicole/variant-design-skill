@@ -136,7 +136,7 @@
 
 - **互不重叠的分类**：一条参考只属于一个分类，由已有的 `category` 和 `tag` 推出，记录本身不改（`website/src/inspiration-sections.ts`）。
   - `landing` 和 `practice` 里标签为 Web 或没有对应分类的 → 网站（Web）；
-  - `product`、`flow` → 产品界面（Interface）；
+  - `product`、`flow` → 产品界面（Interface）；2026-12-30 起这个分区改名“官方产品”（Official products，地址不变），只收带 `official: true` 的条目，规则见 `docs/benchmark.md`；
   - `practice` 按标签：Interaction → 交互，Motion → 动效，Branding 或 Brand → 品牌；Illustration → 插画，Poster 或 Posters → 海报，Print → 印刷。
 - **每个分类一个地址**：`/browse/<分类>`（`/en/browse/<分类>`），有自己的标题、描述、`canonical`、`hreflang`、预渲染正文和 sitemap 条目。首页 `/` 仍是“全部”，是各分类的合集。
 - **空分类不显示**：插画、海报、印刷现在没有内容，没有 tab 也没有页面；第一条带对应标签的参考收录后，tab 和页面在下次构建时自动出现。`/browse/<空分类>` 回到首页。

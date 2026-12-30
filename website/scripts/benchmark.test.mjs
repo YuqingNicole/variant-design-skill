@@ -13,6 +13,15 @@ test('the benchmark set holds labelled design and video items, with draft labels
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
   assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [191, 54, 96]);
+  // Profile-type material is no longer collected (owner, 2026-12-30): four published accepts whose subject is one person's own site are scope
+  // rejects now. The owner named the meadow site; the rest are our reading of the rule, so they stay drafts.
+  const profile = items.filter(i => i.labelSource === 'owner 2026-12-30 (profile-type material is no longer collected)');
+  assert.equal(profile.length, 4);
+  // Studio and agency homepages stay collected (same day), so the ones the owner accepted are still accepts.
+  for (const id of ['minimalgallery-openinghours-studio', 'onepagelove-geoform-co', 'minimalgallery-callmelord-com', 'csswinner-lemma-studio', 'minimalgallery-figaro-work', 'minimalgallery-kaanarchitecten-com']) assert.deepEqual([items.find(i => i.id === `site-${id}`).label, items.find(i => i.id === `site-${id}`).expected], ['accept', undefined], id);
+  assert.ok(profile.every(i => i.rubric === 'design' && i.label === 'reject' && i.expected.vetoes.join() === 'profile' && /not a quality reject \(was accept/.test(i.basis)));
+  assert.deepEqual(profile.filter(i => i.labelStatus === 'confirmed').map(i => i.id), ['x-2108095076929085510']);
+  assert.deepEqual(profile.filter(i => i.calibration).map(i => i.id).sort(), ['site-minimalgallery-glebich-com', 'x-2108095076929085510']);
   // The gallery run of 2026-12-29 (#561): FIGARO accepted for its arc of frames, Lorenzo Dossi rejected as a familiar portfolio; no veto expected.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-29 (review band, #561 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-minimalgallery-figaro-work', 'design', 'accept', 'confirmed', undefined], ['site-onepagelove-lorenzodossi-com', 'design', 'reject', 'confirmed', undefined]]);
   // The gallery run of 2026-12-28 (#552): Folk Kombucha accepted (the pill over its logo is a third-party widget), Andika Dwi Saputra rejected; no veto expected.
@@ -107,11 +116,11 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.deepEqual(band6.map(i => i.candidate.handle ?? i.candidate.title), ['juliachaigneau', 'Temaca333', 'bolteau', 'alanomrv', 'The Power of Tape']);
   assert.ok(band6.every(i => i.label === 'reject' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
   assert.deepEqual(['rubric', 'source', 'label'].map(k => by('vimeo-1231622682')[k]), ['design', 'vimeo', 'accept']);
-  // AI design batch 5 (#460, owner 2026-12-11): the two Xiaohongshu holds published (the no-Chinese rule is for the Videos tab), émffos
+  // AI design batch 5 (#460, owner 2026-12-11): two Xiaohongshu holds published (the no-Chinese rule is for the Videos tab; the personal site is a profile reject since 2026-12-30), émffos
   // (only an "AI" tool tag) and CHAMÉ (untraced reference images) rejected, and all sixteen review-band rows rejected, none a veto.
   const held5 = items.filter(i => i.labelSource === 'owner 2026-12-11 (held accepts, AI design batch 5)');
-  assert.deepEqual(held5.map(i => [i.id, i.label]), [['xiaohongshu-6af818f8000000002501cced', 'accept'], ['xiaohongshu-6af4295a000000002b0268a9', 'accept'], ['behance-259561393', 'reject'], ['behance-258024125', 'reject']]);
-  assert.deepEqual(held5.map(i => i.expected?.vetoes), [undefined, undefined, ['out-of-scope'], ['not-original']]);
+  assert.deepEqual(held5.map(i => [i.id, i.label]), [['xiaohongshu-6af4295a000000002b0268a9', 'accept'], ['behance-259561393', 'reject'], ['behance-258024125', 'reject']]);
+  assert.deepEqual(held5.map(i => i.expected?.vetoes), [undefined, ['out-of-scope'], ['not-original']]);
   const band5 = items.filter(i => i.labelSource === 'owner 2026-12-11 (review band, AI design batch 5)');
   assert.deepEqual(['behance', 'xiaohongshu', 'x'].map(s => band5.filter(i => i.source === s).length), [13, 2, 1]);
   assert.ok(band5.every(i => i.label === 'reject' && i.labelStatus === 'confirmed' && !i.expected && !i.calibration));
@@ -196,9 +205,9 @@ test('the benchmark set holds labelled design and video items, with draft labels
   // Shane Levine's Lucky Air Balloon (owner 2026-12-04): he founded @turbodesignco, so it is his studio's own work; re-added, an accept.
   const shane = by('x-2116219986020880404');
   assert.deepEqual([shane.label, shane.labelStatus, shane.labelSource, shane.expected], ['accept', 'confirmed', "owner 2026-12-04 (re-add, studio founder's own work)", undefined]);
-  // AI design batch 3 review band (#404, owner 2026-12-04): Guronnimo's grass site accepted, six rejected on quality, no veto.
+  // AI design batch 3 review band (#404, owner 2026-12-04): six rejected on quality, no veto. Guronnimo's grass site, accepted that day, is a profile reject since 2026-12-30.
   const ai3 = items.filter(i => i.labelSource === 'owner 2026-12-04 (review band, AI design batch 3)');
-  assert.deepEqual([ai3.length, ai3.filter(i => i.label === 'accept').map(i => i.candidate.handle)], [7, ['Guronnimo']]);
+  assert.deepEqual([ai3.length, ai3.filter(i => i.label === 'accept').map(i => i.candidate.handle)], [6, []]);
   assert.ok(ai3.every(i => i.rubric === 'design' && i.source === 'x' && i.labelStatus === 'confirmed' && !i.calibration && !i.expected));
   // AIwithJessica's #406 short (owner takedown 2026-12-04): a platform collaboration credit reads as sponsored, a promo reject.
   const fish = by('x-2127950838555721834');
@@ -300,7 +309,7 @@ test('an item that never answers times out as an error, and every finished item 
 });
 
 test('a product item is screened on the product rubric, for X posts and sites alike', async () => {
-  const asked = [], product = JSON.stringify({ vetoes: [], name: 'Linear Pricing', tag: 'SaaS', focus: { zh: '方案列', en: 'Plan columns' }, application: { zh: '定价页', en: 'Pricing pages' },
+  const asked = [], product = JSON.stringify({ vetoes: [], name: 'Linear Pricing', tag: 'SaaS', official: false, focus: { zh: '方案列', en: 'Plan columns' }, application: { zh: '定价页', en: 'Pricing pages' },
     scores: Object.fromEntries(Object.entries({ clarity: 5, craft: 5, interaction: 4, consistency: 4, learnability: 3, originality: 2 }).map(([k, n]) => [k, { score: n, reason: 'r' }])) });
   const dep = {
     ask: p => { asked.push(p); return product; },
@@ -325,7 +334,7 @@ test('a site capture stuck on a loader is an error, not a score', async () => {
   await assert.rejects(screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, blank, '/tmp'), /only the page background on screen 2 and 3/);
   assert.equal(asked.length, 0);
   // The control: a capture whose loader cleared is screened as usual.
-  const cleared = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: 'cleared' }), ask: async () => { asked.push(1); return JSON.stringify({ vetoes: [], scores: Object.fromEntries(['concept', 'craft', 'originality', 'hierarchy', 'consistency', 'learnability'].map(k => [k, { score: 4, reason: `${k} line` }])), accept: true, name: 'Loader', tag: 'Studio', focus: { zh: '想法：一页讲完', en: 'Idea: one page' }, application: { zh: '工作室首页', en: 'Studio homepages' } }); } };
+  const cleared = { ...dep, screenshot: async () => ({ file: '/s.png', moved: [null, true, true], loader: 'cleared' }), ask: async () => { asked.push(1); return JSON.stringify({ vetoes: [], scores: Object.fromEntries(['concept', 'craft', 'originality', 'hierarchy', 'consistency', 'learnability'].map(k => [k, { score: 4, reason: `${k} line` }])), accept: true, name: 'Loader', tag: 'Studio', official: false, focus: { zh: '想法：一页讲完', en: 'Idea: one page' }, application: { zh: '工作室首页', en: 'Studio homepages' } }); } };
   const done = await screenItem({ id: 's', rubric: 'design', source: 'site', candidate: { link: 'https://loader.example/', title: 'Loader' } }, cleared, '/tmp');
   assert.equal(asked.length, 1);
   assert.ok(Number.isFinite(done.total));

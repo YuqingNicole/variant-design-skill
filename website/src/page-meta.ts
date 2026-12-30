@@ -8,7 +8,7 @@ import { branded, descriptionMax, fit, titleMax, width } from './title-width';
 export { branded, descriptionMax, titleMax, width } from './title-width';
 type Lang = 'zh' | 'en';
 type Copy = { zh: string; en: string };
-type Item = { id?: string; name: string; category: string; tag: string; kind?: string; focus: Copy; application: Copy };
+type Item = { id?: string; name: string; category: string; tag: string; kind?: string; official?: boolean; focus: Copy; application: Copy };
 // Whole sentences where they fill at least half the room, else a cut at a word.
 export const describe = (text: string) => { const cut = fit(text, descriptionMax); if (cut === text) return text; const whole = /^.*(?:[。！？]|[.!?](?=\s))/su.exec(cut)?.[0] ?? ''; return width(whole) * 2 > descriptionMax ? whole : cut; };
 const workOf = (item: Item, lang: Lang) => sectionById(sectionOf(item))!.work[lang];

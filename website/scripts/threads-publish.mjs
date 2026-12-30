@@ -19,7 +19,7 @@ import { captureScreens } from './site-capture.mjs';
 import { coverFault, firstScreen } from './cover-check.mjs';
 import { coversDir, ownCover } from './covers.mjs';
 import { webFetch } from './web-fetch.mjs';
-import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost, noteRule, NOTE_FIELDS } from './screening-rubric.mjs';
+import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost, noteRule, NOTE_FIELDS, OFFICIAL, OFFICIAL_FIELD, officialOf, tagLine } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // Loaded only for a portfolio lead, so a run of ordinary sites never needs the TypeScript transpiler (run-sites-weekly.sh installs it later).
@@ -62,11 +62,11 @@ ${candidate.source ? `It was picked by ${candidate.sourceName}, a curated websit
 Its share preview title: ${JSON.stringify(preview.title)}
 
 A page whose screens repeat because it did not render past the first screen, or that shows only one screen of content, scores low on ${rubric === 'product' ? 'clarity' : 'hierarchy'} and consistency unless the capture says the page is built that way; a small cookie banner alone is not a fault.
-${rubricBlock(rubric, { outOfScope: rubric === 'product' ? PRODUCT_OUT_OF_SCOPE : 'not a website for a real product, studio, person or project (a document, a store listing, a social profile, a link-in-bio page)' })}
+${rubricBlock(rubric, { outOfScope: rubric === 'product' ? PRODUCT_OUT_OF_SCOPE : 'not a website for a real product, brand, studio or project (a document, a store listing, a social profile, a link-in-bio page)' })}
 
-Card fields: write notes a designer can use. ${noteRule({ elements: 'the page top to bottom with an arrow between sections, real copy in quotes', focusMax: 450 })} Do not invent names, claims or tools.
+Card fields: write notes a designer can use. ${noteRule({ elements: 'the page top to bottom with an arrow between sections, real copy in quotes', focusMax: 450 })} ${OFFICIAL.site} Do not invent names, claims or tools.
 
-${answerBlock(rubric, `"name": "<the site's own name>", "tag": "<one of ${SITE_TAGS.join(', ')}>", ${NOTE_FIELDS}`)}`;
+${answerBlock(rubric, `"name": "<the site's own name>", "tag": "<one of ${SITE_TAGS.join(', ')}>", ${OFFICIAL_FIELD}, ${NOTE_FIELDS}`)}`;
 }
 
 const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/TODO/i.test(value);
@@ -93,14 +93,15 @@ export function parseVerdict(output, tags = SITE_TAGS) {
     }
     if (!cjk.test(v[key].zh) || !latin.test(v[key].en)) throw new Error(`"${key}" zh must be Chinese and en must be English`);
   }
-  return { accept: true, name: v.name.trim(), tag: v.tag, focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };
+  return { accept: true, name: v.name.trim(), tag: v.tag, official: officialOf(v), focus: { zh: v.focus.zh.trim(), en: v.focus.en.trim() }, application: { zh: v.application.zh.trim(), en: v.application.en.trim() } };
 }
 
+// `official`: a page that shows the product's own screens is filed as a product page, in Official products; any other site stays in Web.
 // `palette`: for a site with no share image, its main colours measured on our capture (site-palette.mjs); its card is then a text card.
 export function entryFor(candidate, verdict, id, at, palette) {
   const page = new URL(candidate.link);
   return {
-    id, name: verdict.name, category: 'landing', tag: verdict.tag, url: `${page.origin}${page.pathname === '/' ? '/' : page.pathname}`, source: 'link-only',
+    id, name: verdict.name, category: verdict.official ? 'product' : 'landing', tag: verdict.tag, ...(verdict.official ? { official: true } : {}), url: `${page.origin}${page.pathname === '/' ? '/' : page.pathname}`, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: verdict.name, kind: 'official-site', designer: null,
     checkedAt: at.slice(0, 10), addedAt: at, verification: 'official-public-source', mobile: 'not-tested', via: candidate.url, ...(palette?.length ? { palette } : {}),
   };
@@ -139,9 +140,9 @@ It was posted by ${post.maker} (${post.makerUrl})${post.date ? ` on ${post.date}
 The maker's description: ${JSON.stringify(String(candidate.description ?? '').slice(0, 1500))}
 ${rubricBlock('design', { still: true, outOfScope: 'not design work its poster made: a photo dump, a UI kit, template, mockup or asset pack for sale or download, a free-resource giveaway, a job post or a "hire me" sheet, or a reupload of someone else\'s work' })}
 
-Card fields: write notes a designer can use. ${noteRule({ elements: 'what the cover shows (objects, materials, type, colour, real copy in quotes), plus what the description says the cover cannot show', focusMax: 450 })} "ai" is true only when the description, title or listed tools say a generative model or tool (Midjourney, Nano Banana, Figma Make, Firefly, Stable Diffusion, an LLM...) made a substantial part of the work; a look alone is not evidence. Do not invent names, claims or tools.
+Card fields: write notes a designer can use. ${noteRule({ elements: 'what the cover shows (objects, materials, type, colour, real copy in quotes), plus what the description says the cover cannot show', focusMax: 450 })} "ai" is true only when the description, title or listed tools say a generative model or tool (Midjourney, Nano Banana, Figma Make, Firefly, Stable Diffusion, an LLM...) made a substantial part of the work; a look alone is not evidence. ${OFFICIAL.post} Do not invent names, claims or tools.
 
-${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, ${NOTE_FIELDS}`, { still: true })}`;
+${answerBlock('design', `"name": "<the work's own name>", "tag": "<one of ${PORTFOLIO_TAGS.join(', ')}>", "ai": <true or false>, ${OFFICIAL_FIELD}, ${NOTE_FIELDS}`, { still: true })}`;
 }
 export function parsePortfolioVerdict(output) {
   const v = parseVerdict(output, PORTFOLIO_TAGS);
@@ -152,7 +153,7 @@ export function parsePortfolioVerdict(output) {
 }
 export function portfolioEntryFor(candidate, post, verdict, at) {
   return {
-    id: `${post.platform}-${post.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ...(verdict.ai ? { ai: true } : {}), url: candidate.link, source: 'link-only',
+    id: `${post.platform}-${post.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ...(verdict.official ? { official: true } : {}), ...(verdict.ai ? { ai: true } : {}), url: candidate.link, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: post.maker, kind: 'portfolio-post', designer: post.maker,
     checkedAt: at.slice(0, 10), addedAt: at, verification: 'public-post', mobile: 'not-tested', portfolio: post, ...(candidate.url && candidate.url !== candidate.link ? { via: candidate.url } : {}),
   };
@@ -222,7 +223,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
           const entry = portfolioEntryFor(candidate, post, scored.notes, stamp);
           if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
           added.push(entry); decide(candidate, { status: 'published', entry: id, screening });
-          summary.accepted.push([label, id, entry.tag, entry.name, scored]);
+          summary.accepted.push([label, id, tagLine(entry), entry.name, scored]);
           continue;
         }
         if (builderHost(candidate.link)) { reject(candidate, label, `Veto template: ${new URL(candidate.link).hostname} is a site-builder subdomain, a template demo rather than a real brand's site`); continue; }
@@ -258,7 +259,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         if (scored.band === 'review') { decide(candidate, { status: 'review', reason: scored.reason, draft: entry, ...(card ? { draftPreview: card } : {}), screening }); summary.review.push([label, candidate.id, scored, entry.name]); continue; }
         added.push(entry); if (card) newPreviews[id] = card;
         decide(candidate, { status: 'published', entry: id, screening });
-        summary.accepted.push([label, id, entry.tag, entry.name, scored]);
+        summary.accepted.push([label, id, tagLine(entry), entry.name, scored]);
       } catch (error) { summary.kept.push([label, error.message]); }
     }
   } finally { await fs.rm(dir, { recursive: true, force: true }); }

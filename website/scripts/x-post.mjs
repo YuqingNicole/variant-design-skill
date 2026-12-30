@@ -2,7 +2,9 @@
 // Drafts a Best practice entry from a public X post through X's official oEmbed endpoint (the one its embed
 // button uses). It records only author, date, language and text; media stays on X and is shown through X's
 // own embed on request. Our notes (focus, application) are left for a person who has watched the post.
-// Usage: node website/scripts/x-post.mjs https://x.com/<handle>/status/<id> [--tag Interaction]
+// Usage: node website/scripts/x-post.mjs https://x.com/<handle>/status/<id> [--tag Interaction] [--official]
+// --official: the post is from a product's or company's own account or team and shows that product (screening-rubric.mjs OFFICIAL.post),
+// so it lists in Official products instead of Design in motion.
 import { pathToFileURL } from 'node:url';
 
 export function parsePostUrl(url) {
@@ -21,8 +23,8 @@ export function fromOembed(json, post) {
   const d = new Date(`${date[1]} UTC`);
   return { author: decode(json.author_name), handle: post.handle, date: d.toISOString().slice(0, 10), lang: p[1], text, hasMedia: /pic\.twitter\.com/.test(json.html) };
 }
-export function draftEntry(post, meta, tag = 'Interaction', at = new Date().toISOString()) {
-  return { id: `x-${post.handle.toLowerCase()}-${post.id.slice(-6)}`, name: 'TODO', category: 'practice', tag, url: post.url, source: 'link-only',
+export function draftEntry(post, meta, tag = 'Interaction', at = new Date().toISOString(), { official = false } = {}) {
+  return { id: `x-${post.handle.toLowerCase()}-${post.id.slice(-6)}`, name: 'TODO', category: 'practice', tag, ...(official ? { official: true } : {}), url: post.url, source: 'link-only',
     focus: { zh: 'TODO 研究什么', en: 'TODO Study' }, application: { zh: 'TODO 用在哪里', en: 'TODO Apply' }, publisher: `${meta.author} (@${meta.handle})`, kind: 'social-post',
     designer: meta.author, checkedAt: at.slice(0, 10), addedAt: new Date(at).toISOString(), verification: 'public-post', mobile: 'not-tested', post: { id: post.id, author: meta.author, handle: meta.handle, date: meta.date, lang: meta.lang, text: meta.text, hasMedia: meta.hasMedia } };
 }
@@ -32,5 +34,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const post = parsePostUrl(url ?? '');
   const res = await fetch(`https://publish.x.com/oembed?url=${encodeURIComponent(post.url)}&omit_script=1&dnt=1`);
   if (!res.ok) throw new Error(`oEmbed ${res.status}: the post may be private, deleted or age-restricted`);
-  console.log(JSON.stringify(draftEntry(post, fromOembed(await res.json(), post), rest.includes('--tag') ? tag : undefined), null, 2));
+  console.log(JSON.stringify(draftEntry(post, fromOembed(await res.json(), post), rest.includes('--tag') ? tag : undefined, undefined, { official: rest.includes('--official') }), null, 2));
 }

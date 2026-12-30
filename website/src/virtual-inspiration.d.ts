@@ -2,7 +2,7 @@
 // stays the source; these only change what each script carries.
 type SplitLink = (typeof import('./inspiration-data').inspirationItems)[number];
 type SplitPart = { items: SplitLink[]; previews: Record<string, import('./reference-library').Preview>; media: Record<string, import('./XVideo').XMedia> };
-type SplitRow = Pick<SplitLink, 'id' | 'name' | 'category' | 'tag' | 'source' | 'addedAt' | 'checkedAt'> & Partial<Pick<SplitLink, 'kind'>> & { translations?: import('./i18n/translations').Translations; rank?: number; by?: number; gallery?: number };
+type SplitRow = Pick<SplitLink, 'id' | 'name' | 'category' | 'tag' | 'source' | 'addedAt' | 'checkedAt'> & Partial<Pick<SplitLink, 'kind'>> & { official?: boolean; translations?: import('./i18n/translations').Translations; rank?: number; by?: number; gallery?: number };
 declare module 'virtual:inspiration/rows' { export const index: SplitRow[]; }
 declare module 'virtual:inspiration/home' {
   // `index` is there only in the SSR build; the browser loads it with `loadIndex`.
