@@ -1,7 +1,7 @@
 {
   "name": "variant-design-landing",
   "private": true,
-  "version": "0.39.0",
+  "version": "0.39.1",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -29,6 +29,7 @@
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.4",
     "sharp": "0.35.6",
+    "subset-font": "2.10.0",
     "typescript": "^5.9.2",
     "vite": "^7.1.7"
   }

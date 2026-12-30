@@ -1375,7 +1375,7 @@ test('every stylesheet rule sits in a declared cascade layer, in the declared or
 });
 
 test('the home page fetches only the Newsreader core and the headline italic, preloading the core', async ({ page, request }) => {
-  // Newsreader was 129 KB (roman) plus 144 KB (italic, for one word) on the home (review M2); it is now an 84 KB core and a 5 KB cut.
+  // Newsreader was 129 KB (roman) plus 144 KB (italic, for one word) on the home (review M2); it is now a 27 KB core and a 2 KB cut (2026-12-30).
   for (const [route, wanted] of [['/', ['newsreader-core-normal', 'newsreader-headline-italic']], ['/zh', ['newsreader-core-normal']]]) {
     const fonts = []; const listen = r => { if (/newsreader/.test(r.url())) fonts.push(r.url().match(/(newsreader-[\w-]+?)-[\w-]{8}\.woff2/)?.[1] ?? r.url()); };
     page.on('request', listen); await page.goto(route); await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready); page.off('request', listen);
@@ -1387,6 +1387,18 @@ test('the home page fetches only the Newsreader core and the headline italic, pr
   await page.goto('/'); await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => [...document.fonts].filter(f => f.family === 'Newsreader Variable' && f.style === 'italic' && f.status === 'loaded').map(f => f.unicodeRange))).toEqual(['U+20, U+62, U+65, U+73, U+74']);
   expect(await page.locator('.insp-title h1 em').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Newsreader Variable"/);
+});
+
+test('an accented headline fetches a few KB, and a character no text uses still gets Newsreader', async ({ page }) => {
+  const fonts = new Map(); page.on('response', async r => { const name = r.url().match(/(newsreader-[\w-]+?)-[\w-]{8}\.woff2/)?.[1]; if (name) fonts.set(name, (await r.body()).length); });
+  await page.goto('/inspiration/logo-daartlab'); await expect(page.locator('h1')).toContainText('Dā'); await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
+  // One Ō or ā used to fetch all of Latin Extended, 87 KB.
+  expect([...fonts.keys()].sort()).toEqual(['newsreader-core-normal', 'newsreader-used-latin-ext']); expect(fonts.get('newsreader-core-normal')).toBeLessThan(28_000); expect(fonts.get('newsreader-used-latin-ext')).toBeLessThan(10_000);
+  // ẁ is in no text of the site, so it is in no cut: the whole Latin Extended file behind the cut draws it.
+  await page.locator('h1').evaluate(h => { h.textContent = 'Dā ẁ'; }); await expect.poll(() => fonts.has('newsreader-latin-ext-normal')).toBe(true); await page.evaluate(() => document.fonts.ready);
+  const cdp = await page.context().newCDPSession(page); await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+  const { root } = await cdp.send('DOM.getDocument'), { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: 'h1' });
+  const drawn = (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts; expect(drawn.every(f => f.isCustomFont && /Newsreader/.test(f.familyName)), JSON.stringify(drawn)).toBe(true);
 });
 
 test('covers, posters and avatars are our own files, on the home, a detail, a collection and a section', async ({ page }) => {
