@@ -62,7 +62,7 @@ ${candidate.source ? `It was picked by ${candidate.sourceName}, a curated websit
 Its share preview title: ${JSON.stringify(preview.title)}
 
 A page whose screens repeat because it did not render past the first screen, or that shows only one screen of content, scores low on ${rubric === 'product' ? 'clarity' : 'hierarchy'} and consistency unless the capture says the page is built that way; a small cookie banner alone is not a fault.
-${rubricBlock(rubric, { outOfScope: rubric === 'product' ? PRODUCT_OUT_OF_SCOPE : 'not a website for a real product, brand or project (a document, a store listing, a social profile, a link-in-bio page)' })}
+${rubricBlock(rubric, { outOfScope: rubric === 'product' ? PRODUCT_OUT_OF_SCOPE : 'not a website for a real product, brand, studio or project (a document, a store listing, a social profile, a link-in-bio page)' })}
 
 Card fields: write notes a designer can use. ${noteRule({ elements: 'the page top to bottom with an arrow between sections, real copy in quotes', focusMax: 450 })} ${OFFICIAL.site} Do not invent names, claims or tools.
 

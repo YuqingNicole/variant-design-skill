@@ -68,7 +68,7 @@ test('a profile or portfolio is vetoed on every rubric, and the rejected list sa
   for (const kind of ['design', 'product', 'video']) {
     const r = parseScreening('{"vetoes": ["profile"], "reason": "A designer\'s personal site."}', kind, notes);
     assert.deepEqual([r.band, r.vetoes, r.reason], ['reject', ['profile'], "Veto profile / portfolio: A designer's personal site."]);
-    assert.match(rubricBlock(kind, { outOfScope: 'x' }), /- profile: the main subject/);
+    assert.match(rubricBlock(kind, { outOfScope: 'x' }), /- profile: the main subject[^\n]*Not this veto: the homepage of a studio or agency/);
   }
   assert.equal(CALIBRATION.design.filter(c => c.vetoes?.includes('profile')).length, 2);
 });

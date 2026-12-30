@@ -44,8 +44,8 @@ test('an accepted site answers whether it shows an official product, and the ans
   assert.deepEqual([product.category, product.official, sectionOf(product)], ['product', true, 'interface']);
   for (const official of [undefined, 'yes']) assert.throws(() => parseVerdict(JSON.stringify({ ...good, official })), /"official" must be true or false/);
   const p = buildPrompt(lead, { title: 'A' }, '/s.png');
-  assert.match(p, /"official": <true or false>/); assert.match(p, /profile: the main subject of the page or post is a person or a studio introducing themselves/);
-  assert.doesNotMatch(p, /real product, studio, person/);
+  assert.match(p, /"official": <true or false>/); assert.match(p, /profile: the main subject of the page or post is one individual introducing themselves/);
+  assert.match(p, /not a website for a real product, brand, studio or project/);
 });
 
 test('the prompt says when the capture checked that the page did not move, and stays silent otherwise', () => {

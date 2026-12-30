@@ -13,15 +13,17 @@ test('the benchmark set holds labelled design and video items, with draft labels
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
   assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [191, 54, 96]);
-  // Profile-type material is no longer collected (owner, 2026-12-30): ten published accepts whose subject is a person or a studio are scope
+  // Profile-type material is no longer collected (owner, 2026-12-30): four published accepts whose subject is one person's own site are scope
   // rejects now. The owner named the meadow site; the rest are our reading of the rule, so they stay drafts.
   const profile = items.filter(i => i.labelSource === 'owner 2026-12-30 (profile-type material is no longer collected)');
-  assert.equal(profile.length, 10);
+  assert.equal(profile.length, 4);
+  // Studio and agency homepages stay collected (same day), so the ones the owner accepted are still accepts.
+  for (const id of ['minimalgallery-openinghours-studio', 'onepagelove-geoform-co', 'minimalgallery-callmelord-com', 'csswinner-lemma-studio', 'minimalgallery-figaro-work', 'minimalgallery-kaanarchitecten-com']) assert.deepEqual([items.find(i => i.id === `site-${id}`).label, items.find(i => i.id === `site-${id}`).expected], ['accept', undefined], id);
   assert.ok(profile.every(i => i.rubric === 'design' && i.label === 'reject' && i.expected.vetoes.join() === 'profile' && /not a quality reject \(was accept/.test(i.basis)));
   assert.deepEqual(profile.filter(i => i.labelStatus === 'confirmed').map(i => i.id), ['x-2108095076929085510']);
   assert.deepEqual(profile.filter(i => i.calibration).map(i => i.id).sort(), ['site-minimalgallery-glebich-com', 'x-2108095076929085510']);
-  // The gallery run of 2026-12-29 (#561): Lorenzo Dossi rejected as a familiar portfolio; no veto expected. FIGARO, accepted that day, is a profile reject since 2026-12-30 (below).
-  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-29 (review band, #561 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-onepagelove-lorenzodossi-com', 'design', 'reject', 'confirmed', undefined]]);
+  // The gallery run of 2026-12-29 (#561): FIGARO accepted for its arc of frames, Lorenzo Dossi rejected as a familiar portfolio; no veto expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-29 (review band, #561 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-minimalgallery-figaro-work', 'design', 'accept', 'confirmed', undefined], ['site-onepagelove-lorenzodossi-com', 'design', 'reject', 'confirmed', undefined]]);
   // The gallery run of 2026-12-28 (#552): Folk Kombucha accepted (the pill over its logo is a third-party widget), Andika Dwi Saputra rejected; no veto expected.
   assert.deepEqual(items.filter(i => i.labelSource === 'owner 2026-12-28 (review band, #552 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-siiimple-folkkombucha-dk', 'design', 'accept', 'confirmed', undefined], ['site-onepagelove-andikadevs-space', 'design', 'reject', 'confirmed', undefined]]);
   // The weekly X run of 2026-12-28 (#548): the seat-battle short accepted; the other three held shorts rejected on the owner's reasons, no veto expected.
@@ -129,9 +131,9 @@ test('the benchmark set holds labelled design and video items, with draft labels
   assert.match(by('x-2127976468512944466').basis, /serial episode excerpt/); assert.equal(by('x-2127976468512944466').expected, undefined);
   // Nova Pharmaceuticals (#413 review band, owner 2026-12-04): well made, but the concept is only hinted and the hero is a familiar agency layout.
   assert.deepEqual(['label', 'labelStatus', 'labelSource'].map(k => by('site-csswinner-novapharm-com-au')[k]), ['reject', 'confirmed', 'owner 2026-12-04 (review band)']);
-  // #415 text-card re-screen review band (owner 2026-12-04): four rejected. LORD and KAAN Architecten, accepted that day, are profile rejects since 2026-12-30.
+  // #415 text-card re-screen review band (owner 2026-12-04): LORD and KAAN Architecten accepted, the other four rejected.
   const rescreen = items.filter(i => i.labelSource === 'owner 2026-12-04 (review band, #415 re-screen)');
-  assert.deepEqual(rescreen.filter(i => i.label === 'accept').map(i => i.candidate.title), []);
+  assert.deepEqual(rescreen.filter(i => i.label === 'accept').map(i => i.candidate.title), ['LORD', 'KAAN Architecten']);
   assert.equal(rescreen.filter(i => i.label === 'reject' && i.labelStatus === 'confirmed').length, 4);
   // AI video batch 4 review band (#417, owner 2026-12-04): all seven rejected, none a veto or calibration item; only the X post is screenable.
   const batch4 = items.filter(i => i.labelSource === 'owner 2026-12-04 (review band, AI video batch 4)');
