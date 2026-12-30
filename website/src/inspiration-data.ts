@@ -20527,6 +20527,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/figaro/"
+  },
+  {
+    "id": "viziom",
+    "name": "Viziom",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://www.viziom.si/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把定制网页服务的官网做成一关可以玩的游戏，让访客开着机器人去找内容，网站本身就是能力证明。 素材：①顶部 “Custom Web Experiences”、VIZIOM 标志、“Get in Touch” → 等距红色实验室，墙上写着 “BEWARE OF THE DRONE” → 底部方向键与 “VISIT THE GREEN CIRCLES TO ACCESS CONTENT”；②镜头略微拉远，无人机的橙色光锥扫过；③提示 “LASERS DEACTIVATED, ACCESS GRANTED!”，地面亮起绿线。 手法：等距 3D 场景几乎只用红与黑，荧光绿专门留给按键、目标圆圈和路线；操作说明直接画在地板上，界面文字退到四边。",
+      "en": "Idea: Turn a custom web service's homepage into a playable level where visitors drive a robot to find content, so the site is its own proof. Elements: ① \"Custom Web Experiences\", logo, \"Get in Touch\" → red isometric lab, \"BEWARE OF THE DRONE\" → arrow keys, \"VISIT THE GREEN CIRCLES TO ACCESS CONTENT\"; ② wider view, drone's orange beam; ③ \"LASERS DEACTIVATED, ACCESS GRANTED!\", green line. Technique: A near red-and-black 3D scene saves neon green for keys, targets and route; controls are drawn on the floor."
+    },
+    "application": {
+      "zh": "互动官网、游戏化作品展示：全场景压成一个色调，只把一种高亮色留给可操作的东西，并把操作说明画进场景里",
+      "en": "Interactive studio sites and game-like showcases: hold the scene to one hue, save one bright accent for what is usable, and draw the controls into the world"
+    },
+    "publisher": "Viziom",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:00:59.813Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://www.csswinner.com/details/viziom/19663/"
   }
 ];
 

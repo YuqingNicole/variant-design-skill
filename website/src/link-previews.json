@@ -1859,5 +1859,14 @@
     "width": 1280,
     "height": 720,
     "capture": "2026-12-29"
+  },
+  "viziom": {
+    "image": "https://www.viziom.si/opengraph-image.png?opengraph-image.6b174fba.png",
+    "title": "Custom web experiences | Viziom",
+    "description": "Viziom builds custom web experiences for people who value quality — Next.js, WordPress, and WebGL, designed, developed, and optimized. Based in Maribor, working globally.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-30"
   }
 }
