@@ -192,3 +192,12 @@ test('a search in the page fetches no whole section and no other language; a res
  await expect(page.locator('.insp-state')).toHaveCount(0);await expect(waits.first()).toBeVisible();await expect(waits.first().locator('b')).not.toBeEmpty();
  const before=await ids();go();await expect(waits).toHaveCount(0);expect(await ids()).toEqual(before);expect(asked).toEqual([]);
 });
+
+test('after the language is switched in place, the shortcut asks for the new language only',async({page})=>{
+ const asked=watchIndex(page);
+ await page.goto('/lab/workbench');await expect(page.locator('#generator')).toBeVisible();await hydrated(page);
+ const lang=()=>page.evaluate(()=>document.documentElement.lang.slice(0,2)),before=await lang();
+ await page.locator('.site-language').click();await expect.poll(lang).not.toBe(before);
+ await page.keyboard.press('ControlOrMeta+k');
+ const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();await settled(dialog);inOrder(asked,await lang());
+});

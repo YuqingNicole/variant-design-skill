@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
 import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, searchFiles, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
@@ -308,4 +309,15 @@ test('the collections index is one small file whose counts, covers and drafts ar
   // The owner's index counts the videos too.
   const whole = collectionIndex({ ...library, items: publishedRows(library.items) }, publishedRows(split.index), library.facets, true), sum = i => i.zh.list.reduce((n, c) => n + c.count, 0);
   assert.ok(sum(whole) > sum(collectionIndex({ ...library, items }, rows, library.facets, true)));
+});
+
+test('the dev server\'s search files follow an edited article', async t => {
+  const plugin = inspirationPlugin(); let answer; plugin.configureServer({ middlewares: { use: f => { answer = f; } } });
+  const get = async name => { let text; await answer({ url: `/assets/library-dev/${name}` }, { setHeader() {}, end(x) { text = x; } }, () => {}); return text; };
+  const file = f => new URL(`../src/${f}`, import.meta.url).pathname, title = 'How to undo design changes made by AI', edits = {}, read = fs.readFileSync;
+  assert.ok((await get('en/search/names.json')).includes(title));
+  t.mock.method(fs, 'readFileSync', (path, ...rest) => { const text = read(path, ...rest); return edits[path] ? edits[path](text) : text; });
+  edits[file('guides-content.ts')] = x => x.replace(title, 'An edited title');
+  plugin.watchChange(file('guides-content.ts'));
+  const names = await get('en/search/names.json'); assert.ok(names.includes('An edited title') && !names.includes(title));
 });

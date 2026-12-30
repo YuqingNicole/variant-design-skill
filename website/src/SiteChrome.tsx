@@ -33,7 +33,7 @@ function SearchButton({language}:{language:Language}){
   const onKey=(e:KeyboardEvent)=>{const k=e.key.toLowerCase(),typing=e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable],dialog[open],[role=dialog]');
    if((e.metaKey||e.ctrlKey)&&!e.altKey&&k==='k'){e.preventDefault();show();return}
    if(k==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!typing&&!e.defaultPrevented&&![...document.querySelectorAll<HTMLElement>('input[type=search]')].some(i=>i.offsetParent)){e.preventDefault();show()}};
-  addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[]);
+  addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[language]);// the workbench switches language in place
  return <><button type="button" className="site-search" aria-haspopup="dialog" aria-label={t(searchCopy.name,language)} aria-keyshortcuts="Meta+K Control+K" onClick={show} onPointerEnter={()=>void load().catch(()=>{})} onFocus={()=>void load().catch(()=>{})}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5"/></svg><span className="site-search-label" aria-hidden="true">{t(searchCopy.label,language)}</span><kbd aria-hidden="true">{keys}</kbd></button>{open&&Dialog&&<Dialog language={language} onClose={()=>setOpen(false)}/>}</>;
 }
 export function SiteHeader({language,onLanguage,inspirationCategory}:{language:Language;onLanguage?:()=>void;inspirationCategory?:string;page?:'home'|'pricing'|'library'|'inspiration'}){

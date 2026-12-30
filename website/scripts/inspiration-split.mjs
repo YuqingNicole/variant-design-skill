@@ -162,8 +162,9 @@ export async function searchIndex(items, sectionOf, locale) {
 }
 // That index as library files of each language (src/global-search-index.ts, audit item M3): `search/names` answers first; `search/notes-<section>`
 // and `search/articles` add the long text. All are in one language and leave out what it does not list (a draft translation in production).
-export async function searchFiles({ index, all }, { facets, showDrafts, sectionOf, pageOf, registry = readRegistry() }) {
-  const { guideDoc, packIndex } = await importTs(path.join(src, 'global-search.ts')), { guides } = await importTs(path.join(src, 'guides-content.ts')), { docsArticles } = await importTs(path.join(src, 'docs-articles.ts'));
+// `articles` caches the articles' modules, so the dev server can read them again after an edit.
+export async function searchFiles({ index, all }, { facets, showDrafts, sectionOf, pageOf, registry = readRegistry(), articles: modules }) {
+  const { guideDoc, packIndex } = await importTs(path.join(src, 'global-search.ts')), { guides } = await importTs(path.join(src, 'guides-content.ts'), modules), { docsArticles } = await importTs(path.join(src, 'docs-articles.ts'), modules);
   const files = new Map(), rows = publishedRows(index, registry), items = publishedRows(all.items, registry);
   for (const l of Object.keys(cardLocales)) {
     const shown = listedIn(l, showDrafts), { names, notes, articles } = packIndex({ docs: await searchIndex(items.filter(shown), sectionOf, l), guides: [...guides, ...docsArticles].filter(shown).map(g => guideDoc(g, l)),
@@ -214,12 +215,12 @@ export async function quickJump(index, facets, showDrafts) {
     return [l, jumpSections({ rows, collections: visibleCollections(facets, rows, showDrafts), docs: docsArticles.filter(shown).length, guides: guides.filter(shown).length, skills, versions }, l)]; }));
 }
 export function inspirationPlugin({ showDrafts = true } = {}) {
-  let cache, dev = false, ssrBuild = false, out = '';
+  let cache, articles = new Map(), dev = false, ssrBuild = false, out = '';
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
     // Each section's first page, by view; an own page counts only its own references, as the home counts only its.
     const viewSummaries = Object.fromEntries(Object.entries(split.views).map(([id, firsts]) => [id, Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, firsts[l], sectionOf, r => pageOf(r) === (sectionById(id).ownPage ? id : '') && options.listed[l](r), id)]))]));
-    const files = new Map([...libraryJson(split, { facets: lib.facets, showDrafts }), ...await searchFiles(split, { facets: lib.facets, showDrafts, sectionOf, pageOf })]);
+    const files = new Map([...libraryJson(split, { facets: lib.facets, showDrafts }), ...await searchFiles(split, { facets: lib.facets, showDrafts, sectionOf, pageOf, articles })]);
     return { ...split, summaries, viewSummaries, files, base: libraryBase(files), topics: lib.topics, items: publicItems(lib.items), lib, facets: lib.facets, sectionOf, pageOf }; })();
   return {
     name: 'variant-inspiration-split',
@@ -232,7 +233,8 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
     configureServer(server) { server.middlewares.use(async (request, response, next) => {
       const name = /^\/assets\/library-dev\/(.+)$/.exec(new URL(request.url, 'http://x').pathname)?.[1]; if (!name) return next();
       const text = (await data()).files.get(name); response.statusCode = text ? 200 : 404; response.setHeader('content-type', 'application/json'); response.end(text ?? ''); }); },
-    watchChange(file) { if (libraryFiles.includes(file)) cache = undefined; },
+    // An article, or a file its text comes from, is read again too: the search files hold it.
+    watchChange(file) { if (articles.has(file)) { articles = new Map(); cache = undefined; } if (libraryFiles.includes(file)) cache = undefined; },
     async load(id, options) {
       if (!id.startsWith(resolved)) return;
       for (const f of libraryFiles) this.addWatchFile(f);
