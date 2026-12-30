@@ -22,8 +22,8 @@ import { platformName } from './platform-video';
 import { portfolioName } from './portfolio-post';
 import { drawn, own, picture, sized } from './image-proxy';
 import { cardNote, noteBlocks } from './card-text';
-import { cardOf, ensure, permissionOf, previewOf, type Preview, type Row } from './reference-library';
-import { titleOf } from './title-zh';
+import { cardOf, ensureCards, fileOf, permissionOf, previewOf, type Preview, type Row } from './reference-library';
+import { titleOf } from './title';
 import { sectionById, sectionOf, sectionPath, videoTypeOf, pageOf, relatedReferences } from './inspiration-sections';
 import type { Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
@@ -78,10 +78,10 @@ function Still({item,locale}:{item:NonNullable<ReturnType<typeof cardOf>>;locale
  if(pf)return <PortfolioThumb post={pf} sizes={stillSizes} alt={alt} fallback={fallback}/>;
  if(!media)return <Thumb item={item} locale={locale} sizes={stillSizes}/>;
  return !failed?<img className="insp-vcard-media" {...picture(media.poster,stillSizes)} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:fallback}
-function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const {list,total}=relatedReferences(item,rows),ids=list.map(r=>r.id).join(' ');
- // They share the detail's section, whose records came with it; anything still missing is fetched and appears when it lands.
- useEffect(()=>{if(ids)void ensure(ids.split(' '))},[ids]);
- const cards=list.flatMap(r=>cardOf(r.id)??[]);if(!list.length)return null;
+function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const file=fileOf(item.id),{list,total}=file?{list:file.related.ids,total:file.related.total}:(({list,total})=>({list:list.map(r=>r.id),total}))(relatedReferences(item,rows)),ids=list.join(' ');
+ // The reference's file names them and brings their cards. Without one (the owner's videos) they are worked out from the rows.
+ useEffect(()=>{if(ids&&!file)void ensureCards(ids.split(' '))},[ids,!file]);
+ const cards=list.flatMap(id=>cardOf(id)??[]);if(!list.length)return null;
  return <section className="insp-related insp-more-like" aria-labelledby={`related-${item.id}`}><header><h2 id={`related-${item.id}`}>{t(m.related,locale)}</h2><a href={localePath(sectionPath(sectionOf(item)),locale)}>{t(m.seeAll,locale)} ({total})</a></header>
   <ul>{cards.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,locale)}><span className="insp-still" aria-hidden="true"><Still item={r} locale={locale}/></span><b>{titleOf(r,locale)}</b><span className="insp-still-note">{cardNote(t(r.focus,locale))}</span></a></li>)}</ul></section>}
 
@@ -114,7 +114,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
     {preview?.capture&&preview.capture>item.checkedAt&&<p className="material-revision">{l(item.id==='linear'?'linearUpdate':'revision')}</p>}</div>
    <div className="insp-work-say"><H id={`detail-${item.id}`}>{titleOf(item,language)}</H><p className="inspiration-host">{host}</p>
     <LeadNote key={item.id} id={item.id} text={lead} size={leadSize(lead,language)} locale={language}/>
-    <MaterialTags codes={rows.find(row=>row.id===item.id)?.fx??[]} locale={language}/>
+    <MaterialTags codes={(fileOf(item.id)?.row??rows.find(row=>row.id===item.id))?.fx??[]} locale={language}/>
     <MaterialActions key={'actions-'+item.id} item={item} locale={language} allow={allowBrief}>
       <a className="insp-pill insp-visit" href={item.url} target="_blank" rel="noreferrer">{l('visit')}<Icon d={icons.out}/></a>
       <CopyLink path={localePath('/inspiration/'+item.id,language)} locale={language}/>

@@ -12,7 +12,9 @@ declare module 'virtual:inspiration/home' {
   export const topics: typeof import('./inspiration-data').inspirationTopics;
 }
 declare module 'virtual:inspiration/initial' { export const items: SplitPart['items']; export const previews: SplitPart['previews']; export const media: SplitPart['media']; }
-declare module 'virtual:inspiration/cards' { export const loadCards: (locale: string) => Promise<SplitPart>; }
+// `view` is '' for the home or a section's id; null for a view that has no first batch.
+declare module 'virtual:inspiration/cards' { export const loadCards: (locale: string, view?: string) => Promise<(SplitPart & { summary: import('./reference-library').Summary | null }) | null>; }
+declare module 'virtual:inspiration/files' { export const base: string; }
 declare module 'virtual:inspiration/loader' { export const loadSection: (id: string) => Promise<SplitPart>; }
 // What only the owner gets (src/videos-access.ts): the Videos rows, records and search entries with their places in the file order (`at`),
 // and the quick-jump sections and collection links counted over the whole library.
@@ -26,6 +28,7 @@ declare module 'virtual:inspiration/videos' {
 type CollectionIndex = { records: Record<string, import('./reference-library').Card>; previews: SplitPart['previews']; media: SplitPart['media'] }
   & Record<import('./i18n/locales').Locale, { list: { slug: string; title: string; count: number; draft?: true; cover?: string; picture?: import('./cover-picture').Picture }[]; topics: { slug: string; title: string; draft?: true }[] }>;
 declare module 'virtual:inspiration/collection-index' { export const index: CollectionIndex; }
-declare module 'virtual:inspiration/collections' { export const memberships: Record<import('./i18n/locales').Locale, import('./collection-links').Memberships>; }
+// Null in the browser: a reference's collections come with its file.
+declare module 'virtual:inspiration/collections' { export const memberships: Record<import('./i18n/locales').Locale, import('./collection-links').Memberships> | null; }
 declare module 'virtual:inspiration/search' { export const docs: import('./global-search').SearchDoc[]; export const filters: import('./global-search').FilterDoc[]; export const collections: import('./global-search').GuideDoc[]; }
 declare module 'virtual:inspiration/jump' { export const sections: Record<import('./i18n/locales').Locale, import('./quick-jump').JumpSection[]>; }

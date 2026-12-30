@@ -3,7 +3,7 @@
 // not count in the home's script; a picture's alt text, which the home draws, is coverAlt in card-text.ts.
 import { cardNote } from './card-text';
 import { sectionById, sectionOf } from './inspiration-sections';
-import { titleOf } from './title-zh';
+import { titleOf } from './title';
 import { branded, descriptionMax, fit, titleMax, width } from './title-width';
 export { branded, descriptionMax, titleMax, width } from './title-width';
 type Lang = 'zh' | 'en';
