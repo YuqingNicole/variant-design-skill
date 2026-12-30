@@ -1,0 +1,170 @@
+@layer page {
+/* The docs and guides (Manual.tsx, docs/design-system.md 12.33). It arrives with those pages only.
+   Everything sits on 4px: line heights are 20, 24, 28, 36 and 56px, and the space between things is a --space step. The lists, the
+   facts and the tables share one row (13px on 20px, 8px above and below) and one hairline, so the columns start and run level. */
+.manual{display:grid;grid-template-columns:240px minmax(0,1fr) 240px;grid-template-areas:"head head head" "side text facts";column-gap:var(--space-7);padding-bottom:96px}
+/* A page that ends on what to read next leaves out the footer's invitation; the two hubs keep it. */
+.manual-page:has(.manual-end) .site-footer-cta{display:none}.manual-page:has(.manual-end) .site-footer>.site-footer-bottom{padding-top:96px}
+.manual a{text-decoration:none}
+.manual :is(ol,ul,dl,dd,p,h1,h2,h3){margin:0}
+.manual svg{flex:none}
+/* Chinese titles break at their punctuation, not inside a word. */
+.manual :is(h1,h2,h3,.manual-next b){word-break:keep-all;overflow-wrap:anywhere}
+
+/* Head */
+.manual-head{grid-area:head;display:grid;justify-items:center;padding-block:var(--space-6) 72px;text-align:center}
+.manual-back{font-size:13px;line-height:20px}
+.manual-back a{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;color:var(--site-muted)}
+.manual .manual-head h1{max-width:832px;margin-top:var(--space-3);font-size:48px;font-weight:200;line-height:56px;letter-spacing:-.015em;text-wrap:balance}
+.manual-lede{max-width:608px;margin-top:var(--space-4)!important;font-size:16px;line-height:24px;color:var(--site-muted);text-wrap:balance}
+.manual-action{margin-top:var(--space-6)}
+.manual .content-button{min-height:44px;padding:0 22px;font-size:16px}
+
+/* Numbered contents, all documents, facts */
+.manual-side{grid-area:side}.manual-facts{grid-area:facts}
+:is(.manual-side,.manual-facts){position:sticky;top:var(--space-5);align-self:start;max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--site-line) transparent;font-size:13px;line-height:20px}
+:is(.manual-contents,.manual-all) :is(ol,ul){padding:0;list-style:none}
+:is(.manual-contents,.manual-all) a{display:flex;padding-block:8px;border-top:1px solid var(--site-line);color:var(--site-muted)}
+.manual-contents a{gap:var(--space-3)}
+.manual-figure{flex:none;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.manual :is(.manual-contents,.manual-all) a[aria-current]{color:var(--site-ink)}
+.manual-contents a[aria-current] .manual-figure{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.manual-contents li:first-child a{border-top-color:var(--site-ink)}
+.manual-contents+.manual-all{margin-top:var(--space-6)}
+.manual-all>p{padding-block:8px;font-size:13px;line-height:20px;color:var(--site-ink)}
+.manual-all a{align-items:center;justify-content:space-between;gap:var(--space-3)}
+.manual-all a[aria-current]::after{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+:is(.manual-side,.manual-bar) a:focus-visible,.manual-facts :is(a,summary):focus-visible{outline-offset:-2px}
+.manual-facts dl>div{display:flex;justify-content:space-between;gap:var(--space-4);padding-block:8px;border-top:1px solid var(--site-line)}
+.manual-facts dt{flex:none;color:var(--site-ink)}
+.manual-facts dd{min-width:0;color:var(--site-muted);text-align:right;text-wrap:balance}
+.manual-facts dd a{color:var(--site-ink);text-decoration:underline;text-decoration-color:var(--site-line);text-underline-offset:4px}
+.manual-languages{display:flex;gap:var(--space-4)}.manual .manual-languages a{color:var(--site-muted)}.manual-languages span{color:var(--site-ink)}
+.manual-facts summary{display:flex;align-items:center;justify-content:space-between;padding-block:8px;border-top:1px solid var(--site-line);list-style:none}
+.manual :is(.manual-facts,.manual-bar) summary::-webkit-details-marker{display:none}
+.manual-chevron{color:var(--site-muted)}[open]>summary>.manual-chevron{rotate:180deg}
+.manual-facts details ol{padding:0 0 8px;list-style:none;color:var(--site-muted)}
+.manual-facts details li{display:flex;justify-content:space-between;gap:var(--space-4);padding-block:4px}
+.manual-facts time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.manual-facts details li span{text-align:right;text-wrap:balance}
+.manual-bar{display:none}
+
+/* Reading column: text keeps to 608px, tables, code and pictures take the column. */
+.manual-text{grid-area:text;min-width:0;padding-top:4px;font-size:17px;line-height:28px;overflow-wrap:anywhere;color:var(--site-ink)}
+.manual-text :is(p,li){font-size:17px;line-height:28px;text-wrap:pretty}
+.manual-text>*,.manual-text section>*{max-width:608px}
+.manual-text>*+*,.manual-text section>*+*{margin-top:var(--space-4)}
+.manual-text>section{max-width:none;scroll-margin-top:var(--space-5)}.manual-text>*+section{margin-top:64px}
+.manual .manual-text h2{margin-bottom:var(--space-3);font-size:28px;font-weight:400;line-height:36px;text-wrap:balance}
+.manual-text h2>span{font-variant-numeric:lining-nums tabular-nums}
+.manual .manual-text h3{margin-top:var(--space-6);font-size:17px;font-weight:500;line-height:28px;letter-spacing:0;font-family:inherit}
+.manual-text section>:is(h2,h3)+*{margin-top:0}.manual .manual-text h3{margin-bottom:var(--space-2)}
+.manual-text section>ul{padding-left:20px}.manual-text section>ul>li+li{margin-top:var(--space-2)}.manual-text li::marker{color:var(--site-muted)}
+.manual-link a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.manual-text :is(pre,code){font-family:var(--font-mono)}
+.manual-text :is(pre,textarea){padding:var(--space-4);border:0;border-radius:var(--radius-control);background:var(--site-surface);color:var(--site-ink);font:13px/24px var(--font-mono)}
+.manual-text section>pre{max-width:none;margin-top:var(--space-5);white-space:pre-wrap}
+.manual-text textarea{display:block;width:100%;max-width:none;resize:vertical;field-sizing:content}
+@supports(field-sizing:content){.manual-text textarea{resize:none}}
+.manual-text .guide-media{max-width:none;gap:var(--space-5) var(--space-4);margin:var(--space-5) 0 0}
+
+/* A limit or a principle: a rule on the left and a small label. */
+.manual-text section>.manual-callout{margin-top:var(--space-5);padding:var(--space-1) 0 var(--space-1) 20px;border-left:2px solid color-mix(in srgb,var(--site-ink) 35%,transparent)}
+.manual-callout p{color:var(--site-muted)}
+.manual .manual-label{margin-bottom:var(--space-2);font:13px/20px var(--font-mono);text-transform:uppercase;color:var(--site-ink)}
+
+.manual-text section>.manual-table{max-width:none;margin-top:var(--space-6);overflow-x:auto;border-block:1px solid var(--site-line)}
+.manual-text section>.manual-table+*{margin-top:var(--space-6)}.manual-text section>h2+.manual-table{margin-top:var(--space-2)}
+.manual-table table{width:100%;border-collapse:collapse;font-size:16px;line-height:24px;text-align:left}
+.manual-table[data-cols="3"] table{min-width:600px}
+.manual-table caption{padding-block:14px 2px;font-size:13px;line-height:20px;text-align:left;color:var(--site-muted)}
+.manual-table :is(th,td){padding:var(--space-3) var(--cell,24px) var(--space-3) 0;border-top:1px solid var(--site-line);font-weight:400;vertical-align:baseline;text-wrap:pretty}
+.manual-table :is(th,td):last-child{padding-right:0}
+.manual-table thead th{padding-block:10px;border-top:0;font-size:13px;font-weight:500;line-height:20px}
+.manual-table tbody th{width:30%;font-weight:500}.manual-table[data-cols="3"] tbody th{width:18%}.manual-table[data-cols="4"] :is(th,td){width:auto}
+.manual-table code{font-size:13px;font-weight:400}
+
+/* The index: one lead entry, then entries on hairlines. */
+.manual-start,.manual-list>a{display:block}
+.manual-text section>.manual-start{max-width:none;padding:var(--space-5) var(--space-5) 28px;border-radius:var(--radius-control);background:var(--site-surface)}
+.manual-text section>.manual-list{max-width:none;border-bottom:1px solid var(--site-line)}
+.manual-list>a{padding-block:20px;border-top:1px solid var(--site-line)}
+.manual .manual-text :is(.manual-start,.manual-list) h3{margin:0 0 var(--space-2);font:400 24px/32px var(--font-display);text-wrap:balance}
+:is(.manual-start,.manual-list) p{max-width:608px;font-size:16px;line-height:24px;color:var(--site-muted)}
+.manual-list p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
+.manual-text>.manual-end{max-width:none;margin-top:64px;padding-top:var(--space-5);border-top:1px solid var(--site-line)}
+.manual .manual-text .manual-end h2{margin:0;font:13px/20px var(--font-serif);letter-spacing:0;color:var(--site-muted)}
+.manual-next{display:block;padding-block:20px;border-bottom:1px solid var(--site-line)}
+.manual-next b{display:block;margin-bottom:var(--space-2);font:400 24px/32px var(--font-display);text-wrap:balance}
+.manual-next span{display:-webkit-box;max-width:608px;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;line-height:24px;color:var(--site-muted)}
+.manual-end .manual-link{margin-top:var(--space-5)}
+
+/* The install page: commands to copy. */
+.docs-pitch p+p{margin-top:0}
+.manual .docs-tabs{gap:var(--space-2);margin:var(--space-5) 0 0}
+.manual .docs-tabs+*{margin-top:var(--space-4)}
+.docs-page .manual textarea+.content-button{margin-top:var(--space-4)}
+.manual .manual-text .content-button+*{margin-top:var(--space-5)}
+.docs-page .manual-text section>details{max-width:none;margin:0;border-top:1px solid var(--site-line)}
+.docs-page .manual-text section>details:last-child{border-bottom:1px solid var(--site-line)}
+.docs-page .manual-text section summary{padding-block:var(--space-3);font-size:17px;line-height:28px}
+.docs-page .manual-text section>details>p{max-width:608px;padding-bottom:var(--space-4)}
+.manual .docs-notice{position:fixed;z-index:20;inset:auto auto var(--space-5) 50%;width:max-content;max-width:calc(100% - 32px);margin:0;padding:10px var(--space-4);translate:-50% 0;border-radius:var(--radius-control);background:var(--site-ink);color:var(--site-paper);font-size:16px;line-height:24px}
+
+@media(hover:hover){
+.manual :is(.manual-back,.manual-contents,.manual-all) a:hover{color:var(--site-ink)}
+.manual-facts dd a:hover,.manual-link a:hover{text-decoration-color:currentcolor}
+:is(.manual-list,.manual-start,.manual-next):hover :is(h3,b){text-decoration:none}
+:is(.manual-list>a,.manual-start,.manual-next):hover :is(h3,b){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+}
+
+/* Two columns: the facts follow the article. */
+@media(max-width:1247px){
+.manual{grid-template-columns:220px minmax(0,1fr);grid-template-areas:"head head" "side text" "side facts"}
+.manual-facts{position:static;max-height:none;margin-top:var(--space-7)}
+}
+/* One column: the contents close into a bar that stays at the top and names the section being read. */
+@media(max-width:900px){
+.manual{grid-template-columns:minmax(0,704px);justify-content:center;grid-template-areas:"head" "bar" "text" "facts"}
+.manual-side{display:none}
+.manual-head{padding-bottom:var(--space-7)}
+.manual-bar{grid-area:bar;display:block;position:sticky;top:0;z-index:4;border-block:1px solid var(--site-line);background:var(--site-paper);font-size:13px;line-height:20px}
+.manual-bar>summary{display:flex;align-items:center;gap:var(--space-3);min-height:48px;list-style:none}
+.manual-bar>summary b{flex:none;font-weight:500}
+.manual-bar>summary>span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--site-muted)}
+.manual-bar>summary>.manual-chevron{margin-left:auto}
+/* Over the text, not in it: closing it after a choice then moves nothing under the reader. */
+.manual-bar>div{position:absolute;inset:100% 0 auto;max-height:calc(100dvh - 105px);overflow:auto;overscroll-behavior:contain;border-bottom:1px solid var(--site-ink);background:var(--site-paper)}
+.manual-bar :is(.manual-contents,.manual-all) a{padding-block:12px}
+.manual-text{padding-top:var(--space-6)}.manual-text>section{scroll-margin-top:72px}
+.manual-facts{margin-top:64px}.manual-facts dl>div,.manual-facts summary{padding-block:12px}
+}
+@media(max-width:650px){
+.manual{padding-bottom:64px}.manual-page:has(.manual-end) .site-footer>.site-footer-bottom{padding-top:64px}
+.manual-head{padding-block:var(--space-2) var(--space-6)}
+.manual .manual-head h1{margin-top:var(--space-1);font-size:32px;line-height:40px}
+.manual-action{margin-top:var(--space-5)}
+.manual-text>*+section{margin-top:var(--space-7)}.manual-table{--cell:var(--space-4)}
+.manual .manual-text h2{font-size:24px;line-height:32px}
+.manual-link a{display:inline-flex;align-items:center;min-height:44px}
+.manual-languages a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+.manual .docs-notice{bottom:88px}
+.manual-text :is(textarea){font-size:16px}
+.manual .manual-text :is(.manual-start,.manual-list) h3,.manual-next b{font-size:17px;line-height:24px}
+}
+
+/* On paper: the text alone, in black, with every question open. */
+@media print{
+@page{margin:18mm 16mm}
+body>:not(#root),.manual-page>:is(.site-nav,.site-footer),.manual-back,.manual-action,.manual-side,.manual-bar,.manual-facts details,.manual-languages a,.manual-end,.docs-tabs,.manual-text .content-button,.docs-notice{display:none!important}
+.content-page{--site-paper:#fff;--site-surface:#f4f4f4;--site-ink:#000;--site-muted:#333;--site-line:#bbb;min-height:0;background:#fff}
+.manual{display:block;width:auto;padding:0}.manual-head{padding:0 0 8mm}
+.manual-facts{position:static;max-height:none;margin:0 0 8mm}
+.manual-text,.manual-text :is(p,li){font-size:11pt;line-height:1.5}
+.manual-text>*,.manual-text section>*{max-width:none}
+.manual-text section>details::details-content{content-visibility:visible;display:block;height:auto}
+.manual-text section>details>p{display:block}
+:is(h2,h3,caption,thead){break-after:avoid}:is(tr,pre,textarea,figure,.manual-callout){break-inside:avoid}
+}
+}

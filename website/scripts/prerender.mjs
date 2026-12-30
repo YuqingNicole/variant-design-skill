@@ -23,7 +23,7 @@ const order = entries => [...entries].sort((a, b) => Number(b.featured) - Number
 // Titles, descriptions and guide steps come from the modules the browser uses, so a tab keeps its name when the script runs.
 const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts')), { titleOf } = await importTs(path.join(here, '../src/title-zh.ts'));
 const { hydrates } = await importTs(path.join(here, '../src/hydration.ts'));
-const { guideTitle, guideSteps, hubMeta } = await importTs(path.join(here, '../src/guides-content.ts'));
+const { guideTitle, guideSteps, hubMeta, sectionText } = await importTs(path.join(here, '../src/guides-content.ts'));
 const { collectionTitle, examplesTitle } = await importTs(path.join(here, '../src/collections.ts'));
 const hub = (base, lang) => [branded(hubMeta[base].title[lang]), hubMeta[base].description[lang]];
 // Pages outside the library only get their own title and description.
@@ -72,11 +72,12 @@ export function notFoundPage(template, lang = 'en', body = `<main><h1>${lang ===
 // Pages whose module brings stylesheets the shared bundle leaves out (src/site-styles.ts): the browser loads them with the page's
 // chunk, and the prerendered HTML links them too, so its markup is styled before the script runs. Keys are public routes in either
 // language; values are the module's key in Vite's build manifest.
-export const routeModules = { '/inspiration/': 'src/DetailMedia.tsx', '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx', '/collections': 'src/CollectionsIndex.tsx', '/collections/': 'src/CollectionPage.tsx' };
+export const routeModules = { '/inspiration/': 'src/DetailMedia.tsx', '/about': 'src/PaperLanding.tsx', '/pricing': 'src/pricing.tsx', '/collections': 'src/CollectionsIndex.tsx', '/collections/': 'src/CollectionPage.tsx',
+  '/docs/install': 'src/ContentPages.tsx', '/docs': 'src/GuidesPage.tsx', '/docs/': 'src/GuidesPage.tsx', '/guides': 'src/GuidesPage.tsx', '/guides/': 'src/GuidesPage.tsx' };
 // Prefix entries style a family of detail pages. Their indexes use different modules.
 export const routeModule = route => {
   const at = route.replace(/^\/zh(?=\/|$)/, '') || '/';
-  return routeModules[Object.keys(routeModules).find(key => key.endsWith('/') && at.startsWith(key)) ?? at];
+  return routeModules[at] ?? routeModules[Object.keys(routeModules).find(key => key.endsWith('/') && at.startsWith(key))];
 };
 // A module's stylesheets in the order Vite loads them: those of the chunks it imports first, then its own.
 export function moduleStyles(manifest, key, seen = new Set()) {
@@ -143,7 +144,7 @@ function docsData(d, site, lang = 'zh') {
     { '@type': 'HowTo', name: lang === 'en' ? 'Install Variant Design and generate A/B/C directions in your project' : '安装 Variant Design 并在项目里生成 A/B/C 三个方向', url, inLanguage: lang === 'en' ? 'en' : 'zh-CN',
       supply: d.prerequisites.map(p => ({ '@type': 'HowToSupply', name: p[lang] })),
       step: [['install', 'installIntro', d.installCommand], ['confirm', 'confirmPrompt', d.prompts.check[lang]], ['firstProject', 'firstIntro', d.prompts.first[lang]], ['refine', 'refineIntro'], ['deliver', 'integrate', d.prompts.integrate[lang]]]
-        .map(([h, p, c], i) => ({ '@type': 'HowToStep', position: i + 1, name: d.text[h][lang], text: [d.text[p][lang], c].filter(Boolean).join('\n'), url: `${url}#${['install', 'install', 'first-project', 'refine', 'deliver'][i]}` })) },
+        .map(([h, p, c], i) => ({ '@type': 'HowToStep', position: i + 1, name: d.text[h][lang], text: [d.text[p][lang], h === 'install' && d.text.installNote[lang], c].filter(Boolean).join('\n'), url: `${url}#${['install', 'install', 'first-project', 'refine', 'deliver'][i]}` })) },
     { '@type': 'FAQPage', mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q[lang], acceptedAnswer: { '@type': 'Answer', text: a[lang] } })) },
     crumbs([[docsName[lang], '/docs'], [lang === 'en' ? 'Install and get started' : '安装与开始使用', '/docs/install']], site, lang)] };
 }
@@ -158,7 +159,7 @@ function guideData(g, site, lang = 'zh') {
   return { '@graph': [
     { '@type': 'Article', headline: g.title[lang], description: describe(g.answer[lang]), datePublished: g.publishedAt, dateModified: g.updatedAt ?? g.publishedAt, inLanguage, url, mainEntityOfPage: url, author: publisher, publisher, about: { '@id': `${site}/#skill` } },
     crumbs([[(base === '/docs' ? docsName : guidesName)[lang], base], [g.title[lang], guideRoute(g)]], site, lang),
-    ...(steps.length ? [{ '@type': 'HowTo', name: g.title[lang], url, inLanguage, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.heading[lang].replace(/^\d+\.\s*/, ''), text: [...s.body, ...(s.list ?? []), ...(s.code ? [s.code] : [])].map(v => v[lang]).join('\n'), url: `${url}#${s.id}` })) }] : [])] };
+    ...(steps.length ? [{ '@type': 'HowTo', name: g.title[lang], url, inLanguage, step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.heading[lang].replace(/^\d+\.\s*/, ''), text: sectionText(s, lang), url: `${url}#${s.id}` })) }] : [])] };
 }
 // /docs and /guides: what the index lists in this language, in its order (GuidesPage.tsx); /docs opens with the install guide.
 function hubData(base, guides, site, lang) {
@@ -405,12 +406,12 @@ export function llmsFull(entries, docs, site = defaultSite, references = [], gui
   const guide = lang => {
     const x = k => docs.text[k][lang], list = rows => rows.map(r => `- ${r[lang]}`).join('\n'), code = c => '```\n' + c + '\n```';
     const commands = rows => rows.map(([c, t]) => `- \`${typeof c === 'string' ? c : c[lang]}\`: ${t[lang]}`).join('\n');
-    return [`# ${lang === 'en' ? 'Install and get started' : '安装与开始使用'}`, `## ${x('before')}`, list(docs.prerequisites), `## ${x('install')}`, x('installIntro'),
+    return [`# ${lang === 'en' ? 'Install and get started' : '安装与开始使用'}`, `## ${x('before')}`, list(docs.prerequisites), `## ${x('install')}`, x('installIntro'), x('installNote'),
       ...docs.agents.flatMap(a => [`### ${a.label || (lang === 'en' ? 'Other agents' : '其他 Agent')}`, code(a.id === 'codex' ? docs.installCommand : docs.clone(a.path)), a.note[lang]]),
       `### ${x('confirm')}`, x('confirmNode'), ...docs.agents.map(a => code(docs.verify(a.path, lang === 'zh'))), x('confirmPrompt'), code(docs.prompts.check[lang]),
       `## ${x('firstProject')}`, x('firstIntro'), code(docs.prompts.first[lang]), `### ${x('outcomes')}`, list(docs.outcomes),
-      `## ${x('refine')}`, x('refineIntro'), commands(docs.refine), `## ${x('deliver')}`, commands(docs.deliver), docs.systemChecks[lang], x('integrate'), code(docs.prompts.integrate[lang]), `### ${x('handoff')}`, list(docs.handoff),
-      `## ${x('more')}`, x('moreIntro'), commands(docs.otherUses), `## ${x('faq')}`, ...docs.faq.flatMap(([q, a]) => [`### ${q[lang]}`, a[lang]])].join('\n\n');
+      `## ${x('refine')}`, x('refineIntro'), commands(docs.refine), docs.notes.ownership[lang], `## ${x('deliver')}`, commands(docs.deliver), docs.checks.map(row => `- ${row[0][lang]}: ${row[1][lang]} ${row[2][lang]}`).join('\n'), x('integrate'), code(docs.prompts.integrate[lang]), `### ${x('handoff')}`, list(docs.handoff),
+      `## ${x('more')}`, x('moreIntro'), commands(docs.otherUses), docs.notes.library[lang], `## ${x('faq')}`, ...docs.faq.flatMap(([q, a]) => [`### ${q[lang]}`, a[lang]])].join('\n\n');
   };
   return `${llms(entries, docs, site, references, guides)}\n---\n\n${guide('en')}\n\n---\n\n${guide('zh')}\n`;
 }
@@ -429,8 +430,8 @@ export function lastModified({ references = [], entries = [], guides = [], secti
   for (const [id, list] of Object.entries(bySection)) if (id) dates[`/browse/${id}`] = newest(list);
   const all = newest(Object.values(bySection).flat()); if (all) dates['/'] = all;
   for (const e of entries) if (valid(e.publishedAt)) dates[`/d/${e.slug}`] = e.publishedAt;
-  for (const g of guides) if (valid(g.publishedAt)) dates[guideRoute(g)] = g.publishedAt;
-  const docsDate = newest(guides.filter(g => g.base === '/docs').map(g => g.publishedAt)); if (docsDate) dates['/docs'] = docsDate;
+  for (const g of guides) if (valid(g.publishedAt)) dates[guideRoute(g)] = g.updatedAt ?? g.publishedAt;
+  const docsDate = newest(guides.filter(g => g.base === '/docs').map(g => g.updatedAt ?? g.publishedAt)); if (docsDate) dates['/docs'] = docsDate;
   return dates;
 }
 // Crawlers that collect pages to train models are refused. Search engines and the assistants that fetch a page for

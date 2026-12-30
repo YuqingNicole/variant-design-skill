@@ -4,6 +4,7 @@
 
 ### Website
 - Website package `0.36.0`: Official products: the Interface tab is now Official products and also holds posts from product teams and official accounts, so Design in motion keeps work by designers, studios and makers. Nine posts moved there, and every address stays the same.
+- Website package `0.37.0`: Docs read as one manual: every docs and guide page now has a numbered contents list that follows your reading, a list of all documents, and a quiet panel with dates, audience, language and version history. Limits are set apart as notes, comparisons are tables, and an article can be printed or saved as PDF.
 
 ## 1.6.0 — 2026-12-30
 

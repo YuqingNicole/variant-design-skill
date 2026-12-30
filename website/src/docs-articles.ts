@@ -7,12 +7,14 @@ import type { Guide } from './guide-meta';
 import { installCommand, prompts, repository } from './docs-content';
 
 const blob = `${repository}/blob/master`;
+const same = (value: string) => ({ zh: value, en: value });
 
 export const docsArticles: Guide[] = [
   {
     slug: 'design-exploration-with-ai-coding-agents',
+    short: { zh: '设计探索的流程', en: 'The exploration loop' }, audience: { zh: '用编码 Agent 做界面的人', en: 'People designing with a coding agent' },
     base: '/docs',
-    publishedAt: '2026-11-09',
+    publishedAt: '2026-11-09', updatedAt: '2026-11-14',
     title: { zh: '用 AI 编码 Agent 做设计探索：一个可以撤回的流程', en: 'Design exploration with AI coding agents: a loop you can undo' },
     metaTitle: { zh: '怎么用 AI 编码 Agent 做设计探索', en: 'How to explore design directions with AI coding agents' },
     answer: {
@@ -29,13 +31,15 @@ export const docsArticles: Guide[] = [
         body: [
           { zh: '技能装进项目后，直接用自然语言发任务。它在项目的 variant-output/ 里生成 A/B/C，每个方向写明优化什么、牺牲什么、适合什么场景。之后可以用简短的指令继续：', en: 'With the skill installed, send the brief in plain language. It writes A/B/C to variant-output/ in your project, and each direction states what it optimizes, what it gives up and where it fits. After that, short commands continue the work:' },
         ],
-        list: [
-          { zh: 'compare：重新打开三版比较页', en: 'compare: reopen the side-by-side comparison' },
-          { zh: 'B vary subtle — hero：只精修 B 的 hero，先存快照，不会选定 B', en: 'B vary subtle — hero: refine only B’s hero, snapshot first, never selects B' },
-          { zh: 'Mix A + B：合并两版，并说明冲突时的取舍', en: 'Mix A + B: merge two versions and explain tradeoffs where they conflict' },
-          { zh: 'undo B：恢复 B 上一次的文件和 tokens，A/C 与最终选择不受影响', en: 'undo B: restore B’s previous files and tokens; A/C and the final selection stay unchanged' },
-          { zh: 'pick B：把 B 记为最终方案，再接入项目', en: 'pick B: record B as the final choice, then integrate it' },
-        ],
+        table: { code: true, caption: { zh: '比较之后的指令', en: 'Commands after the comparison' },
+          head: [{ zh: '指令', en: 'Command' }, { zh: '作用', en: 'What it does' }],
+          rows: [
+            [same('compare'), { zh: '重新打开三版比较页。', en: 'Reopens the side-by-side comparison.' }],
+            [same('B vary subtle — hero'), { zh: '只精修 B 的 hero，先存快照，不会选定 B。', en: 'Refines only B’s hero. Snapshots first and never selects B.' }],
+            [same('Mix A + B'), { zh: '合并两版，并说明冲突时的取舍。', en: 'Merges two versions and explains tradeoffs where they conflict.' }],
+            [same('undo B'), { zh: '恢复 B 上一次的文件和 tokens，A/C 与最终选择不受影响。', en: 'Restores B’s previous files and tokens. A/C and the final selection stay unchanged.' }],
+            [same('pick B'), { zh: '把 B 记为最终方案，再接入项目。', en: 'Records B as the final choice, then integrates it.' }],
+          ] },
         link: { href: '/docs/install', label: { zh: '安装并走一遍完整流程', en: 'Install and run the full loop' } } },
       { id: 'promises', heading: { zh: '它保证什么', en: 'What the loop promises' },
         body: [
@@ -50,15 +54,17 @@ export const docsArticles: Guide[] = [
         link: { href: '/guides/git-or-snapshot-undo', label: { zh: '快照撤回和 Git 怎么配合', en: 'How snapshot undo and Git fit together' } } },
       { id: 'limits', heading: { zh: '它不保证什么', en: 'What it does not promise' },
         body: [
-          { zh: '技能不评分，也不证明某个方向更好；它让比较变得容易，决定仍然是你的。我们也没有做过用户对照实验。生成的质量取决于你的 Agent 和模型，所以下面两篇文章讲怎么在交付前检查。', en: 'The skill does not score anything or prove that one direction is better; it makes comparing easy, and the decision stays yours. We have not run a controlled user study either. Quality depends on your agent and model, which is why the next two articles cover checking before you ship.' },
+          { zh: '技能不评分，也不证明某个方向更好；它让比较变得容易，决定仍然是你的。生成的质量取决于你的 Agent 和模型，所以下面两篇文章讲怎么在交付前检查。', en: 'The skill does not score anything or prove that one direction is better; it makes comparing easy, and the decision stays yours. Quality depends on your agent and model, which is why the next two articles cover checking before you ship.' },
         ],
+        note: { label: { zh: '没有验证过', en: 'Not verified' }, text: { zh: '我们没有做过用户对照实验。', en: 'We have not run a controlled user study.' } },
         link: { href: '/docs/check-ai-generated-ui-before-you-ship', label: { zh: '交付前怎么检查', en: 'How to check before you ship' } } },
     ],
   },
   {
     slug: 'check-ai-generated-ui-before-you-ship',
+    short: { zh: '交付前检查', en: 'Checking before you ship' }, audience: { zh: '要交付 AI 生成界面的人', en: 'Anyone shipping AI-generated UI' },
     base: '/docs',
-    publishedAt: '2026-11-09',
+    publishedAt: '2026-11-09', updatedAt: '2026-11-14',
     title: { zh: '交付前怎么检查 AI 生成的界面：三层设计审查', en: 'How to check AI-generated UI before you ship: a three-layer design audit' },
     metaTitle: { zh: '交付前怎么检查 AI 生成的界面', en: 'How to check AI-generated UI before you ship' },
     answer: {
@@ -94,12 +100,13 @@ export const docsArticles: Guide[] = [
       { id: 'behavior', heading: { zh: '4. 真的操作一遍', en: '4. Operate it for real' },
         body: [
           { zh: '扫描通过只是静态预检。用键盘逐个按 Tab，看实际算出来的焦点样式；在 prefers-reduced-motion: reduce 下再试一次。记录你检查的页面、视口、操作、预期和实际结果，以及没测的部分。', en: 'A passing scan is only a static preflight. Tab through the real controls and inspect the computed focus style, then try again under prefers-reduced-motion: reduce. Record the page, viewport, action, expected and actual result, and what you did not test.' },
-          { zh: '不要把“我们测了几个夹具”说成“验证了所有以后生成的页面”，也不要凭检查脚本声称符合 WCAG。', en: 'Do not describe a few fixtures as validating every future page, and do not claim WCAG conformance from a scan.' },
-        ] },
+        ],
+        note: { label: { zh: '不要夸大', en: 'Do not overclaim' }, text: { zh: '不要把“我们测了几个夹具”说成“验证了所有以后生成的页面”，也不要凭检查脚本声称符合 WCAG。', en: 'Do not describe a few fixtures as validating every future page, and do not claim WCAG conformance from a scan.' } } },
     ],
   },
   {
     slug: 'motion-rules-for-ai-generated-ui',
+    short: { zh: '动效规则', en: 'Motion rules' }, audience: { zh: '给界面定动效的人', en: 'Anyone setting motion rules' },
     base: '/docs',
     publishedAt: '2026-11-09',
     title: { zh: '给 AI 生成的界面定动效规则', en: 'Motion rules for AI-generated interfaces' },
@@ -111,12 +118,14 @@ export const docsArticles: Guide[] = [
     sections: [
       { id: 'frequency', heading: { zh: '1. 先按频率决定', en: '1. Decide by frequency' },
         body: [{ zh: '频率比品味更能决定动效预算：', en: 'Frequency decides the budget more than taste does:' }],
-        list: [
-          { zh: '键盘触发或每分钟多次（命令面板、快捷键）：不加动效；', en: 'Keyboard-initiated or many times a minute (command palette, shortcuts): none;' },
-          { zh: '每天很多次（悬停、列表导航、筛选）：只做颜色、透明度或下划线变化，140 毫秒以内，不要位移、倾斜或滑动；', en: 'Many times a day (hover, list navigation, filters): a colour, opacity or underline change, 140ms or less, with no lift, tilt or slide;' },
-          { zh: '偶尔出现（菜单、对话框、提示条、抽屉）：标准的 150–300 毫秒进入，退出更短；', en: 'Now and then (menu, dialog, toast, drawer): the standard 150–300ms entrance, with a shorter exit;' },
-          { zh: '很少或第一次（引导、完成任务、庆祝）：可以更有表现力。', en: 'Rare or first time (onboarding, a finished task, a celebration): may be expressive.' },
-        ] },
+        table: { caption: { zh: '频率和对应的动效', en: 'Frequency and the motion it allows' },
+          head: [{ zh: '多久遇到一次', en: 'How often' }, { zh: '例子', en: 'Examples' }, { zh: '动效', en: 'Motion' }],
+          rows: [
+            [{ zh: '键盘触发，或每分钟多次', en: 'Keyboard-initiated, or many times a minute' }, { zh: '命令面板、快捷键', en: 'Command palette, shortcuts' }, { zh: '不加动效', en: 'None' }],
+            [{ zh: '每天很多次', en: 'Many times a day' }, { zh: '悬停、列表导航、筛选', en: 'Hover, list navigation, filters' }, { zh: '只做颜色、透明度或下划线变化，140 毫秒以内，不要位移、倾斜或滑动', en: 'A colour, opacity or underline change, 140ms or less, with no lift, tilt or slide' }],
+            [{ zh: '偶尔', en: 'Now and then' }, { zh: '菜单、对话框、提示条、抽屉', en: 'Menu, dialog, toast, drawer' }, { zh: '标准的 150–300 毫秒进入，退出更短', en: 'The standard 150–300ms entrance, with a shorter exit' }],
+            [{ zh: '很少，或第一次', en: 'Rarely, or the first time' }, { zh: '引导、完成任务、庆祝', en: 'Onboarding, a finished task, a celebration' }, { zh: '可以更有表现力', en: 'May be expressive' }],
+          ] } },
       { id: 'rules', heading: { zh: '2. 写进代码的规则', en: '2. Rules that go into the code' },
         body: [{ zh: '这些是技能里 motion-rules.md 的要点：', en: 'The essentials of the skill’s motion-rules.md:' }],
         list: [
@@ -133,15 +142,16 @@ export const docsArticles: Guide[] = [
       { id: 'check', heading: { zh: '4. 我们检查过什么，没检查什么', en: '4. What we checked and what we did not' },
         body: [
           { zh: '2026-11-09，我们用 Claude Code 在一个烘焙店页面上跑了一次带动效要求的任务（一次运行，一个 Agent，一个模型）。技能按路由读到了 motion-rules.md，三个方向都通过了五项静态文本检查：没有 transition: all，没有从 scale(0) 开始，悬停位移只出现在 (hover: hover) 里，有动效的地方都有 prefers-reduced-motion 规则，并且确实有动效。同一次运行里质量扫描报了一个误报，已修复。', en: 'On 2026-11-09 we ran one task with a motion brief on a bakery page using Claude Code (one run, one agent, one model). The skill read motion-rules.md by its route, and all three directions passed five static text checks: no transition: all, nothing started from scale(0), hover movement only inside (hover: hover), a prefers-reduced-motion rule wherever there was motion, and some motion present. The same run showed one false positive in the quality scan, since fixed.' },
-          { zh: '这不能证明是这些规则带来了这个结果：没有去掉规则文件的对照运行，一次运行也分不清文件和模型本身的习惯。这些检查只看文本，不检验动效好不好看、节奏对不对、是否流畅，那次记录里也没有人打开预览。', en: 'It does not show that the rules caused the result: there is no run without the file to compare with, and one run cannot separate the file from the model’s own habits. The checks read text only. They do not test how the motion looks, its timing or smoothness, and nobody opened the previews for that record.' },
         ],
+        note: { label: { zh: '不能证明什么', en: 'What this does not prove' }, text: { zh: '这不能证明是这些规则带来了这个结果：没有去掉规则文件的对照运行，一次运行也分不清文件和模型本身的习惯。这些检查只看文本，不检验动效好不好看、节奏对不对、是否流畅，那次记录里也没有人打开预览。', en: 'It does not show that the rules caused the result: there is no run without the file to compare with, and one run cannot separate the file from the model’s own habits. The checks read text only. They do not test how the motion looks, its timing or smoothness, and nobody opened the previews for that record.' } },
         link: { href: `${blob}/docs/research/2026-11-09-motion-eval.md`, label: { zh: '阅读这次运行的记录', en: 'Read the record of that run' } } },
     ],
   },
   {
     slug: 'measure-layout-shift-in-ai-built-pages',
+    short: { zh: '测量版面位移', en: 'Measuring layout shift' }, audience: { zh: '前端开发者', en: 'Front-end developers' },
     base: '/docs',
-    publishedAt: '2026-11-09',
+    publishedAt: '2026-11-09', updatedAt: '2026-11-10',
     title: { zh: '测一测 AI 做的页面会不会跳：版面位移实例', en: 'Measure whether an AI-built page jumps: a layout shift case' },
     metaTitle: { zh: '怎么测 AI 做的页面会不会跳', en: 'How to measure layout shift in AI-built pages' },
     answer: {
@@ -168,12 +178,13 @@ export const docsArticles: Guide[] = [
       { id: 'guard', heading: { zh: '4. 用测试守住它', en: '4. Guard it with a test' },
         body: [
           { zh: '我们让测试用一个来得晚、又很高的假嵌入代替 X 的脚本，检查链接和提示的位置在嵌入到达前后没有变，桌面端的测试还限定位移不超过 0.02。把修复还原后，这些测试会失败，这是我们确认它们真的在起作用的方式。', en: 'Our tests replace X’s script with a late, tall stand-in and check that the link and the notice do not move when it arrives; the desktop test also caps the shift at 0.02. With the fix reverted these tests fail, which is how we confirmed they check anything.' },
-          { zh: '局限：假嵌入的高度是固定的，真实组件的高度和到达次数会变，所以生产环境的数字还要单独量，上面的生产数字也只是几次实验室运行，不是读者的真实数据。', en: 'Limits: the stand-in has a fixed height, while the real widget varies in height and in how many times it changes the page, so production still needs its own measurement, and the production figures above are a few lab runs, not field data from readers.' },
-        ] },
+        ],
+        note: { label: { zh: '局限', en: 'Limits' }, text: { zh: '假嵌入的高度是固定的，真实组件的高度和到达次数会变，所以生产环境的数字还要单独量，上面的生产数字也只是几次实验室运行，不是读者的真实数据。', en: 'The stand-in has a fixed height, while the real widget varies in height and in how many times it changes the page, so production still needs its own measurement, and the production figures above are a few lab runs, not field data from readers.' } } },
     ],
   },
   {
     slug: 'frontend-design-in-codex',
+    short: { zh: '在 Codex 里使用', en: 'Working in Codex' }, audience: { zh: 'Codex 用户', en: 'Codex users' },
     base: '/docs',
     publishedAt: '2026-11-14',
     translations: { en: { status: 'draft' } },
@@ -217,13 +228,14 @@ export const docsArticles: Guide[] = [
       { id: 'limits', heading: { zh: '5. 我们检查过什么，没检查什么', en: '5. What we checked and what we did not' },
         body: [
           { zh: '实测用的是 Codex CLI 0.163.0，非交互方式（codex exec），日期是 2026-10-26 和 10-27，项目是我们自己的测试项目。之后技能改过很多次，没有再用 Codex 重跑；写这篇文章时本机没有安装 Codex。', en: 'The runs used Codex CLI 0.163.0, non-interactively (codex exec), on 2026-10-26 and 2026-10-27, on our own test projects. The skill has changed many times since and has not been rerun with Codex; Codex was not installed on the machine when this article was written.' },
-          { zh: 'Codex 在沙箱里打不开预览，所以每次都把视觉检查标为“未验证”：它交付了能打开的静态快照，但没有看过渲染结果。页面好不好看、在手机宽度下是否正常，要你自己打开看。交互式的 Codex 可以申请权限来启动服务，这一点我们没有实测。', en: 'Codex could not open the preview inside the sandbox, so it marked the visual check as “unverified” every time: it delivered a snapshot that opens, but it never saw the rendered result. Whether the page looks right, or holds up at phone width, is for you to open and see. Interactive Codex can ask for permission to start a server; we have not tested that.' },
         ],
+        note: { label: { zh: '未验证', en: 'Not verified' }, text: { zh: 'Codex 在沙箱里打不开预览，所以每次都把视觉检查标为“未验证”：它交付了能打开的静态快照，但没有看过渲染结果。页面好不好看、在手机宽度下是否正常，要你自己打开看。交互式的 Codex 可以申请权限来启动服务，这一点我们没有实测。', en: 'Codex could not open the preview inside the sandbox, so it marked the visual check as “unverified” every time: it delivered a snapshot that opens, but it never saw the rendered result. Whether the page looks right, or holds up at phone width, is for you to open and see. Interactive Codex can ask for permission to start a server; we have not tested that.' } },
         link: { href: `${blob}/docs/research/2026-10-26-cli-dogfood.md`, label: { zh: '阅读 Codex 和 Claude Code 的实测记录', en: 'Read the record of the Codex and Claude Code runs' } } },
     ],
   },
   {
     slug: 'design-system-after-pick-lessons',
+    short: { zh: '提炼设计系统的教训', en: 'Design system lessons' }, audience: { zh: '让 AI 提炼设计系统的人', en: 'People deriving a design system with AI' },
     base: '/docs',
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
@@ -277,6 +289,7 @@ export const docsArticles: Guide[] = [
   },
   {
     slug: 'why-ai-design-directions-look-alike',
+    short: { zh: '方向为什么长得一样', en: 'Why directions look alike' }, audience: { zh: '让 AI 出多个方案的人', en: 'People asking AI for several directions' },
     base: '/docs',
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
@@ -323,11 +336,13 @@ export const docsArticles: Guide[] = [
         body: [{ zh: '2026-10-29，维护者看过首页后认为“有点 AI slop”。我们用 npx impeccable@4.8.0 detect --json 扫描本地构建的首页：改之前 31 项发现（低对比度 12、过小的界面文字 13、首屏眉标 1、过小文字 2、过宽字距 2、过度使用的字体 1），改之后 3 项（两处是页眉页脚字标浅色部分的对比度，一处是字体）。改的内容包括：删掉所有标题上方的小号大写标签和 01–04 编号，把四张相同的卡片改成两栏列表，展示卡不再同时有边框和阴影，链接和按钮文字里去掉箭头字符。检测器只覆盖能机械判断的规则；检测器报告首页约 92% 的文字用 Arial，更换字体影响整个网站，需要维护者先选定字体，当时没有处理。', en: 'On 2026-10-29 the maintainer found our home page “a bit AI slop”. We scanned the locally built home page with npx impeccable@4.8.0 detect --json: 31 findings before (low contrast 12, undersized interface text 13, a hero eyebrow chip 1, tiny text 2, wide tracking 2, an overused font 1) and 3 after (two for the light part of the header and footer wordmark, one for the font). The changes removed every small uppercase label above a heading and the 01–04 numbering, turned four identical cards into a two-column list, stopped display cards from having both a border and a shadow, and removed arrow characters from link and button text. The detector covers only what can be judged mechanically; it reported about 92% of the home page’s text in Arial, and changing the font affects the whole site and needs the maintainer to choose one first, so it was left.' }],
         link: { href: `${blob}/docs/research/2026-10-29-home-slop-pass.md`, label: { zh: '阅读首页这次的记录', en: 'Read the record of the home page pass' } } },
       { id: 'limits', heading: { zh: '6. 证据的局限', en: '6. What this evidence does not show' },
-        body: [{ zh: '复测是单次运行，没有去掉新说明的对照，所以不能说是新说明带来了差别；我们补的“同一布局的浅色和深色版算同一个方向”“不离开页面的按钮不加 ↗”两条，补充后没有复测。检查只看代码里能匹配的模式，三条新规则是提示，不是结论。', en: 'The retest was a single run with no control that lacks the new instructions, so we cannot say the instructions caused the difference. Two lines added afterwards, “a light and a dark version of one layout count as one direction” and “a button that does not leave the page gets no ↗”, were not re-run. The checks only match patterns in code, and the three new rules are hints, not verdicts.' }] },
+        body: [{ zh: '我们补的“同一布局的浅色和深色版算同一个方向”“不离开页面的按钮不加 ↗”两条，补充后没有复测。检查只看代码里能匹配的模式，三条新规则是提示，不是结论。', en: 'Two lines added afterwards, “a light and a dark version of one layout count as one direction” and “a button that does not leave the page gets no ↗”, were not re-run. The checks only match patterns in code, and the three new rules are hints, not verdicts.' }],
+        note: { label: { zh: '不能证明什么', en: 'What this does not prove' }, text: { zh: '复测是单次运行，没有去掉新说明的对照，所以不能说是新说明带来了差别。', en: 'The retest was a single run with no control that lacks the new instructions, so we cannot say the instructions caused the difference.' } } },
     ],
   },
   {
     slug: 'make-ai-ui-look-premium',
+    short: { zh: '把界面做得“高级”', en: 'Making UI look premium' }, audience: { zh: '给 AI 写设计要求的人', en: 'People briefing AI on design' },
     base: '/docs',
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
@@ -347,14 +362,16 @@ export const docsArticles: Guide[] = [
         ] },
       { id: 'split', heading: { zh: '2. 拆解：高级来自克制、精确和自信', en: '2. The split: premium comes from restraint, precision and confidence' },
         body: [{ zh: '“高级”主要不是某种视觉风格。可以检查的六件事：', en: 'Premium is mostly not a visual style. Six things you can check:' }],
-        list: [
-          { zh: '克制：字号、强调色、圆角、阴影的种类少，空间充裕；', en: 'Restraint: few type sizes, one accent, few radii and shadows, generous space;' },
-          { zh: '精确：间距和字号来自 token，边缘对齐，没有差 1–3px 的值；', en: 'Precision: spacing and sizes come from tokens, edges align, nothing is off by 1–3px;' },
-          { zh: '字体细节：字号之间有明确的阶差，每行 60–75 个字符，数据用等宽数字，中英文混排要处理；', en: 'Type craft: clear steps between sizes, 60–75 characters per line, tabular numerals for data, care with mixed CJK and Latin;' },
-          { zh: '素材：真实截图或照片，处理方式统一，不用 emoji 图标和库存插画；', en: 'Material: real screenshots or photography with one consistent treatment, no emoji icons or stock illustration;' },
-          { zh: '文案：具体、简短、不夸张；', en: 'Copy: specific, short, no hype;' },
-          { zh: '动效：少，只用来表达状态。', en: 'Motion: little, used to show state.' },
-        ] },
+        table: { caption: { zh: '六件可以检查的事', en: 'Six things to check' },
+          head: [{ zh: '方面', en: 'Aspect' }, { zh: '怎样算做到', en: 'What it looks like when it is there' }],
+          rows: [
+            [{ zh: '克制', en: 'Restraint' }, { zh: '字号、强调色、圆角、阴影的种类少，空间充裕', en: 'Few type sizes, one accent, few radii and shadows, generous space' }],
+            [{ zh: '精确', en: 'Precision' }, { zh: '间距和字号来自 token，边缘对齐，没有差 1–3px 的值', en: 'Spacing and sizes come from tokens, edges align, nothing is off by 1–3px' }],
+            [{ zh: '字体细节', en: 'Type craft' }, { zh: '字号之间有明确的阶差，每行 60–75 个字符，数据用等宽数字，中英文混排要处理', en: 'Clear steps between sizes, 60–75 characters per line, tabular numerals for data, care with mixed CJK and Latin' }],
+            [{ zh: '素材', en: 'Material' }, { zh: '真实截图或照片，处理方式统一，不用 emoji 图标和库存插画', en: 'Real screenshots or photography with one consistent treatment, no emoji icons or stock illustration' }],
+            [{ zh: '文案', en: 'Copy' }, { zh: '具体、简短、不夸张', en: 'Specific, short, no hype' }],
+            [{ zh: '动效', en: 'Motion' }, { zh: '少，只用来表达状态', en: 'Little, used to show state' }],
+          ] } },
       { id: 'budget', heading: { zh: '3. 其中“克制”可以直接计数', en: '3. Restraint can be counted' },
         body: [{ zh: '技能里的默认预算（项目自己的系统更严格时以它为准）：', en: 'The skill’s default budget, unless the project’s own system is stricter:' }],
         code: { zh: 'families ≤ 2（代码样例不算） · sizes ≤ 7 · weights ≤ 3 · text colors ≤ 5 · radii ≤ 3（胶囊算一种） · shadows ≤ 2', en: 'families ≤ 2 (code samples excluded) · sizes ≤ 7 · weights ≤ 3 · text colors ≤ 5 · radii ≤ 3 (pill counts once) · shadows ≤ 2' },
@@ -373,14 +390,16 @@ export const docsArticles: Guide[] = [
         ] },
       { id: 'measured', heading: { zh: '5. 在我们自己的首页上量了一次', en: '5. One measurement on our own home page' },
         body: [{ zh: '环境：本地构建，Chrome，1440×900，先滚到底让懒加载内容出现。改动前后都是同一个分支的构建：', en: 'Setup: a local build, Chrome, 1440×900, scrolled to the bottom so lazy content appears. Before and after are builds of the same branch:' }],
-        list: [
-          { zh: '字体：3 种降到 2 种（预算 2）；', en: 'Font families: 3 down to 2 (budget 2);' },
-          { zh: '字号：15 种降到 7 种（预算 7）；', en: 'Font sizes: 15 down to 7 (budget 7);' },
-          { zh: '字重：2 种，没变（预算 3）；', en: 'Font weights: 2, unchanged (budget 3);' },
-          { zh: '文字颜色：11 种降到 5 种（预算 5）；', en: 'Text colours: 11 down to 5 (budget 5);' },
-          { zh: '圆角：6 种降到 3 种（预算 3）；', en: 'Radii: 6 down to 3 (budget 3);' },
-          { zh: '阴影：1 种，没变（预算 2）。', en: 'Shadows: 1, unchanged (budget 2).' },
-        ] },
+        table: { caption: { zh: '首页的种类数，改动前后', en: 'Distinct values on the home page, before and after' },
+          head: [{ zh: '项目', en: 'Counted' }, { zh: '改之前', en: 'Before' }, { zh: '改之后', en: 'After' }, { zh: '预算', en: 'Budget' }],
+          rows: [
+            [{ zh: '字体', en: 'Font families' }, same('3'), same('2'), same('2')],
+            [{ zh: '字号', en: 'Font sizes' }, same('15'), same('7'), same('7')],
+            [{ zh: '字重', en: 'Font weights' }, same('2'), same('2'), same('3')],
+            [{ zh: '文字颜色', en: 'Text colours' }, same('11'), same('5'), same('5')],
+            [{ zh: '圆角', en: 'Radii' }, same('6'), same('3'), same('3')],
+            [{ zh: '阴影', en: 'Shadows' }, same('1'), same('1'), same('2')],
+          ] } },
       { id: 'how', heading: { zh: '6. 改动是怎么做的', en: '6. How the numbers came down' },
         body: [],
         list: [
@@ -391,16 +410,17 @@ export const docsArticles: Guide[] = [
       { id: 'limits', heading: { zh: '7. 没验证的', en: '7. What this does not show' },
         body: [],
         list: [
-          { zh: '计数下降只说明更克制，不证明更好看；', en: 'A lower count shows restraint, not that the page looks better;' },
           { zh: '截图对比只看了 1440 宽度的中文首页，以及 390 宽度没有横向滚动；英文版、320 宽度和其他页面没有逐一截图；', en: 'The screenshot check covered only the Chinese home page at 1440 wide, plus no horizontal scroll at 390; the English version, 320 wide and other pages were not screenshotted one by one;' },
           { zh: '改的样式也影响案例详情页，那些页面只跑了 landing 测试，没有单独计数；', en: 'The style change also touches case detail pages, which only ran the landing tests and were not counted separately;' },
           { zh: '没有用真实 Agent 跑过 Refine premium 动作和形容词翻译，所以不能说它们在 Claude Code 或 Codex 里的实际效果。', en: 'No real agent run has tested the Refine premium action or the adjective translation, so we cannot say how they behave in Claude Code or Codex.' },
         ],
+        note: { label: { zh: '怎么读这些数字', en: 'How to read the counts' }, text: { zh: '计数下降只说明更克制，不证明更好看。', en: 'A lower count shows restraint, not that the page looks better.' } },
         link: { href: `${blob}/docs/research/2026-11-02-premium-style-budget.md`, label: { zh: '阅读完整记录', en: 'Read the full record' } } },
     ],
   },
   {
     slug: 'check-a-design-reference-is-still-true',
+    short: { zh: '核对设计参考', en: 'Rechecking a reference' }, audience: { zh: '维护设计参考的人', en: 'People who keep design references' },
     base: '/docs',
     publishedAt: '2026-11-20',
     translations: { en: { status: 'draft' } },
@@ -439,9 +459,11 @@ export const docsArticles: Guide[] = [
         ],
         link: { href: `${blob}/docs/research/2026-11-20-reference-note-recheck.md`, label: { zh: '阅读这次核对的记录', en: 'Read the record of this recheck' } } },
       { id: 'rule', heading: { zh: '5. 一条规矩：核对日期只在整条笔记都核对过时才改', en: '5. One rule: move the check date only when the whole note was checked' },
-        body: [{ zh: '核对日期等于“这条笔记的每一句我们都对照过”。只对上一半，就保留旧日期并写明哪一半没看；否则日期会比实际的把握更新。', en: 'A check date means we compared every sentence of the note. If only half was compared, keep the old date and say which half was not read; otherwise the date would be fresher than our confidence.' }] },
+        body: [{ zh: '只对上一半，就保留旧日期并写明哪一半没看；否则日期会比实际的把握更新。', en: 'If only half was compared, keep the old date and say which half was not read; otherwise the date would be fresher than our confidence.' }],
+        note: { label: { zh: '核对日期的含义', en: 'What a check date means' }, text: { zh: '这条笔记的每一句我们都对照过。', en: 'We compared every sentence of the note.' } } },
       { id: 'limits', heading: { zh: '6. 这些核对的局限', en: '6. The limits of these checks' },
-        body: [{ zh: '结论是一个人对首屏和标题结构的判断，没有第二个人复核；只看了桌面首屏和标题，没有逐屏读全文，没看手机，也没测交互、速度和无障碍；页面随时会改版。核对不改变授权状态，也不代表用户能用这些参考完成任务。', en: 'The findings are one person’s reading of the first screen and the headings, with no second reviewer. We looked at the desktop first screen and the headings, did not read every screen, did not look at a phone and did not test interaction, speed or accessibility. Pages can change at any time. A check does not change the permission status and does not show that users can finish a task with these references.' }] },
+        body: [{ zh: '结论是一个人对首屏和标题结构的判断，没有第二个人复核；只看了桌面首屏和标题，没有逐屏读全文，没看手机，也没测交互、速度和无障碍；页面随时会改版。', en: 'The findings are one person’s reading of the first screen and the headings, with no second reviewer. We looked at the desktop first screen and the headings, did not read every screen, did not look at a phone and did not test interaction, speed or accessibility. Pages can change at any time.' }],
+        note: { label: { zh: '不能证明什么', en: 'What this does not prove' }, text: { zh: '核对不改变授权状态，也不代表用户能用这些参考完成任务。', en: 'A check does not change the permission status and does not show that users can finish a task with these references.' } } },
     ],
   },
 ];
