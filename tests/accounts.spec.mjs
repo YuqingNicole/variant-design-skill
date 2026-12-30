@@ -323,7 +323,7 @@ test('feedback is sent with the page path and language only; a missing table sho
 // languages: no sideways panning, and the language link and the account button stay on screen.
 // Between the phone's tab bar and a full desktop (docs/design-system.md 12.25): the English row used to run up to 360px past the page.
 test('the header stays inside the page from 651 to 1280px, in both languages',async({page})=>{
- for(const [url,own] of [['/','.insp-card'],['/zh','.insp-card'],['/about','main.paper-home'],['/docs','.docs-hub'],['/browse/design-motion','.insp-card'],['/pricing','main.pricing-page']]){
+ for(const [url,own] of [['/','.insp-card'],['/zh','.insp-card'],['/about','main.paper-home'],['/docs','.manual'],['/browse/design-motion','.insp-card'],['/pricing','main.pricing-page']]){
   await page.setViewportSize({width:1280,height:844});await page.goto(base+url);await expect(page.locator(own).first()).toBeVisible();await expect(page.locator('.site-nav .site-account')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
   // The dev server and previews show the Cases link, which production leaves out (case-visibility.ts): measure the row with it, then without.
   const cases=page.locator('.site-nav-links a[href$="/cases"]');await expect(cases).toHaveCount(1);

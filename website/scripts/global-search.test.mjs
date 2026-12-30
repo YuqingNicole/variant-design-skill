@@ -88,6 +88,8 @@ test('the real library and guides answer in each language', () => {
   const undo = '/guides/undo-ai-design-changes';
   assert.ok(ids(g.searchGuides(index.zh.guides, '撤回')).includes(undo));
   assert.ok(ids(g.searchGuides(index.en.guides, 'undo snapshot')).includes(undo));
+  // Words inside a table or a note are found too.
+  for (const [l, q, slug] of [['en', 'Scorecard', 'compare-design-directions'], ['zh', '暂存区', 'git-or-snapshot-undo']]) assert.ok(ids(g.searchGuides(index[l].guides, q)).some(x => x.includes(slug)), q);
   assert.ok(index.zh.guides.every(d => /^\/(guides|docs)\/[a-z0-9-]+$/.test(d.href)));
 });
 

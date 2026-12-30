@@ -22,6 +22,12 @@ test('an article\'s file has its own whole text and no other article\'s, and nam
       }
     } }
 });
+test('the frame gets each list\'s short names in order and the dated revisions, not the words they were read from', async () => {
+  const { names, logs } = await load(articlesPlugin(), 'manual');
+  for (const [base, pool] of Object.entries(pools)) assert.deepEqual(names[base].map(g => [g.slug, g.short]), pool.map(g => [g.slug, g.short]));
+  assert.deepEqual(Object.keys(logs).length, Object.values(pools).flat().length + 1);
+  for (const log of Object.values(logs)) for (const [date, sections] of log) { assert.match(date, /^\d{4}-/); assert.ok(sections.every(Number.isInteger)); }
+});
 test('an index carries titles and summaries in order, the loader names every file, and an unknown address has none', async () => {
   const plugin = articlesPlugin(), loader = await plugin.load.call(context, '\0virtual:articles/loader');
   for (const [base, pool] of Object.entries(pools)) {

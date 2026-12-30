@@ -205,9 +205,9 @@ export function searchDoc(r: Rec, locale: keyof Copy, sectionOf: (r: Rec) => str
   return Object.fromEntries(Object.entries(doc).filter(([, v]) => v !== undefined)) as SearchDoc;
 }
 // Guides and docs articles as search records: the prose of every section, code blocks left out.
-type GuideLike = { slug: string; base?: string; title: Copy; answer: Copy; sections: { id: string; heading: Copy; body: Copy[]; list?: Copy[] }[] };
+type GuideLike = { slug: string; base?: string; title: Copy; answer: Copy; sections: { id: string; heading: Copy; body: Copy[]; list?: Copy[]; table?: { caption: Copy; rows: Copy[][] }; note?: { label: Copy; text: Copy } }[] };
 export function guideDoc(g: GuideLike, l: keyof Copy): GuideDoc {
-  const text = (s: GuideLike['sections'][number]) => [...s.body, ...(s.list ?? [])].map(c => c[l]).join(' ');
+  const text = (s: GuideLike['sections'][number]) => [...s.body, ...(s.list ?? []), ...(s.table ? [s.table.caption, ...s.table.rows.flat()] : []), ...(s.note ? [s.note.label, s.note.text] : [])].map(c => c[l]).join(' ');
   return { href: `${g.base ?? '/guides'}/${g.slug}`, title: g.title[l], answer: g.answer[l], sections: g.sections.map(s => ({ id: s.id, heading: s.heading[l], text: text(s) })) };
 }
 // The files of one language's index. The first is `names`: the references as columns, facet labels as numbers into one list, and the titles

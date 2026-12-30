@@ -5,6 +5,8 @@
 ### Website
 - Website package `0.36.0`: Official products: the Interface tab is now Official products and also holds posts from product teams and official accounts, so Design in motion keeps work by designers, studios and makers. Nine posts moved there, and every address stays the same.
 - Website package `0.37.0`: Quicker sections and references: a section now starts from its first screen of cards and a reference loads one small file, instead of the whole section. In our slow-phone test they answer taps 1.1 to 1.7 s sooner. Further cards load as you scroll, filter or sort, and searching inside a page still loads everything the first time.
+- Website package `0.38.0`: Docs read as one manual: every docs and guide page now has a numbered contents list that follows your reading, a list of all documents, and a quiet panel with dates, audience, language and version history. Limits are set apart as notes, comparisons are tables, and an article can be printed or saved as PDF.
+- Website package `0.39.0`: Quicker search: works show up as soon as a small file of names, makers and tags is here, in the site-wide search and in the search on a page; in our slow-phone test that is @@. Notes and articles in the page's language load after it and add their results below, so nothing on screen moves. Notes in the other language are no longer searched; names and tags still are.
 
 ## 1.6.0 — 2026-12-30
 
