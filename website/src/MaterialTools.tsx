@@ -123,7 +123,7 @@ export function LeadNote({text,size,locale,id}:{text:string;size:string;locale:L
   </div>;
 }
 
-export function MaterialActions({item,locale,allow,children}:{item:Item;locale:Locale;allow:()=>boolean;children:ReactNode}) {
+export function MaterialActions({item,locale,allow,first,children}:{item:Item;locale:Locale;allow:()=>boolean;first?:ReactNode;children:ReactNode}) {
   const l=(key:keyof typeof m)=>t(m[key],locale);
   const origin=useRef(0);
   const [draft,setDraft]=useState<string|null>(null),[notice,setNotice]=useState('');
@@ -146,6 +146,7 @@ export function MaterialActions({item,locale,allow,children}:{item:Item;locale:L
   }
   return <>
     <div className="insp-work-act">
+      {first}
       <button type="button" ref={trigger} className="insp-pill material-create" aria-expanded={expanded} aria-controls={expanded?id:undefined}
         onClick={()=>{if(expanded)dismiss();else if(allow()){
           origin.current=(trigger.current?.closest('dialog')??document.scrollingElement)?.scrollTop??0;

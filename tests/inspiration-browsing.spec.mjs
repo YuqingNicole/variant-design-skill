@@ -455,3 +455,14 @@ for(const reducedMotion of ['no-preference','reduce'])test(`phones: what floats 
  await page.goto('/zh/inspiration/linear');await hydrated(page);await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect(page.locator('html[data-away]')).toHaveCount(1);
  const bar=await page.locator('nav.site-tabbar').boundingBox();for(const b of await page.locator('.site-feedback>button').all()){const box=await b.boundingBox();expect(box.y).toBeGreaterThanOrEqual(bar.y-1);await expect.poll(()=>b.evaluate(e=>getComputedStyle(e).opacity)).toBe('1')}
 });
+
+// M7: on phones the way into the reference pack was a bare bookmark.
+test('a reference says "add to reference pack" in words at every width, once',async({page})=>{
+ for(const [prefix,add] of [['/zh','加入参考包'],['','Add to reference pack']])for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:844});await page.goto(prefix+'/inspiration/linear');await hydrated(page);const button=page.getByRole('button',{name:add,exact:true}),at=`${prefix||'en'} ${width}`;
+  await expect(button,at).toHaveCount(1);await expect(button.locator('span')).toBeVisible();
+  const [box,words]=await button.evaluate(b=>[b,b.querySelector('span')].map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height}}));
+  expect(box.height,at).toBeGreaterThanOrEqual(44);expect(words.width,at).toBeGreaterThan(60);expect(words.left,at).toBeGreaterThanOrEqual(box.left);expect(words.right,at).toBeLessThanOrEqual(box.right);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),at).toBeLessThanOrEqual(0);
+ }
+});

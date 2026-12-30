@@ -30,7 +30,7 @@ import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 
 const m={refNav:{zh:'参考导航',en:'Reference navigation'},crumbs:{zh:'路径',en:'Breadcrumb'},crumbHome:{zh:'灵感',en:'Inspiration'},allRefs:{zh:'全部参考',en:'All references'},close:{zh:'关闭',en:'Close'},prev:{zh:'上一个',en:'Previous'},next:{zh:'下一个',en:'Next'},
- addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},visit:{zh:'访问原站',en:'Visit source'},
+ addPack:{zh:'加入参考包',en:'Add to reference pack'},removePack:{zh:'移出参考包',en:'Remove from reference pack'},visit:{zh:'访问原站',en:'Visit source'},
  fun:{zh:'看点',en:'What makes it fun'},borrow:{zh:'可以借的点子',en:'Idea to borrow'},creator:{zh:'作者',en:'Creator'},apply:{zh:'用在哪里',en:'Where to use it'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},
  type:{zh:'类型',en:'Type'},source:{zh:'出处',en:'Source'},makerSource:{zh:'作者与出处',en:'Maker and source'},designer:{zh:'设计者',en:'Designer'},unknownDesigner:{zh:'未知',en:'Unknown'},stillUnknown:{zh:'还不知道',en:'Not known yet'},originalPost:{zh:'原帖正文',en:'Original post'},
  related:{zh:'同类参考',en:'More like this'},seeAll:{zh:'浏览这一类的所有条目',en:'Browse this whole section'},yours:{zh:'做出你的版本',en:'Make your version'},yoursNote:{zh:'把这条参考写进指令，让 variant-design 技能在你自己的项目里生成 A/B/C 三个方向。',en:'Put this reference into a brief and let the variant-design skill generate three A/B/C directions in your own project.'},installSkill:{zh:'安装技能',en:'Install the skill'},
@@ -101,10 +101,12 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
   :post?<Thumb key={item.id} item={item} locale={language}/>
   :preview?<LinkPreview key={item.id} item={item} preview={preview} locale={language} modal={!asPage}/>
   :site?<figure key={item.id} className="inspiration-demo insp-shot insp-text-shot"><TextCard item={item} locale={language} detail/></figure>:<Thumb key={item.id} item={item} locale={language}/>);
+ // Wide screens keep it in the toolbar; at 800px and less it stands first among the actions, where its words fit (inspiration.css shows one of the two).
+ const save=(place:string)=><button type="button" className={`insp-pill insp-pill-save ${place}`} onClick={onSave} aria-pressed={saved}><Icon d={icons.save}/><span>{l(saved?'removePack':'addPack')}</span></button>;
  return <article className="insp-detail insp-work" aria-labelledby={`detail-${item.id}`}>
   <div className="insp-work-top">{asPage?<Crumbs {...props}/>:<button type="button" className="insp-pill insp-pill-icon" onClick={onClose} aria-label={l('close')}><Icon d={icons.close}/></button>}
    {!asPage&&<a className="material-full" href={localePath('/inspiration/'+item.id,language)} target="_blank" rel="noreferrer">{l('fullPage')}<Icon d={icons.out}/></a>}
-   <nav className="insp-work-tools" aria-label={l('refNav')}><button type="button" className="insp-pill insp-pill-save" onClick={onSave} aria-pressed={saved}><Icon d={icons.save}/><span>{l(saved?'removePack':'addPack')}</span></button>
+   <nav className="insp-work-tools" aria-label={l('refNav')}>{save('insp-save-bar')}
     <button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(-1)} aria-label={l('prev')}><Icon d={icons.prev}/></button><button type="button" className="insp-pill insp-pill-icon" onClick={()=>onStep(1)} aria-label={l('next')}><Icon d={icons.next}/></button></nav></div>
   <div className="insp-work-lead">
    <div className={`insp-detail-visual${video?' insp-detail-visual-post':''}`}><div className="insp-detail-media">{visual}</div>
@@ -115,7 +117,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
    <div className="insp-work-say"><H id={`detail-${item.id}`}>{titleOf(item,language)}</H><p className="inspiration-host">{host}</p>
     <LeadNote key={item.id} id={item.id} text={lead} size={leadSize(lead,language)} locale={language}/>
     <MaterialTags codes={(fileOf(item.id)?.row??rows.find(row=>row.id===item.id))?.fx??[]} locale={language}/>
-    <MaterialActions key={'actions-'+item.id} item={item} locale={language} allow={allowBrief}>
+    <MaterialActions key={'actions-'+item.id} item={item} locale={language} allow={allowBrief} first={save('insp-save-row')}>
       <a className="insp-pill insp-visit" href={item.url} target="_blank" rel="noreferrer">{l('visit')}<Icon d={icons.out}/></a>
       <CopyLink path={localePath('/inspiration/'+item.id,language)} locale={language}/>
     </MaterialActions></div>
