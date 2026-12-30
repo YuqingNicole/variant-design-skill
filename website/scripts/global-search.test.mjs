@@ -72,10 +72,16 @@ test('every reference has one search record with its name, section and platform;
   const facets = JSON.parse(fs.readFileSync(src + 'reference-facets.json', 'utf8'));
   for (const [i, d] of docs.entries()) {
     const r = library.items[i];
-    assert.equal(d.id, r.id); assert.equal(d.n, r.name); assert.equal(d.s, sectionOf(r)); assert.ok(d.pl, `${r.id} has a platform`);
+    assert.equal(d.id, r.id); assert.equal(d.n, r.titleZh ?? r.name); assert.equal(d.o, r.titleZh && r.titleZh !== r.name ? r.name : undefined); assert.equal(d.s, sectionOf(r)); assert.ok(d.pl, `${r.id} has a platform`);
     if (r.post) assert.equal(d.pl, 'X Twitter');
     if (facets[r.id]?.status !== 'reviewed') assert.equal(d.fc, undefined, `${r.id} unreviewed facets stay out`);
   }
+});
+
+test('a Chinese page finds a work by its Chinese title and by its stored name; an English one keeps the stored name', () => {
+  const r = library.items.find(r => r.titleZh && r.titleZh !== r.name && !r.titleZh.includes(r.name));
+  for (const name of [r.titleZh, r.name]) assert.ok(ids(g.searchReferences(index.zh.docs, name)).includes(r.id), name);
+  assert.equal(index.en.docs.find(d => d.id === r.id).n, r.name); assert.equal(index.en.docs.find(d => d.id === r.id).o, undefined);
 });
 
 test('the real library and guides answer in each language', () => {

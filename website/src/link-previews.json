@@ -80,13 +80,15 @@
     "source": "https://www.pentagram.com/pentagram_social.png"
   },
   "basic": {
-    "image": "https://cdn.sanity.io/images/8nn8fua5/production/d300e3dee1aa4ff7768bbaa9be1df0fd07986ad7-1200x630.png",
     "title": "BASIC/DEPT® | Digital Branding & Product Design Agency",
     "description": "We design digital products, services, and eCommerce experiences for brands like Google, Airbnb, Patagonia, Apple, Beats by Dre and other category leaders.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/basic-20a5df01",
+    "capture": "2026-12-30",
+    "source": "https://cdn.sanity.io/images/8nn8fua5/production/d300e3dee1aa4ff7768bbaa9be1df0fd07986ad7-1200x630.png"
   },
   "ramp": {
     "image": "https://next.ramp.com/assets/images/default-og-image.jpg",
@@ -243,13 +245,15 @@
     "fetchedAt": "2026-11-13"
   },
   "podium": {
-    "image": "https://www.datocms-assets.com/170228/1776225176-podium_socials2.png",
     "title": "Podium | Creative Studio & Video Production for Sports",
     "description": "Creative direction, film production and photography for sports brands worldwide.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 627
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/podium-3aea1f3d",
+    "capture": "2026-12-30",
+    "source": "https://www.datocms-assets.com/170228/1776225176-podium_socials2.png"
   },
   "gregor-collienne": {
     "title": "Gregor Collienne - Overview",
@@ -281,13 +285,15 @@
     "height": 810
   },
   "vercel": {
-    "image": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png",
     "title": "Agentic Infrastructure - Vercel",
     "description": "The autonomous stack for every app and agent.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1350
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/vercel-0abef011",
+    "capture": "2026-12-30",
+    "source": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png"
   },
   "supabase": {
     "image": "https://supabase.com/images/og/supabase-og.png",
@@ -380,13 +386,15 @@
     "height": 1520
   },
   "craft": {
-    "image": "https://www.craft.do/craft_og.png",
     "title": "Craft — Productivity App for Notes, Tasks, and Docs",
     "description": "A free notes and productivity app that follows you across all your devices. Premium features available.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/craft-f37a87ae",
+    "capture": "2026-12-30",
+    "source": "https://www.craft.do/craft_og.png"
   },
   "elevenlabs": {
     "title": "Free AI Voice Generator & Voice Agents Platform | ElevenLabs",
@@ -500,13 +508,15 @@
     "source": "https://media.ordinary.co/wf/63fd47110890ceb28d955f1d_open-graph-image.jpg"
   },
   "darkroom": {
-    "image": "https://darkroom.engineering/_next/static/immutable/media/opengraph-image.1k8toaqiviy56.png",
     "title": "where things get developed - darkroom.engineering",
     "description": "We're a global design and development studio shipping fast, motion-rich, and scalable digital work. WebGL, headless builds, and open source tools.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/darkroom-f7857262",
+    "capture": "2026-12-30",
+    "source": "https://darkroom.engineering/_next/static/immutable/media/opengraph-image.1k8toaqiviy56.png"
   },
   "koto": {
     "title": "Koto, an international creative agency building impactful brands",
@@ -547,13 +557,15 @@
     "height": 630
   },
   "planetscale": {
-    "image": "https://planetscale.com/assets/homepage-social-Yera6DPM.png",
     "title": "PlanetScale - the world’s fastest and most scalable cloud hosting for Vitess, Neki, and Postgres",
     "description": "PlanetScale offers the world’s fastest and most scalable cloud hosting for Vitess, Neki, and Postgres.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 2400,
-    "height": 1260
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/planetscale-511b474b",
+    "capture": "2026-12-30",
+    "source": "https://planetscale.com/assets/homepage-social-Yera6DPM.png"
   },
   "bun": {
     "image": "https://bun.com/share_v4.png",
@@ -610,13 +622,15 @@
     "height": 1260
   },
   "kagi": {
-    "image": "https://kagi.com/_mkt/img/og-image.png",
     "title": "Kagi Search - Better search results. No ads.",
     "description": "Better search results. No ads. We pull from the leading search engines, then re-rank everything and filter out spam.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 627
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/kagi-5c935e0e",
+    "capture": "2026-12-30",
+    "source": "https://kagi.com/_mkt/img/og-image.png"
   },
   "knock": {
     "image": "https://knock.app/assets/og-4.png",
@@ -673,13 +687,15 @@
     "height": 1260
   },
   "metalab": {
-    "image": "https://cdn.sanity.io/images/nuxb3jim/production-july-2025/650536c56eff4fa74f4db66048d36451b2343616-1600x900.png?w=1200&h=630&q=80&fm=webp&fit=clip",
     "title": "Metalab | We make interfaces",
     "description": "Metalab helps some of the world's top companies — like Slack and Google \n — design, build, and ship amazing products and services.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1120,
-    "height": 630
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/metalab-8e90e999",
+    "capture": "2026-12-30",
+    "source": "https://cdn.sanity.io/images/nuxb3jim/production-july-2025/650536c56eff4fa74f4db66048d36451b2343616-1600x900.png?w=1200&h=630&q=80&fm=webp&fit=clip"
   },
   "dixonbaxi": {
     "title": "DixonBaxi",
@@ -702,13 +718,15 @@
     "height": 630
   },
   "temporal": {
-    "image": "https://temporal.io/images/open-graph/shiny.png",
     "title": "Durable Execution Solutions",
     "description": "Build invincible apps with Temporal's open source durable execution platform. Eliminate complexity and ship features faster. Talk to an expert today!",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/temporal-949eb82b",
+    "capture": "2026-12-30",
+    "source": "https://temporal.io/images/open-graph/shiny.png"
   },
   "speakeasy": {
     "image": "https://www.speakeasy.com/api/og?title=Govern%20and%20secure%20enterprise%20AI",
@@ -731,13 +749,15 @@
     "source": "https://sentry.io/_astro/home-hero-meta.DJDejDMD.webp"
   },
   "hume": {
-    "image": "https://www.hume.ai/opengraph-image.jpg",
     "title": "Measure and improve real-world voice AI performance",
     "description": "Hume helps frontier labs and enterprises build more emotionally intelligent voice AI through voice-native evaluation, human judgment, and evidence that guides improvement.",
     "lang": "en",
     "fetchedAt": "2026-11-13",
-    "width": 1200,
-    "height": 630
+    "width": 1280,
+    "height": 800,
+    "capture": "2026-12-30",
+    "image": "/covers/hume-7eb66ba7",
+    "source": "https://www.hume.ai/opengraph-image.jpg"
   },
   "hey": {
     "image": "https://www.hey.com/assets/images/opengraph/hey.png?v=1.1.12",
@@ -935,22 +955,26 @@
     "fetchedAt": "2026-11-28"
   },
   "psychoactive-co": {
-    "image": "https://www.psychoactive.co.nz/og.jpg",
     "title": "Psychoactive Studios | Creative Web Design & Development Agency",
     "description": "Based in Wellington, NZ, working globally. A creative web design and development agency building websites for ambitious brands in the AI era. 50+ international awards and recognitions.",
     "lang": "en-NZ",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-11-28"
+    "fetchedAt": "2026-11-28",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/psychoactive-co-73d7fe5a",
+    "capture": "2026-12-30",
+    "source": "https://www.psychoactive.co.nz/og.jpg"
   },
   "slowrat": {
-    "image": "https://framerusercontent.com/assets/hKRfQcQfFqE4FTciCqDL2qayGo.jpg",
     "title": "SLOWRAT • Brand Identity & Web Design Studio in Prague",
     "description": "We design brands and build websites for companies ready to be taken seriously. Strategy, design, and code – no handoffs. Based in Prague, working across Europe.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-11-28"
+    "fetchedAt": "2026-11-28",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/slowrat-5c4f103a",
+    "capture": "2026-12-30",
+    "source": "https://framerusercontent.com/assets/hKRfQcQfFqE4FTciCqDL2qayGo.jpg"
   },
   "seeingdouble": {
     "image": "https://seeingdouble.beer/src/share.jpg",
@@ -989,22 +1013,26 @@
     "fetchedAt": "2026-11-29"
   },
   "kometatype": {
-    "image": "https://kometatype.com/og-image.png",
     "title": "Future-Facing Fonts  ● KOMETA",
     "description": "KOMETA is an independent type design studio specializing in progressive retail and custom typefaces.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/kometatype-9befae38",
+    "capture": "2026-12-30",
+    "source": "https://kometatype.com/og-image.png"
   },
   "hemstacks-antikythera": {
-    "image": "https://hemstacks.antikythera.org/social-card.jpg",
     "title": "Hemispherical Stacks | Hemispherical Stacks",
     "description": "An exploration of planetary computation, emerging geopolitics, and Hemispherical Stacks—covering AI infrastructure, cloud platforms, sovereignty, and the future architecture of global power.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/hemstacks-antikythera-8fe1a477",
+    "capture": "2026-12-30",
+    "source": "https://hemstacks.antikythera.org/social-card.jpg"
   },
   "ajournalon": {
     "image": "https://www.ajournalon.co/og.gif",
@@ -1116,13 +1144,15 @@
     "source": "https://images.prismic.io/cfda-vogue/ajl_dVbRV8_QfvMK_2400x1260.png?w=1200&h=630&q=80&fit=crop"
   },
   "unionboulangerie": {
-    "image": "https://unionboulangerie.com/cdn/shop/files/OG_IMAGE_UNION.png?v=1777441333&width=1200",
     "title": "UNION",
     "description": "Boulangerie artisanale à Paris proposant des pains frais, des viennoiseries et des créations saisonnières, alliant tradition française et simplicité moderne.",
     "lang": "fr",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-02"
+    "fetchedAt": "2026-12-02",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/unionboulangerie-2d6ddde6",
+    "capture": "2026-12-30",
+    "source": "https://unionboulangerie.com/cdn/shop/files/OG_IMAGE_UNION.png?v=1777441333&width=1200"
   },
   "2020isasong": {
     "image": "https://2020isasong.com/img/share_this.jpg",
@@ -1342,13 +1372,15 @@
     "fetchedAt": "2026-12-06"
   },
   "drinkhumo": {
-    "image": "https://drinkhumo.it/og.png",
     "title": "HUMO — la bevanda umami, salata e proteica",
     "description": "HUMO è la nuova bevanda umami, con proteine e collagene. Acqua di pomodoro Datterino, fondo di pollo, zafferano e pepe Timut: buona prima, funzionale poi.",
     "lang": "it",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-06"
+    "fetchedAt": "2026-12-06",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/drinkhumo-f1c730e4",
+    "capture": "2026-12-30",
+    "source": "https://drinkhumo.it/og.png"
   },
   "abcb": {
     "image": "https://abcb.studio/media/images/m26ohj9p/production/b6c6ee3d1a50b203481f47dc6cd467310e3455cc-5480x7307.jpg?w=1200&fm=jpg&q=85&fit=max",
@@ -1470,13 +1502,15 @@
     "fetchedAt": "2026-12-13"
   },
   "heygoalkeeper": {
-    "image": "https://www.heygoalkeeper.in/assets/og.jpg",
     "title": "Goalkeeper · Say it and it’s ready",
     "description": "Say what you need, the way you’d tell a friend. Goalkeeper sets it up in the apps you already use, so all that’s left is one tap from you.",
     "lang": "en",
-    "width": 2400,
-    "height": 1260,
-    "fetchedAt": "2026-12-13"
+    "fetchedAt": "2026-12-13",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/heygoalkeeper-228b2d88",
+    "capture": "2026-12-30",
+    "source": "https://www.heygoalkeeper.in/assets/og.jpg"
   },
   "sybiosme": {
     "image": "https://www.sybiosme.com/media/og/sybiosme-en.jpg?v=20261007",
@@ -1488,13 +1522,15 @@
     "fetchedAt": "2026-12-15"
   },
   "aveen": {
-    "image": "https://aveen.co/og.png",
     "title": "Aveen — Landing Page Studio",
     "description": "A boutique landing page and marketing website studio. We craft distinctive digital experiences with bespoke design and custom frontend engineering.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-16"
+    "fetchedAt": "2026-12-16",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/aveen-273f48b2",
+    "capture": "2026-12-30",
+    "source": "https://aveen.co/og.png"
   },
   "kaitamaki": {
     "image": "https://kaitamaki.com/og/site.jpg",
@@ -1506,31 +1542,37 @@
     "fetchedAt": "2026-12-16"
   },
   "band5051": {
-    "image": "https://rock-band-site.vercel.app/images/og-image.png",
     "title": "5051 — Punk Rock Band",
     "description": "A pixel-art journey through NYC with a 3-piece punk band. Horizontal scroll, hidden secrets, 8-bit sound — built for rockers and explorers.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-16"
+    "fetchedAt": "2026-12-16",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/band5051-d6248cb9",
+    "capture": "2026-12-30",
+    "source": "https://rock-band-site.vercel.app/images/og-image.png"
   },
   "shahstudios": {
-    "image": "https://shahstudios.xyz/images/social-sharing.png",
     "title": "Shah Studios",
     "description": "Priyam Shah — motion design, 3D and direction. Selected work and experiments.",
     "lang": "en",
-    "width": 1080,
-    "height": 1080,
-    "fetchedAt": "2026-12-17"
+    "fetchedAt": "2026-12-17",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/shahstudios-f1c5800e",
+    "capture": "2026-12-30",
+    "source": "https://shahstudios.xyz/images/social-sharing.png"
   },
   "edgedrop": {
-    "image": "https://www.edgedrop.app/og-image.webp",
     "title": "Edge Drop — Free Windows Clipboard Manager",
     "description": "Edge Drop is a free, open-source clipboard manager for Windows. Everything you copy waits on a shelf at your screen edge: click to paste, drag files anywhere.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-17"
+    "fetchedAt": "2026-12-17",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/edgedrop-b38d877f",
+    "capture": "2026-12-30",
+    "source": "https://www.edgedrop.app/og-image.webp"
   },
   "vivianrosenthal": {
     "image": "https://cdn.prod.website-files.com/6b0b99c77008610d6393c08e/6b0f9f47f379a9afe4fb596f_og-home.jpg",
@@ -1621,13 +1663,15 @@
     "fetchedAt": "2026-12-24"
   },
   "logo-daartlab": {
-    "image": "https://www.daartlab.com/og/identity.jpg",
     "title": "Dā Art Lab Identity: Colour, Type, Motion and Sound",
     "description": "The identity around the Dā Art Lab logo: eight flat colours, D’ART and Khand type, motion on a 120 beat and original music, on one full-screen page.",
     "lang": "en",
-    "width": 1200,
-    "height": 630,
-    "fetchedAt": "2026-12-24"
+    "fetchedAt": "2026-12-24",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/logo-daartlab-e70c8ae6",
+    "capture": "2026-12-30",
+    "source": "https://www.daartlab.com/og/identity.jpg"
   },
   "tree-arecibo": {
     "title": "Turn your words into a tree",

@@ -26,10 +26,10 @@ export const sections: Section[] = [
     intro: { zh: '真实上线的官网、产品落地页和网站作品，看版面、叙事和转化路径怎么组织。', en: 'Live sites, product landing pages and web work: how layout, narrative and conversion paths are put together.' } },
   { id: 'interface', name: { zh: '官方产品', en: 'Official products' }, work: { zh: '官方产品设计', en: 'Official product design' }, videoGrid: false,
     title: { zh: '官方产品设计灵感', en: 'Official product design inspiration' },
-    intro: { zh: '产品自己展示的设计：产品页、界面，以及引导、创建、分析这些关键流程，还有官方账号和产品团队发布的作品。', en: 'Design that products show of themselves: product pages, interfaces and key flows such as onboarding, creation and analytics, plus work posted by official accounts and product teams.' } },
+    intro: { zh: '产品自己展示的设计：产品页、界面，以及引导、创建、分析这些关键流程，还有官方账号和产品团队发布的作品。', en: 'How products present themselves: pages, interfaces and key flows such as onboarding, creation and analytics, plus posts by official accounts and teams.' } },
   { id: 'design-motion', name: { zh: '动态设计', en: 'Design in motion' }, work: { zh: '动态设计', en: 'Design in motion' }, videoGrid: true, types: designTypes,
     title: { zh: '动态设计灵感', en: 'Design in motion inspiration' },
-    intro: { zh: '设计师、工作室和独立创作者的作品，来自 X、YouTube、Vimeo、Dribbble、Behance 和 Figma 社区：交互、动效、品牌、插画、海报和印刷。多数是短视频，看它怎么动、怎么响应；也有图片作品，看构图、质感和品牌细节。', en: 'Work by designers, studios and makers from X, YouTube, Vimeo, Dribbble, Behance and Figma Community: interaction, motion, brand, illustration, poster and print. Most are short videos showing how the work moves and responds; some are still images of composition, texture and brand detail.' } },
+    intro: { zh: '设计师、工作室和独立创作者的交互、动效、品牌、插画、海报和印刷作品。多数是短视频，看它怎么动、怎么响应；也有图片，看构图和质感。', en: 'Interaction, motion, brand, illustration, poster and print work by designers, studios and makers. Most are short videos of how it moves and responds; some are stills of composition and texture.' } },
   // Its title, intro and types are in videos-section.ts, which only the owner's file loads.
   { id: 'videos', name: { zh: '视频', en: 'Videos' }, work: { zh: '创意视频', en: 'Creative video' }, videoGrid: true, ownPage: true, ownerOnly: true, title: { zh: '', en: '' }, intro: { zh: '', en: '' } },
 ];

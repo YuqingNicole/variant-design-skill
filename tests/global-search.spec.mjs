@@ -4,6 +4,7 @@ import fs from 'node:fs';
 const source=fs.readFileSync(new URL('../website/src/inspiration-data.ts',import.meta.url),'utf8'),from=source.indexOf('[',source.indexOf('export const inspirationItems = '));
 const items=JSON.parse(source.slice(from,source.indexOf('\n];',from)+2));
 const post=items.find(i=>i.post?.handle&&!i.translations?.en);
+const {titleZh}=await (await import('../website/scripts/ts-module.mjs')).importTs(new URL('../website/src/title-zh.ts',import.meta.url).pathname);
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 const hydrated=page=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
 test.beforeEach(async({page})=>{
@@ -39,7 +40,7 @@ test('the header search opens with ⌘K / Ctrl+K, finds references by name and m
  // A maker's handle finds their post.
  await page.goto('/zh');await hydrated(page);await page.getByRole('button',{name:'搜索全站'}).click();
  await settled(dialog);await dialog.getByRole('combobox').fill('@'+post.post.handle);
- await expect(dialog.getByRole('option').filter({hasText:post.name}).first()).toBeVisible();
+ await expect(dialog.getByRole('option').filter({hasText:titleZh[post.id]??post.name}).first()).toBeVisible();
 });
 
 test('guides and articles come back as their own group, and a result is a link to the page',async({page})=>{

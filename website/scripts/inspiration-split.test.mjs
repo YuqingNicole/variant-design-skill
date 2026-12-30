@@ -185,10 +185,10 @@ test('a draft translation is flagged in its row and left off that language\'s ho
   assert.ok(listedIn('en', true)(drafts[0] ?? {}), 'previews list drafts');
 });
 
-test('a card carries its link, its post or video and the focus line in one language, nothing else', () => {
+test('a card carries its link, its post or video, the focus line in one language and on Chinese pages its Chinese title, nothing else', () => {
   for (const r of first.items) for (const [locale, chain] of Object.entries(cardLocales)) {
     const card = cardOf(r, locale);
-    assert.deepEqual(Object.keys(card).sort(), ['id', 'focus', ...cardFields.filter(k => r[k] !== undefined)].sort());
+    assert.deepEqual(Object.keys(card).sort(), ['id', 'focus', ...(locale === 'zh' && r.titleZh ? ['titleZh'] : []), ...cardFields.filter(k => r[k] !== undefined)].sort());
     assert.deepEqual(card.focus, { zh: cardFocus(chain.map(l => r.focus[l]).find(Boolean)) });
     for (const k of ['post', 'thread']) if (r[k]) assert.deepEqual(card[k], { ...r[k], text: cardPost(r[k].text) }, `${r.id} ${k}`);
   }

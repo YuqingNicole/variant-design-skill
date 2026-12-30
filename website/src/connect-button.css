@@ -1,6 +1,9 @@
 @layer site {
-/* Header "Connect" button (src/ConnectButton.tsx); the dialog's own rules are in connect.css. */
+/* Header "Install the skill" button (src/ConnectButton.tsx); the dialog's own rules are in connect.css. */
 .site-connect{min-height:44px;padding:8px 16px;border:1px solid var(--hair,var(--site-line));border-radius:999px;background:var(--fill-1);color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer;flex-shrink:0}
 @media(hover:hover){.site-connect:hover{background:var(--fill-2)}}
+@media(max-width:650px){.site-connect>span{display:none}}
+/* The English label is twice as long: with Sign in and the Cases link it does not fit beside the links up to 1240px. */
+@media(max-width:1240px){.site-connect:lang(en)>span{display:none}}
 @media(max-width:480px){.site-connect{font-size:13px;padding:8px 12px}}
 }

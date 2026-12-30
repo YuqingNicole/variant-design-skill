@@ -136,7 +136,7 @@ test('integrated B keeps a mobile action, navigation, brief on language change, 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Search the site' })).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('button', { name: 'Connect' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Install the skill' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Switch to Chinese' })).toBeFocused();
   await expect(page.getByRole('button', { name: 'Switch to Chinese' })).toHaveCSS('outline-style', 'solid');
@@ -506,11 +506,11 @@ test('privacy page is prerendered, linked from the footer and states what is kep
  await expect(page.locator('#account')).toContainText('your recent searches (at most 20, text only)');
 });
 
-test('the header Connect button opens a dialog with the install command for Claude Code and Codex, in both languages', async ({page,context})=>{
+test('the header Install the skill button opens a dialog with the install command for Claude Code and Codex, in both languages', async ({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.goto('/');await hydrated(page);
  await page.locator('.site-connect').click();const dialog=page.locator('dialog.connect-dialog');await expect(dialog).toBeVisible();
- await expect(dialog.locator('h2')).toHaveText('Connect the skill');
+ await expect(dialog.locator('h2')).toHaveText('Install the skill');
  await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
  // The chosen agent is filled with ink: the pages' own pressed-button rule (content-pages.css) must not override it.
  const pressed=()=>dialog.locator('.connect-agents button[aria-pressed=true]').evaluate(b=>[getComputedStyle(b).backgroundColor,getComputedStyle(b).color]);
@@ -525,7 +525,7 @@ test('the header Connect button opens a dialog with the install command for Clau
  // It opens fresh each time: the agent chosen before is not remembered.
  await page.locator('.site-connect').click();await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
  await page.goto('/zh');await hydrated(page);await page.locator('.site-connect').click();
- await expect(page.locator('dialog.connect-dialog h2')).toHaveText('接入技能');await expect(page.locator('.connect-foot a')).toHaveAttribute('href','/zh/docs/install');
+ await expect(page.locator('dialog.connect-dialog h2')).toHaveText('安装技能');await expect(page.locator('.connect-foot a')).toHaveAttribute('href','/zh/docs/install');
 });
 
 test('sponsor page states the rules without prices and links to an inquiry template, in both languages', async ({page})=>{
@@ -1070,7 +1070,7 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   if (pending) await expect(newest.locator('.changelog-note')).toContainText('已经上线'); else await expect(page.locator('#unreleased')).toHaveCount(0);
   await expect(newest.locator('.changelog-item small').filter({ hasText: /^网站包/ }).last()).toHaveText(`网站包 ${website}`);
   // Filters keep one product's items (a release left with none is not shown); scrolling moves the timeline's current month.
-  await page.getByRole('button', { name: '技能' }).click();
+  await page.getByRole('button', { name: '技能', exact: true }).click();
   await expect(tags.filter({ hasText: /^网站包/ })).toHaveCount(0);
   await expect(items.first().locator('small')).toHaveText('安装');
   await page.getByRole('button', { name: '网站' }).click();
@@ -1410,7 +1410,11 @@ test('covers, posters and avatars are our own files, on the home, a detail, a co
     const srcs = await page.locator('main img, main video[poster]').evaluateAll(els => els.flatMap(e => e.tagName === 'VIDEO' ? [e.getAttribute('poster')] : [e.getAttribute('src'), ...(e.getAttribute('srcset') ?? '').split(', ').filter(Boolean).map(s => s.split(' ')[0])]));
     expect(srcs.filter(s => s.startsWith('/covers/')).length, route).toBeGreaterThan(0);
     // One at a time: a page now names over a hundred files, and a CI runner refused some when all were decoded at once.
-    const broken = await page.evaluate(async srcs => { const bad = []; for (const src of new Set(srcs.filter(s => s.startsWith('/covers/')))) { const i = new Image(); i.src = src; try { await i.decode(); if (!i.naturalWidth) bad.push(src); } catch { bad.push(src); } } return bad; }, srcs);
+    const broken = await page.evaluate(async srcs => { const bad = []; for (const src of new Set(srcs.filter(s => s.startsWith('/covers/')))) {
+      // The runner still refuses a run of them now and then (2026-12-30, files that load everywhere else), so a refused one is asked for twice more. A missing or damaged file fails all three.
+      let ok = false; for (let tries = 0; tries < 3 && !ok; tries++) { if (tries) await new Promise(r => setTimeout(r, 500)); const i = new Image(); i.src = src; try { await i.decode(); ok = i.naturalWidth > 0; } catch {} }
+      if (!ok) bad.push(`${src} ${(await fetch(src)).status}`);
+    } return bad; }, srcs);
     expect(broken, route).toEqual([]);
   }
   expect(pictures.filter(u => /_vercel\/image|twimg\.com/.test(u))).toEqual([]);
@@ -1713,7 +1717,7 @@ test('a design detail leads with the picture and the idea, labels the note\'s pa
   await expect(page.locator('.insp-idea')).toHaveText(zed.focus[lang]);await expect(page.locator('.insp-parts dt')).toHaveText([lang==='zh'?'设计分析':'Design analysis',labels[2]]);await expect(page.locator('.material-study dd')).toHaveText(zed.study.takeaway[lang]);
   // Phone: one toolbar row, then the picture, the name and the idea.
   await page.setViewportSize({width:390,height:844});await page.goto(`${prefix}/inspiration/lemma`);await hydrated(page);
-  const row=await page.locator('.insp-work-top :is(a,button)').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.top+r.height/2)}));expect(Math.max(...row)-Math.min(...row),'one toolbar row').toBeLessThanOrEqual(2);
+  const row=await page.locator('.insp-work-top :is(a,button)').evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return Math.round(r.top+r.height/2)}));expect(Math.max(...row)-Math.min(...row),'one toolbar row').toBeLessThanOrEqual(2);
   const ys=(await Promise.all(['.insp-work-top','.insp-detail-media','h1','.insp-idea'].map(box))).map(b=>b.y);expect(ys).toEqual([...ys].sort((a,b)=>a-b));expect(ys[2],'the name is near the top').toBeLessThan(420);
  }
 });
@@ -1960,7 +1964,7 @@ test('a feed fetches the index on the first interaction, cards a batch at a time
  }
  // A sort takes its cards from the batches that hold them.
  await page.locator('.insp-bar select').selectOption('name');await expect(cards).toHaveCount(pageSize);
- const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort((a,b)=>a.localeCompare(b)));expect(whole(asks)).toEqual([]);
+ const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort(new Intl.Collator('zh').compare));expect(whole(asks)).toEqual([]);
  // A query matches the notes too: the page's language of them, after the small file that answers first (audit item M3): the section's, or on the home every section's.
  const searched=()=>asks.filter(a=>a.includes('/search/'));
  await page.getByRole('searchbox').fill('滚动');await expect.poll(searched).toEqual(['zh/search/names','zh/search/notes-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);

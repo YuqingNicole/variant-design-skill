@@ -95,6 +95,13 @@ test('the first sign-in imports the pack this browser saved before, notes includ
  expect(JSON.parse(await store(page,'fake-db'))['user-1']).toEqual({[id]:{use:'Study the rhythm',avoid:''}});
 });
 
+// The pack's rows come from the index, which has stored names only (M7, 2026-12-30).
+test('a pack on a Chinese page has the Chinese titles, also of works that are not on screen',async({page})=>{
+ await page.goto(base+'/zh');await page.evaluate(()=>{localStorage.setItem('sb-fake-auth-token','1');localStorage.setItem('fake-db',JSON.stringify({'user-1':{'linear-pricing':{use:'',avoid:''}}}))});await page.reload();
+ await expect(page.locator('.inspiration-pack legend')).toHaveText('Linear 定价页');
+ await page.goto(base+'/');await expect(page.locator('.inspiration-pack legend')).not.toHaveText(/定价/);
+});
+
 test('signed in, changes are written to the account and a failed write says so', async ({page})=>{
  await page.goto(base+'/zh');await page.evaluate(()=>localStorage.setItem('sb-fake-auth-token','1'));await page.reload();
  const id=await cardId(page);await card(page,id).locator('.insp-card-save').click();

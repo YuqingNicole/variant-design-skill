@@ -14,11 +14,12 @@ export const landscape = (m?: { width?: number; height?: number }) => Boolean(m?
 export const sponsorAt = 5;
 export const withSponsor = <T>(list: T[]): (T | null)[] => list.length > sponsorAt ? [...list.slice(0, sponsorAt), null, ...list.slice(sponsorAt)] : list;
 // The first reference of each seven that `can` lead moves to the front of its seven; everything else keeps its order, and the
-// sponsor card its place. A seven in which none can has no lead.
-export function groupLeads<T>(list: (T | null)[], can: (item: T) => boolean): { list: (T | null)[]; leads: T[] } {
+// sponsor card its place. A seven in which none can has no lead. The one that `yields` (the home's own lead, on a section's page) opens
+// the page only when nothing else in the first seven can.
+export function groupLeads<T>(list: (T | null)[], can: (item: T) => boolean, yields: (item: T) => boolean = () => false): { list: (T | null)[]; leads: T[] } {
   const out: (T | null)[] = [], leads: T[] = [];
   for (let i = 0; i < list.length; i += groupSize) {
-    const group = list.slice(i, i + groupSize), works = group.filter(x => x !== null), lead = works.find(can), slot = group.indexOf(null);
+    const group = list.slice(i, i + groupSize), works = group.filter(x => x !== null), lead = (i ? undefined : works.find(x => can(x) && !yields(x))) ?? works.find(can), slot = group.indexOf(null);
     if (lead !== undefined) { leads.push(lead); works.splice(works.indexOf(lead), 1); works.unshift(lead); }
     out.push(...slot < 0 ? works : [...works.slice(0, slot), null, ...works.slice(slot)]);
   }

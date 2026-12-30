@@ -15,8 +15,9 @@ import { leadSizes, loads, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
+import { titleOf } from './title';
 import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
-import { leads as canLeadIn, sorted } from './feed-view';
+import { leads as canLeadIn, leadsHome, sorted } from './feed-view';
 import { AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
 import './content-pages.css';
 import './inspiration.css';
@@ -64,7 +65,7 @@ const variantOf=(id:string)=>[...id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)
 // The home claim emphasises one word (docs/design-system.md §3): italic in English, the regular weight among thin Chinese.
 const marked=(text:string,word:string,language:Locale)=>{const i=text.indexOf(word);return i<0?text:<>{text.slice(0,i)}<em data-lang={language}>{word}</em>{text.slice(i+word.length)}</>};
 const m={collections:{zh:'设计合集',en:'Design collections'},withdrawnPack:{zh:'已撤下的参考',en:'Removed references'},withdrawnNote:{zh:'这件作品已撤下，不会进入参考指令；你的笔记仍保留在本地。',en:'This work was removed and is excluded from briefs. Your notes remain in this browser.'},authorized:{zh:'作者授权',en:'Author permission'},unknownReuse:{zh:'本站展示以外的使用权限',en:'rights beyond display on this site'},linkOnly:{zh:'仅链接',en:'Link only'},title:{zh:'AI 时代最好的设计灵感。',en:'The best design inspiration in the AI era.'},titleMark:{zh:'最好',en:'best'},
- addPack:{zh:'加入参考包',en:'Add to pack'},removePack:{zh:'移出参考包',en:'Remove from pack'},technique:{zh:'手法',en:'Technique'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},
+ addPack:{zh:'加入参考包',en:'Add to reference pack'},removePack:{zh:'移出参考包',en:'Remove from reference pack'},technique:{zh:'手法',en:'Technique'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},
  storageError:{zh:'无法读取或保存本地参考包。本次修改仅在当前页面有效，请复制指令保存。',en:'Unable to read or save the local pack. Changes remain on this page only; copy the brief to keep them.'},
  pack:{zh:'你的参考包',en:'Your reference pack'},packNote:{zh:'保存在当前浏览器；清除浏览器数据后会丢失，不会跨设备同步。',en:'Saved in this browser; clearing browser data removes it. It does not sync across devices.'},packNoteAccount:{zh:'保存在你的账号里，换一台设备登录也在。',en:'Saved to your account, on any device you sign in on.'},syncError:{zh:'没能把收藏保存到账号。请检查网络，之后的修改会再试一次。',en:'Could not save to your account. Check your connection; the next change tries again.'},
  useFor:{zh:'参考什么',en:'Use for'},avoid:{zh:'不参考什么',en:'Avoid'},remove:{zh:'移除',en:'Remove'},packBrief:{zh:'生成参考包指令',en:'Create pack brief'},takeIt:{zh:'带进你的项目',en:'Take it into your project'},
@@ -91,7 +92,7 @@ const f={
 const screen={loading:{zh:'正在加载作品…',en:'Loading works…'},notes:{zh:'正在搜索笔记…',en:'Searching the notes…'},notesFailed:{zh:'笔记没有载入，目前只按名称、作者和标签搜索。',en:'The notes did not load, so only names, makers and tags are searched.'},loadFailed:{zh:'作品没有加载出来，可能是网络中断。',en:'The works did not load. The connection may have dropped.'},retry:{zh:'重试',en:'Try again'}} satisfies Record<string,Localized>;
 // The picture's alt text (card-text.ts). In a grid the picture is hidden from assistive technology, because the card's own text already
 // says the same; in the detail it is read.
-export const altOf=(item:Drawn,locale:Locale)=>coverAlt(item,t(item.focus,locale),locale);
+export const altOf=(item:Drawn,locale:Locale)=>coverAlt({...item,name:titleOf(item,locale)},t(item.focus,locale),locale);
 const rightsLabel=(item:Drawn,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
 export const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
 // `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `sizes`: how wide the picture is
@@ -115,12 +116,12 @@ const inkOn=(c:string)=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(
 export const isSite=(item:Drawn)=>{const i=item as {video?:unknown;portfolio?:unknown;post?:unknown;thread?:unknown};return !i.video&&!i.portfolio&&!i.post&&!i.thread&&!permissionOf(item)};
 // On a detail the note is beside the card, so there the card says only the name and the domain.
 export function TextCard({item,locale,detail=false}:{item:Drawn;locale:Locale;detail?:boolean}){const pal=paletteOf(item),host=hostOf(item.url);
- return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{host}</small><b>{item.name}</b>{!detail&&<span>{cardFocus(t(item.focus,locale))}</span>}</div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}
-export function AnalysisCard({item,locale,embedded=false,ratio,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{item.name}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
+ return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{host}</small><b>{titleOf(item,locale)}</b>{!detail&&<span>{cardFocus(t(item.focus,locale))}</span>}</div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}
+export function AnalysisCard({item,locale,embedded=false,ratio,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{titleOf(item,locale)}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
 // A search result whose card is still on its way: its name and section, in the place its card will take. The same elements as the card's,
 // so a link in focus keeps it when the card fills in.
 const waitingCard=(item:Row,locale:Locale,lead:boolean,onOpen:()=>void)=><li key={item.id} className={`insp-card${lead?' insp-lead':''}`} aria-busy="true"><a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,locale)} data-id={item.id} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onOpen()}}>
- <AnalysisCard item={item as Drawn} locale={locale} feed/><span className="insp-card-meta"><span><b>{item.name}</b><small><span>{t(sectionById(sectionOf(item))!.name,locale)}</span></small></span></span></a></li>;
+ <AnalysisCard item={item as Drawn} locale={locale} feed/><span className="insp-card-meta"><span><b>{titleOf(item,locale)}</b><small><span>{t(sectionById(sectionOf(item))!.name,locale)}</span></small></span></span></a></li>;
 export const Icon=({d}:{d:string})=><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
 const chosenCount=(n:number)=>({zh:`已选 ${n} 个`,en:`(${n} chosen)`});
 export const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5',filter:'M2.5 4h11M4.5 8h7M6.5 12h3'};
@@ -153,7 +154,7 @@ export async function prepare(route:string,locale:Locale){const p=new URLSearchP
  if(p.get('f')||!indexReady())return;
  const topic=inspirationTopics.find(t=>t.id===p.get('topic')),type=sectionById(view)?.types?.find(v=>v.id===p.get('type')),at=(Math.max(1,Math.floor(Number(p.get('page')))||1)-1)*perPage;
  // One place earlier than the page begins: on the home the sponsor's card moves every later work on by one.
- return ensureCards(sorted(list.filter(r=>(!topic||topic.items.includes(r.id))&&(!type||videoTypeOf(r)===type.id)),sortOf(p.get('sort'))).slice(Math.max(0,at-1),at+pageSize).map(r=>r.id),locale)}
+ return ensureCards(sorted(list.filter(r=>(!topic||topic.items.includes(r.id))&&(!type||videoTypeOf(r)===type.id)),sortOf(p.get('sort')),locale).slice(Math.max(0,at-1),at+pageSize).map(r=>r.id),locale)}
 // The search inside the feed (page-search.ts), fetched when a reader goes to its field or an address carries a query: first the finder by
 // names, then the one that reads the notes too. Kept here so that `prepare` can have it before the first render.
 let finder:Finder|null=null;
@@ -249,7 +250,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const keep=useMemo(()=>filters.length&&Panel?Panel.matcher(filters):null,[filters.join(','),Panel]),matches=filters.length?keep?scoped.filter(r=>keep(r.fx)):[]:scoped;
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
  // Curated spreads makers and tags over the whole list, so the two parts of a held search are sorted apart.
- const results=useMemo(()=>pending?matches:held?[...sorted(matches.filter(r=>held.has(r.id)),sort),...sorted(matches.filter(r=>!held.has(r.id)),sort)]:sorted(matches,sort),[matches.map(r=>r.id).join(' '),sort,pending,held]);
+ const results=useMemo(()=>pending?matches:held?[...sorted(matches.filter(r=>held.has(r.id)),sort,language),...sorted(matches.filter(r=>!held.has(r.id)),sort,language)]:sorted(matches,sort,language),[matches.map(r=>r.id).join(' '),sort,pending,held]);
  const heldCount=held?results.filter(r=>held.has(r.id)).length:Infinity;
  // Cards render from records or first-page cards; the rows on screen with neither ask for their batch, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
@@ -262,13 +263,18 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
  const canLead=(r:Row)=>{const own=permissionOf(r)&&referenceOf(r.id);return own?landscape(mediaFor(own))&&leadNote(t(own.focus,language)):canLeadIn(r,language)};
  // Works the notes added to a search on screen stand after its groups, and none of them leads: a lead would move into a group already read.
- const arrange=(list:(Row|null)[],from:number)=>{const {list:whole,leads}=groupLeads(list.slice(0,Math.max(0,from)),canLead);return {list:[...whole,...list.slice(Math.max(0,from))],leads}};
+ // A section's page does not open with the work that opens the home.
+ const yields=(r:Row)=>Boolean(section)&&leadsHome(r,language);
+ const arrange=(list:(Row|null)[],from:number)=>{const {list:whole,leads}=groupLeads(list.slice(0,Math.max(0,from)),canLead,yields);return {list:[...whole,...list.slice(Math.max(0,from))],leads}};
  const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?arrange(batch,heldCount-(pageAt-1)*perPage):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
  // In a search every result has its place from the start: one whose card is still on its way shows its name.
- const cards=shown.flatMap(r=>r?cardOf(r.id)??(typed?{...r,waits:true as const}:[]):[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
+ const cards=shown.flatMap(r=>r?cardOf(r.id)??(typed?{...r,titleZh:found?.title(r.id),waits:true as const}:[]):[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
  // A card carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
  const untold=leads.filter(r=>!referenceOf(r.id)&&cardOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
+ // The index has stored names only, so a Chinese page takes the titles of the pack's works from their cards.
+ const untitled=language==='zh'?selected.flatMap(r=>cardOf(r.id)?[]:r.id).join(' '):'';
+ useEffect(()=>{if(untitled&&open?.mode!=='page')void ensureCards(untitled.split(' '))},[untitled,open?.mode]);
  useEffect(()=>{if(open?.mode==='page')return;if(missing)void ensureCards(missing.split(' '));if(untold)void ensure(untold.split(' '))},[missing,untold,open?.mode]);
  // The reader's first touch, key, focus or scroll on a feed fetches the index (once), so whatever they do next has every row. A
  // reference's own page needs none of it until they leave for the feed (`close`).
@@ -392,7 +398,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const tail=<>
   {unavailable.length>0&&<section className="inspiration-pack reference-removed-pack"><h2>{l('withdrawnPack')}</h2>{unavailable.map(r=><div key={r.id}><h3>{r.name}</h3><p>{l('withdrawnNote')}</p><p>{selection[r.id].use}</p><p>{selection[r.id].avoid}</p><button onClick={()=>toggleSelection(r.id)}>{l('remove')}</button></div>)}</section>}
   {storageError&&<p role="alert" className="inspiration-count">{l('storageError')}</p>}{syncError&&<p role="alert" className="inspiration-count">{l('syncError')}</p>}
-  {selected.length>0&&<section className="inspiration-pack" aria-labelledby="pack-title"><h2 id="pack-title">{l('pack')} ({selected.length})</h2><p>{l(accounts?'packNoteAccount':'packNote')}</p>{selected.map(item=><fieldset key={item.id}><legend>{item.name}</legend><label>{l('useFor')}<textarea aria-label={l('useFor')} value={selection[item.id].use} onChange={e=>updateIntent(item.id,'use',e.target.value)}/></label><label>{l('avoid')}<textarea aria-label={l('avoid')} value={selection[item.id].avoid} onChange={e=>updateIntent(item.id,'avoid',e.target.value)}/></label><button type="button" onClick={()=>toggleSelection(item.id)}>{l('remove')}</button></fieldset>)}<button className="content-button" onClick={createPack}>{l('packBrief')}</button>{briefFailed&&<p role="alert">{t(screen.loadFailed,language)} <button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></p>}</section>}
+  {selected.length>0&&<section className="inspiration-pack" aria-labelledby="pack-title"><h2 id="pack-title">{l('pack')} ({selected.length})</h2><p>{l(accounts?'packNoteAccount':'packNote')}</p>{selected.map(item=><fieldset key={item.id}><legend>{titleOf(cardOf(item.id)??item,language)}</legend><label>{l('useFor')}<textarea aria-label={l('useFor')} value={selection[item.id].use} onChange={e=>updateIntent(item.id,'use',e.target.value)}/></label><label>{l('avoid')}<textarea aria-label={l('avoid')} value={selection[item.id].avoid} onChange={e=>updateIntent(item.id,'avoid',e.target.value)}/></label><button type="button" onClick={()=>toggleSelection(item.id)}>{l('remove')}</button></fieldset>)}<button className="content-button" onClick={createPack}>{l('packBrief')}</button>{briefFailed&&<p role="alert">{t(screen.loadFailed,language)} <button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></p>}</section>}
   {prompt&&<section ref={briefRef} tabIndex={-1} className="inspiration-brief" aria-labelledby="reference-brief-title"><h2 id="reference-brief-title">{l('takeIt')}</h2><textarea aria-label={l('briefLabel')} readOnly value={prompt} rows={6}/><button className="content-button" onClick={copy}>{l('copyBrief')}</button><button className="inspiration-dismiss" onClick={()=>{setPrompt('');setNotice('')}}>{l('dismiss')}</button><p role="status">{notice}</p></section>}
  </>;
  // On its own page (Videos) the types are the page's only categories, in the place of the Inspiration tabs.
@@ -441,17 +447,17 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     const bare=!page&&!media&&!yt&&!artwork&&!pf&&!authorized&&!previewOf(item.id);
     const credit=authorized?authorized.credit.name:post?`@${post.handle}`:thread?`@${thread.handle}`:yt?yt.channel:pv?`${pv.channel} · ${t(platformName(pv),language)}`:pf?`${pf.maker} · ${t(portfolioName(pf),language)}`:new URL(item.url).hostname.replace(/^www\./,'');
     // Source, then section; the source is left out where it only repeats the name, the section where the tab already names it.
-    const meta=page?[credit]:[!authorized&&repeatsName(item.name,credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
+    const meta=page?[credit]:[!authorized&&repeatsName(titleOf(item,language),credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
     const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
     return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
-    <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+    <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${titleOf(item,language)}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
      {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} sizes={lead===undefined?undefined:leadSizes} first={item===cards[0]}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
-     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
+     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{titleOf(item,language)}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
       {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
       {technique&&<span className="insp-how"><i>{l('technique')}</i><span>{technique}</span></span>}</span></span>
     </a>
-    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${item.name}`}><Icon d={icons.save}/></button>}
-    <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${item.name}`}><Icon d={icons.out}/></a>
+    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${titleOf(item,language)}`}><Icon d={icons.save}/></button>}
+    <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${titleOf(item,language)}`}><Icon d={icons.out}/></a>
    </li>})}</ul>
    {!waiting&&(missing||untold)&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
     :missing&&page?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}

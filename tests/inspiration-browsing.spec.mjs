@@ -422,3 +422,73 @@ test('a lead that a filter makes still shows its technique, and Next follows the
  await page.goto('/zh');await live();await page.locator(`.insp-card-open[href="/zh/inspiration/${shown[at].id}"]`).click();
  const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${shown[at].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${shown[at+1].id}(\\?|$)`));
 });
+
+// Audit item M7 (2026-12-30): the title area was 549 to 729px tall at 1440, and Websites opened with the home's own lead.
+test('at 1440x900 the first work stands on the first screen, and no section opens with the home\'s lead',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ for(const prefix of ['/zh','']){
+  let home='';
+  for(const [route,most] of [['',360],['/browse/web',400],['/browse/interface',400],['/browse/design-motion',480]]){
+   await page.goto(prefix+route||'/');await hydrated(page);await page.evaluate(()=>document.fonts.ready);const at=`${prefix}${route}`,lead=page.locator('.insp-lead').first();
+   const box=await lead.boundingBox(),picture=await lead.locator('.insp-thumb,.insp-vcard-media').first().boundingBox(),title=await page.locator('.insp-title h1').evaluate(h=>h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight));
+   expect(box.y,`${at}: first work`).toBeLessThanOrEqual(most);expect(Math.min(picture.y+picture.height,900)-picture.y,`${at}: its picture`).toBeGreaterThanOrEqual(Math.min(picture.height,380));expect(Math.round(title),`${at}: one line`).toBe(1);
+   const id=await lead.locator('.insp-card-open').getAttribute('data-id');if(!route)home=id;else expect(id,at).not.toBe(home);
+  }
+ }
+});
+
+// M7: on phones the Jump and Feedback buttons, and the home's search field, stood on the text whichever way the reader went.
+for(const reducedMotion of ['no-preference','reduce'])test(`phones: what floats over the text leaves on the way down and is back on the way up, ${reducedMotion}`,async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion});
+ for(const route of ['/zh','/docs/install']){
+  await page.goto(route);await hydrated(page);const round=page.locator('.site-feedback>button'),search=page.locator('.search-dock .insp-search-open'),bar=page.locator('nav.site-tabbar');
+  const shown=async()=>[...await round.evaluateAll(bs=>bs.map(b=>getComputedStyle(b).opacity)),...await search.evaluateAll(bs=>bs.map(b=>getComputedStyle(b).opacity))],all=v=>Array(route==='/zh'?3:2).fill(v);
+  await expect.poll(shown,`${route} top`).toEqual(all('1'));
+  await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect.poll(shown,`${route} down`).toEqual(all('0'));await expect(bar).toBeVisible();
+  // Out of the way for the finger too, and never out of reach of a keyboard.
+  expect(await round.first().evaluate(b=>{const r=b.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('.site-feedback')}),route).toBeNull();
+  if(reducedMotion==='reduce')expect(await round.first().evaluate(b=>getComputedStyle(b).translate)).toBe('none');
+  await page.keyboard.press('Tab');await round.first().focus();await expect.poll(()=>round.first().evaluate(b=>getComputedStyle(b).opacity),`${route} focused`).toBe('1');await round.first().evaluate(b=>b.blur());
+  await page.mouse.wheel(0,-200);await expect.poll(shown,`${route} up`).toEqual(all('1'));
+ }
+ // A reference's page keeps both inside the tab bar, over nothing, so they stay.
+ await page.goto('/zh/inspiration/linear');await hydrated(page);await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect(page.locator('html[data-away]')).toHaveCount(1);
+ const bar=await page.locator('nav.site-tabbar').boundingBox();for(const b of await page.locator('.site-feedback>button').all()){const box=await b.boundingBox();expect(box.y).toBeGreaterThanOrEqual(bar.y-1);await expect.poll(()=>b.evaluate(e=>getComputedStyle(e).opacity)).toBe('1')}
+});
+
+// M7: on phones the way into the reference pack was a bare bookmark.
+test('a reference says "add to reference pack" in words at every width, once',async({page})=>{
+ for(const [prefix,add] of [['/zh','加入参考包'],['','Add to reference pack']])for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:844});await page.goto(prefix+'/inspiration/linear');await hydrated(page);const button=page.getByRole('button',{name:add,exact:true}),at=`${prefix||'en'} ${width}`;
+  await expect(button,at).toHaveCount(1);await expect(button.locator('span')).toBeVisible();
+  const [box,words]=await button.evaluate(b=>[b,b.querySelector('span')].map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height}}));
+  expect(box.height,at).toBeGreaterThanOrEqual(44);expect(words.width,at).toBeGreaterThan(40);expect(words.left,at).toBeGreaterThanOrEqual(box.left);expect(words.right,at).toBeLessThanOrEqual(box.right);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),at).toBeLessThanOrEqual(0);
+ }
+});
+
+// M7: a Chinese list showed the English name of a work whose own page has a Chinese title.
+test('a card has the title its page has, in both languages, and the search finds a work by its Chinese title',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ const names=async route=>{await page.goto(route);await hydrated(page);return Object.fromEntries(await page.locator('.insp-feed .insp-card:not(.insp-sponsor)').evaluateAll(cs=>cs.map(c=>[c.querySelector('.insp-card-open').dataset.id,c.querySelector('.insp-card-meta b').textContent])))};
+ for(const [route,locale] of [['/zh/browse/design-motion','zh'],['/browse/design-motion','en']]){
+  const shown=Object.entries(await names(route));expect(shown.length).toBeGreaterThan(0);
+  for(const [id,name] of shown){const r=library.items.find(r=>r.id===id);expect(name,`${route} ${id}`).toBe(locale==='zh'?r.titleZh??r.name:r.name)}
+  if(locale==='zh')expect(shown.filter(([id])=>library.items.find(r=>r.id===id).titleZh).length).toBeGreaterThan(0);
+ }
+ await page.goto('/zh');await hydrated(page);await page.keyboard.press('ControlOrMeta+k');await page.locator('.gs-panel input').fill('万圣节幽灵');await expect(page.locator('.gs-panel [role=option]').filter({hasText:'万圣节幽灵'}).first()).toBeVisible();
+});
+
+// M7: the header said 接入 / Connect. The words are those of the install page; phones show the first word and keep the whole name.
+test('the header offers to install the skill, and fits, at every width',async({page})=>{
+ // An English header over a page whose text is Chinese only: the short label follows the button's language.
+ await page.setViewportSize({width:800,height:844});await page.goto('/');await hydrated(page);await page.evaluate(()=>{document.documentElement.lang='zh-CN'});expect(await page.locator('.site-connect>span').evaluate(s=>s.getBoundingClientRect().width)).toBe(0);
+ for(const [route,name,short] of [['/zh','安装技能','安装'],['/','Install the skill','Install']])for(const width of [320,360,390,430,651,768,1024,1241,1440]){
+  await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);const button=page.locator('.site-connect'),at=`${route} ${width}`;
+  await expect(page.locator('.site-nav').getByRole('button',{name,exact:true}),at).toHaveCount(1);await expect(button,at).toBeVisible();
+  const rest=await button.locator('span').evaluate(s=>s.getBoundingClientRect().width);if(width<=(route==='/'?1240:650))expect(rest,at).toBe(0);else expect(rest,at).toBeGreaterThan(20);
+  expect(await button.evaluate(b=>b.firstChild.textContent),at).toBe(short);
+  const parts=await page.locator('.site-wordmark,.site-nav-links,.site-nav-end>*').evaluateAll(es=>es.map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom})));
+  for(const [i,a] of parts.entries()){expect(a.right,at).toBeLessThanOrEqual(width);for(const b of parts.slice(i+1))expect(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,`${at}: overlap`).toBe(false)}
+ }
+});

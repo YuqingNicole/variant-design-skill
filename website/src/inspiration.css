@@ -169,18 +169,18 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-vcard-open.insp-fills .insp-vcard-media{object-fit:cover}
 /* The head is kept short so three rows of cards start about 350px down on a desktop: the title's white space shrank and the
    count line below the bar is read by screen readers only (the pills and the progress line already show the numbers). */
-/* Paper pass (2026-11-25, docs/design-system.md §12): the head is a statement again. A 96px thin serif claim with one emphasised
-   word (italic in English, the regular weight in Chinese), 120px of paper above it and 88px below; the feed starts lower, which
-   the maintainer accepted for the calmer page. */
-.inspiration-page .insp-head{padding-block:120px 88px;gap:var(--space-5)}
-.inspiration-page .insp-title{row-gap:var(--space-5)}
-.inspiration-page .insp-title h1{font-size:clamp(56px,6.7vw,96px);font-weight:200;line-height:1.02;letter-spacing:-.025em}
+/* The head on one screen with the first row of work (owner, 2026-12-30, docs/design-system.md §12.35; it was a 96px claim with 208px
+   of paper around it, and the first card began at 549 to 729px). Header, title, one line of intro and the tabs take about 320px at
+   1440: a 64px thin serif claim on one line in both languages, one emphasised word (italic in English, the regular weight in Chinese). */
+.inspiration-page .insp-head{padding-block:40px 32px;gap:var(--space-3)}
+.inspiration-page .insp-title{row-gap:var(--space-3)}
+.inspiration-page .insp-title h1{font-size:clamp(48px,4.45vw,64px);font-weight:200;line-height:1.08;letter-spacing:-.025em}
 .inspiration-page .insp-title h1 em{display:inline;margin:0;color:inherit;font-family:inherit;font-style:italic;font-weight:200}
 .inspiration-page .insp-title h1 em[data-lang=zh]{font-style:normal;font-weight:400}
-.inspiration-page .insp-title p{max-width:52ch}
+.inspiration-page .insp-title p{max-width:84ch;text-wrap:pretty}
 .inspiration-page .insp-title .insp-links{font-size:16px;max-width:none}
 .inspiration-page .insp-title a{font-size:16px}
-.inspiration-page .insp-body{padding-top:var(--space-7)}
+.inspiration-page .insp-body{padding-top:var(--space-6)}
 /* Sticky stays (a tested contract), but the bar is only a faint tint: a blurred white band cut the frosted panel in two. */
 /* The bar stays sticky (a tested contract) on opaque paper, so cards scrolling under it disappear cleanly. Channels are text
    with an underline and a superscript count; search and sort are plain text controls on the same hairline. */
@@ -252,7 +252,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .inspiration-brief{background:var(--site-surface);border-color:transparent;border-radius:6px}
 @media(max-width:650px){
  .inspiration-page .insp-head{padding-block:20px 8px;gap:var(--space-2)}
- .inspiration-page .insp-title p{text-wrap:pretty}
  .inspiration-page .inspiration-grid.insp-feed{grid-template-columns:none;grid-template-rows:none;grid-auto-columns:78vw;gap:12px;scroll-padding-inline:16px;padding-inline:16px;margin-inline:-16px}
  .inspiration-page .insp-feed :is(.insp-card-save,.insp-card-out){width:44px;height:44px;top:auto;bottom:6px}
  .inspiration-page .insp-feed .insp-card-meta{padding-right:108px}
@@ -568,6 +567,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 @media(hover:hover){.insp-pill:hover{border-color:var(--site-ink)}}
 .insp-work{--work-gap:48px}
 .insp-work-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-bottom:var(--space-4)}
+.insp-save-row{display:none}
 .insp-work-tools{display:flex;gap:var(--space-2);margin-left:auto}
 .insp-page-detail:has(.insp-work){padding-top:var(--space-2)}
 .insp-work .insp-crumbs a{display:inline-flex;align-items:center;min-height:44px}
@@ -621,7 +621,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
  .insp-work{--work-gap:20px}
  .insp-page-detail:has(.insp-work){padding-top:0}
  .insp-work-top{padding-bottom:var(--space-2)}
- .insp-pill-save{width:44px;padding:0}.insp-pill-save>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .insp-save-bar{display:none}.insp-save-row{display:inline-flex}
  .insp-work-lead,.insp-work-body,.insp-work-end{grid-template-columns:minmax(0,1fr)}
  .insp-idea{margin:var(--space-4) 0 var(--space-5)}.insp-idea[data-size=body]{margin-top:var(--space-4);font-size:16px}
  .insp-work-act .insp-pill{flex:1}
