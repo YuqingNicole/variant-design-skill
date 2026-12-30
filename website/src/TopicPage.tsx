@@ -56,7 +56,7 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
         <tbody>{topic.comparison.rows.map(row => <tr key={row.id}><th scope="row"><a href={localePath(`/inspiration/${row.id}`, language)}>{nameOf(row.id)}</a></th>{topic.comparison.columns.map(col => <td key={col.key}>{c(row.cells[col.key])}</td>)}</tr>)}</tbody></table></div></section>
     <section className="site-shell topic-section"><h2>{l('brief')}</h2><p className="topic-note">{l('briefNote')}</p>
       <pre className="guide-code topic-brief">{brief}</pre><button type="button" className="topic-copy" onClick={copy}>{l('copy')}</button><p className="topic-notice" role="status" aria-live="polite">{notice}</p></section>
-    <div className="site-shell"><section className="collection-faq" aria-labelledby="topic-faq"><h2 id="topic-faq">{l('questions')}</h2><div>{topic.faq.map(([q, a]) => <div key={q.en}><h3>{c(q)}</h3><p>{linked(c(a), language)}</p></div>)}</div></section></div>
+    <section className="site-shell collection-faq" aria-labelledby="topic-faq"><h2 id="topic-faq">{l('questions')}</h2><div>{topic.faq.map(([q, a]) => <div key={q.en}><h3>{c(q)}</h3><p>{linked(c(a), language)}</p></div>)}</div></section>
     {topic.guides.length > 0 && <section className="site-shell topic-section collection-yours"><h2>{l('guides')}</h2><ul className="topic-guides">{topic.guides.map(g => { const title = guideTitles[g]; return title ? <li key={g}><a href={localePath(g, language)}>{t(title, language)}</a></li> : null; })}</ul></section>}
     <SiteFooter language={language}/></main>;
 }

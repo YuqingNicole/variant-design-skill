@@ -607,7 +607,7 @@
 
 ### 12.24 合集：完整的图，完整的一句话（2026-12-27）
 
-范围：`/collections`（`CollectionsIndex.tsx`）和 `/collections/<合集>`（`CollectionPage.tsx`），共用的封面和样式 `collections.css` 在 `CollectionParts.tsx`，挑选逻辑在 `collection-cards.ts`，都不进首页脚本。索引页的封面和数量在构建时算好（`scripts/inspiration-split.mjs` 的 `collectionIndex`），不下载作品库。设计决策页（`TopicPage.tsx`）没有改。
+范围：`/collections`（`CollectionsIndex.tsx`）和 `/collections/<合集>`（`CollectionPage.tsx`），共用的封面和样式 `collections.css` 在 `CollectionParts.tsx`，挑选逻辑在 `collection-cards.ts`，都不进首页脚本。索引页的封面和数量在构建时算好（`scripts/inspiration-split.mjs` 的 `collectionIndex`），不下载作品库。设计决策页（`TopicPage.tsx`）没有改（后来的改动见 12.34）。
 
 - **页顶**：面包屑（灵感 / 设计合集）、标题 48px（手机 32px）、一段导语（16px 墨色，手机上也完整显示，不再有「展开」）；右栏 13px 写条数和收录标准。上方约 24px。
 - **合集名称栏**：仍然吸顶、可横向滚动，当前项居中。哪一侧还有名称，哪一侧就淡出 72px；桌面右端固定一个「查看全部 N 个」，跳到页尾的完整列表，因为鼠标不方便横向滚动。手机不显示它。
@@ -754,4 +754,16 @@ The date under a screenshot belongs to the capture. An earlier observation retai
 - **打印**：只留标题、文档信息和正文，黑字白底，常见问题全部展开。
 - **没有采用的**：参考页的淡点网格。试过 128px 间距、用 `--site-line` 的 1px 圆点，在我们的纸色上会落进文字之间，像多余的标点，所以去掉。
 - **测试**：`tests/landing.spec.mjs`（三栏对齐、编号一致、滚动标记、手机目录、文档信息、打印、只在这些页面加载）、`website/scripts/docs-history.test.mjs`。
+- **未验证**：Safari、Firefox、真机、屏幕阅读器。
+
+### 12.34 合集的长文字：导语、分组和常见问题（2026-12-30）
+
+范围：六个合集（深色网站、AI 产品官网、SaaS 定价页、便当格布局、微交互、落地页首屏）和设计决策页（`TopicPage.tsx`）。文字在 `collection-guides.ts` 和 `topics.ts`，其余合集不变。每个合集的文字随它自己的 JSON 文件下载，不进脚本。
+
+- **导语**：标题下两段，第一段是原来的 `intro`，第二段写有哪几种做法、怎么选。两段同一字号和颜色，间距 12px；提到的作品直接链接到作品页，下划线 1px。
+- **分组**（目前只有微交互）：每组一条细线、一个 32px 标题、一行 16px 的提示（`--site-muted`），桌面上标题 5 份、提示 7 份，900px 以下一列。第一组不画线，因为合集名称栏已经有一条。组内仍用 12.24 的排法。每件作品只在一个组里。
+- **常见问题**：在作品之后、全部合集之前。左边 32px 标题，右边 20px 问题和 16px 回答，最宽 62 个字符，不折叠。同样的文字写进页面的 FAQPage 数据。
+- **更多案例**（只在决策页）：没有结构图的作品一行一件，名称 1 份、说明 3 份，650px 以下一列。
+- **页脚**：「浏览」一栏在设计合集下面列出这六个合集，所有页面都有，包括首页。
+- **测试**：`website/scripts/collections.test.mjs`（链接、问题数、描述宽度、分组）、`collections-en.test.mjs`、`topics.test.mjs`、`tests/landing.spec.mjs`。
 - **未验证**：Safari、Firefox、真机、屏幕阅读器。
