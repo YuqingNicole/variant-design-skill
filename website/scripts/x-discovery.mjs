@@ -4,6 +4,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { toolsIn, madeWith, knownTool } from './tool-credits.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/x-post-inbox.json');
@@ -18,10 +19,10 @@ export function parseCount(value) {
 }
 
 // Search groups live in `website/content/x-discovery.json`. A group has an id, keyword `queries` ({ terms, minLikes,
-// required? }) and `accounts` ({ handle, minLikes }), a window in `days` and, optionally, how many extra `screens` to
+// required?, tool? }) and `accounts` ({ handle, minLikes }), a window in `days` and, optionally, how many extra `screens` to
 // scroll. Groups marked `weekly` run on the schedule; the others run only when named. `minLikes` is per search because
 // a small account's best post would never reach a keyword search's floor. The top-level `exclude` is appended to every
-// keyword query, and `skipHandles` ({ handle, reason }) lists accounts that only ever brought reposts or promotion.
+// keyword query. A query's `tool` (tool-credits.mjs) keeps only posts that name that AI tool. `skipHandles` ({ handle, reason }) lists accounts that only ever brought reposts or promotion.
 // `authors` ({ days, minLikes, list: [{ handle, added, from, why }], declined: [{ handle, reason }] }) are makers who post their own AI creative videos; a run
 // reads their recent posts first and lets the keyword searches fill only the slots left (owner, 2026-11-28: keyword searches
 // kept finding fan work of existing IP). docs/x-discovery.md says how to add or remove one; x-authors.mjs does it.
@@ -49,6 +50,7 @@ export function validateConfig(config) {
       if (addedByScript.test(query.terms)) fail(`group "${id}": leave filter:videos, min_faves:, since: and until: out of "terms" (${query.terms})`);
       if (!wholeNumber(query.minLikes, 1, 1e7)) fail(`group "${id}": "minLikes" must be a positive whole number (${query.terms})`);
       if (query.required !== undefined && typeof query.required !== 'boolean') fail(`group "${id}": "required" must be true or false (${query.terms})`);
+      if (!knownTool(query.tool)) fail(`group "${id}": unknown "tool" ${JSON.stringify(query.tool)} (tool-credits.mjs)`);
     }
     const handles = new Set();
     for (const account of accounts) {
@@ -167,7 +169,7 @@ export function planSearches(config, { groups, days, now = new Date(), inLibrary
       searches.push({ group: group.id, screens: group.screens ?? 0, query, ...search });
     };
     const exclude = config.exclude?.trim();
-    for (const { terms, minLikes, required } of group.queries ?? []) add({ kind: 'query', label: terms, url: makeSearchUrl(exclude ? `${terms.trim()} ${exclude}` : terms.trim(), since, minLikes), minLikes, required: Boolean(required) });
+    for (const { terms, minLikes, required, tool } of group.queries ?? []) add({ ...(tool ? { tool } : {}), kind: 'query', label: terms, url: makeSearchUrl(exclude ? `${terms.trim()} ${exclude}` : terms.trim(), since, minLikes), minLikes, required: Boolean(required) });
     for (const { handle, minLikes } of group.accounts ?? []) add({ kind: 'account', label: `@${handle}`, handle, url: makeAccountSearchUrl(handle, since, minLikes), minLikes, required: false });
   }
   return searches;
@@ -249,7 +251,7 @@ export function extractCandidates(rows, capturedAt, query, { minLikes = 100, han
       id, url: `https://x.com/${handle}/status/${id}`, handle,
       author: String(row.author ?? '').trim(), publishedAt: row.publishedAt || null,
       likes, views: parseCount(row.metrics?.match(/([\d,.]+\s*[KMB]?)\s*views?/i)?.[1]),
-      capturedAt, query, status: 'pending', ...(only ? { watched: true } : {}), ...(group ? { group } : {}),
+      capturedAt, query, status: 'pending', ...(only ? { watched: true } : {}), ...(group ? { group } : {}), ...madeWith(null, row.text),
     });
   }
   return [...byId.values()];
@@ -424,6 +426,7 @@ export async function run({ groups, days, limit = 20, profile, config = configPa
     read += rows.length;
     const kept = rows.filter(row => {
       const reason = skipReason(row, skipHandles, inLibrary);
+      if (!reason && search.tool && !toolsIn(row.text).includes(search.tool)) { skipped.set('other use of a tool name', (skipped.get('other use of a tool name') ?? new Set()).add(row.url)); return false; }
       if (reason) skipped.set(reason, (skipped.get(reason) ?? new Set()).add(row.url));
       return !reason;
     });

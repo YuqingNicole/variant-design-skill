@@ -19,6 +19,16 @@
         { "q": "网页设计" },
         { "q": "设计灵感" }
       ]
+    },
+    {
+      "id": "seedworld",
+      "weekly": true,
+      "days": 14,
+      "queries": [
+        { "q": "SeedWorld", "tool": "seedworld" },
+        { "q": "Seed World ByteDance", "tool": "seedworld" },
+        { "q": "豆包世界模型", "tool": "seedworld" }
+      ]
     }
   ]
 }

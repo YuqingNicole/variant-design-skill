@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { toolsIn, madeWith, knownTool } from './tool-credits.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/youtube-video-inbox.json');
@@ -20,7 +21,7 @@ const reviewPolicy = 'Candidates reach the library only through youtube-publish.
 const idPattern = /^[a-z0-9][a-z0-9-]*$/;
 const wholeNumber = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
-// A group has an id, a window in `days`, a `maxSeconds` cap on length and `queries` ({ q, minViews }). Groups marked `weekly` run on the schedule.
+// A group has an id, a window in `days`, a `maxSeconds` cap on length and `queries` ({ q, minViews, tool? }); `tool` keeps only videos that name that AI tool (tool-credits.mjs). Groups marked `weekly` run on the schedule.
 export function validateConfig(config) {
   const fail = message => { throw new Error(`youtube-discovery.json: ${message}`); };
   if (!Array.isArray(config?.groups) || !config.groups.length) fail('"groups" must be a non-empty list');
@@ -37,6 +38,7 @@ export function validateConfig(config) {
     for (const query of group.queries) {
       if (typeof query?.q !== 'string' || !query.q.trim()) fail(`group "${id}" has a query without "q"`);
       if (!wholeNumber(query.minViews, 0, 1e9)) fail(`group "${id}": "minViews" must be a whole number (${query.q})`);
+      if (!knownTool(query.tool)) fail(`group "${id}": unknown "tool" ${JSON.stringify(query.tool)} (tool-credits.mjs)`);
     }
   }
   if (!config.groups.some(group => group.weekly)) fail('at least one group must be marked "weekly"');
@@ -60,13 +62,13 @@ export function planSearches(config, { groups, days, now = new Date() } = {}) {
   const searches = [], seen = new Set();
   for (const group of selectGroups(config, groups)) {
     const publishedAfter = new Date(now.getTime() - (override ?? group.days) * 864e5).toISOString();
-    for (const { q, minViews } of group.queries) {
+    for (const { q, minViews, tool } of group.queries) {
       // `videoDuration=short` is under four minutes; the exact cap is applied afterwards from each video's own length.
       const params = { part: 'snippet', type: 'video', q: q.trim(), order: 'viewCount', publishedAfter, videoEmbeddable: 'true', videoDuration: 'short', safeSearch: 'strict', maxResults: '25' };
       const key = JSON.stringify(params);
       if (seen.has(key)) continue;
       seen.add(key);
-      searches.push({ group: group.id, label: q.trim(), params, minViews, maxSeconds: group.maxSeconds });
+      searches.push({ group: group.id, label: q.trim(), params, minViews, maxSeconds: group.maxSeconds, ...(tool ? { tool } : {}) });
     }
   }
   return searches;
@@ -84,11 +86,13 @@ export function extractCandidates(videos, capturedAt, search, library = new Map(
   for (const v of videos ?? []) {
     const length = seconds(v.contentDetails?.duration), views = Number(v.statistics?.viewCount ?? 0);
     if (!v.id || !v.snippet || length < 5 || length > search.maxSeconds || views < search.minViews) continue;
+    const text = `${v.snippet.title ?? ''}\n${v.snippet.description ?? ''}`;
+    if (search.tool && !toolsIn(text).includes(search.tool)) continue;
     out.push({
       id: v.id, url: `https://www.youtube.com/watch?v=${v.id}`, title: String(v.snippet.title ?? '').trim(), channel: String(v.snippet.channelTitle ?? '').trim(),
       channelUrl: v.snippet.channelId ? `https://www.youtube.com/channel/${v.snippet.channelId}` : null, publishedAt: v.snippet.publishedAt ?? null,
       seconds: length, views, likes: Number(v.statistics?.likeCount ?? 0), text: String(v.snippet.description ?? '').trim().slice(0, 280),
-      ...(library.has(v.id) ? { inLibrary: library.get(v.id) } : {}), capturedAt, query: search.label, group: search.group, status: 'pending',
+      ...(library.has(v.id) ? { inLibrary: library.get(v.id) } : {}), ...madeWith(null, text), capturedAt, query: search.label, group: search.group, status: 'pending',
     });
   }
   return out;

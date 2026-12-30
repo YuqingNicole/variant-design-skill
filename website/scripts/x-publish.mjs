@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parsePostUrl, fromOembed, draftEntry } from './x-post.mjs';
 import { pickMedia, postMedia } from './x-media.mjs';
+import { madeWith, toolNote } from './tool-credits.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, noteRule, NOTE_FIELDS, holdChineseText } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -132,7 +133,7 @@ export function entryFor(candidate, meta, verdict, at) {
   // X labels Indonesian `in`; the library writes the standard code, as the earlier batches did.
   const lang = { in: 'id' }[entry.post.lang] ?? entry.post.lang;
   // Everything that reaches the tab is AI-made (the scope gate in screening-rubric.mjs), so the marker is set, not asked.
-  return { ...entry, name: verdict.name, ai: true, focus: verdict.focus, application: verdict.application, post: { ...entry.post, lang } };
+  return { ...entry, name: verdict.name, ai: true, ...madeWith(candidate, meta.text), focus: verdict.focus, application: verdict.application, post: { ...entry.post, lang } };
 }
 
 // `draft` is the card a review-band row would publish (review-queue.mjs); a new decision replaces it.
@@ -198,7 +199,7 @@ export async function run({ inbox: inboxFile = inboxPath, data: dataFile = dataP
         const media = pickMedia(await dep.syndication(post.id));
         if (!media) { decide(candidate, { status: 'rejected', reason: 'The post has no video the embed endpoint serves' }); summary.rejected.push([label, 'no video']); continue; }
         const meta = fromOembed(await dep.oembed(post), post);
-        const prompt = buildPrompt(candidate, meta, await dep.sheet(media.video, dir), makerNote(config, candidate.handle));
+        const prompt = buildPrompt(candidate, meta, await dep.sheet(media.video, dir), [makerNote(config, candidate.handle), toolNote(madeWith(candidate, meta.text).madeWith)].filter(Boolean).join('\n'));
         const scored = holdChineseText(await screen(dep.ask, prompt, dir, 'video', parseVerdict), meta.text), screening = record('video', scored, now.toISOString());
         if (scored.band === 'reject') { decide(candidate, { status: 'rejected', reason: scored.reason, screening }); summary.rejected.push([label, scored.reason]); continue; }
         const entry = entryFor(candidate, meta, scored.notes, now.toISOString());

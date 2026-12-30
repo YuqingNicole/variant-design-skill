@@ -49,7 +49,7 @@ test('an account search keeps only that account, uses its own like threshold and
 
 test('the shipped config searches for AI creative videos posted by their makers, not design work, tool lists or model news (Videos tab, 2026-11-20; AI-only 2026-11-30)', () => {
   const weekly = planSearches(config, { now }).filter(s => s.kind !== 'authors');
-  assert.deepEqual([...new Set(weekly.map(s => s.group))], ['weekly']);
+  assert.deepEqual([...new Set(weekly.map(s => s.group))], ['weekly', 'seedworld']);
   assert.ok(weekly.length >= 1 && weekly[0].required && weekly[0].kind === 'query');
   assert.match(weekly[0].query, /"ai short film".*"i made".*filter:videos min_faves:\d+ since:2026-11-07$/);
   // The 2026-11-22 run screened six posts and rejected all six: repo lists, income claims, "who made this" reposts.
@@ -60,7 +60,8 @@ test('the shipped config searches for AI creative videos posted by their makers,
   }
   // Every weekly search names AI, and asks for a maker's own phrasing, a "made with" credit or a finished form (short, episode, music video).
   // Since 2026-12-06 one of them is Japanese: JP makers caption AI anime in Japanese (AIアニメ, 作りました, 第1話).
-  for (const s of weekly) {
+  // The seedworld group asks for one tool by name instead (tool-credits.test.mjs).
+  for (const s of weekly.filter(s => !s.tool)) {
     assert.match(s.label, /"ai |#ai|\b(?:sora|veo|kling|seedance)\b|AI(?:アニメ|映画|短編|ショート)/i, `${s.label} does not ask for AI work`);
     assert.match(s.label, /"i made"|"made this"|"made with"|"short film"|episode|作りました|第1話/, `${s.label} has no maker or finished-work phrasing`);
   }

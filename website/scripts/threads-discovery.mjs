@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { toolsIn, madeWith, knownTool } from './tool-credits.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const inboxPath = path.resolve(here, '../content/threads-post-inbox.json');
@@ -19,7 +20,7 @@ const fields = 'id,text,media_type,permalink,timestamp,username,is_reply,is_quot
 const reviewPolicy = 'Candidates reach the library only through threads-publish.mjs, which opens the site a post points to, reads a screenshot and writes bilingual notes into a pull request that merges itself once CI passes; nobody reviews entries one by one. Media from a post needs the author\'s permission.';
 
 // Search groups live in `website/content/threads-discovery.json`: a group has an id, a window in `days` and `queries`
-// ({ q, mode?: KEYWORD|TAG, mediaType?: TEXT|IMAGE|VIDEO, author? }). Groups marked `weekly` run on the schedule.
+// ({ q, mode?: KEYWORD|TAG, mediaType?: TEXT|IMAGE|VIDEO, author?, tool? }); `tool` keeps only posts that name that AI tool (tool-credits.mjs). Groups marked `weekly` run on the schedule.
 // The API returns no like counts, so every query asks for Threads' TOP results instead of filtering by likes.
 const idPattern = /^[a-z0-9][a-z0-9-]*$/, userPattern = /^[A-Za-z0-9._]{1,30}$/;
 const wholeNumber = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -41,6 +42,7 @@ export function validateConfig(config) {
       if (query.mode !== undefined && !['KEYWORD', 'TAG'].includes(query.mode)) fail(`group "${id}": "mode" must be KEYWORD or TAG (${query.q})`);
       if (query.mediaType !== undefined && !['TEXT', 'IMAGE', 'VIDEO'].includes(query.mediaType)) fail(`group "${id}": "mediaType" must be TEXT, IMAGE or VIDEO (${query.q})`);
       if (query.author !== undefined && !userPattern.test(query.author)) fail(`group "${id}": "author" must be a Threads username without @ (${query.q})`);
+      if (!knownTool(query.tool)) fail(`group "${id}": unknown "tool" ${JSON.stringify(query.tool)} (tool-credits.mjs)`);
     }
   }
   if (!config.groups.some(group => group.weekly)) fail('at least one group must be marked "weekly"');
@@ -68,13 +70,13 @@ export function planSearches(config, { groups, days, now = new Date() } = {}) {
   const searches = [], seen = new Set();
   for (const group of selectGroups(config, groups)) {
     const since = new Date(now.getTime() - (override ?? group.days) * 864e5).toISOString().slice(0, 10);
-    for (const { q, mode, mediaType, author } of group.queries) {
+    for (const { q, mode, mediaType, author, tool } of group.queries) {
       const params = { q: q.trim(), search_type: 'TOP', search_mode: mode ?? 'KEYWORD', since, limit: '50', fields,
         ...(mediaType ? { media_type: mediaType } : {}), ...(author ? { author_username: author } : {}) };
       const key = JSON.stringify(params);
       if (seen.has(key)) continue;
       seen.add(key);
-      searches.push({ group: group.id, label: `${mode === 'TAG' ? '#' : ''}${q.trim()}${mediaType ? ` (${mediaType})` : ''}${author ? ` @${author}` : ''}`, params });
+      searches.push({ group: group.id, label: `${mode === 'TAG' ? '#' : ''}${q.trim()}${mediaType ? ` (${mediaType})` : ''}${author ? ` @${author}` : ''}`, params, ...(tool ? { tool } : {}) });
     }
   }
   return searches;
@@ -99,11 +101,12 @@ export function extractCandidates(posts, capturedAt, search, library = new Map()
   const out = [];
   for (const post of posts ?? []) {
     if (!post?.id || !post.permalink || post.is_reply || post.media_type === 'REPOST_FACADE') continue;
+    if (search.tool && !toolsIn(post.text).includes(search.tool)) continue;
     const link = post.link_attachment_url || null, entry = link && library.get(normalize(link));
     out.push({
       id: String(post.id), url: post.permalink, username: post.username ?? null,
       text: String(post.text ?? '').trim().slice(0, 280), mediaType: post.media_type ?? null,
-      publishedAt: post.timestamp ?? null, link, ...(entry ? { inLibrary: entry } : {}),
+      publishedAt: post.timestamp ?? null, link, ...(entry ? { inLibrary: entry } : {}), ...madeWith(null, post.text),
       capturedAt, query: search.label, group: search.group, status: 'pending',
     });
   }

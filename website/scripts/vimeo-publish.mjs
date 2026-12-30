@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, VIDEO_NOTES, review } from './x-publish.mjs';
+import { madeWith } from './tool-credits.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, holdChineseText } from './screening-rubric.mjs';
 import { paths, vimeoId, aiEvidence, validateConfig, libraryMakers, makerInLibrary, knownVideo, readJson, writeJson, oembed } from './vimeo-discovery.mjs';
 
@@ -39,7 +40,7 @@ ${answerBlock('video', VIDEO_CARD)}`;
 
 export function entryFor(candidate, verdict, at) {
   return {
-    id: `vimeo-${candidate.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ai: true, url: `https://vimeo.com/${candidate.id}`, source: 'link-only',
+    id: `vimeo-${candidate.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ai: true, ...madeWith(candidate, candidate.title, candidate.text), url: `https://vimeo.com/${candidate.id}`, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: candidate.channel, kind: 'platform-video', designer: candidate.channel,
     checkedAt: at.slice(0, 10), addedAt: at, verification: 'public-video', mobile: 'not-tested',
     video: { platform: 'vimeo', id: candidate.id, channel: candidate.channel, channelUrl: candidate.channelUrl ?? null,

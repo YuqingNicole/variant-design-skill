@@ -19,6 +19,7 @@ import { captureScreens } from './site-capture.mjs';
 import { coverFault, firstScreen } from './cover-check.mjs';
 import { coversDir, ownCover } from './covers.mjs';
 import { webFetch } from './web-fetch.mjs';
+import { madeWith } from './tool-credits.mjs';
 import { rubricBlock, answerBlock, screen, record, reviewLines, builderHost, noteRule, NOTE_FIELDS, OFFICIAL, OFFICIAL_FIELD, officialOf, tagLine } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -97,11 +98,12 @@ export function parseVerdict(output, tags = SITE_TAGS) {
 }
 
 // `official`: a page that shows the product's own screens is filed as a product page, in Official products; any other site stays in Web.
+// The product's own page is not a work made with the product, so an official site records no `madeWith`.
 // `palette`: for a site with no share image, its main colours measured on our capture (site-palette.mjs); its card is then a text card.
 export function entryFor(candidate, verdict, id, at, palette) {
   const page = new URL(candidate.link);
   return {
-    id, name: verdict.name, category: verdict.official ? 'product' : 'landing', tag: verdict.tag, ...(verdict.official ? { official: true } : {}), url: `${page.origin}${page.pathname === '/' ? '/' : page.pathname}`, source: 'link-only',
+    id, name: verdict.name, category: verdict.official ? 'product' : 'landing', tag: verdict.tag, ...(verdict.official ? { official: true } : madeWith(candidate, candidate.text)), url: `${page.origin}${page.pathname === '/' ? '/' : page.pathname}`, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: verdict.name, kind: 'official-site', designer: null,
     checkedAt: at.slice(0, 10), addedAt: at, verification: 'official-public-source', mobile: 'not-tested', via: candidate.url, ...(palette?.length ? { palette } : {}),
   };
@@ -153,7 +155,7 @@ export function parsePortfolioVerdict(output) {
 }
 export function portfolioEntryFor(candidate, post, verdict, at) {
   return {
-    id: `${post.platform}-${post.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ...(verdict.official ? { official: true } : {}), ...(verdict.ai ? { ai: true } : {}), url: candidate.link, source: 'link-only',
+    id: `${post.platform}-${post.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ...(verdict.official ? { official: true } : madeWith(candidate, candidate.title, candidate.description, candidate.text)), ...(verdict.ai ? { ai: true } : {}), url: candidate.link, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: post.maker, kind: 'portfolio-post', designer: post.maker,
     checkedAt: at.slice(0, 10), addedAt: at, verification: 'public-post', mobile: 'not-tested', portfolio: post, ...(candidate.url && candidate.url !== candidate.link ? { via: candidate.url } : {}),
   };
