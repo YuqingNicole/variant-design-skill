@@ -93,7 +93,9 @@ test('Videos entries use the current tags, and the AI marker is a plain true, re
 test('official products hold every product page and the official posts moved out of Design in motion', () => {
   const refs = loadAllReferences(), byId = new Map(refs.map(r => [r.id, r]));
   for (const r of refs) if ('official' in r) assert.equal(r.official, true, `${r.id}: leave the field out when it is not official`);
-  for (const r of refs.filter(r => ['product', 'flow'].includes(r.category) && r.kind !== 'social-post')) assert.equal(r.official, true, `${r.id}: a product's own page is official`);
+  // An authorised submission is its maker's own work and has no such field: whatever its category, it is never an official product.
+  assert.equal(sectionOf({ category: 'product', tag: 'Editor', source: 'permission' }), 'design-motion');
+  for (const r of refs.filter(r => r.source === 'link-only' && ['product', 'flow'].includes(r.category) && r.kind !== 'social-post')) assert.equal(r.official, true, `${r.id}: a product's own page is official`);
   for (const id of ['x-obsdmd-239950', 'x-polar_sh-195565', 'x-tobi-802567', 'x-hellohex-159441', 'x-evilrabbit_-563665', 'x-raphaelschaad-757747', 'x-jakubkrehel-379386', 'x-pontusab-141433', 'x-specials3241-701099']) assert.equal(sectionOf(byId.get(id)), 'interface', id);
   assert.equal(refs.filter(r => r.official && r.tag && sectionOf(r) !== 'interface').length, 0);
 });
