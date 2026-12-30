@@ -7,6 +7,7 @@ import type { extendLibrary } from './reference-library';
 const merge = <T>(list: readonly T[], extra: readonly T[]): T[] => { const out = [...list]; extra.forEach((x, i) => out.splice(data.at[i], 0, x)); return out; };
 export { VideosEmpty } from './VideosEmpty';
 export const { memberships, collectionIndex } = data, any = data.items.length > 0;
-export const withDocs = (docs: typeof data.docs) => merge(docs, data.docs);
+// Their search entries, per language.
+export const docs = data.docs;
 // Signing in as the owner adds the records to the library and the wheel, signing out takes them away again. A page without the library passes none.
 export const show = (on: boolean, extend?: typeof extendLibrary) => { setOwn(on ? data.jump : undefined); extend?.(on ? rows => merge(rows, data.index) : rows => rows, data, on); };

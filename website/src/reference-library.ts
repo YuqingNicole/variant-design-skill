@@ -7,13 +7,12 @@
 // - Further cards come a batch at a time, whatever filter or sort asked for them (`ensureCards`).
 // - `references` is a light row per published reference (the index): sort orders, filters, topics, the pack. It loads with the reader's
 //   first interaction, or before the first render of a view that needs it; until then `references` holds only the rows that came with
-//   the parts above. A search in the page also loads whole sections, every note in both languages (`ensureText`; item M3 will shrink it).
+//   the parts above. A search reads its own two files (global-search-index.ts).
 // The SSR build has the whole library from the start, so the prerendered HTML is complete. scripts/inspiration-split.mjs serves all of it
 // from inspiration-data.ts.
 import type { inspirationItems as links, inspirationTopics as topicList } from './inspiration-data';
 import { index as ssrIndex, loadIndex as importIndex, all as libraryTotal, topics } from 'virtual:inspiration/home';
 import * as initial from 'virtual:inspiration/initial';
-import { loadSection } from 'virtual:inspiration/loader';
 import { loadCards } from 'virtual:inspiration/cards';
 import { libraryFile, NoFile } from './library-files';
 import { cardPacks } from './feed-view';
@@ -66,7 +65,7 @@ type Pictures={previews:Record<string,Preview>;media:Record<string,XMedia>};
 export type ReferenceFile={item:Reference;row:Row;preview?:Preview;media?:XMedia;related:{ids:string[];total:number;items:Card[]}&Pictures;near:Record<string,[previous:string,next:string]>;links:[slug:string,title:string][]};
 const files=new Map<string,ReferenceFile>();
 export const fileOf=(id:string)=>files.get(id);
-// A record from a whole section has every language; one from its file has the page's, which is all that a detail or a brief shows.
+// The owner's videos have every language; a record from its file has the page's, which is all that a detail or a brief shows.
 export const referenceOf=(id:string)=>store.get(id)??files.get(id)?.item;
 const cards=new Map<string,Card>();
 // The full record when it is here, else the card; enough to draw a grid card, never a detail, a brief or a search.
@@ -82,9 +81,6 @@ export const useCards=(locale:Locale,view='')=>{const key=`${locale}/${view}`;le
 export const lendPictures=(part:{previews:Record<string,Preview>;media:Record<string,XMedia>})=>{for(const [id,p] of Object.entries(part.previews))previews[id]??=p;for(const [id,m] of Object.entries(part.media))media[id]??=m};
 export const previewOf=(id:string):Preview|undefined=>previews[id];
 export const mediaOf=(id:string):XMedia|undefined=>media[id];
-export const loadedReferences=()=>references.flatMap(r=>referenceOf(r.id)??[]);
-// Whether a search over these rows reads every note.
-export const hasText=(list:Row[])=>list.every(r=>store.has(r.id));
 let rows=new Map(references.map(r=>[r.id,r]));const listed=()=>{rows=new Map(references.map(r=>[r.id,r]));for(const [id,c] of cards)if(rows.has(id))cards.set(id,{...rows.get(id)!,...c})};
 const loading=new Map<string,Promise<void>>(),listeners=new Set<()=>void>();
 let version=0;const told=()=>{version++;listeners.forEach(fn=>fn())};
@@ -120,5 +116,3 @@ export async function ensureCards(ids:Iterable<string>,locale=pageLocale()):Prom
  return all([...new Set(list.flatMap(id=>cardOf(id)?[]:packs!.of.get(id)??[]))].map(name=>once(name,()=>libraryFile<Parameters<typeof takeCards>[0]>(locale,name),takeCards)))}
 // A collection page's works; unlike the rest it rejects, because without them there is no page.
 export const loadCollection=(slug:string,locale:Locale)=>libraryFile<Parameters<typeof takeCards>[0]>(locale,`collection/${slug}`).then(part=>{takeCards(part);told()});
-// Every note of these rows, for a search: whole sections.
-export const ensureText=(list:Row[])=>all([...new Set(list.filter(r=>!store.has(r.id)).map(sectionOf))].map(id=>once(`section/${id}`,()=>loadSection(id),take)));

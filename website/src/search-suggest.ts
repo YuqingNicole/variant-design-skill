@@ -20,6 +20,6 @@ export function guessFromHistory(history: string[], collections: SuggestCollecti
   return picked;
 }
 
-// A trending term is shown only if searching it would find something: the same fields the feed's search reads (name, tag,
-// publisher, focus, application; InspirationPage), on the records the browser holds. That keeps nonsense typed by anyone off.
+// A trending term is shown only if searching it would find something: the names, tags, makers and style
+// labels a search looks through first (global-search-index.ts loadNames). That keeps nonsense typed by anyone off.
 export function inLibrary(term: string, texts: string[]) { const t = lower(term); return t.length >= 2 && texts.some(x => lower(x).includes(t)); }

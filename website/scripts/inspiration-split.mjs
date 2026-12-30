@@ -1,7 +1,7 @@
 // The reference library split for the browser (TODO §6, 2026-11-13; audit items M1 and M2, 2026-12-30). A page's script carries no
 // record: the home and each section start from their first batch of cards and a summary (`cards-<locale>…`); the index, a light row per
 // reference, comes with the reader's first interaction; later cards, and the one file a reference's page or sheet needs, are JSON files
-// (`libraryJson`). Only a search in the page still loads whole sections, notes and all. Served as virtual modules so src/inspiration-data.ts stays the single source (the batch scripts
+// (`libraryJson`), and so are the files of a language's search index (`searchFiles`). Served as virtual modules so src/inspiration-data.ts stays the single source (the batch scripts
 // and tests read it as text) and Vite names each chunk by content. The SSR build gets every record up front, so the
 // prerendered HTML does not change.
 import crypto from 'node:crypto';
@@ -153,12 +153,25 @@ export function libraryJson({ index, all }, { facets, showDrafts, registry = rea
 export const libraryBase = files => { const hash = crypto.createHash('sha256'); for (const [name, text] of files) hash.update(name).update(text); return `/assets/library-${hash.digest('base64url').slice(0, 10)}/`; };
 // `showDrafts` is the build's (vite.config.ts): production leaves draft translations off the home's first page and counts.
 export const libraryOptions = (pageOf, showDrafts) => { const onHome = r => !pageOf(r); return { onHome, listed: Object.fromEntries(Object.keys(cardLocales).map(l => [l, listedIn(l, showDrafts)])) }; };
-// The site-wide search index (src/global-search.ts, GlobalSearch.tsx): one compact record per reference with the text search
-// reads (names, makers, platform, reviewed facets, both languages' notes). Its own chunk, fetched when the search dialog first opens.
-export async function searchIndex(items, sectionOf) {
+// The search index (src/global-search.ts): one compact record per reference with the text search reads (names, makers, platform, reviewed
+// facets, and the notes a page in `locale` shows).
+export async function searchIndex(items, sectionOf, locale) {
   const { searchDoc } = await importTs(path.join(src, 'global-search.ts')), { facetVocabulary } = await importTs(path.join(src, 'reference-facets.ts'));
   const facets = JSON.parse(fs.readFileSync(path.join(src, 'reference-facets.json'), 'utf8'));
-  return items.map(r => searchDoc(r, sectionOf, facets, facetVocabulary));
+  return items.map(r => searchDoc(r, locale, sectionOf, facets, facetVocabulary));
+}
+// That index as library files of each language (src/global-search-index.ts, audit item M3): `search/names` answers first; `search/notes-<section>`
+// and `search/articles` add the long text. All are in one language and leave out what it does not list (a draft translation in production).
+// `articles` caches the articles' modules, so the dev server can read them again after an edit.
+export async function searchFiles({ index, all }, { facets, showDrafts, sectionOf, pageOf, registry = readRegistry(), articles: modules }) {
+  const { guideDoc, packIndex } = await importTs(path.join(src, 'global-search.ts')), { guides } = await importTs(path.join(src, 'guides-content.ts'), modules), { docsArticles } = await importTs(path.join(src, 'docs-articles.ts'), modules);
+  const files = new Map(), rows = publishedRows(index, registry), items = publishedRows(all.items, registry);
+  for (const l of Object.keys(cardLocales)) {
+    const shown = listedIn(l, showDrafts), { names, notes, articles } = packIndex({ docs: await searchIndex(items.filter(shown), sectionOf, l), guides: [...guides, ...docsArticles].filter(shown).map(g => guideDoc(g, l)),
+      collections: searchCollections(rows, facets, showDrafts, l), filters: searchFilters(index.filter(shown), pageOf) });
+    for (const [name, value] of Object.entries({ names, articles, ...Object.fromEntries(Object.entries(notes).map(([s, part]) => [`notes-${s}`, part])) })) files.set(`${l}/search/${name}.json`, JSON.stringify(value));
+  }
+  return files;
 }
 // The filter values the site-wide search lists (GlobalSearch.tsx "Filters"): each value some Inspiration reference carries, with
 // its labels and how many carry it. A result opens the feed filtered by it. Videos has its own page and types, so it is not counted.
@@ -169,12 +182,10 @@ export function searchFilters(index, pageOf) {
 }
 // The collection pages the site-wide search lists (GlobalSearch.tsx "Collections", review M5 2026-12-14): the ones this build
 // publishes (src/collections.ts visibleCollections, as scripts/prerender.mjs decides), shaped like a guide record so the same
-// matching applies: the title, then the intro. `draft: ['en']` marks one with too few references in reviewed English to have an
-// English page, left out of English search where drafts are hidden.
-export const searchCollections = (items, facets, showDrafts) => { const english = new Set(visibleCollections(facets, items.filter(listedIn('en', false)), false).map(c => c.slug)); return visibleCollections(facets, items, showDrafts).map(c => {
-  const draft = english.has(c.slug) ? [] : ['en'];
-  return { href: `/collections/${c.slug}`, title: c.title, answer: c.intro, sections: [], ...(draft.length ? { draft } : {}) };
-}); };
+// matching applies: the title, then the intro. One with too few references in reviewed English to have an English page is left out of
+// English search where drafts are hidden.
+export const searchCollections = (items, facets, showDrafts, locale) => { const english = new Set(visibleCollections(facets, items.filter(listedIn('en', false)), false).map(c => c.slug));
+  return visibleCollections(facets, items, showDrafts).filter(c => locale !== 'en' || showDrafts || english.has(c.slug)).map(c => ({ href: `/collections/${c.slug}`, title: c.title[locale], answer: c.intro[locale], sections: [] })); };
 // The collections each reference is in, per language, for its detail page (src/DetailLinks.tsx): only what that language publishes.
 export const collectionMemberships = (items, facets, showDrafts) => Object.fromEntries(Object.keys(cardLocales).map(l => [l, memberships(visibleCollections(facets, items.filter(listedIn(l, showDrafts)), showDrafts), l)]));
 // The collections index page (src/CollectionsIndex.tsx), per language: each collection it publishes with its count and cover, and the
@@ -204,12 +215,12 @@ export async function quickJump(index, facets, showDrafts) {
     return [l, jumpSections({ rows, collections: visibleCollections(facets, rows, showDrafts), docs: docsArticles.filter(shown).length, guides: guides.filter(shown).length, skills, versions }, l)]; }));
 }
 export function inspirationPlugin({ showDrafts = true } = {}) {
-  let cache, dev = false, ssrBuild = false, out = '';
+  let cache, articles = new Map(), dev = false, ssrBuild = false, out = '';
   const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
     // Each section's first page, by view; an own page counts only its own references, as the home counts only its.
     const viewSummaries = Object.fromEntries(Object.entries(split.views).map(([id, firsts]) => [id, Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, firsts[l], sectionOf, r => pageOf(r) === (sectionById(id).ownPage ? id : '') && options.listed[l](r), id)]))]));
-    const files = libraryJson(split, { facets: lib.facets, showDrafts });
+    const files = new Map([...libraryJson(split, { facets: lib.facets, showDrafts }), ...await searchFiles(split, { facets: lib.facets, showDrafts, sectionOf, pageOf, articles })]);
     return { ...split, summaries, viewSummaries, files, base: libraryBase(files), topics: lib.topics, items: publicItems(lib.items), lib, facets: lib.facets, sectionOf, pageOf }; })();
   return {
     name: 'variant-inspiration-split',
@@ -222,7 +233,8 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
     configureServer(server) { server.middlewares.use(async (request, response, next) => {
       const name = /^\/assets\/library-dev\/(.+)$/.exec(new URL(request.url, 'http://x').pathname)?.[1]; if (!name) return next();
       const text = (await data()).files.get(name); response.statusCode = text ? 200 : 404; response.setHeader('content-type', 'application/json'); response.end(text ?? ''); }); },
-    watchChange(file) { if (libraryFiles.includes(file)) cache = undefined; },
+    // An article, or a file its text comes from, is read again too: the search files hold it.
+    watchChange(file) { if (articles.has(file)) { articles = new Map(); cache = undefined; } if (libraryFiles.includes(file)) cache = undefined; },
     async load(id, options) {
       if (!id.startsWith(resolved)) return;
       for (const f of libraryFiles) this.addWatchFile(f);
@@ -231,14 +243,13 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       if (what === 'home') return homeSource(s.index.length, s.topics, options?.ssr);
       if (what === 'rows') return indexSource(s.index);
       if (what === 'files') return `export const base=${JSON.stringify(dev ? '/assets/library-dev/' : s.base)};`;
-      if (what === 'search') return `export const docs=${JSON.stringify(await searchIndex(s.items, s.sectionOf))};export const filters=${JSON.stringify(searchFilters(s.index, s.pageOf))};export const collections=${JSON.stringify(searchCollections(s.items, s.facets, showDrafts))};`;
       // The browser has a reference's collections from its file; the owner's part and the SSR build work from the whole list.
       if (what === 'collections') return !options?.ssr ? 'export const memberships=null;' : `export const memberships=${JSON.stringify(collectionMemberships(publishedRows(s.index), s.facets, showDrafts))};`;
       if (what === 'collection-index') return `export const index=${JSON.stringify(collectionIndex({ ...s.lib, items: publishedRows(s.items) }, publishedRows(s.index), s.facets, showDrafts))};`;
       if (what === 'jump') return `export const sections=${JSON.stringify(await quickJump(s.index, s.facets, showDrafts))};`;
       // Asked for only after the owner check (src/videos-access.ts): everything the public files leave out. `whole` is the full index.
       if (what === 'videos') { const v = videosSplit(s.lib, s.sectionOf), whole = splitReferences(s.lib.items, s.sectionOf, s.lib).index;
-        return indexSource(v.index) + moduleSource(v.all) + Object.entries({ at: s.lib.items.flatMap((r, i) => isOwnerOnly(r) ? [i] : []), docs: await searchIndex(v.all.items, s.sectionOf), jump: await quickJump(whole, s.facets, showDrafts),
+        return indexSource(v.index) + moduleSource(v.all) + Object.entries({ at: s.lib.items.flatMap((r, i) => isOwnerOnly(r) ? [i] : []), docs: Object.fromEntries(await Promise.all(Object.keys(cardLocales).map(async l => [l, await searchIndex(v.all.items.filter(listedIn(l, showDrafts)), s.sectionOf, l)]))), jump: await quickJump(whole, s.facets, showDrafts),
           memberships: collectionMemberships(publishedRows(whole), s.facets, showDrafts), collectionIndex: collectionIndex({ ...s.lib, items: publishedRows(s.lib.items) }, publishedRows(whole), s.facets, showDrafts) }).map(([k, value]) => `export const ${k}=${JSON.stringify(value)};`).join(''); }
       // The browser starts with no full record: the home's first page comes as cards (`cards`), the rest per section.
       if (what === 'initial') return moduleSource(options?.ssr ? s.all : empty);
@@ -246,9 +257,6 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       // A language's cards carry its home summary too; the SSR build has the whole index instead.
       if (what.startsWith('cards-')) { const [, l, view] = /^cards-([a-z]+)-?(.*)$/.exec(what); if (options?.ssr) return cardsSource(empty, l);
         return view ? cardsSource(s.views[view]?.[l] ?? empty, l, s.viewSummaries[view]?.[l] ?? null, false) : cardsSource(s.firsts[l] ?? empty, l, s.summaries[l] ?? null); }
-      // Whole sections, both languages and every note, for a search in the page (audit item M3 will give it a smaller file).
-      if (what === 'loader') return `export const loadSection=id=>({${Object.keys(s.sections).map(k => `${JSON.stringify(k)}:()=>import(${JSON.stringify(`${prefix}section-${k}`)})`).join(',')}})[id]?.()??Promise.resolve(${JSON.stringify(empty)});`;
-      if (what.startsWith('section-')) return moduleSource(s.sections[what.slice(8)] ?? empty);
       throw new Error(`Unknown module ${id}`);
     },
   };

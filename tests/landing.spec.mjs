@@ -1920,13 +1920,13 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
 // adds about 1%). Which works lead a section changes its batch by a KB or two; the lines are 5–7% above. A collection's page still works
 // out its strip of other collections from the index and the facets, so its line has a small allowance per reference (`shared`).
 // `none` names the files that would make a page grow with the library again. When a page gets lighter, lower its line in the same change.
-const libraryWide=/^(?:section-.+|rows|reference-facets|search|title-zh)-[\w-]{8}\.js$/;
+const libraryWide=/^(?:section-.+|rows|reference-facets|title-zh)-[\w-]{8}\.js$/;
 const scriptBudgets={
  '/collections':{code:127,none:libraryWide},
- '/collections/pricing-pages':{code:126,shared:.09,none:/^(?:section-.+|search|title-zh)-[\w-]{8}\.js$/},
+ '/collections/pricing-pages':{code:126,shared:.09,none:/^(?:section-.+|title-zh)-[\w-]{8}\.js$/},
  ...Object.fromEntries(builtSections.map(id=>[`/browse/${id}`,{code:128,none:libraryWide}])), // every section, whichever there are
  '/browse/web':{code:122,none:libraryWide},
- '/inspiration/linear':{code:139,none:/^(?:section-.+|rows|search|title-zh)-[\w-]{8}\.js$/}, // its facets file is only the vocabulary
+ '/inspiration/linear':{code:139,none:/^(?:section-.+|rows|title-zh)-[\w-]{8}\.js$/}, // its facets file is only the vocabulary
  '/docs':{code:101,none:libraryWide},
  '/guides/compare-design-directions':{code:101,none:libraryWide},
 };
@@ -1938,16 +1938,17 @@ for(const [path,{code,shared=0,none}] of Object.entries(scriptBudgets))test(`scr
   expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeGreaterThan(0);
   expect(Object.keys(m.files).filter(name=>none.test(name)),`${url} loads nothing that grows with the library`).toEqual([]);
   expect(Object.keys(m.files).filter(name=>name.startsWith('library/')).length,`${url} loads one library file at most`).toBeLessThanOrEqual(1);
+  expect(Object.keys(m.files).filter(name=>name.includes('/search/')),`${url} waits with the search index until someone searches`).toEqual([]);
   expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeLessThanOrEqual(limit);
  }
 });
 
 // The home and each section carry a fixed summary and their first batch of cards; the index (a light row per reference) arrives with the
-// reader's first interaction, later cards a batch at a time, and only a search in the page loads whole sections, every note in them.
+// reader's first interaction, later cards a batch at a time, and a search in the page reads its language's search index: the names, then the notes of what it searches.
 // Each file is fetched once. A page whose first render needs more waits for it rather than replacing the prerendered HTML with a gap.
 const libraryAsks=page=>{const asks=[];page.on('request',r=>{const path=new URL(r.url()).pathname,m=/\/assets\/((?:section|cards)-[a-z-]+?|rows)-[\w-]{8}\.js$/.exec(path)??/^\/assets\/library-[\w-]+\/(.+)\.json$/.exec(path);if(m)asks.push(m[1])});return asks};
 const batches=asks=>asks.filter(a=>/^(?:zh|en)\/cards\//.test(a)),whole=asks=>asks.filter(a=>a.startsWith('section-'));
-test('a feed fetches the index on the first interaction, cards a batch at a time as it is scrolled, sorted or filtered, and whole sections only for a search',async({page})=>{
+test('a feed fetches the index on the first interaction, cards a batch at a time as it is scrolled, sorted or filtered, and never a whole section, for a search neither',async({page})=>{
  const asks=libraryAsks(page),cards=page.locator('.inspiration-grid .insp-card'),count=page.locator('.inspiration-count').first();
  for(const [address,view,total] of [['/zh','',libraryCounts.home],['/zh/browse/design-motion','-design-motion',libraryCounts.by('design-motion')]]){
   asks.length=0;await page.goto(address);await hydrated(page);
@@ -1960,9 +1961,10 @@ test('a feed fetches the index on the first interaction, cards a batch at a time
  // A sort takes its cards from the batches that hold them.
  await page.locator('.insp-bar select').selectOption('name');await expect(cards).toHaveCount(pageSize);
  const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort((a,b)=>a.localeCompare(b)));expect(whole(asks)).toEqual([]);
- // A query matches the notes, so it asks for the text of what it searches: in a section that section, on the home every one.
- await page.getByRole('searchbox').fill('滚动');await expect.poll(()=>whole(asks)).toEqual(['section-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
- asks.length=0;await page.goto('/zh');await hydrated(page);await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(whole(asks).map(a=>a.slice(8)))).toEqual(new Set(builtSections));
+ // A query matches the notes too: the page's language of them, after the small file that answers first (audit item M3): the section's, or on the home every section's.
+ const searched=()=>asks.filter(a=>a.includes('/search/'));
+ await page.getByRole('searchbox').fill('滚动');await expect.poll(searched).toEqual(['zh/search/names','zh/search/notes-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
+ asks.length=0;await page.goto('/zh');await hydrated(page);await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(searched())).toEqual(new Set(['zh/search/names','zh/search/articles',...builtSections.map(id=>`zh/search/notes-${id}`)]));expect(searched()[0]).toBe('zh/search/names');
  await expect(cards.filter({has:page.locator('a[href="/zh/inspiration/linear"]')})).toHaveCount(1);expect(new Set(asks).size,'nothing is fetched twice').toBe(asks.length);
  // A sort in the address picks other works than the first batch, so their cards are fetched before the first render.
  asks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(pageSize);

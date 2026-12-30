@@ -1,5 +1,6 @@
 // The library's own files (scripts/inspiration-split.mjs `libraryJson`), one folder per build and language: `<id>` is one reference with
-// everything its page shows, `cards/<section>-<n>` one batch of cards, `collection/<slug>` a collection page's works. main.tsx asks for a
+// everything its page shows, `cards/<section>-<n>` one batch of cards, `collection/<slug>` a collection page's works, `search/<part>` the search index
+// (global-search-index.ts). main.tsx asks for a
 // page's file beside its script, and the page then waits for the same request. A failure is forgotten, so asking again tries again.
 import { base } from 'virtual:inspiration/files';
 import type { Locale } from './i18n/locales';
