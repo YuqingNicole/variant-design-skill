@@ -1947,8 +1947,20 @@ test('a reference whose file cannot load in the sheet is opened by its address, 
  await page.goto('/zh/browse/web');await hydrated(page);const card=page.locator('.insp-card-open').nth(1),id=await card.getAttribute('data-id');
  await page.route(new RegExp(`/zh/${id}\\.json$`),r=>r.abort());await card.click();
  // Its own page falls back to the index and says that the work did not load.
- await expect(page).toHaveURL(new RegExp(`/zh/inspiration/${id}`));await expect(page.locator('h1')).not.toHaveText('网站与落地页灵感');
+ await expect(page).toHaveURL(new RegExp(`/zh/inspiration/${id}`));await hydrated(page);
+ await expect(page.locator('.insp-state[role=alert]').getByRole('button',{name:'重试'})).toBeVisible();
  await page.goto('/zh/inspiration/no-such-reference');await expect(page.locator('h1')).toBeVisible();await expect(page.locator('.insp-detail')).toHaveCount(0);
+});
+test('a reference opened by an address that names its section steps through that section and closes to it',async({page})=>{
+ await page.goto('/zh/inspiration/linear?in=web');await hydrated(page);
+ const {near}=await page.evaluate(()=>fetch(performance.getEntriesByType('resource').find(r=>r.name.endsWith('/zh/linear.json')).name).then(r=>r.json()));expect(near.web[1]).not.toBe(near[''][1]);
+ await page.keyboard.press('ArrowRight');await expect(page).toHaveURL(new RegExp(`/zh/inspiration/${near.web[1]}\\?in=web$`));
+ await page.keyboard.press('Escape');await expect(page).toHaveURL(/\/zh\/browse\/web$/);await expect(page.locator('h1')).toHaveText('网站与落地页灵感');
+});
+test('a published collection whose file is gone after a deploy reloads once, then says that it did not load',async({page})=>{
+ let loads=0;page.on('request',r=>{if(r.isNavigationRequest())loads++});await page.route(/\/collection\/pricing-pages\.json$/,r=>r.fulfill({status:404,body:''}));
+ await page.goto('/zh/collections/pricing-pages');await expect.poll(()=>loads).toBe(2);
+ await expect(page.locator('[role=alert]').getByRole('button')).toBeVisible();expect(loads).toBe(2);
 });
 
 // The first page arrives as cards in the page's language: the card draws the focus line, and the notes (`application`) come

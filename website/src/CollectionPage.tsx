@@ -39,7 +39,10 @@ export async function collectionPage(slug: string, locale: Locale) {
     await ensure(topic.examples.map(e => e.id), showDrafts || !isDraft(topic, locale) ? locale : 'zh'); return <TopicPage topic={topic} ready={topic.status === 'ready'}/>; }
   // The strip of other collections is worked out from the index. A collection this language does not publish has no file in it: its address
   // serves the Chinese page, and one published in no language the index of collections.
-  await Promise.all([loadIndex(), loadCollection(slug, locale).catch(e => { if (!(e instanceof NoFile)) throw e; return loadCollection(slug, 'zh').catch(e => { if (!(e instanceof NoFile)) throw e; }); })]);
+  // One the index does publish lost its file to a deploy: the page reloads once, as for a missing script, and otherwise says so (main.tsx).
+  const index = loadIndex(), none = (e: unknown) => { if (!(e instanceof NoFile)) throw e; };
+  await Promise.all([index, loadCollection(slug, locale).catch(e => { none(e); return loadCollection(slug, 'zh').catch(async e => { none(e); await index;
+    if (visibleCollections(facets, referencesFor('zh'), showDrafts).some(c => c.slug === slug)) { dispatchEvent(new Event('vite:preloadError', { cancelable: true })); throw e; } }); })]);
   return <CollectionPage slug={slug}/>;
 }
 

@@ -137,7 +137,8 @@ export async function prepare(route:string,locale:Locale){const p=new URLSearchP
  let saved=false;try{saved=Boolean(localStorage.getItem(packKey))}catch{/* no storage, no pack */}
  const index=()=>loadIndex().catch(()=>{});
  // An address without a file is the owner's video or nobody's page: the index tells (hasPublicPage). A detail also needs its parts (DetailMedia.tsx).
- if(detail){await Promise.all([ensure([detail],locale).then(()=>fileOf(detail)?undefined:index()),loadDetailMedia(),chosen||saved||authorizedReferences.length?index():undefined]);
+ // The section a detail came from (`in`) counts only if it has a tab, which the index tells too.
+ if(detail){await Promise.all([ensure([detail],locale).then(()=>fileOf(detail)?undefined:index()),loadDetailMedia(),chosen||saved||authorizedReferences.length||p.get('in')?index():undefined]);
   if(p.get('q'))await ensureText(inView(locale,p.get('in')??''));return}
  if(p.get('search')==='global'&&p.get('q'))return index();
  if(!chosen){await Promise.all([useCards(locale,view),saved||authorizedReferences.length?index():undefined]);return}
