@@ -11241,42 +11241,7 @@
       "title": "permanent (maybe)",
       "publishedAt": "2026-12-30T03:57:43.000Z",
       "foundAt": "2026-12-30T07:00:42.689Z",
-      "status": "review",
-      "reason": "Score 33/45 → review. Weakest: craft 3 (The glowing tight serif, feathered panel edges and pill nav are deliberate, but dark panel boxes show against the background, panels run into the nav and tags, and many thumbnails are too small to read.); hierarchy 3 (The opening statement and the fixed Work / Studio / Contact bar are clear, but later screens scatter dim panels with no obvious first read beyond the small project caption.)",
-      "draft": {
-        "id": "permanentmaybe",
-        "name": "(permanent) maybe",
-        "category": "landing",
-        "tag": "Studio",
-        "url": "https://permanentmaybe.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：让工作室的作品像记忆一样在黑暗中浮现又退远，呼应“(permanent) maybe”这个名字。 素材：①发光宣言“(permanent)maybe© is a vision and execution studio shaping brands, products and the web.”，周围散落小幅作品 → ②蓝色火焰等画面放大，底部出现“OVEAY.COM 2026”与服务标签 → ③灰色网页截图与“5D Memory Crystal™”文字面板。 手法：纯黑空间里用大小、明暗和羽化边缘区分远近；标志虚焦，紧排衬线字带辉光；标志与“WORK / STUDIO / CONTACT”胶囊导航始终固定，充当锚点。",
-          "en": "Idea: Let the studio's work surface and recede in the dark like memories, echoing the name “(permanent) maybe”. Elements: ① glowing statement “(permanent)maybe© is a vision and execution studio…” amid small work panels → ② blue flames and other frames grow large, with “OVEAY.COM 2026” and service tags below → ③ grey site captures and a “5D Memory Crystal™” text panel. Technique: size, brightness and feathered edges set depth on black; blurred logo, tight glowing serif; logo and pill nav stay fixed as anchors."
-        },
-        "application": {
-          "zh": "工作室作品集首页：用大小、明暗和羽化边缘拉开作品的远近，再用固定的标志、项目名和导航稳住画面",
-          "en": "Studio portfolio homepages: set work at different depths with scale, dimming and soft edges, and keep logo, project name and nav fixed as anchors"
-        },
-        "publisher": "(permanent) maybe",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-30",
-        "addedAt": "2026-12-30T07:00:59.813Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/permanent-maybe/"
-      },
-      "draftPreview": {
-        "image": "https://permanentmaybe.com/opengraph-image.png?opengraph-image.1p06roqmeb7vm.png",
-        "title": "Permanent Maybe",
-        "description": "(permanent)maybe© is a vision and execution studio shaping brands, products and the web.",
-        "lang": "en",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-30",
-        "fault": "shows nothing of the page, Blurred white \"(permanent) maybe©\" wordmark alone on a plain black ground"
-      },
+      "status": "rejected",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -11311,8 +11276,10 @@
         },
         "at": "2026-12-30T07:00:59.813Z"
       },
-      "reviewedAt": "2026-12-30"
+      "reviewedAt": "2026-12-30",
+      "reason": "Rejected by the owner from the review band. Screening said: Score 33/45 → review. Weakest: craft 3 (The glowing tight serif, feathered panel edges and pill nav are deliberate, but dark panel boxes show against the background, panels run into the nav and tags, and many thumbnails are too small to read.); hierarchy 3 (The opening statement and the fixed Work / Studio / Contact bar are clear, but later screens scatter dim panels with no obvious first read beyond the small project caption.)",
+      "decidedBy": "owner"
     }
   ],
-  "updatedAt": "2026-12-30T07:00:59.813Z"
+  "updatedAt": "2026-12-30T08:21:12.434Z"
 }
