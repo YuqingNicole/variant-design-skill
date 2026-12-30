@@ -136,7 +136,7 @@ test('integrated B keeps a mobile action, navigation, brief on language change, 
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Search the site' })).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('button', { name: 'Connect' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Install the skill' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Switch to Chinese' })).toBeFocused();
   await expect(page.getByRole('button', { name: 'Switch to Chinese' })).toHaveCSS('outline-style', 'solid');
@@ -506,11 +506,11 @@ test('privacy page is prerendered, linked from the footer and states what is kep
  await expect(page.locator('#account')).toContainText('your recent searches (at most 20, text only)');
 });
 
-test('the header Connect button opens a dialog with the install command for Claude Code and Codex, in both languages', async ({page,context})=>{
+test('the header Install the skill button opens a dialog with the install command for Claude Code and Codex, in both languages', async ({page,context})=>{
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.goto('/');await hydrated(page);
  await page.locator('.site-connect').click();const dialog=page.locator('dialog.connect-dialog');await expect(dialog).toBeVisible();
- await expect(dialog.locator('h2')).toHaveText('Connect the skill');
+ await expect(dialog.locator('h2')).toHaveText('Install the skill');
  await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
  // The chosen agent is filled with ink: the pages' own pressed-button rule (content-pages.css) must not override it.
  const pressed=()=>dialog.locator('.connect-agents button[aria-pressed=true]').evaluate(b=>[getComputedStyle(b).backgroundColor,getComputedStyle(b).color]);
@@ -525,7 +525,7 @@ test('the header Connect button opens a dialog with the install command for Clau
  // It opens fresh each time: the agent chosen before is not remembered.
  await page.locator('.site-connect').click();await expect(dialog.locator('.connect-agents button[aria-pressed=true]')).toHaveText('Claude Code');
  await page.goto('/zh');await hydrated(page);await page.locator('.site-connect').click();
- await expect(page.locator('dialog.connect-dialog h2')).toHaveText('接入技能');await expect(page.locator('.connect-foot a')).toHaveAttribute('href','/zh/docs/install');
+ await expect(page.locator('dialog.connect-dialog h2')).toHaveText('安装技能');await expect(page.locator('.connect-foot a')).toHaveAttribute('href','/zh/docs/install');
 });
 
 test('sponsor page states the rules without prices and links to an inquiry template, in both languages', async ({page})=>{

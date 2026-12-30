@@ -6,12 +6,12 @@ import { installCommand, prompts, repository } from './docs-content';
 import { countEvent } from './tally';
 
 // Styles are in connect.css, loaded with the other site styles (site-styles.ts) so no stylesheet is added by this lazy chunk.
-// "Connect" in the header: pick an agent, copy one command, paste one prompt. The commands are the README's (Claude Code plugin
+// "Install the skill" in the header: pick an agent, copy one command, paste one prompt. The commands are the README's (Claude Code plugin
 // marketplace, Codex skills directory); /docs/install stays the full guide and /install/agent.md the hands-off route.
 const agentGuide='https://variantdesign.xyz/install/agent.md';
 const claudeCommand=`claude plugin marketplace add ${repository.replace('https://github.com/','')}\nclaude plugin install variant-design@variant-design`;
 const m={
- title:{zh:'接入技能',en:'Connect the skill'},
+ title:{zh:'安装技能',en:'Install the skill'},
  lead:{zh:'选你用的智能体，复制一条命令，再贴一条指令。装的是完整目录，装好后新开一个会话。',en:'Pick your agent, copy one command, paste one prompt. It installs the complete directory; open a new session afterwards.'},
  close:{zh:'关闭',en:'Close'},
  choose:{zh:'选择智能体',en:'Choose your agent'},

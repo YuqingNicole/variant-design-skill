@@ -478,3 +478,15 @@ test('a card has the title its page has, in both languages, and the search finds
  }
  await page.goto('/zh');await hydrated(page);await page.keyboard.press('ControlOrMeta+k');await page.locator('.gs-panel input').fill('万圣节幽灵');await expect(page.locator('.gs-panel [role=option]').filter({hasText:'万圣节幽灵'}).first()).toBeVisible();
 });
+
+// M7: the header said 接入 / Connect. The words are those of the install page; phones show the first word and keep the whole name.
+test('the header offers to install the skill, and fits, at every width',async({page})=>{
+ for(const [route,name,short] of [['/zh','安装技能','安装'],['/','Install the skill','Install']])for(const width of [320,360,390,430,651,768,1024,1440]){
+  await page.setViewportSize({width,height:844});await page.goto(route);await hydrated(page);const button=page.locator('.site-connect'),at=`${route} ${width}`;
+  await expect(page.locator('.site-nav').getByRole('button',{name,exact:true}),at).toHaveCount(1);await expect(button,at).toBeVisible();
+  const rest=await button.locator('span').evaluate(s=>s.getBoundingClientRect().width);if(width<=650)expect(rest,at).toBe(0);else expect(rest,at).toBeGreaterThan(20);
+  expect(await button.evaluate(b=>b.firstChild.textContent),at).toBe(short);
+  const parts=await page.locator('.site-wordmark,.site-nav-links,.site-nav-end>*').evaluateAll(es=>es.map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom})));
+  for(const [i,a] of parts.entries()){expect(a.right,at).toBeLessThanOrEqual(width);for(const b of parts.slice(i+1))expect(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,`${at}: overlap`).toBe(false)}
+ }
+});
