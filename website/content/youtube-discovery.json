@@ -22,6 +22,16 @@
         { "q": "Kling AI short film -tutorial -vs -review", "minViews": 20000 },
         { "q": "AI animation short story -tutorial -\"how to\" -compilation", "minViews": 20000 }
       ]
+    },
+    {
+      "id": "seedworld",
+      "weekly": true,
+      "days": 30,
+      "maxSeconds": 240,
+      "queries": [
+        { "q": "SeedWorld ByteDance world model -tutorial -\"how to\" -vs -review", "minViews": 500, "tool": "seedworld" },
+        { "q": "\"made with SeedWorld\"|\"Doubao Seed World\"|\"豆包世界模型\" -tutorial -vs -review", "minViews": 500, "tool": "seedworld" }
+      ]
     }
   ]
 }

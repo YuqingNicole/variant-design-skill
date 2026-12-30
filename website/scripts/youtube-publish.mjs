@@ -11,6 +11,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readItems, appendItems, askClaude, parseVerdict, TAG_GUIDE, AI_RULE, SCOPE, IP_RULE, VIDEO_OUT_OF_SCOPE, VIDEO_CARD, VIDEO_NOTES, review, report } from './x-publish.mjs';
+import { madeWith, toolNote } from './tool-credits.mjs';
 import { rubricBlock, answerBlock, screen, record, holdChineseText } from './screening-rubric.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +29,7 @@ export function channelInLibrary(items, candidate) {
 
 export function buildPrompt(candidate, sheet) {
   const facts = [`Title: ${JSON.stringify(candidate.title)}`, `Channel: ${candidate.channel}`, candidate.seconds ? `Length: ${candidate.seconds} seconds` : null, candidate.views ? `${candidate.views} views` : null,
-    candidate.text ? `Description (start): ${JSON.stringify(candidate.text)}` : null].filter(Boolean).join('\n');
+    candidate.text ? `Description (start): ${JSON.stringify(candidate.text)}` : null, toolNote(madeWith(candidate, candidate.title, candidate.text).madeWith)].filter(Boolean).join('\n');
   return `You are screening one YouTube video for the Videos tab of Variant Design's inspiration library. Entries that score in the collect band go live once CI passes, without a person reviewing them.
 ${SCOPE}
 Read the image at ${sheet}: YouTube's public thumbnails of ${candidate.url}, in a 2×2 grid: top left is the cover; the other three are small, blurry frames from the middle of the video. You cannot play the video, so describe only what the pictures and the title show, and say nothing about motion or timing that they do not.
@@ -49,7 +50,7 @@ ${answerBlock('video', VIDEO_CARD)}`;
 export function entryFor(candidate, verdict, at) {
   const channelUrl = candidate.channelUrl ?? null;
   return {
-    id: `yt-${candidate.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ai: true, url: `https://www.youtube.com/watch?v=${candidate.id}`, source: 'link-only',
+    id: `yt-${candidate.id}`, name: verdict.name, category: 'practice', tag: verdict.tag, ai: true, ...madeWith(candidate, candidate.title, candidate.text), url: `https://www.youtube.com/watch?v=${candidate.id}`, source: 'link-only',
     focus: verdict.focus, application: verdict.application, publisher: candidate.channel, kind: 'youtube-video', designer: null,
     checkedAt: at.slice(0, 10), addedAt: at, verification: 'public-video', mobile: 'not-tested',
     video: { platform: 'youtube', id: candidate.id, channel: candidate.channel, channelUrl, ...(candidate.publishedAt ? { date: candidate.publishedAt.slice(0, 10) } : {}), ...(candidate.seconds ? { seconds: candidate.seconds } : {}) },

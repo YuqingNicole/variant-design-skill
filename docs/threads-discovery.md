@@ -64,3 +64,7 @@ node website/scripts/threads-discovery.mjs --plan --groups all # 不连网，只
 - 脚本只用假的接口响应测过，还没有用真凭据调过 Threads API。第一次真跑时要核对：返回字段和 `media_type` 的取值是否和文档一致，`link_attachment_url` 有没有值。
 - 筛选这一步用真实网站（arc.net、tldraw.com、webflow.com）在 Chrome 和 claude 上演练过（`--dry-run`，收件箱用的是自己写的假候选）；`run-threads-weekly.sh` 的建分支、推送和开 PR 没有真跑过，搜索那一步仍没用真凭据。
 - 审核没批之前，看不出这些关键词在公开帖子里能搜出多少有用的候选；批下来后第一周要人工看一遍，再调整 `threads-discovery.json`。
+
+## 按工具名搜：SeedWorld（2026-12-30）
+
+`threads-discovery.json` 加了每周组 `seedworld`（14 天、三条查询，带 `tool: "seedworld"`），同名的农业杂志和链游按正文挡掉，规则见 `docs/x-discovery.md`。收了的网站带 `madeWith: ["seedworld"]`；产品自己的官网（`official`）不带。注意 Threads 流程只收帖子指向的网站：只有视频、没有网址的 SeedWorld 帖子照旧被拒，但那一行会留在收件箱里并带 `madeWith`，想收的话由人手工挑。这组关键词还没用真凭据跑过。

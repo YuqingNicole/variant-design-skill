@@ -258,6 +258,15 @@
       "queries": [
         { "terms": "(\"ai film festival\" OR AIFF OR \"curious refuge\" OR \"official selection\" OR \"chroma awards\" OR \"omni ai film\" OR \"project odyssey\" OR \"ai film awards\") (film OR short OR entry OR selected OR winner)", "minLikes": 30 }
       ]
+    },
+    {
+      "id": "seedworld",
+      "weekly": true,
+      "days": 14,
+      "screens": 2,
+      "queries": [
+        { "terms": "(seedworld OR \"seed world\" OR 豆包世界模型) (\"world model\" OR bytedance OR doubao OR \"made with\" OR 世界模型 OR 豆包 OR 字节)", "minLikes": 30, "tool": "seedworld" }
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { importTs } from './ts-module.mjs';
+import { TOOLS } from './tool-credits.mjs';
 const { PLATFORMS, isPlatformVideo, platformEmbed } = await importTs(new URL('../src/platform-video.ts', import.meta.url).pathname);
 const { sectionOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { PORTFOLIO_PLATFORMS, isPortfolioPost, portfolioMatches, portfolioCard, portfolioLarge } = await importTs(new URL('../src/portfolio-post.ts', import.meta.url).pathname);
@@ -105,6 +106,11 @@ test('the platform player refuses an address that does not carry the stored id',
   assert.equal(platformEmbed({ platform: 'bilibili', id: 'BV1xx411c7mD', channel: 'a', channelUrl: null }, 'https://www.bilibili.com/video/BV1xx411c7mD/'), 'https://player.bilibili.com/player.html?bvid=BV1xx411c7mD&autoplay=1&high_quality=1');
   assert.equal(platformEmbed({ platform: 'xiaohongshu', id: '0123456789abcdef01234567', channel: 'a', channelUrl: null }, 'https://www.xiaohongshu.com/explore/0123456789abcdef01234567'), null);
   assert.equal(isPlatformVideo({ platform: 'youtube', id: 'aaaaaaaaaaa' }), false); assert.equal(isPlatformVideo({ platform: 'douyin', id: 'javascript:1' }), false);
+});
+
+// `madeWith` (tool-credits.mjs, 2026-12-30) names the AI tools a later collection page can gather works by; it is filled for new accepts only.
+test('an entry that records its AI tools uses known ids, once each', () => {
+  for (const i of items.filter(i => 'madeWith' in i)) assert.ok(Array.isArray(i.madeWith) && i.madeWith.length && new Set(i.madeWith).size === i.madeWith.length && i.madeWith.every(id => Object.hasOwn(TOOLS, id)), i.id);
 });
 
 // Design work on Dribbble, Behance or Figma Community (portfolio-post.ts, owner 2026-12-04): the link is the post for the stored id, the maker

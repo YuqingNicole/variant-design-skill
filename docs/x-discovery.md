@@ -119,3 +119,14 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 
 - 主题是个人网站或个人作品集的帖子不再收（展示工作室首页的照常收），筛选按 `profile` 否决，PR 的拒收名单里写 `Veto profile / portfolio: …`。已经上线的不删。
 - 产品或公司官方账号、创始人和员工发的自家产品，归“官方产品”分区。每日任务只收 AI 创意视频，这类帖子在这里仍按 `out-of-scope` 拒；人工起草设计类 X 帖子时用 `node website/scripts/x-post.mjs <链接> --tag <分类> --official`，条目带 `official: true`，自动进官方产品。
+
+## 按工具名搜：SeedWorld（2026-12-30）
+
+字节 Seed 2026-12-29 发布了交互式世界模型 SeedWorld（也写作 Seed World、Seed-World 1.0 Preview、Doubao-Seed-World、豆包世界模型，邀请制）。维护者要求用它做的作品一出现就收。
+
+- **搜索**：`x-discovery.json` 新加每日组 `seedworld`（14 天、30 赞），一条查询：名字必须和 world model、ByteDance、Doubao、"made with"、世界模型、豆包、字节之一同时出现。它排在 `weekly` 后面，名额已满的那天不跑，14 天的窗口会补上。
+- **挡掉同名**：农业杂志 Seed World、链游 Seedworld 和泛泛的 seed 帖子由 `website/scripts/tool-credits.mjs` 挡：查询上写了 `tool` 的，结果正文必须真的在说这个工具，否则不进收件箱，日志记为 “other use of a tool name”。
+- **记在条目上**：正文提到它的候选带 `madeWith: ["seedworld"]`，收了就写进条目的 `madeWith`，以后做合集页按这个字段找。只对以后收的条目生效，旧条目不回填。判断只看文字，所以“用别的工具做、顺带提到 SeedWorld”的也会被标上，发现了手工删掉；只在画面水印里出现的认不出来，要手工加。以后要加别的工具，在 `TOOLS` 里加一项，再写一条带 `tool` 的查询。
+- **标准不变**：打分、否决和每位作者一条都没改。提示词只多一行事实说明（SeedWorld 是生成式世界模型），因为筛选模型可能不认识这个新名字。实拍、中文视频、推广照旧拒。
+- **其他平台**：YouTube 和 Threads 的配置里也加了同名的组。这两个平台目前没有定时任务，手动跑时才会搜。小红书没有自动搜索，B 站只手工挑；Vimeo 只读 RSS、没有搜索词（默认关闭），打开时收的条目也会记 `madeWith`。
+- **试搜**（2026-12-30，在 Ego Lite 里跑了一次 `--groups seedworld`，没有保存收件箱）：读到的帖子里 3 条留下、3 条因同名用法去掉。留下的 3 条都是 Dreamina 的发布预告推广，还没有作品。
