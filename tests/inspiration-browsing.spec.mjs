@@ -422,3 +422,17 @@ test('a lead that a filter makes still shows its technique, and Next follows the
  await page.goto('/zh');await live();await page.locator(`.insp-card-open[href="/zh/inspiration/${shown[at].id}"]`).click();
  const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${shown[at].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${shown[at+1].id}(\\?|$)`));
 });
+
+// Audit item M7 (2026-12-30): the title area was 549 to 729px tall at 1440, and Websites opened with the home's own lead.
+test('at 1440x900 the first work stands on the first screen, and no section opens with the home\'s lead',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ for(const prefix of ['/zh','']){
+  let home='';
+  for(const [route,most] of [['',360],['/browse/web',400],['/browse/interface',400],['/browse/design-motion',480]]){
+   await page.goto(prefix+route||'/');await hydrated(page);await page.evaluate(()=>document.fonts.ready);const at=`${prefix}${route}`,lead=page.locator('.insp-lead').first();
+   const box=await lead.boundingBox(),picture=await lead.locator('.insp-thumb,.insp-vcard-media').first().boundingBox(),title=await page.locator('.insp-title h1').evaluate(h=>h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight));
+   expect(box.y,`${at}: first work`).toBeLessThanOrEqual(most);expect(Math.min(picture.y+picture.height,900)-picture.y,`${at}: its picture`).toBeGreaterThanOrEqual(Math.min(picture.height,380));expect(Math.round(title),`${at}: one line`).toBe(1);
+   const id=await lead.locator('.insp-card-open').getAttribute('data-id');if(!route)home=id;else expect(id,at).not.toBe(home);
+  }
+ }
+});

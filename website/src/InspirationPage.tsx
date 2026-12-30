@@ -15,8 +15,8 @@ import { leadSizes, loads, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
-import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
-import { leads as canLeadIn, sorted } from './feed-view';
+import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, ensureText, hasText, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
+import { leads as canLeadIn, leadsHome, sorted } from './feed-view';
 import { AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
 import './content-pages.css';
 import './inspiration.css';
@@ -261,11 +261,10 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Notes feed (every view but Videos): the note is on each card, and in the default order one of every seven leads (feed-groups.ts).
  // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
  const canLead=(r:Row)=>{const own=permissionOf(r)&&referenceOf(r.id);return own?landscape(mediaFor(own))&&leadNote(t(own.focus,language)):canLeadIn(r,language)};
- // Works the notes added to a search on screen stand after its groups, and none of them leads: a lead would move into a group already read.
- const arrange=(list:(Row|null)[],from:number)=>{const {list:whole,leads}=groupLeads(list.slice(0,Math.max(0,from)),canLead);return {list:[...whole,...list.slice(Math.max(0,from))],leads}};
- const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?arrange(batch,heldCount-(pageAt-1)*perPage):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
- // In a search every result has its place from the start: one whose card is still on its way shows its name.
- const cards=shown.flatMap(r=>r?cardOf(r.id)??(typed?{...r,waits:true as const}:[]):[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
+ // A section's page does not open with the work that opens the home.
+ const yields=(r:Row)=>Boolean(section)&&leadsHome(r,language);
+ const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?groupLeads(batch,canLead,yields):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
+ const cards=shown.flatMap(r=>r?cardOf(r.id)??[]:[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
  // A card carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
  const untold=leads.filter(r=>!referenceOf(r.id)&&cardOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
@@ -326,7 +325,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  function step(by:number){const current=requestedOpen.current;if(!current)return;
   // Without the index, the reference's own file names its neighbours in the feed it was opened from; a view past the default waits for the index.
   if(pending){const near=pastDefault?undefined:fileOf(current.id)?.near[section];if(near){show(near[by<0?0:1],current.mode);return}void loadIndex().then(()=>stepNow.current(by),()=>{});return}
-  const list=results.some(r=>r.id===current.id)?(grouped?arrange(places,heldCount).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
+  const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(places,canLead,yields).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
   // The one after it, so a reader going through the works seldom waits.
   void ensure([list[(at+2*by+2*list.length)%list.length].id])}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();

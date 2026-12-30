@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { importTs } from './ts-module.mjs';
-import { cardLocales, cardOf, cardsSource, canLead, leadsOf, libraryOptions, readLibrary, splitReferences } from './inspiration-split.mjs';
+import { cardLocales, cardOf, cardsSource, canLead, homeSummary, leadsOf, libraryOptions, publicSplit, readLibrary, splitReferences } from './inspiration-split.mjs';
 
 const load = name => importTs(new URL(`../src/${name}`, import.meta.url).pathname);
 const { groupLeads, groupSize, landscape, pageSize, pageSlots, perPage, sponsorAt, withSponsor } = await load('feed-groups.ts');
@@ -56,6 +56,21 @@ test("the home's first cards carry Technique on leads only, and a cut card picks
       assert.ok(leads.size > 0);
       assert.deepEqual(cards.filter(c => c.technique).map(c => c.id), part.items.filter(r => leads.has(r)).map(r => r.id));
       for (const r of part.items) assert.equal(canLead(part, locale)({ ...r, focus: cardOf(r, locale).focus }), canLead(part, locale)(r), r.id);
+    }
+  }
+});
+
+test("a section opens with another work than the home's lead, in the browser's order and in the first cards alike", async () => {
+  assert.deepEqual(groupLeads([0, 1, 2, 3], n => n < 2, n => n === 0), { list: [1, 0, 2, 3], leads: [1] });
+  assert.deepEqual(groupLeads([0, 1, 2, 3], n => n < 1, n => n === 0).leads, [0], 'nothing else can lead');
+  const { feedOrder } = await load('feed-view.ts'), lib = readLibrary(), split = publicSplit(lib, sectionOf, libraryOptions(pageOf, true));
+  for (const l of Object.keys(cardLocales)) {
+    const home = feedOrder(split.index.filter(r => !pageOf(r)), '', l).leads[0], own = sectionOf(home); assert.equal(home.id, [...leadsOf(split.firsts[l], l)][0].id, l);
+    for (const id of Object.keys(split.views)) {
+      const { list, leads } = feedOrder(split.index.filter(r => sectionOf(r) === id), id, l), part = split.views[id][l]; assert.notEqual(list[0].id, home.id, `${l} ${id}`);
+      if (id === own) assert.ok(list.slice(1, groupSize).some(r => r.id === home.id), 'it stays among the first seven');
+      const cards = JSON.parse(cardsSource(part, l, homeSummary(split.index, part, sectionOf, r => !pageOf(r), id), false).match(/^export const items=(.*?);export const previews=/s)[1]);
+      assert.ok(cards.find(c => c.id === leads[0].id).technique !== undefined, `${l} ${id}: the lead's card carries its technique`);
     }
   }
 });
