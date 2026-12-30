@@ -952,6 +952,18 @@ test('the facts are the recorded ones: dates and changed sections from docs-hist
     await facts.getByRole('link', { name: 'English' }).click(); await expect(page).toHaveURL(new RegExp(`${route}$`)); await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   }
 });
+test('both side columns start on one ink rule, with their first rows level, on the hubs and the articles', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const url of ['/docs', '/zh/docs', '/zh/guides', '/docs/install', '/zh/docs/install', '/docs/make-ai-ui-look-premium', '/zh/guides/git-or-snapshot-undo']) {
+    await page.goto(url); await hydrated(page); await page.evaluate(() => document.fonts.ready);
+    const [left, right] = await page.evaluate(() => [['.manual-side .manual-contents li:first-child a', 'span:last-child'], ['.manual-facts dl>div:first-child', 'dt']].map(([row, label]) => {
+      const e = document.querySelector(row), s = getComputedStyle(e), text = document.createRange(); text.selectNodeContents(e.querySelector(label) ?? e.lastChild);
+      return [e.getBoundingClientRect().top, s.borderTopWidth, s.borderTopStyle, s.borderTopColor, text.getBoundingClientRect().top];
+    }));
+    expect(right, url).toEqual(left);
+    expect(left[3], url).toBe(await page.locator('.manual').evaluate(e => getComputedStyle(e).color));
+  }
+});
 test('on paper a docs page is its text alone, with every answer open', async ({ page }) => {
   await page.goto('/docs/install'); await hydrated(page); await page.emulateMedia({ media: 'print' });
   for (const gone of ['.site-nav', '.site-footer', '.manual-side', '.manual-action', '.manual-back', '.site-tabbar']) await expect(page.locator(gone).first(), gone).toBeHidden();
