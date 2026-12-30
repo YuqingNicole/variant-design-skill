@@ -357,6 +357,16 @@ root.querySelector('[data-testid=uc-accept-all-button]').addEventListener('click
   });
 });
 
+// Hume (2026-12-30): CookieYes shows visitors in some places an opt-out notice, with nothing to accept, only a close button.
+test('an opt-out notice with only a close button (CookieYes) is closed', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
+  const html = withConsent(`<div class="cky-consent-container" style="position:fixed;left:40px;bottom:40px;width:440px;height:240px;background:#222;color:#fff">Your privacy choices <button class="cky-banner-btn-close" aria-label="Close"><img alt=""></button> <button class="cky-btn cky-btn-do-not-sell">Do Not Sell or Share My Personal Information</button></div>`,
+  `document.querySelector('.cky-banner-btn-close').addEventListener('click', () => { document.querySelector('.cky-consent-container').remove(); ${consented}; });`);
+  await shoot(html, ({ consent, png }) => {
+    assert.deepEqual(consent, ['Close']);
+    assert.deepEqual(png.at(200, 700), [255, 0, 255], 'the hero is where the notice was');
+  });
+});
+
 test('a cookie bar with no known platform is accepted by its button text, in Japanese too', { skip: !chrome && 'no Chrome on this machine', timeout: 90000 }, async () => {
   for (const [bar, label] of [
     ['<div class="site-notice" style="position:fixed;left:0;right:0;bottom:0;padding:30px;background:#111;color:#fff">This website uses cookies. <a href="/privacy">Learn more</a> <button class="btn">Accept</button></div>', 'Accept'],
