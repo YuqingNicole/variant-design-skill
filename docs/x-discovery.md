@@ -112,3 +112,10 @@ website/scripts/run-x-discovery.sh --groups authors     # 只跑名单（Ego Lit
 维护者 2026-12-11：#461 收进来的《Where Your Name Is Sung: Hanuman Stays Behind》（`x-minstorylab01-380752`）下架。帖子没有 X 的“Paid partnership”标，但正文末尾是 CapCut 的推广句（“You can now create 4K videos with Seedance 2.5 directly in @capcutapp”），每帧都有 CapCut Seedance 2.5 水印，账号简介写着 “CPP: Topview, Capcut, OpenArt, Dreamina, Cuddler.ai, ImagineArt”（创作者合作计划），最近的帖子多数标了 Paid partnership（Cuddler、Higgsfield HappyWan）。按 @BGKuaci 的先例算创作者计划内容，@minstorylab01 移出名单、进 `skipHandles`。
 
 维护者 2026-12-21：@hero_you__key 移出名单、进 `skipHandles`。收件箱里它的 8 条帖子没有一条收进库：7 条被否（Fortnite、Dead by Daylight 的游戏录屏，拍孩子拆宝可梦卡包的家庭视频，按 `out-of-scope` 或 `fan-work`），《新ひーろー》第 8 集进待审后被维护者拒（#500）。同一天 #500 收进来的 @Kashiko_AIart《かし子、ママの代わりに出勤》下架：正文带 @capcutapp_jp 和 #CapCutAllinOne，是工具活动投稿，按 `promo` 算。这个账号不在名单里，没有进 `skipHandles`。
+
+## 不收自我介绍类素材，官方产品单独分区（2026-12-30）
+
+维护者 2026-12-30 定了两条，全文见 `docs/benchmark.md`：
+
+- 展示个人网站、作品集或工作室自己的帖子不再收，筛选按 `profile` 否决，PR 的拒收名单里写 `Veto profile / portfolio: …`。已经上线的不删。
+- 产品或公司官方账号、创始人和员工发的自家产品，归“官方产品”分区。每日任务只收 AI 创意视频，这类帖子在这里仍按 `out-of-scope` 拒；人工起草设计类 X 帖子时用 `node website/scripts/x-post.mjs <链接> --tag <分类> --official`，条目带 `official: true`，自动进官方产品。

@@ -396,11 +396,11 @@ test('inspiration references filter, create an original brief and recover from c
  const cards=page.locator('.inspiration-grid .insp-card');
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.home} 个参考`);
  // Every tab is its own page with its own references; together they list each reference once.
- for(const [name,count] of [['网站','web'],['产品界面','interface'],['动态设计','design-motion']].map(([name,key])=>[name,libraryCounts.by(key)])){
+ for(const [name,count] of [['网站','web'],['官方产品','interface'],['动态设计','design-motion']].map(([name,key])=>[name,libraryCounts.by(key)])){
   await page.locator('.insp-pills').getByRole('link',{name,exact:true}).click();
   await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${count} 个参考`);
  }
- await page.getByRole('link',{name:'产品界面',exact:true}).click();
+ await page.getByRole('link',{name:'官方产品',exact:true}).click();
  await hydrated(page);
  await page.getByRole('searchbox').fill('Figma');
  await expect(page).toHaveURL(/[?&]q=Figma(?:&|$)/);
@@ -424,9 +424,9 @@ test('inspiration references filter, create an original brief and recover from c
  await expect(page.locator('.inspiration-empty')).toBeVisible();
  await page.locator('.inspiration-empty').getByRole('button',{name:'清除筛选'}).click();
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.by('interface')} 个参考`);await expect(page.getByRole('searchbox')).toHaveValue('');
- await expect(page.getByRole('link',{name:'产品界面',exact:true})).toHaveAttribute('aria-current','page');await expect(page.getByRole('link',{name:'全部',exact:true})).not.toHaveAttribute('aria-current','page');
+ await expect(page.getByRole('link',{name:'官方产品',exact:true})).toHaveAttribute('aria-current','page');await expect(page.getByRole('link',{name:'全部',exact:true})).not.toHaveAttribute('aria-current','page');
  await page.locator('.site-language').click();
- await expect(page).toHaveURL(/:\d+\/browse\/interface$/);await expect(page.locator('h1')).toHaveText('Product interface and key flow inspiration');
+ await expect(page).toHaveURL(/:\d+\/browse\/interface$/);await expect(page.locator('h1')).toHaveText('Official product design inspiration');
  for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -685,7 +685,7 @@ test('best practice shows each X post as its looping video, credits the author a
  // The ghost video fails; the sheep video stays pending, so the suite never streams from X.
  // On a desktop, feed cards and the detail's player stream `video`; phones loop the small `feed` file (the phone test below).
  await page.route(/video\.twimg\.com/,r=>{if(r.request().url()===media['x-njesenberger-449707'].video)return r.abort()});
- await page.goto('/zh/browse/interface?sort=curated');await expect(page.locator('.insp-pills a')).toHaveText([/^全部\s*\d+$/,/^网站\s*\d+$/,/^产品界面\s*\d+$/,/^动态设计\s*\d+$/]);
+ await page.goto('/zh/browse/interface?sort=curated');await expect(page.locator('.insp-pills a')).toHaveText([/^全部\s*\d+$/,/^网站\s*\d+$/,/^官方产品\s*\d+$/,/^动态设计\s*\d+$/]);
  expect(xRequests.filter(u=>new URL(u).hostname==='video.twimg.com')).toEqual([]);
  await page.locator('.insp-pills').getByRole('link',{name:'动态设计',exact:true}).click();await expect(page).toHaveURL(/\/browse\/design-motion$/);
  await page.locator('.insp-types').getByRole('button',{name:'动效',exact:true}).click();await expect(page).toHaveURL(/\/browse\/design-motion\?type=motion$/);
@@ -1515,6 +1515,18 @@ test('home leads with the inspiration feed, cases have their own page, and the s
  await expect(page.locator('.site-nav-links a',{hasText:'案例'})).toHaveAttribute('aria-current','page');
  await page.goto('/zh/d/pulse');await page.locator('.content-back a').first().click();await expect(page).toHaveURL(/\/cases$/);
  for(const width of [320,390,1440]){await page.setViewportSize({width,height:900});await page.goto('/zh');await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+});
+
+// Owner, 2026-12-30: official product material left Design in motion; the tab kept its address and its place.
+test('official product posts list in the Official products tab, in both languages, and not in Design in motion',async({page,request})=>{
+ const listed=async href=>{const html=await(await request.get(href)).text();return [...html.matchAll(/class="insp-card-open[^"]*" href="(?:\/zh)?\/inspiration\/([^"]+)"/g)].map(m=>m[1])};
+ const official=readLibrary().items.filter(i=>i.official&&i.post).map(i=>i.id);expect(official.length).toBeGreaterThanOrEqual(9);
+ for(const [prefix,name,title] of [['/zh','官方产品','官方产品设计灵感'],['','Official products','Official product design inspiration']]){
+  await page.goto(`${prefix}/browse/interface`);await hydrated(page);await expect(page.locator('h1')).toHaveText(title);
+  await expect(page.locator('.insp-pills a[aria-current="page"]')).toHaveText(new RegExp(`^${name}\\s*\\d+$`));
+  const here=await listed(`${prefix}/browse/interface`);expect(here.filter(id=>official.includes(id)).length).toBeGreaterThan(0);
+  const work=await listed(`${prefix}/browse/design-motion`);expect(work.filter(id=>official.includes(id))).toEqual([]);
+ }
 });
 
 test('each inspiration tab is its own page, and no reference appears on two of them', async ({page,request})=>{

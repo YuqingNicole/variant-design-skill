@@ -21,7 +21,7 @@ export const homeWorks = pageSize - 1;
 // `translations` keeps only the languages whose text is a draft (RFC-005 §3.5), so the browser can leave those references
 // out where drafts are hidden; a published or reviewed translation needs nothing.
 // `fx` is the reference's filter codes (src/reference-filters.ts: reviewed facets, format, platform, AI), for the filter panel.
-export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'rank', 'by', 'gallery', 'translations', 'fx'];
+export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'official', 'rank', 'by', 'gallery', 'translations', 'fx'];
 const draftsOf = r => { const d = Object.entries(r.translations ?? {}).filter(([, v]) => v?.status === 'draft'); return d.length ? Object.fromEntries(d.map(([l]) => [l, { status: 'draft' }])) : undefined; };
 // Whether a page in `locale` lists a reference: a draft translation only where drafts show (src/i18n/translations.ts isDraft).
 export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'zh' || r.translations?.[locale]?.status !== 'draft';
@@ -143,7 +143,7 @@ export function collectionIndex({ items, previews, media }, rows, facets, showDr
       topics: decisionTopics.flatMap(tp => { const draft = tp.status !== 'ready' || !listedIn(l, false)(tp); return draft && !showDrafts ? [] : [{ slug: tp.slug, title: tp.title[l], ...(draft ? { draft: true } : {}) }]; }) }]; }));
   const ids = [...covered], pick = (from, fn) => Object.fromEntries(ids.flatMap(id => from[id] ? [[id, fn(from[id])]] : []));
   // An author-permission record is drawn whole (its media and its alt text); any other as the home's cards are.
-  const record = r => r.source === 'permission' ? r : { ...Object.fromEntries(['id', 'name', 'category', 'tag', 'source', 'kind'].flatMap(k => r[k] === undefined ? [] : [[k, r[k]]])), ...cardOf(r, 'zh'), focus: Object.fromEntries(Object.entries(r.focus).map(([l, text]) => [l, cardFocus(text)])) };
+  const record = r => r.source === 'permission' ? r : { ...Object.fromEntries(['id', 'name', 'category', 'tag', 'source', 'kind', 'official'].flatMap(k => r[k] === undefined ? [] : [[k, r[k]]])), ...cardOf(r, 'zh'), focus: Object.fromEntries(Object.entries(r.focus).map(([l, text]) => [l, cardFocus(text)])) };
   return { records: Object.fromEntries(ids.map(id => [id, record(byId.get(id))])), previews: pick(previews, cardPreview), media: pick(media, cardMedia), ...pages };
 }
 // What the collection pages list from: the index and the published authorized submissions (src/reference-library.ts withIndex).

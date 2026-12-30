@@ -7,19 +7,19 @@ import type { JumpEntry, JumpSection } from './quick-jump';
 
 type Copy = { zh: string; en: string };
 type Lang = keyof Copy;
-type Row = { id: string; category: string; tag: string; kind?: string; fx?: readonly string[] };
+type Row = { id: string; category: string; tag: string; kind?: string; official?: boolean; fx?: readonly string[] };
 export type JumpInput = { rows: Row[]; collections: { slug: string; short: Copy; items: string[] }[]; docs: number; guides: number; skills: number; versions: number };
 
 // Short enough for one line on the inner ring.
 const copy = { docs: { zh: '文档', en: 'Docs' }, collections: { zh: '合集', en: 'Collections' }, guides: { zh: '指南', en: 'Guides' }, skills: { zh: '技能', en: 'Skills' }, versions: { zh: '更新记录', en: 'Changelog' } } satisfies Record<string, Copy>;
 // Ring text for names too long for a small wheel; links and screen readers keep the full name.
-const shorts: Record<string, string> = { Interface: 'UI', 'Design in motion': 'Motion', Collections: 'Sets', Documentation: 'Docs', 'Developer tools': 'Dev tools', 'Personal portfolios': 'Portfolios', Interaction: 'Interact', 'AI products': 'AI', 首屏产品界面: '首屏界面' };
+const shorts: Record<string, string> = { 'Official products': 'Apps', 'Design in motion': 'Motion', Collections: 'Sets', Documentation: 'Docs', 'Developer tools': 'Dev tools', 'Personal portfolios': 'Portfolios', Interaction: 'Interact', 'AI products': 'AI', 首屏产品界面: '首屏界面' };
 const units = {
   references: { zh: ['条参考', '条参考'], en: ['reference', 'references'] }, collections: { zh: ['个合集', '个合集'], en: ['collection', 'collections'] },
   docs: { zh: ['篇文章', '篇文章'], en: ['article', 'articles'] }, guides: { zh: ['个回答', '个回答'], en: ['answer', 'answers'] },
   skills: { zh: ['个技能', '个技能'], en: ['skill', 'skills'] }, versions: { zh: ['个版本', '个版本'], en: ['version', 'versions'] },
 } satisfies Record<string, Record<Lang, [string, string]>>;
-// Sections without types of their own open on the feed filter that divides them best: websites by industry, interfaces by page.
+// Sections without types of their own open on the feed filter that divides them best: websites by industry, official products by page.
 const facetOf = { web: 'industry', interface: 'pageTypes' } as const;
 export const mostTags = 6;
 

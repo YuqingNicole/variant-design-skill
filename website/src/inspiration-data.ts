@@ -546,6 +546,7 @@ export const inspirationItems = [
     "name": "Figma Design",
     "category": "product",
     "tag": "Editor",
+    "official": true,
     "url": "https://www.figma.com/design/",
     "source": "link-only",
     "focus": {
@@ -607,6 +608,7 @@ export const inspirationItems = [
     "name": "Framer",
     "category": "product",
     "tag": "Editor",
+    "official": true,
     "url": "https://www.framer.com/",
     "source": "link-only",
     "focus": {
@@ -641,6 +643,7 @@ export const inspirationItems = [
     "name": "Notion Wikis",
     "category": "product",
     "tag": "Knowledge",
+    "official": true,
     "url": "https://www.notion.com/product/wikis",
     "source": "link-only",
     "focus": {
@@ -675,6 +678,7 @@ export const inspirationItems = [
     "name": "Obsidian",
     "category": "product",
     "tag": "Knowledge",
+    "official": true,
     "url": "https://obsidian.md/",
     "source": "link-only",
     "focus": {
@@ -709,6 +713,7 @@ export const inspirationItems = [
     "name": "Linear Features",
     "category": "product",
     "tag": "Projects",
+    "official": true,
     "url": "https://linear.app/features",
     "source": "link-only",
     "focus": {
@@ -743,6 +748,7 @@ export const inspirationItems = [
     "name": "Asana",
     "category": "product",
     "tag": "Projects",
+    "official": true,
     "url": "https://asana.com/product",
     "source": "link-only",
     "focus": {
@@ -777,6 +783,7 @@ export const inspirationItems = [
     "name": "PostHog Analytics",
     "category": "product",
     "tag": "Analytics",
+    "official": true,
     "url": "https://posthog.com/product-analytics",
     "source": "link-only",
     "focus": {
@@ -811,6 +818,7 @@ export const inspirationItems = [
     "name": "Plausible",
     "category": "product",
     "tag": "Analytics",
+    "official": true,
     "url": "https://plausible.io/",
     "source": "link-only",
     "focus": {
@@ -845,6 +853,7 @@ export const inspirationItems = [
     "name": "Notion · First page",
     "category": "flow",
     "tag": "Onboarding",
+    "official": true,
     "url": "https://www.notion.com/help/guides/creating-a-page",
     "source": "link-only",
     "focus": {
@@ -879,6 +888,7 @@ export const inspirationItems = [
     "name": "Linear · Projects",
     "category": "flow",
     "tag": "Creation",
+    "official": true,
     "url": "https://linear.app/docs/projects",
     "source": "link-only",
     "focus": {
@@ -1369,6 +1379,7 @@ export const inspirationItems = [
     "name": "Geist Serif specimen",
     "category": "practice",
     "tag": "Motion",
+    "official": true,
     "url": "https://x.com/evilrabbit_/status/2116186171424563665",
     "source": "link-only",
     "focus": {
@@ -1457,6 +1468,7 @@ export const inspirationItems = [
     "name": "Shopify Expo Mode",
     "category": "practice",
     "tag": "Web",
+    "official": true,
     "url": "https://x.com/tobi/status/2115476533007802567",
     "source": "link-only",
     "focus": {
@@ -2953,6 +2965,7 @@ export const inspirationItems = [
     "name": "Agent-first billing guide",
     "category": "practice",
     "tag": "Web",
+    "official": true,
     "url": "https://x.com/polar_sh/status/2112520117435195565",
     "source": "link-only",
     "focus": {
@@ -3514,6 +3527,7 @@ export const inspirationItems = [
     "name": "Ramp login screen",
     "category": "practice",
     "tag": "Interaction",
+    "official": true,
     "url": "https://x.com/pontusab/status/2119865335990141433",
     "source": "link-only",
     "focus": {
@@ -3778,6 +3792,7 @@ export const inspirationItems = [
     "name": "HEX website opening",
     "category": "practice",
     "tag": "Motion",
+    "official": true,
     "url": "https://x.com/helloHEX/status/2119927116083159441",
     "source": "link-only",
     "focus": {
@@ -4196,6 +4211,7 @@ export const inspirationItems = [
     "name": "Interfere charts",
     "category": "practice",
     "tag": "Interaction",
+    "official": true,
     "url": "https://x.com/jakubkrehel/status/2118030760800379386",
     "source": "link-only",
     "focus": {
@@ -6084,6 +6100,7 @@ export const inspirationItems = [
     "name": "Bartending game menus",
     "category": "practice",
     "tag": "Interaction",
+    "official": true,
     "url": "https://x.com/SpecialS3241/status/2120410249450701099",
     "source": "link-only",
     "focus": {
@@ -6261,6 +6278,7 @@ export const inspirationItems = [
     "name": "Cron mobile onboarding",
     "category": "practice",
     "tag": "Interaction",
+    "official": true,
     "url": "https://x.com/raphaelschaad/status/2117623764338757747",
     "source": "link-only",
     "focus": {
@@ -9426,6 +9444,7 @@ export const inspirationItems = [
     "name": "Linear Insights",
     "category": "product",
     "tag": "Analytics",
+    "official": true,
     "url": "https://linear.app/insights",
     "source": "link-only",
     "focus": {
@@ -9466,6 +9485,7 @@ export const inspirationItems = [
     "name": "Things",
     "category": "product",
     "tag": "Tasks",
+    "official": true,
     "url": "https://culturedcode.com/things/",
     "source": "link-only",
     "focus": {
@@ -9495,6 +9515,7 @@ export const inspirationItems = [
     "name": "Flighty",
     "category": "product",
     "tag": "Travel",
+    "official": true,
     "url": "https://flighty.com/",
     "source": "link-only",
     "focus": {
@@ -9535,6 +9556,7 @@ export const inspirationItems = [
     "name": "Raycast for iOS",
     "category": "product",
     "tag": "Mobile",
+    "official": true,
     "url": "https://www.raycast.com/ios",
     "source": "link-only",
     "focus": {
@@ -9592,6 +9614,7 @@ export const inspirationItems = [
     "name": "Screen Studio",
     "category": "product",
     "tag": "Editor",
+    "official": true,
     "url": "https://screen.studio/",
     "source": "link-only",
     "focus": {
@@ -9621,6 +9644,7 @@ export const inspirationItems = [
     "name": "Cosmos",
     "category": "product",
     "tag": "Gallery",
+    "official": true,
     "url": "https://www.cosmos.so/",
     "source": "link-only",
     "focus": {
@@ -10941,6 +10965,7 @@ export const inspirationItems = [
     "name": "Markdown Gamepad",
     "category": "practice",
     "tag": "Interaction",
+    "official": true,
     "url": "https://x.com/obsdmd/status/2128198168366239950",
     "source": "link-only",
     "focus": {

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Website
+- Website package `0.36.0`: Official products: the Interface tab is now Official products and also holds posts from product teams and official accounts, so Design in motion keeps work by designers, studios and makers. Nine posts moved there, and every address stays the same.
+
 ## 1.6.0 — 2026-12-30
 
 Keep a local account of why a design was picked, what changed, and which borrowed decisions deserve another look.

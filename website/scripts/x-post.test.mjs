@@ -17,3 +17,9 @@ test('reads author, date, language and text from oEmbed markup without media lin
   assert.equal(entry.category, 'practice'); assert.equal(entry.id, 'x-areadnemaria-444419'); assert.match(entry.focus.zh, /^TODO/); assert.match(entry.application.en, /^TODO/);
   assert.throws(() => fromOembed({ author_name: 'x', html: '<div></div>' }, post), /Unexpected oEmbed/);
 });
+
+test('a post from a product\'s own account is drafted as official, and the field is left out otherwise', () => {
+  const post = parsePostUrl('https://x.com/obsdmd/status/2100000000000239950'), meta = { author: 'Obsidian', handle: 'obsdmd', date: '2026-12-01', lang: 'en', text: 'x', hasMedia: true };
+  assert.equal(draftEntry(post, meta, 'Interaction', '2026-12-30', { official: true }).official, true);
+  assert.ok(!('official' in draftEntry(post, meta)));
+});

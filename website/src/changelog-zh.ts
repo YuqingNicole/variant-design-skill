@@ -3,7 +3,10 @@
 export const changelogZh: Record<string, { title?: string; blocks: string[] }> = {
   Unreleased: {
     title: '未发布',
-    blocks: [],
+    blocks: [
+      '网站',
+      '网站包 `0.36.0`：官方产品：「产品界面」分区改名为「官方产品」，同时收录产品团队和官方账号发布的作品，「动态设计」只留设计师、工作室和独立创作者的作品。有 9 条帖子移到这里，所有地址不变。',
+    ],
   },
   '1.6.0': {
     blocks: [
