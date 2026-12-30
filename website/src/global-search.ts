@@ -191,9 +191,9 @@ export function searchDoc(r: Rec, sectionOf: (r: Rec) => string, facets: Facets,
   return Object.fromEntries(Object.entries(doc).filter(([, v]) => v !== undefined)) as SearchDoc;
 }
 // Guides and docs articles as search records: the prose of every section, code blocks left out.
-type GuideLike = { slug: string; base?: string; title: Copy; answer: Copy; sections: { id: string; heading: Copy; body: Copy[]; list?: Copy[] }[]; translations?: Record<string, { status?: string }> };
+type GuideLike = { slug: string; base?: string; title: Copy; answer: Copy; sections: { id: string; heading: Copy; body: Copy[]; list?: Copy[]; table?: { caption: Copy; rows: Copy[][] }; note?: { label: Copy; text: Copy } }[]; translations?: Record<string, { status?: string }> };
 export function guideDoc(g: GuideLike): GuideDoc {
   const draft = Object.entries(g.translations ?? {}).filter(([, v]) => v?.status === 'draft').map(([l]) => l);
-  const text = (s: GuideLike['sections'][number], l: keyof Copy) => [...s.body, ...(s.list ?? [])].map(c => c[l]).join(' ');
+  const text = (s: GuideLike['sections'][number], l: keyof Copy) => [...s.body, ...(s.list ?? []), ...(s.table ? [s.table.caption, ...s.table.rows.flat()] : []), ...(s.note ? [s.note.label, s.note.text] : [])].map(c => c[l]).join(' ');
   return { href: `${g.base ?? '/guides'}/${g.slug}`, title: g.title, answer: g.answer, sections: g.sections.map(s => ({ id: s.id, heading: s.heading, text: { zh: text(s, 'zh'), en: text(s, 'en') } })), ...(draft.length ? { draft } : {}) };
 }

@@ -28,4 +28,10 @@ test('a change of words adds today with its sections, a second one the same day 
   assert.deepEqual(start['/docs/a'].log.length, 1);
   // Sections show by their present number; the opening and a removed section have none.
   assert.deepEqual(shownLog({ log: [['2026-11-02', ['two', 'intro', 'gone']]], parts: { intro: '', one: '', two: '' } }), [['2026-11-02', [2]]]);
+  // A removed section is a revision of its own, not a change of the opening.
+  const cut = revise(start, { '/docs/a': { intro: 'i', one: '1' } }, '2026-11-02')['/docs/a'];
+  assert.deepEqual(cut.log[0], ['2026-11-02', ['two']]); assert.deepEqual(shownLog(cut), [['2026-11-02', [0]], ['2026-11-01', [1]]]);
+  assert.deepEqual(revise({ '/docs/a': cut }, { '/docs/a': cut.parts }, '2026-11-03')['/docs/a'], cut);
+  // A new page starts with the day it was first recorded.
+  assert.deepEqual(revise({}, { '/docs/b': { intro: 'i', one: '1' } }, '2026-11-02')['/docs/b'].log, [['2026-11-02', ['intro', 'one']]]);
 });

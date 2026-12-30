@@ -26,19 +26,21 @@ export async function currentParts(dir = src, cache = new Map()) {
   const guides = (await read('guides-content.ts')).guides, articles = (await read('docs-articles.ts')).docsArticles;
   return { '/docs/install': installParts(docs), ...Object.fromEntries([...articles, ...guides].map(g => [`${g.base ?? '/guides'}/${g.slug}`, articleParts(g)])) };
 }
-export const changedParts = (before, after) => Object.keys(after).filter(id => before?.[id] !== after[id]);
-// Two edits on one day are one entry.
+// New, reworded and removed sections.
+export const changedParts = (before, after) => [...new Set([...Object.keys(after), ...Object.keys(before ?? {})])].filter(id => before?.[id] !== after[id]);
+// Two edits on one day are one entry. A page seen for the first time starts with today's entry.
 export function revise(history, parts, today, { layout = false } = {}) {
   const next = {};
   for (const [route, now] of Object.entries(parts)) {
-    const old = history[route] ?? { log: [], parts: now }, changed = changedParts(old.parts, now), log = old.log.map(([d, ids]) => [d, ids]);
+    const old = history[route] ?? { log: [[today, Object.keys(now)]], parts: now }, changed = changedParts(old.parts, now), log = old.log.map(([d, ids]) => [d, ids]);
     if (changed.length && !layout) { if (log[0]?.[0] === today) log[0][1] = [...new Set([...log[0][1], ...changed])]; else log.unshift([today, changed]); }
     next[route] = { log, parts: now };
   }
   return next;
 }
-// What the pages show: a date and the numbers of the sections that changed and are still there. Newest first.
-export const shownLog = ({ log, parts }) => { const order = Object.keys(parts).filter(id => id !== 'intro'); return log.map(([date, ids]) => [date, ids.map(id => order.indexOf(id) + 1).filter(Boolean).sort((a, b) => a - b)]); };
+// What the pages show: a date and the numbers of the sections that changed and are still there; none for the opening alone, [0] when
+// all that changed has since been removed. Newest first.
+export const shownLog = ({ log, parts }) => { const order = Object.keys(parts).filter(id => id !== 'intro'); return log.map(([date, ids]) => { const n = ids.map(id => order.indexOf(id) + 1).filter(Boolean).sort((a, b) => a - b); return [date, n.length || ids.includes('intro') ? n : [0]]; }); };
 export const writeHistory = history => fs.writeFileSync(historyFile, `{\n${Object.entries(history).map(([route, h]) => `${JSON.stringify(route)}: ${JSON.stringify(h)}`).join(',\n')}\n}\n`);
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const before = readHistory(), after = revise(before, await currentParts(), new Date().toISOString().slice(0, 10), { layout: process.argv.includes('--layout') });

@@ -12,6 +12,7 @@ import './manual.css';
 // The one frame of the docs and guides (docs/design-system.md 12.33): head, numbered contents, reading column, facts.
 const m = {
   contents: { zh: '目录', en: 'Contents' }, all: { zh: '全部文档', en: 'All documents' }, allGuides: { zh: '全部速查', en: 'All quick answers' },
+  removed: { zh: '删去一节', en: 'Section removed' },
   overview: { zh: '概览', en: 'Overview' }, install: { zh: '安装与开始使用', en: 'Install & get started' }, answers: { zh: '速查', en: 'Quick answers' }, docs: { zh: '文档', en: 'Docs' }, changelog: { zh: '更新记录', en: 'Changelog' },
   facts: { zh: '文档信息', en: 'About this page' }, language: { zh: '语言', en: 'Language' }, history: { zh: '版本历史', en: 'Version history' },
   opening: { zh: '开头', en: 'Opening' }, published: { zh: '发布', en: 'Published' }, first: { zh: '最早记录', en: 'First record' },
@@ -45,7 +46,7 @@ function Lists({ contents, at, base, route, language, onPick }: { contents: Cont
 // `hasOther`: the page exists in the other language. A row we cannot fill is left out, so a page without a recorded history has none.
 function Facts({ route, language, facts, hasOther }: { route: string; language: Language; facts: Fact[]; hasOther: boolean }) {
   const log = logs[route] ?? [], article = route !== '/docs/install';
-  const parts = (n: number[], i: number) => i === log.length - 1 ? t(article ? m.published : m.first, language) : !n.length ? t(m.opening, language) : language === 'zh' ? `第 ${n.join('、')} 节` : `${n.length > 1 ? 'Sections' : 'Section'} ${n.join(', ')}`;
+  const parts = (n: number[], i: number) => i === log.length - 1 ? t(article ? m.published : m.first, language) : !n.length ? t(m.opening, language) : !n[0] ? t(m.removed, language) : language === 'zh' ? `第 ${n.join('、')} 节` : `${n.length > 1 ? 'Sections' : 'Section'} ${n.join(', ')}`;
   return <aside className="manual-facts" aria-label={t(m.facts, language)}>
     <dl>{facts.map(([label, value]) => <div key={label.en}><dt>{t(label, language)}</dt><dd>{value}</dd></div>)}
       <div><dt>{t(m.language, language)}</dt><dd className="manual-languages">{publishedLocales.filter(l => l === language || hasOther && listsLanguage(l)).map(l => l === language ? <span key={l} aria-current="true">{locales[l].label}</span>

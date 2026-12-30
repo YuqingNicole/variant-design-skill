@@ -955,7 +955,9 @@ test('the facts are the recorded ones: dates and changed sections from docs-hist
 test('on paper a docs page is its text alone, with every answer open', async ({ page }) => {
   await page.goto('/docs/install'); await hydrated(page); await page.emulateMedia({ media: 'print' });
   for (const gone of ['.site-nav', '.site-footer', '.manual-side', '.manual-action', '.manual-back', '.site-tabbar']) await expect(page.locator(gone).first(), gone).toBeHidden();
-  await expect(page.locator('.manual-text h2').first()).toBeVisible(); expect(await page.locator('#faq details p').last().evaluate(p => p.getBoundingClientRect().height)).toBeGreaterThan(0);
+  await expect(page.locator('.manual-text h2').first()).toBeVisible(); 
+  const folds = await page.locator('#faq details').evaluateAll(es => es.map(e => { const s = getComputedStyle(e, '::details-content'), p = e.querySelector('p').getBoundingClientRect(), box = e.getBoundingClientRect(); return [e.open, s.opacity, s.contentVisibility, p.height > 0 && box.bottom >= p.bottom - 1]; }));
+  expect(folds.length).toBeGreaterThan(3); for (const f of folds) expect(f).toEqual([false, '1', 'visible', true]);
 });
 test('the frame of the docs ships with the docs and guides only', async ({ page }) => {
   for (const [route, has] of [['/', false], ['/skills', false], ['/changelog', false], ['/docs', true], ['/zh/docs/install', true]]) {

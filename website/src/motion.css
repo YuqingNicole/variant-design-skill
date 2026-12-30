@@ -61,9 +61,11 @@ dialog[open],dialog[open]::backdrop{opacity:1;scale:none}
 select::picker(select){opacity:0;translate:0 -4px;transition:var(--dur-fast) var(--ease-out) allow-discrete;transition-property:opacity,translate,display,overlay}
 select:open::picker(select){opacity:1;translate:none;@starting-style{opacity:0;translate:0 -4px}}
 }
-/* A fold opens to its own height. */
+/* A fold opens to its own height; on paper every fold a print sheet opens is simply open. */
+@media screen{
 details::details-content{height:0;opacity:0;overflow:clip;overflow-clip-margin:4px;transition:var(--dur-slow) var(--ease-out) allow-discrete;transition-property:height,opacity,content-visibility}
 details[open]::details-content{height:auto;opacity:1}
+}
 /* legacy-base.css reaches elements, ::before and ::after, not these two. */
 @media(prefers-reduced-motion:reduce){select::picker(select),details::details-content{transition:none}}
 
