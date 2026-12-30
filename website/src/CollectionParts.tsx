@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 import type { Localized } from './i18n/localized';
 import type { Locale } from './i18n/locales';
+import { localePath } from './i18n/locale-route';
 import { ReferenceCover } from './InspirationPage';
 import { hang, type Hung } from './collection-cards';
 import './content-pages.css';
@@ -11,6 +12,10 @@ export const copy = {
   index: { zh: '设计合集', en: 'Design collections' }, home: { zh: '灵感', en: 'Inspiration' }, crumbs: { zh: '路径', en: 'Breadcrumb' }, draftTag: { zh: '初稿', en: 'draft' },
 } satisfies Record<string, Localized>;
 export const count = { zh: (n: number) => `${n} 条参考`, en: (n: number) => `${n} references` };
+
+// Text with links, as src/collection-guides.ts and src/topics.ts write them: [Linear](linear) is a reference, [docs](/docs) a page.
+export const linked = (text: string, language: Locale) => text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => { const [, name, to] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
+  return to ? <a key={i} href={localePath(to[0] === '/' ? to : `/inspiration/${to}`, language)}>{name}</a> : part; });
 
 // A picture's shape, when its size is stored.
 export const shapeOf = (p?: { src: string; width?: number; height?: number }) => p?.src && p.width && p.height ? p.width / p.height : undefined;

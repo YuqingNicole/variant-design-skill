@@ -14,6 +14,7 @@ const site = 'https://example.test', references = loadReferences(), facets = rea
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 const decode = v => v.replace(/&#(?:39|x27);/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const zh = visibleCollections(facets, references, false), en = visibleCollections(facets, references.filter(r => !isDraft(r)), false), hidden = zh.filter(c => !en.some(x => x.slug === c.slug)).map(c => c.slug);
+const { guides: collectionGuides } = await source('collection-guides.ts'), wanted = Object.keys(collectionGuides);
 
 let built;
 const production = () => built ??= (async () => {
@@ -61,12 +62,12 @@ test('an English collection page is indexable, paired with the Chinese one, in t
     assert.deepEqual(pageProblems(html), [], route);
     const nodes = structuredData(html).flatMap(d => d['@graph'] ?? [d]), page = nodes.find(n => n['@type'] === 'CollectionPage'), shown = [...html.matchAll(/class="collection-card" href="([^"]+)"/g)].map(m => site + m[1]);
     assert.equal(page.inLanguage, 'en'); assert.equal(page.mainEntity.numberOfItems, count); assert.deepEqual(page.mainEntity.itemListElement.map(x => x.url), shown, route);
-    if (route !== '/collections') { assert.ok(nodes.some(n => n['@type'] === 'BreadcrumbList')); assert.match(html, new RegExp(`<title>${count} [^<]* examples(?: — Variant Design)?</title>`)); }
+    if (route !== '/collections') { assert.ok(nodes.some(n => n['@type'] === 'BreadcrumbList')); const asked = collectionGuides[route.split('/').pop()]?.faq.map(([q]) => q.en); assert.deepEqual(nodes.find(n => n['@type'] === 'FAQPage')?.mainEntity.map(q => q.name), asked, route); for (const q of asked ?? []) assert.ok(decode(html).includes(`<h3>${q}</h3>`), q); assert.match(html, new RegExp(`<title>${count} [^<]* examples(?: — Variant Design)?</title>`)); }
   }
 });
 
 test('a collection without enough English keeps its Chinese page only: no hreflang, no English link, one sitemap line', async () => {
-  const pages = await production(), map = sitemap(indexableRoutes(pages), site), routes = [...hidden, 'saas-pricing-page-examples'].map(s => `/collections/${s}`);
+  const pages = await production(), map = sitemap(indexableRoutes(pages), site), routes = hidden.map(s => `/collections/${s}`);
   for (const route of routes) {
     assert.match(pages.get(route), /noindex/); assert.ok(pages.get(route).includes(`<link rel="canonical" href="${site}/zh${route}">`), route);
     assert.ok(!pages.get(`/zh${route}`).includes('noindex') && !pages.get(`/zh${route}`).includes('hreflang'), route);
@@ -90,10 +91,12 @@ test('a detail page links exactly the published collections it is in, in both la
   const pages = await production();
   for (const [prefix, list] of [['', en], ['/zh', zh]]) { let linked = 0;
     for (const r of references) { if (!prefix && isDraft(r)) continue; const html = pages.get(`${prefix}/inspiration/${r.id}`);
-      const own = hrefs(html).filter(h => h.startsWith(`${prefix}/collections/`) && !h.endsWith('/saas-pricing-page-examples')), expected = list.filter(c => c.items.includes(r.id)).map(c => `${prefix}/collections/${c.slug}`);
+      const own = hrefs(html.split('<footer class="site-footer"')[0]).filter(h => h.startsWith(`${prefix}/collections/`) && !h.endsWith('/saas-pricing-page-examples')), expected = list.filter(c => c.items.includes(r.id)).map(c => `${prefix}/collections/${c.slug}`);
       assert.deepEqual(own, expected, `${prefix}/inspiration/${r.id}`); linked += expected.length; if (expected.length) assert.ok(html.includes(prefix ? '所在合集' : 'In collections')); }
     assert.equal(linked, list.reduce((n, c) => n + c.items.length, 0));
     const browse = [...pages.keys()].filter(r => r.startsWith('/browse/')); assert.ok(browse.length > 1);
     for (const route of browse) { const html = pages.get(`${prefix}${route}`), end = html.indexOf('<footer'); for (const part of [html.slice(0, end), html.slice(end)]) assert.ok(hrefs(part).includes(`${prefix}/collections`), prefix + route); }
-    assert.ok(hrefs(pages.get(prefix || '/').split('<footer')[1]).includes(`${prefix}/collections`)); }
+    // The footer of every page, the home included, links the collections people search for; each is a page this language publishes.
+    const foot = hrefs(pages.get(prefix || '/').split('<footer')[1]); assert.ok(foot.includes(`${prefix}/collections`));
+    assert.deepEqual(foot.filter(h => h.startsWith(`${prefix}/collections/`)).sort(), wanted.filter(s => list.some(c => c.slug === s)).map(s => `${prefix}/collections/${s}`).sort()); assert.equal(foot.filter(h => h.startsWith(`${prefix}/collections/`)).length, 6); }
 });

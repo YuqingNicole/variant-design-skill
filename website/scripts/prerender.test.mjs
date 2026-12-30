@@ -144,6 +144,7 @@ test('guides get their own pages, are listed for search and read in both languag
   assert.deepEqual(docsArticles.filter(g => g.translations).map(g => [g.slug, g.translations]), [['frontend-design-in-codex', { en: { status: 'draft' } }], ['design-system-after-pick-lessons', { en: { status: 'draft' } }], ['why-ai-design-directions-look-alike', { en: { status: 'draft' } }], ['make-ai-ui-look-premium', { en: { status: 'draft' } }], ['check-a-design-reference-is-still-true', { en: { status: 'draft' } }]]);
   const rendered = Object.fromEntries(guides.map(g => [guideRoute(g), `<main><h1>${g.slug}</h1></main>`]));
   const pages = renderSite(entries, template, 'https://example.test', [], { guides, rendered }), referenceIds = new Set(loadReferences().map(r => r.id));
+  const slugsOf = async (file, key) => (await importTs(new URL(`../src/${file}.ts`, import.meta.url).pathname))[key].map(c => `/collections/${c.slug}`), collectionRoutes = new Set([...await slugsOf('collections', 'collections'), ...await slugsOf('topics', 'topics')]);
   const map = sitemap(indexableRoutes(pages), 'https://example.test'), docs = await importTs(new URL('../src/docs-content.ts', import.meta.url).pathname), text = llms(entries, docs, 'https://example.test', [], guides);
   for (const g of guides) {
     const route = guideRoute(g), html = pages.get(`/zh${route}`);
@@ -154,7 +155,7 @@ test('guides get their own pages, are listed for search and read in both languag
     assert.equal(new Set(ids).size, ids.length);
     for (const value of [g.title, g.answer, ...g.sections.flatMap(s => [s.heading, ...s.body, ...(s.list ?? []), ...(s.code ? [s.code] : []), ...(s.media ?? []).flatMap(f => [f.alt, ...(f.caption ? [f.caption] : [])])])]) assert.ok(value.zh && value.en, g.slug);
     for (const f of g.sections.flatMap(s => s.media ?? [])) assert.ok(f.src.startsWith('/guide-media/') && existsSync(new URL(`../public${f.src}`, import.meta.url)) && (!f.poster || existsSync(new URL(`../public${f.poster}`, import.meta.url))), f.src);
-    for (const s of g.sections) if (s.link && !s.link.href.startsWith('http')) assert.ok(pages.has(s.link.href) || ['/docs', '/docs/install', '/inspiration'].includes(s.link.href) || /^\/(guides|docs)\//.test(s.link.href) && pages.has(s.link.href) || s.link.href.startsWith('/inspiration/') && referenceIds.has(s.link.href.slice('/inspiration/'.length)), s.link.href);
+    for (const s of g.sections) if (s.link && !s.link.href.startsWith('http')) assert.ok(pages.has(s.link.href) || ['/docs', '/docs/install', '/inspiration'].includes(s.link.href) || collectionRoutes.has(s.link.href) || /^\/(guides|docs)\//.test(s.link.href) && pages.has(s.link.href) || s.link.href.startsWith('/inspiration/') && referenceIds.has(s.link.href.slice('/inspiration/'.length)), s.link.href);
   }
 });
 

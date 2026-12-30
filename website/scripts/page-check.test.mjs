@@ -101,7 +101,10 @@ test('title rules', () => {
   assert.equal(collectionTitle(c('AI product website design inspiration', 'AI 产品网站设计灵感'), 24, 'en'), '24 AI product website design examples — Variant Design');
   assert.equal(collectionTitle(c('', 'AI 产品网站设计灵感'), 24, 'zh'), '24 个 AI 产品网站设计案例 — Variant Design');
   assert.equal(collectionTitle(c('Landing pages with the product UI in the hero'), 9, 'en'), '9 landing pages with the product UI in the hero');
-  assert.equal(examplesTitle(6, topics[0].subject.en, 'en'), '6 SaaS pricing page examples — Variant Design');
+  // Only a plain capitalised word loses its capital inside a title.
+  assert.equal(collectionTitle(c('SaaS pricing page examples', 'SaaS 定价页设计灵感'), 14, 'zh'), '14 个 SaaS 定价页设计案例 — Variant Design');
+  assert.equal(collectionTitle(c('SaaS pricing page examples'), 14, 'en'), '14 SaaS pricing page examples — Variant Design');
+  assert.equal(examplesTitle(6, 'SaaS pricing page', 'en'), '6 SaaS pricing page examples — Variant Design');
   assert.equal(guideTitle(guides.find(g => g.slug === 'undo-ai-design-changes'), 'en'), 'How to undo design changes made by AI — Variant Design');
   assert.equal(meta.describe('One. Two.'), 'One. Two.');
   assert.equal(meta.describe(`${'word '.repeat(20)}end. ${'more '.repeat(30)}`), `${'word '.repeat(20)}end.`);

@@ -116,7 +116,7 @@ test('the real library: product-UI entries rank on a product-rubric score', () =
   assert.ok(product.length >= 50, `${product.length} product-UI entries`);
   for (const r of product) assert.equal(records[r.id]?.rubric, 'product', `${r.id} is scored on the product rubric`);
   // The six pricing pages sat at 26–32 on the design rubric, four of them in the reject band; on the product rubric none is.
-  const pricing = product.filter(r => r.tag === 'Pricing');
+  const pricing = product.filter(r => r.tag === 'Pricing' && r.checkedAt < '2026-12-30');
   assert.equal(pricing.length, 6);
   for (const r of pricing) assert.ok(records[r.id].total >= 27 && records[r.id].previous?.rubric === 'design', r.id);
 });

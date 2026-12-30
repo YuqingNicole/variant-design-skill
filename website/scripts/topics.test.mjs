@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { importTs } from './ts-module.mjs';
-import { indexableRoutes, renderSite, loadReferences, topicContext, sitemap, withoutDrafts } from './prerender.mjs';
+import { indexableRoutes, renderSite, loadReferences, topicContext, sitemap, lastModified } from './prerender.mjs';
+import { structuredData } from './page-check.mjs';
 import { readFacets } from './reference-facets.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { topics, topicGate, visibleTopics, assertReadyTopics, topicRules, keywordKey } = await importTs(path.join(here, '../src/topics.ts'));
@@ -16,14 +17,14 @@ const pricing = topics.find(t => t.slug === 'saas-pricing-page-examples');
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 const withTopics = list => { const original = [...topics]; topics.splice(0, topics.length, ...list); return () => topics.splice(0, topics.length, ...original); };
 
-// The owner read the Chinese page and approved it on 2026-12-10; the English is still unreviewed (RFC-005), so only /zh publishes.
-test('the SaaS pricing topic passes the gate against the real library, is published in Chinese, and its English stays a draft', () => {
+// The owner approved the Chinese page on 2026-12-10 and asked for the English one on 2026-12-30 (SEO batch 1), so both publish.
+test('the SaaS pricing topic passes the gate against the real library and is published in both languages', () => {
   const gate = topicGate(pricing, real);
   assert.deepEqual(gate.problems, []);
   assert.ok(gate.valid.length >= topicRules.minimumExamples && gate.approaches.length >= topicRules.minimumApproaches);
   assert.ok(gate.valid.includes('vercel-pricing'));
   assert.equal(pricing.status, 'ready');
-  assert.equal(pricing.translations?.en?.status, 'draft'); // RFC-005: the English is unreviewed
+  assert.equal(pricing.translations?.en?.status, undefined);
 });
 
 test('the gate refuses thin or broken topics', () => {
@@ -37,6 +38,8 @@ test('the gate refuses thin or broken topics', () => {
   assert.match(problems({ comparison: { ...pricing.comparison, note: { zh: '', en: '' } } }), /comparison needs a note/);
   assert.match(problems({ brief: { zh: ' ', en: 'x' } }), /brief is missing/);
   assert.match(problems({ guides: ['/guides/no-such-guide'] }), /does not resolve/);
+  for (const id of ['no-such-entry', 'linear', 'linear-pricing', pricing.also[0].id]) assert.match(problems({ also: [...pricing.also, { ...pricing.also[0], id }] }), new RegExp(`also ${id}:`), id);
+  assert.match(problems({ faq: pricing.faq.slice(0, 2) }), /questions missing/); assert.match(problems({ description: { zh: 'x', en: '' } }), /description/);
   assert.match(topicGate(pricing, { ...real, hasCover: id => id !== 'figma-pricing' }).problems.join('\n'), /figma-pricing: has no cover image/);
   assert.match(problems({ examples: pricing.examples.map(e => e.id === 'notion-pricing' ? { ...e, diagram: undefined } : e) }), /notion-pricing: has no structure diagram/);
   assert.match(problems({ examples: pricing.examples.map(e => e.id === 'vercel-pricing' ? { ...e, diagram: { ...e.diagram, alt: { zh: '', en: 'x' } } } : e) }), /vercel-pricing: has no structure diagram/);
@@ -81,18 +84,18 @@ test('a draft topic page is noindex with no canonical and no sitemap line; a rea
   assert.ok(!listed.includes('/collections/saas-pricing-page-examples')); // no English page rendered: the unprefixed address is noindex
 });
 
-// Production as the prerender runs it: English for the topic was rendered but is a draft, so it is dropped before renderSite.
-test('production publishes the pricing topic in Chinese only: self canonical, no hreflang, one sitemap line', async () => {
-  const { englishDraftRoutes } = await importTs(path.join(here, '../src/collections.ts')), route = '/collections/saas-pricing-page-examples';
-  const english = withoutDrafts({ [route]: '<main><h1>SaaS pricing page examples</h1></main>' }, englishDraftRoutes([], [], [pricing]));
-  assert.deepEqual(english, {});
-  const pages = renderSite([], template, 'https://example.test', references, { topics: visibleTopics(real, false), rendered: { [route]: '<main><h1>SaaS 定价页</h1></main>' }, english });
-  const zh = pages.get(`/zh${route}`);
-  assert.ok(zh.includes(`<link rel="canonical" href="https://example.test/zh${route}">`) && !zh.includes('noindex') && !zh.includes('hreflang'));
-  assert.match(pages.get(route), /noindex/); // the unprefixed address shows the Chinese copy, unlisted
-  const map = sitemap(indexableRoutes(pages), 'https://example.test');
-  assert.equal(map.split('saas-pricing-page-examples').length - 1, 1);
-  assert.ok(map.includes(`<loc>https://example.test/zh${route}</loc></url>`));
+// Both languages since 2026-12-30: each page is canonical, the two name each other, and the browser title, description, questions and date are the topic's own.
+test('production publishes the pricing topic in both languages, paired, with its own title, description, questions and date', () => {
+  const route = '/collections/saas-pricing-page-examples', body = h1 => ({ [route]: `<main><h1>${h1}</h1></main>` });
+  const pages = renderSite([], template, 'https://example.test', references, { topics: visibleTopics(real, false), rendered: body('SaaS 定价页'), english: body('SaaS pricing page examples') });
+  for (const [lang, prefix] of [['zh', '/zh'], ['en', '']]) { const html = pages.get(`${prefix}${route}`);
+    assert.ok(html.includes(`<link rel="canonical" href="https://example.test${prefix}${route}">`) && !html.includes('noindex') && html.includes('hreflang="en"') && html.includes('hreflang="zh-CN"'), lang);
+    assert.ok(html.includes(`<title>${pricing.metaTitle[lang]}`) && html.includes(`<meta name="description" content="${pricing.description[lang]}"`), lang);
+    const nodes = structuredData(html).flatMap(d => d['@graph'] ?? [d]), faq = nodes.find(n => n['@type'] === 'FAQPage');
+    assert.deepEqual(faq.mainEntity.map(q => q.name), pricing.faq.map(([q]) => q[lang])); assert.ok(faq.mainEntity.every(q => q.acceptedAnswer.text && !/\]\(/.test(q.acceptedAnswer.text)));
+    const list = nodes.find(n => n['@type'] === 'ItemList') ?? nodes.find(n => n.mainEntity?.['@type'] === 'ItemList').mainEntity; assert.equal(list.numberOfItems, pricing.examples.length + pricing.also.length); assert.ok(list.numberOfItems >= 12); }
+  const map = sitemap(indexableRoutes(pages), 'https://example.test', lastModified({ guides: [], references, topics: [pricing], collections: [] }));
+  assert.match(map, new RegExp(`<loc>https://example.test${route}</loc>.*<lastmod>${pricing.updatedAt}</lastmod>`));
 });
 
 // Entry pages link to a topic only from a couple of the examples it is built on, with the topic's own title and English status.

@@ -375,7 +375,7 @@ test('one of every seven leads with a larger image and its technique, sides alte
   // A plain card: name, note at 16px in ink without its label, one grey 13px line that never repeats the name.
   const card=page.locator('.insp-card:not(.insp-lead):has(.insp-line)').first(),id=(await card.locator('.insp-card-open').getAttribute('href')).split('/').pop(),note=await card.locator('.insp-line').textContent();
   expect(note).not.toMatch(/^(想法|Idea)\s*[：:]/);expect(byId.get(id).focus[locale].toLowerCase()).toContain(note.slice(0,20).toLowerCase());
-  await expect(card.locator('.insp-line')).toHaveCSS('font-size','16px');await expect(card.locator('small')).toHaveCSS('font-size','13px');await expect(card.locator('.insp-card-open')).not.toHaveAttribute('aria-label');
+  await expect(card.locator('.insp-line')).toHaveCSS('font-size','16px');await expect(card.locator('.insp-card-meta small')).toHaveCSS('font-size','13px');await expect(card.locator('.insp-card-open')).not.toHaveAttribute('aria-label');
   const repeats=await page.locator('.insp-card').evaluateAll(cs=>cs.filter(c=>{const p=v=>v.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');return p(c.querySelector('small span')?.textContent??'-')===p(c.querySelector('.insp-card-meta b').textContent)}).length);expect(repeats).toBe(0);
   // The rights notice closes the page on a desktop too.
   await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end-rights')).toBeVisible();

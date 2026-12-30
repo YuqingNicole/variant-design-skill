@@ -9,17 +9,18 @@ import { curatedOrder, type Ranked } from './curated-order';
 import type { Translations } from './i18n/translations';
 import { branded } from './title-width';
 type Copy = { zh: string; en: string };
-// `section` narrows a collection to one library section (inspiration-sections.ts), e.g. sites only for a "websites" page.
+// `section` narrows a collection to one library section or several (inspiration-sections.ts), e.g. sites only for a "websites" page.
+// The longer introduction, groups and questions some collections have are in collection-guides.ts.
 // `cover` is the work whose picture stands for the collection on the index, chosen by eye: a wide picture that shows the work,
 // not only a logo. Without one the index takes the first work whose picture is free.
 // `criteria` says in one line what `where` and `section` select. The page shows it under the intro.
-export type Collection = { slug: string; where: Partial<Record<FacetName, string>>; section?: string; cover?: string; short: Copy; title: Copy; intro: Copy; criteria: Copy };
+export type Collection = { slug: string; where: Partial<Record<FacetName, string>>; section?: string | string[]; cover?: string; short: Copy; title: Copy; intro: Copy; criteria: Copy };
 type Row = Ranked;
 // The browser title says how many examples the page lists and of what: "24 dark website design examples". `count` is always what
 // the page shows. A title that ends in neither "examples" nor "inspiration" already names its things and only takes the number.
 export const examplesTitle = (count: number, topic: string, lang: 'zh' | 'en') => branded(lang === 'en' ? `${count} ${topic} examples` : `${count} 个${/^[A-Za-z]/.test(topic) ? ' ' : ''}${topic}案例`);
 export const collectionTitle = (c: Pick<Collection, 'title'>, count: number, lang: 'zh' | 'en') => { const title = c.title[lang], topic = title.replace(lang === 'en' ? / (?:examples|inspiration)$/ : /灵感$/, '');
-  const inner = /^[A-Z][a-z]/.test(topic) ? topic[0].toLowerCase() + topic.slice(1) : topic;
+  const inner = /^[A-Z][a-z]+\b/.test(topic) ? topic[0].toLowerCase() + topic.slice(1) : topic;
   return topic === title ? branded(lang === 'en' ? `${count} ${inner}` : `${count} 个${topic}`) : examplesTitle(count, inner, lang); };
 export const minimumReviewed = 6;
 
@@ -27,17 +28,17 @@ export const collections: Collection[] = [
   { slug: 'dark-websites', where: { medium: 'website', styles: 'dark' }, section: 'web', cover: 'theblackdial',
     short: { zh: '深色网站', en: 'Dark sites' },
     title: { zh: '深色网站设计灵感', en: 'Dark website design examples' },
-    intro: { zh: '深色背景把注意力交给产品截图、代码和少量强调色，但也更考验层级：灰阶要分出三到四档，正文对比度不能为了“高级感”牺牲。看这些网站时，留意它们怎么在深色上区分卡片、分隔线和可点击元素。', en: 'Websites that work on a dark background, from developer tools to studios and product launches. A dark page puts screenshots, code and a single accent up front, but it needs three or four clearly separate greys and body text that stays readable. Look at how each site tells cards, dividers and links apart without relying on brightness alone.' },
+    intro: { zh: '这一组深色网站设计来自开发者工具、工作室和产品发布页。深色背景把注意力交给产品截图、代码和少量强调色，但更考验层级：灰阶要分出三到四档，正文要看得清。留意它们不只靠明暗，怎么区分卡片、分隔线和链接。', en: 'Dark website design examples from developer tools, studios and product launches. A dark page puts screenshots, code and a single accent up front, but it needs three or four clearly separate greys and body text that stays readable. Look at how each site tells cards, dividers and links apart without relying on brightness alone.' },
     criteria: { zh: '网站，且主要页面以深色为底。', en: 'Websites whose main pages sit on a dark background.' } },
   { slug: 'developer-tool-websites', where: { industry: 'dev-tools', medium: 'website' }, section: 'web', cover: 'fly',
     short: { zh: '开发者工具', en: 'Dev tools' },
     title: { zh: '开发者工具网站设计灵感', en: 'Developer tool website examples' },
     intro: { zh: '开发者先看能不能用、怎么接入，再看口号。这一组网站多数在首屏或紧接着放出安装命令、代码片段或真实界面，用文档式的克制排版建立信任。看它们怎么在“一句话说清价值”和“马上能试”之间排先后。', en: 'Homepages of tools made for developers: editors, hosting, databases, APIs. Developers check whether it works and how it plugs in before they read the slogan, so many of these sites show a code sample, an install command or the real interface early. Look at what each one puts first: the one-line value or the thing you can try.' },
     criteria: { zh: '网站，且产品主要面向开发者。', en: 'Websites for products made mainly for developers.' } },
-  { slug: 'ai-product-websites', where: { industry: 'ai', medium: 'website' }, section: 'web',
+  { slug: 'ai-product-websites', where: { industry: 'ai', medium: 'website' }, section: ['web', 'interface'],
     short: { zh: 'AI 产品', en: 'AI products' },
-    title: { zh: 'AI 产品网站设计灵感', en: 'AI product website examples' },
-    intro: { zh: 'AI 产品最难讲的是“它到底会做什么”。好的落地页不堆形容词，而是给一个具体任务、一个输入框或一段真实输出。看这一组怎么把抽象能力落到可感知的例子上，以及在哪里交代限制和价格。', en: 'Websites for AI products, from voice and writing tools to model providers. The hard part is saying what the product actually does, and the clearest pages show one concrete task, an input box or a real output instead of adjectives. Look at how each site turns an abstract capability into an example, and where it mentions limits and price.' },
+    title: { zh: 'AI 产品官网设计灵感', en: 'AI product website examples' },
+    intro: { zh: '这一组 AI 产品官网设计涵盖语音和写作工具、编程助手和模型服务。最难讲清的是产品到底会做什么，好懂的页面不堆形容词，而是给一个具体任务、一个输入框或一段真实输出。看它们的首屏先让你看到什么、试到什么。', en: 'AI product website examples, from voice and writing tools to coding assistants and model providers. The hard part is saying what the product actually does, and the clearest pages show one concrete task, an input box or a real output instead of adjectives. Look at what each first screen lets you see or try.' },
     criteria: { zh: '网站，且产品本身是 AI 产品。', en: 'Websites whose product is itself an AI product.' } },
   { slug: 'fintech-design', where: { industry: 'fintech' },
     short: { zh: '金融科技', en: 'Fintech' },
@@ -50,9 +51,9 @@ export const collections: Collection[] = [
     intro: { zh: '工作室官网本身就是作品集的第一件作品。这一组在“展示案例”和“说明我们是谁”之间做了不同取舍：有的用可筛选的索引，有的让一个大案例占满首屏。看案例怎么被组织、怎么被找到。', en: 'Websites of design studios and agencies, where the site is the first piece in the portfolio. Some open with a filterable index, others give the whole first screen to one project or one sentence. Look at how the work is organized, how quickly you can find a case, and how much the studio says about itself.' },
     criteria: { zh: '设计工作室或设计公司的官网。', en: 'The official websites of design studios and agencies.' } },
   { slug: 'product-ui-hero', where: { patterns: 'product-ui-hero' },
-    short: { zh: '首屏产品界面', en: 'Product UI hero' },
-    title: { zh: '首屏放产品界面的落地页', en: 'Product UI hero section examples' },
-    intro: { zh: '把真实产品界面直接放进首屏，等于用交付物代替承诺。难点是截图要足够大能看清、又不能压过标题。看这一组怎么裁切界面、怎么在截图上加标注或动效，以及截图之后第一段讲什么。', en: 'Landing pages that put the real product interface in the hero instead of a promise about it. The screenshot has to be big enough to read without drowning the headline. Look at how each page crops the interface, whether it adds labels or motion, and what the first section after the hero explains.' },
+    short: { zh: '首屏设计', en: 'Hero section' },
+    title: { zh: '落地页首屏设计灵感', en: 'Hero section examples' },
+    intro: { zh: '这一组落地页首屏设计都把真实的产品界面放进首屏，用产品本身代替承诺。难点是截图要大到能看清，又不能压过标题。看它们怎么裁切界面，以及首屏之后第一段讲什么。', en: 'Hero section examples from landing pages that put the real product interface in the first screen instead of a promise about it. The screenshot has to be big enough to read without drowning the headline. Look at how each page crops the interface and what the first section after the hero explains.' },
     criteria: { zh: '首屏直接出现真实产品界面的页面。', en: 'Pages that show the real product interface in the first screen.' } },
   { slug: 'tabbed-feature-sections', where: { patterns: 'tabbed-features' },
     short: { zh: '分标签功能', en: 'Tabbed features' },
@@ -67,7 +68,7 @@ export const collections: Collection[] = [
   { slug: 'micro-interactions', where: { techniques: 'micro-interaction' }, cover: 'x-kimrebeccaa-506732',
     short: { zh: '微交互', en: 'Micro-interactions' },
     title: { zh: '微交互设计灵感', en: 'Micro-interaction examples' },
-    intro: { zh: '微交互是一次操作的反馈：按下、切换、完成、出错。好的微交互短、可预期、能被关掉，并且告诉用户刚才发生了什么。这一组多是设计师发布的短视频，看节奏、缓动和状态之间怎么衔接，再想想放进你的产品里是否会拖慢操作。', en: 'Small pieces of feedback for one action: a press, a toggle, a finished task, an error. Most are short videos posted by designers, covering buttons, sliders, steppers and icons. Look at the timing, the easing and how one state leads to the next, then ask whether the same detail would slow your own product down.' },
+    intro: { zh: '这一组微交互设计按类型分好了组：按钮、开关、输入、加载、拖动等。微交互是一次操作的反馈：按下、切换、完成、出错。多数是设计师发布的短视频，看节奏、缓动，以及一个状态怎么接到下一个。', en: 'Micro-interaction examples sorted by type: buttons, toggles, inputs, loading, drag and more. A micro-interaction is the feedback for one action: a press, a switch, a finished task, an error. Most are short videos posted by designers, so look at the timing, the easing and how one state leads to the next.' },
     criteria: { zh: '以单次操作的反馈动效为重点的作品。', en: 'Work whose point is the feedback for a single action.' } },
   { slug: 'grain-texture', where: { styles: 'texture' }, cover: 'seeingdouble',
     short: { zh: '颗粒肌理', en: 'Grain' },
@@ -96,8 +97,8 @@ export const collections: Collection[] = [
     criteria: { zh: '以标志、图标、字体等识别系统为主体的作品。', en: 'Work whose subject is an identity system: logo, icons, type and their use.' } },
   { slug: 'bento-grid-layouts', where: { patterns: 'bento-grid' }, cover: 'poppi',
     short: { zh: '便当格', en: 'Bento grids' },
-    title: { zh: '便当格布局设计灵感', en: 'Bento grid layout examples' },
-    intro: { zh: '便当格把功能切成大小不一的卡片拼在一起，一屏讲完好几件事。它的风险是每一格都想抢眼，最后没有重点。看这一组怎么分配格子大小、哪一格放真实界面、哪一格只放一句话，以及在手机上怎么重新排列。', en: 'Pages that fit several features into one screen as cards of different sizes. The risk is that every cell competes and nothing leads. Look at how the cells are sized, which one gets the real interface and which only a sentence, and how the grid is rearranged on a phone.' },
+    title: { zh: '便当格布局设计灵感', en: 'Bento grid examples' },
+    intro: { zh: '这一组便当格布局来自产品首页和功能页。便当格（bento grid）把几个功能切成大小不一的卡片，一屏讲完。风险是每一格都想抢眼，最后没有重点。看它们怎么分配大小、哪一格放真实界面、哪一格只放一句话。', en: 'Bento grid examples from product homepages and feature pages. A bento grid fits several features into one screen as cards of different sizes, and the risk is that every cell competes and nothing leads. Look at how the cells are sized, which one gets the real interface and which only a sentence.' },
     criteria: { zh: '用大小不一的卡片拼成便当格布局的页面。', en: 'Pages that use a bento grid: cards of different sizes fitted together.' } },
   { slug: 'big-type-layouts', where: { patterns: 'editorial-type' }, cover: 'mymind',
     short: { zh: '大字号', en: 'Big type' },
@@ -121,8 +122,8 @@ export const collections: Collection[] = [
     criteria: { zh: '用幽默、角色或玩具感来表达的作品。', en: 'Work that speaks through humor, characters or a toy-like feel.' } },
   { slug: 'pricing-pages', where: { pageTypes: 'pricing' }, cover: 'figma-pricing',
     short: { zh: '定价页', en: 'Pricing' },
-    title: { zh: '定价页设计灵感', en: 'Pricing page examples' },
-    intro: { zh: '定价页要让人在几秒内找到适合自己的那一档，再放心地点下去。这一组来自产品自己的定价页：方案怎么分组、推荐档怎么标、按月和按年怎么切换，以及几十行的对比表怎么做到滚动时还看得清表头。看它们把限制和额外费用写在哪里，而不是藏起来。', en: 'Pricing pages from real products, chosen for how they help someone find the right plan in seconds. Look at how plans are grouped, how the recommended one is marked, how monthly and yearly billing switch, and whether a long comparison table keeps its header in view. Also check whether limits and extra costs are stated or hidden.' },
+    title: { zh: 'SaaS 定价页设计灵感', en: 'SaaS pricing page examples' },
+    intro: { zh: '这一组 SaaS 定价页都来自真实产品，看的是访客能不能在几秒内找到适合自己的那一档。留意方案怎么分组、推荐档怎么标、按月和按年怎么切换，以及很长的对比表滚动时还看不看得到表头。', en: 'SaaS pricing page examples from real products, chosen for how they help someone find the right plan in seconds. Look at how plans are grouped, how the recommended one is marked, how monthly and yearly billing switch, and whether a long comparison table keeps its header in view.' },
     criteria: { zh: '产品的定价页。', en: 'Pricing pages of real products.' } },
   { slug: 'editor-interfaces', where: { pageTypes: 'editor' }, cover: 'framer',
     short: { zh: '编辑器', en: 'Editors' },
@@ -165,7 +166,7 @@ export const matches = (c: Pick<Collection, 'where'>, f: ReferenceFacets) => (Ob
   .every(([facet, value]) => Array.isArray(f[facet]) ? (f[facet] as string[]).includes(value) : f[facet] === value);
 // Members in the default Curated order (src/curated-order.ts), as the home and section pages list them, split by review status.
 export function collectionState(c: Collection, facets: Record<string, ReferenceFacets>, rows: Row[]) {
-  const members = curatedOrder(rows.filter(r => facets[r.id] && matches(c, facets[r.id]) && (!c.section || sectionOf(r) === c.section)), sectionOf).map(r => r.id);
+  const members = curatedOrder(rows.filter(r => facets[r.id] && matches(c, facets[r.id]) && (!c.section || [c.section].flat().includes(sectionOf(r)))), sectionOf).map(r => r.id);
   const reviewed = members.filter(id => facets[id].status === 'reviewed');
   return { members, reviewed, ready: reviewed.length >= minimumReviewed };
 }

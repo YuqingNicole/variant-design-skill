@@ -16,7 +16,7 @@ import { isDraft, providePrerendered, showDrafts } from './i18n/translations';
 import { InspirationPage } from './InspirationPage';
 import * as detailParts from './DetailMedia';
 import { provideDetailMedia } from './detail-media';
-import { references,withdrawnReferences } from './reference-library';
+import { provideGuides, references, referencesFor, withdrawnReferences } from './reference-library';
 import { activeSections } from './inspiration-sections';
 import {WithdrawnReferencePage} from './ReferencePermission';
 import { LibraryPage } from './LibraryPage';
@@ -29,12 +29,17 @@ import { SponsorPage } from './SponsorPage';
 import { CollectionPage } from './CollectionPage';
 import { CollectionsIndex } from './CollectionsIndex';
 import { TopicPage } from './TopicPage';
-import { collections } from './collections';
+import { collections, visibleCollections } from './collections';
+import { guidePart as collectionGuide } from './collection-guides';
+import facetData from './reference-facets.json';
+import type { ReferenceFacets } from './reference-facets';
 import { topics } from './topics';
 import { SubmitPage } from './SubmitPage';
 
 // Modules the browser loads on demand render into the HTML as they did before they were split off (2026-11-28).
 provideDetailMedia(detailParts);
+const facets = facetData as Record<string, ReferenceFacets>;
+provideGuides((slug, locale) => { const c = visibleCollections(facets, referencesFor(locale), showDrafts).find(c => c.slug === slug); return c && collectionGuide(c, facets, locale); });
 // The guides and docs with the data the browser fetches per page (scripts/articles-split.mjs).
 const guidePages = (base: '/guides' | '/docs', pool: Guide[]) => ({ [base]: <GuidesPage base={base} list={pool.map(guideCard)}/>, ...Object.fromEntries(pool.map(g => [`${base}/${g.slug}`, <GuidesPage base={base} slug={g.slug} part={guidePart(pool, g.slug, showDrafts)}/>])) });
 const pages: Record<string, ReactNode> = {

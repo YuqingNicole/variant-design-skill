@@ -24,7 +24,7 @@ const order = entries => [...entries].sort((a, b) => Number(b.featured) - Number
 const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts')), { titleOf } = await importTs(path.join(here, '../src/title.ts')), { withTitle } = await importTs(path.join(here, '../src/title-zh.ts'));
 const { hydrates } = await importTs(path.join(here, '../src/hydration.ts'));
 const { guideTitle, guideSteps, hubMeta, sectionText } = await importTs(path.join(here, '../src/guides-content.ts'));
-const { collectionTitle, examplesTitle } = await importTs(path.join(here, '../src/collections.ts'));
+const { collectionTitle } = await importTs(path.join(here, '../src/collections.ts')), { guides: collectionGuides, plain } = await importTs(path.join(here, '../src/collection-guides.ts'));
 const hub = (base, lang) => [branded(hubMeta[base].title[lang]), hubMeta[base].description[lang]];
 // Pages outside the library only get their own title and description.
 const staticPages = {
@@ -205,19 +205,21 @@ export function listData(section, references, site, lang) {
 }
 // A collection's members in the order its rendered page shows them: each group's lead comes first (src/collection-cards.ts).
 export const asShown = (c, html = '') => { const shown = [...html.matchAll(/class="collection-card" href="[^"]*\/inspiration\/([^"]+)"/g)].map(m => m[1]); return shown.length === c.items.length ? { ...c, items: shown } : c; };
-// A collection page: where it sits (BreadcrumbList) and what it lists (CollectionPage with an ItemList of reference pages).
+// The questions a page shows, word for word, as FAQPage data; link markup stays out of the answers.
+const faqData = (faq, lang) => faq?.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q[lang], acceptedAnswer: { '@type': 'Answer', text: plain(a[lang]) } })) }] : [];
+// A collection page: where it sits (BreadcrumbList), what it lists (CollectionPage with an ItemList of reference pages) and its questions.
 export function collectionData(c, names, site, lang) {
   const en = lang === 'en', url = site + pathIn(`/collections/${c.slug}`, lang);
   return { '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: [[en ? 'Inspiration' : '灵感', site + pathIn('/', lang)], [en ? 'Design collections' : '设计合集', site + pathIn('/collections', lang)], [c.title[lang], url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
     { '@type': 'CollectionPage', name: c.title[lang], description: c.intro[lang], url, inLanguage: en ? 'en' : 'zh-CN', isPartOf: { '@id': `${site}/#website` },
-      mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length, itemListElement: c.items.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${id}`, lang), name: names.get(id) ?? id })) } }] };
+      mainEntity: { '@type': 'ItemList', numberOfItems: c.items.length, itemListElement: c.items.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${id}`, lang), name: names.get(id) ?? id })) } }, ...faqData(collectionGuides[c.slug]?.faq, lang)] };
 }
-// A topic page: a CollectionPage whose ItemList is its examples, in the order the page shows them.
+// A topic page: a CollectionPage whose ItemList is its examples and then the further entries, in the order the page shows them, and its questions.
 export function topicData(tp, names, site, lang) {
-  const en = lang === 'en', url = site + pathIn(`/collections/${tp.slug}`, lang), ids = tp.approaches.flatMap(a => tp.examples.filter(e => e.approach === a.id).map(e => e.id));
-  return { '@type': 'CollectionPage', name: tp.title[lang], description: tp.intent[lang], url, inLanguage: en ? 'en' : 'zh-CN', isPartOf: { '@id': `${site}/#website` },
-    mainEntity: { '@type': 'ItemList', numberOfItems: ids.length, itemListElement: ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${id}`, lang), name: names.get(id) ?? id })) } };
+  const en = lang === 'en', url = site + pathIn(`/collections/${tp.slug}`, lang), ids = [...tp.approaches.flatMap(a => tp.examples.filter(e => e.approach === a.id).map(e => e.id)), ...tp.also.map(e => e.id)];
+  return { '@graph': [{ '@type': 'CollectionPage', name: tp.title[lang], description: tp.intent[lang], url, inLanguage: en ? 'en' : 'zh-CN', isPartOf: { '@id': `${site}/#website` },
+    mainEntity: { '@type': 'ItemList', numberOfItems: ids.length, itemListElement: ids.map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${id}`, lang), name: names.get(id) ?? id })) } }, ...faqData(tp.faq, lang)] };
 }
 // What the topic gate checks against (src/topics.ts): the published ids, facets, whether a reference has a picture, the site's routes.
 export function topicContext(references, facets, guides, previews) {
@@ -260,13 +262,13 @@ export function renderSite(entries, template, site = defaultSite, references = [
   for (const [lang, list] of [['zh', collections], ['en', englishCollections]]) { if (!list.length) continue;
     collectionPage(lang, '/collections', lang === 'en' ? 'Design collections — Variant Design' : '设计合集 — Variant Design', lang === 'en' ? 'References grouped by industry, page pattern, interaction technique and visual style, each with its source and our notes.' : '按行业、页面模式、交互技法和视觉风格整理的参考合集，每一条都附出处和我们的笔记。', collectionIndexData(list, site, lang), list.some(c => c.ready));
     const route = c => `/collections/${c.slug}`;
-    for (const c of list) collectionPage(lang, route(c), collectionTitle(c, c.items.length, lang), describe(c.intro[lang]), collectionData(asShown(c, (lang === 'en' ? english : rendered)[route(c)]), namesIn[lang], site, lang), c.ready);
+    for (const c of list) collectionPage(lang, route(c), collectionTitle(c, c.items.length, lang), collectionGuides[c.slug]?.description[lang] ?? describe(c.intro[lang]), collectionData(asShown(c, (lang === 'en' ? english : rendered)[route(c)]), namesIn[lang], site, lang), c.ready);
   }
   // Decision topics (src/topics.ts): only a ready one gets a canonical link and stays indexable (so it reaches the sitemap);
   // a draft is built only in previews, noindex, with no canonical.
   for (const tp of topics) for (const lang of ['zh', 'en']) { const route = `/collections/${tp.slug}`;
     if (lang === 'en' && !english[route]) continue;
-    const html = page(template, { site, route, lang, title: examplesTitle(tp.examples.length, tp.subject[lang], lang), description: describe(tp.intent[lang]), data: topicData(tp, namesIn[lang], site, lang), translated: !!english[route], canonical: tp.ready, body: (lang === 'en' ? english : rendered)[route] ?? '' });
+    const html = page(template, { site, route, lang, title: branded(tp.metaTitle[lang]), description: tp.description[lang], data: topicData(tp, namesIn[lang], site, lang), translated: !!english[route], canonical: tp.ready, body: (lang === 'en' ? english : rendered)[route] ?? '' });
     pages.set(lang === 'en' ? enKey(route) : route, tp.ready ? html : withNoindex(html)); }
 
   // English exists only where it rendered in full; a page without it stays Chinese-only and unlisted in hreflang.
@@ -419,7 +421,7 @@ export function llmsFull(entries, docs, site = defaultSite, references = [], gui
 export const indexableRoutes=pages=>[...pages].filter(([,html])=>!html.includes(noindexTag)).map(([route])=>route);
 // Real dates only: a reference is last modified when it was last checked or added, a section or the home page when its newest
 // reference was, and entries and guides by their publish date. Pages without a recorded date get no <lastmod> rather than the build time.
-export function lastModified({ references = [], entries = [], guides = [], sectionOf = () => '' } = {}) {
+export function lastModified({ references = [], entries = [], guides = [], collections = [], topics = [], sectionOf = () => '' } = {}) {
   const day = v => String(v ?? '').slice(0, 10), valid = v => /^\d{4}-\d{2}-\d{2}$/.test(v), newest = list => list.filter(valid).sort().at(-1);
   const dates = {}, bySection = {};
   for (const r of references) {
@@ -432,6 +434,10 @@ export function lastModified({ references = [], entries = [], guides = [], secti
   for (const e of entries) if (valid(e.publishedAt)) dates[`/d/${e.slug}`] = e.publishedAt;
   for (const g of guides) if (valid(g.publishedAt)) dates[guideRoute(g)] = g.updatedAt ?? g.publishedAt;
   const docsDate = newest(guides.filter(g => g.base === '/docs').map(g => g.updatedAt ?? g.publishedAt)); if (docsDate) dates['/docs'] = docsDate;
+  // A collection changes with its own text and with its members; the index with any of them.
+  for (const c of collections) { const d = newest([collectionGuides[c.slug]?.updatedAt, ...c.items.map(id => dates[`/inspiration/${id}`])]); if (d) dates[`/collections/${c.slug}`] = d; }
+  for (const tp of topics) dates[`/collections/${tp.slug}`] = tp.updatedAt;
+  const collected = newest([...collections, ...topics].map(c => dates[`/collections/${c.slug}`])); if (collected) dates['/collections'] = collected;
   return dates;
 }
 // Crawlers that collect pages to train models are refused. Search engines and the assistants that fetch a page for
@@ -523,7 +529,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const missing = renderNotFound();
   fs.writeFileSync(path.join(dist, '404.html'), notFoundPage(template, 'en', missing.en));
   fs.mkdirSync(path.join(dist, 'zh'), { recursive: true }); fs.writeFileSync(path.join(dist, 'zh', '404.html'), notFoundPage(template, 'zh', missing.zh));
-  fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap(indexableRoutes(pages), site, lastModified({ references, entries: listed.entries, guides: listed.guides, sectionOf: sectionModule.sectionOf })));
+  fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap(indexableRoutes(pages), site, lastModified({ references, entries: listed.entries, guides: listed.guides, collections, topics, sectionOf: sectionModule.sectionOf })));
   fs.writeFileSync(path.join(dist, 'feed.xml'), rss(hideCases ? entries.filter(e => isPublicCase(`/d/${e.slug}`)) : entries, site, references));
   fs.writeFileSync(path.join(dist, 'llms.txt'), llms(listed.entries, docs, site, englishReferences, listed.guides));
   fs.mkdirSync(path.join(dist, 'install'), { recursive: true });

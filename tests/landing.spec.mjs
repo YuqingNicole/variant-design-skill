@@ -2136,8 +2136,8 @@ test('collection pages keep their prerendered copy and list after hydration, in 
   const ctx=await browser.newContext({viewport:{width,height:900}}),page=await ctx.newPage(),route=`${prefix}/collections/bento-grid-layouts`,html=await (await request.get(route)).text();
   await page.goto(route);await hydrated(page);
   const cards=page.locator('.collection-works .collection-card'),count=html.match(/class="collection-card"/g).length;
-  await expect(cards).toHaveCount(count);await expect(page).toHaveTitle(new RegExp(prefix?`^${count} 个便当格`:`^${count} bento grid layout examples`));
-  await expect(page.locator('h1')).toHaveText(prefix?'便当格布局设计灵感':'Bento grid layout examples');
+  await expect(cards).toHaveCount(count);await expect(page).toHaveTitle(new RegExp(prefix?`^${count} 个便当格`:`^${count} bento grid examples`));
+  await expect(page.locator('h1')).toHaveText(prefix?'便当格布局设计灵感':'Bento grid examples');
   await expect(page.locator('.collection-criteria')).toContainText(prefix?'收录标准：':'What is included: Pages that use a bento grid');
   await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute('href',/[^h]\/collections\/bento-grid-layouts$/);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
@@ -2176,6 +2176,10 @@ test('a ready decision topic renders its approaches, examples, table and copyabl
   expect(await page.locator('.topic-feed .collection-cover img').count()).toBe(0);
   expect(await page.locator('.topic-feed svg[aria-label^="我们画的"]').count()).toBe(6);
   await expect(page.locator('.topic-table tbody tr')).toHaveCount(6);await expect(page.locator('.topic-table')).toContainText('Search feature');
+  // More entries than the six, one line each, and the questions people ask (2026-12-30).
+  expect(await page.locator('.topic-also li').count()).toBeGreaterThanOrEqual(6);await expect(page.locator('.collection-faq h3')).toHaveCount(4);
+  // On a phone each of their links is a 44px target.
+  if(width<650)expect((await page.locator('.topic-also a').first().boundingBox()).height).toBeGreaterThanOrEqual(44);
   await expect(page.locator('.topic-guides a')).toHaveCount(3);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',/\/zh\/collections\/saas-pricing-page-examples$/);
   await expect(page.locator('.collection-channels a[href$="saas-pricing-page-examples"]')).toHaveCount(0);

@@ -29,6 +29,26 @@ test('every collection filters on real facet values and has both languages', () 
   assert.equal(new Set(collections.map(c => c.slug)).size, collections.length);
 });
 
+// SEO batch 1 (2026-12-30): the six collections with a longer text. Their links, questions, groups and descriptions against the real library.
+test('a collection guide names only works its page shows, in each language, and links only pages that exist', async () => {
+  const { guides, plain, groupWorksBy } = await importTs(path.join(here, '../src/collection-guides.ts')), { width: textWidth } = await importTs(path.join(here, '../src/title-width.ts'));
+  const { loadReferences } = await import('./prerender.mjs'), { readFacets } = await import('./reference-facets.mjs'), all = readFacets(), references = loadReferences();
+  const { guides: written } = await importTs(path.join(here, '../src/guides-content.ts')), { docsArticles } = await importTs(path.join(here, '../src/docs-articles.ts')), { topics } = await importTs(path.join(here, '../src/topics.ts'));
+  const routes = new Set([...[...written, ...docsArticles].map(g => `${g.base ?? '/guides'}/${g.slug}`), ...collections.map(c => `/collections/${c.slug}`), ...topics.map(x => `/collections/${x.slug}`)]);
+  const shown = { zh: visibleCollections(all, references, false), en: visibleCollections(all, references.filter(r => r.translations?.en?.status !== 'draft'), false) };
+  const asked = [...Object.entries(guides).map(([slug, g]) => [slug, g, [g.more, ...g.faq.map(f => f[1])]]), ...topics.map(x => [x.slug, x, [x.alsoNote, ...x.faq.map(f => f[1])]])];
+  assert.equal(Object.keys(guides).length, 6);
+  for (const [slug, g, texts] of asked) for (const lang of ['zh', 'en']) { const at = `${slug} ${lang}`;
+    assert.ok(g.faq.length >= 3 && g.faq.length <= 4, at); assert.match(g.updatedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(textWidth(g.description[lang]) <= 155, `${at}: description ${textWidth(g.description[lang])}`);
+    const own = shown[lang].find(c => c.slug === slug); if (!topics.some(x => x.slug === slug)) assert.ok(own, at);
+    for (const text of texts) { for (const [, , to] of text[lang].matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) assert.ok(to.startsWith('/') ? routes.has(to) : own?.items.includes(to), `${at}: ${to}`); assert.doesNotMatch(plain(text[lang]), /\]\(/, at); } }
+  // Every named work of a group is in the collection, and every member hangs in exactly one group.
+  for (const [slug, g] of Object.entries(guides)) if (g.groups) for (const lang of ['zh', 'en']) { const items = shown[lang].find(c => c.slug === slug).items, whole = shown.zh.find(c => c.slug === slug).items;
+    for (const x of g.groups) for (const id of x.ids ?? []) assert.ok(whole.includes(id), `${slug}: ${id}`);
+    assert.deepEqual(groupWorksBy(g.groups, items, all).flatMap(x => x.ids).sort(), [...items].sort(), `${slug} ${lang}`); }
+});
+
 test('production publishes a collection only with enough reviewed members, and lists only those', () => {
   assert.deepEqual(collectionState(dark, facets(2), rows).members, ids.slice(0, 6));
   assert.equal(visibleCollections(facets(minimumReviewed - 1), rows, false).length, 0);

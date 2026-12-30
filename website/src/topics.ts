@@ -25,22 +25,26 @@ export type Topic = {
   slug: string; status: 'draft' | 'ready'; translations?: Translations; keywords: string[];
   // Every example must be a reviewed library entry matching these facets, so the topic cannot drift from its subject.
   where: Partial<Record<FacetName, string>>;
-  // `subject` is what the browser title counts: "6 SaaS pricing page examples" (collections.ts examplesTitle).
-  short: Copy; subject: Copy; title: Copy; intent: Copy; intro: Copy;
+  // `metaTitle` is the browser title without the site name, `description` the hand-written meta description, `updatedAt` the sitemap's date.
+  short: Copy; metaTitle: Copy; description: Copy; updatedAt: string; title: Copy; intent: Copy; intro: Copy;
   approaches: Approach[]; examples: TopicExample[]; comparison: Comparison; brief: Copy; guides: string[];
+  // `also`: further entries of the same facets, one line each, without a diagram or a table row. In `alsoNote` and `faq`, [name](/path) is a
+  // link; the prerender writes `faq` as FAQPage data.
+  also: { id: string; line: Copy }[]; alsoNote: Copy; faq: [Copy, Copy][];
 };
 export const topicRules = { minimumExamples: 5, minimumApproaches: 3 };
-const enDraft: Translations = { en: { status: 'draft' } };
 // The date the observations and diagrams were last checked against the live pricing pages.
 const checked = '2026-12-10';
 
 export const topics: Topic[] = [
-  { slug: 'saas-pricing-page-examples', status: 'ready', translations: enDraft, where: { pageTypes: 'pricing' },
+  { slug: 'saas-pricing-page-examples', status: 'ready', where: { pageTypes: 'pricing' },
     keywords: ['saas pricing page examples', 'saas pricing page', 'pricing page examples', 'pricing page design', 'pricing page inspiration', 'SaaS 定价页', '定价页设计', '定价页案例', '价格页设计'],
-    short: { zh: 'SaaS 定价页', en: 'SaaS pricing pages' }, subject: { zh: 'SaaS 定价页', en: 'SaaS pricing page' },
+    short: { zh: 'SaaS 定价页', en: 'SaaS pricing pages' }, updatedAt: '2026-12-30',
+    metaTitle: { zh: 'SaaS 定价页怎么做：四种信息结构对比', en: 'SaaS pricing page examples: 4 structures' },
+    description: { zh: 'SaaS 定价页的四种信息结构：并排、分组、按席位、对比表。六个真实案例写明什么时候用，附对比表和可复制的需求。', en: 'Four ways to structure a SaaS pricing page, compared on six real examples: when to use each, how limits are shown, and a brief to copy.' },
     title: { zh: 'SaaS 定价页怎么做：四种信息结构和六个真实案例', en: 'SaaS pricing page examples: four information structures, six real pages' },
     intent: { zh: '帮你决定定价页用哪种信息结构：方案并排、先分组再选档、按席位拆价格，还是以对比表为主。', en: 'Helps you decide which information structure your pricing page uses: plans side by side, groups before tiers, prices split by seat, or a table-first page.' },
-    intro: { zh: '定价页要决定的不是好不好看，而是访客要走几步才能找到适合自己的那一档，以及价格和用量限制在哪里第一次出现。这一页把六个产品自己的定价页按信息结构分成四种做法，每个案例写明什么时候用、什么时候别用，再给一段可以直接交给 agent 的需求。', en: 'The decision on a pricing page is not whether it looks good but how many steps a visitor takes to find their plan, and where price and usage limits first appear. This page sorts six products’ own pricing pages into four information structures, says when to use and when to avoid each, and ends with a brief you can hand straight to an agent.' },
+    intro: { zh: 'SaaS 定价页要决定的不是好不好看，而是访客要走几步才能找到适合自己的那一档，以及价格和用量限制在哪里第一次出现。这一页把六个产品自己的定价页按信息结构分成四种做法，每个案例写明什么时候用、什么时候别用，再给一段可以直接交给 agent 的需求。', en: 'The decision on a SaaS pricing page is not whether it looks good but how many steps a visitor takes to find their plan, and where price and usage limits first appear. This page sorts six products’ own pricing pages into four information structures, says when to use and when to avoid each, and ends with a brief you can hand straight to an agent.' },
     approaches: [
       { id: 'plan-columns', name: { zh: '方案并排', en: 'Plans side by side' }, summary: { zh: '三到四个方案横排，一个推荐档用按钮或底色标出来，下面接一张对比表。', en: 'Three or four plans in a row, one recommended tier marked by its button or tint, a comparison table below.' } },
       { id: 'nested-tiers', name: { zh: '先选组，再选档', en: 'Group first, then tier' }, summary: { zh: '顶层只留少数几个选择，子档位收进卡片里的小开关，或按用途分成两组底色。', en: 'Only a few choices at the top level; sub-tiers go into a small switch inside a card, or plans split into two tinted groups by purpose.' } },
@@ -90,7 +94,7 @@ export const topics: Topic[] = [
           alt: { zh: '我们画的 Vercel 定价页结构示意图：没有计费开关，三列方案拼在一个框里，Pro 标「Popular」、按钮实心，Enterprise 是定制价；对比表表头吸顶，左边是搜索功能的输入框，表格按产品分组。', en: 'Our diagram of the Vercel pricing page structure: no billing toggle, three plan columns joined in one frame, Pro marked “Popular” with a solid button, Enterprise priced as custom; a comparison table with a sticky header holding a feature search field on the left, grouped by product.' } } },
     ],
     comparison: {
-      note: { zh: '下表是我们 2026-12-10 在桌面宽度重新打开这些页面时记下的设计观察（第一次记录是 2026-12-02），不是转化率或效果结论。价格和文案会变，以原页为准。', en: 'These are design observations we noted when we reopened the pages at desktop width on 2026-12-10 (first recorded on 2026-12-02), not conversion or performance claims. Prices and wording change; the live page is the authority.' },
+      note: { zh: '下表是我们 2026-12-10 在桌面宽度重新打开这些页面时记下的设计观察（第一次记录是 2026-12-02），不是转化率或效果结论。2026-12-30 又打开了其中五个（没有重看 Raycast），结构没变，只有 Vercel 的 Pro 卡片上当天挂的是节日优惠，不是「Popular」。价格和文案会变，以原页为准。', en: 'These are design observations we noted when we reopened the pages at desktop width on 2026-12-10 (first recorded on 2026-12-02), not conversion or performance claims. On 2026-12-30 we opened five of them again (all but Raycast): the structures had not changed, only Vercel’s Pro card carried a holiday offer that day instead of “Popular”. Prices and wording change; the live page is the authority.' },
       columns: [
         { key: 'price', label: { zh: '价格怎么出现', en: 'How price appears' } },
         { key: 'tiers', label: { zh: '档位怎么区分', en: 'How tiers differ' } },
@@ -131,7 +135,24 @@ export const topics: Topic[] = [
       ],
     },
     brief: { zh: '保留现在的方案、价格和功能清单，一个字都不改。做三个信息结构不同的定价页方向：A 方案并排，只标一个推荐档；B 先按用途分组，再在组里选档；C 以能搜索、按产品分组的对比表为主。每个方向写清楚两件事：价格和用量限制分别在哪里第一次出现；访客从进入页面到找到适合自己的方案要几步。最后用同三种访客（个人试用、五人团队、按用量付费的大客户）比较三个方向各需要几步。', en: 'Keep the current plans, prices and feature list exactly as they are. Make three pricing page directions with different information structures: A, plans side by side with one recommended tier; B, plans grouped by purpose first, then a tier within the group; C, a searchable comparison table grouped by product. For each direction, state where price and usage limits first appear, and how many steps a visitor takes from landing to finding the right plan. Then compare the three directions on the same three visitors (a solo trial, a five-person team, a large usage-based customer): how many steps each needs.' },
-    guides: ['/guides/write-a-design-brief-for-ai', '/guides/compare-design-directions', '/docs/check-a-design-reference-is-still-true'] },
+    guides: ['/guides/write-a-design-brief-for-ai', '/guides/compare-design-directions', '/docs/check-a-design-reference-is-still-true'],
+    alsoNote: { zh: '下面这些没有画结构图，也没有进对比表，只写一句值得看的地方。带封面和筛选的完整列表在[SaaS 定价页设计灵感](/collections/pricing-pages)。', en: 'These have no diagram and no row in the table, only one line on what to look at. The full list with covers is in [SaaS pricing page examples](/collections/pricing-pages).' },
+    also: [
+      { id: 'supabase-pricing', line: { zh: '四档方案共用一个细线框，下面接一个算力计算器，把订阅费、算力费和抵扣额逐行列成一张月账单。', en: 'Four plans share one thin frame, followed by a compute calculator that lists subscription, compute and credits as a monthly bill.' } },
+      { id: 'clerk-pricing', line: { zh: '月付年付开关放在 Pro 和 Business 卡片里，超额单价就写在对应额度下面，阶梯折扣收进链接。', en: 'Monthly and annual switches sit inside the Pro and Business cards; the overage price is right under each limit, with volume tiers behind a link.' } },
+      { id: 'planetscale-pricing', line: { zh: '没有方案卡，整页是一张配置单：选区域、引擎和规格，最后一行给出每月估算。', en: 'No plan cards: the page is an order form. Pick region, engine and size, and the last row gives a monthly estimate.' } },
+      { id: 'neon-pricing', line: { zh: '按量计费的两档旁边写着估算月费，用“副业项目”这样的下拉选项说明估算的前提。', en: 'The two usage-based plans show an estimated monthly cost, with a dropdown such as “Side project or MVP” stating what it assumes.' } },
+      { id: 'stripe-pricing', line: { zh: '每个产品一行，价格固定在右侧浅底栏里：数字加粗，单位另起一行，细则放进链接。', en: 'One row per product with the fee fixed in a tinted right column: bold number, unit on its own line, fine print behind a link.' } },
+      { id: 'dub-pricing', line: { zh: '一条付款额滑杆横穿三档方案，额度不够的那一档整栏变淡。', en: 'One payout slider runs across all three plans, and a plan too small for the amount fades.' } },
+      { id: 'workos-pricing', line: { zh: '每个产品各有一个计算器，滑杆刻度正好落在降价的数量上，单价表放在旁边。', en: 'Each product has its own calculator; slider ticks fall where the unit price drops, with the rate table beside it.' } },
+      { id: 'posthog-pricing', line: { zh: '两张卡按先后编号：先免费用，碰到上限再加银行卡，中间写明触发条件。', en: 'Two numbered cards in order: start free, then add a card when you hit a limit, with the trigger written between them.' } },
+    ],
+    faq: [
+      [{ zh: '四种结构该选哪一种？', en: 'Which of the four structures should I choose?' }, { zh: '看访客最难回答的问题是什么。「哪一档适合我」用方案并排；「我属于哪一类」先分组；「我的团队要付多少」按席位拆；「某个额度是多少」以对比表为主。', en: 'Look at the question visitors find hardest. “Which plan fits me?” suits plans side by side; “which kind of customer am I?” suits groups first; “what will my team pay?” suits prices by seat; “what is the limit on this?” suits a table-first page.' }],
+      [{ zh: '一定要标出推荐档吗？', en: 'Do I need to highlight a recommended plan?' }, { zh: '只有你真能说出它适合谁时才标，而且只标一个。这六个页面里，Linear 只靠一个实心按钮，Attio 加了描边、标签和整列底色，分量差很多。没有推荐理由时，四档一样重也可以。', en: 'Only when you can say who it is for, and only one. Among these six pages Linear uses a single solid button, while Attio adds an outline, a badge and a tinted column, which is far louder. With no reason to recommend one, four equal plans are fine.' }],
+      [{ zh: '免费版和企业版放在哪里？', en: 'Where do the free and enterprise plans go?' }, { zh: '免费版放在第一列，六个页面都是这样。企业版没有公开价格时，写明是定制价，可以放最后一列，也可以像 Raycast 那样单独放一条，把主要位置留给能直接购买的方案。', en: 'Free goes in the first column, as on all six pages. When enterprise has no public price, say it is custom; it can take the last column or, as Raycast does, a strip of its own, leaving the main space to plans people can buy at once.' }],
+      [{ zh: '每个定价页都需要对比表吗？', en: 'Does every pricing page need a comparison table?' }, { zh: '不需要。方案卡上的清单就能说清差别时，表格只会重复。有几十行功能、或者各档额度不同时再加，并让表头吸顶、按功能分组。', en: 'No. If the list on each card already explains the difference, a table only repeats it. Add one when there are dozens of features or different limits per plan, and give it a sticky header and groups.' }],
+    ] },
 ];
 
 // What the gate checks against: the published library ids, their facets, whether each has a picture to show, and the site's routes.
@@ -156,6 +177,9 @@ export function topicGate(t: Topic, { ids, facets, hasCover, routes }: TopicCont
     if (!row) problems.push(`comparison has no row for ${id}`); else for (const col of c.columns) if (!filled(row.cells[col.key])) problems.push(`comparison ${id}.${col.key} is empty`); }
   for (const r of c?.rows ?? []) if (!valid.includes(r.id)) problems.push(`comparison row ${r.id} is not a valid example`);
   if (!filled(t.brief)) problems.push('brief is missing');
+  const listed = new Set<string>();
+  for (const e of t.also) { if (listed.has(e.id) || seen.has(e.id) || !ids.has(e.id) || !facets[e.id] || !matches(t, facets[e.id]) || !filled(e.line)) problems.push(`also ${e.id}: listed twice, unpublished, off-topic or without a line`); listed.add(e.id); }
+  if (![t.metaTitle, t.description, t.alsoNote, ...t.faq.flat()].every(filled) || t.faq.length < 3) problems.push('browser title, description, note or questions missing');
   for (const g of t.guides) if (!routes.has(g)) problems.push(`guide link ${g} does not resolve`);
   return { ok: problems.length === 0, valid, approaches, problems };
 }
