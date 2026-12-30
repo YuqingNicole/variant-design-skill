@@ -1410,7 +1410,11 @@ test('covers, posters and avatars are our own files, on the home, a detail, a co
     const srcs = await page.locator('main img, main video[poster]').evaluateAll(els => els.flatMap(e => e.tagName === 'VIDEO' ? [e.getAttribute('poster')] : [e.getAttribute('src'), ...(e.getAttribute('srcset') ?? '').split(', ').filter(Boolean).map(s => s.split(' ')[0])]));
     expect(srcs.filter(s => s.startsWith('/covers/')).length, route).toBeGreaterThan(0);
     // One at a time: a page now names over a hundred files, and a CI runner refused some when all were decoded at once.
-    const broken = await page.evaluate(async srcs => { const bad = []; for (const src of new Set(srcs.filter(s => s.startsWith('/covers/')))) { const i = new Image(); i.src = src; try { await i.decode(); if (!i.naturalWidth) bad.push(src); } catch { bad.push(src); } } return bad; }, srcs);
+    const broken = await page.evaluate(async srcs => { const bad = []; for (const src of new Set(srcs.filter(s => s.startsWith('/covers/')))) {
+      // The runner still refuses a run of them now and then (2026-12-30, files that load everywhere else), so a refused one is asked for twice more. A missing or damaged file fails all three.
+      let ok = false; for (let tries = 0; tries < 3 && !ok; tries++) { if (tries) await new Promise(r => setTimeout(r, 500)); const i = new Image(); i.src = src; try { await i.decode(); ok = i.naturalWidth > 0; } catch {} }
+      if (!ok) bad.push(`${src} ${(await fetch(src)).status}`);
+    } return bad; }, srcs);
     expect(broken, route).toEqual([]);
   }
   expect(pictures.filter(u => /_vercel\/image|twimg\.com/.test(u))).toEqual([]);
