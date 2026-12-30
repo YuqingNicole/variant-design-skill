@@ -2178,6 +2178,8 @@ test('a ready decision topic renders its approaches, examples, table and copyabl
   await expect(page.locator('.topic-table tbody tr')).toHaveCount(6);await expect(page.locator('.topic-table')).toContainText('Search feature');
   // More entries than the six, one line each, and the questions people ask (2026-12-30).
   expect(await page.locator('.topic-also li').count()).toBeGreaterThanOrEqual(6);await expect(page.locator('.collection-faq h3')).toHaveCount(4);
+  // On a phone each of their links is a 44px target.
+  if(width<650)expect((await page.locator('.topic-also a').first().boundingBox()).height).toBeGreaterThanOrEqual(44);
   await expect(page.locator('.topic-guides a')).toHaveCount(3);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href',/\/zh\/collections\/saas-pricing-page-examples$/);
   await expect(page.locator('.collection-channels a[href$="saas-pricing-page-examples"]')).toHaveCount(0);
