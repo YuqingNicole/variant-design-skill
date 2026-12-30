@@ -15,24 +15,25 @@ import { openChoices } from './choices';
 import { showCases } from './case-visibility';
 // The Videos links are drawn for the signed-in owner only.
 import { useVideos } from './videos-access';
+import { libraryFile } from './library-files';
 const repo='https://github.com/YuqingNicole/variant-design-skill';
 declare const __BUILD_YEAR__: number;
 const year=typeof __BUILD_YEAR__==='undefined'?2026:__BUILD_YEAR__;
 const m={nav:{zh:'主导航',en:'Main navigation'},references:{zh:'灵感',en:'Inspiration'},practice:{zh:'视频',en:'Videos'},cases:{zh:'A/B/C 案例',en:'A/B/C cases'},skills:{zh:'技能',en:'Skills'},about:{zh:'关于技能',en:'About the skill'},pricing:{zh:'价格',en:'Pricing'},start:{zh:'开始使用',en:'Get started'},browse:{zh:'浏览',en:'Browse'},navCases:{zh:'案例',en:'Cases'},navSubmit:{zh:'投稿',en:'Submit'},resources:{zh:'资源',en:'Resources'},skill:{zh:'Variant Design 技能',en:'Variant Design skill'},site:{zh:'本站',en:'This site'},footerHeadline:{zh:'好方向，始于更好的参考。',en:'A better direction starts with a better reference.'},footerBody:{zh:'从真实作品中发现线索，再把它们变成自己的设计方向。',en:'Find a spark in real work, then make it your own direction.'},footerAction:{zh:'浏览设计灵感',en:'Explore inspiration'},
  switchLabel:{zh:'切换到英文',en:'Switch to Chinese'},switchText:{zh:'EN',en:'中文'},inspiration:{zh:'灵感参考',en:'Inspiration'},collections:{zh:'设计合集',en:'Design collections'},submit:{zh:'投稿与授权',en:'Submissions'},sponsor:{zh:'赞助',en:'Sponsor'},privacy:{zh:'隐私说明',en:'Privacy'},rss:{zh:'订阅 RSS',en:'RSS feed'},docs:{zh:'文档',en:'Docs'},guides:{zh:'指南',en:'Guides'},changelog:{zh:'更新记录',en:'Changelog'},lab:{zh:'实验室',en:'Lab'},pitch:{zh:'为用 AI 和 Claude Code 做设计的人，挑选网站和设计灵感。',en:'Hand-picked websites and design for people who design with AI and Claude Code.'},choices:{zh:'Cookie 设置',en:'Cookie settings'},legal:{zh:'版权与站务',en:'Copyright and site'}} satisfies Record<string,Localized>;
 // Site-wide search (GlobalSearch.tsx): a button in every page's header, ⌘K / Ctrl+K anywhere, and / where the page has no search
-// field of its own in view (the home's feed field keeps /). The dialog and its index load the first time it opens; a pointer or
-// focus on the button starts that fetch early.
+// field of its own in view (the home's feed field keeps /). The dialog and the small part of its index load the first time it opens, side by
+// side; a pointer or focus on the button starts that fetch early. The notes wait until the dialog is open (global-search-index.ts).
 const searchCopy={label:{zh:'搜索',en:'Search'},name:{zh:'搜索全站',en:'Search the site'}} satisfies Record<string,Localized>;
 function SearchButton({language}:{language:Language}){
  const [Dialog,setDialog]=useState<null|typeof import('./GlobalSearch').GlobalSearch>(null),[open,setOpen]=useState(false),[keys,setKeys]=useState('⌘K');
- const load=()=>import('./GlobalSearch').then(mod=>{void mod.loadSearchIndex().catch(()=>{});setDialog(()=>mod.GlobalSearch)});
+ const load=()=>{libraryFile(language,'search/names').catch(()=>{});return import('./GlobalSearch').then(mod=>setDialog(()=>mod.GlobalSearch))};
  const show=()=>load().then(()=>setOpen(true),()=>{});
  useEffect(()=>{if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent))setKeys('Ctrl K');
   const onKey=(e:KeyboardEvent)=>{const k=e.key.toLowerCase(),typing=e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable],dialog[open],[role=dialog]');
    if((e.metaKey||e.ctrlKey)&&!e.altKey&&k==='k'){e.preventDefault();show();return}
    if(k==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!typing&&!e.defaultPrevented&&![...document.querySelectorAll<HTMLElement>('input[type=search]')].some(i=>i.offsetParent)){e.preventDefault();show()}};
-  addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[]);
+  addEventListener('keydown',onKey);return()=>removeEventListener('keydown',onKey)},[language]);// the workbench switches language in place
  return <><button type="button" className="site-search" aria-haspopup="dialog" aria-label={t(searchCopy.name,language)} aria-keyshortcuts="Meta+K Control+K" onClick={show} onPointerEnter={()=>void load().catch(()=>{})} onFocus={()=>void load().catch(()=>{})}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5"/></svg><span className="site-search-label" aria-hidden="true">{t(searchCopy.label,language)}</span><kbd aria-hidden="true">{keys}</kbd></button>{open&&Dialog&&<Dialog language={language} onClose={()=>setOpen(false)}/>}</>;
 }
 export function SiteHeader({language,onLanguage,inspirationCategory}:{language:Language;onLanguage?:()=>void;inspirationCategory?:string;page?:'home'|'pricing'|'library'|'inspiration'}){

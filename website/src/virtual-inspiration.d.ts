@@ -15,12 +15,11 @@ declare module 'virtual:inspiration/initial' { export const items: SplitPart['it
 // `view` is '' for the home or a section's id; null for a view that has no first batch.
 declare module 'virtual:inspiration/cards' { export const loadCards: (locale: string, view?: string) => Promise<(SplitPart & { summary: import('./reference-library').Summary | null }) | null>; }
 declare module 'virtual:inspiration/files' { export const base: string; }
-declare module 'virtual:inspiration/loader' { export const loadSection: (id: string) => Promise<SplitPart>; }
 // What only the owner gets (src/videos-access.ts): the Videos rows, records and search entries with their places in the file order (`at`),
 // and the quick-jump sections and collection links counted over the whole library.
 declare module 'virtual:inspiration/videos' {
   export const at: number[]; export const index: SplitRow[]; export const items: SplitPart['items']; export const previews: SplitPart['previews']; export const media: SplitPart['media'];
-  export const docs: import('./global-search').SearchDoc[]; export const jump: Record<import('./i18n/locales').Locale, import('./quick-jump').JumpSection[]>;
+  export const docs: Record<import('./i18n/locales').Locale, import('./global-search').SearchDoc[]>; export const jump: Record<import('./i18n/locales').Locale, import('./quick-jump').JumpSection[]>;
   export const memberships: Record<import('./i18n/locales').Locale, import('./collection-links').Memberships>;
   export const collectionIndex: CollectionIndex;
 }
@@ -30,5 +29,4 @@ type CollectionIndex = { records: Record<string, import('./reference-library').C
 declare module 'virtual:inspiration/collection-index' { export const index: CollectionIndex; }
 // Null in the browser: a reference's collections come with its file.
 declare module 'virtual:inspiration/collections' { export const memberships: Record<import('./i18n/locales').Locale, import('./collection-links').Memberships> | null; }
-declare module 'virtual:inspiration/search' { export const docs: import('./global-search').SearchDoc[]; export const filters: import('./global-search').FilterDoc[]; export const collections: import('./global-search').GuideDoc[]; }
 declare module 'virtual:inspiration/jump' { export const sections: Record<import('./i18n/locales').Locale, import('./quick-jump').JumpSection[]>; }

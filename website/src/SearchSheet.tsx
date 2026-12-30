@@ -10,7 +10,8 @@ import { t, type Localized } from './i18n/localized';
 import { localePath } from './i18n/locale-route';
 import { showDrafts } from './i18n/translations';
 import type { Locale } from './i18n/locales';
-import { referencesFor, loadedReferences } from './reference-library';
+import { referencesFor } from './reference-library';
+import { loadNames } from './global-search-index';
 import { logSearch, topSearches, type Trending } from './search-stats';
 import { guessFromHistory, inLibrary } from './search-suggest';
 import { localHistoryKey as historyKey, useSearchHistory } from './search-history';
@@ -64,9 +65,9 @@ export function SearchSheet({ language, query, topics, onSearch, onTopic, onClos
   const [trending, setTrending] = useState<Trending[]>([]);
   useEffect(() => {
     let live = true;
-    // The fields the feed's search matches (InspirationPage `text`): rows give name and tag, loaded records the rest.
-    const texts = [...rows.flatMap(r => [r.name, r.tag]), ...loadedReferences().flatMap(r => [r.name, r.tag, r.publisher, ...Object.values(r.focus), ...Object.values(r.application)])];
-    topSearches().then(list => { if (live) setTrending(list.filter(x => inLibrary(x.term, texts)).slice(0, 10)); });
+    // The fields a search looks through first; the same file answers it, so opening the sheet fetches it ahead. Without it, names and tags.
+    const texts = loadNames(language).then(i => i.docs.flatMap(d => [d.n, d.t, d.p ?? '', ...(d.by ?? []), ...(d.fc ?? []).flat()]), () => rows.flatMap(r => [r.name, r.tag]));
+    Promise.all([topSearches(), texts]).then(([list, known]) => { if (live) setTrending(list.filter(x => inLibrary(x.term, known)).slice(0, 10)); });
     return () => { live = false; };
   }, []);
   // A modal: focus starts in the field, Tab and Shift+Tab wrap inside the sheet, Escape closes it, and focus returns to what
