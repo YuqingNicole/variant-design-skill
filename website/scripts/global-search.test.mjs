@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { readLibrary, searchIndex } from './inspiration-split.mjs';
+import { publicItems, publicSplit, readLibrary, searchFiles, searchIndex } from './inspiration-split.mjs';
 
 const src = new URL('../src/', import.meta.url).pathname;
 const g = await importTs(src + 'global-search.ts');
-const { sectionOf } = await importTs(src + 'inspiration-sections.ts');
+const { sectionOf, pageOf } = await importTs(src + 'inspiration-sections.ts');
 const { guides } = await importTs(src + 'guides-content.ts');
 const { docsArticles } = await importTs(src + 'docs-articles.ts');
-const library = readLibrary(), docs = await searchIndex(library.items, sectionOf), guideDocs = [...guides, ...docsArticles].map(g.guideDoc);
+const library = readLibrary(), index = Object.fromEntries(await Promise.all(['zh', 'en'].map(async l => [l, { docs: await searchIndex(library.items, sectionOf, l), guides: [...guides, ...docsArticles].map(x => g.guideDoc(x, l)) }]))), docs = index.zh.docs, cjk = /[㐀-鿿]/;
+const files = await searchFiles(publicSplit(library, sectionOf), { facets: library.facets, showDrafts: true, sectionOf, pageOf }), later = (all, l) => [...all].filter(([name]) => name.startsWith(`${l}/search/`) && !name.endsWith('/names.json')).map(([, text]) => text);
+const read = (all, l) => { const part = name => JSON.parse(all.get(`${l}/search/${name}.json`)), names = g.readNames(part('names')); return { names, full: g.addNotes(names, Object.fromEntries([...new Set(names.docs.map(d => d.s))].map(s => [s, part(`notes-${s}`)])), part('articles')) }; };
 const ids = (hits) => hits.map(h => h.item.id ?? h.item.href);
 
 test('a query splits at spaces, punctuation and every switch between Chinese and Latin text', () => {
@@ -29,10 +31,10 @@ test('Chinese matches by substring, and a longer Chinese word by most of its cha
 
 const doc = (id, extra) => ({ id, n: id, s: 'web', t: 'SaaS', ...extra });
 const fixture = [
-  doc('Acme Pricing', { p: 'Acme', pl: 'acme.com', fc: [['定价页', 'Pricing page'], ['深色', 'Dark']], d: { zh: '三列价格表', en: 'Three price columns' } }),
-  doc('Night Shift', { t: 'Motion', s: 'design-motion', by: ['Mia Chen', '@miachen'], pl: 'X Twitter', x: 'A dark toggle that morphs', d: { zh: '深色开关的变形动效', en: 'A dark toggle morphing' } }),
-  doc('Pricing', { dr: ['en'], d: { zh: '草稿', en: 'Draft' } }),
-  doc('Kite', { d: { zh: '风筝', en: 'A kite' }, pl: 'xkcd.com' }),
+  doc('Acme Pricing', { p: 'Acme', pl: 'acme.com', fc: [['定价页', 'Pricing page'], ['深色', 'Dark']], d: 'Three price columns 三列价格表' }),
+  doc('Night Shift', { t: 'Motion', s: 'design-motion', by: ['Mia Chen', '@miachen'], pl: 'X Twitter', x: 'A dark toggle that morphs', d: 'A dark toggle morphing 深色开关的变形动效' }),
+  doc('Pricing', { d: 'Plain' }),
+  doc('Kite', { d: 'A kite', pl: 'xkcd.com' }),
 ];
 test('every word must match; the name counts most, then maker and tag, then platform and facets, then notes', () => {
   assert.deepEqual(ids(g.searchReferences(fixture, 'pricing')), ['Pricing', 'Acme Pricing'], 'an exact name first');
@@ -44,10 +46,8 @@ test('every word must match; the name counts most, then maker and tag, then plat
   assert.deepEqual(ids(g.searchReferences(fixture, 'dark nothing-here')), []);
   assert.deepEqual(ids(g.searchReferences(fixture, '')), []);
 });
-test('one Latin letter only matches the start of a name, tag or maker; drafts stay out where drafts are hidden', () => {
+test('one Latin letter only matches the start of a name, tag or maker', () => {
   assert.deepEqual(ids(g.searchReferences(fixture, 'k')), ['Kite'], 'not xkcd.com, not "dark"');
-  assert.deepEqual(ids(g.searchReferences(fixture, 'pricing', { locale: 'en', drafts: false })), ['Acme Pricing']);
-  assert.deepEqual(ids(g.searchReferences(fixture, 'pricing', { locale: 'zh', drafts: false })), ['Pricing', 'Acme Pricing']);
 });
 
 test('groups follow their best result, keep their full count, and show at most the limit', () => {
@@ -78,22 +78,73 @@ test('every reference has one search record with its name, section and platform;
   }
 });
 
-test('the real library and guides answer in both languages', () => {
-  const first = (q) => ids(g.searchReferences(docs, q))[0];
-  assert.equal(first('Linear'), 'linear');
+test('the real library and guides answer in each language', () => {
+  for (const l of ['zh', 'en']) assert.equal(ids(g.searchReferences(index[l].docs, 'Linear'))[0], 'linear');
   const post = library.items.find(r => r.post?.handle);
   assert.ok(ids(g.searchReferences(docs, '@' + post.post.handle)).includes(post.id), 'a post by its handle');
   const tagged = library.items.find(r => /[一-鿿]{2}/.test(r.application?.zh ?? ''));
   const phrase = tagged.application.zh.match(/[一-鿿]{2,4}/)[0];
   assert.ok(ids(g.searchReferences(docs, phrase)).includes(tagged.id), `notes in Chinese: ${phrase}`);
   const undo = '/guides/undo-ai-design-changes';
-  assert.ok(ids(g.searchGuides(guideDocs, '撤回')).includes(undo));
-  assert.ok(ids(g.searchGuides(guideDocs, 'undo snapshot')).includes(undo));
-  assert.ok(guideDocs.every(d => /^\/(guides|docs)\/[a-z0-9-]+$/.test(d.href)));
+  assert.ok(ids(g.searchGuides(index.zh.guides, '撤回')).includes(undo));
+  assert.ok(ids(g.searchGuides(index.en.guides, 'undo snapshot')).includes(undo));
+  assert.ok(index.zh.guides.every(d => /^\/(guides|docs)\/[a-z0-9-]+$/.test(d.href)));
 });
 
-// The index loads only when the search dialog opens, but it is fetched whole; keep a record small as the library grows.
-test('the search index stays under 700 bytes gzipped per reference', () => {
-  const bytes = zlib.gzipSync(JSON.stringify(docs)).length;
-  assert.ok(bytes / docs.length < 700, `${Math.round(bytes / docs.length)} bytes per reference`);
+// Audit item M3 (2026-12-30): the index comes as files per language, the names first. The names must stay small, because the first results wait for
+// them; the line allows for a library that grows by a row per reference, and was 35.8 KB on the day.
+const kb = value => zlib.gzipSync(value).length / 1024;
+test('the names of the search index stay small in each language, and the notes under 340 bytes gzipped per reference', () => {
+  const n = publicItems(library.items).length;
+  for (const l of ['zh', 'en']) {
+    const names = kb(files.get(`${l}/search/names.json`)), notes = later(files, l).reduce((sum, text) => sum + kb(text), 0), line = 4.5 + n * .0625;
+    console.log(`search index: ${l} names ${names.toFixed(1)} of ${line.toFixed(1)} KB, notes ${notes.toFixed(1)} KB, ${n} references`);
+    assert.ok(names <= line, `${l} names ${names.toFixed(1)} KB, over ${line.toFixed(1)}`);
+    assert.ok(notes * 1024 / n < 340, `${l} notes ${Math.round(notes * 1024 / n)} bytes per reference`);
+  }
+});
+
+test('the files give back the whole index, and the names alone find a subset of what the whole finds', () => {
+  for (const l of ['zh', 'en']) {
+    const { names, full } = read(files, l), wanted = index[l].docs.filter(d => names.docs.some(x => x.id === d.id));
+    assert.equal(names.docs.length, publicItems(library.items).length);
+    assert.deepEqual(full.docs, JSON.parse(JSON.stringify(wanted))); assert.deepEqual(full.guides, index[l].guides);
+    assert.ok(names.docs.every(d => !('d' in d) && !('a' in d) && !('x' in d))); assert.ok(names.guides.every(x => x.answer === undefined));
+    // A search inside a section adds only that section's notes.
+    const web = g.addNotes(names, { web: JSON.parse(files.get(`${l}/search/notes-web.json`)) }); assert.ok(web.docs.every((d, i) => d.s === 'web' ? d.d === full.docs[i].d : d === names.docs[i])); assert.equal(web.guides, names.guides);
+    assert.ok(full.collections.length > 5 && full.filters.length > 20);
+    for (const q of ['Linear', 'dark', '深色', '定价', 'scroll']) { const all = new Set(ids(g.searchReferences(full.docs, q))), some = ids(g.searchReferences(names.docs, q)); assert.ok(some.every(id => all.has(id)), q); }
+  }
+});
+
+test('a language\'s files hold no text of the other, and in production nothing whose translation is a draft', async () => {
+  const drafts = library.items.filter(r => r.translations?.en?.status === 'draft').map(r => r.id); assert.ok(drafts.length > 0);
+  const prod = await searchFiles(publicSplit(library, sectionOf), { facets: library.facets, showDrafts: false, sectionOf, pageOf });
+  const en = read(prod, 'en').full, zh = read(prod, 'zh').full, notes = Object.fromEntries(['en', 'zh'].map(l => [l, later(prod, l).join('\n')]));
+  assert.ok(drafts.every(id => !en.docs.some(d => d.id === id))); assert.ok(drafts.filter(id => zh.docs.some(d => d.id === id)).length > 0);
+  const byId = new Map(library.items.map(r => [r.id, r])), has = (text, part) => text.includes(JSON.stringify(part).slice(1, -1));
+  for (const [l, other] of [['en', 'zh'], ['zh', 'en']]) for (const d of (l === 'en' ? en : zh).docs) for (const k of ['focus', 'application']) {
+    const r = byId.get(d.id), mine = r[k]?.[l], theirs = r[k]?.[other]; if (!mine || !theirs || mine === theirs || theirs.length < 20) continue;
+    assert.ok(has(notes[l], mine), `${l} ${d.id} ${k}`); assert.ok(!has(notes[l], theirs) && !has(prod.get(`${l}/search/names.json`), theirs), `${l} has the ${other} ${k} of ${d.id}`);
+  }
+  for (const x of en.guides) assert.ok(!cjk.test(x.title), x.href);
+  for (const x of [...guides, ...docsArticles]) { assert.ok(!has(notes.en, x.answer.zh)); assert.ok(!has(notes.zh, x.answer.en)); }
+});
+
+test('what the notes add to a search on screen goes below it: no row found by name moves', () => {
+  const doc = (id, s, extra) => ({ id, n: id, s, t: 'x', ...extra }), names = [doc('dark one', 'web'), doc('two', 'web'), doc('three', 'web'), doc('dark four', 'interface'), ...[5, 6, 7].map(i => doc(`dark ${i}`, 'interface')), doc('nine', 'motion')];
+  const full = names.map(d => ({ ...d, d: 'a dark note' })), groups = (list, limit) => g.groupHits(g.searchReferences(list, 'dark'), d => d.s, limit), key = d => d.id;
+  const flat = (list) => list.map(x => [x.id + (x.rest ? '+' : ''), x.total, x.hits.map(h => h.item.id)]);
+  const shown = groups(names, 3), merged = g.keepShown(shown, groups(full, 3), 3, key);
+  assert.deepEqual(flat(merged).slice(0, shown.length).map(x => [x[0], x[2]]), flat(shown).map(x => [x[0], x[2]]), 'the rows on screen stand as they were');
+  assert.deepEqual(flat(merged).slice(shown.length), [['web+', 3, ['two', 'three']], ['motion', 1, ['nine']]], 'the rest of a group that had room, then the new group');
+  assert.equal(merged.find(x => x.id === 'web' && !x.rest).total, 3);
+  assert.deepEqual(g.keepShown([], groups(full, 3), 3, key), groups(full, 3), 'nothing on screen: ranked as usual');
+  // A group whose rows were all there gets only the count behind "See all".
+  const many = g.keepShown(groups(names, 4), groups([...full, doc('ten', 'interface', { d: 'dark' })], 4), 4, key).find(x => x.id === 'interface' && x.rest);
+  assert.deepEqual([many.total, many.hits.length], [5, 0]);
+});
+
+test('a search in a feed finds the query as typed, in one field', () => {
+  assert.ok(g.holds(fixture[0], ' Price Col')); assert.ok(g.holds(fixture[0], '定价')); assert.ok(g.holds(fixture[1], '@MIACHEN')); assert.ok(!g.holds(fixture[0], 'acme saas')); assert.ok(!g.holds(fixture[0], 'SaaSAcme'));
 });

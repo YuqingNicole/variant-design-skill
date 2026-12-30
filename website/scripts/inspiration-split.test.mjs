@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, searchFiles, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
 
 const { sectionOf, sections, pageOf, activeSections, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
@@ -113,8 +113,8 @@ test('the browser gets cards for the first page and the SSR build the whole libr
     assert.ok((await load('cards')).includes(`import("virtual:inspiration/cards-${l}-${section}")`), section);
     assert.equal(await load(`cards-${l}-${section}`), cardsSource(open.views[section][l], l, homeSummary(open.index, open.views[section][l], sectionOf, r => !pageOf(r), section), false), section);
   }
-  const loader = await load('loader');
-  for (const section of Object.keys(open.sections)) assert.ok(loader.includes(`import("virtual:inspiration/section-${section}")`), section);
+  // No file holds a whole section any more (audit item M3): cards, one reference and the search index each have their own.
+  for (const gone of ['loader', 'search', 'section-web']) await assert.rejects(load(gone), /Unknown module/);
   assert.equal(await load('rows'), indexSource(open.index));
   assert.equal(await load('home'), homeSource(open.index.length, library.topics));
   assert.ok(!(await load('home')).includes(JSON.stringify(open.index.at(-1).id)), 'the browser\'s home module has no index');
@@ -128,18 +128,18 @@ test('the videos are in the owner\'s chunk and nowhere else, and taking them out
   const plugin = inspirationPlugin(), context = { addWatchFile() {} }, load = (name, ssr = false) => plugin.load.call(context, '\0virtual:inspiration/' + name, { ssr });
   const videos = library.items.filter(r => pageOf(r) === 'videos');
   assert.ok(videos.length > 0);
-  for (const name of ['home', 'rows', 'search', 'collections', 'collection-index', 'jump', 'initial', 'cards', 'cards-zh', 'cards-en', 'loader', 'files', ...Object.keys(open.sections).flatMap(k => [`section-${k}`, `cards-zh-${k}`, `cards-en-${k}`])]) for (const ssr of [false, true]) {
+  for (const name of ['home', 'rows', 'collections', 'collection-index', 'jump', 'initial', 'cards', 'cards-zh', 'cards-en', 'files', ...Object.keys(open.sections).flatMap(k => [`cards-zh-${k}`, `cards-en-${k}`])]) for (const ssr of [false, true]) {
     const source = await load(name, ssr); for (const r of videos) assert.ok(!source.includes(JSON.stringify(r.id)), `${name} names ${r.id}`);
-    assert.ok(!source.includes('browse/videos') && !source.includes('section-videos'), name);
+    assert.ok(!source.includes('browse/videos'), name);
   }
-  const files = libraryJson(open, { facets: library.facets, showDrafts: true }), all = [...files.values()].join('\n');
+  const files = new Map([...libraryJson(open, { facets: library.facets, showDrafts: true }), ...await searchFiles(open, { facets: library.facets, showDrafts: true, sectionOf, pageOf })]), all = [...files.values()].join('\n');
   for (const r of videos) { assert.ok(!files.has(`en/${r.id}.json`) && !files.has(`zh/${r.id}.json`)); assert.ok(!all.includes(JSON.stringify(r.id)), r.id); }
   const owner = await import('data:text/javascript,' + encodeURIComponent(await load('videos')));
   assert.deepEqual(owner.items.map(r => r.id), videos.map(r => r.id));
   // The owner's library is the whole one again: rows with their ranks, search entries, wheel and collection links, in file order.
   const back = (list, extra) => { const out = [...list]; extra.forEach((x, i) => out.splice(owner.at[i], 0, x)); return out; }, plain = v => JSON.parse(JSON.stringify(v));
   assert.deepEqual(back(plain(open.index), owner.index), plain(split.index));
-  assert.deepEqual(back(await searchIndex(publicItems(library.items), sectionOf), owner.docs).map(d => d.id), library.items.map(r => r.id));
+  for (const l of Object.keys(cardLocales)) assert.deepEqual(owner.docs[l], plain(await searchIndex(videos, sectionOf, l)));
   assert.deepEqual(owner.jump, plain(await quickJump(split.index, library.facets, true)));
   assert.deepEqual(owner.memberships, plain(collectionMemberships(publishedRows(split.index), library.facets, true)));
   // The home is exactly what it was with them.
@@ -265,18 +265,18 @@ test('the search index lists the published collections, found by title or intro 
   const { visibleCollections } = await importTs(new URL('../src/collections.ts', import.meta.url).pathname), { loadReferences } = await import('./prerender.mjs'), { readFacets } = await import('./reference-facets.mjs');
   const { searchGuides } = await importTs(new URL('../src/global-search.ts', import.meta.url).pathname);
   for (const showDrafts of [false, true]) {
-    const listed = searchCollections(library.items, library.facets, showDrafts);
+    const listed = searchCollections(library.items, library.facets, showDrafts, 'zh');
     assert.deepEqual(listed.map(c => c.href), visibleCollections(readFacets(), loadReferences(), showDrafts).map(c => `/collections/${c.slug}`), `showDrafts ${showDrafts}`);
-    for (const c of listed) assert.ok(c.title.zh && c.title.en && c.answer.zh && c.answer.en, c.href);
+    for (const l of ['zh', 'en']) for (const c of searchCollections(library.items, library.facets, showDrafts, l)) assert.ok(c.title && c.answer, c.href);
   }
-  const all = searchCollections(library.items, library.facets, true), top = (q, locale) => searchGuides(all, q, { locale })[0]?.item.href;
+  const top = (q, locale) => searchGuides(searchCollections(library.items, library.facets, true, locale), q)[0]?.item.href;
   assert.equal(top('定价', 'zh'), '/collections/pricing-pages');
-  assert.equal(top('pricing', 'zh'), '/collections/pricing-pages');
-  // A collection without an English page in production is flagged, so English search leaves it out there too. Pricing has one since 2026-12-27; with its English back in draft it does not.
-  const pricingOf = list => list.find(c => c.href === '/collections/pricing-pages'), englishFinds = list => searchGuides(list, 'pricing', { locale: 'en', drafts: false }).some(h => h.item === pricingOf(list));
-  assert.ok(!pricingOf(all).draft?.length); assert.equal(englishFinds(all), true);
-  const drafted = searchCollections(library.items.map(r => library.facets[r.id]?.pageTypes?.includes('pricing') ? { ...r, translations: { en: { status: 'draft' } } } : r), library.facets, true);
-  assert.deepEqual(pricingOf(drafted).draft, ['en']); assert.equal(englishFinds(drafted), false);
+  assert.equal(top('pricing', 'en'), '/collections/pricing-pages');
+  // A collection without an English page in production is left out of English search there too. Pricing has one since 2026-12-27; with its English back in draft it does not.
+  const pricingOf = list => list.find(c => c.href === '/collections/pricing-pages'), lists = (items, showDrafts, l) => Boolean(pricingOf(searchCollections(items, library.facets, showDrafts, l)));
+  assert.ok(lists(library.items, false, 'en'));
+  const drafted = library.items.map(r => library.facets[r.id]?.pageTypes?.includes('pricing') ? { ...r, translations: { en: { status: 'draft' } } } : r);
+  assert.deepEqual([lists(drafted, false, 'en'), lists(drafted, false, 'zh'), lists(drafted, true, 'en')], [false, true, true]);
 });
 
 test('a published authorized submission gets its collection links too; a withdrawn one does not', () => {
