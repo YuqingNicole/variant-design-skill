@@ -436,3 +436,22 @@ test('at 1440x900 the first work stands on the first screen, and no section open
   }
  }
 });
+
+// M7: on phones the Jump and Feedback buttons, and the home's search field, stood on the text whichever way the reader went.
+for(const reducedMotion of ['no-preference','reduce'])test(`phones: what floats over the text leaves on the way down and is back on the way up, ${reducedMotion}`,async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion});
+ for(const route of ['/zh','/docs/install']){
+  await page.goto(route);await hydrated(page);const round=page.locator('.site-feedback>button'),search=page.locator('.search-dock .insp-search-open'),bar=page.locator('nav.site-tabbar');
+  const shown=async()=>[...await round.evaluateAll(bs=>bs.map(b=>getComputedStyle(b).opacity)),...await search.evaluateAll(bs=>bs.map(b=>getComputedStyle(b).opacity))],all=v=>Array(route==='/zh'?3:2).fill(v);
+  await expect.poll(shown,`${route} top`).toEqual(all('1'));
+  await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect.poll(shown,`${route} down`).toEqual(all('0'));await expect(bar).toBeVisible();
+  // Out of the way for the finger too, and never out of reach of a keyboard.
+  expect(await round.first().evaluate(b=>{const r=b.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('.site-feedback')}),route).toBeNull();
+  if(reducedMotion==='reduce')expect(await round.first().evaluate(b=>getComputedStyle(b).translate)).toBe('none');
+  await page.keyboard.press('Tab');await round.first().focus();await expect.poll(()=>round.first().evaluate(b=>getComputedStyle(b).opacity),`${route} focused`).toBe('1');await round.first().evaluate(b=>b.blur());
+  await page.mouse.wheel(0,-200);await expect.poll(shown,`${route} up`).toEqual(all('1'));
+ }
+ // A reference's page keeps both inside the tab bar, over nothing, so they stay.
+ await page.goto('/zh/inspiration/linear');await hydrated(page);await page.mouse.move(195,400);await page.mouse.wheel(0,900);await expect(page.locator('html[data-away]')).toHaveCount(1);
+ const bar=await page.locator('nav.site-tabbar').boundingBox();for(const b of await page.locator('.site-feedback>button').all()){const box=await b.boundingBox();expect(box.y).toBeGreaterThanOrEqual(bar.y-1);await expect.poll(()=>b.evaluate(e=>getComputedStyle(e).opacity)).toBe('1')}
+});
