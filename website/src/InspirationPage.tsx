@@ -15,7 +15,8 @@ import { leadSizes, loads, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
-import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, homeSummary, permissionOf, referenceOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureAll, loaded, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
+import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, ensureText, hasText, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
+import { leads as canLeadIn, sorted } from './feed-view';
 import { AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
 import './content-pages.css';
 import './inspiration.css';
@@ -24,7 +25,6 @@ import { useLocale } from './i18n/LocaleProvider';
 import { localePath, parseLocale } from './i18n/locale-route';
 import { showCases } from './case-visibility';
 import { packKey, parsePack, mergePacks, createPackWriter, type Pack } from './pack';
-import { curatedOrder } from './curated-order';
 import { parseFilters, serializeFilters } from './filter-url';
 import { showDrafts } from './i18n/translations';
 import { cardFocus, cardNote, cardPost, cardTechnique, leadNote, repeatsName, coverAlt } from './card-text';
@@ -37,7 +37,7 @@ export type Item=Reference;
 // A video whose author says generative AI made a substantial part of it (frames, assets or the code that renders it) carries `ai: true`
 // (x-publish.mjs AI_RULE, 2026-11-28); the card and the detail say so in a small label.
 export const aiMade=(item:object)=>(item as {ai?:boolean}).ai===true;
-// A grid card draws from the full record or, on the home's first page before that is here, from its card (reference-library.ts).
+// A grid card draws from the full record or, before that is here, from its card (reference-library.ts).
 type Drawn=Reference|Card;
 // Media close to the 16:10 cell fills it (a small crop); a tall or very wide capture stays whole on a surface mat. The grid keeps its row order, which the first screen and scroll restoration rely on.
 const fills=(media?:{width?:number;height?:number})=>Boolean(media?.width&&media.height&&media.width/media.height>=.85&&media.width/media.height<=2);
@@ -129,16 +129,27 @@ export const unknowns=(item:Item,locale:Locale)=>[...(item.designer?[]:[m.unknow
 const wellFormed=(id:string)=>/^[a-z\d][\w-]*$/i.test(id);
 const known=(id:string)=>!indexReady()||references.some(item=>item.id===id)||withdrawnReferences.some(item=>item.id===id);
 function loadPack():{selection:Pack;error:boolean}{try{const raw=localStorage.getItem(packKey);if(!raw)return {selection:{},error:false};return {selection:parsePack(JSON.parse(raw),wellFormed),error:false}}catch{return {selection:{},error:true}}}
-// Before the first render: the records that render shows (main.tsx waits for it). The home's first page needs its cards; a
-// section page, a reference opened by address, and a sort, topic or query in the address load their records first.
-export function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search),whole=p.get('sort')||p.get('topic')||p.get('q')||Number(p.get('page'))>1;
- // A detail needs its parts (DetailMedia.tsx) whatever feed parameters its address carries.
- if(route.startsWith('/inspiration/'))return Promise.all([whole?ensureAll():ensure([route.slice(13)]),loadDetailMedia()]).then(()=>{});
- if(p.get('search')==='global'&&p.get('q'))return loadIndex().catch(()=>{});if(whole)return ensureAll();
- if(route.startsWith('/browse/'))return loadIndex().then(()=>ensure(references.filter(r=>sectionOf(r)===route.slice(8)).map(r=>r.id)),()=>{});
- // The home renders from its summary (reference-library.ts) unless the first render lists more: a saved pack, or an authorized submission the summary does not order.
+// Before the first render: what that render shows (main.tsx waits for it). A feed page needs its first batch of cards and a reference its
+// file; a sort, topic, type, filter, query or page number in the address picks other works, so those views load the index and their own.
+export async function prepare(route:string,locale:Locale){const p=new URLSearchParams(location.search),detail=route.startsWith('/inspiration/')?route.slice(13):'',view=route.startsWith('/browse/')?route.slice(8):'';
+ const chosen=['sort','topic','type','f','q'].some(k=>p.get(k))||Number(p.get('page'))>1;
+ // The first render lists more than that when it has a saved pack, or an authorized submission the summary does not order.
  let saved=false;try{saved=Boolean(localStorage.getItem(packKey))}catch{/* no storage, no pack */}
- return Promise.all([useCards(locale),saved||authorizedReferences.length?loadIndex().catch(()=>{}):undefined]).then(()=>{})}
+ const index=()=>loadIndex().catch(()=>{});
+ // An address without a file is the owner's video or nobody's page: the index tells (hasPublicPage). A detail also needs its parts (DetailMedia.tsx).
+ if(detail){await Promise.all([ensure([detail],locale).then(()=>fileOf(detail)?undefined:index()),loadDetailMedia(),chosen||saved||authorizedReferences.length?index():undefined]);
+  if(p.get('q'))await ensureText(inView(locale,p.get('in')??''));return}
+ if(p.get('search')==='global'&&p.get('q'))return index();
+ if(!chosen){await Promise.all([useCards(locale,view),saved||authorizedReferences.length?index():undefined]);return}
+ // main.tsx has asked for the first batch whatever the address says, so its cards count as here.
+ await Promise.all([index(),useCards(locale,view)]);const list=inView(locale,view);if(p.get('q'))return ensureText(list);
+ // The filter panel's code does the matching, and it loads after the first render.
+ if(p.get('f')||!indexReady())return;
+ const topic=inspirationTopics.find(t=>t.id===p.get('topic')),type=sectionById(view)?.types?.find(v=>v.id===p.get('type')),at=(Math.max(1,Math.floor(Number(p.get('page')))||1)-1)*perPage;
+ // One place earlier than the page begins: on the home the sponsor's card moves every later work on by one.
+ return ensureCards(sorted(list.filter(r=>(!topic||topic.items.includes(r.id))&&(!type||videoTypeOf(r)===type.id)),sortOf(p.get('sort'))).slice(Math.max(0,at-1),at+pageSize).map(r=>r.id),locale)}
+// The rows a view lists: a section's, or the home's.
+const inView=(locale:Locale,view:string)=>referencesFor(locale).filter(r=>view?sectionOf(r)===view:!pageOf(r));
 export function InspirationPage({detail='',section:sectionProp=''}:{detail?:string;section?:string}){
  const language = useLocale();useSyncExternalStore(subscribe,snapshot,snapshot);// re-renders as section chunks arrive
  // main.tsx loads the detail's parts before it renders one (prepare); a page mounted without that loads them here, then draws the detail.
@@ -146,10 +157,10 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Videos is a page of its own (pageOf): on it only creative videos count; everywhere else (Inspiration) they are left out.
  // A detail belongs to the page of its reference, so one opened by address lands in the right place.
  const all=referencesFor(language),[page]=useState(()=>sectionById(sectionProp)?.ownPage?sectionProp:detail?pageOf(all.find(r=>r.id===detail)??{category:'',tag:''}):'');
- // Until the index arrives (only on the home, before the reader's first interaction) the rows are the first page's, and the
+ // Until the index arrives (before the reader's first interaction) the rows are the first batch's, or the one reference's, and the
  // counts and tabs come from the summary, so this render is the prerendered one.
  const pending=!indexReady();
- const rows=all.filter(r=>pageOf(r)===page),total=pending?homeSummary.total:rows.length,count=(c:string)=>pending?homeSummary.counts[c]??0:rows.filter(i=>sectionOf(i)===c).length,tabs=pending?sections.filter(s=>homeSummary.counts[s.id]):activeSections(rows),withdrawn=withdrawnReferences.find(r=>r.id===detail);const l=(k:keyof typeof m)=>t(m[k],language),fl=<K extends keyof typeof f>(k:K)=>t(f[k] as Localized<(typeof f)[K]['zh']>,language);// A section is the page's own address (/browse/<id>); a detail opened from one keeps it in `in` so Esc and the arrows stay inside it.
+ const rows=all.filter(r=>pageOf(r)===page),total=pending?summary.total:rows.length,count=(c:string)=>pending?summary.counts[c]??0:rows.filter(i=>sectionOf(i)===c).length,tabs=pending?sections.filter(s=>summary.counts[s.id]):activeSections(rows),withdrawn=withdrawnReferences.find(r=>r.id===detail);const l=(k:keyof typeof m)=>t(m[k],language),fl=<K extends keyof typeof f>(k:K)=>t(f[k] as Localized<(typeof f)[K]['zh']>,language);// A section is the page's own address (/browse/<id>); a detail opened from one keeps it in `in` so Esc and the arrows stay inside it.
  // A reader can type into the prerendered search field while the section downloads.
  // Where React draws the page again it replaces that field on commit, so pick up edits before it does. A page taken over as it stands
  // (`data-prerendered` is still there, main.tsx) keeps the field, and its first render must match the HTML: the effect below reads it.
@@ -196,7 +207,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  function toggleSelection(id:string){if(needAccount('save',selection[id]?undefined:id))return;edit(p=>{const next={...p};if(next[id])delete next[id];else next[id]={use:'',avoid:''};return next})}
  function updateIntent(id:string,field:'use'|'avoid',value:string){edit(p=>p[id]?{...p,[id]:{...p[id],[field]:value}}:p)}
  // The pack brief quotes each record, so the selected ones are fetched first.
- function createPack(){if(needAccount('brief'))return;setNotice('');setBriefFailed(false);Promise.all([loadDetailMedia(),ensure(selected.map(r=>r.id))]).then(()=>{const {briefs}=detailMedia()!;setPrompt(t(briefs.packHead,language).concat(selected.flatMap(r=>{const item=referenceOf(r.id);return item?[t(briefs.packItem,language)(item,selection[item.id],unknowns(item,language))]:[]})).join('\n'))},()=>setBriefFailed(true))}
+ function createPack(){if(needAccount('brief'))return;setNotice('');setBriefFailed(false);Promise.all([loadDetailMedia(),ensure(selected.map(r=>r.id))]).then(()=>{if(!selected.every(r=>referenceOf(r.id))){setBriefFailed(true);return}const {briefs}=detailMedia()!;setPrompt(t(briefs.packHead,language).concat(selected.flatMap(r=>{const item=referenceOf(r.id);return item?[t(briefs.packItem,language)(item,selection[item.id],unknowns(item,language))]:[]})).join('\n'))},()=>setBriefFailed(true))}
  const [briefFailed,setBriefFailed]=useState(false);
  const briefRef=useRef<HTMLElement>(null);
  useEffect(()=>{if(prompt){briefRef.current?.focus({preventScroll:true});briefRef.current?.scrollIntoView({block:'center',behavior:'instant'});}},[prompt]);
@@ -214,7 +225,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  },[Boolean(globalQuery),findGlobal]);
  const globalIds=useMemo(()=>globalQuery&&findGlobal?findGlobal(globalQuery,language):null,[globalQuery,findGlobal,language]);
  const globalWaiting=Boolean(globalQuery&&(!globalIds||pending));
- // A local query also searches full notes, so it still uses the existing full-record path.
+ // A local query also searches the full notes, so it loads the text of the works it looks through (`waitingText`).
  const q=query.trim().toLowerCase(),text=(r:Row)=>{const full=referenceOf(r.id);return (full?[full.name,full.tag,full.publisher,...Object.values(full.focus),...Object.values(full.application)]:[r.name,r.tag]).join(' ').toLowerCase()};
  // `scoped` is everything but the facet filters: the panel counts over it, so each value says what choosing it would show.
  const scoped=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(globalQuery?Boolean(globalIds?.has(r.id)):!q||text(r).includes(q)));
@@ -222,33 +233,35 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const [Panel,setPanel]=useState<null|typeof import('./FilterPanel')>(null),[filtering,setFiltering]=useState(false);
  const keep=useMemo(()=>filters.length&&Panel?Panel.matcher(filters):null,[filters.join(','),Panel]),matches=filters.length?keep?scoped.filter(r=>keep(r.fx)):[]:scoped;
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
- const results=useMemo(()=>pending?matches:sort==='checked'?[...matches].sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)):sort==='name'?[...matches].sort((a,b)=>a.name.localeCompare(b.name)):sort==='curated'?matches:sort==='added'?[...matches].sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)):curatedOrder(matches,sectionOf),[matches.map(r=>r.id).join(' '),sort,pending]);
- // Cards render from records or first-page cards; the rows on screen with neither ask for their section, and the store re-renders the page when it lands.
+ const results=useMemo(()=>pending?matches:sorted(matches,sort),[matches.map(r=>r.id).join(' '),sort,pending]);
+ // Cards render from records or first-page cards; the rows on screen with neither ask for their batch, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
- const counted=globalWaiting?0:pending&&matches.length===rows.length?total:results.length;
+ const counted=globalWaiting?0:pending&&matches.length===rows.length?section?count(section):total:results.length;
  // The default home keeps one place for the sponsor card (`null`); a section, topic, filter, search or chosen sort has none.
  const grouped=!page&&sort==='default',places:(Row|null)[]=grouped&&!section&&!activeTopic&&!filters.length&&!query.trim()?withSponsor(results):results,filled=counted+places.length-results.length;
  const pages=Math.max(1,Math.ceil(filled/perPage)),pageAt=globalWaiting?pageNo:Math.min(pageNo,pages),pageResults=places.slice((pageAt-1)*perPage,pageAt*perPage);
  const pageLength=pending?Math.max(0,Math.min(perPage,filled-(pageAt-1)*perPage)):pageResults.length;
  // Notes feed (every view but Videos): the note is on each card, and in the default order one of every seven leads (feed-groups.ts).
  // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
- const canLead=(r:Row)=>{const c=cardOf(r.id);return Boolean(c)&&landscape(mediaFor(c!)??previewOf(r.id))&&leadNote(t(c!.focus,language))};
+ const canLead=(r:Row)=>{const own=permissionOf(r)&&referenceOf(r.id);return own?landscape(mediaFor(own))&&leadNote(t(own.focus,language)):canLeadIn(r,language)};
  const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?groupLeads(batch,canLead):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
  const cards=shown.flatMap(r=>r?cardOf(r.id)??[]:[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
- // A card from the first page's chunk carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
- const untold=leads.filter(r=>!referenceOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
+ // A card carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
+ const untold=leads.filter(r=>!referenceOf(r.id)&&cardOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
- useEffect(()=>{const ids=`${missing} ${untold}`.trim();if(ids&&open?.mode!=='page')ensure(ids.split(/ +/))},[missing,untold,open?.mode]);
- useEffect(()=>{if(q&&!globalQuery)ensureAll()},[q,globalQuery]);
- // The reader's first touch, key, focus or scroll fetches the index (once), so whatever they do next has every row.
- useEffect(()=>{if(indexReady())return;const intents=['pointerdown','keydown','touchstart','focusin','scroll','wheel'],go=()=>{stop();void loadIndex().catch(()=>{})},stop=()=>intents.forEach(e=>removeEventListener(e,go,true));
-  intents.forEach(e=>addEventListener(e,go,{capture:true,passive:true}));return stop},[]);
+ useEffect(()=>{if(open?.mode==='page')return;if(missing)void ensureCards(missing.split(' '));if(untold)void ensure(untold.split(' '))},[missing,untold,open?.mode]);
+ const searched=q&&!globalQuery&&!pending?rows.filter(r=>!section||sectionOf(r)===section):[],waitingText=Boolean(q&&!globalQuery)&&(pending||!hasText(searched));
+ useEffect(()=>{if(searched.length)void ensureText(searched)},[Boolean(q&&!globalQuery),pending]);
+ // The reader's first touch, key, focus or scroll on a feed fetches the index (once), so whatever they do next has every row. A
+ // reference's own page needs none of it until they leave for the feed (`close`).
+ useEffect(()=>{if(indexReady()||open?.mode==='page')return;const intents=['pointerdown','keydown','touchstart','focusin','scroll','wheel'],go=()=>{stop();void loadIndex().catch(()=>{})},stop=()=>intents.forEach(e=>removeEventListener(e,go,true));
+  intents.forEach(e=>addEventListener(e,go,{capture:true,passive:true}));return stop},[open?.mode==='page']);
  // So does any view past the default one that comes without such an event: a select changed by assistive technology, a
  // grid on a tall screen that asks for a second page by itself. Until the index is here that view shows the first page's rows.
  const pastDefault=sort!=='default'||Boolean(query||topic||type||filters.length)||pageNo>1||visible>pageSize||Object.keys(selection).length>0;
  useEffect(()=>{if(pending&&pastDefault)void loadIndex().catch(()=>{})},[pending,pastDefault]);
  // A render that came without `prepare` (no summary yet) has nothing to show until the index is here.
- useEffect(()=>{if(pending&&!homeSummary.total)void loadIndex().catch(()=>{})},[]);
+ useEffect(()=>{if(pending&&!summary.total&&open?.mode!=='page')void loadIndex().catch(()=>{})},[]);
  async function copy(){try{await navigator.clipboard.writeText(prompt);setNotice(l('copied'))}catch{setNotice(l('copyManually'))}}
  useEffect(()=>{if(detail&&!withdrawn&&!all.some(i=>i.id===detail))history.replaceState(null,'',localePath('/',language)+location.search)},[detail]);
  // A section with no reference has no page; its address falls back to the feed instead of showing the feed twice.
@@ -259,7 +272,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Closing by Back carries no id, so it is the one last opened.
  const lastOpen=useRef(''),coverOf=(id=lastOpen.current)=>{lastOpen.current=id;return()=>dialogRef.current?.open?null:gridRef.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]>:first-child`)};
  const remember=()=>{returnTo.current={x:scrollX,y:scrollY,opener:document.activeElement instanceof HTMLElement?document.activeElement:null}};
- useEffect(()=>{const onPop=()=>{const id=parseLocale(location.pathname).route.split('/')[2]??'';pushed.current=false;
+ useEffect(()=>{const onPop=()=>{const id=parseLocale(location.pathname).route.split('/')[2]??'';
+  // Back or Forward before the index is here, to a reference the rows do not name yet.
+  if(id&&!indexReady()&&!referencesFor(language).some(i=>i.id===id)){void loadIndex().then(onPop,()=>location.reload());return}pushed.current=false;
   const valid=referencesFor(language).some(i=>i.id===id&&pageOf(i)===page);if(valid&&fromGrid.current&&!returnTo.current)remember();
   const next=valid?{id,mode:fromGrid.current?'modal' as const:'page' as const}:null;requestedOpen.current=next;
   const apply=()=>transition(()=>{setOpen(next&&referenceOf(next.id)&&detailMedia()?next:null);
@@ -282,10 +297,20 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
 
  // A record that did not arrive (its chunk failed) never opens as an empty layer: the address is followed instead, which loads the page on its own.
  const finish=()=>{if(requestedOpen.current!==request)return;if(referenceOf(id))go();else location.assign(address)};
- if(referenceOf(id)&&detailMedia())go();else Promise.all([ensure([id]),loadDetailMedia()]).then(finish,()=>{if(requestedOpen.current===request)location.assign(address)})}
- function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back()}else transition(()=>{history.replaceState(null,'',localePath(sectionPath(section),language)+inQuery(true));setOpen(null)},coverOf())}
+ // On its own page a reference also shows what only its file has (related works, collections).
+ if(referenceOf(id)&&detailMedia()&&(mode==='modal'||fileOf(id)))go();else Promise.all([ensure([id]),loadDetailMedia()]).then(finish,()=>{if(requestedOpen.current===request)location.assign(address)})}
+ function close(){requestedOpen.current=null;if(pushed.current){pushed.current=false;history.back();return}
+  const feed=localePath(sectionPath(section),language)+inQuery(true),go=()=>transition(()=>{history.replaceState(null,'',feed);setOpen(null)},coverOf());
+  // A reference's own page has no feed behind it yet: its index and first cards come before the page changes.
+  if(open?.mode==='page')void Promise.all([loadIndex(),useCards(language,section)]).then(()=>{if(!requestedOpen.current)go()},()=>location.assign(feed));else go()}
  // Track requested navigation immediately: transition callbacks may lag behind several key presses.
- function step(by:number){const current=requestedOpen.current;if(!current)return;const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(places,canLead).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode)}
+ const stepNow=useRef(step);stepNow.current=step;
+ function step(by:number){const current=requestedOpen.current;if(!current)return;
+  // Without the index, the reference's own file names its neighbours in the feed it was opened from; a view past the default waits for the index.
+  if(pending){const near=pastDefault?undefined:fileOf(current.id)?.near[section];if(near){show(near[by<0?0:1],current.mode);return}void loadIndex().then(()=>stepNow.current(by),()=>{});return}
+  const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(places,canLead).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
+  // The one after it, so a reader going through the works seldom waits.
+  void ensure([list[(at+2*by+2*list.length)%list.length].id])}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
   if(!open&&returnTo.current){const saved=returnTo.current;returnTo.current=null;saved.opener?.focus({preventScroll:true});scrollTo({left:saved.x,top:saved.y,behavior:'instant'});}
  },[open]);
@@ -332,7 +357,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
   const ro=new ResizeObserver(entries=>{for(const e of entries){const li=e.target.parentElement;if(li)li.style.setProperty('--span',String(span(li,e.target)))}});
   for(const [,inner] of items)ro.observe(inner);
   return()=>ro.disconnect()},[cardKey]);
- // A page's cards render only once their section's records arrive (reference-library.ts); until then the grid is short and the
+ // A page's cards render only once their batch arrives (reference-library.ts); until then the grid is short and the
  // sentinel sits in view, so the next page waits until every card already asked for is on screen, or every page would mount at once.
  const allShown=cards.length>=shown.length;
  // A detail opened by its own address renders no feed; closing it mounts the sentinel, which needs a fresh observer.
@@ -357,8 +382,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const sortOptions=<><option value="default">{l('curated')}</option><option value="added">{l('added')}</option><option value="curated">{l('original')}</option><option value="checked">{l('recent')}</option><option value="name">{l('byName')}</option></>;
  const clearQuery=()=>{setQuery('');setGlobalScope(false)};
  const clearAll=()=>filter(()=>{setTopic('');setType('');setFilters([]);clearQuery()});
- const Empty=videosPart()?.VideosEmpty,types=(sectionInfo?.types??[]).map(v=>({...v,count:rows.filter(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id).length})).filter(v=>v.count);
- const typeRow=<div className={`insp-types${page?' insp-types-main':''}`} role="group" aria-label={l('videoType')}>{[{id:'',name:{zh:'全部',en:'All'},count:rows.filter(r=>sectionOf(r)===section).length},...types].map(v=><button key={v.id||'all'} type="button" aria-pressed={type===v.id} onClick={()=>{scrollTo({top:0,behavior:'instant'});filter(()=>setType(v.id))}}>{t(v.name,language)} <small aria-hidden="true">{v.count}</small></button>)}</div>;
+ const Empty=videosPart()?.VideosEmpty,types=(sectionInfo?.types??[]).map(v=>({...v,count:pending?summary.types?.[v.id]??0:rows.filter(r=>sectionOf(r)===section&&videoTypeOf(r)===v.id).length})).filter(v=>v.count);
+ const typeRow=<div className={`insp-types${page?' insp-types-main':''}`} role="group" aria-label={l('videoType')}>{[{id:'',name:{zh:'全部',en:'All'},count:count(section)},...types].map(v=><button key={v.id||'all'} type="button" aria-pressed={type===v.id} onClick={()=>{scrollTo({top:0,behavior:'instant'});filter(()=>setType(v.id))}}>{t(v.name,language)} <small aria-hidden="true">{v.count}</small></button>)}</div>;
  // On Videos the handle line names the type too, but only in the All view (the type tabs already filter the rest).
  const typeNameOf=(item:Drawn)=>page&&!type?sectionInfo?.types?.find(v=>v.id===videoTypeOf(item))?.name:undefined;
  const header=<SiteHeader language={language} page="inspiration" inspirationCategory={section}/>;
@@ -410,16 +435,16 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${item.name}`}><Icon d={icons.save}/></button>}
     <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${item.name}`}><Icon d={icons.out}/></a>
    </li>})}</ul>
-   {(missing||untold)&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
-    :missing&&page?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}
+   {(missing||untold||waitingText)&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
+    :missing&&page||waitingText?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}
    {visible<pageLength&&<div className="insp-more" ref={moreRef}><button type="button" onClick={()=>setVisible(v=>v+pageSize)}>{fl('loadMore')(pageLength-visible)}</button></div>}
    {pages>1&&<nav className="insp-pages" aria-label={l('pages')}>
     <button type="button" disabled={pageAt<=1} onClick={()=>goToPage(pageAt-1)}><Icon d={icons.prev}/><span>{l('pagePrev')}</span></button>
     {pageSlots(pageAt,pages).map(({n,gap,phone,phoneGap})=><span key={n} className="insp-page-slot" data-wide={!phone||undefined}>{(gap||phoneGap)&&<span className="insp-page-gap" data-phone={!gap||undefined} aria-hidden="true">…</span>}<button type="button" aria-label={fl('pageN')(n)} aria-current={n===pageAt?'page':undefined} onClick={()=>goToPage(n)}>{n}</button></span>)}
     <button type="button" disabled={pageAt>=pages} onClick={()=>goToPage(pageAt+1)}><span>{l('pageNext')}</span><Icon d={icons.next}/></button>
    </nav>}
-   {!globalWaiting&&counted===0&&!page&&<p className="inspiration-empty">{l('noMatches')} <button type="button" onClick={clearAll}>{l('clear')}</button></p>}
-   {!globalWaiting&&counted===0&&page&&Empty&&<Empty language={language} query={query} types={types} onType={id=>filter(()=>{clearQuery();setType(id)})} onClear={clearAll}/>}
+   {!globalWaiting&&!waitingText&&counted===0&&!page&&<p className="inspiration-empty">{l('noMatches')} <button type="button" onClick={clearAll}>{l('clear')}</button></p>}
+   {!globalWaiting&&!waitingText&&counted===0&&page&&Empty&&<Empty language={language} query={query} types={types} onType={id=>filter(()=>{clearQuery();setType(id)})} onClear={clearAll}/>}
    {tail}
    <section className="content-closing"><h2>{l('closing')}</h2><a className="content-button" href={localePath('/docs',language)}>{l('install')}</a>{showCases&&<a className="content-secondary" href={localePath('/cases',language)}>{l('studies')}</a>}<p className="inspiration-count">{l('checked')}</p></section>
   </section>

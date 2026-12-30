@@ -8,7 +8,7 @@ import { useLocale } from './i18n/LocaleProvider';
 import { isDraft, showDrafts } from './i18n/translations';
 import { referenceOf, subscribe, snapshot } from './reference-library';
 import { locales } from './i18n/locales';
-import { titleOf } from './title-zh';
+import { titleOf } from './title';
 import { TopicDiagram } from './TopicDiagram';
 import { titles as guideTitles } from 'virtual:articles/titles';
 import { examplesTitle } from './collections';

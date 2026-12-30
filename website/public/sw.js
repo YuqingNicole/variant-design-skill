@@ -2,7 +2,7 @@
 // so a repeat visit does not download them again. It never touches other origins, non-GET requests or /api/, never stores an
 // address with a query string (sign-in callbacks carry one), and never stores a page that was redirected or answered with an error.
 // v2 (2026-12-28) drops what earlier visits stored, because it could hold pages the site has since taken down (Videos).
-const VERSION = 'v2', SHELL = `vd-shell-${VERSION}`, PAGES = `vd-pages-${VERSION}`, ASSETS = `vd-assets-${VERSION}`, OFFLINE = '/offline.html';
+const VERSION = 'v2', SHELL = `vd-shell-${VERSION}`, PAGES = `vd-pages-${VERSION}`, ASSETS = `vd-assets-${VERSION}`, LIBRARY = `vd-library-${VERSION}`, OFFLINE = '/offline.html';
 
 const storable = r => r.ok && r.type === 'basic' && !r.redirected;
 async function keep(name, request, response, max) {
@@ -16,7 +16,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll([OFFLINE, '/icon-192.png', '/favicon.svg'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('vd-') && ![SHELL, PAGES, ASSETS].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('vd-') && ![SHELL, PAGES, ASSETS, LIBRARY].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // The network answers first; the stored copy is only for when it cannot. Addresses with a query string are answered too (an
@@ -36,10 +36,12 @@ async function navigate(e) {
 }
 // Files under /assets/ have the build hash in their name, so a stored copy never goes stale.
 async function hashed(e) {
-  const cached = await caches.match(e.request, { cacheName: ASSETS });
+  // The library's many small files (one per reference looked at) have their own store, so they never push out a page's scripts.
+  const library = new URL(e.request.url).pathname.startsWith('/assets/library-'), name = library ? LIBRARY : ASSETS;
+  const cached = await caches.match(e.request, { cacheName: name });
   if (cached) return cached;
   const response = await fetch(e.request);
-  if (storable(response)) e.waitUntil(keep(ASSETS, e.request, response.clone(), 120));
+  if (storable(response)) e.waitUntil(keep(name, e.request, response.clone(), library ? 200 : 120));
   return response;
 }
 

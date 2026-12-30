@@ -4,13 +4,14 @@ import { t, type Localized } from './i18n/localized';
 import { locales, type Locale } from './i18n/locales';
 import { useLocale } from './i18n/LocaleProvider';
 import { localePath } from './i18n/locale-route';
-import { showDrafts } from './i18n/translations';
-import { references, referencesFor, referenceOf, mediaOf, previewOf, ensure, loadIndex, subscribe, snapshot } from './reference-library';
+import { isDraft, showDrafts } from './i18n/translations';
+import { referencesFor, cardOf, mediaOf, previewOf, ensure, loadCollection, loadIndex, subscribe, snapshot } from './reference-library';
+import { NoFile } from './library-files';
 import { Cover, copy, count, frameOf, shapeOf, spotClass, spots } from './CollectionParts';
 import { pictureFor } from './cover-picture';
 import { cardIdea, groupWorks, weight, noteMax } from './collection-cards';
-import { titleOf } from './title-zh';
-import { visibleCollections, collectionTitle, collectionBySlug, collectionState, minimumReviewed } from './collections';
+import { titleOf } from './title';
+import { visibleCollections, collectionTitle, collectionBySlug, minimumReviewed } from './collections';
 import facetData from './reference-facets.json';
 import type { ReferenceFacets } from './reference-facets';
 const facets = facetData as Record<string, ReferenceFacets>;
@@ -22,22 +23,23 @@ const m = {
   install: { zh: '安装技能', en: 'Install the skill' },
 } satisfies Record<string, Localized>;
 // Who published it: the X handle for a post, the channel for a video, the host for a site.
-const sourceOf = (r: { url: string; post?: { handle: string }; video?: { channel?: string } }) => r.post ? `@${r.post.handle}` : r.video?.channel ?? new URL(r.url).hostname.replace(/^www\./, '');
+const sourceOf = (item: { url: string; post?: unknown; video?: unknown }, r = item as { url: string; post?: { handle: string }; video?: { channel?: string } }) => r.post ? `@${r.post.handle}` : r.video?.channel ?? new URL(r.url).hostname.replace(/^www\./, '');
 const seeAll = { zh: (n: number) => `查看全部 ${n} 个`, en: (n: number) => `See all ${n}` };
 const reviewedCount = { zh: (n: number) => `${n} 条已核对，满 ${minimumReviewed} 条才会上线`, en: (n: number) => `${n} reviewed; ${minimumReviewed} needed to go live` };
 
-const pictureOf = (id: string) => { const r = referenceOf(id); return r && pictureFor(r, mediaOf(id), previewOf(id)); };
+const pictureOf = (id: string) => { const r = cardOf(id); return r && pictureFor(r, mediaOf(id), previewOf(id)); };
 // What an address shows when we publish nothing under it. It carries its own data, so it loads only then.
 const CollectionsIndex = lazy(() => import('./CollectionsIndex').then(m => ({ default: m.CollectionsIndex })));
 const unpublished = <Suspense fallback={null}><CollectionsIndex/></Suspense>;
 // The page for a slug, once the records its first render shows are here (the SSR build has them all). A slug that names no collection is
 // a decision topic, whose texts and diagrams load only then, or nothing we publish, which shows the index.
-export async function collectionPage(slug: string) {
+export async function collectionPage(slug: string, locale: Locale) {
   const c = collectionBySlug(slug);
   if (!c) { const { TopicPage, shownTopic } = await import('./TopicPage'), topic = shownTopic(slug); if (!topic) return unpublished;
-    await ensure(topic.examples.map(e => e.id)); return <TopicPage topic={topic} ready={topic.status === 'ready'}/>; }
-  // The membership is read from the index, so it comes first.
-  await loadIndex().then(() => ensure(collectionState(c, facets, references).members), () => {});
+    await ensure(topic.examples.map(e => e.id), showDrafts || !isDraft(topic, locale) ? locale : 'zh'); return <TopicPage topic={topic} ready={topic.status === 'ready'}/>; }
+  // The strip of other collections is worked out from the index. A collection this language does not publish has no file in it: its address
+  // serves the Chinese page, and one published in no language the index of collections.
+  await Promise.all([loadIndex(), loadCollection(slug, locale).catch(e => { if (!(e instanceof NoFile)) throw e; return loadCollection(slug, 'zh').catch(e => { if (!(e instanceof NoFile)) throw e; }); })]);
   return <CollectionPage slug={slug}/>;
 }
 
@@ -64,7 +66,7 @@ export function CollectionPage({ slug, otherwise = unpublished }: { slug: string
   const channels = <nav className="collection-channels" aria-label={l('index')}><div className="site-shell"><div className="collection-strip" ref={strip}><a href={localePath('/collections', language)}>{l('all')}</a>{list.map(link)}</div>
     <a className="collection-see-all" href="#all-collections">{t(seeAll, language)(list.length)}</a></div></nav>;
   const crumbs = <nav className="collection-crumbs" aria-label={l('crumbs')}><a href={localePath('/', language)}>{l('home')}</a><span aria-hidden="true">/</span><a href={localePath('/collections', language)}>{l('index')}</a></nav>;
-  const works = groupWorks(current.items.flatMap(id => { const r = referenceOf(id); return r ? [{ id, r, text: t(r.focus, language), size: pictureOf(id) }] : []; }), language);
+  const works = groupWorks(current.items.flatMap(id => { const r = cardOf(id); return r ? [{ id, r, text: t(r.focus, language), size: pictureOf(id) }] : []; }), language);
   const hung = spots(works.map(({ work, lead }) => ({ shape: shapeOf(work.size), lead: lead >= 0, bare: !work.size?.src })));
   return <main className="content-page collection-page collection-set collection-one"><SiteHeader language={language}/>
     <header className="site-shell collection-top">{crumbs}<h1>{t(current.title, language)}</h1><p className="collection-intro">{t(current.intro, language)}</p>

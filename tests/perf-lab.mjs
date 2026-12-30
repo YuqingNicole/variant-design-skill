@@ -21,6 +21,8 @@ export async function measure(browser, { base, path, mobile = false, stub = true
   // The card about optional counts is fetched once the page is idle, and only by a visitor who has not answered: its files are
   // counted apart (`kb.card`), with when they were asked for, so the page's own figure is what every visit loads.
   const late = { kb: 0, early: false }, isCard = url => /\/(ChoiceCard|leave)-[\w-]{8}\.(js|css)$/.test(url); // leave.ts comes with it
+  // The library's JSON files (website/src/library-files.ts) count with the scripts: they are what a page used to load as script chunks.
+  const isLibrary = url => new URL(url).pathname.startsWith('/assets/library-');
   // X's embed script is stood in for by one that adds a tall block 700ms after it is asked for (a shift within 500ms of an
   // input does not count, and the real widget takes longer than that),
   // so a layout that lets the embed push the page's text down shows up here instead of only on production.
@@ -31,9 +33,9 @@ export async function measure(browser, { base, path, mobile = false, stub = true
   const reads = [];
   page.on('request', r => { if (isCard(r.url())) reads.push(page.evaluate(() => performance.timing.loadEventStart === 0).then(early => { late.early ||= early; }, () => {})); });
   page.on('response', r => {
-    const type = r.request().resourceType(), key = type === 'script' ? 'js' : type === 'stylesheet' ? 'css' : type === 'document' ? 'html' : '';
+    const type = r.request().resourceType(), key = type === 'script' || isLibrary(r.url()) ? 'js' : type === 'stylesheet' ? 'css' : type === 'document' ? 'html' : '';
     if (!key || new URL(r.url()).origin !== origin) return;
-    reads.push(r.body().then(body => { const size = zlib.gzipSync(body).length; if (isCard(r.url())) { late.kb += size / 1024; return; } bytes[key] += size; if (key === 'js') files[new URL(r.url()).pathname.split('/').pop()] = size / 1024; }, () => { /* a response replaced mid-navigation has no body */ }));
+    reads.push(r.body().then(body => { const size = zlib.gzipSync(body).length; if (isCard(r.url())) { late.kb += size / 1024; return; } bytes[key] += size; if (key === 'js') files[isLibrary(r.url()) ? new URL(r.url()).pathname.replace(/^\/assets\/library-[^/]+\//, 'library/') : new URL(r.url()).pathname.split('/').pop()] = size / 1024; }, () => { /* a response replaced mid-navigation has no body */ }));
   });
   await page.addInitScript(() => {
     const m = window.__m = { lcp: 0, lcpElement: '', cls: 0, fcp: 0, longMs: 0, slowest: 0 }, watch = (type, fn, extra = {}) => { try { new PerformanceObserver(l => l.getEntries().forEach(fn)).observe({ type, buffered: true, ...extra }); } catch { /* unsupported entry type */ } };

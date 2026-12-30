@@ -114,9 +114,9 @@ test('every chosen cover is a member of its collection, also in English unless i
   assert.equal(new Set(chosen.map(c => c.cover)).size, chosen.length);
 });
 test('Chinese titles belong to references in the library and are Chinese; English pages and proper names keep the stored name', async () => {
-  const { titleZh, titleOf } = await importTs(path.join(here, '../src/title-zh.ts')), { loadAllReferences } = await import('./prerender.mjs'), ids = new Set(loadAllReferences().map(r => r.id));
+  const { titleZh, withTitle } = await importTs(path.join(here, '../src/title-zh.ts')), { titleOf } = await importTs(path.join(here, '../src/title.ts')), { loadAllReferences } = await import('./prerender.mjs'), ids = new Set(loadAllReferences().map(r => r.id));
   assert.deepEqual(Object.keys(titleZh).filter(id => !ids.has(id)), []);
   assert.deepEqual(Object.entries(titleZh).filter(([, title]) => !/\p{Script=Han}/u.test(title)), []);
   const [id, title] = Object.entries(titleZh)[0];
-  assert.equal(titleOf({ id, name: 'Stored' }, 'zh'), title); assert.equal(titleOf({ id, name: 'Stored' }, 'en'), 'Stored'); assert.equal(titleOf({ id: 'no-such-work', name: 'Linear' }, 'zh'), 'Linear');
+  const stored = withTitle({ id, name: 'Stored' }); assert.equal(titleOf(stored, 'zh'), title); assert.equal(titleOf(stored, 'en'), 'Stored'); assert.equal(titleOf(withTitle({ id: 'no-such-work', name: 'Linear' }), 'zh'), 'Linear');
 });

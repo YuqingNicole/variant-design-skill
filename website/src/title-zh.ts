@@ -1,8 +1,7 @@
 // Chinese titles for references whose stored name describes the work in English. The maker's own names stay as they are and only
 // the describing words are Chinese; a name that is nothing but a name ("Linear", "Koto") has no line here and shows as stored.
-// Read by the collection pages, the detail pages and the prerender through `titleOf`. The home feed and the search keep the stored
-// name: this list stays out of the home's script (tests/landing.spec.mjs, the lab budget).
-import type { Locale } from './i18n/locales';
+// Read only at build time: `withTitle` puts each title on its record, and the pages show it through `titleOf` (title.ts), so no page loads
+// this list. The feeds and the search keep the stored name.
 export const titleZh: Record<string, string> = {
   'linear-features': 'Linear 功能页',
   'linear-changelog': 'Linear 更新日志',
@@ -351,5 +350,5 @@ export const titleZh: Record<string, string> = {
   'x-unvalley_-648888': 'Ephe 剩余时间卡：每个时段一幅画',
   'x-benjix-620135': '订阅杀手：一刀切掉贴纸，就退订了',
 };
-// The name a page shows in its language.
-export const titleOf = (r: { id?: string; name: string }, locale: Locale) => (locale === 'zh' && r.id && Object.hasOwn(titleZh, r.id) ? titleZh[r.id] : r.name);
+// The record with its Chinese title, as the build puts it into the files a page loads (scripts/inspiration-split.mjs) and the prerender reads it.
+export const withTitle = <T extends { id: string }>(r: T): T & { titleZh?: string } => Object.hasOwn(titleZh, r.id) ? { ...r, titleZh: titleZh[r.id] } : r;

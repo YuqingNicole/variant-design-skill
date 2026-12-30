@@ -1,4 +1,4 @@
-// What a reader on a slow phone gets: LCP, CLS and the bytes a page transfers, in Chrome with a phone viewport, slow 4G and a CPU
+// What a reader on a slow phone gets: LCP, when the page answers a tap (the first render's tab bar is there), CLS and the bytes a page transfers, in Chrome with a phone viewport, slow 4G and a CPU
 // slowed four times. The network figures are Lighthouse's for applied throttling ("slow 4G": 150 ms round trip, 1.6 Mbps).
 // Lab data on one machine, not what readers experience; the site is served locally, compressed as in production.
 // `node slow-phone.mjs [--runs 3] [--out file.json] [--strict]`, after `npm run build --prefix website`. It only reports: a figure
@@ -14,7 +14,7 @@ const network = { offline: false, latency: 562.5, downloadThroughput: 1474.56 * 
 // Generous on purpose: they catch a page that got much worse, not one slow run. Script bytes have their own exact lines in
 // landing.spec.mjs ("script budget"); here they are only recorded.
 const limits = { lcp: 8000, cls: 0.1 };
-const pages = ['/', '/browse/web', '/inspiration/linear', '/collections', '/docs'];
+const pages = ['/', '/browse/web', '/browse/design-motion', '/inspiration/linear', '/collections', '/docs'];
 
 // website/server.mjs sends files as they are; Vercel compresses text. Without this the scripts would take about four times as long.
 function compressing(port) {
@@ -44,7 +44,8 @@ async function measure(browser, base, path) {
     await cdp.send('Network.emulateNetworkConditions', network);
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     await page.addInitScript(() => {
-      const m = window.__slow = { lcp: 0, element: '', cls: 0 };
+      const m = window.__slow = { lcp: 0, element: '', cls: 0, ready: 0 };
+      new MutationObserver((_, seen) => { if (document.querySelector('nav.site-tabbar')) { m.ready = performance.now(); seen.disconnect(); } }).observe(document, { childList: true, subtree: true });
       new PerformanceObserver(list => list.getEntries().forEach(e => { m.lcp = e.startTime; m.element = `${e.element?.tagName.toLowerCase() ?? '(gone)'} ${e.url ? new URL(e.url).pathname.split('/').pop() : (e.element?.textContent ?? '').trim().slice(0, 40)}`; })).observe({ type: 'largest-contentful-paint', buffered: true });
       new PerformanceObserver(list => list.getEntries().forEach(e => { if (!e.hadRecentInput) m.cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
     });
@@ -53,8 +54,8 @@ async function measure(browser, base, path) {
     await page.waitForFunction(() => Object.keys(document.getElementById('root')).some(k => k.startsWith('__reactContainer')), null, { timeout: 30000 });
     // A looping video can keep the network busy: the reading stands, but its byte totals are marked as incomplete.
     const settled = await page.waitForLoadState('networkidle', { timeout: 30000 }).then(() => true, () => false);
-    const { lcp, element, cls } = await page.evaluate(() => window.__slow);
-    return { lcp: Math.round(lcp), element, cls: +cls.toFixed(4), scriptKB: Math.round(bytes.script / 1024), allKB: Math.round(bytes.all / 1024), settled };
+    const { lcp, element, cls, ready } = await page.evaluate(() => window.__slow);
+    return { lcp: Math.round(lcp), ready: Math.round(ready), element, cls: +cls.toFixed(4), scriptKB: Math.round(bytes.script / 1024), allKB: Math.round(bytes.all / 1024), settled };
   } finally { await context.close(); }
 }
 
@@ -71,10 +72,10 @@ try {
     const samples = [];
     for (let i = 0; i < runs; i++) samples.push(await measure(browser, base, path));
     const mid = [...samples].sort((a, b) => a.lcp - b.lcp)[Math.floor(runs / 2)], cls = median(samples.map(s => s.cls));
-    rows.push({ path, lcp: mid.lcp, lcpRuns: samples.map(s => s.lcp), element: mid.element, cls, scriptKB: mid.scriptKB, allKB: mid.allKB, settled: samples.every(s => s.settled), over: [mid.lcp > limits.lcp && 'LCP', cls > limits.cls && 'CLS'].filter(Boolean) });
+    rows.push({ path, lcp: mid.lcp, lcpRuns: samples.map(s => s.lcp), element: mid.element, ready: median(samples.map(s => s.ready)), cls, scriptKB: mid.scriptKB, allKB: mid.allKB, settled: samples.every(s => s.settled), over: [mid.lcp > limits.lcp && 'LCP', cls > limits.cls && 'CLS'].filter(Boolean) });
   }
-  const table = [`### Slow phone (slow 4G, 4x CPU slowdown; median of ${runs})`, '', '| Page | LCP | LCP runs | LCP element | CLS | Scripts | All transferred | |', '|---|---|---|---|---|---|---|---|',
-    ...rows.map(r => `| ${r.path} | ${(r.lcp / 1000).toFixed(2)} s | ${r.lcpRuns.map(ms => (ms / 1000).toFixed(2)).join(', ')} | ${r.element.replaceAll('|', '\\|')} | ${r.cls} | ${r.scriptKB} KB | ${r.allKB} KB | ${r.over.length ? `over: ${r.over.join(', ')}` : 'ok'}${r.settled ? '' : '; bytes incomplete (network still busy after 30 s)'} |`),
+  const table = [`### Slow phone (slow 4G, 4x CPU slowdown; median of ${runs})`, '', '| Page | LCP | LCP runs | LCP element | Ready | CLS | Scripts | All transferred | |', '|---|---|---|---|---|---|---|---|---|',
+    ...rows.map(r => `| ${r.path} | ${(r.lcp / 1000).toFixed(2)} s | ${r.lcpRuns.map(ms => (ms / 1000).toFixed(2)).join(', ')} | ${r.element.replaceAll('|', '\\|')} | ${(r.ready / 1000).toFixed(2)} s | ${r.cls} | ${r.scriptKB} KB | ${r.allKB} KB | ${r.over.length ? `over: ${r.over.join(', ')}` : 'ok'}${r.settled ? '' : '; bytes incomplete (network still busy after 30 s)'} |`),
     '', `Report only. Lines: LCP ${limits.lcp / 1000} s, CLS ${limits.cls}. Transferred bytes are brotli-compressed, our own files only.`].join('\n');
   console.log(table);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, table + '\n');

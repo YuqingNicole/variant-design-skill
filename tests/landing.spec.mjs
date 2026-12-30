@@ -8,8 +8,8 @@ import { probeFocus } from './focus-probe.mjs';
 import { importTs } from '../website/scripts/ts-module.mjs';
 import { coverRoute, downloaded, library as shown, own, sized, widths } from './covers.mjs';
 import { pageSize, perPage, readLibrary, splitReferences } from '../website/scripts/inspiration-split.mjs';
-// The sections the home has to fetch once a reader reaches past its first page (a section whose references are all on that page is never fetched).
-const beyondFirstPage=await (async()=>{const library=readLibrary(),{sectionOf,pageOf,isOwnerOnly}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname),split=splitReferences(library.items.filter(r=>!isOwnerOnly(r)),sectionOf,{...library,onHome:r=>!pageOf(r)});return new Set(Object.entries(split.sections).filter(([,part])=>part.items.some(r=>!split.first.items.includes(r))).map(([id])=>id))})();
+// The sections that have a page: a search on the home reads the text of every one.
+const builtSections=await (async()=>{const {activeSections,isOwnerOnly}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return activeSections(readLibrary().items.filter(r=>!isOwnerOnly(r))).map(s=>s.id)})();
 // Library totals come from the data (`home` leaves out Videos, which is its own page), so adding a reference (the weekly X pull request does) does not break counts pinned here.
 // Where a reference sits in its section's default (Curated) order: the address of its page (src/feed-groups.ts perPage).
 // Third-party requests a no-JavaScript reader must not wait on.
@@ -1866,70 +1866,100 @@ test('lab budget: no layout shift past 0.1, a quick first paint on our own pages
  expect(zh.kb.js,'zh home gzip script KB').toBeLessThanOrEqual(120);expect(zh.kb.css,'zh home gzip style KB').toBeLessThanOrEqual(33);
 });
 
-// Script budgets for the pages the home's line does not cover: gzip KB a page loads to render, before any click. The weekly jobs add
-// references almost daily and merge on green CI, so a fixed total would fail on content: `code` is the page's own fixed share, and
-// each reference in the sections the page may load, and in the library-wide lists, adds a small allowance. A page that starts to
-// load another section, or code it did not need, goes over. Measured 2026-12-29 at 543 references (both languages alike):
-// /browse/web 243.2, /inspiration/linear 259.8 (CI's gzip adds about 1%); the lines are 5–9% above. The collections index, the docs
-// index and the articles load no library data and no other article (same day; /collections was 567.9 and /docs 155.3), so theirs are fixed.
-// Videos are on none of these pages: their data loads for the signed-in owner only (#557).
-// When a page gets lighter, lower its line in the same change.
-const perReference={web:.62,interface:.62,'design-motion':.78}; // a full record in its section's chunk
+// Script budgets for the pages the home's line does not cover: gzip KB of scripts and library files a page loads to render, before any
+// click. Since 2026-12-30 (audit items M1 and M2) a section starts from its first batch of cards and a reference from its own small file,
+// so these pages cost the same however many references the library has, and their lines are fixed. Before that day /browse/web was
+// 243.2, /browse/design-motion 376.4 and /inspiration/linear 273.7; measured then: 114.6, 120.7 and 130.8 (the larger language; CI's gzip
+// adds about 1%). Which works lead a section changes its batch by a KB or two; the lines are 5–7% above. A collection's page still works
+// out its strip of other collections from the index and the facets, so its line has a small allowance per reference (`shared`).
+// `none` names the files that would make a page grow with the library again. When a page gets lighter, lower its line in the same change.
+const libraryWide=/^(?:section-.+|rows|reference-facets|search|title-zh)-[\w-]{8}\.js$/;
 const scriptBudgets={
- '/collections':{code:127,sections:[],shared:0},
- '/browse/web':{code:115,sections:['web'],shared:.072}, // `shared`: the library-wide lists, per reference
- '/inspiration/linear':{code:115,sections:['web'],shared:.102}, // plus the detail's media list
- '/docs':{code:101,sections:[],shared:0},
- '/guides/compare-design-directions':{code:101,sections:[],shared:0},
+ '/collections':{code:127,none:libraryWide},
+ '/collections/pricing-pages':{code:126,shared:.09,none:/^(?:section-.+|search|title-zh)-[\w-]{8}\.js$/},
+ ...Object.fromEntries(builtSections.map(id=>[`/browse/${id}`,{code:128,none:libraryWide}])), // every section, whichever there are
+ '/browse/web':{code:122,none:libraryWide},
+ '/inspiration/linear':{code:139,none:/^(?:section-.+|rows|search|title-zh)-[\w-]{8}\.js$/}, // its facets file is only the vocabulary
+ '/docs':{code:101,none:libraryWide},
+ '/guides/compare-design-directions':{code:101,none:libraryWide},
 };
-for(const [path,{code,sections,shared}] of Object.entries(scriptBudgets))test(`script budget: ${path} in both languages`,async({browser},info)=>{
- const limit=code+libraryCounts.total*shared+sections.reduce((kb,id)=>kb+libraryCounts.by(id)*perReference[id],0);
+for(const [path,{code,shared=0,none}] of Object.entries(scriptBudgets))test(`script budget: ${path} in both languages`,async({browser},info)=>{
+ const limit=code+libraryCounts.total*shared;
  for(const url of [path,`/zh${path}`]){
   const m=await measure(browser,{base:info.project.use.baseURL,path:url,use:false}),largest=Object.entries(m.files).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([name,kb])=>`${name} ${kb.toFixed(1)}`).join(', ');
   console.log(`script budget: ${url} ${m.kb.js} of ${limit.toFixed(1)} KB`);
   expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeGreaterThan(0);
-  // A small section would fit in the headroom, so which sections were loaded is checked by name.
-  expect(Object.keys(m.files).map(name=>/^section-(.+)-[\w-]{8}\.js$/.exec(name)?.[1]).filter(id=>id&&!sections.includes(id)),`${url} loads only its own sections`).toEqual([]);
+  expect(Object.keys(m.files).filter(name=>none.test(name)),`${url} loads nothing that grows with the library`).toEqual([]);
+  expect(Object.keys(m.files).filter(name=>name.startsWith('library/')).length,`${url} loads one library file at most`).toBeLessThanOrEqual(1);
   expect(m.kb.js,`${url} gzip script KB; largest: ${largest}`).toBeLessThanOrEqual(limit);
  }
 });
 
-// The home script carries a fixed summary and its first page's cards; the index (a light row per reference, 2026-12-10) arrives
-// with the reader's first interaction, and the rest of the library one section chunk at a time, each fetched once, only when the
-// reader asks for it (TODO §6, 2026-11-13). The prerendered HTML is unchanged, and a page whose first render needs more waits
-// for it rather than replacing that HTML with a gap.
-test('the home fetches the index on the first interaction and the rest of the library per section, once, only when scrolled, searched, sorted or opened',async({page})=>{
- const chunks=[],rows=[];page.on('request',r=>{const path=new URL(r.url()).pathname,m=path.match(/\/assets\/section-([a-z-]+?)-[\w-]{8}\.js$/);if(m)chunks.push(m[1]);if(/\/assets\/rows-[\w-]{8}\.js$/.test(path))rows.push(path)});
- await page.goto('/zh');await hydrated(page);
- const cards=page.locator('.inspiration-grid .insp-card');await expect(cards).toHaveCount(pageSize);expect(chunks).toEqual([]);
- await page.waitForTimeout(500);expect(rows,'the index waits for the reader').toEqual([]);
- const count=page.locator('.inspiration-count').first(),before=await count.textContent();
- await pressLoadMore(page);await expect(cards).toHaveCount(pageSize*2);expect(chunks.length).toBeGreaterThan(0);expect(rows).toHaveLength(1);
- await expect(count,'the summary counted what the index counts').toHaveText(before);
- // A query matches the notes, so it asks for every section it does not have yet; a section is never fetched twice.
- await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(chunks)).toEqual(beyondFirstPage);
- await expect(cards.filter({has:page.locator('a[href="/zh/inspiration/linear"]')})).toHaveCount(1);expect(chunks.length).toBe(beyondFirstPage.size);
- // Opened by address, a reference outside the first page fetches only its own section, and the prerendered page stays until it is here.
- chunks.length=0;await page.route(/\/assets\/section-web-/,async r=>{await new Promise(f=>setTimeout(f,1500));await r.continue()});
+// The home and each section carry a fixed summary and their first batch of cards; the index (a light row per reference) arrives with the
+// reader's first interaction, later cards a batch at a time, and only a search in the page loads whole sections, every note in them.
+// Each file is fetched once. A page whose first render needs more waits for it rather than replacing the prerendered HTML with a gap.
+const libraryAsks=page=>{const asks=[];page.on('request',r=>{const path=new URL(r.url()).pathname,m=/\/assets\/((?:section|cards)-[a-z-]+?|rows)-[\w-]{8}\.js$/.exec(path)??/^\/assets\/library-[\w-]+\/(.+)\.json$/.exec(path);if(m)asks.push(m[1])});return asks};
+const batches=asks=>asks.filter(a=>/^(?:zh|en)\/cards\//.test(a)),whole=asks=>asks.filter(a=>a.startsWith('section-'));
+test('a feed fetches the index on the first interaction, cards a batch at a time as it is scrolled, sorted or filtered, and whole sections only for a search',async({page})=>{
+ const asks=libraryAsks(page),cards=page.locator('.inspiration-grid .insp-card'),count=page.locator('.inspiration-count').first();
+ for(const [address,view,total] of [['/zh','',libraryCounts.home],['/zh/browse/design-motion','-design-motion',libraryCounts.by('design-motion')]]){
+  asks.length=0;await page.goto(address);await hydrated(page);
+  await expect(cards).toHaveCount(pageSize);await page.waitForTimeout(500);expect(asks,`${address}: the index waits for the reader`).toEqual([`cards-zh${view}`]);
+  await expect(count).toHaveText(`${total} 个参考`);
+  await pressLoadMore(page);await expect(cards).toHaveCount(pageSize*2);await expect(count,'the summary counted what the index counts').toHaveText(`${total} 个参考`);
+  expect(asks.filter(a=>a==='rows')).toHaveLength(1);expect(batches(asks).length).toBeGreaterThan(0);if(view)expect(batches(asks),'a section\'s second batch is one file').toEqual(['zh/cards/design-motion-1']);
+  expect(whole(asks)).toEqual([]);
+ }
+ // A sort takes its cards from the batches that hold them.
+ await page.locator('.insp-bar select').selectOption('name');await expect(cards).toHaveCount(pageSize);
+ const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort((a,b)=>a.localeCompare(b)));expect(whole(asks)).toEqual([]);
+ // A query matches the notes, so it asks for the text of what it searches: in a section that section, on the home every one.
+ await page.getByRole('searchbox').fill('滚动');await expect.poll(()=>whole(asks)).toEqual(['section-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
+ asks.length=0;await page.goto('/zh');await hydrated(page);await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(whole(asks).map(a=>a.slice(8)))).toEqual(new Set(builtSections));
+ await expect(cards.filter({has:page.locator('a[href="/zh/inspiration/linear"]')})).toHaveCount(1);expect(new Set(asks).size,'nothing is fetched twice').toBe(asks.length);
+ // A sort in the address picks other works than the first batch, so their cards are fetched before the first render.
+ asks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(pageSize);
+ await expect(cards.first().locator('.insp-card-meta b')).not.toHaveText('');expect(whole(asks)).toEqual([]);expect(batches(asks).length).toBeGreaterThan(0);
+});
+
+// Audit item M1 (2026-12-30): one small file per reference, for its own page and for the sheet over a feed.
+test('a reference loads one small file, on its own page and in the sheet, and the arrows and the way back need no more until they are used',async({page})=>{
+ const asks=libraryAsks(page),dialog=page.getByRole('dialog');
+ // The prerendered page stays until the file is here.
+ await page.route(/\/zh\/linear\.json$/,async r=>{await new Promise(f=>setTimeout(f,1500));await r.continue()});
  await page.goto('/zh/inspiration/linear');await expect(page.locator('h1')).toHaveText('Linear');
  expect(await page.evaluate(()=>Object.keys(document.getElementById('root')).some(k=>k.startsWith('__reactContainer')))).toBe(false);
- await hydrated(page);await expect(page.locator('h1')).toHaveText('Linear');await expect(page.getByRole('button',{name:'加入参考包'})).toBeVisible();expect(chunks).toEqual(['web']);
- await page.unroute(/\/assets\/section-web-/);
- // A sort in the address reaches past the first page, so its records are fetched before the first render.
- chunks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(pageSize);
- await expect(cards.first().locator('.insp-card-meta b')).not.toHaveText('');expect(new Set(chunks)).toEqual(beyondFirstPage);
+ await hydrated(page);await expect(page.locator('h1')).toHaveText('Linear');await expect(page.getByRole('button',{name:'加入参考包'})).toBeVisible();
+ await expect(page.locator('.insp-more-like li')).toHaveCount(4);await expect(page.locator('.insp-collections a').first()).toBeVisible();
+ await page.mouse.wheel(0,600);await page.waitForTimeout(300);expect(asks).toEqual(['zh/linear']);
+ await page.unroute(/\/zh\/linear\.json$/);
+ // Next is the work after it in the home's feed, from the file alone, and Previous comes back.
+ const {near}=await page.evaluate(()=>fetch(performance.getEntriesByType('resource').find(r=>r.name.endsWith('/zh/linear.json')).name).then(r=>r.json()));
+ asks.length=0;await page.keyboard.press('ArrowRight');await expect(page).toHaveURL(new RegExp(`/zh/inspiration/${near[''][1]}$`));expect(whole(asks)).toEqual([]);expect(asks).not.toContain('rows');
+ await page.keyboard.press('ArrowLeft');await expect(page).toHaveURL(/\/zh\/inspiration\/linear$/);
+ // Leaving for the feed loads what the feed needs, then shows it.
+ await page.keyboard.press('Escape');await expect(page.locator('.inspiration-grid .insp-card')).toHaveCount(pageSize);await expect(page.locator('.inspiration-count').first()).toHaveText(`${libraryCounts.home} 个参考`);expect(whole(asks)).toEqual([]);
+ // Over a feed: the card is drawn from the feed's batch and the notes come with the file.
+ asks.length=0;await page.goto('/zh/browse/web');await hydrated(page);const card=page.locator('.insp-card-open').first(),id=await card.getAttribute('data-id');
+ await card.click();await expect(dialog.locator('.insp-parts dd').last()).not.toHaveText('');expect(asks.filter(a=>a!=='rows')).toEqual(['cards-zh-web',`zh/${id}`]);
+});
+test('a reference whose file cannot load in the sheet is opened by its address, and one that does not exist is not found',async({page})=>{
+ await page.goto('/zh/browse/web');await hydrated(page);const card=page.locator('.insp-card-open').nth(1),id=await card.getAttribute('data-id');
+ await page.route(new RegExp(`/zh/${id}\\.json$`),r=>r.abort());await card.click();
+ // Its own page falls back to the index and says that the work did not load.
+ await expect(page).toHaveURL(new RegExp(`/zh/inspiration/${id}`));await expect(page.locator('h1')).not.toHaveText('网站与落地页灵感');
+ await page.goto('/zh/inspiration/no-such-reference');await expect(page.locator('h1')).toBeVisible();await expect(page.locator('.insp-detail')).toHaveCount(0);
 });
 
 // The first page arrives as cards in the page's language: the card draws the focus line, and the notes (`application`) come
-// with the full record, from the first page's own chunk, when the card is opened (2026-11-28). The section chunks stay unfetched.
+// with the reference's own file when the card is opened.
 test('the home draws its first page from cards and fetches a card\'s notes only when it is opened',async({page})=>{
- const first=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)}).first.items[0]})();
- const chunks=[];page.on('request',r=>{const m=new URL(r.url()).pathname.match(/\/assets\/((?:section|cards)-[a-z-]+?|first)-[\w-]{8}\.js$/);if(m)chunks.push(m[1])});
- await page.goto('/zh');await hydrated(page);
+ const first=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)}).firsts.zh.items[0]})();
+ const asks=libraryAsks(page);await page.goto('/zh');await hydrated(page);
  const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.insp-line')).toContainText(first.focus.zh.replace(/^想法：/,'').slice(0,12));
- expect(chunks).toEqual(['cards-zh']);
- await card.locator('.insp-card-open').click();const dialog=page.locator('.insp-detail');await expect(dialog.locator('h2')).toHaveText(first.name);
- await expect(dialog.locator('.insp-parts')).toContainText(first.application.zh);expect(chunks).toEqual(['cards-zh','first']);
+ expect(asks).toEqual(['cards-zh']);
+ await card.locator('.insp-card-open').click();const dialog=page.locator('.insp-detail');await expect(dialog.locator('h2')).toHaveText(first.titleZh??first.name);
+ await expect(dialog.locator('.insp-parts')).toContainText(first.application.zh);expect(asks.filter(a=>a!=='rows')).toEqual(['cards-zh',`zh/${first.id}`]);
 });
 
 test('every page sits on one sheet of paper: no sky, no frosted panel, no pointer light, one outlined header button', async ({browser})=>{
@@ -2008,7 +2038,7 @@ test('the collections index shows every collection with a picture of its own, af
 // an article every other one.
 test('the collections index loads no library and no article, and a guide or docs page only its own text', async ({page})=>{
  const files=[];page.on('request',r=>{const f=/\/assets\/([\w-]+)-[\w-]{8}\.js/.exec(r.url());if(f)files.push(f[1])});
- const heavy=/^(?:section-|rows$|first$|cards-|reference-facets$|docs-articles$|docs-content$|guides-content$|title-zh$|TopicPage$|list-)/;
+ const heavy=/^(?:section-|rows$|cards-|reference-facets$|docs-articles$|docs-content$|guides-content$|title-zh$|TopicPage$|list-)/;
  for(const prefix of ['','/zh']){
   files.length=0;await page.goto(`${prefix}/collections`);await hydrated(page);expect(files).toContain('CollectionsIndex');expect(files.filter(f=>heavy.test(f)),prefix).toEqual([]);
   for(const [route,own] of [['/guides/compare-design-directions','compare-design-directions'],['/docs/check-ai-generated-ui-before-you-ship','check-ai-generated-ui-before-you-ship']]){

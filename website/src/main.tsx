@@ -8,6 +8,8 @@ import { FeedbackButton } from "./FeedbackButton";
 import { ChoiceSlot } from "./ChoiceSlot";
 import { designTypeIds } from "./inspiration-sections";
 import { loadCards } from "virtual:inspiration/cards";
+import { libraryFile } from "./library-files";
+import { loadDetailMedia } from "./detail-media";
 import { hydrates, plainView } from "./hydration";
 import { accountsEnabled } from "./account";
 import { packKey } from "./pack";
@@ -31,8 +33,10 @@ if (oldCategory !== undefined && (route === "/" || route.startsWith("/inspiratio
 // Design videos left `videos` for `design-motion` (2026-11-20); a link that still filters `videos` by a design type follows them.
 if (route === "/browse/videos" && designTypeIds.includes(new URLSearchParams(location.search).get("type") ?? "")) { route = "/browse/design-motion"; history.replaceState(null, "", localePath(route, parsed.locale) + location.search + location.hash); }
 if (moved) { history.replaceState(null, "", localePath(moved, parsed.locale) + (moved.startsWith("/lab/") || route === "/inspiration" ? location.search : "") + location.hash); route = moved; }
-// The home's first page arrives as cards (reference-library.ts); asking now fetches them beside the page's script, not after it.
-if (route === "/") void loadCards(parsed.locale);
+// What a feed page or a reference's page first draws (reference-library.ts); asking now fetches it beside the page's script, not after it.
+// The page asks again for the same file and answers for a failure.
+if (route === "/" || route.startsWith("/browse/")) loadCards(parsed.locale, route.slice(8)).catch(() => {});
+else if (route.startsWith("/inspiration/")) { libraryFile(parsed.locale, route.slice(13)).catch(() => {}); loadDetailMedia().catch(() => {}); }
 const gate = () => import("./VideosGate").then(m => <m.VideosGate route={route} locale={parsed.locale}/>);
 const page: Promise<ReactNode> = route === "/lab/canvas" ? import("./LandingCanvas").then(m => <m.LandingCanvas/>) : route === "/lab/workbench" ? import("./App").then(m => <m.default/>)
   : route === "/lab" ? import("./LabPage").then(m => <m.LabPage/>) : route === "/skills" ? import("./SkillsPage").then(m => <m.SkillsPage/>) : route === "/about" ? import("./PaperLanding").then(m => <m.PaperLanding/>)
@@ -42,7 +46,7 @@ const page: Promise<ReactNode> = route === "/lab/canvas" ? import("./LandingCanv
   : route.startsWith("/browse/") ? import("./InspirationPage").then(m => m.prepare(route, parsed.locale).then(() => <m.InspirationPage section={route.slice(8)}/>))
   : route === "/" || route.startsWith("/inspiration/") ? import("./InspirationPage").then(m => m.prepare(route, parsed.locale).then(() => route === "/" || m.hasPublicPage(route.slice(13)) ? <m.InspirationPage detail={route === "/" ? undefined : route.slice(13)}/>
     : gate()))
-  : route === "/collections" ? import("./CollectionsIndex").then(m => <m.CollectionsIndex/>) : route.startsWith("/collections/") ? import("./CollectionPage").then(m => m.collectionPage(route.slice(13)))
+  : route === "/collections" ? import("./CollectionsIndex").then(m => <m.CollectionsIndex/>) : route.startsWith("/collections/") ? import("./CollectionPage").then(m => m.collectionPage(route.slice(13), parsed.locale))
   : route === "/changelog" ? import("./ChangelogPage").then(m => <m.ChangelogPage/>)
   : route === "/docs" || route.startsWith("/docs/") && route !== "/docs/install" ? import("./GuidesPage").then(m => m.guidesPage("/docs", route.slice(6)))
   : route === "/guides" || route.startsWith("/guides/") ? import("./GuidesPage").then(m => m.guidesPage("/guides", route.slice(8)))
