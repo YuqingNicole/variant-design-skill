@@ -318,8 +318,8 @@ test('Videos: reduced motion shows the play glyph in place of autoplay and attac
  await expect(cards.locator('.insp-vcard-play').first()).toBeVisible();
  expect(await cards.locator('video').evaluateAll(vs=>vs.filter(v=>v.getAttribute('src')||v.currentSrc).length)).toBe(0);
 });
-test('a failed section chunk says so and the retry loads the cards',async({page})=>{
- let blocked=true;await page.route(/section-design-motion-[^/]*\.js/,r=>blocked?r.abort():r.continue());
+test('a section whose cards fail to load says so and the retry loads them',async({page})=>{
+ let blocked=true;await page.route(/\/cards-zh-design-motion-[^/]*\.js|\/zh\/cards\/design-motion-\d+\.json/,r=>blocked?r.abort():r.continue());
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/design-motion');await hydrated(page);
  const alert=page.locator('.insp-state[role=alert]');await expect(alert).toBeVisible();
  blocked=false;await alert.getByRole('button',{name:'重试'}).click();
@@ -415,7 +415,7 @@ test('a lead that a filter makes still shows its technique, and Next follows the
  await page.goto(`/zh?f=${pair.join(',')}`);await live();await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(has(pair).length);
  const made=groupLeads(has(pair),can).leads.length;await expect(page.locator('.insp-lead')).toHaveCount(made);await expect(page.locator('.insp-lead .insp-how')).toHaveCount(made);
  // When that record cannot load, the card stays and the page offers a retry.
- const records=/\/assets\/(first|section-[a-z-]+)-[^/]*\.js/;let blocked=0;await page.route(records,r=>{blocked++;return r.abort()});
+ const records=/\/assets\/library-[^/]+\/zh\/[^/]+\.json/;let blocked=0;await page.route(records,r=>{blocked++;return r.abort()});
  await page.reload();await live();await expect(page.locator('.insp-state[role=alert]').getByRole('button',{name:'重试'})).toBeVisible();expect(blocked).toBeGreaterThan(0);await expect(page.locator('.insp-lead')).toHaveCount(made);await page.unroute(records);
  // A group whose lead moved to the front: Next goes from the lead to the card beside it, not to the lead's neighbour in the ranking.
  const places=withSponsor(home),shown=asShown(places).slice(0,pageSize),at=shown.findIndex((r,i)=>i%7===0&&places[i]!==r);expect(at).toBeGreaterThanOrEqual(0);

@@ -21,7 +21,7 @@ export const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&
 const cover = e => { const d = e.directions.find(x => x.id === e.recommendation?.variant) ?? e.directions[0]; return { direction: d, image: d.media[0] }; };
 const order = entries => [...entries].sort((a, b) => Number(b.featured) - Number(a.featured) || b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 // Titles, descriptions and guide steps come from the modules the browser uses, so a tab keeps its name when the script runs.
-const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts')), { titleOf } = await importTs(path.join(here, '../src/title-zh.ts'));
+const { branded, describe, detailTitle, detailDescription, sectionTitle } = await importTs(path.join(here, '../src/page-meta.ts')), { titleOf } = await importTs(path.join(here, '../src/title.ts')), { withTitle } = await importTs(path.join(here, '../src/title-zh.ts'));
 const { hydrates } = await importTs(path.join(here, '../src/hydration.ts'));
 const { guideTitle, guideSteps, hubMeta } = await importTs(path.join(here, '../src/guides-content.ts'));
 const { collectionTitle, examplesTitle } = await importTs(path.join(here, '../src/collections.ts'));
@@ -119,7 +119,7 @@ const { curatedOrder } = await importTs(path.join(here, '../src/curated-order.ts
 export const withRanks = references => { const ranks = rankLibrary(baseReferences(), sectionModule.sectionOf, readScores()); return references.map(r => ranks[r.id] ? { ...r, ...ranks[r.id] } : r); };
 // Everything public is built from `loadReferences`: videos are the owner's alone (2026-12-28), so they get no page, sitemap line, feed
 // item or mention here. `loadAllReferences` is the whole library, for checks on the data itself.
-export const loadAllReferences=()=>withRanks(referenceRecords().published);
+export const loadAllReferences=()=>withRanks(referenceRecords().published).map(withTitle);
 export const loadReferences=()=>loadAllReferences().filter(r=>!sectionModule.isOwnerOnly(r));
 export const loadWithdrawnReferences=()=>referenceRecords().withdrawn;
 // Without JavaScript the inspiration page shows only its first tab; this index links every reference page. It stands after #root,

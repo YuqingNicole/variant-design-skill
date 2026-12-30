@@ -2,14 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
-import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
+import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
 
-const { sectionOf, sections, pageOf, activeSections } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
+const { sectionOf, sections, pageOf, activeSections, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
+const { cardPacks, feedOrder } = await importTs(new URL('../src/feed-view.ts', import.meta.url).pathname), { pageSize } = await importTs(new URL('../src/feed-groups.ts', import.meta.url).pathname);
 const library = localise(readLibrary()), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 // What every visitor's files are built from: the library without the owner's Videos.
 const open = publicSplit(library, sectionOf, { onHome: r => !pageOf(r) });
+const first = split.firsts.zh;
 const gzipKb = text => zlib.gzipSync(Buffer.from(text)).length / 1024;
 
 test('the index keeps every reference in file order with only the row fields', () => {
@@ -22,12 +24,58 @@ test('the index keeps every reference in file order with only the row fields', (
 const { curatedOrder } = await importTs(new URL('../src/curated-order.ts', import.meta.url).pathname);
 test('the first page is the home\'s first Curated page (no Videos), as the home sorts it, with its previews and media', () => {
   const newest = curatedOrder(split.index.filter(r => !pageOf(r)), sectionOf).slice(0, homeWorks);
-  assert.deepEqual(split.first.items.map(r => r.id), newest.map(r => r.id));
-  for (const r of split.first.items) {
-    assert.equal(split.first.previews[r.id], library.previews[r.id]);
-    assert.equal(split.first.media[r.id], library.media[r.id]);
+  assert.deepEqual(first.items.map(r => r.id), newest.map(r => r.id));
+  for (const r of first.items) {
+    assert.equal(first.previews[r.id], library.previews[r.id]);
+    assert.equal(first.media[r.id], library.media[r.id]);
   }
-  assert.ok(Object.keys(split.first.previews).every(id => newest.some(r => r.id === id)));
+  assert.ok(Object.keys(first.previews).every(id => newest.some(r => r.id === id)));
+});
+
+// Every section, whichever there are, starts from its own first batch, as its page sorts it (audit item M2).
+test('each section has a first page of its own, with the counts, tabs and types its page shows', () => {
+  assert.deepEqual(Object.keys(open.views).sort(), activeSections(publicItems(library.items)).map(s => s.id).sort());
+  for (const [id, firsts] of Object.entries(open.views)) {
+    const rows = open.index.filter(r => sectionOf(r) === id), summary = homeSummary(open.index, firsts.en, sectionOf, r => !pageOf(r), id), types = sections.find(s => s.id === id).types;
+    assert.deepEqual(firsts.en.items.map(r => r.id), curatedOrder(rows, sectionOf).slice(0, pageSize).map(r => r.id), id);
+    assert.equal(summary.counts[id], rows.length);
+    assert.equal(summary.types === undefined, !types, id);
+    if (types) { assert.equal(Object.values(summary.types).reduce((a, b) => a + b), rows.length); for (const [type, n] of Object.entries(summary.types)) assert.equal(n, rows.filter(r => videoTypeOf(r) === type).length, type); }
+    // A first page costs a page's worth of cards, however many references the section has.
+    for (const l of Object.keys(cardLocales)) assert.ok(gzipKb(cardsSource(firsts[l], l, summary, false)) < 14, `${id} ${l}`);
+  }
+});
+
+// The JSON files (audit items M1 and M2): one per reference and language, and each section's cards in batches.
+test('a reference\'s file has all its page shows, in one language, and nothing about the rest of the library', () => {
+  for (const drafts of [true, false]) {
+    const shown = publicSplit(library, sectionOf, libraryOptions(pageOf, drafts)), files = libraryJson(shown, { facets: library.facets, showDrafts: drafts, registry: [] }), read = name => JSON.parse(files.get(name));
+    for (const l of Object.keys(cardLocales)) {
+      const listed = shown.index.filter(listedIn(l, drafts)), carded = new Map(), { list, of } = collectionMemberships(shown.index, library.facets, drafts)[l];
+      for (const r of publicItems(library.items)) {
+        const file = read(`${l}/${r.id}.json`), text = v => cardLocales[l].map(k => v[k]).find(Boolean);
+        assert.equal(text(file.item.focus), text(r.focus), r.id); assert.equal(text(file.item.application), text(r.application), r.id);
+        assert.equal(Object.keys(file.item.focus).length, 1, `${r.id} has one language`);
+        assert.equal(file.item.titleZh, l === 'zh' ? r.titleZh : undefined);
+        assert.deepEqual(file.row, JSON.parse(JSON.stringify(shown.index.find(x => x.id === r.id))));
+        const related = relatedReferences(r, listed.filter(x => pageOf(x) === pageOf(r)));
+        assert.deepEqual(file.related.ids, related.list.map(x => x.id), r.id); assert.equal(file.related.total, related.total); assert.deepEqual(file.related.items.map(c => c.id), file.related.ids);
+        for (const c of file.related.items) assert.equal(sectionOf(c), sectionOf(r), `${c.id} keeps what files it in its section`);
+        assert.deepEqual(file.links, (of[r.id] ?? []).map(i => list[i]), r.id);
+        assert.ok(gzipKb(files.get(`${l}/${r.id}.json`)) < 6, r.id);
+      }
+      // Next after next goes once round the feed, and Previous undoes Next.
+      for (const view of ['', ...new Set(listed.filter(r => !pageOf(r)).map(sectionOf))]) { const rows = listed.filter(r => view ? sectionOf(r) === view : !pageOf(r)), order = feedOrder(rows, view, l).list.map(r => r.id);
+        assert.equal(new Set(order).size, rows.length, view);
+        order.forEach((id, i) => assert.deepEqual(read(`${l}/${id}.json`).near[view], [order.at(i - 1), order[(i + 1) % order.length]], `${id} in "${view}"`)); }
+      // The batches hold every listed card once, where the browser looks for it.
+      const packs = cardPacks(listed); assert.equal(packs.size, listed.length);
+      for (const name of new Set(packs.values())) for (const c of read(`${l}/${name}.json`).items) { assert.ok(!carded.has(c.id)); carded.set(c.id, name); }
+      assert.deepEqual([...carded].sort(), [...packs].sort());
+      for (const [slug] of list) assert.deepEqual(new Set(read(`${l}/collection/${slug}.json`).items.map(c => c.id)), new Set(Object.keys(of).filter(id => of[id].some(i => list[i][0] === slug))), slug);
+    }
+    assert.match(libraryBase(files), /^\/assets\/library-[\w-]{10}\/$/);
+  }
 });
 
 test('the section chunks partition the library and carry only their own previews and media', () => {
@@ -61,11 +109,12 @@ test('the browser gets cards for the first page and the SSR build the whole libr
     assert.equal(await load(`cards-${locale}`, true), cardsSource({ items: [], previews: {}, media: {} }, locale), `${locale} SSR`);
   }
   assert.ok((await load('cards')).includes('import("virtual:inspiration/cards-zh")'));
-  assert.equal(await load('first'), moduleSource(split.first));
+  for (const section of Object.keys(open.views)) for (const l of Object.keys(cardLocales)) {
+    assert.ok((await load('cards')).includes(`import("virtual:inspiration/cards-${l}-${section}")`), section);
+    assert.equal(await load(`cards-${l}-${section}`), cardsSource(open.views[section][l], l, homeSummary(open.index, open.views[section][l], sectionOf, r => !pageOf(r), section), false), section);
+  }
   const loader = await load('loader');
   for (const section of Object.keys(open.sections)) assert.ok(loader.includes(`import("virtual:inspiration/section-${section}")`), section);
-  assert.ok(loader.includes('"first":()=>import("virtual:inspiration/first")'));
-  assert.ok(!Object.keys(open.sections).includes('first'), 'no section may be called first');
   assert.equal(await load('rows'), indexSource(open.index));
   assert.equal(await load('home'), homeSource(open.index.length, library.topics));
   assert.ok(!(await load('home')).includes(JSON.stringify(open.index.at(-1).id)), 'the browser\'s home module has no index');
@@ -79,10 +128,12 @@ test('the videos are in the owner\'s chunk and nowhere else, and taking them out
   const plugin = inspirationPlugin(), context = { addWatchFile() {} }, load = (name, ssr = false) => plugin.load.call(context, '\0virtual:inspiration/' + name, { ssr });
   const videos = library.items.filter(r => pageOf(r) === 'videos');
   assert.ok(videos.length > 0);
-  for (const name of ['home', 'rows', 'search', 'collections', 'collection-index', 'jump', 'initial', 'cards', 'cards-zh', 'cards-en', 'loader', 'first', ...Object.keys(open.sections).map(k => `section-${k}`)]) for (const ssr of [false, true]) {
+  for (const name of ['home', 'rows', 'search', 'collections', 'collection-index', 'jump', 'initial', 'cards', 'cards-zh', 'cards-en', 'loader', 'files', ...Object.keys(open.sections).flatMap(k => [`section-${k}`, `cards-zh-${k}`, `cards-en-${k}`])]) for (const ssr of [false, true]) {
     const source = await load(name, ssr); for (const r of videos) assert.ok(!source.includes(JSON.stringify(r.id)), `${name} names ${r.id}`);
     assert.ok(!source.includes('browse/videos') && !source.includes('section-videos'), name);
   }
+  const files = libraryJson(open, { facets: library.facets, showDrafts: true }), all = [...files.values()].join('\n');
+  for (const r of videos) { assert.ok(!files.has(`en/${r.id}.json`) && !files.has(`zh/${r.id}.json`)); assert.ok(!all.includes(JSON.stringify(r.id)), r.id); }
   const owner = await import('data:text/javascript,' + encodeURIComponent(await load('videos')));
   assert.deepEqual(owner.items.map(r => r.id), videos.map(r => r.id));
   // The owner's library is the whole one again: rows with their ranks, search entries, wheel and collection links, in file order.
@@ -104,7 +155,7 @@ test('the index module rebuilds exactly the rows it was given', async () => {
 // The home renders from the summary until the index arrives (reference-library.ts), so the summary must say what the index would.
 test('the home summary gives the first page, the counts and the tabs the full index gives', async () => {
   const listed = split.index.filter(r => !pageOf(r)), summary = homeSummary(split.index, split.firsts.en, sectionOf, r => !pageOf(r));
-  assert.deepEqual(summary.first.map(r => r.id), split.first.items.map(r => r.id));
+  assert.deepEqual(summary.first.map(r => r.id), first.items.map(r => r.id));
   // The same row without its filter codes, which only the index carries.
   for (const r of summary.first) { const { fx, ...row } = split.index.find(x => x.id === r.id); assert.ok(Array.isArray(fx)); assert.deepEqual(r, row); }
   assert.equal(summary.total, listed.length);
@@ -128,13 +179,13 @@ test('a draft translation is flagged in its row and left off that language\'s ho
   assert.deepEqual(prod.firsts.en.items.map(r => r.id), curatedOrder(prod.index.filter(shown), sectionOf).slice(0, homeWorks).map(r => r.id));
   assert.equal(en.total, prod.index.filter(shown).length);
   for (const s of sections) assert.equal(en.counts[s.id] ?? 0, prod.index.filter(r => shown(r) && sectionOf(r) === s.id).length, s.id);
-  assert.deepEqual(prod.firsts.zh.items.map(r => r.id), split.first.items.map(r => r.id));
-  for (const id of [...prod.firsts.zh.items, ...prod.firsts.en.items].map(r => r.id)) assert.ok(prod.first.items.some(r => r.id === id), `${id} is in the first chunk`);
+  assert.deepEqual(prod.firsts.zh.items.map(r => r.id), first.items.map(r => r.id));
+  for (const id of [...prod.firsts.zh.items, ...prod.firsts.en.items].map(r => r.id)) assert.ok(prod.index.some(r => r.id === id), id);
   assert.ok(listedIn('en', true)(drafts[0] ?? {}), 'previews list drafts');
 });
 
 test('a card carries its link, its post or video and the focus line in one language, nothing else', () => {
-  for (const r of split.first.items) for (const [locale, chain] of Object.entries(cardLocales)) {
+  for (const r of first.items) for (const [locale, chain] of Object.entries(cardLocales)) {
     const card = cardOf(r, locale);
     assert.deepEqual(Object.keys(card).sort(), ['id', 'focus', ...cardFields.filter(k => r[k] !== undefined)].sort());
     assert.deepEqual(card.focus, { zh: cardFocus(chain.map(l => r.focus[l]).find(Boolean)) });
@@ -153,7 +204,7 @@ test('a card is cut to what it draws: the focus\'s first sentence and the start 
     assert.ok(card.focus.zh.length <= focusMax, `${r.id} ${locale} focus`);
     if (card.post) assert.ok(card.post.text.length <= postMax, `${r.id} post`);
   }
-  const long = 'A long note about this reference that repeats a careful observation, '.repeat(40), base = split.first.items.find(r => r.post);
+  const long = 'A long note about this reference that repeats a careful observation, '.repeat(40), base = first.items.find(r => r.post);
   const huge = { ...base, focus: { zh: '想法：' + '很长的笔记'.repeat(200), en: long }, post: { ...base.post, text: long } };
   for (const locale of Object.keys(cardLocales)) assert.ok(Buffer.byteLength(JSON.stringify(cardOf(huge, locale))) <= cardCap, locale);
 });
@@ -200,7 +251,7 @@ test('the home script does not grow with the number of references', () => {
 });
 
 test('a new reference with long notes adds at most one focus line to the home, not its notes', () => {
-  const long = 'A long note about this reference that repeats a careful observation. '.repeat(40), base = split.first.items[0];
+  const long = 'A long note about this reference that repeats a careful observation. '.repeat(40), base = first.items[0];
   const entry = { ...base, id: 'long-note-fixture', name: 'Long note fixture', addedAt: new Date(Date.parse(base.addedAt) + 1000).toISOString(),
     focus: { zh: '一句话的焦点。', en: 'A one-line focus.' }, application: { zh: long, en: long }, analysis: { structure: { zh: long, en: long } } };
   for (const locale of Object.keys(cardLocales)) {

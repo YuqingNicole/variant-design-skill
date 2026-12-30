@@ -4,6 +4,7 @@
 
 ### Website
 - Website package `0.36.0`: Official products: the Interface tab is now Official products and also holds posts from product teams and official accounts, so Design in motion keeps work by designers, studios and makers. Nine posts moved there, and every address stays the same.
+- Website package `0.37.0`: Quicker sections and references: a section now starts from its first screen of cards and a reference loads one small file, instead of the whole section. In our slow-phone test they answer taps 1.1 to 1.7 s sooner. Further cards load as you scroll, filter or sort, and searching inside a page still loads everything the first time.
 
 ## 1.6.0 — 2026-12-30
 
