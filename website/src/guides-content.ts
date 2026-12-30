@@ -96,7 +96,7 @@ export const guides: Guide[] = [
   {
     slug: 'avoid-generic-ai-ui',
     short: { zh: '避免千篇一律', en: 'Avoiding generic UI' }, audience: { zh: '给 AI 写设计要求的人', en: 'People briefing AI on design' },
-    publishedAt: '2026-11-02', updatedAt: '2026-11-14',
+    publishedAt: '2026-11-02', updatedAt: '2026-12-30',
     title: { zh: '怎么让 AI 生成的界面不千篇一律', en: 'How to keep AI-generated interfaces from looking the same' },
     answer: {
       zh: '如果用 AI 直接写出来的界面（vibe coding）看起来千篇一律，不要只让 AI 出一版。先写清真实任务和不能变的约束，再让它做几个在取舍上真正不同的方向，比较后由你决定。下面是我们的做法，用 Pulse 案例说明。它来自实际运行记录，但我们没有做过用户对照实验，不能证明它一定更好。',
@@ -118,7 +118,7 @@ export const guides: Guide[] = [
         link: { href: '/d/pulse', label: { zh: '查看 Pulse 的三个方向', en: 'See the three Pulse directions' } } },
       { id: 'references', heading: { zh: '4. 借鉴结构，不复制外观', en: '4. Borrow structure, not appearance' },
         body: [{ zh: '给参考时，写明想研究什么、要避免什么。可以研究信息层级和取舍，不要照搬别人的品牌、文案和素材。', en: 'When you give a reference, say what to study and what to avoid. Study its information hierarchy and tradeoffs; do not copy its brand, text or assets.' }],
-        link: { href: '/', label: { zh: '浏览设计参考', en: 'Explore references' } } },
+        link: { href: '/collections/saas-pricing-page-examples', label: { zh: '一个例子：四种 SaaS 定价页结构各适合什么', en: 'An example: what four SaaS pricing page structures are each good for' } } },
       { id: 'decide', heading: { zh: '5. 要推荐，但自己决定', en: '5. Ask for a recommendation, then decide yourself' },
         body: [{ zh: '让 AI 说明每个方向优化什么、牺牲什么、适合什么场景，再给出有理由的推荐。', en: 'Have AI state what each direction optimizes, what it gives up and where it fits, then recommend one with reasons.' }],
         note: { label: { zh: '设计原则：推荐不等于选定', en: 'Design principle: a recommendation is not a choice' }, text: { zh: '最终选择应该由了解产品的人来做。', en: 'The final choice belongs to someone who knows the product.' } } },
@@ -204,7 +204,7 @@ export const guides: Guide[] = [
     slug: 'write-a-design-brief-for-ai',
     short: { zh: '写设计需求', en: 'Writing a design brief' }, audience: { zh: '给 AI 写设计要求的人', en: 'People briefing AI on design' },
     translations: { en: { status: 'draft' } },
-    publishedAt: '2026-11-21',
+    publishedAt: '2026-11-21', updatedAt: '2026-12-30',
     title: { zh: '怎么给 AI 写设计需求', en: 'How to write a design brief for AI' },
     answer: {
       zh: '给 AI 的设计需求至少写清六件事：给谁用、要完成哪一件事；哪些任务、数据和操作不能丢；可以改哪些地方；品牌约束和它写在哪里；“高级”“简洁”这类词具体指什么；做完怎么验收。下面每一条都来自 Variant Design 技能在生成之前要整理的任务简报，最后附一份可以直接填的模板。这是我们的做法，没有做过对照实验证明写成这样效果一定更好。',
@@ -237,7 +237,7 @@ export const guides: Guide[] = [
         link: { href: '/docs/make-ai-ui-look-premium', label: { zh: '把“高级”拆成能数的东西', en: 'Turn "premium" into things you can count' } } },
       { id: 'references', heading: { zh: '6. 给参考时写借鉴什么、避免什么', en: '6. With a reference, say what to borrow and what to avoid' },
         body: [{ zh: '只贴一个链接，AI 不知道你看中的是结构、节奏还是配色。写明要借鉴什么、要避开什么，并说明来源只是参考材料，不复制它的文案、商标和素材。本站参考页的“生成参考指令”就是按这个格式写的：出处、核对日期、参考、避免、权限和未知项。', en: 'A bare link does not tell AI whether you like its structure, its rhythm or its colors. Say what to borrow and what to avoid, and that the source is reference material only, with no copying of its text, marks or assets. The "Create brief" button on this site’s reference pages writes exactly that: source, check date, use for, avoid, rights and unknowns.' }],
-        link: { href: '/', label: { zh: '浏览设计参考', en: 'Explore references' } } },
+        link: { href: '/collections/dark-websites', label: { zh: '从一组参考里挑一条，比如深色网站', en: 'Pick one from a set of references, such as dark websites' } } },
       { id: 'acceptance', heading: { zh: '7. 写清怎么验收', en: '7. Say how it will be checked' },
         body: [{ zh: '最后写几条做完以后能检查的标准，例如手机和桌面都能完成主要操作、对比度达标、不出现虚构的数据。也写出你还不知道、但可能影响结果的事。技能只追问会改变任务或范围的问题，最多两个；其余的先按项目里的证据推断，并标明是推断。', en: 'End with a few criteria you can check afterwards, such as the main action working on phone and desktop, passing contrast, and no invented data. Also name what you do not know yet but that could change the result. The skill only asks about missing facts that change the task or its scope, at most two questions; the rest it infers from the project and marks as inferred.' }],
         link: { href: '/docs/check-ai-generated-ui-before-you-ship', label: { zh: '上线前怎么检查 AI 生成的界面', en: 'How to check AI-generated UI before you ship' } } },

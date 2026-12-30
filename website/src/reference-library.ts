@@ -24,6 +24,7 @@ import { isOwnerOnly, sectionOf } from './inspiration-sections';
 import { joinLibrary } from './videos-access';
 import type { Locale } from './i18n/locales';
 import type { XMedia } from './XVideo';
+import type { GuidePart } from './collection-guides';
 export type Link=typeof links[number];
 export type Reference=Link|Authorized;
 // `rank`, `by` and `gallery` feed the default Curated order (src/curated-order.ts); an authorized submission has none of them.
@@ -115,4 +116,10 @@ export async function ensureCards(ids:Iterable<string>,locale=pageLocale()):Prom
  if(packs?.locale!==locale)packs={locale,of:cardPacks(publicIndex.filter(r=>showDrafts||!isDraft(r,locale)))};
  return all([...new Set(list.flatMap(id=>cardOf(id)?[]:packs!.of.get(id)??[]))].map(name=>once(name,()=>libraryFile<Parameters<typeof takeCards>[0]>(locale,name),takeCards)))}
 // A collection page's works; unlike the rest it rejects, because without them there is no page.
-export const loadCollection=(slug:string,locale:Locale)=>libraryFile<Parameters<typeof takeCards>[0]>(locale,`collection/${slug}`).then(part=>{takeCards(part);told()});
+// Its longer introduction, groups and questions (src/collection-guides.ts) come in the same file, in the page's language.
+let guides:(slug:string,locale:Locale)=>GuidePart|undefined=(slug,locale)=>guideParts.get(`${locale}/${slug}`);
+const guideParts=new Map<string,GuidePart>();
+export const guideFor=(slug:string,locale:Locale)=>guides(slug,locale);
+// The SSR build has no file to read them from (ssr-pages.tsx).
+export const provideGuides=(from:typeof guides)=>{guides=from};
+export const loadCollection=(slug:string,locale:Locale)=>libraryFile<Parameters<typeof takeCards>[0]&{guide?:GuidePart}>(locale,`collection/${slug}`).then(part=>{if(part.guide)guideParts.set(`${locale}/${slug}`,part.guide);takeCards(part);told()});

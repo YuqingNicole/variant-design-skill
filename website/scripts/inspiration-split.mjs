@@ -34,6 +34,7 @@ const { sectionById, videoTypeOf, relatedReferences, isOwnerOnly, ...sectionsMod
 const { withTitle } = await importTs(path.join(src, 'title-zh.ts'));
 const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-filters.ts'));
 const { visibleCollections } = await importTs(path.join(src, 'collections.ts')), { memberships } = await importTs(path.join(src, 'collection-links.ts'));
+const { guidePart } = await importTs(path.join(src, 'collection-guides.ts'));
 const { topics: decisionTopics } = await importTs(path.join(src, 'topics.ts')), { pickCovers } = await importTs(path.join(src, 'collection-cards.ts')), { pictureFor } = await importTs(path.join(src, 'cover-picture.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, and the made-with-AI flag its corner label reads. The notes, the other language and the rest of the
@@ -143,9 +144,9 @@ export function libraryJson({ index, all }, { facets, showDrafts, registry = rea
       put(r.id, { item: { ...inLanguage(rest, l), ...titled(r, l) }, row: compact(row.get(r.id)), preview: all.previews[r.id] && displayPreview(all.previews[r.id]), media: all.media[r.id],
         related: { ids, total: related.total, items: drawn.map(id => ({ ...bare(id), ...cardOf(record.get(id), l), ...titled(record.get(id), l) })), ...pictures(pick(drawn)) }, near: near.get(r.id) ?? {}, links: (of[r.id] ?? []).map(i => list[i]) });
     }
-    // A collection's cards keep the whole note: its page picks its own line from it (src/collection-cards.ts).
+    // A collection's cards keep the whole note: its page picks its own line from it (src/collection-cards.ts). `guide` is its longer text.
     for (const c of visibleCollections(facets, listed, showDrafts)) { const ids = c.items.filter(id => record.get(id).source !== 'permission');
-      put(`collection/${c.slug}`, { items: ids.map(id => ({ ...cardOf(record.get(id), l), ...titled(record.get(id), l), focus: { zh: focusIn(record.get(id), l) } })), ...pictures(pick(ids)) }); }
+      put(`collection/${c.slug}`, { ...(guidePart(c, facets, l) ? { guide: guidePart(c, facets, l) } : {}), items: ids.map(id => ({ ...cardOf(record.get(id), l), ...titled(record.get(id), l), focus: { zh: focusIn(record.get(id), l) } })), ...pictures(pick(ids)) }); }
   }
   return files;
 }

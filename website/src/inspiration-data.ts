@@ -20551,6 +20551,313 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://www.csswinner.com/details/viziom/19663/"
+  },
+  {
+    "id": "clerk-pricing",
+    "name": "Clerk Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://clerk.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把按用量计费的认证服务讲清楚，先选方案，再看超出部分和附加功能怎么收费。 素材：标题 \"Plans for every stage\" → Hobby、Pro、Business、Enterprise 四张方案卡 → 逐条功能清单 → \"More than authentication\" 附加功能 → Protect 一行，带 \"Protection checks\" 用量滑块。 手法：每张卡顶部嵌一块稍亮的面板，集中放价格、计费说明和按钮，只有免费方案用紫色按钮；月付/年付开关放在 Pro 和 Business 卡内；超额单价用灰字写在额度下方，阶梯价收进 \"Show volume discounts\" 青色链接；附加功能左侧写介绍，右侧分免费与付费两列。",
+      "en": "Idea: Make usage-based auth pricing clear: pick a plan first, then see what overages and add-ons cost. Elements: \"Plans for every stage\" → four plan cards, Hobby, Pro, Business, Enterprise → feature lists → \"More than authentication\" add-ons → a Protect row with a \"Protection checks\" usage slider. Technique: A lighter inset panel tops each card with price, billing note and button; only the free plan's button is purple. Monthly/Annual switches sit inside the Pro and Business cards. Overage prices sit in grey under each limit, with tiers behind \"Show volume discounts\". Add-ons split into free and paid columns."
+    },
+    "application": {
+      "zh": "按用量计费的定价页：把超额单价写在额度正下方，阶梯价收进链接，清单仍然好扫读",
+      "en": "Usage-based pricing pages: put the overage price right under each limit and tuck volume tiers behind a link, so the list stays easy to scan"
+    },
+    "publisher": "Clerk",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:49:54.826Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#0a0a0c",
+      "#ffffff",
+      "#222c35"
+    ]
+  },
+  {
+    "id": "dub-pricing",
+    "name": "Dub Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://dub.co/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让用户按每月付款额找到合适的方案，而不是逐条比对功能。 素材：标题 \"Flexible plans that grow with you\" 与 Monthly / Yearly 切换 → Business $90、Advanced $300、Enterprise Custom 三栏，中间横穿付款额滑杆 → 各栏功能清单 → Framer CEO 的评价 → \"Compare plans\" 对比表，分组可折叠。 手法：三栏共用一个浅灰面板，一条带刻度的滑杆贯穿三栏，每栏上方写明额度（$2,500、$15,000、$20,000+）；额度不够的 Business 整栏变淡，只有 Advanced 用黑色实心按钮；对比表每格写出具体数值，如 \"5% payout fees\"，不只打勾。",
+      "en": "Idea: Let people find a plan by monthly payout volume instead of comparing features line by line. Elements: \"Flexible plans that grow with you\" and a Monthly / Yearly switch → Business, Advanced and Enterprise columns crossed by a payout slider → feature lists → Framer CEO quote → \"Compare plans\" table with collapsible groups. Technique: One ticked slider spans all three columns under their payout limits; Business, too small, fades; only Advanced has a solid button."
+    },
+    "application": {
+      "zh": "按用量分档的定价页：让一条用量滑杆横穿所有方案栏，并把额度不够的方案变淡",
+      "en": "Usage-based pricing pages: run one usage slider across all plan columns and fade the plans that fall short"
+    },
+    "publisher": "Dub",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:58:41.010Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#fdfdfd",
+      "#000000",
+      "#262626"
+    ]
+  },
+  {
+    "id": "exa",
+    "name": "Exa",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://exa.ai/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“给 AI 智能体用的全网数据”变成一个看得见的空间，网页和人像都是漂浮其中的碎片。 素材：钴蓝首屏“The world’s data for AI agents”与搜索框 → “Join 1,000,000+ developers building on Exa.”客户标志网格 → “All the data”与漂浮网页 → 数据分类、人像云、“1B+”与请求代码 → “All-in-one search API for agents”。 手法：首屏用细线透视画出房间，线框页面贴着墙面和地面散布；往下换成白底，倾斜的彩色缩略图边缘淡出；衬线大标题配等宽小标签，绿色块标出当前分类。",
+      "en": "Idea: Turn web data for AI agents into a visible space where pages and faces float. Elements: Cobalt hero \"The world’s data for AI agents\" with search box → logo grid → \"All the data\" with floating pages → category list, portrait cloud, \"1B+\" and request code → \"All-in-one search API for agents\". Technique: Fine perspective lines draw a room with wireframe pages on wall and floor; on white, tilted thumbnails fade at the edges; serif heads, mono labels."
+    },
+    "application": {
+      "zh": "数据或 API 产品首页：把分类列表、对应的图像云和一段示例请求并排放，让抽象的数据规模看得见",
+      "en": "Data or API product homepages: set a category list, a matching image cloud and a sample request side by side to make abstract scale visible"
+    },
+    "publisher": "Exa",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:40:44.545Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#0e17e4",
+      "#ffffff",
+      "#00046a"
+    ]
+  },
+  {
+    "id": "modal",
+    "name": "Modal",
+    "category": "landing",
+    "tag": "Developer",
+    "url": "https://modal.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把“生产级 AI 的积木”画成看得见的方块，让抽象的云基础设施有形状。 素材：绿色公告条 → 居中标题“Building blocks for production AI”与两个按钮 → 四个发光点阵立体：框架、层板、散块、斜切实心块 → 客户标志条 → “Container infrastructure that won’t box you in”，左侧导航配推理、沙盒等分区。 手法：立体由细小的圆点和三角字形按网格排成，靠亮度分出明暗面，受光边提亮成黄绿并带柔光；下方面板以一行代码为中心，“modal deploy”周围环绕模型图标，“Sandbox.create()”嵌在紫色方格阵中。",
+      "en": "Idea: Draw the \"building blocks\" of production AI as visible blocks, giving abstract cloud infrastructure a shape. Elements: green notice bar → centred \"Building blocks for production AI\" → four glowing dot-matrix solids → client logos → \"Container infrastructure that won’t box you in\" with a side nav. Technique: tiny dots and triangles on a grid shade each solid by brightness, with lit edges in yellow-green; panels centre one line of code."
+    },
+    "application": {
+      "zh": "开发者工具与基础设施官网：把产品比喻做成一套同源几何体，首屏用点阵大图，导航用线性小图标，前后呼应。",
+      "en": "Developer tool and infrastructure sites: turn the product metaphor into one family of solids, large in the hero and echoed as small nav icons."
+    },
+    "publisher": "Modal",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:59:47.330Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#040804",
+      "#7fee64",
+      "#e3e5e1"
+    ]
+  },
+  {
+    "id": "neon-pricing",
+    "name": "Neon Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://neon.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把难以预估的按量计费，换算成具体场景下的每月花费。素材：标题“Neon pricing”→ Free / Launch / Scale 三栏方案，附“Estimated cost”与“Based on”下拉框 → “Special programs”四个入口 → “What a full backend costs on Neon”五个场景，如“SaaS with paying users”$26/mo。手法：黑底细线框分栏，等宽大写小标签配虚线分隔；推荐方案用绿色标记和唯一的实心按钮突出；场景标签页左侧逐行列出数据库、用户、文件、流量等用量，右侧给出方案与月费，底部有进度条、暂停和前后切换。",
+      "en": "Idea: Turn hard-to-predict usage pricing into a monthly cost for a concrete workload. Elements: \"Neon pricing\" → Free / Launch / Scale columns with \"Estimated cost\" and a \"Based on\" dropdown → \"Special programs\" → \"What a full backend costs on Neon\", five scenarios. Technique: Hairline frames, mono labels and dashed rules on black; green and the one solid button mark Launch; tabs pair itemised usage with plan and price, plus progress and pause."
+    },
+    "application": {
+      "zh": "按量计费的定价页：在单价旁给出典型场景的月费估算，并逐项列出用量假设，让用户对照自己的情况。",
+      "en": "Usage-based pricing pages: put a monthly estimate for a named workload beside the unit rates, and list the assumptions behind it."
+    },
+    "publisher": "Neon",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:57:10.461Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#000000",
+      "#ffffff",
+      "#494b50"
+    ]
+  },
+  {
+    "id": "nous-research",
+    "name": "Nous Research",
+    "category": "landing",
+    "tag": "AI",
+    "url": "https://nousresearch.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把开源 AI 实验室表达成“互联网自己的 AI”，用早期网络的图像质感代替常见的科技公司面孔。 素材：浅灰首屏，少女头像徽标居中，下接命令栏与通栏大字“NOUS RESEARCH” → 眼睛、棕榈与老式显示器的网点拼贴，压着“THE INTERNET'S OWN AI” → 蓝底图文左右交错，写着“Advancing Human Rights and Freedoms”。 手法：全页几乎只用一种高饱和蓝配浅灰；图片统一处理成单色网点和扫描线，拼贴底部渐变融入纯蓝，让标题直接落在色块上；细长的窄体大写字撑满版心，正文用小号无衬线体拉开对比。",
+      "en": "Idea: Present an open-source AI lab as the internet's own, with early-web image texture instead of the usual tech-company face. Elements: Pale grey opening with a girl emblem, command bar and page-wide \"NOUS RESEARCH\" → dithered collage of eyes, palms and old monitors over \"THE INTERNET'S OWN AI\" → alternating image and text on blue, with \"Advancing Human Rights and Freedoms\". Technique: Nearly everything is one saturated blue plus pale grey. Images become one-colour halftones and scanlines; the collage fades into flat blue so the headline sits on solid colour. Thin condensed capitals fill the width against small sans body text."
+    },
+    "application": {
+      "zh": "AI 实验室或开源项目官网：把来源不同的图片统一成单色网点，再让图片底部渐变融入同色色块，标题直接接上",
+      "en": "AI lab or open-source project sites: turn mixed images into one-ink halftones, then fade them into the same flat colour that carries the headline"
+    },
+    "publisher": "Nous Research",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:55:38.221Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#f2f2f2",
+      "#0101f2",
+      "#0d0d24"
+    ]
+  },
+  {
+    "id": "planetscale-pricing",
+    "name": "PlanetScale Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://planetscale.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把定价页做成一张可填写的数据库配置单，让人看清钱花在哪里。 素材：“Pricing”与 SQL 查询价格说明 → “Region” → “Database engine” → “Cluster configuration” → “Cluster type”与节点明细表 → “Storage”“Egress bandwidth”滑块 → “Estimated monthly total: $15”；右栏列出各产品起价。 手法：全页等宽字体，1px 细线把步骤连成一张表；蓝色标选中，橙色标主操作，绿色标价格；滑块旁配数字输入框，双线框收住总价。",
+      "en": "Idea: Turn pricing into a database order form that shows what you pay for. Elements: \"Pricing\" and a SQL pricing note → \"Region\" → \"Database engine\" → \"Cluster configuration\" → \"Cluster type\" with node table → \"Storage\" and \"Egress bandwidth\" sliders → \"Estimated monthly total: $15\"; side column of starting prices. Technique: Monospace type; 1px rules join steps into one sheet; blue marks selection, orange action, green price; sliders pair with number fields."
+    },
+    "application": {
+      "zh": "按用量计费的定价页或配置器：在所选规格下逐行列出包含的节点与资源合计，让用户先看懂买了什么，再看总价。",
+      "en": "Usage-based pricing pages and configurators: itemise what the chosen size includes, with a resource total, before showing the monthly price."
+    },
+    "publisher": "PlanetScale",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:50:42.416Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#fafafa",
+      "#fbca00",
+      "#414141"
+    ]
+  },
+  {
+    "id": "posthog-pricing",
+    "name": "PostHog Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://posthog.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把按量计费讲成先免费用、碰到上限再付费的两步，打消对意外账单的顾虑。 素材：首屏“97% of companies use PostHog for free.”与软件包装盒 → 每月免费额度 → “START HERE”免费卡与“IF AND WHEN YOU NEED IT”按量付费卡 → 客户标志 → 三张服务卡 → “Pricing calculator”。 手法：免费卡用白底实线和橙色按钮，付费卡用灰底虚线，中间以“Hit a limit? Add a card”和箭头相连；计算器左列列出各产品小计，右侧用滑杆和数值框设定用量，单价写在每行名称下；整页装在桌面式窗口里，两侧是图标。",
+      "en": "Idea: Explain usage-based pricing as two steps, free first and paid only at a limit, to ease fear of surprise bills. Elements: \"97% of companies use PostHog for free.\" with a software box → monthly free allowances → \"START HERE\" and \"IF AND WHEN YOU NEED IT\" cards → customer logos → three service cards → \"Pricing calculator\". Technique: A solid white card and a dashed grey one are joined by \"Hit a limit? Add a card\"; the calculator pairs product subtotals with usage sliders."
+    },
+    "application": {
+      "zh": "按量计费产品的定价页：把套餐画成先后两步，并在中间写明什么情况下才需要付费",
+      "en": "Usage-based pricing pages: draw plans as two steps in order and state the trigger for paying between them"
+    },
+    "publisher": "PostHog",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:58:06.262Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#d3dac6",
+      "#ffffff",
+      "#a3bb7c"
+    ]
+  },
+  {
+    "id": "stripe-pricing",
+    "name": "Stripe Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://stripe.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让计费方式各不相同的多个产品，在同一页里也能快速看懂价格。 素材：标题 \"Pricing that fits your business.\" → \"Start building with these products\" 下的 Payments、Billing、Connect、Managed Payments、Radar 横向卡片 → \"Custom pricing\" 卡片 → \"Explore pricing for all products\" 的搜索框与产品分类。 手法：每张卡片左侧写用途和 \"Start now\"，右侧浅底栏固定放价格：数字加粗，单位另起一行，术语旁配 \"?\"，细则收进 \"See pricing details\"；左缘渐变色条区分产品；滚动后吸顶栏多出 \"Start now\" 按钮。",
+      "en": "Idea: Make products that charge in different ways quick to read on one page. Elements: \"Pricing that fits your business.\" → rows for Payments, Billing, Connect, Managed Payments, Radar → \"Custom pricing\" card → \"Explore pricing for all products\" with search and product areas. Technique: Purpose and \"Start now\" sit left; a tinted right column holds the bold fee, its unit, a \"?\" hint and a details link. Gradient strips mark each row; the sticky bar gains \"Start now\"."
+    },
+    "application": {
+      "zh": "多产品或按量计费的定价页：把价格固定在每行右栏，数字加粗、单位另起一行，细则收进链接",
+      "en": "multi-product or usage-based pricing pages: fix fees in one right-hand column, bold the number, put the unit below and link out to the fine print"
+    },
+    "publisher": "Stripe",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:58:16.167Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#fefeff",
+      "#533afd",
+      "#061b31"
+    ]
+  },
+  {
+    "id": "supabase-pricing",
+    "name": "Supabase Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://supabase.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让按量计费也能事先算清，先选方案，再估出每月账单。 素材：标题 “Predictable pricing, designed to scale” → Free、Pro、Team、Enterprise 四列方案 → “How compute pricing works” 计算器 → 算力规格表。 手法：四列共用一个细线外框，Pro 列略微高出，并独占方案区唯一的绿色实心按钮；价格用等宽字体，超额单价以灰字写在额度下方。计算器用刻度尺式滑杆选算力，旁边逐行列出订阅费、算力费、抵扣额和总价。",
+      "en": "Idea: Make usage-based pricing predictable: pick a plan, then estimate the monthly bill. Elements: “Predictable pricing, designed to scale” → Free, Pro, Team and Enterprise columns → “How compute pricing works” calculator → compute size table. Technique: Columns share one thin frame; Pro rises slightly and has the only solid green plan button. Overage rates sit in grey under quotas. A ruler-like slider sits beside an itemised bill with credits."
+    },
+    "application": {
+      "zh": "按量计费的定价页：在方案列之后放一个小计算器，把订阅费、用量费、抵扣额和总价逐行列出，让用户看懂账单怎么来的。",
+      "en": "Usage-based pricing pages: follow the plan columns with a small calculator that lists subscription, usage, credits and total line by line."
+    },
+    "publisher": "Supabase",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:49:28.231Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#fefefe",
+      "#030303",
+      "#0f7e4e"
+    ]
+  },
+  {
+    "id": "workos-pricing",
+    "name": "WorkOS Pricing",
+    "category": "landing",
+    "tag": "Pricing",
+    "url": "https://workos.com/pricing",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：让按用量计费的多个产品各自算得清，用户不必先联系销售就能估价。 素材：标题“Transparent pricing that scales with your growth.”→“Pay as you go”与“Annual Credits”一浅一深两张方案卡→“Estimate your costs”→AuthKit、Single Sign-On、Directory Sync 三张估价卡。 手法：每张卡结构相同，左侧是数量、滑杆和费用，右侧灰底栏列单价；连接数滑杆的刻度 15、30、50 正好对应价格分档，绿色标签标出“20% off”到“48% off”。",
+      "en": "Idea: Make each usage-priced product easy to estimate without talking to sales first. Elements: \"Transparent pricing that scales with your growth.\" → light \"Pay as you go\" and dark \"Annual Credits\" cards → \"Estimate your costs\" → AuthKit, Single Sign-On and Directory Sync cards. Technique: Every card puts quantity, slider and cost left, unit rates in a grey column right; connection ticks at 15, 30 and 50 match the price tiers, with green discount tags."
+    },
+    "application": {
+      "zh": "按用量计费的定价页：让滑杆刻度对齐价格分档，并把单价表放在旁边，用户能看懂费用怎么来的。",
+      "en": "Usage-based pricing pages: set slider ticks at the price breaks and keep the rate table beside them, so people see where the cost comes from."
+    },
+    "publisher": "WorkOS",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2026-12-30",
+    "addedAt": "2026-12-30T07:59:01.429Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "palette": [
+      "#fdfdfd",
+      "#20232d"
+    ]
   }
 ];
 

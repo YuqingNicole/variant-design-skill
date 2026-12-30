@@ -1868,5 +1868,116 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2026-12-30"
+  },
+  "clerk-pricing": {
+    "title": "Pricing — Free Up to 50K Users | Plans from $0/mo",
+    "description": "Clerk pricing starts free for up to 50,000 monthly retained users. Pro plans from $20/mo. No credit card required. Compare all plans and features.",
+    "lang": "en",
+    "fetchedAt": "2026-12-30",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/clerk-pricing-b82a2cb1",
+    "capture": "2026-12-30",
+    "source": "https://clerk.com/pricing/opengraph-image-nuttg3.png?opengraph-image.06dp12l2eu5wg.png"
+  },
+  "dub-pricing": {
+    "image": "https://assets.dub.co/og/pricing.jpg",
+    "title": "Pricing",
+    "description": "Dub is the modern link attribution platform for short links, conversion tracking, and affiliate programs.",
+    "lang": "en",
+    "width": 2400,
+    "height": 1260,
+    "fetchedAt": "2026-12-30"
+  },
+  "exa": {
+    "image": "https://exa.imgix.net/site/global/og.png?auto=compress&fm=jpg&q=85",
+    "title": "Exa | Search API for AI Agents — Real-Time Web Data",
+    "description": "Search API for AI agents that need real-time web data, deep research, and structured content from one endpoint. Try our API for free.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-30"
+  },
+  "modal": {
+    "image": "https://modal.com/assets/social-image-5.jpg",
+    "title": "Modal: The platform for production AI",
+    "description": "Cloud infrastructure for teams that train models, build agents, and serve AI applications at scale.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-30"
+  },
+  "neon-pricing": {
+    "image": "https://neon.com/images/social-previews/pricing.jpg",
+    "title": "Neon Pricing: 100 Free Projects and Monthly Backend Cost Examples",
+    "description": "Neon has no monthly minimum or per-project fee. Example backend costs: $16/month for a side project on Launch. A SaaS with 250,000 monthly active users costs about $577/month on Launch or $932/month on Scale.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-30"
+  },
+  "nous-research": {
+    "image": "https://nousresearch.com/assets/nous-web/social-card.png",
+    "title": "Nous Research",
+    "description": "Nous Research is a pioneer in open AI training and research. We created Hermes Agent, the most widely used open source agent harness in the world. We are on a mission to create and proliferate open access to intelligence.",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2026-12-30"
+  },
+  "planetscale-pricing": {
+    "title": "Pricing and plans — PlanetScale",
+    "description": "Discover PlanetScale database platform plans tailored for projects of all sizes.",
+    "lang": "en",
+    "fetchedAt": "2026-12-30",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/planetscale-pricing-e82e7b6b",
+    "capture": "2026-12-30",
+    "source": "https://planetscale.com/assets/social-DtnN8vYG.png"
+  },
+  "posthog-pricing": {
+    "title": "PostHog pricing – Start free, scale when you need",
+    "description": "97% of companies use PostHog for free. Generous monthly free tiers on every product, usage-based pricing after that, and no surprise bills.",
+    "lang": "en",
+    "fetchedAt": "2026-12-30",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/posthog-pricing-041aaa61",
+    "capture": "2026-12-30",
+    "source": "https://posthog.com/images/og/default.png"
+  },
+  "stripe-pricing": {
+    "title": "Stripe の料金と手数料 | シンプルで透明性の高い料金体系",
+    "description": "各プロダクトの Stripe 手数料と料金体系をご確認ください。ビジネスに合わせて、従量課金制、サブスクのプラン、カスタム料金からお選びいただけます。",
+    "lang": "ja-JP",
+    "fetchedAt": "2026-12-30",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/stripe-pricing-837fa2ef",
+    "capture": "2026-12-30",
+    "source": "https://b.stripecdn.com/mkt-ssr-statics/assets/stripe-c6inukeo.jpg"
+  },
+  "supabase-pricing": {
+    "title": "Pricing & Fees | Supabase",
+    "description": "Explore Supabase fees and pricing information. Find our competitive pricing Plans, with no hidden pricing. We have a generous Free Plan for those getting started, and Pay As You Go for those scaling up. Projects on paid plans aren't paused for inactivity.",
+    "lang": "en",
+    "fetchedAt": "2026-12-30",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/supabase-pricing-21dc179f",
+    "capture": "2026-12-30",
+    "source": "https://supabase.com/images/og/supabase-og.png"
+  },
+  "workos-pricing": {
+    "title": "Pricing — WorkOS",
+    "description": "WorkOS offers transparent pricing that scales with your growth. Organization based pricing for SSO, Directory Sync, Audit Logs, and more.",
+    "lang": "en",
+    "fetchedAt": "2026-12-30",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/workos-pricing-7f05661e",
+    "capture": "2026-12-30",
+    "source": "https://cdn.prod.website-files.com/621f54116cab10f6e9215d8b/627321b887917b110d342e2b_homepage.png"
   }
 }
