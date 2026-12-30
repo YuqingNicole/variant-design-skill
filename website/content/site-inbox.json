@@ -11097,7 +11097,222 @@
       "reviewedAt": "2026-12-29",
       "entry": "figaro",
       "decidedBy": "owner"
+    },
+    {
+      "id": "onepagelove-laurent-fyi",
+      "source": "onepagelove",
+      "sourceName": "One Page Love",
+      "url": "https://onepagelove.com/laurent-del-rey",
+      "link": "https://laurent.fyi/",
+      "title": "laurent del rey",
+      "publishedAt": "2026-12-29T11:06:16.000Z",
+      "foundAt": "2026-12-30T07:00:42.689Z",
+      "status": "pending"
+    },
+    {
+      "id": "minimalgallery-christophergillespie-co",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/christopher-gillespie/",
+      "link": "https://christophergillespie.co/",
+      "title": "Christopher Gillespie",
+      "publishedAt": "2026-12-30T03:58:09.000Z",
+      "foundAt": "2026-12-30T07:00:42.689Z",
+      "status": "rejected",
+      "reason": "Veto profile / portfolio: The site is the personal portfolio of one individual, titled \"Christopher Gillespie — Multidisciplinary Designer & Creative Director\", and its screens show a grid of that person's own ventures, photography and marks, with no studio 'we', services or client framing.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "profile"
+        ],
+        "scores": {},
+        "at": "2026-12-30T07:00:59.813Z"
+      },
+      "reviewedAt": "2026-12-30"
+    },
+    {
+      "id": "csswinner-viziom-si",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/viziom/19663/",
+      "link": "https://www.viziom.si/",
+      "title": "Viziom",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "foundAt": "2026-12-30T07:00:42.689Z",
+      "status": "published",
+      "entry": "viziom",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 35,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The whole site is a playable night-time lab: you drive a robot to green circles to reach content while a drone patrols, which demonstrates the 'custom web experiences' on offer."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "The isometric 3D rooms are densely modelled and lit with control, and the HUD aligns cleanly to the margins; the small dark-red captions are hard to read and the toast covers the wall text."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A game level with a robot, lasers and a patrolling drone replaces the usual agency homepage, though the red-and-black cyber look and falling code are familiar."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The lit robot and the green instruction say what to do first, but services and work stay hidden until you play."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Red environment, green interactive cues and pixel-style type hold as one system across the scene, HUD and messages in all three screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear takeaways: keep one accent colour for everything interactive, and paint the controls into the 3D floor as onboarding."
+          }
+        },
+        "at": "2026-12-30T07:00:59.813Z"
+      },
+      "reviewedAt": "2026-12-30"
+    },
+    {
+      "id": "siiimple-crucible-law",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/crucible-law/",
+      "link": "https://crucible.law/",
+      "title": "Crucible Law",
+      "publishedAt": "2026-12-30T00:54:00.000Z",
+      "foundAt": "2026-12-30T07:00:42.689Z",
+      "status": "rejected",
+      "reason": "Score 21/45 → reject, below the floor on concept, craft, originality. Weakest: concept 2 (The crucible idea lives only in the logo; a courthouse photo, a group of suited barristers and a press quote would suit any chambers.); craft 2 (The serif and sans pairing is tidy, but the fixed logo covers the 'L' of 'Latest news', the menu button hides the carousel's next arrow, and the news panel leaves an empty white area.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 21,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The crucible idea lives only in the logo; a courthouse photo, a group of suited barristers and a press quote would suit any chambers."
+          },
+          "craft": {
+            "score": 2,
+            "reason": "The serif and sans pairing is tidy, but the fixed logo covers the 'L' of 'Latest news', the menu button hides the carousel's next arrow, and the news panel leaves an empty white area."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Navy with an orange accent, offset photos overlapping a colour block and a news carousel are a familiar professional-services layout."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The headline and courthouse photo read first, but the opening quote does not say what the chambers does, and the specialisms appear only on the second screen in small grey text."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Navy blocks, orange accents, the high-contrast serif and overlapping photos carry through all three screens."
+          },
+          "learnability": {
+            "score": 2,
+            "reason": "The photos straddling the navy and white edge are a neat but common move, with little else to take away."
+          }
+        },
+        "below": [
+          "concept",
+          "craft",
+          "originality"
+        ],
+        "at": "2026-12-30T07:00:59.813Z"
+      },
+      "reviewedAt": "2026-12-30"
+    },
+    {
+      "id": "minimalgallery-permanentmaybe-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/permanent-maybe/",
+      "link": "https://permanentmaybe.com/",
+      "title": "permanent (maybe)",
+      "publishedAt": "2026-12-30T03:57:43.000Z",
+      "foundAt": "2026-12-30T07:00:42.689Z",
+      "status": "review",
+      "reason": "Score 33/45 → review. Weakest: craft 3 (The glowing tight serif, feathered panel edges and pill nav are deliberate, but dark panel boxes show against the background, panels run into the nav and tags, and many thumbnails are too small to read.); hierarchy 3 (The opening statement and the fixed Work / Studio / Contact bar are clear, but later screens scatter dim panels with no obvious first read beyond the small project caption.)",
+      "draft": {
+        "id": "permanentmaybe",
+        "name": "(permanent) maybe",
+        "category": "landing",
+        "tag": "Studio",
+        "url": "https://permanentmaybe.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：让工作室的作品像记忆一样在黑暗中浮现又退远，呼应“(permanent) maybe”这个名字。 素材：①发光宣言“(permanent)maybe© is a vision and execution studio shaping brands, products and the web.”，周围散落小幅作品 → ②蓝色火焰等画面放大，底部出现“OVEAY.COM 2026”与服务标签 → ③灰色网页截图与“5D Memory Crystal™”文字面板。 手法：纯黑空间里用大小、明暗和羽化边缘区分远近；标志虚焦，紧排衬线字带辉光；标志与“WORK / STUDIO / CONTACT”胶囊导航始终固定，充当锚点。",
+          "en": "Idea: Let the studio's work surface and recede in the dark like memories, echoing the name “(permanent) maybe”. Elements: ① glowing statement “(permanent)maybe© is a vision and execution studio…” amid small work panels → ② blue flames and other frames grow large, with “OVEAY.COM 2026” and service tags below → ③ grey site captures and a “5D Memory Crystal™” text panel. Technique: size, brightness and feathered edges set depth on black; blurred logo, tight glowing serif; logo and pill nav stay fixed as anchors."
+        },
+        "application": {
+          "zh": "工作室作品集首页：用大小、明暗和羽化边缘拉开作品的远近，再用固定的标志、项目名和导航稳住画面",
+          "en": "Studio portfolio homepages: set work at different depths with scale, dimming and soft edges, and keep logo, project name and nav fixed as anchors"
+        },
+        "publisher": "(permanent) maybe",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-30",
+        "addedAt": "2026-12-30T07:00:59.813Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/permanent-maybe/"
+      },
+      "draftPreview": {
+        "image": "https://permanentmaybe.com/opengraph-image.png?opengraph-image.1p06roqmeb7vm.png",
+        "title": "Permanent Maybe",
+        "description": "(permanent)maybe© is a vision and execution studio shaping brands, products and the web.",
+        "lang": "en",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-30",
+        "fault": "shows nothing of the page, Blurred white \"(permanent) maybe©\" wordmark alone on a plain black ground"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 33,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "Work surfaces from a black void and recedes again, which suits a studio named (permanent) maybe with a logo that is itself out of focus."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The glowing tight serif, feathered panel edges and pill nav are deliberate, but dark panel boxes show against the background, panels run into the nav and tags, and many thumbnails are too small to read."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A drifting depth field of project screens and text fragments replaces the usual studio case grid, though floating-gallery voids are a known genre."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The opening statement and the fixed Work / Studio / Contact bar are clear, but later screens scatter dim panels with no obvious first read beyond the small project caption."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Black space, blurred edges, tight serif and the fixed logo and nav hold across all three screens; only the mixed client screenshots vary."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: scale, brightness and soft edges used as depth cues, and a fixed caption that names the project while panels drift."
+          }
+        },
+        "at": "2026-12-30T07:00:59.813Z"
+      },
+      "reviewedAt": "2026-12-30"
     }
   ],
-  "updatedAt": "2026-12-29T14:10:52.323Z"
+  "updatedAt": "2026-12-30T07:00:59.813Z"
 }
