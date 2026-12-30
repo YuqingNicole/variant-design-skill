@@ -14,7 +14,7 @@
 // "深色的网站"). A single Latin letter only matches the start of a name, tag or maker, or it would match everything.
 type Copy = { zh: string; en: string };
 export type SearchDoc = {
-  id: string; n: string; s: string; t: string;
+  id: string; n: string; z?: string; s: string; t: string;
   p?: string; by?: string[]; pl?: string; fc?: [zh: string, en: string][];
   d?: string; a?: string; x?: string;// the notes, in the index's language, and a post's own words: the second step
 };
@@ -67,9 +67,9 @@ const prepared = new WeakMap<object, Field[]>();
 const fieldsOf = (d: SearchDoc): Field[] => {
   let f = prepared.get(d);
   if (!f) prepared.set(d, f = [
-    { text: normalize(d.n), weight: 10, key: true }, { text: join(d.t, d.p, ...(d.by ?? [])), weight: 6, key: true },
-    { text: join(d.pl, ...(d.fc ?? []).flat()), weight: 5, key: false }, { text: join(d.a), weight: 3, key: false },
-    { text: join(d.d, d.x), weight: 2, key: false },
+    { text: d.z ? join(d.n, d.z) : normalize(d.n), weight: 10, key: true }, { text: join(d.t, d.p, ...(d.by ?? [])), weight: 6, key: true },
+    { text: join(d.pl, ...(d.fc ?? []).flat()), weight: 5, key: false }, { text: join(d.a?.zh, d.a?.en), weight: 3, key: false },
+    { text: join(d.d?.zh, d.d?.en, d.x), weight: 2, key: false },
   ]);
   return f;
 };
@@ -91,7 +91,7 @@ export function searchReferences(docs: SearchDoc[], query: string): Hit<SearchDo
   const hits: Hit<SearchDoc>[] = [];
   for (const d of docs) {
     const score = scoreFields(fieldsOf(d), ws);
-    if (score) hits.push({ item: d, score: score + (exactName(d.n, query) ? 100 : 0) });
+    if (score) hits.push({ item: d, score: score + (exactName(d.n, query) || d.z && exactName(d.z, query) ? 100 : 0) });
   }
   return hits.sort((a, b) => b.score - a.score);
 }
@@ -174,9 +174,9 @@ export function marks(text: string, query: string): string[] {
   return out;
 }
 
-// --- Build time: one compact record per reference, in one language (scripts/inspiration-split.mjs `searchFiles`).
-type Rec = { id: string; name: string; category: string; tag: string; url: string; publisher?: string | null; designer?: string | null; kind?: string; official?: boolean;
-  focus?: Partial<Copy>; application?: Partial<Copy>;
+// --- Build time: one compact record per reference (scripts/inspiration-split.mjs serves them as `virtual:inspiration/search`).
+type Rec = { id: string; name: string; titleZh?: string; category: string; tag: string; url: string; publisher?: string | null; designer?: string | null; kind?: string; official?: boolean;
+  focus?: Partial<Copy>; application?: Partial<Copy>; translations?: Record<string, { status?: string }>;
   post?: { author?: string; handle?: string; text?: string }; thread?: { author?: string; handle?: string; text?: string };
   video?: { platform?: string; channel?: string }; portfolio?: { platform?: string; maker?: string } };
 type Facets = Record<string, { status?: string } & Record<string, unknown>>;
@@ -200,8 +200,9 @@ const shownIn = (c: Partial<Copy> | undefined, l: keyof Copy) => c?.[l] || c?.zh
 export function searchDoc(r: Rec, locale: keyof Copy, sectionOf: (r: Rec) => string, facets: Facets, vocab: Record<string, Record<string, Copy>>): SearchDoc {
   const by = [r.designer, r.post?.author, r.post?.handle && '@' + r.post.handle, r.thread?.author, r.thread?.handle && '@' + r.thread.handle, r.video?.channel, r.portfolio?.maker]
     .filter((v): v is string => Boolean(v));
-  const doc: SearchDoc = { id: r.id, n: r.name, s: sectionOf(r), t: r.tag, p: r.publisher && normalize(r.publisher) !== normalize(r.name) ? r.publisher : undefined, by: by.length ? [...new Set(by)] : undefined,
-    pl: platformOf(r), fc: facetLabels(facets[r.id], vocab), d: shownIn(r.focus, locale), a: shownIn(r.application, locale), x: (r.post?.text ?? r.thread?.text) || undefined };
+  const drafts = Object.entries(r.translations ?? {}).filter(([, v]) => v?.status === 'draft').map(([l]) => l);
+  const doc: SearchDoc = { id: r.id, n: r.name, z: r.titleZh, s: sectionOf(r), t: r.tag, p: r.publisher && normalize(r.publisher) !== normalize(r.name) ? r.publisher : undefined, by: by.length ? [...new Set(by)] : undefined,
+    pl: platformOf(r), fc: facetLabels(facets[r.id], vocab), d: copy(r.focus), a: copy(r.application), x: r.post?.text ?? r.thread?.text, dr: drafts.length ? drafts : undefined };
   return Object.fromEntries(Object.entries(doc).filter(([, v]) => v !== undefined)) as SearchDoc;
 }
 // Guides and docs articles as search records: the prose of every section, code blocks left out.

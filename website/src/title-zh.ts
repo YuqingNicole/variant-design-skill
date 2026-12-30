@@ -1,7 +1,7 @@
 // Chinese titles for references whose stored name describes the work in English. The maker's own names stay as they are and only
 // the describing words are Chinese; a name that is nothing but a name ("Linear", "Koto") has no line here and shows as stored.
 // Read only at build time: `withTitle` puts each title on its record, and the pages show it through `titleOf` (title.ts), so no page loads
-// this list. The feeds and the search keep the stored name.
+// this list. A card on a Chinese page and a search record carry their own title (inspiration-split.mjs `cardOf`, global-search.ts).
 export const titleZh: Record<string, string> = {
   'linear-features': 'Linear 功能页',
   'linear-changelog': 'Linear 更新日志',

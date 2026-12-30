@@ -48,7 +48,9 @@ const { cardFocus, cardPost, cardTechnique, leadNote } = await importTs(path.joi
 const cutPost = p => p && typeof p.text === 'string' ? { ...p, text: cardPost(p.text) } : p;
 // `lead` adds the Technique part, which only a card that leads its group draws.
 const focusIn = (r, locale) => cardLocales[locale].map(l => r.focus[l]).find(Boolean);
-export const cardOf = (r, locale, lead = false) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...(lead ? { technique: cardTechnique(focusIn(r, locale), locale) ?? '' } : {}) });
+// The Chinese title (src/title-zh.ts) goes to the Chinese pages only.
+const titled = (r, locale) => locale === 'zh' && r.titleZh ? { titleZh: r.titleZh } : {};
+export const cardOf = (r, locale, lead = false) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...titled(r, locale), ...(lead ? { technique: cardTechnique(focusIn(r, locale), locale) ?? '' } : {}) });
 // Whether a reference can lead, and the leads of a first page, as InspirationPage picks them.
 export const canLead = ({ media, previews }, locale) => r => landscape(media[r.id] ?? previews[r.id]) && leadNote(focusIn(r, locale));
 export const leadsOf = (part, locale, sponsored = true, homeLead = '') => new Set(groupLeads(sponsored ? withSponsor(part.items) : part.items, canLead(part, locale), r => r.id === homeLead).leads);
@@ -129,7 +131,6 @@ export function libraryJson({ index, all }, { facets, showDrafts, registry = rea
   const files = new Map(), rows = publishedRows(index, registry), items = [...all.items, ...registry.filter(r => r.status === 'published')], record = new Map(items.map(r => [r.id, r])), row = new Map(rows.map(r => [r.id, r]));
   const { sectionOf, pageOf } = sectionsModule, compact = r => JSON.parse(JSON.stringify(r)), bare = id => { const { fx, rank, by, gallery, lead, ...rest } = compact(row.get(id)); return rest; };
   const pick = ids => ({ previews: Object.fromEntries(ids.flatMap(id => all.previews[id] ? [[id, all.previews[id]]] : [])), media: Object.fromEntries(ids.flatMap(id => all.media[id] ? [[id, all.media[id]]] : [])) });
-  const titled = (r, locale) => locale === 'zh' && r.titleZh ? { titleZh: r.titleZh } : {};
   for (const l of Object.keys(cardLocales)) {
     const listed = rows.filter(listedIn(l, showDrafts)), put = (name, value) => files.set(`${l}/${name}.json`, JSON.stringify(value)), near = new Map(), told = new Set();
     // Each page's own feed and every section's, in the order the reader sees.
@@ -144,11 +145,11 @@ export function libraryJson({ index, all }, { facets, showDrafts, registry = rea
     for (const r of items) {
       const { titleZh, ...rest } = r, related = relatedReferences(row.get(r.id), listed.filter(x => pageOf(x) === pageOf(r))), ids = related.list.map(x => x.id), drawn = ids.filter(id => record.get(id).source !== 'permission');
       put(r.id, { item: { ...inLanguage(rest, l), ...titled(r, l) }, row: compact(row.get(r.id)), preview: all.previews[r.id] && displayPreview(all.previews[r.id]), media: all.media[r.id],
-        related: { ids, total: related.total, items: drawn.map(id => ({ ...bare(id), ...cardOf(record.get(id), l), ...titled(record.get(id), l) })), ...pictures(pick(drawn)) }, near: near.get(r.id) ?? {}, links: (of[r.id] ?? []).map(i => list[i]) });
+        related: { ids, total: related.total, items: drawn.map(id => ({ ...bare(id), ...cardOf(record.get(id), l) })), ...pictures(pick(drawn)) }, near: near.get(r.id) ?? {}, links: (of[r.id] ?? []).map(i => list[i]) });
     }
     // A collection's cards keep the whole note: its page picks its own line from it (src/collection-cards.ts). `guide` is its longer text.
     for (const c of visibleCollections(facets, listed, showDrafts)) { const ids = c.items.filter(id => record.get(id).source !== 'permission');
-      put(`collection/${c.slug}`, { ...(guidePart(c, facets, l) ? { guide: guidePart(c, facets, l) } : {}), items: ids.map(id => ({ ...cardOf(record.get(id), l), ...titled(record.get(id), l), focus: { zh: focusIn(record.get(id), l) } })), ...pictures(pick(ids)) }); }
+      put(`collection/${c.slug}`, { items: ids.map(id => ({ ...cardOf(record.get(id), l), focus: { zh: focusIn(record.get(id), l) } })), ...pictures(pick(ids)) }); }
   }
   return files;
 }

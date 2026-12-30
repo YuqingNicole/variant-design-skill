@@ -466,3 +466,15 @@ test('a reference says "add to reference pack" in words at every width, once',as
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),at).toBeLessThanOrEqual(0);
  }
 });
+
+// M7: a Chinese list showed the English name of a work whose own page has a Chinese title.
+test('a card has the title its page has, in both languages, and the search finds a work by its Chinese title',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ const names=async route=>{await page.goto(route);await hydrated(page);return Object.fromEntries(await page.locator('.insp-feed .insp-card:not(.insp-sponsor)').evaluateAll(cs=>cs.map(c=>[c.querySelector('.insp-card-open').dataset.id,c.querySelector('.insp-card-meta b').textContent])))};
+ for(const [route,locale] of [['/zh/browse/design-motion','zh'],['/browse/design-motion','en']]){
+  const shown=Object.entries(await names(route));expect(shown.length).toBeGreaterThan(0);
+  for(const [id,name] of shown){const r=library.items.find(r=>r.id===id);expect(name,`${route} ${id}`).toBe(locale==='zh'?r.titleZh??r.name:r.name)}
+  if(locale==='zh')expect(shown.filter(([id])=>library.items.find(r=>r.id===id).titleZh).length).toBeGreaterThan(0);
+ }
+ await page.goto('/zh');await hydrated(page);await page.keyboard.press('ControlOrMeta+k');await page.locator('.gs-panel input').fill('万圣节幽灵');await expect(page.locator('.gs-panel [role=option]').filter({hasText:'万圣节幽灵'}).first()).toBeVisible();
+});

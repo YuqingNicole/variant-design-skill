@@ -61,13 +61,13 @@ function sourceKind(item:Item,language:Locale){const pv=platformOf(item),pf=port
 function Source({item,language}:{item:Item;language:Locale}){const via=viaOf(item);return <><a href={item.url} target="_blank" rel="noreferrer">{item.publisher}</a> · {sourceKind(item,language)} · {item.checkedAt}{via&&<> · <a href={via} target="_blank" rel="noreferrer">{t(f.via,language)(new URL(via).hostname)}</a></>}</>}
 
 // The player, cover or post a reference has, or nothing for a plain site or an X post, which the two layouts draw their own way.
-function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),permission=permissionOf(item),common={alt:altOf(item,language),title:item.name,url:item.url,locale:language};
- return permission?<AuthorizedMedia key={item.id} record={permission}/>:yt?<YouTubeEmbed key={item.id} video={yt} {...common}/>:pv?<PlatformPlayer key={item.id} video={pv} {...common}/>:pf?<PortfolioShot key={item.id} post={pf} {...common}/>:thread?<ThreadsPost key={item.id} post={thread} title={item.name} url={item.url} locale={language}/>:null}
+function embedOf(item:Item,language:Locale):ReactNode{const yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),permission=permissionOf(item),common={alt:altOf(item,language),title:titleOf(item,language),url:item.url,locale:language};
+ return permission?<AuthorizedMedia key={item.id} record={permission}/>:yt?<YouTubeEmbed key={item.id} video={yt} {...common}/>:pv?<PlatformPlayer key={item.id} video={pv} {...common}/>:pf?<PortfolioShot key={item.id} post={pf} {...common}/>:thread?<ThreadsPost key={item.id} post={thread} title={titleOf(item,language)} url={item.url} locale={language}/>:null}
 // Opened from the feed, the card's picture (already here) stands in until the large one arrives, so the cover never blanks mid-way.
 // Our own files only: a CSS background cannot be told to send no referrer to another host.
 const standIn=(url:string|undefined)=>url&&own(url)?{backgroundImage:`url("${url}")`,backgroundSize:'cover'}:undefined;
 function LinkPreview({item,preview,locale,modal}:{item:Item;preview:Preview;locale:Locale;modal:boolean}){const [failed,setFailed]=useState(false);
- return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<><img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?drawn(preview.image):undefined)}} onError={()=>setFailed(true)}/><PreviewZoom label={item.name} locale={locale}/></>}</figure>}
+ return <figure className="inspiration-demo insp-shot">{failed?<><AnalysisCard item={item} locale={locale}/><figcaption role="status">{t(m.imageFailed,locale)}</figcaption></>:<><img src={sized(preview.image,1280)} alt={altOf(item,locale)} referrerPolicy="no-referrer" style={{...(preview.width&&preview.height?{aspectRatio:`${preview.width}/${preview.height}`}:undefined),...standIn(modal?drawn(preview.image):undefined)}} onError={()=>setFailed(true)}/><PreviewZoom label={titleOf(item,locale)} locale={locale}/></>}</figure>}
 
 // A similar work's picture: always a still, so four cards never start four videos. Each comes from the same set of files as the feed's
 // card, so on a phone, where both are drawn equally wide, a related card adds no new file. The alt text is for search; the link's own text names the work.
@@ -96,7 +96,7 @@ function WorkView(props:DetailProps){const {item,asPage,language,rows,saved,onSa
  const makerIsSource=Boolean(item.designer&&item.publisher.includes(item.designer));
  const video=post&&media&&!permission;
  const clip=(onFail?:()=>void)=>video?<div key={item.id} className="x-post-video" style={{['--ar' as string]:media.width/media.height}}><XVideo media={media} alt={altOf(item,language)} controls onFail={onFail} standIn={!asPage} fallback={<AnalysisCard item={item} locale={language}/>}/>
-  {!media.video&&<PreviewZoom label={item.name} locale={language}/>}</div>:null;
+  {!media.video&&<PreviewZoom label={titleOf(item,language)} locale={language}/>}</div>:null;
  const visual=embedOf(item,language)??(video?(media.video?<MotionStudy key={item.id} locale={language}>{clip}</MotionStudy>:clip())
   :post?<Thumb key={item.id} item={item} locale={language}/>
   :preview?<LinkPreview key={item.id} item={item} preview={preview} locale={language} modal={!asPage}/>

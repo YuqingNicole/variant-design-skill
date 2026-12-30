@@ -15,6 +15,7 @@ import { leadSizes, loads, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
+import { titleOf } from './title';
 import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, ensureText, hasText, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
 import { leads as canLeadIn, leadsHome, sorted } from './feed-view';
 import { AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
@@ -91,7 +92,7 @@ const f={
 const screen={loading:{zh:'正在加载作品…',en:'Loading works…'},notes:{zh:'正在搜索笔记…',en:'Searching the notes…'},notesFailed:{zh:'笔记没有载入，目前只按名称、作者和标签搜索。',en:'The notes did not load, so only names, makers and tags are searched.'},loadFailed:{zh:'作品没有加载出来，可能是网络中断。',en:'The works did not load. The connection may have dropped.'},retry:{zh:'重试',en:'Try again'}} satisfies Record<string,Localized>;
 // The picture's alt text (card-text.ts). In a grid the picture is hidden from assistive technology, because the card's own text already
 // says the same; in the detail it is read.
-export const altOf=(item:Drawn,locale:Locale)=>coverAlt(item,t(item.focus,locale),locale);
+export const altOf=(item:Drawn,locale:Locale)=>coverAlt({...item,name:titleOf(item,locale)},t(item.focus,locale),locale);
 const rightsLabel=(item:Drawn,locale:Locale)=>t(m[permissionOf(item)?'authorized':'linkOnly'],locale);
 export const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-only">{rightsLabel(item,locale)}</em>;
 // `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `sizes`: how wide the picture is
@@ -115,12 +116,8 @@ const inkOn=(c:string)=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(
 export const isSite=(item:Drawn)=>{const i=item as {video?:unknown;portfolio?:unknown;post?:unknown;thread?:unknown};return !i.video&&!i.portfolio&&!i.post&&!i.thread&&!permissionOf(item)};
 // On a detail the note is beside the card, so there the card says only the name and the domain.
 export function TextCard({item,locale,detail=false}:{item:Drawn;locale:Locale;detail?:boolean}){const pal=paletteOf(item),host=hostOf(item.url);
- return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{host}</small><b>{item.name}</b>{!detail&&<span>{cardFocus(t(item.focus,locale))}</span>}</div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}
-export function AnalysisCard({item,locale,embedded=false,ratio,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{item.name}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
-// A search result whose card is still on its way: its name and section, in the place its card will take. The same elements as the card's,
-// so a link in focus keeps it when the card fills in.
-const waitingCard=(item:Row,locale:Locale,lead:boolean,onOpen:()=>void)=><li key={item.id} className={`insp-card${lead?' insp-lead':''}`} aria-busy="true"><a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,locale)} data-id={item.id} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onOpen()}}>
- <AnalysisCard item={item as Drawn} locale={locale} feed/><span className="insp-card-meta"><span><b>{item.name}</b><small><span>{t(sectionById(sectionOf(item))!.name,locale)}</span></small></span></span></a></li>;
+ return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{host}</small><b>{titleOf(item,locale)}</b>{!detail&&<span>{cardFocus(t(item.focus,locale))}</span>}</div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}
+export function AnalysisCard({item,locale,embedded=false,ratio,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{titleOf(item,locale)}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
 export const Icon=({d}:{d:string})=><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
 const chosenCount=(n:number)=>({zh:`已选 ${n} 个`,en:`(${n} chosen)`});
 export const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5',filter:'M2.5 4h11M4.5 8h7M6.5 12h3'};
@@ -225,23 +222,19 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // The default is Curated (src/curated-order.ts: library score, freshness, no long runs of one section, tag, author or gallery);
  // Recently added sorts by the commit that first collected each reference, not its later review date. `?sort=curated` is the
  // editorial (file) order, as it always was, so old links keep working.
- // A search answers from the names first and from the notes when they are here (page-search.ts). A query handed over by the site-wide
- // search (`globalQuery`) matches as it did there.
- const typed=query.trim(),globalQuery=globalScope?typed:'';
- const videos=useVideos(),[found,setFound]=useState(finder),[searchFailed,setSearchFailed]=useState(false);
- // The query whose results by name were on screen when the notes arrived: they keep their places and what the notes add stands after them,
- // until the reader types on.
- const [early,setEarly]=useState(''),onScreen=useRef('');onScreen.current=found&&!found.notes?typed:'';
- useEffect(()=>{if(!typed||found?.notes)return;let live=true;setSearchFailed(false);
-  const put=(f:Finder)=>{if(!live)return;if(f.notes&&onScreen.current)setEarly(onScreen.current);setFound(f)};
-  loadFinder(language).then(f=>{put(f);return finishFinder(language,section)}).then(put).catch(()=>{if(live)setSearchFailed(true)});
-  return()=>{live=false}},[Boolean(typed)]);
- // The owner's Videos came or left: their entries with them.
- const hadVideos=useRef(videos);useEffect(()=>{if(hadVideos.current===videos)return;hadVideos.current=videos;finder=null;if(!typed){setFound(null);return}let live=true;finishFinder(language,section).then(f=>{if(live)setFound(f)},()=>{});return()=>{live=false}},[videos]);
- useEffect(()=>{if(early&&typed!==early)setEarly('')},[typed]);
- const hits=useMemo(()=>typed&&found?(found.notes??found.names)(typed,globalScope):null,[typed,globalScope,found]);
- const held=useMemo(()=>typed&&typed===early&&found?.notes?found.names(typed,globalScope):null,[typed,early,globalScope,found]);
- const waiting=Boolean(typed&&(!hits||pending)),waitingNotes=Boolean(typed&&!waiting&&!found?.notes);
+ // A global handoff matches the compact index, not the local page filter; load full records only for cards we show.
+ const globalQuery=globalScope?query.trim():'';
+ const [findGlobal,setFindGlobal]=useState<((query:string,locale:Locale)=>Set<string>)|null>(null),[globalFailed,setGlobalFailed]=useState(false);
+ useEffect(()=>{if(!globalQuery||findGlobal)return;let live=true;
+  Promise.all([import('./global-search-index').then(m=>m.loadSearchIndex()),import('./global-search'),loadIndex()]).then(([docs,m])=>{
+   if(live)setFindGlobal(()=>(query:string,locale:Locale)=>new Set(m.searchReferences(docs,query,{locale,drafts:showDrafts}).map(h=>h.item.id)));
+  },()=>{if(live)setGlobalFailed(true)});
+  return()=>{live=false};
+ },[Boolean(globalQuery),findGlobal]);
+ const globalIds=useMemo(()=>globalQuery&&findGlobal?findGlobal(globalQuery,language):null,[globalQuery,findGlobal,language]);
+ const globalWaiting=Boolean(globalQuery&&(!globalIds||pending));
+ // A local query also searches the full notes, so it loads the text of the works it looks through (`waitingText`).
+ const q=query.trim().toLowerCase(),text=(r:Row)=>{const full=referenceOf(r.id);return (full?[full.name,titleOf(full,language),full.tag,full.publisher,...Object.values(full.focus),...Object.values(full.application)]:[r.name,r.tag]).join(' ').toLowerCase()};
  // `scoped` is everything but the facet filters: the panel counts over it, so each value says what choosing it would show.
  const scoped=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(!typed||Boolean(hits?.has(r.id))));
  // The panel module carries the matching too; until it arrives a filtered feed is empty, as it is until the index brings `fx`.
@@ -391,7 +384,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const tail=<>
   {unavailable.length>0&&<section className="inspiration-pack reference-removed-pack"><h2>{l('withdrawnPack')}</h2>{unavailable.map(r=><div key={r.id}><h3>{r.name}</h3><p>{l('withdrawnNote')}</p><p>{selection[r.id].use}</p><p>{selection[r.id].avoid}</p><button onClick={()=>toggleSelection(r.id)}>{l('remove')}</button></div>)}</section>}
   {storageError&&<p role="alert" className="inspiration-count">{l('storageError')}</p>}{syncError&&<p role="alert" className="inspiration-count">{l('syncError')}</p>}
-  {selected.length>0&&<section className="inspiration-pack" aria-labelledby="pack-title"><h2 id="pack-title">{l('pack')} ({selected.length})</h2><p>{l(accounts?'packNoteAccount':'packNote')}</p>{selected.map(item=><fieldset key={item.id}><legend>{item.name}</legend><label>{l('useFor')}<textarea aria-label={l('useFor')} value={selection[item.id].use} onChange={e=>updateIntent(item.id,'use',e.target.value)}/></label><label>{l('avoid')}<textarea aria-label={l('avoid')} value={selection[item.id].avoid} onChange={e=>updateIntent(item.id,'avoid',e.target.value)}/></label><button type="button" onClick={()=>toggleSelection(item.id)}>{l('remove')}</button></fieldset>)}<button className="content-button" onClick={createPack}>{l('packBrief')}</button>{briefFailed&&<p role="alert">{t(screen.loadFailed,language)} <button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></p>}</section>}
+  {selected.length>0&&<section className="inspiration-pack" aria-labelledby="pack-title"><h2 id="pack-title">{l('pack')} ({selected.length})</h2><p>{l(accounts?'packNoteAccount':'packNote')}</p>{selected.map(item=><fieldset key={item.id}><legend>{titleOf(item,language)}</legend><label>{l('useFor')}<textarea aria-label={l('useFor')} value={selection[item.id].use} onChange={e=>updateIntent(item.id,'use',e.target.value)}/></label><label>{l('avoid')}<textarea aria-label={l('avoid')} value={selection[item.id].avoid} onChange={e=>updateIntent(item.id,'avoid',e.target.value)}/></label><button type="button" onClick={()=>toggleSelection(item.id)}>{l('remove')}</button></fieldset>)}<button className="content-button" onClick={createPack}>{l('packBrief')}</button>{briefFailed&&<p role="alert">{t(screen.loadFailed,language)} <button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></p>}</section>}
   {prompt&&<section ref={briefRef} tabIndex={-1} className="inspiration-brief" aria-labelledby="reference-brief-title"><h2 id="reference-brief-title">{l('takeIt')}</h2><textarea aria-label={l('briefLabel')} readOnly value={prompt} rows={6}/><button className="content-button" onClick={copy}>{l('copyBrief')}</button><button className="inspiration-dismiss" onClick={()=>{setPrompt('');setNotice('')}}>{l('dismiss')}</button><p role="status">{notice}</p></section>}
  </>;
  // On its own page (Videos) the types are the page's only categories, in the place of the Inspiration tabs.
@@ -440,17 +433,17 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
     const bare=!page&&!media&&!yt&&!artwork&&!pf&&!authorized&&!previewOf(item.id);
     const credit=authorized?authorized.credit.name:post?`@${post.handle}`:thread?`@${thread.handle}`:yt?yt.channel:pv?`${pv.channel} · ${t(platformName(pv),language)}`:pf?`${pf.maker} · ${t(portfolioName(pf),language)}`:new URL(item.url).hostname.replace(/^www\./,'');
     // Source, then section; the source is left out where it only repeats the name, the section where the tab already names it.
-    const meta=page?[credit]:[!authorized&&repeatsName(item.name,credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
+    const meta=page?[credit]:[!authorized&&repeatsName(titleOf(item,language),credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
     const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
     return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
-    <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${item.name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+    <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${titleOf(item,language)}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
      {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} sizes={lead===undefined?undefined:leadSizes} first={item===cards[0]}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
-     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{item.name}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
+     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{titleOf(item,language)}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
       {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
       {technique&&<span className="insp-how"><i>{l('technique')}</i><span>{technique}</span></span>}</span></span>
     </a>
-    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${item.name}`}><Icon d={icons.save}/></button>}
-    <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${item.name}`}><Icon d={icons.out}/></a>
+    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${titleOf(item,language)}`}><Icon d={icons.save}/></button>}
+    <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${titleOf(item,language)}`}><Icon d={icons.out}/></a>
    </li>})}</ul>
    {!waiting&&(missing||untold)&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
     :missing&&page?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}
