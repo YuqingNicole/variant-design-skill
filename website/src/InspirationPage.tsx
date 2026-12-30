@@ -150,12 +150,7 @@ export async function prepare(route:string,locale:Locale){const p=new URLSearchP
  if(p.get('f')||!indexReady())return;
  const topic=inspirationTopics.find(t=>t.id===p.get('topic')),type=sectionById(view)?.types?.find(v=>v.id===p.get('type')),at=(Math.max(1,Math.floor(Number(p.get('page')))||1)-1)*perPage;
  // One place earlier than the page begins: on the home the sponsor's card moves every later work on by one.
- return ensureCards(sorted(list.filter(r=>(!topic||topic.items.includes(r.id))&&(!type||videoTypeOf(r)===type.id)),sortOf(p.get('sort'))).slice(Math.max(0,at-1),at+pageSize).map(r=>r.id),locale)}
-// The search inside the feed (page-search.ts), fetched when a reader goes to its field or an address carries a query: first the finder by
-// names, then the one that reads the notes too. Kept here so that `prepare` can have it before the first render.
-let finder:Finder|null=null;
-const loadFinder=(locale:Locale)=>finder?Promise.resolve(finder):import('./page-search').then(m=>m.byNames(locale)).then(f=>finder??=f);
-const finishFinder=(locale:Locale,section:string)=>finder?.notes?Promise.resolve(finder):import('./page-search').then(m=>m.byNotes(locale,section)).then(f=>finder=f);
+ return ensureCards(sorted(list.filter(r=>(!topic||topic.items.includes(r.id))&&(!type||videoTypeOf(r)===type.id)),sortOf(p.get('sort')),locale).slice(Math.max(0,at-1),at+pageSize).map(r=>r.id),locale)}
 // The rows a view lists: a section's, or the home's.
 const inView=(locale:Locale,view:string)=>referencesFor(locale).filter(r=>view?sectionOf(r)===view:!pageOf(r));
 export function InspirationPage({detail='',section:sectionProp=''}:{detail?:string;section?:string}){
@@ -241,9 +236,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const [Panel,setPanel]=useState<null|typeof import('./FilterPanel')>(null),[filtering,setFiltering]=useState(false);
  const keep=useMemo(()=>filters.length&&Panel?Panel.matcher(filters):null,[filters.join(','),Panel]),matches=filters.length?keep?scoped.filter(r=>keep(r.fx)):[]:scoped;
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
- // Curated spreads makers and tags over the whole list, so the two parts of a held search are sorted apart.
- const results=useMemo(()=>pending?matches:held?[...sorted(matches.filter(r=>held.has(r.id)),sort),...sorted(matches.filter(r=>!held.has(r.id)),sort)]:sorted(matches,sort),[matches.map(r=>r.id).join(' '),sort,pending,held]);
- const heldCount=held?results.filter(r=>held.has(r.id)).length:Infinity;
+ const results=useMemo(()=>pending?matches:sorted(matches,sort,language),[matches.map(r=>r.id).join(' '),sort,pending]);
  // Cards render from records or first-page cards; the rows on screen with neither ask for their batch, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
  const counted=waiting?0:pending&&matches.length===rows.length?section?count(section):total:results.length;

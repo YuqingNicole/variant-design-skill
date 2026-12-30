@@ -5,7 +5,7 @@ import { curatedOrder, type Ranked } from './curated-order';
 import { groupLeads, pageSize, withSponsor } from './feed-groups';
 import { sectionById, sectionOf } from './inspiration-sections';
 import type { Locale } from './i18n/locales';
-type Row = Ranked & { name: string; checkedAt: string; lead?: number };
+type Row = Ranked & { name: string; checkedAt: string; lead?: number; zhAt?: number };
 // Whether a card can lead its group is known at build time, per language: a wide picture and a note that works as a headline.
 export const leadBit: Record<Locale, number> = { zh: 1, en: 2 };
 export const leads = (r: { lead?: number }, locale: Locale) => Boolean((r.lead ?? 0) & leadBit[locale]);
@@ -13,7 +13,8 @@ export const leads = (r: { lead?: number }, locale: Locale) => Boolean((r.lead ?
 export const homeLeadBit: Record<Locale, number> = { zh: 4, en: 8 };
 export const leadsHome = (r: { lead?: number }, locale: Locale) => Boolean((r.lead ?? 0) & homeLeadBit[locale]);
 // The sorts a reader can choose; the default is Curated and `curated` is the file order.
-export const sorted = <T extends Row>(rows: T[], sort: string): T[] => sort === 'checked' ? [...rows].sort((a, b) => b.checkedAt.localeCompare(a.checkedAt)) : sort === 'name' ? [...rows].sort((a, b) => a.name.localeCompare(b.name))
+// By name follows the name the page shows; an authorized submission has no place in the Chinese order and comes after the rest.
+export const sorted = <T extends Row>(rows: T[], sort: string, locale: Locale): T[] => sort === 'checked' ? [...rows].sort((a, b) => b.checkedAt.localeCompare(a.checkedAt)) : sort === 'name' ? [...rows].sort((a, b) => locale === 'zh' && (a.zhAt ?? Infinity) !== (b.zhAt ?? Infinity) ? (a.zhAt ?? Infinity) - (b.zhAt ?? Infinity) : a.name.localeCompare(b.name))
   : sort === 'curated' ? rows : sort === 'added' ? [...rows].sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt)) : curatedOrder(rows, sectionOf);
 // A view's works as its feed shows them when nothing is chosen, with each group's lead in front.
 export function feedOrder<T extends Row>(rows: T[], view: string, locale: Locale): { list: T[]; leads: T[] } {

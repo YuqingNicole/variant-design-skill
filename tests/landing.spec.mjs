@@ -1070,7 +1070,7 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   if (pending) await expect(newest.locator('.changelog-note')).toContainText('已经上线'); else await expect(page.locator('#unreleased')).toHaveCount(0);
   await expect(newest.locator('.changelog-item small').filter({ hasText: /^网站包/ }).last()).toHaveText(`网站包 ${website}`);
   // Filters keep one product's items (a release left with none is not shown); scrolling moves the timeline's current month.
-  await page.getByRole('button', { name: '技能' }).click();
+  await page.getByRole('button', { name: '技能', exact: true }).click();
   await expect(tags.filter({ hasText: /^网站包/ })).toHaveCount(0);
   await expect(items.first().locator('small')).toHaveText('安装');
   await page.getByRole('button', { name: '网站' }).click();
@@ -1713,7 +1713,7 @@ test('a design detail leads with the picture and the idea, labels the note\'s pa
   await expect(page.locator('.insp-idea')).toHaveText(zed.focus[lang]);await expect(page.locator('.insp-parts dt')).toHaveText([lang==='zh'?'设计分析':'Design analysis',labels[2]]);await expect(page.locator('.material-study dd')).toHaveText(zed.study.takeaway[lang]);
   // Phone: one toolbar row, then the picture, the name and the idea.
   await page.setViewportSize({width:390,height:844});await page.goto(`${prefix}/inspiration/lemma`);await hydrated(page);
-  const row=await page.locator('.insp-work-top :is(a,button)').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.top+r.height/2)}));expect(Math.max(...row)-Math.min(...row),'one toolbar row').toBeLessThanOrEqual(2);
+  const row=await page.locator('.insp-work-top :is(a,button)').evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return Math.round(r.top+r.height/2)}));expect(Math.max(...row)-Math.min(...row),'one toolbar row').toBeLessThanOrEqual(2);
   const ys=(await Promise.all(['.insp-work-top','.insp-detail-media','h1','.insp-idea'].map(box))).map(b=>b.y);expect(ys).toEqual([...ys].sort((a,b)=>a-b));expect(ys[2],'the name is near the top').toBeLessThan(420);
  }
 });
@@ -1960,11 +1960,10 @@ test('a feed fetches the index on the first interaction, cards a batch at a time
  }
  // A sort takes its cards from the batches that hold them.
  await page.locator('.insp-bar select').selectOption('name');await expect(cards).toHaveCount(pageSize);
- const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort((a,b)=>a.localeCompare(b)));expect(whole(asks)).toEqual([]);
- // A query matches the notes too: the page's language of them, after the small file that answers first (audit item M3): the section's, or on the home every section's.
- const searched=()=>asks.filter(a=>a.includes('/search/'));
- await page.getByRole('searchbox').fill('滚动');await expect.poll(searched).toEqual(['zh/search/names','zh/search/notes-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
- asks.length=0;await page.goto('/zh');await hydrated(page);await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(searched())).toEqual(new Set(['zh/search/names','zh/search/articles',...builtSections.map(id=>`zh/search/notes-${id}`)]));expect(searched()[0]).toBe('zh/search/names');
+ const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort(new Intl.Collator('zh').compare));expect(whole(asks)).toEqual([]);
+ // A query matches the notes, so it asks for the text of what it searches: in a section that section, on the home every one.
+ await page.getByRole('searchbox').fill('滚动');await expect.poll(()=>whole(asks)).toEqual(['section-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
+ asks.length=0;await page.goto('/zh');await hydrated(page);await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(whole(asks).map(a=>a.slice(8)))).toEqual(new Set(builtSections));
  await expect(cards.filter({has:page.locator('a[href="/zh/inspiration/linear"]')})).toHaveCount(1);expect(new Set(asks).size,'nothing is fetched twice').toBe(asks.length);
  // A sort in the address picks other works than the first batch, so their cards are fetched before the first render.
  asks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(pageSize);

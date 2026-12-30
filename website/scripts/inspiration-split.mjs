@@ -24,7 +24,7 @@ export const homeWorks = pageSize - 1;
 // out where drafts are hidden; a published or reviewed translation needs nothing.
 // `lead` says in which languages the card can lead a group, and in which it leads the home (src/feed-view.ts).
 // `fx` is the reference's filter codes (src/reference-filters.ts: reviewed facets, format, platform, AI), for the filter panel.
-export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'official', 'rank', 'by', 'gallery', 'translations', 'fx', 'lead'];
+export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'official', 'rank', 'by', 'gallery', 'translations', 'fx', 'lead', 'zhAt'];
 const draftsOf = r => { const d = Object.entries(r.translations ?? {}).filter(([, v]) => v?.status === 'draft'); return d.length ? Object.fromEntries(d.map(([l]) => [l, { status: 'draft' }])) : undefined; };
 // Whether a page in `locale` lists a reference: a draft translation only where drafts show (src/i18n/translations.ts isDraft).
 export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'zh' || r.translations?.[locale]?.status !== 'draft';
@@ -90,7 +90,11 @@ export function splitReferences(items, sectionOf, { previews = {}, media = {}, f
   const part = list => ({ items: list, previews: Object.fromEntries(list.flatMap(r => previews[r.id] ? [[r.id, previews[r.id]]] : [])), media: Object.fromEntries(list.flatMap(r => media[r.id] ? [[r.id, media[r.id]]] : [])) });
   // Undefined where it can lead in neither language, so the index says nothing for it.
   const leadIn = r => Object.keys(cardLocales).reduce((bits, l) => canLead({ media, previews }, l)(r) ? bits | leadBit[l] : bits, 0) || undefined;
-  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : k === 'fx' ? filterCodes(r, facets[r.id], media[r.id]) : k === 'lead' ? leadIn(r) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
+  // Where each stands by its Chinese title, for a Chinese page's "By name": a number, so the index carries no titles. Counted per page,
+  // so taking the owner's Videos out changes no other row.
+  const byZh = new Intl.Collator('zh'), shown = r => r.titleZh ?? r.name, zhAt = new Map(), next = {};
+  for (const r of [...items].sort((a, b) => byZh.compare(shown(a), shown(b)))) { const page = sectionsModule.pageOf(r); zhAt.set(r.id, next[page] = (next[page] ?? -1) + 1); }
+  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : k === 'fx' ? filterCodes(r, facets[r.id], media[r.id]) : k === 'lead' ? leadIn(r) : k === 'zhAt' ? zhAt.get(r.id) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
   for (const r of items) (sections[sectionOf(r)] ??= []).push(r);
   const firstsOf = (on, size) => Object.fromEntries(Object.keys(cardLocales).map(l => [l, part(curatedOrder(index.filter(r => on(r) && (listed[l] ?? (() => true))(r)), sectionOf).slice(0, size).map(r => record.get(r.id)))]));
   const firsts = firstsOf(onHome, homeWorks);
@@ -129,7 +133,7 @@ export const inLanguage = (value, locale) => { if (Array.isArray(value)) return 
 // those that list it. A draft translation has a file too (its page redirects, but a decision topic may name it) and no neighbours.
 export function libraryJson({ index, all }, { facets, showDrafts, registry = readRegistry() }) {
   const files = new Map(), rows = publishedRows(index, registry), items = [...all.items, ...registry.filter(r => r.status === 'published')], record = new Map(items.map(r => [r.id, r])), row = new Map(rows.map(r => [r.id, r]));
-  const { sectionOf, pageOf } = sectionsModule, compact = r => JSON.parse(JSON.stringify(r)), bare = id => { const { fx, rank, by, gallery, lead, ...rest } = compact(row.get(id)); return rest; };
+  const { sectionOf, pageOf } = sectionsModule, compact = r => JSON.parse(JSON.stringify(r)), bare = id => { const { fx, rank, by, gallery, lead, zhAt, ...rest } = compact(row.get(id)); return rest; };
   const pick = ids => ({ previews: Object.fromEntries(ids.flatMap(id => all.previews[id] ? [[id, all.previews[id]]] : [])), media: Object.fromEntries(ids.flatMap(id => all.media[id] ? [[id, all.media[id]]] : [])) });
   for (const l of Object.keys(cardLocales)) {
     const listed = rows.filter(listedIn(l, showDrafts)), put = (name, value) => files.set(`${l}/${name}.json`, JSON.stringify(value)), near = new Map(), told = new Set();

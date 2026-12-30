@@ -26,7 +26,7 @@ export const sections: Section[] = [
     intro: { zh: '真实上线的官网、产品落地页和网站作品，看版面、叙事和转化路径怎么组织。', en: 'Live sites, product landing pages and web work: how layout, narrative and conversion paths are put together.' } },
   { id: 'interface', name: { zh: '官方产品', en: 'Official products' }, work: { zh: '官方产品设计', en: 'Official product design' }, videoGrid: false,
     title: { zh: '官方产品设计灵感', en: 'Official product design inspiration' },
-    intro: { zh: '产品自己展示的设计：产品页、界面，以及引导、创建、分析这些关键流程，还有官方账号和产品团队发布的作品。', en: 'Design that products show of themselves: product pages, interfaces and key flows such as onboarding, creation and analytics, plus posts by official accounts and teams.' } },
+    intro: { zh: '产品自己展示的设计：产品页、界面，以及引导、创建、分析这些关键流程，还有官方账号和产品团队发布的作品。', en: 'How products present themselves: pages, interfaces and key flows such as onboarding, creation and analytics, plus posts by official accounts and teams.' } },
   { id: 'design-motion', name: { zh: '动态设计', en: 'Design in motion' }, work: { zh: '动态设计', en: 'Design in motion' }, videoGrid: true, types: designTypes,
     title: { zh: '动态设计灵感', en: 'Design in motion inspiration' },
     intro: { zh: '设计师、工作室和独立创作者的交互、动效、品牌、插画、海报和印刷作品。多数是短视频，看它怎么动、怎么响应；也有图片，看构图和质感。', en: 'Interaction, motion, brand, illustration, poster and print work by designers, studios and makers. Most are short videos of how it moves and responds; some are stills of composition and texture.' } },
