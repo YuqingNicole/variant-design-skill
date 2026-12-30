@@ -6,14 +6,22 @@ import { branded } from './title-width';
 
 // `media` is our own output, served from public/: a still (image) or a short clip (video, with a poster still).
 export type GuideMedia = { src: string; poster?: string; width: number; height: number; alt: Localized; caption?: Localized };
-export type GuideSection = { id: string; heading: Localized; body: Localized[]; list?: Localized[]; code?: Localized; media?: GuideMedia[]; link?: { href: string; label: Localized } };
+// `head` and `rows` run left to right; `code` sets the first column as typed commands. `note` is a callout: a limit or a principle, under a short label.
+export type GuideTable = { caption: Localized; head: Localized[]; rows: Localized[][]; code?: true };
+export type GuideNote = { label: Localized; text: Localized };
+export type GuideSection = { id: string; heading: Localized; body: Localized[]; note?: GuideNote; list?: Localized[]; table?: GuideTable; code?: Localized; media?: GuideMedia[]; link?: { href: string; label: Localized } };
 // `base` is the route a page lives under: the Q&A answers at /guides, the longer articles at /docs.
-export type Guide = { slug: string; base?: '/guides' | '/docs'; title: Localized; metaTitle?: Localized; steps?: true; answer: Localized; publishedAt: string; updatedAt?: string; sections: GuideSection[]; translations?: Translations };
+export type Guide = { slug: string; base?: '/guides' | '/docs'; title: Localized; short: Localized; audience: Localized; metaTitle?: Localized; steps?: true; answer: Localized; publishedAt: string; updatedAt?: string; sections: GuideSection[]; translations?: Translations };
+// `short` is the name in the list of all documents and `audience` who the text is for (Manual.tsx).
 // `metaTitle` is the browser title where the heading is too long for a result page or does not ask the question; `steps` marks a
 // guide whose numbered sections are steps done in order, which the prerender describes as a HowTo; `updatedAt` is the day its
 // text last changed in substance, when that is later than `publishedAt`.
 export const guideTitle = (g: Pick<Guide, 'title' | 'metaTitle'>, lang: 'zh' | 'en') => branded((g.metaTitle ?? g.title)[lang]);
 export const guideSteps = (g: Guide) => g.steps ? g.sections.filter(s => /^\d+\. /.test(s.heading.en) && !/^\d+\. What we checked/.test(s.heading.en)) : [];
+// Headings are numbered by their place on the page, so the number some carry in the data is left out.
+export const plainHeading = (heading: string) => heading.replace(/^\d+\. /, '');
+// A section as plain text, for the structured data.
+export const sectionText = (s: GuideSection, lang: 'zh' | 'en') => [...s.body, ...(s.list ?? []), ...(s.table?.rows.map(r => ({ zh: r.map(c => c.zh).join('：'), en: r.map(c => c.en).join(': ') })) ?? []), ...(s.note ? [s.note.text] : []), ...(s.code ? [s.code] : [])].map(v => v[lang]).join('\n');
 // The two index pages' browser titles and descriptions; their headings stay "Docs" and "Guides".
 export const hubMeta = {
   '/docs': { title: { zh: '怎么用 AI 做出好界面：文档', en: 'How to design interfaces with AI: docs' },

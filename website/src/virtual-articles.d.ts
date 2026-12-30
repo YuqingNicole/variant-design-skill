@@ -4,3 +4,7 @@ declare module 'virtual:articles/loader' {
   export const loadArticle: (base: 'guides' | 'docs', slug: string) => Promise<import('./guide-meta').GuidePart | undefined>;
 }
 declare module 'virtual:articles/titles' { export const titles: Record<string, import('./i18n/localized').Localized>; }
+declare module 'virtual:articles/manual' {
+  export const names: Record<'guides' | 'docs', Pick<import('./guide-meta').Guide, 'slug' | 'short' | 'translations'>[]>;
+  export const logs: Record<string, [date: string, sections: number[]][]>;
+}

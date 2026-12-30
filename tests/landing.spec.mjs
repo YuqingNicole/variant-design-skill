@@ -37,17 +37,22 @@ test('the install page opens with what the skill does and that every step can be
   await page.goto(route);await expect(page.locator('.docs-pitch p'),route).toHaveText(lines);
  }
 });
-test('the install page reads like an article: one left edge, the article sizes, whole commands and one ending',async({page})=>{
+// One frame for the docs and guides (docs/design-system.md 12.33).
+test('the install page: three level columns, whole commands, and a head button that copies for the chosen agent',async({page})=>{
+ await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:v=>{window.copied=v;return Promise.resolve()}}}));
  for(const route of ['/docs/install','/zh/docs/install'])for(const width of [1440,390]){
   const phone=width===390,at=`${route} ${width}`;await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);await page.evaluate(()=>document.fonts.ready);
-  const m=await page.evaluate(()=>{const of=s=>{const e=document.querySelector(s),c=getComputedStyle(e);return{left:Math.round(e.getBoundingClientRect().left),size:parseFloat(c.fontSize),color:c.color}};
-   return{all:['.article-crumb','.article h1','.docs-pitch p','.article section h2','.article section>p','.docs-install textarea','.docs-install h3','.article-end'].map(of),cut:[...document.querySelectorAll('.docs-install textarea')].filter(t=>t.scrollHeight>t.clientHeight+1).length}});
-  expect(new Set(m.all.map(e=>e.left)).size,`${at} ${m.all.map(e=>e.left)}`).toBe(1);
-  expect(m.all.slice(1,5).map(e=>e.size),at).toEqual(phone?[32,17,24,17]:[48,18,32,18]);expect([m.all[2].color,m.all[4].color],at).toEqual([m.all[1].color,m.all[1].color]);
-  expect(m.cut,`${at} commands cut`).toBe(0);
-  await expect(page.locator('.article-side')).toBeVisible({visible:!phone});await expect(page.locator('.article-contents')).toBeVisible({visible:phone});
-  await expect(page.locator('.site-footer-cta')).toBeHidden();await expect(page.locator('.content-closing')).toHaveCount(0);
+  const m=await page.evaluate(()=>{const of=s=>{const r=document.querySelector(s).getBoundingClientRect();return{left:Math.round(r.left),top:Math.round(r.top)}};
+   return{all:['.docs-pitch p','.manual-text h2','.manual-text section>p','.manual-text textarea','.manual-text h3','.manual-table','.manual-callout','.manual-end'].map(of),side:of('.manual-side'),text:of('.manual-text'),facts:of('.manual-facts'),cut:[...document.querySelectorAll('.manual-text textarea')].filter(t=>t.scrollHeight>t.clientHeight+1).length}});
+  expect(new Set(m.all.map(e=>e.left)).size,`${at} ${m.all.map(e=>e.left)}`).toBe(1);expect(m.cut,`${at} commands cut`).toBe(0);
+  if(!phone)expect(new Set([m.side.top,m.text.top,m.facts.top]).size,`${at} columns start level`).toBe(1);
+  await expect(page.locator('.manual-side')).toBeVisible({visible:!phone});await expect(page.locator('.manual-bar')).toBeVisible({visible:phone});
+  await expect(page.locator('.site-footer-cta')).toBeHidden();
  }
+ await page.getByRole('button',{name:'Claude Code',exact:true}).click();await page.getByRole('button',{name:'复制 Claude Code 安装命令'}).click();
+ expect(await page.evaluate(()=>window.copied)).toMatch(/~\/\.claude\/skills\/variant-design$/);await expect(page.locator('.docs-notice')).toBeInViewport();
+ // What a check does not show is a column of its own.
+ await expect(page.locator('.manual-table').filter({hasText:'交付凭证'}).locator('thead th').last()).toHaveText('不能说明什么');
 });
 // Small items (docs/design-system.md 12.25).
 test('the selected tab on a section with types and the changelog is a line, not a block, and /about keeps the footer gap',async({page})=>{
@@ -75,8 +80,8 @@ for(const route of ['/docs','/docs/install','/docs/check-ai-generated-ui-before-
  await page.emulateMedia({reducedMotion:'reduce'});const samples=[];
  for(const language of ['zh','en'])for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});await page.goto((language==='en'?'':'/zh')+route);await expect(page.locator('footer')).toBeAttached();await page.evaluate(()=>document.fonts.ready);
-  // Docs keep the third, monospace face in command textareas (the probe excludes code/pre, not textareas).
-  const sample=await page.evaluate(probe),result=grade(sample,{...defaults,families:route==='/docs/install'?3:2});samples.push({...sample,grade:result});
+  // Docs and guides keep the third, monospace face in the contents figures, callout labels and command textareas (the probe excludes code/pre only).
+  const sample=await page.evaluate(probe),result=grade(sample,{...defaults,families:/^\/(docs|guides)/.test(route)?3:2});samples.push({...sample,grade:result});
   const screenshot=info.outputPath(`${language}-${width}.png`);await page.screenshot({path:screenshot});await info.attach(`${language}-${width}`,{path:screenshot,contentType:'image/png'});
   expect.soft(result.over,`${language} ${width}: ${JSON.stringify(result.rows)}`).toEqual([]);
   expect.soft(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${language} ${width} overflow`).toBe(true);
@@ -363,16 +368,19 @@ test('skills page lists only tried skills with records and a verified install co
 test('the docs hub lists the install guide, the articles and the quick answers, and each article stands on its own', async ({page,request})=>{
  await page.goto('/zh/docs');await hydrated(page);
  await expect(page.getByRole('heading',{level:1})).toHaveText('文档');
- const links=await page.locator('.guide-list h2 a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+ const links=await page.locator('.manual-text section a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
  expect(links).toEqual(['/zh/docs/install','/zh/docs/design-exploration-with-ai-coding-agents','/zh/docs/check-ai-generated-ui-before-you-ship','/zh/docs/motion-rules-for-ai-generated-ui','/zh/docs/measure-layout-shift-in-ai-built-pages','/zh/docs/frontend-design-in-codex','/zh/docs/design-system-after-pick-lessons','/zh/docs/why-ai-design-directions-look-alike','/zh/docs/make-ai-ui-look-premium','/zh/docs/check-a-design-reference-is-still-true','/zh/guides','/zh/changelog']);
  for(const href of links.slice(1,5)){
   const html=await(await request.get(href)).text();
   expect(html,href).toContain(`<link rel="canonical" href="https://variantdesign.xyz${href}">`);
   expect(html,href).toContain('"@type":"Article"');expect(html,href).toContain('<h1>');
  }
+ // The left list is the same one on the index and on every article.
+ const all=page.locator('.manual-side .manual-all a'),names=await all.allTextContents();expect(names).toHaveLength(13);await expect(page.locator('.manual-side .manual-all [aria-current=page]')).toHaveText('概览');
  await page.getByRole('link',{name:'给 AI 生成的界面定动效规则'}).click();
  await expect(page).toHaveURL(/\/docs\/motion-rules-for-ai-generated-ui$/);
  await expect(page.getByRole('heading',{level:1})).toHaveText('给 AI 生成的界面定动效规则');
+ expect(await all.allTextContents()).toEqual(names);await expect(page.locator('.manual-side .manual-all [aria-current=page]')).toHaveText('动效规则');
  await page.getByRole('link',{name:'文档'}).first().click();await expect(page).toHaveURL(/\/docs$/);
  await page.goto('/zh/docs/install');await expect(page.getByRole('button',{name:'复制安装命令'})).toBeVisible();
 });
@@ -888,58 +896,85 @@ test('pages read without JavaScript, guides render in both languages, and unknow
   expect(await (await request.get('/sitemap.xml')).text()).toContain('/guides/undo-ai-design-changes</loc>');
 });
 
-// Articles and guides (docs/design-system.md 12.23).
-test('an article reads down one left edge with its title above its sections, in the site mono, and ends on what to read next', async ({ page }) => {
+// Articles and guides (docs/design-system.md 12.33).
+test('an article: numbered sections that match the contents, one left edge, tables in their own box, and what to read next', async ({ page }) => {
   for (const [route, base, next, install] of [['/docs/check-ai-generated-ui-before-you-ship', '/docs', ['/docs/motion-rules-for-ai-generated-ui', '/docs/measure-layout-shift-in-ai-built-pages'], '/docs/install'], ['/zh/guides/compare-design-directions', '/zh/guides', ['/zh/guides/undo-ai-design-changes', '/zh/guides/avoid-generic-ai-ui'], '/zh/docs/install']]) {
-    // Just before and after the contents fold, the column is still in the middle.
-    await page.goto(route); for (const width of [1100, 1247, 1248]) { await page.setViewportSize({ width, height: 900 });
-      expect(await page.evaluate(() => { const r = document.querySelector('.article>article').getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2); }), `${route} ${width}px centred`).toBeLessThanOrEqual(1);
-      await expect(page.locator('.article-side')).toBeVisible({ visible: width === 1248 }); }
-    for (const width of [1440, 390]) {
-      const phone = width === 390, at = `${route} ${width}px`;
+    for (const width of [1440, 1024, 390]) {
+      const at = `${route} ${width}px`, phone = width === 390;
       await page.setViewportSize({ width, height: 900 }); await page.goto(route); await hydrated(page); await page.evaluate(() => document.fonts.ready);
       const m = await page.evaluate(() => {
-        const of = s => { const e = document.querySelector(s), c = getComputedStyle(e); return { left: Math.round(e.getBoundingClientRect().left), size: parseFloat(c.fontSize), color: c.color, family: c.fontFamily, margin: parseFloat(c.marginTop) }; };
-        return { crumb: of('.article-crumb'), h1: of('.article h1'), answer: of('.article-answer'), h2: of('.article section h2'), p: of('.article section p'), code: of('.article pre code'), nav: document.querySelector('.site-nav').getBoundingClientRect().bottom, top: document.querySelector('.article-crumb').getBoundingClientRect().top };
+        const of = s => { const e = document.querySelector(s), c = getComputedStyle(e), r = e.getBoundingClientRect(); return { left: Math.round(r.left), mid: r.left + r.width / 2, size: parseFloat(c.fontSize), line: parseFloat(c.lineHeight), color: c.color, family: c.fontFamily }; };
+        return { h1: of('.manual h1'), answer: of('.manual-answer'), h2: of('.manual-text section h2'), p: of('.manual-text section p'), code: of('.manual-text pre code'), page: document.documentElement.clientWidth };
       });
-      expect(new Set([m.crumb, m.h1, m.answer, m.h2, m.p].map(e => e.left)).size, `${at} left edges`).toBe(1);
-      // The reading column sits in the middle of the page, the contents right beside it.
-      const mid = await page.evaluate(() => { const r = document.querySelector('.article>article').getBoundingClientRect(), side = document.querySelector('.article-side').getBoundingClientRect(); return { off: Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2), side: r.left - side.right }; });
-      expect(mid.off, `${at} centred`).toBeLessThanOrEqual(1); if (!phone) expect(mid.side, at).toBeCloseTo(64, 0);
-      expect([m.h1.size, m.h2.size, m.p.size, m.answer.size], at).toEqual(phone ? [32, 24, 17, 17] : [48, 32, 18, 18]);
-      expect([m.answer.color, m.p.color], `${at} ink`).toEqual([m.h1.color, m.h1.color]);
-      expect(m.code.family, at).toMatch(/^"IBM Plex Mono"/);
-      expect(m.h2.margin, `${at} space before a section`).toBe(phone ? 48 : 64);
-      expect(m.top - m.nav, `${at} clear of the header`).toBeGreaterThanOrEqual(0);
-      expect(m.top - m.nav, `${at} top space`).toBeLessThanOrEqual(24);
-      // The contents: a column on a wide screen, one closed control on a phone.
-      const contents = page.locator('.article-contents');
-      await expect(page.locator('.article-side')).toBeVisible({ visible: !phone }); await expect(contents).toBeVisible({ visible: phone });
-      if (phone) {
-        await expect(contents.locator('a').first()).toBeHidden(); await contents.locator('summary').click();
-        const link = contents.locator('a').last(), hash = await link.getAttribute('href');
-        await expect.poll(() => link.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
-        await link.click(); await expect(page.locator(hash)).toBeInViewport();
-      }
-      await expect(page.locator('.article-crumb a')).toHaveAttribute('href', base);
-      expect(await page.locator('.article-next').evaluateAll(a => a.map(x => x.getAttribute('href'))), at).toEqual(next);
-      await expect(page.locator('.article-end .content-link a')).toHaveAttribute('href', install);
-      // One ending: the footer keeps its links and leaves out its own headline here.
+      expect(new Set([m.answer, m.h2, m.p].map(e => e.left)).size, `${at} left edges`).toBe(1);
+      expect(Math.abs(m.h1.mid - m.page / 2), `${at} centred title`).toBeLessThanOrEqual(1);
+      expect([m.h1.size, m.h2.size, m.p.size, m.answer.size], at).toEqual(phone ? [32, 24, 17, 17] : [48, 28, 17, 17]);
+      expect([m.h1, m.h2, m.p].map(e => e.line % 4), `${at} on the 4px grid`).toEqual([0, 0, 0]);
+      expect([m.answer.color, m.p.color], `${at} ink`).toEqual([m.h1.color, m.h1.color]); expect(m.code.family, at).toMatch(/^"IBM Plex Mono"/);
+      // The contents and the headings carry the same numbers and names, whatever number the text itself has.
+      const headings = (await page.locator('.manual-text section h2').allTextContents()).map(h => h.replace(/^(\d+)\. /, (_, n) => n.padStart(2, '0')));
+      expect(await page.locator('.manual-side .manual-contents a').allTextContents(), at).toEqual(headings);
+      await expect(page.locator('.manual-back a')).toHaveAttribute('href', base);
+      expect(await page.locator('.manual-next').evaluateAll(a => a.map(x => x.getAttribute('href'))), at).toEqual(next);
+      await expect(page.locator('.manual-end .manual-link a')).toHaveAttribute('href', install);
       await expect(page.locator('.site-footer-cta')).toBeHidden(); await expect(page.locator('.site-footer-groups a').first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at).toBe(true);
     }
   }
+  // A three-column table is wider than a phone: its box scrolls and the page does not.
+  const table = page.locator('#pulse-example .manual-table'); expect(await table.evaluate(t => t.scrollWidth > t.clientWidth)).toBe(true);
   // The last article starts the list over, and never offers itself.
   await page.goto('/zh/docs/check-a-design-reference-is-still-true');
-  expect(await page.locator('.article-next').evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['/zh/docs/design-exploration-with-ai-coding-agents', '/zh/docs/check-ai-generated-ui-before-you-ship']);
+  expect(await page.locator('.manual-next').evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['/zh/docs/design-exploration-with-ai-coding-agents', '/zh/docs/check-ai-generated-ui-before-you-ship']);
 });
-
-test('the docs index keeps "Start here" clear of the cards, and neither index underlines its titles', async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 900 }); await page.goto('/zh/docs');
-    const gap = await page.evaluate(() => document.querySelector('.docs-card').getBoundingClientRect().top - document.querySelector('.docs-start').getBoundingClientRect().bottom);
-    expect(gap, `${width}px`).toBeGreaterThanOrEqual(24);
-    for (const route of ['/zh/docs', '/zh/guides']) { await page.goto(route); await hydrated(page); await expect(page.locator('.guide-list h2 a').first(), route).toHaveCSS('text-decoration-line', 'none'); }
+test('the contents mark the section being read; on a phone they are one bar that stays at the top and lands on the chosen section', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); const route = '/zh/docs/make-ai-ui-look-premium';
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(route); await hydrated(page);
+  const marked = page.locator('.manual-side [aria-current=location]'); await expect(marked).toHaveAttribute('href', '#problem');
+  await page.locator('#measured').evaluate(e => e.scrollIntoView()); await expect(marked).toHaveAttribute('href', '#measured'); await expect(page.locator('.manual-side')).toBeInViewport();
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto(route); await hydrated(page);
+  const bar = page.locator('.manual-bar'), summary = bar.locator('summary'); expect(await summary.evaluate(e => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  for (const id of ['limits', 'split']) {
+    await summary.click(); const link = bar.locator(`a[href="#${id}"]`); await expect.poll(() => link.evaluate(a => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    await link.click(); await expect(bar).not.toHaveAttribute('open', '');
+    // Closing the list moves nothing, so the heading stops just under the bar.
+    await expect.poll(() => page.evaluate(id => Math.round(document.getElementById(id).getBoundingClientRect().top - document.querySelector('.manual-bar').getBoundingClientRect().bottom), id)).toBeGreaterThanOrEqual(0);
+    expect(await page.evaluate(id => document.getElementById(id).getBoundingClientRect().top, id)).toBeLessThan(120);
+    await expect(summary).toContainText(id === 'limits' ? '没验证的' : '拆解');
+  }
+});
+test('the facts are the recorded ones: dates and changed sections from docs-history.json, and the same page in the other language', async ({ page }) => {
+  const { readHistory, shownLog } = await import('../website/scripts/docs-history.mjs'), history = readHistory();
+  for (const [route, url] of [['/docs/install', '/zh/docs/install'], ['/guides/git-or-snapshot-undo', '/zh/guides/git-or-snapshot-undo']]) {
+    const log = shownLog(history[route]); await page.goto(url); await hydrated(page); const facts = page.locator('.manual-facts');
+    await expect(facts.locator('dl time').first()).toHaveText(log[0][0]); await facts.locator('summary').click();
+    await expect(facts.locator('details time')).toHaveText(log.map(([d]) => d)); await expect(facts.locator('details li').first()).toContainText(`第 ${log[0][1].join('、')} 节`);
+    await facts.getByRole('link', { name: 'English' }).click(); await expect(page).toHaveURL(new RegExp(`${route}$`)); await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  }
+});
+test('both side columns start on one ink rule, with their first rows level, on the hubs and the articles', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const url of ['/docs', '/zh/docs', '/zh/guides', '/docs/install', '/zh/docs/install', '/docs/make-ai-ui-look-premium', '/zh/guides/git-or-snapshot-undo']) {
+    await page.goto(url); await hydrated(page); await page.evaluate(() => document.fonts.ready);
+    const [left, right] = await page.evaluate(() => [['.manual-side .manual-contents li:first-child a', 'span:last-child'], ['.manual-facts dl>div:first-child', 'dt']].map(([row, label]) => {
+      const e = document.querySelector(row), s = getComputedStyle(e), text = document.createRange(); text.selectNodeContents(e.querySelector(label) ?? e.lastChild);
+      return [e.getBoundingClientRect().top, s.borderTopWidth, s.borderTopStyle, s.borderTopColor, text.getBoundingClientRect().top];
+    }));
+    expect(right, url).toEqual(left);
+    expect(left[3], url).toBe(await page.locator('.manual').evaluate(e => getComputedStyle(e).color));
+  }
+});
+test('on paper a docs page is its text alone, with every answer open', async ({ page }) => {
+  await page.goto('/docs/install'); await hydrated(page); await page.emulateMedia({ media: 'print' });
+  for (const gone of ['.site-nav', '.site-footer', '.manual-side', '.manual-action', '.manual-back', '.site-tabbar']) await expect(page.locator(gone).first(), gone).toBeHidden();
+  await expect(page.locator('.manual-text h2').first()).toBeVisible(); 
+  const folds = await page.locator('#faq details').evaluateAll(es => es.map(e => { const s = getComputedStyle(e, '::details-content'), p = e.querySelector('p').getBoundingClientRect(), box = e.getBoundingClientRect(); return [e.open, s.opacity, s.contentVisibility, p.height > 0 && box.bottom >= p.bottom - 1]; }));
+  expect(folds.length).toBeGreaterThan(3); for (const f of folds) expect(f).toEqual([false, '1', 'visible', true]);
+});
+test('the frame of the docs ships with the docs and guides only', async ({ page }) => {
+  for (const [route, has] of [['/', false], ['/skills', false], ['/changelog', false], ['/docs', true], ['/zh/docs/install', true]]) {
+    const files = []; const on = r => files.push(new URL(r.url()).pathname); page.on('request', on); await page.goto(route); await hydrated(page); page.off('request', on);
+    expect(files.some(f => /\/Manual-[\w-]+\.(js|css)$/.test(f)), route).toBe(has);
   }
 });
 
@@ -1055,7 +1090,7 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   await expect(items.first().locator('p')).not.toContainText('Website package');
   if (pending) await expect(newest.locator('.changelog-note')).toContainText('already live');
   // The docs hub lists the changelog as one of its pages.
-  await page.goto('/zh/docs');await expect(page.locator('.docs-hub .docs-changelog a[href="/zh/changelog"]')).toHaveCount(1);
+  await page.goto('/zh/docs');await expect(page.locator('.manual-list a[href="/zh/changelog"]')).toHaveCount(1);
 });
 
 test('footer invitation is localized and fits a phone viewport', async ({ page }) => {
@@ -1471,7 +1506,7 @@ test('without JavaScript the inspiration page links every reference, and with it
 test('on phones, links and fields are big enough to tap and read', async ({ page }) => {
   // 44px follows Apple and Material touch guidance (WCAG 2.5.8 only asks 24px); 16px fields stop iOS zooming on focus.
   await page.setViewportSize({ width: 375, height: 800 });
-  const targets = '.site-nav-links a, .site-footer > div a, .site-footer-action, .docs-layout > aside a, .article-crumb a, .article-contents summary, .article-contents a, .article-next, .content-back a, .content-link a, .content-secondary, .library-more a, .home-show-links a, .home-practice-head a, .home-case-brief > a, .insp-title .insp-links a, .insp-search, .paper-actions > a, .canvas-label > a';
+  const targets = '.site-nav-links a, .site-footer > div a, .site-footer-action, .docs-layout > aside a, .article-crumb a, .manual-back a, .manual-bar summary, .manual-next, .manual-list a, .manual-start, .content-back a, .content-link a, .content-secondary, .library-more a, .home-show-links a, .home-practice-head a, .home-case-brief > a, .insp-title .insp-links a, .insp-search, .paper-actions > a, .canvas-label > a';
   for (const route of ['/', '/docs', '/zh/guides/git-or-snapshot-undo', '/zh/inspiration', '/zh/about', '/skills', '/zh/d/pulse', '/zh/changelog']) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1').first()).toBeVisible();
@@ -2054,8 +2089,8 @@ test('the collections index loads no library and no article, and a guide or docs
  for(const prefix of ['','/zh']){
   files.length=0;await page.goto(`${prefix}/collections`);await hydrated(page);expect(files).toContain('CollectionsIndex');expect(files.filter(f=>heavy.test(f)),prefix).toEqual([]);
   for(const [route,own] of [['/guides/compare-design-directions','compare-design-directions'],['/docs/check-ai-generated-ui-before-you-ship','check-ai-generated-ui-before-you-ship']]){
-   files.length=0;await page.goto(prefix+route);await hydrated(page);await expect(page.locator('.article h1')).toBeVisible();expect(files).toContain(own);expect(files.filter(f=>heavy.test(f)),prefix+route).toEqual([]);
-   const links=await page.locator('.article-next').evaluateAll(a=>a.map(x=>x.getAttribute('href').split('/').pop()));expect(links).toHaveLength(2);expect(files.filter(f=>links.includes(f))).toEqual([]);
+   files.length=0;await page.goto(prefix+route);await hydrated(page);await expect(page.locator('.manual h1')).toBeVisible();expect(files).toContain(own);expect(files.filter(f=>heavy.test(f)),prefix+route).toEqual([]);
+   const links=await page.locator('.manual-next').evaluateAll(a=>a.map(x=>x.getAttribute('href').split('/').pop()));expect(links).toHaveLength(2);expect(files.filter(f=>links.includes(f))).toEqual([]);
   }
   files.length=0;await page.goto(`${prefix}/guides`);await hydrated(page);expect(files.filter(f=>f.startsWith('list-'))).toEqual(['list-guides']);expect(files).not.toContain('compare-design-directions');
  }

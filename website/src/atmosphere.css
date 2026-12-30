@@ -53,7 +53,6 @@ html body .content-page :is(.content-button,.paper-button,.site-footer-action,.s
 .content-page .content-hero h1{max-width:1000px;font-size:48px;font-weight:200;line-height:1.08;letter-spacing:-.015em;margin-bottom:24px}
 .content-page .content-hero>p:last-child{max-width:62ch}
 
-.content-page .docs-start{background:var(--site-surface);border-color:transparent}
 
 @media(max-width:650px){
  .content-page .site-nav{height:auto;padding-bottom:4px}

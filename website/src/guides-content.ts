@@ -2,23 +2,24 @@
 // Plain data only: the prerender imports this file without a TS loader for JSX.
 // Every claim here must trace to the skill's own docs or a dated record in docs/research/.
 import type { Localized } from './i18n/localized';
-import type { Guide } from './guide-meta';
+import type { Guide, GuideTable } from './guide-meta';
 import { deliver, installCommand, prompts, repository, refine } from './docs-content';
 
 export * from './guide-meta';
 
 const records = `${repository}/blob/master/docs/research`;
-const shorthand = (rows: typeof refine, names: string[]) => names.map(name => {
+const same = (value: string): Localized => ({ zh: value, en: value });
+const shorthand = (caption: Localized, rows: typeof refine, names: string[]): GuideTable => ({ code: true, caption, head: [{ zh: '指令', en: 'Command' }, { zh: '作用', en: 'What it does' }], rows: names.map(name => {
   const row = rows.find(([command]) => command === name);
   if (!row) throw new Error(`Unknown command ${name}`);
-  return { zh: `${name}：${row[1].zh}`, en: `${name}: ${row[1].en}` };
-});
-const same = (value: string): Localized => ({ zh: value, en: value });
+  return [same(name), row[1]];
+}) });
 
 export const guides: Guide[] = [
   {
     slug: 'compare-design-directions',
-    publishedAt: '2026-11-02',
+    short: { zh: '比较三个方向', en: 'Comparing directions' }, audience: { zh: '已有项目的人', en: 'People with an existing project' },
+    publishedAt: '2026-11-02', updatedAt: '2026-12-21',
     title: { zh: '怎么在现有项目里比较三个设计方向', en: 'How to compare three design directions in an existing project' },
     metaTitle: { zh: '怎么在现有项目里比较三个设计方向', en: 'How to compare three design directions in a project' },
     steps: true,
@@ -31,11 +32,13 @@ export const guides: Guide[] = [
       { id: 'pulse-example', heading: { zh: "Pulse：周报的三种读法", en: "Pulse: three ways to read a weekly report" },
         body: [{ zh: "为订阅类产品的每周数据报告重新设计，读者是周一早上的产品负责人；品牌字体和颜色已锁定。", en: "Redesign the weekly analytics report of a subscription app for the product lead on Monday morning, with brand fonts and colors locked." },
           { zh: "同一周的数据和锁定的品牌，分别先列出要处理的事、并排比较指标，或追查异常的原因。", en: "The same week of data under a locked brand, leading with what to act on, a side-by-side comparison, or tracing why." }],
-        list: [
-          { zh: "A. Monday Briefing：两条异常作为编号要点置顶，附带对应指标与日期，可逐条标记“已看”。单栏阅读，一屏看不到全部数字。", en: "A. Monday Briefing: the two anomalies come first as numbered items with their metric and date, each can be marked as reviewed. Single-column reading, so not every number fits on one screen." },
-          { zh: "B. Scorecard：4 个 KPI 同屏并标注 Better/Worse，DAU 图可逐日查看并带均值线，渠道表可按试用、转化、估算付费数排序并显示占比。信息密度最高，异常降为侧栏，需要读者自己判断优先级。", en: "B. Scorecard: four KPIs side by side marked Better/Worse, a day-by-day DAU chart with an average line, and a channel table sortable by trials, conversion and estimated paid with share bars. Highest density; anomalies move to a side panel so readers judge priority themselves." },
-          { zh: "C. Evidence Trace：选中一条异常后按“信号 → 时间 → 来源”展开证据，高亮对应 KPI、日期与渠道。需要点选才能看到完整图表和渠道表（“Full week overview” 页签）。", en: "C. Evidence Trace: selecting an anomaly expands its evidence as signal → when → where, highlighting the KPI, date and channel. The full chart and channel table need a click (Full week overview tab)." },
-        ],
+        table: { caption: { zh: '三个方向各让出了什么', en: 'What each direction gives up' },
+          head: [{ zh: '方向', en: 'Direction' }, { zh: '读者先看到什么', en: 'What the reader gets first' }, { zh: '代价', en: 'What it gives up' }],
+          rows: [
+            [same('A. Monday Briefing'), { zh: '两条异常作为编号要点置顶，附带对应指标与日期，可逐条标记“已看”。', en: 'The two anomalies come first as numbered items with their metric and date, and each can be marked as reviewed.' }, { zh: '单栏阅读，一屏看不到全部数字。', en: 'Single-column reading, so not every number fits on one screen.' }],
+            [same('B. Scorecard'), { zh: '4 个 KPI 同屏并标注 Better/Worse，DAU 图可逐日查看并带均值线，渠道表可按试用、转化、估算付费数排序并显示占比。信息密度最高。', en: 'Four KPIs side by side marked Better/Worse, a day-by-day DAU chart with an average line, and a channel table sortable by trials, conversion and estimated paid with share bars. Highest density.' }, { zh: '异常降为侧栏，需要读者自己判断优先级。', en: 'Anomalies move to a side panel, so readers judge priority themselves.' }],
+            [same('C. Evidence Trace'), { zh: '选中一条异常后按“信号 → 时间 → 来源”展开证据，高亮对应 KPI、日期与渠道。', en: 'Selecting an anomaly expands its evidence as signal → when → where, highlighting the KPI, date and channel.' }, { zh: '需要点选才能看到完整图表和渠道表（“Full week overview” 页签）。', en: 'The full chart and channel table need a click (Full week overview tab).' }],
+          ] },
         link: { href: '/d/pulse', label: { zh: '查看 Pulse 的三个方向', en: 'See the three Pulse directions' } } },
       { id: 'install', heading: { zh: '1. 安装完整技能目录', en: '1. Install the complete directory' },
         body: [{ zh: '需要 Git 和 Node.js 22 或以上。仅复制 SKILL.md 不够。Claude Code 的安装路径不同，见安装指南。', en: 'You need Git and Node.js 22 or later. Copying SKILL.md alone is not enough. Claude Code uses a different path; see the install guide.' }],
@@ -44,20 +47,23 @@ export const guides: Guide[] = [
         body: [{ zh: '在 Agent 中打开你的代码项目，粘贴下面的指令。第一次可以只做一个页面或 hero 区域。模型由你的 Agent 提供。', en: 'Open your code project in your agent and paste this prompt. Start with one page or hero. Your agent provides the model.' }],
         code: prompts.first },
       { id: 'compare', heading: { zh: '3. 比较和试改', en: '3. Compare and try edits' },
-        body: [{ zh: '试改一版不等于选定它。下面的简写可以直接发给 Agent，也可以用自然语言描述。', en: 'Trying an edit on a version does not select it. Send these shorthands to your agent, or say the same thing in plain language.' }],
-        list: shorthand(refine, ['compare', 'B vary subtle — hero', 'Mix A + B', 'undo B']) },
+        body: [{ zh: '下面的简写可以直接发给 Agent，也可以用自然语言描述。', en: 'Send these shorthands to your agent, or say the same thing in plain language.' }],
+        table: shorthand({ zh: '比较和试改的指令', en: 'Commands for comparing and trying edits' }, refine, ['compare', 'B vary subtle — hero', 'Mix A + B', 'undo B']),
+        note: { label: { zh: '设计原则：修改不等于选定', en: 'Design principle: editing is not picking' }, text: { zh: '试改一版不等于选定它。', en: 'Trying an edit on a version does not select it.' } } },
       { id: 'pick', heading: { zh: '4. 选定并接入', en: '4. Pick and integrate' },
         body: [{ zh: '只有你明确选定时，才会记录最终方案。接入前会备份目标文件，之后可以回滚。', en: 'A final choice is recorded only when you say so. Integration backs up the target files first, so you can roll it back.' }],
-        list: shorthand(deliver, ['pick B']), code: prompts.integrate },
+        table: shorthand({ zh: '选定的指令', en: 'The command for picking' }, deliver, ['pick B']), code: prompts.integrate },
       { id: 'evidence', heading: { zh: '实测记录', en: 'Recorded runs' },
-        body: [{ zh: '2026-10-27，我们在 3 个示例项目上分别用 Claude Code 和 Codex 跑了第一次生成，共 6 次，自动检查全部通过。Claude Code 每次用时 589–1026 秒，费用 $1.82–2.46；Codex 每次用时 309–513 秒。这些项目是我们自己写的，数字来自当时的版本，不代表你的项目。', en: 'On 2026-10-27 we ran the first generation with Claude Code and Codex on 3 sample projects, 6 runs in total, and every automated check passed. Claude Code took 589–1026 seconds and $1.82–2.46 per run; Codex took 309–513 seconds. We wrote those projects ourselves, and the numbers come from that version, so they do not predict your project.' }],
+        body: [{ zh: '2026-10-27，我们在 3 个示例项目上分别用 Claude Code 和 Codex 跑了第一次生成，共 6 次，自动检查全部通过。Claude Code 每次用时 589–1026 秒，费用 $1.82–2.46；Codex 每次用时 309–513 秒。', en: 'On 2026-10-27 we ran the first generation with Claude Code and Codex on 3 sample projects, 6 runs in total, and every automated check passed. Claude Code took 589–1026 seconds and $1.82–2.46 per run; Codex took 309–513 seconds.' }],
+        note: { label: { zh: '不能说明什么', en: 'What this does not show' }, text: { zh: '这些项目是我们自己写的，数字来自当时的版本，不代表你的项目。', en: 'We wrote those projects ourselves, and the numbers come from that version, so they do not predict your project.' } },
         link: { href: `${records}/2026-10-27-eval-baseline.md`, label: { zh: '查看完整记录', en: 'Read the full record' } } },
     ],
   },
   {
     slug: 'undo-ai-design-changes',
+    short: { zh: '撤回 AI 的修改', en: 'Undoing AI changes' }, audience: { zh: '正在试改方向的人', en: 'People trying edits on a direction' },
     translations: { en: { status: 'draft' } },
-    publishedAt: '2026-11-02',
+    publishedAt: '2026-11-02', updatedAt: '2026-11-05',
     title: { zh: '怎么撤回 AI 对设计的修改', en: 'How to undo design changes made by AI' },
     answer: {
       zh: '用 Variant Design 修改方向时，发 undo B 就能恢复 B 上一次的文件和 tokens，A/C 和最终选择不受影响。方案接入项目后，用 rollback 恢复接入前的文件。如果文件在修改后又被人动过，这两个操作都会拒绝执行，不会覆盖你的改动。',
@@ -72,9 +78,10 @@ export const guides: Guide[] = [
         code: same('node <skill-root>/scripts/variant-integrate.mjs list variant-output\nnode <skill-root>/scripts/variant-integrate.mjs rollback variant-output <integration-id>') },
       { id: 'refused', heading: { zh: '撤回被拒绝时怎么办', en: 'When undo refuses' },
         body: [
-          { zh: '拒绝通常说明文件在修改后又被编辑过。这是有意设计的，也没有强制参数：撤回可能丢掉你没看过的改动。', en: 'A refusal usually means a file was edited after the change. This is deliberate, and there is no force flag, because undoing could discard work nobody has reviewed.' },
+          { zh: '拒绝通常说明文件在修改后又被编辑过。', en: 'A refusal usually means a file was edited after the change.' },
           { zh: '这时可以把上一个快照取到一个新目录，当前文件和历史都不会变。对比后，把要保留的改动合进新的候选版本。', en: 'Instead, extract the last snapshot into a new directory, which leaves live files and history unchanged. Compare it with your files, then reconcile what you want to keep into a new candidate.' },
         ],
+        note: { label: { zh: '设计原则：不覆盖没看过的改动', en: 'Design principle: never discard unseen work' }, text: { zh: '拒绝是有意设计的，也没有强制参数：撤回可能丢掉你没看过的改动。', en: 'The refusal is deliberate, and there is no force flag, because undoing could discard work nobody has reviewed.' } },
         code: same('node <skill-root>/scripts/variant-history.mjs recover variant-output B .variant-work/recovered-B') },
       { id: 'limits', heading: { zh: '已知限制', en: 'Known limits' },
         body: [],
@@ -88,7 +95,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'avoid-generic-ai-ui',
-    publishedAt: '2026-11-02',
+    short: { zh: '避免千篇一律', en: 'Avoiding generic UI' }, audience: { zh: '给 AI 写设计要求的人', en: 'People briefing AI on design' },
+    publishedAt: '2026-11-02', updatedAt: '2026-11-14',
     title: { zh: '怎么让 AI 生成的界面不千篇一律', en: 'How to keep AI-generated interfaces from looking the same' },
     answer: {
       zh: '如果用 AI 直接写出来的界面（vibe coding）看起来千篇一律，不要只让 AI 出一版。先写清真实任务和不能变的约束，再让它做几个在取舍上真正不同的方向，比较后由你决定。下面是我们的做法，用 Pulse 案例说明。它来自实际运行记录，但我们没有做过用户对照实验，不能证明它一定更好。',
@@ -112,13 +120,15 @@ export const guides: Guide[] = [
         body: [{ zh: '给参考时，写明想研究什么、要避免什么。可以研究信息层级和取舍，不要照搬别人的品牌、文案和素材。', en: 'When you give a reference, say what to study and what to avoid. Study its information hierarchy and tradeoffs; do not copy its brand, text or assets.' }],
         link: { href: '/', label: { zh: '浏览设计参考', en: 'Explore references' } } },
       { id: 'decide', heading: { zh: '5. 要推荐，但自己决定', en: '5. Ask for a recommendation, then decide yourself' },
-        body: [{ zh: '让 AI 说明每个方向优化什么、牺牲什么、适合什么场景，再给出有理由的推荐。推荐不等于选定，最终选择应该由了解产品的人来做。', en: 'Have AI state what each direction optimizes, what it gives up and where it fits, then recommend one with reasons. A recommendation is not a choice; that belongs to someone who knows the product.' }] },
+        body: [{ zh: '让 AI 说明每个方向优化什么、牺牲什么、适合什么场景，再给出有理由的推荐。', en: 'Have AI state what each direction optimizes, what it gives up and where it fits, then recommend one with reasons.' }],
+        note: { label: { zh: '设计原则：推荐不等于选定', en: 'Design principle: a recommendation is not a choice' }, text: { zh: '最终选择应该由了解产品的人来做。', en: 'The final choice belongs to someone who knows the product.' } } },
     ],
   },
   {
     slug: 'git-or-snapshot-undo',
+    short: { zh: 'Git 还是快照', en: 'Git or snapshots' }, audience: { zh: '项目用 Git 的人', en: 'People whose project uses Git' },
     translations: { en: { status: 'draft' } },
-    publishedAt: '2026-11-02',
+    publishedAt: '2026-11-02', updatedAt: '2026-11-05',
     title: { zh: 'Agent 改了仓库里的设计，用 git 撤回还是用快照撤回', en: 'Undoing an agent’s design edits in your repository: git or snapshots' },
     metaTitle: { zh: '怎么撤回 Agent 改的设计：用 git 还是快照', en: 'How to undo an agent’s design edits: git or snapshots?' },
     answer: {
@@ -128,12 +138,14 @@ export const guides: Guide[] = [
     sections: [
       { id: 'differences', heading: { zh: '两者的区别', en: 'How they differ' },
         body: [],
-        list: [
-          { zh: '范围：git 可以记录整个仓库，也能按路径操作；undo B 只动 B 自己的文件和 tokens，A/C 和最终选择不变。', en: 'Scope: git can record a whole repository or operate on chosen paths; undo B touches only B’s own files and tokens, leaving A/C and the final selection unchanged.' },
-          { zh: '单位：git revert 针对提交，git restore 针对路径；undo 针对一次请求，一个请求分几步改完，也会一起撤回。', en: 'Unit: git revert targets commits and git restore targets paths; undo reverts one request, including its separate steps.' },
-          { zh: '恢复来源：默认 git restore 从暂存区恢复工作文件；--staged 改动暂存区，默认来源是 HEAD。它们不会根据 Agent 请求区分编辑。', en: 'Restore source: by default git restore copies the index into working files. With --staged it changes the index, using HEAD by default. Neither distinguishes agent requests.' },
-          { zh: '记录位置：git 在 .git/；快照在 variant-output/ 的历史里，接入前的备份在 variant-output/.integrations/。', en: 'Where records live: git in .git/; snapshots in the variant-output/ history, and pre-integration backups in variant-output/.integrations/.' },
-        ] },
+        table: { caption: { zh: 'Git 和技能的撤回', en: 'Git and the skill’s undo' },
+          head: [{ zh: '对比', en: 'Compared' }, { zh: 'Git', en: 'Git' }, { zh: 'Variant Design', en: 'Variant Design' }],
+          rows: [
+            [{ zh: '范围', en: 'Scope' }, { zh: '可以记录整个仓库，也能按路径操作。', en: 'Can record a whole repository or operate on chosen paths.' }, { zh: 'undo B 只动 B 自己的文件和 tokens，A/C 和最终选择不变。', en: 'undo B touches only B’s own files and tokens, leaving A/C and the final selection unchanged.' }],
+            [{ zh: '单位', en: 'Unit' }, { zh: 'git revert 针对提交，git restore 针对路径。', en: 'git revert targets commits and git restore targets paths.' }, { zh: 'undo 针对一次请求；一个请求分几步改完，也会一起撤回。', en: 'undo reverts one request, including its separate steps.' }],
+            [{ zh: '记录位置', en: 'Where records live' }, { zh: '.git/', en: '.git/' }, { zh: '快照在 variant-output/ 的历史里，接入前的备份在 variant-output/.integrations/。', en: 'Snapshots in the variant-output/ history, and pre-integration backups in variant-output/.integrations/.' }],
+          ] },
+        note: { label: { zh: '恢复来源', en: 'Restore source' }, text: { zh: '默认 git restore 从暂存区恢复工作文件；--staged 改动暂存区，默认来源是 HEAD。它们不会根据 Agent 请求区分编辑。', en: 'By default git restore copies the index into working files. With --staged it changes the index, using HEAD by default. Neither distinguishes agent requests.' } } },
       { id: 'before', heading: { zh: '1. Agent 动手前：先提交自己的改动', en: '1. Before the agent starts: commit your own work' },
         body: [{ zh: '先检查改动，再提交需要保留的文件，或确认 stash 的范围。下面的 -u 会包含未跟踪的新文件，但不包含被忽略的文件；需要的忽略文件另行备份。stash 会从工作区移走保存的改动，恢复时可能有冲突。技能的 .variant-work/ 含项目源码副本，不要提交，也不要用 -a 不加区分地收进仓库对象。', en: 'Inspect changes, then commit the files you need or check the stash scope. Below, -u includes untracked files but excludes ignored files; back those up separately when needed. Stash removes saved changes from the working tree, and restoring may conflict. The skill’s .variant-work/ holds source copies: do not commit it or indiscriminately include it with -a.' }],
         code: same('git status --short\ngit stash push -u -m "before design exploration"') },
@@ -159,8 +171,9 @@ export const guides: Guide[] = [
   },
   {
     slug: 'design-references-with-sources',
+    short: { zh: '给参考标明来源', en: 'Sourcing references' }, audience: { zh: '收集设计参考的人', en: 'People who collect design references' },
     translations: { en: { status: 'draft' } },
-    publishedAt: '2026-11-02',
+    publishedAt: '2026-11-02', updatedAt: '2026-11-05',
     title: { zh: '哪里能找到标注了来源和核对日期的设计参考', en: 'Where to find design references with sources and check dates' },
     answer: {
       zh: 'Variant Design 的设计参考页记录出处、类型、设计者（已知时）、核对日期和手机版测试状态。链接参考不代表我们取得作品授权；作者授权展示的媒体会单独标明授权记录和范围。本站展示许可不等于允许你下载或复用，使用前仍要核对原作条款或另行取得许可。',
@@ -189,6 +202,7 @@ export const guides: Guide[] = [
     // From the skill's own rules: references/workflow/project-discovery.md (the task brief), design-declaration.md and
     // adjective-translation.md; the examples are the prompts in evals/fixtures (pulse, premium).
     slug: 'write-a-design-brief-for-ai',
+    short: { zh: '写设计需求', en: 'Writing a design brief' }, audience: { zh: '给 AI 写设计要求的人', en: 'People briefing AI on design' },
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-21',
     title: { zh: '怎么给 AI 写设计需求', en: 'How to write a design brief for AI' },
@@ -213,11 +227,13 @@ export const guides: Guide[] = [
         body: [{ zh: '如果字体、颜色已经定了，说出来，并指出写在哪个文件里。我们的 Pulse 测试项目在 src/tokens.css 里注明品牌已锁定。反过来，项目里找不到设计 token，不代表可以换掉品牌；技能会把“没有检测到”和“允许替换”分开记。', en: 'If fonts and colors are settled, say so and point to the file that holds them. Our Pulse test project marks its brand as locked in src/tokens.css. The reverse does not hold: finding no design tokens in a project is not permission to replace the brand, and the skill records "none detected" separately from "may replace".' }] },
       { id: 'adjectives', heading: { zh: '5. 把形容词换成能检查的东西', en: '5. Turn adjectives into things you can check' },
         body: [{ zh: '“高级”“简洁”“有科技感”说的是印象，不是做法。AI 照字面理解，常常给出最便宜的版本：深色背景配金色，或者霓虹渐变。写需求时把词拆开，例如：', en: '"Premium", "clean" and "techy" name an impression, not a method. Read literally, they often produce the cheapest version: a dark background with gold, or neon gradients. Break the word down when you write the brief, for example:' }],
-        list: [
-          { zh: '高级：字号不超过 7 种，只用一个强调色，圆角最多 3 种、阴影最多 2 种，留白更多', en: 'Premium: no more than 7 type sizes, one accent color, at most 3 radii and 2 shadows, more space' },
-          { zh: '简洁：每屏元素更少、容器更少，只有一个主要操作', en: 'Clean: fewer elements and containers per screen, one primary action' },
-          { zh: '科技感：精确对齐和真实的产品数据，等宽字体只用于数据，不用霓虹渐变', en: 'Techy: precise alignment and real product data, monospace for data only, no neon gradients' },
-        ],
+        table: { caption: { zh: '把形容词拆开', en: 'Breaking the word down' },
+          head: [{ zh: '写的词', en: 'The word' }, { zh: '能检查的要求', en: 'A requirement you can check' }],
+          rows: [
+            [{ zh: '高级', en: 'Premium' }, { zh: '字号不超过 7 种，只用一个强调色，圆角最多 3 种、阴影最多 2 种，留白更多', en: 'No more than 7 type sizes, one accent color, at most 3 radii and 2 shadows, more space' }],
+            [{ zh: '简洁', en: 'Clean' }, { zh: '每屏元素更少、容器更少，只有一个主要操作', en: 'Fewer elements and containers per screen, one primary action' }],
+            [{ zh: '科技感', en: 'Techy' }, { zh: '精确对齐和真实的产品数据，等宽字体只用于数据，不用霓虹渐变', en: 'Precise alignment and real product data, monospace for data only, no neon gradients' }],
+          ] },
         link: { href: '/docs/make-ai-ui-look-premium', label: { zh: '把“高级”拆成能数的东西', en: 'Turn "premium" into things you can count' } } },
       { id: 'references', heading: { zh: '6. 给参考时写借鉴什么、避免什么', en: '6. With a reference, say what to borrow and what to avoid' },
         body: [{ zh: '只贴一个链接，AI 不知道你看中的是结构、节奏还是配色。写明要借鉴什么、要避开什么，并说明来源只是参考材料，不复制它的文案、商标和素材。本站参考页的“生成参考指令”就是按这个格式写的：出处、核对日期、参考、避免、权限和未知项。', en: 'A bare link does not tell AI whether you like its structure, its rhythm or its colors. Say what to borrow and what to avoid, and that the source is reference material only, with no copying of its text, marks or assets. The "Create brief" button on this site’s reference pages writes exactly that: source, check date, use for, avoid, rights and unknowns.' }],
@@ -237,6 +253,7 @@ export const guides: Guide[] = [
     // From skills/variant-generate/zones.md and references/workflow/history.md; the checks are the zone tests in
     // scripts/variant-loop.test.mjs; the request-id fix and the scoped run are in the 2026-10-26 and 2026-10-27 records.
     slug: 'edit-one-part-of-a-ui-with-ai',
+    short: { zh: '只改一个区域', en: 'Editing one region' }, audience: { zh: '正在试改方向的人', en: 'People trying edits on a direction' },
     translations: { en: { status: 'draft' } },
     publishedAt: '2026-11-23',
     title: { zh: '怎么让 AI 只改界面的一部分，不动别的', en: 'How to have AI change one part of a UI without touching the rest' },
@@ -285,8 +302,9 @@ export const guides: Guide[] = [
     // From our own runs on 2026-11-27 (docs/research/2026-11-27-ai-animation-four-tools.md): one brief, four tools,
     // then the same brief plus a style paragraph. The idea comes from Mimo's comparison video, now a library entry.
     slug: 'choose-a-tool-for-ai-animation',
+    short: { zh: '选动画工具', en: 'Choosing an animation tool' }, audience: { zh: '用 AI 做动画的人', en: 'People making animation with AI' },
     translations: { en: { status: 'draft' } },
-    publishedAt: '2026-11-27',
+    publishedAt: '2026-11-27', updatedAt: '2026-12-07',
     title: { zh: '让 AI 做动画，选 Python、Motion Canvas、Three.js 还是 Blender', en: 'Python, Motion Canvas, Three.js or Blender: which tool to have AI animate with' },
     metaTitle: { zh: '让 AI 做动画，用 Python、Three.js 还是 Blender', en: 'Python, Three.js or Blender: which should AI animate with?' },
     answer: {
