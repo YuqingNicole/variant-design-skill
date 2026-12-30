@@ -75,8 +75,8 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
           const doc = item as GuideDoc, section = sectionHit(doc, query), body = section ? `${section.heading} — ${section.text}` : doc.answer;
           rows.push({ key: 'g:' + doc.href, href: localePath(doc.href, language) + (section ? '#' + section.id : ''), group: g.id, kind: 'guide', title: doc.title, text: doc.answer === undefined ? undefined : excerpt(body ?? '', query) });
         } else {
-          const doc = item as SearchDoc, note = [doc.d?.[language], doc.a?.[language], doc.x, doc.d?.[other], doc.a?.[other]].find(s => s && marks(s, query).length > 1) ?? doc.a?.[language] ?? doc.d?.[language];
-          rows.push({ key: 'r:' + doc.id, href: localePath(`/inspiration/${doc.id}`, language), group: g.id, kind: 'reference', title: language === 'zh' && doc.z || doc.n, meta: [doc.t, doc.by?.[0] ?? doc.p, doc.pl, ...facetHits(doc, query, language).slice(0, 2)].filter(Boolean).join(' · '), text: note && excerpt(note, query) });
+          const doc = item as SearchDoc, note = [doc.d, doc.a, doc.x].find(s => s && marks(s, query).length > 1) ?? doc.a ?? doc.d;
+          rows.push({ key: 'r:' + doc.id, href: localePath(`/inspiration/${doc.id}`, language), group: g.id, kind: 'reference', title: doc.n, meta: [doc.t, doc.by?.[0] ?? doc.p, doc.pl, ...facetHits(doc, query, language).slice(0, 2)].filter(Boolean).join(' · '), text: note && excerpt(note, query) });
         }
       }
       // A part added below ends with the link to all of them; the part above it had room for every result by name, so it had none.

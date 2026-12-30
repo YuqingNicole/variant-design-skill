@@ -169,7 +169,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-vcard-open.insp-fills .insp-vcard-media{object-fit:cover}
 /* The head is kept short so three rows of cards start about 350px down on a desktop: the title's white space shrank and the
    count line below the bar is read by screen readers only (the pills and the progress line already show the numbers). */
-/* The head on one screen with the first row of work (owner, 2026-12-30, docs/design-system.md §12.34; it was a 96px claim with 208px
+/* The head on one screen with the first row of work (owner, 2026-12-30, docs/design-system.md §12.35; it was a 96px claim with 208px
    of paper around it, and the first card began at 549 to 729px). Header, title, one line of intro and the tabs take about 320px at
    1440: a 64px thin serif claim on one line in both languages, one emphasised word (italic in English, the regular weight in Chinese). */
 .inspiration-page .insp-head{padding-block:40px 32px;gap:var(--space-3)}

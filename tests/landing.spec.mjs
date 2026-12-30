@@ -1965,9 +1965,10 @@ test('a feed fetches the index on the first interaction, cards a batch at a time
  // A sort takes its cards from the batches that hold them.
  await page.locator('.insp-bar select').selectOption('name');await expect(cards).toHaveCount(pageSize);
  const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort(new Intl.Collator('zh').compare));expect(whole(asks)).toEqual([]);
- // A query matches the notes, so it asks for the text of what it searches: in a section that section, on the home every one.
- await page.getByRole('searchbox').fill('滚动');await expect.poll(()=>whole(asks)).toEqual(['section-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
- asks.length=0;await page.goto('/zh');await hydrated(page);await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(whole(asks).map(a=>a.slice(8)))).toEqual(new Set(builtSections));
+ // A query matches the notes too: the page's language of them, after the small file that answers first (audit item M3): the section's, or on the home every section's.
+ const searched=()=>asks.filter(a=>a.includes('/search/'));
+ await page.getByRole('searchbox').fill('滚动');await expect.poll(searched).toEqual(['zh/search/names','zh/search/notes-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
+ asks.length=0;await page.goto('/zh');await hydrated(page);await page.getByRole('searchbox').fill('linear');await expect.poll(()=>new Set(searched())).toEqual(new Set(['zh/search/names','zh/search/articles',...builtSections.map(id=>`zh/search/notes-${id}`)]));expect(searched()[0]).toBe('zh/search/names');
  await expect(cards.filter({has:page.locator('a[href="/zh/inspiration/linear"]')})).toHaveCount(1);expect(new Set(asks).size,'nothing is fetched twice').toBe(asks.length);
  // A sort in the address picks other works than the first batch, so their cards are fetched before the first render.
  asks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(pageSize);

@@ -16,7 +16,7 @@ import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
 import { titleOf } from './title';
-import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, ensureText, hasText, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
+import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
 import { leads as canLeadIn, leadsHome, sorted } from './feed-view';
 import { AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
 import './content-pages.css';
@@ -118,6 +118,10 @@ export const isSite=(item:Drawn)=>{const i=item as {video?:unknown;portfolio?:un
 export function TextCard({item,locale,detail=false}:{item:Drawn;locale:Locale;detail?:boolean}){const pal=paletteOf(item),host=hostOf(item.url);
  return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{host}</small><b>{titleOf(item,locale)}</b>{!detail&&<span>{cardFocus(t(item.focus,locale))}</span>}</div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}
 export function AnalysisCard({item,locale,embedded=false,ratio,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{titleOf(item,locale)}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
+// A search result whose card is still on its way: its name and section, in the place its card will take. The same elements as the card's,
+// so a link in focus keeps it when the card fills in.
+const waitingCard=(item:Row,locale:Locale,lead:boolean,onOpen:()=>void)=><li key={item.id} className={`insp-card${lead?' insp-lead':''}`} aria-busy="true"><a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,locale)} data-id={item.id} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onOpen()}}>
+ <AnalysisCard item={item as Drawn} locale={locale} feed/><span className="insp-card-meta"><span><b>{titleOf(item,locale)}</b><small><span>{t(sectionById(sectionOf(item))!.name,locale)}</span></small></span></span></a></li>;
 export const Icon=({d}:{d:string})=><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
 const chosenCount=(n:number)=>({zh:`已选 ${n} 个`,en:`(${n} chosen)`});
 export const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5',filter:'M2.5 4h11M4.5 8h7M6.5 12h3'};
@@ -151,6 +155,11 @@ export async function prepare(route:string,locale:Locale){const p=new URLSearchP
  const topic=inspirationTopics.find(t=>t.id===p.get('topic')),type=sectionById(view)?.types?.find(v=>v.id===p.get('type')),at=(Math.max(1,Math.floor(Number(p.get('page')))||1)-1)*perPage;
  // One place earlier than the page begins: on the home the sponsor's card moves every later work on by one.
  return ensureCards(sorted(list.filter(r=>(!topic||topic.items.includes(r.id))&&(!type||videoTypeOf(r)===type.id)),sortOf(p.get('sort')),locale).slice(Math.max(0,at-1),at+pageSize).map(r=>r.id),locale)}
+// The search inside the feed (page-search.ts), fetched when a reader goes to its field or an address carries a query: first the finder by
+// names, then the one that reads the notes too. Kept here so that `prepare` can have it before the first render.
+let finder:Finder|null=null;
+const loadFinder=(locale:Locale)=>finder?Promise.resolve(finder):import('./page-search').then(m=>m.byNames(locale)).then(f=>finder??=f);
+const finishFinder=(locale:Locale,section:string)=>finder?.notes?Promise.resolve(finder):import('./page-search').then(m=>m.byNotes(locale,section)).then(f=>finder=f);
 // The rows a view lists: a section's, or the home's.
 const inView=(locale:Locale,view:string)=>referencesFor(locale).filter(r=>view?sectionOf(r)===view:!pageOf(r));
 export function InspirationPage({detail='',section:sectionProp=''}:{detail?:string;section?:string}){
@@ -217,26 +226,32 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // The default is Curated (src/curated-order.ts: library score, freshness, no long runs of one section, tag, author or gallery);
  // Recently added sorts by the commit that first collected each reference, not its later review date. `?sort=curated` is the
  // editorial (file) order, as it always was, so old links keep working.
- // A global handoff matches the compact index, not the local page filter; load full records only for cards we show.
- const globalQuery=globalScope?query.trim():'';
- const [findGlobal,setFindGlobal]=useState<((query:string,locale:Locale)=>Set<string>)|null>(null),[globalFailed,setGlobalFailed]=useState(false);
- useEffect(()=>{if(!globalQuery||findGlobal)return;let live=true;
-  Promise.all([import('./global-search-index').then(m=>m.loadSearchIndex()),import('./global-search'),loadIndex()]).then(([docs,m])=>{
-   if(live)setFindGlobal(()=>(query:string,locale:Locale)=>new Set(m.searchReferences(docs,query,{locale,drafts:showDrafts}).map(h=>h.item.id)));
-  },()=>{if(live)setGlobalFailed(true)});
-  return()=>{live=false};
- },[Boolean(globalQuery),findGlobal]);
- const globalIds=useMemo(()=>globalQuery&&findGlobal?findGlobal(globalQuery,language):null,[globalQuery,findGlobal,language]);
- const globalWaiting=Boolean(globalQuery&&(!globalIds||pending));
- // A local query also searches the full notes, so it loads the text of the works it looks through (`waitingText`).
- const q=query.trim().toLowerCase(),text=(r:Row)=>{const full=referenceOf(r.id);return (full?[full.name,titleOf(full,language),full.tag,full.publisher,...Object.values(full.focus),...Object.values(full.application)]:[r.name,r.tag]).join(' ').toLowerCase()};
+ // A search answers from the names first and from the notes when they are here (page-search.ts). A query handed over by the site-wide
+ // search (`globalQuery`) matches as it did there.
+ const typed=query.trim(),globalQuery=globalScope?typed:'';
+ const videos=useVideos(),[found,setFound]=useState(finder),[searchFailed,setSearchFailed]=useState(false);
+ // The query whose results by name were on screen when the notes arrived: they keep their places and what the notes add stands after them,
+ // until the reader types on.
+ const [early,setEarly]=useState(''),onScreen=useRef('');onScreen.current=found&&!found.notes?typed:'';
+ useEffect(()=>{if(!typed||found?.notes)return;let live=true;setSearchFailed(false);
+  const put=(f:Finder)=>{if(!live)return;if(f.notes&&onScreen.current)setEarly(onScreen.current);setFound(f)};
+  loadFinder(language).then(f=>{put(f);return finishFinder(language,section)}).then(put).catch(()=>{if(live)setSearchFailed(true)});
+  return()=>{live=false}},[Boolean(typed)]);
+ // The owner's Videos came or left: their entries with them.
+ const hadVideos=useRef(videos);useEffect(()=>{if(hadVideos.current===videos)return;hadVideos.current=videos;finder=null;if(!typed){setFound(null);return}let live=true;finishFinder(language,section).then(f=>{if(live)setFound(f)},()=>{});return()=>{live=false}},[videos]);
+ useEffect(()=>{if(early&&typed!==early)setEarly('')},[typed]);
+ const hits=useMemo(()=>typed&&found?(found.notes??found.names)(typed,globalScope):null,[typed,globalScope,found]);
+ const held=useMemo(()=>typed&&typed===early&&found?.notes?found.names(typed,globalScope):null,[typed,early,globalScope,found]);
+ const waiting=Boolean(typed&&(!hits||pending)),waitingNotes=Boolean(typed&&!waiting&&!found?.notes);
  // `scoped` is everything but the facet filters: the panel counts over it, so each value says what choosing it would show.
  const scoped=rows.filter(r=>(!section||sectionOf(r)===section)&&(!activeTopic||activeTopic.items.includes(r.id))&&(!type||!sectionInfo?.types||videoTypeOf(r)===type)&&(!typed||Boolean(hits?.has(r.id))));
  // The panel module carries the matching too; until it arrives a filtered feed is empty, as it is until the index brings `fx`.
  const [Panel,setPanel]=useState<null|typeof import('./FilterPanel')>(null),[filtering,setFiltering]=useState(false);
  const keep=useMemo(()=>filters.length&&Panel?Panel.matcher(filters):null,[filters.join(','),Panel]),matches=filters.length?keep?scoped.filter(r=>keep(r.fx)):[]:scoped;
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
- const results=useMemo(()=>pending?matches:sorted(matches,sort,language),[matches.map(r=>r.id).join(' '),sort,pending]);
+ // Curated spreads makers and tags over the whole list, so the two parts of a held search are sorted apart.
+ const results=useMemo(()=>pending?matches:held?[...sorted(matches.filter(r=>held.has(r.id)),sort,language),...sorted(matches.filter(r=>!held.has(r.id)),sort,language)]:sorted(matches,sort,language),[matches.map(r=>r.id).join(' '),sort,pending,held]);
+ const heldCount=held?results.filter(r=>held.has(r.id)).length:Infinity;
  // Cards render from records or first-page cards; the rows on screen with neither ask for their batch, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
  const counted=waiting?0:pending&&matches.length===rows.length?section?count(section):total:results.length;
@@ -247,10 +262,13 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Notes feed (every view but Videos): the note is on each card, and in the default order one of every seven leads (feed-groups.ts).
  // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
  const canLead=(r:Row)=>{const own=permissionOf(r)&&referenceOf(r.id);return own?landscape(mediaFor(own))&&leadNote(t(own.focus,language)):canLeadIn(r,language)};
+ // Works the notes added to a search on screen stand after its groups, and none of them leads: a lead would move into a group already read.
  // A section's page does not open with the work that opens the home.
  const yields=(r:Row)=>Boolean(section)&&leadsHome(r,language);
- const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?groupLeads(batch,canLead,yields):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
- const cards=shown.flatMap(r=>r?cardOf(r.id)??[]:[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
+ const arrange=(list:(Row|null)[],from:number)=>{const {list:whole,leads}=groupLeads(list.slice(0,Math.max(0,from)),canLead,yields);return {list:[...whole,...list.slice(Math.max(0,from))],leads}};
+ const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?arrange(batch,heldCount-(pageAt-1)*perPage):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
+ // In a search every result has its place from the start: one whose card is still on its way shows its name.
+ const cards=shown.flatMap(r=>r?cardOf(r.id)??(typed?{...r,titleZh:found?.title(r.id),waits:true as const}:[]):[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
  // A card carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
  const untold=leads.filter(r=>!referenceOf(r.id)&&cardOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
@@ -314,7 +332,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  function step(by:number){const current=requestedOpen.current;if(!current)return;
   // Without the index, the reference's own file names its neighbours in the feed it was opened from; a view past the default waits for the index.
   if(pending){const near=pastDefault?undefined:fileOf(current.id)?.near[section];if(near){show(near[by<0?0:1],current.mode);return}void loadIndex().then(()=>stepNow.current(by),()=>{});return}
-  const list=results.some(r=>r.id===current.id)?(grouped?groupLeads(places,canLead,yields).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
+  const list=results.some(r=>r.id===current.id)?(grouped?arrange(places,heldCount).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
   // The one after it, so a reader going through the works seldom waits.
   void ensure([list[(at+2*by+2*list.length)%list.length].id])}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();

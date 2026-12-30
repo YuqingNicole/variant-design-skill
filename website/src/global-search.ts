@@ -14,9 +14,9 @@
 // "深色的网站"). A single Latin letter only matches the start of a name, tag or maker, or it would match everything.
 type Copy = { zh: string; en: string };
 export type SearchDoc = {
-  id: string; n: string; z?: string; s: string; t: string;
+  id: string; n: string; s: string; t: string;
   p?: string; by?: string[]; pl?: string; fc?: [zh: string, en: string][];
-  d?: string; a?: string; x?: string;// the notes, in the index's language, and a post's own words: the second step
+  d?: string; a?: string; x?: string; o?: string;// the notes, in the index's language, a post's own words and the stored name where `n` is a Chinese title: the second step
 };
 // A value of the feed's filter panel (reference-filters.ts): its code, group and labels, and how many Inspiration references carry it.
 export type FilterDoc = { code: string; group: Copy; label: Copy; n: number };
@@ -67,9 +67,9 @@ const prepared = new WeakMap<object, Field[]>();
 const fieldsOf = (d: SearchDoc): Field[] => {
   let f = prepared.get(d);
   if (!f) prepared.set(d, f = [
-    { text: d.z ? join(d.n, d.z) : normalize(d.n), weight: 10, key: true }, { text: join(d.t, d.p, ...(d.by ?? [])), weight: 6, key: true },
-    { text: join(d.pl, ...(d.fc ?? []).flat()), weight: 5, key: false }, { text: join(d.a?.zh, d.a?.en), weight: 3, key: false },
-    { text: join(d.d?.zh, d.d?.en, d.x), weight: 2, key: false },
+    { text: d.o ? join(d.n, d.o) : normalize(d.n), weight: 10, key: true }, { text: join(d.t, d.p, ...(d.by ?? [])), weight: 6, key: true },
+    { text: join(d.pl, ...(d.fc ?? []).flat()), weight: 5, key: false }, { text: join(d.a), weight: 3, key: false },
+    { text: join(d.d, d.x), weight: 2, key: false },
   ]);
   return f;
 };
@@ -91,7 +91,7 @@ export function searchReferences(docs: SearchDoc[], query: string): Hit<SearchDo
   const hits: Hit<SearchDoc>[] = [];
   for (const d of docs) {
     const score = scoreFields(fieldsOf(d), ws);
-    if (score) hits.push({ item: d, score: score + (exactName(d.n, query) || d.z && exactName(d.z, query) ? 100 : 0) });
+    if (score) hits.push({ item: d, score: score + (exactName(d.n, query) || d.o && exactName(d.o, query) ? 100 : 0) });
   }
   return hits.sort((a, b) => b.score - a.score);
 }
@@ -174,9 +174,9 @@ export function marks(text: string, query: string): string[] {
   return out;
 }
 
-// --- Build time: one compact record per reference (scripts/inspiration-split.mjs serves them as `virtual:inspiration/search`).
+// --- Build time: one compact record per reference, in one language (scripts/inspiration-split.mjs `searchFiles`).
 type Rec = { id: string; name: string; titleZh?: string; category: string; tag: string; url: string; publisher?: string | null; designer?: string | null; kind?: string; official?: boolean;
-  focus?: Partial<Copy>; application?: Partial<Copy>; translations?: Record<string, { status?: string }>;
+  focus?: Partial<Copy>; application?: Partial<Copy>;
   post?: { author?: string; handle?: string; text?: string }; thread?: { author?: string; handle?: string; text?: string };
   video?: { platform?: string; channel?: string }; portfolio?: { platform?: string; maker?: string } };
 type Facets = Record<string, { status?: string } & Record<string, unknown>>;
@@ -200,9 +200,9 @@ const shownIn = (c: Partial<Copy> | undefined, l: keyof Copy) => c?.[l] || c?.zh
 export function searchDoc(r: Rec, locale: keyof Copy, sectionOf: (r: Rec) => string, facets: Facets, vocab: Record<string, Record<string, Copy>>): SearchDoc {
   const by = [r.designer, r.post?.author, r.post?.handle && '@' + r.post.handle, r.thread?.author, r.thread?.handle && '@' + r.thread.handle, r.video?.channel, r.portfolio?.maker]
     .filter((v): v is string => Boolean(v));
-  const drafts = Object.entries(r.translations ?? {}).filter(([, v]) => v?.status === 'draft').map(([l]) => l);
-  const doc: SearchDoc = { id: r.id, n: r.name, z: r.titleZh, s: sectionOf(r), t: r.tag, p: r.publisher && normalize(r.publisher) !== normalize(r.name) ? r.publisher : undefined, by: by.length ? [...new Set(by)] : undefined,
-    pl: platformOf(r), fc: facetLabels(facets[r.id], vocab), d: copy(r.focus), a: copy(r.application), x: r.post?.text ?? r.thread?.text, dr: drafts.length ? drafts : undefined };
+  const title = locale === 'zh' && r.titleZh || r.name;
+  const doc: SearchDoc = { id: r.id, n: title, o: title === r.name ? undefined : r.name, s: sectionOf(r), t: r.tag, p: r.publisher && normalize(r.publisher) !== normalize(r.name) ? r.publisher : undefined, by: by.length ? [...new Set(by)] : undefined,
+    pl: platformOf(r), fc: facetLabels(facets[r.id], vocab), d: shownIn(r.focus, locale), a: shownIn(r.application, locale), x: (r.post?.text ?? r.thread?.text) || undefined };
   return Object.fromEntries(Object.entries(doc).filter(([, v]) => v !== undefined)) as SearchDoc;
 }
 // Guides and docs articles as search records: the prose of every section, code blocks left out.
@@ -214,7 +214,7 @@ export function guideDoc(g: GuideLike, l: keyof Copy): GuideDoc {
 // The files of one language's index. The first is `names`: the references as columns, facet labels as numbers into one list, and the titles
 // and headings of articles and collections. Then `notes`, a file per section, so a search inside one reads only its own, and `articles`,
 // the text of articles and collections; each is in the order of the first.
-const nameKeys = ['id', 'n', 's', 't', 'p', 'by', 'pl'] as const, noteKeys = ['d', 'a', 'x'] as const;
+const nameKeys = ['id', 'n', 's', 't', 'p', 'by', 'pl'] as const, noteKeys = ['d', 'a', 'x', 'o'] as const;
 type Titles = [href: string, title: string, sections: [id: string, heading: string][]][];
 type Texts = [answer: string, sections: string[]][];
 export type NamesFile = { refs: unknown[][]; labels: [zh: string, en: string][]; fc: number[][]; guides: Titles; collections: Titles; filters: FilterDoc[] };
@@ -242,6 +242,6 @@ export function addNotes(names: SearchIndex, notes: Record<string, NotesFile>, a
 const plain = new WeakMap<SearchDoc, string>();
 export function holds(d: SearchDoc, query: string) {
   let text = plain.get(d);
-  if (text === undefined) plain.set(d, text = [d.n, d.t, d.p, ...(d.by ?? []), ...(d.fc ?? []).flat(), d.d, d.a, d.x].filter(Boolean).join('\n').toLowerCase());
+  if (text === undefined) plain.set(d, text = [d.n, d.o, d.t, d.p, ...(d.by ?? []), ...(d.fc ?? []).flat(), d.d, d.a, d.x].filter(Boolean).join('\n').toLowerCase());
   return text.includes(query.trim().toLowerCase());
 }

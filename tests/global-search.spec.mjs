@@ -39,7 +39,7 @@ test('the header search opens with ⌘K / Ctrl+K, finds references by name and m
  await expect(page).toHaveURL(/\/zh\/inspiration\/linear$/);
  // A maker's handle finds their post.
  await page.goto('/zh');await hydrated(page);await page.getByRole('button',{name:'搜索全站'}).click();
- await dialog.getByRole('combobox').fill('@'+post.post.handle);
+ await settled(dialog);await dialog.getByRole('combobox').fill('@'+post.post.handle);
  await expect(dialog.getByRole('option').filter({hasText:titleZh[post.id]??post.name}).first()).toBeVisible();
 });
 
