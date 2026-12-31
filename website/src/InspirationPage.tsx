@@ -11,7 +11,7 @@ import type { Post } from './XPost';
 import type { ThreadPost } from './threads-post';
 import { detailMedia, loadDetailMedia } from './detail-media';
 import { XVideo } from './XVideo';
-import { loads, picture } from './image-proxy';
+import { cropOf, loads, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
@@ -426,7 +426,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {waiting&&(searchFailed||pending&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}
    <ul ref={gridRef} className={`inspiration-grid work-grid insp-feed${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':''}`}>{cards.map(item=>{if(!item)return <HomeSponsor key="sponsor" language={language}/>;if('waits' in item)return waitingCard(item,language,()=>show(item.id,'modal'));const media=mediaFor(item),post=postOf(item),authorized=permissionOf(item),name=titleOf(item,language),paid=sponsoredNow(item,day),kind=typeNameOf(item);
     const marks=[paid&&l('sponsored'),aiMade(item)&&'AI'].filter(Boolean).join(' · ');
-    return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${item===wide?' is-sponsored':''}`} data-added-at={item.addedAt}>
+    return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${item===wide?' is-sponsored':''}`} style={cropOf(item)} data-added-at={item.addedAt}>
     <a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${paid?` · ${l('sponsored')}`:''}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
      <ReferenceCover item={item} locale={language} feed={!page} first={item===cards[0]}/>{marks&&<span className="insp-card-ai" aria-hidden="true">{marks}</span>}
      <CardText item={item} locale={language} note={!page} avatar={media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="20" height="20" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}>

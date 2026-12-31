@@ -5,11 +5,12 @@ import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
 import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, searchFiles, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
+import { withCrops } from './cover-crop.mjs';
 
 const { sectionOf, sections, pageOf, activeSections, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
 const { cardPacks } = await importTs(new URL('../src/feed-view.ts', import.meta.url).pathname), { pageSize } = await importTs(new URL('../src/feed-groups.ts', import.meta.url).pathname);
-const library = localise(readLibrary()), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
+const library = await withCrops(localise(readLibrary())), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 // What every visitor's files are built from: the library without the owner's Videos.
 const open = publicSplit(library, sectionOf, { onHome: r => !pageOf(r) });
 const first = split.firsts.zh;

@@ -12,5 +12,8 @@ export const loads=(first?:boolean)=>first?{loading:'eager',fetchPriority:'high'
 // The default is a work's column in every list (inspiration.css .work-grid): two up to 1023px, then three.
 export const cardSizes='(max-width:650px) calc(50vw - 22px), (max-width:1023px) calc(50vw - 36px), (max-width:1376px) calc(33.3vw - 58px), 400px';
 export const picture=(src:string,sizes=cardSizes,remote=src)=>own(src)?{srcSet:widths.map(w=>`${sized(src,w)} ${w}w`).join(', '),sizes,src:sized(src,640)}:{src:remote};
+// Which part of the picture a card's 16:9 frame shows, worked out from the file when the site is built (scripts/cover-crop.mjs): the whole of it on the
+// card's ground, or a place other than the usual one. Set on whatever holds the picture; inspiration.css .work-grid reads it.
+export const cropOf=(item:object)=>{const crop=(item as {crop?:string}).crop;return crop?{[crop==='whole'?'--cover-fit':'--cover-at']:crop==='whole'?'contain':crop} as Record<string,string>:undefined};
 // The file a card already shows for this picture, for a larger view to stand on while its own loads.
 export const drawn=(src:string)=>[...document.images].find(i=>i.currentSrc&&i.getAttribute('src')===sized(src,640))?.currentSrc??sized(src,640);

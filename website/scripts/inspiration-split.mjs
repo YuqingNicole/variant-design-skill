@@ -12,6 +12,7 @@ import { importTs } from './ts-module.mjs';
 import { rankLibrary, readScores } from './library-rank.mjs';
 import { readRegistry } from './reference-records.mjs';
 import { localise } from './covers.mjs';
+import { withCrops } from './cover-crop.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
 const { pageSize, perPage, withSponsor } = await importTs(path.join(src, 'feed-groups.ts'));
@@ -38,7 +39,7 @@ const { topics: decisionTopics } = await importTs(path.join(src, 'topics.ts')), 
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
 // page's one language, an X post's, a video's or a portfolio post's own fields, the made-with-AI flag its corner label reads and a placement's (src/sponsor-slots.ts). The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
-export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 'sponsored'];
+export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 'sponsored', 'crop'];
 // The languages the home is served in, each with its fallback chain (src/i18n/locales.ts); a card carries the one text it shows.
 export const cardLocales = { zh: ['zh'], en: ['en', 'zh'] };
 // The focus line and a post's text come cut to what the card draws (src/card-text.ts, 2026-12-14): the full note ran to about
@@ -214,7 +215,7 @@ export async function quickJump(index, facets, showDrafts) {
 }
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache, articles = new Map(), dev = false, ssrBuild = false, out = '';
-  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
+  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = await withCrops(localise(readLibrary())), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
     // Each section's first page, by view; an own page counts only its own references, as the home counts only its.
     const viewSummaries = Object.fromEntries(Object.entries(split.views).map(([id, firsts]) => [id, Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, firsts[l], sectionOf, r => pageOf(r) === (sectionById(id).ownPage ? id : '') && options.listed[l](r), id)]))]));

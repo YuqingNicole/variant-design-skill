@@ -4,6 +4,7 @@ import type { Localized } from './i18n/localized';
 import type { Locale } from './i18n/locales';
 import { localePath } from './i18n/locale-route';
 import { ReferenceCover } from './InspirationPage';
+import { cropOf } from './image-proxy';
 import './content-pages.css';
 import './collections.css';
 export const copy = {
@@ -16,4 +17,4 @@ export const linked = (text: string, language: Locale) => text.split(/(\[[^\]]+\
   return to ? <a key={i} href={localePath(to[0] === '/' ? to : `/inspiration/${to}`, language)}>{name}</a> : part; });
 
 // Every cover fills the one frame all lists of works share (inspiration.css .work-grid).
-export const Cover = ({ item, locale }: { item: Parameters<typeof ReferenceCover>[0]['item']; locale: Locale }) => <span className="collection-cover"><ReferenceCover item={item} locale={locale} feed/></span>;
+export const Cover = ({ item, locale }: { item: Parameters<typeof ReferenceCover>[0]['item']; locale: Locale }) => <span className="collection-cover" style={cropOf(item)}><ReferenceCover item={item} locale={locale} feed/></span>;

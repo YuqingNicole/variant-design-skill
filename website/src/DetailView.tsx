@@ -20,7 +20,7 @@ import { DetailLinks } from './DetailLinks';
 import { AuthorizationDetails, AuthorizedMedia } from './ReferencePermission';
 import { platformName } from './platform-video';
 import { portfolioName } from './portfolio-post';
-import { drawn, own, picture, sized } from './image-proxy';
+import { cropOf, drawn, own, picture, sized } from './image-proxy';
 import { noteBlocks } from './card-text';
 import { cardOf, ensureCards, fileOf, permissionOf, previewOf, type Preview, type Row } from './reference-library';
 import { titleOf } from './title';
@@ -82,7 +82,7 @@ function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const 
  useEffect(()=>{if(ids&&!file)void ensureCards(ids.split(' '))},[ids,!file]);
  const cards=list.flatMap(id=>cardOf(id)??[]);if(!list.length)return null;
  return <section className="insp-related insp-more-like" aria-labelledby={`related-${item.id}`}><header><h2 id={`related-${item.id}`}>{t(m.related,locale)}</h2><a href={localePath(sectionPath(sectionOf(item)),locale)}>{t(m.seeAll,locale)} ({total})</a></header>
-  <ul className="work-grid">{cards.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,locale)}><span className="insp-still" aria-hidden="true"><Still item={r} locale={locale}/></span><CardText item={r} locale={locale}/></a></li>)}</ul></section>}
+  <ul className="work-grid">{cards.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,locale)}><span className="insp-still" style={cropOf(r)} aria-hidden="true"><Still item={r} locale={locale}/></span><CardText item={r} locale={locale}/></a></li>)}</ul></section>}
 
 // How large the lead text is set: an idea is a sentence, a note without the three parts can be a paragraph. Chinese says as much in about half the characters.
 const leadSize=(text:string,locale:Locale)=>{const n=text.length*(locale==='zh'?2.2:1);return n<=130?'large':n<=260?'medium':'body'};

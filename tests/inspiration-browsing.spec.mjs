@@ -357,9 +357,9 @@ const even=(page,list='.work-grid')=>page.locator(list).first().evaluate(g=>{con
  for(const c of cards){const name=c.querySelector('.work-text b').textContent;if(!same(size(c),size(base)))bad.push(`${name}: ${size(c)} beside ${size(base)}`);
   const ratio=cover(c).width/cover(c).height;if(Math.abs(ratio-16/9)>.03)bad.push(`${name}: frame ${ratio}`);
   for(const e of c.querySelectorAll('.work-text>*')){const b=box(e);if(b.left<box(c).left-1||b.right>box(c).right+1||b.bottom>box(c.querySelector('.work-text')).bottom+1)bad.push(`${name}: ${e.className||e.tagName} leaves its card`)}
-  const length=c.querySelector('.insp-play');if(length&&box(length).width>cover(c).width/2)bad.push(`${name}: the length badge covers the picture`);
+  for(const mark of c.querySelectorAll('.insp-play,.insp-vcard-play'))if(box(mark).width>cover(c).width/2)bad.push(`${name}: a mark covers the picture`);
   const top=r(box(c).top);rows.set(top,[...rows.get(top)??[],c])}
- for(const row of rows.values())for(const s of ['a>:first-child','.work-text b','.work-text small']){const t=row.map(c=>box(c.querySelector(s)).top);if(Math.max(...t)-Math.min(...t)>1)bad.push(`${s} off its line: ${row.map(c=>c.textContent.slice(0,12))}`)}
+ for(const row of rows.values())for(const s of ['a>:first-child','.work-text b','.work-note','.work-text small']){const t=row.flatMap(c=>c.querySelector(s)??[]).map(e=>box(e).top);if(!t.length)continue;if(Math.max(...t)-Math.min(...t)>1)bad.push(`${s} off its line: ${row.map(c=>c.textContent.slice(0,12))}`)}
  const tops=[...rows.keys()].sort((a,b)=>a-b),steps=tops.slice(1).map((t,i)=>t-tops[i]);if(steps.length&&Math.max(...steps)-Math.min(...steps)>1)bad.push(`row steps ${steps}`);
  const widths=[...rows.values()].map(x=>x.length);if(widths.slice(0,-1).some(n=>n!==widths[0]))bad.push(`cards in a row ${widths}`);
  return {bad,columns:widths[0]}});
@@ -369,6 +369,19 @@ test('every card in every list of works takes the same space, in both languages 
   await page.setViewportSize({width:1440,height:900});await page.goto(prefix+path||'/');await hydrated(page);await page.evaluate(()=>document.fonts.ready);
   for(const [width,columns] of [[1440,3],[820,2],[390,2],[320,2]]){await page.setViewportSize({width,height:900});
    await expect.poll(()=>even(page),`${prefix}${path} at ${width}`).toEqual({bad:[],columns})}
+ }
+});
+// Drumtype is 4:5: its drum grid is at the bottom and its letters appear above it as it plays, so no 16:9 window shows the work.
+test('a tall cover stands whole in its frame, still and moving, in the feed and in a related card',async({page})=>{
+ test.skip(!downloaded,'crops are worked out from our own files');
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});await page.goto('/zh');await hydrated(page);const card=page.locator('.insp-card-open[data-id="x-tonasy99-825399"]');await card.scrollIntoViewIfNeeded();
+  for(const part of ['.insp-loop>img','.insp-loop>video'])await expect(card.locator(part)).toHaveCSS('object-fit','contain');
+  await expect(page.locator('.insp-card-open[data-id="allo-joshpuckett"] img').first()).toHaveCSS('object-fit','cover');
+ }
+ // The related works of a detail and a collection read the same place.
+ for(const [path,holder] of [['/zh/inspiration/x-tonasy99-825399','.insp-still'],['/zh/collections/micro-interactions','.collection-cover']]){
+  await page.goto(path);await hydrated(page);const held=page.locator(`${holder}[style*="contain"]`).first();await held.scrollIntoViewIfNeeded();await expect(held.locator('img').first()).toHaveCSS('object-fit','contain');
  }
 });
 test('a card reads name, note and source, asks for its picture at its own width, and the rights notice closes the page',async({page})=>{

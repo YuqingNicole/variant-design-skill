@@ -559,8 +559,8 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 }
 
 /* One grid for every list of works (owner, 2026-12-31; docs/design-system.md §12.36): the home, the sections, the collections and their
-   index, the related works of a detail and the decision topics. Every card takes the same space: one column wide, one 16:9 frame the
-   picture fills (a site's 1200:630 share image loses 3% at each side, so its headline stays whole), then words of one fixed height (the name, up to two lines of our note, one line of source), so pictures, names and
+   index, the related works of a detail and the decision topics. Every card takes the same space: one column wide, one 16:9 frame that
+   shows the work (filled around its content, or whole on the ground when it is tall: src/image-proxy.ts `cropOf`), then words of one fixed height (the name, up to two lines of our note, one line of source), so pictures, names and
    sources each stand on one line across a row and every row is as tall as the next. Only a sponsored entry is wider (.is-sponsored). */
 .content-page{--card-columns:3;--card-gap:40px;--card-row:56px;--card-ratio:16/9;--card-lines:1;--card-title:20px;--card-title-line:26px;--card-note:16px;--card-note-line:25px;--card-pad:14px;--card-air:38px}
 .work-grid{--card-words:calc(var(--card-title-line)*var(--card-lines) + var(--card-note-line)*2 + var(--card-air));list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(var(--card-columns),minmax(0,1fr));gap:var(--card-row) var(--card-gap)}
@@ -568,8 +568,8 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .work-grid>li>a:first-child{position:relative;display:grid;grid-template:auto auto/minmax(0,1fr);color:inherit;text-decoration:none}
 .work-grid>li>a:first-child>:first-child{position:relative;display:block;width:100%;height:auto;aspect-ratio:var(--card-ratio);margin:0;border:0;border-radius:var(--editorial-cover-radius);background:var(--site-surface);overflow:hidden}
 .work-grid>li>a:first-child>div.insp-thumb:not(.insp-thumb-media){display:grid}.work-grid>li>a:first-child>div.insp-thumb-text{display:flex}
-.work-grid :is(.collection-cover,.insp-still,.insp-yt-frame)>:not(.insp-play){width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0}
-.work-grid :is(img.insp-vcard-media,.insp-loop>*,.insp-thumb-media>img){object-fit:cover;object-position:50% 30%}
+.work-grid :is(.collection-cover,.insp-still,.insp-yt-frame)>:not(.insp-play,.insp-vcard-play){width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0}
+.work-grid :is(img.insp-vcard-media,.insp-loop>*,.insp-thumb-media>img){object-fit:var(--cover-fit,cover);object-position:var(--cover-at,50% 30%)}
 .work-grid .insp-text-body span{display:none}
 /* Marks stand in the picture's corners: both are placed in its row of the card. */
 .work-grid>li>a:first-child>:is(.insp-play,.insp-vcard-play){grid-area:1/1/2/2}
@@ -587,7 +587,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 /* A related work is one row: three works, or four where the columns are two. */
 .insp-more-like>.work-grid{gap:var(--card-row) var(--card-gap)}.insp-more-like .work-text small{opacity:1}
 .insp-more-like li:nth-child(4){display:none}.insp-screen .insp-more-like li:nth-child(4){display:block}
-.insp-screen .insp-more-like>ul{--card-columns:2;--card-gap:12px;--card-row:24px;--card-lines:2;--card-title:17px;--card-title-line:21px;--card-note:13px;--card-note-line:20px}
+.insp-screen .insp-more-like>ul{--card-columns:2;--card-gap:12px;--card-row:24px;--card-title:17px;--card-title-line:21px;--card-note:13px;--card-note-line:20px}
 /* A sponsored entry (src/sponsor-slots.ts `sponsoredNow`; none now): two columns wide and as tall as its row. The next work that fits
    takes the place a wide card would leave empty at a row's end. */
 .work-grid:has(>.is-sponsored){grid-auto-flow:dense}
@@ -599,7 +599,9 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-feed .insp-card-save[aria-pressed=true]{background:var(--site-ink);border-color:var(--site-ink);color:var(--site-paper)}
 @media(max-width:1023px){.content-page{--card-columns:2;--card-gap:24px;--card-row:48px}.insp-more-like li:nth-child(4){display:block}}
 @media(max-width:650px){
- .content-page{--card-gap:12px;--card-row:24px;--card-lines:2;--card-title:17px;--card-title-line:21px;--card-note:13px;--card-note-line:20px;--card-pad:10px;--card-air:32px}
+ .content-page{--card-gap:12px;--card-row:24px;--card-title:17px;--card-title-line:21px;--card-note:13px;--card-note-line:20px;--card-pad:10px;--card-air:32px}
+ /* A collection's name is all its card says, so it keeps two lines, in every card. */
+ .work-grid.is-index{--card-lines:2}
  .work-text .work-note{margin-top:4px}
  .work-grid>.is-sponsored>a:first-child>:first-child{height:auto;aspect-ratio:var(--card-ratio)}
  /* The last line of the words shares its row with the save button, whose 44px target reaches past the card's corner. */
