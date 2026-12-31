@@ -90,6 +90,16 @@ test('beside a video the related works fill both rows of two, and a length badge
   expect(await page.locator('.insp-yt-frame>.insp-play').evaluateAll(bs => bs.filter(b => b.offsetWidth > b.parentElement.offsetWidth / 2 || b.offsetHeight > 40).length)).toBe(0);
 });
 
+test('a sponsored video says so in its spoken name too', { tag: '@owner' }, async ({ page }) => {
+  // The videos come in their own script (not minified on this site), so the flag is set there.
+  let set = 0; await page.route(/\/assets\/videos-(?!access)[^/]*\.js/, async route => { const response = await route.fetch(), body = await response.text();
+    await route.fulfill({ response, body: body.replaceAll(new RegExp(`(\\{\\s*["\`]?id["\`]?:\\s*["\`]${video.id}["\`],)`, 'g'), (_, m) => { set++; return `${m}"sponsored":{"until":"2999-01-01"},`; }) }); });
+  await page.goto('/zh/browse/videos'); await ready(page); await expect(page.locator('.insp-own .insp-card').first()).toBeVisible(); expect(set).toBeGreaterThan(0);
+  const card = page.locator(`.insp-card-open[data-id="${video.id}"]`), more = page.getByRole('button', { name: /加载更多/ });
+  await expect(async () => { if (!await card.count()) await more.click({ timeout: 1000 }); expect(await card.count()).toBe(1); }).toPass({ timeout: 15000 });
+  await expect(card).toHaveAttribute('aria-label', /赞助/); await expect(card.locator('.insp-card-ai')).toContainText('赞助');
+});
+
 test('signing out in another tab while search is open leaves the chosen result on one that exists', { tag: '@owner' }, async ({ page }) => {
   await page.goto('/zh'); await expect(nav(page)).toHaveCount(1); await page.keyboard.press('ControlOrMeta+k'); const field = page.locator('.gs-field input'), options = page.locator('.gs-option');
   await field.fill(video.name); await expect(page.locator(`.gs-option[href$="/inspiration/${video.id}"]`)).toHaveCount(1); await field.press('ArrowUp'); const before = await options.count();
