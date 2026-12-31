@@ -8,7 +8,7 @@ import { localise } from './covers.mjs';
 
 const { sectionOf, sections, pageOf, activeSections, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
-const { cardPacks, feedOrder } = await importTs(new URL('../src/feed-view.ts', import.meta.url).pathname), { pageSize } = await importTs(new URL('../src/feed-groups.ts', import.meta.url).pathname);
+const { cardPacks } = await importTs(new URL('../src/feed-view.ts', import.meta.url).pathname), { pageSize } = await importTs(new URL('../src/feed-groups.ts', import.meta.url).pathname);
 const library = localise(readLibrary()), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 // What every visitor's files are built from: the library without the owner's Videos.
 const open = publicSplit(library, sectionOf, { onHome: r => !pageOf(r) });
@@ -66,7 +66,7 @@ test('a reference\'s file has all its page shows, in one language, and nothing a
         assert.ok(gzipKb(files.get(`${l}/${r.id}.json`)) < 6, r.id);
       }
       // Next after next goes once round the feed, and Previous undoes Next.
-      for (const view of ['', ...new Set(listed.filter(r => !pageOf(r)).map(sectionOf))]) { const rows = listed.filter(r => view ? sectionOf(r) === view : !pageOf(r)), order = feedOrder(rows, view, l).list.map(r => r.id);
+      for (const view of ['', ...new Set(listed.filter(r => !pageOf(r)).map(sectionOf))]) { const rows = listed.filter(r => view ? sectionOf(r) === view : !pageOf(r)), order = curatedOrder(rows, sectionOf).map(r => r.id);
         assert.equal(new Set(order).size, rows.length, view);
         order.forEach((id, i) => assert.deepEqual(read(`${l}/${id}.json`).near[view], [order.at(i - 1), order[(i + 1) % order.length]], `${id} in "${view}"`)); }
       // The batches hold every listed card once, where the browser looks for it.

@@ -9,7 +9,7 @@ import { readFacets } from './reference-facets.mjs';
 import { draftRoutes, indexableRoutes, loadReferences, renderSite, sectionPages, sitemap, withoutDrafts } from './prerender.mjs';
 import { pageProblems, structuredData } from './page-check.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), source = f => importTs(path.join(root, 'src', f));
-const { cardIdea } = await source('collection-cards.ts'), { visibleCollections, englishDraftRoutes, collections: defined, minimumReviewed } = await source('collections.ts'), { topics } = await source('topics.ts');
+const { cardNote } = await source('card-text.ts'), { visibleCollections, englishDraftRoutes, collections: defined, minimumReviewed } = await source('collections.ts'), { topics } = await source('topics.ts');
 const site = 'https://example.test', references = loadReferences(), facets = readFacets(), isDraft = r => r.translations?.en?.status === 'draft', byId = new Map(references.map(r => [r.id, r]));
 const template = '<!doctype html><html><head>\n<meta name="description" content="old" />\n<title>Old</title>\n</head><body><div id="root"></div></body></html>';
 const decode = v => v.replace(/&#(?:39|x27);/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -83,7 +83,7 @@ test('English collection pages show no draft reference: not its note, not its li
     assert.ok(!html.slice(html.indexOf('<h1'), html.indexOf('<footer')).includes('lang="zh-CN"') && !html.includes('collection-draft'), route); }
   // Each card holds its own reference's English note.
   for (const c of en) { const html = pages.get(`/collections/${c.slug}`);
-    for (const id of c.items) { const card = decode(html.split(`class="collection-card" href="/inspiration/${id}"`)[1].split('</a>')[0]); const note = card.match(/class="collection-(?:note|idea|say)(?: is-long)?"[^>]*>([^<]*)</)?.[1]; assert.equal(note, cardIdea(byId.get(id).focus.en, 'en'), `${c.slug}: ${id}`); assert.doesNotMatch(card, /Idea:|Elements:|Technique:/); }
+    for (const id of c.items) { const card = decode(html.split(`class="collection-card" href="/inspiration/${id}"`)[1].split('</a>')[0]); const note = card.match(/class="work-note"[^>]*>([^<]*)</)?.[1]; assert.equal(note, cardNote(byId.get(id).focus.en), `${c.slug}: ${id}`); assert.doesNotMatch(card, /Idea:|Elements:|Technique:/); }
     for (const v of [c.title.en, c.intro.en, c.criteria.en]) assert.ok(decode(html).includes(v), `${c.slug}: ${v}`); }
 });
 
