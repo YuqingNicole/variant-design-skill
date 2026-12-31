@@ -213,6 +213,8 @@ test('a card is cut to what it draws: the focus\'s first sentence and the start 
 test('the cut keeps the first sentence, stops at a word, and cutting twice changes nothing', () => {
   assert.equal(cardFocus('Idea: each hit shows its own word, so rhythm drives type. Elements: cream grounds. Technique: DOM.'), 'Idea: each hit shows its own word, so rhythm drives type.');
   assert.equal(cardFocus('想法：鼓机每打一下，就出现那个声音的字。素材：米白底。手法：DOM。'), '想法：鼓机每打一下，就出现那个声音的字。');
+  assert.equal(cardFocus('想法：“把文字变成图像”。素材：文字与图像。手法：排列。'), '想法：“把文字变成图像”。');
+  assert.equal(cardFocus('Idea: “Read it. Then do it.” is the whole page. Elements: type.'), 'Idea: “Read it. Then do it.” is the whole page.');
   const cut = cardFocus('Idea: ' + 'word '.repeat(60));
   assert.ok(cut.length <= focusMax && cut.endsWith('word…'), cut);
   for (const r of library.items.filter(r => r.focus)) for (const text of Object.values(r.focus)) assert.equal(cardFocus(cardFocus(text)), cardFocus(text), r.id);

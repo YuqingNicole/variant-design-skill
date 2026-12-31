@@ -71,7 +71,7 @@ export function CollectionPage({ slug, otherwise = unpublished }: { slug: string
   const works = groups.map(g => g.ids.flatMap(id => cardOf(id) ?? [])), wide = works.flat().find(r => sponsoredNow(r, day));
   // The whole card is one link to our notes (a large touch target); the source is one tap further, on that page.
   const grid = (list: typeof works[number]) => <ul className="site-shell work-grid collection-works">{list.map(r => <li key={r.id} className={r === wide ? 'is-sponsored' : undefined}><a className="collection-card" href={localePath(`/inspiration/${r.id}`, language)}>
-    <Cover item={r} locale={language}/><CardText item={r} locale={language}>{r === wide && ` · ${l('sponsored')}`}{facets[r.id]?.status === 'draft' && <em>{l('draftTag')}</em>}</CardText></a></li>)}</ul>;
+    <Cover item={r} locale={language}/>{sponsoredNow(r, day) && <span className="insp-card-ai" aria-hidden="true">{l('sponsored')}</span>}<CardText item={r} locale={language}>{sponsoredNow(r, day) && ` · ${l('sponsored')}`}{facets[r.id]?.status === 'draft' && <em>{l('draftTag')}</em>}</CardText></a></li>)}</ul>;
   return <main className="content-page collection-page collection-set collection-one"><SiteHeader language={language}/>
     <header className="site-shell collection-top">{crumbs}<h1>{t(current.title, language)}</h1><div className="collection-lede"><p className="collection-intro">{t(current.intro, language)}</p>{guide && <p className="collection-intro">{linked(guide.more, language)}</p>}</div>
       <div className="collection-facts"><p>{t(count, language)(current.items.length)}</p><p className="collection-criteria">{l('criteria')}{t(current.criteria, language)}</p></div></header>

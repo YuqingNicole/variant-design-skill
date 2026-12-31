@@ -83,6 +83,13 @@ test('the owner has Videos everywhere it was: pages, wheel, search, collections,
   await page.locator('.site-account-menu button').first().click(); await page.getByRole('button', { name: 'Sign out' }).click(); await gone(page, 'en'); await expect(page).toHaveTitle(/^Not found/);
 });
 
+test('beside a video the related works fill both rows of two, and a length badge never covers its picture', { tag: '@owner' }, async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(`/zh/inspiration/${video.id}`); await ready(page);
+  await expect(page.locator('.insp-screen .insp-more-like li:visible')).toHaveCount(4);
+  await page.goto('/zh/browse/videos'); await ready(page); await expect(page.locator('.insp-play').first()).toBeAttached();
+  expect(await page.locator('.insp-yt-frame>.insp-play').evaluateAll(bs => bs.filter(b => b.offsetWidth > b.parentElement.offsetWidth / 2 || b.offsetHeight > 40).length)).toBe(0);
+});
+
 test('signing out in another tab while search is open leaves the chosen result on one that exists', { tag: '@owner' }, async ({ page }) => {
   await page.goto('/zh'); await expect(nav(page)).toHaveCount(1); await page.keyboard.press('ControlOrMeta+k'); const field = page.locator('.gs-field input'), options = page.locator('.gs-option');
   await field.fill(video.name); await expect(page.locator(`.gs-option[href$="/inspiration/${video.id}"]`)).toHaveCount(1); await field.press('ArrowUp'); const before = await options.count();

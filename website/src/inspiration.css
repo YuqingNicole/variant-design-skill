@@ -255,7 +255,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .insp-play{position:absolute;right:8px;bottom:8px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.4}
 /* Made with AI (2026-11-28): a quiet, always-visible corner label on the card, so it reads before hover; the detail repeats it in words.
    Weight 500, not 600: since design cards carry it too (2026-12-02) it shows on the home, whose style budget allows three weights. */
-.insp-card-open{--insp-ai-size:13px;--insp-ai-pad:1px;--insp-ai-height:calc(var(--insp-ai-size) * 1.4 + 2 * var(--insp-ai-pad))}
+:is(.insp-card-open,.collection-card){--insp-ai-size:13px;--insp-ai-pad:1px;--insp-ai-height:calc(var(--insp-ai-size) * 1.4 + 2 * var(--insp-ai-pad))}
 .insp-card-ai{position:absolute;left:8px;top:8px;z-index:1;padding:var(--insp-ai-pad) 6px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:var(--insp-ai-size);font-weight:500;letter-spacing:.04em;line-height:1.4;pointer-events:none}
 /* A text-only cover (a Threads post, or an analysis card) has its byline in the top-left corner where the badge sits: the badge moves
    to the cover's padding corner and the text starts one badge height plus the grid gap lower, so the two never overlap. */
@@ -568,7 +568,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .work-grid>li>a:first-child{position:relative;display:grid;grid-template:auto auto/minmax(0,1fr);color:inherit;text-decoration:none}
 .work-grid>li>a:first-child>:first-child{position:relative;display:block;width:100%;height:auto;aspect-ratio:var(--card-ratio);margin:0;border:0;border-radius:var(--editorial-cover-radius);background:var(--site-surface);overflow:hidden}
 .work-grid>li>a:first-child>div.insp-thumb:not(.insp-thumb-media){display:grid}.work-grid>li>a:first-child>div.insp-thumb-text{display:flex}
-.work-grid :is(.collection-cover,.insp-still,.insp-yt-frame)>*{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0}
+.work-grid :is(.collection-cover,.insp-still,.insp-yt-frame)>:not(.insp-play){width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0}
 .work-grid :is(img.insp-vcard-media,.insp-loop>*,.insp-thumb-media>img){object-fit:cover;object-position:50% 30%}
 .work-grid .insp-text-body span{display:none}
 /* Marks stand in the picture's corners: both are placed in its row of the card. */
@@ -586,7 +586,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 :is(.is-index,.insp-own,.topic-feed){--card-words:calc(var(--card-title-line)*var(--card-lines) + 28px)}
 /* A related work is one row: three works, or four where the columns are two. */
 .insp-more-like>.work-grid{gap:var(--card-row) var(--card-gap)}.insp-more-like .work-text small{opacity:1}
-.insp-more-like li:nth-child(4){display:none}
+.insp-more-like li:nth-child(4){display:none}.insp-screen .insp-more-like li:nth-child(4){display:block}
 .insp-screen .insp-more-like>ul{--card-columns:2;--card-gap:12px;--card-row:24px;--card-lines:2;--card-title:17px;--card-title-line:21px;--card-note:13px;--card-note-line:20px}
 /* A sponsored entry (src/sponsor-slots.ts `sponsoredNow`; none now): two columns wide and as tall as its row. The next work that fits
    takes the place a wide card would leave empty at a row's end. */

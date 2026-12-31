@@ -351,12 +351,13 @@ test('Videos: keyboard alone goes from filter to card, dialog, copy and back to 
 
 // One size for every card (owner, 2026-12-31; docs/design-system.md 12.36). Whatever a list holds: one column wide, one frame, one height
 // of words, and pictures, names and source lines each on one line across a row.
-const even=(page,list='.work-grid')=>page.locator(list).first().evaluate(g=>{const box=e=>e.getBoundingClientRect(),G=box(g),r=v=>Math.round(v),bad=[],rows=new Map();
+const even=(page,list='.work-grid')=>page.locator(list).first().evaluate(g=>{const box=e=>e.getBoundingClientRect(),r=v=>Math.round(v),bad=[],rows=new Map();
  const cards=[...g.children].filter(c=>box(c).width),cover=c=>box(c.querySelector('a>:first-child')),base=cards[0],size=c=>[r(box(c).width),r(box(c).height),r(cover(c).width),r(cover(c).height)];
  const same=(a,b)=>a.every((v,i)=>Math.abs(v-b[i])<=1);
  for(const c of cards){const name=c.querySelector('.work-text b').textContent;if(!same(size(c),size(base)))bad.push(`${name}: ${size(c)} beside ${size(base)}`);
   const ratio=cover(c).width/cover(c).height;if(Math.abs(ratio-16/9)>.03)bad.push(`${name}: frame ${ratio}`);
-  for(const e of c.querySelectorAll('.work-text>*')){const b=box(e);if(b.left<G.left-1||b.right>G.right+1||b.bottom>box(c.querySelector('.work-text')).bottom+1)bad.push(`${name}: ${e.className||e.tagName} leaves its card`)}
+  for(const e of c.querySelectorAll('.work-text>*')){const b=box(e);if(b.left<box(c).left-1||b.right>box(c).right+1||b.bottom>box(c.querySelector('.work-text')).bottom+1)bad.push(`${name}: ${e.className||e.tagName} leaves its card`)}
+  const length=c.querySelector('.insp-play');if(length&&box(length).width>cover(c).width/2)bad.push(`${name}: the length badge covers the picture`);
   const top=r(box(c).top);rows.set(top,[...rows.get(top)??[],c])}
  for(const row of rows.values())for(const s of ['a>:first-child','.work-text b','.work-text small']){const t=row.map(c=>box(c.querySelector(s)).top);if(Math.max(...t)-Math.min(...t)>1)bad.push(`${s} off its line: ${row.map(c=>c.textContent.slice(0,12))}`)}
  const tops=[...rows.keys()].sort((a,b)=>a-b),steps=tops.slice(1).map((t,i)=>t-tops[i]);if(steps.length&&Math.max(...steps)-Math.min(...steps)>1)bad.push(`row steps ${steps}`);
@@ -395,13 +396,15 @@ test('Next follows the order the feed shows',async({page})=>{
 });
 test('a sponsored entry is labelled and two columns wide, its row stays even, and no entry has the flag now',async({page})=>{
  await page.goto('/zh?sort=name');await hydrated(page);await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(pageSize);await expect(page.locator('.is-sponsored')).toHaveCount(0);
- const at=(await page.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.dataset.id)))[2],flag=until=>page.route(/\/(?:zh|en)\/cards\/[^/]+\.json$/,async route=>{const response=await route.fetch(),file=await response.json();for(const i of file.items)if(i.id===at)i.sponsored={until};await route.fulfill({response,json:file})});
+ const ids=await page.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.dataset.id)),paid=[ids[2],ids[5]],flag=until=>page.route(/\/(?:zh|en)\/cards\/[^/]+\.json$/,async route=>{const response=await route.fetch(),file=await response.json();for(const i of file.items)if(paid.includes(i.id))i.sponsored={until};await route.fulfill({response,json:file})});
  // The first page's own cards come with the page's script; the flag is set there too.
- const script=until=>page.route(/\/assets\/cards-[^/]+\.js$/,async route=>{const response=await route.fetch(),body=await response.text();await route.fulfill({response,body:body.replaceAll(new RegExp(`(\\{["\`]?id["\`]?:["\`]${at}["\`],)`,'g'),`$1"sponsored":{"until":"${until}"},`)})});
+ const script=until=>page.route(/\/assets\/cards-[^/]+\.js$/,async route=>{const response=await route.fetch(),body=await response.text();await route.fulfill({response,body:body.replaceAll(new RegExp(`(\\{["\`]?id["\`]?:["\`](?:${paid.join('|')})["\`],)`,'g'),`$1"sponsored":{"until":"${until}"},`)})});
  await flag('2999-01-01');await script('2999-01-01');
  for(const [width,span] of [[1440,2],[820,2],[390,2]]){
   await page.setViewportSize({width,height:900});await page.goto('/zh?sort=name');await hydrated(page);const wide=page.locator('.is-sponsored');await expect(wide).toHaveCount(1);
   await expect(wide.locator('.insp-card-ai')).toContainText('赞助');await expect(wide.locator('.insp-card-out')).toHaveAttribute('rel','sponsored noreferrer');
+  // Only the first is wide; a second one is still labelled.
+  const second=page.locator('.insp-card',{has:page.locator(`[data-id="${paid[1]}"]`)});await expect(second.locator('.insp-card-ai')).toContainText('赞助');await expect(second.locator('.insp-card-out')).toHaveAttribute('rel','sponsored noreferrer');
   const look=await page.locator('.insp-feed').evaluate(g=>{const w=g.querySelector('.is-sponsored'),box=e=>e.getBoundingClientRect(),one=g.querySelector('.insp-card:not(.is-sponsored)'),gap=parseFloat(getComputedStyle(g).columnGap),row=[...g.children].filter(c=>Math.abs(box(c).top-box(w).top)<1),pic=c=>box(c.querySelector('a>:first-child')).height;
    return {span:(box(w).width+gap)/(box(one).width+gap),heights:row.map(pic),tall:row.map(c=>box(c).height),full:row.reduce((n,c)=>n+box(c).width+gap,-gap)-box(g).width}});
   expect(look.span).toBeCloseTo(span,1);expect(Math.max(...look.heights)-Math.min(...look.heights)).toBeLessThanOrEqual(1);expect(Math.max(...look.tall)-Math.min(...look.tall)).toBeLessThanOrEqual(1);expect(Math.abs(look.full),'no gap in its row').toBeLessThanOrEqual(1);

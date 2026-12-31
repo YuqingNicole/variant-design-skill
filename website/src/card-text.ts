@@ -8,7 +8,7 @@ export const focusMax=140,postMax=280;
 export const clip=(text:string,max:number)=>{if(text.length<=max)return text;const cut=text.slice(0,max-1).replace(/[\uD800-\uDBFF]$/,''),at=cut.search(/\s\S*$/);return (at>max*.6?cut.slice(0,at):cut).trimEnd()+'…'};
 // The focus note's first sentence ("Idea: …", 「想法：…。」), at most `focusMax` characters.
 // A full stop inside a “quotation” does not end the sentence around it, but the next label does.
-export const cardFocus=(text:string)=>clip(/^(?:“[^”]*”|[^“]){12,}?(?:[。！？]|[.!?](?=\s|$)|(?=\s*(?:素材|Elements)\s*[：:]))/su.exec(text)?.[0]??text,focusMax);
+export const cardFocus=(text:string)=>{const plain=text.replace(/“[^”]*”/g,q=>'x'.repeat(q.length)),end=/^.{12,}?(?:[。！？]|[.!?](?=\s|$)|(?=\s*(?:素材|Elements)\s*[：:]))/su.exec(plain);return clip(text.slice(0,end?.[0].length),focusMax)};
 export const cardPost=(text:string)=>clip(text,postMax);
 // The note as the feed shows it: the first sentence without its "Idea:" / 「想法：」 label, which only the three-part form carries.
 const ideaLabel=/^(?:想法|Idea)\s*[：:]\s*/;
