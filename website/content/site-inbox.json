@@ -11107,7 +11107,20 @@
       "title": "laurent del rey",
       "publishedAt": "2026-12-29T11:06:16.000Z",
       "foundAt": "2026-12-30T07:00:42.689Z",
-      "status": "pending"
+      "status": "rejected",
+      "reason": "Veto profile / portfolio: This is the personal site of one individual, titled \"laurent del rey - internet designer\", with an \"about me\" link and a heart-shaped collage of their own dated projects, so its main subject is a person's portfolio rather than a studio, brand or product.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "profile"
+        ],
+        "scores": {},
+        "at": "2026-12-31T07:00:34.987Z"
+      },
+      "reviewedAt": "2026-12-31"
     },
     {
       "id": "minimalgallery-christophergillespie-co",
@@ -15118,7 +15131,209 @@
         },
         "at": "2026-12-30T07:59:21.973Z"
       }
+    },
+    {
+      "id": "minimalgallery-new-life-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/life-magazine/",
+      "link": "https://new.life.com/",
+      "title": "LIFE Magazine",
+      "publishedAt": "2026-12-31T03:58:06.000Z",
+      "foundAt": "2026-12-31T07:00:22.041Z",
+      "status": "review",
+      "reason": "Score 32/45 → review. Weakest: craft 3 (Tight condensed headlines, shared margins and sharp photography are deliberate, but the black nav links disappear on the black second screen and are barely legible over Mars on the third.); originality 3 (Full-bleed photography with a large condensed headline is a familiar editorial approach; the scale and restraint lift it, but the treatment is not new.)",
+      "draft": {
+        "id": "new-life",
+        "name": "LIFE",
+        "category": "landing",
+        "tag": "Creative",
+        "url": "https://new.life.com/",
+        "source": "link-only",
+        "focus": {
+          "zh": "想法：把杂志的翻阅感搬到网页上，先看封面，再让一张大图撑起一个故事。 素材：白底首屏居中放创刊号封面，左下“WHERE ARE WE NOW?”，右下“ISSUE 1 OUT NOW” → 黑底火星大图，标题“Why We Are Going Back Into Space” → 继续滚动，火星沉入阴影，标题仍在左下。 手法：红色 LIFE 标志固定在左上角；超粗窄体标题行距收紧，贴着页面边距压在底角；火星图高过一屏，滚动时图在动，标题停在原位。",
+          "en": "Idea: bring the feel of leafing through a magazine to the web, cover first, then one big picture carrying a story. Elements: Issue 1 cover centred on white, \"WHERE ARE WE NOW?\" bottom left, \"ISSUE 1 OUT NOW\" bottom right → Mars on black, \"Why We Are Going Back Into Space\" → Mars sinks into shadow, headline still bottom left. Technique: red LIFE logo fixed top left; tight, heavy condensed headlines sit in the bottom corners; the image outruns the screen and scrolls while the headline holds."
+        },
+        "application": {
+          "zh": "杂志与专题报道首页：让主图高过一屏，标题固定在左下角，滚动时画面慢慢展开，标题始终可读",
+          "en": "Magazine and feature-story homepages: let the lead image run taller than the screen and pin the headline bottom left, so scrolling reveals the picture"
+        },
+        "publisher": "LIFE",
+        "kind": "official-site",
+        "designer": null,
+        "checkedAt": "2026-12-31",
+        "addedAt": "2026-12-31T07:00:34.987Z",
+        "verification": "official-public-source",
+        "mobile": "not-tested",
+        "via": "https://minimal.gallery/life-magazine/"
+      },
+      "draftPreview": {
+        "image": "https://framerusercontent.com/images/lTSIfq6DKxUTAzXBe2cMgUgw4uw.jpg",
+        "title": "LIFE Magazine",
+        "description": "Documenting the world since 1936. New issue on shelves 11.23.26.",
+        "lang": "en-US",
+        "width": 1200,
+        "height": 630,
+        "fetchedAt": "2026-12-31",
+        "fault": "shows nothing of the page, Only the white LIFE wordmark on a plain red ground"
+      },
+      "screening": {
+        "rubric": "design",
+        "band": "review",
+        "total": 32,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The site behaves like the magazine: a cover on white, then one full-bleed picture per story, all under the red LIFE block, so another logo would not fit."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Tight condensed headlines, shared margins and sharp photography are deliberate, but the black nav links disappear on the black second screen and are barely legible over Mars on the third."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "Full-bleed photography with a large condensed headline is a familiar editorial approach; the scale and restraint lift it, but the treatment is not new."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "Cover, question and 'Issue 1 Out Now' read at once and each story has one picture and one headline, though the story screens show no visible cue to read on and the nav gets lost."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The red logo, condensed sans, bottom-left headline position and wide-open space carry from the white cover screen to the black story screens."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two clear takeaways: corner-anchored headlines framing a centred cover, and a headline that holds its place while a picture taller than the screen scrolls behind it."
+          }
+        },
+        "at": "2026-12-31T07:00:34.987Z"
+      },
+      "reviewedAt": "2026-12-31"
+    },
+    {
+      "id": "csswinner-kristinamenissov-com",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/kristina-menissov/19667/",
+      "link": "https://www.kristinamenissov.com/",
+      "title": "Kristina Menissov",
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "foundAt": "2026-12-31T07:00:22.041Z",
+      "status": "rejected",
+      "reason": "Veto profile / portfolio: The page is the personal site of one individual, the singer Kristina Menissov, introducing the artist through a full-bleed portrait, their name as the headline, a short bio and a booking email, rather than a studio, product or single-project site.",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": null,
+        "max": 45,
+        "vetoes": [
+          "profile"
+        ],
+        "scores": {},
+        "at": "2026-12-31T07:00:34.987Z"
+      },
+      "reviewedAt": "2026-12-31"
+    },
+    {
+      "id": "siiimple-dupainetdesidees-com",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/du-pain-et-des-idees/",
+      "link": "https://www.dupainetdesidees.com/",
+      "title": "Du Pain et des Idées",
+      "publishedAt": "2026-12-31T00:51:00.000Z",
+      "foundAt": "2026-12-31T07:00:22.041Z",
+      "status": "rejected",
+      "reason": "Score 27/45 → reject, below the floor on originality. Weakest: originality 2 (A darkened full-screen video with centred text and an outline button, then text beside a photo, then a large centred quote is a familiar restaurant-site sequence.); concept 3 (The hand-made dough, the historic shopfront and the Pagnol baker quote suit this bakery, but no single memorable idea runs through the page.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The hand-made dough, the historic shopfront and the Pagnol baker quote suit this bakery, but no single memorable idea runs through the page."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The serif and wide-caps pairing and the generous spacing are careful, but the holiday-hours card covers the start of the hero tagline and the hero footage looks soft."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A darkened full-screen video with centred text and an outline button, then text beside a photo, then a large centred quote is a familiar restaurant-site sequence."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The name, what it is, the address and one 'Découvrir' button are clear at once, though the notice card competes with the tagline."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same serif, spaced caps and calm palette carry through all three screens, and the pale blue echoes the painted shopfront."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "One modest takeaway: a section colour that echoes the shop's own façade, paired with a literary quote set large."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2026-12-31T07:00:34.987Z"
+      },
+      "reviewedAt": "2026-12-31"
+    },
+    {
+      "id": "minimalgallery-maximalestudio-com",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/maximale/",
+      "link": "https://maximalestudio.com/",
+      "title": "Maximale",
+      "publishedAt": "2026-12-31T03:57:35.000Z",
+      "foundAt": "2026-12-31T07:00:22.041Z",
+      "status": "rejected",
+      "reason": "Score 31/45 → reject. Weakest: concept 3 (Letting the wordmark and text take their tone from the interiors behind them suits a calm architecture studio, but the full-width name over a photo followed by a project list could serve many similar practices.); originality 3 (The blended wordmark and the navigation written into the intro paragraph are nice touches, but the oversized logo, white space and centred image column are familiar in architecture portfolios.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 31,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "Letting the wordmark and text take their tone from the interiors behind them suits a calm architecture studio, but the full-width name over a photo followed by a project list could serve many similar practices."
+          },
+          "craft": {
+            "score": 4,
+            "reason": "Strong photography, shared 20px margins and a careful serif and grotesque pairing, though the blended text nearly vanishes over the pale curtain and the location labels fade into the photos."
+          },
+          "originality": {
+            "score": 3,
+            "reason": "The blended wordmark and the navigation written into the intro paragraph are nice touches, but the oversized logo, white space and centred image column are familiar in architecture portfolios."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The wordmark and one project at a time read clearly, but the grey intro and its inline links lose contrast on the first screen, and the project captions are very small."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same wordmark, large navigation, muted interiors and text-over-image blending carry from the hero into the project list."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two moves to take away: navigation set as the last words of the intro paragraph, and name, location and type labels held on one line across a centred column of tall photos."
+          }
+        },
+        "at": "2026-12-31T07:00:34.987Z"
+      },
+      "reviewedAt": "2026-12-31"
     }
   ],
-  "updatedAt": "2026-12-30T08:21:12.434Z"
+  "updatedAt": "2026-12-31T07:00:34.987Z"
 }
