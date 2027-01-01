@@ -1066,7 +1066,9 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   // The unreleased group says its website changes are live. The newest group's last website item carries the package version the site runs.
   const tags = page.locator('.changelog-item small');
   if (pending) await expect(newest.locator('.changelog-note')).toContainText('已经上线'); else await expect(page.locator('#unreleased')).toHaveCount(0);
-  await expect(newest.locator('.changelog-item small').filter({ hasText: /^网站包/ }).last()).toHaveText(`网站包 ${website}`);
+  // A skill release may have no website entry; the newest release that has one names the current website version.
+  const site = page.locator('.changelog-item small', { hasText: /^网站包/ });
+  await expect(releases.filter({ has: site }).first().locator(site).last()).toHaveText(`网站包 ${website}`);
   // Filters keep one product's items (a release left with none is not shown); scrolling moves the timeline's current month.
   await page.getByRole('button', { name: '技能', exact: true }).click();
   await expect(tags.filter({ hasText: /^网站包/ })).toHaveCount(0);
