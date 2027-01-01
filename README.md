@@ -131,6 +131,8 @@ claude plugin install variant-design@variant-design
 
 The plugin loads the complete directory as one skill, `variant-design:variant-design`.
 
+To search the reference library without installing the skill, add its free [remote MCP server](#reference-library-over-mcp): `https://variantdesign.xyz/api/mcp`.
+
 For DeepSeek Harness (`dsh`), clone into `~/.agents/skills/variant-design`. dsh also reads a project's `.agents/skills`, so the `npx skills add` project install above works there too. Both were checked with dsh 0.2.0-rc.2; it lists one skill, `variant-design`.
 
 ```bash
