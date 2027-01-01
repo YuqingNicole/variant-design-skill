@@ -5566,6 +5566,23 @@
         "link": "https://www.lorenzodossi.com/",
         "title": "Lorenzo Dossi"
       }
+    },
+    {
+      "id": "site-minimalgallery-new-life-com",
+      "rubric": "design",
+      "source": "site",
+      "label": "accept",
+      "labelStatus": "confirmed",
+      "basis": "held for review by the gallery run of 2026-12-31 (#580, 32/45) and accepted by the owner; no reason given. (LIFE Magazine)",
+      "labelSource": "owner 2027-01-01 (review band, #580 gallery run)",
+      "candidate": {
+        "id": "minimalgallery-new-life-com",
+        "source": "minimalgallery",
+        "sourceName": "Minimal Gallery",
+        "url": "https://minimal.gallery/life-magazine/",
+        "link": "https://new.life.com/",
+        "title": "LIFE Magazine"
+      }
     }
   ]
 }

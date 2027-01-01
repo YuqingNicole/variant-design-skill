@@ -20882,6 +20882,30 @@ export const inspirationItems = [
     "verification": "official-public-source",
     "mobile": "not-tested",
     "via": "https://minimal.gallery/hubble-studios/"
+  },
+  {
+    "id": "new-life",
+    "name": "LIFE",
+    "category": "landing",
+    "tag": "Creative",
+    "url": "https://new.life.com/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把杂志的翻阅感搬到网页上，先看封面，再让一张大图撑起一个故事。 素材：白底首屏居中放创刊号封面，左下“WHERE ARE WE NOW?”，右下“ISSUE 1 OUT NOW” → 黑底火星大图，标题“Why We Are Going Back Into Space” → 继续滚动，火星沉入阴影，标题仍在左下。 手法：红色 LIFE 标志固定在左上角；超粗窄体标题行距收紧，贴着页面边距压在底角；火星图高过一屏，滚动时图在动，标题停在原位。",
+      "en": "Idea: bring the feel of leafing through a magazine to the web, cover first, then one big picture carrying a story. Elements: Issue 1 cover centred on white, \"WHERE ARE WE NOW?\" bottom left, \"ISSUE 1 OUT NOW\" bottom right → Mars on black, \"Why We Are Going Back Into Space\" → Mars sinks into shadow, headline still bottom left. Technique: red LIFE logo fixed top left; tight, heavy condensed headlines sit in the bottom corners; the image outruns the screen and scrolls while the headline holds."
+    },
+    "application": {
+      "zh": "杂志与专题报道首页：让主图高过一屏，标题固定在左下角，滚动时画面慢慢展开，标题始终可读",
+      "en": "Magazine and feature homepages: let the lead image outrun the screen and pin the headline bottom left, so the picture unfolds while the title stays readable"
+    },
+    "publisher": "LIFE",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2027-01-01",
+    "addedAt": "2027-01-01T09:35:22.538Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/life-magazine/"
   }
 ];
 

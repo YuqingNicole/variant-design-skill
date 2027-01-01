@@ -532,5 +532,6 @@
   "niacreative": {"status":"draft","draftedBy":"jev","jev":{"dark":0.039},"industry":null,"medium":"website","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":[]},
   "x-fatboypink-784981": {"status":"draft","draftedBy":"jev","jev":{"dark":0.633},"industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":[]},
   "x-hashemghaili-211382": {"status":"draft","draftedBy":"jev","jev":{"dark":0.052},"industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":[]},
-  "x-uncanny_harry-809962": {"status":"draft","draftedBy":"jev","jev":{"dark":0.965},"industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["dark"]}
+  "x-uncanny_harry-809962": {"status":"draft","draftedBy":"jev","jev":{"dark":0.965},"industry":null,"medium":"film","pageTypes":[],"patterns":[],"components":[],"techniques":[],"styles":["dark"]},
+  "new-life": {"status":"reviewed","reviewedAt":"2027-01-01","reviewedBy":"agent","industry":"media","medium":"website","pageTypes":["homepage"],"patterns":["editorial-type"],"components":["navigation","text"],"techniques":["scroll-driven"],"styles":["editorial","photographic"]}
 }

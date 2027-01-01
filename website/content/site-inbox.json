@@ -15141,42 +15141,7 @@
       "title": "LIFE Magazine",
       "publishedAt": "2026-12-31T03:58:06.000Z",
       "foundAt": "2026-12-31T07:00:22.041Z",
-      "status": "review",
-      "reason": "Score 32/45 → review. Weakest: craft 3 (Tight condensed headlines, shared margins and sharp photography are deliberate, but the black nav links disappear on the black second screen and are barely legible over Mars on the third.); originality 3 (Full-bleed photography with a large condensed headline is a familiar editorial approach; the scale and restraint lift it, but the treatment is not new.)",
-      "draft": {
-        "id": "new-life",
-        "name": "LIFE",
-        "category": "landing",
-        "tag": "Creative",
-        "url": "https://new.life.com/",
-        "source": "link-only",
-        "focus": {
-          "zh": "想法：把杂志的翻阅感搬到网页上，先看封面，再让一张大图撑起一个故事。 素材：白底首屏居中放创刊号封面，左下“WHERE ARE WE NOW?”，右下“ISSUE 1 OUT NOW” → 黑底火星大图，标题“Why We Are Going Back Into Space” → 继续滚动，火星沉入阴影，标题仍在左下。 手法：红色 LIFE 标志固定在左上角；超粗窄体标题行距收紧，贴着页面边距压在底角；火星图高过一屏，滚动时图在动，标题停在原位。",
-          "en": "Idea: bring the feel of leafing through a magazine to the web, cover first, then one big picture carrying a story. Elements: Issue 1 cover centred on white, \"WHERE ARE WE NOW?\" bottom left, \"ISSUE 1 OUT NOW\" bottom right → Mars on black, \"Why We Are Going Back Into Space\" → Mars sinks into shadow, headline still bottom left. Technique: red LIFE logo fixed top left; tight, heavy condensed headlines sit in the bottom corners; the image outruns the screen and scrolls while the headline holds."
-        },
-        "application": {
-          "zh": "杂志与专题报道首页：让主图高过一屏，标题固定在左下角，滚动时画面慢慢展开，标题始终可读",
-          "en": "Magazine and feature-story homepages: let the lead image run taller than the screen and pin the headline bottom left, so scrolling reveals the picture"
-        },
-        "publisher": "LIFE",
-        "kind": "official-site",
-        "designer": null,
-        "checkedAt": "2026-12-31",
-        "addedAt": "2026-12-31T07:00:34.987Z",
-        "verification": "official-public-source",
-        "mobile": "not-tested",
-        "via": "https://minimal.gallery/life-magazine/"
-      },
-      "draftPreview": {
-        "image": "https://framerusercontent.com/images/lTSIfq6DKxUTAzXBe2cMgUgw4uw.jpg",
-        "title": "LIFE Magazine",
-        "description": "Documenting the world since 1936. New issue on shelves 11.23.26.",
-        "lang": "en-US",
-        "width": 1200,
-        "height": 630,
-        "fetchedAt": "2026-12-31",
-        "fault": "shows nothing of the page, Only the white LIFE wordmark on a plain red ground"
-      },
+      "status": "published",
       "screening": {
         "rubric": "design",
         "band": "review",
@@ -15211,7 +15176,9 @@
         },
         "at": "2026-12-31T07:00:34.987Z"
       },
-      "reviewedAt": "2026-12-31"
+      "reviewedAt": "2027-01-01",
+      "entry": "new-life",
+      "decidedBy": "owner"
     },
     {
       "id": "csswinner-kristinamenissov-com",
@@ -15496,5 +15463,5 @@
       "reviewedAt": "2027-01-01"
     }
   ],
-  "updatedAt": "2027-01-01T07:00:37.316Z"
+  "updatedAt": "2027-01-01T09:35:22.538Z"
 }

@@ -12,7 +12,9 @@ const setFile = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../c
 test('the benchmark set holds labelled design and video items, with draft labels the owner can correct and confirmed owner decisions', async () => {
   const { items } = JSON.parse(await fs.readFile(setFile, 'utf8'));
   assert.equal(new Set(items.map(i => i.id)).size, items.length, 'ids are unique');
-  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [191, 54, 96]);
+  assert.deepEqual(['design', 'product', 'video'].map(k => items.filter(i => i.rubric === k).length), [192, 54, 96]);
+  // The gallery run of 2026-12-31 (#580): LIFE Magazine accepted; no veto expected.
+  assert.deepEqual(items.filter(i => i.labelSource === 'owner 2027-01-01 (review band, #580 gallery run)').map(i => [i.id, i.rubric, i.label, i.labelStatus, i.expected]), [['site-minimalgallery-new-life-com', 'design', 'accept', 'confirmed', undefined]]);
   // Profile-type material is no longer collected (owner, 2026-12-30): four published accepts whose subject is one person's own site are scope
   // rejects now. The owner named the meadow site; the rest are our reading of the rule, so they stay drafts.
   const profile = items.filter(i => i.labelSource === 'owner 2026-12-30 (profile-type material is no longer collected)');
