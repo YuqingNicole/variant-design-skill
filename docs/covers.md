@@ -30,6 +30,7 @@
 
 ```sh
 node website/scripts/covers.mjs --publish  # 补齐缺的，推送到图片仓库；可以反复跑
+node website/scripts/covers.mjs --publish --frames      # 先给第一帧几乎空白的 X 视频自动选一帧，再补齐、推送
 node website/scripts/covers.mjs            # 下载副本并补齐缺的，只留在本机，用来先看效果
 node website/scripts/covers.mjs --capture <id> [地址]   # 用我们截的首屏当封面；看过图再 --publish
 node website/scripts/covers.mjs --frame <id> <秒>       # X 视频改用这一秒的画面当封面；看过图再 --publish
@@ -54,7 +55,11 @@ node website/scripts/covers.mjs --check    # 只列出还缺哪些
 
 ## X 视频的封面几乎是空的
 
-X 的封面是视频第一帧，常常是黑屏、白屏或还没展开的界面。`node website/scripts/cover-crop.mjs` 列出几乎空白的封面。把视频从头到尾看一遍，选最能展示作品的一秒（不要选转场和淡入淡出），再跑 `--frame <id> <秒>`（需要本机有 ffmpeg）。
+X 的封面是视频第一帧，常常是黑屏、白屏或还没展开的界面。
+
+**自动选（2027-01-01 起）。** 每天的 X 任务跑 `--publish --frames`：还没有 `coverAt`、而且封面上有内容的像素不到 5%（`cover-crop.mjs` 的 `SPARSE`）的视频，从头到尾均匀抽帧（间隔至少 0.5 秒，最多 40 帧，每条约一秒），用同一个算法给每帧打分，取内容最多的一帧，把时间写进 `coverAt`。一帧的分数不超过它前后两帧里较高的那个，免得选中转场。已有 `coverAt` 的不动；第一帧有内容的继续用 X 的封面，不写 `coverAt`。读不到视频时保留 X 的封面，下次再试。结果写在 PR 说明里（`cover frame:` 开头）。整段都很空的视频会注明要人看一眼。只对 X 视频有效：YouTube、Vimeo 等只给我们封面图，没有视频文件。手工用 `review-queue.mjs accept` 收下 X 视频后，也跑这一条。
+
+**手工改。** 自动选的只是内容最多的一帧，不一定最能代表作品。`node website/scripts/cover-crop.mjs` 列出几乎空白的封面。把视频从头到尾看一遍，选最能展示作品的一秒（不要选转场和淡入淡出），再跑 `--frame <id> <秒>`（需要本机有 ffmpeg）。
 
 时间记在 `x-media.json` 的 `coverAt`，并算进文件名的哈希，所以重新生成封面、`x-media.mjs --refresh` 都会取同一帧，不会回到第一帧；改时间就是新文件。图片仓库里没有这份文件时，先用 X 的封面顶上。`coverAt` 只影响封面，视频仍从头播放。
 

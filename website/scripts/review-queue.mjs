@@ -77,7 +77,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       for (const { inbox, row } of rows) console.log(`~ ${row.id} [${inbox}] ${row.screening ? `${row.screening.total}/${row.screening.max} ` : ''}${row.draft?.name ?? ''}\n  ${row.url ?? row.link ?? ''}\n  ${row.reason ?? ''}`);
     } else if (action && id) {
       const row = await decide({ id, action, reason: words.join(' ') });
-      console.log(row.status === 'published' ? `Published ${row.entry}.${/^\d+$/.test(id) ? ' Run node website/scripts/x-media.mjs for its video record.' : ''}${row.coverFault ? ` Its share image cannot be the cover (${row.coverFault}): run node website/scripts/covers.mjs --capture ${row.entry} and look at the picture.` : ''} Then run node website/scripts/covers.mjs --publish for its cover files.` : `Rejected ${id}.`);
+      console.log(row.status === 'published' ? `Published ${row.entry}.${/^\d+$/.test(id) ? ' Run node website/scripts/x-media.mjs for its video record.' : ''}${row.coverFault ? ` Its share image cannot be the cover (${row.coverFault}): run node website/scripts/covers.mjs --capture ${row.entry} and look at the picture.` : ''} Then run node website/scripts/covers.mjs --publish${/^\d+$/.test(id) ? ' --frames' : ''} for its cover files.` : `Rejected ${id}.`);
     } else {
       console.error('Usage: review-queue.mjs list | accept|收 <id> | reject|拒 <id> [reason]'); process.exit(2);
     }

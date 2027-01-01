@@ -66,7 +66,8 @@ fi
 npm ci --prefix website --silent --no-audit --no-fund
 # Our own copies of the new entries' pictures, pushed to YuqingNicole/variant-design-media (docs/covers.md) with this machine's git
 # login. A failure does not stop the job: the cards load their pictures from the source, and the next run tries again.
-node website/scripts/covers.mjs --publish 2>&1 | tee -a "$OUT"
+# --frames: a new video whose first frame is almost empty gets a later one as its cover; the time goes into x-media.json, committed below.
+node website/scripts/covers.mjs --publish --frames 2>&1 | tee -a "$OUT"
 node --test website/scripts/inspiration-data.test.mjs website/scripts/screening-rubric.test.mjs website/scripts/reference-facets.test.mjs website/scripts/x-media.test.mjs website/scripts/x-publish.test.mjs website/scripts/x-discovery.test.mjs website/scripts/x-authors.test.mjs website/scripts/vimeo-discovery.test.mjs website/scripts/vimeo-publish.test.mjs
 
 # No new video and nothing held for review, no pull request: a run that found nothing, or rejected everything it found, only

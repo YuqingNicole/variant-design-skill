@@ -11,6 +11,9 @@ import { pathToFileURL } from 'node:url';
 import { coversDir } from './covers.mjs';
 
 export const FRAME = 16 / 9, usual = { x: 50, y: 30 };
+// Below this share of busy pixels a video's first frame is not used as its cover (covers.mjs --frames). On 2027-01-01 the
+// first frames of 23 of the 243 X videos were below it, all replaced by hand that day; the emptiest one that was looked at and kept has 0.051.
+export const SPARSE = .05;
 const WIDTH = 96, TALL = 5 / 6, SQUARE = 6 / 5, ENOUGH = .75, EMPTY = .035;
 
 // Where the content of raw RGB pixels is: its total on each line across the direction the frame cuts, and the share of busy pixels.
