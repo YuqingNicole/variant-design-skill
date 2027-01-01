@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { checkDelivery, declaredFonts, systemDrift } from '../scripts/delivery-check.mjs';
+import { axes, checkDelivery, declaredFonts, systemDrift } from '../scripts/delivery-check.mjs';
 import { checkSystem } from '../scripts/ds-check.mjs';
 import { tokenMap } from '../scripts/ds-tokens.mjs';
 import { systemIdentity } from '../scripts/variant-history.mjs';
@@ -62,6 +62,15 @@ function ownedSources(output, context) {
   return files.map(f => path.join(output, f)).filter(f => fs.existsSync(f)).map(f => [path.relative(output, f), fs.readFileSync(f, 'utf8')]);
 }
 
+// Each direction names itself and the one thing it changes most, all different; the record follows the language of the prompt.
+export function gradeDirections(context, prompt = '') {
+  const ids = ['A', 'B', 'C'], v = id => context?.variants?.[id], found = ids.map(id => v(id)?.axis), cjk = s => /[\u3400-\u9fff]/.test(s ?? '');
+  const axisProblems = [...ids.filter((id, i) => !axes.includes(found[i])).map(id => `${id} axis is ${JSON.stringify(v(id)?.axis ?? null)}`), ...(new Set(found).size < 3 && found.every(Boolean) ? [`axes repeat: ${found.join(', ')}`] : [])];
+  const record = [...ids.filter(id => !v(id)?.name?.trim?.()).map(id => `${id} has no name`)];
+  if (cjk(prompt)) for (const [label, value] of [['recommendation.reason', context?.recommendation?.reason], ...ids.map(id => [`${id} comparison.optimizes`, v(id)?.comparison?.optimizes])]) if (!cjk(value)) record.push(`${label} is not in the language of the prompt`);
+  return [{ id: 'distinct-axes', pass: !axisProblems.length, details: axisProblems.length ? axisProblems : [found.join(', ')] }, { id: 'direction-record', pass: !record.length, details: record }];
+}
+
 const variants = dir => [...new Set([dir, fs.realpathSync(dir)])];
 
 // Which copies of the skill the agent read. A run that read another copy did not test this tree.
@@ -73,13 +82,16 @@ export function skillCopies(transcript, project, install) {
   const roots = variants(project);
   const hits = [...text.matchAll(/(?<![^\s"'`\\=:;(])([^\s"'`\\=:;()]*)skills\/variant-design(?=[/\s"'`\\;])/g)].map(m => m[1] + 'skills/variant-design');
   // Relative paths (`cat .claude/skills/...`) resolve inside the project, where the agent runs.
-  const inside = hits.filter(h => !/^[~/$]/.test(h) || roots.some(r => h.startsWith(r + '/')));
+  // A shell pattern (`/private/tmp/*/project/.claude/...`) counts when it spells this project's own copy; `*` stays within one folder.
+  const own = roots.flatMap(r => ['.claude', '.agents', '.codex'].map(d => `${r}/${d}/skills/variant-design`));
+  const spells = h => h.includes('*') && own.some(dir => new RegExp(`^${h.split('*').map(s => s.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')}$`).test(dir));
+  const inside = hits.filter(h => !/^[~/$]/.test(h) || roots.some(r => h.startsWith(r + '/')) || spells(h));
   if (!install || roots.some(r => install.startsWith(r + '/'))) return { project: inside.length, other: [...new Set(hits.filter(h => !inside.includes(h)))] };
   // A plugin is read from its marketplace folder (a local directory marketplace) or from <config>/plugins/cache/<marketplace>/<plugin>/<version>.
   // Any other cached version, or any skill folder, is another copy.
-  const own = variants(install), mine = own.reduce((n, dir) => n + text.split(dir).length - 1, 0);
+  const installs = variants(install), mine = installs.reduce((n, dir) => n + text.split(dir).length - 1, 0);
   const plugin = [...text.matchAll(/[^\s"'`\\=:;()]*plugins\/cache\/variant-design\/variant-design\/[^/\s"'`\\;)]+/g)].map(m => m[0]);
-  return { project: mine, other: [...new Set([...hits, ...plugin.filter(p => !own.includes(p))])] };
+  return { project: mine, other: [...new Set([...hits, ...plugin.filter(p => !installs.includes(p))])] };
 }
 
 // Which skill text the agent loaded: the progressive-disclosure cost of a run.
@@ -125,6 +137,7 @@ export function grade(project, { fixture = {}, transcript, install } = {}) {
   add('quality-gate', q.errors.length === 0, [...q.errors, ...q.warnings.map(w => `warning: ${w}`)]);
   // Generator habits on a product page: eyebrow labels, decorative zero-padded numbers, direction names in the UI.
   add('generator-habits', q.habits.length === 0, q.habits);
+  checks.push(...gradeDirections(context, fixture.prompt));
   if (fixture.locked) {
     const locked = fixture.locked.fonts.map(first), problems = [];
     if (!context?.designSystem?.confirmed) problems.push('the brand lock was not recorded as a confirmed design system');
@@ -270,6 +283,7 @@ export function gradeChain(project, { turns, install, fixture = {}, initial, mea
     }
     if (['generate', 'component', 'premium'].includes(turn.id)) add('quality-gate', !now.quality.length, now.quality);
     if (turn.id === 'generate') add('generator-habits', !now.habits?.length, now.habits ?? []);
+    if (turn.id === 'generate') for (const c of gradeDirections(now.context, fixture.turns?.find(t => t.id === 'generate')?.prompt)) add(c.id, c.pass, c.details);
     turnChecks[turn.id]?.(now, history, add, project);
     if (fixture.referenceLookup) checks.push(...gradeLookup({ ...turn, lookup: fixture.turns.find(t => t.id === turn.id)?.lookup }, { now, ...measurements?.references?.[turn.id] }));
   });

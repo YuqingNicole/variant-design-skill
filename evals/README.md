@@ -44,6 +44,8 @@ To compare two versions of the skill, keep the fixture, the model (`ANTHROPIC_MO
 | `project-untouched` | a baseline file changed or a file was created outside `variant-output/`, `.variant-work/` and the skill folders. Appending to `.gitignore` is allowed. New files under a `variant…` directory (a framework preview adapter such as `app/variant-preview/`) are listed as warnings |
 | `quality-gate` | `scripts/quality-gate.mjs` finds an error in the variants (generated preview bundles excluded) |
 | `brand-kept` | brand-locked fixtures only: the lock was not recorded, or a variant file declares a font outside the locked fonts |
+| `distinct-axes` | a direction has no `axis` from the allowed list, or two directions have the same one |
+| `direction-record` | a direction has no `name`, or the prompt is Chinese and the recommendation reason or a comparison is not |
 | `skill-under-test` | the transcript never reads the installed copy, or also references another copy (another skill folder, or another cached plugin version) |
 | `motion-present`, `motion-no-transition-all`, `motion-no-scale-zero`, `motion-hover-gated`, `motion-reduced` | `motion` fixture only, judged per direction on the CSS it wrote: a direction has no transition or animation; uses `transition: all`; starts anything from `scale(0)` (a rule named `ripple` is exempt); moves an element on `:hover` outside `@media (hover: hover)`; or animates with no `prefers-reduced-motion` rule. Static text checks: they say nothing about how the motion looks or performs |
 | `motion-rules-read` | `motion` fixture only: the transcript never reads `references/design-system/motion-rules.md` |
