@@ -15,7 +15,7 @@
 | 图片 | 来源 | 文件 |
 |---|---|---|
 | 网站预览图 | `link-previews.json` 的 `image` | 360、640、960、1280 四个宽度 |
-| X 封面和图片帖 | `x-media.json` 的 `poster` | 同上 |
+| X 封面和图片帖 | `x-media.json` 的 `poster`；有 `coverAt` 时取 `video` 在那一秒的画面 | 同上 |
 | YouTube、Vimeo、哔哩哔哩封面 | YouTube 的缩略图地址、`video.poster` | 同上 |
 | 作品集封面（Behance 等） | `portfolio.cover` | 同上 |
 | X 头像 | `x-media.json` 的 `avatar` | 84（显示 28px，够 3 倍屏） |
@@ -32,6 +32,7 @@
 node website/scripts/covers.mjs --publish  # 补齐缺的，推送到图片仓库；可以反复跑
 node website/scripts/covers.mjs            # 下载副本并补齐缺的，只留在本机，用来先看效果
 node website/scripts/covers.mjs --capture <id> [地址]   # 用我们截的首屏当封面；看过图再 --publish
+node website/scripts/covers.mjs --frame <id> <秒>       # X 视频改用这一秒的画面当封面；看过图再 --publish
 node website/scripts/covers.mjs --publish --prune       # 另外删掉 master 上没有条目在用的文件（撤下作品之后）
 node website/scripts/covers.mjs --fetch    # 只下载
 node website/scripts/covers.mjs --check    # 只列出还缺哪些
@@ -50,6 +51,12 @@ node website/scripts/covers.mjs --check    # 只列出还缺哪些
 每周任务（图库网站、Threads）自己做这项检查（`cover-check.mjs`，2026-12-29 起）：要上线或待审的网站，先下载它的预览图，再让模型对照截图看一眼图里有没有页面的设计，拿不准算有。不合格的，直接用筛选时截的首屏当封面，随 `--publish` 一起推送，PR 说明里用 `▣` 开头的一行写明原因。待审的只在 `draftPreview.fault` 记下原因，`review-queue.mjs accept` 会提示要跑 `--capture`。检查本身出错时保留对方的图。推送失败而且这次有我们自己截的封面时，任务不开 PR（`weekly-guard.mjs covers`），候选留到下次：截图只在临时目录里，丢了就补不回来。起因是 #561：Il Capo Production 的预览图是 404，Sylvain Monchocé 的是人像，任务以前只存地址，从没打开过图。
 
 手工处理时用 `--capture`：截图用筛选同一个工具（`site-capture.mjs`，1280×800），`link-previews.json` 记下 `capture`（日期）和 `source`（对方原来的地址），详情页写明这是我们哪天截的。截完要看一眼图，再核对笔记写的还是不是这个页面。`link-preview.mjs` 不会覆盖这些条目。这是对 RFC-008 §6「不展示我们的截图」的例外；没有公开预览图的网站仍然用文字卡片。
+
+## X 视频的封面几乎是空的
+
+X 的封面是视频第一帧，常常是黑屏、白屏或还没展开的界面。`node website/scripts/cover-crop.mjs` 列出几乎空白的封面。把视频从头到尾看一遍，选最能展示作品的一秒（不要选转场和淡入淡出），再跑 `--frame <id> <秒>`（需要本机有 ffmpeg）。
+
+时间记在 `x-media.json` 的 `coverAt`，并算进文件名的哈希，所以重新生成封面、`x-media.mjs --refresh` 都会取同一帧，不会回到第一帧；改时间就是新文件。图片仓库里没有这份文件时，先用 X 的封面顶上。`coverAt` 只影响封面，视频仍从头播放。
 
 ## 版权和撤下
 

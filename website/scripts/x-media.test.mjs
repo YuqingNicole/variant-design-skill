@@ -62,14 +62,14 @@ test('a run fetches only posts without a record and leaves the stored ones as th
 });
 
 test('a post X does not answer for adds nothing, and refresh re-reads every post but keeps a record when X gives none', async () => {
-  const stored = { a: { video: 'x', poster: 'p', fetchedAt: 'then' }, b: { video: 'y', poster: 'q', fetchedAt: 'then' } };
+  const stored = { a: { video: 'x', poster: 'p', fetchedAt: 'then', coverAt: 2.5 }, b: { video: 'y', poster: 'q', fetchedAt: 'then' } };
   const posts = [{ id: 'a', post: { id: '1' } }, { id: 'b', post: { id: '2' } }, { id: 'c', post: { id: '3' } }];
   const none = await collect({ posts, stored, fetchJson: async () => ({ ok: false, status: 404 }) });
   assert.deepEqual(none.added, []); assert.deepEqual(Object.keys(none.out), ['a', 'b']);
   const asked = [];
   const again = await collect({ posts, stored, refresh: true, today: '2026-11-19', fetchJson: async id => { asked.push(id); if (id === '2') throw new Error('timeout'); return id === '1' ? answer('https://pbs.twimg.com/a2.jpg') : { ok: false, status: 404 }; } });
   assert.deepEqual(asked, ['1', '2', '3']); assert.deepEqual(again.added, ['a']);
-  assert.equal(again.out.a.poster, 'https://pbs.twimg.com/a2.jpg'); assert.equal(again.out.b, stored.b);
+  assert.equal(again.out.a.poster, 'https://pbs.twimg.com/a2.jpg'); assert.equal(again.out.a.coverAt, 2.5, 'the chosen frame survives a refresh'); assert.equal(again.out.b, stored.b);
 });
 
 test('one variant only: the feed plays the detail\'s file, so no feed field is stored', () => {

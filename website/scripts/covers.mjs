@@ -11,6 +11,7 @@
 //        node website/scripts/covers.mjs --publish [--prune]   (the same, and pushes the new files to the media repository; --prune also
 //                                                               deletes there what nothing on master uses, after a takedown)
 //        node website/scripts/covers.mjs --capture <id> [url]  (a dead or unusable preview: our screenshot of the first screen instead)
+//        node website/scripts/covers.mjs --frame <id> <seconds>  (an X video whose own poster is almost empty: the frame at that time instead)
 //        node website/scripts/covers.mjs --fetch | --check     (only download | only list what is missing)
 // The scheduled jobs publish before they commit. A picture that cannot be fetched is reported and left out; the next run tries it again.
 import { execFileSync } from 'node:child_process';
@@ -45,13 +46,16 @@ export function sourcesOf(url) {
   if (u.hostname === 'i.ytimg.com') return [url.replace(/[^/]+\.jpg$/, 'maxresdefault.jpg'), url];
   return [url];
 }
+// The address of a shared post's cover: the poster X made, which is the video's first frame, or the video with the time of a better
+// frame (`coverAt`, seconds, in x-media.json). The time is part of the address, so a rebuild takes the same frame and another time is a new file.
+export const posterOf = m => m.video && m.coverAt !== undefined ? `${m.video}#t=${m.coverAt}` : m.poster;
 const youtubeCover = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 
 // Every picture the site draws for these references: { id, url, base }, avatars once each. A cover that is already ours is not listed.
 export function picturesOf({ items, previews, media }) {
   const list = [], add = (id, url) => { if (remote(url)) list.push({ id, url, base: coverBase(id, url) }); };
   for (const r of items) {
-    if (media[r.id]) { add(r.id, media[r.id].poster); continue; }
+    if (media[r.id]) { add(r.id, posterOf(media[r.id])); continue; }
     if (r.video?.platform === 'youtube') add(r.id, youtubeCover(r.video.id));
     else if (r.video) add(r.id, r.video.poster?.url);
     else if (r.portfolio) add(r.id, r.portfolio.cover.url);
@@ -71,7 +75,8 @@ export function localise(library, files = present()) {
   const published = ({ capture, source, width, height, ...p }) => source && { ...p, image: source };
   return { ...library,
     previews: each(library.previews, (id, p) => p.image?.startsWith('/covers/') && !have(p.image) ? published(p) : { ...p, image: pick(p.image, coverBase(id, p.image)) }),
-    media: each(library.media, (id, m) => ({ ...m, poster: pick(m.poster, coverBase(id, m.poster)), avatar: m.avatar && pick(m.avatar, avatarFile(m.avatar)) })),
+    // A frame is only ever our own file: without it the poster stands in.
+    media: each(library.media, (id, { coverAt, ...m }) => ({ ...m, poster: [posterOf({ ...m, coverAt }), m.poster].map(url => coverBase(id, url)).find(have) ?? m.poster, avatar: m.avatar && pick(m.avatar, avatarFile(m.avatar)) })),
     items: library.items.map(r => {
       if (r.video?.platform === 'youtube') { const base = coverBase(r.id, youtubeCover(r.video.id)); return have(base) ? { ...r, video: { ...r.video, cover: base } } : r; }
       if (r.video?.poster) return { ...r, video: { ...r.video, poster: { ...r.video.poster, url: pick(r.video.poster.url, coverBase(r.id, r.video.poster.url)) } } };
@@ -84,7 +89,17 @@ const captured = library => Object.entries(library.previews).filter(([, p]) => p
 // Every file the library uses.
 export const usedFiles = library => new Set([...picturesOf(library), ...captured(library)].flatMap(p => filesOf(p.base)));
 
+// One frame of a video as a PNG; ffmpeg reads only the part of the file it needs. X's files name no colour matrix, and players read them
+// as BT.709. A time past the end gives no frame, which is an error.
+export function frame(video, seconds) {
+  const bytes = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(seconds), '-i', video, '-frames:v', '1', '-vf', 'scale=in_color_matrix=bt709', '-f', 'image2pipe', '-c:v', 'png', '-'], { timeout: 120000, maxBuffer: MAX_BYTES, stdio: ['ignore', 'pipe', 'pipe'] });
+  if (!bytes.length) throw new Error(`no frame at ${seconds} s`);
+  return bytes;
+}
+
 export async function download(url) {
+  const [, video, seconds] = /^(https:\/\/video\.twimg\.com\/[^#]+)#t=([\d.]+)$/.exec(url) ?? [];
+  if (video) return frame(video, seconds);
   let failure;
   for (const source of sourcesOf(url)) {
     try {
@@ -207,11 +222,22 @@ export async function capture(id, url, { shoot } = {}) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
+// Makes the frame at `seconds` the cover of an X video, and stores the time.
+export async function setFrame(id, seconds, { file = mediaPath, dir = coversDir, get = download } = {}) {
+  const media = JSON.parse(fs.readFileSync(file, 'utf8')); if (!media[id]?.video) throw new Error(`No X video ${id}`);
+  if (!Number.isFinite(seconds) || seconds < 0) throw new Error('The time must be a number of seconds');
+  media[id].coverAt = seconds; const url = posterOf(media[id]), base = coverBase(id, url);
+  save(filesOf(base), await encode(await get(url), base), dir);
+  fs.writeFileSync(file, `${JSON.stringify(media, null, 2)}\n`);
+  return base;
+}
+
 const summary = r => `${r.pictures} pictures, ${r.made} made, ${r.failed.length} not available${r.failed.length ? ` (${r.failed.map(f => f.id).join(', ')}); those load from their source` : ''}`;
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [flag, id, url] = process.argv.slice(2);
   if (flag === '--fetch') await fetchCovers();
   else if (flag === '--capture' && id) { const c = await capture(id, url); console.log(`${id}: ${c.base} (${c.width}×${c.height}). Look at it, then run covers.mjs --publish.`); }
+  else if (flag === '--frame' && id && url) console.log(`${id}: ${await setFrame(id, Number(url))}. Look at it, then run covers.mjs --publish.`);
   else if (flag === '--check') {
     const library = readStored(), files = present(), missing = picturesOf(library).filter(p => !filesOf(p.base).every(f => files.has(f)));
     for (const p of missing) console.log(`missing ${p.id} ${p.url}`);
@@ -223,5 +249,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     try { const r = await publish({ prune }); console.log(`Covers: ${summary(r)}. ${MEDIA}: ${r.added} files added, ${r.removed} removed, ${r.mb.toFixed(1)} MB in all.`); }
     catch (error) { console.log(`Covers were not published to ${MEDIA} (${(error.stderr || error.message).trim().split('\n').at(-1)}); the next run tries again.`); process.exitCode = 1; }
   } else if (!flag) { await fetchCovers(); console.log(`Covers: ${summary(await run())}. New files are on this machine only until covers.mjs --publish.`); }
-  else { console.error('Usage: covers.mjs [--fetch | --check | --publish [--prune] | --capture <id> [url]]'); process.exitCode = 2; }
+  else { console.error('Usage: covers.mjs [--fetch | --check | --publish [--prune] | --capture <id> [url] | --frame <id> <seconds>]'); process.exitCode = 2; }
 }
