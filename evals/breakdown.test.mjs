@@ -8,6 +8,7 @@ test('a tool call belongs to the most specific thing it does', () => {
     ['read', 'Bash', { command: 'node s/scripts/project-profile.mjs scan . index.html; ls ~/Library/Caches/ms-playwright' }],
     ['generate', 'Write', { file_path: '/p/variant-output/variant-a.html', content: '' }],
     ['generate', 'Bash', { command: "cat > variant-output/variant-a.html <<'EOF'\n<p>\nEOF" }],
+    ['generate', 'Bash', { command: "mkdir -p variant-output; cd variant-output\ncat > a.html <<'E'\n<p>\nE\nnode ../s/scripts/variant-check.mjs light ." }],
     ['record', 'Write', { file_path: '/p/variant-output/.variant-context.json', content: '' }],
     ['preview', 'Bash', { command: 'node s/scripts/build-preview.mjs variant-output' }],
     ['static-check', 'Bash', { command: 'node s/scripts/quality-gate.mjs variant-output --strict | head' }],

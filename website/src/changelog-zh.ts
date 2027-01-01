@@ -2,6 +2,18 @@
 // Keep code spans identical to the English; scripts/changelog.test.mjs checks both.
 export const changelogZh: Record<string, { title?: string; blocks: string[] }> = {
   Unreleased: { title: '未发布', blocks: [] },
+  '1.9.0': {
+    blocks: [
+      '三版方案更快交到你手里：先做轻检查，严格检查留给你选定的那一版。',
+      '检查',
+      '先做轻检查：一条命令检查 A、B、C 能不能打开、锁定的品牌有没有变、手机上会不会横向滚动，并把三版并排放进一张图。它使用电脑上已有的 Chrome、Chromium 或 Edge，不占端口，也不装依赖。',
+      '选定后完整检查：严格质量检查、交互、键盘操作和减少动效，只对你选定或准备接入的那一版做。',
+      '写明没检查的：比较页逐版列出哪些检查通过、没通过或还没跑。结果只对当时的文件有效，修改或撤回后清空；没能跑的检查不会算通过。',
+      '工作流',
+      '直接给出下一步：准备、应用、撤回和选定之后，脚本会返回下一步以及真实的路径和命令，Agent 不用再翻说明。这些命令现在输出 JSON，不再是一行文字。',
+      '报告更短：Agent 只报告结果、没检查的部分和下一步命令，不复述需求和过程。',
+    ],
+  },
   '1.8.0': {
     blocks: [
       '搜索结果写明每条参考的出处，Agent 打开前就能分清。',
