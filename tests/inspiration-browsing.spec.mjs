@@ -493,3 +493,55 @@ test('the header offers to install the skill, and fits, at every width',async({p
   for(const [i,a] of parts.entries()){expect(a.right,at).toBeLessThanOrEqual(width);for(const b of parts.slice(i+1))expect(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,`${at}: overlap`).toBe(false)}
  }
 });
+
+// Front-end round, 2027-01-01 (docs/design-system.md 12.37).
+// Playwright turns the browser's back/forward cache off, so going back loads the page again: the case where the place used to be lost.
+test('going back, or reloading, far down a feed returns to the same place with the same works',async({page})=>{
+ // The place is the first card in view and where it stands, not the scroll offset: a heading that wraps when its font arrives moves that.
+ const at=()=>page.evaluate(()=>{const all=[...document.querySelectorAll('.insp-card-open')],top=all.find(c=>c.getBoundingClientRect().top>100);return [top?.dataset.id,Math.round(top?.getBoundingClientRect().top/4),all.length]});
+ for(const [width,height] of [[1440,900],[390,844]]){
+  await page.setViewportSize({width,height});await page.goto('/zh/browse/design-motion');await page.locator('nav.site-tabbar').waitFor({state:'attached'});
+  const cards=page.locator('.insp-card-open');
+  await expect.poll(async()=>{await cards.last().evaluate(c=>c.scrollIntoView({behavior:'instant',block:'end'}));return cards.count()}).toBeGreaterThanOrEqual(pageSize*3);
+  // Somewhere in the third batch, and settled: the end of the list has asked for its last batch by then.
+  await page.waitForTimeout(800);await page.evaluate(n=>document.querySelectorAll('.insp-card-open')[n].scrollIntoView({behavior:'instant',block:'center'}),pageSize*2+8);
+  await page.waitForTimeout(600);const left=await at();expect(left[2]).toBeGreaterThanOrEqual(pageSize*3);
+  await page.evaluate(()=>location.assign('/zh/privacy'));await page.waitForURL('**/zh/privacy');await page.goBack();
+  await expect.poll(at,`back at ${width}`).toEqual(left);
+  await page.reload();await expect.poll(at,`reload at ${width}`).toEqual(left);
+  // A new visit to the same address starts at the top with one batch.
+  await page.goto('/zh/privacy');await page.goto('/zh/browse/design-motion');await page.locator('nav.site-tabbar').waitFor({state:'attached'});expect([await page.evaluate(()=>scrollY),(await at())[2]]).toEqual([0,pageSize]);
+ }
+});
+test('a section with no match offers the whole library only when that has one, and English copy uses an English colon',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ const empty=page.locator('.inspiration-empty'),only=library.items.find(i=>i.id==='x-glamgraph_d-'||/sakujirin/i.test(i.name));expect(only).toBeTruthy();
+ await page.goto('/browse/web?q=sakujirin');await expect(empty).toBeVisible();
+ await expect(page.locator('.insp-query-chip')).toHaveText('Search: sakujirin');
+ await expect(empty.locator('a')).toHaveAttribute('href','/?q=sakujirin');
+ for(const el of [empty.locator('a'),empty.getByRole('button')])expect((await el.boundingBox()).height).toBeGreaterThanOrEqual(44);
+ await empty.locator('a').click();await expect(page.locator('.insp-card-open').first()).toBeVisible();
+ await page.goto('/browse/web?q=zzzqqq');await expect(empty).toBeVisible();await expect(empty.locator('a')).toHaveCount(0);
+});
+test('the first Tab skips the header, the header stays one row on a 360px phone, and search says Close where there is no Esc key',async({page})=>{
+ for(const address of ['/','/docs','/collections','/submit','/inspiration/linear','/nope']){
+  await page.goto(address);await page.locator('nav.site-tabbar').waitFor({state:'attached'});
+  await page.keyboard.press('Tab');const skip=page.locator('.site-skip');await expect(skip,address).toBeFocused();await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');await page.keyboard.press('Tab');
+  expect(await page.evaluate(()=>!document.activeElement.closest('.site-nav')&&document.activeElement!==document.body),address).toBe(true);
+ }
+ await page.setViewportSize({width:360,height:740});
+ for(const address of ['/','/zh']){await page.goto(address);await page.locator('nav.site-tabbar').waitFor({state:'attached'});expect((await page.locator('.site-nav').boundingBox()).height,address).toBeLessThan(64);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(360)}
+ // From the not-found page: the button opens the same search, whose empty answer suggests words that work.
+ await page.goto('/nope');await page.locator('nav.site-tabbar').waitFor({state:'attached'});await page.locator('.not-found-links button').click();
+ await expect(page.locator('.gs-word')).toBeVisible();await expect(page.locator('.gs-key')).toBeHidden();
+ await page.locator('.gs-field input').fill('zzzqqq');await page.locator('.gs-empty .gs-chips button').first().click();await expect(page.locator('.gs-option').first()).toBeVisible();
+ await page.locator('.gs-close').click();await expect(page.locator('.gs-panel')).toHaveCount(0);await expect(page.locator('.not-found-links button')).toBeFocused();
+});
+test('only a link within the page glides: no scroll does by itself, and none with reduced motion',async({page})=>{
+ const how=()=>page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior);
+ await page.setViewportSize({width:1440,height:900});await page.goto('/collections/pricing-pages');await page.locator('nav.site-tabbar').waitFor({state:'attached'});expect(await how()).toBe('auto');
+ const clicked=()=>page.evaluate(()=>{document.querySelector('.collection-see-all').click();return getComputedStyle(document.documentElement).scrollBehavior});
+ expect(await clicked()).toBe('smooth');await expect(page.locator('#all-collections')).toBeInViewport();await expect.poll(how).toBe('auto');
+ await page.emulateMedia({reducedMotion:'reduce'});expect(await clicked()).toBe('auto');
+});

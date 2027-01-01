@@ -40,6 +40,8 @@
           d.querySelectorAll("img:not([data-in])").forEach(function (e) { if (seen[e.src]) mark(e, e.src); });
         }).observe(d, { childList: true, subtree: true });
         d.addEventListener("touchstart", function () {}, { passive: true });
+        // A link within the page glides to its target (src/legacy-base.css); no other scroll does.
+        d.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) { cl.add("to-anchor"); setTimeout(function () { cl.remove("to-anchor"); }, 100); } });
         addEventListener("pageswap", function (e) { if (e.viewTransition) cl.add("vt-cross"); });
         addEventListener("pagereveal", function (e) { if (e.viewTransition) { cl.add("vt-cross"); e.viewTransition.finished.then(function () { cl.remove("vt-cross"); }, function () { cl.remove("vt-cross"); }); } });
         addEventListener("pageshow", function (e) { if (e.persisted) cl.remove("vt-cross"); });

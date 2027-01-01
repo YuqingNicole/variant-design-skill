@@ -141,3 +141,14 @@ body:has(.version-pill) .site-footer-bottom{padding-bottom:96px}
 .feedback-dialog .account-error a{color:inherit}
 .feedback-dialog .account-primary{margin-top:16px}
 }
+/* The first Tab on every page: a way past the header (SiteChrome.tsx). It is off the screen until it has the focus; what follows the
+   header takes the focus without a ring, because it is a place and not a control. */
+@layer page {
+html body .content-page .site-skip{position:fixed;top:calc(12px + env(safe-area-inset-top));left:16px;z-index:61;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:var(--radius-pill);background:var(--site-ink);color:var(--site-paper);font-size:16px;text-decoration:none}
+html body .content-page .site-skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+.site-content-start{outline:none}
+@media print{.site-skip{display:none!important}}
+/* The not-found page has its own way on, so the footer does not repeat it. */
+.not-found-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5)}.not-found-links a{display:inline-flex;align-items:center;min-height:44px}
+.content-page:has(.not-found) .site-footer-cta{display:none}
+}

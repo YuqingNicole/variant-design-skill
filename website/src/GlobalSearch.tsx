@@ -114,6 +114,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
   };
   const id = (i: number) => `gs-option-${i}`, loading = !names && !failed && Boolean(query);
   let index = -1;
+  const tries = <div className="gs-chips">{t(examples, language).map(x => <button key={x} type="button" onClick={() => { setValue(x); input.current?.focus(); }}>{x}</button>)}</div>;
   // Rendered on <body>, like the phone search sheet: a transformed ancestor would otherwise trap the fixed layer.
   return createPortal(<div ref={layer} className="gs-layer content-page" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div ref={root} className="gs-panel" role="dialog" aria-modal="true" aria-label={l('dialog')}>
@@ -122,7 +123,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
         <input ref={input} type="search" role="combobox" aria-label={l('dialog')} aria-expanded={options.length > 0} aria-controls="gs-results" aria-autocomplete="list"
           aria-activedescendant={options.length ? id(active) : undefined} enterKeyHint="go" autoComplete="off" spellCheck={false}
           value={value} placeholder={l('placeholder')} onChange={e => setValue(e.target.value)} onKeyDown={onFieldKey}/>
-        <button type="button" className="gs-close" onClick={onClose} aria-label={l('close')}><span aria-hidden="true">Esc</span></button>
+        <button type="button" className="gs-close" onClick={onClose} aria-label={l('close')}><span className="gs-key" aria-hidden="true">Esc</span><span className="gs-word" aria-hidden="true">{l('close')}</span></button>
       </div>
       <p className="gs-visually-hidden" role="status" aria-live="polite">{query && names ? total ? count(total, language) : full || failed ? l('none') : l('notes') : ''}</p>
       <div className="gs-body" ref={list} aria-busy={!full && !failed}>
@@ -132,7 +133,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
             <button type="button" className="gs-remove" aria-label={t(removeLabel, language)(x)} onClick={() => { history.remove(x); input.current?.focus(); }}><Glyph d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></button></li>)}</ul></section>}
         {history.failed && <p className="gs-note gs-unsaved" role="alert">{l('unsaved')}</p>}
         {!query && <div className="gs-start"><p>{l('hint')}</p><p className="gs-label">{l('try')}</p>
-          <div className="gs-chips">{t(examples, language).map(x => <button key={x} type="button" onClick={() => { setValue(x); input.current?.focus(); }}>{x}</button>)}</div></div>}
+          {tries}</div>}
         {loading && <p className="gs-note">{l('loading')}</p>}
         {failed && !names && <div className="gs-note" role="alert">{l('failed')} <button type="button" className="gs-retry" onClick={load}>{l('retry')}</button></div>}
         <div id="gs-results" role="listbox" aria-label={l('dialog')} hidden={!options.length}>
@@ -147,7 +148,7 @@ export function GlobalSearch({ language, onClose }: { language: Locale; onClose:
           </div>)}
         </div>
         {query && names && !full && (failed ? <div className="gs-note" role="alert">{l('notesFailed')} <button type="button" className="gs-retry" onClick={load}>{l('retry')}</button></div> : <p className="gs-note">{l('notes')}</p>)}
-        {query && names && (full || failed) && !options.length && <div className="gs-empty"><p className="gs-empty-title">{l('none')}{language === 'zh' ? `：“${query}”` : ` “${query}”`}</p><p>{l('noneHint')}</p></div>}
+        {query && names && (full || failed) && !options.length && <div className="gs-empty"><p className="gs-empty-title">{l('none')}{language === 'zh' ? `：“${query}”` : ` “${query}”`}</p><p>{l('noneHint')}</p><p className="gs-label">{l('try')}</p>{tries}</div>}
       </div>
       <p className="gs-foot" aria-hidden="true">{l('keys')}</p>
     </div>
