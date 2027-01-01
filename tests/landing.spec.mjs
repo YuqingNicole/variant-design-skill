@@ -1046,7 +1046,7 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   await expect(page.locator('.changelog-current').first()).toHaveText('当前');
   // The timeline lists the unreleased group and each month with a release under its year; the first entry is current until the reader scrolls.
   const nav = page.locator('.docs-layout>aside a'), releases = page.locator('.changelog-release');
-  await expect(page.locator('.changelog-year>b').first()).toHaveText('2026');
+  await expect(page.locator('.changelog-year>b')).toHaveText([...new Set(months.filter(Boolean).map(month => month.slice(0, 4)))]);
   await expect(nav).toHaveText(labels('zh', '未发布'));
   await expect(nav.first()).toHaveAttribute('aria-current', 'location');
   await expect(releases).toHaveCount(log.length);

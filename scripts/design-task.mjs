@@ -3,6 +3,7 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { inspectProfile } from './project-profile.mjs';
+import { sourceProblems } from './reference-library.mjs';
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const requireValue = (condition, message) => { if (!condition) throw new Error(message); };
@@ -23,6 +24,8 @@ function validateBrief(brief, profile) {
       let url;
       try { url = new URL(ref.url); } catch { throw new Error('Reference requires a valid source URL'); }
       requireValue(['https:','http:'].includes(url.protocol) && !url.username && !url.password, 'Reference URL must be HTTP(S) without credentials');
+      requireValue(!sourceProblems(ref.source).length, 'Reference source must give the publisher, notes page and check date it really has');
+      requireValue(ref.notBorrowed === undefined || text(ref.notBorrowed), 'notBorrowed must say what was left out');
       requireValue(['inspiration','code','asset'].includes(ref.usage), 'Reference usage must distinguish inspiration from reuse');
       requireValue(Array.isArray(ref.directions) && ref.directions.length > 0 && new Set(ref.directions).size === ref.directions.length && ref.directions.every(id => ['A','B','C'].includes(id)), 'Reference must name target directions');
       requireValue(ref.review && ['unverified','verified'].includes(ref.review.status), 'Reference needs an explicit review state');

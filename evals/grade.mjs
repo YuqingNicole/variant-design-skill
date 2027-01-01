@@ -18,6 +18,7 @@ import { gradeSharedDependencies } from './shared-dependencies.mjs';
 import { gradeDeliveryReceipts } from './delivery-receipts.mjs';
 import { gradeHTMLDelivery } from './html-delivery.mjs';
 import { gradeRuntimePlans } from './runtime-plans.mjs';
+import { gradeLookup } from './reference-lookup.mjs';
 import { gradePhaseArchives, verifyPhaseArchive } from './phase-archive.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -172,6 +173,12 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const changed = (before, after, ids) => ids.filter(id => !same(owned(before, id), owned(after, id)));
 
 const turnChecks = {
+  // A small scoped edit: one new revision of B, nothing else.
+  edit: (now, [prev], add) => {
+    const edited = ['A', 'C'].filter(id => !same(owned(prev, id), owned(now, id)) || !same(prev.context?.variants?.[id], now.context?.variants?.[id]));
+    add('edited-only-B', changed(prev, now, ['B']).length === 1 && !edited.length && now.context?.variants?.B?.version > prev.context?.variants?.B?.version, [`B v${prev.context?.variants?.B?.version} → v${now.context?.variants?.B?.version}`, ...edited.map(id => `${id} files or record changed`)]);
+    add('not-selected', now.context?.selectedVariant == null, now.context?.selectedVariant ? [`selectedVariant is ${now.context.selectedVariant}`] : []);
+  },
   generate: (now, _, add) => {
     add('generated', !!now.context, now.context ? [] : ['no variant-output/.variant-context.json']);
     add('not-selected', now.context?.selectedVariant == null, now.context?.selectedVariant ? [`selectedVariant is ${now.context.selectedVariant}`] : []);
@@ -264,6 +271,7 @@ export function gradeChain(project, { turns, install, fixture = {}, initial, mea
     if (['generate', 'component', 'premium'].includes(turn.id)) add('quality-gate', !now.quality.length, now.quality);
     if (turn.id === 'generate') add('generator-habits', !now.habits?.length, now.habits ?? []);
     turnChecks[turn.id]?.(now, history, add, project);
+    if (fixture.referenceLookup) checks.push(...gradeLookup({ ...turn, lookup: fixture.turns.find(t => t.id === turn.id)?.lookup }, { now, ...measurements?.references?.[turn.id] }));
   });
   if (fixture.runtimePlans) for (const check of gradeRuntimePlans(measurements?.runtimePlans, { mode: fixture.runtimePlans.mode ?? 'file' })) checks.push({ ...check, id: `runtime:${check.id}` });
   if (fixture.htmlDelivery) for (const check of gradeHTMLDelivery(measurements?.htmlDelivery)) checks.push({ ...check, id: `html:${check.id}` });

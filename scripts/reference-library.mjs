@@ -3,6 +3,7 @@
 import { intent, relevance } from './reference-concepts.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { readContext } from './variant-history.mjs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -10,8 +11,9 @@ const origin = 'https://variantdesign.xyz';
 const help = `reference-library.mjs search "task or technique" [--limit 5] [--mode hybrid|semantic|keyword]
 reference-library.mjs get <id-or-detail-url> [--targets A,B]
 reference-library.mjs pack < pack.json
-All commands accept --language zh|en and --dir <local library/v1 directory>.
-Pack input is a JSON object keyed by public id. Each entry has use and avoid strings and optional targets like ["A"].`;
+reference-library.mjs cite <variant-output>   one source line per direction that records comparison.reference
+search, get and pack accept --language zh|en and --dir <local library/v1 directory>.
+Pack input is a JSON object keyed by public id. Each entry has use and avoid strings, an optional why (the reason it fits this task) and optional targets like ["A"].`;
 const requireValue = (ok, why) => { if (!ok) throw new Error(why); };
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const validId = id => typeof id === 'string' && /^[a-zA-Z0-9][\w-]{0,127}$/.test(id) && id !== 'index';
@@ -93,9 +95,9 @@ export function search(index, query, limit = 5, mode = 'hybrid') {
 }
 
 function checkIntent(id, intent) {
-  requireValue(validId(id) && object(intent) && Object.keys(intent).every(k => ['use','avoid','targets'].includes(k))
-    && [intent.use,intent.avoid].every(v => typeof v === 'string') && (intent.targets === undefined || targetsOK(intent.targets)),
-    'Each pack entry needs a public id, use and avoid strings, and optionally distinct targets A, B or C');
+  requireValue(validId(id) && object(intent) && Object.keys(intent).every(k => ['use','avoid','why','targets'].includes(k))
+    && [intent.use,intent.avoid].every(v => typeof v === 'string') && (intent.why === undefined || text(intent.why)) && (intent.targets === undefined || targetsOK(intent.targets)),
+    'Each pack entry needs a public id, use and avoid strings, and optionally a why and distinct targets A, B or C');
 }
 
 export function visualReading(v) {
@@ -123,9 +125,12 @@ export function adapt(record, id, intent = {use:'',avoid:''}) {
   const constraint = locale === 'zh' ? '遵守项目品牌与无障碍要求。仅借鉴设计决策，不复用原作素材、文案、商标或代码。'
     : 'Keep brand and accessibility constraints. Borrow design decisions only. Do not reuse artwork, copy, marks or code.';
   const avoid = intent.avoid.trim() ? (locale === 'zh' ? ' 避免：' : ' Avoid: ') + intent.avoid : '';
+  // What the agent cites: our page and the day we looked at the original, never the agent's own visit.
+  const source = { publisher, page:page(locale,id), checkedAt };
   const reference = { id:'library-' + id, title:name, url:record.url, usage:'inspiration', directions:intent.targets ?? ['A'],
-    borrow:intent.use.trim() || technique || idea, rationale:application, constraints:constraint + avoid, review:{status:'unverified'} };
-  const note = { id, page:page(locale,id), publisher, checkedAt, idea, technique, application, use:intent.use, avoid:intent.avoid };
+    borrow:intent.use.trim() || technique || idea, rationale:intent.why?.trim() || application, constraints:constraint + avoid,
+    ...(intent.avoid.trim() ? {notBorrowed:intent.avoid.trim()} : {}), source, review:{status:'unverified'} };
+  const note = { id, page:source.page, publisher, checkedAt, idea, technique, application, use:intent.use, avoid:intent.avoid };
   // Do not forward arbitrary fields (or asset URLs) from a feed or offline mirror.
   if (record.elements) note.elements=record.elements;
   if (record.observations) {
@@ -136,6 +141,40 @@ export function adapt(record, id, intent = {use:'',avoid:''}) {
   note.visual = visualReading(record.visual);
   return { reference, note };
 }
+
+const day = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(s + 'T00:00:00Z').toJSON()?.slice(0,10) === s;
+const web = s => { try { const u = new URL(s); return ['https:','http:'].includes(u.protocol) && !u.username && !u.password; } catch { return false; } };
+
+// Problems in a citation source: our notes page and check date travel together with the publisher, and a missing date stays missing.
+export function sourceProblems(source) {
+  if (source === undefined) return [];
+  if (!object(source)) return ['source must be an object with publisher, page and checkedAt'];
+  return [source.publisher !== undefined && !text(source.publisher) && 'source.publisher is empty',
+    source.page !== undefined && !web(source.page) && 'source.page must be a web address',
+    source.checkedAt !== undefined && !day(source.checkedAt) && 'source.checkedAt must be a real YYYY-MM-DD date; leave it out when the source has none'].filter(Boolean);
+}
+
+// `variants.X.comparison.reference`: the one main reference a direction really used.
+export function citationProblems(ref) {
+  if (!object(ref)) return ['must be one object, the main reference of this direction'];
+  return [...['title','borrow','notBorrowed'].filter(k => !text(ref[k])).map(k => k + ' is empty'),
+    ...(web(ref.url) ? [] : ['url must be the original web address']), ...sourceProblems(ref.source)];
+}
+
+const sentence = s => s.trim().replace(/[.。;；\s]+$/,'');
+export function citationParts(ref, language) {
+  const problems = citationProblems(ref);
+  requireValue(!problems.length, 'Invalid reference: ' + problems.join('; '));
+  const {title,url,source:{publisher,page,checkedAt} = {}} = ref, zh = language === 'zh', link = (label,href) => ({label,href});
+  return [zh ? '参考：' : 'Reference: ', link(title,url), publisher ? (zh ? `（${publisher}）` : ` (${publisher})`) : '',
+    ...(page ? [zh ? '，笔记见 ' : ', notes on ', link('Variant Design',page)] : []),
+    checkedAt ? (zh ? '，核对于 ' : ', checked on ') + checkedAt : '',
+    zh ? `。借了：${sentence(ref.borrow)}。没借：${sentence(ref.notBorrowed)}。` : `. Borrowed: ${sentence(ref.borrow)}. Not borrowed: ${sentence(ref.notBorrowed)}.`].filter(Boolean);
+}
+export const citation = (ref, language) => citationParts(ref,language).map(p => typeof p === 'string' ? p
+  : `[${p.label.replace(/[\\[\]]/g,'\\$&')}](${new URL(p.href).href.replace(/[()]/g,c => c === '(' ? '%28' : '%29')})`).join('');
+export const citations = state => Object.fromEntries(Object.entries(state.variants ?? {}).filter(([,v]) => v.comparison?.reference !== undefined)
+  .map(([id,v]) => [id,citation(v.comparison.reference,state.language)]));
 
 export async function resolvePack(pack, locale, dir) {
   requireValue(object(pack) && Object.keys(pack).length > 0 && Object.keys(pack).length <= 20, 'Pass 1–20 public references at a time');
@@ -154,8 +193,12 @@ export async function main(args) {
   const {values:v,positionals:p} = parseArgs({args,allowPositionals:true,options:{mode:{type:'string'},language:{type:'string'},dir:{type:'string'},limit:{type:'string'},targets:{type:'string'},help:{type:'boolean'}}});
   if (v.help) return help;
   const [op,value] = p;
-  requireValue(['search','get','pack'].includes(op) && p.length === (op === 'pack' ? 1 : 2)
+  requireValue(['search','get','pack','cite'].includes(op) && p.length === (op === 'pack' ? 1 : 2)
     && (v.limit === undefined && v.mode === undefined || op === 'search') && (v.targets === undefined || op === 'get'),help);
+  if (op === 'cite') {
+    requireValue(v.language === undefined && v.dir === undefined, help);
+    return Object.entries(citations(readContext(value))).map(([id,line]) => id + ' · ' + line).join('\n') || 'No direction records a reference.';
+  }
   const item = op === 'get' ? identify(value) : null;
   const locale = v.language ?? item?.language ?? (/\p{Script=Han}/u.test(value || '') ? 'zh' : 'en');
   if (op === 'search') return search(await read('index',locale,v.dir),value,Number(v.limit ?? 5),v.mode);

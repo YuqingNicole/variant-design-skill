@@ -212,11 +212,15 @@ test('comparison keeps long explanations below aligned previews and centers phon
   fs.writeFileSync(path.join(dir,`${id}.html`),`<!doctype html><html><body><h1>Direction ${id}</h1><button onclick="this.textContent='Done'">Inspect</button></body></html>`);
   return [id,{entry:`${id}.html`,files:[`${id}.html`],version:1,comparison:{optimizes:'逐项对比。'.repeat(35),tradeoff:'信息密度高。'.repeat(30),bestFor:'了解需求的访客。'.repeat(20)}}];
  }));
+ variants.A.comparison.reference={title:'Linear Pricing',url:'https://linear.app/pricing',borrow:'表头吸顶，'.repeat(12),notBorrowed:'深色背景',source:{publisher:'Linear',page:'https://variantdesign.xyz/zh/inspiration/linear-pricing',checkedAt:'2026-12-02'}};
  const state={schemaVersion:2,language:'zh',variants,recommendation:{variant:'B',reason:'推荐原因，尚未经过测试。'.repeat(40)}};
  const context=path.join(dir,'.variant-context.json');fs.writeFileSync(context,JSON.stringify(state));buildPreview(dir);
  await page.setViewportSize({width:1440,height:900});await page.goto(pathToFileURL(path.join(dir,'_compare.html')).href);
  const stages=page.locator('.stage');
  await expect(stages).toHaveCount(3);
+ const source=page.locator('.reference');await expect(source).toHaveCount(1);await expect(source).toBeVisible();
+ await expect(source).toContainText('（Linear），笔记见 Variant Design，核对于 2026-12-02。');
+ await expect(source.getByRole('link',{name:'Linear Pricing'})).toHaveAttribute('href','https://linear.app/pricing');
  const boxes=await stages.evaluateAll(elements=>elements.map(el=>{const r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom};}));
  expect(Math.max(...boxes.map(b=>b.top))-Math.min(...boxes.map(b=>b.top))).toBeLessThan(1);
  for(const box of boxes){expect(box.top).toBeLessThan(260);expect(box.bottom).toBeLessThan(900);}

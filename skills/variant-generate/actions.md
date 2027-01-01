@@ -2,7 +2,7 @@
 
 # Variation actions
 
-Every action that changes a direction is a history transaction: prepare a candidate first and apply it afterwards, following `references/workflow/history.md`. Critique and Extract tokens only read. To limit an action to one section, see `skills/variant-generate/zones.md`.
+Every action that changes a direction is a history transaction: prepare a candidate first and apply it afterwards, following `references/workflow/history.md`. Critique and Extract tokens only read. An action works from the direction as it stands: do not search the reference library for it unless the user asks for new examples. To limit an action to one section, see `skills/variant-generate/zones.md`.
 
 ### Vary strong
 Amplify current direction to maximum. More contrast, stronger type, bolder color, more dramatic composition. Consult `references/design-system/typography.md` for scale ratios and `references/design-system/color-and-contrast.md` for high-contrast palette construction.

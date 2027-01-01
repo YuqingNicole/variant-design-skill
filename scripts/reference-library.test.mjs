@@ -5,9 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { adapt, identify, main, resolvePack, search } from './reference-library.mjs';
+import { adapt, citation, identify, main, resolvePack, search, sourceProblems } from './reference-library.mjs';
 import { discoverProject } from './project-profile.mjs';
 import { createTask } from './design-task.mjs';
+import { buildPreview } from './build-preview.mjs';
+import { checkDelivery } from './delivery-check.mjs';
 
 const script = fileURLToPath(new URL('./reference-library.mjs',import.meta.url));
 const item = { version:1, locale:'zh', id:'demo', name:'Demo', source:'link-only', url:'https://example.org/',
@@ -101,4 +103,55 @@ test('old feeds, diagrams and malformed stills cannot invent visual evidence',()
   assert.deepEqual(adapt(item,'demo').note.visual,{kind:'unavailable'});
   assert.deepEqual(adapt({...item,visual:{kind:'diagram',width:2}},'demo').note.visual,{kind:'diagram'});
   assert.throws(()=>adapt({...item,visual:{kind:'site-capture',palette:[]}},'demo'),/measurements/);
+});
+
+const cited = { title:'Linear Pricing', url:'https://linear.app/pricing', borrow:'去掉方案卡片的边框，对比表表头吸顶。', notBorrowed:'深色背景',
+  source:{publisher:'Linear',page:'https://variantdesign.xyz/zh/inspiration/linear-pricing',checkedAt:'2026-12-02'} };
+
+test('a record carries its source and what was left out, and a task accepts only real dates',()=>{
+  const {reference}=adapt(item,'demo',{use:'对齐',avoid:'深色背景'});
+  assert.deepEqual(reference.source,{publisher:'Example',page:'https://variantdesign.xyz/zh/inspiration/demo',checkedAt:'2026-12-01'});
+  assert.equal(reference.notBorrowed,'深色背景');
+  assert.equal(reference.rationale,item.application);
+  assert.equal(adapt(item,'demo',{use:'',avoid:'',why:'三种套餐只差四行'}).reference.rationale,'三种套餐只差四行');
+  assert.throws(()=>adapt(item,'demo',{use:'',avoid:'',why:''}),/why/);
+  assert.equal(Object.hasOwn(adapt(item,'demo').reference,'notBorrowed'),false);
+  for (const source of [{checkedAt:'2026-13-40'},{checkedAt:'today'},{page:'javascript:alert(1)'},{publisher:''},'Linear']) assert.ok(sourceProblems(source).length);
+  assert.deepEqual(sourceProblems(undefined),[]);assert.deepEqual(sourceProblems({publisher:'Linear'}),[]);
+});
+
+test('a citation names the source, our notes and the date, and never invents a missing part',()=>{
+  assert.equal(citation(cited,'zh'),'参考：[Linear Pricing](https://linear.app/pricing)（Linear），笔记见 [Variant Design](https://variantdesign.xyz/zh/inspiration/linear-pricing)，核对于 2026-12-02。借了：去掉方案卡片的边框，对比表表头吸顶。没借：深色背景。');
+  const {source,...bare}=cited;
+  assert.equal(citation({...bare,title:'A [b]',url:'https://example.org/a_(b)',borrow:'Rows',notBorrowed:'Color.'},'en'),'Reference: [A \\[b\\]](https://example.org/a_%28b%29). Borrowed: Rows. Not borrowed: Color.');
+  for (const bad of [[cited],{...cited,borrow:''},{...cited,notBorrowed:undefined},{...cited,url:'javascript:alert(1)'},{...cited,source:{checkedAt:'2026-02-30'}}]) assert.throws(()=>citation(bad),/Invalid reference/);
+});
+
+test('the comparison page, cite and the delivery check share one record',async t=>{
+  const project=fs.mkdtempSync(path.join(os.tmpdir(),'vd-cite-')), root=path.join(project,'variant-output');
+  t.after(()=>fs.rmSync(project,{recursive:true,force:true}));
+  fs.mkdirSync(root);
+  const state={schemaVersion:2,language:'zh',taskContract:{primaryJob:'Choose',data:'plans',requiredFunctions:['compare']},recommendation:{variant:'A',reason:'Fits'},variants:{}};
+  for (const id of ['A','B','C']) {
+    fs.writeFileSync(path.join(root,id+'.html'),`<h1>${id}</h1>`);
+    state.variants[id]={entry:id+'.html',files:[id+'.html'],version:1,comparison:{optimizes:'o'+id,tradeoff:'t'+id,bestFor:'b'+id}};
+  }
+  const save=()=>fs.writeFileSync(path.join(root,'.variant-context.json'),JSON.stringify(state));
+  save();
+  assert.equal(await main(['cite',root]),'No direction records a reference.');
+  assert.equal(Object.hasOwn(buildPreview(root),'references'),false);
+  assert.doesNotMatch(fs.readFileSync(path.join(root,'_compare.html'),'utf8'),/class="reference"/);
+  state.variants.A.comparison.reference={...cited,title:'<b>Linear</b>'};save();
+  assert.deepEqual(buildPreview(root).references,{A:citation(state.variants.A.comparison.reference,'zh')});
+  assert.equal(await main(['cite',root]),'A · '+citation(state.variants.A.comparison.reference,'zh'));
+  const html=fs.readFileSync(path.join(root,'_compare.html'),'utf8');
+  assert.equal(html.match(/class="reference"/g).length,1);
+  assert.match(html,/href="https:\/\/linear\.app\/pricing"[^>]*>&lt;b&gt;Linear/);assert.match(html,/核对于 2026-12-02/);
+  assert.deepEqual(checkDelivery(root).errors,[]);
+  for (const id of ['B','C']) state.variants[id].comparison.reference=cited;
+  save();
+  assert.ok(checkDelivery(root).warnings.some(w=>/same reference/.test(w)));
+  state.variants.B.comparison.reference={...cited,notBorrowed:''};save();
+  assert.deepEqual(checkDelivery(root).errors,['Variant B comparison.reference: notBorrowed is empty']);
+  assert.throws(()=>buildPreview(root),/Invalid reference/);
 });

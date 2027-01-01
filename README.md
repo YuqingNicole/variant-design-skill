@@ -207,6 +207,8 @@ Try “Pick B because the plan limits are easier to scan. Keep the aligned rows,
 
 Paste a [library link](https://variantdesign.xyz/inspiration/linear-pricing), a brief or a reference pack into your agent. Try “Use the comparison table in this reference for A. Keep our fonts and light theme. Make it possible to compare two plans on a phone.” You can also ask for examples by task before choosing a direction.
 
+For a new page or new directions, the skill looks the library up once on its own, by the problem to solve. Each direction uses at most one main reference, and a direction that used one shows a line with the original link, the publisher, our notes page, the day we checked it, and what was and was not borrowed. Small edits skip the lookup, as do offline requests, briefs that already bring enough references and locked design systems with no open design question. When nothing fits, the directions have no reference.
+
 The helper searches a public index locally and reads individual editorial notes on demand. It sends no query text or pack notes to the library. Paste notes to work offline. The skill explains which decisions transfer and keeps reuse rights separate. See [library commands and pack format](references/sources/inspiration-library.md).
 
 Try “Understated and artistic, like an independent magazine.” Local search combines bilingual design concepts, reviewed labels and measured preview signals. The agent inspects the still when vision is available, then [checks the borrowed effect](references/sources/reference-checks.md) on desktop and mobile. Unobserved effects remain unverified.

@@ -60,7 +60,7 @@ cd tests && PLAYWRIGHT_CHANNEL=chrome npx playwright test -c landing.config.mjs 
 
 npm ci --prefix mcp && npm test --prefix mcp
 
-node --test evals/grade.test.mjs                        # eval grader; no agent runs
+node --test evals/grade.test.mjs evals/reference-lookup.test.mjs   # eval graders; no agent runs
 node evals/run.mjs --agent claude --fixture pulse       # one real, graded agent run (costs model usage)
 ```
 

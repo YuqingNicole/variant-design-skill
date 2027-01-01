@@ -11,7 +11,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | When | Read |
 |---|---|
 | Existing project, before generating | `references/workflow/project-discovery.md` |
-| An inspiration link, pasted reference pack or open brief that would benefit from examples | `references/sources/inspiration-library.md` |
+| A new page or new directions, before writing them (§3, one library lookup); an inspiration link or pasted reference pack | `references/sources/inspiration-library.md` |
 | The user points to a direction card | `references/sources/direction-cards.md` |
 | Writing code | `skills/shared/code-output.md` |
 | Vue, Astro or Svelte output | `skills/shared/frameworks.md` |
@@ -42,7 +42,7 @@ When resuming a project with feedbackIds or selectionHistory, consult the projec
 
 Use the fast path when the brief or repository already reveals the product, audience, tone and constraints: state consequential assumptions in one line and generate. Ask at most two questions, only when the answers would materially change the result. An explicit request to build or generate needs no separate confirmation turn. If the user says "surprise me", choose three maximally different directions and proceed.
 
-For a Variant Design inspiration link or pack, follow `references/sources/inspiration-library.md`. When the brief leaves a consequential design decision open and examples would help, search the library for that decision before proposing directions. Respect offline requests. Use the existing project's constraints to choose what transfers.
+For a Variant Design inspiration link or pack, follow `references/sources/inspiration-library.md`. Use the existing project's constraints to choose what transfers.
 
 If the user points to a direction card (a library `/d/<slug>` page or its `.json`), follow `references/sources/direction-cards.md` and add the card to the task brief before generating.
 
@@ -73,6 +73,14 @@ Read a design-system reference only when a direction depends on it, and only the
 
 First define a shared task contract: primary job, identical input data, necessary functions and success criteria. Give each direction a distinct optimization, an explicit cost and a suitable scenario. For a dashboard: A prioritizes anomaly detection, B comparison across objects, C evidence tracing. All three support the same core task and functions. Differences must be visible in layout and interaction, not only described.
 
+**Look up the reference library once, before writing the three directions.** Do this by default for a new page or new directions, following `references/sources/inspiration-library.md`:
+
+1. Search for the problem to solve ("plan comparison", "empty first run"), not for a look ("nice pricing page"). One lookup is at most two searches in total, for the whole page and not per direction; then work with what you found. Search text stays on the user's machine.
+2. Open the one to three most relevant entries. Give a direction at most one main reference, and do not lean on the same one in all three. A direction may have none.
+3. Record each used reference in `brief.designReferences` (what was borrowed, why it fits, what was not borrowed, source) and as `comparison.reference` of its direction (§4).
+
+Skip the lookup when the request is a small scoped edit, the user already gave enough references, the user asked to stay offline, or a locked design system leaves no open design question (a lock on fonts and colors alone still leaves structure open). If nothing fits or the library cannot be reached, say so in one line and go on without a reference; never force one.
+
 - **Design system confirmed:** each direction is a different structural arrangement: grid and layout, information hierarchy, density and rhythm (DS spacing tokens only), and which components lead. Colors, fonts and components do not change between A, B and C.
 - **No confirmed system:** start from structure, as above: each direction arranges the task differently (for a members page: a dense table with inline role edits; members grouped under role descriptions; invitations and pending changes first, with an audit trail). Then give each a visual language that serves its trade-off, so no two share an aesthetic. A palette swap on one skeleton is not three directions. On marketing, editorial and brand surfaces, style may lead; the table below is for those.
 
@@ -96,7 +104,7 @@ Follow `skills/shared/code-output.md` for format detection, file paths and the o
 
 Mark the major sections so later zone edits are possible: `data-zone="hero"` on the element, and `<!-- zone:hero:start -->` / `<!-- zone:hero:end -->` around it (TSX: `{/* zone:hero:start */}` / `{/* zone:hero:end */}`), plus `/* zone:hero:start */` / `/* zone:hero:end */` around its styles.
 
-Register A, B and C in `.variant-context.json` following `references/workflow/project-context.md`: owned files, tokens, version 1, and `comparison` with three sentences each (optimizes, tradeoff, bestFor). Record the `taskContract` and a `recommendation: {variant, reason}` that separates hypotheses from tested evidence. Leave `selectedVariant` empty: a recommendation is not a selection.
+Register A, B and C in `.variant-context.json` following `references/workflow/project-context.md`: owned files, tokens, version 1, and `comparison` with three sentences each (optimizes, tradeoff, bestFor), plus `comparison.reference` for a direction that really used one. Record the `taskContract` and a `recommendation: {variant, reason}` that separates hypotheses from tested evidence. Leave `selectedVariant` empty: a recommendation is not a selection.
 
 "Do not pick for me" keeps `selectedVariant: null`; it does not suppress advice. Give a tentative recommendation grounded in the shared criteria, label untested advantages as hypotheses, and leave the user's decision open. If the user explicitly declines recommendations too, honor that request and disclose the missing recommendation instead of inventing advice to pass a check.
 
@@ -130,6 +138,9 @@ Give a compact card per direction, and the files and preview path:
 > **A — [Name]** · [Direction] · [Palette] · [Fonts]
 > Layout: [pattern] · Signature: [detail] · Interactions: [list]
 > Optimizes: [task advantage]. Trade-off: [specific cost]. Best for: [scenario].
+> Reference: [source title](original URL) (publisher), notes on [Variant Design](our page), checked on YYYY-MM-DD. Borrowed: […]. Not borrowed: […].
+
+The reference line appears only for a direction that used one. Keep every part of it, publisher included, also when the directions are presented as a table or list. Copy it from `references` in the `build-preview.mjs` output, or from `reference-library.mjs cite variant-output`; the comparison page shows the same line. The date is when the library looked at the page, not today and not your visit: leave it out when there is none, and never say you viewed the original unless you opened it in this run.
 
 Then the recommendation and its reason, and the next actions:
 
