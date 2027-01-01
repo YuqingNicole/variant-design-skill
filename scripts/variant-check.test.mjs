@@ -113,6 +113,14 @@ test('a browser that dies once gets a second start; one that keeps dying leaves 
   script('once', `if [ ! -e "$0.ran" ]; then touch "$0.ran"; exit 3; fi\nexec ${quote(real)} "$@"`);
   const once = await checkVariants(out, 'light');
   assert.equal(once.checks.A.opens, 'passed', once.next.do); assert.ok(fs.existsSync(path.join(dir, 'once.ran')));
+  // A helper process that outlives the browser keeps writing to its profile, so the folder cannot be removed.
+  script('lingering', `for arg; do case "$arg" in --user-data-dir=*) dir="\${arg#*=}";; esac; done
+( i=0; while [ $i -lt 3000 ] && [ ! -e "$0.stop" ]; do i=$((i+1)); mkdir -p "$dir/late/$i"; done ) 3>&- 4>&- &
+exec ${quote(real)} "$@"`);
+  const temp = process.env.TMPDIR; process.env.TMPDIR = dir;
+  const lingering = await checkVariants(out, 'light').finally(() => { if (temp === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = temp; });
+  fs.writeFileSync(path.join(dir, 'lingering.stop'), ''); await new Promise(r => setTimeout(r, 300));
+  assert.equal(lingering.checks.A.opens, 'passed', lingering.next.do);
   script('never', 'exit 3');
   const never = await checkVariants(out, 'light');
   assert.equal(never.checks.A.opens, 'not-run'); assert.match(never.next.do, /Not opened in a browser: A, B, C \(browser (exited \(3\)|closed the connection)\)/);

@@ -51,8 +51,10 @@ async function withBrowser(bin, run) {
   finally {
     clearTimeout(timer);
     const gone = child.exitCode != null || child.signalCode != null || child.pid == null ? null : new Promise(r => child.once('exit', r));
-    child.kill('SIGKILL'); await gone;
-    fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    // Asked to close, the browser ends its helper processes too; killed, they can go on writing to the profile.
+    if (gone) { send('Browser.close').catch(() => {}); await within(gone, 2000); child.kill('SIGKILL'); await gone; }
+    // A profile that cannot be removed yet stays in the system's temporary folder: cleaning up must not cost a finished result.
+    for (let tries = 5; tries; tries--) try { fs.rmSync(profile, { recursive: true, force: true }); break; } catch { await sleep(100); }
   }
 }
 
