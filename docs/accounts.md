@@ -128,6 +128,10 @@
 - **开关**：只有 `VERCEL_ENV=production` 才发送，预览和本地不发。计数在回答之后发出，失败不影响回答。
 - **限速**：不在代码里，是 Vercel 防火墙的一条规则（`/api/mcp`，每个 IP 每分钟 60 次），先只记录。Hobby 套餐每个项目只有一条限速规则。不要用“人机验证”当动作，MCP 客户端过不了。
 - 加新工具要同时改迁移里的名单、说明页和隐私页。
+- **目录登记**：
+  - 官方 MCP Registry 的登记内容是 `website/server/server.json`，名字 `xyz.variantdesign/library`。同一个版本只能发布一次：改了内容就同时升它和 `mcp.mjs` 里的版本号，上线后再用 `mcp-publisher` 发布。
+  - `website/public/.well-known/mcp-registry-auth` 是证明域名归属的公钥，发布时要在线上，不要删。私钥只在维护者的电脑上，不进仓库。丢了就换一把新的：把新公钥写进去，删掉旧的那一行。
+  - `website/public/.well-known/ai-catalog.json` 指向 `website/public/mcp-server-card.json`，PulseMCP 读这两个文件。测试会检查它们和运行中的服务一致。
 
 每周看一次：
 

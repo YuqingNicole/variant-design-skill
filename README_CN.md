@@ -129,6 +129,8 @@ claude plugin install variant-design@variant-design
 
 插件把完整目录作为一个技能加载，名字是 `variant-design:variant-design`。
 
+不装技能、只想查灵感库：添加免费的[远程 MCP](#用-mcp-查灵感库)，地址是 `https://variantdesign.xyz/api/mcp`。
+
 DeepSeek Harness（`dsh`）：克隆到 `~/.agents/skills/variant-design`。dsh 也读取项目里的 `.agents/skills`，所以上面的 `npx skills add` 项目级安装同样可用。两种方式都已在 dsh 0.2.0-rc.2 上验证，技能列表里只出现一个 `variant-design`。
 
 ```bash

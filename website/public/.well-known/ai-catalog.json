@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:variantdesign.xyz:mcp:library",
+      "type": "application/mcp-server-card+json",
+      "url": "https://variantdesign.xyz/mcp-server-card.json"
+    }
+  ]
+}
