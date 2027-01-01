@@ -48,7 +48,7 @@ If the user points to a direction card (a library `/d/<slug>` page or its `.json
 
 ## 2. Lock or explore, then load one domain reference
 
-**Design system confirmed** (`designSystem.confirmed: true`, or a brand file the project marks as locked): read `designSystem.file` relative to the project root and use its tokens. Print `✦ DS locked: [palette] · [fonts] · variations differ in layout only`. Skip palette and font selection; the domain reference supplies layout and interaction patterns only. When the lock comes from a project file (such as `src/tokens.css` or `app/globals.css`), record that file in place as `designSystem.file`. Do not copy it into `variant-output/` or add tokens to it: a copy goes stale when the brand changes, and edits are checked against the registered file. When `variant-output/DESIGN.md` exists, read it before building on the system; it says which tokens go where. Read the files in `designSystem.extensions` too: they hold the confirmed layers the brand leaves open (spacing, radius, elevation, motion, component states). Put only tokens neither file defines in the variants' own files.
+**Design system confirmed** (`designSystem.confirmed: true`, or a brand file the project marks as locked): read `designSystem.file` relative to the project root and use its tokens. Print `✦ DS locked: [palette] · [fonts] · fonts, colors and components stay the same`. Skip palette and font selection; the domain reference supplies layout and interaction patterns only. When the lock comes from a project file (such as `src/tokens.css` or `app/globals.css`), record that file in place as `designSystem.file`. Do not copy it into `variant-output/` or add tokens to it: a copy goes stale when the brand changes, and edits are checked against the registered file. When `variant-output/DESIGN.md` exists, read it before building on the system; it says which tokens go where. Read the files in `designSystem.extensions` too: they hold the confirmed layers the brand leaves open (spacing, radius, elevation, motion, component states). Put only tokens neither file defines in the variants' own files.
 
 **No confirmed system:** identify the scenario, then pick three starter prompts and palettes from the domain reference and `references/palettes.md`.
 
@@ -73,6 +73,8 @@ Read a design-system reference only when a direction depends on it, and only the
 
 First define a shared task contract: primary job, identical input data, necessary functions and success criteria. Give each direction a distinct optimization, an explicit cost and a suitable scenario. For a dashboard: A prioritizes anomaly detection, B comparison across objects, C evidence tracing. All three support the same core task and functions. Differences must be visible in layout and interaction, not only described.
 
+**Write the brand lock first.** In one sentence, from the project's own tokens and pages: the real values of the primary and accent colors, the fonts, the layout habit, the texture (radius, lines, shadow) and the tone, for example `#8b4a24 accent on #f8f1e5, Songti SC, one narrow column, square corners and hairlines, plain and local`. Record it as `brandLock`. Every direction must still fit it. Without a brand, write what the brief fixes, or leave it out.
+
 **Look up the reference library once, before writing the three directions.** Do this by default for a new page or new directions, following `references/sources/inspiration-library.md`:
 
 1. Search for the problem to solve ("plan comparison", "empty first run"), not for a look ("nice pricing page"). One lookup is at most two searches in total, for the whole page and not per direction; then work with what you found. Search text stays on the user's machine.
@@ -80,6 +82,19 @@ First define a shared task contract: primary job, identical input data, necessar
 3. Record each used reference in `brief.designReferences` (what was borrowed, why it fits, what was not borrowed, source) and as `comparison.reference` of its direction (§4).
 
 Skip the lookup when the request is a small scoped edit, the user already gave enough references, the user asked to stay offline, or a locked design system leaves no open design question (a lock on fonts and colors alone still leaves structure open). If nothing fits or the library cannot be reached, say so in one line and go on without a reference; never force one.
+
+**Give each direction one main axis**, the thing it changes most, and use three different ones:
+
+| Axis | The direction mainly changes |
+|---|---|
+| `hierarchy` | what comes first and gets the most weight |
+| `layout` | how the same blocks are arranged on the page |
+| `type` | the role and scale of text; under a lock, sizes and weights of the locked fonts |
+| `color` | where color works and how much of it; under a lock, the placement of the locked colors |
+| `density` | how much is visible at once |
+| `structure` | how the task is split into steps, groups or views |
+
+Choose the axes from the task, not from the order of this table. Other things may change as a consequence, but if two directions would be described by the same axis, replace one.
 
 - **Design system confirmed:** each direction is a different structural arrangement: grid and layout, information hierarchy, density and rhythm (DS spacing tokens only), and which components lead. Colors, fonts and components do not change between A, B and C.
 - **No confirmed system:** start from structure, as above: each direction arranges the task differently (for a members page: a dense table with inline role edits; members grouped under role descriptions; invitations and pending changes first, with an audit trail). Then give each a visual language that serves its trade-off, so no two share an aesthetic. A palette swap on one skeleton is not three directions. On marketing, editorial and brand surfaces, style may lead; the table below is for those.
@@ -104,7 +119,7 @@ Follow `skills/shared/code-output.md` for format detection, file paths and the o
 
 Mark the major sections so later zone edits are possible: `data-zone="hero"` on the element, and `<!-- zone:hero:start -->` / `<!-- zone:hero:end -->` around it (TSX: `{/* zone:hero:start */}` / `{/* zone:hero:end */}`), plus `/* zone:hero:start */` / `/* zone:hero:end */` around its styles.
 
-Register A, B and C in `.variant-context.json` following `references/workflow/project-context.md`: owned files, tokens, version 1, and `comparison` with three sentences each (optimizes, tradeoff, bestFor), plus `comparison.reference` for a direction that really used one. Record the `taskContract` and a `recommendation: {variant, reason}` that separates hypotheses from tested evidence. Leave `selectedVariant` empty: a recommendation is not a selection.
+Register A, B and C in `.variant-context.json` following `references/workflow/project-context.md`: owned files, tokens, version 1, a short `name`, its `axis`, and `comparison` with three sentences each (optimizes, tradeoff, bestFor), plus `comparison.reference` for a direction that really used one. Set `language` to the language of the conversation (`zh` for Chinese) and write names, comparisons and the recommendation reason in it. Record the `taskContract` and a `recommendation: {variant, reason}` that separates hypotheses from tested evidence. Leave `selectedVariant` empty: a recommendation is not a selection.
 
 "Do not pick for me" keeps `selectedVariant: null`; it does not suppress advice. Give a tentative recommendation grounded in the shared criteria, label untested advantages as hypotheses, and leave the user's decision open. If the user explicitly declines recommendations too, honor that request and disclose the missing recommendation instead of inventing advice to pass a check.
 
@@ -122,7 +137,7 @@ For borrowed decisions in A, B and C, look in the light check's picture for what
 node <skill-root>/scripts/variant-check.mjs light variant-output
 ```
 
-Three directions are candidates, and two of them will be dropped, so they get the light check only: the record is complete, each page opens, the locked brand is kept, and nothing scrolls sideways at phone width. The command also rebuilds the comparison page, which lists per direction what has run and what has not. Do what its `next` says. Fix every line in `failed`: missing or shared files, empty or repeated comparisons, a missing task contract or recommendation, a changed locked font or color, a page that does not open. Under a confirmed system, explain or replace values the warnings name. Look at the one `sheet` picture for overlap, cut-off text and directions that look alike.
+Three directions are candidates, and two of them will be dropped, so they get the light check only: the record is complete, each page opens, the locked brand is kept, and nothing scrolls sideways at phone width. The command also rebuilds the comparison page, which lists per direction what has run and what has not. Do what its `next` says. Fix every line in `failed`: missing or shared files, empty or repeated comparisons, a missing task contract or recommendation, a changed locked font or color, a page that does not open. Under a confirmed system, explain or replace values the warnings name. Then look at the one `sheet` picture. **Squint test:** the small blurred gray copies must differ in shape, and each page must still fit the brand lock. Redo a direction that fails; do not explain it away. Fix overlap and cut-off text.
 
 Do not write your own browser probe, open single screenshots or run the strict gate at this step, unless the user asks or the brief itself is about behavior (motion, a form flow); then test that one thing. Without an installed browser the rendered checks stay "not run": say so.
 
@@ -136,7 +151,7 @@ For product-critical UI, run `references/workflow/product-integrity-gate.md` and
 
 Report the result, not the work: no recap of the brief, the project or the steps, no lesson on how to compare. Give the comparison path, then a compact card per direction:
 
-> **A — [Name]** · [Direction] · [Palette] · [Fonts]
+> **A — [Name]** · mainly changes [axis] · [Palette] · [Fonts]
 > Layout: [pattern] · Signature: [detail] · Interactions: [list]
 > Optimizes: [task advantage]. Trade-off: [specific cost]. Best for: [scenario].
 > Reference: [source title](original URL) (publisher), notes on [Variant Design](our page), checked on YYYY-MM-DD. Borrowed: […]. Not borrowed: […].

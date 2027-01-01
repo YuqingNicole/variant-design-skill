@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.10.0 — 2027-01-01
+
+A, B and C each change something different, and say what.
+
+### Directions
+- One main change each: Every direction declares the one thing it changes most: hierarchy, layout, type, color, density or structure. The three are different, and the delivery check fails when two are the same.
+- Brand in one sentence: Before generating, the skill writes down the real brand values from your project, and every direction has to fit them.
+- Squint test: The picture of all three directions now has a small blurred copy of each. A direction that looks like another one, or no longer looks like your brand, is redone.
+- Names and language: Each direction has a short name, shown with its main change on the comparison page. In a Chinese conversation, comparisons and the recommendation reason must be written in Chinese. Projects from earlier versions keep working and get a reminder instead of an error.
+
 ## 1.9.0 — 2027-01-01
 
 Three directions reach you with less waiting: a light check first, the strict one for the direction you pick.

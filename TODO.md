@@ -50,9 +50,8 @@
 
 技能打磨按下面的顺序做（2026-11-15 定）。每一条都用同一个 eval 夹具量改前改后的用时、费用和轮次，结果记进 `docs/research/`；基线是 `docs/research/2027-01-01-skill-run-breakdown.md`（bakery，$1.58、34 轮，一半时间在浏览器检查）。启发来自 `docs/research/2026-11-15-impeccable-live-mode.md`。
 
-- [ ] 量一次 `next` 的效果：`variant-history.mjs` 的 `prepare`、`apply`、`undo`、`select` 已经返回带真实路径的下一步，但只有单元测试。用多轮夹具真实跑一次，看轮次和读取的 skill 文件数有没有下降。
-- [ ] 三版必须在不同方向上变化。生成前从项目的 tokens 写一句品牌锁定：主色和强调色的真实值、字体、布局、质感、语气。每版声明一个主变化方向：层级、布局、字体、用色、密度或结构，三版各不相同。交付前做一次“眯眼测试”：太像或偏离品牌就重做。`.variant-context.json` 给每个方向记 `axis`，评分器加检查。
-- [ ] 技能的两处记录问题（2026-11-13 案例运行里发现，见 `docs/research/2026-11-13-case-series.md`）：`.variant-context.json` 的 `recommendation.reason` 应跟随对话语言（ledger 运行里对话和方向说明都是中文，理由记成了英文，中文案例页只能原样显示）；每个方向应记录名字（ledger 的 context 没有 `name`，bakery 有）。
+- [ ] 量一次 `next` 省了多少：premium 夹具的一次真实运行里 agent 按它走完了 `prepare`、`apply` 和轻检查（`docs/research/2027-01-01-distinct-axes.md`），但没有改动前的对照，也没跑 `undo` 和 `select`。用同一个多轮夹具跑改动前后各一次，比轮次和读取的 skill 文件数。
+- [ ] 让 `style-budget.mjs` 自己打开页面计数：它现在只给出一段要在页面里执行的表达式，premium 那次运行里 agent 为此手写了一个浏览器脚本，浏览器相关的步骤占了 86% 的时间。可以复用 `variant-check.mjs` 打开 Chrome 的代码。
 - [ ] 真实跑一次技能后半程：用 `harbor-chain` 和 `native-vite` 两个多轮夹具跑 `pick`、设计系统、`apply`、`undo`、接入和回滚，这些步骤最近的案例都没覆盖到。
 - [ ] 比较页加旋钮：每版声明 0–4 个驱动 CSS 变量的参数（密度、强调色用量、圆角等），比较页给出滑块，调整不用重新生成；`pick` 或接入时把值写死。先写 RFC，再动手。
 - [ ] 【维护者】确认“在比较页上直接选某个区域”的做法。建议：做，但只在我们生成的比较页和预览页里，不往用户项目注入脚本，不依赖本地端口（Codex 沙箱绑不了端口）。第一版点选一个区域后生成一句可复制的命令（如 `B vary subtle — hero`），对应已有的 zone；Claude Code 里点完自动开始留到第二版。Impeccable 的 Live Mode 会在预览期间往用户源码写临时标记，和我们“接入之前不碰用户文件”冲突，不照搬。

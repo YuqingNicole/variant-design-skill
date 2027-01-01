@@ -106,8 +106,8 @@ async function render(bin, pages, shots) {
       return [id, { desktop, phone }];
     })));
     // One picture of every direction, desktop above phone: a single look instead of one per screenshot.
-    const columns = Object.keys(pages).map(id => `<figure><figcaption>${id}</figcaption><img src="${id}-1200.png" width="520"><img src="${id}-390.png" width="260"></figure>`).join('');
-    fs.writeFileSync(path.join(shots, 'sheet.html'), `<!doctype html><meta charset="utf-8"><style>body{margin:0;display:flex;gap:16px;background:#888;font:600 20px sans-serif}figure{margin:0;width:520px}img{display:block;margin:8px auto 0}</style>${columns}`);
+    const columns = Object.keys(pages).map(id => `<figure><figcaption>${id}</figcaption><img src="${id}-1200.png" width="520"><div><img src="${id}-390.png" width="260"><span><img src="${id}-1200.png" width="236"></span></div></figure>`).join('');
+    fs.writeFileSync(path.join(shots, 'sheet.html'), `<!doctype html><meta charset="utf-8"><style>body{margin:0;display:flex;gap:16px;background:#888;font:600 20px sans-serif}figure{margin:0;width:520px}img{display:block;margin-top:8px}figure div{display:flex;gap:16px}span{overflow:hidden;height:185px}span img{filter:grayscale(1) blur(4px)}</style>${columns}`);
     const sheet = await open(pathToFileURL(path.join(shots, 'sheet.html')).href, 536 * Object.keys(pages).length - 16, 1010, false);
     await sheet.shoot(path.join(shots, 'sheet.png')); await sheet.close();
     return seen;
@@ -186,7 +186,7 @@ function nextStep({ depth, only, failed, results, checks, comparison, cited, bas
     return left.length ? { do: `Exercise ${only} in a browser for: ${left.join(', ')} (references/workflow/quality-baseline.md → Behavioral evidence). Record each one you ran; leave the others not run and say so.`, record: left.map(c => `${command('variant-check.mjs', 'record', output, only, c)} passed|failed "<what you observed>"`) } : { do: `Every check of ${only} has a result. Report them and continue with the pick or integration.` };
   }
   const why = [...new Set(unseen.flatMap(id => results[id].opens.details))].join('; ');
-  return { do: `${unseen.length ? `Not opened in a browser: ${unseen.join(', ')} (${why}). Say so. ` : ''}${unseen.length === Object.keys(results).length ? '' : 'Look at `sheet` once: every direction at desktop and phone width in one picture. Fix only what is visibly broken (overlap, cut-off text, an unreadable line) and run this again if you changed something. Then '}${unseen.length === Object.keys(results).length ? 'Present' : 'present'} the result${cited ? ', with each line in `references` copied whole,' : ''} and stop: no more checks now. The comparison page lists what has not run; the strict gate and browser behavior are checked for the direction the user picks.`, open: comparison };
+  return { do: `${unseen.length ? `Not opened in a browser: ${unseen.join(', ')} (${why}). Say so. ` : ''}${unseen.length === Object.keys(results).length ? '' : 'Look at `sheet` once: every direction at desktop and phone width in one picture, with a small blurred gray copy for the squint test. Redo a direction whose blurred copy looks like another one or whose page no longer looks like the brand; otherwise fix only what is visibly broken (overlap, cut-off text, an unreadable line). Run this again if you changed something. Then '}${unseen.length === Object.keys(results).length ? 'Present' : 'present'} the result${cited ? ', with each line in `references` copied whole,' : ''} and stop: no more checks now. The comparison page lists what has not run; the strict gate and browser behavior are checked for the direction the user picks.`, open: comparison };
 }
 
 export function recordCheck(output, id, check, status, note, project = path.dirname(path.resolve(output))) {

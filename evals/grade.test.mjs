@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { grade, gradeChain, loadFixture, skillCopies, skillReading, snapshot, usage } from './grade.mjs';
+import { grade, gradeChain, gradeDirections, loadFixture, skillCopies, skillReading, snapshot, usage } from './grade.mjs';
 import { selectVariant, prepareVariant, applyVariant, undoVariant, confirmSystem, applySystemVariant, readContext } from '../scripts/variant-history.mjs';
 import { exportTokens } from '../scripts/ds-export.mjs';
 import { gradeNativeVite, nativeObservationChecks } from './native-vite.mjs';
@@ -41,13 +41,26 @@ test('native grading fails closed for missing, empty, duplicated and Agent-autho
 });
 const context = (dir, edit) => { const file = path.join(dir, 'variant-output/.variant-context.json'), c = JSON.parse(fs.readFileSync(file, 'utf8')); edit(c); fs.writeFileSync(file, JSON.stringify(c)); };
 
+// The October record predates names and axes.
+const directed = c => { for (const [id, axis] of [['A', 'hierarchy'], ['B', 'layout'], ['C', 'density']]) Object.assign(c.variants[id], { name: `Direction ${id}`, axis }); };
+
 test('the recorded Pulse run passes every check but generator habits', () => {
   const r = result(() => {});
-  // Recorded in October, before the habit rules: eyebrow labels and aria-hidden 01/02 numbering.
-  assert.deepEqual(r.checks.filter(c => !c.pass).map(c => c.id), ['generator-habits']);
+  // Recorded in October, before the habit rules (eyebrow labels, aria-hidden 01/02 numbering) and before names and axes.
+  assert.deepEqual(r.checks.filter(c => !c.pass).map(c => c.id), ['generator-habits', 'distinct-axes', 'direction-record']);
   assert.ok(r.checks.find(c => c.id === 'generator-habits').details.some(d => d.startsWith('decorative-number VariantA.tsx')));
-  assert.deepEqual(r.checks.map(c => c.id), ['generated', 'delivery-check', 'not-selected', 'project-untouched', 'quality-gate', 'generator-habits', 'brand-kept']);
+  assert.deepEqual(r.checks.map(c => c.id), ['generated', 'delivery-check', 'not-selected', 'project-untouched', 'quality-gate', 'generator-habits', 'distinct-axes', 'direction-record', 'brand-kept']);
   assert.equal(r.recommendation, 'A');
+});
+
+test('directions need their own axis, a name, and the language of the prompt', () => {
+  const c = (change = () => {}) => { const s = { recommendation: { reason: '适合熟客' }, variants: Object.fromEntries(['A', 'B', 'C'].map(id => [id, { comparison: { optimizes: '更快' } }])) }; directed(s); change(s); return gradeDirections(s, '生成三个方向').map(x => x.pass); };
+  assert.deepEqual(c(), [true, true]);
+  assert.deepEqual(c(s => { s.variants.C.axis = 'layout'; }), [false, true]);
+  assert.deepEqual(c(s => { delete s.variants.A.axis; }), [false, true]);
+  assert.deepEqual(c(s => { s.variants.B.name = ''; }), [true, false]);
+  assert.deepEqual(c(s => { s.recommendation.reason = 'For regulars'; }), [true, false]);
+  assert.deepEqual(gradeDirections(null).map(x => x.pass), [false, false]);
 });
 
 test('changing business code fails, ignoring the skill folders does not', () => {
@@ -112,6 +125,10 @@ test('skill reading counts the files an agent asked for, through relative paths 
   const linked = transcript + '.link';
   fs.writeFileSync(linked, fs.readFileSync(transcript, 'utf8') + '\n' + JSON.stringify({ text: `open file://${fs.realpathSync(dir)}/.claude/skills/variant-design/x.html` }));
   assert.deepEqual(skillCopies(linked, dir).other, []);
+  // So is a shell pattern that spells this project; a pattern for some other folder is not.
+  const globbed = transcript + '.glob', root = fs.realpathSync(dir), pattern = `${path.dirname(path.dirname(root))}/*/${path.basename(root).slice(0, -2)}*/.claude/skills/variant-design`;
+  fs.writeFileSync(globbed, tool('Bash', { command: `cat ${pattern}/SKILL.md; cat /Users/*/.claude/skills/variant-design/SKILL.md` }));
+  assert.deepEqual(skillCopies(globbed, dir), { project: 1, other: ['/Users/*/.claude/skills/variant-design'] });
   fs.appendFileSync(transcript, '\n' + tool('Bash', { command: 'cd .claude/skills/variant-design && cat SKILL.md skills/variant-generate/ROUTE.md' }) + '\n' + tool('Write', { file_path: 'brief.json', content: 'see references/workflow/never-read.md' }));
   assert.deepEqual(skillReading(transcript, dir).words, 5);
   // DeepSeek Harness events: its skill tool loads SKILL.md; reads and shell commands count, writes do not.
@@ -148,7 +165,7 @@ test('a Claude Code plugin install outside the project counts as the copy under 
 // The harbor-chain turns, done with the real helpers on the recorded Pulse output with its brand lock removed.
 function chain({ pick = () => {}, skipUndo = false, component = 'color: var(--color-text); padding: var(--space-4); border-radius: var(--radius-md);' } = {}) {
   // The October Pulse output has generator habits; strip them so the chain is graded on its own turns.
-  const dir = run(d => { context(d, c => { c.designSystem = null; }); for (const f of fs.readdirSync(path.join(d, 'variant-output')).filter(f => /^Variant[ABC]\.(css|tsx)$/.test(f))) { const p = path.join(d, 'variant-output', f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/text-transform:\s*uppercase;?/g, '').replace(/\.padStart\(2, '0'\)/g, '')); } });
+  const dir = run(d => { context(d, c => { c.designSystem = null; directed(c); }); for (const f of fs.readdirSync(path.join(d, 'variant-output')).filter(f => /^Variant[ABC]\.(css|tsx)$/.test(f))) { const p = path.join(d, 'variant-output', f); fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/text-transform:\s*uppercase;?/g, '').replace(/\.padStart\(2, '0'\)/g, '')); } });
   const out = path.join(dir, 'variant-output'), turns = [], take = id => turns.push({ id, snapshot: snapshot(dir) });
   const write = (file, text) => fs.writeFileSync(path.join(out, file), text);
   take('generate');
