@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Website
+- Website package `0.44.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
+
 ## 1.8.0 — 2027-01-01
 
 Search results say where each reference comes from, so an agent can tell them apart before opening one.
@@ -31,7 +34,6 @@ New pages start from real references, and every one that was used says where it 
 - Website package `0.40.0`: Fuller collections: the dark, AI product, SaaS pricing, bento grid, micro-interaction and hero section pages now say how each kind of design is done, how to choose and what people ask about it. AI product sites grew from 12 to 21, pricing pages from 6 to 14 and bento grids from 10 to 20, micro-interactions are grouped by type, and the guide to SaaS pricing page structures is now in English too.
 - Website package `0.41.0`: Work on the first screen: the first reference now starts about 360 px down a 1440×900 screen, and a section opens with a different work than the home. On phones, the round buttons and search field step aside while you scroll down, and "Add to reference pack" is written out. Chinese lists and search show Chinese titles, the header says "Install the skill", and 22 sites that showed only a logo now show their first screen.
 - Website package `0.42.0`: One size for every work: on the home, in sections, in collections and among related works, each reference now takes the same space, with one picture shape and its name, note and source lined up across the row. No work is enlarged, and every card carries its note. Tall pictures stand whole in their frame, and the others are cropped around what they show.
-- Website package `0.43.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
 
 ## 1.6.0 — 2026-12-30
 
