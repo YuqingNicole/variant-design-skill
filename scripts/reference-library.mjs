@@ -16,7 +16,7 @@ search, get and pack accept --language zh|en and --dir <local library/v1 directo
 Pack input is a JSON object keyed by public id. Each entry has use and avoid strings, an optional why (the reason it fits this task) and optional targets like ["A"].`;
 const requireValue = (ok, why) => { if (!ok) throw new Error(why); };
 const text = value => typeof value === 'string' && value.trim().length > 0;
-const validId = id => typeof id === 'string' && /^[a-zA-Z0-9][\w-]{0,127}$/.test(id) && id !== 'index';
+const validId = id => typeof id === 'string' && /^[a-zA-Z0-9][\w-]{0,127}$/.test(id) && id !== 'index' && id !== 'collections';
 const page = (locale, id) => origin + (locale === 'zh' ? '/zh' : '') + '/inspiration/' + id;
 const object = v => v && typeof v === 'object' && !Array.isArray(v);
 const targetsOK = v => Array.isArray(v) && v.length && new Set(v).size === v.length && v.every(k => ['A','B','C'].includes(k));
@@ -70,6 +70,13 @@ function terms(q) {
     .filter(w => !['a','the','for','to','and','an','of','with','in','my','一个','帮我','设计','工具'].includes(w) || w === normalize(q));
 }
 
+// Who made it, where, and when the library looked. An index saved before these fields existed has none, so nothing is invented.
+function provenance({ publisher, url, checkedAt }) {
+  if (![publisher,url].every(text) || !day(checkedAt) || !URL.canParse(url)) return {};
+  const { protocol, username, password } = new URL(url);
+  return protocol === 'https:' && !username && !password ? { publisher, url, checkedAt } : {};
+}
+
 export function search(index, query, limit = 5, mode = 'hybrid') {
   requireValue(text(query) && query.length <= 300 && Number.isInteger(limit) && limit >= 1 && limit <= 10, 'Use a short query and a limit from 1 to 10');
   requireValue(Array.isArray(index.items), 'Invalid search index');
@@ -89,7 +96,7 @@ export function search(index, query, limit = 5, mode = 'hybrid') {
       const weight = match(title) ? 12 : tags.includes(word) ? 10 : tags.some(match) ? 7 : match(use) ? 6 : match(summary) ? 3 : 0;
       if (weight) { score += (mode==="hybrid" && request.wants.size ? weight*0.55 : weight); matches.push(word); }
     }
-    if (score) results.push({ id:row.id, name:row.name, page:page(index.locale,row.id), application:row.application, summary:row.summary, matches, concepts:semantic.concepts, score });
+    if (score) results.push({ id:row.id, name:row.name, page:page(index.locale,row.id), ...provenance(row), application:row.application, summary:row.summary, matches, concepts:semantic.concepts, score });
   }
   return results.sort((a,b) => b.score-a.score).slice(0,limit).map(({score,...hit}) => hit);
 }

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.8.0 — 2027-01-01
+
+Search results say where each reference comes from, so an agent can tell them apart before opening one.
+
+### Reference library
+- Sources in search results: `reference-library.mjs search` now names who made each work, its original address and the day the library checked it, so an agent can see where a match comes from before opening it.
+
+### Website
+- Website package `0.43.0`: Fuller public reference data: the files under `/library/v1` that the skill searches now give each work's maker, original address and check date in search results, its reviewed tags as codes, the list of collections, and a link to our own reduced copy of its cover. Covers stay their owners' work: they are there to identify a work, with credit, and not for use in projects. Installed versions of the skill keep working.
+
 ## 1.7.0 — 2027-01-01
 
 New pages start from real references, and every one that was used says where it came from.

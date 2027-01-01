@@ -2,6 +2,15 @@
 // Keep code spans identical to the English; scripts/changelog.test.mjs checks both.
 export const changelogZh: Record<string, { title?: string; blocks: string[] }> = {
   Unreleased: { title: '未发布', blocks: [] },
+  '1.8.0': {
+    blocks: [
+      '搜索结果写明每条参考的出处，Agent 打开前就能分清。',
+      '灵感库',
+      '搜索结果带来源：`reference-library.mjs search` 现在写明每件作品是谁做的、原地址和我们核对的日期，Agent 打开之前就能看到出处。',
+      '网站',
+      '网站包 `0.43.0`：公开参考数据更完整：技能搜索用的 `/library/v1` 文件，现在在搜索结果里写明每件作品的作者、原地址和核对日期，并提供核对过的标签代码、合集清单，以及我们自己那份缩小封面的链接。封面仍属于作者，只用来认出作品，使用时要注明作者，不能放进项目。已安装的各版技能照常可用。',
+    ],
+  },
   '1.7.0': {
     blocks: [
       '新页面会先参考真实的作品，用到的每一条都写明出处。',
