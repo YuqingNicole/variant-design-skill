@@ -2032,5 +2032,16 @@
     "width": 1200,
     "height": 630,
     "fetchedAt": "2027-01-01"
+  },
+  "new-life": {
+    "title": "LIFE Magazine",
+    "description": "Documenting the world since 1936. New issue on shelves 11.23.26.",
+    "lang": "en-US",
+    "fetchedAt": "2026-12-31",
+    "width": 1280,
+    "height": 800,
+    "image": "/covers/new-life-1d406b75",
+    "capture": "2027-01-01",
+    "source": "https://framerusercontent.com/images/lTSIfq6DKxUTAzXBe2cMgUgw4uw.jpg"
   }
 }
