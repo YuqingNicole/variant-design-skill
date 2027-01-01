@@ -1,6 +1,6 @@
 # Submission intake and reviewed references
 
-The form at `/submit` prepares a draft in the browser. It does not store it, call a model, or post an issue. The author copies the generated body into GitHub and submits it. Authors can supply an HTTPS image/video URL they host, or upload a local file in GitHub's issue editor and use its generated URL. Video needs a static poster. The site loads the reviewed URL directly; it does not copy submitted media into Git or Blob.
+The form at `/submit` prepares a draft in the browser. It asks one question at a time and keeps the unfinished answers in that browser only (`variant-submission-draft`), until the author goes to GitHub or clears them. It does not upload them, call a model, or post an issue. The review screen copies the generated body and opens GitHub, where the author pastes and submits it. Authors can supply an HTTPS image/video URL they host, or upload a local file in GitHub's issue editor and use its generated URL. Video needs a static poster. The site loads the reviewed URL directly; it does not copy submitted media into Git or Blob.
 
 Permission covers this site's inspiration feed and detail pages. It does not grant download, reuse, MCP, redistribution or commercial-use rights. A checkbox is a declaration to review, not proof of authorship. Verify the source, authority and scope before admitting any record. Never use synthetic test permission as a real submission.
 
@@ -60,4 +60,4 @@ Each registry write takes a lock shared only by cooperating CLI writers, preserv
 
 ## Tests
 
-`website/scripts/submissions.test.mjs` exercises real admission/withdrawal, backup, drift/lock/symlink refusals and prerender/index behavior. `tests/submission.spec.mjs` uses the production form plus a separate copied app with synthetic records and self-generated media; it never inserts fake permissions into the real registry or posts a GitHub issue.
+`website/scripts/submissions.test.mjs` exercises real admission/withdrawal, backup, drift/lock/symlink refusals and prerender/index behavior. `website/scripts/submission-flow.test.mjs` covers the order of the questions, suggestions from a pasted link and the kept draft. `tests/submission.spec.mjs` uses the production form plus a separate copied app with synthetic records and self-generated media; it never inserts fake permissions into the real registry or posts a GitHub issue.

@@ -1,0 +1,98 @@
+@layer page {
+/* /submit: one question per screen (docs/design-system.md §12.37). Loaded with the page's own chunk, so no other page carries it.
+   The question is the page's headline, the answer a large line of ink on the paper, and every screen starts at the same height, so the eye stays put. */
+.submit-page .sf{position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 88px);padding-bottom:var(--space-6);scroll-margin-top:0}
+.submit-page .sf :is(p,h1,h2,h3,dl,dd,ol){margin:0}
+.sf-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:52px;font-size:13px;color:var(--site-muted)}
+.sf-top a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;text-underline-offset:4px;text-decoration-thickness:1px}
+.sf-progress,.sf-progress>i{position:absolute;inset:auto 0 0;height:1px;background:var(--site-line)}
+.sf-progress>i{height:1.5px;background:var(--site-ink);transform-origin:left;transition:scale var(--dur-slow) var(--ease-out)}
+.sf-quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sf form{flex:1}
+.sf-screen{box-sizing:border-box;max-width:760px;padding-top:clamp(var(--space-6),14svh,136px)}
+.sf[data-step=review] .sf-screen{max-width:none;padding-top:var(--space-7)}
+.submit-page .sf :is(h1,h2){max-width:20em;font-size:var(--type-section-size);line-height:1.18;text-wrap:balance;outline:none}
+.submit-page .sf h1+.sf-lead{margin-top:var(--space-5)}
+.submit-page .sf .sf-lead{max-width:60ch;margin-top:var(--space-4);font-size:16px;line-height:var(--type-intro-lh);color:var(--site-ink)}
+.submit-page .sf .sf-help{max-width:60ch;margin-top:var(--space-4);font-size:16px;line-height:1.6;color:var(--site-muted)}
+.submit-page .sf .sf-help a{text-underline-offset:4px;text-decoration-thickness:1px}
+.submit-page .sf .sf-privacy{margin-top:var(--space-7);font-size:13px}
+.sf-control{margin-top:var(--space-6)}
+/* One line under the answer, which turns to solid ink with the focus: the field's own focus mark. */
+.submit-page .sf .sf-input{display:block;box-sizing:border-box;width:100%;min-height:60px;padding:10px 0;border:0;border-radius:0;border-bottom:1px solid var(--site-muted);background:none;color:var(--site-ink);font:inherit;font-size:24px;line-height:1.5;appearance:none;outline:none;box-shadow:none}
+.submit-page .sf .sf-input:focus{border-bottom-color:var(--site-ink);box-shadow:0 1px 0 var(--site-ink)}
+.submit-page .sf textarea.sf-input{field-sizing:content;max-height:40svh;resize:none}
+.sf-input::placeholder{color:var(--site-muted);opacity:.7}
+.submit-page .sf input[type=date]{width:auto;min-width:220px}
+.sf-choices{display:grid;gap:12px;max-width:480px}
+.sf-choice{position:relative;display:flex;align-items:center;gap:var(--space-2);min-height:60px;box-sizing:border-box;padding:12px 20px;border:1px solid var(--site-line);border-radius:var(--radius-control);font-size:16px;color:var(--site-ink);transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.sf-choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sf-choice:has(:checked){border-color:var(--site-ink);background:var(--site-surface);box-shadow:inset 0 0 0 .5px var(--site-ink)}
+.sf-choices .sf-choice:has(:checked)::after{content:"";width:11px;height:6px;margin:-4px 4px 0 auto;border:solid var(--site-ink);border-width:0 0 1.5px 1.5px;rotate:-45deg}
+.sf-choice:has(:focus-visible){outline:2px solid var(--site-ink);outline-offset:2px}
+@media(hover:hover){.sf-choice:hover{border-color:var(--site-ink)}}
+.sf-grant{align-items:flex-start;max-width:640px;padding-block:20px;line-height:1.6}
+.sf-grant input{flex:none;width:24px;height:24px;margin:1px 0;accent-color:var(--site-ink);outline:none!important}
+.submit-page .sf kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;box-sizing:border-box;padding:0 6px;border:1px solid var(--site-line);border-radius:4px;font:13px/1 var(--font-serif);color:var(--site-muted)}
+.submit-page .sf .sf-found{min-height:1.6em;margin-top:12px;font-size:13px;line-height:1.6;color:var(--site-muted);overflow-wrap:anywhere}
+.submit-page .sf .sf-found:empty{min-height:0;margin:0}
+.submit-page .sf .sf-error{max-width:60ch;margin-top:var(--space-4);padding-left:14px;border-left:2px solid var(--site-ink);font-size:16px;line-height:1.6;color:var(--site-ink)}
+.sf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:var(--space-6)}
+.submit-page .sf .sf-go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1.5px solid var(--site-ink);border-radius:999px;background:var(--site-ink);color:var(--site-paper);font-size:16px;font-weight:500;text-decoration:none}
+.submit-page .sf .sf-go:disabled{opacity:.5;cursor:wait}
+@media(hover:hover){.submit-page .sf .sf-go:not(:disabled):hover{background:transparent;color:var(--site-ink)}}
+.submit-page .sf .sf-text{min-height:44px;padding:0;border:0;background:none;color:var(--site-ink);font-size:16px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.submit-page .sf .sf-today{margin-top:12px}
+.submit-page .sf :is(a,button,summary,.sf-body):focus-visible{outline:2px solid var(--site-ink);outline-offset:3px}
+.sf-hint{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--site-muted)}
+.submit-page .sf .sf-keys{margin-top:var(--space-4)}
+
+/* The review: every answer with its name and its own way back. */
+.submit-page .sf section{margin-top:var(--space-7)}
+.submit-page .sf h3{font-size:24px;font-weight:400;line-height:1.2}
+.sf dl{margin-top:var(--space-4)!important;border-bottom:1px solid var(--site-line)}
+.sf dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr) auto;gap:4px var(--space-4);align-items:baseline;padding:10px 0;border-top:1px solid var(--site-line)}
+.sf dt{font-size:13px;color:var(--site-muted)}.sf dd{font-size:16px;line-height:1.6;color:var(--site-ink);white-space:pre-line;overflow-wrap:anywhere}
+.sf dd small{display:block;max-width:60ch;font-size:13px;color:var(--site-muted)}
+.sf-extra{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:var(--space-3)}
+.submit-page .sf .sf-extra+.sf-help{margin-top:0;font-size:13px}
+.sf-media{display:block;max-width:100%;height:auto;max-height:500px;margin-top:20px}
+.sf-text-fold{margin-top:var(--space-2)}.sf-text-fold summary{display:flex;align-items:center;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;list-style:none}.sf-text-fold summary::-webkit-details-marker{display:none}
+.sf-label{display:block;margin-top:var(--space-2);font-size:13px;color:var(--site-muted)}
+.submit-page .sf .sf-body{display:block;box-sizing:border-box;width:100%;margin:8px 0 var(--space-3);padding:var(--space-2);border:0;border-radius:var(--radius-control);background:var(--site-surface);color:var(--site-ink);font:13px/1.6 var(--font-mono);resize:vertical}
+.submit-page .sf[data-step=done] h3{margin-top:var(--space-7)}
+.sf-then{max-width:60ch;padding-left:1.4em;color:var(--site-ink);font-size:16px;line-height:1.7}.sf-then li{margin-top:var(--space-1);padding-left:4px}
+
+/* Forward, the answered question goes up and the next one follows it from below; going back turns that round. */
+.sf-leaving{position:absolute;left:0;right:0;pointer-events:none;animation:sf-out var(--dur-fast) var(--ease-out) forwards}
+.sf[data-back] .sf-screen:not(.sf-leaving){animation:sf-in var(--dur-slow) var(--ease-out) 60ms backwards}
+.sf{--sf-way:1}.sf[data-back=true]{--sf-way:-1}
+@keyframes sf-in{from{opacity:0;translate:0 calc(var(--sf-way)*40px)}}
+@keyframes sf-out{to{opacity:0;translate:0 calc(var(--sf-way)*-28px)}}
+@media(prefers-reduced-motion:reduce){.submit-page .sf .sf-screen{animation:none!important}}
+
+/* Under the first screen: what we accept beside the rules, folded. */
+.submit-page .content-reading{margin-top:var(--space-6)}
+html body .submit-page .content-reading>section>h2{margin:0 0 var(--space-4);font-size:24px;font-weight:400;line-height:1.2;scroll-margin-top:var(--space-4)}
+html body .submit-page .submit-sources{padding:0}
+html body .submit-page .submit-sources li{padding:var(--space-2) 0;margin:0;border-top:1px solid var(--site-line);list-style:none}
+@media(min-width:1001px){
+ html body .submit-page .content-reading{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px}
+ html body .submit-page .content-reading>*{max-width:none}
+}
+@media(hover:none),(pointer:coarse){.sf-hint,.submit-page .sf .sf-choices kbd{display:none}}
+@media(max-width:650px){
+ .submit-page .sf{min-height:calc(100svh - 72px)}
+ .sf-screen,.sf[data-step=review] .sf-screen{padding-top:var(--space-6)}
+ .submit-page .sf .sf-input{font-size:20px}
+ .sf-control{margin-top:var(--space-5)}
+ .sf-place span{display:none}
+ /* Close under the field, so both stay above the on-screen keyboard, and wide enough for a thumb. */
+ .sf-actions{margin-top:var(--space-5)}
+ .submit-page .sf .sf-go{flex:1 1 200px;min-height:52px}
+ .sf-actions .sf-text{min-width:64px}
+ .sf dl>div{grid-template-columns:minmax(0,1fr) auto}.sf dl dd{grid-column:1;grid-row:2}.sf dl .sf-text{grid-column:2;grid-row:1/3;align-self:center}
+ html body .submit-page .content-reading>section>h2{margin-top:var(--space-5)}
+ .submit-page .sf .sf-body{font-size:16px}
+}
+}
