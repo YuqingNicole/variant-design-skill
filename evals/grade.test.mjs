@@ -126,7 +126,7 @@ test('skill reading counts the files an agent asked for, through relative paths 
   fs.writeFileSync(linked, fs.readFileSync(transcript, 'utf8') + '\n' + JSON.stringify({ text: `open file://${fs.realpathSync(dir)}/.claude/skills/variant-design/x.html` }));
   assert.deepEqual(skillCopies(linked, dir).other, []);
   // So is a shell pattern that spells this project; a pattern for some other folder is not.
-  const globbed = transcript + '.glob', root = fs.realpathSync(dir), pattern = `${path.dirname(path.dirname(root))}/*/${path.basename(root).slice(0, -2)}*/.claude/skills/variant-design`;
+  const globbed = transcript + '.glob', root = fs.realpathSync(dir), pattern = path.join(path.dirname(path.dirname(root)), '*', `${path.basename(root).slice(0, -2)}*`, '.claude/skills/variant-design');
   fs.writeFileSync(globbed, tool('Bash', { command: `cat ${pattern}/SKILL.md; cat /Users/*/.claude/skills/variant-design/SKILL.md` }));
   assert.deepEqual(skillCopies(globbed, dir), { project: 1, other: ['/Users/*/.claude/skills/variant-design'] });
   fs.appendFileSync(transcript, '\n' + tool('Bash', { command: 'cd .claude/skills/variant-design && cat SKILL.md skills/variant-generate/ROUTE.md' }) + '\n' + tool('Write', { file_path: 'brief.json', content: 'see references/workflow/never-read.md' }));
