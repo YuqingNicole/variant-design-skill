@@ -998,16 +998,16 @@ test('the animation-tool guide serves our own clips with posters, prerendered an
   expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.05);
 });
 
-test('the submissions page says what it accepts, then has the form, then the rules, folded; on a wide screen both sit beside the form', async ({ page }) => {
+test('the submissions page fills the first screen with the form, then says what it accepts beside the rules, folded', async ({ page }) => {
   for (const [route, accept, rules, width] of [['/zh/submit', '我们收录什么', '规则', 390], ['/submit', 'What we accept', 'Rules', 1440]]) {
     await page.setViewportSize({ width, height: 900 }); await page.goto(route); await hydrated(page);
-    await expect(page.locator('.content-reading h2')).toHaveText([accept, /./, rules]);
-    const [sources, form, help] = await page.evaluate(() => ['.submit-sources', '.submission-intake', '.submit-rules'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, bottom: r.bottom }; }));
-    expect(await page.evaluate(() => !!(document.querySelector('.submit-sources').compareDocumentPosition(document.querySelector('.submission-intake')) & Node.DOCUMENT_POSITION_FOLLOWING)), route).toBe(true);
-    expect(help.top, route).toBeGreaterThan(sources.bottom);
-    if (width === 390) expect([form.top > sources.bottom, help.top > form.bottom], route).toEqual([true, true]);
-    else { expect([sources.left, help.left].every(x => x > form.right), route).toBe(true); expect(help.bottom, route).toBeLessThan(form.bottom); }
+    await expect(page.locator('.content-reading h2')).toHaveText([accept, rules]);
+    const [form, start, sources, help] = await page.evaluate(() => ['.sf', '.sf-go', '.submit-sources', '.submit-rules'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, bottom: r.bottom }; }));
+    expect(start.bottom, route).toBeLessThan(600); expect(form.bottom, route).toBeGreaterThan(840); expect(sources.top, route).toBeGreaterThan(form.bottom);
+    if (width === 390) expect(help.top, route).toBeGreaterThan(sources.bottom);
+    else expect(help.left, route).toBeGreaterThan(sources.right);
     await expect(page.locator('.submit-rules details')).toHaveCount(4); await expect(page.locator('.submit-rules details[open]')).toHaveCount(0);
+    await page.locator('.sf-top a[href="#rules"]').click(); await expect(page.locator('#rules')).toBeInViewport();
     await page.locator('.submit-rules summary').last().click(); await expect(page.locator('.submit-rules details').last().locator('li').first()).toBeVisible();
     await expect(page.locator('.site-footer-cta')).toBeHidden();
   }
@@ -1248,7 +1248,7 @@ test('design videos sit under Inspiration, keep the full wordmark on phones and 
 test('content shares the heading\'s left edge and two-tone headings use the palette grey', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/zh/submit');
-  const [h1, form] = await page.evaluate(() => [document.querySelector('h1'), document.querySelector('.submission-intake')].map(e => Math.round(e.getBoundingClientRect().left)));
+  const [h1, form] = await page.evaluate(() => [document.querySelector('h1'), document.querySelector('.sf-go')].map(e => Math.round(e.getBoundingClientRect().left)));
   expect(form).toBe(h1);
   for (const [route, selector] of [['/zh/pricing', '.pricing-hero h1 em'], ['/zh/about', '.paper-hero h1 span']]) {
     // React replaces the prerendered heading on load; a style read on the old node comes back empty, so wait for the hand-over.
