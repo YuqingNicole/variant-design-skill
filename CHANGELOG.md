@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Website
+- Website package `0.45.0`: A weekly issue on the home: the home now opens with an issue number, its dates and six picks from the last three weeks of additions, each with why we picked it. All works follows, led by the strongest and most varied references, and its tabs no longer show counts. The sponsor place moved from the sixth card to after the first batch. The issue updates itself when new references are published. On tablets and at 200% zoom, the introduction keeps its full width and the tabs are no longer cut off.
+
 ## 1.10.0 — 2027-01-01
 
 A, B and C each change something different, and say what.

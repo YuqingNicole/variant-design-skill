@@ -11,7 +11,7 @@
 // The SSR build has the whole library from the start, so the prerendered HTML is complete. scripts/inspiration-split.mjs serves all of it
 // from inspiration-data.ts.
 import type { inspirationItems as links, inspirationTopics as topicList } from './inspiration-data';
-import { index as ssrIndex, loadIndex as importIndex, all as libraryTotal, topics } from 'virtual:inspiration/home';
+import { index as ssrIndex, loadIndex as importIndex, all as libraryTotal, topics, fronts } from 'virtual:inspiration/home';
 import * as initial from 'virtual:inspiration/initial';
 import { loadCards } from 'virtual:inspiration/cards';
 import { libraryFile, NoFile } from './library-files';
@@ -45,7 +45,12 @@ export const withdrawnReferences=registry.filter((r):r is Withdrawn=>r.status===
 const withIndex=(index:Row[])=>{const ids=new Set(index.map(r=>r.id));for(const r of registry){if(ids.has(r.id))throw new Error(`Reference id already exists: ${r.id}`);ids.add(r.id)}return [...index,...authorizedReferences]};
 // A feed page's first render without the index: its first batch's rows in order, how many references the page lists, how many each tab
 // holds and, in a section with types, each type.
-export type Summary={first:Row[];total:number;counts:Record<string,number>;types?:Record<string,number>};
+export type Summary={first:Row[];total:number;counts:Record<string,number>;types?:Record<string,number>;front?:Front};
+// What the home shows before its grid (scripts/home-front.mjs).
+// `ids` are the issue's picks and `lead` the works that start the grid; `from` and `to` are the days its picks come from, `note` the owner's line.
+export type Front={ids:string[];lead:string[];no:number;from:string;to:string;note?:string};
+let homeFront:Front|undefined;
+export const frontOf=(locale:Locale)=>fronts?.[locale]??homeFront;
 export let summary:Summary={first:[],total:0,counts:{}};
 // The public index as it arrived; `extend` puts the owner's Videos rows back among it while they are here (videos-part.ts).
 let publicIndex:Row[]=[],extend=(index:Row[])=>index;
@@ -77,7 +82,7 @@ const pageLocale=()=>parseLocale(location.pathname).locale;
 // A feed page's first batch, fetched once; main.tsx starts it beside the page's script so it is not a second round trip.
 // Without the index, the batch brings the page's rows and summary first; a failed fetch falls back to the index.
 const firstBatches=new Map<string,Promise<void>>();
-export const useCards=(locale:Locale,view='')=>{const key=`${locale}/${view}`;let p=firstBatches.get(key);if(!p){p=loadCards(locale,view).then(part=>{if(!part)return loadIndex();const s=part.summary;if(s&&!ready){summary=s;references=[...s.first,...authorizedReferences];listed()}takeCards(part as unknown as Parameters<typeof takeCards>[0]);told()}).catch(()=>{firstBatches.delete(key);return loadIndex().catch(()=>{})});firstBatches.set(key,p)}return p};
+export const useCards=(locale:Locale,view='')=>{const key=`${locale}/${view}`;let p=firstBatches.get(key);if(!p){p=loadCards(locale,view).then(part=>{if(!part)return loadIndex();const s=part.summary;homeFront=s?.front??homeFront;if(s&&!ready){summary=s;references=[...s.first,...authorizedReferences];listed()}takeCards(part as unknown as Parameters<typeof takeCards>[0]);told()}).catch(()=>{firstBatches.delete(key);return loadIndex().catch(()=>{})});firstBatches.set(key,p)}return p};
 // Pictures for a page that draws works it carries itself (CollectionsIndex.tsx); a loaded record's own are never replaced.
 export const lendPictures=(part:{previews:Record<string,Preview>;media:Record<string,XMedia>})=>{for(const [id,p] of Object.entries(part.previews))previews[id]??=p;for(const [id,m] of Object.entries(part.media))media[id]??=m};
 export const previewOf=(id:string):Preview|undefined=>previews[id];

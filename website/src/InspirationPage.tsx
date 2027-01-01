@@ -16,7 +16,7 @@ import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
 import { titleOf } from './title';
-import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
+import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, frontOf, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
 import { sorted } from './feed-view';
 import { AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
 import './content-pages.css';
@@ -28,7 +28,7 @@ import { showCases } from './case-visibility';
 import { packKey, parsePack, mergePacks, createPackWriter, type Pack } from './pack';
 import { parseFilters, serializeFilters } from './filter-url';
 import { cardFocus, cardNote, cardPost, coverAlt } from './card-text';
-import { pageSize, pageSlots, perPage, withSponsor } from './feed-groups';
+import { pageSize, pageSlots, perPage, withSponsor, homeOrder } from './feed-groups';
 import { HomeSponsor, useSponsorDay } from './HomeSponsor';
 import { sponsoredNow } from './sponsor-slots';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
@@ -80,8 +80,10 @@ const m={collections:{zh:'设计合集',en:'Design collections'},withdrawnPack:{
  checked:{zh:'公开来源核对：2026-10-07；SaaS 首页专题复核：2026-10-29；初创公司首页专题核对：2026-11-01',en:'Public sources checked: 2026-10-07; SaaS homepages topic rechecked: 2026-10-29; startup homepages topic checked: 2026-11-01'},
  unknownDesignerField:{zh:'设计者',en:'designer'},unknownMobile:{zh:'手机端表现',en:'mobile behavior'},unknownRights:{zh:'链接以外的使用权限',en:'rights beyond linking'},listJoin:{zh:'、',en:', '},
  intro:{zh:'精选网站、界面和动效作品，每条附出处和我们的笔记。',en:'Curated websites, interfaces and motion work, each with its source and our notes.'},
+ why:{zh:'为什么选它：',en:'Why: '},allWorks:{zh:'全部作品',en:'All works'},
  pages:{zh:'分页',en:'Pages'},pagePrev:{zh:'上一页',en:'Previous page'},pageNext:{zh:'下一页',en:'Next page'}} satisfies Record<string,Localized>;
 const f={
+ issue:{zh:(n:number)=>`第 ${n} 期`,en:(n:number)=>`Issue ${n}`},
  docTitle:{zh:'Variant Design — AI 时代最好的设计灵感',en:'Variant Design — The best design inspiration in the AI era'},
  pageDescription:{zh:(n:number)=>`精选网站、界面和动效作品，每条都附出处和我们写的笔记：研究什么、用在哪里。目前 ${n} 条。`,en:(n:number)=>`Curated websites, interfaces and motion work, each with its source and our own notes on what to study and where to use it. ${n} so far.`},
  topicNote:{zh:(at:string)=>`链接于 ${at} 复查可访问；研究笔记的观察日期见各条。`,en:(at:string)=>`Links rechecked as reachable on ${at}; each note shows its own observation date.`},
@@ -120,13 +122,14 @@ export function AnalysisCard({item,locale,embedded=false,feed=false}:{item:Drawn
 export const creditOf=(item:Drawn,locale:Locale)=>{const authorized=permissionOf(item),post=postOf(item)??threadOf(item),yt=youtubeOf(item),video=platformOf(item),shot=portfolioOf(item);
  return authorized?authorized.credit.name:post?`@${post.handle}`:yt?yt.channel:video?`${video.channel} · ${t(platformName(video),locale)}`:shot?`${shot.maker} · ${t(portfolioName(shot),locale)}`:hostOf(item.url)};
 // The words under a picture, the same in every list of works: the name, the first sentence of our note, then one line of source.
-export function CardText({item,locale,note=true,avatar,children}:{item:Drawn;locale:Locale;note?:boolean;avatar?:ReactNode;children?:ReactNode}){
- return <span className="work-text"><b>{titleOf(item,locale)}</b>{note&&<span className="work-note">{cardNote(t(item.focus,locale))}</span>}<small>{avatar}<span>{creditOf(item,locale)}{children}</span></small></span>}
+export function CardText({item,locale,note=true,why=false,avatar,children}:{item:Drawn;locale:Locale;note?:boolean;why?:boolean;avatar?:ReactNode;children?:ReactNode}){
+ return <span className="work-text"><b>{titleOf(item,locale)}</b>{note&&<span className="work-note">{why&&<i>{t(m.why,locale)}</i>}{cardNote(t(item.focus,locale))}</span>}<small>{avatar}<span>{creditOf(item,locale)}{children}</span></small></span>}
 // A search result whose card is still on its way: its name and section, in the place its card will take. The same elements as the card's,
 // so a link in focus keeps it when the card fills in.
 const waitingCard=(item:Row,locale:Locale,onOpen:()=>void)=><li key={item.id} className="insp-card" aria-busy="true"><a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,locale)} data-id={item.id} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onOpen()}}>
  <AnalysisCard item={item as Drawn} locale={locale} feed/><span className="work-text"><b>{titleOf(item,locale)}</b><span className="work-note"/><small><span>{t(sectionById(sectionOf(item))!.name,locale)}</span></small></span></a></li>;
 export const Icon=({d}:{d:string})=><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
+const dayOf=(iso:string,l:Locale)=>new Intl.DateTimeFormat(locales[l].htmlLang,{month:l==='zh'?'long':'short',day:'numeric',timeZone:'UTC'}).format(new Date(iso));
 const chosenCount=(n:number)=>({zh:`已选 ${n} 个`,en:`(${n} chosen)`});
 export const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5',filter:'M2.5 4h11M4.5 8h7M6.5 12h3'};
 // The sorts the address can name; anything else is the default, Curated. `added` (Recently added) was the default until 2026-12-04.
@@ -258,8 +261,10 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Cards render from records or first-page cards; the rows on screen with neither ask for their batch, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
  const counted=waiting?0:pending&&matches.length===rows.length?section?count(section):total:results.length;
- // The default home keeps one place for the sponsor card (`null`); a section, topic, filter, search or chosen sort has none.
- const places:(Row|null)[]=!page&&sort==='default'&&!section&&!activeTopic&&!filters.length&&!typed?withSponsor(results):results,filled=counted+places.length-results.length;
+ // The default home opens with an issue (reference-library.ts `frontOf`): its picks stand above the grid, which does not repeat them.
+ const home=!page&&!section,atHome=home&&sort==='default'&&!activeTopic&&!filters.length&&!typed,front=atHome?frontOf(language):undefined,ordered=homeOrder(results,front),grid=front?ordered.filter(r=>!front.ids.includes(r.id)):ordered;
+ // It also keeps one place for the sponsor card (`null`); a section, topic, filter, search or chosen sort has neither.
+ const places:(Row|null)[]=atHome?withSponsor(grid):grid,filled=counted-(ordered.length-grid.length)+(atHome?1:0);
  const pages=Math.max(1,Math.ceil(filled/perPage)),pageAt=waiting?pageNo:Math.min(pageNo,pages),pageResults=places.slice((pageAt-1)*perPage,pageAt*perPage);
  const pageLength=pending?Math.max(0,Math.min(perPage,filled-(pageAt-1)*perPage)):pageResults.length;
  const shown=pageResults.slice(0,visible);
@@ -325,8 +330,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const stepNow=useRef(step);stepNow.current=step;
  function step(by:number){const current=requestedOpen.current;if(!current)return;
   // Without the index, the reference's own file names its neighbours in the feed it was opened from; a view past the default waits for the index.
-  if(pending){const near=pastDefault?undefined:fileOf(current.id)?.near[section];if(near){show(near[by<0?0:1],current.mode);return}void loadIndex().then(()=>stepNow.current(by),()=>{});return}
-  const list=results.some(r=>r.id===current.id)?results:rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
+  const near=pastDefault?undefined:fileOf(current.id)?.near[section];if(near){show(near[by<0?0:1],current.mode);return}
+  if(pending){void loadIndex().then(()=>stepNow.current(by),()=>{});return}
+  const list=ordered.some(r=>r.id===current.id)?ordered:rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
   // The one after it, so a reader going through the works seldom waits.
   void ensure([list[(at+2*by+2*list.length)%list.length].id])}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
@@ -371,6 +377,8 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const feedMounted=open?.mode!=='page';
  useEffect(()=>{const el=moreRef.current;if(!el||!allShown||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&visible<pageLength)setVisible(v=>v+pageSize)},{rootMargin:'0px 0px 600px 0px'});io.observe(el);return()=>io.disconnect()},[visible,pageLength,allShown,feedMounted]);
  // Independent filter changes must apply immediately; the shared animation queue keeps only its latest update.
+ // Leaving the default view takes the block above the grid away, so the results start at the top.
+ const wasHome=useRef(atHome);useEffect(()=>{if(wasHome.current&&!atHome)scrollTo({top:0,behavior:'instant'});wasHome.current=atHome},[atHome]);
  const filter=(update:()=>void)=>{update();setVisible(pageSize);setPageNo(1);settle(gridRef.current)};
  // A page is its own history entry, so Back returns to the page before; the URL effect above keeps the other filters.
  const goToPage=(n:number)=>{pageFocus.current=true;const url=new URL(location.href);if(n>1)url.searchParams.set('page',String(n));else url.searchParams.delete('page');history.pushState(history.state,'',url.pathname+url.search+url.hash);scrollTo({top:0,behavior:'instant'});setVisible(pageSize);setPageNo(n);settle(gridRef.current)};
@@ -398,14 +406,31 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // Phones move the links there too; both copies of the links are in the HTML and CSS shows one per width.
  const pageLinkItems=<>{section&&!page&&<a href={localePath('/collections',language)}>{l('collections')}</a>}{showCases&&!page&&<a href={localePath('/cases',language)}>{l('casesEntry')}</a>}<a href={localePath('/submit',language)}>{l('submissions')}</a></>;
  const rightsItems=<>{l('rights')} <a href={localePath('/submit',language)+'#display'}>{l('rightsMore')}</a></>;
+ const showIssue=front&&pageAt===1;
+ const card=(item:typeof cards[number],why=false)=>{if(!item)return <HomeSponsor key="sponsor" language={language}/>;if('waits' in item)return waitingCard(item,language,()=>show(item.id,'modal'));const media=mediaFor(item),post=postOf(item),authorized=permissionOf(item),name=titleOf(item,language),paid=sponsoredNow(item,day),kind=typeNameOf(item);
+    const marks=[paid&&l('sponsored'),aiMade(item)&&'AI'].filter(Boolean).join(' · ');
+    return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${item===wide?' is-sponsored':''}`} style={cropOf(item)} data-added-at={item.addedAt}>
+    <a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${paid?` · ${l('sponsored')}`:''}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+     <ReferenceCover item={item} locale={language} feed={!page} first={item.id===(showIssue?front.ids[0]:cards[0]?.id)}/>{marks&&<span className="insp-card-ai" aria-hidden="true">{marks}</span>}
+     <CardText item={item} locale={language} why={why} note={!page} avatar={media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="20" height="20" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}>
+      {!section&&<span className="insp-card-in"> · {t(sectionById(sectionOf(item))!.name,language)}</span>}{authorized&&` · ${rightsLabel(item,language)}`}{kind&&<span className="insp-card-kind"> · {t(kind,language)}</span>}
+      {!page&&<span className="insp-visually-hidden">{[paid?l('sponsored'):'',authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).map(v=>` · ${v}`)}</span>}</CardText>
+    </a>
+    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${name}`}><Icon d={icons.save}/></button>}
+    <a className="insp-card-out" href={item.url} target="_blank" rel={paid?'sponsored noreferrer':'noreferrer'} aria-label={`${l(post?'openOnX':'openSource')}：${name}`}><Icon d={icons.out}/></a>
+   </li>};
  if(withdrawn)return <WithdrawnReferencePage record={withdrawn}/>;
  if(open?.mode==='page'&&openItem)return <main className={`content-page inspiration-page${page?' insp-videos-page':''}`}>{header}<div className="site-shell insp-page-detail">{detailView(openItem,true)}{tail}</div><SiteFooter language={language}/></main>;
  return <main className={`content-page inspiration-page${page?' insp-videos-page':''}`}>{header}
   <header className="site-shell insp-head">
    <div className="insp-title"><h1>{sectionInfo?t(sectionInfo.title,language):marked(l('title'),l('titleMark'),language)}</h1>{!page&&<><p>{sectionInfo?t(sectionInfo.intro,language):l('intro')}</p><p className="insp-links">{pageLinkItems}</p></>}</div>
   </header>
+  {showIssue&&<><section className="site-shell home-issue" aria-labelledby="home-issue">
+   <div className="home-issue-head"><h2 id="home-issue">{fl('issue')(front.no)}</h2><p>{dayOf(front.from,language)} – {dayOf(front.to,language)}</p>{front.note&&<p>{front.note}</p>}</div>
+   <ul className="inspiration-grid work-grid insp-feed home-picks">{front.ids.flatMap(id=>cardOf(id)??[]).map(item=>card(item,true))}</ul></section>
+   <h2 className="site-shell home-all">{l('allWorks')}</h2></>}
   <div className="insp-bar"><div className="site-shell">
-   {page?typeRow:<nav className="insp-pills" aria-label={l('refType')} ref={pillsRef}>{[{id:'',name:{zh:'全部',en:'All'}},...tabs].map(c=><a key={c.id||'all'} href={localePath(sectionPath(c.id),language)} aria-current={section===c.id?'page':undefined} onPointerEnter={prefetch} onFocus={prefetch} onTouchStart={prefetch}>{t(c.name,language)} <small aria-hidden="true">{c.id?count(c.id):total}</small></a>)}</nav>}
+   {page?typeRow:<nav className="insp-pills" aria-label={l('refType')} ref={pillsRef}>{[{id:'',name:{zh:'全部',en:'All'}},...tabs].map(c=><a key={c.id||'all'} href={localePath(sectionPath(c.id),language)} aria-current={section===c.id?'page':undefined} onPointerEnter={prefetch} onFocus={prefetch} onTouchStart={prefetch}>{t(c.name,language)}{!home&&<> <small aria-hidden="true">{c.id?count(c.id):total}</small></>}</a>)}</nav>}
    
    <label className="insp-search"><Icon d={icons.search}/><span className="insp-visually-hidden">{l('search')}</span><input ref={searchRef} type="search" value={query} onFocus={()=>void loadFinder(language).catch(()=>{})} onChange={e=>{setQuery(e.target.value);if(!e.target.value.trim())setGlobalScope(false);setVisible(pageSize);setPageNo(1)}} placeholder={l('searchHint')}/></label>
    <select ref={sortRef} aria-label={l('sort')} value={sort} onChange={e=>{const v=e.target.value;filter(()=>setSort(v))}}>{sortOptions}</select>
@@ -424,18 +449,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    {!page&&!waiting&&countLine}
    {waiting&&(searchFailed||pending&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}
-   <ul ref={gridRef} className={`inspiration-grid work-grid insp-feed${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':''}`}>{cards.map(item=>{if(!item)return <HomeSponsor key="sponsor" language={language}/>;if('waits' in item)return waitingCard(item,language,()=>show(item.id,'modal'));const media=mediaFor(item),post=postOf(item),authorized=permissionOf(item),name=titleOf(item,language),paid=sponsoredNow(item,day),kind=typeNameOf(item);
-    const marks=[paid&&l('sponsored'),aiMade(item)&&'AI'].filter(Boolean).join(' · ');
-    return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${item===wide?' is-sponsored':''}`} style={cropOf(item)} data-added-at={item.addedAt}>
-    <a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${paid?` · ${l('sponsored')}`:''}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
-     <ReferenceCover item={item} locale={language} feed={!page} first={item===cards[0]}/>{marks&&<span className="insp-card-ai" aria-hidden="true">{marks}</span>}
-     <CardText item={item} locale={language} note={!page} avatar={media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="20" height="20" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}>
-      {!section&&<span className="insp-card-in"> · {t(sectionById(sectionOf(item))!.name,language)}</span>}{authorized&&` · ${rightsLabel(item,language)}`}{kind&&<span className="insp-card-kind"> · {t(kind,language)}</span>}
-      {!page&&<span className="insp-visually-hidden">{[paid?l('sponsored'):'',authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).map(v=>` · ${v}`)}</span>}</CardText>
-    </a>
-    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${name}`}><Icon d={icons.save}/></button>}
-    <a className="insp-card-out" href={item.url} target="_blank" rel={paid?'sponsored noreferrer':'noreferrer'} aria-label={`${l(post?'openOnX':'openSource')}：${name}`}><Icon d={icons.out}/></a>
-   </li>})}</ul>
+   <ul ref={gridRef} className={`inspiration-grid work-grid insp-feed${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':''}`}>{cards.map(item=>card(item))}</ul>
    {!waiting&&missing&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
     :missing&&page?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}
    {waitingNotes&&(searchFailed?<div className="insp-state" role="alert"><p>{t(screen.notesFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.notes,language)}</p>)}

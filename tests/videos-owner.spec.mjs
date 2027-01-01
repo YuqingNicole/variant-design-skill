@@ -61,7 +61,7 @@ test('the tab appears as the owner signs in and leaves as they sign out, without
   // A wheel that is open meanwhile gets the section too.
   await page.locator('.site-jump').click(); await expect(page.locator('.jump-ring a')).toHaveCount(5);
   answer(); await expect(page.locator('.jump-ring a')).toHaveCount(6); await page.keyboard.press('Escape'); await expect(page.locator('.jump-ring')).toHaveCount(0); await expect(nav(page)).toHaveCount(1); await expect(page.locator('.site-tabbar a')).toHaveCount(5); await expect(page.locator('.site-footer a[href="/zh/browse/videos"]')).toHaveCount(1); expect(files).toHaveLength(1);
-  await expect(page.locator('.insp-pills a').first()).toContainText(String(open));
+  await expect(page.locator('.inspiration-count').first()).toContainText(String(open));
   await page.locator('.site-account-menu button').first().click(); await page.getByRole('button', { name: '退出登录' }).click();
   await expect(nav(page)).toHaveCount(0); await expect(videoLinks(page)).toHaveCount(0); expect(loads).toBe(1);
   await context.close();

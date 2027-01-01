@@ -7,7 +7,7 @@
 .insp-title{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--space-3) var(--space-6)}
 .insp-title h1{grid-column:1/-1;max-width:none;font-size:clamp(32px,4.2vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .insp-title p{margin:0;color:var(--site-muted);font-size:16px;line-height:var(--type-intro-lh,1.7);max-width:52ch}
-@media(max-width:650px){.insp-title{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1023px){.insp-title{grid-template-columns:minmax(0,1fr)}}
 .insp-title a{color:var(--site-brand);font-size:14px;text-underline-offset:4px}
 .insp-title .insp-links{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;max-width:none}
 .insp-pills a small{font-size:12px;margin-left:6px;color:var(--site-muted);font-variant-numeric:tabular-nums}.insp-pills a[aria-current=page] small{color:inherit;opacity:.75}
@@ -278,7 +278,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 /* A portfolio post (PortfolioShot): its cover at the cover's own proportions, never taller than the viewport allows, linked to the post. */
 .pf-shot .yt-embed-frame{aspect-ratio:var(--ar,4/3);width:min(100%,calc(72vh * var(--ar,4/3)));margin-inline:auto}.pf-shot .yt-embed-frame>a{position:absolute;inset:0;display:block;color:inherit}.pf-shot .yt-embed-frame img{object-fit:contain}
 .yt-embed figcaption{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);font-size:13px;color:var(--site-muted)}.yt-embed figcaption a{color:inherit;text-underline-offset:3px}
-@media(max-width:1023px) and (min-width:651px){.insp-bar>.site-shell:has(.insp-types-main){flex-wrap:wrap}.insp-bar .insp-types-main{flex-basis:100%}}
+@media(max-width:1023px) and (min-width:651px){.inspiration-page .insp-bar>.site-shell{flex-wrap:wrap;row-gap:0;padding-bottom:8px}.insp-bar :is(.insp-pills,.insp-types-main){flex-basis:100%}}
 @media(max-width:650px){.insp-bar .insp-types-main{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}}
 
 .insp-crumbs{font-size:13px;color:var(--site-muted,inherit)}
@@ -608,5 +608,18 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
  .insp-feed .insp-card-save{top:auto;right:-10px;bottom:-12px;width:44px;height:44px;background:none;border:0}
  .insp-feed .insp-card-save[aria-pressed=true]{background:none;color:var(--site-ink)}.insp-feed .insp-card-save[aria-pressed=true] path{fill:currentColor}
  .insp-feed:not(.insp-own) .work-text small{padding-right:32px}.insp-card-in{display:none}.insp-feed .insp-card-out{display:none}
+}
+/* The home's issue (docs/design-system.md 12.38). The owner's note, when there is one, ends the line. */
+.home-issue-head{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding-block:20px 16px;border-top:1px solid var(--site-line)}
+.content-page .home-issue-head h2{margin:0}
+.content-page :is(.home-issue-head h2,.home-all){font-size:48px;font-weight:200;line-height:50px;letter-spacing:-.015em}
+.content-page .home-issue-head p{max-width:none;margin:0;color:var(--site-muted);font-size:16px;line-height:25px}
+.content-page .home-issue-head p+p{margin-left:auto;color:var(--site-ink)}
+.content-page :is(.home-issue-head h2,.home-all.site-shell){max-width:none}
+.content-page .home-all{margin-block:96px 8px}
+.work-note>i{font-style:normal;color:var(--site-muted)}
+@media(max-width:650px){
+ .home-issue-head{column-gap:12px;padding-block:16px}.content-page .home-issue-head p+p{flex-basis:100%;margin:0}
+ .content-page :is(.home-issue-head h2,.home-all){font-size:32px;line-height:36px}.content-page .home-all{margin-block:64px 0}
 }
 }
