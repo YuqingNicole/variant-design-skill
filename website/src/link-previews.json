@@ -1079,8 +1079,8 @@
     "fetchedAt": "2026-12-02",
     "width": 1280,
     "height": 720,
-    "image": "/covers/equipo-exe-49e54fa6",
-    "capture": "2026-12-29",
+    "capture": "2027-01-01",
+    "image": "/covers/equipo-exe-bbade93a",
     "source": "https://equipo-exe.com/wp-content/uploads/2025/03/Practice-main-2-300x157.png"
   },
   "incommonwith": {
@@ -1859,10 +1859,11 @@
     "description": "",
     "lang": "",
     "fetchedAt": "2026-12-29",
-    "image": "/covers/leslie-f4883c22",
     "width": 1280,
     "height": 720,
-    "capture": "2026-12-29"
+    "capture": "2027-01-01",
+    "image": "/covers/leslie-3eb8028c",
+    "source": "/covers/leslie-f4883c22"
   },
   "nothing": {
     "title": "Nothing",

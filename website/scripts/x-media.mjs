@@ -72,7 +72,8 @@ export async function collect({ posts, stored = {}, refresh = false, feed = fals
       const { status, json } = await answer(post.id);
       if (backfill) { const small = json && pickMedia(json)?.feed; if (small) { out[id] = { ...stored[id], feed: small }; added.push(id); } log(`${small ? 'feed' : 'same'} ${id}${json ? '' : ` (${status})`}`); continue; }
       const media = json && (post.photo ? pickPhoto(json, post.photo) : pickMedia(json));
-      if (media) { out[id] = { ...media, fetchedAt: today }; added.push(id); }
+      // `coverAt` is our choice, not X's (covers.mjs --frame).
+      if (media) { out[id] = { ...media, fetchedAt: today, ...(media.video && stored[id]?.coverAt !== undefined ? { coverAt: stored[id].coverAt } : {}) }; added.push(id); }
       log(`${media ? 'ok  ' : 'none'} ${id}${json ? '' : ` (${status})`}`);
     } catch (e) { log(`fail ${id} (${e.message})`); }
   }

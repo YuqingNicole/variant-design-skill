@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { avatarFile, coverBase, coversDir, encode, fetchCovers, filesOf, localise, picturesOf, publish, readStored, run, sourcesOf, usedFiles, WIDTHS } from './covers.mjs';
+import { avatarFile, coverBase, coversDir, encode, fetchCovers, filesOf, localise, picturesOf, posterOf, publish, readStored, run, setFrame, sourcesOf, usedFiles, WIDTHS } from './covers.mjs';
 import { imageSize } from './image-size.mjs';
 import { importTs } from './ts-module.mjs';
 
@@ -31,6 +31,21 @@ test('a remote address becomes ours only where every file exists; the rest keep 
   assert.equal(all.previews.site.image, coverBase('site', og)); assert.equal(all.media['x-a'].avatar, avatarFile(avatar));
   for (const url of [all.media['x-b'].poster, of('yt').video.cover, of('vimeo').video.poster.url, of('be').portfolio.cover.url]) assert.match(url, /^\/covers\/[\w-]+-[0-9a-f]{8}$/);
   assert.equal(all.previews.shot.image, library.previews.shot.image);
+});
+
+test('a chosen frame is the cover, is made again at the same time, and the poster stands in while it has no file', async () => {
+  const video = 'https://video.twimg.com/a.mp4?tag=1', lib = { items: [{ id: 'x-a', post: {} }], previews: {}, media: { 'x-a': { video, poster: x, coverAt: 0 } } }, at = `${video}#t=0`;
+  assert.deepEqual(picturesOf(lib).map(p => p.url), [at]); assert.equal(posterOf({ poster: x, coverAt: 3 }), x, 'a photo has no frames');
+  const shown = files => localise(lib, new Set(files)).media['x-a'];
+  assert.equal(shown([]).poster, x); assert.equal(shown(filesOf(coverBase('x-a', x))).poster, coverBase('x-a', x));
+  assert.equal(shown(usedFiles(lib)).poster, coverBase('x-a', at)); assert.equal('coverAt' in shown([]), false, 'the page does not need the time');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'covers-')), file = path.join(dir, 'x-media.json'), asked = [], get = async url => { asked.push(url); return picture(); };
+  try {
+    fs.writeFileSync(file, JSON.stringify(lib.media)); const base = await setFrame('x-a', 4.5, { file, dir, get }), media = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(media['x-a'].coverAt, 4.5); assert.equal(base, coverBase('x-a', `${video}#t=4.5`)); assert.deepEqual(filesOf(base).filter(f => !fs.existsSync(path.join(dir, path.basename(f)))), []);
+    for (const f of filesOf(base)) fs.rmSync(path.join(dir, path.basename(f))); assert.equal((await run({ library: { ...lib, media }, dir, get })).made, 1);
+    assert.deepEqual(asked, [`${video}#t=4.5`, `${video}#t=4.5`]); await assert.rejects(setFrame('x-a', NaN, { file, dir, get }), /seconds/); await assert.rejects(setFrame('none', 1, { file, dir, get }), /No X video/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('the page asks for the files the script writes, and leaves a remote address alone', () => {
