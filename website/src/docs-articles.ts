@@ -474,7 +474,7 @@ export const docsArticles: Guide[] = [
     short: { zh: '在 Agent 里查灵感库', en: 'The library in your agent' }, audience: { zh: '用 Claude Code、Codex 等 Agent 做界面的人', en: 'People who design with Claude Code, Codex or another agent' },
     base: '/docs',
     publishedAt: '2027-01-01',
-    translations: { en: { status: 'draft' } },
+    translations: { en: { status: 'complete', reviewedAt: '2027-01-01' } },
     title: { zh: '在你的 Agent 里查灵感库', en: 'Use the reference library in your agent' },
     metaTitle: { zh: '用 MCP 在 Claude Code、Codex 里查设计参考', en: 'Design references over MCP for Claude Code and Codex' },
     answer: {
