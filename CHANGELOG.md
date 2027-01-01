@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Website
-- Website package `0.44.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
+- Website package `0.45.0`: Easier to get around: going back to a list you had scrolled far down returns to the card you left, with the same works loaded. The first Tab on every page skips the header, a search with no result suggests words that work, a section with no match says when another section has one, and the not-found page opens the search directly. On phones, search closes with a button that says Close, and the English header fits one row on 360 px screens.
 
 ## 1.8.0 — 2027-01-01
 
