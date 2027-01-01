@@ -1105,7 +1105,8 @@ test('footer invitation is localized and fits a phone viewport', async ({ page }
       // No eyebrow above the heading and no arrow on an internal link (docs/design-system.md §8, §9).
       await expect(link).toHaveText(action);
       await expect(footer.locator('.site-footer-cta p')).toHaveCount(1);
-      expect(await link.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+      // React may replace the link while the page starts; a replaced element measures 0.
+      await expect.poll(() => link.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} ${width}px`).toBe(true);
     }
   }
