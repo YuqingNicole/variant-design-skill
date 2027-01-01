@@ -369,14 +369,14 @@ test('the docs hub lists the install guide, the articles and the quick answers, 
  await page.goto('/zh/docs');await hydrated(page);
  await expect(page.getByRole('heading',{level:1})).toHaveText('文档');
  const links=await page.locator('.manual-text section a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
- expect(links).toEqual(['/zh/docs/install','/zh/docs/design-exploration-with-ai-coding-agents','/zh/docs/check-ai-generated-ui-before-you-ship','/zh/docs/motion-rules-for-ai-generated-ui','/zh/docs/measure-layout-shift-in-ai-built-pages','/zh/docs/frontend-design-in-codex','/zh/docs/design-system-after-pick-lessons','/zh/docs/why-ai-design-directions-look-alike','/zh/docs/make-ai-ui-look-premium','/zh/docs/check-a-design-reference-is-still-true','/zh/guides','/zh/changelog']);
+ expect(links).toEqual(['/zh/docs/install','/zh/docs/design-exploration-with-ai-coding-agents','/zh/docs/check-ai-generated-ui-before-you-ship','/zh/docs/motion-rules-for-ai-generated-ui','/zh/docs/measure-layout-shift-in-ai-built-pages','/zh/docs/frontend-design-in-codex','/zh/docs/design-system-after-pick-lessons','/zh/docs/why-ai-design-directions-look-alike','/zh/docs/make-ai-ui-look-premium','/zh/docs/check-a-design-reference-is-still-true','/zh/docs/use-the-reference-library-in-your-agent','/zh/guides','/zh/changelog']);
  for(const href of links.slice(1,5)){
   const html=await(await request.get(href)).text();
   expect(html,href).toContain(`<link rel="canonical" href="https://variantdesign.xyz${href}">`);
   expect(html,href).toContain('"@type":"Article"');expect(html,href).toContain('<h1>');
  }
  // The left list is the same one on the index and on every article.
- const all=page.locator('.manual-side .manual-all a'),names=await all.allTextContents();expect(names).toHaveLength(13);await expect(page.locator('.manual-side .manual-all [aria-current=page]')).toHaveText('概览');
+ const all=page.locator('.manual-side .manual-all a'),names=await all.allTextContents();expect(names).toHaveLength(14);await expect(page.locator('.manual-side .manual-all [aria-current=page]')).toHaveText('概览');
  await page.getByRole('link',{name:'给 AI 生成的界面定动效规则'}).click();
  await expect(page).toHaveURL(/\/docs\/motion-rules-for-ai-generated-ui$/);
  await expect(page.getByRole('heading',{level:1})).toHaveText('给 AI 生成的界面定动效规则');
@@ -923,7 +923,7 @@ test('an article: numbered sections that match the contents, one left edge, tabl
   const table = page.locator('#pulse-example .manual-table'); expect(await table.evaluate(t => t.scrollWidth > t.clientWidth)).toBe(true);
   // The last article starts the list over, and never offers itself.
   await page.goto('/zh/docs/check-a-design-reference-is-still-true');
-  expect(await page.locator('.manual-next').evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['/zh/docs/design-exploration-with-ai-coding-agents', '/zh/docs/check-ai-generated-ui-before-you-ship']);
+  expect(await page.locator('.manual-next').evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['/zh/docs/use-the-reference-library-in-your-agent', '/zh/docs/design-exploration-with-ai-coding-agents']);
 });
 test('the contents mark the section being read; on a phone they are one bar that stays at the top and lands on the chosen section', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); const route = '/zh/docs/make-ai-ui-look-premium';

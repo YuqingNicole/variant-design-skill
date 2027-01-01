@@ -46,6 +46,10 @@
     "api/index.mjs": {
       "maxDuration": 300,
       "includeFiles": "website/dist/{404.html,zh/404.html,draft-english.json}"
+    },
+    "api/mcp.mjs": {
+      "maxDuration": 10,
+      "includeFiles": "website/dist/library/v1/**"
     }
   },
   "redirects": [

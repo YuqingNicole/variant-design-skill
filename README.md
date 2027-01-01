@@ -417,6 +417,17 @@ Open any example directly in your browser to see the interactions in action.
 
 Built with [Claude Code Skills](https://claude.ai/code). Seven design-system reference files come unchanged from [Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, Copyright 2025 Paul Bakaus; see [NOTICE](NOTICE)). Component handoff and implementation checks adapt Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), Anthropic's [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) design-handoff skill and [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills).
 
+## Reference library over MCP
+
+Without the skill, an agent can still search the [reference library](https://variantdesign.xyz) through a free, read-only remote MCP server. It needs no account:
+
+```sh
+claude mcp add --transport http variant-library https://variantdesign.xyz/api/mcp
+codex mcp add variant-library --url https://variantdesign.xyz/api/mcp
+```
+
+The search text reaches our server and is not stored. The skill's own helper searches the same notes on your machine.
+
 ## Local MCP server
 
 The [local MCP adapter](mcp/README.md) exposes 13 tools for reading existing variant output, preparing and applying edits with conflict checks, managing tokens and revision history, selecting a winner, and building previews. It uses stdio and works with MCP clients independently of the website. See the adapter README for installation, scope, and tests.

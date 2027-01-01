@@ -2,7 +2,7 @@
 // Plain data only: the prerender imports this file without a TS loader for JSX.
 // Every claim here must trace to a file in this repository (a reference, a script, or a dated record in docs/research/ or CHANGELOG.md).
 // The English of the first four was reviewed against the repository files on 2026-11-10, so they ship in both languages.
-// The English of the Codex article and of the lessons, premium and recheck articles is unreviewed and marked draft: production leaves that English page out until someone reviews it.
+// The English of the Codex article and of the lessons, premium, recheck and MCP articles is unreviewed and marked draft: production leaves that English page out until someone reviews it.
 import type { Guide } from './guide-meta';
 import { installCommand, prompts, repository } from './docs-content';
 
@@ -467,6 +467,58 @@ export const docsArticles: Guide[] = [
       { id: 'limits', heading: { zh: '6. 这些核对的局限', en: '6. The limits of these checks' },
         body: [{ zh: '结论是一个人对首屏和标题结构的判断，没有第二个人复核；只看了桌面首屏和标题，没有逐屏读全文，没看手机，也没测交互、速度和无障碍；页面随时会改版。', en: 'The findings are one person’s reading of the first screen and the headings, with no second reviewer. We looked at the desktop first screen and the headings, did not read every screen, did not look at a phone and did not test interaction, speed or accessibility. Pages can change at any time.' }],
         note: { label: { zh: '不能证明什么', en: 'What this does not prove' }, text: { zh: '核对不改变授权状态，也不代表用户能用这些参考完成任务。', en: 'A check does not change the permission status and does not show that users can finish a task with these references.' } } },
+    ],
+  },
+  {
+    slug: 'use-the-reference-library-in-your-agent',
+    short: { zh: '在 Agent 里查灵感库', en: 'The library in your agent' }, audience: { zh: '用 Claude Code、Codex 等 Agent 做界面的人', en: 'People who design with Claude Code, Codex or another agent' },
+    base: '/docs',
+    publishedAt: '2027-01-01',
+    translations: { en: { status: 'draft' } },
+    title: { zh: '在你的 Agent 里查灵感库', en: 'Use the reference library in your agent' },
+    metaTitle: { zh: '用 MCP 在 Claude Code、Codex 里查设计参考', en: 'Design references over MCP for Claude Code and Codex' },
+    answer: {
+      zh: '灵感库有一个远程 MCP 地址：https://variantdesign.xyz/api/mcp。加到 Claude Code、Codex 或其他支持远程 MCP 的客户端后，Agent 可以按设计问题搜索我们的笔记，每条都带来源和核对日期。免费，不用账号，只能读取。',
+      en: 'The library has a remote MCP address: https://variantdesign.xyz/api/mcp. Add it to Claude Code, Codex or another client that takes a remote MCP server, and your agent can search our notes by design problem, each with its source and the date we checked it. It is free, needs no account and only reads.',
+    },
+    sections: [
+      { id: 'connect', heading: { zh: '连接', en: 'Connect it' },
+        body: [
+          { zh: '在终端运行你所用 Agent 的那一行，然后开一个新会话。加上 --scope user，Claude Code 的所有项目都能用；不加就只在当前项目。', en: 'Run the line for your agent in a terminal, then start a new session. With --scope user, Claude Code has it in every project; without it, only in this one.' },
+        ],
+        code: same('# Claude Code\nclaude mcp add --transport http --scope user variant-library https://variantdesign.xyz/api/mcp\n\n# Codex\ncodex mcp add variant-library --url https://variantdesign.xyz/api/mcp'),
+        note: { label: { zh: '其他客户端', en: 'Other clients' }, text: { zh: '在客户端的 MCP 或连接器设置里填同一个地址，传输方式选 Streamable HTTP，认证留空。新旧两版 MCP 协议都支持，旧的 SSE 传输不支持。', en: 'Enter the same address in the client’s MCP or connector settings, with Streamable HTTP as the transport and no authentication. Both the new and the earlier MCP protocol work; the old SSE transport does not.' } } },
+      { id: 'ask', heading: { zh: '怎么问', en: 'How to ask' },
+        body: [
+          { zh: '说要解决的问题，不要只说“好看”。例如：', en: 'Name the problem to solve, not a look. For example:' },
+        ],
+        code: { zh: '用 variant-library 找两个把套餐对比讲清楚的定价页，说明各借鉴什么，并附上来源和核对日期。', en: 'Use variant-library to find two pricing pages that make plans easy to compare. Say what to borrow from each, with the source and the date it was checked.' } },
+      { id: 'tools', heading: { zh: '四个工具', en: 'The four tools' },
+        body: [
+          { zh: 'Agent 会自己选用，你不用记名字。', en: 'Your agent picks them itself; you do not need the names.' },
+        ],
+        table: { code: true, caption: { zh: '工具和作用', en: 'Tools and what they do' },
+          head: [{ zh: '工具', en: 'Tool' }, { zh: '作用', en: 'What it does' }],
+          rows: [
+            [same('search_references'), { zh: '按任务、手法或气质搜索，可以限定分区、页面类型、行业、手法和风格。', en: 'Searches by task, technique or mood, and can be limited to a section, kind of page, industry, technique or style.' }],
+            [same('get_reference'), { zh: '读一条完整笔记：想法、手法、用在哪里、作者、原地址、核对日期、标签和封面链接。', en: 'Reads one full note: the idea, the technique, where to use it, the author, the original address, the check date, tags and a cover link.' }],
+            [same('find_similar_references'), { zh: '找共同标签最多的其他作品，并写明是哪些标签。它不比较图片。', en: 'Finds the works that share the most tags and names those tags. It does not compare pictures.' }],
+            [same('list_collections'), { zh: '列出全部合集，或打开其中一个。', en: 'Lists the collections, or opens one.' }],
+          ] } },
+      { id: 'skill', heading: { zh: '已经装了 Variant Design 技能', en: 'If you have the Variant Design skill' },
+        body: [
+          { zh: '不用再连接。技能自带的脚本查的是同一批笔记，排序也相同，而且搜索在你的电脑上完成，搜索词不会发给我们。', en: 'You do not need this. The skill’s own script searches the same notes with the same ranking, and it searches on your computer, so the words are not sent to us.' },
+        ],
+        link: { href: '/docs/install', label: { zh: '安装技能', en: 'Install the skill' } } },
+      { id: 'limits', heading: { zh: '用之前要知道', en: 'Before you rely on it' },
+        body: [],
+        list: [
+          { zh: '核对日期是我们看那个页面的日期，不代表它今天还是这样。', en: 'The check date is the day we looked at the page. It does not say the page is the same today.' },
+          { zh: '作品归原作者。只借鉴设计决策，不要复制素材、文案、商标或代码。封面是用来认出作品的缩小副本：使用时注明作者，不要放进项目。', en: 'The works belong to their authors. Borrow design decisions, not artwork, copy, marks or code. A cover is a reduced copy that identifies the work: credit the author, and do not put it in a project.' },
+          { zh: '英文笔记比中文少。没有审核过的英文时，工具会直说，不临时翻译。', en: 'There are fewer notes in English than in Chinese. When no reviewed English exists, the tool says so and does not translate on the spot.' },
+          { zh: '搜索词会发到我们的服务器用来匹配，不保存。请不要写客户名等不公开的信息。', en: 'The search text is sent to our server to be matched and is not stored. Leave out client names and anything else that is not public.' },
+        ],
+        link: { href: '/privacy', label: { zh: '我们计什么数', en: 'What we count' } } },
     ],
   },
 ];

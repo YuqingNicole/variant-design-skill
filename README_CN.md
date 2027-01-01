@@ -414,6 +414,17 @@ react A                 → 导出 A 为 React，不自动选定
 
 基于 [Claude Code Skills](https://claude.ai/code) 构建。7 个设计系统参考文件原样来自 [Impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0，Copyright 2025 Paul Bakaus，见 [NOTICE](NOTICE)）。组件交接与实现检查参考了 Vercel 的 [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines)、Anthropic [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) 中的 design-handoff skill，以及 [Owl-Listener/designer-skills](https://github.com/Owl-Listener/designer-skills)。
 
+## 用 MCP 查灵感库
+
+没装技能的 Agent 也能查[灵感库](https://variantdesign.xyz/zh)：免费的远程 MCP，只读，不用账号。
+
+```sh
+claude mcp add --transport http variant-library https://variantdesign.xyz/api/mcp
+codex mcp add variant-library --url https://variantdesign.xyz/api/mcp
+```
+
+搜索词会到我们的服务器，不保存。技能自带的脚本在你的电脑上查同一批笔记。
+
 ## Codex 插件候选版
 
 已提供完整插件打包与独立目录安装包验证，见[构建说明](plugin/README.md)和[发布验收](plugin/release-readiness.md)。候选版尚未上架插件目录；不要只复制 SKILL.md。
