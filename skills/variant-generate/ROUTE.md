@@ -140,7 +140,7 @@ Give a compact card per direction, and the files and preview path:
 > Optimizes: [task advantage]. Trade-off: [specific cost]. Best for: [scenario].
 > Reference: [source title](original URL) (publisher), notes on [Variant Design](our page), checked on YYYY-MM-DD. Borrowed: […]. Not borrowed: […].
 
-The reference line appears only for a direction that used one. Copy it from `references` in the `build-preview.mjs` output, or from `reference-library.mjs cite variant-output`; the comparison page shows the same line. The date is when the library looked at the page, not today and not your visit: leave it out when there is none, and never say you viewed the original unless you opened it in this run.
+The reference line appears only for a direction that used one. Keep every part of it, publisher included, also when the directions are presented as a table or list. Copy it from `references` in the `build-preview.mjs` output, or from `reference-library.mjs cite variant-output`; the comparison page shows the same line. The date is when the library looked at the page, not today and not your visit: leave it out when there is none, and never say you viewed the original unless you opened it in this run.
 
 Then the recommendation and its reason, and the next actions:
 
