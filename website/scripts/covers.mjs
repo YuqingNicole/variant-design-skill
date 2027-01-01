@@ -10,11 +10,13 @@
 // Usage: node website/scripts/covers.mjs                       (downloads the copy, then makes what is missing, on this machine only)
 //        node website/scripts/covers.mjs --publish [--prune]   (the same, and pushes the new files to the media repository; --prune also
 //                                                               deletes there what nothing on master uses, after a takedown)
+//        node website/scripts/covers.mjs --publish --frames    (first picks a frame for each X video whose poster is almost empty and that
+//                                                               has no time yet, and stores it in x-media.json; the X job runs this)
 //        node website/scripts/covers.mjs --capture <id> [url]  (a dead or unusable preview: our screenshot of the first screen instead)
 //        node website/scripts/covers.mjs --frame <id> <seconds>  (an X video whose own poster is almost empty: the frame at that time instead)
 //        node website/scripts/covers.mjs --fetch | --check     (only download | only list what is missing)
 // The scheduled jobs publish before they commit. A picture that cannot be fetched is reported and left out; the next run tries it again.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -175,8 +177,8 @@ export async function fetchCovers({ url = archive, dir = coversDir, tagFile = pa
 }
 
 // Makes what the media repository lacks and pushes it there. It starts from a fresh clone each time, so when another job pushed in
-// between it simply starts again, with this run's pictures already in `dir`.
-export async function publish({ library = readStored(), remote: to = mediaGit, dir = coversDir, get, prune = false, tries = 3, log = console.error } = {}) {
+// between it simply starts again, with this run's pictures already in `dir`. `choose` (chooseFrames) may first pick covers' frames.
+export async function publish({ library = readStored(), remote: to = mediaGit, dir = coversDir, get, choose, prune = false, tries = 3, log = console.error } = {}) {
   const used = new Set([...usedFiles(library)].map(f => path.basename(f)));
   for (let attempt = 1; ; attempt++) {
     const done = await temporary(async tmp => {
@@ -185,6 +187,7 @@ export async function publish({ library = readStored(), remote: to = mediaGit, d
       git('clone', '-q', '--depth', '1', '--branch', 'main', to, 'media');
       const repo = path.join(tmp, 'media'), covers = path.join(repo, 'covers'), inRepo = (...args) => git('-C', repo, ...args);
       copyNew(dir, covers, f => used.has(f));
+      if (choose) library = await choose({ library, dir: covers, log });
       const result = await run({ library, dir: covers, prune, log, ...(get ? { get } : {}) });
       copyNew(covers, dir);
       inRepo('add', '-A', 'covers');
@@ -232,6 +235,44 @@ export async function setFrame(id, seconds, { file = mediaPath, dir = coversDir,
   return base;
 }
 
+// At most this many frames are read from a clip, evenly over its whole length and never closer than half a second.
+const SAMPLES = 40, STEP = .5;
+// Frames of a clip with their times: [{ at, busy }], `busy` being cover-crop.mjs's share of the picture that has content.
+export async function sampleFrames(video) {
+  const { measure } = await import('./cover-crop.mjs'), tool = (name, args) => { const r = spawnSync(name, args, { encoding: 'utf8', timeout: 120000, maxBuffer: MAX_BYTES }); if (r.error || r.status !== 0) throw new Error(`${name} failed: ${(r.error?.message ?? r.stderr).trim().split('\n').at(-1).slice(0, 200)}`); return r; };
+  const duration = Number(tool('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video]).stdout), step = Math.max(STEP, (duration || 0) / SAMPLES);
+  return temporary(async dir => {
+    // showinfo prints the time of each frame that was kept; a clip's frames need not be evenly spaced.
+    const { stderr } = tool('ffmpeg', ['-hide_banner', '-nostats', '-i', video, '-an', '-vf', `select='isnan(prev_selected_t)+gte(t-prev_selected_t,${step})',scale=320:-2:in_color_matrix=bt709,showinfo`, '-fps_mode', 'passthrough', '-frames:v', String(SAMPLES), path.join(dir, '%03d.png')]);
+    const times = [...stderr.matchAll(/pts_time:\s*([\d.]+)/g)].map(m => Number(m[1])), files = fs.readdirSync(dir).sort();
+    if (!files.length || times.length < files.length) throw new Error('ffmpeg gave no frames');
+    // Rounded down, so that `frame` lands on this frame and not on the next one.
+    return Promise.all(files.map(async (f, i) => ({ at: Math.floor(times[i] * 100) / 100, busy: (await measure(path.join(dir, f))).busy })));
+  });
+}
+// The frame with the most content. A frame counts for no more than the better of its neighbours, because the busiest single frame is
+// often a transition; content that shows in one sample only is still better than an empty frame. The earliest wins a tie.
+export function bestFrame(frames, sparse) {
+  const most = score => frames.reduce((best, f, i) => score(f, i) > score(frames[best], best) ? i : best, 0), steady = (f, i) => Math.min(f.busy, Math.max(frames[i - 1]?.busy ?? 0, frames[i + 1]?.busy ?? 0));
+  const held = most(steady); return frames[steady(frames[held], held) < sparse ? most(f => f.busy) : held];
+}
+// Chooses and stores `coverAt` for each X video that has none and whose poster is almost empty. A poster with content stays the cover, and
+// a stored time is never changed. A clip that cannot be read is reported and keeps its poster; the next run tries it again.
+export async function chooseFrames({ library = readStored(), file = mediaPath, dir = coversDir, get = download, sample = sampleFrames, jobs = 6, log = console.error } = {}) {
+  const { measure, SPARSE } = await import('./cover-crop.mjs'), chosen = {}, todo = library.items.filter(r => library.media[r.id]?.video && library.media[r.id].coverAt === undefined);
+  await Promise.all(Array.from({ length: jobs }, async () => { for (let r; (r = todo.shift());) {
+    const m = library.media[r.id], ours = path.join(dir, path.basename(filesOf(coverBase(r.id, m.poster))[0]));
+    try {
+      if ((await measure(fs.existsSync(ours) ? ours : await get(m.poster))).busy >= SPARSE) continue;
+      const { at, busy } = bestFrame(await sample(m.feed ?? m.video), SPARSE); chosen[r.id] = at;
+      log(`cover frame: ${r.id} at ${at} s${busy < SPARSE ? ' (every frame is almost empty; look at it)' : ''}`);
+    } catch (error) { log(`no cover frame chosen: ${r.id} (${error.message})`); }
+  } }));
+  const withTimes = media => Object.fromEntries(Object.entries(media).map(([id, m]) => [id, chosen[id] === undefined ? m : { ...m, coverAt: chosen[id] }]));
+  if (Object.keys(chosen).length) fs.writeFileSync(file, `${JSON.stringify(withTimes(JSON.parse(fs.readFileSync(file, 'utf8'))), null, 2)}\n`);
+  return { ...library, media: withTimes(library.media) };
+}
+
 const summary = r => `${r.pictures} pictures, ${r.made} made, ${r.failed.length} not available${r.failed.length ? ` (${r.failed.map(f => f.id).join(', ')}); those load from their source` : ''}`;
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [flag, id, url] = process.argv.slice(2);
@@ -246,8 +287,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const prune = process.argv.includes('--prune');
     // An older checkout would delete the pictures of everything added since.
     if (prune) { execFileSync('git', ['fetch', '-q', 'origin', 'master'], { cwd: here }); try { execFileSync('git', ['diff', '--quiet', 'origin/master', '--', dataPath, previewsPath, mediaPath], { cwd: here }); } catch { console.error('--prune needs the library as it is on master; update this checkout first.'); process.exit(1); } }
-    try { const r = await publish({ prune }); console.log(`Covers: ${summary(r)}. ${MEDIA}: ${r.added} files added, ${r.removed} removed, ${r.mb.toFixed(1)} MB in all.`); }
+    try { const r = await publish({ prune, ...(process.argv.includes('--frames') ? { choose: chooseFrames } : {}) }); console.log(`Covers: ${summary(r)}. ${MEDIA}: ${r.added} files added, ${r.removed} removed, ${r.mb.toFixed(1)} MB in all.`); }
     catch (error) { console.log(`Covers were not published to ${MEDIA} (${(error.stderr || error.message).trim().split('\n').at(-1)}); the next run tries again.`); process.exitCode = 1; }
   } else if (!flag) { await fetchCovers(); console.log(`Covers: ${summary(await run())}. New files are on this machine only until covers.mjs --publish.`); }
-  else { console.error('Usage: covers.mjs [--fetch | --check | --publish [--prune] | --capture <id> [url] | --frame <id> <seconds>]'); process.exitCode = 2; }
+  else { console.error('Usage: covers.mjs [--fetch | --check | --publish [--frames] [--prune] | --capture <id> [url] | --frame <id> <seconds>]'); process.exitCode = 2; }
 }

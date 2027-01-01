@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { avatarFile, coverBase, coversDir, encode, fetchCovers, filesOf, localise, picturesOf, posterOf, publish, readStored, run, setFrame, sourcesOf, usedFiles, WIDTHS } from './covers.mjs';
+import { avatarFile, bestFrame, chooseFrames, coverBase, coversDir, encode, fetchCovers, filesOf, frame, localise, picturesOf, posterOf, publish, readStored, run, sampleFrames, setFrame, sourcesOf, usedFiles, WIDTHS } from './covers.mjs';
+import { measure, SPARSE } from './cover-crop.mjs';
 import { imageSize } from './image-size.mjs';
 import { importTs } from './ts-module.mjs';
 
@@ -46,6 +47,46 @@ test('a chosen frame is the cover, is made again at the same time, and the poste
     for (const f of filesOf(base)) fs.rmSync(path.join(dir, path.basename(f))); assert.equal((await run({ library: { ...lib, media }, dir, get })).made, 1);
     assert.deepEqual(asked, [`${video}#t=4.5`, `${video}#t=4.5`]); await assert.rejects(setFrame('x-a', NaN, { file, dir, get }), /seconds/); await assert.rejects(setFrame('none', 1, { file, dir, get }), /No X video/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+// A black picture, or the same with a light checked panel on it.
+const still = async content => { const { default: sharp } = await import('sharp'), squares = Array.from({ length: 64 }, (_, i) => (i + Math.floor(i / 8)) % 2 ? `<rect x="${160 + i % 8 * 40}" y="${20 + Math.floor(i / 8) * 40}" width="40" height="40" fill="#fff"/>` : '').join('');
+  return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360"/>${content ? squares : ''}</svg>`)).png().toBuffer(); };
+
+test('the frame with the most content wins, but not a transition, and a black clip keeps its first frame', async () => {
+  const black = (await measure(await still(false))).busy, full = (await measure(await still(true))).busy; assert.equal(black, 0); assert.ok(full > SPARSE, String(full));
+  const best = (...busy) => bestFrame(busy.map((b, at) => ({ at, busy: b })), SPARSE).at;
+  assert.equal(best(black, black, full, full, black), 2); assert.equal(best(black, full, black), 1, 'content in one sample only is still found');
+  assert.equal(best(0, .2, .2, 0, .6, .1), 1, 'the busiest single frame is a transition'); assert.equal(best(black, black, black), 0); assert.equal(best(full), 0);
+});
+
+test('only a video with an almost empty poster and no time gets a frame; what is stored stays, and a failure is left for the next run', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'covers-')), file = path.join(tmp, 'x-media.json'), video = id => `https://video.twimg.com/${id}.mp4`, poster = id => `https://pbs.twimg.com/media/${id}.jpg`;
+  const ids = ['dark', 'small', 'full', 'set', 'broken', 'photo'], record = id => ({ ...(id === 'photo' ? {} : { video: video(id) }), poster: poster(id), ...(id === 'small' ? { feed: video('small-feed') } : {}), ...(id === 'set' ? { coverAt: 7 } : {}) });
+  const library = { items: ids.map(id => ({ id, post: {} })), previews: {}, media: Object.fromEntries(ids.map(id => [id, record(id)])) }, sampled = [], asked = [], lines = [];
+  const get = async url => { asked.push(url); return still(url === poster('full')); }, sample = async url => { sampled.push(url); if (url === video('broken')) throw new Error('no video'); return [{ at: 0, busy: 0 }, { at: .5, busy: .2 }, { at: 1, busy: .3 }, { at: 1.5, busy: .3 }]; };
+  try {
+    fs.writeFileSync(file, JSON.stringify(library.media));
+    // Our own copy of a poster is measured when there is one.
+    fs.writeFileSync(path.join(tmp, path.basename(filesOf(coverBase('dark', poster('dark')))[0])), await still(false));
+    const out = await chooseFrames({ library, file, dir: tmp, get, sample, log: l => lines.push(l) }), stored = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.deepEqual(stored, out.media); assert.deepEqual(ids.map(id => stored[id].coverAt), [1, 1, undefined, 7, undefined, undefined]);
+    assert.deepEqual(sampled.sort(), [video('broken'), video('dark'), video('small-feed')].sort()); assert.deepEqual(asked.sort(), [poster('broken'), poster('full'), poster('small')].sort());
+    assert.ok(lines.some(l => /no cover frame chosen: broken \(no video\)/.test(l))); sampled.length = 0;
+    await chooseFrames({ library: out, file, dir: tmp, get, sample, log: () => {} }); assert.deepEqual(sampled, [video('broken')]);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+const noFfmpeg = ['ffmpeg', 'ffprobe'].some(t => spawnSync(t, ['-version']).status !== 0) && 'ffmpeg is not installed here';
+test('a clip that opens black gets a frame from after the cut, at most 40 are read, and a black clip gives an empty score', { skip: noFfmpeg }, async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'clips-')), make = (name, ...args) => { const out = path.join(tmp, name); execFileSync('ffmpeg', ['-v', 'error', ...args, '-pix_fmt', 'yuv420p', out]); return out; }, source = spec => ['-f', 'lavfi', '-i', spec];
+  try {
+    const dark = make('dark.mp4', ...source('color=black:s=320x180:r=10:d=30')), opens = make('opens.mp4', ...source('color=black:s=320x180:r=10:d=2'), ...source('testsrc=s=320x180:r=10:d=2'), '-filter_complex', '[0][1]concat=n=2:v=1');
+    const frames = await sampleFrames(opens); assert.deepEqual(frames.map(f => f.at), [0, .5, 1, 1.5, 2, 2.5, 3, 3.5]); assert.equal(frames[0].busy, 0);
+    const { at } = bestFrame(frames, SPARSE); assert.ok(at >= 2, String(at)); assert.ok((await measure(frame(opens, at))).busy > SPARSE);
+    const empty = await sampleFrames(dark); assert.ok(empty.length > 30 && empty.length <= 40, String(empty.length)); assert.ok(empty.every(f => f.busy === 0));
+    await assert.rejects(sampleFrames(path.join(tmp, 'none.mp4')), /ffprobe failed/);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
 test('the page asks for the files the script writes, and leaves a remote address alone', () => {
@@ -111,7 +152,10 @@ test('publishing pushes only new files, keeps other work, survives a push in bet
     assert.equal(first.added, usedFiles(library).size); assert.equal(commits(), 3);
     assert.deepEqual(new Set(files()), new Set([...usedFiles(library), '/covers/other-00000000-640.webp', '/covers/rival-00000000-640.webp']));
     const again = await publish({ library, remote: bare, dir, get }); assert.deepEqual([again.made, again.added, commits()], [0, 0, 3], 'nothing new, no commit');
-    const pruned = await publish({ library, remote: bare, dir, get, prune: true }); assert.equal(pruned.removed, 2); assert.deepEqual(new Set(files()), usedFiles(library));
+    // The frame is chosen before the covers are made, so the chosen one is what is pushed.
+    const video = 'https://video.twimg.com/v.mp4', choose = async ({ library: l }) => ({ ...l, media: { ...l.media, 'x-a': { ...l.media['x-a'], video, coverAt: 2 } } });
+    await publish({ library, remote: bare, dir, get, choose }); assert.ok(filesOf(coverBase('x-a', `${video}#t=2`)).every(f => files().includes(f)));
+    const pruned = await publish({ library, remote: bare, dir, get, prune: true }); assert.equal(pruned.removed, 6); assert.deepEqual(new Set(files()), usedFiles(library));
   });
 });
 

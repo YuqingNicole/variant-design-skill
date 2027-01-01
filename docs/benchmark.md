@@ -86,7 +86,7 @@
 - 每天或每周的 PR 描述里，报告最后有一节 “Held for review (n)”，一条一行：`~ <收件箱 id> <总分>/<满分> <名称> (<来源>). <理由>`。报告第一行变成 `Accepted a, rejected r, left pending k, held for review v.`，`weekly-guard.mjs` 把待审算作“已经定下来”。X 的周任务原来“没有新视频就不开 PR”，现在有待审也开 PR。
 - 维护者对着 id 回“收”或“拒”。代理照着执行：
   - `node website/scripts/review-queue.mjs list`：列出所有收件箱里的待审行。
-  - `node website/scripts/review-queue.mjs accept <id>`（或 `收`）：把 `draft` 加进 `inspiration-data.ts`（网站同时把 `draftPreview` 写进 `link-previews.json`），那一行改成 `published`，记 `decidedBy: "owner"`。X 帖子之后要跑一次 `node website/scripts/x-media.mjs` 补视频记录，和周任务一样。
+  - `node website/scripts/review-queue.mjs accept <id>`（或 `收`）：把 `draft` 加进 `inspiration-data.ts`（网站同时把 `draftPreview` 写进 `link-previews.json`），那一行改成 `published`，记 `decidedBy: "owner"`。X 帖子之后要跑一次 `node website/scripts/x-media.mjs` 补视频记录，再跑 `node website/scripts/covers.mjs --publish --frames` 补封面（第一帧几乎空白时自动换一帧），和周任务一样。
   - `node website/scripts/review-queue.mjs reject <id> [原因]`（或 `拒`）：那一行改成 `rejected`，原因写“维护者从待审拒绝”加上筛选当时的理由。
   - 只有 `review` 状态的行能这样处理；条目 id 已被占用会拒绝，什么都不写。改动照常走 PR。
 - 人工的另一项工作：每周从已收录的随机抽 5 条看一遍。不对的照旧撤下（删条目，收件箱那行改 `rejected`），并把它加进测试集。
