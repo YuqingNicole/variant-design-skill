@@ -12,6 +12,7 @@ Search results say where each reference comes from, so an agent can tell them ap
 ### Website
 - Website package `0.43.0`: Fuller public reference data: the files under `/library/v1` that the skill searches now give each work's maker, original address and check date in search results, its reviewed tags as codes, the list of collections, and a link to our own reduced copy of its cover. Covers stay their owners' work: they are there to identify a work, with credit, and not for use in projects. Installed versions of the skill keep working.
 - Website package `0.44.0`: The library in your agent: a free remote MCP server at `https://variantdesign.xyz/api/mcp` lets Claude Code, Codex and other MCP clients search the library, read a note with its source and check date, find works that share tags and open collections. It needs no account and only reads. We count calls per day by tool, language and whether there was a result, and keep no search text; the privacy page says so.
+- Website package `0.44.1`: MCP call counts work: the daily counts of the MCP tools were refused by the database, so none were kept. They are now added as the privacy page describes, still without search text or addresses. The docs page on using the library in your agent is now in English too.
 
 ## 1.7.0 — 2027-01-01
 

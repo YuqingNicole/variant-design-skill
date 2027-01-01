@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
+import { PGlite } from '@electric-sql/pglite';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { search } from '../../scripts/reference-library.mjs';
 import { baseReferences } from '../scripts/reference-records.mjs';
@@ -102,13 +103,35 @@ test('calls are counted by tool, language and result only, and only in productio
   counted = [];
   await call('search_references', { query: 'secret project name' }); await call('search_references', { query: 'zzzqqq', language: 'zh' }); await call('get_reference', { id: 'no-such-entry' });
   assert.deepEqual(counted, [{ tool: 'search_references', language: 'en', found: counted[0].found }, { tool: 'search_references', language: 'zh', found: false }, { tool: 'get_reference', language: 'en', found: false }]);
-  const sent = [], send = async (url, init) => { sent.push([url, init.body]); }, env = { VITE_SUPABASE_URL: 'https://db.test', VITE_SUPABASE_ANON_KEY: 'public' };
+  const sent = [], send = async (url, init) => { sent.push([url, init.body]); return new Response(null, { status: 204 }); }, env = { VITE_SUPABASE_URL: 'https://db.test', VITE_SUPABASE_ANON_KEY: 'public' };
   await countCall(counted[1], { env: { ...env, VERCEL_ENV: 'preview' }, send }); await countCall(counted[1], { env: { VERCEL_ENV: 'production' }, send });
   assert.deepEqual(sent, []);
   await countCall({ ...counted[1], query: 'never sent' }, { env: { ...env, VERCEL_ENV: 'production' }, send });
   assert.deepEqual(sent, [['https://db.test/rest/v1/rpc/count_mcp_call', '{"p_tool":"search_references","p_language":"zh","p_found":false}']]);
-  const sql = fs.readFileSync(new URL('../../supabase/migrations/20270101000000_mcp_counts.sql', import.meta.url), 'utf8');
-  for (const name of names) assert.equal(sql.split(`'${name}'`).length, 3, 'the table and the function know every tool');
+});
+
+test('a refused count is logged by its codes, without what was sent', async t => {
+  const logged = t.mock.method(console, 'error', () => {}).mock, env = { VERCEL_ENV: 'production', VITE_SUPABASE_URL: 'https://db.test', VITE_SUPABASE_ANON_KEY: 'public' };
+  await countCall({ tool: 'get_reference', language: 'en', found: true }, { env, send: async () => Response.json({ code: '42702', message: 'details' }, { status: 400 }) });
+  assert.deepEqual(logged.calls.map(c => c.arguments), [['mcp: count refused (400 42702)']]);
+});
+
+// The migrations run on a real Postgres (PGlite): reading the SQL as text missed that `found` is a PL/pgSQL variable.
+test('the migrations count every tool as anon, add up, drop unknown values and keep the table closed', async () => {
+  const db = new PGlite(), dir = new URL('../../supabase/migrations/', import.meta.url);
+  try {
+    await db.exec('create role anon; create role authenticated;');
+    for (const file of fs.readdirSync(dir).filter(f => f.includes('mcp_counts')).sort()) await db.exec(fs.readFileSync(new URL(file, dir), 'utf8'));
+    await db.exec(`insert into public.mcp_counts values (current_date - 500, 'get_reference', 'en', true, 9); set role anon;`);
+    const count = (...args) => db.query('select public.count_mcp_call($1, $2, $3)', args);
+    for (const name of names) for (const language of ['zh', 'en']) for (const found of [true, false]) await count(name, language, found);
+    await count('get_reference', 'en', true); await count('probe', 'en', true); await count('get_reference', 'fr', true); await count('get_reference', 'en', null);
+    await assert.rejects(db.query('select * from public.mcp_counts'), /permission denied/);
+    await db.exec('reset role;');
+    const { rows } = await db.query('select tool, language, found, calls::int as calls from public.mcp_counts');
+    assert.equal(rows.length, names.length * 4);
+    assert.deepEqual(rows.filter(r => r.calls !== 1), [{ tool: 'get_reference', language: 'en', found: true, calls: 2 }]);
+  } finally { await db.close(); }
 });
 
 test('the endpoint answers any origin, refuses large bodies and keeps no session', async () => {

@@ -100,7 +100,7 @@ export function createLibrary({ root = built, count = countCall, later = waitUnt
     } catch (error) {
       if (!(error instanceof Problem)) console.error(`mcp: ${name} failed (${error?.code ?? error?.name ?? 'error'})`);
       return { ...text({ error: error instanceof Problem ? error.message : 'The library could not be read. Try again later.' }), isError: true };
-    } finally { later(Promise.resolve(count({ tool: name, language, found })).catch(() => {})); }
+    } finally { later(Promise.resolve(count({ tool: name, language, found })).catch(error => console.error(`mcp: count failed (${error?.name ?? 'error'})`))); }
   };
 
   const values = (items, key) => [...new Set(items.flatMap(row => codesOf(row, key)))].sort();
