@@ -830,7 +830,7 @@ test('the default home feed keeps one labelled sponsor card after its first batc
  // Sections, topics, filters, searches, a chosen sort and later pages have none.
  for(const url of ['/zh/browse/web','/zh/browse/design-motion','/zh?topic=saas-home','/zh?f=format:image','/zh?q=linear','/zh?sort=added','/zh?sort=curated','/zh?page=2']){await page.goto(url);await hydrated(page);await expect(cards.first()).toBeVisible();await expect(slot,url).toHaveCount(0)}
 });
-// The home opens with a weekly issue (owner, 2027-01-01; docs/design-system.md 12.37); its words come from website/scripts/home-front.mjs.
+// The home opens with a weekly issue (owner, 2027-01-01; docs/design-system.md 12.38); its words come from website/scripts/home-front.mjs.
 test('the home opens with an issue of six picks on the grid below it, and any other view goes straight to its results', async ({page})=>{
  const box=l=>l.evaluateAll(cs=>cs.map(c=>{const r=c.getBoundingClientRect();return {left:Math.round(r.left),width:Math.round(r.width),height:Math.round(r.height)}}));
  for(const [home,issue,why,all] of [['/zh',/^第 \d+ 期$/,'为什么选它：','全部作品'],['/',/^Issue \d+$/,'Why: ','All works']])for(const width of [1440,390]){
@@ -1029,16 +1029,16 @@ test('the animation-tool guide serves our own clips with posters, prerendered an
   expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.05);
 });
 
-test('the submissions page says what it accepts, then has the form, then the rules, folded; on a wide screen both sit beside the form', async ({ page }) => {
+test('the submissions page fills the first screen with the form, then says what it accepts beside the rules, folded', async ({ page }) => {
   for (const [route, accept, rules, width] of [['/zh/submit', '我们收录什么', '规则', 390], ['/submit', 'What we accept', 'Rules', 1440]]) {
     await page.setViewportSize({ width, height: 900 }); await page.goto(route); await hydrated(page);
-    await expect(page.locator('.content-reading h2')).toHaveText([accept, /./, rules]);
-    const [sources, form, help] = await page.evaluate(() => ['.submit-sources', '.submission-intake', '.submit-rules'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, bottom: r.bottom }; }));
-    expect(await page.evaluate(() => !!(document.querySelector('.submit-sources').compareDocumentPosition(document.querySelector('.submission-intake')) & Node.DOCUMENT_POSITION_FOLLOWING)), route).toBe(true);
-    expect(help.top, route).toBeGreaterThan(sources.bottom);
-    if (width === 390) expect([form.top > sources.bottom, help.top > form.bottom], route).toEqual([true, true]);
-    else { expect([sources.left, help.left].every(x => x > form.right), route).toBe(true); expect(help.bottom, route).toBeLessThan(form.bottom); }
+    await expect(page.locator('.content-reading h2')).toHaveText([accept, rules]);
+    const [form, start, sources, help] = await page.evaluate(() => ['.sf', '.sf-go', '.submit-sources', '.submit-rules'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, bottom: r.bottom }; }));
+    expect(start.bottom, route).toBeLessThan(600); expect(form.bottom, route).toBeGreaterThan(840); expect(sources.top, route).toBeGreaterThan(form.bottom);
+    if (width === 390) expect(help.top, route).toBeGreaterThan(sources.bottom);
+    else expect(help.left, route).toBeGreaterThan(sources.right);
     await expect(page.locator('.submit-rules details')).toHaveCount(4); await expect(page.locator('.submit-rules details[open]')).toHaveCount(0);
+    await page.locator('.sf-top a[href="#rules"]').click(); await expect(page.locator('#rules')).toBeInViewport();
     await page.locator('.submit-rules summary').last().click(); await expect(page.locator('.submit-rules details').last().locator('li').first()).toBeVisible();
     await expect(page.locator('.site-footer-cta')).toBeHidden();
   }
@@ -1097,7 +1097,9 @@ test('changelog runs on a month timeline with filters, titled items and the curr
   // The unreleased group says its website changes are live. The newest group's last website item carries the package version the site runs.
   const tags = page.locator('.changelog-item small');
   if (pending) await expect(newest.locator('.changelog-note')).toContainText('已经上线'); else await expect(page.locator('#unreleased')).toHaveCount(0);
-  await expect(newest.locator('.changelog-item small').filter({ hasText: /^网站包/ }).last()).toHaveText(`网站包 ${website}`);
+  // A skill release may have no website entry; the newest release that has one names the current website version.
+  const site = page.locator('.changelog-item small', { hasText: /^网站包/ });
+  await expect(releases.filter({ has: site }).first().locator(site).last()).toHaveText(`网站包 ${website}`);
   // Filters keep one product's items (a release left with none is not shown); scrolling moves the timeline's current month.
   await page.getByRole('button', { name: '技能', exact: true }).click();
   await expect(tags.filter({ hasText: /^网站包/ })).toHaveCount(0);
@@ -1134,7 +1136,8 @@ test('footer invitation is localized and fits a phone viewport', async ({ page }
       // No eyebrow above the heading and no arrow on an internal link (docs/design-system.md §8, §9).
       await expect(link).toHaveText(action);
       await expect(footer.locator('.site-footer-cta p')).toHaveCount(1);
-      expect(await link.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+      // React may replace the link while the page starts; a replaced element measures 0.
+      await expect.poll(() => link.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} ${width}px`).toBe(true);
     }
   }
@@ -1276,7 +1279,7 @@ test('design videos sit under Inspiration, keep the full wordmark on phones and 
 test('content shares the heading\'s left edge and two-tone headings use the palette grey', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/zh/submit');
-  const [h1, form] = await page.evaluate(() => [document.querySelector('h1'), document.querySelector('.submission-intake')].map(e => Math.round(e.getBoundingClientRect().left)));
+  const [h1, form] = await page.evaluate(() => [document.querySelector('h1'), document.querySelector('.sf-go')].map(e => Math.round(e.getBoundingClientRect().left)));
   expect(form).toBe(h1);
   for (const [route, selector] of [['/zh/pricing', '.pricing-hero h1 em'], ['/zh/about', '.paper-hero h1 span']]) {
     // React replaces the prerendered heading on load; a style read on the old node comes back empty, so wait for the hand-over.

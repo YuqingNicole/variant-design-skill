@@ -3,7 +3,30 @@
 ## Unreleased
 
 ### Website
-- Website package `0.46.0`: A weekly issue on the home: the home now opens with an issue number, its dates and six picks from the last three weeks of additions, each with why we picked it. All works follows, led by the strongest and most varied references, and its tabs no longer show counts. The sponsor place moved from the sixth card to after the first batch. The issue updates itself when new references are published. On tablets and at 200% zoom, the introduction keeps its full width and the tabs are no longer cut off.
+- Website package `0.45.0`: A weekly issue on the home: the home now opens with an issue number, its dates and six picks from the last three weeks of additions, each with why we picked it. All works follows, led by the strongest and most varied references, and its tabs no longer show counts. The sponsor place moved from the sixth card to after the first batch. The issue updates itself when new references are published. On tablets and at 200% zoom, the introduction keeps its full width and the tabs are no longer cut off.
+
+## 1.10.0 — 2027-01-01
+
+A, B and C each change something different, and say what.
+
+### Directions
+- One main change each: Every direction declares the one thing it changes most: hierarchy, layout, type, color, density or structure. The three are different, and the delivery check fails when two are the same.
+- Brand in one sentence: Before generating, the skill writes down the real brand values from your project, and every direction has to fit them.
+- Squint test: The picture of all three directions now has a small blurred copy of each. A direction that looks like another one, or no longer looks like your brand, is redone.
+- Names and language: Each direction has a short name, shown with its main change on the comparison page. In a Chinese conversation, comparisons and the recommendation reason must be written in Chinese. Projects from earlier versions keep working and get a reminder instead of an error.
+
+## 1.9.0 — 2027-01-01
+
+Three directions reach you with less waiting: a light check first, the strict one for the direction you pick.
+
+### Checks
+- Light check first: One command checks that A, B and C open, keep the locked brand and do not scroll sideways on a phone, and puts them side by side in one picture. It uses an installed Chrome, Chromium or Edge, with no port and no dependency.
+- Full check after the pick: The strict quality gate, interactions, keyboard use and reduced motion are checked for the direction you pick or integrate.
+- What has not run: The comparison page lists for each direction which checks passed, failed or have not run. A result belongs to the files it saw, so an edit or undo clears it, and a check that could not run never counts as passed.
+
+### Workflow
+- Next step included: Preparing, applying, undoing and picking now return the next step with real paths and commands, so the agent does not reopen the instructions to find it. These commands print JSON instead of one line of text.
+- Shorter reports: The agent reports the result, what was not checked and the next commands, without retelling the request or the steps.
 
 ## 1.8.0 — 2027-01-01
 

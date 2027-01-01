@@ -129,6 +129,8 @@ claude plugin install variant-design@variant-design
 
 插件把完整目录作为一个技能加载，名字是 `variant-design:variant-design`。
 
+不装技能、只想查灵感库：添加免费的[远程 MCP](#用-mcp-查灵感库)，地址是 `https://variantdesign.xyz/api/mcp`。
+
 DeepSeek Harness（`dsh`）：克隆到 `~/.agents/skills/variant-design`。dsh 也读取项目里的 `.agents/skills`，所以上面的 `npx skills add` 项目级安装同样可用。两种方式都已在 dsh 0.2.0-rc.2 上验证，技能列表里只出现一个 `variant-design`。
 
 ```bash
@@ -143,7 +145,8 @@ Claude Code 或其他本地 agent 同样需要完整目录；可以安装到对�
 
 ## 生成 → 比较 → 选择 → 局部迭代 → 导出
 
-- 三版保留相同核心任务、数据和必要功能。每版说明**优化什么、牺牲什么、适合什么场景**，并给出有理由的推荐。
+- 三版保留相同核心任务、数据和必要功能。每版说明**优化什么、牺牲什么、适合什么场景**，并给出有理由的推荐。每版有名字和一个主要变化（层级、布局、字体、用色、密度或结构），三版各不相同。
+- 三版刚生成时只做轻检查：记录齐全、页面能打开、锁定的品牌没变、手机宽度不横向滚动。严格质量检查和浏览器里的实际操作（交互、键盘、减少动效）留给你选定或接入的那一版。比较页会写明哪些还没检查，见[两档检查](references/workflow/quality-baseline.md#two-depths)。
 - 默认打开比较页，先展示预览，方案说明可展开查看。React 输出自动挂载三版，提供独立预览地址；项目类型检查必须覆盖生成文件。框架特有依赖使用原生隔离预览入口。
 - 预览收据用于保护比较页、挂载和静态文件的重建与清理。已有的无归属文件、你后来的修改都会保留；原生适配器须在写入前登记尚不存在的路径。见[安全清理预览](references/workflow/preview.md#own-and-clean-native-adapters)。
 - 验证证据和接入计划也跟踪已支持的传递源码、CSS/资源和编译输入。共享依赖变化后须重验或准备新计划；无法解析的覆盖范围保持未验证。见[覆盖范围与项目事实](references/workflow/artifact-verification.md)。

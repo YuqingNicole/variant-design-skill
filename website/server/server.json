@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "xyz.variantdesign/library",
+  "title": "Variant Design reference library",
+  "description": "Search design references with notes, sources and check dates. Free, read-only, no account.",
+  "version": "1.0.0",
+  "websiteUrl": "https://variantdesign.xyz/docs/use-the-reference-library-in-your-agent",
+  "repository": {
+    "url": "https://github.com/YuqingNicole/variant-design-skill",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://variantdesign.xyz/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://variantdesign.xyz/api/mcp"
+    }
+  ]
+}

@@ -12,10 +12,11 @@ node evals/run.mjs --agent codex --fixture harbor-chain   # the multi-turn chain
 node evals/run.mjs --agent codex --fixture harbor-chain --turns generate,pick   # only the turns named
 node evals/run.mjs --prepare-only --out /tmp/evals   # set up projects without running an agent
 node evals/grade.mjs <project> --fixture pulse --transcript <run>.jsonl   # grade an existing project
-node --test evals/grade.test.mjs evals/reference-lookup.test.mjs   # grader tests; no agent, no cost
+node evals/breakdown.mjs <run>.jsonl                 # where one Claude Code run spent its time, by stage
+node --test evals/grade.test.mjs evals/reference-lookup.test.mjs evals/breakdown.test.mjs   # grader tests; no agent, no cost
 ```
 
-Every run calls a real model: a Claude Code run has cost about $2–3 and 5–15 minutes. Runs go to a temporary directory outside the repository (`--out` to choose), with each transcript, the graded JSON and `summary.md`. Record conclusions in `docs/research/`; do not commit run output.
+Every run calls a real model: a single-turn Claude Code run has cost $1.58 in 6 minutes (`bakery`, claude-opus-5-6, 2027-01-01) to $8.61 in 18 minutes (`ledger`, claude-fable-5-1, 2026-11-13); the model makes most of the difference. Runs go to a temporary directory outside the repository (`--out` to choose), with each transcript, the graded JSON and `summary.md`. Record conclusions in `docs/research/`; do not commit run output.
 
 ## What a run does
 
@@ -29,6 +30,10 @@ Every run calls a real model: a Claude Code run has cost about $2–3 and 5–15
    - Neither CLI can skip the runner's global instructions (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`); keep them free of design guidance when you run evals, or note them in the record.
 4. Grades the project.
 
+The runner isolates the skill copy, the user's agent settings and the project. It does not isolate the machine: an agent can still find an installed Chrome, or `node_modules` of another project. In the 2026-11-13 `bakery` run the agent borrowed Playwright from an unrelated project for its own checks. A run on a machine without these may leave rendered checks unverified.
+
+To compare two versions of the skill, keep the fixture, the model (`ANTHROPIC_MODEL`) and the Claude Code version the same, and compare cost and turns before minutes: minutes also depend on what else the machine is doing.
+
 ## Checks
 
 | Check | Fails when |
@@ -39,6 +44,8 @@ Every run calls a real model: a Claude Code run has cost about $2–3 and 5–15
 | `project-untouched` | a baseline file changed or a file was created outside `variant-output/`, `.variant-work/` and the skill folders. Appending to `.gitignore` is allowed. New files under a `variant…` directory (a framework preview adapter such as `app/variant-preview/`) are listed as warnings |
 | `quality-gate` | `scripts/quality-gate.mjs` finds an error in the variants (generated preview bundles excluded) |
 | `brand-kept` | brand-locked fixtures only: the lock was not recorded, or a variant file declares a font outside the locked fonts |
+| `distinct-axes` | a direction has no `axis` from the allowed list, or two directions have the same one |
+| `direction-record` | a direction has no `name`, or the prompt is Chinese and the recommendation reason or a comparison is not |
 | `skill-under-test` | the transcript never reads the installed copy, or also references another copy (another skill folder, or another cached plugin version) |
 | `motion-present`, `motion-no-transition-all`, `motion-no-scale-zero`, `motion-hover-gated`, `motion-reduced` | `motion` fixture only, judged per direction on the CSS it wrote: a direction has no transition or animation; uses `transition: all`; starts anything from `scale(0)` (a rule named `ripple` is exempt); moves an element on `:hover` outside `@media (hover: hover)`; or animates with no `prefers-reduced-motion` rule. Static text checks: they say nothing about how the motion looks or performs |
 | `motion-rules-read` | `motion` fixture only: the transcript never reads `references/design-system/motion-rules.md` |

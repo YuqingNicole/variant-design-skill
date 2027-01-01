@@ -1,4 +1,4 @@
-// What the home opens with (docs/design-system.md 12.37), worked out when the site is built: an issue of six picks from the last three
+// What the home opens with (docs/design-system.md 12.38), worked out when the site is built: an issue of six picks from the last three
 // weeks of additions, and the 24 works that lead the grid under it. Nothing has to be written for a week: weeks come from `addedAt`,
 // strength from the screening scores (library-rank.mjs), words from our notes. The newest `addedAt` stands for today, as it does there,
 // so a rebuild of the same library gives the same page. content/issue.json holds what only a person can say.

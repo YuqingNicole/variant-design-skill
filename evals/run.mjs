@@ -3,7 +3,7 @@
 // Usage: node evals/run.mjs [--agent claude,codex] [--fixture pulse,harbor,bakery,ledger,harbor-chain] [--out <dir>] [--timeout-min 25] [--jobs 3] [--prepare-only] [--no-skill] [--install plugin] [--turns generate,pick]
 // --install plugin (Claude only) installs the working tree as a Claude Code plugin from a local copy of .claude-plugin/marketplace.json, in each project's local scope, instead of copying it into .claude/skills.
 // --no-skill runs the same agent on the same project without the skill and with the plain prompt in evals/blind/plain-prompt.txt (the blind-review control group).
-// Each run costs real model usage (a Claude run has cost about $2–3). Results stay outside the repository.
+// Each run costs real model usage (a single-turn Claude run has cost $1.58 to $8.61). Results stay outside the repository.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

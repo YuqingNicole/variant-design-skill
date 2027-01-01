@@ -609,7 +609,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
  .insp-feed .insp-card-save[aria-pressed=true]{background:none;color:var(--site-ink)}.insp-feed .insp-card-save[aria-pressed=true] path{fill:currentColor}
  .insp-feed:not(.insp-own) .work-text small{padding-right:32px}.insp-card-in{display:none}.insp-feed .insp-card-out{display:none}
 }
-/* The home's issue (docs/design-system.md 12.37). The owner's note, when there is one, ends the line. */
+/* The home's issue (docs/design-system.md 12.38). The owner's note, when there is one, ends the line. */
 .home-issue-head{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding-block:20px 16px;border-top:1px solid var(--site-line)}
 .content-page .home-issue-head h2{margin:0}
 .content-page :is(.home-issue-head h2,.home-all){font-size:48px;font-weight:200;line-height:50px;letter-spacing:-.015em}

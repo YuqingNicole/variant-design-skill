@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { collectProjectDependencies } from './project-dependencies.mjs';
 import { tokenMap } from './ds-tokens.mjs';
 import { color } from './ds-export.mjs';
+import { command } from './next-step.mjs';
 
 export function localFile(root, relative) {
   if (typeof relative !== 'string' || relative.split(/[\\/]/).some(part => !part || part === '.' || part === '..')) throw new Error('Use normalized relative file paths.');
@@ -371,6 +372,35 @@ export function feedbackFile(root,key) {
   if (file.startsWith(out+path.sep)) throw new Error('Feedback must be outside the preview');
   return file;
 }
+// What to do after each step, with this project's paths and ids filled in, so an agent does not reread the workflow to find out.
+export function nextStep(action, { root, id, candidate, project, request }) {
+  const output = path.resolve(root), base = project ? path.resolve(project) : path.dirname(output), nested = base !== path.dirname(output) ? [base] : [];
+  const state = readContext(output), variant = state.variants?.[id], react = /\.[jt]sx$/.test(variant?.entry ?? '');
+  const check = depth => command('variant-check.mjs', depth, output, id, ...nested);
+  const show = { ...(react ? { first: command('react-preview.mjs', base, output, '--static') } : {}), run: check('light') };
+  if (action === 'prepare') {
+    const change = path.join(path.dirname(path.resolve(candidate)), `${path.basename(candidate)}-change.json`);
+    return { do: `Edit only the files in \`edit\`; leave the live files and ${baselineName} alone. Write \`change\` to \`write\` (add "zone" for a scoped edit, "tokens" or "comparison" only if they changed; keep the earlier \`request\` when this continues the same user request), then run \`run\`.`,
+      edit: variant.files.map(file => path.join(path.resolve(candidate), file)), write: change,
+      change: { summary: '<what changed, in one line>', request: `${id}-v${variant.version + 1}` }, run: command('variant-history.mjs', 'apply', output, id, path.resolve(candidate), change) };
+  }
+  if (action === 'apply' || action === 'apply-system') return { do: `${id} is now version ${variant.version}; nothing was selected. Refresh and check it, then report what changed in two lines.${request ? ` If the check makes you fix something, apply the fix with the same request id "${request}", so one undo reverts both.` : ''}`, ...show, undo: command('variant-history.mjs', 'undo', output, id) };
+  if (action === 'undo') return { do: `${id} is back to its earlier files, as version ${variant.version}. Refresh and check it, then say what was restored.`, ...show };
+  if (action === 'select') return { do: `${id} is selected. Run the checks that were left for the picked direction, then derive its design system: skills/variant-design-system/ROUTE.md → Step 1b.`, ...show, run: check('full') };
+  return null;
+}
+function report(action, root, id, candidate, metadata) {
+  const saved = { action, saved: true };
+  if (action === 'confirm-system') return saved;
+  if (action === 'recover') return { ...saved, variant: id, recovered: path.resolve(candidate) };
+  const state = readContext(root), result = { ...saved, variant: id, version: state.variants[id].version, activeVariant: state.activeVariant ?? null, selectedVariant: state.selectedVariant ?? null };
+  // The operation is already saved: a missing hint must not read as a failed operation.
+  try {
+    // A nested output was prepared with its project root, which the baseline remembers.
+    const applied = action.startsWith('apply'), project = action === 'prepare' ? metadata : applied ? JSON.parse(fs.readFileSync(localFile(candidate, baselineName), 'utf8')).projectRoot : undefined;
+    return { ...result, next: nextStep(action, { root, id, candidate, project, request: applied ? JSON.parse(fs.readFileSync(metadata, 'utf8')).request : undefined }) };
+  } catch { return result; }
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const [action, root = 'variant-output', id, candidate, metadata] = process.argv.slice(2);
   try {
@@ -382,6 +412,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process
     else if (action === 'select') selectVariant(root, id);
     else if (action === 'recover') { if (!candidate) throw new Error('Recovery directory required.'); recoverVariant(root, id, candidate); }
     else throw new Error('Usage: variant-history.mjs prepare <output> A|B|C <new-candidate-dir> [project-root] | apply/apply-system <output> A|B|C <candidate-dir> <change.json> | confirm-system <output> <system.json> [project-root] | undo/select <output> A|B|C | recover <output> A|B|C <new-directory>');
-    console.log(`${action} ${id}: saved`);
+    console.log(JSON.stringify(report(action, root, id, candidate, metadata), null, 2));
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
