@@ -155,3 +155,17 @@ test('the function has its own entry and files, and browser code never imports t
   const src = new URL('../src/', import.meta.url).pathname;
   for (const f of fs.readdirSync(src, { recursive: true }).filter(f => /\.(tsx?|mjs)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(src, f), 'utf8'), /from ['"](@modelcontextprotocol|zod|@vercel\/functions|.*server\/mcp)/, f);
 });
+
+test('the directory files describe the server that runs', () => {
+  const read = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), 'utf8'));
+  const { $schema, ...record } = read('./server.json'), { $schema: cardSchema, _meta, ...card } = read('../public/mcp-server-card.json');
+  assert.deepEqual(card, record, 'the registry record and the server card say the same');
+  const running = clients.modern.getServerVersion();
+  assert.equal(record.version, running.version); assert.equal(record.title, running.title);
+  assert.equal(record.name, 'xyz.variantdesign/library'); assert.ok(record.description.length <= 100, 'the registry refuses a longer description');
+  assert.deepEqual(record.remotes, [{ type: 'streamable-http', url: 'https://variantdesign.xyz/api/mcp' }]);
+  assert.equal(_meta['com.pulsemcp/remotes'][0].url, record.remotes[0].url);
+  assert.equal(new URL(read('../public/.well-known/ai-catalog.json').entries[0].url).pathname, '/mcp-server-card.json');
+  // Only public keys belong here: one proof record a line, each a 32-byte Ed25519 key.
+  assert.match(fs.readFileSync(new URL('../public/.well-known/mcp-registry-auth', import.meta.url), 'utf8'), /^(v=MCPv1; k=ed25519; p=[A-Za-z0-9+/]{43}=\n)+$/);
+});
