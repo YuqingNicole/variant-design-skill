@@ -21,7 +21,7 @@
 /* One line under the answer, which turns to solid ink with the focus: the field's own focus mark. */
 .submit-page .sf .sf-input{display:block;box-sizing:border-box;width:100%;min-height:60px;padding:10px 0;border:0;border-radius:0;border-bottom:1px solid var(--site-muted);background:none;color:var(--site-ink);font:inherit;font-size:24px;line-height:1.5;appearance:none;outline:none;box-shadow:none}
 .submit-page .sf .sf-input:focus{border-bottom-color:var(--site-ink);box-shadow:0 1px 0 var(--site-ink)}
-.submit-page .sf textarea.sf-input{field-sizing:content;max-height:40svh;resize:none}
+.submit-page .sf textarea.sf-input{field-sizing:content;max-height:max(40svh,200px);resize:none;overflow-wrap:anywhere}
 .sf-input::placeholder{color:var(--site-muted);opacity:.7}
 .submit-page .sf input[type=date]{width:auto;min-width:220px}
 .sf-choices{display:grid;gap:12px;max-width:480px}

@@ -41,12 +41,15 @@ export function SubmissionFlow({title}:{title:string}){
   if(over>0&&room>0)scrollBy({top:Math.min(over,room),behavior:'instant'})};
  useLayoutEffect(()=>{if(!moved.current)return;moved.current=false;const el=screen.current!;
   ((isField(step)?fieldIn(el):null)??(step==='welcome'?el.querySelector<HTMLElement>('button'):null)??el.querySelector<HTMLElement>('h2'))?.focus({preventScroll:true});
+  const line=el.querySelector<HTMLTextAreaElement>('[data-line]');line?.setSelectionRange(line.value.length,line.value.length);// typing goes on after what is there
   if(root.current!.getBoundingClientRect().top<0)root.current!.scrollIntoView({block:'start',behavior:'instant'});
   if(isField(step))inView()},[step]);
  // Checked at once and again when the keyboard and the screen's entrance have settled; a text area that grows is checked as it does.
  const check=useRef(()=>{});check.current=()=>{if(screen.current?.contains(document.activeElement)&&document.activeElement?.matches('input,textarea'))inView()};
  useEffect(()=>{let later=0;const soon=()=>{check.current();clearTimeout(later);later=window.setTimeout(()=>check.current(),450)};
   const from=[visualViewport,window];from.forEach(x=>x?.addEventListener('resize',soon));return()=>{clearTimeout(later);from.forEach(x=>x?.removeEventListener('resize',soon))}},[]);
+ // Browsers without field-sizing get the text's height by hand.
+ useLayoutEffect(()=>{const a=screen.current?.querySelector<HTMLTextAreaElement>('.sf-input:is(textarea)');if(a&&!CSS.supports('field-sizing','content')){a.style.height='auto';a.style.height=a.scrollHeight+1+'px'}},[answers,step,ready]);
  useEffect(()=>{check.current();const later=setTimeout(()=>check.current(),450);return()=>clearTimeout(later)},[answers,step]);
 
  const next=(from=draft)=>{if(!ready)return;
@@ -55,7 +58,8 @@ export function SubmissionFlow({title}:{title:string}){
    d=confirm(d,f)}
   const to=nextStep(d,editing);if(editing&&to==='review')setEditing(false);go({...d,step:to})};
  const back=()=>{if(step==='welcome'||step==='done')return;if(editing&&!openQuestion(draft)){setEditing(false);go({...draft,step:'review'},true);return}go({...draft,step:previousStep(draft)},true)};
- const set=(f:Field,v:string)=>{setWrong(false);setDraft(d=>answer(d,f,v))};
+ // What is wrong stays said until the answer will do, not just until the next key.
+ const set=(f:Field,v:string)=>{if(wrong&&!isWrong(answer(draft,f,control[f]==='url'?tidyUrl(v):v),f))setWrong(false);setDraft(d=>answer(d,f,v))};
  const choose=(f:Field,v:string)=>next(answer(draft,f,v));
  const reset=()=>{setEditing(false);try{localStorage.removeItem(draftKey)}catch{/* nothing was kept */}go(emptyDraft(),true)};
  const edit=(f:Field)=>{setEditing(true);go({...draft,step:f},true)};
@@ -73,7 +77,7 @@ export function SubmissionFlow({title}:{title:string}){
 
  // Keys. An input method's own Enter and arrows are left to it; Safari reports the Enter that ends a composition as 229.
  const composing=(e:KeyboardEvent)=>e.nativeEvent.isComposing||e.keyCode===229;
- function keys(e:KeyboardEvent<HTMLFormElement>){const el=e.target as HTMLElement,input=el instanceof HTMLInputElement?el:null,area=el instanceof HTMLTextAreaElement?el:null;pointed.current=false;
+ function keys(e:KeyboardEvent<HTMLFormElement>){const el=e.target as HTMLElement,line=el instanceof HTMLTextAreaElement&&el.dataset.line!==undefined,input=el instanceof HTMLInputElement||line?el as HTMLInputElement:null,area=el instanceof HTMLTextAreaElement&&!line?el:null;pointed.current=false;
   if(composing(e)){if(e.key==='Enter'&&input)e.preventDefault();return}
   const strong=e.metaKey||e.ctrlKey;
   if(e.key==='Enter'&&strong&&step!=='done'){e.preventDefault();if(!e.repeat){if(step==='review')void send();else next()}return}
@@ -109,7 +113,9 @@ export function SubmissionFlow({title}:{title:string}){
    <div className="sf-control">{picks?<div role="radiogroup" aria-labelledby="sf-question" aria-describedby={describe} aria-invalid={wrong||undefined} aria-required="true" className="sf-choices">{picks.map((p,i)=><label key={p} className="sf-choice"><input type="radio" name={f} value={p} checked={v===p} onChange={()=>{if(!pointed.current)set(f,p)}} onClick={()=>{if(pointed.current){pointed.current=false;choose(f,p)}}}/><kbd aria-hidden="true">{'ABCD'[i]}</kbd><span>{l(p)}</span></label>)}</div>
     :kind==='grant'?<><label className="sf-choice sf-grant" htmlFor={id}><input {...common} className={undefined} type="checkbox" checked={v==='yes'} onChange={e=>set(f,e.target.checked?'yes':'')}/><span>{l('grant')}</span></label><p className="sf-help" id="sf-scope">{l('scope')}</p></>
     :kind==='area'?<textarea {...common} rows={3} maxLength={limit[f]} value={v} onChange={e=>set(f,e.target.value)}/>
-    :<input {...common} type={kind==='date'?'date':kind==='url'?'url':'text'} maxLength={kind==='date'?undefined:kind==='url'?2000:120} enterKeyHint="next" autoCapitalize={kind==='url'?'none':undefined} autoComplete="off" spellCheck={kind==='url'?false:undefined} placeholder={kind==='url'?'https://':undefined} value={v} onChange={e=>set(f,e.target.value)}/>}</div>
+    :kind==='date'?<input {...common} type="date" value={v} onChange={e=>set(f,e.target.value)}/>
+    // One line of text that wraps, so a long address (typed, pasted or filled in) is never cut off by its box; Enter goes on, as in an input.
+    :<textarea {...common} data-line="" aria-multiline="false" rows={1} maxLength={kind==='url'?2000:120} inputMode={kind==='url'?'url':undefined} enterKeyHint="next" autoCapitalize={kind==='url'?'none':undefined} autoComplete="off" spellCheck={kind==='url'?false:undefined} placeholder={kind==='url'?'https://':undefined} value={v} onChange={e=>set(f,e.target.value.replace(/\s*[\r\n]+\s*/g,kind==='url'?'':' '))}/>}</div>
    {kind==='date'&&<button type="button" className="sf-text sf-today" onClick={()=>{set(f,today());document.getElementById(id)?.focus()}}>{l('today')}</button>}
    {(f==='url'||f==='media.url')&&<p className="sf-found" aria-live="polite">{found}</p>}
    {auto&&<p className="sf-found" id="sf-auto">{l('prefilled')}</p>}

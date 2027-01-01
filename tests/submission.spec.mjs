@@ -68,9 +68,10 @@ test('the whole form works by keyboard: Enter goes on, letters and numbers choos
 
 test('an answer that will not do is explained beside its field, and never passes; consent stays off by itself',async({page})=>{
  await open(page,'zh');await go(page);await go(page);await at(page,'url');const url=field(page,'url');await expect(page.getByRole('alert')).toContainText('https://');await expect(url).toBeFocused();await expect(url).toHaveAttribute('aria-invalid','true');await expect(url).toHaveAttribute('aria-describedby',/sf-error/);
- for(const bad of ['http://work.example/a','https://name:password@work.example/','not a link']){await url.fill(bad);await expect(page.getByRole('alert')).toHaveCount(0);await go(page);await expect(page.getByRole('alert')).toBeVisible();await at(page,'url')}
- await url.fill('https://work.example/a');await go(page);await at(page,'title');await page.evaluate(()=>localStorage.clear());
- await fill(page,'zh','video','permission.display');await at(page,'permission.display');await expect(field(page,'permission.display')).not.toBeChecked();await go(page);await expect(page.getByRole('alert')).toBeVisible();await at(page,'permission.display');
+ for(const bad of ['http://work.example/a','https://name:password@work.example/','not a link']){await url.fill(bad);await expect(page.getByRole('alert')).toBeVisible();await go(page);await expect(page.getByRole('alert')).toBeVisible();await at(page,'url')}
+ // It goes as soon as the answer will do, before Continue; no message shows a field's internal name.
+ await url.fill('https://work.example/a');await expect(page.getByRole('alert')).toHaveCount(0);await expect(url).not.toHaveAttribute('aria-invalid','true');await go(page);await at(page,'title');await page.evaluate(()=>localStorage.clear());
+ await fill(page,'zh','video','permission.display');await at(page,'permission.display');await expect(field(page,'permission.display')).not.toBeChecked();await go(page);await expect(page.getByRole('alert')).toBeVisible();await expect(page.locator('.sf')).not.toContainText(/permission\.|credit\.|media\./);await field(page,'permission.display').check();await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
 test('a change from the review comes straight back, asks only what it opened, and a reload or a language switch keeps the answers',async({page})=>{
@@ -95,6 +96,16 @@ test('on a phone every question and its button fit above the keyboard, with targ
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name).toBe(true);
  }
  await at(page,'review');await context.close();
+});
+
+test('what is filled in for the author shows whole on a phone, with and without field-sizing',async({browser})=>{
+ test.setTimeout(90000);
+ for(const sized of [true,false])for(const language of ['zh','en']){const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),page=await context.newPage();await page.route(/^https:\/\//,r=>r.abort());
+  if(!sized)await page.addInitScript(()=>{const real=CSS.supports.bind(CSS);CSS.supports=(...a)=>a[0]!=='field-sizing'&&real(...a);addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='textarea{field-sizing:fixed!important}';document.head.append(s)})});
+  const whole=async name=>{await at(page,name);expect(await field(page,name).evaluate(e=>[e.scrollHeight-e.clientHeight,e.scrollWidth-e.clientWidth].map(n=>n<=1)),`${name} ${language} ${sized}`).toEqual([true,true])};
+  await open(page,language);await go(page);for(const [name,value] of Object.entries({...values('image'),url:'https://www.threads.net/@a_rather_long_account_name_30/post/1'})){
+   if(['credit.name','credit.url','permission.grantor','permission.withdrawal'].includes(name)){await whole(name);await go(page)}else await reply(page,name,value)}
+  await at(page,'review');await context.close()}
 });
 
 test('with reduced motion a question is simply replaced, and the submission script loads on no other page',async({page})=>{
