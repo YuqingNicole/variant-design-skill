@@ -788,7 +788,7 @@ test('a topic narrows the library to its dated references and states what is unk
  await expect(page.locator('.inspiration-topic')).toContainText('2026-10-29');
  await expect(cards.locator('.insp-card-open[href="/zh/inspiration/lovable"]')).toHaveCount(0);
  await expect(cards.locator('.insp-card-out[href="https://impeccable.style/"]')).toHaveCount(1);
- await expect(page.locator('.insp-pills a[aria-current=page]')).toHaveText(new RegExp(`^全部\\s*${libraryCounts.home}$`));await expect(page.locator('.insp-pills')).toContainText(`网站 ${libraryCounts.web}`);
+ await expect(page.locator('.insp-pills a[aria-current=page]')).toHaveText(/^全部\s*$/);
  await page.getByRole('searchbox').fill('Raycast');
  await expect(cards).toHaveCount(1);await expect(cards.first().locator('.insp-card-open')).toHaveAttribute('href','/zh/inspiration/raycast');
  await page.getByRole('searchbox').fill('');
@@ -809,25 +809,56 @@ test('the cases grid keeps one labelled sponsor slot after the third case, and i
  await page.goto('/zh/c/landing');await expect(page.locator('.library-sponsor')).toHaveCount(0);
  await page.goto('/cases');await expect(page.locator('.library-sponsor b')).toHaveText('Sponsored');await expect(page.locator('.library-sponsor a')).toHaveAttribute('href','/sponsor');
 });
-// The home feed's sponsor place (owner, 2026-12-27): the sixth of the default home, and only there.
-test('the default home feed keeps one labelled sponsor card in the sixth place, and nothing else gives way to it', async ({page})=>{
- const slot=page.locator('.insp-feed>.insp-sponsor'),cards=page.locator('.insp-feed>.insp-card');
+// The home feed's sponsor place (owner, 2026-12-27): on the default home and only there, after the grid's first batch (2027-01-01; it was the sixth card).
+test('the default home feed keeps one labelled sponsor card after its first batch, and nothing else gives way to it', async ({page})=>{
+ const slot=page.locator('.insp-feed>.insp-sponsor'),cards=page.locator('.insp-feed:not(.home-picks)>.insp-card');
  const today=new Date().toISOString().slice(0,10),booked=JSON.parse(fs.readFileSync(new URL('../website/src/sponsor-slots.json',import.meta.url),'utf8')).find(s=>s.placement==='home'&&s.from<=today&&today<s.until);
  for(const [home,label,title,house] of [['/zh','赞助','这个位置可以赞助','/zh/sponsor'],['/','Sponsored','This spot is available','/sponsor']])for(const width of [1440,390]){
   await page.setViewportSize({width,height:900});await page.goto(home);
-  // In the HTML before any script, so nothing moves when React takes over.
-  expect((await (await page.request.get(home)).text()).match(/insp-sponsor/g)).toHaveLength(1);
-  await hydrated(page);await expect(slot).toHaveCount(1);await expect(cards.nth(5)).toHaveClass(/insp-sponsor/);
+  // Not among the cards the page opens with; it comes with the second batch, on scrolling.
+  expect((await (await page.request.get(home)).text()).includes('insp-sponsor')).toBe(false);
+  await hydrated(page);await expect(cards).toHaveCount(24);await page.evaluate(()=>scrollTo(0,document.querySelector('.insp-more').getBoundingClientRect().top+scrollY-400));
+  await expect(slot).toHaveCount(1);await expect(cards.nth(26)).toHaveClass(/insp-sponsor/);
   await expect(slot.locator('small>span').first()).toHaveText(label);await expect(slot.locator('small>span').first()).toBeVisible();
   if(booked){await expect(slot.locator('a')).toHaveAttribute('href',booked.url);await expect(slot.locator('a')).toHaveAttribute('rel',/sponsored/)}
   else{await expect(slot.locator('a')).toHaveAttribute('href',house);await expect(slot.locator('.work-text b')).toHaveText(title)}
   // The same column, caption line and type as the card beside it, and no hole: 3 columns on a desktop, 2 on a phone.
-  const at=await cards.evaluateAll(cs=>cs.slice(0,6).map(c=>{const r=c.getBoundingClientRect(),b=c.querySelector('.work-text b'),s=getComputedStyle(b);return {left:Math.round(r.left),width:Math.round(r.width),name:Math.round(b.getBoundingClientRect().top),type:[s.fontSize,s.fontWeight,s.color].join()}}));
-  expect(at[5].type).toBe(at[4].type);expect(at[5].width).toBe(at[4].width);expect(at[5].name).toBe(at[4].name);expect(new Set(at.map(c=>c.left)).size).toBe(width===1440?3:2);
+  const at=await cards.evaluateAll(cs=>cs.slice(24,30).map(c=>{const r=c.getBoundingClientRect(),b=c.querySelector('.work-text b'),s=getComputedStyle(b);return {left:Math.round(r.left),width:Math.round(r.width),name:Math.round(b.getBoundingClientRect().top),type:[s.fontSize,s.fontWeight,s.color].join()}}));
+  const beside=width===1440?1:3;expect(at[2].type).toBe(at[beside].type);expect(at[2].width).toBe(at[beside].width);expect(at[2].name).toBe(at[beside].name);expect(new Set(at.map(c=>c.left)).size).toBe(width===1440?3:2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
  // Sections, topics, filters, searches, a chosen sort and later pages have none.
  for(const url of ['/zh/browse/web','/zh/browse/design-motion','/zh?topic=saas-home','/zh?f=format:image','/zh?q=linear','/zh?sort=added','/zh?sort=curated','/zh?page=2']){await page.goto(url);await hydrated(page);await expect(cards.first()).toBeVisible();await expect(slot,url).toHaveCount(0)}
+});
+// The home opens with a weekly issue (owner, 2027-01-01; docs/design-system.md 12.37); its words come from website/scripts/home-front.mjs.
+test('the home opens with an issue of six picks on the grid below it, and any other view goes straight to its results', async ({page})=>{
+ const box=l=>l.evaluateAll(cs=>cs.map(c=>{const r=c.getBoundingClientRect();return {left:Math.round(r.left),width:Math.round(r.width),height:Math.round(r.height)}}));
+ for(const [home,issue,why,all] of [['/zh',/^第 \d+ 期$/,'为什么选它：','全部作品'],['/',/^Issue \d+$/,'Why: ','All works']])for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});await page.goto(home);await hydrated(page);
+  await expect(page.locator('.home-issue h2')).toHaveText(issue);await expect(page.locator('.home-all')).toHaveText(all);
+  const picks=page.locator('.home-picks>.insp-card'),grid=page.locator('.insp-feed:not(.home-picks)>.insp-card');
+  await expect(picks).toHaveCount(6);for(const text of await picks.locator('.work-note').allTextContents())expect(text.startsWith(why)).toBe(true);
+  const ids=l=>l.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.dataset.id)),chosen=await ids(picks);expect((await ids(grid)).some(id=>chosen.includes(id))).toBe(false);
+  // One size and the same columns for every card, and the first pick on the first screen.
+  const a=await box(picks),b=await box(grid),columns=width===1440?3:2;expect(new Set([...a,...b].map(c=>`${c.width}x${c.height}`)).size).toBe(1);
+  expect(a.slice(0,columns).map(c=>c.left)).toEqual(b.slice(0,columns).map(c=>c.left));expect((await picks.first().boundingBox()).y).toBeLessThan(450);
+  expect(await page.locator('.home-all').evaluate(h=>{const r=document.createRange();r.selectNodeContents(h);return Math.abs(r.getBoundingClientRect().left-document.querySelector('.home-picks').getBoundingClientRect().left)})).toBeLessThan(4);
+  await expect(page.locator('.insp-pills small')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ // Left and right in the detail follow what the home shows.
+ await page.setViewportSize({width:1440,height:900});await page.goto('/');await hydrated(page);
+ const second=await page.locator('.home-picks .insp-card-open').nth(1).getAttribute('data-id');await page.locator('.home-picks .insp-card-open').first().click();await expect(page.locator('dialog[open] h2').first()).toBeVisible();
+ await page.keyboard.press('ArrowRight');await expect(page).toHaveURL(new RegExp(`/inspiration/${second}`));await page.keyboard.press('Escape');await expect(page.locator('dialog[open]')).toHaveCount(0);
+ await page.keyboard.press('/');await page.keyboard.type('linear');await expect(page.locator('.home-issue')).toHaveCount(0);await expect(page.locator('.insp-search input')).toHaveValue('linear');expect(await page.evaluate(()=>scrollY)).toBeLessThan(50);
+ for(const url of ['/zh/browse/web','/zh?sort=added','/zh?page=2','/zh?f=format:image']){await page.goto(url);await hydrated(page);await expect(page.locator('.insp-card').first()).toBeVisible();await expect(page.locator('.home-issue'),url).toHaveCount(0)}
+});
+// Front-end audit (2027-01-01): at 200% zoom the links squeezed the introduction to about 130px and the tabs were cut off.
+test('between phone and desktop the introduction keeps its width and every tab is whole', async ({page})=>{
+ for(const width of [720,768,1000])for(const url of ['/','/zh','/browse/web','/zh/browse/design-motion']){
+  await page.setViewportSize({width,height:900});await page.goto(url);await hydrated(page);const at=`${url} ${width}`;
+  const r=await page.evaluate(()=>{const b=s=>document.querySelector(s).getBoundingClientRect(),intro=b('.insp-title>p:not(.insp-links)'),links=b('.insp-links'),pills=document.querySelector('.insp-pills');return {intro:intro.width,below:links.top>=intro.bottom,cut:pills?pills.scrollWidth-pills.clientWidth:0,wide:document.documentElement.scrollWidth-innerWidth}});
+  expect(r.intro,at).toBeGreaterThan(400);expect(r.below,at).toBe(true);expect(r.cut,at).toBeLessThanOrEqual(0);expect(r.wide,at).toBeLessThanOrEqual(0);
+ }
 });
 test('the about page lists testimonials with a laurelled organisation line and a dated source; drafts are marked', async ({page})=>{
  // Local builds show draft records, like preview deployments; production leaves them out (same switch as draft translations).
@@ -1255,9 +1286,9 @@ test('content shares the heading\'s left edge and two-tone headings use the pale
 });
 
 test('the prerendered home page carries one batch of cards and links to every other reference', async ({ request }) => {
-  // Every card in the static HTML fetches its poster before any script runs, so the page ships one batch (30) and the full link list under the page covers the rest.
+  // Every card in the static HTML fetches its poster before any script runs, so the page ships the issue's six and one batch, and the full link list under the page covers the rest.
   const html = await (await request.get('/')).text();
-  expect((html.match(/class="insp-card-open/g) ?? []).length).toBeLessThanOrEqual(pageSize);
+  expect((html.match(/class="insp-card-open/g) ?? []).length).toBeLessThanOrEqual(pageSize+6);
   const linked = new Set([...html.matchAll(/href="\/inspiration\/([^"/?#]+)"/g)].map(m => m[1]));
   const sitemap = fs.readFileSync(new URL('../website/dist/sitemap.xml', import.meta.url), 'utf8');
   const wanted = new Set([...sitemap.matchAll(/<loc>https:\/\/variantdesign\.xyz\/inspiration\/([^<\/]+)<\/loc>/g)].map(m => m[1]));
@@ -1951,7 +1982,7 @@ for(const [path,{code,shared=0,none}] of Object.entries(scriptBudgets))test(`scr
 const libraryAsks=page=>{const asks=[];page.on('request',r=>{const path=new URL(r.url()).pathname,m=/\/assets\/((?:section|cards)-[a-z-]+?|rows)-[\w-]{8}\.js$/.exec(path)??/^\/assets\/library-[\w-]+\/(.+)\.json$/.exec(path);if(m)asks.push(m[1])});return asks};
 const batches=asks=>asks.filter(a=>/^(?:zh|en)\/cards\//.test(a)),whole=asks=>asks.filter(a=>a.startsWith('section-'));
 test('a feed fetches the index on the first interaction, cards a batch at a time as it is scrolled, sorted or filtered, and never a whole section, for a search neither',async({page})=>{
- const asks=libraryAsks(page),cards=page.locator('.inspiration-grid .insp-card'),count=page.locator('.inspiration-count').first();
+ const asks=libraryAsks(page),cards=page.locator('.inspiration-grid:not(.home-picks) .insp-card'),count=page.locator('.inspiration-count').first();
  for(const [address,view,total] of [['/zh','',libraryCounts.home],['/zh/browse/design-motion','-design-motion',libraryCounts.by('design-motion')]]){
   asks.length=0;await page.goto(address);await hydrated(page);
   await expect(cards).toHaveCount(pageSize);await page.waitForTimeout(500);expect(asks,`${address}: the index waits for the reader`).toEqual([`cards-zh${view}`]);
@@ -1989,7 +2020,7 @@ test('a reference loads one small file, on its own page and in the sheet, and th
  asks.length=0;await page.keyboard.press('ArrowRight');await expect(page).toHaveURL(new RegExp(`/zh/inspiration/${near[''][1]}$`));expect(whole(asks)).toEqual([]);expect(asks).not.toContain('rows');
  await page.keyboard.press('ArrowLeft');await expect(page).toHaveURL(/\/zh\/inspiration\/linear$/);
  // Leaving for the feed loads what the feed needs, then shows it.
- await page.keyboard.press('Escape');await expect(page.locator('.inspiration-grid .insp-card')).toHaveCount(pageSize);await expect(page.locator('.inspiration-count').first()).toHaveText(`${libraryCounts.home} 个参考`);expect(whole(asks)).toEqual([]);
+ await page.keyboard.press('Escape');await expect(page.locator('.inspiration-grid:not(.home-picks) .insp-card')).toHaveCount(pageSize);await expect(page.locator('.inspiration-count').first()).toHaveText(`${libraryCounts.home} 个参考`);expect(whole(asks)).toEqual([]);
  // Over a feed: the card is drawn from the feed's batch and the notes come with the file.
  asks.length=0;await page.goto('/zh/browse/web');await hydrated(page);const card=page.locator('.insp-card-open').first(),id=await card.getAttribute('data-id');
  await card.click();await expect(dialog.locator('.insp-parts dd').last()).not.toHaveText('');expect(asks.filter(a=>a!=='rows')).toEqual(['cards-zh-web',`zh/${id}`]);
@@ -2544,7 +2575,7 @@ test('a missing address gets a 404 in its own language with the normal header an
 test('the home description and structured data give the count the page shows',async({page})=>{
  for(const url of ['/','/zh']){
   await page.setViewportSize({width:1440,height:900});await page.goto(url);await hydrated(page);
-  const shown=(await page.locator('.insp-pills a').first().locator('small').textContent()).trim();
+  const shown=(await page.locator('.inspiration-count').first().textContent()).match(/\d+/)[0];
   const described=await page.evaluate(()=>[document.querySelector('meta[name=description]').content,[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent)).find(d=>d['@type']==='WebSite').description].map(t=>t.match(/(\d+)(?: so far| 条)/)[1]));
   expect(described,url).toEqual([shown,shown]);
  }

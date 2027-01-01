@@ -1,7 +1,13 @@
 // Chinese for CHANGELOG.md, one string per block in the same order (see changelog.ts).
 // Keep code spans identical to the English; scripts/changelog.test.mjs checks both.
 export const changelogZh: Record<string, { title?: string; blocks: string[] }> = {
-  Unreleased: { title: '未发布', blocks: [] },
+  Unreleased: {
+    title: '未发布',
+    blocks: [
+      '网站',
+      '网站包 `0.46.0`：首页每周一期：首页开头是期号、日期和从最近三周新收录里选出的六件作品，每件写明为什么选它。下面是「全部作品」，由最强、类型错开的作品打头，标签不再显示数量。赞助位从第六张卡片移到第一批作品之后。发布新收录后，这一期会自动更新。在平板和 200% 缩放下，简介保持完整宽度，标签不再被裁掉。',
+    ],
+  },
   '1.8.0': {
     blocks: [
       '搜索结果写明每条参考的出处，Agent 打开前就能分清。',
