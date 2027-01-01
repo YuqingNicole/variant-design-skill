@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { fixture } from './fixture.mjs';
 import { prepareVariant, applyVariant, undoVariant, confirmSystem, applySystemVariant, readContext } from '../scripts/variant-history.mjs';
@@ -273,4 +273,18 @@ test('static rebuild and cleanup preserve user files while all three real previe
   const comparison=receipt(failed,'Comparison ownership');expect(cleanupPreview(comparison.project,comparison.receipt).removed).toHaveLength(7);
   expect(fs.readFileSync(path.join(output,'.variant-context.json'))).toEqual(context);expect(fs.readFileSync(path.join(output,'VariantB.tsx'))).toEqual(original);
  }finally{fs.rmSync(work,{recursive:true,force:true});}
+});
+
+test('the light check covers a React static snapshot and its comparison shows what has not run',async()=>{
+ const dir=path.join(root,'checked-static');fs.rmSync(dir,{recursive:true,force:true});fixture(dir);
+ const node=(script,...args)=>spawnSync(process.execPath,[fileURLToPath(new URL(`../scripts/${script}`,import.meta.url)),...args],{encoding:'utf8'});
+ const report=()=>JSON.parse(node('variant-check.mjs','light',dir,process.cwd()).stdout);
+ const before=report();expect(before.checks.A.opens).toBe('not-run');
+ const built=node('react-preview.mjs',process.cwd(),dir,'--static');expect(built.status,built.stderr).toBe(0);
+ const after=report();expect(after.comparison).toBe(path.join(fs.realpathSync(dir),'_static/_compare.html'));
+ const page=fs.readFileSync(after.comparison,'utf8');expect(page).toContain('Not checked yet');
+ if(after.sheet){expect(after.checks.A.opens).toBe('passed');expect(page).toMatch(/Checked<\/strong>: page opens/);}
+ // A source newer than the snapshot must not be reported from the old page.
+ const later=new Date(Date.now()+5000);fs.utimesSync(path.join(dir,'VariantA.tsx'),later,later);
+ expect(report().checks.A.opens).toBe('not-run');
 });
