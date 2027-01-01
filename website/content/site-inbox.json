@@ -15333,7 +15333,168 @@
         "at": "2026-12-31T07:00:34.987Z"
       },
       "reviewedAt": "2026-12-31"
+    },
+    {
+      "id": "minimalgallery-hubble-studios-xyz",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/hubble-studios/",
+      "link": "https://hubble-studios.xyz/",
+      "title": "Hubble Studios",
+      "publishedAt": "2027-01-01T03:58:33.000Z",
+      "foundAt": "2027-01-01T07:00:23.785Z",
+      "status": "published",
+      "entry": "hubble-studios",
+      "screening": {
+        "rubric": "design",
+        "band": "accept",
+        "total": 34,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 4,
+            "reason": "The studio's objects float in one space and only the one in focus is sharp, so browsing feels like focusing a lens, which suits the name Hubble."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "The header grid and tight grotesque type are precise, but the blurred lamp's cable ends in a hard crop, the Knot cutout has rough edges and the Unknot description is cut off mid-sentence."
+          },
+          "originality": {
+            "score": 4,
+            "reason": "A depth-of-field object space under a strip of information tiles replaces the usual shop grid or studio case list."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The sharp red lamp is seen first, its name and type sit directly above, and the blue Shop tile is the clear action; the studio's own name is not visible in the header."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "The same tiles, grainy pale ground, type and blur treatment hold across all three screens while only the object and its text change."
+          },
+          "learnability": {
+            "score": 4,
+            "reason": "Two techniques to take away: blur as the selection state, and a fixed tile header whose text changes with the focused object."
+          }
+        },
+        "at": "2027-01-01T07:00:37.316Z"
+      },
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "csswinner-blacklead-bad-santa-webflow-io",
+      "source": "csswinner",
+      "sourceName": "CSS Winner",
+      "url": "https://www.csswinner.com/details/bad-santa/19675/",
+      "link": "https://blacklead-bad-santa.webflow.io/",
+      "title": "Bad Santa",
+      "publishedAt": "2026-12-19T00:00:00.000Z",
+      "foundAt": "2027-01-01T07:00:23.785Z",
+      "status": "rejected",
+      "reason": "Veto template: blacklead-bad-santa.webflow.io is a site-builder subdomain, a template demo rather than a real brand's site",
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "siiimple-fitzroy-travel-com",
+      "source": "siiimple",
+      "sourceName": "Siiimple",
+      "url": "https://siiimple.com/fitzroy-travel/",
+      "link": "https://fitzroy-travel.com/",
+      "title": "Fitzroy Travel",
+      "publishedAt": "2027-01-01T00:56:00.000Z",
+      "foundAt": "2027-01-01T07:00:23.785Z",
+      "status": "rejected",
+      "reason": "Score 27/45 → reject, below the floor on originality. Weakest: originality 2 (Full-bleed photo hero, overlapping image pair beside text and a numbered card carousel are familiar premium travel-site conventions.); concept 3 (The campfire under the Milky Way and the faint Africa map suit the subject, but another safari operator's logo could be swapped in easily.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 27,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 3,
+            "reason": "The campfire under the Milky Way and the faint Africa map suit the subject, but another safari operator's logo could be swapped in easily."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Strong photography and tidy alignment, but body copy runs over the tents in the hero and the white-on-gold buttons are low in contrast."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "Full-bleed photo hero, overlapping image pair beside text and a numbered card carousel are familiar premium travel-site conventions."
+          },
+          "hierarchy": {
+            "score": 4,
+            "reason": "The headline, short promise, navigation and gold contact button make the offer and next step clear at once."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "Condensed caps, gold accent words, spaced small labels and warm photography carry through all three screens."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The oversized Africa silhouette as a tonal background and the discreet lodge photo credits are useful but modest takeaways."
+          }
+        },
+        "below": [
+          "originality"
+        ],
+        "at": "2027-01-01T07:00:37.316Z"
+      },
+      "reviewedAt": "2027-01-01"
+    },
+    {
+      "id": "minimalgallery-nelty-co",
+      "source": "minimalgallery",
+      "sourceName": "Minimal Gallery",
+      "url": "https://minimal.gallery/nelty/",
+      "link": "https://nelty.co/",
+      "title": "Nelty",
+      "publishedAt": "2027-01-01T03:57:24.000Z",
+      "foundAt": "2027-01-01T07:00:23.785Z",
+      "status": "rejected",
+      "reason": "Score 24/45 → reject, below the floor on concept, originality. Weakest: concept 2 (The headline claims few brands are memorable, but the white page with an arc of project cards could carry any agency's logo.); originality 2 (A fanned card arc, a rolling word list, a local clock and a grey logo row are all familiar agency-site patterns.)",
+      "screening": {
+        "rubric": "design",
+        "band": "reject",
+        "total": 24,
+        "max": 45,
+        "vetoes": [],
+        "scores": {
+          "concept": {
+            "score": 2,
+            "reason": "The headline claims few brands are memorable, but the white page with an arc of project cards could carry any agency's logo."
+          },
+          "craft": {
+            "score": 3,
+            "reason": "Type and header are clean and the wordmark folds to a slash, but the card images look soft, the client logos are uneven and the blurred header edge cuts across a button."
+          },
+          "originality": {
+            "score": 2,
+            "reason": "A fanned card arc, a rolling word list, a local clock and a grey logo row are all familiar agency-site patterns."
+          },
+          "hierarchy": {
+            "score": 3,
+            "reason": "The first screen reads at once, but the second is mostly empty around one rolling word and the third opens on leftover buttons and a barely visible testimonial."
+          },
+          "consistency": {
+            "score": 4,
+            "reason": "One sans serif, a black, white and grey palette and a fixed header hold all three screens together, though the layout moves from centred to left-aligned."
+          },
+          "learnability": {
+            "score": 3,
+            "reason": "The wordmark shrinking to a slash on scroll and the arc of work under the headline are usable but common moves."
+          }
+        },
+        "below": [
+          "concept",
+          "originality"
+        ],
+        "at": "2027-01-01T07:00:37.316Z"
+      },
+      "reviewedAt": "2027-01-01"
     }
   ],
-  "updatedAt": "2026-12-31T07:00:34.987Z"
+  "updatedAt": "2027-01-01T07:00:37.316Z"
 }

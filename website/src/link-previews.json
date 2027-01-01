@@ -2023,5 +2023,14 @@
     "image": "/covers/workos-pricing-7f05661e",
     "capture": "2026-12-30",
     "source": "https://cdn.prod.website-files.com/621f54116cab10f6e9215d8b/627321b887917b110d342e2b_homepage.png"
+  },
+  "hubble-studios": {
+    "image": "https://cdn.sanity.io/images/rxk0jn6i/production/03b14622b2fb0cf79f2cda32b1101c043d044f13-1105x1381.png?auto=format&fit=crop&h=630&q=80&w=1200",
+    "title": "Hubble Studios — Independent design studio",
+    "description": "Hubble Studios is an independent design studio exploring the intersection of design, art and technology. Working across disciplines, materials and scales…",
+    "lang": "en",
+    "width": 1200,
+    "height": 630,
+    "fetchedAt": "2027-01-01"
   }
 }

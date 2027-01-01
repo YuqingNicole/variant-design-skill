@@ -20858,6 +20858,30 @@ export const inspirationItems = [
       "#fdfdfd",
       "#20232d"
     ]
+  },
+  {
+    "id": "hubble-studios",
+    "name": "Hubble Studios",
+    "category": "landing",
+    "tag": "Studio",
+    "url": "https://hubble-studios.xyz/",
+    "source": "link-only",
+    "focus": {
+      "zh": "想法：把工作室的灯具与雕塑物件放进同一个空间，像调焦一样逐件观看。素材：顶部一排信息格（工作室简介、作品名 “Unknot”/“Knot”、类型与说明、联系方式、蓝色 “Shop”、黑色 “Cart”）→ 下方整屏浅灰颗粒背景，红色弯管灯居中清晰，其他物件在两侧虚化。手法：页面不向下滚动，滚轮操作后换成另一件物件；去底产品图大小、高低错落，只有焦点物件清晰，其余用模糊拉开景深；顶部格子位置固定，名称和说明随焦点物件更换。",
+      "en": "Idea: Put the studio's lamps and sculptural objects in one space and view them one by one, like focusing a lens. Elements: Top row of tiles (studio intro, \"Unknot\"/\"Knot\", type and description, contact, blue \"Shop\", black \"Cart\") → full-screen grainy pale ground, a red tube lamp sharp in the middle, others blurred at the sides. Technique: The page stays put as objects change; cutouts vary in size and height, blur sets depth, and the fixed tiles swap text."
+    },
+    "application": {
+      "zh": "家具、灯具或物件类工作室的作品首页：只让当前物件清晰、其余虚化，用景深代替选中框，信息放在固定的顶部格子里同步更换。",
+      "en": "Furniture, lighting or object studio homepages: keep only the current piece sharp and blur the rest, so depth of field replaces a selection frame."
+    },
+    "publisher": "Hubble Studios",
+    "kind": "official-site",
+    "designer": null,
+    "checkedAt": "2027-01-01",
+    "addedAt": "2027-01-01T07:00:37.316Z",
+    "verification": "official-public-source",
+    "mobile": "not-tested",
+    "via": "https://minimal.gallery/hubble-studios/"
   }
 ];
 
