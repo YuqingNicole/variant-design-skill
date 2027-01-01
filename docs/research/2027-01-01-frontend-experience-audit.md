@@ -45,7 +45,7 @@
 | B6 | 合集页在手机上先是一长段介绍，作品在第二屏 | 介绍先显示两行，「展开」看全文 | `audit/collection-320-en.png` |
 | B7 | 投稿表单有十几项，手机上约 4400px 长 | 分两步：先作品，再授权 | `audit/submit-390-zh.png` |
 | B8 | 案例页在手机上三张图挤在一起，都看不清；中间还有一块空的赞助位 | 手机上只放一张主图，赞助位没有赞助时不显示 | `audit/cases-390-zh.png` |
-| B9 | 快速跳转的英文小字把 Official products 写成 Apps、Collections 写成 Sets，和页面上的名字对不上 | 换成两行的全名，或统一改名 | `audit/wheel-390-en.png` |
+| B9 | 手机上快速跳转的英文把 Official products 写成 Apps，和页面上的名字对不上 | 换成两行的全名，或统一改名 | `audit/wheel-390-en.png` |
 
 ## 没有检查
 
