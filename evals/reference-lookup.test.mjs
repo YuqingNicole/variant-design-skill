@@ -16,12 +16,12 @@ const shown = citation(reference, 'zh');
 const html = '<p>' + citationParts(reference, 'zh').map(p => typeof p === 'string' ? p : `<a href="${p.href}">${p.label}</a>`).join('') + '</p>';
 const search = 'S=.claude/skills/variant-design; node "$S/scripts/reference-library.mjs" search "套餐对比" --limit 3';
 const write = { name: 'Write', input: { file_path: '/p/variant-output/a.html' } }, bash = command => ({ name: 'Bash', input: { command } });
-function transcript(t, tools, { text = shown, failed = false } = {}) {
+function transcript(t, tools, { text = shown, failed = false, output = '[]' } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vd-lookup-')), file = path.join(dir, 'run.jsonl');
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   fs.writeFileSync(file, [...tools.flatMap((tool, i) => [
     { type: 'assistant', message: { content: [{ type: 'tool_use', id: `t${i}`, ...tool }] } },
-    { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: `t${i}`, content: [{ type: 'text', text: '[]' }], is_error: failed }] } },
+    { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: `t${i}`, content: [{ type: 'text', text: output }], is_error: failed }] } },
   ]), { type: 'result', result: text }].map(e => JSON.stringify(e)).join('\n'));
   return file;
 }
@@ -37,6 +37,7 @@ test('a late, failed, missing or repeated lookup fails', t => {
   assert.equal(graded(transcript(t, [bash("cd variant-output && cat > a.html <<'X'"), bash(search)]), [reference])['looked-up-first'], false);
   assert.equal(graded(transcript(t, [bash(search)]), [reference])['looked-up-first'], false, 'an unseen first write is not a pass');
   assert.equal(graded(transcript(t, [bash(search), write], { failed: true }), [reference])['looked-up-first'], false);
+  assert.equal(graded(transcript(t, [bash(`${search}; cat .missing`), write], { failed: true, output: `[{"page": "${page}"}]\ncat: .missing: No such file` }), [reference])['looked-up-first'], true, 'a later command in the chain failed, the search did not');
   assert.equal(graded(transcript(t, [bash('cat scripts/reference-library.mjs'), write]), [reference])['looked-up-first'], false);
   assert.equal(graded(transcript(t, [bash(search), bash(search), bash(search), write]), [reference])['looked-up-once'], false);
 });

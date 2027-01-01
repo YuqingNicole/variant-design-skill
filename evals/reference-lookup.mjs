@@ -64,7 +64,9 @@ export function gradeLookup(turn, { now, compare = '', records = {}, saved = [] 
     add('no-lookup', !!run && !run.calls.length, run ? run.calls.map(c => `ran ${c.op}`) : ['no transcript']);
     return checks;
   }
-  const searches = run?.calls.filter(c => c.op === 'search' && !c.error) ?? [], first = searches[0];
+  // Agents chain commands, and a later one may fail: printed results show that the search itself worked.
+  const found = /"page":\s*"https:\/\/variantdesign\.xyz\/(zh\/)?inspiration\//;
+  const searches = run?.calls.filter(c => c.op === 'search' && (!c.error || found.test(c.output))) ?? [], first = searches[0];
   add('looked-up-first', !!first && run.firstWrite > first.at, !run ? ['no transcript'] : [first ? `searched at step ${first.at}, first page written at step ${run.firstWrite}` : 'no successful library search']);
   // The route allows two searches in total; more is browsing.
   add('looked-up-once', searches.length >= 1 && searches.length <= 2, [`${searches.length} search(es)`]);
