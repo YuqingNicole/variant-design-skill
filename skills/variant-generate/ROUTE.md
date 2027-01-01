@@ -16,9 +16,9 @@ Read files only at the step that names them, and only the section you need. Do n
 | Writing code | `skills/shared/code-output.md` |
 | Vue, Astro or Svelte output | `skills/shared/frameworks.md` |
 | Recording `.variant-context.json` | `references/workflow/project-context.md` |
-| Building the comparison and previews | `references/workflow/preview.md` |
+| Building the comparison and previews for React or another framework (plain HTML needs only the command in §6) | `references/workflow/preview.md` |
 | The brief rests on a quality adjective (premium, 高级, cleaner, polished, techy) | `references/workflow/adjective-translation.md` |
-| Checking the actual preview before presenting; before/after an edit | `references/workflow/quality-baseline.md`, then `references/workflow/runtime-plans.md` |
+| Before coding | `references/workflow/quality-baseline.md` → Generator habits, Typography, Color and surfaces |
 | Money, privacy, permissions, deletion, health, safety or AI-derived conclusions | `references/workflow/design-declaration.md`, then `references/workflow/product-integrity-gate.md` |
 
 | Later turn | Example | Read |
@@ -27,7 +27,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | Reopen a decision, record feedback or explain a pick | Why did I pick B? | `references/workflow/design-feedback.md` |
 | Zone edit | `B vary subtle — hero`, `zones A` | `skills/variant-generate/zones.md`, then `references/workflow/history.md` |
 | Undo, recover | `undo B`, `recover` | `references/workflow/history.md` |
-| Pick | `pick B` | `references/workflow/history.md` (select), then `skills/variant-design-system/ROUTE.md` → Design system from a picked direction |
+| Pick | `pick B` | `references/workflow/history.md` (select), then the full check (§6) with `references/workflow/quality-baseline.md` → Behavioral evidence, then `skills/variant-design-system/ROUTE.md` → Design system from a picked direction |
 | Reopen, compare or clean previews | `open B`, `compare`, `clean previews` | `references/workflow/preview.md` |
 | Export, integrate or recover (prepare target baseline before staging; preserve interrupted backups; seal actual handoff before rollback) | `react B`, `export to next`, `integrate B`, interrupted integration/rollback, `copy` | `skills/shared/export.md`; at integration handoff, `references/workflow/delivery-receipt.md` |
 | Context | `show context`, `reset context` | `references/workflow/project-context.md` |
@@ -110,22 +110,23 @@ Register A, B and C in `.variant-context.json` following `references/workflow/pr
 
 ## 5. Preview
 
-Build and open the comparison page with A/B/C direct links and the recommendation, following `references/workflow/preview.md`. Show the actual URL or `file://` path. For portable React without Vite, use the isolated `--vite-root` path in that reference; native framework features still need their adapter.
+For plain HTML the light check in §6 builds the comparison page; no separate preview step or reference is needed. For React and other frameworks, build it with A/B/C direct links and the recommendation, following `references/workflow/preview.md`. Open the page for the user (`scripts/open-preview.mjs`) and show the actual URL or `file://` path. For portable React without Vite, use the isolated `--vite-root` path in that reference; native framework features still need their adapter.
 
 Use the preview reference's ownership protocol before creating native adapters; preserve the receipts returned by native or bundled helpers. Rebuild only from an unchanged ownership baseline. On explicit cleanup, stop the owned process and use receipts to preserve user-edited adapters and original files.
 
 ## 6. Check
 
-For borrowed decisions, run the scoped desktop and mobile checks in `references/sources/reference-checks.md`. Report evidence separately for each target and exclusion. Save the used references and check outcomes once via `references/workflow/design-feedback.md` unless the user declines local records. Use the same guide after a pick, feedback, export or integration. Never infer adoption.
+For borrowed decisions in A, B and C, look in the light check's picture for what each direction took and what it had to leave out. Run the scoped desktop and mobile checks in `references/sources/reference-checks.md` for the direction the user picks or integrates, or when the user asks; report evidence separately for each target and exclusion, and say when they have not run. Save the used references and check outcomes once via `references/workflow/design-feedback.md` unless the user declines local records. Use the same guide after a pick, feedback, export or integration. Never infer adoption.
 
 ```bash
-node <skill-root>/scripts/quality-gate.mjs variant-output --strict
-node <skill-root>/scripts/delivery-check.mjs variant-output
+node <skill-root>/scripts/variant-check.mjs light variant-output
 ```
 
-Scan only the current deliverables (name the files when the directory holds older output). Inspect quality-gate findings in context and fix confirmed ones. For each `review` finding (a generator habit), remove it or say in the presentation why this product needs it. Fix every delivery-check error: missing or shared files, empty or repeated comparisons, a missing task contract or recommendation, a changed locked font or color, or a design-system extension that redefines a brand variable. Under a confirmed system, colors and lengths outside its tokens, and direct references to its primitives (`--p-*`), are warnings: replace them with semantic tokens or say why. A `selectedVariant` warning means a direction was selected without the user. Then review the rendered pages with `references/workflow/quality-baseline.md`: hierarchy, distinctness, responsive behavior and working interactions.
+Three directions are candidates, and two of them will be dropped, so they get the light check only: the record is complete, each page opens, the locked brand is kept, and nothing scrolls sideways at phone width. The command also rebuilds the comparison page, which lists per direction what has run and what has not. Do what its `next` says. Fix every line in `failed`: missing or shared files, empty or repeated comparisons, a missing task contract or recommendation, a changed locked font or color, a page that does not open. Under a confirmed system, explain or replace values the warnings name. Look at the one `sheet` picture for overlap, cut-off text and directions that look alike.
 
-Keep the scanner's explicit strict gate distinct from runtime acceptance. Its shared online summary applies to sanitized HTML, not raw source before sanitization; extra online document requirements remain separate. Follow `references/workflow/artifact-verification.md` at the evidence step.
+Do not write your own browser probe, open single screenshots or run the strict gate at this step, unless the user asks or the brief itself is about behavior (motion, a form flow); then test that one thing. Without an installed browser the rendered checks stay "not run": say so.
+
+**After `pick B`, or before integrating:** run `variant-check.mjs full variant-output B`. It adds the strict quality gate. Fix confirmed errors and warnings through the history helper; for each `review` finding (a generator habit), remove it or say why this product needs it. Then exercise interactions, keyboard use and reduced motion as in `references/workflow/quality-baseline.md` → Behavioral evidence, and record each one with the commands in `next`. Use `references/workflow/runtime-plans.md` when the result must be kept as version-bound evidence, such as for an integration.
 
 When recording version-bound runtime checks, use `references/workflow/artifact-verification.md`: fill expectations from the task, register actual native wrapper/alias/config facts, and retain unknowns explicitly. For edits, compare pre-edit and post-edit observations. Registered systems/bindings and supported transitive local dependencies automatically invalidate old evidence/plans when changed. Dynamic/data-driven roots still need review. Prepare a new integration plan before staging after tracked source, config or dependency facts change.
 
@@ -133,16 +134,16 @@ For product-critical UI, run `references/workflow/product-integrity-gate.md` and
 
 ## 7. Present
 
-Give a compact card per direction, and the files and preview path:
+Report the result, not the work: no recap of the brief, the project or the steps, no lesson on how to compare. Give the comparison path, then a compact card per direction:
 
 > **A — [Name]** · [Direction] · [Palette] · [Fonts]
 > Layout: [pattern] · Signature: [detail] · Interactions: [list]
 > Optimizes: [task advantage]. Trade-off: [specific cost]. Best for: [scenario].
 > Reference: [source title](original URL) (publisher), notes on [Variant Design](our page), checked on YYYY-MM-DD. Borrowed: […]. Not borrowed: […].
 
-The reference line appears only for a direction that used one. Keep every part of it, publisher included, also when the directions are presented as a table or list. Copy it from `references` in the `build-preview.mjs` output, or from `reference-library.mjs cite variant-output`; the comparison page shows the same line. The date is when the library looked at the page, not today and not your visit: leave it out when there is none, and never say you viewed the original unless you opened it in this run.
+The reference line appears only for a direction that used one. Keep every part of it, publisher included, also when the directions are presented as a table or list. Copy it from `references` in the light check's output (or `build-preview.mjs`), or from `reference-library.mjs cite variant-output`; the comparison page shows the same line. The date is when the library looked at the page, not today and not your visit: leave it out when there is none, and never say you viewed the original unless you opened it in this run.
 
-Then the recommendation and its reason, and the next actions:
+Then the recommendation with its reason in one or two sentences, what you could not do or assumed, which checks have not run, and the next commands that fit this result, at most three, from:
 
 > **Reshape** — Vary strong · Distill · Shuffle layout · Change style
 > **Tune** — Vary subtle · Remix colors · Mix (e.g. "Mix A + B")

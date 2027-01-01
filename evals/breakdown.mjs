@@ -22,6 +22,7 @@ export function stageOf(name, input = {}) {
   if (name !== 'Bash') return 'other';
   if (/project-profile\.mjs/.test(command)) return 'read';
   // One command often writes the pages and then builds the preview; the writing is where its time went.
+  if (/\bcd [^\n;&|]*variant-output\b[\s\S]*>\s*["']?[^\s|;&]+\.(html|css|js|tsx|jsx)\b["']?\s*<</i.test(command)) return 'generate';
   if (/>\s*["']?[^\s|;&]*(variant-output\/|variant-?[abc]\b)[^\s|;&]*\.(html|css|js|tsx|jsx)\b["']?\s*<</i.test(command)) return 'generate';
   if (browser.test(command) || /\.variant-work\/[\w./-]*\.(mjs|cjs|js|py)\b/.test(command)) return 'browser-check';
   if (/node [^\n;&|]*(build-preview|react-preview|open-preview|preview-files|preview-server)\.mjs/.test(command)) return 'preview';

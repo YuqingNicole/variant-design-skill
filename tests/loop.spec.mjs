@@ -217,7 +217,7 @@ test('comparison keeps long explanations below aligned previews and centers phon
  const context=path.join(dir,'.variant-context.json');fs.writeFileSync(context,JSON.stringify(state));buildPreview(dir);
  await page.setViewportSize({width:1440,height:900});await page.goto(pathToFileURL(path.join(dir,'_compare.html')).href);
  const stages=page.locator('.stage');
- await expect(stages).toHaveCount(3);
+ await expect(stages).toHaveCount(3);await expect(page.locator('.checks[data-status="not-run"]')).toHaveCount(3);await expect(page.locator('.checks').first()).toContainText('还没检查：能打开');
  const source=page.locator('.reference');await expect(source).toHaveCount(1);await expect(source).toBeVisible();
  await expect(source).toContainText('（Linear），笔记见 Variant Design，核对于 2026-12-02。');
  await expect(source.getByRole('link',{name:'Linear Pricing'})).toHaveAttribute('href','https://linear.app/pricing');

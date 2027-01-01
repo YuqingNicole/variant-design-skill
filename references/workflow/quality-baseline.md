@@ -2,6 +2,15 @@
 
 Use this reference for generated UI and for style audits. Mechanical checks catch known defects; a rendered review decides whether the design is coherent and distinctive.
 
+## Two depths
+
+| When | Run | Covers |
+|---|---|---|
+| A, B and C after generating; a direction after an edit | `node <skill-root>/scripts/variant-check.mjs light variant-output [A\|B\|C]` | the record is complete (`delivery-check.mjs`), each page opens without errors, locked fonts and colors are kept, no sideways scroll at 390px, one picture of all directions |
+| The picked direction; any direction before integration | `node <skill-root>/scripts/variant-check.mjs full variant-output B` | the light checks plus the strict quality gate below; then interactions, keyboard and reduced motion by hand, each recorded with `variant-check.mjs record` |
+
+Both write `variant-output/.variant-checks.json`, bound to the files they saw, and rebuild the comparison page. An edit or undo makes earlier results count as not run. A check that could not run, because no browser is installed for example, is `not-run`, never passed. `VARIANT_BROWSER` names another Chrome-based browser. Components, design-system previews and other single deliverables use the mechanical gate directly.
+
 ## Mechanical gate
 
 Run:
@@ -16,7 +25,7 @@ The JSON report names its gate policy: `strict` blocks errors and warnings; defa
 
 Strict mode fails on warnings as well as errors. Use `--json` for machine-readable output and `--self-test` to validate the scanner itself.
 
-For A/B/C deliveries, also run `node <skill-root>/scripts/delivery-check.mjs variant-output [--project <root>] [--json]`. It reads `.variant-context.json` and the owned files: three registered directions with distinct comparisons, a shared task contract, a recommendation without a selection, and, under a design-system lock, recorded and declared fonts and recorded colors that match the locked file. Under a brand-file lock it also reads `designSystem.extensions`: an extension that redefines a brand variable is an error. Hex colors outside the system, and spacing, font-size or radius values off its scale (CSS or JSX style objects; `clamp()`/`calc()` and `var()` are skipped), are warnings that name the nearest token: explain them or replace them, not errors. A confirmed system's failing contrast pairs and missing coverage (`scripts/ds-check.mjs`) are warnings too. Generated files use exact `--color-on-<role>` / `--color-<role>` pairs or trailing `/* on: --surface-token */` notes; legacy name guessing is restricted to brand files. A generated component token that is not a single semantic or brand alias is an error. Product references to generated primitives or component tokens outside declared owning CSS (`/* component: button */`) are warnings; brand naming is exempt, including when generated extensions are present. When the system records `source` (it was derived from a picked direction), only that direction is held to it; the other directions predate the system.
+Both depths include `node <skill-root>/scripts/delivery-check.mjs variant-output [--project <root>] [--json]`. It reads `.variant-context.json` and the owned files: three registered directions with distinct comparisons, a shared task contract, a recommendation without a selection, and, under a design-system lock, recorded and declared fonts and recorded colors that match the locked file. Under a brand-file lock it also reads `designSystem.extensions`: an extension that redefines a brand variable is an error. Hex colors outside the system, and spacing, font-size or radius values off its scale (CSS or JSX style objects; `clamp()`/`calc()` and `var()` are skipped), are warnings that name the nearest token: explain them or replace them, not errors. A confirmed system's failing contrast pairs and missing coverage (`scripts/ds-check.mjs`) are warnings too. Generated files use exact `--color-on-<role>` / `--color-<role>` pairs or trailing `/* on: --surface-token */` notes; legacy name guessing is restricted to brand files. A generated component token that is not a single semantic or brand alias is an error. Product references to generated primitives or component tokens outside declared owning CSS (`/* component: button */`) are warnings; brand naming is exempt, including when generated extensions are present. When the system records `source` (it was derived from a picked direction), only that direction is held to it; the other directions predate the system.
 
 ## Style budget
 
@@ -108,7 +117,7 @@ Adapted from Vercel's [Web Interface Guidelines](https://github.com/vercel-labs/
 
 ## Behavioral evidence
 
-Scanner success is only a static preflight. Keyboard-tab through actual controls and inspect the computed focus indicator; an unrelated `:focus-visible` selector proves nothing. Test the same output under `prefers-reduced-motion: reduce`: counters must show final values immediately, reveals must leave content visible, and JavaScript loops, timers, and smooth scrolling must honor the preference (including a change while running).
+This section is for the picked or integrated direction, and for other single deliverables. Scanner success is only a static preflight. Keyboard-tab through actual controls and inspect the computed focus indicator; an unrelated `:focus-visible` selector proves nothing. Test the same output under `prefers-reduced-motion: reduce`: counters must show final values immediately, reveals must leave content visible, and JavaScript loops, timers, and smooth scrolling must honor the preference (including a change while running).
 
 Run browser checks with, in order: the environment's own browser tooling; the project's installed Playwright or Puppeteer; or a locally installed Chrome or Chromium in headless mode (`--headless=new --screenshot` or `--dump-dom` with a small probe script). Do not borrow `node_modules` from the skill directory; user installs do not ship them. If none of these is available, report the rendered checks as unverified. Put probe scripts, screenshots and other check files in the project's `.variant-work/`, not in `/tmp` or the project's source folders.
 

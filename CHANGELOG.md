@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 1.9.0 — 2027-01-01
+
+Three directions reach you with less waiting: a light check first, the strict one for the direction you pick.
+
+### Checks
+- Light check first: One command checks that A, B and C open, keep the locked brand and do not scroll sideways on a phone, and puts them side by side in one picture. It uses an installed Chrome, Chromium or Edge, with no port and no dependency.
+- Full check after the pick: The strict quality gate, interactions, keyboard use and reduced motion are checked for the direction you pick or integrate.
+- What has not run: The comparison page lists for each direction which checks passed, failed or have not run. A result belongs to the files it saw, so an edit or undo clears it, and a check that could not run never counts as passed.
+
+### Workflow
+- Next step included: Preparing, applying, undoing and picking now return the next step with real paths and commands, so the agent does not reopen the instructions to find it. These commands print JSON instead of one line of text.
+- Shorter reports: The agent reports the result, what was not checked and the next commands, without retelling the request or the steps.
+
 ## 1.8.0 — 2027-01-01
 
 Search results say where each reference comes from, so an agent can tell them apart before opening one.
