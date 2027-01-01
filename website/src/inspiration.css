@@ -490,6 +490,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .inspiration-page .insp-work .insp-facts{gap:14px}
 .inspiration-page .insp-work .insp-facts dt{margin:0}
 .inspiration-page .insp-work .insp-facts dd{max-width:48ch;line-height:1.6}
+.insp-date{white-space:nowrap}
 .insp-caption{max-width:48ch;margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--site-muted)}
 .insp-work-post,.insp-work .insp-analysis{max-width:62ch;margin-top:var(--space-7)}
 .insp-work .insp-analysis{gap:var(--space-2)}.inspiration-page .insp-work .insp-analysis h3{margin-top:var(--space-4)}.insp-work .insp-analysis li+li{margin-top:var(--space-1)}
@@ -587,7 +588,7 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .work-text em{margin-left:var(--space-2);padding:0 8px;border:1px solid var(--site-line);border-radius:var(--radius-pill);font-style:normal}
 .work-text .insp-vcard-avatar{flex:none;width:20px;height:20px;border-radius:50%}
 /* Lists whose cards carry no note: the words are the name and one line. */
-:is(.is-index,.insp-own,.topic-feed){--card-words:calc(var(--card-title-line)*var(--card-lines) + 28px)}
+:is(.is-index,.insp-own){--card-words:calc(var(--card-title-line)*var(--card-lines) + 28px)}
 /* A related work is one row: three works, or four where the columns are two. */
 .insp-more-like>.work-grid{gap:var(--card-row) var(--card-gap)}.insp-more-like .work-text small{opacity:1}
 .insp-more-like li:nth-child(4){display:none}.insp-screen .insp-more-like li:nth-child(4){display:block}
