@@ -113,9 +113,10 @@ test('Curated mixes the first page and every sort is one switch away, kept in th
  const sort=page.getByRole('combobox',{name:'排序',exact:true});await expect(sort).toHaveValue('default');await expect(sort.locator('option:checked')).toHaveText('精选');
  await expect(sort.locator('option')).toHaveText(['精选','最近收录','编辑顺序','最近核对','按名称']);
  const first=await ids();expect(first).toEqual(best);
- // Page 1 mixes the sections, and no section runs longer than two cards in a row.
- const sections=curated(home).slice(0,pageSize).map(i=>i.id).map(id=>sectionOfItem(byId.get(id)));
- for(const s of ['web','interface','design-motion'])expect(sections,s).toContain(s);
+ // Page 1 mixes the sections, and no section runs longer than two cards in a row. Official products are few (25 of 514), so the
+ // first 24 cards may hold none (#581 cut them from 28; the first product ranks 26th): they only have to be on the page.
+ const sections=curated(home).slice(0,perPage).map(i=>i.id).map(id=>sectionOfItem(byId.get(id)));
+ for(const s of ['web','design-motion'])expect(sections.slice(0,pageSize),s).toContain(s);expect(sections).toContain('interface');
  expect(sections.some((s,i)=>i>1&&s===sections[i-1]&&s===sections[i-2])).toBe(false);
  for(const [value,url,list] of [['added',/\/zh\?sort=added$/,added],['curated',/\/zh\?sort=curated$/,editorial],['default',/\/zh$/,best]]){
   await sort.selectOption(value);await expect(page).toHaveURL(url);await expect.poll(ids).toEqual(list);
