@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { SiteHeader, SiteFooter } from './SiteChrome';
 import { settle, transition } from './view-transition';
@@ -6,18 +6,18 @@ import { YouTubeThumb, isYouTube, type YouTubeVideo } from './YouTubeEmbed';
 import { PlatformThumb } from './PlatformThumb';
 import { PortfolioThumb } from './PortfolioThumb';
 import { isPortfolioPost, portfolioName, type PortfolioPost } from './portfolio-post';
-import { diagramOf, isPlatformVideo, platformName, type PlatformVideo } from './platform-video';
+import { isPlatformVideo, platformName, type PlatformVideo } from './platform-video';
 import type { Post } from './XPost';
 import type { ThreadPost } from './threads-post';
 import { detailMedia, loadDetailMedia } from './detail-media';
 import { XVideo } from './XVideo';
-import { leadSizes, loads, picture } from './image-proxy';
+import { cropOf, loads, picture } from './image-proxy';
 import { locales, type Locale } from './i18n/locales';
 import { t, type Localized } from './i18n/localized';
 import { sections, sectionOf, sectionPath, sectionById, activeSections, videoTypeOf, pageOf } from './inspiration-sections';
 import { titleOf } from './title';
 import { references, referencesFor, authorizedReferences, withdrawnReferences, indexReady, loadIndex, summary, permissionOf, referenceOf, fileOf, cardOf, useCards, previewOf, mediaOf, ensure, ensureCards, subscribe, snapshot, chunkFailed, inspirationTopics, type Reference, type Row, type Card, type Preview } from './reference-library';
-import { leads as canLeadIn, leadsHome, sorted } from './feed-view';
+import { sorted } from './feed-view';
 import { AuthorizedMedia, authorizedVideo, WithdrawnReferencePage } from './ReferencePermission';
 import './content-pages.css';
 import './inspiration.css';
@@ -27,9 +27,10 @@ import { localePath, parseLocale } from './i18n/locale-route';
 import { showCases } from './case-visibility';
 import { packKey, parsePack, mergePacks, createPackWriter, type Pack } from './pack';
 import { parseFilters, serializeFilters } from './filter-url';
-import { cardFocus, cardNote, cardPost, cardTechnique, leadNote, repeatsName, coverAlt } from './card-text';
-import { groupLeads, landscape, pageSize, pageSlots, perPage, withSponsor } from './feed-groups';
-import { HomeSponsor } from './HomeSponsor';
+import { cardFocus, cardNote, cardPost, coverAlt } from './card-text';
+import { pageSize, pageSlots, perPage, withSponsor } from './feed-groups';
+import { HomeSponsor, useSponsorDay } from './HomeSponsor';
+import { sponsoredNow } from './sponsor-slots';
 import { useAccount, openSignIn, readPack, writePack, rememberPending, takePending } from './account';
 import { useVideos, videosPart } from './videos-access';
 import type { Finder } from './page-search';
@@ -40,8 +41,6 @@ export type Item=Reference;
 export const aiMade=(item:object)=>(item as {ai?:boolean}).ai===true;
 // A grid card draws from the full record or, before that is here, from its card (reference-library.ts).
 type Drawn=Reference|Card;
-// Media close to the 16:10 cell fills it (a small crop); a tall or very wide capture stays whole on a surface mat. The grid keeps its row order, which the first screen and scroll restoration rely on.
-const fills=(media?:{width?:number;height?:number})=>Boolean(media?.width&&media.height&&media.width/media.height>=.85&&media.width/media.height<=2);
 export const mediaFor=(item:Drawn)=>{const r=permissionOf(item);return r?(r.media.kind==='video'?authorizedVideo(r):undefined):mediaOf(item.id)};
 // Thumbnails map the link itself: an X post shows its own text and embed; a site shows the preview it publishes
 // for shared links (og:image, title, description; scripts/link-preview.mjs), loaded from its own server. A site that
@@ -65,7 +64,7 @@ const variantOf=(id:string)=>[...id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)
 // The home claim emphasises one word (docs/design-system.md §3): italic in English, the regular weight among thin Chinese.
 const marked=(text:string,word:string,language:Locale)=>{const i=text.indexOf(word);return i<0?text:<>{text.slice(0,i)}<em data-lang={language}>{word}</em>{text.slice(i+word.length)}</>};
 const m={collections:{zh:'设计合集',en:'Design collections'},withdrawnPack:{zh:'已撤下的参考',en:'Removed references'},withdrawnNote:{zh:'这件作品已撤下，不会进入参考指令；你的笔记仍保留在本地。',en:'This work was removed and is excluded from briefs. Your notes remain in this browser.'},authorized:{zh:'作者授权',en:'Author permission'},unknownReuse:{zh:'本站展示以外的使用权限',en:'rights beyond display on this site'},linkOnly:{zh:'仅链接',en:'Link only'},title:{zh:'AI 时代最好的设计灵感。',en:'The best design inspiration in the AI era.'},titleMark:{zh:'最好',en:'best'},
- addPack:{zh:'加入参考包',en:'Add to reference pack'},removePack:{zh:'移出参考包',en:'Remove from reference pack'},technique:{zh:'手法',en:'Technique'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},
+ addPack:{zh:'加入参考包',en:'Add to reference pack'},removePack:{zh:'移出参考包',en:'Remove from reference pack'},sponsored:{zh:'赞助',en:'Sponsored'},aiMade:{zh:'AI 参与制作',en:'Made with AI'},
  storageError:{zh:'无法读取或保存本地参考包。本次修改仅在当前页面有效，请复制指令保存。',en:'Unable to read or save the local pack. Changes remain on this page only; copy the brief to keep them.'},
  pack:{zh:'你的参考包',en:'Your reference pack'},packNote:{zh:'保存在当前浏览器；清除浏览器数据后会丢失，不会跨设备同步。',en:'Saved in this browser; clearing browser data removes it. It does not sync across devices.'},packNoteAccount:{zh:'保存在你的账号里，换一台设备登录也在。',en:'Saved to your account, on any device you sign in on.'},syncError:{zh:'没能把收藏保存到账号。请检查网络，之后的修改会再试一次。',en:'Could not save to your account. Check your connection; the next change tries again.'},
  useFor:{zh:'参考什么',en:'Use for'},avoid:{zh:'不参考什么',en:'Avoid'},remove:{zh:'移除',en:'Remove'},packBrief:{zh:'生成参考包指令',en:'Create pack brief'},takeIt:{zh:'带进你的项目',en:'Take it into your project'},
@@ -98,15 +97,14 @@ export const rights=(item:Drawn,locale:Locale)=><em className="inspiration-link-
 // `feed`: the card's caption already carries the name and the note, so a stand-in shows neither again. `sizes`: how wide the picture is
 // drawn, when that is not a feed card's column. `first`: the feed's first card, whose picture does not wait (both image-proxy.ts).
 type Cover={item:Drawn;locale:Locale;feed?:boolean;sizes?:string;first?:boolean};
-export function Thumb({item,locale,feed,sizes,first}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false),[ratio,setRatio]=useState('');
+export function Thumb({item,locale,feed,sizes,first}:Cover){const preview=previewOf(item.id);const post=postOf(item)??threadOf(item);const [failed,setFailed]=useState(false);
  const authorized=permissionOf(item);if(authorized)return <AuthorizedMedia key={item.id} record={authorized} thumbnail fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>;
  if(post)return <div className="insp-thumb insp-thumb-post" aria-hidden="true"><small className="insp-thumb-tag">{post.author} @{post.handle} · {post.date}</small><b lang={post.lang}>{cardPost(post.text)}</b></div>;
- if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" aria-hidden="true" style={(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio)?{'--ar':preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio} as CSSProperties:undefined}><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img {...picture(preview.image,sizes)} alt={altOf(item,locale)} {...loads(first)} referrerPolicy="no-referrer" onLoad={e=>{const {naturalWidth:w,naturalHeight:h}=e.currentTarget;if(w&&h&&!preview.width)setRatio(`${w}/${h}`)}} onError={()=>setFailed(true)}/></div>;
+ if(preview&&!failed)return <div className="insp-thumb insp-thumb-media" aria-hidden="true"><AnalysisCard item={item} locale={locale} feed={feed} embedded/><img {...picture(preview.image,sizes)} alt={altOf(item,locale)} {...loads(first)} referrerPolicy="no-referrer" onError={()=>setFailed(true)}/></div>;
  if(!preview&&isSite(item))return <TextCard item={item} locale={locale}/>;
- return <AnalysisCard item={item} locale={locale} feed={feed} ratio={preview?(preview.width&&preview.height?`${preview.width}/${preview.height}`:ratio||'1200/630'):undefined}/>}
+ return <AnalysisCard item={item} locale={locale} feed={feed}/>}
 // A reference's picture in a grid: its video, its YouTube thumbnail, or its link preview, falling back to the analysis card. Collection pages reuse it.
 export function ReferenceCover({item,locale,feed,sizes,first}:Cover){const media=mediaFor(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item);return media?<XVideo media={media} alt={altOf(item,locale)} sizes={sizes} first={first} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:yt?<YouTubeThumb video={yt} sizes={sizes} first={first} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pv?<PlatformThumb video={pv} sizes={sizes} first={first} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:pf?<PortfolioThumb post={pf} sizes={sizes} first={first} alt={altOf(item,locale)} fallback={<AnalysisCard item={item} locale={locale} feed={feed}/>}/>:<Thumb item={item} locale={locale} feed={feed} sizes={sizes} first={first}/>}
-// `ratio`: the card stands in for a preview image that failed, so it keeps that image's proportions and the feed does not jump.
 // A site that publishes no share image gets a text card: its name, focus line and domain, and the main colours our screening
 // measured on its first screens (scripts/site-palette.mjs). Only hex values are stored; no capture of the site is ever shown (RFC-008 §6).
 export const paletteOf=(item:object)=>{const p=(item as {palette?:unknown}).palette;return Array.isArray(p)?p.filter((c):c is string=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)).slice(0,5):[]};
@@ -117,11 +115,17 @@ export const isSite=(item:Drawn)=>{const i=item as {video?:unknown;portfolio?:un
 // On a detail the note is beside the card, so there the card says only the name and the domain.
 export function TextCard({item,locale,detail=false}:{item:Drawn;locale:Locale;detail?:boolean}){const pal=paletteOf(item),host=hostOf(item.url);
  return <div className="insp-thumb insp-thumb-text" aria-hidden={detail?undefined:true}><div className="insp-text-body"><small className="insp-thumb-tag">{host}</small><b>{titleOf(item,locale)}</b>{!detail&&<span>{cardFocus(t(item.focus,locale))}</span>}</div>{pal.length>0&&<ul className="insp-swatches" aria-label={detail?t(m.colours,locale):undefined}>{pal.map(c=><li key={c} style={{background:c,color:inkOn(c)}}>{detail&&<code>{c}</code>}</li>)}</ul>}</div>}
-export function AnalysisCard({item,locale,embedded=false,ratio,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;ratio?:string;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}${ratio?' insp-thumb-standin':''}`} style={ratio?{'--ar':ratio} as CSSProperties:undefined} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{titleOf(item,locale)}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
+export function AnalysisCard({item,locale,embedded=false,feed=false}:{item:Drawn;locale:Locale;embedded?:boolean;feed?:boolean}){const v=variantOf(item.id);return <div className={`${embedded?'insp-thumb-fallback':'insp-thumb'} insp-thumb-${item.category} insp-tint-${v%2}`} aria-hidden="true"><small className="insp-thumb-tag">{t(labels[item.category],locale)} · {item.tag} {rights(item,locale)}</small>{!feed&&<><b>{titleOf(item,locale)}</b><span>{cardFocus(t(item.focus,locale))}</span></>}<div className={`insp-sketch insp-sk-${item.category}-${v}`}>{Array.from({length:(sketches[item.category]??[4,4,4])[v]},(_,i)=><i key={i}/>)}</div></div>}
+// Who published it: the credited owner, the handle of a post, the channel of a video, or the site's host.
+export const creditOf=(item:Drawn,locale:Locale)=>{const authorized=permissionOf(item),post=postOf(item)??threadOf(item),yt=youtubeOf(item),video=platformOf(item),shot=portfolioOf(item);
+ return authorized?authorized.credit.name:post?`@${post.handle}`:yt?yt.channel:video?`${video.channel} · ${t(platformName(video),locale)}`:shot?`${shot.maker} · ${t(portfolioName(shot),locale)}`:hostOf(item.url)};
+// The words under a picture, the same in every list of works: the name, the first sentence of our note, then one line of source.
+export function CardText({item,locale,note=true,avatar,children}:{item:Drawn;locale:Locale;note?:boolean;avatar?:ReactNode;children?:ReactNode}){
+ return <span className="work-text"><b>{titleOf(item,locale)}</b>{note&&<span className="work-note">{cardNote(t(item.focus,locale))}</span>}<small>{avatar}<span>{creditOf(item,locale)}{children}</span></small></span>}
 // A search result whose card is still on its way: its name and section, in the place its card will take. The same elements as the card's,
 // so a link in focus keeps it when the card fills in.
-const waitingCard=(item:Row,locale:Locale,lead:boolean,onOpen:()=>void)=><li key={item.id} className={`insp-card${lead?' insp-lead':''}`} aria-busy="true"><a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,locale)} data-id={item.id} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onOpen()}}>
- <AnalysisCard item={item as Drawn} locale={locale} feed/><span className="insp-card-meta"><span><b>{titleOf(item,locale)}</b><small><span>{t(sectionById(sectionOf(item))!.name,locale)}</span></small></span></span></a></li>;
+const waitingCard=(item:Row,locale:Locale,onOpen:()=>void)=><li key={item.id} className="insp-card" aria-busy="true"><a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,locale)} data-id={item.id} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();onOpen()}}>
+ <AnalysisCard item={item as Drawn} locale={locale} feed/><span className="work-text"><b>{titleOf(item,locale)}</b><span className="work-note"/><small><span>{t(sectionById(sectionOf(item))!.name,locale)}</span></small></span></a></li>;
 export const Icon=({d}:{d:string})=><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
 const chosenCount=(n:number)=>({zh:`已选 ${n} 个`,en:`(${n} chosen)`});
 export const icons={out:'M5 11 11 5M6 5h5v5',save:'M4 2.5h8v11L8 10.5l-4 3z',close:'M4 4l8 8M12 4l-8 8',copy:'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',prev:'M10 3 5 8l5 5',next:'M6 3l5 5-5 5',search:'M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM14 14l-3.5-3.5',filter:'M2.5 4h11M4.5 8h7M6.5 12h3'};
@@ -251,31 +255,21 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  const [pageNo,setPageNo]=useState(()=>Math.max(1,Math.floor(Number(new URLSearchParams(location.search).get('page')))||1));
  // Curated spreads makers and tags over the whole list, so the two parts of a held search are sorted apart.
  const results=useMemo(()=>pending?matches:held?[...sorted(matches.filter(r=>held.has(r.id)),sort,language),...sorted(matches.filter(r=>!held.has(r.id)),sort,language)]:sorted(matches,sort,language),[matches.map(r=>r.id).join(' '),sort,pending,held]);
- const heldCount=held?results.filter(r=>held.has(r.id)).length:Infinity;
  // Cards render from records or first-page cards; the rows on screen with neither ask for their batch, and the store re-renders the page when it lands.
  // `counted` and `pageLength` are the numbers the full list gives: the summary's while the rows are only the first page's.
  const counted=waiting?0:pending&&matches.length===rows.length?section?count(section):total:results.length;
  // The default home keeps one place for the sponsor card (`null`); a section, topic, filter, search or chosen sort has none.
- const grouped=!page&&sort==='default',places:(Row|null)[]=grouped&&!section&&!activeTopic&&!filters.length&&!query.trim()?withSponsor(results):results,filled=counted+places.length-results.length;
+ const places:(Row|null)[]=!page&&sort==='default'&&!section&&!activeTopic&&!filters.length&&!typed?withSponsor(results):results,filled=counted+places.length-results.length;
  const pages=Math.max(1,Math.ceil(filled/perPage)),pageAt=waiting?pageNo:Math.min(pageNo,pages),pageResults=places.slice((pageAt-1)*perPage,pageAt*perPage);
  const pageLength=pending?Math.max(0,Math.min(perPage,filled-(pageAt-1)*perPage)):pageResults.length;
- // Notes feed (every view but Videos): the note is on each card, and in the default order one of every seven leads (feed-groups.ts).
- // A sort the reader chose keeps exactly the order it names, so nothing is moved to the front there.
- const canLead=(r:Row)=>{const own=permissionOf(r)&&referenceOf(r.id);return own?landscape(mediaFor(own))&&leadNote(t(own.focus,language)):canLeadIn(r,language)};
- // Works the notes added to a search on screen stand after its groups, and none of them leads: a lead would move into a group already read.
- // A section's page does not open with the work that opens the home.
- const yields=(r:Row)=>Boolean(section)&&leadsHome(r,language);
- const arrange=(list:(Row|null)[],from:number)=>{const {list:whole,leads}=groupLeads(list.slice(0,Math.max(0,from)),canLead,yields);return {list:[...whole,...list.slice(Math.max(0,from))],leads}};
- const batch=pageResults.slice(0,visible),{list:shown,leads}=grouped?arrange(batch,heldCount-(pageAt-1)*perPage):{list:batch,leads:[] as Row[]},leadAt=new Map(leads.map((r,i)=>[r.id,i]));
+ const shown=pageResults.slice(0,visible);
  // In a search every result has its place from the start: one whose card is still on its way shows its name.
  const cards=shown.flatMap(r=>r?cardOf(r.id)??(typed?{...r,titleZh:found?.title(r.id),waits:true as const}:[]):[null]),missing=shown.flatMap(r=>!r||cardOf(r.id)?[]:r.id).join(' ');
- // A card carries its Technique only if it leads the unfiltered feed; a lead a filter made fetches its record.
- const untold=leads.filter(r=>!referenceOf(r.id)&&cardOf(r.id)&&(cardOf(r.id) as Card).technique===undefined).map(r=>r.id).join(' ');
  // A detail on its own page draws no grid, so it asks for nothing more than its own record.
  // The index has stored names only, so a Chinese page takes the titles of the pack's works from their cards.
  const untitled=language==='zh'?selected.flatMap(r=>cardOf(r.id)?[]:r.id).join(' '):'';
  useEffect(()=>{if(untitled&&open?.mode!=='page')void ensureCards(untitled.split(' '))},[untitled,open?.mode]);
- useEffect(()=>{if(open?.mode==='page')return;if(missing)void ensureCards(missing.split(' '));if(untold)void ensure(untold.split(' '))},[missing,untold,open?.mode]);
+ useEffect(()=>{if(open?.mode==='page')return;if(missing)void ensureCards(missing.split(' '));},[missing,open?.mode]);
  // The reader's first touch, key, focus or scroll on a feed fetches the index (once), so whatever they do next has every row. A
  // reference's own page needs none of it until they leave for the feed (`close`).
  useEffect(()=>{if(indexReady()||open?.mode==='page')return;const intents=['pointerdown','keydown','touchstart','focusin','scroll','wheel'],go=()=>{stop();void loadIndex().catch(()=>{})},stop=()=>intents.forEach(e=>removeEventListener(e,go,true));
@@ -332,7 +326,7 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  function step(by:number){const current=requestedOpen.current;if(!current)return;
   // Without the index, the reference's own file names its neighbours in the feed it was opened from; a view past the default waits for the index.
   if(pending){const near=pastDefault?undefined:fileOf(current.id)?.near[section];if(near){show(near[by<0?0:1],current.mode);return}void loadIndex().then(()=>stepNow.current(by),()=>{});return}
-  const list=results.some(r=>r.id===current.id)?(grouped?arrange(places,heldCount).list.filter(r=>r!==null):results):rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
+  const list=results.some(r=>r.id===current.id)?results:rows;/* the order the feed shows */const at=list.findIndex(r=>r.id===current.id);if(at<0)return;show(list[(at+by+list.length)%list.length].id,current.mode);
   // The one after it, so a reader going through the works seldom waits.
   void ensure([list[(at+2*by+2*list.length)%list.length].id])}
  useLayoutEffect(()=>{const d=dialogRef.current;if(!d)return;if(open?.mode==='modal'&&!d.open)d.showModal();if(open?.mode!=='modal'&&d.open)d.close();
@@ -367,20 +361,9 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
  // three-row sideways strip is gone). The next page loads when the sentinel under the grid nears the screen.
  // A type switch scrolls to the top first (instantly), or the shorter list would leave the sentinel in view and page on.
  const moreRef=useRef<HTMLDivElement>(null),countRef=useRef<HTMLParagraphElement>(null),pageFocus=useRef(false);
- // Masonry (maintainer, 2026-11-23: covers follow the work's own proportions). Each card spans as many 1px grid rows as its own
- // height needs, so cards of different heights pack without holes, and a new page only adds below: nothing already on screen
- // moves. Heights are measured after layout and again whenever a card resizes (an image arriving, a width change). Until then,
- // and without JavaScript, the plain grid of equal rows stays.
- const gridRef=useRef<HTMLUListElement>(null),cardKey=cards.map(c=>c?.id).join(' '),[masonry,setMasonry]=useState(false);
- useLayoutEffect(()=>{const grid=gridRef.current;if(!grid||typeof ResizeObserver==='undefined')return;
-  const span=(li:HTMLElement,inner:Element)=>{const gap=parseFloat(getComputedStyle(grid).getPropertyValue('--masonry-gap'))||12,c=getComputedStyle(li);
-   return Math.ceil(inner.getBoundingClientRect().height+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth)+gap)};
-  const items=[...grid.children].flatMap(li=>li instanceof HTMLElement&&li.firstElementChild?[[li,li.firstElementChild] as const]:[]);
-  const spans=items.map(([li,inner])=>span(li,inner));// read every height first, then write, so layout runs once
-  items.forEach(([li],i)=>{li.style.setProperty('--span',String(spans[i]))});setMasonry(true);
-  const ro=new ResizeObserver(entries=>{for(const e of entries){const li=e.target.parentElement;if(li)li.style.setProperty('--span',String(span(li,e.target)))}});
-  for(const [,inner] of items)ro.observe(inner);
-  return()=>ro.disconnect()},[cardKey]);
+ const gridRef=useRef<HTMLUListElement>(null);
+ // The one card a placement widens (sponsor-slots.ts `sponsoredNow`): none unless a record says so.
+ const day=useSponsorDay(),wide=cards.find(c=>c&&sponsoredNow(c,day));
  // A page's cards render only once their batch arrives (reference-library.ts); until then the grid is short and the
  // sentinel sits in view, so the next page waits until every card already asked for is on screen, or every page would mount at once.
  const allShown=!missing;
@@ -441,25 +424,19 @@ export function InspirationPage({detail='',section:sectionProp=''}:{detail?:stri
    {activeTopic&&<p className="inspiration-topic">{t(activeTopic.task,language)} {fl('topicNote')(activeTopic.linksCheckedAt)}</p>}
    {!page&&!waiting&&countLine}
    {waiting&&(searchFailed||pending&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.loading,language)}</p>)}
-   <ul ref={gridRef} className={`inspiration-grid insp-feed${masonry?' is-masonry':''}${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':' insp-notes'}`}>{cards.map(item=>{if(!item)return <HomeSponsor key="sponsor" language={language}/>;if('waits' in item)return waitingCard(item,language,leadAt.has(item.id),()=>show(item.id,'modal'));const media=mediaFor(item),post=postOf(item),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),thread=threadOf(item),authorized=permissionOf(item),lead=leadAt.get(item.id),note=page?'':cardNote(t(item.focus,language));
-    // A reference with no picture at all is a typographic card: its note, set large, stands where the picture would.
-    const artwork=pv&&(pv.poster??diagramOf(pv));
-    const bare=!page&&!media&&!yt&&!artwork&&!pf&&!authorized&&!previewOf(item.id);
-    const credit=authorized?authorized.credit.name:post?`@${post.handle}`:thread?`@${thread.handle}`:yt?yt.channel:pv?`${pv.channel} · ${t(platformName(pv),language)}`:pf?`${pf.maker} · ${t(portfolioName(pf),language)}`:new URL(item.url).hostname.replace(/^www\./,'');
-    // Source, then section; the source is left out where it only repeats the name, the section where the tab already names it.
-    const meta=page?[credit]:[!authorized&&repeatsName(titleOf(item,language),credit)?'':credit,section?'':t(sectionById(sectionOf(item))!.name,language)].filter(Boolean);
-    const technique=lead===undefined?undefined:(item as Card).technique??cardTechnique(t(item.focus,language),language);
-    return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${lead===undefined?'':` insp-lead${lead%2?' insp-flip':''}`}`} data-added-at={item.addedAt}>
-    <a className={`insp-card-open${media||yt||artwork||pf?' insp-vcard-open':''}${fills(media)||yt||fills(artwork)||fills(pf?.cover)?' insp-fills':''}`} href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${titleOf(item,language)}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
-     {bare?<span className="insp-say">{note}</span>:<ReferenceCover item={item} locale={language} feed={!page} sizes={lead===undefined?undefined:leadSizes} first={item===cards[0]}/>}{aiMade(item)&&<span className="insp-card-ai" aria-hidden="true">AI</span>}
-     <span className="insp-card-meta">{media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="28" height="28" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}<span><b>{titleOf(item,language)}</b>{note&&!bare&&<span className="insp-line">{note}</span>}{meta.length>0&&<small>{meta.map((v,i)=><span key={v}>{i>0&&<i> · </i>}{v}</span>)}{authorized&&` · ${rightsLabel(item,language)}`}{typeNameOf(item)&&<span className="insp-card-kind"> · {t(typeNameOf(item)!,language)}</span>}</small>}
-      {!page&&<span className="insp-visually-hidden">{[authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).join(' · ')}</span>}
-      {technique&&<span className="insp-how"><i>{l('technique')}</i><span>{technique}</span></span>}</span></span>
+   <ul ref={gridRef} className={`inspiration-grid work-grid insp-feed${sectionInfo?.videoGrid?' insp-videos':''}${page?' insp-own':''}`}>{cards.map(item=>{if(!item)return <HomeSponsor key="sponsor" language={language}/>;if('waits' in item)return waitingCard(item,language,()=>show(item.id,'modal'));const media=mediaFor(item),post=postOf(item),authorized=permissionOf(item),name=titleOf(item,language),paid=sponsoredNow(item,day),kind=typeNameOf(item);
+    const marks=[paid&&l('sponsored'),aiMade(item)&&'AI'].filter(Boolean).join(' · ');
+    return <li key={item.id} className={`insp-card${media?' insp-vcard':''}${item===wide?' is-sponsored':''}`} style={cropOf(item)} data-added-at={item.addedAt}>
+    <a className="insp-card-open" href={localePath(`/inspiration/${item.id}`,language)} data-id={item.id} aria-label={page?`${name}：${cardFocus(t(item.focus,language))}（${t(sectionById(sectionOf(item))!.name,language)} · ${rightsLabel(item,language)}${paid?` · ${l('sponsored')}`:''}${aiMade(item)?` · ${l('aiMade')}`:''}）`:undefined} onPointerEnter={()=>prefetchDetail(item.id)} onFocus={()=>prefetchDetail(item.id)} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();show(item.id,'modal')}}>
+     <ReferenceCover item={item} locale={language} feed={!page} first={item===cards[0]}/>{marks&&<span className="insp-card-ai" aria-hidden="true">{marks}</span>}
+     <CardText item={item} locale={language} note={!page} avatar={media?.avatar&&<img className="insp-vcard-avatar" src={media.avatar} width="20" height="20" loading="lazy" decoding="async" alt={page&&post?`${post.author} @${post.handle}`:''} referrerPolicy="no-referrer" onError={e=>{e.currentTarget.style.display='none'}}/>}>
+      {!section&&<span className="insp-card-in"> · {t(sectionById(sectionOf(item))!.name,language)}</span>}{authorized&&` · ${rightsLabel(item,language)}`}{kind&&<span className="insp-card-kind"> · {t(kind,language)}</span>}
+      {!page&&<span className="insp-visually-hidden">{[paid?l('sponsored'):'',authorized?'':rightsLabel(item,language),aiMade(item)?l('aiMade'):''].filter(Boolean).map(v=>` · ${v}`)}</span>}</CardText>
     </a>
-    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${titleOf(item,language)}`}><Icon d={icons.save}/></button>}
-    <a className="insp-card-out" href={item.url} target="_blank" rel="noreferrer" aria-label={`${l(post?'openOnX':'openSource')}：${titleOf(item,language)}`}><Icon d={icons.out}/></a>
+    {!page&&<button type="button" className="insp-card-save" onClick={()=>toggleSelection(item.id)} aria-pressed={Boolean(selection[item.id])} aria-label={`${l(selection[item.id]?'removePack':'addPack')}：${name}`}><Icon d={icons.save}/></button>}
+    <a className="insp-card-out" href={item.url} target="_blank" rel={paid?'sponsored noreferrer':'noreferrer'} aria-label={`${l(post?'openOnX':'openSource')}：${name}`}><Icon d={icons.out}/></a>
    </li>})}</ul>
-   {!waiting&&(missing||untold)&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
+   {!waiting&&missing&&chunkFailed()?<div className="insp-state" role="alert"><p>{t(screen.loadFailed,language)}</p>{/* A reload, not a second import(): browsers may keep a failed module request, so asking again would fail again. */}<button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>
     :missing&&page?<p className="insp-state" role="status">{t(screen.loading,language)}</p>:null}
    {waitingNotes&&(searchFailed?<div className="insp-state" role="alert"><p>{t(screen.notesFailed,language)}</p><button type="button" onClick={()=>location.reload()}>{t(screen.retry,language)}</button></div>:<p className="insp-state" role="status">{t(screen.notes,language)}</p>)}
    {visible<pageLength&&<div className="insp-more" ref={moreRef}><button type="button" onClick={()=>setVisible(v=>v+pageSize)}>{fl('loadMore')(pageLength-visible)}</button></div>}

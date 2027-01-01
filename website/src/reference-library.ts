@@ -28,9 +28,9 @@ import type { GuidePart } from './collection-guides';
 export type Link=typeof links[number];
 export type Reference=Link|Authorized;
 // `rank`, `by` and `gallery` feed the default Curated order (src/curated-order.ts); an authorized submission has none of them.
-export type Row=Pick<Link,'id'|'name'|'category'|'tag'|'source'|'addedAt'|'checkedAt'>&Partial<Pick<Link,'kind'>>&{official?:boolean;translations?:Translations;rank?:number;by?:number;gallery?:number;fx?:string[];lead?:number;zhAt?:number};
+export type Row=Pick<Link,'id'|'name'|'category'|'tag'|'source'|'addedAt'|'checkedAt'>&Partial<Pick<Link,'kind'>>&{official?:boolean;translations?:Translations;rank?:number;by?:number;gallery?:number;fx?:string[];zhAt?:number};
 // What a card draws: its row, its link, its focus line (only the page's language, under the source key) and a post's or video's fields.
-export type Card=Row&Pick<Link,'url'|'focus'>&{post?:unknown;video?:unknown;thread?:unknown;portfolio?:unknown;ai?:boolean;technique?:string;titleZh?:string};
+export type Card=Row&Pick<Link,'url'|'focus'>&{post?:unknown;video?:unknown;thread?:unknown;portfolio?:unknown;ai?:boolean;titleZh?:string};
 // The preview a site publishes for shared links (scripts/link-preview.mjs).
 // width and height are the image's own, read when the preview was stored (scripts/image-size.mjs); older entries may lack them.
 // `capture`: the picture is our screenshot of the first screen, taken that day, because the site's own preview is dead or shows nothing

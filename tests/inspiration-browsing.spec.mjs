@@ -11,11 +11,10 @@ const {sectionOf:sectionOfItem,pageOf:pageOfItem}=await importTs(new URL('../web
 const {curatedOrder}=await importTs(new URL('../website/src/curated-order.ts',import.meta.url).pathname);
 const {rankLibrary,readScores}=await import('../website/scripts/library-rank.mjs');
 const ranks=rankLibrary(items,sectionOfItem,readScores()),curated=list=>curatedOrder(list.map(i=>({...i,...ranks[i.id]})),sectionOfItem);
-// In the default order one reference of each seven leads its group (src/feed-groups.ts), so the feed shows the lead first.
-const {canLead,groupLeads,homeWorks,pageSize,perPage,readLibrary,withSponsor}=await import('../website/scripts/inspiration-split.mjs');
-const library=readLibrary(),asShown=(list,locale='zh')=>groupLeads(list,canLead(library,locale)).list;
+const {pageSize,perPage,readLibrary,withSponsor}=await import('../website/scripts/inspiration-split.mjs');
+const library=readLibrary();
 // The default home as it is drawn, one id per place: the sixth is the sponsor card, booked or not.
-const homeIds=(list,locale='zh')=>asShown(withSponsor(list),locale).map(i=>i?i.id:'sponsor');
+const homeIds=list=>withSponsor(list).map(i=>i?i.id:'sponsor');
 const pixel=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=','base64');
 test.beforeEach(async({page})=>{
  await page.route(/https:\/\//,r=>r.request().resourceType()==='image'?r.fulfill({contentType:'image/png',body:pixel}):r.request().resourceType()==='media'?r.fulfill({contentType:'video/webm',path:new URL('./fixtures/inspiration-motion.webm',import.meta.url).pathname}):r.abort());
@@ -27,9 +26,9 @@ test('the curated stream includes every kind on the home (Videos is its own page
  const cards=page.locator('.insp-feed>.insp-card');await expect(cards).toHaveCount(pageSize);
  const expected=homeIds(curated(items.filter(i=>!pageOfItem(i))));
  expect(await cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()))).toEqual(expected.slice(0,pageSize));
- // Scrolling fills a page up to 98 cards (28 at a time); the rest are on numbered pages, so every reference is reachable and website
+ // Scrolling fills a page up to 96 cards (24 at a time); the rest are on numbered pages, so every reference is reachable and website
  // previews and X videos share the stream. A page's cards arrive as their section chunks land (reference-library.ts), so each round
- // reads the count once and waits for it to grow past that reading. Masonry puts the last card in the shortest column, so scroll to
+ // reads the count once and waits for it to grow past that reading. Scroll to
  // the load-more marker as a reader does (a jump to the page's end can pass it between two frames).
  const ids=()=>cards.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.closest('.insp-sponsor')?'sponsor':a.pathname.split('/').pop()));
  const fill=async size=>{for(let count=await cards.count();count<size;count=await cards.count()){await page.evaluate(()=>document.querySelector('.insp-more')?.scrollIntoView({block:'end'}));await expect.poll(()=>cards.count()).toBeGreaterThan(count);}await expect(cards).toHaveCount(size)};
@@ -123,7 +122,7 @@ test('Curated mixes the first page and every sort is one switch away, kept in th
  }
  await page.goto('/zh?sort=added');await expect.poll(ids).toEqual(added);await expect(sort).toHaveValue('added');
  // A section page ranks its own references the same way.
- await page.goto('/zh/browse/design-motion');await expect.poll(ids).toEqual(asShown(curated(items.filter(i=>sectionOfItem(i)==='design-motion'))).slice(0,pageSize).map(i=>i.id));
+ await page.goto('/zh/browse/design-motion');await expect.poll(ids).toEqual(curated(items.filter(i=>sectionOfItem(i)==='design-motion')).slice(0,pageSize).map(i=>i.id));
  // Phones: a topic's results carry the sorts as text tabs.
  await page.setViewportSize({width:390,height:844});await page.goto('/zh?topic=saas-home');
  await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
@@ -168,19 +167,19 @@ test('both languages meet the visual budget, show a vertical grid that fills the
  await page.emulateMedia({reducedMotion:'reduce'});
  // Cards on the first row, the first card's width, and whether anything inside the feed scrolls sideways (the feed is a vertical
  // grid since 2026-11-22; the three-row sideways wall and its arrows are gone).
- const grid=()=>page.locator('.insp-feed').evaluate(g=>{const rs=[...g.querySelectorAll(':scope>.insp-card:not(.insp-lead)')].map(c=>c.getBoundingClientRect()),top=Math.round(rs[0].top);return {perRow:rs.filter(r=>Math.round(r.top)===top).length,width:Math.round(rs[0].width),sideways:g.scrollWidth>g.clientWidth+1}});
+ const grid=()=>page.locator('.insp-feed').evaluate(g=>{const rs=[...g.querySelectorAll(':scope>.insp-card')].map(c=>c.getBoundingClientRect()),top=Math.round(rs[0].top);return {perRow:rs.filter(r=>Math.round(r.top)===top).length,width:Math.round(rs[0].width),sideways:g.scrollWidth>g.clientWidth+1}});
  for(const language of ['zh','en'])for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900});await page.goto(language==='en'?'/':'/zh');await expect(page.locator('nav[aria-label="全部参考"]')).toHaveCount(0);await expect(page.locator('.insp-card').first()).toBeVisible();await page.evaluate(()=>document.fonts.ready);
   const sample=await page.evaluate(probe);expect(grade(sample).over,`${language} ${width}`).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  const meta=page.locator('.insp-card-meta').first();await expect(meta).toHaveCSS('opacity','1');await expect(meta.locator('small')).toBeVisible();// a YouTube card has no avatar, so the credit text is what every card shows
+  const meta=page.locator('.work-text').first();await expect(meta).toHaveCSS('opacity','1');await expect(meta.locator('small')).toBeVisible();// a YouTube card has no avatar, so the credit text is what every card shows
   if(width<=390){
-   // Phones: the lead takes the full width, then two equal columns; the first two cards after it share a row.
-   const [lead,...rest]=await page.locator('.insp-feed>.insp-card').evaluateAll(cs=>cs.slice(0,4).map(c=>{const r=c.getBoundingClientRect();return {top:Math.round(r.top),width:Math.round(r.width),bottom:r.bottom}}));
-   expect(lead.width,`${language} ${width} lead`).toBeGreaterThan(width*.85);expect(rest[0].top,`${language} ${width} first row`).toBe(rest[1].top);expect(rest[0].top).toBeGreaterThanOrEqual(Math.floor(lead.bottom));
-   expect(Math.abs(rest[0].width-rest[1].width),`${language} ${width} equal columns`).toBeLessThanOrEqual(1);expect(rest[0].width*2,`${language} ${width} fills the width`).toBeGreaterThan(width*.8);
+   // Phones: two equal columns from the first card on.
+   const [a,b,c]=await page.locator('.insp-feed>.insp-card').evaluateAll(cs=>cs.slice(0,3).map(c=>{const r=c.getBoundingClientRect();return {top:Math.round(r.top),width:Math.round(r.width),bottom:r.bottom}}));
+   expect(a.top,`${language} ${width} first row`).toBe(b.top);expect(c.top).toBeGreaterThanOrEqual(Math.floor(a.bottom));
+   expect(Math.abs(a.width-b.width),`${language} ${width} equal columns`).toBeLessThanOrEqual(1);expect(a.width*2,`${language} ${width} fills the width`).toBeGreaterThan(width*.8);
    // A post card's avatar stays visible on phones. The home's first page can be all sites after a site batch, so check it where post cards always are.
-   await page.goto(language==='en'?'/en/browse/design-motion':'/zh/browse/design-motion');await expect(page.locator('.insp-card-meta:has(.insp-vcard-avatar)').first().locator('.insp-vcard-avatar')).toBeVisible();
+   await page.goto(language==='en'?'/en/browse/design-motion':'/zh/browse/design-motion');await expect(page.locator('.work-text:has(.insp-vcard-avatar)').first().locator('.insp-vcard-avatar')).toBeVisible();
   }else{
    // Desktop: three to a row under a full-width lead (2026-12-25), nothing sideways, no strip arrows.
    const w=await grid();expect(w.sideways,`${language} ${width} sideways`).toBe(false);expect(w.perRow,`${language} ${width} per row`).toBe(3);expect(w.width).toBe(400);
@@ -223,9 +222,9 @@ const noteIds=videoItems.filter(i=>['想法：','素材：','手法：'].every(l
 const mediaIds=new Set(Object.keys(JSON.parse(fs.readFileSync(new URL('../website/src/x-media.json',import.meta.url),'utf8'))));
 test('Videos: the first row of videos is on the first 1440x900 screen, and the rights line closes the page',{tag:'@owner'},async({page})=>{
  await page.setViewportSize({width:1440,height:900});await page.goto('/zh/browse/videos');await hydrated(page);
- const first=page.locator('.insp-own .insp-card').first();await expect(first.locator('.insp-card-meta b')).toBeVisible();
+ const first=page.locator('.insp-own .insp-card').first();await expect(first.locator('.work-text b')).toBeVisible();
  // Polled: the card is redrawn when its full record lands, and a box read in between is null.
- await expect.poll(async()=>{const box=await first.locator('.insp-card-meta b').boundingBox();return box?box.y+box.height:Infinity}).toBeLessThanOrEqual(900);
+ await expect.poll(async()=>{const box=await first.locator('.work-text b').boundingBox();return box?box.y+box.height:Infinity}).toBeLessThanOrEqual(900);
  await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-head p')).toHaveCount(0);await expect(page.locator('.insp-end .insp-end-links a[href="/zh/submit"]')).toBeVisible();await expect(page.locator('.insp-end .insp-end-rights')).toBeVisible();
  // the title row, the bar and the gallery share one left and right edge (the 1680px shell)
  const edges=await page.evaluate(()=>['.insp-head .insp-title','.insp-bar>.site-shell','.insp-own'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.left,r.right]}));
@@ -233,7 +232,7 @@ test('Videos: the first row of videos is on the first 1440x900 screen, and the r
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
 });
 test('Videos: the gallery has four columns at 1440, five at 1920, two on phones and one at 320',{tag:'@owner'},async({page})=>{
- // Columns are the distinct left edges of the cards on the first row (masonry keeps each card in its column).
+ // Columns are the distinct left edges of the cards on the first row.
  const columns=async(width)=>{await page.setViewportSize({width,height:900});await page.goto('/zh/browse/videos');await hydrated(page);await expect(page.locator('.insp-own .insp-card').first()).toBeVisible();return page.locator('.insp-own .insp-card').evaluateAll(lis=>new Set(lis.map(li=>Math.round(li.getBoundingClientRect().left))).size)};
  expect(await columns(1440)).toBe(4);expect(await columns(1920)).toBe(5);expect(await columns(390)).toBe(2);expect(await columns(320)).toBe(1);
 });
@@ -350,89 +349,90 @@ test('Videos: keyboard alone goes from filter to card, dialog, copy and back to 
  await expect(card).toBeFocused();
 });
 
-// The note speaks (owner, 2026-12-25): each card reads name, note, source and section; one of every seven leads.
-const layout=page=>page.locator('.insp-feed').evaluate(g=>{const box=e=>e.getBoundingClientRect(),G=box(g),cards=[...g.children],id=c=>c.querySelector('.insp-card-open').pathname.split('/').pop(),bad=[];
- const boxes=cards.map(c=>[id(c),box(c.querySelector('.insp-card-open'))]);
- for(const c of cards)for(const e of c.querySelectorAll('.insp-card-open,.insp-line,.insp-say,.insp-card-meta b,.insp-card-meta small,.insp-how')){const r=box(e);if(r.width&&(r.left<G.left-1||r.right>G.right+1))bad.push(`${id(c)} ${e.className||e.tagName} leaves the feed`);
-  if(e.matches('.insp-lead .insp-line')&&e.scrollHeight>e.clientHeight+6)bad.push(`${id(c)} lead note is cut`)}
- boxes.forEach(([a,x],i)=>boxes.slice(i+1,i+9).forEach(([b,y])=>{if(x.left<y.right-1&&y.left<x.right-1&&x.top<y.bottom-1&&y.top<x.bottom-1)bad.push(`${a} overlaps ${b}`)}));
- const rows={};for(const c of cards)if(!c.matches('.insp-lead'))(rows[Math.round(box(c).top)]??=[]).push(Math.round(box(c.querySelector('.insp-card-meta b')).top));
- return {bad,uneven:Object.values(rows).filter(r=>new Set(r).size>1).length,leads:cards.flatMap((c,i)=>c.matches('.insp-lead')?[[i,c.matches('.insp-flip')]]:[])}});
-test('one of every seven leads with a larger image and its technique, sides alternate, and captions in a row start on one line',async({page})=>{
+// One size for every card (owner, 2026-12-31; docs/design-system.md 12.36). Whatever a list holds: one column wide, one frame, one height
+// of words, and pictures, names and source lines each on one line across a row.
+const even=(page,list='.work-grid')=>page.locator(list).first().evaluate(g=>{const box=e=>e.getBoundingClientRect(),r=v=>Math.round(v),bad=[],rows=new Map();
+ const cards=[...g.children].filter(c=>box(c).width),cover=c=>box(c.querySelector('a>:first-child')),base=cards[0],size=c=>[r(box(c).width),r(box(c).height),r(cover(c).width),r(cover(c).height)];
+ const same=(a,b)=>a.every((v,i)=>Math.abs(v-b[i])<=1);
+ for(const c of cards){const name=c.querySelector('.work-text b').textContent;if(!same(size(c),size(base)))bad.push(`${name}: ${size(c)} beside ${size(base)}`);
+  const ratio=cover(c).width/cover(c).height;if(Math.abs(ratio-16/9)>.03)bad.push(`${name}: frame ${ratio}`);
+  for(const e of c.querySelectorAll('.work-text>*')){const b=box(e);if(b.left<box(c).left-1||b.right>box(c).right+1||b.bottom>box(c.querySelector('.work-text')).bottom+1)bad.push(`${name}: ${e.className||e.tagName} leaves its card`)}
+  for(const mark of c.querySelectorAll('.insp-play,.insp-vcard-play'))if(box(mark).width>cover(c).width/2)bad.push(`${name}: a mark covers the picture`);
+  const top=r(box(c).top);rows.set(top,[...rows.get(top)??[],c])}
+ for(const row of rows.values())for(const s of ['a>:first-child','.work-text b','.work-note','.work-text small']){const t=row.flatMap(c=>c.querySelector(s)??[]).map(e=>box(e).top);if(!t.length)continue;if(Math.max(...t)-Math.min(...t)>1)bad.push(`${s} off its line: ${row.map(c=>c.textContent.slice(0,12))}`)}
+ const tops=[...rows.keys()].sort((a,b)=>a-b),steps=tops.slice(1).map((t,i)=>t-tops[i]);if(steps.length&&Math.max(...steps)-Math.min(...steps)>1)bad.push(`row steps ${steps}`);
+ const widths=[...rows.values()].map(x=>x.length);if(widths.slice(0,-1).some(n=>n!==widths[0]))bad.push(`cards in a row ${widths}`);
+ return {bad,columns:widths[0]}});
+test('every card in every list of works takes the same space, in both languages and at every width',async({page})=>{
+ test.setTimeout(150000);
+ for(const prefix of ['/zh',''])for(const path of ['','/browse/web','/browse/interface','/browse/design-motion','/collections','/collections/ai-product-websites','/collections/still-life','/collections/pricing-pages','/collections/big-type-layouts','/inspiration/linear']){
+  await page.setViewportSize({width:1440,height:900});await page.goto(prefix+path||'/');await hydrated(page);await page.evaluate(()=>document.fonts.ready);
+  for(const [width,columns] of [[1440,3],[820,2],[390,2],[320,2]]){await page.setViewportSize({width,height:900});
+   await expect.poll(()=>even(page),`${prefix}${path} at ${width}`).toEqual({bad:[],columns})}
+ }
+});
+// Drumtype is 4:5: its drum grid is at the bottom and its letters appear above it as it plays, so no 16:9 window shows the work.
+test('a tall cover stands whole in its frame, still and moving, in the feed and in a related card',async({page})=>{
+ test.skip(!downloaded,'crops are worked out from our own files');
+ for(const width of [1440,390]){
+  await page.setViewportSize({width,height:900});await page.goto('/zh');await hydrated(page);const card=page.locator('.insp-card-open[data-id="x-tonasy99-825399"]');await card.scrollIntoViewIfNeeded();
+  for(const part of ['.insp-loop>img','.insp-loop>video'])await expect(card.locator(part)).toHaveCSS('object-fit','contain');
+  await expect(page.locator('.insp-card-open[data-id="allo-joshpuckett"] img').first()).toHaveCSS('object-fit','cover');
+ }
+ // The related works of a detail and a collection read the same place.
+ for(const [path,holder] of [['/zh/inspiration/x-tonasy99-825399','.insp-still'],['/zh/collections/micro-interactions','.collection-cover']]){
+  await page.goto(path);await hydrated(page);const held=page.locator(`${holder}[style*="contain"]`).first();await held.scrollIntoViewIfNeeded();await expect(held.locator('img').first()).toHaveCSS('object-fit','contain');
+ }
+});
+test('a card reads name, note and source, asks for its picture at its own width, and the rights notice closes the page',async({page})=>{
  const byId=new Map(library.items.map(i=>[i.id,i]));
  for(const [path,locale] of [['/zh','zh'],['/','en']]){
-  await page.setViewportSize({width:1440,height:900});await page.goto(path);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));await page.evaluate(()=>document.fonts.ready);
-  const {bad,uneven,leads}=await layout(page);expect(bad,path).toEqual([]);expect(uneven,`${path} rows with uneven captions`).toBe(0);
-  expect(leads.length,path).toBeGreaterThan(1);leads.forEach(([at,flip],i)=>{expect(at%7,`${path} lead ${i} opens its group`).toBe(0);expect(flip).toBe(i%2===1)});
-  const lead=page.locator('.insp-lead').first(),media=lead.locator('.insp-thumb,.insp-vcard-media').first(),grid=await page.locator('.insp-feed').boundingBox();
-  expect(Math.round((await media.boundingBox()).width),'seven of twelve columns, 40px gutters').toBe(Math.round((grid.width-440)/12*7+240));
-  await expect(lead.locator('.insp-line')).toHaveCSS('font-size','40px');await expect(lead.locator('.insp-line')).toHaveCSS('font-weight','200');await expect(lead.locator('.insp-how')).toBeVisible();
+  await page.setViewportSize({width:1440,height:900});await page.goto(path);await hydrated(page);
   // Every picture of ours offers the browser each size we keep, and says how wide it is drawn.
-  const pictures=await page.locator('.insp-feed .insp-card-open img:not(.insp-vcard-avatar)').evaluateAll(els=>els.map(e=>({src:e.getAttribute('src'),srcset:e.getAttribute('srcset')??'',sizes:e.getAttribute('sizes')??'',lead:!!e.closest('.insp-lead')}))),ours=pictures.filter(p=>own(p.src));
+  const pictures=await page.locator('.insp-feed .insp-card-open img:not(.insp-vcard-avatar)').evaluateAll(els=>els.map(e=>({src:e.getAttribute('src'),srcset:e.getAttribute('srcset')??'',sizes:e.getAttribute('sizes')??''}))),ours=pictures.filter(p=>own(p.src));
   if(downloaded)expect(ours.length).toBeGreaterThan(10);
-  for(const p of ours){expect(p.src).toMatch(/-640\.webp$/);expect(p.srcset).toBe(widths.map(w=>`${p.src.replace('-640.webp',`-${w}.webp`)} ${w}w`).join(', '));expect(p.sizes).toMatch(p.lead?/730px$/:/400px$/)}
+  for(const p of ours){expect(p.src).toMatch(/-640\.webp$/);expect(p.srcset).toBe(widths.map(w=>`${p.src.replace('-640.webp',`-${w}.webp`)} ${w}w`).join(', '));expect(p.sizes).toMatch(/400px$/)}
   await expect(page.locator('.insp-feed video[poster]')).toHaveCount(0);
-  // A plain card: name, note at 16px in ink without its label, one grey 13px line that never repeats the name.
-  const card=page.locator('.insp-card:not(.insp-lead):has(.insp-line)').first(),id=(await card.locator('.insp-card-open').getAttribute('href')).split('/').pop(),note=await card.locator('.insp-line').textContent();
+  const card=page.locator('.insp-card').first(),id=await card.locator('.insp-card-open').getAttribute('data-id'),note=await card.locator('.work-note').textContent();
   expect(note).not.toMatch(/^(想法|Idea)\s*[：:]/);expect(byId.get(id).focus[locale].toLowerCase()).toContain(note.slice(0,20).toLowerCase());
-  await expect(card.locator('.insp-line')).toHaveCSS('font-size','16px');await expect(card.locator('.insp-card-meta small')).toHaveCSS('font-size','13px');await expect(card.locator('.insp-card-open')).not.toHaveAttribute('aria-label');
-  const repeats=await page.locator('.insp-card').evaluateAll(cs=>cs.filter(c=>{const p=v=>v.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');return p(c.querySelector('small span')?.textContent??'-')===p(c.querySelector('.insp-card-meta b').textContent)}).length);expect(repeats).toBe(0);
-  // The rights notice closes the page on a desktop too.
+  await expect(card.locator('.work-note')).toHaveCSS('font-size','16px');await expect(card.locator('.work-text small')).toHaveCSS('font-size','13px');await expect(card.locator('.insp-card-open')).not.toHaveAttribute('aria-label');
+  for(const part of ['.work-text b','.work-note','.work-text small'])expect(await page.locator(`.insp-feed ${part}`).evaluateAll(es=>es.filter(e=>!e.textContent.trim()).length),part).toBe(0);
   await expect(page.locator('.insp-head .insp-rights')).toHaveCount(0);await expect(page.locator('.insp-end-rights')).toBeVisible();
   const feed=await page.locator('.insp-feed').boundingBox();expect((await page.locator('.insp-end-rights').boundingBox()).y).toBeGreaterThanOrEqual(feed.y+feed.height-1);
  }
- // A sort the reader chose keeps exactly the order it names: nothing leads.
- await page.goto('/zh?sort=name');await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(pageSize);await expect(page.locator('.insp-lead')).toHaveCount(0);
 });
-test('the longest and shortest notes fit their cards in both languages, and a reference without a picture says its name once',async({page})=>{
- test.setTimeout(120000);
- const {cardNote}=await importTs(new URL('../website/src/card-text.ts',import.meta.url).pathname);
- for(const [prefix,locale] of [['/zh','zh'],['','en']]){
-  const length=i=>cardNote(i.focus[locale]||i.focus.zh).length,places=asShown(withSponsor(curated(items.filter(i=>!pageOfItem(i)))),locale),home=places.filter(Boolean),sorted=[...home].sort((a,b)=>length(a)-length(b));
-  // The extremes sit deep in the feed, so their pages are opened whole.
-  const at=i=>Math.floor(places.indexOf(i)/perPage)+1,ends=[sorted[0],sorted.at(-1)],bare=home.find(i=>!library.previews[i.id]&&!library.media[i.id]&&!i.video&&!i.portfolio&&!i.post&&!i.thread);
-  // A complete preview inventory has no text-only site. Exercise a pictured site in that case.
-  const sample=bare??home.find(i=>library.previews[i.id]&&!i.video&&!i.portfolio&&!i.post&&!i.thread&&!library.media[i.id]);
-  expect(sample).toBeTruthy();
-  for(const n of new Set([...ends,sample].map(at))){
-   await page.setViewportSize({width:1440,height:900});await page.goto(`${prefix||'/'}?page=${n}`);await page.waitForFunction(()=>document.querySelector('nav.site-tabbar'));
-   const cards=page.locator('.insp-feed>.insp-card'),want=Math.min(perPage,places.length-(n-1)*perPage);
-   await expect(async()=>{const more=page.locator('.insp-more button');if(await more.count())await more.dispatchEvent('click',undefined,{timeout:1000}).catch(()=>{});expect(await cards.count()).toBe(want)}).toPass();
-   for(const width of [1440,820,390,320]){await page.setViewportSize({width,height:900});await expect.poll(async()=>(await layout(page)).bad,`${locale} page ${n} at ${width}`).toEqual([])}
-   for(const i of ends.filter(i=>at(i)===n)){const line=page.locator(`.insp-card:has(a[href$="/inspiration/${i.id}"]) :is(.insp-line,.insp-say)`);await expect(line).not.toHaveText('');const lines=await line.evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight)));expect(lines).toBeGreaterThan(0);expect(lines).toBeLessThanOrEqual(8)}
-   if(!bare&&at(sample)===n)await expect(page.locator(`.insp-card:has(a[href$="/inspiration/${sample.id}"]) .insp-thumb img`)).toHaveCount(1);
-   if(bare&&at(bare)===n){const card=page.locator(`.insp-card:has(a[href$="/inspiration/${bare.id}"])`);await expect(card.locator('.insp-say')).toBeVisible();await expect(card.locator('.insp-line,.insp-thumb,img')).toHaveCount(0);expect((await card.locator('.insp-card-open').innerText()).split(bare.name).length-1).toBe(1)}
-  }
+test('Next follows the order the feed shows',async({page})=>{
+ const home=curated(items.filter(i=>!pageOfItem(i)));await page.goto('/zh');await hydrated(page);
+ await page.locator(`.insp-card-open[href="/zh/inspiration/${home[4].id}"]`).click();
+ // The sponsor card stands between the fifth work and the sixth; it is no work, so Next passes it.
+ const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${home[4].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${home[5].id}(\\?|$)`));
+});
+test('a sponsored entry is labelled and two columns wide, its row stays even, and no entry has the flag now',async({page})=>{
+ await page.goto('/zh?sort=name');await hydrated(page);await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(pageSize);await expect(page.locator('.is-sponsored')).toHaveCount(0);
+ const ids=await page.locator('.insp-card-open').evaluateAll(as=>as.map(a=>a.dataset.id)),paid=[ids[2],ids[5]],flag=until=>page.route(/\/(?:zh|en)\/cards\/[^/]+\.json$/,async route=>{const response=await route.fetch(),file=await response.json();for(const i of file.items)if(paid.includes(i.id))i.sponsored={until};await route.fulfill({response,json:file})});
+ // The first page's own cards come with the page's script; the flag is set there too.
+ const script=until=>page.route(/\/assets\/cards-[^/]+\.js$/,async route=>{const response=await route.fetch(),body=await response.text();await route.fulfill({response,body:body.replaceAll(new RegExp(`(\\{["\`]?id["\`]?:["\`](?:${paid.join('|')})["\`],)`,'g'),`$1"sponsored":{"until":"${until}"},`)})});
+ await flag('2999-01-01');await script('2999-01-01');
+ for(const [width,span] of [[1440,2],[820,2],[390,2]]){
+  await page.setViewportSize({width,height:900});await page.goto('/zh?sort=name');await hydrated(page);const wide=page.locator('.is-sponsored');await expect(wide).toHaveCount(1);
+  await expect(wide.locator('.insp-card-ai')).toContainText('赞助');await expect(wide.locator('.insp-card-out')).toHaveAttribute('rel','sponsored noreferrer');
+  // Only the first is wide; a second one is still labelled.
+  const second=page.locator('.insp-card',{has:page.locator(`[data-id="${paid[1]}"]`)});await expect(second.locator('.insp-card-ai')).toContainText('赞助');await expect(second.locator('.insp-card-out')).toHaveAttribute('rel','sponsored noreferrer');
+  const look=await page.locator('.insp-feed').evaluate(g=>{const w=g.querySelector('.is-sponsored'),box=e=>e.getBoundingClientRect(),one=g.querySelector('.insp-card:not(.is-sponsored)'),gap=parseFloat(getComputedStyle(g).columnGap),row=[...g.children].filter(c=>Math.abs(box(c).top-box(w).top)<1),pic=c=>box(c.querySelector('a>:first-child')).height;
+   return {span:(box(w).width+gap)/(box(one).width+gap),heights:row.map(pic),tall:row.map(c=>box(c).height),full:row.reduce((n,c)=>n+box(c).width+gap,-gap)-box(g).width}});
+  expect(look.span).toBeCloseTo(span,1);expect(Math.max(...look.heights)-Math.min(...look.heights)).toBeLessThanOrEqual(1);expect(Math.max(...look.tall)-Math.min(...look.tall)).toBeLessThanOrEqual(1);expect(Math.abs(look.full),'no gap in its row').toBeLessThanOrEqual(1);
  }
-});
-test('a lead that a filter makes still shows its technique, and Next follows the order the feed shows',async({page})=>{
- const live=()=>page.waitForFunction(()=>document.querySelector('nav.site-tabbar')),home=curated(items.filter(i=>!pageOfItem(i))),first=home.slice(0,homeWorks),can=canLead(library,'zh');
- // The home's cards carry Technique for the unfiltered leads only, so pick two filters whose references are all among those cards and whose lead is not one of them.
- const {splitReferences}=await import('../website/scripts/inspiration-split.mjs'),fx=new Map(splitReferences(library.items,sectionOfItem,{...library}).index.map(r=>[r.id,r.fx]));
- const built=new Set(groupLeads(withSponsor(first),can).leads.map(i=>i.id)),has=pair=>home.filter(i=>pair.every(c=>fx.get(i.id).includes(c))),group=c=>c.split(':')[0];
- const codes=[...new Set(first.flatMap(i=>fx.get(i.id)))],pair=codes.flatMap(a=>codes.filter(b=>group(a)<group(b)).map(b=>[a,b])).find(p=>{const list=has(p);return list.length&&list.every(i=>first.includes(i))&&groupLeads(list,can).leads.some(i=>!built.has(i.id))});
- expect(pair,'a pair of filters that makes a new lead').toBeTruthy();
- await page.goto(`/zh?f=${pair.join(',')}`);await live();await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(has(pair).length);
- const made=groupLeads(has(pair),can).leads.length;await expect(page.locator('.insp-lead')).toHaveCount(made);await expect(page.locator('.insp-lead .insp-how')).toHaveCount(made);
- // When that record cannot load, the card stays and the page offers a retry.
- const records=/\/assets\/library-[^/]+\/zh\/[^/]+\.json/;let blocked=0;await page.route(records,r=>{blocked++;return r.abort()});
- await page.reload();await live();await expect(page.locator('.insp-state[role=alert]').getByRole('button',{name:'重试'})).toBeVisible();expect(blocked).toBeGreaterThan(0);await expect(page.locator('.insp-lead')).toHaveCount(made);await page.unroute(records);
- // A group whose lead moved to the front: Next goes from the lead to the card beside it, not to the lead's neighbour in the ranking.
- const places=withSponsor(home),shown=asShown(places).slice(0,pageSize),at=shown.findIndex((r,i)=>i%7===0&&places[i]!==r);expect(at).toBeGreaterThanOrEqual(0);
- await page.goto('/zh');await live();await page.locator(`.insp-card-open[href="/zh/inspiration/${shown[at].id}"]`).click();
- const dialog=page.getByRole('dialog');await expect(page).toHaveURL(new RegExp(`/${shown[at].id}(\\?|$)`));await dialog.getByRole('button',{name:'下一个'}).click();await expect(page).toHaveURL(new RegExp(`/${shown[at+1].id}(\\?|$)`));
+ await page.unrouteAll();await flag('2020-01-01');await script('2020-01-01');await page.goto('/zh?sort=name');await hydrated(page);await expect(page.locator('.insp-feed>.insp-card')).toHaveCount(pageSize);await expect(page.locator('.is-sponsored')).toHaveCount(0);
 });
 
-// Audit item M7 (2026-12-30): the title area was 549 to 729px tall at 1440, and Websites opened with the home's own lead.
-test('at 1440x900 the first work stands on the first screen, and no section opens with the home\'s lead',async({page})=>{
- await page.setViewportSize({width:1440,height:900});
- for(const prefix of ['/zh','']){
-  let home='';
-  for(const [route,most] of [['',360],['/browse/web',400],['/browse/interface',400],['/browse/design-motion',480]]){
-   await page.goto(prefix+route||'/');await hydrated(page);await page.evaluate(()=>document.fonts.ready);const at=`${prefix}${route}`,lead=page.locator('.insp-lead').first();
-   const box=await lead.boundingBox(),picture=await lead.locator('.insp-thumb,.insp-vcard-media').first().boundingBox(),title=await page.locator('.insp-title h1').evaluate(h=>h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight));
-   expect(box.y,`${at}: first work`).toBeLessThanOrEqual(most);expect(Math.min(picture.y+picture.height,900)-picture.y,`${at}: its picture`).toBeGreaterThanOrEqual(Math.min(picture.height,380));expect(Math.round(title),`${at}: one line`).toBe(1);
-   const id=await lead.locator('.insp-card-open').getAttribute('data-id');if(!route)home=id;else expect(id,at).not.toBe(home);
+// Audit item M7 (2026-12-30): the title area was 549 to 729px tall at 1440. The whole first row stands on the first screen.
+test('the first row of work stands high on the first screen, on a desktop and on a phone',async({page})=>{
+ for(const [width,height,most] of [[1440,900,{'':360,'/browse/web':400,'/browse/interface':400,'/browse/design-motion':480}],[390,844,{'':400,'/browse/web':440}]]){
+  await page.setViewportSize({width,height});
+  for(const prefix of ['/zh',''])for(const [route,top] of Object.entries(most)){
+   await page.goto(prefix+route||'/');await hydrated(page);await page.evaluate(()=>document.fonts.ready);const at=`${prefix}${route} ${width}`;
+   const box=await page.locator('.insp-card').first().boundingBox();expect(box.y,`${at}: first work`).toBeLessThanOrEqual(top);expect(box.y+box.height,`${at}: its words`).toBeLessThanOrEqual(height);
+   if(width===1440)expect(Math.round(await page.locator('.insp-title h1').evaluate(h=>h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight))),`${at}: one line`).toBe(1);
   }
  }
 });
@@ -470,7 +470,7 @@ test('a reference says "add to reference pack" in words at every width, once',as
 // M7: a Chinese list showed the English name of a work whose own page has a Chinese title.
 test('a card has the title its page has, in both languages, and the search finds a work by its Chinese title',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
- const names=async route=>{await page.goto(route);await hydrated(page);return Object.fromEntries(await page.locator('.insp-feed .insp-card:not(.insp-sponsor)').evaluateAll(cs=>cs.map(c=>[c.querySelector('.insp-card-open').dataset.id,c.querySelector('.insp-card-meta b').textContent])))};
+ const names=async route=>{await page.goto(route);await hydrated(page);return Object.fromEntries(await page.locator('.insp-feed .insp-card:not(.insp-sponsor)').evaluateAll(cs=>cs.map(c=>[c.querySelector('.insp-card-open').dataset.id,c.querySelector('.work-text b').textContent])))};
  for(const [route,locale] of [['/zh/browse/design-motion','zh'],['/browse/design-motion','en']]){
   const shown=Object.entries(await names(route));expect(shown.length).toBeGreaterThan(0);
   for(const [id,name] of shown){const r=library.items.find(r=>r.id===id);expect(name,`${route} ${id}`).toBe(locale==='zh'?r.titleZh??r.name:r.name)}

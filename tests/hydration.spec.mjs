@@ -66,7 +66,7 @@ test.describe('the built site', () => {
     const found = problems(page);
     await page.goto('/browse/web?sort=name'); await ready(page);
     await expect(page.locator('.insp-bar select')).toHaveValue('name');
-    const names = await page.locator('.insp-card-meta b').allTextContents(); expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    const names = await page.locator('.work-text b').allTextContents(); expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
     expect(await takeOver(page, '/browse/web?sort=name')).toEqual([false, false]);
     expect(await takeOver(page, '/?utm_source=x')).toEqual([true, true]); expect(found).toEqual([]);
   });

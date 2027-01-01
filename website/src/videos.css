@@ -25,15 +25,9 @@
 /* The type sits in the handle line only where it fits on one line: a desktop card, not a phone one (it truncated to "动…" there). */
 @media(max-width:650px){.inspiration-page.insp-videos-page .insp-card-kind{display:none}}
 /* Gallery: columns follow the width; the 1680px shell gives five on wide screens, four on a 1440 window. */
-.inspiration-page.insp-videos-page .inspiration-grid.insp-feed.insp-own{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:var(--space-4)}
-.inspiration-page.insp-videos-page .insp-card-meta small{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.inspiration-page.insp-videos-page .insp-card-meta>span:last-child{min-width:0}
-@media(max-width:650px){
- .inspiration-page.insp-videos-page .inspiration-grid.insp-feed.insp-own{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-3)}
- .inspiration-page.insp-videos-page .insp-card-meta b{-webkit-line-clamp:3}
-}
+@media(min-width:1024px){.inspiration-page.insp-videos-page .insp-own{--card-gap:24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
 /* 320px: one column, so a title is never cut to a single word beside its neighbour. */
-@media(max-width:360px){.inspiration-page.insp-videos-page .inspiration-grid.insp-feed.insp-own{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.inspiration-page.insp-videos-page .insp-own{--card-columns:1}}
 
 /* Result line. Desktop sorts in the bar and keeps the count for screen readers (the type tabs carry the numbers); phones show the
    count and one compact sort select on one row, and the chip gives way before the count does. */

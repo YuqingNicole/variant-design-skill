@@ -32,9 +32,7 @@
 .insp-body{padding-top:var(--space-4)}
 .inspiration-count{font-size:12px;color:var(--site-muted);margin:0 0 var(--space-3)}
 .inspiration-topic{margin:0 0 var(--space-3);max-width:760px;font-size:14px;line-height:1.8;color:var(--site-muted);border-left:2px solid var(--site-wash);padding-left:var(--space-3)}
-.inspiration-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--space-5) var(--space-4)}
 .insp-card{position:relative;min-width:0}
-.insp-card-open{display:block;aspect-ratio:16/10;position:relative;border:0;border-radius:0;overflow:hidden;color:inherit;text-decoration:none}
 .insp-card-tag,.insp-card-save,.insp-card-out{position:absolute;opacity:0}
 .insp-card:is(:hover,:focus-within) :is(.insp-card-tag,.insp-card-save,.insp-card-out){opacity:1}
 @media(hover:none){.insp-card :is(.insp-card-tag,.insp-card-save,.insp-card-out){opacity:1}}
@@ -137,21 +135,11 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .x-post figcaption{min-height:32px;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);font-size:12px;color:var(--site-muted)}
 .x-post figcaption button{height:32px;padding:0 var(--space-4);border:1px solid var(--site-line);border-radius:var(--radius-pill);background:var(--site-card);color:var(--site-ink);font-size:14px}
 .x-post figcaption a{color:var(--site-brand);text-underline-offset:3px}
-/* Websites and motion share the same image grid; credits appear on hover or focus, and stay visible on touch. */
-.insp-feed.insp-videos{columns:auto}
-.insp-vcard{margin-bottom:0}
 .insp-vcard-media{display:block;width:100%;height:100%;object-fit:contain}
 /* A looping card (XVideo.tsx): its poster, and over it the video, which is transparent until it plays. */
 .insp-loop{position:relative;overflow:hidden}.insp-loop>*{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:inherit}
-.insp-card-meta{position:absolute;inset:auto 44px var(--space-2) var(--space-2);display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2);background:var(--site-card);color:var(--site-ink);opacity:0;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-out);min-width:0}
-.insp-card-meta>span{display:grid;min-width:0}.insp-card-meta b,.insp-card-meta small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:var(--font-serif)}
-.insp-card-meta b{font-size:14px;font-weight:500;line-height:1.3}.insp-card-meta small{font-size:12px;color:var(--site-muted)}
-.insp-card-meta .insp-vcard-avatar{position:static;display:block;flex:none;width:28px;height:28px;border-radius:50%;border:0}
-.insp-card:is(:hover,:focus-within) .insp-card-meta{opacity:1}
 .inspiration-page .content-closing h2{font-size:28px}.inspiration-page .content-button{border-radius:var(--radius-control);background:var(--site-brand);color:var(--site-paper)!important}
-@media(hover:none){.insp-card-meta{opacity:1}}
-@media(max-width:650px){.inspiration-page .site-nav-links{font-size:12px}.insp-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5) var(--space-3)}.insp-card-open{overflow:visible;aspect-ratio:auto}.insp-card-open>.insp-thumb,.insp-card-open>.insp-vcard-media{aspect-ratio:16/10;height:auto;overflow:hidden}.insp-card-meta{position:static;opacity:1;padding:var(--space-2) 0 0;background:none}.insp-card-save,.insp-card-out{width:44px;height:44px}.insp-card-out{bottom:auto;top:var(--space-2);left:var(--space-2);right:auto}.insp-card-meta small{font-size:12px}}
-@media(max-width:360px){.insp-feed{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.inspiration-page .site-nav-links{font-size:12px}}
 /* Phones: a 44px search field and filters with 16px text (iOS zooms smaller fields on focus), and a 44px header link. */
 @media(max-width:650px){.insp-search,.insp-bar select{height:44px;font-size:16px}.insp-search input{font-size:16px}.insp-title>a,.insp-title .insp-links a{display:inline-flex;align-items:center;min-height:44px}}
 
@@ -164,11 +152,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 
 .reference-permission{padding-top:16px;border-top:1px solid var(--site-line);margin-top:24px;font-size:14px}.reference-permission p{margin:8px 0}.reference-permission a{text-underline-offset:3px}.reference-media-unavailable{padding:24px;border:1px solid var(--site-line);color:var(--site-muted)}.insp-detail-media>.insp-thumb-media{height:auto;min-height:160px}.insp-detail-media>.insp-thumb-media>img{height:auto}
 
-/* Media that nearly matches the cell fills it; the rest sits whole on a surface mat instead of floating in paper. */
-.insp-vcard-open{background:var(--site-surface)}
-.insp-vcard-open.insp-fills .insp-vcard-media{object-fit:cover}
-/* The head is kept short so three rows of cards start about 350px down on a desktop: the title's white space shrank and the
-   count line below the bar is read by screen readers only (the pills and the progress line already show the numbers). */
 /* The head on one screen with the first row of work (owner, 2026-12-30, docs/design-system.md §12.35; it was a 96px claim with 208px
    of paper around it, and the first card began at 549 to 729px). Header, title, one line of intro and the tabs take about 320px at
    1440: a 64px thin serif claim on one line in both languages, one emphasised word (italic in English, the regular weight in Chinese). */
@@ -198,35 +181,12 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .content-page.inspiration-page .insp-bar select{border-color:transparent;font-size:16px;color:var(--site-muted)}
 @media(hover:hover){.content-page.inspiration-page .insp-bar select:hover{border-color:transparent;color:var(--site-ink)}}
 .inspiration-page .inspiration-count{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* The feed is a vertical grid, newest first along each row: image first, name and note under it, never overlaid. Cards are at
-   least 220px wide and fill the row; scrolling down loads the next page (maintainer, 2026-11-22: it replaced the three-row
-   sideways wall, since scrolling down is what visitors expect). Phones get two columns further down. */
-/* Unframed: the image is the card. No white sheet, hairline, mat or lift; a 4px corner, the name in the display face under it
-   and one small line of source. Four columns at 1440 with 32px between columns and about 44px between rows. */
-.inspiration-page .inspiration-grid.insp-feed{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:44px var(--space-6);padding:0 0 var(--space-2)}
-.inspiration-page .insp-feed>.insp-card{background:none;border:0;border-radius:0;padding:0}
-.inspiration-page .insp-feed .insp-card-open{aspect-ratio:auto;overflow:visible;background:none}
-.inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){background:var(--site-surface)}
-.inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/3;height:auto;border-radius:var(--editorial-cover-radius);overflow:hidden}
-.inspiration-page .insp-feed .insp-card-meta{position:static;opacity:1;padding:var(--editorial-caption-inset) 80px 0 0;background:none;min-height:0;align-items:flex-start}
-.inspiration-page .insp-feed .insp-card-meta b{font-family:var(--font-display);font-size:var(--type-card-title-size);font-weight:400;line-height:var(--type-card-title-lh);letter-spacing:-.01em;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.inspiration-page .insp-feed .insp-card-meta small{margin-top:4px;font-size:var(--type-meta-size)}
-.inspiration-page .insp-feed .insp-card-meta{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 8px}
-.inspiration-page .insp-feed .insp-card-meta>span{display:contents}
-.inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1}
-.inspiration-page .insp-feed .insp-card-meta .insp-vcard-avatar{grid-column:1;grid-row:2;align-self:center;width:20px;height:20px;margin-top:4px}
-.inspiration-page .insp-feed .insp-card-meta small{grid-column:2;grid-row:2}
-.inspiration-page .insp-feed .insp-card-meta:not(:has(.insp-vcard-avatar)) small{grid-column:1/-1}
-.inspiration-page .insp-feed :is(.insp-card-save,.insp-card-out){top:auto;bottom:0;right:0;width:32px;height:32px;background:var(--site-paper);border-color:var(--site-line)}
-.inspiration-page .insp-feed .insp-card-out{right:40px}
-.inspiration-page .insp-feed .insp-card-save[aria-pressed=true]{background:var(--site-ink);border-color:var(--site-ink);color:var(--site-paper)}
 /* Type budget (five tiers, docs/design-system.md §3): the analysis card, the closing and the small print join the tiers. */
 .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) b{font-size:24px;line-height:1.15}
 .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) :is(span,.insp-thumb-tag){font-size:13px}
 .inspiration-page .inspiration-count,.inspiration-page .content-closing .content-secondary{font-size:13px}
 .inspiration-page .insp-more button{height:44px;padding:0 22px;background:none;font-size:16px}
 .inspiration-page .content-closing h2{font-size:48px}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.inspiration-page .insp-feed .insp-card:hover .insp-card-meta b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:var(--editorial-title-underline)}}
 /* Detail titles and labels; a video's side column uses these, design work overrides them below (.insp-work). */
 .inspiration-page .insp-detail :is(h1,h2){font-size:48px;font-weight:200;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin:var(--space-5) 0 var(--space-2)}
 .inspiration-page :is(.insp-detail-label,.insp-detail dt){font-size:13px;letter-spacing:.02em}
@@ -252,12 +212,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .inspiration-page .inspiration-brief{background:var(--site-surface);border-color:transparent;border-radius:6px}
 @media(max-width:650px){
  .inspiration-page .insp-head{padding-block:20px 8px;gap:var(--space-2)}
- .inspiration-page .inspiration-grid.insp-feed{grid-template-columns:none;grid-template-rows:none;grid-auto-columns:78vw;gap:12px;scroll-padding-inline:16px;padding-inline:16px;margin-inline:-16px}
- .inspiration-page .insp-feed :is(.insp-card-save,.insp-card-out){width:44px;height:44px;top:auto;bottom:6px}
- .inspiration-page .insp-feed .insp-card-meta{padding-right:108px}
- .inspiration-page .insp-feed .insp-card-save{right:6px}.inspiration-page .insp-feed .insp-card-out{right:56px;left:auto}
 }
-@media(prefers-reduced-motion:reduce){.inspiration-page .inspiration-grid.insp-feed{scroll-behavior:auto}}
 /* The feed ends with its own closing section, so the footer's sign-off and button would repeat it; the slab starts with the links. */
 .inspiration-page .site-footer-cta{display:none}
 /* Texture pass (2026-11-15, docs/design-system.md §12.9). Presentation only; the budgets stay: no new shadow value (the well reuses the pills' inset hairline), no gradient, no new radius.
@@ -270,17 +225,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 /* Phones: a two-column vertical feed (cover, two-line title, author, save), a compact header and a bottom tab bar, the way phone content apps
    are laid out. The desktop strip and its arrows stay as they are above 650px. */
 @media(max-width:650px){
- .inspiration-page .inspiration-grid.insp-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;grid-auto-columns:auto;gap:12px 10px;overflow:visible;scroll-snap-type:none;padding:4px 0 8px;margin-inline:0;align-items:start}
- .inspiration-page .insp-feed>.insp-card{padding:0;border:0;background:none;border-radius:0;scroll-snap-align:none}
- .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){aspect-ratio:4/5;border-radius:var(--editorial-cover-radius)}
- .inspiration-page .insp-feed .insp-card-meta{padding:var(--editorial-caption-inset-compact) 44px 0 2px;min-height:0;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:4px 6px}
- .inspiration-page .insp-feed .insp-card-meta>span{display:contents}
- .inspiration-page .insp-feed .insp-card-meta b{grid-column:1/-1;grid-row:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
- .inspiration-page .insp-feed .insp-card-meta .insp-vcard-avatar{grid-column:1;grid-row:2;width:20px;height:20px}
- .inspiration-page .insp-feed .insp-card-meta small{grid-column:2;grid-row:2;line-height:20px}
- .inspiration-page .insp-feed .insp-card-meta:not(:has(.insp-vcard-avatar)) small{grid-column:1/-1}
- .inspiration-page .insp-feed :is(.insp-card-save){right:-4px;bottom:-4px;width:44px;height:44px;background:none;border:0}
- .inspiration-page .insp-feed .insp-card-out{display:none}
  .insp-more{display:flex;justify-content:center;padding:8px 0 16px}
  /* Header: the title and the rights notice stay; the long intro and counts leave the first screen. */
  .inspiration-page .insp-counts{display:none}
@@ -308,18 +252,16 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 @media(max-width:650px){.insp-bar .insp-types-main{grid-column:1/-1;flex-basis:100%}}
 
 /* YouTube: the card's length badge and the detail's click-to-play frame (the player loads only on press). */
-.insp-vcard-open{position:relative}
 .insp-play{position:absolute;right:8px;bottom:8px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.4}
 /* Made with AI (2026-11-28): a quiet, always-visible corner label on the card, so it reads before hover; the detail repeats it in words.
    Weight 500, not 600: since design cards carry it too (2026-12-02) it shows on the home, whose style budget allows three weights. */
-.insp-card-open:has(.insp-card-ai){position:relative}
-.insp-card-open{--insp-ai-size:12px;--insp-ai-pad:1px;--insp-ai-height:calc(var(--insp-ai-size) * 1.4 + 2 * var(--insp-ai-pad))}
+:is(.insp-card-open,.collection-card){--insp-ai-size:13px;--insp-ai-pad:1px;--insp-ai-height:calc(var(--insp-ai-size) * 1.4 + 2 * var(--insp-ai-pad))}
 .insp-card-ai{position:absolute;left:8px;top:8px;z-index:1;padding:var(--insp-ai-pad) 6px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font-size:var(--insp-ai-size);font-weight:500;letter-spacing:.04em;line-height:1.4;pointer-events:none}
 /* A text-only cover (a Threads post, or an analysis card) has its byline in the top-left corner where the badge sits: the badge moves
    to the cover's padding corner and the text starts one badge height plus the grid gap lower, so the two never overlap. */
 .insp-card-open>div.insp-thumb~.insp-card-ai{left:var(--space-4);top:var(--space-4)}
 .insp-card-open:has(>.insp-card-ai)>div.insp-thumb{padding-top:calc(var(--space-4) + var(--insp-ai-height) + var(--space-2))}
-.insp-vcard-open .insp-play::before{content:"";display:inline-block;margin-right:5px;border-left:7px solid #fff;border-block:4px solid transparent}
+.insp-card-open .insp-play::before{content:"";display:inline-block;margin-right:5px;border-left:7px solid #fff;border-block:4px solid transparent}
 .yt-embed{display:grid;gap:var(--space-3);margin:0;min-width:0}
 .yt-embed-frame{position:relative;aspect-ratio:16/9;border-radius:var(--radius-panel);overflow:hidden;background:var(--site-surface);border:1px solid var(--site-line)}
 .yt-embed-frame>:is(iframe,button){position:absolute;inset:0;width:100%;height:100%;border:0;padding:0}
@@ -336,14 +278,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 /* A portfolio post (PortfolioShot): its cover at the cover's own proportions, never taller than the viewport allows, linked to the post. */
 .pf-shot .yt-embed-frame{aspect-ratio:var(--ar,4/3);width:min(100%,calc(72vh * var(--ar,4/3)));margin-inline:auto}.pf-shot .yt-embed-frame>a{position:absolute;inset:0;display:block;color:inherit}.pf-shot .yt-embed-frame img{object-fit:contain}
 .yt-embed figcaption{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);font-size:13px;color:var(--site-muted)}.yt-embed figcaption a{color:inherit;text-underline-offset:3px}
-/* Videos (its own page, few entries): a wrapping grid instead of the three-row strip, whole titles over two lines, and no save button. */
-@media(min-width:651px){
- .inspiration-page .inspiration-grid.insp-feed.insp-own{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;padding:4px 0 8px;margin-inline:0}
- .inspiration-page .insp-own .insp-card-meta{padding-right:46px;align-items:flex-start}
- .inspiration-page .insp-own .insp-card-out{right:12px}
-}
-.inspiration-page .insp-own .insp-card-meta b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
-@media(max-width:650px){.inspiration-page .insp-own .insp-card-meta{padding-right:2px}}
 @media(max-width:1023px) and (min-width:651px){.insp-bar>.site-shell:has(.insp-types-main){flex-wrap:wrap}.insp-bar .insp-types-main{flex-basis:100%}}
 @media(max-width:650px){.insp-bar .insp-types-main{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}}
 
@@ -395,15 +329,7 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .inspiration-page .insp-pills a small{display:none}
  .inspiration-page .insp-search{grid-column:1;grid-row:2}
  .inspiration-page .insp-bar select{grid-column:2;grid-row:2;width:auto;padding-inline:12px 28px}
- .inspiration-page .inspiration-grid.insp-feed{gap:24px 12px;padding-top:0}
  .inspiration-page .insp-body{padding-top:20px}
- .inspiration-page .insp-feed>.insp-card{background:none;border-radius:0;overflow:visible}
- .inspiration-page .insp-feed .insp-card-open>:is(.insp-thumb,.insp-vcard-media){border-radius:var(--editorial-cover-radius)}
- /* Videos fill the cover edge to edge like a note's photo; link previews keep their mat, since cropping would cut the page they show. */
- .inspiration-page .insp-feed>.insp-card .insp-vcard-media{padding:0;object-fit:cover;background:var(--site-surface)}
- .inspiration-page .insp-feed .insp-card-meta{padding:var(--editorial-caption-inset-compact) 36px 0 0}
- .inspiration-page .insp-feed .insp-card-meta small{font-size:12px;margin-top:0}
- .inspiration-page .insp-feed :is(.insp-card-save){right:-10px;bottom:-12px;background:none;border:0}
  .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) b{font-size:17px}
  .inspiration-page .insp-feed :is(.insp-thumb,.insp-thumb-fallback) :is(span,.insp-thumb-tag){font-size:12px}
  .inspiration-page .content-closing h2{font-size:32px}
@@ -426,10 +352,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
  .insp-result-sort button{flex:none;min-height:44px;padding:0;border:0;background:none;color:var(--site-muted);font:inherit;font-size:14px;cursor:pointer}
  .insp-result-sort [aria-checked=true]{color:var(--site-ink);font-weight:500}
  .insp-query-chip{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 16px;border:1px solid var(--site-line);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:14px;cursor:pointer}
- /* A website's share preview is a wide image: it fills a 4:3 cover, trimmed a little at the sides, so no grey mat surrounds it. */
- .inspiration-page .insp-feed .insp-card-open>.insp-thumb.insp-thumb-media{aspect-ratio:4/3}
- .inspiration-page .insp-feed>.insp-card .insp-thumb-media>img{inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
- .inspiration-page .inspiration-grid.insp-feed{align-items:stretch}
 }
 .search-sheet{position:fixed;inset:0;z-index:50;min-height:0;display:flex;flex-direction:column;background:var(--site-paper);color:var(--site-ink);padding-top:env(safe-area-inset-top)}
 /* The sheet borrows .content-page for the page's colour tokens, not its frosted panel frame. */
@@ -460,27 +382,6 @@ div.insp-thumb.insp-thumb-media{position:relative;display:block;padding:0;backgr
 .search-suggestions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .search-suggestions :is(a,button){display:flex;align-items:center;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--site-ink);font:inherit;font-size:16px;text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .search-sheet :is(button,a):focus-visible{outline:2px solid var(--site-brand);outline-offset:2px}
-
-/* Covers at the work's own proportions, packed as masonry (maintainer, 2026-11-23: "fit the card to the original material").
-   A video keeps its stored width:height (--ar, set by XVideo); a website preview starts at the usual share-card 1200:630 and
-   takes the image's measured ratio once it loads (--ar); text cards are as tall as their text. No crop, no grey mat. The grid
-   becomes masonry only once InspirationPage has measured every card (.is-masonry); before that it is the plain grid. */
-.inspiration-page .inspiration-grid.insp-feed{--masonry-gap:44px}
-.inspiration-page .inspiration-grid.insp-feed.is-masonry{grid-auto-rows:1px;row-gap:0;align-items:start}
-.inspiration-grid.is-masonry>.insp-card{grid-row-end:span var(--span,1)}
-.inspiration-page .insp-feed .insp-card-open>.insp-vcard-media{aspect-ratio:var(--ar,auto);height:auto;object-fit:cover}
-.inspiration-page .insp-feed>.insp-card .insp-vcard-media{padding:0}
-.inspiration-page .insp-feed .insp-card-open>.insp-thumb.insp-thumb-media{aspect-ratio:var(--ar,1200/630);height:auto}
-.inspiration-page .insp-feed>.insp-card .insp-thumb-media>img{inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
-.inspiration-page .insp-feed .insp-card-open>.insp-thumb:not(.insp-thumb-media){aspect-ratio:auto;height:auto}
-.inspiration-page .insp-feed .insp-card-open>.insp-thumb.insp-thumb-standin{aspect-ratio:var(--ar)}
-@media(max-width:650px){
- .inspiration-page .inspiration-grid.insp-feed{--masonry-gap:24px}
- .inspiration-page .insp-feed .insp-card-open>.insp-vcard-media{aspect-ratio:var(--ar,auto)}
- .inspiration-page .insp-feed .insp-card-open>.insp-thumb.insp-thumb-media{aspect-ratio:var(--ar,1200/630)}
- .inspiration-page .insp-feed .insp-card-open>.insp-thumb:not(.insp-thumb-media){aspect-ratio:auto}
- .inspiration-page .insp-feed .insp-card-open>.insp-thumb.insp-thumb-standin{aspect-ratio:var(--ar)}
-}
 
 /* Phones: the search field docked above the bottom tab bar (maintainer, 2026-11-23: "put the search box at the bottom"). It lives
    on <body> beside the tab bar, borrowing .content-page for colour tokens only, and the feed ends far enough above it. */
@@ -542,7 +443,6 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 @media(max-width:650px){
  .insp-text-body{padding:var(--space-3);gap:4px}
  .inspiration-page .insp-feed .insp-thumb-text b{font-size:20px}
- .inspiration-page .insp-feed .insp-thumb-text .insp-text-body span{display:none}
  :is(.insp-detail-media,.insp-shot)>.insp-thumb-text .insp-text-body{padding:var(--space-4)}
  :is(.insp-detail-media,.insp-shot)>.insp-thumb-text b{font-size:32px}
  :is(.insp-detail-media,.insp-shot)>.insp-thumb-text .insp-text-body span{font-size:14px;-webkit-line-clamp:2}
@@ -593,17 +493,6 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-more-like>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 var(--space-4);margin-bottom:var(--space-4)}
 .inspiration-page .insp-work :is(.insp-more-like,.insp-work-end) h2{font-family:var(--font-display);font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}
 .insp-more-like>header a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-underline-offset:6px}
-.insp-more-like>ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6)}
-.insp-more-like li{min-width:0}
-.insp-more-like li a{display:block;text-decoration:none}
-.insp-more-like li b{display:block;margin-top:var(--space-3);font:400 16px/1.3 var(--font-serif);overflow-wrap:anywhere}
-.insp-still-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:var(--space-1);font-size:13px;line-height:1.5;color:var(--site-muted);overflow-wrap:anywhere}
-@media(hover:hover){.insp-more-like li a:hover b{text-decoration:underline;text-underline-offset:4px}}
-.insp-still{position:relative;display:block;aspect-ratio:1200/630;border-radius:4px;overflow:hidden;background:var(--site-surface)}
-.insp-still>*{width:100%;height:100%}
-.insp-still .insp-vcard-media,.insp-still .insp-thumb-media>img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
-.insp-still .insp-text-body{padding:var(--space-3) var(--space-4)}
-.insp-still .insp-thumb-text .insp-text-body span{display:none}
 .insp-work-end{margin-top:64px;padding-top:var(--space-6);border-top:1px solid var(--site-line)}
 .insp-work-links{display:grid;gap:var(--space-6)}
 .insp-work-links:empty{display:none}
@@ -615,7 +504,6 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
 .insp-yours .insp-pill{text-decoration:none}
 /* The video's side column is narrow: two similar works a row, and no rule above them. */
 .insp-screen .insp-more-like{margin-top:0;padding-top:0;border-top:0}
-.insp-screen .insp-more-like>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-3)}
 @media(max-width:1023px){.insp-work{--work-gap:32px}.insp-idea{font-size:28px;line-height:1.2}.insp-idea[data-size=medium]{font-size:24px}}
 @media(max-width:800px){
  .insp-work{--work-gap:20px}
@@ -670,76 +558,55 @@ div.insp-thumb.insp-thumb-text{display:flex;flex-direction:column;padding:0;gap:
  .filter-panel-foot button{width:100%;min-height:44px;border:1px solid var(--site-ink);border-radius:var(--radius-pill);background:none;color:var(--site-ink);font:inherit;font-size:16px;cursor:pointer}
 }
 
-/* The note speaks (owner, 2026-12-25; docs/design-system.md §12.20): every view but Videos. A card is its picture, its name, our
-   note in ink and one grey line of source and section. One reference of every seven leads its group: the picture on seven of twelve
-   columns, the note as a light headline, the sides alternating. Rows are real rows here, not masonry: each card is two rows of the
-   grid (picture, caption), so pictures stand on one line and captions start on one line. Phones keep the two packed columns. */
-.insp-notes{--note-gap:40px}
-.insp-notes .insp-line{color:var(--site-ink);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}
-.insp-notes .insp-say,.insp-notes .insp-lead .insp-line{font-family:var(--font-display);font-weight:200;letter-spacing:-.02em;text-wrap:balance}
-.insp-notes .insp-say{font-size:40px;line-height:1.12;color:var(--site-ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
-.insp-notes .insp-say:has(+.insp-card-ai){margin-bottom:var(--space-6)}
-.inspiration-page .insp-notes .insp-card-meta b{grid-column:1/-1;grid-row:1}
-.inspiration-page .insp-notes .insp-card-meta .insp-line{grid-column:1/-1;grid-row:2}
-.inspiration-page .insp-notes .insp-card-meta .insp-vcard-avatar{grid-row:3}
-.inspiration-page .insp-notes .insp-card-meta small{grid-row:3;font-size:13px;line-height:20px;white-space:normal;overflow-wrap:anywhere}
-/* Seven sizes at most on a page (scripts/style-budget.mjs): the small labels join the 13px line. */
-.insp-notes .insp-card-open{--insp-ai-size:13px}
-.inspiration-page .insp-notes :is(.insp-thumb,.insp-thumb-fallback) :is(.insp-thumb-tag,.inspiration-link-only){font-size:13px}
-.insp-notes .insp-how{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--site-line);font-size:13px;line-height:1.7;color:var(--site-muted)}
-.insp-notes :is(.insp-how,small) i{font-style:normal}
-@media(min-width:651px){
- .inspiration-page .inspiration-grid.insp-feed.insp-notes{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:0 var(--note-gap);align-items:stretch}
- .inspiration-page .insp-notes>.insp-card{grid-row:span 2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;padding-bottom:72px}
- .inspiration-page .insp-notes .insp-card-open{position:relative;grid-row:1/-1;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
- .inspiration-page .insp-notes .insp-card-open>:is(.insp-thumb,.insp-vcard-media){align-self:end;width:min(100%,calc(360px*var(--ar,1200/630)))}
- .insp-notes .insp-say{align-self:end}
- .inspiration-page .insp-notes .insp-card-meta{align-self:start;padding:14px 0 0}
- .inspiration-page .insp-notes>:not(.insp-lead) .insp-card-meta b{padding-right:80px}
- .insp-notes .insp-line{margin-top:var(--space-2);font-size:16px;line-height:1.55;max-width:38ch}
- .inspiration-page .insp-notes .insp-card-meta :is(small,.insp-vcard-avatar){margin-top:var(--space-3)}
- /* An absolute item is placed by both grid lines: a missing end line would mean the card's edge. Controls belong to the caption's first line; on a lead, to the picture's corner. The AI label and the play mark stand on the
-    picture's foot, the edge every picture in a row shares. */
- .inspiration-page .insp-notes :is(.insp-card-save,.insp-card-out){grid-row:2/3;grid-column:1/2;top:12px;bottom:auto}
- .insp-notes .insp-card-ai,.insp-notes .insp-vcard-play{grid-row:1/2;grid-column:1/2;top:auto;bottom:8px}
- .insp-notes .insp-vcard-play+.insp-card-ai{left:42px}
- .insp-notes .insp-say+.insp-card-ai{left:0}
- .inspiration-page .insp-notes>.insp-lead{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto;column-gap:var(--note-gap);padding-bottom:96px}
- .inspiration-page .insp-notes>.insp-lead:not(:first-child){padding-top:var(--space-5)}
- .inspiration-page .insp-notes .insp-lead .insp-card-open{grid-row:1;grid-template-columns:subgrid;grid-template-rows:auto;align-items:start}
- .inspiration-page .insp-notes .insp-lead .insp-card-open>:is(.insp-thumb,.insp-vcard-media){grid-column:1/span 7;grid-row:1;width:100%;align-self:start}
- .inspiration-page .insp-notes .insp-lead .insp-card-meta{grid-column:8/-1;grid-row:1;padding:0}
- .inspiration-page .insp-notes .insp-flip .insp-card-open>:is(.insp-thumb,.insp-vcard-media){grid-column:6/-1}
- .inspiration-page .insp-notes .insp-flip .insp-card-meta{grid-column:1/span 5}
- .insp-notes .insp-lead .insp-line{margin:-2px 0 var(--space-6);max-width:none;font-size:40px;line-height:1.12;-webkit-line-clamp:7}
- .inspiration-page .insp-notes .insp-lead .insp-card-meta b{grid-row:2}
- .inspiration-page .insp-notes .insp-lead .insp-card-meta .insp-line{grid-row:1}
- .insp-notes .insp-lead :is(.insp-card-ai,.insp-vcard-play){grid-column:1/8;top:8px;bottom:auto}
- .insp-notes .insp-flip :is(.insp-card-ai,.insp-vcard-play){grid-column:6/-1}
- .inspiration-page .insp-notes .insp-lead :is(.insp-card-save,.insp-card-out){grid-row:1/2;grid-column:1/8;top:8px;right:8px}
- .inspiration-page .insp-notes .insp-flip :is(.insp-card-save,.insp-card-out){grid-column:6/-1}
- .inspiration-page .insp-notes .insp-lead .insp-card-out{right:48px}
-}
-@media(min-width:651px) and (max-width:1023px){
- .insp-notes{--note-gap:24px}
- .inspiration-page .inspiration-grid.insp-feed.insp-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .insp-notes .insp-lead .insp-line{font-size:28px;margin:-2px 0 var(--space-5);line-height:1.15}
- .insp-notes .insp-say{font-size:28px;line-height:1.15}
- .insp-notes .insp-how{grid-template-columns:minmax(0,1fr);gap:0}
-}
+/* One grid for every list of works (owner, 2026-12-31; docs/design-system.md §12.36): the home, the sections, the collections and their
+   index, the related works of a detail and the decision topics. Every card takes the same space: one column wide, one 16:9 frame that
+   shows the work (filled around its content, or whole on the ground when it is tall: src/image-proxy.ts `cropOf`), then words of one fixed height (the name, up to two lines of our note, one line of source), so pictures, names and
+   sources each stand on one line across a row and every row is as tall as the next. Only a sponsored entry is wider (.is-sponsored). */
+.content-page{--card-columns:3;--card-gap:40px;--card-row:56px;--card-ratio:16/9;--card-lines:1;--card-title:20px;--card-title-line:26px;--card-note:16px;--card-note-line:25px;--card-pad:14px;--card-air:38px}
+.work-grid{--card-words:calc(var(--card-title-line)*var(--card-lines) + var(--card-note-line)*2 + var(--card-air));list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(var(--card-columns),minmax(0,1fr));gap:var(--card-row) var(--card-gap)}
+.work-grid>li{position:relative;min-width:0}
+.work-grid>li>a:first-child{position:relative;display:grid;grid-template:auto auto/minmax(0,1fr);color:inherit;text-decoration:none}
+.work-grid>li>a:first-child>:first-child{position:relative;display:block;width:100%;height:auto;aspect-ratio:var(--card-ratio);margin:0;border:0;border-radius:var(--editorial-cover-radius);background:var(--site-surface);overflow:hidden}
+.work-grid>li>a:first-child>div.insp-thumb:not(.insp-thumb-media){display:grid}.work-grid>li>a:first-child>div.insp-thumb-text{display:flex}
+.work-grid :is(.collection-cover,.insp-still,.insp-yt-frame)>:not(.insp-play,.insp-vcard-play){width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0}
+.work-grid :is(img.insp-vcard-media,.insp-loop>*,.insp-thumb-media>img){object-fit:var(--cover-fit,cover);object-position:var(--cover-at,50% 30%)}
+.work-grid .insp-text-body span{display:none}
+/* Marks stand in the picture's corners: both are placed in its row of the card. */
+.work-grid>li>a:first-child>:is(.insp-play,.insp-vcard-play){grid-area:1/1/2/2}
+.work-grid .insp-vcard-play{width:26px;height:26px}
+.work-text{display:grid;grid-template-rows:auto 1fr 20px;height:calc(var(--card-words) + var(--card-pad));padding-top:var(--card-pad);color:var(--site-ink);overflow:hidden}
+.work-text :is(b,.work-note){align-self:start;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--card-lines);overflow:hidden;overflow-wrap:anywhere}
+.work-text b{font:400 var(--card-title)/var(--card-title-line) var(--font-display);letter-spacing:-.01em}
+.work-text .work-note{margin-top:6px;-webkit-line-clamp:2;font-size:var(--card-note);line-height:var(--card-note-line)}
+.work-text small{position:relative;grid-row:3;display:flex;align-items:center;gap:6px;min-width:0;font:13px/20px var(--font-serif);color:var(--site-muted)}
+.work-text small>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.work-text em{margin-left:var(--space-2);padding:0 8px;border:1px solid var(--site-line);border-radius:var(--radius-pill);font-style:normal}
+.work-text .insp-vcard-avatar{flex:none;width:20px;height:20px;border-radius:50%}
+/* Lists whose cards carry no note: the words are the name and one line. */
+:is(.is-index,.insp-own,.topic-feed){--card-words:calc(var(--card-title-line)*var(--card-lines) + 28px)}
+/* A related work is one row: three works, or four where the columns are two. */
+.insp-more-like>.work-grid{gap:var(--card-row) var(--card-gap)}.insp-more-like .work-text small{opacity:1}
+.insp-more-like li:nth-child(4){display:none}.insp-screen .insp-more-like li:nth-child(4){display:block}
+.insp-screen .insp-more-like>ul{--card-columns:2;--card-gap:12px;--card-row:24px;--card-title:17px;--card-title-line:21px;--card-note:13px;--card-note-line:20px}
+/* A sponsored entry (src/sponsor-slots.ts `sponsoredNow`; none now): two columns wide and as tall as its row. The next work that fits
+   takes the place a wide card would leave empty at a row's end. */
+.work-grid:has(>.is-sponsored){grid-auto-flow:dense}
+.work-grid>.is-sponsored{grid-column:span 2;container-type:inline-size}
+.work-grid>.is-sponsored>a:first-child>:first-child{aspect-ratio:auto;height:calc((100cqi - var(--card-gap))/2/(var(--card-ratio)))}
+.is-sponsored .insp-card-ai{background:var(--site-paper);color:var(--site-ink)}
+.insp-feed :is(.insp-card-save,.insp-card-out){top:8px;right:8px;bottom:auto;width:32px;height:32px;background:var(--site-paper)}
+.insp-feed .insp-card-out{right:48px}.insp-own .insp-card-out{right:8px}
+.insp-feed .insp-card-save[aria-pressed=true]{background:var(--site-ink);border-color:var(--site-ink);color:var(--site-paper)}
+@media(max-width:1023px){.content-page{--card-columns:2;--card-gap:24px;--card-row:48px}.insp-more-like li:nth-child(4){display:block}}
 @media(max-width:650px){
- .insp-notes>.insp-lead{grid-column:1/-1}
- /* Only the last line shares its row with the save button; the name and the note take the full column. Source and section stack. */
- .inspiration-page .insp-notes .insp-card-meta{padding-right:0}
- .inspiration-page .insp-notes .insp-card-meta small{padding-right:36px}
- .inspiration-page .insp-notes .insp-card-meta b{-webkit-line-clamp:3}
- .insp-notes small>span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.insp-notes small i{display:none}
- .inspiration-page .insp-notes .insp-card-meta .insp-vcard-avatar{align-self:start}
- .insp-notes .insp-line{font-size:13px;line-height:1.5}
- .insp-notes .insp-say{font-size:24px;line-height:1.2}
- .insp-notes .insp-lead .insp-line{margin-bottom:var(--space-1);font-size:28px;line-height:1.18;-webkit-line-clamp:7}
- .inspiration-page .insp-notes .insp-lead .insp-card-meta b{grid-row:2}
- .inspiration-page .insp-notes .insp-lead .insp-card-meta .insp-line{grid-row:1}
- .insp-notes .insp-how{display:none}
+ .content-page{--card-gap:12px;--card-row:24px;--card-title:17px;--card-title-line:21px;--card-note:13px;--card-note-line:20px;--card-pad:10px;--card-air:32px}
+ /* A collection's name is all its card says, so it keeps two lines, in every card. */
+ .work-grid.is-index{--card-lines:2}
+ .work-text .work-note{margin-top:4px}
+ .work-grid>.is-sponsored>a:first-child>:first-child{height:auto;aspect-ratio:var(--card-ratio)}
+ /* The last line of the words shares its row with the save button, whose 44px target reaches past the card's corner. */
+ .insp-feed .insp-card-save{top:auto;right:-10px;bottom:-12px;width:44px;height:44px;background:none;border:0}
+ .insp-feed .insp-card-save[aria-pressed=true]{background:none;color:var(--site-ink)}.insp-feed .insp-card-save[aria-pressed=true] path{fill:currentColor}
+ .insp-feed:not(.insp-own) .work-text small{padding-right:32px}.insp-card-in{display:none}.insp-feed .insp-card-out{display:none}
 }
 }

@@ -5,11 +5,12 @@ import zlib from 'node:zlib';
 import { importTs } from './ts-module.mjs';
 import { cardFields, cardLocales, cardMedia, cardOf, cardsSource, homeSource, homeSummary, indexSource, inspirationPlugin, libraryOptions, listedIn, moduleSource, homeWorks, readLibrary, searchFiles, rowFields, searchCollections, splitReferences, libraryBase, libraryJson, collectionIndex, collectionMemberships, publishedRows, publicItems, publicSplit, quickJump, searchIndex, videosSplit } from './inspiration-split.mjs';
 import { localise } from './covers.mjs';
+import { withCrops } from './cover-crop.mjs';
 
 const { sectionOf, sections, pageOf, activeSections, relatedReferences, videoTypeOf } = await importTs(new URL('../src/inspiration-sections.ts', import.meta.url).pathname);
 const { cardFocus, cardPost, focusMax, postMax } = await importTs(new URL('../src/card-text.ts', import.meta.url).pathname);
-const { cardPacks, feedOrder } = await importTs(new URL('../src/feed-view.ts', import.meta.url).pathname), { pageSize } = await importTs(new URL('../src/feed-groups.ts', import.meta.url).pathname);
-const library = localise(readLibrary()), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
+const { cardPacks } = await importTs(new URL('../src/feed-view.ts', import.meta.url).pathname), { pageSize } = await importTs(new URL('../src/feed-groups.ts', import.meta.url).pathname);
+const library = await withCrops(localise(readLibrary())), split = splitReferences(library.items, sectionOf, { ...library, onHome: r => !pageOf(r) });
 // What every visitor's files are built from: the library without the owner's Videos.
 const open = publicSplit(library, sectionOf, { onHome: r => !pageOf(r) });
 const first = split.firsts.zh;
@@ -66,7 +67,7 @@ test('a reference\'s file has all its page shows, in one language, and nothing a
         assert.ok(gzipKb(files.get(`${l}/${r.id}.json`)) < 6, r.id);
       }
       // Next after next goes once round the feed, and Previous undoes Next.
-      for (const view of ['', ...new Set(listed.filter(r => !pageOf(r)).map(sectionOf))]) { const rows = listed.filter(r => view ? sectionOf(r) === view : !pageOf(r)), order = feedOrder(rows, view, l).list.map(r => r.id);
+      for (const view of ['', ...new Set(listed.filter(r => !pageOf(r)).map(sectionOf))]) { const rows = listed.filter(r => view ? sectionOf(r) === view : !pageOf(r)), order = curatedOrder(rows, sectionOf).map(r => r.id);
         assert.equal(new Set(order).size, rows.length, view);
         order.forEach((id, i) => assert.deepEqual(read(`${l}/${id}.json`).near[view], [order.at(i - 1), order[(i + 1) % order.length]], `${id} in "${view}"`)); }
       // The batches hold every listed card once, where the browser looks for it.
@@ -213,6 +214,8 @@ test('a card is cut to what it draws: the focus\'s first sentence and the start 
 test('the cut keeps the first sentence, stops at a word, and cutting twice changes nothing', () => {
   assert.equal(cardFocus('Idea: each hit shows its own word, so rhythm drives type. Elements: cream grounds. Technique: DOM.'), 'Idea: each hit shows its own word, so rhythm drives type.');
   assert.equal(cardFocus('想法：鼓机每打一下，就出现那个声音的字。素材：米白底。手法：DOM。'), '想法：鼓机每打一下，就出现那个声音的字。');
+  assert.equal(cardFocus('想法：“把文字变成图像”。素材：文字与图像。手法：排列。'), '想法：“把文字变成图像”。');
+  assert.equal(cardFocus('Idea: “Read it. Then do it.” is the whole page. Elements: type.'), 'Idea: “Read it. Then do it.” is the whole page.');
   const cut = cardFocus('Idea: ' + 'word '.repeat(60));
   assert.ok(cut.length <= focusMax && cut.endsWith('word…'), cut);
   for (const r of library.items.filter(r => r.focus)) for (const text of Object.values(r.focus)) assert.equal(cardFocus(cardFocus(text)), cardFocus(text), r.id);

@@ -12,24 +12,24 @@ import { importTs } from './ts-module.mjs';
 import { rankLibrary, readScores } from './library-rank.mjs';
 import { readRegistry } from './reference-records.mjs';
 import { localise } from './covers.mjs';
+import { withCrops } from './cover-crop.mjs';
 
 const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src');
-const { groupLeads, landscape, pageSize, perPage, withSponsor } = await importTs(path.join(src, 'feed-groups.ts'));
-export { groupLeads, pageSize, perPage, withSponsor };
+const { pageSize, perPage, withSponsor } = await importTs(path.join(src, 'feed-groups.ts'));
+export { pageSize, perPage, withSponsor };
 // The works on the home's first batch: one of its places is the sponsor card's (src/feed-groups.ts withSponsor).
 export const homeWorks = pageSize - 1;
 // What the tabs, counts, sort orders, topics, pack and prev/next order need without the record itself.
 // `rank`, `by` and `gallery` are the default Curated order's inputs, computed here at build time (scripts/library-rank.mjs).
 // `translations` keeps only the languages whose text is a draft (RFC-005 §3.5), so the browser can leave those references
 // out where drafts are hidden; a published or reviewed translation needs nothing.
-// `lead` says in which languages the card can lead a group, and in which it leads the home (src/feed-view.ts).
 // `fx` is the reference's filter codes (src/reference-filters.ts: reviewed facets, format, platform, AI), for the filter panel.
-export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'official', 'rank', 'by', 'gallery', 'translations', 'fx', 'lead', 'zhAt'];
+export const rowFields = ['id', 'name', 'category', 'tag', 'source', 'addedAt', 'checkedAt', 'kind', 'official', 'rank', 'by', 'gallery', 'translations', 'fx', 'zhAt'];
 const draftsOf = r => { const d = Object.entries(r.translations ?? {}).filter(([, v]) => v?.status === 'draft'); return d.length ? Object.fromEntries(d.map(([l]) => [l, { status: 'draft' }])) : undefined; };
 // Whether a page in `locale` lists a reference: a draft translation only where drafts show (src/i18n/translations.ts isDraft).
 export const listedIn = (locale, showDrafts) => r => showDrafts || locale === 'zh' || r.translations?.[locale]?.status !== 'draft';
 const { curatedOrder } = await importTs(path.join(src, 'curated-order.ts'));
-const { cardPacks, feedOrder, homeLeadBit, leadBit, leadsHome } = await importTs(path.join(src, 'feed-view.ts'));
+const { cardPacks } = await importTs(path.join(src, 'feed-view.ts'));
 const { sectionById, videoTypeOf, relatedReferences, isOwnerOnly, ...sectionsModule } = await importTs(path.join(src, 'inspiration-sections.ts'));
 const { withTitle } = await importTs(path.join(src, 'title-zh.ts'));
 const { filterCodes, filterGroups } = await importTs(path.join(src, 'reference-filters.ts'));
@@ -37,23 +37,19 @@ const { visibleCollections } = await importTs(path.join(src, 'collections.ts')),
 const { guidePart } = await importTs(path.join(src, 'collection-guides.ts'));
 const { topics: decisionTopics } = await importTs(path.join(src, 'topics.ts')), { pickCovers } = await importTs(path.join(src, 'collection-cards.ts')), { pictureFor } = await importTs(path.join(src, 'cover-picture.ts'));
 // What a home card draws beyond its row (InspirationPage's card, cover and analysis card): the link, the focus line in the
-// page's one language, an X post's, a video's or a portfolio post's own fields, and the made-with-AI flag its corner label reads. The notes, the other language and the rest of the
+// page's one language, an X post's, a video's or a portfolio post's own fields, the made-with-AI flag its corner label reads and a placement's (src/sponsor-slots.ts). The notes, the other language and the rest of the
 // record arrive with the full record when the card is opened or searched (2026-11-28), so a long note does not grow the home.
-export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai'];
+export const cardFields = ['url', 'post', 'video', 'thread', 'portfolio', 'ai', 'sponsored', 'crop'];
 // The languages the home is served in, each with its fallback chain (src/i18n/locales.ts); a card carries the one text it shows.
 export const cardLocales = { zh: ['zh'], en: ['en', 'zh'] };
 // The focus line and a post's text come cut to what the card draws (src/card-text.ts, 2026-12-14): the full note ran to about
 // 420 characters a card and was most of the home's cards chunk. The grid cuts the full record the same way, so SSR agrees.
-const { cardFocus, cardPost, cardTechnique, leadNote } = await importTs(path.join(src, 'card-text.ts'));
+const { cardFocus, cardPost } = await importTs(path.join(src, 'card-text.ts'));
 const cutPost = p => p && typeof p.text === 'string' ? { ...p, text: cardPost(p.text) } : p;
-// `lead` adds the Technique part, which only a card that leads its group draws.
 const focusIn = (r, locale) => cardLocales[locale].map(l => r.focus[l]).find(Boolean);
 // The Chinese title (src/title-zh.ts) goes to the Chinese pages only.
 const titled = (r, locale) => locale === 'zh' && r.titleZh ? { titleZh: r.titleZh } : {};
-export const cardOf = (r, locale, lead = false) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...titled(r, locale), ...(lead ? { technique: cardTechnique(focusIn(r, locale), locale) ?? '' } : {}) });
-// Whether a reference can lead, and the leads of a first page, as InspirationPage picks them.
-export const canLead = ({ media, previews }, locale) => r => landscape(media[r.id] ?? previews[r.id]) && leadNote(focusIn(r, locale));
-export const leadsOf = (part, locale, sponsored = true, homeLead = '') => new Set(groupLeads(sponsored ? withSponsor(part.items) : part.items, canLead(part, locale), r => r.id === homeLead).leads);
+export const cardOf = (r, locale) => ({ id: r.id, ...Object.fromEntries(cardFields.flatMap(k => r[k] === undefined ? [] : [[k, k === 'post' || k === 'thread' ? cutPost(r[k]) : r[k]]])), focus: { zh: cardFocus(focusIn(r, locale)) }, ...titled(r, locale) });
 // A card's X media without its fetch date. It keeps both files: phones loop the small `feed` one, wider screens `video`
 // (src/XVideo.tsx); the second address costs the home about 0.26 KB gzip.
 export const cardMedia = ({ fetchedAt, ...m }) => m;
@@ -88,20 +84,16 @@ export function readLibrary(dir = src) {
 // where drafts are hidden); `views` is the same for each section's page. Each section chunk keeps file order and carries its own link previews and X media.
 export function splitReferences(items, sectionOf, { previews = {}, media = {}, facets = {}, onHome = () => true, listed = {}, ranks = rankLibrary(items, sectionOf, readScores()) } = {}) {
   const part = list => ({ items: list, previews: Object.fromEntries(list.flatMap(r => previews[r.id] ? [[r.id, previews[r.id]]] : [])), media: Object.fromEntries(list.flatMap(r => media[r.id] ? [[r.id, media[r.id]]] : [])) });
-  // Undefined where it can lead in neither language, so the index says nothing for it.
-  const leadIn = r => Object.keys(cardLocales).reduce((bits, l) => canLead({ media, previews }, l)(r) ? bits | leadBit[l] : bits, 0) || undefined;
   // Where each stands by its Chinese title, for a Chinese page's "By name": a number, so the index carries no titles. Counted per page,
   // so taking the owner's Videos out changes no other row.
   const byZh = new Intl.Collator('zh'), shown = r => r.titleZh ?? r.name, zhAt = new Map(), next = {};
   for (const r of [...items].sort((a, b) => byZh.compare(shown(a), shown(b)))) { const page = sectionsModule.pageOf(r); zhAt.set(r.id, next[page] = (next[page] ?? -1) + 1); }
-  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : k === 'fx' ? filterCodes(r, facets[r.id], media[r.id]) : k === 'lead' ? leadIn(r) : k === 'zhAt' ? zhAt.get(r.id) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
+  const sections = {}, index = items.map(r => Object.fromEntries(rowFields.map(k => [k, k === 'translations' ? draftsOf(r) : k === 'fx' ? filterCodes(r, facets[r.id], media[r.id]) : k === 'zhAt' ? zhAt.get(r.id) : ranks[r.id]?.[k] ?? r[k]]))), record = new Map(items.map(r => [r.id, r]));
   for (const r of items) (sections[sectionOf(r)] ??= []).push(r);
   const firstsOf = (on, size) => Object.fromEntries(Object.keys(cardLocales).map(l => [l, part(curatedOrder(index.filter(r => on(r) && (listed[l] ?? (() => true))(r)), sectionOf).slice(0, size).map(r => record.get(r.id)))]));
-  const firsts = firstsOf(onHome, homeWorks);
-  for (const l of Object.keys(cardLocales)) { const [first] = leadsOf(firsts[l], l), row = first && index.find(r => r.id === first.id); if (row) row.lead |= homeLeadBit[l]; }
   return {
     index,
-    firsts,
+    firsts: firstsOf(onHome, homeWorks),
     views: Object.fromEntries(Object.keys(sections).map(id => [id, firstsOf(r => sectionOf(r) === id, pageSize)])),
     sections: Object.fromEntries(Object.entries(sections).map(([id, list]) => [id, part(list)])),
     all: part(items),
@@ -122,7 +114,7 @@ export const moduleSource = part => `export const items=${JSON.stringify(part.it
 // A card's link preview is its picture and size; the dates are only for the detail.
 const cardPreview = ({ image, width, height }) => ({ image, ...(width && height ? { width, height } : {}) });
 const mapped = (record, fn) => Object.fromEntries(Object.entries(record).map(([id, v]) => [id, fn(v)])), pictures = part => ({ previews: mapped(part.previews, cardPreview), media: mapped(part.media, cardMedia) });
-export const cardsSource = (part, locale, summary = null, sponsored = true) => { const leads = leadsOf(part, locale, sponsored, sponsored ? '' : summary?.first.find(r => leadsHome(r, locale))?.id); return moduleSource({ items: part.items.map(r => cardOf(r, locale, leads.has(r))), ...pictures(part) }) + `export const summary=${JSON.stringify(summary)};`; };
+export const cardsSource = (part, locale, summary = null) => moduleSource({ items: part.items.map(r => cardOf(r, locale)), ...pictures(part) }) + `export const summary=${JSON.stringify(summary)};`;
 // A record in one language: every text in it keeps only what a page in `locale` shows (src/i18n/localized.ts `t`).
 export const inLanguage = (value, locale) => { if (Array.isArray(value)) return value.map(v => inLanguage(v, locale)); if (!value || typeof value !== 'object') return value;
   if ('zh' in value && Object.keys(value).every(k => k in cardLocales)) { const l = cardLocales[locale].find(k => value[k] !== undefined && value[k] !== '') ?? 'zh'; return { [l]: value[l] }; }
@@ -133,27 +125,26 @@ export const inLanguage = (value, locale) => { if (Array.isArray(value)) return 
 // those that list it. A draft translation has a file too (its page redirects, but a decision topic may name it) and no neighbours.
 export function libraryJson({ index, all }, { facets, showDrafts, registry = readRegistry() }) {
   const files = new Map(), rows = publishedRows(index, registry), items = [...all.items, ...registry.filter(r => r.status === 'published')], record = new Map(items.map(r => [r.id, r])), row = new Map(rows.map(r => [r.id, r]));
-  const { sectionOf, pageOf } = sectionsModule, compact = r => JSON.parse(JSON.stringify(r)), bare = id => { const { fx, rank, by, gallery, lead, zhAt, ...rest } = compact(row.get(id)); return rest; };
+  const { sectionOf, pageOf } = sectionsModule, compact = r => JSON.parse(JSON.stringify(r)), bare = id => { const { fx, rank, by, gallery, zhAt, ...rest } = compact(row.get(id)); return rest; };
   const pick = ids => ({ previews: Object.fromEntries(ids.flatMap(id => all.previews[id] ? [[id, all.previews[id]]] : [])), media: Object.fromEntries(ids.flatMap(id => all.media[id] ? [[id, all.media[id]]] : [])) });
   for (const l of Object.keys(cardLocales)) {
-    const listed = rows.filter(listedIn(l, showDrafts)), put = (name, value) => files.set(`${l}/${name}.json`, JSON.stringify(value)), near = new Map(), told = new Set();
+    const listed = rows.filter(listedIn(l, showDrafts)), put = (name, value) => files.set(`${l}/${name}.json`, JSON.stringify(value)), near = new Map();
     // Each page's own feed and every section's, in the order the reader sees.
     const pages = [...new Set(listed.map(pageOf))], views = [...new Set([...pages, ...listed.map(sectionOf)])];
-    for (const view of views) { const { list, leads } = feedOrder(listed.filter(r => (pages.includes(view) ? pageOf(r) : sectionOf(r)) === view), view, l);
-      list.forEach((r, i) => near.set(r.id, { ...near.get(r.id), [view]: [list.at(i - 1).id, list[(i + 1) % list.length].id] })); for (const r of leads) told.add(r.id); }
-    // A card carries its Technique where it leads the home or its section.
+    for (const view of views) { const list = curatedOrder(listed.filter(r => (pages.includes(view) ? pageOf(r) : sectionOf(r)) === view), sectionOf);
+      list.forEach((r, i) => near.set(r.id, { ...near.get(r.id), [view]: [list.at(i - 1).id, list[(i + 1) % list.length].id] })); }
     const packs = new Map(), named = cardPacks(listed.filter(r => r.source !== 'permission'));
     for (const [id, name] of named) packs.set(name, [...packs.get(name) ?? [], id]);
-    for (const [name, ids] of packs) put(name, { items: ids.map(id => cardOf(record.get(id), l, told.has(id))), ...pictures(pick(ids)) });
+    for (const [name, ids] of packs) put(name, { items: ids.map(id => cardOf(record.get(id), l)), ...pictures(pick(ids)) });
     const { list, of } = memberships(visibleCollections(facets, listed, showDrafts), l);
     for (const r of items) {
       const { titleZh, ...rest } = r, related = relatedReferences(row.get(r.id), listed.filter(x => pageOf(x) === pageOf(r))), ids = related.list.map(x => x.id), drawn = ids.filter(id => record.get(id).source !== 'permission');
       put(r.id, { item: { ...inLanguage(rest, l), ...titled(r, l) }, row: compact(row.get(r.id)), preview: all.previews[r.id] && displayPreview(all.previews[r.id]), media: all.media[r.id],
         related: { ids, total: related.total, items: drawn.map(id => ({ ...bare(id), ...cardOf(record.get(id), l) })), ...pictures(pick(drawn)) }, near: near.get(r.id) ?? {}, links: (of[r.id] ?? []).map(i => list[i]) });
     }
-    // A collection's cards keep the whole note: its page picks its own line from it (src/collection-cards.ts). `guide` is its longer text.
+    // `guide` is a collection's longer text.
     for (const c of visibleCollections(facets, listed, showDrafts)) { const ids = c.items.filter(id => record.get(id).source !== 'permission');
-      put(`collection/${c.slug}`, { ...(guidePart(c, facets, l) ? { guide: guidePart(c, facets, l) } : {}), items: ids.map(id => ({ ...cardOf(record.get(id), l), focus: { zh: focusIn(record.get(id), l) } })), ...pictures(pick(ids)) }); }
+      put(`collection/${c.slug}`, { ...(guidePart(c, facets, l) ? { guide: guidePart(c, facets, l) } : {}), items: ids.map(id => cardOf(record.get(id), l)), ...pictures(pick(ids)) }); }
   }
   return files;
 }
@@ -224,7 +215,7 @@ export async function quickJump(index, facets, showDrafts) {
 }
 export function inspirationPlugin({ showDrafts = true } = {}) {
   let cache, articles = new Map(), dev = false, ssrBuild = false, out = '';
-  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = localise(readLibrary()), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
+  const data = async () => cache ??= (async () => { const { sectionOf, pageOf } = await importTs(path.join(src, 'inspiration-sections.ts')); const lib = await withCrops(localise(readLibrary())), options = libraryOptions(pageOf, showDrafts), split = publicSplit(lib, sectionOf, options);
     const summaries = Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, split.firsts[l], sectionOf, r => options.onHome(r) && options.listed[l](r))]));
     // Each section's first page, by view; an own page counts only its own references, as the home counts only its.
     const viewSummaries = Object.fromEntries(Object.entries(split.views).map(([id, firsts]) => [id, Object.fromEntries(Object.keys(cardLocales).map(l => [l, homeSummary(split.index, firsts[l], sectionOf, r => pageOf(r) === (sectionById(id).ownPage ? id : '') && options.listed[l](r), id)]))]));
@@ -264,7 +255,7 @@ export function inspirationPlugin({ showDrafts = true } = {}) {
       if (what === 'cards') return `export const loadCards=(l,view='')=>({${Object.keys(cardLocales).flatMap(l => ['', ...Object.keys(s.views)].map(v => `${JSON.stringify(`${l}/${v}`)}:()=>import(${JSON.stringify(`${prefix}cards-${l}${v && `-${v}`}`)})`)).join(',')}})[l+'/'+view]?.()??Promise.resolve(null);`;
       // A language's cards carry its home summary too; the SSR build has the whole index instead.
       if (what.startsWith('cards-')) { const [, l, view] = /^cards-([a-z]+)-?(.*)$/.exec(what); if (options?.ssr) return cardsSource(empty, l);
-        return view ? cardsSource(s.views[view]?.[l] ?? empty, l, s.viewSummaries[view]?.[l] ?? null, false) : cardsSource(s.firsts[l] ?? empty, l, s.summaries[l] ?? null); }
+        return view ? cardsSource(s.views[view]?.[l] ?? empty, l, s.viewSummaries[view]?.[l] ?? null) : cardsSource(s.firsts[l] ?? empty, l, s.summaries[l] ?? null); }
       throw new Error(`Unknown module ${id}`);
     },
   };

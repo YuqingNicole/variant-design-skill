@@ -2,7 +2,7 @@
 // so the home's script carries none of it. Two layouts: design work leads with its picture and our idea, then the labelled notes
 // with the facts beside them; a creative video (Videos) is a screening room (docs/design-system.md 12.17, 12.21).
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { AnalysisCard, Icon, TextCard, Thumb, aiMade, altOf, hostOf, icons, isSite, mediaFor, paletteOf, platformOf, portfolioOf, postOf, rights, threadOf, unknowns, viaOf, youtubeOf, type Item } from './InspirationPage';
+import { AnalysisCard, CardText, Icon, TextCard, Thumb, aiMade, altOf, hostOf, icons, isSite, mediaFor, paletteOf, platformOf, portfolioOf, postOf, rights, threadOf, unknowns, viaOf, youtubeOf, type Item } from './InspirationPage';
 import { PaletteCopy, MaterialActions, LeadNote, MaterialTags, PreviewZoom, MotionStudy } from './MaterialTools';
 import { supplement } from './library-note';
 import { showDrafts } from './i18n/translations';
@@ -20,8 +20,8 @@ import { DetailLinks } from './DetailLinks';
 import { AuthorizationDetails, AuthorizedMedia } from './ReferencePermission';
 import { platformName } from './platform-video';
 import { portfolioName } from './portfolio-post';
-import { drawn, own, picture, sized } from './image-proxy';
-import { cardNote, noteBlocks } from './card-text';
+import { cropOf, drawn, own, picture, sized } from './image-proxy';
+import { noteBlocks } from './card-text';
 import { cardOf, ensureCards, fileOf, permissionOf, previewOf, type Preview, type Row } from './reference-library';
 import { titleOf } from './title';
 import { sectionById, sectionOf, sectionPath, videoTypeOf, pageOf, relatedReferences } from './inspiration-sections';
@@ -71,19 +71,18 @@ function LinkPreview({item,preview,locale,modal}:{item:Item;preview:Preview;loca
 
 // A similar work's picture: always a still, so four cards never start four videos. Each comes from the same set of files as the feed's
 // card, so on a phone, where both are drawn equally wide, a related card adds no new file. The alt text is for search; the link's own text names the work.
-const stillSizes='(max-width:800px) calc(50vw - 22px), (max-width:1376px) 21vw, 296px';
-function Still({item,locale}:{item:NonNullable<ReturnType<typeof cardOf>>;locale:Locale}){const [failed,setFailed]=useState(false),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),media=mediaFor(item),alt=altOf(item,locale),fallback=<AnalysisCard item={item} locale={locale}/>;
- if(yt)return <YouTubeThumb video={{...yt,seconds:undefined}} sizes={stillSizes} alt={alt} fallback={fallback}/>;
- if(pv)return <PlatformThumb video={{...pv,seconds:undefined}} sizes={stillSizes} alt={alt} fallback={fallback}/>;
- if(pf)return <PortfolioThumb post={pf} sizes={stillSizes} alt={alt} fallback={fallback}/>;
- if(!media)return <Thumb item={item} locale={locale} sizes={stillSizes}/>;
- return !failed?<img className="insp-vcard-media" {...picture(media.poster,stillSizes)} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:fallback}
+function Still({item,locale}:{item:NonNullable<ReturnType<typeof cardOf>>;locale:Locale}){const [failed,setFailed]=useState(false),yt=youtubeOf(item),pv=platformOf(item),pf=portfolioOf(item),media=mediaFor(item),alt=altOf(item,locale),fallback=<AnalysisCard item={item} locale={locale} feed/>;
+ if(yt)return <YouTubeThumb video={{...yt,seconds:undefined}} alt={alt} fallback={fallback}/>;
+ if(pv)return <PlatformThumb video={{...pv,seconds:undefined}} alt={alt} fallback={fallback}/>;
+ if(pf)return <PortfolioThumb post={pf} alt={alt} fallback={fallback}/>;
+ if(!media)return <Thumb item={item} locale={locale} feed/>;
+ return !failed?<img className="insp-vcard-media" {...picture(media.poster)} width={media.width} height={media.height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:fallback}
 function Related({item,rows,locale}:{item:Item;rows:Row[];locale:Locale}){const file=fileOf(item.id),{list,total}=file?{list:file.related.ids,total:file.related.total}:(({list,total})=>({list:list.map(r=>r.id),total}))(relatedReferences(item,rows)),ids=list.join(' ');
  // The reference's file names them and brings their cards. Without one (the owner's videos) they are worked out from the rows.
  useEffect(()=>{if(ids&&!file)void ensureCards(ids.split(' '))},[ids,!file]);
  const cards=list.flatMap(id=>cardOf(id)??[]);if(!list.length)return null;
  return <section className="insp-related insp-more-like" aria-labelledby={`related-${item.id}`}><header><h2 id={`related-${item.id}`}>{t(m.related,locale)}</h2><a href={localePath(sectionPath(sectionOf(item)),locale)}>{t(m.seeAll,locale)} ({total})</a></header>
-  <ul>{cards.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,locale)}><span className="insp-still" aria-hidden="true"><Still item={r} locale={locale}/></span><b>{titleOf(r,locale)}</b><span className="insp-still-note">{cardNote(t(r.focus,locale))}</span></a></li>)}</ul></section>}
+  <ul className="work-grid">{cards.map(r=><li key={r.id}><a href={localePath(`/inspiration/${r.id}`,locale)}><span className="insp-still" style={cropOf(r)} aria-hidden="true"><Still item={r} locale={locale}/></span><CardText item={r} locale={locale}/></a></li>)}</ul></section>}
 
 // How large the lead text is set: an idea is a sentence, a note without the three parts can be a paragraph. Chinese says as much in about half the characters.
 const leadSize=(text:string,locale:Locale)=>{const n=text.length*(locale==='zh'?2.2:1);return n<=130?'large':n<=260?'medium':'body'};

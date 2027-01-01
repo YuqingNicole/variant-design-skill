@@ -1,6 +1,6 @@
 // The text card (RFC-008 §8, 2026-12-04): a site that publishes no share image shows its name, focus, domain and the colours our
-// screening measured, never an image of the site, on a collection page and its detail page. The feed sets its note
-// large instead, so the name appears once (2026-12-25).
+// screening measured, never an image of the site, on a collection page and its detail page. In a list of works
+// the text cover stands in the same frame as every picture (2026-12-31).
 import { test, expect } from '@playwright/test';
 import { readLibrary } from '../website/scripts/inspiration-split.mjs';
 
@@ -41,9 +41,9 @@ test.describe('text card', () => {
           }
           await card.scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(card).toBeInViewport({ timeout: 1000 });
         }).toPass();
-        const say = card.locator('.insp-say');
-        await expect(say).not.toBeEmpty(); expect(await say.evaluate(e => getComputedStyle(e).fontFamily), 'the display serif').toMatch(/Newsreader/);
-        await expect(card.locator('b')).toHaveText([site.name]); await expect(card.locator('.insp-line, .insp-thumb, img, video')).toHaveCount(0);
+        const cover = card.locator('div.insp-thumb-text'), seen = await read(cover);
+        expect(seen.name).toBe(site.name); expect(seen.font, 'the display serif').toMatch(/Newsreader/); expect(seen.images).toBe(0); expect(seen.inside).toBe(true);
+        await expect(card.locator('.work-text b')).toHaveText(site.name); await expect(card.locator('.work-note')).not.toBeEmpty();
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await info.attach(`${path.replace(/\W+/g, '-')}-${viewport.width}-${colorScheme}`, { body: await card.screenshot(), contentType: 'image/png' });
       }
@@ -66,16 +66,16 @@ test.describe('text card', () => {
   }
 });
 
-// On a collection page the note itself stands where the picture would be, once. Lovable publishes no share image.
-test('a collection page shows the note of a site without a share image in place of its picture', async ({ page }) => {
+// On a collection page too. Lovable publishes no share image.
+test('a collection page shows a text cover for a site without a share image', async ({ page }) => {
   test.skip(previews.lovable, 'lovable has a share image again');
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/zh/collections/ai-product-websites');
     const card = page.locator('a.collection-card[href="/zh/inspiration/lovable"]');
     await expect(async () => { await card.scrollIntoViewIfNeeded({ timeout: 2000 }); await expect(card).toBeInViewport({ timeout: 1000 }); }).toPass();
-    await expect(card.locator('b')).toHaveText('Lovable');
-    await expect(card.locator('.collection-say')).toHaveText(/\S{4}/); await expect(card.locator('.collection-note,.collection-cover,img')).toHaveCount(0);
+    await expect(card.locator('.work-text b')).toHaveText('Lovable');
+    await expect(card.locator('.collection-cover .insp-thumb-text b')).toHaveText('Lovable'); await expect(card.locator('.collection-cover img')).toHaveCount(0);
   }
   await page.goto('/zh/inspiration/aesop'); await hydrated(page);
   await expect(page.locator('.insp-text-shot div.insp-thumb-text b')).toHaveText('Aesop');

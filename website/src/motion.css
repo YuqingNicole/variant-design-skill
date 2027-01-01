@@ -3,7 +3,7 @@
    Tokens: site-system.css. fast 140ms for colour, press 160ms, base 200ms for things that appear, slow 340ms for things that
    travel; one curve, --ease-out. legacy-base.css cuts every duration to nothing under reduced motion. */
 html{interpolate-size:allow-keywords;-webkit-tap-highlight-color:transparent}
-:is(a:not(.direction-sheet),button,summary,select,input,textarea,.gs-recent li,.insp-card-meta b,.collection-card b,.library-card strong,.insp-more-like b,.insp-card-open>:first-child,.collection-cover,.insp-still){transition:var(--dur-fast) var(--ease-out);transition-property:color,background-color,border-color,text-decoration-color,fill,opacity,scale}
+:is(a:not(.direction-sheet),button,summary,select,input,textarea,.gs-recent li,.work-text b,.library-card strong,.insp-card-open>:first-child,.collection-cover,.insp-still){transition:var(--dur-fast) var(--ease-out);transition-property:color,background-color,border-color,text-decoration-color,fill,opacity,scale}
 :is(button,summary,select,label:has(input)):not(:disabled){cursor:pointer}
 
 /* Press. A shape gives a little, text dims, a card's picture gives and its words stay. No page needs :hover for this, so touch has it too. */
@@ -15,9 +15,9 @@ html{interpolate-size:allow-keywords;-webkit-tap-highlight-color:transparent}
 
 /* Hover, only where a pointer hovers. A card's name takes its underline by colour, so the line fades in; its picture dims a touch. */
 @media(hover:hover) and (pointer:fine){
-:is(.insp-feed .insp-card-meta b,.collection-card :is(.collection-title,.collection-text) b,.library-card strong,.insp-more-like li b){text-decoration:underline 1px transparent;text-underline-offset:var(--editorial-title-underline)}
-a:hover :is(.insp-card-meta b,.collection-title b,.collection-text b),.library-card a:hover strong,.insp-more-like li a:hover b{text-decoration-color:currentcolor}
-.insp-card-open:hover>:first-child:not(.insp-say),.collection-card:hover .collection-cover,.insp-more-like li a:hover .insp-still{opacity:.92}
+:is(.work-text b,.library-card strong){text-decoration:underline 1px transparent;text-underline-offset:var(--editorial-title-underline)}
+a:hover .work-text b,.library-card a:hover strong{text-decoration-color:currentcolor}
+.insp-card-open:hover>:first-child,.collection-card:hover .collection-cover,.insp-more-like li a:hover .insp-still{opacity:.92}
 :is(.site-wordmark,.site-footer-brand,.content-secondary,.insp-crumbs a,.insp-topic a,.insp-more-like>header a,:is(.content-link,.manual-link) a,.collection-topics a,.collection-see-all,.collection-yours a,.home-action-secondary,summary):hover:not(:active){opacity:.65}
 :is(.insp-card-save,.insp-card-out,.insp-more button,.inspiration-empty button,.insp-result-select):hover{border-color:var(--site-ink)}
 .insp-visit:hover{background:var(--site-ink);color:var(--site-paper)}

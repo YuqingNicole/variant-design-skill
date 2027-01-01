@@ -455,14 +455,13 @@ test('inspiration thumbnails map each link\'s own preview, from our own resized 
  await stubPreviews(page,['linear']);
  // A short window keeps the load-more sentinel out of reach, so the first page and the fallback button can be checked.
  await page.setViewportSize({width:1280,height:360});await page.goto('/zh/browse/web?sort=curated');
- // The prerendered page is in the default order; its leads go once the page is live and the address's sort applies.
- await hydrated(page);await expect(page.locator('.insp-lead')).toHaveCount(0);
+ // The prerendered page is in the default order until the page is live and the address's sort applies.
+ await hydrated(page);
  await expect(page.locator('.inspiration-count[role=status]')).toHaveText(`${libraryCounts.web} 个参考`);// The web page also lists X videos; the thumbnail rules below are about its first website cards, which come first.
  const sites=page.locator('.inspiration-grid .insp-card:not(.insp-vcard)');await expect(sites).toHaveCount(pageSize);
- await expect(sites.locator('.insp-thumb-post')).toHaveCount(0);// Each is its published preview, or, without one, a typographic card: its note, large, and no picture.
- const bareSites=await sites.evaluateAll(cs=>cs.filter(c=>c.querySelector('.insp-say')).map(c=>c.querySelector('a').pathname.split('/').pop()));const siteIds=await sites.locator('a.insp-card-open').evaluateAll(es=>es.map(e=>e.dataset.id));expect(bareSites).toEqual(siteIds.filter(id=>!previews[id]));
- await expect(sites.locator('div.insp-thumb')).toHaveCount(pageSize-bareSites.length);
- const linear=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/linear"]')});await expect(linear.locator('div.insp-thumb-landing .insp-sketch')).toBeVisible();await expect(linear.locator('b')).toHaveText(['Linear']);
+ await expect(sites.locator('.insp-thumb-post')).toHaveCount(0);// Each is its published preview, or, without one, a text cover with its name.
+ await expect(sites.locator('a>div.insp-thumb')).toHaveCount(pageSize);
+ const linear=page.locator('.insp-card').filter({has:page.locator('a[href="/zh/inspiration/linear"]')});await expect(linear.locator('div.insp-thumb-landing .insp-sketch')).toBeVisible();await expect(linear.locator('.work-text b')).toHaveText(['Linear']);
  for(const [href,src,policy] of await page.locator('.insp-card').evaluateAll(els=>els.flatMap(li=>{const img=li.querySelector('.insp-thumb-media img');return img?[[li.querySelector('.insp-card-open').getAttribute('href'),img.getAttribute('src'),img.getAttribute('referrerpolicy')]]:[]})))
   {expect(src).toBe(sized(previews[href.split('/').pop()].image,640));expect(policy).toBe('no-referrer')}
  await expect(page.locator('.inspiration-grid .insp-card-out').first()).toHaveAttribute('href','https://linear.app/');await expect(page.locator('.inspiration-link-only').first()).toHaveText('仅链接');
@@ -722,7 +721,7 @@ test('best practice shows each X post as its looping video, credits the author a
  expect(await video.evaluate(v=>v.muted&&v.loop&&v.playsInline)).toBe(true);
  await expect(sheep.locator('.insp-vcard-avatar')).toHaveAttribute('alt','');await expect(sheep.locator('small')).toContainText('@AreadneMaria');
  await expect(sheep.locator('.insp-card-out')).toHaveAttribute('href','https://x.com/AreadneMaria/status/2114898325451444419');
- await sheep.locator('.insp-vcard-open').click();await expect(page).toHaveURL(/\/inspiration\/x-areadnemaria-444419\?type=interaction&in=design-motion$/);
+ await sheep.locator('.insp-card-open').click();await expect(page).toHaveURL(/\/inspiration\/x-areadnemaria-444419\?type=interaction&in=design-motion$/);
  const dialog=page.getByRole('dialog');await expect(dialog.locator('.x-post blockquote')).toContainText('@AreadneMaria');await expect(dialog.locator('.x-post figcaption')).toContainText('点击后会从 x.com 加载内容');
  // The detail plays the post's video from X's file host itself and loads X's widget only when asked.
  await expect(dialog.locator('.x-post-video video')).toHaveAttribute('poster',sized(media['x-areadnemaria-444419'].poster,1280));expect(await dialog.locator('.x-post-video video').evaluate(v=>v.controls&&v.muted)).toBe(true);
@@ -810,7 +809,7 @@ test('the cases grid keeps one labelled sponsor slot after the third case, and i
  await page.goto('/zh/c/landing');await expect(page.locator('.library-sponsor')).toHaveCount(0);
  await page.goto('/cases');await expect(page.locator('.library-sponsor b')).toHaveText('Sponsored');await expect(page.locator('.library-sponsor a')).toHaveAttribute('href','/sponsor');
 });
-// The home feed's sponsor place (owner, 2026-12-27): the sixth of the default home, never a lead, and only there.
+// The home feed's sponsor place (owner, 2026-12-27): the sixth of the default home, and only there.
 test('the default home feed keeps one labelled sponsor card in the sixth place, and nothing else gives way to it', async ({page})=>{
  const slot=page.locator('.insp-feed>.insp-sponsor'),cards=page.locator('.insp-feed>.insp-card');
  const today=new Date().toISOString().slice(0,10),booked=JSON.parse(fs.readFileSync(new URL('../website/src/sponsor-slots.json',import.meta.url),'utf8')).find(s=>s.placement==='home'&&s.from<=today&&today<s.until);
@@ -818,14 +817,13 @@ test('the default home feed keeps one labelled sponsor card in the sixth place, 
   await page.setViewportSize({width,height:900});await page.goto(home);
   // In the HTML before any script, so nothing moves when React takes over.
   expect((await (await page.request.get(home)).text()).match(/insp-sponsor/g)).toHaveLength(1);
-  await hydrated(page);await expect(slot).toHaveCount(1);await expect(cards.nth(5)).toHaveClass(/insp-sponsor/);await expect(slot).not.toHaveClass(/insp-lead/);
+  await hydrated(page);await expect(slot).toHaveCount(1);await expect(cards.nth(5)).toHaveClass(/insp-sponsor/);
   await expect(slot.locator('small>span').first()).toHaveText(label);await expect(slot.locator('small>span').first()).toBeVisible();
   if(booked){await expect(slot.locator('a')).toHaveAttribute('href',booked.url);await expect(slot.locator('a')).toHaveAttribute('rel',/sponsored/)}
-  else{await expect(slot.locator('a')).toHaveAttribute('href',house);await expect(slot.locator('.insp-card-meta b')).toHaveText(title)}
-  // The same column, caption line and type as the card beside it, and no hole left in the group: 3 columns on a desktop, 2 on a phone.
-  const at=await cards.evaluateAll(cs=>cs.slice(1,8).map(c=>{const r=c.getBoundingClientRect(),b=c.querySelector('.insp-card-meta b'),s=getComputedStyle(b);return {left:Math.round(r.left),width:Math.round(r.width),name:Math.round(b.getBoundingClientRect().top),type:[s.fontSize,s.fontWeight,s.color].join()}}));
-  expect(at[4].type).toBe(at[3].type);expect(at[4].width).toBe(at[3].width);
-  if(width===1440){expect(at[4].name).toBe(at[3].name);expect(at[4].name).toBe(at[5].name);await expect(cards.nth(7)).toHaveClass(/insp-lead/);expect(new Set(at.slice(0,6).map(c=>c.left)).size).toBe(3)}
+  else{await expect(slot.locator('a')).toHaveAttribute('href',house);await expect(slot.locator('.work-text b')).toHaveText(title)}
+  // The same column, caption line and type as the card beside it, and no hole: 3 columns on a desktop, 2 on a phone.
+  const at=await cards.evaluateAll(cs=>cs.slice(0,6).map(c=>{const r=c.getBoundingClientRect(),b=c.querySelector('.work-text b'),s=getComputedStyle(b);return {left:Math.round(r.left),width:Math.round(r.width),name:Math.round(b.getBoundingClientRect().top),type:[s.fontSize,s.fontWeight,s.color].join()}}));
+  expect(at[5].type).toBe(at[4].type);expect(at[5].width).toBe(at[4].width);expect(at[5].name).toBe(at[4].name);expect(new Set(at.map(c=>c.left)).size).toBe(width===1440?3:2);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  }
  // Sections, topics, filters, searches, a chosen sort and later pages have none.
@@ -1424,8 +1422,8 @@ test('X cards whose poster cannot load fall back to the analysis card, not a bro
   await page.route(/twimg\.com|platform\.twitter\.com|\/covers\//, r => r.abort());
   await page.goto('/zh/browse/design-motion');
   const cards = page.locator('.insp-videos > li:not(:has(img[src*="ytimg"]))');
-  await expect(cards.first().locator('.insp-vcard-open > .insp-thumb')).toBeVisible();
-  await expect(cards.first().locator('.insp-vcard-open > .insp-thumb .insp-sketch')).toBeVisible();await expect(cards.first().locator('.insp-line')).not.toBeEmpty();
+  await expect(cards.first().locator('.insp-card-open > .insp-thumb')).toBeVisible();
+  await expect(cards.first().locator('.insp-card-open > .insp-thumb .insp-sketch')).toBeVisible();await expect(cards.first().locator('.work-note')).not.toBeEmpty();
   await expect.poll(() => page.locator('.insp-feed img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth === 0 && getComputedStyle(i).display !== 'none').length)).toBe(0);
 });
 
@@ -1779,7 +1777,7 @@ test('motion tokens, tabs without a hover lift, a save button that answers with 
  await save.click();await expect(save).toHaveAttribute('aria-pressed','true');expect(await save.evaluate(b=>getComputedStyle(b).animationName)).toBe('none');
  // Reduced motion: movement goes and colour feedback stays; the dialog is there at once.
  const calm=await browser.newContext({reducedMotion:'reduce'}),q=await calm.newPage();await q.goto('/zh/browse/design-motion');await hydrated(q);
- expect(await q.locator('.insp-card-meta').first().evaluate(m=>{const s=getComputedStyle(m);return [s.transitionProperty.includes('opacity'),s.transitionProperty.includes('transform'),parseFloat(s.transitionDuration)>0]})).toEqual([true,false,true]);
+ expect(await q.locator('.work-text').first().evaluate(m=>{const s=getComputedStyle(m);return [s.transitionProperty.includes('opacity'),s.transitionProperty.includes('transform'),parseFloat(s.transitionDuration)>0]})).toEqual([true,false,true]);
  expect(await q.locator('.insp-card-save').first().evaluate(b=>getComputedStyle(b).transitionProperty.includes('transform'))).toBe(false);
  await q.locator('.insp-card-open').first().click();await expect(q.getByRole('dialog')).toBeVisible();
  // Polled: the first frame after opening may still hold the starting opacity.
@@ -1964,7 +1962,7 @@ test('a feed fetches the index on the first interaction, cards a batch at a time
  }
  // A sort takes its cards from the batches that hold them.
  await page.locator('.insp-bar select').selectOption('name');await expect(cards).toHaveCount(pageSize);
- const names=await cards.locator('.insp-card-meta b').allTextContents();expect(names).toEqual([...names].sort(new Intl.Collator('zh').compare));expect(whole(asks)).toEqual([]);
+ const names=await cards.locator('.work-text b').allTextContents();expect(names).toEqual([...names].sort(new Intl.Collator('zh').compare));expect(whole(asks)).toEqual([]);
  // A query matches the notes too: the page's language of them, after the small file that answers first (audit item M3): the section's, or on the home every section's.
  const searched=()=>asks.filter(a=>a.includes('/search/'));
  await page.getByRole('searchbox').fill('滚动');await expect.poll(searched).toEqual(['zh/search/names','zh/search/notes-design-motion']);await expect(page.locator('.insp-state')).toHaveCount(0);
@@ -1972,7 +1970,7 @@ test('a feed fetches the index on the first interaction, cards a batch at a time
  await expect(cards.filter({has:page.locator('a[href="/zh/inspiration/linear"]')})).toHaveCount(1);expect(new Set(asks).size,'nothing is fetched twice').toBe(asks.length);
  // A sort in the address picks other works than the first batch, so their cards are fetched before the first render.
  asks.length=0;await page.goto('/zh?sort=name');await hydrated(page);await expect(cards).toHaveCount(pageSize);
- await expect(cards.first().locator('.insp-card-meta b')).not.toHaveText('');expect(whole(asks)).toEqual([]);expect(batches(asks).length).toBeGreaterThan(0);
+ await expect(cards.first().locator('.work-text b')).not.toHaveText('');expect(whole(asks)).toEqual([]);expect(batches(asks).length).toBeGreaterThan(0);
 });
 
 // Audit item M1 (2026-12-30): one small file per reference, for its own page and for the sheet over a feed.
@@ -2021,7 +2019,7 @@ test('a published collection whose file is gone after a deploy reloads once, the
 test('the home draws its first page from cards and fetches a card\'s notes only when it is opened',async({page})=>{
  const first=await (async()=>{const library=readLibrary(),{sectionOf,pageOf}=await importTs(new URL('../website/src/inspiration-sections.ts',import.meta.url).pathname);return splitReferences(library.items,sectionOf,{...library,onHome:r=>!pageOf(r)}).firsts.zh.items[0]})();
  const asks=libraryAsks(page);await page.goto('/zh');await hydrated(page);
- const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.insp-line')).toContainText(first.focus.zh.replace(/^想法：/,'').slice(0,12));
+ const card=page.locator('.inspiration-grid .insp-card').first();await expect(card.locator('.work-note')).toContainText(first.focus.zh.replace(/^想法：/,'').slice(0,12));
  expect(asks).toEqual(['cards-zh']);
  await card.locator('.insp-card-open').click();const dialog=page.locator('.insp-detail');await expect(dialog.locator('h2')).toHaveText(first.titleZh??first.name);
  await expect(dialog.locator('.insp-parts')).toContainText(first.application.zh);expect(asks.filter(a=>a!=='rows')).toEqual(['cards-zh',`zh/${first.id}`]);
@@ -2052,30 +2050,15 @@ test('a collection page on a phone shows its own channel in the strip', async ({
  await ctx.close();
 });
 
-// The rows of a collection grid that are not hung straight: pictures or titles off one line, or a row that stops short of the right edge.
-const uneven=page=>page.evaluate(()=>{const list=document.querySelector('.collection-works'),right=list.getBoundingClientRect().right,rows=new Map(),out=[];
- for(const li of list.querySelectorAll(':scope>li:not(.is-lead)')){const top=Math.round(li.getBoundingClientRect().top);rows.set(top,[...(rows.get(top)??[]),li])}
- for(const [top,row] of rows){const spread=s=>{const v=row.map(li=>li.querySelector(s).getBoundingClientRect().top);return Math.max(...v)-Math.min(...v)};
-  if(spread('.collection-card>:first-child')>1||spread('b')>1||right-row.at(-1).getBoundingClientRect().right>1)out.push(`${top}: ${row.map(li=>li.textContent.slice(0,20)).join(' | ')}`)}
- return out});
 // The collection pages' layout (docs/design-system.md 12.24, 12.27).
-test('a collection shows whole pictures and whole notes under one lead per group, says how many, and ends on every collection and one link', async ({page})=>{
+test('a collection says how many works it has, shows notes without labels, and ends on every collection and one link', async ({page})=>{
  for(const [prefix,width] of [['',1440],['/zh',390]]){
   const at=`${prefix} ${width}`,phone=width===390;await page.setViewportSize({width,height:900});await page.goto(`${prefix}/collections/still-life`);await hydrated(page);
   await expect(page.locator('.collection-crumbs a')).toHaveCount(2);await expect(page.locator('.collection-crumbs a').last()).toHaveAttribute('href',`${prefix}/collections`);
   const cards=page.locator('.collection-works .collection-card'),total=await cards.count();
   await expect(page.locator('.collection-facts p').first()).toHaveText(prefix?`${total} 条参考`:`${total} references`);
-  const leads=await page.locator('.collection-works>li').evaluateAll(ls=>ls.map((l,i)=>l.classList.contains('is-lead')?i:-1).filter(i=>i>=0));
-  expect(leads[0],at).toBe(0);expect(leads.length,at).toBeGreaterThan(1);expect(leads.length,at).toBeLessThanOrEqual(Math.ceil(total/7));expect(leads.every(i=>i%7===0),`${at} ${leads}`).toBe(true);
-  // A lead has its picture's shape (5:4 when it is taller). In any other row the pictures share one top, one height and one title line, the
-  // row fills the width, and a picture its frame would cut by more than 8% of its width or 20% of its height is shown whole. No text is
-  // clamped and none carries the note's labels.
-  const look=await page.evaluate(()=>({frames:[...document.querySelectorAll('.collection-cover')].map(c=>{const m=c.querySelector('img[width],video'),r=c.getBoundingClientRect(),shape=Number(m?.getAttribute('width'))/Number(m?.getAttribute('height')),frame=r.width/r.height;if(!shape)return 'ok';
-    if(c.closest('.is-lead'))return Math.abs(frame-Math.max(1.25,shape))<.03?'ok':`lead ${shape} in ${frame}`;
-    const cut=shape>frame?1-frame/shape>.09:1-shape/frame>.21,whole=getComputedStyle(m).objectFit==='contain';return cut===whole?'ok':`${shape} in ${frame}, whole: ${whole}`}).filter(x=>x!=='ok'),
-   cut:[...document.querySelectorAll('.collection-note,.collection-idea,.collection-say')].filter(e=>e.scrollHeight>e.clientHeight+1||getComputedStyle(e).webkitLineClamp!=='none').length,
-   labelled:[...document.querySelectorAll('.collection-card')].filter(c=>/(?:Idea|Elements|Technique|想法|素材|手法)\s*[:：]/.test(c.textContent)).length}));
-  expect(look.frames,at).toEqual([]);expect([look.cut,look.labelled],at).toEqual([0,0]);expect(await uneven(page),at).toEqual([]);
+  // How the cards stand is tested with every other list of works (inspiration-browsing.spec.mjs).
+  expect(await cards.evaluateAll(cs=>cs.filter(c=>/(?:Idea|Elements|Technique|想法|素材|手法)\s*[:：]/.test(c.textContent)).length),at).toBe(0);
   // The strip fades where names continue; on a wide screen "See all" leads to the whole list at the end.
   const strip=page.locator('.collection-strip');await expect(strip).toHaveAttribute('data-before','');await strip.evaluate(s=>{s.scrollLeft=0});await expect(strip).not.toHaveAttribute('data-before','');await expect(strip).toHaveAttribute('data-after','');
   expect(await strip.evaluate(s=>getComputedStyle(s).maskImage)).toContain('gradient');
@@ -2095,7 +2078,6 @@ test('the collections index shows every collection with a picture of its own, af
   // The static page, read without running it: the same pictures, before hydration can change any.
   const served=await page.evaluate(h=>[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('.collection-works .collection-cover :is(img,video[poster])')].map(m=>m.getAttribute('poster')??m.getAttribute('src')??''),html);
   expect(served,prefix).toHaveLength(pictures.length);expect(new Set(served).size,prefix).toBe(served.length);
-  for(const width of [1440,820,390]){await page.setViewportSize({width,height:900});expect(await uneven(page),`${prefix} ${width}`).toEqual([])}
   await page.setViewportSize({width:1280,height:900});
  }
 });
@@ -2113,10 +2095,7 @@ test('the collections index loads no library and no article, and a guide or docs
   files.length=0;await page.goto(`${prefix}/guides`);await hydrated(page);expect(files.filter(f=>f.startsWith('list-'))).toEqual(['list-guides']);expect(files).not.toContain('compare-design-directions');
  }
 });
-test('a small collection leaves no gap in its last row, and Chinese pages describe works in Chinese as the detail page does', async ({page})=>{
- for(const [route,width] of [['/collections/pricing-pages',1440],['/zh/collections/pricing-pages',390],['/zh/collections/desktop-app-interfaces',1440],['/collections/ai-product-websites',820],...[320,390,950,1440].map(w=>['/collections/big-type-layouts',w])]){
-  await page.setViewportSize({width,height:900});await page.goto(route);await hydrated(page);expect(await uneven(page),`${route} ${width}`).toEqual([]);
- }
+test('Chinese pages describe works in Chinese as the detail page does', async ({page})=>{
  for(const [path,name] of [['/zh','Notion 定价页'],['','Notion Pricing']]){
   await page.goto(`${path}/collections/pricing-pages`);await hydrated(page);await expect(page.locator(`.collection-card[href$="/notion-pricing"] b`)).toHaveText(name);
   await page.goto(`${path}/inspiration/notion-pricing`);await hydrated(page);await expect(page.locator('h1')).toHaveText(name);await expect(page).toHaveTitle(new RegExp(`^${name}`));
@@ -2341,7 +2320,7 @@ test('AI-made design cards carry the label without covering their cover or autho
   const card=page.locator(`.insp-card-open[href$="/inspiration/${photo.id}"]`);await card.scrollIntoViewIfNeeded();await expect(card.locator('.insp-card-ai')).toBeVisible();
   await expect(card.locator('.insp-card-ai')).toHaveText('AI');
   const clashes=await page.locator('.insp-card-open:has(.insp-card-ai)').evaluateAll(cs=>cs.flatMap(c=>{const a=c.querySelector('.insp-card-ai'),r=a.getBoundingClientRect();
-   const hit=[...c.querySelectorAll('.insp-thumb > *, .insp-thumb-fallback > *, .insp-card-meta, .insp-card-meta > *')].filter(t=>{const q=t.getBoundingClientRect();return q.width&&q.height&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top;});
+   const hit=[...c.querySelectorAll('.insp-thumb > *, .insp-thumb-fallback > *, .work-text, .work-text > *')].filter(t=>{const q=t.getBoundingClientRect();return q.width&&q.height&&q.left<r.right&&q.right>r.left&&q.top<r.bottom&&q.bottom>r.top;});
    return hit.map(t=>`${c.getAttribute('href')}: ${t.className||t.tagName} ${t.textContent.slice(0,30)}`);}));
   expect(clashes,`${colorScheme} ${width}px`).toEqual([]);
   // The label keeps white text on its dark chip in either theme, so it reads on a light photo and on a dark video alike.
@@ -2365,7 +2344,7 @@ test('a creative video reads as a video, not as a design reference',{tag:'@owner
  expect(await feed.evaluate(f=>f.scrollWidth<=f.clientWidth)).toBe(true);
  await expect(page.locator('.insp-controls')).toHaveCount(0);
  // Titles wrap to two lines instead of being cut after a few characters; cards have no save-to-pack button.
- expect(await feed.locator('.insp-card-meta b').first().evaluate(b=>getComputedStyle(b).whiteSpace)).toBe('normal');
+ expect(await feed.locator('.work-text b').first().evaluate(b=>getComputedStyle(b).whiteSpace)).toBe('normal');
  await expect(feed.locator('.insp-card-save')).toHaveCount(0);
  // The detail: the type by its Chinese name, notes on what is fun and what to borrow, the creator, and no design-brief tools.
  await feed.locator('.insp-card-open').first().click();
@@ -2405,7 +2384,7 @@ test('a YouTube video shows our copy of its thumbnail, loads nothing from YouTub
  await page.goto(sectionPageOf(entry.id));await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();await expect(card.locator('img.insp-vcard-media')).toHaveAttribute('src',sized(entry.video.cover,640));
- await expect(card.locator('.insp-card-meta small')).toContainText(entry.video.channel);// on Videos the All view adds the type after it (videos.css)
+ await expect(card.locator('.work-text small')).toContainText(entry.video.channel);// on Videos the All view adds the type after it (videos.css)
  expect([...hosts].some(h=>/youtube/.test(h)&&h!=='i.ytimg.com'),'only the thumbnail host before play').toBe(false);
  // The detail: the same picture behind a play button; the iframe appears on press and on no earlier moment.
  await page.goto(`/zh/inspiration/${entry.id}`);await hydrated(page);
@@ -2452,7 +2431,7 @@ for(const platform of Object.keys(platformPlayers))test(`a ${platform} video: po
  await page.goto(sectionPageOf(entry.id));await hydrated(page);await pressLoadMore(page,{all:true});
  const card=page.locator('.insp-videos > li',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
  await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
- await expect(card.locator('.insp-card-meta small')).toContainText(`${entry.video.channel} · ${platformNames[platform]}`);
+ await expect(card.locator('.work-text small')).toContainText(`${entry.video.channel} · ${platformNames[platform]}`);
  if(entry.video.poster){const img=card.locator('img.insp-vcard-media');await expect(img).toHaveAttribute('src',sized(entry.video.poster.url,640));await expect(img).toHaveAttribute('referrerpolicy','no-referrer');}
  else await expect(card.locator('img.insp-vcard-media')).toHaveCount(0);
  expect(requests.filter(r=>r.resourceType()!=='image').map(r=>r.url()),'no player before a press').toEqual([]);
@@ -2489,7 +2468,7 @@ test('a portfolio post: the platform cover on the card, credit and a link out on
   await page.goto('/zh/browse/design-motion?type=branding');await pressLoadMore(page,{all:true});
   const card=page.locator('.insp-card',{has:page.locator(`a[href="/zh/inspiration/${entry.id}"]`)});
   await expect(async()=>{await card.scrollIntoViewIfNeeded()}).toPass();
-  await expect(card.locator('.insp-card-meta small')).toHaveText(`${p.maker} · ${names[p.platform]}`);
+  await expect(card.locator('.work-text small')).toContainText(`${p.maker} · ${names[p.platform]}`);
   const img=card.locator('img.insp-vcard-media');await expect(img).toHaveAttribute('src',portfolioCard(p));await expect(img).toHaveAttribute('referrerpolicy','no-referrer');await expect(img).toHaveAttribute('loading','lazy');
   await expect(card.locator('.insp-card-out')).toHaveAttribute('href',entry.url);
   if(entry.ai)await expect(card.locator('.insp-card-ai')).toBeVisible();

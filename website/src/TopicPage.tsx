@@ -45,9 +45,9 @@ export function TopicPage({ topic, ready }: { topic: Topic; ready: boolean }) {
       <h3>{l('approaches')}</h3><ol className="topic-approaches">{topic.approaches.map(a => <li key={a.id}><a href={`#${a.id}`}><b>{c(a.name)}</b></a> <span>{c(a.summary)}</span> <small>{t(count, language)(topic.examples.filter(e => e.approach === a.id).length)}</small></li>)}</ol></section>
     <section className="site-shell topic-section"><h2>{l('examples')}</h2><p className="topic-note">{l('diagrams')}</p>
       {topic.approaches.map(a => { const list = topic.examples.filter(e => e.approach === a.id); return list.length ? <div key={a.id} id={a.id} className="topic-approach">
-        <h3>{c(a.name)}</h3><ul className="collection-feed topic-feed">{list.map(e => { const r = referenceOf(e.id); return r ? <li key={e.id}>
-          <a className="collection-card" href={localePath(`/inspiration/${e.id}`, language)}><span className="collection-cover" style={{ aspectRatio: 1200 / 630 }}><TopicDiagram diagram={e.diagram} locale={language} alt={c(e.diagram.alt)}/></span>
-            <span className="collection-title"><b>{titleOf(r, at)}</b></span></a>
+        <h3>{c(a.name)}</h3><ul className="work-grid topic-feed">{list.map(e => { const r = referenceOf(e.id); return r ? <li key={e.id}>
+          <a className="collection-card" href={localePath(`/inspiration/${e.id}`, language)}><span className="collection-cover"><TopicDiagram diagram={e.diagram} locale={language} alt={c(e.diagram.alt)}/></span>
+            <span className="work-text"><b>{titleOf(r, at)}</b></span></a>
           <dl className="topic-when"><dt>{l('use')}</dt><dd>{c(e.useWhen)}</dd><dt>{l('avoid')}</dt><dd>{c(e.avoidWhen)}</dd></dl></li> : null; })}</ul></div> : null; })}</section>
     <section className="site-shell topic-section"><h2>{l('also')}</h2><p className="topic-note">{linked(c(topic.alsoNote), language)}</p>
       <ul className="topic-also">{topic.also.map(e => <li key={e.id}><a href={localePath(`/inspiration/${e.id}`, language)}>{nameOf(e.id)}</a> <span>{c(e.line)}</span></li>)}</ul></section>

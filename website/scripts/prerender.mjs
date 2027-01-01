@@ -203,7 +203,7 @@ export function listData(section, references, site, lang) {
   const en = lang === 'en', url = site + pathIn(`/browse/${section.id}`, lang), items = curatedOrder(references.filter(r => sectionModule.sectionOf(r) === section.id), sectionModule.sectionOf);
   return { '@type': 'CollectionPage', name: section.title[lang], description: section.intro[lang], url, inLanguage: en ? 'en' : 'zh-CN', mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: site + pathIn(`/inspiration/${r.id}`, lang), name: r.name })) } };
 }
-// A collection's members in the order its rendered page shows them: each group's lead comes first (src/collection-cards.ts).
+// A collection's members in the order its rendered page shows them: group by group (src/collection-guides.ts).
 export const asShown = (c, html = '') => { const shown = [...html.matchAll(/class="collection-card" href="[^"]*\/inspiration\/([^"]+)"/g)].map(m => m[1]); return shown.length === c.items.length ? { ...c, items: shown } : c; };
 // The questions a page shows, word for word, as FAQPage data; link markup stays out of the answers.
 const faqData = (faq, lang) => faq?.length ? [{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q[lang], acceptedAnswer: { '@type': 'Answer', text: plain(a[lang]) } })) }] : [];
