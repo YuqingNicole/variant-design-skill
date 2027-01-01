@@ -26,7 +26,7 @@ Example pack input (up to 20 per call, split larger sets). An empty use field al
 }
 ```
 
-Search downloads one public language index and matches locally. Only ids of opened records are requested separately. The service never receives the search text or pack notes from this helper. `--language zh|en` overrides language detection. `--dir <directory>` reads a saved library/v1 directory with language subdirectories without network access. If a record is unavailable or a translation is missing, use supplied notes, or the Chinese original when appropriate, and disclose the gap. Never invent a missing observation. Do not query private videos or display-only submissions.
+Search downloads one public language index and matches locally. Only ids of opened records are requested separately. Each result names the publisher, the original URL and `checkedAt`, the day the library last looked at it. An older saved index may lack them; do not fill them in. The service never receives the search text or pack notes from this helper. `--language zh|en` overrides language detection. `--dir <directory>` reads a saved library/v1 directory with language subdirectories without network access. If a record is unavailable or a translation is missing, use supplied notes, or the Chinese original when appropriate, and disclose the gap. Never invent a missing observation. Do not query private videos or display-only submissions.
 
 ## Transfer the technique
 

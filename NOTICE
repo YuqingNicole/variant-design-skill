@@ -11,9 +11,12 @@ Covers of works in the inspiration library (not licensed)
 The site's build downloads images from https://github.com/YuqingNicole/variant-design-media
 into website/public/covers/. They are reduced copies of the previews, posters and
 avatars that the works' owners publish, and screenshots of their websites. They belong
-to their owners, are kept only to show each work next to its source on
-https://variantdesign.xyz, and are not covered by the MIT License. How to have one
-removed is in docs/covers.md.
+to their owners and are not covered by the MIT License. They are kept to identify each
+work: next to its source on https://variantdesign.xyz, and as links to those same files
+in the site's public reference data (https://variantdesign.xyz/library/v1/), which other
+tools can read. Wherever a cover is shown, credit the work's author and link to the
+original. Do not put covers into projects, designs or products. How to have one removed
+is in docs/covers.md.
 
 Impeccable design references (Apache License 2.0)
 -------------------------------------------------

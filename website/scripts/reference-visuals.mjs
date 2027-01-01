@@ -31,6 +31,7 @@ export function describe(rgb, w, h) {
     edgePercent:Math.round(total*1000/n)/10, edgeSharesTopMiddleBottom:bands.map(v=>total ? Math.round(v*100/total) : 0) };
 }
 
+// `cover` is the address of our copy, set only when its files are here; skill-library.mjs turns it into a link.
 export async function measurePreviews(allowed) {
   const {items,media,previews}=localise(readLibrary()), values=new Map();
   for (const item of items) {
@@ -47,7 +48,7 @@ export async function measurePreviews(allowed) {
       const still=sharp(file);
       const {width,height}=await still.metadata();
       const {data,info}=await still.resize(96,96,{fit:'inside'}).flatten({background:'#fff'}).toColourspace('srgb').raw().toBuffer({resolveWithObject:true});
-      values.set(id,{kind,width,height,...describe(data,info.width,info.height)});
+      values.set(id,{cover:src,kind,width,height,...describe(data,info.width,info.height)});
     } catch { console.warn('Preview measurements unavailable for '+id); }
   }
   return values;

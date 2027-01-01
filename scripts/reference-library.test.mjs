@@ -155,3 +155,13 @@ test('the comparison page, cite and the delivery check share one record',async t
   assert.deepEqual(checkDelivery(root).errors,['Variant B comparison.reference: notBorrowed is empty']);
   assert.throws(()=>buildPreview(root),/Invalid reference/);
 });
+
+test('search results name the source and the day it was checked, and an older or unsafe index adds nothing',()=>{
+  const row={...index.items[1],publisher:'Example',url:'https://example.org/',checkedAt:'2026-12-01'};
+  const first=patch=>search({...index,items:[{...row,...patch}]},'pricing')[0];
+  const {publisher,url,checkedAt}=first({});
+  assert.deepEqual({publisher,url,checkedAt},{publisher:'Example',url:'https://example.org/',checkedAt:'2026-12-01'});
+  for (const patch of [{url:'javascript:alert(1)'},{url:'https://user:pw@example.org'},{checkedAt:'soon'},{checkedAt:'2026-13-40'},{publisher:undefined}]) assert.ok(!('url' in first(patch)) && !('checkedAt' in first(patch)));
+  assert.deepEqual(Object.keys(search(index,'pricing')[0]),['id','name','page','application','summary','matches','concepts']);
+  assert.throws(()=>identify('collections'));
+});
