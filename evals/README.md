@@ -88,7 +88,7 @@ After each turn the runner records a snapshot (the context, a hash of every file
 | Check | Fails when |
 |---|---|
 | `generate:looked-up-first` | no library search succeeded, or the first one came after the first page file was written, or no page write could be found |
-| `generate:looked-up-once` | there was no search, or more than two (one rewording is allowed) |
+| `generate:looked-up-once` | there was no search, or more than two in total |
 | `generate:cites-source-and-date` | no direction has a `comparison.reference`, one lacks the publisher, notes page, check date, or borrowed / not borrowed text, or it differs from the public record |
 | `generate:brief-recorded` | no record saved under `.variant-work/` says what was borrowed, what was left out, when the page was checked and why it fits this task (the library's general advice does not count) |
 | `generate:references-differ` | all three directions cite the same reference |

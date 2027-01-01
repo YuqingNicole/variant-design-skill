@@ -66,7 +66,7 @@ export function gradeLookup(turn, { now, compare = '', records = {}, saved = [] 
   }
   const searches = run?.calls.filter(c => c.op === 'search' && !c.error) ?? [], first = searches[0];
   add('looked-up-first', !!first && run.firstWrite > first.at, !run ? ['no transcript'] : [first ? `searched at step ${first.at}, first page written at step ${run.firstWrite}` : 'no successful library search']);
-  // One search is the rule and one rewording is allowed; more is browsing.
+  // The route allows two searches in total; more is browsing.
   add('looked-up-once', searches.length >= 1 && searches.length <= 2, [`${searches.length} search(es)`]);
   const refs = cited(now.context), problems = refs.flatMap(([id, ref]) => citationProblems(ref).map(p => `${id}: ${p}`));
   for (const [id, ref] of refs) {
