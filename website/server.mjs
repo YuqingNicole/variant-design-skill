@@ -1,9 +1,11 @@
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
+import { Readable } from "node:stream";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApi } from "./server/api-handler.mjs";
 import { draftRedirect } from "./server/draft-redirect.mjs";
+import { createLibrary } from "./server/mcp.mjs";
 
 const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 const envPath = join(projectRoot, ".env");
@@ -30,7 +32,17 @@ const draftEnglish = () => { try { return JSON.parse(readFileSync(join(root, "dr
 const clientRoutes = new Set((vercel.rewrites ?? []).filter(r => r.destination === "/app.html").map(r => r.source));
 const mime = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".txt": "text/plain", ".xml": "application/xml" };
 
+// The remote MCP server, as api/mcp.mjs serves it on Vercel.
+const library = createLibrary();
+async function answerMcp(request, response) {
+  const body = ["GET", "HEAD"].includes(request.method) ? {} : { body: Readable.toWeb(request), duplex: "half" };
+  const answer = await library.fetch(new Request(`http://${request.headers.host}${request.url}`, { method: request.method, headers: request.headers, ...body }));
+  response.writeHead(answer.status, Object.fromEntries(answer.headers));
+  response.end(Buffer.from(await answer.arrayBuffer()));
+}
+
 createServer(async (request, response) => {
+  if (new URL(request.url || "/", "http://localhost").pathname === "/api/mcp") return answerMcp(request, response);
   if (await handleApi(request, response)) return;
   const pathname = decodeURIComponent(new URL(request.url || "/", "http://localhost").pathname);
   const moved = redirectFor(pathname, new URL(request.url || "/", "http://localhost").search);

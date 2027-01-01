@@ -116,6 +116,25 @@
 - **同意**（2026-12-29 起）：访客允许之前和拒绝之后都不发送，也不注册监听器。安装命令、GitHub、投稿属于“使用统计”，赞助属于“推广”，对应关系写在 `tally.ts` 的 `categories`。所以这些数字只代表同意的访客，不能和之前的数字直接比较。
 - 加新的操作要同时改迁移里的名单、`tally.ts` 和隐私页“操作计数”一条。
 
+## 远程 MCP 的调用计数
+
+维护者 2027-01-01 决定：`/api/mcp` 免费、不用账号，按天计数，不存搜索词、IP 和用户编号。
+
+- **代码**：`website/server/mcp.mjs`（四个工具）、`website/server/mcp-count.mjs`（计数）、`api/mcp.mjs`（Vercel 入口，单独的函数）。只读构建出的 `library/v1`，所以仅站长可见的视频和英文草稿进不来；测试在 `website/server/mcp.test.mjs`。
+- **存什么**：`mcp_counts` 表按“天、工具、语言、有没有结果”合计次数。超过 13 个月的在之后有新计数时删除。
+- **怎么写**：只有 anon 能调用 `count_mcp_call()`；公开 API 读不到这张表。key 是公开的，别人也能往里加数，所以它只反映大概用量。
+- **配置**：迁移 `supabase/migrations/20270101000000_mcp_counts.sql`，【维护者】推到线上项目。没推之前工具照常可用，只是没有计数。
+- **开关**：只有 `VERCEL_ENV=production` 才发送，预览和本地不发。计数在回答之后发出，失败不影响回答。
+- **限速**：不在代码里，是 Vercel 防火墙的一条规则（`/api/mcp`，每个 IP 每分钟 60 次），先只记录。Hobby 套餐每个项目只有一条限速规则。不要用“人机验证”当动作，MCP 客户端过不了。
+- 加新工具要同时改迁移里的名单、说明页和隐私页。
+
+每周看一次：
+
+```sql
+select day, tool, language, sum(calls) as calls, round(100.0 * sum(calls) filter (where found) / sum(calls)) as found_percent
+from public.mcp_counts where day > current_date - 28 group by 1, 2, 3 order by 1 desc, 4 desc;
+```
+
 ## 登录后的搜索记录
 
 维护者 2026-12-12 要求：“登录之后需要保存搜索历史”。

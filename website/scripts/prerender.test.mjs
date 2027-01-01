@@ -141,7 +141,7 @@ test('guides get their own pages, are listed for search and read in both languag
   const guides = [...answers, ...docsArticles];
   // The Codex article's English has not been reviewed, so it is the one article marked draft.
   assert.ok(docsArticles.length >= 5 && docsArticles.every(g => g.base === '/docs'));
-  assert.deepEqual(docsArticles.filter(g => g.translations).map(g => [g.slug, g.translations]), [['frontend-design-in-codex', { en: { status: 'draft' } }], ['design-system-after-pick-lessons', { en: { status: 'draft' } }], ['why-ai-design-directions-look-alike', { en: { status: 'draft' } }], ['make-ai-ui-look-premium', { en: { status: 'draft' } }], ['check-a-design-reference-is-still-true', { en: { status: 'draft' } }]]);
+  assert.deepEqual(docsArticles.filter(g => g.translations).map(g => [g.slug, g.translations]), [['frontend-design-in-codex', { en: { status: 'draft' } }], ['design-system-after-pick-lessons', { en: { status: 'draft' } }], ['why-ai-design-directions-look-alike', { en: { status: 'draft' } }], ['make-ai-ui-look-premium', { en: { status: 'draft' } }], ['check-a-design-reference-is-still-true', { en: { status: 'draft' } }], ['use-the-reference-library-in-your-agent', { en: { status: 'draft' } }]]);
   const rendered = Object.fromEntries(guides.map(g => [guideRoute(g), `<main><h1>${g.slug}</h1></main>`]));
   const pages = renderSite(entries, template, 'https://example.test', [], { guides, rendered }), referenceIds = new Set(loadReferences().map(r => r.id));
   const slugsOf = async (file, key) => (await importTs(new URL(`../src/${file}.ts`, import.meta.url).pathname))[key].map(c => `/collections/${c.slug}`), collectionRoutes = new Set([...await slugsOf('collections', 'collections'), ...await slugsOf('topics', 'topics')]);
