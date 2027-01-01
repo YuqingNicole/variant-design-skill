@@ -151,7 +151,8 @@ export async function checkVariants(output, depth, only = null, project = path.d
     if (page) pages[id] = page; else for (const c of ['opens', 'phone-width']) set(id, c, 'not-run', ['no current page that opens from a file']);
   }
   const bin = findBrowser(); let seen = null, reason = 'no installed Chrome, Chromium or Edge was found';
-  if (bin && Object.keys(pages).length) try { seen = await render(bin, pages, shots); } catch (error) { reason = error.message; }
+  // A browser that crashes or refuses one picture gets one fresh start; one that did not answer in time does not.
+  if (bin && Object.keys(pages).length) for (let tries = 2; tries && !seen; tries--) try { seen = await render(bin, pages, shots); } catch (error) { reason = error.message; if (/did not answer/.test(reason)) break; }
   for (const id of Object.keys(pages)) {
     if (!seen) { for (const c of ['opens', 'phone-width']) set(id, c, 'not-run', [reason]); continue; }
     const { desktop, phone } = seen[id], problems = [...new Set([...desktop.problems, ...phone.problems])];
@@ -184,7 +185,8 @@ function nextStep({ depth, only, failed, results, checks, comparison, cited, bas
     const left = taskChecks.filter(c => checks[only][c].status === 'not-run');
     return left.length ? { do: `Exercise ${only} in a browser for: ${left.join(', ')} (references/workflow/quality-baseline.md → Behavioral evidence). Record each one you ran; leave the others not run and say so.`, record: left.map(c => `${command('variant-check.mjs', 'record', output, only, c)} passed|failed "<what you observed>"`) } : { do: `Every check of ${only} has a result. Report them and continue with the pick or integration.` };
   }
-  return { do: `${unseen.length ? `Not opened in a browser: ${unseen.join(', ')}. Say so. ` : ''}${unseen.length === Object.keys(results).length ? '' : 'Look at `sheet` once: every direction at desktop and phone width in one picture. Fix only what is visibly broken (overlap, cut-off text, an unreadable line) and run this again if you changed something. Then '}${unseen.length === Object.keys(results).length ? 'Present' : 'present'} the result${cited ? ', with each line in `references` copied whole,' : ''} and stop: no more checks now. The comparison page lists what has not run; the strict gate and browser behavior are checked for the direction the user picks.`, open: comparison };
+  const why = [...new Set(unseen.flatMap(id => results[id].opens.details))].join('; ');
+  return { do: `${unseen.length ? `Not opened in a browser: ${unseen.join(', ')} (${why}). Say so. ` : ''}${unseen.length === Object.keys(results).length ? '' : 'Look at `sheet` once: every direction at desktop and phone width in one picture. Fix only what is visibly broken (overlap, cut-off text, an unreadable line) and run this again if you changed something. Then '}${unseen.length === Object.keys(results).length ? 'Present' : 'present'} the result${cited ? ', with each line in `references` copied whole,' : ''} and stop: no more checks now. The comparison page lists what has not run; the strict gate and browser behavior are checked for the direction the user picks.`, open: comparison };
 }
 
 export function recordCheck(output, id, check, status, note, project = path.dirname(path.resolve(output))) {

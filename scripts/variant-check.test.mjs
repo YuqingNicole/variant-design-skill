@@ -33,7 +33,7 @@ test('without a browser the rendered checks stay not run, and the comparison pag
   const out = project(t), r = await without(() => checkVariants(out, 'light'));
   assert.equal(r.passed, true); assert.equal(r.sheet, undefined);
   assert.deepEqual(r.checks.A, { opens: 'not-run', 'brand-kept': 'passed', 'phone-width': 'not-run', 'strict-quality-gate': 'not-run', interactions: 'not-run', keyboard: 'not-run', 'reduced-motion': 'not-run' });
-  assert.match(r.next.do, /Not opened in a browser: A, B, C/);
+  assert.match(r.next.do, /Not opened in a browser: A, B, C \(no installed Chrome, Chromium or Edge was found\)/);
   assert.equal(compare(out).match(/Not checked yet<\/strong>: page opens, no sideways scroll on a phone, strict quality gate/g).length, 3);
   assert.equal(readContext(out).selectedVariant, null);
 });
@@ -100,8 +100,20 @@ test('the commands in next run as printed, from prepare to undo and pick', t => 
 test('a real browser catches a broken page and a sideways scroll', { skip: !findBrowser() && 'no installed browser' }, async t => {
   const out = project(t, { B: page('B', '<table class="wide"><tr><td>x</td></tr></table>', '.wide{width:700px}'), C: page('C', '<script>missing()</script><script src="gone.js"></script>') });
   const r = await checkVariants(out, 'light');
-  assert.deepEqual([r.checks.A.opens, r.checks.A['phone-width'], r.checks.B['phone-width'], r.checks.C.opens], ['passed', 'passed', 'failed', 'failed'], r.failed.join('\n'));
+  assert.deepEqual([r.checks.A.opens, r.checks.A['phone-width'], r.checks.B['phone-width'], r.checks.C.opens], ['passed', 'passed', 'failed', 'failed'], [r.next.do, ...r.failed].join('\n'));
   assert.ok(r.failed.some(f => /^B phone-width: table\.wide ends at 700px/.test(f)), r.failed.join('\n'));
   assert.ok(r.failed.some(f => /C opens: script error: ReferenceError: missing/.test(f)) && r.failed.some(f => /C opens: missing file: .*gone\.js/.test(f)), r.failed.join('\n'));
   assert.ok(fs.statSync(r.sheet).size > 1000);
+});
+
+test('a browser that dies once gets a second start; one that keeps dying leaves the checks not run, with the reason', { skip: (process.platform === 'win32' || !findBrowser()) && 'needs a shell and an installed browser' }, async t => {
+  const out = project(t), dir = path.dirname(out), real = findBrowser(), prior = process.env.VARIANT_BROWSER;
+  t.after(() => { if (prior === undefined) delete process.env.VARIANT_BROWSER; else process.env.VARIANT_BROWSER = prior; });
+  const script = (name, body) => { const file = path.join(dir, name); fs.writeFileSync(file, `#!/bin/sh\n${body}\n`, { mode: 0o755 }); process.env.VARIANT_BROWSER = file; };
+  script('once', `if [ ! -e "$0.ran" ]; then touch "$0.ran"; exit 3; fi\nexec ${quote(real)} "$@"`);
+  const once = await checkVariants(out, 'light');
+  assert.equal(once.checks.A.opens, 'passed', once.next.do); assert.ok(fs.existsSync(path.join(dir, 'once.ran')));
+  script('never', 'exit 3');
+  const never = await checkVariants(out, 'light');
+  assert.equal(never.checks.A.opens, 'not-run'); assert.match(never.next.do, /Not opened in a browser: A, B, C \((browser exited \(3\)|write EPIPE|[^)]*closed[^)]*)\)/);
 });
